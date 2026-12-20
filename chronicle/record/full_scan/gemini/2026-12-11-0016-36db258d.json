@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0016-36db258d",
+ "record_path": "conversations/2026-12-11-0016-36db258d.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:47:13-0800",
+   "seconds": 60.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9a5d691c47e199b90d886185f7566aed1a07ea326de2128a83d52f1f0d4b8fb3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"I corrected the stale table paths myself: 8 moved files, 21 places. The certificate reads OK after rerunning 8 tests with no model tokens, and the judge's room now builds with 0 faults (`fbdde96b7d`).\",\n      \"line\": 221\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The three form faults are fixed on `origin/main` (`80eb6ca4ba`), but the marker has still not moved: the tip check found two other red tests while that fix was in flight. All readings are from 5:24 to 5:27 PM PST.\",\n      \"line\": 104\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**The marker moved.** At 6:05 PM PST the tip check passed every selected test and moved the marker from the 10:41 AM commit to `b5a1dfe717`, a commit from about 5:35 PM. The Archmagi dispatcher can now run this afternoon's fixes.\",\n      \"line\": 209\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Unblocking stuck tip check marker\",\n    \"Pipeline form and selftest repairs\",\n    \"WreckedMachines certificate and table stamps\",\n    \"FlowWorks stale test table paths\",\n    \"Dispatcher slot cap and mod queue\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Continue our discussion it was interrupted.\",\n    \"line\": 48\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Continue our discussion it was interrupted.\",\n      \"line\": 48\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**My reading:** today the tree gains a new red test more often than a 15-minute pass can finish green, so single repairs will not free the marker. `[guess ~70%]` the real fix is the fallback moving the marker up to just before each break, and that is the Codex job's ticket.\",\n      \"line\": 121\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**The marker moved.** At 6:05 PM PST the tip check passed every selected test and moved the marker from the 10:41 AM commit to `b5a1dfe717`, a commit from about 5:35 PM. The Archmagi dispatcher can now run this afternoon's fixes.\",\n      \"line\": 209\n    }\n  ],\n  \"project_state\": \"The RimFlow pipeline's stuck tip-check marker finally advanced to a late-afternoon commit after form-fault, selftest, and Codex tip-check fixes landed, while WreckedMachines and FlowWorks had their test tables and certificates unblocked and several mods remained queued on dispatcher load and slot limits.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "22c338c3e73d5c621a13e2b3c94a8cfa149cdaa16f937506e769913762edcebb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I corrected the stale table paths myself: 8 moved files, 21 places. The certificate reads OK after rerunning 8 tests with no model tokens, and the judge's room now builds with 0 faults (`fbdde96b7d`).",
+    "line": 221
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The three form faults are fixed on `origin/main` (`80eb6ca4ba`), but the marker has still not moved: the tip check found two other red tests while that fix was in flight. All readings are from 5:24 to 5:27 PM PST.",
+    "line": 104
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**The marker moved.** At 6:05 PM PST the tip check passed every selected test and moved the marker from the 10:41 AM commit to `b5a1dfe717`, a commit from about 5:35 PM. The Archmagi dispatcher can now run this afternoon's fixes.",
+    "line": 209
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Unblocking stuck tip check marker",
+   "Pipeline form and selftest repairs",
+   "WreckedMachines certificate and table stamps",
+   "FlowWorks stale test table paths",
+   "Dispatcher slot cap and mod queue"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Continue our discussion it was interrupted.",
+   "line": 48
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Continue our discussion it was interrupted.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "**My reading:** today the tree gains a new red test more often than a 15-minute pass can finish green, so single repairs will not free the marker. `[guess ~70%]` the real fix is the fallback moving the marker up to just before each break, and that is the Codex job's ticket.",
+    "line": 121
+   },
+   {
+    "who": "agent",
+    "text": "**The marker moved.** At 6:05 PM PST the tip check passed every selected test and moved the marker from the 10:41 AM commit to `b5a1dfe717`, a commit from about 5:35 PM. The Archmagi dispatcher can now run this afternoon's fixes.",
+    "line": 209
+   }
+  ],
+  "project_state": "The RimFlow pipeline's stuck tip-check marker finally advanced to a late-afternoon commit after form-fault, selftest, and Codex tip-check fixes landed, while WreckedMachines and FlowWorks had their test tables and certificates unblocked and several mods remained queued on dispatcher load and slot limits."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:47:13-0800",
+ "seconds": 60.7,
+ "state": "good"
+}

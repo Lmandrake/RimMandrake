@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0448-2e0021b2",
+ "record_path": "conversations/2026-12-12-0448-2e0021b2.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:30:59-0800",
+   "seconds": 58.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "961b54c7026e7738c25c1306a30c79868c0795e2b229d26b7f58b365138aec65",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the test first (red on the planted fault), then the two-module fix.\", \"line\": 183},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"My local branch diverged from origin; checking what is local-only before the end record.\", \"line\": 299},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I've handled incident `tip_red-20261212040926` and written its end record and the user's line. One of the four failing tests had a real fault, which I fixed and landed; the other three needed no further code. Nothing is waiting for the user.\", \"line\": 333}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"tip_red incident triage\",\n  \"live-settings guard test failure\",\n  \"late-binding under_test fix\",\n  \"fresh reader review and rebase\",\n  \"headless Operations incident hand-off\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797050870]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The gemini_lane red came from the door's live-settings guard, which a bare run doesn't load — rerunning it under the guard.\",\n   \"line\": 151\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I stated store_keys is green at d02080fb73 under the guard; I ran it at 355f81192e. Rechecking at the current head to make that note true.\",\n   \"line\": 233\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've handled incident `tip_red-20261212040926` and written its end record and the user's line. One of the four failing tests had a real fault, which I fixed and landed; the other three needed no further code. Nothing is waiting for the user.\",\n   \"line\": 333\n  }\n ],\n \"project_state\": \"The RimFlow automated pipeline is operating autonomously with a low account runway (0.06, 20% week left), and after fixing a live-settings guard leak in selftest_gemini_lane all four selftests from incident tip_red-20261212040926 pass on main while two tickets await the next tip-check pass to close.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1ffd815232b5505e5f1d093f50736210ffae541e89f2e3363d8d0ccb05c20cef",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the test first (red on the planted fault), then the two-module fix.",
+    "line": 183
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My local branch diverged from origin; checking what is local-only before the end record.",
+    "line": 299
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've handled incident `tip_red-20261212040926` and written its end record and the user's line. One of the four failing tests had a real fault, which I fixed and landed; the other three needed no further code. Nothing is waiting for the user.",
+    "line": 333
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "tip_red incident triage",
+   "live-settings guard test failure",
+   "late-binding under_test fix",
+   "fresh reader review and rebase",
+   "headless Operations incident hand-off"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797050870]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The gemini_lane red came from the door's live-settings guard, which a bare run doesn't load — rerunning it under the guard.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "I stated store_keys is green at d02080fb73 under the guard; I ran it at 355f81192e. Rechecking at the current head to make that note true.",
+    "line": 233
+   },
+   {
+    "who": "agent",
+    "text": "I've handled incident `tip_red-20261212040926` and written its end record and the user's line. One of the four failing tests had a real fault, which I fixed and landed; the other three needed no further code. Nothing is waiting for the user.",
+    "line": 333
+   }
+  ],
+  "project_state": "The RimFlow automated pipeline is operating autonomously with a low account runway (0.06, 20% week left), and after fixing a live-settings guard leak in selftest_gemini_lane all four selftests from incident tip_red-20261212040926 pass on main while two tickets await the next tip-check pass to close."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:30:59-0800",
+ "seconds": 58.8,
+ "state": "good"
+}

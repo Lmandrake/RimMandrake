@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0419-dfd2e97e",
+ "record_path": "conversations/2026-12-12-0419-dfd2e97e.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:29:46-0800",
+   "seconds": 47.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a5ff9ba3c9537e79086437358a5093bb85624934cb2fe10c50daa48b9ec6659e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"DIFFERENT FROM THE TICKET: the row field \\\"by\\\" cannot separate a ticket from a driver (drivers write \\\"by\\\" BENCH or a unit name), so the rule reads the tick's own ingame_auto launch record and the absence of SUMMARY.md, not the writer of rows\",\n      \"line\": 200\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Code change in; now writing the three selftest cases beside the existing `visit_unfinished` tests.\",\n      \"line\": 61\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The fix is landed (ec019320462c) and the line is closed, but Pyrelands has not left `visit_unfinished` yet: NOT SEEN LIVE.\",\n      \"line\": 173\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The dry tick on the fixed code reads Pyrelands `would_launch` (it was `visit_unfinished`). One check on how far the verified pointer has moved:\",\n      \"line\": 162\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimMandrake maturation dispatch fix\",\n    \"Pyrelands visit_unfinished pause bug\",\n    \"missing SUMMARY.md launch rule\",\n    \"maturation dispatch selftests\",\n    \"verified pointer live check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fix site found: `decide_ingame` in `maturation_dispatch.py` pauses on owed \\\"no exit block\\\" even with no tick launch for the visit; checking the launch gate `ok_owed` in `maturation.py` next.\",\n      \"line\": 35\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red before (3 cases fail), green after. Running the neighbouring selftests that read the same reader.\",\n      \"line\": 77\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fix is landed (ec019320462c) and the line is closed, but Pyrelands has not left `visit_unfinished` yet: NOT SEEN LIVE.\",\n      \"line\": 173\n    }\n  ],\n  \"project_state\": \"The RimMandrake autonomous dispatch pipeline is actively running and being patched by detached helpers, with a fix landed for false `visit_unfinished` pauses on ticket-only visit folders while the live timed tick remains on an older verified commit awaiting the hourly test sweep.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2707364147479ac9fbcbd9a8adcdedc2819d19b8c2f6f8d1c8799e28ff9888f8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "DIFFERENT FROM THE TICKET: the row field \"by\" cannot separate a ticket from a driver (drivers write \"by\" BENCH or a unit name), so the rule reads the tick's own ingame_auto launch record and the absence of SUMMARY.md, not the writer of rows",
+    "line": 200
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Code change in; now writing the three selftest cases beside the existing `visit_unfinished` tests.",
+    "line": 61
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The fix is landed (ec019320462c) and the line is closed, but Pyrelands has not left `visit_unfinished` yet: NOT SEEN LIVE.",
+    "line": 173
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The dry tick on the fixed code reads Pyrelands `would_launch` (it was `visit_unfinished`). One check on how far the verified pointer has moved:",
+    "line": 162
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimMandrake maturation dispatch fix",
+   "Pyrelands visit_unfinished pause bug",
+   "missing SUMMARY.md launch rule",
+   "maturation dispatch selftests",
+   "verified pointer live check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fix site found: `decide_ingame` in `maturation_dispatch.py` pauses on owed \"no exit block\" even with no tick launch for the visit; checking the launch gate `ok_owed` in `maturation.py` next.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "Red before (3 cases fail), green after. Running the neighbouring selftests that read the same reader.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "The fix is landed (ec019320462c) and the line is closed, but Pyrelands has not left `visit_unfinished` yet: NOT SEEN LIVE.",
+    "line": 173
+   }
+  ],
+  "project_state": "The RimMandrake autonomous dispatch pipeline is actively running and being patched by detached helpers, with a fix landed for false `visit_unfinished` pauses on ticket-only visit folders while the live timed tick remains on an older verified commit awaiting the hourly test sweep."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:29:46-0800",
+ "seconds": 47.6,
+ "state": "good"
+}

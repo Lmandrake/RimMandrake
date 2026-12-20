@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-1725-29a72fbb",
+ "record_path": "conversations/2026-12-11-1725-29a72fbb.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:09:00-0800",
+   "seconds": 50.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b292c68101dad460aec00a82d12c3dead292e347f7ed92290a9f7d8ee6391929",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"2. Fix `a9388d8828d3`: `launch_said` books the line that decided a failed launch, its cause lines and a link to the whole output, at all five launch sites.\", \"line\": 188},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The hook refuses Linux paths in a result the user may read. I'm rewriting those paths in Windows form.\", \"line\": 136},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"3. The new selftest failed before the fix and passes after it; 9 nearby selftests and the 98 publish-time checks passed.\", \"line\": 189}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 85,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"Remote launch failure cause logging\",\n  \"Dispatcher form refusal misclassification fix\",\n  \"SteveDesktop rm disk space exhaustion\",\n  \"Maturation dispatch selftest and review\",\n  \"Detached helper repair item closure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The claim is in. I'm looking for the code that classified a successful \\\"filed … publish: pushed; REMOTE: launch\\\" line as a form refusal.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The test is red on the parent for the right reasons: the cause is lost, and the host's wait reads as a form refusal. Now the fix.\",\n   \"line\": 61\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed the dispatcher fault and closed the item. FlowWorks' in-game visit 5 still can't start until disk space is freed on SteveDesktop.\",\n   \"line\": 150\n  }\n ],\n \"project_state\": \"The automated RimMandrake maturation pipeline is running FlowWorks in-game visits across machines, with its remote launch failure reporting now fixed and verified, though SteveDesktop's rm disk remains below the 12 GB clone floor due to a live session's scratch folder.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "aee345fc69c8bfd8fdb31504b24ae856dd93becbb5bdcdb404bddf5808defefa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. Fix `a9388d8828d3`: `launch_said` books the line that decided a failed launch, its cause lines and a link to the whole output, at all five launch sites.",
+    "line": 188
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The hook refuses Linux paths in a result the user may read. I'm rewriting those paths in Windows form.",
+    "line": 136
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "3. The new selftest failed before the fix and passes after it; 9 nearby selftests and the 98 publish-time checks passed.",
+    "line": 189
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Remote launch failure cause logging",
+   "Dispatcher form refusal misclassification fix",
+   "SteveDesktop rm disk space exhaustion",
+   "Maturation dispatch selftest and review",
+   "Detached helper repair item closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The claim is in. I'm looking for the code that classified a successful \"filed … publish: pushed; REMOTE: launch\" line as a form refusal.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "The test is red on the parent for the right reasons: the cause is lost, and the host's wait reads as a form refusal. Now the fix.",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the dispatcher fault and closed the item. FlowWorks' in-game visit 5 still can't start until disk space is freed on SteveDesktop.",
+    "line": 150
+   }
+  ],
+  "project_state": "The automated RimMandrake maturation pipeline is running FlowWorks in-game visits across machines, with its remote launch failure reporting now fixed and verified, though SteveDesktop's rm disk remains below the 12 GB clone floor due to a live session's scratch folder."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:09:00-0800",
+ "seconds": 50.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0345-4321e563",
+ "record_path": "conversations/2026-12-12-0345-4321e563.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:27:03-0800",
+   "seconds": 64.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "56998184aedd8b3b56bab30bc07aafe50b5b6e12260d23fb80d67a9f18bd09d8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"2. Fix `eb51fd03498d`: `clearOverlays=True` on both site paints, plus a mock fault and a new selftest (failed before the fix, passes after).\", \"line\": 286},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"`testq wait` prints nothing while it waits, so waitalive reads it as HUNG. Reading the job state directly instead.\", \"line\": 182},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the FlowWorks site abort, proved the fix offline and on SteveDesktop, and closed the ticket at `eb51fd03498d`.\", \"line\": 247}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks site readback Bridge abort\",\n  \"RimWorld 1.6 foundation terrain layer\",\n  \"validation_v2 clearOverlays harness fix\",\n  \"MockBridge foundation layer selftest\",\n  \"SteveDesktop live validation run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Confirmed: vanilla 1.6 `Bridge` is `isFoundation=true`, so it sits in the foundation grid above the painted top layer. Checking that `clearOverlays` strips any foundation (not only Substructure).\",\n   \"line\": 42\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed the FlowWorks site abort, proved the fix offline and on SteveDesktop, and closed the ticket at `eb51fd03498d`.\",\n   \"line\": 247\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Not seen live:** the re-run's fresh map may not have had a Bridge on a scene cell, so the live pass shows no regression and no abort. Only the mock shows the Bridge actually being stripped. No case covers a Bridge under a water-body cell.\",\n   \"line\": 257\n  }\n ],\n \"project_state\": \"FlowWorks is running automated RimWorld 1.6 live validation through the RimMandrake pipeline on SteveDesktop, with the test-harness Bridge site-readback abort now fixed and 57 of 62 live rows passing alongside 5 pre-existing tracked mod-row failures.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "69f2b3afb0e76006911982ab5342b52eb6f90513a53cbd4b0fdd85b612219135",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. Fix `eb51fd03498d`: `clearOverlays=True` on both site paints, plus a mock fault and a new selftest (failed before the fix, passes after).",
+    "line": 286
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`testq wait` prints nothing while it waits, so waitalive reads it as HUNG. Reading the job state directly instead.",
+    "line": 182
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the FlowWorks site abort, proved the fix offline and on SteveDesktop, and closed the ticket at `eb51fd03498d`.",
+    "line": 247
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks site readback Bridge abort",
+   "RimWorld 1.6 foundation terrain layer",
+   "validation_v2 clearOverlays harness fix",
+   "MockBridge foundation layer selftest",
+   "SteveDesktop live validation run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Confirmed: vanilla 1.6 `Bridge` is `isFoundation=true`, so it sits in the foundation grid above the painted top layer. Checking that `clearOverlays` strips any foundation (not only Substructure).",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the FlowWorks site abort, proved the fix offline and on SteveDesktop, and closed the ticket at `eb51fd03498d`.",
+    "line": 247
+   },
+   {
+    "who": "agent",
+    "text": "**Not seen live:** the re-run's fresh map may not have had a Bridge on a scene cell, so the live pass shows no regression and no abort. Only the mock shows the Bridge actually being stripped. No case covers a Bridge under a water-body cell.",
+    "line": 257
+   }
+  ],
+  "project_state": "FlowWorks is running automated RimWorld 1.6 live validation through the RimMandrake pipeline on SteveDesktop, with the test-harness Bridge site-readback abort now fixed and 57 of 62 live rows passing alongside 5 pre-existing tracked mod-row failures."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:27:03-0800",
+ "seconds": 64.9,
+ "state": "good"
+}

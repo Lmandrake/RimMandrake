@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-2309-30e57000",
+ "record_path": "conversations/2026-12-11-2309-30e57000.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:18:31-0800",
+   "seconds": 40.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "69f0a0b5d4be4450429242ca8f51dc7efd0708c943ff16db1839b03bf0ab0da6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red on the base, as intended. Now the change: the gather step and the decide branch.\", \"line\": 68},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The hook refused a WSL path in the result file. I'm rewriting it with a Windows-style path.\", \"line\": 96},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"LANDED: `d1058017e6be882fd7c53791fe7bcf61328fffa9`. The line is closed (ledger commit `cab9943b69e1`).\", \"line\": 107}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"pre_human certificate rerun dispatch\",\n  \"maturation_dispatch gather and decide\",\n  \"maturation dispatch selftest case\",\n  \"publish and Codex fresh read\",\n  \"result file path hook fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red on the base, as intended. Now the change: the gather step and the decide branch.\", \"line\": 68},\n  {\"who\": \"agent\", \"text\": \"The hook refused a WSL path in the result file. I'm rewriting it with a Windows-style path.\", \"line\": 96},\n  {\"who\": \"agent\", \"text\": \"SUMMARY: At pre_human, a mod whose Offline build card is open on stale certificate stamps now gets one zero-token certificate rerun from the tick. The walk brief no longer waits for a hand.\", \"line\": 106}\n ],\n \"project_state\": \"The RimMandrake automation pipeline runs detached helpers with selftests, automated publishing, and Codex fresh reads, and has just landed automatic certificate reruns at pre_human for mods with open Offline build cards while one pre-existing pipeline check remains red on origin/main.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c218db568be1fd49470f055dab3718ab9c2270e884f32e51969e8a7993477761",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the base, as intended. Now the change: the gather step and the decide branch.",
+    "line": 68
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The hook refused a WSL path in the result file. I'm rewriting it with a Windows-style path.",
+    "line": 96
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "LANDED: `d1058017e6be882fd7c53791fe7bcf61328fffa9`. The line is closed (ledger commit `cab9943b69e1`).",
+    "line": 107
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "pre_human certificate rerun dispatch",
+   "maturation_dispatch gather and decide",
+   "maturation dispatch selftest case",
+   "publish and Codex fresh read",
+   "result file path hook fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the base, as intended. Now the change: the gather step and the decide branch.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "The hook refused a WSL path in the result file. I'm rewriting it with a Windows-style path.",
+    "line": 96
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: At pre_human, a mod whose Offline build card is open on stale certificate stamps now gets one zero-token certificate rerun from the tick. The walk brief no longer waits for a hand.",
+    "line": 106
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline runs detached helpers with selftests, automated publishing, and Codex fresh reads, and has just landed automatic certificate reruns at pre_human for mods with open Offline build cards while one pre-existing pipeline check remains red on origin/main."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:18:31-0800",
+ "seconds": 40.4,
+ "state": "good"
+}

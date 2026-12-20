@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0957-4e2563e2",
+ "record_path": "conversations/2026-12-11-0957-4e2563e2.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:58:29-0800",
+   "seconds": 92.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ce0e5cced8757c25227f897a6e7b6aaf708995f3957e16c64bc30e097ace163f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"2. **The live part becomes your \\\"smaller fire watch\\\":** the first 3 game hours of one real Burn, one capture an hour, reading how far the head moved, how wide the front is and how many fires. Those hours are cheap because the fire is still small. Then put it out.\",\n   \"line\": 1108\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Main is green.** I fixed three reds and four form faults by hand, all published and all confirmed in the running system. They were side effects of two builds: the \\\"assert a passed check passes again\\\" tool and the WreckedMachines repair.\",\n   \"line\": 678\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Why bother running more mods if they can't get through live checks?\",\n   \"line\": 711\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **The last-verified marker keeps up.** At 2 AM it was stuck behind a red test and the dispatcher was running stale code. It now moves within minutes of each landing; it last moved at 5:46 AM PST.\",\n   \"line\": 677\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 75,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight pipeline monitoring and lint fixes\",\n  \"Tip check lag and test selection\",\n  \"Dispatcher memory and tick profiling\",\n  \"Pyrelands burn-line surrogate test\",\n  \"FlowWorks walk and Ignition check loop\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I'm awake. What has occurred tonight? What is better?\",\n  \"line\": 664\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reading at 5:57 AM PST: no mod passed a stage tonight. What is better is that the pipeline's own blockages are cleared and the mods are getting real verdicts again.\",\n   \"line\": 673\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I am also curious about the ones that are constantly red. That means we are constantly doing something wrong. The test may be too sensitive or we need to fix something causing all the violations.\",\n   \"line\": 835\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Do a deep dive in the dispatcher. Why in the world does it take 1GB of memory to do that job?\",\n   \"line\": 986\n  }\n ],\n \"project_state\": \"Multiple RimWorld mods are moving through automated verification stages with main green again, while major pipeline bottlenecks—slow tip-check verification, noisy style lints, expensive in-game tests, and a 1 GB memory-heavy dispatcher—have been diagnosed and parallel overhaul jobs have just been launched to fix them.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "48b018a1efac3aa9b927a38a4db4f1f1d090697345e7469ced0d596837b7653c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "2. **The live part becomes your \"smaller fire watch\":** the first 3 game hours of one real Burn, one capture an hour, reading how far the head moved, how wide the front is and how many fires. Those hours are cheap because the fire is still small. Then put it out.",
+    "line": 1108
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Main is green.** I fixed three reds and four form faults by hand, all published and all confirmed in the running system. They were side effects of two builds: the \"assert a passed check passes again\" tool and the WreckedMachines repair.",
+    "line": 678
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Why bother running more mods if they can't get through live checks?",
+    "line": 711
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **The last-verified marker keeps up.** At 2 AM it was stuck behind a red test and the dispatcher was running stale code. It now moves within minutes of each landing; it last moved at 5:46 AM PST.",
+    "line": 677
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 75,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Overnight pipeline monitoring and lint fixes",
+   "Tip check lag and test selection",
+   "Dispatcher memory and tick profiling",
+   "Pyrelands burn-line surrogate test",
+   "FlowWorks walk and Ignition check loop"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I'm awake. What has occurred tonight? What is better?",
+   "line": 664
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading at 5:57 AM PST: no mod passed a stage tonight. What is better is that the pipeline's own blockages are cleared and the mods are getting real verdicts again.",
+    "line": 673
+   },
+   {
+    "who": "user",
+    "text": "I am also curious about the ones that are constantly red. That means we are constantly doing something wrong. The test may be too sensitive or we need to fix something causing all the violations.",
+    "line": 835
+   },
+   {
+    "who": "user",
+    "text": "Do a deep dive in the dispatcher. Why in the world does it take 1GB of memory to do that job?",
+    "line": 986
+   }
+  ],
+  "project_state": "Multiple RimWorld mods are moving through automated verification stages with main green again, while major pipeline bottlenecks—slow tip-check verification, noisy style lints, expensive in-game tests, and a 1 GB memory-heavy dispatcher—have been diagnosed and parallel overhaul jobs have just been launched to fix them."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:58:29-0800",
+ "seconds": 92.3,
+ "state": "good"
+}

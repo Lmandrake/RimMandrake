@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0453-657da747",
+ "record_path": "conversations/2026-12-11-0453-657da747.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:53:33-0800",
+   "seconds": 59.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "07de01afec563dbcaeaf4e7c64ad01e26a5fe734afaf8bbbd2acc6d77165ccd9",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"**The one act I took:** at 8:57 PM PST I wrote the same order (same mode, end, no deadline) into SteveDesktop's store, where it is act `ct_000048`.\",\n      \"line\": 65\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The lane is still not RUNNING, so the escalation item stays open; I could not restore it with the tools this session was allowed.\",\n      \"line\": 55\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"**The fault I found:** the Conductor's 8:43 PM stop order on that Codex job (\\\"at an easy spot, then end\\\", act `ct_000928`) was written only into Archmagi's control store. The job reads SteveDesktop's own store, which held no order, so the job could never see it.\",\n      \"line\": 63\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"SteveDesktop test queue lane stall\",\n    \"Automated lane steward escalation\",\n    \"Codex job holding Steve1 lock\",\n    \"Stop order control store mismatch\",\n    \"Filing pipeline defect ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The lane is still not RUNNING, so the escalation item stays open; I could not restore it with the tools this session was allowed.\",\n      \"line\": 55\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**The fault I found:** the Conductor's 8:43 PM stop order on that Codex job (\\\"at an easy spot, then end\\\", act `ct_000928`) was written only into Archmagi's control store. The job reads SteveDesktop's own store, which held no order, so the job could never see it.\",\n      \"line\": 63\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**What the owner or Conductor must do:** if Steve1 is still held after the Codex job's next unit, decide whether to kill it. That is `./pipe stop rm-codex-job-9565ed28f4e84452a7dfacf408c99746 --kill --why \\\"...\\\"` run on SteveDesktop in `~/rm/bench`, and it loses the job's unwritten work.\",\n      \"line\": 69\n    }\n  ],\n  \"project_state\": \"The multi-machine automated testing and agent pipeline is actively running live in-game visits and Codex jobs, but the SteveDesktop test queue lane is stalled with three waiting jobs because every game lock is held and a cross-store stop-order delivery defect kept a long-running Codex job on Steve1 from seeing its stop order.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "265c2cfcaa2a669e1e74dbe5b1377be765b225903aa90908c82a95f62b6a3d3c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "**The one act I took:** at 8:57 PM PST I wrote the same order (same mode, end, no deadline) into SteveDesktop's store, where it is act `ct_000048`.",
+    "line": 65
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The lane is still not RUNNING, so the escalation item stays open; I could not restore it with the tools this session was allowed.",
+    "line": 55
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**The fault I found:** the Conductor's 8:43 PM stop order on that Codex job (\"at an easy spot, then end\", act `ct_000928`) was written only into Archmagi's control store. The job reads SteveDesktop's own store, which held no order, so the job could never see it.",
+    "line": 63
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop test queue lane stall",
+   "Automated lane steward escalation",
+   "Codex job holding Steve1 lock",
+   "Stop order control store mismatch",
+   "Filing pipeline defect ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The lane is still not RUNNING, so the escalation item stays open; I could not restore it with the tools this session was allowed.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "**The fault I found:** the Conductor's 8:43 PM stop order on that Codex job (\"at an easy spot, then end\", act `ct_000928`) was written only into Archmagi's control store. The job reads SteveDesktop's own store, which held no order, so the job could never see it.",
+    "line": 63
+   },
+   {
+    "who": "agent",
+    "text": "**What the owner or Conductor must do:** if Steve1 is still held after the Codex job's next unit, decide whether to kill it. That is `./pipe stop rm-codex-job-9565ed28f4e84452a7dfacf408c99746 --kill --why \"...\"` run on SteveDesktop in `~/rm/bench`, and it loses the job's unwritten work.",
+    "line": 69
+   }
+  ],
+  "project_state": "The multi-machine automated testing and agent pipeline is actively running live in-game visits and Codex jobs, but the SteveDesktop test queue lane is stalled with three waiting jobs because every game lock is held and a cross-store stop-order delivery defect kept a long-running Codex job on Steve1 from seeing its stop order."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:53:33-0800",
+ "seconds": 59.8,
+ "state": "good"
+}

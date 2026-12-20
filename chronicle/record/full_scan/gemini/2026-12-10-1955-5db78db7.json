@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1955-5db78db7",
+ "record_path": "conversations/2026-12-10-1955-5db78db7.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:42:02-0800",
+   "seconds": 70.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5f2703045a2093117b1fac6f27375a18f33c1009da8bf9ef7e4ea7c15e000462",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Making the repair: the lit square's burn-out is read, and the verdict classifies (b) by it.\", \"line\": 334},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"ColdStorage refuses to deploy (25 def conflicts; it is another run's mod, mid-build), so `evening_20261113` cannot load complete on ArchSmall. Checking when ColdStorage joined that historical tier.\", \"line\": 297},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"SUMMARY: FlowWorks 0.2.0 in-game visit 2 reads exit met: every one of the 38 checks of the visit brief has a PASS row on the current build on ArchSmall, the walk save is staged, and the steward can advance FlowWorks to the walk brief (Stage 7).\", \"line\": 567}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks Stage 6 live testing\",\n  \"sc_tar_sheet_fire test harness repair\",\n  \"ArchSmall mod tier deployment\",\n  \"visit 2 exit verification\",\n  \"walk save and early look\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The C# changed after those rows (commits a14dc72, f58d608, 6d6e1e8 on 2026-12-10), so all 34 need new rows. Next I'll check the games, the bridges, and whether SteveDesktop's test lane is free.\",\n   \"line\": 50\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The repaired check PASSes on the real build. Classing run 1 as an apparatus fault of the check (class HARNESS, repaired at ca2e1486ea).\",\n   \"line\": 376\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"SUMMARY: FlowWorks 0.2.0 in-game visit 2 reads exit met: every one of the 38 checks of the visit brief has a PASS row on the current build on ArchSmall, the walk save is staged, and the steward can advance FlowWorks to the walk brief (Stage 7).\",\n   \"line\": 567\n  }\n ],\n \"project_state\": \"FlowWorks 0.2.0 has completed its Stage 6 in-game visit 2 on ArchSmall with all 38 brief checks (62 of 62 stage-6 checks) passing on the current build, a walk save and early-look save staged, and only steward confirmation remaining to advance to Stage 7.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ce0f9a9c3ffbc11934dcc56e0534e13b0d79afa830ce203522fc2d2a8593c3ec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Making the repair: the lit square's burn-out is read, and the verdict classifies (b) by it.",
+    "line": 334
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "ColdStorage refuses to deploy (25 def conflicts; it is another run's mod, mid-build), so `evening_20261113` cannot load complete on ArchSmall. Checking when ColdStorage joined that historical tier.",
+    "line": 297
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "SUMMARY: FlowWorks 0.2.0 in-game visit 2 reads exit met: every one of the 38 checks of the visit brief has a PASS row on the current build on ArchSmall, the walk save is staged, and the steward can advance FlowWorks to the walk brief (Stage 7).",
+    "line": 567
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Stage 6 live testing",
+   "sc_tar_sheet_fire test harness repair",
+   "ArchSmall mod tier deployment",
+   "visit 2 exit verification",
+   "walk save and early look"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The C# changed after those rows (commits a14dc72, f58d608, 6d6e1e8 on 2026-12-10), so all 34 need new rows. Next I'll check the games, the bridges, and whether SteveDesktop's test lane is free.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "The repaired check PASSes on the real build. Classing run 1 as an apparatus fault of the check (class HARNESS, repaired at ca2e1486ea).",
+    "line": 376
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: FlowWorks 0.2.0 in-game visit 2 reads exit met: every one of the 38 checks of the visit brief has a PASS row on the current build on ArchSmall, the walk save is staged, and the steward can advance FlowWorks to the walk brief (Stage 7).",
+    "line": 567
+   }
+  ],
+  "project_state": "FlowWorks 0.2.0 has completed its Stage 6 in-game visit 2 on ArchSmall with all 38 brief checks (62 of 62 stage-6 checks) passing on the current build, a walk save and early-look save staged, and only steward confirmation remaining to advance to Stage 7."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:42:02-0800",
+ "seconds": 70.0,
+ "state": "good"
+}

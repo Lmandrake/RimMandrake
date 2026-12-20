@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-2236-d429f3dd",
+ "record_path": "conversations/2026-12-11-2236-d429f3dd.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:17:43-0800",
+   "seconds": 49.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ebbbeff517bd80614dad5fc20f45a0cee0fffd51da9e9d98a9d016a65cb4cca4",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Fix 9 is landed as `c4a9b4659f8`. Now fix 10: writing the shared gate helpers first, then rewiring `ready_bundles` and `_decide` to call them.\",\n      \"line\": 100\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The red is for the wrong reason: the test used an undefined `ld` name. I'm finding the module alias the file uses.\",\n      \"line\": 60\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Fixes 9 and 10 landed, the line is closed, and the fresh read is done. Both tick timings are well under the page's, but the lane-on one has a caveat.\",\n      \"line\": 209\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"list_dispatch.py waste fixes\",\n    \"pac() timezone fix for PDT\",\n    \"shared ready gate and room helpers\",\n    \"28,000-ticket differential testing\",\n    \"fresh read and line close\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fix 9 selftest is still running in the background. I'm setting up a differential harness for fix 10: a frozen copy of the current module, compared with the new one over random ticket facts.\",\n      \"line\": 84\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Strict mode shows zero differences over 28,000 items. Re-running with the room function in, plus the two modes that show the named differences.\",\n      \"line\": 134\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fixes 9 and 10 landed, the line is closed, and the fresh read is done. Both tick timings are well under the page's, but the lane-on one has a caveat.\",\n      \"line\": 209\n    }\n  ],\n  \"project_state\": \"The RimMandrake automation pipeline is running autonomous detached helpers through strict selftest, fresh-read, and close gates, and its `list_dispatch.py` waste-fix line has just closed with fixes 9 and 10 landed while the lane remains switched off and fix 8 stays partial.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "543fb8c70fd83fc68d44e3889ee1740f2071bce4b1183f360c7b022c8668ea13",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Fix 9 is landed as `c4a9b4659f8`. Now fix 10: writing the shared gate helpers first, then rewiring `ready_bundles` and `_decide` to call them.",
+    "line": 100
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The red is for the wrong reason: the test used an undefined `ld` name. I'm finding the module alias the file uses.",
+    "line": 60
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Fixes 9 and 10 landed, the line is closed, and the fresh read is done. Both tick timings are well under the page's, but the lane-on one has a caveat.",
+    "line": 209
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "list_dispatch.py waste fixes",
+   "pac() timezone fix for PDT",
+   "shared ready gate and room helpers",
+   "28,000-ticket differential testing",
+   "fresh read and line close"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The fix 9 selftest is still running in the background. I'm setting up a differential harness for fix 10: a frozen copy of the current module, compared with the new one over random ticket facts.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "Strict mode shows zero differences over 28,000 items. Re-running with the room function in, plus the two modes that show the named differences.",
+    "line": 134
+   },
+   {
+    "who": "agent",
+    "text": "Fixes 9 and 10 landed, the line is closed, and the fresh read is done. Both tick timings are well under the page's, but the lane-on one has a caveat.",
+    "line": 209
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is running autonomous detached helpers through strict selftest, fresh-read, and close gates, and its `list_dispatch.py` waste-fix line has just closed with fixes 9 and 10 landed while the lane remains switched off and fix 8 stays partial."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:17:43-0800",
+ "seconds": 49.5,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-1520-afb6969b",
+ "record_path": "conversations/2026-12-11-1520-afb6969b.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:02:23-0800",
+   "seconds": 58.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b2d69e3ed47ec7b38848bc50527db6fecdf90dc5a31a67e4a57cb51482261823",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Each one turned the publish check red even though the product code kept its promises. I filed `RIMMANDRAKE_RULE_PAGE_AND_WIRING_FORM_FLAGS_NOT_INSTABILITY` so the Conductor can decide whether such flags should end at the Friday examination.\",\n      \"line\": 196\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Wrote the weekly pattern into the operations fact file; filing one rule candidate, then the flagged-files examination.\",\n      \"line\": 146\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**Publish:** green, but 4 pipeline selftests hit their time limit and read UNMEASURED, including `selftest_maturation_dispatch.py` and `selftest_report_cards.py`.\",\n      \"line\": 199\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I ran today's findings judge and the Friday sweep, and published everything as `aab5671453`.\",\n      \"line\": 184\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"daily findings judge triage\",\n    \"Friday weekly memory sweep\",\n    \"flagged code files review\",\n    \"rule candidates for Conductor\",\n    \"Pyrelands and FlowWorks findings\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I ran today's findings judge and the Friday sweep, and published everything as `aab5671453`.\",\n      \"line\": 184\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Flagged files.** 396 flags are new since last Friday. I screened all of them by their stated reason, but I read only the 61 on test files one by one; the other 335 got the screen only.\",\n      \"line\": 194\n    }\n  ],\n  \"project_state\": \"The project has an active automated findings-triage and weekly code-review governance pipeline on main (with regrading stopped), while Pyrelands burn-line work is underway, an unworked FlowWorks repair item causes recurring test failures, and a backlog of 396 weekly code-review flags plus occasional selftest timeouts are being triaged.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f9c9d5a0783d2455673178caa2f83bb464eae5c24034d0be730707d55a597a2b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Each one turned the publish check red even though the product code kept its promises. I filed `RIMMANDRAKE_RULE_PAGE_AND_WIRING_FORM_FLAGS_NOT_INSTABILITY` so the Conductor can decide whether such flags should end at the Friday examination.",
+    "line": 196
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Wrote the weekly pattern into the operations fact file; filing one rule candidate, then the flagged-files examination.",
+    "line": 146
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Publish:** green, but 4 pipeline selftests hit their time limit and read UNMEASURED, including `selftest_maturation_dispatch.py` and `selftest_report_cards.py`.",
+    "line": 199
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I ran today's findings judge and the Friday sweep, and published everything as `aab5671453`.",
+    "line": 184
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "daily findings judge triage",
+   "Friday weekly memory sweep",
+   "flagged code files review",
+   "rule candidates for Conductor",
+   "Pyrelands and FlowWorks findings"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I ran today's findings judge and the Friday sweep, and published everything as `aab5671453`.",
+    "line": 184
+   },
+   {
+    "who": "agent",
+    "text": "**Flagged files.** 396 flags are new since last Friday. I screened all of them by their stated reason, but I read only the 61 on test files one by one; the other 335 got the screen only.",
+    "line": 194
+   }
+  ],
+  "project_state": "The project has an active automated findings-triage and weekly code-review governance pipeline on main (with regrading stopped), while Pyrelands burn-line work is underway, an unworked FlowWorks repair item causes recurring test failures, and a backlog of 396 weekly code-review flags plus occasional selftest timeouts are being triaged."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:02:23-0800",
+ "seconds": 58.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0139-012d00f2",
+ "record_path": "conversations/2026-12-12-0139-012d00f2.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:21:33-0800",
+   "seconds": 59.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d9c3c0e5618f7e3f0c76c53a1e80e60cc3d9f4aed429533829438963530c286f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"SUMMARY: The MATURATION_PAUSED alarm now rings only for a mod paused 60 minutes or more, so pauses that the Dispatch tick clears by itself start no Operations run and no work bundle; the 9 other bundle members are closed ALREADY FIXED.\", \"line\": 175},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A new ring came at 01:53Z with two mods paused, still read by the old code. I'm checking which mods they are and how long they've been paused.\", \"line\": 124},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The alarm fix and its test now pass. I'm writing its boundary page next, then landing it.\", \"line\": 81}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"MATURATION_PAUSED alarm threshold fix\",\n  \"Closing already-fixed ops bundle tickets\",\n  \"Paused alarm selftest and boundary page\",\n  \"Pyrelands fixer-run cap pause\",\n  \"Nightly door and tip check triage\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All seven \\\"tip check red\\\" selftests pass on the current tip, so I'm now finding the commit that fixed each one so I can close them as already fixed.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fresh reader (Codex) passed the page and found a test gap in the selftest, which it repaired at `847c513c3f3`. Checking that the repaired test is green.\",\n   \"line\": 116\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Nine of the ten bundle tickets are closed, and the paused-mod alarm item stays open. Its line is now fixed, but a real Pyrelands pause is waiting on a decision from the Conductor.\",\n   \"line\": 150\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline is running detached operations work bundles autonomously, with nine backlog tickets already fixed and the paused-mod alarm newly tuned to a 60-minute threshold, while the Pyrelands mod remains paused pending a Conductor decision on its exceeded automatic fixer-run cap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e5d8a973e332a28bcb029db65ec5726d8e6a14dd1d5a59a750a1bb3ae73d2191",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "SUMMARY: The MATURATION_PAUSED alarm now rings only for a mod paused 60 minutes or more, so pauses that the Dispatch tick clears by itself start no Operations run and no work bundle; the 9 other bundle members are closed ALREADY FIXED.",
+    "line": 175
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A new ring came at 01:53Z with two mods paused, still read by the old code. I'm checking which mods they are and how long they've been paused.",
+    "line": 124
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The alarm fix and its test now pass. I'm writing its boundary page next, then landing it.",
+    "line": 81
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "MATURATION_PAUSED alarm threshold fix",
+   "Closing already-fixed ops bundle tickets",
+   "Paused alarm selftest and boundary page",
+   "Pyrelands fixer-run cap pause",
+   "Nightly door and tip check triage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All seven \"tip check red\" selftests pass on the current tip, so I'm now finding the commit that fixed each one so I can close them as already fixed.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "The fresh reader (Codex) passed the page and found a test gap in the selftest, which it repaired at `847c513c3f3`. Checking that the repaired test is green.",
+    "line": 116
+   },
+   {
+    "who": "agent",
+    "text": "Nine of the ten bundle tickets are closed, and the paused-mod alarm item stays open. Its line is now fixed, but a real Pyrelands pause is waiting on a decision from the Conductor.",
+    "line": 150
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is running detached operations work bundles autonomously, with nine backlog tickets already fixed and the paused-mod alarm newly tuned to a 60-minute threshold, while the Pyrelands mod remains paused pending a Conductor decision on its exceeded automatic fixer-run cap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:21:33-0800",
+ "seconds": 59.4,
+ "state": "good"
+}

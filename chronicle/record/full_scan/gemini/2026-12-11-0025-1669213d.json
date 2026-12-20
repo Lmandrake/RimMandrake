@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0025-1669213d",
+ "record_path": "conversations/2026-12-11-0025-1669213d.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:48:27-0800",
+   "seconds": 73.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "295b34e4829c187beb241779240709ada558c1c5608d5e47fdc19fea1f034467",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"`selftest_flyer_gate` passed after the first repair and fails now, so the under-wing change broke something (Uvak). Finding the error.\",\n   \"line\": 404\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Still no load room (machine load 20.8 against a 15.4 start line; not my process, ArchBig is down). Writing a progress note, then waiting in the foreground for the load to fall.\",\n   \"line\": 432\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Both flyer tickets are closed. All 15 flyer kinds pass the paused flight-tracker read, and the offline gates the spec also requires are green again. No flyer was flown.\",\n   \"line\": 515\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 65,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"paused flight-tracker live state reads\",\n  \"flipbook body-lock gate false positives\",\n  \"modlist_swap dependency ordering fix\",\n  \"live_proofs directory rule repair\",\n  \"fresh reader waiting on machine load\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: both live readings PASS and are landed, but the tier-two flipbook gate is red for three sets. Running the underlying body-lock check to see why.\",\n   \"line\": 240\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Still no load room (machine load 20.8 against a 15.4 start line; not my process, ArchBig is down). Writing a progress note, then waiting in the foreground for the load to fall.\",\n   \"line\": 432\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both flyer tickets are closed. All 15 flyer kinds pass the paused flight-tracker read, and the offline gates the spec also requires are green again. No flyer was flown.\",\n   \"line\": 515\n  }\n ],\n \"project_state\": \"The project is running an automated multi-agent pipeline with live RimWorld test instances, offline art gates, and fresh-reader reviews, and has just closed both tier-two and tier-three flyer verification tickets with all 15 flyer kinds passing paused flight-tracker reads while four tier-one flyer rows remain pending an open owner question.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ccef6d190c4c0ab2f5ae18bbfba31afc1f06d03b6e28647e15da5ab0296af268",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "`selftest_flyer_gate` passed after the first repair and fails now, so the under-wing change broke something (Uvak). Finding the error.",
+    "line": 404
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Still no load room (machine load 20.8 against a 15.4 start line; not my process, ArchBig is down). Writing a progress note, then waiting in the foreground for the load to fall.",
+    "line": 432
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Both flyer tickets are closed. All 15 flyer kinds pass the paused flight-tracker read, and the offline gates the spec also requires are green again. No flyer was flown.",
+    "line": 515
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 35,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "paused flight-tracker live state reads",
+   "flipbook body-lock gate false positives",
+   "modlist_swap dependency ordering fix",
+   "live_proofs directory rule repair",
+   "fresh reader waiting on machine load"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: both live readings PASS and are landed, but the tier-two flipbook gate is red for three sets. Running the underlying body-lock check to see why.",
+    "line": 240
+   },
+   {
+    "who": "agent",
+    "text": "Still no load room (machine load 20.8 against a 15.4 start line; not my process, ArchBig is down). Writing a progress note, then waiting in the foreground for the load to fall.",
+    "line": 432
+   },
+   {
+    "who": "agent",
+    "text": "Both flyer tickets are closed. All 15 flyer kinds pass the paused flight-tracker read, and the offline gates the spec also requires are green again. No flyer was flown.",
+    "line": 515
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent pipeline with live RimWorld test instances, offline art gates, and fresh-reader reviews, and has just closed both tier-two and tier-three flyer verification tickets with all 15 flyer kinds passing paused flight-tracker reads while four tier-one flyer rows remain pending an open owner question."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:48:27-0800",
+ "seconds": 73.5,
+ "state": "good"
+}

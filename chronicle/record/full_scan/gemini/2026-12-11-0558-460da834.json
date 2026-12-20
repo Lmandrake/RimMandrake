@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0558-460da834",
+ "record_path": "conversations/2026-12-11-0558-460da834.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:56:05-0800",
+   "seconds": 94.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b64ae29b87d1757c29a7f09e410cae11effbc86bb82ed60fc20a8373cd894b2e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Ruling: If you saw evidence that it had already passed some number of checks, you should have the authority to ASSERT right now that it passes those checks agian, period, overruling the judge and the testing scenarios. This is a vital new functionality. Make it happen.\",\n   \"line\": 301\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The run that fixed the three red form checks ended, and I closed the hole it found in the publish door by hand: the door now runs those three checks first, and the change is on origin/main as 00f6e21b35.\",\n   \"line\": 54\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"FlowWorks went backwards because of something I did: it is back at the in-game stage with 38 in-game checks owed before your walk.\",\n   \"line\": 277\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **Confirmed live:** the certificate rerun from the last wake worked. The 11:20 PM PST tick no longer lists the Offline build card; only the Blind challenge card is open.\",\n   \"line\": 208\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Publish door check deferral fix\",\n  \"FlowWorks reopened report cards\",\n  \"Conductor check assertion tool ruling\",\n  \"Run cap and queued mods\",\n  \"RimFlow pipeline wake monitoring\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Do that in a detached worker please, so I can keep talking to you and you can attend to other things.\",\n  \"line\": 317\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks went backwards because of something I did: it is back at the in-game stage with 38 in-game checks owed before your walk.\",\n   \"line\": 277\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Ruling: If you saw evidence that it had already passed some number of checks, you should have the authority to ASSERT right now that it passes those checks agian, period, overruling the judge and the testing scenarios. This is a vital new functionality. Make it happen.\",\n   \"line\": 301\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Already done that way: the build is in a detached worker (Opus, running on SteveDesktop since about 11:47 PM PST), so this window is free for you.\",\n   \"line\": 335\n  }\n ],\n \"project_state\": \"The RimFlow multi-agent pipeline was running steadily with a green tip check and advancing last-verified marker, while active mod runs (Pyrelands, UtilityCreatures, Ignition) worked through in-game faults and judging, five mods waited behind a run cap of 3, FlowWorks regressed to an in-game visit after a fresh-read repair, and a detached worker began building a new Conductor check-assertion tool.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2fc03ad930df1bc095d519bd99737f336770e9f32ef8b820a87c0da579bd50f8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Ruling: If you saw evidence that it had already passed some number of checks, you should have the authority to ASSERT right now that it passes those checks agian, period, overruling the judge and the testing scenarios. This is a vital new functionality. Make it happen.",
+    "line": 301
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The run that fixed the three red form checks ended, and I closed the hole it found in the publish door by hand: the door now runs those three checks first, and the change is on origin/main as 00f6e21b35.",
+    "line": 54
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "FlowWorks went backwards because of something I did: it is back at the in-game stage with 38 in-game checks owed before your walk.",
+    "line": 277
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Confirmed live:** the certificate rerun from the last wake worked. The 11:20 PM PST tick no longer lists the Offline build card; only the Blind challenge card is open.",
+    "line": 208
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Publish door check deferral fix",
+   "FlowWorks reopened report cards",
+   "Conductor check assertion tool ruling",
+   "Run cap and queued mods",
+   "RimFlow pipeline wake monitoring"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Do that in a detached worker please, so I can keep talking to you and you can attend to other things.",
+   "line": 317
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "FlowWorks went backwards because of something I did: it is back at the in-game stage with 38 in-game checks owed before your walk.",
+    "line": 277
+   },
+   {
+    "who": "user",
+    "text": "Ruling: If you saw evidence that it had already passed some number of checks, you should have the authority to ASSERT right now that it passes those checks agian, period, overruling the judge and the testing scenarios. This is a vital new functionality. Make it happen.",
+    "line": 301
+   },
+   {
+    "who": "agent",
+    "text": "Already done that way: the build is in a detached worker (Opus, running on SteveDesktop since about 11:47 PM PST), so this window is free for you.",
+    "line": 335
+   }
+  ],
+  "project_state": "The RimFlow multi-agent pipeline was running steadily with a green tip check and advancing last-verified marker, while active mod runs (Pyrelands, UtilityCreatures, Ignition) worked through in-game faults and judging, five mods waited behind a run cap of 3, FlowWorks regressed to an in-game visit after a fresh-read repair, and a detached worker began building a new Conductor check-assertion tool."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:56:05-0800",
+ "seconds": 94.7,
+ "state": "good"
+}

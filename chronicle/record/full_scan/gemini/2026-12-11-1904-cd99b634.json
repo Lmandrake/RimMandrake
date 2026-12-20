@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-1904-cd99b634",
+ "record_path": "conversations/2026-12-11-1904-cd99b634.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:11:26-0800",
+   "seconds": 82.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "717eb95bae85d600f69743db0dc7b8d07cfa7ec3765717f4186bbfb65e45f55f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"My decision now: do not design a second index. The Maturation tick's worker already built one that is kept across ticks. I added to the scheduler's brief that it must answer its ledger questions from that same index, with a goal of one whole read a tick.\", \"line\": 357},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **What I fixed:** all three readers now let a mod's own build or repair past that switch, and jobs that are plain tickets are still stopped by it. The test gained five checks and the lane tests are green. A fresh read of the fix is running now.\", \"line\": 129},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"You can read ANYTHING on SteveDesktop and you know that!\", \"line\": 229},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The queue fix is confirmed live: both Codex jobs left the queue and are running, and Ignition has moved to your walk stage.\", \"line\": 480}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 65,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Codex queue ticket-switch fixes\",\n  \"Pipeline ledger and waste-read fixes\",\n  \"SteveDesktop ssh access and disk placement\",\n  \"UtilityCreatures walk staging\",\n  \"Ignition and DirectSun mod progress\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"You can read ANYTHING on SteveDesktop and you know that!\",\n  \"line\": 229\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"You can read ANYTHING on SteveDesktop and you know that!\", \"line\": 229},\n  {\"who\": \"user\", \"text\": \"I can do the UtilityCreatures walk now. For the dispatcher-tick single ledger copy work, nice job on reducing redundancy... I believe you had also found OTHER pipeline elements that had their own copy too that could instead simply access it's version? Look back at your assessment please.\", \"line\": 322},\n  {\"who\": \"agent\", \"text\": \"This wake found the earlier switch fix (`a50812467b93`) was only half a fix, and I landed the other half (`98f988373c78`).\", \"line\": 126}\n ],\n \"project_state\": \"The RimWorld mod pipeline was actively clearing bottlenecks—unsticking Codex queue runs, cutting redundant ledger reads, and addressing SteveDesktop disk limits—while UtilityCreatures was staged for a live walk, Ignition reached the walk stage pending save rebuilds, DirectSun re-ran its judge after bar repairs, and several other mods waited on verdicts or run slots.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9109e7a02c530fcf65f90fdce19e95357e454eeb077bf2be35c33a9b0f757613",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "My decision now: do not design a second index. The Maturation tick's worker already built one that is kept across ticks. I added to the scheduler's brief that it must answer its ledger questions from that same index, with a goal of one whole read a tick.",
+    "line": 357
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **What I fixed:** all three readers now let a mod's own build or repair past that switch, and jobs that are plain tickets are still stopped by it. The test gained five checks and the lane tests are green. A fresh read of the fix is running now.",
+    "line": 129
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "You can read ANYTHING on SteveDesktop and you know that!",
+    "line": 229
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The queue fix is confirmed live: both Codex jobs left the queue and are running, and Ignition has moved to your walk stage.",
+    "line": 480
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 20,
+   "pipeline": 65,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Codex queue ticket-switch fixes",
+   "Pipeline ledger and waste-read fixes",
+   "SteveDesktop ssh access and disk placement",
+   "UtilityCreatures walk staging",
+   "Ignition and DirectSun mod progress"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "You can read ANYTHING on SteveDesktop and you know that!",
+   "line": 229
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You can read ANYTHING on SteveDesktop and you know that!",
+    "line": 229
+   },
+   {
+    "who": "user",
+    "text": "I can do the UtilityCreatures walk now. For the dispatcher-tick single ledger copy work, nice job on reducing redundancy... I believe you had also found OTHER pipeline elements that had their own copy too that could instead simply access it's version? Look back at your assessment please.",
+    "line": 322
+   },
+   {
+    "who": "agent",
+    "text": "This wake found the earlier switch fix (`a50812467b93`) was only half a fix, and I landed the other half (`98f988373c78`).",
+    "line": 126
+   }
+  ],
+  "project_state": "The RimWorld mod pipeline was actively clearing bottlenecks—unsticking Codex queue runs, cutting redundant ledger reads, and addressing SteveDesktop disk limits—while UtilityCreatures was staged for a live walk, Ignition reached the walk stage pending save rebuilds, DirectSun re-ran its judge after bar repairs, and several other mods waited on verdicts or run slots."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:11:26-0800",
+ "seconds": 82.4,
+ "state": "good"
+}

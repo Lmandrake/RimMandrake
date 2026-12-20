@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0250-d0b2e624",
+ "record_path": "conversations/2026-12-12-0250-d0b2e624.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:25:23-0800",
+   "seconds": 73.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "56e5b4826d89c9839d0febe33c59598b4ba18c51ef7fdbe13bba5dce755667be",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"DIFFERENT FROM THE TICKET: the ticket's live command could not measure on any game (three faults of prove_jelly_policy_live.py); the run repaired the prover, test first, at c35b7945ee14 and f44ca2afc4bc\",\n      \"line\": 222\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"FRESH READ: NOT RUN: python3 src/RimMandrake/rimflow/fresh_reader.py read --fix f44ca2afc4bc answered COULD NOT LOOK, \\\"TerminalBiomes is not on the advancing list\\\" (the user's ruling of 2026-12-02); the owed read is on ticket RIMMANDRAKE_DECIDE_JELLY_PRUNE_AGAINST_NO_SAVE_MIGRATION_RULING\",\n      \"line\": 224\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"1. **Verdict:** the mod fix `491efaadf737` works live `[measured]`; the item is done. The cause of the two earlier LEFT OPEN endings was HARNESS, not MOD: no run had held a game, and the prover had three faults that made it read UNMEASURED on any game.\",\n      \"line\": 232\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 55,\n    \"pipeline\": 45,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Live testing drug policy prune\",\n    \"Repairing RimWorld 1.7 live prover\",\n    \"SteveDesktop test-pilot sitting\",\n    \"No-save-migration ruling conflict\",\n    \"Pyrelands save verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Writing the failing tests for the prover now (real log line format, real load tool, a colonist-ran-the-check clause), then the repair.\",\n      \"line\": 87\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found a commit saying \\\"no save-migration code before release\\\", which may bear on this item's fix; I'm reading that ruling before going further.\",\n      \"line\": 135\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. **Verdict:** the mod fix `491efaadf737` works live `[measured]`; the item is done. The cause of the two earlier LEFT OPEN endings was HARNESS, not MOD: no run had held a game, and the prover had three faults that made it read UNMEASURED on any game.\",\n      \"line\": 232\n    }\n  ],\n  \"project_state\": \"RimMandrake is running an automated multi-agent RimWorld 1.7 testing pipeline (with a Conductor, detached helpers, and live game runners like SteveDesktop) where the TerminalBiomes drug-policy prune fix now passes live verification via a repaired prover, though a standing no-save-migration ruling and TerminalBiomes's exclusion from the advancing list await a Conductor decision.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4532f362b55b711d514c7e99f7e92fea9d01dd6c65394a84dd1b9f43fab4b7d9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "DIFFERENT FROM THE TICKET: the ticket's live command could not measure on any game (three faults of prove_jelly_policy_live.py); the run repaired the prover, test first, at c35b7945ee14 and f44ca2afc4bc",
+    "line": 222
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "FRESH READ: NOT RUN: python3 src/RimMandrake/rimflow/fresh_reader.py read --fix f44ca2afc4bc answered COULD NOT LOOK, \"TerminalBiomes is not on the advancing list\" (the user's ruling of 2026-12-02); the owed read is on ticket RIMMANDRAKE_DECIDE_JELLY_PRUNE_AGAINST_NO_SAVE_MIGRATION_RULING",
+    "line": 224
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1. **Verdict:** the mod fix `491efaadf737` works live `[measured]`; the item is done. The cause of the two earlier LEFT OPEN endings was HARNESS, not MOD: no run had held a game, and the prover had three faults that made it read UNMEASURED on any game.",
+    "line": 232
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 55,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Live testing drug policy prune",
+   "Repairing RimWorld 1.7 live prover",
+   "SteveDesktop test-pilot sitting",
+   "No-save-migration ruling conflict",
+   "Pyrelands save verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the failing tests for the prover now (real log line format, real load tool, a colonist-ran-the-check clause), then the repair.",
+    "line": 87
+   },
+   {
+    "who": "agent",
+    "text": "Found a commit saying \"no save-migration code before release\", which may bear on this item's fix; I'm reading that ruling before going further.",
+    "line": 135
+   },
+   {
+    "who": "agent",
+    "text": "1. **Verdict:** the mod fix `491efaadf737` works live `[measured]`; the item is done. The cause of the two earlier LEFT OPEN endings was HARNESS, not MOD: no run had held a game, and the prover had three faults that made it read UNMEASURED on any game.",
+    "line": 232
+   }
+  ],
+  "project_state": "RimMandrake is running an automated multi-agent RimWorld 1.7 testing pipeline (with a Conductor, detached helpers, and live game runners like SteveDesktop) where the TerminalBiomes drug-policy prune fix now passes live verification via a repaired prover, though a standing no-save-migration ruling and TerminalBiomes's exclusion from the advancing list await a Conductor decision."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:25:23-0800",
+ "seconds": 73.2,
+ "state": "good"
+}

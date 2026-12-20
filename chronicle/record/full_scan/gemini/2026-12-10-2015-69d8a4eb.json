@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-2015-69d8a4eb",
+ "record_path": "conversations/2026-12-10-2015-69d8a4eb.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:43:42-0800",
+   "seconds": 83.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0d754e10f6534353f4ace6628b32b550ba7c4ea6b945e0141c8c36658e33db9f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"It makes a program build the judge's inputs with no model call before any look launches. An unreadable input is then repaired or returned with its repair command, and spends no try.\",\n      \"line\": 255\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"two live games are in use, one mod has passed, one is one step from your walk, and every fault found this afternoon got a tested fix on `origin/main` within about two hours.\",\n      \"line\": 301\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Why the hell is the tip pointer stuck again after all our improvements? Why is Steve desktop not cleaning after itself? I need beautiful descriptions of why these things are happening in binding language please. I feel disheartened. How much is working vs not working?\",\n      \"line\": 204\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The check you asked about now exists: every judge look builds its inputs with no model call before it launches (`3473e9cf76b5`, fresh read sealed). An input that names no file is refused with a repair line and spends no try, and preflight now checks bar sources at Stage 2.\",\n      \"line\": 382\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 75,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Stuck tip check verified pointer\",\n    \"SteveDesktop disk space and clone cleanup\",\n    \"DirectSun and FlowWorks pipeline stalls\",\n    \"Model rerouting and load limits\",\n    \"Pre-launch judge input checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Weren't we supposed to have deterministic python to check jobs before they enter the various pipeline elements?\",\n    \"line\": 204\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Why the hell is the tip pointer stuck again after all our improvements? Why is Steve desktop not cleaning after itself? I need beautiful descriptions of why these things are happening in binding language please. I feel disheartened. How much is working vs not working?\",\n      \"line\": 204\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My honest reading: the fixing works and the switching-on does not. Half of today's stalls are fixes that already exist waiting to be switched on.\",\n      \"line\": 305\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The check you asked about now exists: every judge look builds its inputs with no model call before it launches (`3473e9cf76b5`, fresh read sealed). An input that names no file is refused with a repair line and spends no try, and preflight now checks bar sources at Stage 2.\",\n      \"line\": 382\n    }\n  ],\n  \"project_state\": \"The RimWorld mod pipeline is landing fixes quickly and running live in-game checks across several mods—with Graffiti passed and Pyrelands and FlowWorks advancing—but a stuck tip-check verified pointer, zero-slot Claude caps, and earlier disk and preflight gaps are holding back landed pipeline improvements and several mods.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2d9cee956a6fe3b71b7e38d2f2c49f30411d8ef70a18af9d2536741b8ca6a632",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "It makes a program build the judge's inputs with no model call before any look launches. An unreadable input is then repaired or returned with its repair command, and spends no try.",
+    "line": 255
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "two live games are in use, one mod has passed, one is one step from your walk, and every fault found this afternoon got a tested fix on `origin/main` within about two hours.",
+    "line": 301
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Why the hell is the tip pointer stuck again after all our improvements? Why is Steve desktop not cleaning after itself? I need beautiful descriptions of why these things are happening in binding language please. I feel disheartened. How much is working vs not working?",
+    "line": 204
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The check you asked about now exists: every judge look builds its inputs with no model call before it launches (`3473e9cf76b5`, fresh read sealed). An input that names no file is refused with a repair line and spends no try, and preflight now checks bar sources at Stage 2.",
+    "line": 382
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 10,
+   "pipeline": 75,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Stuck tip check verified pointer",
+   "SteveDesktop disk space and clone cleanup",
+   "DirectSun and FlowWorks pipeline stalls",
+   "Model rerouting and load limits",
+   "Pre-launch judge input checks"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Weren't we supposed to have deterministic python to check jobs before they enter the various pipeline elements?",
+   "line": 204
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Why the hell is the tip pointer stuck again after all our improvements? Why is Steve desktop not cleaning after itself? I need beautiful descriptions of why these things are happening in binding language please. I feel disheartened. How much is working vs not working?",
+    "line": 204
+   },
+   {
+    "who": "agent",
+    "text": "My honest reading: the fixing works and the switching-on does not. Half of today's stalls are fixes that already exist waiting to be switched on.",
+    "line": 305
+   },
+   {
+    "who": "agent",
+    "text": "The check you asked about now exists: every judge look builds its inputs with no model call before it launches (`3473e9cf76b5`, fresh read sealed). An input that names no file is refused with a repair line and spends no try, and preflight now checks bar sources at Stage 2.",
+    "line": 382
+   }
+  ],
+  "project_state": "The RimWorld mod pipeline is landing fixes quickly and running live in-game checks across several mods—with Graffiti passed and Pyrelands and FlowWorks advancing—but a stuck tip-check verified pointer, zero-slot Claude caps, and earlier disk and preflight gaps are holding back landed pipeline improvements and several mods."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:43:42-0800",
+ "seconds": 83.1,
+ "state": "good"
+}

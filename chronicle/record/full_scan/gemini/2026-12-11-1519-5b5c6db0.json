@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-1519-5b5c6db0",
+ "record_path": "conversations/2026-12-11-1519-5b5c6db0.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:02:16-0800",
+   "seconds": 62.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "07e0dc979500869b87a538f12ae07ec0e9703a068258e3de0eeee4ff38129f63",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"SUMMARY: Ignition 0.2.0 in-game visit 1 reads exit met in maturation.py next: 23 of 23 stage-6 checks PASS on ArchBig, three wrong checks repaired and shown both ways, one mod fault (older saves failed to load) fixed, and a signed walk save is on disk.\", \"line\": 584},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Still the same exception after the fix. Reading which class it names now and whether the patch armed.\", \"line\": 418},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Ignition 0.2.0's first in-game visit is complete: `maturation.py next Ignition` now reads **exit met**. The only step left is the Conductor's advance. I left that alone, as the brief says.\", \"line\": 561}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition 0.2.0 in-game visit 1\",\n  \"repairing four failing scene checks\",\n  \"retired map-component save compatibility shim\",\n  \"walk save signing and visual review\",\n  \"maturation exit gate and judge reviews\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Another run landed a FlowWorks DLL fix at 07:32, so the loaded FlowWorks no longer matches the repo and dn_turn_north refused. Redeploying via game-repair (restarts ArchBig), then continuing.\",\n   \"line\": 80\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The smoke-column error is gone; a different retired class now fails: `RimMandrake.Pyrelands.MapComponent_RM_FoamPath`. Listing every class the four errors name.\",\n   \"line\": 424\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Ignition 0.2.0's first in-game visit is complete: `maturation.py next Ignition` now reads **exit met**. The only step left is the Conductor's advance. I left that alone, as the brief says.\",\n   \"line\": 561\n  }\n ],\n \"project_state\": \"Ignition 0.2.0 completed its first in-game maturation visit with all 23 checks passing, four faulty scene checks repaired, an older-save load bug fixed, a signed walk save on disk, and two visual anomalies queued for review while awaiting the Conductor's advance to pre_human.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7b7813fc6a752b2caa18b8542be0163cbd937c9c59ac07646df01a399e26a1bf",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "SUMMARY: Ignition 0.2.0 in-game visit 1 reads exit met in maturation.py next: 23 of 23 stage-6 checks PASS on ArchBig, three wrong checks repaired and shown both ways, one mod fault (older saves failed to load) fixed, and a signed walk save is on disk.",
+    "line": 584
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Still the same exception after the fix. Reading which class it names now and whether the patch armed.",
+    "line": 418
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Ignition 0.2.0's first in-game visit is complete: `maturation.py next Ignition` now reads **exit met**. The only step left is the Conductor's advance. I left that alone, as the brief says.",
+    "line": 561
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 65,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition 0.2.0 in-game visit 1",
+   "repairing four failing scene checks",
+   "retired map-component save compatibility shim",
+   "walk save signing and visual review",
+   "maturation exit gate and judge reviews"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Another run landed a FlowWorks DLL fix at 07:32, so the loaded FlowWorks no longer matches the repo and dn_turn_north refused. Redeploying via game-repair (restarts ArchBig), then continuing.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "The smoke-column error is gone; a different retired class now fails: `RimMandrake.Pyrelands.MapComponent_RM_FoamPath`. Listing every class the four errors name.",
+    "line": 424
+   },
+   {
+    "who": "agent",
+    "text": "Ignition 0.2.0's first in-game visit is complete: `maturation.py next Ignition` now reads **exit met**. The only step left is the Conductor's advance. I left that alone, as the brief says.",
+    "line": 561
+   }
+  ],
+  "project_state": "Ignition 0.2.0 completed its first in-game maturation visit with all 23 checks passing, four faulty scene checks repaired, an older-save load bug fixed, a signed walk save on disk, and two visual anomalies queued for review while awaiting the Conductor's advance to pre_human."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:02:16-0800",
+ "seconds": 62.3,
+ "state": "good"
+}

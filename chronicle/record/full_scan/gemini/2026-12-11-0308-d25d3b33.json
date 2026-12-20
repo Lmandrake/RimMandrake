@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0308-d25d3b33",
+ "record_path": "conversations/2026-12-11-0308-d25d3b33.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:50:44-0800",
+   "seconds": 88.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6e47c4e93b4a02b8a5ecc7d57ee3ae176f2579182e8271c5164176a22f66744b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"All green. Landing the fix (mod C# + DLL + kernel rule + fuzz + the new check):\",\n      \"line\": 518\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"4. Still open: burn-line floods on a dry sky (mod fault), the fire-catches judge split, and the walk savegame.\",\n      \"line\": 776\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Green on the fix: same staging (251 fires within 20 cells), the hawk carries at +180 with no Flee. Asking build_match what the DLL change makes owed:\",\n      \"line\": 537\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands 0.3.0 in-game visit\",\n    \"Rebuilding the fire_catches check\",\n    \"Fire-hawk blaze flee bug fix\",\n    \"Full 42-check build pass\",\n    \"Burn-line dry-sky flood fault\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Third no-carry in a row, so this is a pattern, not chance. Reading the hawk's carry job-giver for a gate that a third staged sortie would hit (a cooldown, a fire budget):\",\n      \"line\": 455\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Green on the fix: same staging (251 fires within 20 cells), the hawk carries at +180 with no Flee. Asking build_match what the DLL change makes owed:\",\n      \"line\": 537\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"SUMMARY: On the fixed build b12c073d0d, 40 of 42 Pyrelands visit-1 checks PASS; a Burn flooding under a dry sky keeps the exit unmet.\",\n      \"line\": 744\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.3.0 is deep in automated in-game verification with 40 of 42 checks passing after fixing a fire-hawk flee bug, leaving visit 1 open on a dry-sky burn-line flooding mod fault, an unresolved fire-catches image-judge split, and a refused walk savegame.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6145c32ee08c03275f69a374ac0a503920bbd0e41eaf006e2745cd66df64ad37",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All green. Landing the fix (mod C# + DLL + kernel rule + fuzz + the new check):",
+    "line": 518
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "4. Still open: burn-line floods on a dry sky (mod fault), the fire-catches judge split, and the walk savegame.",
+    "line": 776
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Green on the fix: same staging (251 fires within 20 cells), the hawk carries at +180 with no Flee. Asking build_match what the DLL change makes owed:",
+    "line": 537
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 70,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.3.0 in-game visit",
+   "Rebuilding the fire_catches check",
+   "Fire-hawk blaze flee bug fix",
+   "Full 42-check build pass",
+   "Burn-line dry-sky flood fault"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Third no-carry in a row, so this is a pattern, not chance. Reading the hawk's carry job-giver for a gate that a third staged sortie would hit (a cooldown, a fire budget):",
+    "line": 455
+   },
+   {
+    "who": "agent",
+    "text": "Green on the fix: same staging (251 fires within 20 cells), the hawk carries at +180 with no Flee. Asking build_match what the DLL change makes owed:",
+    "line": 537
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: On the fixed build b12c073d0d, 40 of 42 Pyrelands visit-1 checks PASS; a Burn flooding under a dry sky keeps the exit unmet.",
+    "line": 744
+   }
+  ],
+  "project_state": "Pyrelands 0.3.0 is deep in automated in-game verification with 40 of 42 checks passing after fixing a fire-hawk flee bug, leaving visit 1 open on a dry-sky burn-line flooding mod fault, an unresolved fire-catches image-judge split, and a refused walk savegame."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:50:44-0800",
+ "seconds": 88.4,
+ "state": "good"
+}

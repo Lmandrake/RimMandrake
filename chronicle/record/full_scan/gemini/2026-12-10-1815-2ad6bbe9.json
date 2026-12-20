@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1815-2ad6bbe9",
+ "record_path": "conversations/2026-12-10-1815-2ad6bbe9.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:39:49-0800",
+   "seconds": 92.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d6fada65baadab5d78e972919a9d611d8f6745ad51da7beae3a82fcac2d19be4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Maybe we should allow that to be a Judge outcome too: neither pass or fail but \\\"we've got as far as we can here, let's let the human go the rest of the way because of human capabilities like visual reasoning, aesthetics, etc.\\\"\",\n   \"line\": 164\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"- **Ranking of waiting work is on.** Codex built it this morning and left it off; I switched it on at 11:16 AM PST with the values from its replay.\",\n   \"line\": 198\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"These live game reviews are agony. FOCUS HARD on those with me right now. How can we improve, speed this up, and pass more good content with less ceremony and issue?\",\n   \"line\": 56\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Good news from the same reading (11:58 AM PST): the FlowWorks live visit has started, and so has the read of the Utility Creatures build that it had been waiting on for a slot.\",\n   \"line\": 385\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Live game review bottlenecks\",\n  \"Quiet saved test range design\",\n  \"Escalate to human judge outcome\",\n  \"Delta testing and rerun rules\",\n  \"SteveDesktop drivers and mod pauses\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Lukas typed nine turns at the keyboard before saying he was going to work and would be on his phone afterward; no turns came from his phone.\",\n  \"line\": 325\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"These live game reviews are agony. FOCUS HARD on those with me right now. How can we improve, speed this up, and pass more good content with less ceremony and issue?\",\n   \"line\": 56\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**The live reviews are finding real faults, but most of their hours go to things that are not the mod.** I read the three visits running or just finished today.\",\n   \"line\": 74\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I applaud your action to recognize as the Conductor \\\"The user can easily close this item with a brief look during his live walk.\\\" That should be considered a successful outcome of an automated game session.\",\n   \"line\": 164\n  }\n ],\n \"project_state\": \"Multiple RimWorld mods were undergoing automated live in-game verification that was heavily slowed by test-scene, tooling, and scheduling overhead, leading to the pause of six design-stage mods, a landed lean live-visits design spec, and six launched pipeline-improvement jobs while FlowWorks and Utility Creatures finally started advancing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a100e7ba019b8b226954ec0c6ee3206be4a9f566f1c0145c3a4fd4e422720888",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Maybe we should allow that to be a Judge outcome too: neither pass or fail but \"we've got as far as we can here, let's let the human go the rest of the way because of human capabilities like visual reasoning, aesthetics, etc.\"",
+    "line": 164
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Ranking of waiting work is on.** Codex built it this morning and left it off; I switched it on at 11:16 AM PST with the values from its replay.",
+    "line": 198
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "These live game reviews are agony. FOCUS HARD on those with me right now. How can we improve, speed this up, and pass more good content with less ceremony and issue?",
+    "line": 56
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Good news from the same reading (11:58 AM PST): the FlowWorks live visit has started, and so has the read of the Utility Creatures build that it had been waiting on for a slot.",
+    "line": 385
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Live game review bottlenecks",
+   "Quiet saved test range design",
+   "Escalate to human judge outcome",
+   "Delta testing and rerun rules",
+   "SteveDesktop drivers and mod pauses"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Lukas typed nine turns at the keyboard before saying he was going to work and would be on his phone afterward; no turns came from his phone.",
+   "line": 325
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "These live game reviews are agony. FOCUS HARD on those with me right now. How can we improve, speed this up, and pass more good content with less ceremony and issue?",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "**The live reviews are finding real faults, but most of their hours go to things that are not the mod.** I read the three visits running or just finished today.",
+    "line": 74
+   },
+   {
+    "who": "user",
+    "text": "I applaud your action to recognize as the Conductor \"The user can easily close this item with a brief look during his live walk.\" That should be considered a successful outcome of an automated game session.",
+    "line": 164
+   }
+  ],
+  "project_state": "Multiple RimWorld mods were undergoing automated live in-game verification that was heavily slowed by test-scene, tooling, and scheduling overhead, leading to the pause of six design-stage mods, a landed lean live-visits design spec, and six launched pipeline-improvement jobs while FlowWorks and Utility Creatures finally started advancing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:39:49-0800",
+ "seconds": 92.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-1648-01ff0827",
+ "record_path": "conversations/2026-12-11-1648-01ff0827.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:07:15-0800",
+   "seconds": 87.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "575e327af93eae055d96c175d8acb4ad364a02d9261afcc289b40dd30ad835db",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"But it would have been wiser to ask, \\\"Is there any virtue in having some installed on the slow disk and some on the fast?\\\" For example, does driving the live game need to be on the fast SSD, given the game is usually the time pacing rather than disk IO (guessed, measure this)? Hypothesize with me.\",\n      \"line\": 477\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"I have taken the repairs as my main job; here is the first full reading of each, taken at 10:00 AM PST. Two repairs are proven working in the running system, and none of the others is yet.\",\n      \"line\": 438\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Anything else too, so we stop having out of disk issues (a common occurrence). Dig deep into WreckedMachines. That is very troubling. Getting the Linux disk up is now priority.\",\n      \"line\": 599\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"WreckedMachines' third look gave me a real cause, and I fixed it; UtilityCreatures has reached the stage that waits for your walk.\",\n      \"line\": 774\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 65,\n    \"hardware\": 20,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline repair oversight and fixes\",\n    \"SteveDesktop two-disk storage benchmarking\",\n    \"Tip check and last-verified marker\",\n    \"Creature art review and installs\",\n    \"WreckedMachines and ExplosiveKnockback look failures\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Can we accelerate the pipeline repair and fixes together? I am at the keyboard.\",\n    \"line\": 293\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Please oversee the pipeline repairs now. Ensure each takes, is properly tested, and functions as intended. This is vital.\",\n      \"line\": 420\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"NEW Murrin approved. Blixus, the Canon is pretty clear... all three \\\"now in game\\\" are horrible, total regeneration.\",\n      \"line\": 581\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- This fault sat in plain sight in the pipeline screen as \\\"repairing\\\" for an hour while I reported that row without opening it. A row that says \\\"repairing\\\" with no run behind it is a stop, and I should have read why at the first wake.\",\n      \"line\": 697\n    }\n  ],\n  \"project_state\": \"The RimFlow agent pipeline is under active repair in Troubleshooter mode—with dispatcher performance, the circle stop, load-reader guard, and ticket-switch bugs fixed and UtilityCreatures reaching the walk stage—while disk-space constraints on SteveDesktop, Archmagi load, WreckedMachines' memory failures, and a backlog of queued mods and creature art reviews still limit throughput.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "167ea7700b97da1a9a2b9757c78371877a7acc04bd0fa644ce53c81384e180b6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "But it would have been wiser to ask, \"Is there any virtue in having some installed on the slow disk and some on the fast?\" For example, does driving the live game need to be on the fast SSD, given the game is usually the time pacing rather than disk IO (guessed, measure this)? Hypothesize with me.",
+    "line": 477
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I have taken the repairs as my main job; here is the first full reading of each, taken at 10:00 AM PST. Two repairs are proven working in the running system, and none of the others is yet.",
+    "line": 438
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Anything else too, so we stop having out of disk issues (a common occurrence). Dig deep into WreckedMachines. That is very troubling. Getting the Linux disk up is now priority.",
+    "line": 599
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "WreckedMachines' third look gave me a real cause, and I fixed it; UtilityCreatures has reached the stage that waits for your walk.",
+    "line": 774
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 5,
+   "pipeline": 65,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline repair oversight and fixes",
+   "SteveDesktop two-disk storage benchmarking",
+   "Tip check and last-verified marker",
+   "Creature art review and installs",
+   "WreckedMachines and ExplosiveKnockback look failures"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Can we accelerate the pipeline repair and fixes together? I am at the keyboard.",
+   "line": 293
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please oversee the pipeline repairs now. Ensure each takes, is properly tested, and functions as intended. This is vital.",
+    "line": 420
+   },
+   {
+    "who": "user",
+    "text": "NEW Murrin approved. Blixus, the Canon is pretty clear... all three \"now in game\" are horrible, total regeneration.",
+    "line": 581
+   },
+   {
+    "who": "agent",
+    "text": "- This fault sat in plain sight in the pipeline screen as \"repairing\" for an hour while I reported that row without opening it. A row that says \"repairing\" with no run behind it is a stop, and I should have read why at the first wake.",
+    "line": 697
+   }
+  ],
+  "project_state": "The RimFlow agent pipeline is under active repair in Troubleshooter mode—with dispatcher performance, the circle stop, load-reader guard, and ticket-switch bugs fixed and UtilityCreatures reaching the walk stage—while disk-space constraints on SteveDesktop, Archmagi load, WreckedMachines' memory failures, and a backlog of queued mods and creature art reviews still limit throughput."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:07:15-0800",
+ "seconds": 87.1,
+ "state": "good"
+}

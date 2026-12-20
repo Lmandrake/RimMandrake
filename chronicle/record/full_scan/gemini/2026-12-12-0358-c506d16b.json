@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0358-c506d16b",
+ "record_path": "conversations/2026-12-12-0358-c506d16b.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:28:59-0800",
+   "seconds": 149.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "877604ba9de88f7ceefcc4004949184881ca3ba66894feb6d6d9b616f7721ace",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Make that into a coherent standard, and then store it at the RimMandrake level (might eventually be brought to a higher tier later, user level). Send it to CODEX for a deep review and improvement. Then launch Gemini scans of our Pipeline (both of them) code using this new standard.\",\n   \"line\": 722\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"**I fixed the red by hand** (`2b5036f8fb`). The test said 52 role-model settings had no reader; they are read, the test could not see it. The same change adds a check that names any declared role setting with no role. The test was red before and is green after.\",\n   \"line\": 238\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Fix the damned problem with the driversnjnfinished visit in form!\",\n   \"line\": 174\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Measured before and after:** over 140 hours the plan had no usable Gemini level in 201 of 8380 minutes. The same minutes replayed under the new rules give 0.\",\n   \"line\": 548\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 75,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gemini quota reading and Augur fix\",\n  \"Tip check stall and Pyrelands pause\",\n  \"Ignition 0.2.0 in-game walk review\",\n  \"RimMandrake code review standard\",\n  \"Pipeline waste scans and shared ledger\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"at keyboard. starting walk.\",\n  \"line\": 625\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Fix the damned problem with the driversnjnfinished visit in form!\",\n   \"line\": 174\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Only the pass after it can move the pointer, so I do not expect the Pyrelands pause to lift before about 10:30 PM [guess ~60%]. I am not moving the pointer by hand: an hour's delay is not a broken pipeline, and the pointer is the guard.\",\n   \"line\": 426\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Good god the tar smoke is absolutely midnight black. Way too black. There's no texture or anything. The overlapping two clouds for the dust haze looks good. The sooted effect on the muffalo and Grief person is horrible. Brown spots, looks like mud not soot. Grief character has no face!\",\n   \"line\": 625\n  }\n ],\n \"project_state\": \"Multiple RimWorld mods (including Ignition 0.2.0, Pyrelands, DirectSun, LeaningScrub, GimmeSomeSlack, ExplosiveKnockback, FlowWorks, and WreckedMachines) are moving through an active multi-agent automation pipeline whose bottlenecks—slow tip checks, unreliable Gemini quota readings, and redundant ledger reads—are being actively patched while a new RimMandrake code review standard and pipeline-wide efficiency scans get underway.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "333a7d982442978f9b4a4b37a85c2c6b299a077415b967672ba39f4c9da8a2cb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Make that into a coherent standard, and then store it at the RimMandrake level (might eventually be brought to a higher tier later, user level). Send it to CODEX for a deep review and improvement. Then launch Gemini scans of our Pipeline (both of them) code using this new standard.",
+    "line": 722
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**I fixed the red by hand** (`2b5036f8fb`). The test said 52 role-model settings had no reader; they are read, the test could not see it. The same change adds a check that names any declared role setting with no role. The test was red before and is green after.",
+    "line": 238
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Fix the damned problem with the driversnjnfinished visit in form!",
+    "line": 174
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Measured before and after:** over 140 hours the plan had no usable Gemini level in 201 of 8380 minutes. The same minutes replayed under the new rules give 0.",
+    "line": 548
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 75,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Gemini quota reading and Augur fix",
+   "Tip check stall and Pyrelands pause",
+   "Ignition 0.2.0 in-game walk review",
+   "RimMandrake code review standard",
+   "Pipeline waste scans and shared ledger"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "at keyboard. starting walk.",
+   "line": 625
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Fix the damned problem with the driversnjnfinished visit in form!",
+    "line": 174
+   },
+   {
+    "who": "agent",
+    "text": "Only the pass after it can move the pointer, so I do not expect the Pyrelands pause to lift before about 10:30 PM [guess ~60%]. I am not moving the pointer by hand: an hour's delay is not a broken pipeline, and the pointer is the guard.",
+    "line": 426
+   },
+   {
+    "who": "user",
+    "text": "Good god the tar smoke is absolutely midnight black. Way too black. There's no texture or anything. The overlapping two clouds for the dust haze looks good. The sooted effect on the muffalo and Grief person is horrible. Brown spots, looks like mud not soot. Grief character has no face!",
+    "line": 625
+   }
+  ],
+  "project_state": "Multiple RimWorld mods (including Ignition 0.2.0, Pyrelands, DirectSun, LeaningScrub, GimmeSomeSlack, ExplosiveKnockback, FlowWorks, and WreckedMachines) are moving through an active multi-agent automation pipeline whose bottlenecks—slow tip checks, unreliable Gemini quota readings, and redundant ledger reads—are being actively patched while a new RimMandrake code review standard and pipeline-wide efficiency scans get underway."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:28:59-0800",
+ "seconds": 149.4,
+ "state": "good"
+}

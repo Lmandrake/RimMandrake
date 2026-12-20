@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0244-4f21552e",
+ "record_path": "conversations/2026-12-11-0244-4f21552e.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:50:31-0800",
+   "seconds": 74.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "075b46565a0b7bc2402562e70400e40494996dc137e5190e31bdbe6db72e5ff2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"It writes the rule that a check names the two readings it must tell apart, and a reading in between is undecided and goes to a look.\", \"line\": 257},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Running now: five workers on SteveDesktop (run cap, bridge limit, bare-number checks, owed list, router entry), plus the pipeline's Pyrelands and FlowWorks visit runs.\", \"line\": 274},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"What the hell is wrong? That's very distressing. Check Steve1 and Codex. You have 34 OWED ITEMS plus some?! What are you doing?! Are those in any kind of ticket queue, or are they just sitting there waiting for me to talk to you? OBVIOUSLY each machine's load should be counted separately...\", \"line\": 217},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"One change since my last message: at the 7:44 PM PST tick WreckedMachines no longer reads \\\"repairing\\\". It now waits for a run slot like the other mods, so the stale-repair fix is live in the dispatcher.\", \"line\": 286}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 85,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"24-hour pipeline status review\",\n  \"Dispatcher slot cap and routing bugs\",\n  \"Ignition empty judge launches\",\n  \"Per-machine load and status terminology\",\n  \"Owed backlog and art pick grid\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am back at keyboard.\",\n  \"line\": 68\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The pipeline's own plumbing converged today, but mods did not move forward: no mod gained a stage in 24 hours, and no walk is ready tonight.\", \"line\": 93},\n  {\"who\": \"agent\", \"text\": \"92% of the day's 2,022 commits touch only process files (95% over 7 days). The factory still mostly works on itself.\", \"line\": 140},\n  {\"who\": \"user\", \"text\": \"You have 34 OWED ITEMS plus some?! What are you doing?! Are those in any kind of ticket queue, or are they just sitting there waiting for me to talk to you? OBVIOUSLY each machine's load should be counted separately... I had assumed you did that.\", \"line\": 217}\n ],\n \"project_state\": \"The pipeline's verification and machine stability are starting to converge, yet no mod advanced a stage in 24 hours and 92% of commits still went to process plumbing while the Conductor dispatches workers to clear dispatcher routing, run-cap, threshold, terminology, and backlog bottlenecks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "73d06f4892a05617707508a6f241a97135f03457f70b5a4edbb8fcc3133c7478",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "It writes the rule that a check names the two readings it must tell apart, and a reading in between is undecided and goes to a look.",
+    "line": 257
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Running now: five workers on SteveDesktop (run cap, bridge limit, bare-number checks, owed list, router entry), plus the pipeline's Pyrelands and FlowWorks visit runs.",
+    "line": 274
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "What the hell is wrong? That's very distressing. Check Steve1 and Codex. You have 34 OWED ITEMS plus some?! What are you doing?! Are those in any kind of ticket queue, or are they just sitting there waiting for me to talk to you? OBVIOUSLY each machine's load should be counted separately...",
+    "line": 217
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "One change since my last message: at the 7:44 PM PST tick WreckedMachines no longer reads \"repairing\". It now waits for a run slot like the other mods, so the stale-repair fix is live in the dispatcher.",
+    "line": 286
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 85,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "24-hour pipeline status review",
+   "Dispatcher slot cap and routing bugs",
+   "Ignition empty judge launches",
+   "Per-machine load and status terminology",
+   "Owed backlog and art pick grid"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am back at keyboard.",
+   "line": 68
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The pipeline's own plumbing converged today, but mods did not move forward: no mod gained a stage in 24 hours, and no walk is ready tonight.",
+    "line": 93
+   },
+   {
+    "who": "agent",
+    "text": "92% of the day's 2,022 commits touch only process files (95% over 7 days). The factory still mostly works on itself.",
+    "line": 140
+   },
+   {
+    "who": "user",
+    "text": "You have 34 OWED ITEMS plus some?! What are you doing?! Are those in any kind of ticket queue, or are they just sitting there waiting for me to talk to you? OBVIOUSLY each machine's load should be counted separately... I had assumed you did that.",
+    "line": 217
+   }
+  ],
+  "project_state": "The pipeline's verification and machine stability are starting to converge, yet no mod advanced a stage in 24 hours and 92% of commits still went to process plumbing while the Conductor dispatches workers to clear dispatcher routing, run-cap, threshold, terminology, and backlog bottlenecks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:50:31-0800",
+ "seconds": 74.9,
+ "state": "good"
+}

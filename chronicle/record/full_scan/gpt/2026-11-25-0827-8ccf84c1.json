@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-25-0827-8ccf84c1",
+ "record_path": "conversations/2026-11-25-0827-8ccf84c1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:16:00-0800",
+   "seconds": 896.5,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "8e3ba7812ac8a161b7125097c35102bdfe641cb44a8e2b0934d4f2182444bfc9",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I closed the five pick items as a delegated call, each naming his recorded pick and the item that holds the build.\", \"line\": 252},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The advance check refused because five of his walk-2 \\\"pick\\\" items were still open.\", \"line\": 251},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"FlowWorks advanced to his walk (published `849e0ce78f`); landing the lesson, the note and the close.\", \"line\": 240}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks owner walk preparation\",\n    \"Maturation stage advancement\",\n    \"Stale pick item closure\",\n    \"Evidence and deployment review\",\n    \"Outstanding art review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is an automated launch brief for a detached steward helper.\",\n    \"line\": 103\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Nobody had closed the original pick items, so this was a gap in the record, not missing work.\", \"line\": 251},\n    {\"who\": \"agent\", \"text\": \"FlowWorks advanced to his walk (published `849e0ce78f`); landing the lesson, the note and the close.\", \"line\": 240}\n  ],\n  \"project_state\": \"FlowWorks reached Stage 8 for the owner's live walk after evidence review, closure of five stale pick items and publication of its arrival brief, with some art work and owner review still open.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "64b929a2a8d5c52165ae4990ab15a3eca000516622bf847bdf258618d1482c73",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I closed the five pick items as a delegated call, each naming his recorded pick and the item that holds the build.",
+    "line": 252
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The advance check refused because five of his walk-2 \"pick\" items were still open.",
+    "line": 251
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks advanced to his walk (published `849e0ce78f`); landing the lesson, the note and the close.",
+    "line": 240
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks owner walk preparation",
+   "Maturation stage advancement",
+   "Stale pick item closure",
+   "Evidence and deployment review",
+   "Outstanding art review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is an automated launch brief for a detached steward helper.",
+   "line": 103
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Nobody had closed the original pick items, so this was a gap in the record, not missing work.",
+    "line": 251
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks advanced to his walk (published `849e0ce78f`); landing the lesson, the note and the close.",
+    "line": 240
+   }
+  ],
+  "project_state": "FlowWorks reached Stage 8 for the owner's live walk after evidence review, closure of five stale pick items and publication of its arrival brief, with some art work and owner review still open."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:16:00-0800",
+ "seconds": 896.5,
+ "state": "good"
+}

@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0426-182e49d1",
+ "record_path": "conversations/2026-12-12-0426-182e49d1.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:30:00-0800",
+   "seconds": 61.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e315acc8a3a17ce009956125b9056752ffcacc9d0e40abe4ed004c5bea188c49",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"SUMMARY: The planet-view sun, planet light and stars of the tidally locked planet are proven pinned on a running game, and the item WORLD_STARS_REPAIR_STILL_SPINNING_FOR_NOBODY is done.\",\n   \"line\": 127\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 85,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"tidally locked sun and stars verification\",\n  \"live RimWorld testing on ArchBig\",\n  \"Biomes and WeatherSuite mod deployment\",\n  \"closing world stars repair item\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I hold ArchBig, and the Biomes drift deploy is running. While it runs, I'm looking up how to start a quick-test map, because the check needs the game in play.\",\n   \"line\": 61\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The A3 check passes live on ArchBig: the sun equals the pinned direction (0,0,-1), both postfixes are live, and the stars turn 6.00° a day. Next I'll record the run and close the item.\",\n   \"line\": 86\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The item is closed as done (`91495dd76e3`). Now I'm tidying up: stopping ArchBig, which I found down, putting its list back to the 20 mods I found, and writing the bundle state and result files.\",\n   \"line\": 111\n  }\n ],\n \"project_state\": \"The project has an automated detached-agent pipeline and live RimWorld test bench (ArchBig) running smoothly, with the tidally locked planet's sun and star pinning verified live and closed without code changes, leaving only full-list Alien Worlds compatibility and an on-screen full-day visual check untested.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "99c3f1dee48e0d0492d22defe4754413c2a06db98f48140e6e6938de67878030",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "SUMMARY: The planet-view sun, planet light and stars of the tidally locked planet are proven pinned on a running game, and the item WORLD_STARS_REPAIR_STILL_SPINNING_FOR_NOBODY is done.",
+    "line": 127
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "tidally locked sun and stars verification",
+   "live RimWorld testing on ArchBig",
+   "Biomes and WeatherSuite mod deployment",
+   "closing world stars repair item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I hold ArchBig, and the Biomes drift deploy is running. While it runs, I'm looking up how to start a quick-test map, because the check needs the game in play.",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "The A3 check passes live on ArchBig: the sun equals the pinned direction (0,0,-1), both postfixes are live, and the stars turn 6.00° a day. Next I'll record the run and close the item.",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed as done (`91495dd76e3`). Now I'm tidying up: stopping ArchBig, which I found down, putting its list back to the 20 mods I found, and writing the bundle state and result files.",
+    "line": 111
+   }
+  ],
+  "project_state": "The project has an automated detached-agent pipeline and live RimWorld test bench (ArchBig) running smoothly, with the tidally locked planet's sun and star pinning verified live and closed without code changes, leaving only full-list Alien Worlds compatibility and an on-screen full-day visual check untested."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:30:00-0800",
+ "seconds": 61.2,
+ "state": "good"
+}

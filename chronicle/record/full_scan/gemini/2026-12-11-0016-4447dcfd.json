@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0016-4447dcfd",
+ "record_path": "conversations/2026-12-11-0016-4447dcfd.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:47:07-0800",
+   "seconds": 36.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "695edaaeb903465411d9922786b8dda7d399a02c94e9e712c44ed0e9c72e5717",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Codex runway alarm investigation\",\n    \"Account usage and runway check\",\n    \"Headless RimFlow Operations incident run\",\n    \"Pipeline token spend analysis\",\n    \"Incident acknowledgement and forecast\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796948170]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking the `codex.runway` alarm: Codex's weekly use has climbed to 31% and is rising, so I'm now finding which jobs are spending it.\",\n      \"line\": 135\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`accounts-20261123022952` is not fixed, but I found no fault: the alarm comes from planned account use. I recorded the read, which also acknowledges the incident (recover by 00:18Z Sat Dec 12), and rewrote your line.\",\n      \"line\": 152\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The next check runs if a full stop comes within 12 hours, if Codex burns well past its 25% line, or after 4 PM PST Friday. It will confirm that Codex actually stopped at that line. The pager checks were all clear.\",\n      \"line\": 160\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline was running without faults under planned account usage, with Codex nearing its 25% weekly reserve (expected to pause new Codex jobs from Friday until Tuesday) and Claude accounts holding enough runway to avoid a full stop for at least 24 hours.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0ade013b0cfe4c597097742a664df8f4bb3b16453af114490423f6df83404fb9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Codex runway alarm investigation",
+   "Account usage and runway check",
+   "Headless RimFlow Operations incident run",
+   "Pipeline token spend analysis",
+   "Incident acknowledgement and forecast"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796948170]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the `codex.runway` alarm: Codex's weekly use has climbed to 31% and is rising, so I'm now finding which jobs are spending it.",
+    "line": 135
+   },
+   {
+    "who": "agent",
+    "text": "`accounts-20261123022952` is not fixed, but I found no fault: the alarm comes from planned account use. I recorded the read, which also acknowledges the incident (recover by 00:18Z Sat Dec 12), and rewrote your line.",
+    "line": 152
+   },
+   {
+    "who": "agent",
+    "text": "The next check runs if a full stop comes within 12 hours, if Codex burns well past its 25% line, or after 4 PM PST Friday. It will confirm that Codex actually stopped at that line. The pager checks were all clear.",
+    "line": 160
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline was running without faults under planned account usage, with Codex nearing its 25% weekly reserve (expected to pause new Codex jobs from Friday until Tuesday) and Claude accounts holding enough runway to avoid a full stop for at least 24 hours."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:47:07-0800",
+ "seconds": 36.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-2126-7a22a1f2",
+ "record_path": "conversations/2026-12-10-2126-7a22a1f2.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:44:47-0800",
+   "seconds": 62.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "58cbdaa05a825cb4b2338e0b7afca638766d374dda4be98eea6c55f96c7a5093",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Selftests green. Publishing the scene repair, then the real and planted burn-line runs on ArchSmall.\", \"line\": 423},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"One run stopped on a downed pawn nobody identified. That run reads UNRESOLVED and blocks the exit until it is classed or replaced.\", \"line\": 556},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Planted run FAILs as it must [measured]: wind-on arm held at Clear, 0.96 burned by day 4. The real run PASSes on the same build, same sitting, with the judge's YES. Writing the burn-line row.\", \"line\": 475}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands 0.3.0 in-game verification\",\n  \"burn-line fire and weather debugging\",\n  \"flamefang venom scene repair\",\n  \"17-mod tier fixture and checks\",\n  \"unresolved fire-catches check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both Arch games are held by other live runs, so I'm starting with the offline repairs (venom `_offsite`, burn-line scene, spark corridor) and the owed fresh reads, then I'll look for a free game.\",\n   \"line\": 28\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"No lock was active, yet the weather held Clear for a whole day under a 3,800-fire blaze. Reading the decider's state and the live biome weather table.\",\n   \"line\": 391\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Nothing was filed. The flood looked like a mod fault, but it was the test site's weather, and that fix landed in this run. I also filed three lessons, including the tutorial-storyteller weather trap.\",\n   \"line\": 561\n  }\n ],\n \"project_state\": \"Pyrelands 0.3.0 in-game visit 1 has reached 40 of 41 passing checks on ArchSmall after repairing test-scene faults—including a tutorial-storyteller Clear-weather trap and a corpse miscounted as an off-site colonist—leaving the visit open only on the unresolved sc_fire_catches_and_runs check whose test logic needs rebuilding.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bdb387f35f5a3e7117d51efa7a560ac481764268df9656a9cc76b7f62dc845f0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Selftests green. Publishing the scene repair, then the real and planted burn-line runs on ArchSmall.",
+    "line": 423
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "One run stopped on a downed pawn nobody identified. That run reads UNRESOLVED and blocks the exit until it is classed or replaced.",
+    "line": 556
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Planted run FAILs as it must [measured]: wind-on arm held at Clear, 0.96 burned by day 4. The real run PASSes on the same build, same sitting, with the judge's YES. Writing the burn-line row.",
+    "line": 475
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.3.0 in-game verification",
+   "burn-line fire and weather debugging",
+   "flamefang venom scene repair",
+   "17-mod tier fixture and checks",
+   "unresolved fire-catches check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both Arch games are held by other live runs, so I'm starting with the offline repairs (venom `_offsite`, burn-line scene, spark corridor) and the owed fresh reads, then I'll look for a free game.",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "No lock was active, yet the weather held Clear for a whole day under a 3,800-fire blaze. Reading the decider's state and the live biome weather table.",
+    "line": 391
+   },
+   {
+    "who": "agent",
+    "text": "Nothing was filed. The flood looked like a mod fault, but it was the test site's weather, and that fix landed in this run. I also filed three lessons, including the tutorial-storyteller weather trap.",
+    "line": 561
+   }
+  ],
+  "project_state": "Pyrelands 0.3.0 in-game visit 1 has reached 40 of 41 passing checks on ArchSmall after repairing test-scene faults—including a tutorial-storyteller Clear-weather trap and a corpse miscounted as an off-site colonist—leaving the visit open only on the unresolved sc_fire_catches_and_runs check whose test logic needs rebuilding."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:44:47-0800",
+ "seconds": 62.0,
+ "state": "good"
+}

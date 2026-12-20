@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1755-2cb2fdc3",
+ "record_path": "conversations/2026-12-10-1755-2cb2fdc3.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:38:17-0800",
+   "seconds": 68.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f18c758855bb81fddc1e0c9bffd1ed329474d057d0e08654fe548a9bafdb60b3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Red as expected (eye sting and smoke added on build 1870276283). Building Ignition with the health-condition read, then landing and redeploying.\", \"line\": 79},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- Get the fresh reads of my code fixes done. Both readers refused to start because Archmagi's load was too high (28.8). The Ignition and Pyrelands fixes are read by the steward run.\", \"line\": 519},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The full hold works: no stall, and the wait-out passes (severity 0.21, 0.56, 0.37, then gone by day 3). Now the planted venom run and the two roofed-grass readings.\", \"line\": 359}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands 0.3.0 in-game visit\",\n  \"Ignition breath protection bug fix\",\n  \"Scorch-fruit burn survival fix\",\n  \"Walk savegame and visual judging\",\n  \"Test scene and pipeline repairs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"On deep ash the pods are born (19, then the 40 cap) but still vanish when the fire ends, which the soil pad no longer does. A second remover must act on ash ground; checking Ignition's ash burial.\",\n   \"line\": 145\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Given that nothing in this visit counts until the labelled walk savegame exists, I'm building that next and coming back to the scene repairs after. Reading 0.2.0's walk_save.py as the model.\",\n   \"line\": 233\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pyrelands 0.3.0 in-game visit 1 is still open: 38 of 41 stage-6 checks now pass [measured], up from 35 of 42, and three bars are still undecided. My LEFT OPEN note will start a fresh continuation run, and ArchBig's bridge is released.\",\n   \"line\": 499\n  }\n ],\n \"project_state\": \"Pyrelands 0.3.0 was in an automated in-game verification visit on RimWorld 1.7 with 38 of 41 stage-6 checks passing, the walk savegame built, and two Ignition/Pyrelands bugs fixed, leaving three checks, two tier-list reruns, and fresh code reads open for a continuation run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4a1ac3c30a97ca3b3437c9d572b882473a14119292da3ba978012cfefe5ab831",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red as expected (eye sting and smoke added on build 1870276283). Building Ignition with the health-condition read, then landing and redeploying.",
+    "line": 79
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Get the fresh reads of my code fixes done. Both readers refused to start because Archmagi's load was too high (28.8). The Ignition and Pyrelands fixes are read by the steward run.",
+    "line": 519
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The full hold works: no stall, and the wait-out passes (severity 0.21, 0.56, 0.37, then gone by day 3). Now the planted venom run and the two roofed-grass readings.",
+    "line": 359
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 50,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.3.0 in-game visit",
+   "Ignition breath protection bug fix",
+   "Scorch-fruit burn survival fix",
+   "Walk savegame and visual judging",
+   "Test scene and pipeline repairs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "On deep ash the pods are born (19, then the 40 cap) but still vanish when the fire ends, which the soil pad no longer does. A second remover must act on ash ground; checking Ignition's ash burial.",
+    "line": 145
+   },
+   {
+    "who": "agent",
+    "text": "Given that nothing in this visit counts until the labelled walk savegame exists, I'm building that next and coming back to the scene repairs after. Reading 0.2.0's walk_save.py as the model.",
+    "line": 233
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands 0.3.0 in-game visit 1 is still open: 38 of 41 stage-6 checks now pass [measured], up from 35 of 42, and three bars are still undecided. My LEFT OPEN note will start a fresh continuation run, and ArchBig's bridge is released.",
+    "line": 499
+   }
+  ],
+  "project_state": "Pyrelands 0.3.0 was in an automated in-game verification visit on RimWorld 1.7 with 38 of 41 stage-6 checks passing, the walk savegame built, and two Ignition/Pyrelands bugs fixed, leaving three checks, two tier-list reruns, and fresh code reads open for a continuation run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:38:17-0800",
+ "seconds": 68.2,
+ "state": "good"
+}

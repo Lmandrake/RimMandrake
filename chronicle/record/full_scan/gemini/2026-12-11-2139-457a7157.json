@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-2139-457a7157",
+ "record_path": "conversations/2026-12-11-2139-457a7157.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:15:05-0800",
+   "seconds": 70.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d0c81a6268aba7c9e80cd49eed1a20e8e6bb5223fc8e40e599ff79d25e2942b3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"(Note to future version: we'd like to have little animations of the creatures while they work, but NOT right now as this isn't even the precise creature or art for what we'll use yet).\", \"line\": 92},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- **Effect right now:** the pointer is about 50 minutes old, and the next pass is running. Four of today's fixes wait on it: DirectSun's pause, the look scope, the pre-walk certificate rule and this launcher fix. DirectSun stays stopped until it passes.\", \"line\": 692},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Approve current digger speed. Fix the tweak gate! Follow the \\\"fix it now, you fix it\\\" rule!\", \"line\": 177},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**UtilityCreatures 0.1.0 is passed** on your words and tagged `mod/UtilityCreatures/v0.1.0`. Nothing else in it needs your eye, so there is no card.\", \"line\": 138}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 55,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"UtilityCreatures 0.1.0 walk and sign-off\",\n  \"Pipeline bug fixes and tip checks\",\n  \"FlowWorks 0.2.0 pre-walk staging\",\n  \"SteveDesktop two-disk storage testing\",\n  \"Ignition and DirectSun pipeline recovery\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Starting the walk now\",\n  \"line\": 65\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Station 7 mod options look good. Station 5+6: excellent! Unless there's anything else to look at, full pass, and done with walk.\", \"line\": 110},\n  {\"who\": \"user\", \"text\": \"Approve current digger speed. Fix the tweak gate! Follow the \\\"fix it now, you fix it\\\" rule!\", \"line\": 177},\n  {\"who\": \"agent\", \"text\": \"DirectSun was paused by a pipeline defect, not by a real stop, and I fixed it by hand. The fix is landed but not yet seen in the running system.\", \"line\": 315}\n ],\n \"project_state\": \"The project's automated multi-mod pipeline is actively advancing several RimWorld mods—with UtilityCreatures 0.1.0 passed and tagged, FlowWorks 0.2.0 staged for user walk, and DirectSun, Ignition, and ExplosiveKnockback moving forward—while the Conductor fixes recurring pipeline defects and tests a two-disk setup on SteveDesktop.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "45533dbe222dc7bdae51473e9215d891ddbb1caa86beae761e65d03d3515fb78",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "(Note to future version: we'd like to have little animations of the creatures while they work, but NOT right now as this isn't even the precise creature or art for what we'll use yet).",
+    "line": 92
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Effect right now:** the pointer is about 50 minutes old, and the next pass is running. Four of today's fixes wait on it: DirectSun's pause, the look scope, the pre-walk certificate rule and this launcher fix. DirectSun stays stopped until it passes.",
+    "line": 692
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Approve current digger speed. Fix the tweak gate! Follow the \"fix it now, you fix it\" rule!",
+    "line": 177
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**UtilityCreatures 0.1.0 is passed** on your words and tagged `mod/UtilityCreatures/v0.1.0`. Nothing else in it needs your eye, so there is no card.",
+    "line": 138
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 20,
+   "pipeline": 55,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "UtilityCreatures 0.1.0 walk and sign-off",
+   "Pipeline bug fixes and tip checks",
+   "FlowWorks 0.2.0 pre-walk staging",
+   "SteveDesktop two-disk storage testing",
+   "Ignition and DirectSun pipeline recovery"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Starting the walk now",
+   "line": 65
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Station 7 mod options look good. Station 5+6: excellent! Unless there's anything else to look at, full pass, and done with walk.",
+    "line": 110
+   },
+   {
+    "who": "user",
+    "text": "Approve current digger speed. Fix the tweak gate! Follow the \"fix it now, you fix it\" rule!",
+    "line": 177
+   },
+   {
+    "who": "agent",
+    "text": "DirectSun was paused by a pipeline defect, not by a real stop, and I fixed it by hand. The fix is landed but not yet seen in the running system.",
+    "line": 315
+   }
+  ],
+  "project_state": "The project's automated multi-mod pipeline is actively advancing several RimWorld mods—with UtilityCreatures 0.1.0 passed and tagged, FlowWorks 0.2.0 staged for user walk, and DirectSun, Ignition, and ExplosiveKnockback moving forward—while the Conductor fixes recurring pipeline defects and tests a two-disk setup on SteveDesktop."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:15:05-0800",
+ "seconds": 70.4,
+ "state": "good"
+}

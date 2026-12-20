@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0142-00dc475e",
+ "record_path": "conversations/2026-12-11-0142-00dc475e.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:49:16-0800",
+   "seconds": 49.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "00124e153c5e2579361e4003b9c3413a1ec402ccc72ec3ce9cf822496e5a8e7c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The stuck verified pointer (b8c434fe, since 10:41 PST) is now behind three incidents and two alarms. If the Codex job ends without moving it, it goes to the Conductor at the maturation re-read.\",\n   \"line\": 172\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The publish incident (publish-20261209152038) is fixed on its readings. All 19 tests it names pass on current main (15842c6a5e), the three newly joined reds included. I ran the two tests that broke when the host changed under both host settings (Archmagi and SteveDesktop), and both pass.\",\n   \"line\": 143\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations incident run\",\n  \"Publish red selftest verification\",\n  \"Open pipeline incidents check\",\n  \"Stuck verified pointer monitoring\",\n  \"Codex account runway tracking\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796953339]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All 19 named tests pass on main 15842c6a5e. Recording the read and the user's line.\",\n   \"line\": 59\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The tool refused the Codex note and named its repair (state it as a rate). Restating it:\",\n   \"line\": 137\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The stuck verified pointer (b8c434fe, since 10:41 PST) is now behind three incidents and two alarms. If the Codex job ends without moving it, it goes to the Conductor at the maturation re-read.\",\n   \"line\": 172\n  }\n ],\n \"project_state\": \"The RimFlow pipeline is running autonomously while Lukas is away: the publish-red and timers incidents are fixed with all 19 named selftests passing on main, account usage is within planned burn, and three remaining incidents plus two alarms are waiting on a running Codex job to advance a stuck verified pointer.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "363434932fc8624844dd8858011d8d2eabb6e235706c959d5f2ab89e90b15332",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The stuck verified pointer (b8c434fe, since 10:41 PST) is now behind three incidents and two alarms. If the Codex job ends without moving it, it goes to the Conductor at the maturation re-read.",
+    "line": 172
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The publish incident (publish-20261209152038) is fixed on its readings. All 19 tests it names pass on current main (15842c6a5e), the three newly joined reds included. I ran the two tests that broke when the host changed under both host settings (Archmagi and SteveDesktop), and both pass.",
+    "line": 143
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident run",
+   "Publish red selftest verification",
+   "Open pipeline incidents check",
+   "Stuck verified pointer monitoring",
+   "Codex account runway tracking"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796953339]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 19 named tests pass on main 15842c6a5e. Recording the read and the user's line.",
+    "line": 59
+   },
+   {
+    "who": "agent",
+    "text": "The tool refused the Codex note and named its repair (state it as a rate). Restating it:",
+    "line": 137
+   },
+   {
+    "who": "agent",
+    "text": "The stuck verified pointer (b8c434fe, since 10:41 PST) is now behind three incidents and two alarms. If the Codex job ends without moving it, it goes to the Conductor at the maturation re-read.",
+    "line": 172
+   }
+  ],
+  "project_state": "The RimFlow pipeline is running autonomously while Lukas is away: the publish-red and timers incidents are fixed with all 19 named selftests passing on main, account usage is within planned burn, and three remaining incidents plus two alarms are waiting on a running Codex job to advance a stuck verified pointer."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:49:16-0800",
+ "seconds": 49.0,
+ "state": "good"
+}

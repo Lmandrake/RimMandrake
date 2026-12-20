@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-1740-d6bb8ac3",
+ "record_path": "conversations/2026-12-11-1740-d6bb8ac3.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:09:09-0800",
+   "seconds": 40.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3bdfe78892d6cf9428d6d64631fbfb15cc59ed6ed3b7b6b06b979670612b4f47",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Codex runway low alarm\",\n  \"Token usage burst attribution\",\n  \"RimFlow Operations alarm triage\",\n  \"Ledger role note publication\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797010836]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking the Codex alarm: the reading is real, but nearly all the use came in one 12-hour burst. I'm now working out which runs spent it.\",\n   \"line\": 120\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Codex runway alarm (0.27) comes from a real meter reading, but it overstates the risk. No fix is needed and I filed no item.\",\n   \"line\": 138\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The note is on `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM` and published (`6ab3d4b98e`). The pager triggers ran first and all 5 were clear.\",\n   \"line\": 147\n  }\n ],\n \"project_state\": \"The automated RimFlow operations pipeline is running headless alarm triage, with Codex retaining 55% of its weekly quota after a single passing long run caused a temporary usage burst while new ticket launching is switched off.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d448f8695972a390b79b743e59edc34e5307937de5bef234d576efc70494d436",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Codex runway low alarm",
+   "Token usage burst attribution",
+   "RimFlow Operations alarm triage",
+   "Ledger role note publication"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797010836]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the Codex alarm: the reading is real, but nearly all the use came in one 12-hour burst. I'm now working out which runs spent it.",
+    "line": 120
+   },
+   {
+    "who": "agent",
+    "text": "The Codex runway alarm (0.27) comes from a real meter reading, but it overstates the risk. No fix is needed and I filed no item.",
+    "line": 138
+   },
+   {
+    "who": "agent",
+    "text": "The note is on `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM` and published (`6ab3d4b98e`). The pager triggers ran first and all 5 were clear.",
+    "line": 147
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline is running headless alarm triage, with Codex retaining 55% of its weekly quota after a single passing long run caused a temporary usage burst while new ticket launching is switched off."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:09:09-0800",
+ "seconds": 40.5,
+ "state": "good"
+}

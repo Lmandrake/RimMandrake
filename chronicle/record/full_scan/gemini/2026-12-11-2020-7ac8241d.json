@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-2020-7ac8241d",
+ "record_path": "conversations/2026-12-11-2020-7ac8241d.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:13:54-0800",
+   "seconds": 52.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7f4ece71569b9a287c92a509f64302e59c12e980037132d44bb42d08f52d49b7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"That ticket was marked as offline work although it needs a free game, so I changed it to \\\"needs game-up\\\" (`58d71a5a31`).\", \"line\": 95},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"during the publish, two pipeline self-tests (`selftest_maturation.py`, `selftest_report_cards.py`) were cut off at their time limits while Archmagi was under heavy load. They read UNMEASURED, so they did not run to an answer this time; the publish still went through.\", \"line\": 97},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"GimmeSomeSlack is back at in-game stage for visit 2. Only one bar is still undecided: `wall_lamp_takes_looks`. Nothing goes back to offline build, because visit 1 has no line where the mod itself was wrong. Everything is published, and the item is closed at `2f25893ba0`.\", \"line\": 86}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack visit one failure routing\",\n  \"power cord fix before-after verification\",\n  \"wall lamp check ticket reclassification\",\n  \"advancing mod to visit two\",\n  \"pipeline self-test timeouts during publish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red on the plant (rc 1: 112 stale reads, 974 unwatched keys), green on the fix (rc 0, control 0 both ways). Checking the record format the exit reader wants, then writing the review row.\",\n   \"line\": 50\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"GimmeSomeSlack is back at in-game stage for visit 2. Only one bar is still undecided: `wall_lamp_takes_looks`. Nothing goes back to offline build, because visit 1 has no line where the mod itself was wrong. Everything is published, and the item is closed at `2f25893ba0`.\",\n   \"line\": 86\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"during the publish, two pipeline self-tests (`selftest_maturation.py`, `selftest_report_cards.py`) were cut off at their time limits while Archmagi was under heavy load. They read UNMEASURED, so they did not run to an answer this time; the publish still went through.\",\n   \"line\": 97\n  }\n ],\n \"project_state\": \"The GimmeSomeSlack mod had 233 of 234 visit-1 checks passing with its power-cord fix verified sound, and an autonomous pipeline helper advanced it to in-game visit 2 to resolve the single remaining undecided wall-lamp check while Archmagi was under heavy load.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "275fe3d0fbb382370010a254262a23aac1a9c785bb08473b7147ff05bb534c32",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "That ticket was marked as offline work although it needs a free game, so I changed it to \"needs game-up\" (`58d71a5a31`).",
+    "line": 95
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "during the publish, two pipeline self-tests (`selftest_maturation.py`, `selftest_report_cards.py`) were cut off at their time limits while Archmagi was under heavy load. They read UNMEASURED, so they did not run to an answer this time; the publish still went through.",
+    "line": 97
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "GimmeSomeSlack is back at in-game stage for visit 2. Only one bar is still undecided: `wall_lamp_takes_looks`. Nothing goes back to offline build, because visit 1 has no line where the mod itself was wrong. Everything is published, and the item is closed at `2f25893ba0`.",
+    "line": 86
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack visit one failure routing",
+   "power cord fix before-after verification",
+   "wall lamp check ticket reclassification",
+   "advancing mod to visit two",
+   "pipeline self-test timeouts during publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the plant (rc 1: 112 stale reads, 974 unwatched keys), green on the fix (rc 0, control 0 both ways). Checking the record format the exit reader wants, then writing the review row.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "GimmeSomeSlack is back at in-game stage for visit 2. Only one bar is still undecided: `wall_lamp_takes_looks`. Nothing goes back to offline build, because visit 1 has no line where the mod itself was wrong. Everything is published, and the item is closed at `2f25893ba0`.",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "during the publish, two pipeline self-tests (`selftest_maturation.py`, `selftest_report_cards.py`) were cut off at their time limits while Archmagi was under heavy load. They read UNMEASURED, so they did not run to an answer this time; the publish still went through.",
+    "line": 97
+   }
+  ],
+  "project_state": "The GimmeSomeSlack mod had 233 of 234 visit-1 checks passing with its power-cord fix verified sound, and an autonomous pipeline helper advanced it to in-game visit 2 to resolve the single remaining undecided wall-lamp check while Archmagi was under heavy load."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:13:54-0800",
+ "seconds": 52.8,
+ "state": "good"
+}

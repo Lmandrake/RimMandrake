@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-1601-ac3745c4",
+ "record_path": "conversations/2026-12-11-1601-ac3745c4.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:05:13-0800",
+   "seconds": 51.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b5bfa8e1693207dc3514b3b461c3a39500388e96db2a93173353d39218091501",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **For the Conductor window:** 3 rescue proposals have had no decision for up to 5 hours, for FlowWorks, Pyrelands and UtilityCreatures. In each, a test that passed on an earlier build failed on a later one. I proposed two options for each in the log:\",\n      \"line\": 58\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"scheduled Conductor status check\",\n    \"user rulings and canon sweep\",\n    \"account runway and switching schedule\",\n    \"pending mod rescue proposals\",\n    \"stalled pipeline incident tracking\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1797004847]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I finished the 08:00 scheduled check and added its report to `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md` (08:0x PST). Nothing needed a new ticket or a code fix.\",\n      \"line\": 51\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Items for you:** there are no new items for you and no new account-switch proposals from Operations. The code-review calibration fault from 15:37Z is fixed: the calibration passes again. Operations still has to answer the stalled-pipeline incident that opened Dec 9, by 18:35Z.\",\n      \"line\": 55\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **For the Conductor window:** 3 rescue proposals have had no decision for up to 5 hours, for FlowWorks, Pyrelands and UtilityCreatures. In each, a test that passed on an earlier build failed on a later one. I proposed two options for each in the log:\",\n      \"line\": 58\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is running normally with recent rulings completed, zero canon contradictions, restored code-review calibration, and healthy account runway, though a Dec 9 stalled-pipeline incident remains unanswered and three mod rescue proposals await Conductor decisions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a3a47d391a41e95c813f149224ab2c8183826f09b9597b92e286a86ef4cc9021",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **For the Conductor window:** 3 rescue proposals have had no decision for up to 5 hours, for FlowWorks, Pyrelands and UtilityCreatures. In each, a test that passed on an earlier build failed on a later one. I proposed two options for each in the log:",
+    "line": 58
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "scheduled Conductor status check",
+   "user rulings and canon sweep",
+   "account runway and switching schedule",
+   "pending mod rescue proposals",
+   "stalled pipeline incident tracking"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1797004847]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I finished the 08:00 scheduled check and added its report to `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md` (08:0x PST). Nothing needed a new ticket or a code fix.",
+    "line": 51
+   },
+   {
+    "who": "agent",
+    "text": "- **Items for you:** there are no new items for you and no new account-switch proposals from Operations. The code-review calibration fault from 15:37Z is fixed: the calibration passes again. Operations still has to answer the stalled-pipeline incident that opened Dec 9, by 18:35Z.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "- **For the Conductor window:** 3 rescue proposals have had no decision for up to 5 hours, for FlowWorks, Pyrelands and UtilityCreatures. In each, a test that passed on an earlier build failed on a later one. I proposed two options for each in the log:",
+    "line": 58
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running normally with recent rulings completed, zero canon contradictions, restored code-review calibration, and healthy account runway, though a Dec 9 stalled-pipeline incident remains unanswered and three mod rescue proposals await Conductor decisions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:05:13-0800",
+ "seconds": 51.8,
+ "state": "good"
+}

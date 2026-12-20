@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-2016-f128b057",
+ "record_path": "conversations/2026-12-11-2016-f128b057.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:13:26-0800",
+   "seconds": 49.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "410505a831d495ef0aef6a6d2c417b8563d7215326b91549fc0749a009bb92bd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Source, selftests, lesson and build_state are edited, the DLL is rebuilt, and the census passes. Next I'll run the other offline tests that read the changed files, then land.\", \"line\": 35},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**STATUS: LEFT OPEN.** The mapping is removed and landed. The save rebuild is UNRUN, because the user put a hold on ArchBig at 12:37 PM PST (for their UtilityCreatures walk) and ArchSmall is held by another run.\", \"line\": 123},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Certificate:** `CERTIFICATE Ignition (to blind_challenge): OK`, with 11 bars' offline deciders registered, green on this build and seen red. `mod_built.py check Ignition` reads BUILT.\", \"line\": 129}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition retired-class save mapping removal\",\n  \"RimWorld save inspection and rebuild\",\n  \"ArchBig hold blocking save rebuild\",\n  \"Fixing deleted-file check in direct close\",\n  \"Detached RimMandrake job execution\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Source, selftests, lesson and build_state are edited, the DLL is rebuilt, and the census passes. Next I'll run the other offline tests that read the changed files, then land.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fix is known: `changed_paths` counts deleted files, which cannot be read, while `fresh_reader.py` already skips them. I'll add a red test first, then the fix.\",\n   \"line\": 98\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**STATUS: LEFT OPEN.** The mapping is removed and landed. The save rebuild is UNRUN, because the user put a hold on ArchBig at 12:37 PM PST (for their UtilityCreatures walk) and ArchSmall is held by another run.\",\n   \"line\": 123\n  }\n ],\n \"project_state\": \"The Ignition mod's retired-class save mapping has been removed and landed with passing offline checks and certificate, a deleted-file bug in the pipeline's line-closing check was fixed, and rebuilding the affected RimWorld saves remains open due to active game holds on ArchBig and ArchSmall.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c0a649b76b25284ba047be8343a0fb98470840b1787db946e587d2503483dcd2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Source, selftests, lesson and build_state are edited, the DLL is rebuilt, and the census passes. Next I'll run the other offline tests that read the changed files, then land.",
+    "line": 35
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**STATUS: LEFT OPEN.** The mapping is removed and landed. The save rebuild is UNRUN, because the user put a hold on ArchBig at 12:37 PM PST (for their UtilityCreatures walk) and ArchSmall is held by another run.",
+    "line": 123
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Certificate:** `CERTIFICATE Ignition (to blind_challenge): OK`, with 11 bars' offline deciders registered, green on this build and seen red. `mod_built.py check Ignition` reads BUILT.",
+    "line": 129
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 30,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition retired-class save mapping removal",
+   "RimWorld save inspection and rebuild",
+   "ArchBig hold blocking save rebuild",
+   "Fixing deleted-file check in direct close",
+   "Detached RimMandrake job execution"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Source, selftests, lesson and build_state are edited, the DLL is rebuilt, and the census passes. Next I'll run the other offline tests that read the changed files, then land.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "The fix is known: `changed_paths` counts deleted files, which cannot be read, while `fresh_reader.py` already skips them. I'll add a red test first, then the fix.",
+    "line": 98
+   },
+   {
+    "who": "agent",
+    "text": "**STATUS: LEFT OPEN.** The mapping is removed and landed. The save rebuild is UNRUN, because the user put a hold on ArchBig at 12:37 PM PST (for their UtilityCreatures walk) and ArchSmall is held by another run.",
+    "line": 123
+   }
+  ],
+  "project_state": "The Ignition mod's retired-class save mapping has been removed and landed with passing offline checks and certificate, a deleted-file bug in the pipeline's line-closing check was fixed, and rebuilding the affected RimWorld saves remains open due to active game holds on ArchBig and ArchSmall."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:13:26-0800",
+ "seconds": 49.6,
+ "state": "good"
+}

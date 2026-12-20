@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0053-504b2dc1",
+ "record_path": "conversations/2026-12-12-0053-504b2dc1.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:21:29-0800",
+   "seconds": 98.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b469bc5f6ba4ee088cdbcd94654531e9fb2ee02bcfda1dc8baeb64b994849c6c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Remain wakeful every 15 mins and do not wait for errors to fix. When you wake you take a look at anything suspicious. Remain vigilant and skeptical. Obtain evidence that things are ok, do not rely on evidence that it is in crisis. The default assumption is that something is wrong.\",\n      \"line\": 182\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **The fix:** the dry room is now made on the Linux disk, where the real judge rooms already moved earlier today. The test was red before the change and green after; it is landed as `2e9cc9993b2e`.\",\n      \"line\": 128\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Wake at 7:30 PM PST: the Fire sense fixer was refused a fourth time, and I found no safe way to make room for it.\",\n      \"line\": 779\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **WreckedMachines:** the automatic repair run restated the flawed bar `inv_grade_changed_signal` at 7:39 PM and recorded it. The fresh look is waiting for a slot (three of three in use), so the last step of the route is not yet seen.\",\n      \"line\": 900\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 75,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline troubleshooting and vigilance rules\",\n    \"Re-enabling the automated ticket lane\",\n    \"Automating the bar-flawed verdict route\",\n    \"Ignition walk staging and live fixer\",\n    \"Machine load, disk space, and stalls\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"If you feel the pipeline is now stable enough to turn on again do so remain the troubleshooter otherwise.\",\n    \"line\": 182\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Remain vigilant and skeptical. Obtain evidence that things are ok, do not rely on evidence that it is in crisis. The default assumption is that something is wrong. Modify your own card to include this concept.\",\n      \"line\": 182\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Wake at 6:58 PM PST. WreckedMachines stopped again, and this time I am deliberately not clearing it by hand.\",\n      \"line\": 627\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Wake at 7:20 PM PST. One fix is seen working, I removed one blocker, and I made one more mess that I cleaned up.\",\n      \"line\": 742\n    }\n  ],\n  \"project_state\": \"The automated multi-agent RimWorld mod pipeline was running again with the ticket lane re-enabled under active 15-minute Troubleshooter oversight, successfully automating recovery from flawed judge bars and advancing several mods' live in-game checks, though still strained by Claude slot contention, SteveDesktop fast-disk space limits, and a slow tip check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b1a1699e2b4f2d21dc78cb059334fc63ac399a76536f2d4bd7309c8dd6817ab6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Remain wakeful every 15 mins and do not wait for errors to fix. When you wake you take a look at anything suspicious. Remain vigilant and skeptical. Obtain evidence that things are ok, do not rely on evidence that it is in crisis. The default assumption is that something is wrong.",
+    "line": 182
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **The fix:** the dry room is now made on the Linux disk, where the real judge rooms already moved earlier today. The test was red before the change and green after; it is landed as `2e9cc9993b2e`.",
+    "line": 128
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Wake at 7:30 PM PST: the Fire sense fixer was refused a fourth time, and I found no safe way to make room for it.",
+    "line": 779
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **WreckedMachines:** the automatic repair run restated the flawed bar `inv_grade_changed_signal` at 7:39 PM and recorded it. The fresh look is waiting for a slot (three of three in use), so the last step of the route is not yet seen.",
+    "line": 900
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 75,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline troubleshooting and vigilance rules",
+   "Re-enabling the automated ticket lane",
+   "Automating the bar-flawed verdict route",
+   "Ignition walk staging and live fixer",
+   "Machine load, disk space, and stalls"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "If you feel the pipeline is now stable enough to turn on again do so remain the troubleshooter otherwise.",
+   "line": 182
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Remain vigilant and skeptical. Obtain evidence that things are ok, do not rely on evidence that it is in crisis. The default assumption is that something is wrong. Modify your own card to include this concept.",
+    "line": 182
+   },
+   {
+    "who": "agent",
+    "text": "Wake at 6:58 PM PST. WreckedMachines stopped again, and this time I am deliberately not clearing it by hand.",
+    "line": 627
+   },
+   {
+    "who": "agent",
+    "text": "Wake at 7:20 PM PST. One fix is seen working, I removed one blocker, and I made one more mess that I cleaned up.",
+    "line": 742
+   }
+  ],
+  "project_state": "The automated multi-agent RimWorld mod pipeline was running again with the ticket lane re-enabled under active 15-minute Troubleshooter oversight, successfully automating recovery from flawed judge bars and advancing several mods' live in-game checks, though still strained by Claude slot contention, SteveDesktop fast-disk space limits, and a slow tip check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:21:29-0800",
+ "seconds": 98.3,
+ "state": "good"
+}

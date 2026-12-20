@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-1331-312cbbed",
+ "record_path": "conversations/2026-12-11-1331-312cbbed.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:00:32-0800",
+   "seconds": 63.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8640325fdf11eda2ae7b65b5d78380f3673595b92df3f9e832716d889dbef3f6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"I'll give the proof reruns their own program clone (`~/rm/reds-proof`, made from the dispatch clone on first use). The ledger reads stay on `rerun_root()`. Test first:\",\n   \"line\": 122\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **271b7ad9f2:** `selftest_pyrelands_site.py` had gone red again on main. Commit 05fb42bcc2 added a tick wait in the weather handback, and the test's fake game had no way to wait. The fake now behaves like the game, and the test fails if the wait is removed.\",\n   \"line\": 492\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The second-look test is green, but the other two are not clean on current main: `selftest_pyrelands_site.py` fails and `fill_scenes_dig_first` hit my 300 s timeout. Looking at why.\",\n   \"line\": 75\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The incident is resolved: `testing.red_wiaezy` reads 0 (MEASURED at 14:23Z), so testing-20261211115921 will close on its own readings. The line for the user is written, and it tells them they have nothing to do.\",\n   \"line\": 482\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Operations incident triage and resolution\",\n  \"Proof rerun retry and isolated clone\",\n  \"Pyrelands site selftest fake repair\",\n  \"Steve game hold duration monitoring\",\n  \"Economy pass and quota forecast\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796995902]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'll give the proof reruns their own program clone (`~/rm/reds-proof`, made from the dispatch clone on first use). The ledger reads stay on `rerun_root()`. Test first:\",\n   \"line\": 122\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The filing gate's judge wants a real look at the two named sources before it accepts \\\"fix unknown\\\". That's fair, so I'm looking: first, how that Codex unit held Steve1.\",\n   \"line\": 344\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The incident is resolved: `testing.red_wiaezy` reads 0 (MEASURED at 14:23Z), so testing-20261211115921 will close on its own readings. The line for the user is written, and it tells them they have nothing to do.\",\n   \"line\": 482\n  }\n ],\n \"project_state\": \"The project is running an active, self-monitoring multi-agent pipeline with rapid commits on main, an estimated 13% quota surplus, and autonomous Operations agents diagnosing and landing test-first fixes for red-test incidents and runner-hold blind spots while the user is away.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cee3dea261df0a4db18d05de84a25f01c081db86c3d2fb69a0097974e1c18bbe",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I'll give the proof reruns their own program clone (`~/rm/reds-proof`, made from the dispatch clone on first use). The ledger reads stay on `rerun_root()`. Test first:",
+    "line": 122
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **271b7ad9f2:** `selftest_pyrelands_site.py` had gone red again on main. Commit 05fb42bcc2 added a tick wait in the weather handback, and the test's fake game had no way to wait. The fake now behaves like the game, and the test fails if the wait is removed.",
+    "line": 492
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The second-look test is green, but the other two are not clean on current main: `selftest_pyrelands_site.py` fails and `fill_scenes_dig_first` hit my 300 s timeout. Looking at why.",
+    "line": 75
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The incident is resolved: `testing.red_wiaezy` reads 0 (MEASURED at 14:23Z), so testing-20261211115921 will close on its own readings. The line for the user is written, and it tells them they have nothing to do.",
+    "line": 482
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Operations incident triage and resolution",
+   "Proof rerun retry and isolated clone",
+   "Pyrelands site selftest fake repair",
+   "Steve game hold duration monitoring",
+   "Economy pass and quota forecast"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796995902]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'll give the proof reruns their own program clone (`~/rm/reds-proof`, made from the dispatch clone on first use). The ledger reads stay on `rerun_root()`. Test first:",
+    "line": 122
+   },
+   {
+    "who": "agent",
+    "text": "The filing gate's judge wants a real look at the two named sources before it accepts \"fix unknown\". That's fair, so I'm looking: first, how that Codex unit held Steve1.",
+    "line": 344
+   },
+   {
+    "who": "agent",
+    "text": "The incident is resolved: `testing.red_wiaezy` reads 0 (MEASURED at 14:23Z), so testing-20261211115921 will close on its own readings. The line for the user is written, and it tells them they have nothing to do.",
+    "line": 482
+   }
+  ],
+  "project_state": "The project is running an active, self-monitoring multi-agent pipeline with rapid commits on main, an estimated 13% quota surplus, and autonomous Operations agents diagnosing and landing test-first fixes for red-test incidents and runner-hold blind spots while the user is away."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:00:32-0800",
+ "seconds": 63.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-11-0348-dd27217d",
+ "record_path": "conversations/2026-12-11-0348-dd27217d.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:51:29-0800",
+   "seconds": 58.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7fd8c9363f222fdca485e837aac6ab77521b87cbd7c1ae25ddd5ca143fa59b5b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"My wrapper dropped `_advance`'s return value; fixing and rerunning.\",\n      \"line\": 125\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Visit 2 is recorded, but the exit is not met: 6 of 7 checks PASS, and sc_command_yard reads UNRESOLVED [measured]. A commanded digger sometimes gives up its dig order for an unknown reason.\",\n      \"line\": 265\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **PASS (6):** sc_left_to_nature, T_RATE_READING, sc_whole_season, T_LOG_CLEAN, LIVE_SETTINGS_PAGE and T_SPEED_READING [measured]. The refill fix owed from the blind challenge showed in sc_left_to_nature, and the settings and log checks are clean.\",\n      \"line\": 268\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"UtilityCreatures in-game acceptance visit 2\",\n    \"Intermittent digger command interruption debugging\",\n    \"Per-pawn job log live tracing\",\n    \"ArchSmall 13-mod tier verification\",\n    \"Filing hunt item for command drop\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"All four scene commands ran: 6 of 7 checks read PASS; sc_command_yard FAILs on one claim. Now looking at the visit-1 row format and diagnosing the `OtherJob` give-up.\",\n      \"line\": 92\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Running the no-food experiment on the loaded map: paint the whole map's ground as soil (which removes every plant), drag a dig, set the digger's food to 0, advance 600 ticks.\",\n      \"line\": 188\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Visit 2 is recorded, but the exit is not met: 6 of 7 checks PASS, and sc_command_yard reads UNRESOLVED [measured]. A commanded digger sometimes gives up its dig order for an unknown reason.\",\n      \"line\": 265\n    }\n  ],\n  \"project_state\": \"UtilityCreatures is undergoing live in-game acceptance testing (visit 2) on build 43ca46b63eb where 6 of 7 checks pass, while an unresolved intermittent digger command interruption in sc_command_yard blocks exit and has been filed as a follow-up job-log hunt.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7d6a738e74bcf961a5ca44c09c9dd2806a76d9733ef4d5eab33b9ff859f338c2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "My wrapper dropped `_advance`'s return value; fixing and rerunning.",
+    "line": 125
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Visit 2 is recorded, but the exit is not met: 6 of 7 checks PASS, and sc_command_yard reads UNRESOLVED [measured]. A commanded digger sometimes gives up its dig order for an unknown reason.",
+    "line": 265
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **PASS (6):** sc_left_to_nature, T_RATE_READING, sc_whole_season, T_LOG_CLEAN, LIVE_SETTINGS_PAGE and T_SPEED_READING [measured]. The refill fix owed from the blind challenge showed in sc_left_to_nature, and the settings and log checks are clean.",
+    "line": 268
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "UtilityCreatures in-game acceptance visit 2",
+   "Intermittent digger command interruption debugging",
+   "Per-pawn job log live tracing",
+   "ArchSmall 13-mod tier verification",
+   "Filing hunt item for command drop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All four scene commands ran: 6 of 7 checks read PASS; sc_command_yard FAILs on one claim. Now looking at the visit-1 row format and diagnosing the `OtherJob` give-up.",
+    "line": 92
+   },
+   {
+    "who": "agent",
+    "text": "Running the no-food experiment on the loaded map: paint the whole map's ground as soil (which removes every plant), drag a dig, set the digger's food to 0, advance 600 ticks.",
+    "line": 188
+   },
+   {
+    "who": "agent",
+    "text": "Visit 2 is recorded, but the exit is not met: 6 of 7 checks PASS, and sc_command_yard reads UNRESOLVED [measured]. A commanded digger sometimes gives up its dig order for an unknown reason.",
+    "line": 265
+   }
+  ],
+  "project_state": "UtilityCreatures is undergoing live in-game acceptance testing (visit 2) on build 43ca46b63eb where 6 of 7 checks pass, while an unresolved intermittent digger command interruption in sc_command_yard blocks exit and has been filed as a follow-up job-log hunt."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:51:29-0800",
+ "seconds": 58.7,
+ "state": "good"
+}
