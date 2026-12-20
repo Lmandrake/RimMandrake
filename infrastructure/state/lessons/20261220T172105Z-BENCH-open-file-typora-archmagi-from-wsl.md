@@ -1,0 +1,1 @@
+To open a file in Typora on Archmagi from WSL, pass a quoted Windows path: Start-Process 'C:\Program Files\Typora\Typora.exe' -ArgumentList '"D:\...\file.md"'. A bad or WSL path opens an empty Typora that shows only 'X' (seen 2026-12-20).
