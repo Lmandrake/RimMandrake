@@ -3,6 +3,7 @@ record with the quote check and the re-ask, the account gate as a wait, and the 
 
     cd chronicle/tools && python3 selftest_full_scan.py
 """
+from functools import partial
 import json
 import os
 from pathlib import Path
@@ -163,12 +164,45 @@ class RateTest(unittest.TestCase):
 
 
 class ReaderLoopTest(unittest.TestCase):
-    def run_reader(self, repo, recs, door, gap=0):
+    def run_reader(self, repo, recs, door, gap=0, commit=lambda *args, **kwargs: None):
         with patch.multiple(FS, REPO=str(repo.root), OUT=str(repo.out),
                             DOORS={"gpt": door}, records_for=lambda reader: recs,
                             can_use=lambda reader: (True, "yes"), pipe_off=lambda: None,
-                            say=lambda *args: None, log=lambda *args: None, commit=lambda *args, **kwargs: None):
+                            say=lambda *args: None, log=lambda *args: None, commit=commit):
             FS.reader_loop("gpt", 1, gap, 0, str(repo.tmp))
+
+    def test_elapsed_time_publishes_pending_ratings_before_the_next_batch(self):
+        # A shutdown-only publish lets early ratings age past the dirt hour (see CommitPaceTest).
+        with TemporaryDirectory() as d:
+            repo = Repo(d)
+            recs = [dict(repo.rec, id="r%d" % i) for i in range(1, 6)]
+            pending = "chronicle/record/full_scan/gpt/r1.json"
+            published = []
+            now = 1000
+            state = {"n": 0, "t": now}
+
+            def door(prompt, rid, attempt, tmpdir):
+                nonlocal now
+                if rid == "r2":
+                    now += FS.COMMIT_EVERY_S + 1
+                return 0, answer(), "stub-model", ""
+
+            def run(cmd, **kwargs):
+                if cmd[0] == "git":
+                    return FS.subprocess.CompletedProcess(cmd, 0, "?? " + pending + "\n", "")
+                self.assertEqual(cmd[0], str(repo.root / "publish"))
+                published.append((now, (repo.out / "gpt/r5.json").exists(), cmd))
+                return FS.subprocess.CompletedProcess(cmd, 0, "PUBLISHED", "")
+
+            with patch.object(FS.time, "time", lambda: now), patch.object(FS.subprocess, "run", run):
+                self.run_reader(repo, recs, door, commit=partial(FS.commit, state=state))
+
+            self.assertTrue((repo.out / "gpt/r5.json").exists())
+            self.assertTrue(published)
+            when, last_saved, cmd = published[0]
+            self.assertEqual(when, 1000 + FS.COMMIT_EVERY_S + 1)
+            self.assertFalse(last_saved)
+            self.assertIn(pending, cmd)
 
     def test_unreadable_answer_is_retried_in_the_same_run(self):
         with TemporaryDirectory() as d:
