@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
-"""trap_lint.py on a made-up git tree: each rule goes red on a planted instance and stays green on its clean twin.
+"""trap_lint.py and block_trap_commands.py: each rule goes red on a planted instance and stays green on its clean twin.
 
-Page: design/specs/2026-12-20-trap-checkers/boundary.md.
+Page: design/specs/2026-12-20-trap-checkers/boundary.md (one t_ test for each promise there).
+
+    python3 src/RimMandrake/Utils/selftest_trap_lint.py
 """
 import contextlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
-import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 import trap_lint as L  # noqa: E402
+
+HOOK_TEST = HERE.parents[2] / ".claude" / "hooks" / "selftest_block_trap_commands.py"
 
 CLEAN = {
     "src/ok_time.py": "import calendar, time\nt = calendar.timegm(time.strptime(s, F))\nu = time.mktime(x)\n",
@@ -40,92 +45,115 @@ PLANTS = {
     "help-acts": ("src/bad_cli.py", "import sys\nif __name__ == '__main__':\n    open(sys.argv[1], 'w').write('x')\n"),
 }
 
-
-def git(root, *a):
-    subprocess.run(["git", "-C", root, *a], check=True, capture_output=True)
+TEMPS = []
 
 
-class T(unittest.TestCase):
-    def tree(self, extra=None):
-        t = tempfile.TemporaryDirectory()
-        self.addCleanup(t.cleanup)
-        root = t.name
-        git(root, "init", "-q")
-        for rel, text in {**CLEAN, **(extra or {})}.items():
-            p = Path(root, rel)
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(text)
-        git(root, "add", "-A")
-        return root
+def tree(extra=None):
+    root = tempfile.mkdtemp(prefix="trap-lint-")
+    TEMPS.append(root)
+    subprocess.run(["git", "-C", root, "init", "-q"], check=True, capture_output=True)
+    for rel, text in {**CLEAN, **(extra or {})}.items():
+        p = Path(root, rel)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+    subprocess.run(["git", "-C", root, "add", "-A"], check=True, capture_output=True)
+    return root
 
-    def run_(self, root, *a):
-        with contextlib.redirect_stdout(io.StringIO()) as o:
-            rc = L.main(["--root", root, "--baseline", os.path.join(root, "none.json"), *a])
-        return rc, o.getvalue()
 
-    def test_the_clean_tree_is_green(self):
-        rc, out = self.run_(self.tree())
-        self.assertEqual(rc, 0, out)
-        self.assertIn("OK", out)
+def lint(root, *a, baseline=None):
+    with contextlib.redirect_stdout(io.StringIO()) as o:
+        rc = L.main(["--root", root, "--baseline", baseline or os.path.join(root, "none.json"), *a])
+    return rc, o.getvalue()
 
-    def test_each_planted_trap_goes_red_alone(self):
-        for rule, (rel, text) in PLANTS.items():
-            with self.subTest(rule=rule):
-                rc, out = self.run_(self.tree({rel: text}))
-                self.assertEqual(rc, 1, out)
-                fails = [l.split()[1] for l in out.splitlines() if l.startswith("FAIL ")]
-                self.assertEqual(fails, [rule], out)
 
-    def test_command_text_forms(self):
-        red = ["while pgrep -f foo; do sleep 1; done", "pkill -f 'claude -p'", "x; pgrep -af pat | head",
-               "taskkill.exe /F /IM python.exe", 'cmd.exe /c "taskkill /im dotnet.exe"',
-               "kill $(pgrep -f 'lane2/plant_faults[.]py' | head -1)", "timeout 30 pkill -f x",
-               "ssh -o BatchMode=yes host 'pkill -f rimworld'", "env A=1 pgrep -f pat"]
-        green = ["pgrep -A -f foo", "pgrep -fA foo", "pkill --ignore-ancestors -f foo", "pgrep foo",
-                 "Never `pkill -f`.", "taskkill /PID 12 /F", "grep -c pgrep notes.txt",
-                 'git grep -n "pgrep -f foo"', "echo taskkill /IM x.exe", "ssh host 'pgrep -Af x'"]
-        for c in red:
-            self.assertTrue(L.command_hits(c), c)
-        for c in green:
-            self.assertFalse(L.command_hits(c), c)
+def t_each_rule_red_alone_and_clean_twin_green():
+    rc, out = lint(tree())
+    assert rc == 0 and "OK" in out, out
+    for rule, (rel, text) in PLANTS.items():
+        rc, out = lint(tree({rel: text}))
+        fails = [line.split()[1] for line in out.splitlines() if line.startswith("FAIL ")]
+        assert rc == 1 and fails == [rule], (rule, out)
 
-    def test_a_trap_ok_mark_allows_one_line(self):
-        rc, out = self.run_(self.tree({"src/kept.py": 'import subprocess\nsubprocess.run(["pgrep", "-f", "x"])  '
-                                                     '# trap-ok: filters itself below\n',
-                                       "src/kept.sh": "# trap-ok: one game only on this box\ntaskkill /IM a.exe\n"}))
-        self.assertEqual(rc, 0, out)
 
-    def test_a_baselined_script_is_not_held_but_a_new_one_is(self):
-        root = self.tree({"src/old_cli.py": PLANTS["help-acts"][1], "src/new_cli.py": PLANTS["help-acts"][1]})
-        b = os.path.join(root, "base.json")
-        Path(b).write_text(json.dumps({"help-acts": ["src/old_cli.py"]}))
-        with contextlib.redirect_stdout(io.StringIO()) as o:
-            rc = L.main(["--root", root, "--baseline", b])
-        self.assertEqual(rc, 1)
-        self.assertIn("help-acts src/new_cli.py", o.getvalue())
-        self.assertNotIn("old_cli", o.getvalue())
+def t_command_text_read_as_invocations_not_mentions():
+    red = ["while pgrep -f foo; do sleep 1; done", "pkill -f 'claude -p'", "x; pgrep -af pat | head",
+           "taskkill.exe /F /IM python.exe", 'cmd.exe /c "taskkill /im dotnet.exe"',
+           "kill $(pgrep -f 'lane2/plant_faults[.]py' | head -1)", "timeout 30 pkill -f x",
+           "ssh -o BatchMode=yes host 'pkill -f rimworld'", "env A=1 pgrep -f pat",
+           "cat <<EOF > x\nbody\nEOF\npkill -f 'maxdepth 6 -name'"]
+    green = ["pgrep -A -f foo", "pgrep -fA foo", "pkill --ignore-ancestors -f foo", "pgrep foo",
+             "Never `pkill -f`.", "taskkill /PID 12 /F", "grep -c pgrep notes.txt",
+             'git grep -n "pgrep -f foo"', "echo taskkill /IM x.exe", "ssh host 'pgrep -Af x'",
+             "python3 - <<'E'\nimport os  # pgrep -f y\nos.system('taskkill /IM a.exe')\nE\necho done"]
+    for c in red:
+        assert L.command_hits(c), c
+    for c in green:
+        assert not L.command_hits(c), c
 
-    def test_selftests_and_fixtures_are_not_read(self):
-        rel, text = PLANTS["mktime-timezone"]
-        rc, out = self.run_(self.tree({"src/selftest_x.py": text, "src/fixtures/y.py": text}))
-        self.assertEqual(rc, 0, out)
 
-    def test_could_not_look_is_not_green(self):
-        with tempfile.TemporaryDirectory() as d:
-            rc, out = self.run_(d)                                   # not a git tree: git ls-files fails
-        self.assertEqual(rc, 3, out)
-        rc, out = self.run_(self.tree({"src/broken.py": "import time\ntime.mktime(\n"}))
-        self.assertEqual(rc, 3, out)
-        self.assertIn("COULD NOT LOOK src/broken.py", out)
+def t_trap_ok_mark_allows_one_line():
+    rc, out = lint(tree({"src/kept.py": 'import subprocess\nsubprocess.run(["pgrep", "-f", "x"])  '
+                                        '# trap-ok: filters itself below\n',
+                         "src/kept.sh": "# trap-ok: one game only on this box\ntaskkill /IM a.exe\n"}))
+    assert rc == 0, out
 
-    def test_the_real_tree_reads_and_is_green(self):
-        top = L.TOP
-        every = L.tracked(top)
-        self.assertGreater(sum(p.endswith(".py") for p in every), 1000)     # sanity probe: the lister saw the tree
-        with contextlib.redirect_stdout(io.StringIO()) as o:
-            rc = L.main(["--root", top])
-        self.assertEqual(rc, 0, o.getvalue()[-2000:])
+
+def t_baseline_holds_old_scripts_not_new_ones():
+    root = tree({"src/old_cli.py": PLANTS["help-acts"][1], "src/new_cli.py": PLANTS["help-acts"][1]})
+    b = os.path.join(root, "base.json")
+    Path(b).write_text(json.dumps({"help-acts": ["src/old_cli.py"]}))
+    rc, out = lint(root, baseline=b)
+    assert rc == 1 and "help-acts src/new_cli.py" in out and "old_cli" not in out, out
+
+
+def t_selftests_and_fixtures_not_read():
+    text = PLANTS["mktime-timezone"][1]
+    rc, out = lint(tree({"src/selftest_x.py": text, "src/fixtures/y.py": text}))
+    assert rc == 0, out
+
+
+def t_could_not_look_is_not_green():
+    empty = tempfile.mkdtemp(prefix="trap-lint-nogit-")
+    TEMPS.append(empty)
+    rc, out = lint(empty)                                  # not a git tree: git ls-files fails
+    assert rc == 3, out
+    rc, out = lint(tree({"src/broken.py": "import time\ntime.mktime(\n"}))
+    assert rc == 3 and "COULD NOT LOOK src/broken.py" in out, out
+
+
+def t_real_tree_read_and_green():
+    every = L.tracked(L.TOP)
+    assert sum(p.endswith(".py") for p in every) > 1000, "sanity probe: the lister saw too few files"
+    with contextlib.redirect_stdout(io.StringIO()) as o:
+        rc = L.main(["--root", L.TOP])
+    assert rc == 0, o.getvalue()[-2000:]
+
+
+def t_hook_refuses_each_trap_and_passes_mentions():
+    r = subprocess.run([sys.executable, str(HOOK_TEST)], capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0 and "RESULT: PASS" in r.stdout, r.stdout[-3000:] + r.stderr[-1000:]
+
+
+def main():
+    tests = [t_each_rule_red_alone_and_clean_twin_green, t_command_text_read_as_invocations_not_mentions,
+             t_trap_ok_mark_allows_one_line, t_baseline_holds_old_scripts_not_new_ones,
+             t_selftests_and_fixtures_not_read, t_could_not_look_is_not_green, t_real_tree_read_and_green,
+             t_hook_refuses_each_trap_and_passes_mentions]
+    bad = 0
+    try:
+        for t in tests:
+            try:
+                t()
+                print("PASS %s" % t.__name__)
+            except AssertionError as e:
+                bad += 1
+                print("FAIL %s: %s" % (t.__name__, e))
+    finally:
+        for d in TEMPS:
+            shutil.rmtree(d, ignore_errors=True)
+    print("RESULT: %s (%d of %d failed)" % ("PASS" if not bad else "FAIL", bad, len(tests)))
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    unittest.main()
+    sys.exit(main())

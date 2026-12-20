@@ -298,7 +298,7 @@ def main(argv=None):
         fails = [f for f in fails if f[0] != "help-acts"]
     for rule, rel, ln, text in fails:
         where = rel if not ln else "%s:%d" % (rel, ln)
-        print("FAIL %s %s  %s  -> %s" % (rule, where, text[:160], FIX[rule]))
+        print("FAIL %s %s  %s  -> %s" % (rule, where, text[:160], FIX[rule]))  # cut-ok: display; the place is named
     for rel, why in bad:
         print("COULD NOT LOOK %s: %s" % (rel, why))
     if bad:

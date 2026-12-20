@@ -49,18 +49,29 @@ imports it.
   `src/RimMandrake/Utils/publish_tree_checks.json` on a change to those file types and on any file added or removed.
   Exit 0 none, 1 places named, 3 could not look. A line is allowed by a `# trap-ok: <why>` comment.
 
-## Promises and the tests that keep them
+## PROMISES
 
-- Each lint rule goes red alone on a planted instance and stays green on its clean twin; the real tree reads green, and
-  the lister saw more than 1,000 Python files: `src/RimMandrake/Utils/selftest_trap_lint.py`.
-- An unreadable tree or an unparsable file is exit 3, never green: the same selftest.
-- The hook refuses each planted trap with its rule and route, and allows each clean twin, mention, heredoc body,
-  `trap-ok` command, other tool and unreadable input: `.claude/hooks/selftest_block_trap_commands.py`.
-- The registered hook command still refuses: `.claude/hooks/selftest_hook_registrations_refuse.py` (row
-  `block_trap_commands.py`); the gate gives the same verdicts: `.claude/hooks/selftest_bash_gate.py` (case `trap command`).
-- Mutation check (skills `mutate-your-checker`), 2026-12-20: 22 mutants of the two checkers (each rule off, each
-  exception widened, the baseline, `trap-ok`, docstrings, heredocs and the could-not-look exit); all 22 killed by the
-  two selftests.
+Code: `src/RimMandrake/Utils/trap_lint.py`, `.claude/hooks/block_trap_commands.py`. Tests:
+`src/RimMandrake/Utils/selftest_trap_lint.py` (one `t_` test for each promise).
+
+- **each-rule-red-alone-and-clean-twin-green.** Each lint rule goes red alone on a planted instance; a tree of clean
+  twins reads green.
+- **command-text-read-as-invocations-not-mentions.** pgrep, pkill and taskkill count only as the command word of a
+  segment (also inside `cmd.exe /c` or `ssh host`); a mention, a quoted note or a heredoc body is not read.
+- **trap-ok-mark-allows-one-line.** A `# trap-ok: <why>` comment allows its line (Python) or the next line (shell).
+- **baseline-holds-old-scripts-not-new-ones.** A `help-acts` script on the baseline passes; a new one is named.
+- **selftests-and-fixtures-not-read.** Selftests and fixtures plant traps on purpose and are not read.
+- **could-not-look-is-not-green.** A tree git cannot list, or a file that does not parse, exits 3.
+- **real-tree-read-and-green.** The lister sees more than 1,000 Python files of the real tree, and it reads green.
+- **hook-refuses-each-trap-and-passes-mentions.** The hook refuses each planted command with its rule and route, and
+  allows each clean twin, mention, heredoc body, `trap-ok` command, other tool and unreadable input
+  (`.claude/hooks/selftest_block_trap_commands.py`).
+
+The registered hook command still refuses (`.claude/hooks/selftest_hook_registrations_refuse.py`, row
+`block_trap_commands.py`), and the gate gives the same verdicts (`.claude/hooks/selftest_bash_gate.py`, case
+`trap command`). Mutation check (skills `mutate-your-checker`), 2026-12-20: 22 mutants of the two checkers (each rule
+off, each exception widened, the baseline, `trap-ok`, docstrings, heredocs and the could-not-look exit); the two
+selftests killed all 22.
 
 ## Calibration on real commands
 
