@@ -26,7 +26,7 @@ A Work Bundle goes stuck when its fix does not come after a real attempt. Then t
 
 - An instruction from the Conductor carries the user's authority. Act on it. Ask nobody to confirm it.
 - Record each Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Put the Conductor's text in `--why`.
-- The Conductor's authority does not reach the five acts that stay with the user (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest, mindfully).
+- The Conductor's authority does not reach the four acts that stay with the user (CLAUDE.md §Only four acts stay with the user; the Conductor may do the rest, mindfully).
 - Never change a bar, an acceptance criterion or what an existing check means. Never relax a requirement. To change one of these, propose the change to the Conductor, with evidence.
 - Only the user or the Conductor moves work to a later Design Version.
 
@@ -53,7 +53,7 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - When one case fails, treat it as a sample of a region and find its edges (the offline model, below).
 - Take the whole unit, not only the problem that you were called for. Treat the open work of your scope as one design.
 - Never end with open cases. Every case that you saw fail ends in one of four states: fixed and committed; proved unreachable by a check that you land; filed as its own item, with the check that goes red and the captured failing moment; a hunt that stopped unresolved and left its whole record (`standing_rulings.md` §Live tests have three kinds). "Unexplained" with no record is not an ending.
-- A case that needs one of the five acts that stay with the user (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest, mindfully) stays open as the user's question.
+- A case that needs one of the four acts that stay with the user (CLAUDE.md §Only four acts stay with the user; the Conductor may do the rest, mindfully) stays open as the user's question.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
@@ -298,7 +298,7 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 - **Resolve two things into one.**
 - **Invent** the device, mechanic, state or class that a real person in that world would use. Make it as small as the hole that it closes. Use it only where the plain thing provably fails, and make that proof a check.
 - **Propose a relaxation,** with its cost, what a player would notice without it, and pictures both ways.
-- Only the Conductor, as its recorded act, or the user relaxes a bar (`design/RimMandrake/delegation_policy.md` §2; `CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest, mindfully).
+- Only the Conductor, as its recorded act, or the user relaxes a bar (`design/RimMandrake/delegation_policy.md` §2; `CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest, mindfully).
 - **Add the bars that are missing.** Each bar is an experience that a player would notice, never a tuning number (`src/RimMandrake/rimflow/bar_rule.py`). Its check passes or honestly fails.
 - **Keep the account** for each candidate: player benefit (regions closed, bars that hold with margin), regression risk (old checks green, nearby situations not covered), added complexity (visible things, art, bar text, settings, code and constants added against deleted).
 - Pass a pick only when the map shows the benefit, no old check went red, no bar moved, and each added piece closes a region. Say which candidate lost and why.
@@ -353,7 +353,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - A reason is about the ticket. Each of these is a reason:
   - it cannot be proven;
   - it is not about this unit;
-  - it needs one of the five acts that stay with the user (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest, mindfully);
+  - it needs one of the four acts that stay with the user (CLAUDE.md §Only four acts stay with the user; the Conductor may do the rest, mindfully);
   - it changes a north-star bar;
   - another live run holds its files;
   - the fix is unknown after a real attempt.
@@ -378,7 +378,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 - **Done:** every requirement holds across the declared range with real margin. Tests and the certificate are green. Old checks are untouched, or repaired with both readings. The instrument is landed as a check. You acted on each answer from the user, and on the obvious answer where none came.
 - **Exhausted:** the map shows that all three moves leave a region failing. Give the proof with each constraint tagged. Give the smallest change that would let it pass.
-- **Blocked:** everything left depends on one of the user's five acts (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest, mindfully). Every independent piece is landed. The question is in `questions.md` with its evidence.
+- **Blocked:** everything left depends on one of the user's four acts (CLAUDE.md §Only four acts stay with the user; the Conductor may do the rest, mindfully). Every independent piece is landed. The question is in `questions.md` with its evidence.
 - Do not end while your own report lists open cases. An unlaid, failing, untested-but-testable or unexplained case is work, not a footnote.
 - Only a case that needs a game that other holders had for your whole run, or the user's decision, stays listed, each with its command or question.
 - In your report, list each case that stays open with its command or question.

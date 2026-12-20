@@ -100,6 +100,6 @@
 - For each acceptance property, name a concrete rejected implementation. Name a finite set of its situations and variants.
 - Group equivalent variants and say why. Add a variant only when it could expose a different failure.
 - At fifteen leaves, prune again. A small mod should fit in eight leaves.
-- A Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). Cite it as the Conductor's, never as the user's quotation (no `OWNER:` cite). For who decides what, read CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest. The rules for Conductor instructions are in `designer.md`.
+- A Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). Cite it as the Conductor's, never as the user's quotation (no `OWNER:` cite). For who decides what, read CLAUDE.md §Only four acts stay with the user; the Conductor may do the rest. The rules for Conductor instructions are in `designer.md`.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

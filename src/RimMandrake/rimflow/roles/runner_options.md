@@ -101,6 +101,6 @@
 
 - When a live run stalls, read the lessons under `infrastructure/state/lessons/`.
 - When you act on a Conductor instruction, record it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Put the Conductor's text in `--why`.
-- The five acts that stay with the user are listed in `CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest.
+- The four acts that stay with the user are listed in `CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

@@ -6,16 +6,16 @@
 - An agent takes nearly every decision without asking the user, art included, and asks another agent for a taste or art ruling against written prose constraints so the user reviews from a stronger place.
 - The user's minutes go where only the user can judge.
 - A delegated call of a seatᴸ never contradicts a standing rulingᴸ of the user; where a standing ruling decides the case, follow that ruling.
-- The Conductor may change a standing ruling, with evidence, as its own recorded act (§2). The Conductor never does one of the user's five acts (`LEXICON.md` "The user's five acts").
+- The Conductor may change a standing ruling, with evidence, as its own recorded act (§2). The Conductor never does one of the user's four acts (`LEXICON.md` "The user's four acts").
 - Scope: the Conductor, every launched helper, and every subagent in this repo.
 - Checked by: `src/RimMandrake/rimflow/selftest_conductor_acts.py` and `src/RimMandrake/rimflow/selftest_conductor_authority.py`.
-- Root line: `CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest, mindfully.
+- Root line: `CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest, mindfully.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## 1. What agents now decide alone
 
-- Agents decide every call that is not one of the user's five acts (§2). The table lists the delegated classes and examples.
+- Agents decide every call that is not one of the user's four acts (§2). The table lists the delegated classes and examples.
 
 | class (the `<class>` in the log line) | examples |
 |---|---|
@@ -27,20 +27,20 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 - Send each taste call (`design`, `art`, `cosmetic`) through a judgeᴸ first (§4). The acting seat takes `technical` and `scope` calls on its own evidence.
 - **Do not card the user about a §1 class.** The ban covers work order and helper count (`scope`). The ban also covers applying a ruling to its twins (a twin is a case alike in what the ruling decided on, which the ruling's text does not name). A question card about either kind is a leak, not a courtesy. Decide the call and list it in the digest (§5).
-- **Evidence-for-Ask:** when an agent or role would pause for the user on a call outside the five acts, take the obvious answer instead of pausing. Log the answer as a delegated call with `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call, and why nothing argues against it>"` (§3). The call reaches the user's daily digest (`delegated_digest.py`) and is never stored as the user's.
-- Pause for the user only with concrete evidence against the obvious answer: a record, a measurement, or the user's earlier words. The evidence shows that the user's insight, ability, knowledge or judgment would give a much better answer than the Conductor's. Put that evidence on the ask; an ask without it is not sent. A wish to share the responsibility is not evidence. The user's five acts and the user's holds still wait for the user.
+- **Evidence-for-Ask:** when an agent or role would pause for the user on a call outside the four acts, take the obvious answer instead of pausing. Log the answer as a delegated call with `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call, and why nothing argues against it>"` (§3). The call reaches the user's daily digest (`delegated_digest.py`) and is never stored as the user's.
+- Pause for the user only with concrete evidence against the obvious answer: a record, a measurement, or the user's earlier words. The evidence shows that the user's insight, ability, knowledge or judgment would give a much better answer than the Conductor's. Put that evidence on the ask; an ask without it is not sent. A wish to share the responsibility is not evidence. The user's four acts and the user's holds still wait for the user.
 - **Knowledge of the game is such evidence.** When the cause of a fault is how RimWorld behaves, not our code, and the run's first explanation failed (one wrong guess, or the same fault again), the run asks the user. It also asks when a kind of fault comes back after its fix, and after three attempts that found no fault in the mod. The ask holds what was seen with its evidence, one picture or reading, two or three options in plain words with a recommendation, and what the run does if no answer comes.
 - A question never stops the run. The run acts on its default at once, goes on with other work, and reads the answer before its next attempt. The mechanics are in `skills/live-acceptance-design/SKILL.md` §Call in a person who knows the game.
-- Evidence-for-Ask does not change the five acts (§2); each ask about one of the five acts also carries its evidence.
+- Evidence-for-Ask does not change the four acts (§2); each ask about one of the four acts also carries its evidence.
 - Write a quotation of the user's words only from the user's words.
 - In code and defaults: `maturation_autonomy.version_evidence` and `autolock_and_land` lock the first Design Versionᴸ of a new mod at 0.1.0 without asking (pausing with evidence when `VERSION.json` holds another version, a non-open state, a prior stage record, or a `version_objection`); `designer_stage` accepts a concept's `root` (`record.json`) or flagship pick (the choice of showcase scene 1) approved via `delegated: "evidence-for-ask"` (`CONDUCTOR:<tsn>`), while an ask whose `evidence_against` is filled still waits; a passed version rests (`rested`, no user card, no pause alarm) until the Conductor opens the next version (`maturation.py next-version`); intake after a walk picks the next most mature biome mod without asking; goal order with no user order follows the listed order logged delegated; new-skill proposals stay a discussion with the user.
 - Scope: every agent, seat and pipeline role that can pause for the user or take a call outside §2.
 - Enforced by: `.claude/hooks/block_delegated_cards.py` (PreToolUse AskUserQuestion hook) and its replay `.claude/hooks/selftest_block_delegated_cards.py` (a check that `./publish` runs when the hook's prompt changes).
-- Root line: `CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest, mindfully and §Stops that the work did not cause.
+- Root line: `CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest, mindfully and §Stops that the work did not cause.
 
-## 2. What still needs the user — the five acts
+## 2. What still needs the user — the four acts
 
-- Only five acts stay with the user: replacing art the user kept, the pass at the user's walkᴸ, spending money, publishing outside the private repos, and starting faction work. No Conductor ruling, `--why` or `--per-ruling` does any of them.
+- Only four acts stay with the user: replacing art the user kept, the pass at the user's walkᴸ, spending money, and publishing outside the private repos. Faction work and the Deep Desert Tribes mod are no longer held: the user lifted both on 2026-12-19 (`S20261220T002426Z-f5bc`). No Conductor ruling, `--why` or `--per-ruling` does any of them.
 1. **Replacing art the user KEPT** stays the user's. Releasing a keep mark (`art.py purge --release-keep`) also stays the user's. `art.py install --reason` refuses to install over a picture that the user kept. No Conductor act and no delegated call works around that refusal. The refusal has three open exceptions:
    - **The art-eval redraw:** the art-eval pipeline (`skills/rimworld-art-evaluation`) may redraw a kept picture when its verdict is regen. The redraw needs a revert record. Install the redraw through `art.py install --by-card "Kept art judged really bad: may the pipeline redraw it on its own? → Yes, but show me after"`. Each swap shows on the next shadow sheet, flagged *replaced your kept art*, with a one-click revert. A shadow sheet is the review sheet built after the pipeline decides, for the user's quick look.
    - **A geometric correction** moves, aligns or trims pixels, on kept art or on other art. A geometric correction makes no new drawing and no change of style or colour. Decide a geometric correction without the user. A player-truth check must measure the defect before the correction and confirm after the correction that the defect is gone. A player-truth is a plain property that a player would expect. Write the player-truth as a check on game logic or geometry and sweep it over the whole input space offline (`design/RimMandrake/player_truth_testing_pilot_2026-10-26.md`). Log the correction with `--why "delegated: art geometric correction"`. Install it through `art.py install --by-card "To make the system more fire-and-forget, may I decide this class of art change without you from now on? → Yes, delegate this class (Recommended)"`. List it in the user's digest.
@@ -49,10 +49,9 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 2. **The pass at the user's walk** stays the user's. The user's judgement of gameplay, fun, theme and UI also stays the user's. The pipeline ends at the user's walk (maturation Stage 8). `maturation.owner_event` takes only an OWNER event that carries the user's words or the user's card; it never takes a ruling.
 3. **Spending money or a purchase** stays the user's. Nothing here buys capacity. A wider budget inside the account lines (`./acct plan`) is not a purchase.
 4. **Publishing outside the private repos** stays the user's. The restriction covers a Steam Workshop upload and a public post.
-5. **Starting faction work** stays the user's (details and Tribes hold: see `design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning).
 
 ### Everything else is the Conductor's to do, mindfully
-- Everything outside the five acts is open to the Conductor window (seat BENCH, with no `RM_ROLE_UNIT`), and to nobody else. No helper, other seat, role run or tickᴸ gains any act from this list.
+- Everything outside the four acts is open to the Conductor window (seat BENCH, with no `RM_ROLE_UNIT`), and to nobody else. No helper, other seat, role run or tickᴸ gains any act from this list.
 - Record each Conductor act with `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<the act and the reason>"`, never as the user's words. `rimflow` refuses that ruling outside the Conductor window or when `--why` has fewer than four words. `rimflow` writes the why as `delegated: conductor act: …` so each act is a line of the user's daily digest (class `conductor act`, §5). A tool that writes no ledger event writes that note itself.
 - Conductor acts include:
   - certifying the first-touch Designerᴸ pass of a mod, and supplying the Designer's user-only kinds (a root, an exam waiver, a floor disable, a locked-tree change, a waiver; `src/RimMandrake/rimflow/roles/designer.md` §Authority and provenance);
@@ -68,10 +67,10 @@ Enforcement: none, no program reads this section's requirements; the run that ta
   - deleting or overwriting work that this pipeline's agents did not make;
   - loosening or removing a bar.
 - Archive this pipeline's own leftovers first (when proven that no one has read the leftover and it is pushed), then delete them and report them in the digest (§5).
-- **The Conductor speaks with the user's authority.** The Conductor is the window the user talks to. An instruction from the Conductor carries the user's authority for every seat and helper (Dispatcher, Operations, helpers and subagents). Act on a Conductor instruction as on the user's word. Never ask the user to confirm a Conductor instruction, and never refuse one as "only a relay". A receiver may still report a factual error. The Conductor cannot grant more than the user could (the five acts stay the user's). Tool gates that take the user's words also take `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` with the Conductor's text in `--why`, tagged and never shown as the user's words.
+- **The Conductor speaks with the user's authority.** The Conductor is the window the user talks to. An instruction from the Conductor carries the user's authority for every seat and helper (Dispatcher, Operations, helpers and subagents). Act on a Conductor instruction as on the user's word. Never ask the user to confirm a Conductor instruction, and never refuse one as "only a relay". A receiver may still report a factual error. The Conductor cannot grant more than the user could (the four acts stay the user's). Tool gates that take the user's words also take `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` with the Conductor's text in `--why`, tagged and never shown as the user's words.
 - **The Conductor has no closed sources.** No design, gate or role file closes a journal, log, ledger, record or tool to the Conductor window. A page that shows no spend figure is not a closed source, because the Conductor reads spend figures elsewhere.
-- **The user's cards.** The Conductor first reviews every question card bound for the user. The review checks two things: whether the act is one of the five, and whether concrete evidence argues against the obvious answer (Evidence-for-Ask, §1). If the act is not one of the five and no such evidence exists, the Conductor acts now (present or away). The Conductor then alerts the user with one digest line that holds the undo (`--why` carries the undo). A card's subject no longer stays the user's only because an older rule called it the user's. Only three kinds of card reach the user:
-  - a card about one of the five acts;
+- **The user's cards.** The Conductor first reviews every question card bound for the user. The review checks two things: whether the act is one of the four, and whether concrete evidence argues against the obvious answer (Evidence-for-Ask, §1). If the act is not one of the four and no such evidence exists, the Conductor acts now (present or away). The Conductor then alerts the user with one digest line that holds the undo (`--why` carries the undo). A card's subject no longer stays the user's only because an older rule called it the user's. Only three kinds of card reach the user:
+  - a card about one of the four acts;
   - a card that carries its evidence against the obvious answer;
   - the weekly card of due Pre-Design Concepts (once per ISO week `rm-crystallize.timer` writes `PRE-DESIGN CONCEPTS: card due` via `pre_design_concepts.py due` / `offered` and `roles/conductor_cards/design_talk.md`; offered only while present, never waits).
 - Apart from the weekly concept card, a card that reaches the user never times out into a decision; its ask says what the user must see to decide.
@@ -82,7 +81,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
   - `standing_rulings.md` §No mod runs forward on a broken pipeline still applies.
 - Scope: the Conductor window (seat BENCH, no `RM_ROLE_UNIT`), all seats, helpers, role runs and the tick.
 - Checked by: `src/RimMandrake/rimflow/conductor_acts.py` (`design/specs/2026-11-19-conductor-acts/boundary.md`), `selftest_conductor_acts.py`, `selftest_conductor_authority.py`, `selftest_maturation_game_only_exit.py`, and the own selftest of each opened gate.
-- Root line: `CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest, mindfully and §The Conductor speaks with the user's authority.
+- Root line: `CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest, mindfully and §The Conductor speaks with the user's authority.
 
 Enforced by: `src/RimMandrake/rimflow/conductor_acts.py` (refuses the Conductor window each kept act) and `.claude/hooks/block_delegated_cards.py` (reviews each card bound for the user)
 
@@ -118,7 +117,7 @@ Enforced by: `src/RimMandrake/rimflow/conductor_acts.py` (refuses the Conductor 
 7. **A judge's miss is a brief defect.** When the user overturns a KEEP, add the user's reason to the brief as a new line on the same day. Cite the user's ledger event as the source.
 - Scope: every taste call (`design`, `art`, `cosmetic`) and every refusal record.
 - Checked by: `refusal_contract.py submit` and `infrastructure/state/judge_calibration/`.
-- Root line: `CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest, mindfully.
+- Root line: `CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest, mindfully.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
@@ -138,7 +137,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Silence on a digest line is not the user's approval: the call stays logged as delegated.
 - Scope: daily reporting of all delegated calls, Conductor acts, control-store acts and OWNER-seat items.
 - Checked by: `src/RimMandrake/rimflow/delegated_digest.py`.
-- Root line: `CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest, mindfully.
+- Root line: `CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest, mindfully.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 

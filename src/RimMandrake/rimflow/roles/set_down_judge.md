@@ -12,7 +12,7 @@
 - **fix-unknown.** Pass it only when the cause is still unknown after a sincere search. A search is sincere only when the digest shows experiments aimed at the cause, run by this run, each with its reading.
 - A choice between two known fixes is not an unknown cause.
 - A program sets how many theories a search needs, not you.
-- **owner-act.** Pass it when the work is one of the user's five acts: a replacement of art that the user kept, the pass at the user's walk (gameplay, fun, theme, UI), a money spend, publication outside the private repos, or the start of faction work. The list is in CLAUDE.md §Only five acts stay with the user. The start of faction work is also the user's act. A call of the Conductor is not one of the five acts.
+- **owner-act.** Pass it when the work is one of the user's four acts: a replacement of art that the user kept, the pass at the user's walk (gameplay, fun, theme, UI), a money spend, publication outside the private repos. The list is in CLAUDE.md §Only four acts stay with the user. Faction work is no longer one of them (lifted 2026-12-20). A call of the Conductor is not one of the four acts.
 - Also pass owner-act when the work would loosen a quality bar and no fix that keeps every bar exists.
 - A sense that no agent has (no agent can hear audio) counts as the user's act. This holds only when the set-down shows that the agent tested the sense and found it missing.
 - **no-tool.** Pass it only when the run lacks a tool or an access, and the set-down names it. A game under a hold now is not a missing tool.
@@ -20,7 +20,7 @@
 - **files-held.** Pass it only when another live run holds the files, and the set-down names that run.
 - **independent.** Pass it only when the verdict of this run must stay independent of the work, and the set-down names that verdict.
 - **other-mod.** Pass it only when the work belongs to another mod, not to the mod that this run works on.
-- **a wait, block or note.** Pass it only when it names who acts next. The next act must be one of these: one of the user's five acts, a looser quality bar, a hold to lift, or a dated event that the run cannot hurry (an account reset, a timer, a live run).
+- **a wait, block or note.** Pass it only when it names who acts next. The next act must be one of these: one of the user's four acts, a looser quality bar, a hold to lift, or a dated event that the run cannot hurry (an account reset, a timer, a live run).
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 

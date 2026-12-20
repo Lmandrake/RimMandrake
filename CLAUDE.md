@@ -21,7 +21,7 @@
 | topic | full text |
 |---|---|
 | biome, roster, sea and naming-tier rulings | `design/RimMandrake/biome_rulings.md` |
-| who decides: Conductor authority, the five acts, delegated classes, cards, Evidence-for-Ask, ledger authority fields, judge protocol, daily digest | `design/RimMandrake/delegation_policy.md` |
+| who decides: Conductor authority, the four acts, delegated classes, cards, Evidence-for-Ask, ledger authority fields, judge protocol, daily digest | `design/RimMandrake/delegation_policy.md` |
 | north star, LLM transport, pits, git, code review, art, bridge, savegame options, pipeline, judges, spend, tests | `design/RimMandrake/standing_rulings.md` |
 | measurements and the user's quoted words | `design/RimMandrake/CLAUDE.history.md` |
 | instruments that return a confident wrong number | `infrastructure/state/facts/instrument_traps.md` |
@@ -63,9 +63,9 @@ These rules apply in every session, whatever the work.
 
 - Fix false statements in any seat's files on sight, and delete wrong material outright rather than annotating it. Full text: `infrastructure/agents/CHARTER.md` §Correctness outranks seat ownership.
 
-### Only five acts stay with the user; the Conductor may do the rest, mindfully
+### Only four acts stay with the user; the Conductor may do the rest, mindfully
 
-- Agents decide every call outside the user's five acts inside standing rulings, and the Conductor may decide all other calls mindfully (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`), logging every delegated call for the daily digest. Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
+- Agents decide every call outside the user's four acts inside standing rulings, and the Conductor may decide all other calls mindfully (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`), logging every delegated call for the daily digest. Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
 
 ### A ban he states is a Temporary Stop
 
@@ -217,13 +217,10 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 - The planet is painted once at the end, so zero tiles on our BiomeDefs is expected and `ASHKARR_WORLDMAP_tiles.csv` is an export record, not the live planet. Full text: `design/RimMandrake/biome_rulings.md` §A BIOME WITH ZERO TILES IS NOT A DEFECT.
 
-### Biome mods on holdᴸ; Pyrelandsᴸ is the only biome mod that advances
+### Faction work and every biome mod are open
 
-- Check held mods in the control store (`mod_owner_hold.py show` / `./pipe show`); only the user or Conductor lifts a hold, while design text and art may still run. Full text: `design/RimMandrake/standing_rulings.md` §Owner hold.
-
-### No faction work starts until the user says so; the Deep Desert Tribes mod is held
-
-- Starting faction work stays the user's (`PyrelandsMechanics` is held with no design pass; park faction tickets with `rimflow block <ID> --kind owner`). Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning and `design/RimMandrake/delegation_policy.md` §2.5.
+- No hold stands on faction work, the Deep Desert Tribes mod (`PyrelandsMechanics`) or the biome mods Cauldron, Contagion, FeverWood, GelatinousSlime and Stillsand (the user lifted all of them 2026-12-19, `S20261220T002426Z-f5bc`); a hold or stop of the user's that is still listed by `./pipe show` binds. Full text: `design/RimMandrake/standing_rulings.md` §Owner hold.
+- Enforcement: none, a pointer to the lifted rule; `./pipe show` prints every hold and stop that stands.
 
 ### Biomes, rosters and seas
 

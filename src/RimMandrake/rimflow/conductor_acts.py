@@ -4,10 +4,10 @@
 Owner, Thu 2026-11-19 ~7:40 AM PST: "I only want to preserve [Flyer flights,] replacing art I kept, pass at my walk,
 spending money, public publishing. Everything else the Conductor should mindfully be able to do. Of course question
 cards for me should get to me, but the Conductor should review them to ensure it can't just do them now and alert me
-later." Full text: design/RimMandrake/standing_rulings.md §Only five acts stay his (the flyer flight test left the list on 2026-12-19). Page:
+later." Full text: design/RimMandrake/standing_rulings.md §Only four acts stay his (the flyer flight test left the list on 2026-12-19). Page:
 design/specs/2026-11-19-conductor-acts/boundary.md. Item RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS.
 
-The five KEPT acts are refused to everyone but him. Every other act a gate kept for him is open to the Conductor window
+The four KEPT acts are refused to everyone but him. Every other act a gate kept for him is open to the Conductor window
 (seat BENCH, no RM_ROLE_UNIT: never a launched helper, role run, other seat or the tick), recorded as the Conductor's
 act: `--per-ruling RULING --why "<the act and the reason>"`, the why tagged `delegated: conductor act: …` so the daily
 digest (delegated_digest.py) lists it. Four MINDFUL acts also name what is lost if wrong and the undo:
@@ -35,10 +35,9 @@ KEPT = {
     "walk pass": "the pass at his walk, and his judgement of gameplay, fun, theme and UI",
     "spending money": "spending money or a purchase",
     "public publishing": "publishing outside the private repos",
-    "faction work": "starting faction work",
 }
-# The words that kept each act, where they are not HIS_WORDS (owner 2026-12-07 for faction work).
-KEPT_WORDS = {"faction work": ("2026-12-07", "User will be required to start faction work.")}
+# The words that kept each act, where they are not HIS_WORDS (none now: the faction-work act left the list 2026-12-20).
+KEPT_WORDS = {}
 MINDFUL = {
     "owner bridge hold": "cutting his OWNER bridge hold inside 45 minutes",
     "account order": "changing the account order or the shared account's leave line",
@@ -96,7 +95,7 @@ def why_problem(why, mindful=False):
 
 
 def kept_refusal(act):
-    """-> the refusal text when act is one of his five, else None."""
+    """-> the refusal text when act is one of his four, else None."""
     a = str(act or "").strip().lower()
     if a in KEPT:
         day, words = KEPT_WORDS.get(a, ("2026-11-19", HIS_WORDS.split(".")[0]))

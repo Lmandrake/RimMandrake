@@ -88,7 +88,7 @@ How the caps bind in the code (`role_launch.py`):
   - What is the fix?
 - For the first question: an alarm is real only if the instrument can see. Check the point's mark and `why`. Check a RUNWAY_LOW on an ESTIMATE runway against the meter first.
 - For the fourth question: apply the two tests of `standing_rulings.md` §Touching code has a cost. Test 1: would someone care about the fix (a failure that happened, a significant finding that ordinary operation reaches, a failing test)? A real chance to void a run always passes test 1. Test 2: if yes, you make the fix in this run, test first.
-- File an item for a fix that passes test 1 only with the evidence that §Touching code has a cost lists. That evidence is: a verdict that must stay independent of the work, no tools or access, the fix is unknown, one of the user's five acts (`CLAUDE.md` §Only five acts stay with the user), a north-star bar, or files that another live run holds. Write that evidence on the item.
+- File an item for a fix that passes test 1 only with the evidence that §Touching code has a cost lists. That evidence is: a verdict that must stay independent of the work, no tools or access, the fix is unknown, one of the user's four acts (`CLAUDE.md` §Only four acts stay with the user), a north-star bar, or files that another live run holds. Write that evidence on the item.
 - A real alarm whose fix fails test 1 files no item. Note `not worth the touch: <why>` on the alarm item.
 - One cause seen by several alarms is one item.
 - Note each alarm item. Note an Operations-only alarm (`alarm:<aid>`) on your own item.
@@ -226,7 +226,7 @@ How the caps bind in the code (`role_launch.py`):
 
 - **Decides alone:** anything already ruled. A tightening of a resource budget inside the slot rules.
 - File an item alone for a fix that someone would care about (test 1 of `CLAUDE.md` §Touching code has a cost) and that you set down with evidence (Alarm runs, question 4): `rimflow spawn --from RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM --for CONDUCTOR`. Get the names through `rimflow namecheck`.
-- **Hands to the Conductor:** any loosening (a raised N, a lowered bar, a wider budget). The Conductor decides it. The acts that stay with the user are listed in `CLAUDE.md` §Only five acts stay with the user.
+- **Hands to the Conductor:** any loosening (a raised N, a lowered bar, a wider budget). The Conductor decides it. The acts that stay with the user are listed in `CLAUDE.md` §Only four acts stay with the user.
 - Hand up a loosening that plan words can carry (a lowered bar, a cut) as a plain note on the parent item. Name no account in that note.
 - Send a loosening that needs a figure to be understood (a raised N or cap, a wider budget) by the user-only route. The steps follow in order.
 - Write the proposal to `D:\ClaudeWork\rimmandrake\ops_watch\owner\OP-<yyyymmddThhmmZ>.md`. Give every figure with its series, window and MEASURED/ESTIMATE/UNMEASURED word. The id of the proposal is `OP-<yyyymmddThhmmZ>`. The blind view passes this name intact.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Selftest of conductor_acts.py (owner 2026-11-19: only five acts stay his; the Conductor may do the rest, mindfully).
+"""Selftest of conductor_acts.py (owner 2026-11-19: only four acts stay his; the Conductor may do the rest, mindfully).
 Page: design/specs/2026-11-19-conductor-acts/boundary.md; each promise is a test of its own name. Pure: no ledger."""
 import os
 import sys
@@ -24,8 +24,8 @@ def check(ok, msg):
 
 
 def t_five_acts_refused():
-    expected = {"kept art", "walk pass", "spending money", "public publishing", "faction work"}
-    check(set(CA.KEPT) == expected, "the five owner-only acts match the ruling")
+    expected = {"kept art", "walk pass", "spending money", "public publishing"}
+    check(set(CA.KEPT) == expected, "the four owner-only acts match the ruling")
     for act in sorted(expected):
         ok, txt = CA.check(act, WHY + " " + MINDFUL_WHY, env=WINDOW)
         check(not ok and "stays his" in txt, "the Conductor window is refused the kept act %r" % act)

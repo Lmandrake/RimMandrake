@@ -4704,7 +4704,7 @@ def _hold_events(w, evs):
 
 def _conductor_cut(owner):
     """His OWNER hold, inside the store's away interval, met by a ruling-only OWNER take or release: -> the override text when it
-    is the Conductor window's mindful act under the five-acts ruling (its why names lost: and undo:); else dies with the refusal."""
+    is the Conductor window's mindful act under the four-acts ruling (its why names lost: and undo:); else dies with the refusal."""
     if getattr(model, "PER_RULING", "") != conductor_acts.RULING:
         die(_owner_refusal(owner) + "\n  a --per-ruling is not his act; only the Conductor window's mindful act under "
             "%s cuts his hold sooner" % conductor_acts.RULING)
@@ -6477,7 +6477,7 @@ def _resolve_command_seat(args):
     if per_ruling:
         _check_per_ruling(per_ruling)
     if per_ruling == conductor_acts.RULING:
-        # owner 2026-11-19: only five acts stay his; the rest is the Conductor window's, recorded as its act (never his
+        # owner 2026-11-19: only four acts stay his; the rest is the Conductor window's, recorded as its act (never his
         # words), its why tagged `delegated: conductor act:` so his daily digest lists it
         ok, txt = conductor_acts.cli_gate(model.AGENT_WHY)
         if not ok:

@@ -45,4 +45,4 @@ The census also counts the blank ruling of `zeer` as non-conforming.
 - The skill called `RM_MapComponent_StrandingPools.IsReconnected()` the flood-fill. That method now calls
   `RM_PoolKernel.Reconnected()`, which holds the flood-fill.
 - The skill's §5 table said that only the owner may depart from canon or write a `## ruling`. Since 2026-11-19 the Conductor may
-  do each act outside the owner's five acts (`design/RimMandrake/delegation_policy.md` §2).
+  do each act outside the owner's four acts (`design/RimMandrake/delegation_policy.md` §2).

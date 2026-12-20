@@ -71,7 +71,7 @@ def hold_of(rs):
 # (RIMMANDRAKE_BUILD_STUCK_STOP_REPAIRS_HE_RULED_SIX part 1: on 2026-11-26 the lane routed 14 asks to him and this list
 # showed 2, because routed() read only needs=owner and an owner block). "review" is his review.
 HIS_ROUTES = ("owner", "review")
-# One of his five acts (CLAUDE.md §Only five acts stay his), said in the ask: a program can tell the ask is his.
+# One of his four acts (CLAUDE.md §Only four acts stay his), said in the ask: a program can tell the ask is his.
 FIVE_ACTS_RX = re.compile(r"\b(?:his|owner|your) act [1-5]\b|\bstart(?:s|ing)? faction work\b|"
                           r"\bone you kept\b|"
                           r"\byour kept\b|\bPROTECTED\b|\bhis walk\b|\byour walk\b|\bmoney\b|\bpurchase\b|"
@@ -127,7 +127,7 @@ def ask_since(it, evs):
 
 
 def vetted(it, evs):
-    """-> True when a lane ask is his by program (its ask names one of his five acts) or by the Conductor's read (an
+    """-> True when a lane ask is his by program (its ask names one of his four acts) or by the Conductor's read (an
     `ASK HIS:` note after the routing). Only a lane route is filtered: a needs=owner ask keeps its old rule."""
     r = lane_route(it)
     if r is None:
@@ -164,13 +164,13 @@ def phase_wait(it):
 
 
 # An owner block parks a ticket on his word: a hold, a pause, a not-for-now, "CANNOT SUCCEED NOW until he says so". It is an
-# ask only when it names one of his five acts (CLAUDE.md §Only five acts stay his) or the Conductor read it as his
+# ask only when it names one of his four acts (CLAUDE.md §Only four acts stay his) or the Conductor read it as his
 # (an `ASK HIS:` note after the block, as for a lane ask). Danger: on 2026-12-04 8 of the 12 lines under "Needs Mandrake"
 # were such parks, and the owner read them as stale asks (RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR).
 def word_wait(it, evs=None):
     """True when the item is blocked kind owner, the lane routes no vetted ask to him (`vetted`: an unvetted lane ask is
     not his either; RIMMANDRAKE_STRIP_HELD_BIOMES_LEGACY_SUN_FIELDS_AT_LIFT's route asked "Lift your hold?" and said no
-    evidence asks for it), its block reason names none of his five acts, and no `ASK HIS:` note follows the last owner
+    evidence asks for it), its block reason names none of his four acts, and no `ASK HIS:` note follows the last owner
     block: it waits for his word or his hold, not for an act today. evs None: no note can be read, so the reason alone
     decides, and a lane ask counts as vetted (as in is_his)."""
     if not (getattr(it, "blocked", False) and getattr(it, "blocked_kind", None) == "owner"):

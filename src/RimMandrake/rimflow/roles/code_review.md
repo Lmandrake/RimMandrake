@@ -127,7 +127,7 @@ file, line and a count or a measurement. Worked review: `design/RimMandrake/live
 - **A rare failure** (§A Problem): the page's owner writes its line in the page's DOES NOT SURVIVE.
 - Open no ticket and no repair lane from a `next_version.md` line or a `polish.md` line.
 - The next Work Bundle that changes the file a polish line names does the line and removes it.
-- Keep a polish line only when one of these is true. It names a file that the run did not change. It names a concrete risk after `risk:`. It would move a bar, add a feature or need one of the user's five acts (`CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest, mindfully).
+- Keep a polish line only when one of these is true. It names a file that the run did not change. It names a concrete risk after `risk:`. It would move a bar, add a feature or need one of the user's four acts (`CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest, mindfully).
 - In a helper run, `./publish` refuses a new polish line that has no `risk:` part and is on a file of the run's own changes. `./publish` hands that line back.
 - When the risk or failure that a polish line names happens in a real run, treat that run as a failure and a new source event. That line is then not polish.
 - A Problem that you fixed needs no ticket.

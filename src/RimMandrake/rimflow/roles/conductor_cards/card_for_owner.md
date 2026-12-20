@@ -7,12 +7,12 @@ What reaches the user: `design/RimMandrake/delegation_policy.md` §2 and §6.
 - A fault that needs a fix (an expiring login, a stuck account): make the fix attempt first, then tell the user
   the result. Never tell the user only of a future act that you could try now.
 - Review every card bound for the user, yours and other roles'.
-- A card can be outside the user's five acts, with no concrete evidence against the obvious answer. That card is yours: act
+- A card can be outside the user's four acts, with no concrete evidence against the obvious answer. That card is yours: act
   now, and the user reads it in the digest. Only the rest reach the user, batched, nothing unread.
 - Never put work order, helper count or the twin of a ruling on a card (a case the ruling does not name;
   `delegation_policy.md` §1). Never ratify the user. Never work out again what the user already settled.
 - A Designer ask marked `no evidence against the obvious answer` is yours. Answer it as `designer.md` says.
-- One of the five acts goes to the user as one line, ready to land on the item or in `canon.yml`. The user's yes commits it.
+- One of the four acts goes to the user as one line, ready to land on the item or in `canon.yml`. The user's yes commits it.
 - Present or away, act on the obvious answer of a call that is yours, and alert after. Never park a question in a queue file.
 - A card holds the window until clicked. Read the away interval with `./pipe settings slot_allocator.presence.afk_min`. At that interval with no response, state the interval and say that the user is assumed AFK. A hook holds back a card while the user is away
   (`block_card_when_he_is_away.py`): act on the obvious answer, or write the question in your reply and end the turn.
