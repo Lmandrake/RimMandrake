@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797795632.7695386,
+ "last_act_at": 1797798621.3257725,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -177,10 +177,10 @@
    "store": true
   }
  },
- "rev": 1253,
+ "rev": 1255,
  "schema": 1,
- "sent_at": 1797796498.5852857,
- "sent_at_utc": "2026-12-20T19:54:58Z",
+ "sent_at": 1797799199.588275,
+ "sent_at_utc": "2026-12-20T20:39:59Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1226,28 +1226,6 @@
    "scope": "family:walk_look",
    "until": 1829203200.0,
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001251",
-   "at_pacific": "2026-12-20 10:02:54 AM PST",
-   "date": "2026-12-20",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:a, game:b\", \"why\": \"the user's walk: he is at Archmagi for the showcase walks (S20261220T180232Z-1ee1: 'You didn't release the game's background pin so I can use it')\", \"expected_end\": \"his walks end\", \"expected_end_at\": null, \"ages_out_at\": 1797832974.9074695, \"started_at\": 1797789774.9074695, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:a\", \"game:b\"], \"missing\": [\"what\"]}}",
-   "layer": "control",
-   "said": null,
-   "scope": "game:a",
-   "until": 1797832974.9074695,
-   "why": "the user's walk: he is at Archmagi for the showcase walks (S20261220T180232Z-1ee1: 'You didn't release the game's background pin so I can use it')"
-  },
-  {
-   "act": "ct_001252",
-   "at_pacific": "2026-12-20 10:02:54 AM PST",
-   "date": "2026-12-20",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:a, game:b\", \"why\": \"the user's walk: he is at Archmagi for the showcase walks (S20261220T180232Z-1ee1: 'You didn't release the game's background pin so I can use it')\", \"expected_end\": \"his walks end\", \"expected_end_at\": null, \"ages_out_at\": 1797832974.9074695, \"started_at\": 1797789774.9074695, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:a\", \"game:b\"], \"missing\": [\"what\"]}}",
-   "layer": "control",
-   "said": null,
-   "scope": "game:b",
-   "until": 1797832974.9074695,
-   "why": "the user's walk: he is at Archmagi for the showcase walks (S20261220T180232Z-1ee1: 'You didn't release the game's background pin so I can use it')"
   },
   {
    "act": "ct_001008",
