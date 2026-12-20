@@ -817,6 +817,33 @@ def t_the_service_command_starts_cold():
     check(r.returncode == 0, "a cold start of the service command reaches its parser: %s" % r.stderr.strip()[-200:])
 
 
+def t_an_item_with_two_promises_gets_one_verdict():
+    """2026-12-19 16:03 PST: LIVE_RESTORE_UNITS_5B47353D holds its own `live` line and is the `units` arm's ticket. Both
+    read kept, the pass wrote `kept` twice, the ledger refused the second (no outage left to end) and rm-deadman.service
+    exited 1. One item gets one verdict a pass: broken while any of its promises is broken, kept only when all are."""
+    DM.sweep_file().unlink(missing_ok=True)
+    calls = []
+
+    def filer(todo, _conf):
+        calls.extend(todo)
+        return {t["item"]: None for t in todo}
+    iid = DM.arm_id("units", {})
+    items = {iid: It(state="doing", live=GOOD, live_broken="65 unit text(s) out of their one home", live_repeats=1)}
+    chk = lambda line: "it died" if "dead" in line else None
+    DM.sweep(NOW, filer, items, [], {"units": None}, chk)
+    check([(t["item"], t["result"]) for t in calls] == [(iid, "kept")], "two kept promises of one item: one `kept`")
+    calls.clear()
+    DM.sweep(NOW + 1, filer, items, [], {"units": "1 unit text(s) out of their one home"}, chk)
+    check(not calls, "one promise kept, one still broken: no `kept` ends the outage")
+    calls.clear()
+    items[iid] = It(state="done", live=DEAD)
+    DM.sweep(NOW + 2, filer, items, [], {"units": "1 unit text(s) out of their one home"}, chk)
+    check([(t["item"], t["result"]) for t in calls] == [(iid, "broken")]
+          and "it died" in calls[0]["detail"] and "unit text" in calls[0]["detail"],
+          "two broken promises of one item: one `broken` naming both: %r" % calls)
+    DM.sweep_file().unlink(missing_ok=True)
+
+
 def main():
     j = DM.judge({"ops_watch": NOW - 600, "dispatcher": NOW - 60}, NOW)
     check(j == {"ops_watch": None, "dispatcher": None}, "fresh stamps: both alive")
@@ -882,6 +909,7 @@ def main():
               t_a_timer_awaiting_its_first_firing_after_boot_waits, t_windows_and_wsl_paths_group_into_one_outage,
               t_remote_stevedesktop_deployment_is_read_from_runner,
               t_reopen_needs_two_failures_on_the_same_deployed_fix, t_pending_members_do_not_clear_a_shared_outage,
+              t_an_item_with_two_promises_gets_one_verdict,
               t_deployed_fix_checks_runner_overlay_pointer):
         try:
             t()

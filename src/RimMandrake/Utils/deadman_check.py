@@ -661,7 +661,15 @@ def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, push
     host_rows += [{"item": iid, "line": None, "why": None} for iid, it in sorted(items.items())
                   if iid not in seen and it.state not in RETIRED
                   and str(getattr(it, "live_broken", None) or "").startswith(SHARED_MARK)]
+    # One item, one verdict a pass: an item can hold several promises (its own `live` line and an arm's ticket), and a
+    # `kept` per promise ended its outage twice (the ledger refused the second; rm-deadman.service exit 1, 2026-12-19)
+    # or ended it while another of its promises was still broken.
+    merged = {}
     for r in host_rows + rows:
+        m = merged.setdefault(r["item"], dict(r, why=None))
+        if r["why"]:
+            m["why"] = "%s; %s" % (m["why"], r["why"]) if m["why"] else r["why"]
+    for r in merged.values():
         if r["item"] in shared:
             continue
         it = items.get(r["item"])

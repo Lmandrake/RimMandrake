@@ -84,3 +84,9 @@ LIVE_RESTORE_* tickets in 30 minutes. One timer stopped under 45 fixes reopened 
   `RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND` closed at `793013eb2b2d` while `/home/mandrake/rm/dispatch`
   ran the `3a323b5fe64d` overlay; `deployed_fix` checked `HEAD`, falsely read the fix as deployed, and reopened the
   item at 09:48 PST.
+- **an-item-with-two-promises-gets-one-verdict.** An item can hold several promises in one pass (its own `live` line and
+  an arm's ticket, as `arm_id` names it). The filing loop of `sweep` gives it one verdict: `broken` while any of its
+  promises is broken, its detail naming every broken one, and `kept` only when all are kept. Why: on 2026-12-19 16:03
+  PST `LIVE_RESTORE_UNITS_5B47353D` read kept on both its promises, the pass wrote `kept` twice, the ledger refused the
+  second ("no outage for `kept` to end") and `rm-deadman.service` exited 1; a `kept` from one promise could also end
+  the outage while the other was still broken.
