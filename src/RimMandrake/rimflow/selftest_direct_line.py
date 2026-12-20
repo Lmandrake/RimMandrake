@@ -172,14 +172,34 @@ def _env(td, seat="BENCH"):
     return e
 
 
-def cli(td, *args, git_cwd=None):
+def cli(td, *args, git_cwd=None, remote_read=False):
     env = _env(td)
     env["AGENT_STORAGE_ROOT"] = td
     if git_cwd:
         env["RIMFLOW_GIT_CWD"] = git_cwd
-    p = subprocess.run([sys.executable, CLI] + list(args), env=env, cwd=REPO, capture_output=True, text=True,
+    command = [sys.executable, CLI]
+    if remote_read:
+        command = [sys.executable, "-c", _CLI_WITH_REMOTE_READ, CLI]
+    p = subprocess.run(command + list(args), env=env, cwd=REPO, capture_output=True, text=True,
                        timeout=120)
     return p.returncode, p.stdout, p.stderr
+
+
+# Keep the test-process SSH guard in force. Supply only the transport and target in the child.
+_CLI_WITH_REMOTE_READ = """
+import functools, json, os, runpy, shlex, subprocess, sys
+sys.argv.pop(0)
+sys.path.insert(0, os.path.dirname(sys.argv[0]))
+import direct_line
+
+def ssh(argv, **kwargs):
+    assert argv[0] == 'ssh'
+    print('SSH_ARGS ' + json.dumps(shlex.split(argv[-1])[-2:]))
+    return subprocess.CompletedProcess(argv, 0, '{"owed": []}', '')
+
+direct_line.other_machine_owed = functools.partial(direct_line.other_machine_owed, runner=ssh, target='fixture')
+runpy.run_path(sys.argv[0], run_name='__main__')
+"""
 
 
 def world(td):
@@ -326,6 +346,13 @@ def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
             chk(lambda: rc == 3 and w.items[quoted[0]].state != "done"
                 and shlex.split(command)[-2:] == [shas["quoted"], "café.py"],
                 "a commit changing only café.py owes a read of that exact path (rc %s; %s)" % (rc, err or out))
+
+            rc, out, err = cli(td, "direct", "close", quoted[0], shas["quoted"], git_cwd=repo, remote_read=True)
+            _, w = world(td)
+            expected = [_git(repo, "rev-parse", shas["quoted"]), "café.py"]
+            chk(lambda: "SSH_ARGS " + json.dumps(expected) in out.splitlines()
+                and rc == 0 and w.items[quoted[0]].state == "done",
+                "direct close asks for the commit and path and accepts a remote-only read (rc %s; %s)" % (rc, err or out))
 
         plain = "RIMMANDRAKE_FIX_PLAIN_BUG_THE_LANE_OWNS"
         rc, w = _mark(td, repo, plain, "I fix this in my window now")
