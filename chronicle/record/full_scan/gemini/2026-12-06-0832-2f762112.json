@@ -1,0 +1,97 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0832-2f762112",
+ "record_path": "conversations/2026-12-06-0832-2f762112.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:59:02-0800",
+   "seconds": 43.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "69e0e45531f325bd9df507767f1eaa93a049c23f6e3ccdd58a7796a6eea6e2a9",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 30,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"UtilityCreatures coverage re-judge round 3\",\n    \"sc_left_to_nature scene gap repairs\",\n    \"Feller sapling replanting test control\",\n    \"Digger spoil pit backfilling check\",\n    \"RimWorld WildPlantSpawner source verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/UtilityCreatures, on a re-judge: round 3.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/UtilityCreatures, on a re-judge: round 3. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking the two repaired gaps in the nature scene against the scene contract; both repairs read sound so far, now confirming the inventory ids.\",\n      \"line\": 51\n    }\n  ],\n  \"project_state\": \"The UtilityCreatures concept has passed its 20-scenario design exam and is in round 3 of automated coverage judging to verify two repaired proof-scene gaps in sc_left_to_nature.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6118a68dcbf9afe4e0404110ea9d134d537b8d77d801ae9bed11f578c3657251",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "UtilityCreatures coverage re-judge round 3",
+   "sc_left_to_nature scene gap repairs",
+   "Feller sapling replanting test control",
+   "Digger spoil pit backfilling check",
+   "RimWorld WildPlantSpawner source verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/UtilityCreatures, on a re-judge: round 3.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/UtilityCreatures, on a re-judge: round 3. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checking the two repaired gaps in the nature scene against the scene contract; both repairs read sound so far, now confirming the inventory ids.",
+    "line": 51
+   }
+  ],
+  "project_state": "The UtilityCreatures concept has passed its 20-scenario design exam and is in round 3 of automated coverage judging to verify two repaired proof-scene gaps in sc_left_to_nature."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:59:02-0800",
+ "seconds": 43.8,
+ "state": "good"
+}

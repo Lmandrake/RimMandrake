@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0446-c38d1065",
+ "record_path": "conversations/2026-12-06-0446-c38d1065.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:41:13-0800",
+   "seconds": 71.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6c2241223b585c29ceb35c044429910b62fec8d4c1418523fcf9470969911bde",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Fault of form (the class name); repairing and filing again.\", \"line\": 58},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But no program writes `version/preflight.json`. Every past one was written by a program a model wrote for that one mod. So each version lock now pauses the mod until someone runs Preflight by hand. Ignition paused the same way on 2026-12-02.\", \"line\": 76},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I've acknowledged incident maturation-20261206010108, written the owner's line and filed a ticket for the cause. The paused mod is running again and nothing needs the owner.\", \"line\": 73}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation.paused incident diagnosis\",\n  \"DirectSun preflight pause\",\n  \"slender commit preflight regression\",\n  \"RimFlow Conductor scheduled check\",\n  \"filing preflight launch ticket\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796532379]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Incident maturation.paused: the reading has already dropped back to 0 (04:42Z). Checking which mod was paused and why before I ack.\",\n   \"line\": 30\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The 2026-12-01 \\\"slender\\\" commit (6a6e084d37) removed the preflight steward and made the preflight exit a program read. Now checking what writes preflight.json.\",\n   \"line\": 44\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've acknowledged incident maturation-20261206010108, written the owner's line and filed a ticket for the cause. The paused mod is running again and nothing needs the owner.\",\n   \"line\": 73\n  }\n ],\n \"project_state\": \"The RimFlow pipeline is running automated Conductor incident checks on main with tight account runway (0.11, 41% of week left), and DirectSun 0.1.0 has resumed after a manual Preflight launch while a regression from the Dec 1 slender commit that stalls version-locked mods at Preflight awaits a design decision and pipeline fix.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "48739082dcc8154b8476527788f645b39b184a0df3abee541f65ecbbdc19a33f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Fault of form (the class name); repairing and filing again.",
+    "line": 58
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But no program writes `version/preflight.json`. Every past one was written by a program a model wrote for that one mod. So each version lock now pauses the mod until someone runs Preflight by hand. Ignition paused the same way on 2026-12-02.",
+    "line": 76
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've acknowledged incident maturation-20261206010108, written the owner's line and filed a ticket for the cause. The paused mod is running again and nothing needs the owner.",
+    "line": 73
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation.paused incident diagnosis",
+   "DirectSun preflight pause",
+   "slender commit preflight regression",
+   "RimFlow Conductor scheduled check",
+   "filing preflight launch ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796532379]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Incident maturation.paused: the reading has already dropped back to 0 (04:42Z). Checking which mod was paused and why before I ack.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "The 2026-12-01 \"slender\" commit (6a6e084d37) removed the preflight steward and made the preflight exit a program read. Now checking what writes preflight.json.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "I've acknowledged incident maturation-20261206010108, written the owner's line and filed a ticket for the cause. The paused mod is running again and nothing needs the owner.",
+    "line": 73
+   }
+  ],
+  "project_state": "The RimFlow pipeline is running automated Conductor incident checks on main with tight account runway (0.11, 41% of week left), and DirectSun 0.1.0 has resumed after a manual Preflight launch while a regression from the Dec 1 slender commit that stalls version-locked mods at Preflight awaits a design decision and pipeline fix."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:41:13-0800",
+ "seconds": 71.1,
+ "state": "good"
+}

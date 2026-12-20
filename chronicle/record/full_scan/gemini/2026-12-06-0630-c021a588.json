@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0630-c021a588",
+ "record_path": "conversations/2026-12-06-0630-c021a588.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:48:15-0800",
+   "seconds": 48.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6156029fb85c745ea97b374504ea2363765ca3ad4a78c4c82693a40d2a99ae19",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Inventory read. I'm now hunting gaps scene by scene; every gap I find is a `scenes.json`-only repair, so I'll apply those fixes and record them as `judge_fixed`.\", \"line\": 44},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 53},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"UtilityCreatures coverage judge review\",\n  \"proof-scene contract and gap analysis\",\n  \"judge fixes to scenes.json\",\n  \"refusal contract validation retry\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every Lukas turn is automated: a coverage-judge launch brief and a refusal-contract validator rejection.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Reading the concept's artifacts now; next is record.json's inventory, then the per-capability checklist.\", \"line\": 36},\n  {\"who\": \"agent\", \"text\": \"Inventory read. I'm now hunting gaps scene by scene; every gap I find is a `scenes.json`-only repair, so I'll apply those fixes and record them as `judge_fixed`.\", \"line\": 44},\n  {\"who\": \"user\", \"text\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 53}\n ],\n \"project_state\": \"The RimMandrake project's automated rimflow pipeline was running round-1 coverage judging on the UtilityCreatures concept, where the judge patched proof-scene gaps in scenes.json and resubmitted its verdict after an automated evidence-citation format rejection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b6856570d0de35dd4968bed5c713b94ebec0743a0a9ba04d360a70151ba87473",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Inventory read. I'm now hunting gaps scene by scene; every gap I find is a `scenes.json`-only repair, so I'll apply those fixes and record them as `judge_fixed`.",
+    "line": 44
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 53
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "UtilityCreatures coverage judge review",
+   "proof-scene contract and gap analysis",
+   "judge fixes to scenes.json",
+   "refusal contract validation retry"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is automated: a coverage-judge launch brief and a refusal-contract validator rejection.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the concept's artifacts now; next is record.json's inventory, then the per-capability checklist.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "Inventory read. I'm now hunting gaps scene by scene; every gap I find is a `scenes.json`-only repair, so I'll apply those fixes and record them as `judge_fixed`.",
+    "line": 44
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 53
+   }
+  ],
+  "project_state": "The RimMandrake project's automated rimflow pipeline was running round-1 coverage judging on the UtilityCreatures concept, where the judge patched proof-scene gaps in scenes.json and resubmitted its verdict after an automated evidence-citation format rejection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:48:15-0800",
+ "seconds": 48.0,
+ "state": "good"
+}

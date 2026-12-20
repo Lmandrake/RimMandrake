@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-24-1349-083274ba",
+ "record_path": "conversations/2026-11-24-1349-083274ba.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:16:06-0800",
+   "seconds": 902.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "3f6741345bdd51113b81b02862d917f37777886a3c5cee80b85bf416d24328d1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"3. **`sc_moat_walkers`: class HARNESS, repaired in 8eab92b6c2.** The scene ordered its colonist before the mod's reach labels caught up with the staged pour.\",\n      \"line\": 498\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"`sc_hung_bridge` failed on this run after passing the first time, so I'm diagnosing it.\",\n      \"line\": 431\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"With the planted fault (leaf stays down), 2 rows FAIL; on the real build, 6 of 6 PASS [measured].\",\n      \"line\": 498\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 90,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks in-game acceptance\",\n    \"Moat test harness repair\",\n    \"Intermittent bridge path failure\",\n    \"Visual regression checks\",\n    \"Acceptance evidence and exit\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a generated launch brief for a detached helper.\",\n    \"line\": 306\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I couldn't reproduce the `sc_hung_bridge` underpass failure in 3 fresh loads. I'm adding a diagnostic read for when it happens and looping.\",\n      \"line\": 444\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"With the planted fault (leaf stays down), 2 rows FAIL; on the real build, 6 of 6 PASS [measured].\",\n      \"line\": 498\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The record's remaining refusals are all about substance: `sc_hung_bridge` unresolved and `sc_walk` owed on ArchBig. The bridge is released, so I'm landing the record.\",\n      \"line\": 485\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 remained short of its acceptance exit with 27 of 29 checks passing, an unresolved bridge path failure, and a full-list check still owed on ArchBig.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "669de44ea01042fae21c1cff01dc9e8cc87ee2e5aa25268ad0b9a4ab84ad2480",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "3. **`sc_moat_walkers`: class HARNESS, repaired in 8eab92b6c2.** The scene ordered its colonist before the mod's reach labels caught up with the staged pour.",
+    "line": 498
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`sc_hung_bridge` failed on this run after passing the first time, so I'm diagnosing it.",
+    "line": 431
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "With the planted fault (leaf stays down), 2 rows FAIL; on the real build, 6 of 6 PASS [measured].",
+    "line": 498
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks in-game acceptance",
+   "Moat test harness repair",
+   "Intermittent bridge path failure",
+   "Visual regression checks",
+   "Acceptance evidence and exit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a generated launch brief for a detached helper.",
+   "line": 306
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I couldn't reproduce the `sc_hung_bridge` underpass failure in 3 fresh loads. I'm adding a diagnostic read for when it happens and looping.",
+    "line": 444
+   },
+   {
+    "who": "agent",
+    "text": "With the planted fault (leaf stays down), 2 rows FAIL; on the real build, 6 of 6 PASS [measured].",
+    "line": 498
+   },
+   {
+    "who": "agent",
+    "text": "The record's remaining refusals are all about substance: `sc_hung_bridge` unresolved and `sc_walk` owed on ArchBig. The bridge is released, so I'm landing the record.",
+    "line": 485
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 remained short of its acceptance exit with 27 of 29 checks passing, an unresolved bridge path failure, and a full-list check still owed on ArchBig."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:16:06-0800",
+ "seconds": 902.7,
+ "state": "good"
+}

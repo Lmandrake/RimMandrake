@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0334-46d92196",
+ "record_path": "conversations/2026-12-06-0334-46d92196.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:37:07-0800",
+   "seconds": 49.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "aadc06553ab502f846ff85cdc540429fdf03e0dda8ce13457403aa7235241d09",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"3. **The 10 unbuilt rows are now three fixer items, so they no longer wait on the stop lifting.** Each item's outcome check fails now (rc=1) and passes once its rows are built (rc=0 on a planted pass):\", \"line\": 141},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Decision: I can't reproduce the real tick's non-lift offline, so the robust route is the brief's own remedy — split the 10 unbuilt `mod_built` rows into named fixer items. Getting the row list.\", \"line\": 100},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Replay now shows the next tick launches a fixer on one of 3 road-back items. Filing the lesson, the steward note, and closing.\", \"line\": 129}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation dispatcher tick triage\",\n  \"unreproducible builder stop defect\",\n  \"WreckedMachines unbuilt rows fixer items\",\n  \"dispatcher replay and hunt filing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Stop is still in the state even though the earlier fix should have lifted it; checking where the tick decides `builder_stalled` before reaching the lift code.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Decision: I can't reproduce the real tick's non-lift offline, so the robust route is the brief's own remedy — split the 10 unbuilt `mod_built` rows into named fixer items. Getting the row list.\",\n   \"line\": 100\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"5. **Nothing needs the owner.** I moved no stage and voided no run. The steward note is on the ledger, and the lesson is at `0975e8816c`: a replay that lifts a stop doesn't prove the live tick will.\",\n   \"line\": 146\n  }\n ],\n \"project_state\": \"An automated maturation pipeline was managing the WreckedMachines mod, which had 10 unbuilt rows and 2 stale certificate rows, while an unreproducible dispatcher bug kept a stalled-builder stop active and triggered repeated triage runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "95b6da868006a3d6af958f4b9d6ff806bb4e3479a76e69f6854df9ecfa1c56fa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "3. **The 10 unbuilt rows are now three fixer items, so they no longer wait on the stop lifting.** Each item's outcome check fails now (rc=1) and passes once its rows are built (rc=0 on a planted pass):",
+    "line": 141
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Decision: I can't reproduce the real tick's non-lift offline, so the robust route is the brief's own remedy — split the 10 unbuilt `mod_built` rows into named fixer items. Getting the row list.",
+    "line": 100
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Replay now shows the next tick launches a fixer on one of 3 road-back items. Filing the lesson, the steward note, and closing.",
+    "line": 129
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation dispatcher tick triage",
+   "unreproducible builder stop defect",
+   "WreckedMachines unbuilt rows fixer items",
+   "dispatcher replay and hunt filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Stop is still in the state even though the earlier fix should have lifted it; checking where the tick decides `builder_stalled` before reaching the lift code.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "Decision: I can't reproduce the real tick's non-lift offline, so the robust route is the brief's own remedy — split the 10 unbuilt `mod_built` rows into named fixer items. Getting the row list.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "5. **Nothing needs the owner.** I moved no stage and voided no run. The steward note is on the ledger, and the lesson is at `0975e8816c`: a replay that lifts a stop doesn't prove the live tick will.",
+    "line": 146
+   }
+  ],
+  "project_state": "An automated maturation pipeline was managing the WreckedMachines mod, which had 10 unbuilt rows and 2 stale certificate rows, while an unreproducible dispatcher bug kept a stalled-builder stop active and triggered repeated triage runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:37:07-0800",
+ "seconds": 49.6,
+ "state": "good"
+}

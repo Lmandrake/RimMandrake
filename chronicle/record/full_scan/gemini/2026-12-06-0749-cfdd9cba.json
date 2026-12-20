@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0749-cfdd9cba",
+ "record_path": "conversations/2026-12-06-0749-cfdd9cba.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:53:30-0800",
+   "seconds": 58.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "604616e5b362446bf00ca85975d474fc03282cab1ec9d9d2707bab2d8b0114a9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- I filed `RIMMANDRAKE_REPAIR_RUNNER_HAND_PATH_FROZE_TICK`; the commit carrying it is published as 635f29e1c0. The fix it describes: the dispatch clone never keeps a \\\"hand\\\" file and always runs one commit's code, and a tick that dies on a code mismatch raises an alarm.\", \"line\": 113},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**Cause [measured]:** every tick died with `AttributeError: module 'form_fault' has no attribute 'landing'`.\", \"line\": 102},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The incident is handled: the Maturation Pipeline's dispatch tick crashed every minute from 22:32 to 23:47 PST and has been running normally again since 23:47:48. That tick finished at 23:53:18 PST and launched 2 builders, and no systemd unit was failed at 23:54 [measured].\", \"line\": 100}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation dispatch tick outage\",\n  \"verified overlay stale file bug\",\n  \"headless Conductor incident triage\",\n  \"ledger ticket filing and ack\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796543332]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found the mechanism: the dispatch clone's HEAD moves forward by `git reset <sha>` but its working tree keeps old file copies, so the tick ran stale code. Locating the resetting code.\",\n   \"line\": 41\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The incident is handled: the Maturation Pipeline's dispatch tick crashed every minute from 22:32 to 23:47 PST and has been running normally again since 23:47:48. That tick finished at 23:53:18 PST and launched 2 builders, and no systemd unit was failed at 23:54 [measured].\",\n   \"line\": 100\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- Someone, not me, put `form_fault.py` back to the right bytes at 23:47:44. I don't know who.\",\n   \"line\": 109\n  }\n ],\n \"project_state\": \"The automated RimFlow Maturation Pipeline had recovered from a 75-minute dispatch tick outage caused by a stale file in the dispatch clone's verified overlay, with the Conductor filing a follow-up repair ticket while the source of the stale edit and its recovery remained unknown.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "45885c32efd908bcb7626ae368b02f0b26095f7412031712257e3f771c8a6efe",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- I filed `RIMMANDRAKE_REPAIR_RUNNER_HAND_PATH_FROZE_TICK`; the commit carrying it is published as 635f29e1c0. The fix it describes: the dispatch clone never keeps a \"hand\" file and always runs one commit's code, and a tick that dies on a code mismatch raises an alarm.",
+    "line": 113
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Cause [measured]:** every tick died with `AttributeError: module 'form_fault' has no attribute 'landing'`.",
+    "line": 102
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The incident is handled: the Maturation Pipeline's dispatch tick crashed every minute from 22:32 to 23:47 PST and has been running normally again since 23:47:48. That tick finished at 23:53:18 PST and launched 2 builders, and no systemd unit was failed at 23:54 [measured].",
+    "line": 100
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation dispatch tick outage",
+   "verified overlay stale file bug",
+   "headless Conductor incident triage",
+   "ledger ticket filing and ack"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796543332]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found the mechanism: the dispatch clone's HEAD moves forward by `git reset <sha>` but its working tree keeps old file copies, so the tick ran stale code. Locating the resetting code.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "The incident is handled: the Maturation Pipeline's dispatch tick crashed every minute from 22:32 to 23:47 PST and has been running normally again since 23:47:48. That tick finished at 23:53:18 PST and launched 2 builders, and no systemd unit was failed at 23:54 [measured].",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "- Someone, not me, put `form_fault.py` back to the right bytes at 23:47:44. I don't know who.",
+    "line": 109
+   }
+  ],
+  "project_state": "The automated RimFlow Maturation Pipeline had recovered from a 75-minute dispatch tick outage caused by a stale file in the dispatch clone's verified overlay, with the Conductor filing a follow-up repair ticket while the source of the stale edit and its recovery remained unknown."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:53:30-0800",
+ "seconds": 58.2,
+ "state": "good"
+}

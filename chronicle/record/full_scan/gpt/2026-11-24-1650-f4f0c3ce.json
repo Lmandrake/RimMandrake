@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-24-1650-f4f0c3ce",
+ "record_path": "conversations/2026-11-24-1650-f4f0c3ce.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:46:04-0800",
+   "seconds": 899.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "60fa3b8dc67fa8d985bfac2abd230d0d0328dfddfd9d5d56cbda9b404a97da07",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The read is now retried, then reports that it could not look, and the tick waits instead of launching. Its tests were red on the old code and are green now.\", \"line\": 495},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The ENOMEM fix is committed locally with its pipeline checks green. Landing it hit a conflict in the generated calibration file, so I'm rebasing and regenerating that file.\", \"line\": 463},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The tier resolves now: 24 mods, none missing.\", \"line\": 494}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 95,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Maturation pipeline repair\",\n    \"ENOMEM mistaken for missing DLC\",\n    \"Walk build deployment\",\n    \"Acceptance evidence review\",\n    \"Shared game lock\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated detached-helper launch brief.\",\n    \"line\": 362\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Now tests first: write the tests, see them red on the parent, and then apply the code.\", \"line\": 441},\n    {\"who\": \"agent\", \"text\": \"Every last row of visit 6 is PASS. One earlier FAIL row carries no class, so I'm reading that before I close.\", \"line\": 477},\n    {\"who\": \"agent\", \"text\": \"A live tick taking the new wait is UNRUN.\", \"line\": 495}\n  ],\n  \"project_state\": \"ExplosiveKnockback had 56 passing acceptance checks but remained at in_game awaiting deployment to an occupied machine, while a pipeline defect misreporting memory errors as missing DLC was fixed.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "160de3600d648a2b4b66fbbc2b978277846e1f808d0c7d193f848f8df6be9613",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The read is now retried, then reports that it could not look, and the tick waits instead of launching. Its tests were red on the old code and are green now.",
+    "line": 495
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The ENOMEM fix is committed locally with its pipeline checks green. Landing it hit a conflict in the generated calibration file, so I'm rebasing and regenerating that file.",
+    "line": 463
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The tier resolves now: 24 mods, none missing.",
+    "line": 494
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 95,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Maturation pipeline repair",
+   "ENOMEM mistaken for missing DLC",
+   "Walk build deployment",
+   "Acceptance evidence review",
+   "Shared game lock"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated detached-helper launch brief.",
+   "line": 362
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Now tests first: write the tests, see them red on the parent, and then apply the code.",
+    "line": 441
+   },
+   {
+    "who": "agent",
+    "text": "Every last row of visit 6 is PASS. One earlier FAIL row carries no class, so I'm reading that before I close.",
+    "line": 477
+   },
+   {
+    "who": "agent",
+    "text": "A live tick taking the new wait is UNRUN.",
+    "line": 495
+   }
+  ],
+  "project_state": "ExplosiveKnockback had 56 passing acceptance checks but remained at in_game awaiting deployment to an occupied machine, while a pipeline defect misreporting memory errors as missing DLC was fixed."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:46:04-0800",
+ "seconds": 899.4,
+ "state": "good"
+}

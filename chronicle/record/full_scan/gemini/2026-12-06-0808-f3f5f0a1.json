@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0808-f3f5f0a1",
+ "record_path": "conversations/2026-12-06-0808-f3f5f0a1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:57:00-0800",
+   "seconds": 64.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "50fafb7286b9bbb8ec50719ad2b3e07ae444166c10148a44d157213ce70923dc",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"A new tool, `scenes/run_fresh_each.py`, runs each chain on a fresh map; it is tested on one chain.\", \"line\": 380},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Round 2 is published at f5ac4d914c. Deploying it to ArchBig. Then I rerun every chain without a pass on this build, in two batches.\", \"line\": 254},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Graffiti visit 1 has every check run and recorded, but its exit is not met. On the final build (9f730b4f70, ArchBig, graffiti_solo) 16 of 31 checks pass, 1 fails, and 14 are unmeasured [measured]. I left a LEFT OPEN note so a fresh session continues the visit.\", \"line\": 372},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"the beauty shown when you inspect a mark now equals the game's rounded Beauty stat (-10 against -9.5 before), and the paint designator refuses an order that would overlap another (painted 1 of 3 before, 3 of 3 now) [measured].\", \"line\": 375}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti mod in-game acceptance testing\",\n  \"Test scene and apparatus repairs\",\n  \"Paint designator and beauty fixes\",\n  \"Fresh-map test runner tool\",\n  \"Acceptance record validation and handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: I'm reproducing the paint-order failure by hand on the live map: a wall, one colonist, one order, and the job and marks read every 500 ticks.\",\n   \"line\": 86\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: the final build 9f730b4f70 is deployed on ArchBig. Starting the full run of all 31 checks, each on a fresh map, in two batches.\",\n   \"line\": 283\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Graffiti visit 1 has every check run and recorded, but its exit is not met. On the final build (9f730b4f70, ArchBig, graffiti_solo) 16 of 31 checks pass, 1 fails, and 14 are unmeasured [measured]. I left a LEFT OPEN note so a fresh session continues the visit.\",\n   \"line\": 372\n  }\n ],\n \"project_state\": \"The Graffiti mod is in automated in-game acceptance visit 1, where 22 test-apparatus faults and two mod bugs were repaired across three rounds, leaving 16 of 31 checks passing, 1 breach-bias bug failing, and 14 checks unmeasured for a follow-up session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "789c935789fc67d8b85fa318602553451529a19f0b66fb873977dcedd4967e9c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "A new tool, `scenes/run_fresh_each.py`, runs each chain on a fresh map; it is tested on one chain.",
+    "line": 380
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Round 2 is published at f5ac4d914c. Deploying it to ArchBig. Then I rerun every chain without a pass on this build, in two batches.",
+    "line": 254
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Graffiti visit 1 has every check run and recorded, but its exit is not met. On the final build (9f730b4f70, ArchBig, graffiti_solo) 16 of 31 checks pass, 1 fails, and 14 are unmeasured [measured]. I left a LEFT OPEN note so a fresh session continues the visit.",
+    "line": 372
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "the beauty shown when you inspect a mark now equals the game's rounded Beauty stat (-10 against -9.5 before), and the paint designator refuses an order that would overlap another (painted 1 of 3 before, 3 of 3 now) [measured].",
+    "line": 375
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 65,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti mod in-game acceptance testing",
+   "Test scene and apparatus repairs",
+   "Paint designator and beauty fixes",
+   "Fresh-map test runner tool",
+   "Acceptance record validation and handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: I'm reproducing the paint-order failure by hand on the live map: a wall, one colonist, one order, and the job and marks read every 500 ticks.",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "Status: the final build 9f730b4f70 is deployed on ArchBig. Starting the full run of all 31 checks, each on a fresh map, in two batches.",
+    "line": 283
+   },
+   {
+    "who": "agent",
+    "text": "Graffiti visit 1 has every check run and recorded, but its exit is not met. On the final build (9f730b4f70, ArchBig, graffiti_solo) 16 of 31 checks pass, 1 fails, and 14 are unmeasured [measured]. I left a LEFT OPEN note so a fresh session continues the visit.",
+    "line": 372
+   }
+  ],
+  "project_state": "The Graffiti mod is in automated in-game acceptance visit 1, where 22 test-apparatus faults and two mod bugs were repaired across three rounds, leaving 16 of 31 checks passing, 1 breach-bias bug failing, and 14 checks unmeasured for a follow-up session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:57:00-0800",
+ "seconds": 64.2,
+ "state": "good"
+}

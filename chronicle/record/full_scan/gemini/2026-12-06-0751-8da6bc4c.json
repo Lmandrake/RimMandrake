@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0751-8da6bc4c",
+ "record_path": "conversations/2026-12-06-0751-8da6bc4c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:55:02-0800",
+   "seconds": 91.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ba5ba58f164b747764973b9669c7839401364c5db0cdad6bccaf79f058c3b27a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Shade grid wired (mountain band, own-crown-aware light shade, \\\"mountain shade\\\" cause word). Now the three tuning rows in Mod Settings, then the Harmony patches for plants, panels and roof changes.\", \"line\": 86},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I stopped on the stop order (act ct_000679): your order moves this build to Gemini. The stop note is published on the item (`PUBLISHED 1aa23d2eb62`). No code is landed; all of it is still in the clone.\", \"line\": 113},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"70/70 offline green. Now recording red-seen runs (planted faults) for each decider in the edited Program.cs.\", \"line\": 104}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"DirectSun mountain shade implementation\",\n  \"light share Harmony patches\",\n  \"offline SelfTest suite\",\n  \"planted-fault red-seen verification\",\n  \"stop order handoff to Gemini\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Shade grid wired (mountain band, own-crown-aware light shade, \\\"mountain shade\\\" cause word). Now the three tuning rows in Mod Settings, then the Harmony patches for plants, panels and roof changes.\",\n   \"line\": 86\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"70/70 offline green. Now recording red-seen runs (planted faults) for each decider in the edited Program.cs.\",\n   \"line\": 104\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I stopped on the stop order (act ct_000679): your order moves this build to Gemini. The stop note is published on the item (`PUBLISHED 1aa23d2eb62`). No code is landed; all of it is still in the clone.\",\n   \"line\": 113\n  }\n ],\n \"project_state\": \"DirectSun's mountain shade, light-share Harmony patches, and Mod Settings were implemented and passing 70/70 offline SelfTest checks in an isolated clone, but the detached Claude run stopped mid-fault-testing on a reassignment order to Gemini with the code unlanded and in-game scene scripts still remaining.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0a0edf4e0141eb613b61d5afd29ba9178887dd2df9176f183c5267368645016d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Shade grid wired (mountain band, own-crown-aware light shade, \"mountain shade\" cause word). Now the three tuning rows in Mod Settings, then the Harmony patches for plants, panels and roof changes.",
+    "line": 86
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I stopped on the stop order (act ct_000679): your order moves this build to Gemini. The stop note is published on the item (`PUBLISHED 1aa23d2eb62`). No code is landed; all of it is still in the clone.",
+    "line": 113
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "70/70 offline green. Now recording red-seen runs (planted faults) for each decider in the edited Program.cs.",
+    "line": 104
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 35,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "DirectSun mountain shade implementation",
+   "light share Harmony patches",
+   "offline SelfTest suite",
+   "planted-fault red-seen verification",
+   "stop order handoff to Gemini"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Shade grid wired (mountain band, own-crown-aware light shade, \"mountain shade\" cause word). Now the three tuning rows in Mod Settings, then the Harmony patches for plants, panels and roof changes.",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "70/70 offline green. Now recording red-seen runs (planted faults) for each decider in the edited Program.cs.",
+    "line": 104
+   },
+   {
+    "who": "agent",
+    "text": "I stopped on the stop order (act ct_000679): your order moves this build to Gemini. The stop note is published on the item (`PUBLISHED 1aa23d2eb62`). No code is landed; all of it is still in the clone.",
+    "line": 113
+   }
+  ],
+  "project_state": "DirectSun's mountain shade, light-share Harmony patches, and Mod Settings were implemented and passing 70/70 offline SelfTest checks in an isolated clone, but the detached Claude run stopped mid-fault-testing on a reassignment order to Gemini with the code unlanded and in-game scene scripts still remaining."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:55:02-0800",
+ "seconds": 91.7,
+ "state": "good"
+}

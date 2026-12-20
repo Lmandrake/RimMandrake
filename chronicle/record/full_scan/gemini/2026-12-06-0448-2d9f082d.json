@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0448-2d9f082d",
+ "record_path": "conversations/2026-12-06-0448-2d9f082d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:41:38-0800",
+   "seconds": 72.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "881019cbd40303f0a2460cbe2967518afe5cf906896b3e20b2f3c5b34035990b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Row 1 green (PASS on the fix, red before on 20 defs and the stamp). Now the kernel fuzz for the autofarmer step and the lift rule, written before the kernel functions exist.\",\n      \"line\": 81\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publish refused: `selftest_game_lock.py` is red, red the same way on origin/main before my change, but the door says my change touches its input. Reading why.\",\n      \"line\": 405\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Both green: the lock query is back to 857 line events (red at 20642 before), and `selftest_control` passes, its snapshot-copy cases included. Landing both pipeline fixes in one publish.\",\n      \"line\": 444\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"WreckedMachines rule rows implementation\",\n    \"Refurbished blacklist and autofarmer scaling\",\n    \"Wreck lift guards and validation\",\n    \"Road-back double-launch pipeline fix\",\n    \"Game lock publish blocker fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Row 1 green (PASS on the fix, red before on 20 defs and the stamp). Now the kernel fuzz for the autofarmer step and the lift rule, written before the kernel functions exist.\",\n      \"line\": 81\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Publish refused: `selftest_game_lock.py` is red, red the same way on origin/main before my change, but the door says my change touches its input. Reading why.\",\n      \"line\": 405\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I filed two lessons: a lease token's pid belongs to the claim command, and red-seen must be re-recorded after a fresh reader's repair.\",\n      \"line\": 491\n    }\n  ],\n  \"project_state\": \"Four WreckedMachines rule rows are implemented, offline-tested, and landed with four live in-game checks still owed, while two agent-pipeline bugs (double-launching leased work-bundle items and a fleet-wide game-lock publish block) have been fixed and published.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "34490d5887ff6a10fef1519d3425f19613b14a3587e86b221bb74c4f63cd0558",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Row 1 green (PASS on the fix, red before on 20 defs and the stamp). Now the kernel fuzz for the autofarmer step and the lift rule, written before the kernel functions exist.",
+    "line": 81
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused: `selftest_game_lock.py` is red, red the same way on origin/main before my change, but the door says my change touches its input. Reading why.",
+    "line": 405
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Both green: the lock query is back to 857 line events (red at 20642 before), and `selftest_control` passes, its snapshot-copy cases included. Landing both pipeline fixes in one publish.",
+    "line": 444
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 35,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines rule rows implementation",
+   "Refurbished blacklist and autofarmer scaling",
+   "Wreck lift guards and validation",
+   "Road-back double-launch pipeline fix",
+   "Game lock publish blocker fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Row 1 green (PASS on the fix, red before on 20 defs and the stamp). Now the kernel fuzz for the autofarmer step and the lift rule, written before the kernel functions exist.",
+    "line": 81
+   },
+   {
+    "who": "agent",
+    "text": "Publish refused: `selftest_game_lock.py` is red, red the same way on origin/main before my change, but the door says my change touches its input. Reading why.",
+    "line": 405
+   },
+   {
+    "who": "agent",
+    "text": "I filed two lessons: a lease token's pid belongs to the claim command, and red-seen must be re-recorded after a fresh reader's repair.",
+    "line": 491
+   }
+  ],
+  "project_state": "Four WreckedMachines rule rows are implemented, offline-tested, and landed with four live in-game checks still owed, while two agent-pipeline bugs (double-launching leased work-bundle items and a fleet-wide game-lock publish block) have been fixed and published."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:41:38-0800",
+ "seconds": 72.9,
+ "state": "good"
+}

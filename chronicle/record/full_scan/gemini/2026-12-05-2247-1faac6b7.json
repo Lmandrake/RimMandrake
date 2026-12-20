@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-2247-1faac6b7",
+ "record_path": "conversations/2026-12-05-2247-1faac6b7.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:21:06-0800",
+   "seconds": 73.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "745329d73621955f47b7462cd7b03de667ea5fcb5307494a23e3edbac1395f8c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Vault art installed. Repointing the two vault texPath lines (base and wrecked) and updating the interim-art comment.\", \"line\": 317},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **The three blocked art fixes.** The art queue's rule (his, 2026-10-19) refuses a new render for anything that already has renders. Removing tank variant 02 instead needs his words or a Conductor act. `BACTA_TANK_ART_1` already waits on the same kind of question.\", \"line\": 416},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"All green (UtinniPatches, Cuisine, junk roster, Cold Storage 214/214, patch validator). Publishing the sheet, verdict, art list, vault art and the two def repoints.\", \"line\": 336}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 50,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Junk wreck roster art audit\",\n  \"Contact sheet and fresh art judging\",\n  \"Repointing Fall Line and Rakatan defs\",\n  \"Art pipeline queue and gate blocks\",\n  \"RimWorld 1.7 Assets.zip graphics skill fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The 1.7 `.dds.split` format is a custom layout (decodes to noise); I'll use the existing 1.6 extraction cache for vanilla sprites and label that on the sheet.\",\n   \"line\": 109\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The ticket's art half is done; the item stays open. Three art fixes are blocked by an art-queue rule and need a Conductor decision, and the live half waits for the game-work pause.\",\n   \"line\": 403\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**What the pipeline missed:** the Fall Line wrecks and the Rakatan vault had our own art on disk or in the art store for weeks, but their defs still drew vanilla textures.\",\n   \"line\": 419\n  }\n ],\n \"project_state\": \"Game work for StarWarsPatches is paused while autonomous RimWorld 1.7 art-pipeline tasks continue; the 128-def junk roster passed its art audit (120 kept, two Fall Line defs repointed to existing art, and six Fall-wreck redo jobs queued), leaving three art fixes blocked on Conductor rulings and the live in-game check waiting on the pause.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "369ed31dbf6f429f58a475169abc02482804f10590280b54f5225d37f0692fae",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Vault art installed. Repointing the two vault texPath lines (base and wrecked) and updating the interim-art comment.",
+    "line": 317
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **The three blocked art fixes.** The art queue's rule (his, 2026-10-19) refuses a new render for anything that already has renders. Removing tank variant 02 instead needs his words or a Conductor act. `BACTA_TANK_ART_1` already waits on the same kind of question.",
+    "line": 416
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All green (UtinniPatches, Cuisine, junk roster, Cold Storage 214/214, patch validator). Publishing the sheet, verdict, art list, vault art and the two def repoints.",
+    "line": 336
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 35,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Junk wreck roster art audit",
+   "Contact sheet and fresh art judging",
+   "Repointing Fall Line and Rakatan defs",
+   "Art pipeline queue and gate blocks",
+   "RimWorld 1.7 Assets.zip graphics skill fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The 1.7 `.dds.split` format is a custom layout (decodes to noise); I'll use the existing 1.6 extraction cache for vanilla sprites and label that on the sheet.",
+    "line": 109
+   },
+   {
+    "who": "agent",
+    "text": "The ticket's art half is done; the item stays open. Three art fixes are blocked by an art-queue rule and need a Conductor decision, and the live half waits for the game-work pause.",
+    "line": 403
+   },
+   {
+    "who": "agent",
+    "text": "**What the pipeline missed:** the Fall Line wrecks and the Rakatan vault had our own art on disk or in the art store for weeks, but their defs still drew vanilla textures.",
+    "line": 419
+   }
+  ],
+  "project_state": "Game work for StarWarsPatches is paused while autonomous RimWorld 1.7 art-pipeline tasks continue; the 128-def junk roster passed its art audit (120 kept, two Fall Line defs repointed to existing art, and six Fall-wreck redo jobs queued), leaving three art fixes blocked on Conductor rulings and the live in-game check waiting on the pause."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:21:06-0800",
+ "seconds": 73.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0911-04eab86a",
+ "record_path": "conversations/2026-12-06-0911-04eab86a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:02:15-0800",
+   "seconds": 79.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fde414311ab9ff17ffa568219d581218b22a739e48a368005fbda203547dce02",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I'm repairing the scene (one line in `_colony_rects`): the free cells move to the corridor row below the north steel wall, whose front face shows, and skip the door columns.\", \"line\": 53},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A second harness fault: `_load` waits for a `size` key that `jawa/map_info` never returns (the reply has `sizeX` and `sizeZ`), so every load reads as failed even though the map loaded [measured].\", \"line\": 61},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"`sc_visit_orders` passes on the repaired scene: 5 of 5 components [measured]. The repaired check now has to be seen failing on a planted fault, so I'm looking for an existing plant.\", \"line\": 69}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti in-game validation checks\",\n  \"Scene and reload wait fixes\",\n  \"Planted fault test verification\",\n  \"Breach lure mod fault diagnosis\",\n  \"Scarlands validation script fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"A second harness fault: `_load` waits for a `size` key that `jawa/map_info` never returns (the reply has `sizeX` and `sizeZ`), so every load reads as failed even though the map loaded [measured].\",\n   \"line\": 61\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The repaired check fails on the plant [measured]: with the plant, a second mark is charged and the two orders differ (-12 against -13). Now I'm restoring the real build.\",\n   \"line\": 83\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I ran all 12 share checks on ArchSmall, each alone on a fresh game, and recorded a row for each. One passes, one fails because of a mod fault, and 10 stay unmeasured until the visit driver publishes its scene repairs.\",\n   \"line\": 178\n  }\n ],\n \"project_state\": \"The Graffiti mod is in automated in-game validation via the RimMandrake pipeline, where one visit-order check now passes after scene and test-harness fixes, one breach-lure check uncovered a mod bug, and ten checks remain blocked on pending scene repairs (while a matching reload-wait harness bug was also fixed in Scarlands).\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1709bc27ad2917d87e3efc63e4fb1f666a398b4ecad1894bbf85ad678285e2ca",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I'm repairing the scene (one line in `_colony_rects`): the free cells move to the corridor row below the north steel wall, whose front face shows, and skip the door columns.",
+    "line": 53
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A second harness fault: `_load` waits for a `size` key that `jawa/map_info` never returns (the reply has `sizeX` and `sizeZ`), so every load reads as failed even though the map loaded [measured].",
+    "line": 61
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`sc_visit_orders` passes on the repaired scene: 5 of 5 components [measured]. The repaired check now has to be seen failing on a planted fault, so I'm looking for an existing plant.",
+    "line": 69
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti in-game validation checks",
+   "Scene and reload wait fixes",
+   "Planted fault test verification",
+   "Breach lure mod fault diagnosis",
+   "Scarlands validation script fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "A second harness fault: `_load` waits for a `size` key that `jawa/map_info` never returns (the reply has `sizeX` and `sizeZ`), so every load reads as failed even though the map loaded [measured].",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "The repaired check fails on the plant [measured]: with the plant, a second mark is charged and the two orders differ (-12 against -13). Now I'm restoring the real build.",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "I ran all 12 share checks on ArchSmall, each alone on a fresh game, and recorded a row for each. One passes, one fails because of a mod fault, and 10 stay unmeasured until the visit driver publishes its scene repairs.",
+    "line": 178
+   }
+  ],
+  "project_state": "The Graffiti mod is in automated in-game validation via the RimMandrake pipeline, where one visit-order check now passes after scene and test-harness fixes, one breach-lure check uncovered a mod bug, and ten checks remain blocked on pending scene repairs (while a matching reload-wait harness bug was also fixed in Scarlands)."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:02:15-0800",
+ "seconds": 79.7,
+ "state": "good"
+}

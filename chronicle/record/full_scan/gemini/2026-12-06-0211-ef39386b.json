@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0211-ef39386b",
+ "record_path": "conversations/2026-12-06-0211-ef39386b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:33:33-0800",
+   "seconds": 57.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "45e93766235792092729c77bd2ab7738b514e0cd3adaff364bd2ec9a666ee73c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"I fixed nothing in the mods: both tickets in the bundle are refused, because the owner holds GelatinousSlime. The real fault was in the ticket records, and I corrected it.\",\n   \"line\": 66\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The tickets are homed to `game:biome-cast`, not to GelatinousSlime. As a result, the dispatcher's hold check misses them. I'm confirming this before I correct the home.\",\n   \"line\": 46\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- I moved all six to their own mod homes (`c23aa94d2f`). The check now reads \\\"HELD BY OWNER\\\" for every one, so nothing will launch them until the hold lifts.\",\n   \"line\": 77\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GelatinousSlime owner hold ticket refusal\",\n  \"Workshop dispatcher hold check debugging\",\n  \"Rehoming misfiled held-mod tickets\",\n  \"Filing pipeline lesson and bundle state\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both tickets are live tests of GelatinousSlime, which the owner holds. I'm checking why the Workshop dispatcher launched them anyway.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed nothing in the mods: both tickets in the bundle are refused, because the owner holds GelatinousSlime. The real fault was in the ticket records, and I corrected it.\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- I changed no code: one bad filing pass is not enough reason to add a guard. I filed the trap as a lesson, landed with the bundle state file in `9eab009db2`.\",\n   \"line\": 78\n  }\n ],\n \"project_state\": \"The project is running an automated RimMandrake/Workshop ticket-dispatch pipeline while keeping GelatinousSlime and FeverWood on owner hold in favor of Pyrelands as the only active biome mod, and this session fixed six misfiled held-mod tickets so the dispatcher respects the hold.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "86fc3fce137b0621bc6c029a3d84d96b998ec30f77e14dc92a5b17fe457d4110",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I fixed nothing in the mods: both tickets in the bundle are refused, because the owner holds GelatinousSlime. The real fault was in the ticket records, and I corrected it.",
+    "line": 66
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The tickets are homed to `game:biome-cast`, not to GelatinousSlime. As a result, the dispatcher's hold check misses them. I'm confirming this before I correct the home.",
+    "line": 46
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- I moved all six to their own mod homes (`c23aa94d2f`). The check now reads \"HELD BY OWNER\" for every one, so nothing will launch them until the hold lifts.",
+    "line": 77
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GelatinousSlime owner hold ticket refusal",
+   "Workshop dispatcher hold check debugging",
+   "Rehoming misfiled held-mod tickets",
+   "Filing pipeline lesson and bundle state"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both tickets are live tests of GelatinousSlime, which the owner holds. I'm checking why the Workshop dispatcher launched them anyway.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "I fixed nothing in the mods: both tickets in the bundle are refused, because the owner holds GelatinousSlime. The real fault was in the ticket records, and I corrected it.",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "- I changed no code: one bad filing pass is not enough reason to add a guard. I filed the trap as a lesson, landed with the bundle state file in `9eab009db2`.",
+    "line": 78
+   }
+  ],
+  "project_state": "The project is running an automated RimMandrake/Workshop ticket-dispatch pipeline while keeping GelatinousSlime and FeverWood on owner hold in favor of Pyrelands as the only active biome mod, and this session fixed six misfiled held-mod tickets so the dispatcher respects the hold."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:33:33-0800",
+ "seconds": 57.4,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0408-c822b1de",
+ "record_path": "conversations/2026-12-06-0408-c822b1de.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:40:25-0800",
+   "seconds": 70.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "377d885f22f364c97305e7976ca9febb103757ab076f8e57bf802deced92fa7f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Tool selftests green on frozen fixtures. Now rewriting the smelter's judge record (`evidence/art/AutomatedSmelter.json`) to name the 16 new slot hashes and the blind judge records that kept them.\",\n   \"line\": 132\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"My first validation loop was wrong (bad argument, and `$?` was clobbered by the command substitution). Rerunning correctly.\",\n   \"line\": 107\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"All four green on origin/main. Filing the one lesson from this run, then closing the item.\",\n   \"line\": 206\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 50,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Wrecked Machines smelter cold art install\",\n  \"VFE Pristine smelter texture XML patch\",\n  \"Downscaling 2x masters to 1x sprites\",\n  \"Acceptance and frozen-fixture sprite selftests\",\n  \"Art ledger keeps and judge records\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Choosing the install size: the masters are 2x (256 px a cell); the mod's slots and the VFE donor are 1x. Checking the art-source tools for an existing 1x export.\",\n   \"line\": 47\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Tool selftests green on frozen fixtures. Now rewriting the smelter's judge record (`evidence/art/AutomatedSmelter.json`) to name the 16 new slot hashes and the blind judge records that kept them.\",\n   \"line\": 132\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Nothing was refused and the run needed no restart. Still owed: a look in a running game, at the next in-game visit of Wrecked Machines with the smelter on the map.\",\n   \"line\": 237\n  }\n ],\n \"project_state\": \"Wrecked Machines has an automated art-install, selftest, and fresh-reader review pipeline that just landed all 16 approved cold automated-smelter sprites (with a VFE Factory patch for the Pristine grade) on main offline, leaving lit fire layers for 0.2.0 and an in-game check still owed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4a59966acd89523102ff42eb43db697e726d91c14cbf13d748d932025bd33ba8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Tool selftests green on frozen fixtures. Now rewriting the smelter's judge record (`evidence/art/AutomatedSmelter.json`) to name the 16 new slot hashes and the blind judge records that kept them.",
+    "line": 132
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My first validation loop was wrong (bad argument, and `$?` was clobbered by the command substitution). Rerunning correctly.",
+    "line": 107
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All four green on origin/main. Filing the one lesson from this run, then closing the item.",
+    "line": 206
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 35,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wrecked Machines smelter cold art install",
+   "VFE Pristine smelter texture XML patch",
+   "Downscaling 2x masters to 1x sprites",
+   "Acceptance and frozen-fixture sprite selftests",
+   "Art ledger keeps and judge records"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Choosing the install size: the masters are 2x (256 px a cell); the mod's slots and the VFE donor are 1x. Checking the art-source tools for an existing 1x export.",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "Tool selftests green on frozen fixtures. Now rewriting the smelter's judge record (`evidence/art/AutomatedSmelter.json`) to name the 16 new slot hashes and the blind judge records that kept them.",
+    "line": 132
+   },
+   {
+    "who": "agent",
+    "text": "Nothing was refused and the run needed no restart. Still owed: a look in a running game, at the next in-game visit of Wrecked Machines with the smelter on the map.",
+    "line": 237
+   }
+  ],
+  "project_state": "Wrecked Machines has an automated art-install, selftest, and fresh-reader review pipeline that just landed all 16 approved cold automated-smelter sprites (with a VFE Factory patch for the Pristine grade) on main offline, leaving lit fire layers for 0.2.0 and an in-game check still owed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:40:25-0800",
+ "seconds": 70.9,
+ "state": "good"
+}

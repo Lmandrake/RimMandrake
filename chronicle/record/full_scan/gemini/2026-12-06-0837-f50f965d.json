@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0837-f50f965d",
+ "record_path": "conversations/2026-12-06-0837-f50f965d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:00:09-0800",
+   "seconds": 106.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1f734d15707481807057dfc8f2c0166b0ef7ec20e306927a4f997d607233c21e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"It adds one setting that makes the tick send a mod's offline build to Gemini instead of starting a Claude builder. I did this move by hand twice tonight, after the previous window did it for DirectSun and FlowWorks.\", \"line\": 155},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The 3:03 AM wake found that both Gemini fixes had landed, and that the pipeline tick had put a Claude builder on Ignition at 2:08 AM. I stopped that builder and am moving the builds to Gemini; the result of the Explosive Knockback hand-over is still pending.\", \"line\": 149},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"The new Gemini-builds setting failed on its first real use: 50 seconds after I set it, the tick filed a new Ignition build ticket and a Claude builder took it at 4:42 AM PST.\", \"line\": 236},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **DirectSun finished its offline build on Gemini** at 1:24 AM (landed at `fd4d5a2ef2`, ticket closed).\", \"line\": 107}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 10, \"pipeline\": 90, \"hardware\": 0, \"other\": 0},\n \"topics\": [\"Routing mod builds to Gemini\", \"Fixing pipeline preflight and idle checks\", \"Overnight Conductor status and triage\", \"Claude account quota management\", \"Advancing four new mod versions\"],\n \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"Status of advancing mods. Especially new versions just started.\", \"line\": 54},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Status of advancing mods. Especially new versions just started.\", \"line\": 54},\n  {\"who\": \"agent\", \"text\": \"The idle check woke this window at 1:03 AM PST with three findings. Two were false and one was a real pipeline gap; both fixes are filed and queued for Gemini, and neither has started.\", \"line\": 42},\n  {\"who\": \"agent\", \"text\": \"The new Gemini-builds setting failed on its first real use: 50 seconds after I set it, the tick filed a new Ignition build ticket and a Claude builder took it at 4:42 AM PST.\", \"line\": 236}\n ],\n \"project_state\": \"Multiple mods were advancing through automated overnight builds and in-game testing while the Conductor shifted offline builds from Claude to Gemini to preserve Claude quota, landing preflight and evidence-row fixes while awaiting a repair for the new Gemini build-provider setting.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b17fac252433e799a28f52e6cfc86746e7d796d7e7057615ae9057c706fe0743",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "It adds one setting that makes the tick send a mod's offline build to Gemini instead of starting a Claude builder. I did this move by hand twice tonight, after the previous window did it for DirectSun and FlowWorks.",
+    "line": 155
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The 3:03 AM wake found that both Gemini fixes had landed, and that the pipeline tick had put a Claude builder on Ignition at 2:08 AM. I stopped that builder and am moving the builds to Gemini; the result of the Explosive Knockback hand-over is still pending.",
+    "line": 149
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The new Gemini-builds setting failed on its first real use: 50 seconds after I set it, the tick filed a new Ignition build ticket and a Claude builder took it at 4:42 AM PST.",
+    "line": 236
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **DirectSun finished its offline build on Gemini** at 1:24 AM (landed at `fd4d5a2ef2`, ticket closed).",
+    "line": 107
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Routing mod builds to Gemini",
+   "Fixing pipeline preflight and idle checks",
+   "Overnight Conductor status and triage",
+   "Claude account quota management",
+   "Advancing four new mod versions"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Status of advancing mods. Especially new versions just started.",
+   "line": 54
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Status of advancing mods. Especially new versions just started.",
+    "line": 54
+   },
+   {
+    "who": "agent",
+    "text": "The idle check woke this window at 1:03 AM PST with three findings. Two were false and one was a real pipeline gap; both fixes are filed and queued for Gemini, and neither has started.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "The new Gemini-builds setting failed on its first real use: 50 seconds after I set it, the tick filed a new Ignition build ticket and a Claude builder took it at 4:42 AM PST.",
+    "line": 236
+   }
+  ],
+  "project_state": "Multiple mods were advancing through automated overnight builds and in-game testing while the Conductor shifted offline builds from Claude to Gemini to preserve Claude quota, landing preflight and evidence-row fixes while awaiting a repair for the new Gemini build-provider setting."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:00:09-0800",
+ "seconds": 106.7,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0401-43c352f8",
+ "record_path": "conversations/2026-12-06-0401-43c352f8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:37:39-0800",
+   "seconds": 45.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1f97470c6ec16f9220f421b2a09761236e646e1c5019625605f73ca704f618d2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Closing the one stale ticket I found (Hesuun/Tarnn art was installed and approved, ticket still \\\"proposed\\\").\", \"line\": 41},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**Raise with him first:** the lukas account will run out at about 5:20 AM PST Sunday. It has 44% of its weekly quota left and is burning 4.49% per hour [measured, ops_watch 03:53Z]. No other account can take over:\", \"line\": 54},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor 20:00 scheduled check\",\n  \"Weekly account quota runway warning\",\n  \"Closing stale Hesuun/Tarnn art ticket\",\n  \"Rulings, canon, and digest audit\",\n  \"Open mod pause incident review\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796529673]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Closing the one stale ticket I found (Hesuun/Tarnn art was installed and approved, ticket still \\\"proposed\\\").\",\n   \"line\": 41\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Raise with him first:** the lukas account will run out at about 5:20 AM PST Sunday. It has 44% of its weekly quota left and is burning 4.49% per hour [measured, ops_watch 03:53Z]. No other account can take over:\",\n   \"line\": 54\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Cutting work is the window's call; letting steven in is his. The open accounts incident (`accounts-20261123022952`) tracks this.\",\n   \"line\": 59\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is running routine Conductor health checks with clean canon, ticketed rulings, and approved Hesuun/Tarnn art, while facing imminent weekly quota exhaustion on the active lukas account with no fallback account available and one unresolved mod-pause incident.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0a53a8b3e252d9495631221076c44d4a78bdeb762cc003a526b55066dfa71963",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Closing the one stale ticket I found (Hesuun/Tarnn art was installed and approved, ticket still \"proposed\").",
+    "line": 41
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Raise with him first:** the lukas account will run out at about 5:20 AM PST Sunday. It has 44% of its weekly quota left and is burning 4.49% per hour [measured, ops_watch 03:53Z]. No other account can take over:",
+    "line": 54
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor 20:00 scheduled check",
+   "Weekly account quota runway warning",
+   "Closing stale Hesuun/Tarnn art ticket",
+   "Rulings, canon, and digest audit",
+   "Open mod pause incident review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796529673]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Closing the one stale ticket I found (Hesuun/Tarnn art was installed and approved, ticket still \"proposed\").",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "**Raise with him first:** the lukas account will run out at about 5:20 AM PST Sunday. It has 44% of its weekly quota left and is burning 4.49% per hour [measured, ops_watch 03:53Z]. No other account can take over:",
+    "line": 54
+   },
+   {
+    "who": "agent",
+    "text": "Cutting work is the window's call; letting steven in is his. The open accounts incident (`accounts-20261123022952`) tracks this.",
+    "line": 59
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running routine Conductor health checks with clean canon, ticketed rulings, and approved Hesuun/Tarnn art, while facing imminent weekly quota exhaustion on the active lukas account with no fallback account available and one unresolved mod-pause incident."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:37:39-0800",
+ "seconds": 45.4,
+ "state": "good"
+}

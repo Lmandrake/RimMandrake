@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-24-1816-2d9e542d",
+ "record_path": "conversations/2026-11-24-1816-2d9e542d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:01:02-0800",
+   "seconds": 898.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "6162a6a0e82deadc3578e0fada4eedf0196b10af98dd1720e587cca21d535ab7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"on the full list, an uninstalled mod is now a NOTE unless it is ours, the bridge or Harmony, or a listed mod needs it.\",\n      \"line\": 187\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"7 test rows were red before the fix and all 74 pass after it; all 8 planted faults were caught.\",\n      \"line\": 188\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The NO-GO was wrong.\",\n      \"line\": 185\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The fix holds: 74 of 74 tests pass, all eight planted faults were caught, and these two checks now read GREEN on the real full list.\",\n      \"line\": 178\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"False preflight NO-GO\",\n    \"Uninstalled mod handling\",\n    \"Launch sequencing\",\n    \"Regression and mutation tests\",\n    \"Automated item closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole input is a generated List Pipeline Shape brief for a detached helper.\",\n    \"line\": 97\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fix holds: 74 of 74 tests pass, all eight planted faults were caught, and these two checks now read GREEN on the real full list.\",\n      \"line\": 178\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I added no launch gate. The lesson and the rule \\\"read the verdict before you send the launch\\\" are filed.\",\n      \"line\": 186\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"a whole full-list preflight reading GREEN, and L04 on a running game, because Pyrelands visit 9 holds ArchBig.\",\n      \"line\": 189\n    }\n  ],\n  \"project_state\": \"The false preflight rejection was fixed and the item closed with passing regression and mutation tests, while complete preflight and running-game validation remained unproven.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0ba6a4351a85f549e2494ec8f5fd9d2ec8737dc12781ba138361a5ed09ff422d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "on the full list, an uninstalled mod is now a NOTE unless it is ours, the bridge or Harmony, or a listed mod needs it.",
+    "line": 187
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "7 test rows were red before the fix and all 74 pass after it; all 8 planted faults were caught.",
+    "line": 188
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The NO-GO was wrong.",
+    "line": 185
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The fix holds: 74 of 74 tests pass, all eight planted faults were caught, and these two checks now read GREEN on the real full list.",
+    "line": 178
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "False preflight NO-GO",
+   "Uninstalled mod handling",
+   "Launch sequencing",
+   "Regression and mutation tests",
+   "Automated item closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole input is a generated List Pipeline Shape brief for a detached helper.",
+   "line": 97
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The fix holds: 74 of 74 tests pass, all eight planted faults were caught, and these two checks now read GREEN on the real full list.",
+    "line": 178
+   },
+   {
+    "who": "agent",
+    "text": "I added no launch gate. The lesson and the rule \"read the verdict before you send the launch\" are filed.",
+    "line": 186
+   },
+   {
+    "who": "agent",
+    "text": "a whole full-list preflight reading GREEN, and L04 on a running game, because Pyrelands visit 9 holds ArchBig.",
+    "line": 189
+   }
+  ],
+  "project_state": "The false preflight rejection was fixed and the item closed with passing regression and mutation tests, while complete preflight and running-game validation remained unproven."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:01:02-0800",
+ "seconds": 898.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0556-6902af3d",
+ "record_path": "conversations/2026-12-06-0556-6902af3d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:44:47-0800",
+   "seconds": 65.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d35643e5cd8d4e7670b6573d65b2b9a5deb581a4f9dab2f06b92384e7b51c8de",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Each case was also seen to fail on a deliberately planted bug. These \\\"red-seen\\\" records cover every deciding test in the edited test file, and I recorded them again after the fresh reader's edit (`453f9402fb`).\", \"line\": 178},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"`selftest_make_test_table.py` assumed `C_settings_defaults` was still unwritten, so writing that case broke it. It now reads which tests are unwritten from the table itself. It passes on the real table maker and fails on a planted fault.\", \"line\": 186},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All six bars in this batch now have checks that run. Across DirectSun, the bars not runnable went from 30 to 16, measured with `maturation.py next DirectSun`; the other 16 are later batches' work. None of the new in-game scenes has run in a game yet.\", \"line\": 169}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"DirectSun mod settings changes\",\n  \"Creature Behaviors DLL build\",\n  \"Offline C# settings tests\",\n  \"DirectSun in-game test scenes\",\n  \"Fake-game scene smoke testing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Upgrading the throwaway fake game so each scene's code path runs end to end offline (smoke test only, not a verdict).\",\n   \"line\": 117\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All six bars in this batch now have checks that run. Across DirectSun, the bars not runnable went from 30 to 16, measured with `maturation.py next DirectSun`; the other 16 are later batches' work. None of the new in-game scenes has run in a game yet.\",\n   \"line\": 169\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"One typo in the first commit message: it says \\\"Designer_Build.Visible\\\" where it should say \\\"Designator_Build.Visible\\\". The commit is published, so I left the message as it is.\",\n   \"line\": 193\n  }\n ],\n \"project_state\": \"DirectSun is mid-build under automated detached workers: its settings changes, rebuilt Creature Behaviors DLL, offline C# tests (67/67 passing), and five smoke-tested scene scripts have landed (cutting unrunnable bars from 30 to 16), while later feature batches, live in-game scene runs, and the final build census remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b91149d1c099380de02fff0823c94d9fa59c334109e095f18245b3191735beb7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Each case was also seen to fail on a deliberately planted bug. These \"red-seen\" records cover every deciding test in the edited test file, and I recorded them again after the fresh reader's edit (`453f9402fb`).",
+    "line": 178
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`selftest_make_test_table.py` assumed `C_settings_defaults` was still unwritten, so writing that case broke it. It now reads which tests are unwritten from the table itself. It passes on the real table maker and fails on a planted fault.",
+    "line": 186
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All six bars in this batch now have checks that run. Across DirectSun, the bars not runnable went from 30 to 16, measured with `maturation.py next DirectSun`; the other 16 are later batches' work. None of the new in-game scenes has run in a game yet.",
+    "line": 169
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 60,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "DirectSun mod settings changes",
+   "Creature Behaviors DLL build",
+   "Offline C# settings tests",
+   "DirectSun in-game test scenes",
+   "Fake-game scene smoke testing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Upgrading the throwaway fake game so each scene's code path runs end to end offline (smoke test only, not a verdict).",
+    "line": 117
+   },
+   {
+    "who": "agent",
+    "text": "All six bars in this batch now have checks that run. Across DirectSun, the bars not runnable went from 30 to 16, measured with `maturation.py next DirectSun`; the other 16 are later batches' work. None of the new in-game scenes has run in a game yet.",
+    "line": 169
+   },
+   {
+    "who": "agent",
+    "text": "One typo in the first commit message: it says \"Designer_Build.Visible\" where it should say \"Designator_Build.Visible\". The commit is published, so I left the message as it is.",
+    "line": 193
+   }
+  ],
+  "project_state": "DirectSun is mid-build under automated detached workers: its settings changes, rebuilt Creature Behaviors DLL, offline C# tests (67/67 passing), and five smoke-tested scene scripts have landed (cutting unrunnable bars from 30 to 16), while later feature batches, live in-game scene runs, and the final build census remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:44:47-0800",
+ "seconds": 65.8,
+ "state": "good"
+}

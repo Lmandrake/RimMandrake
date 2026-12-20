@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0300-f23cf609",
+ "record_path": "conversations/2026-12-06-0300-f23cf609.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:36:17-0800",
+   "seconds": 83.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e21c7f8d81658b8b536a70b6ac2afc13b1576900fe76d4b7e34d3719cdd57426",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"3. For the Pyrelands pieces with no home: lean towards growing Ignition 0.2.0, or leaving them in Pyrelands? I lean to Ignition for the firefoam, because fire suppression is physics, and to Pyrelands for the soil bonus, because that is biome data.\",\n      \"line\": 334\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"DirectSun's builder is now launched, WreckedMachines' four rule rows are landed, and Graffiti is switched off by its repair run until the pipeline's own code catches up.\",\n      \"line\": 500\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"You should be thinking with higher effort. I said to make this window's default effort medium from now on... yet you currently show low.\",\n      \"line\": 377\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The Work Desktop worker is up and talking, the routing worker has started, and Graffiti is switched on again.\",\n      \"line\": 644\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 65,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"DirectSun readiness and preflight repairs\",\n    \"Ignition handoff and Utility Creatures design\",\n    \"Claude and Gemini account routing\",\n    \"Augur graph bug and effort default\",\n    \"Work Desktop worker and machine load\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"[I am back, at the keyboard]\",\n    \"line\": 286\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Wait. If Ignition is resting at 0.1.0, let's now go back and look at all the mods that were waiting on it! [I am back, at the keyboard] MANY mods needed to port their own flame, smoke, or air effects to it.\",\n      \"line\": 286\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"You should be thinking with higher effort. I said to make this window's default effort medium from now on... yet you currently show low.\",\n      \"line\": 377\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"DirectSun left Preflight and stands at the offline build, but its builder has not launched: the pipeline cannot read DirectSun's new test table. The fix is written up but not started, because both machines refuse a launch right now.\",\n      \"line\": 231\n    }\n  ],\n  \"project_state\": \"An automated multi-machine agent fleet is actively advancing several RimWorld mods (DirectSun, Graffiti, WreckedMachines, FlowWorks, Utility Creatures, and Ignition 0.1.0 handoffs) while contending with pipeline bugs, overloaded hosts, low disk space, and a tightening Claude weekly quota being rebalanced toward Gemini and Steven's account.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "efd0f085ef12d7373473c57fd73915273690864dd3365fc4a332ecfa9ab40dea",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "3. For the Pyrelands pieces with no home: lean towards growing Ignition 0.2.0, or leaving them in Pyrelands? I lean to Ignition for the firefoam, because fire suppression is physics, and to Pyrelands for the soil bonus, because that is biome data.",
+    "line": 334
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "DirectSun's builder is now launched, WreckedMachines' four rule rows are landed, and Graffiti is switched off by its repair run until the pipeline's own code catches up.",
+    "line": 500
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "You should be thinking with higher effort. I said to make this window's default effort medium from now on... yet you currently show low.",
+    "line": 377
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Work Desktop worker is up and talking, the routing worker has started, and Graffiti is switched on again.",
+    "line": 644
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 5,
+   "pipeline": 65,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "DirectSun readiness and preflight repairs",
+   "Ignition handoff and Utility Creatures design",
+   "Claude and Gemini account routing",
+   "Augur graph bug and effort default",
+   "Work Desktop worker and machine load"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "[I am back, at the keyboard]",
+   "line": 286
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Wait. If Ignition is resting at 0.1.0, let's now go back and look at all the mods that were waiting on it! [I am back, at the keyboard] MANY mods needed to port their own flame, smoke, or air effects to it.",
+    "line": 286
+   },
+   {
+    "who": "user",
+    "text": "You should be thinking with higher effort. I said to make this window's default effort medium from now on... yet you currently show low.",
+    "line": 377
+   },
+   {
+    "who": "agent",
+    "text": "DirectSun left Preflight and stands at the offline build, but its builder has not launched: the pipeline cannot read DirectSun's new test table. The fix is written up but not started, because both machines refuse a launch right now.",
+    "line": 231
+   }
+  ],
+  "project_state": "An automated multi-machine agent fleet is actively advancing several RimWorld mods (DirectSun, Graffiti, WreckedMachines, FlowWorks, Utility Creatures, and Ignition 0.1.0 handoffs) while contending with pipeline bugs, overloaded hosts, low disk space, and a tightening Claude weekly quota being rebalanced toward Gemini and Steven's account."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:36:17-0800",
+ "seconds": 83.9,
+ "state": "good"
+}

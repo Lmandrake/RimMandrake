@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0632-471a3510",
+ "record_path": "conversations/2026-12-06-0632-471a3510.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:49:20-0800",
+   "seconds": 64.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f26d70e77f33e3bfb4f74c3e47db527cce43e5fda9e8c96695575e53ebcc4c43",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**Tests:** six new cases, red on the parent code and green after, with 17 mutants all killed; the `pipe why` addition has its own test, red then green. The neighbouring test suites pass.\", \"line\": 414},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The tick's clone `/home/mandrake/rm/dispatch` is 134 commits behind origin, so the ticket lane still runs old code. Finding why its sync does not move it.\", \"line\": 237},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The ticket lane now keeps Claude for mod builds, and the switch is on.\", \"line\": 384}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Routing list tickets to Gemini\",\n  \"Reserving Claude for mod builds\",\n  \"Mutation testing and pipeline selftests\",\n  \"Adding ticket support to pipe why\",\n  \"Verifying live dispatch tick sync\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All 17 mutants killed (one per routing case, plus the gate, send, brief, onboard, listing, try count and switch default). Writing a progress note, then running the neighbouring suites.\",\n   \"line\": 148\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`./pipe why` only knows mods. The brief asks that it show a held ticket's reason too, so I add a ticket form to `control.why`, test first. Checking that file's page and tests.\",\n   \"line\": 312\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The ticket lane now keeps Claude for mod builds, and the switch is on. I read one tick on the new code: it made no Claude run on ordinary list work, but Gemini took nothing either. The machine's load line was shut, so 12 list tickets and the old-ticket bundles are waiting.\",\n   \"line\": 384\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline is running autonomously across multiple AI providers with strict selftests and live timers, and now routes ordinary offline list tickets to Gemini to conserve Claude capacity for mod builds, though high machine load currently holds list tickets in waiting.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "db142348e9f05871b1c80f5fb46bedeb8d251162ffcda6e2eb113de4d4d784fa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Tests:** six new cases, red on the parent code and green after, with 17 mutants all killed; the `pipe why` addition has its own test, red then green. The neighbouring test suites pass.",
+    "line": 414
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The tick's clone `/home/mandrake/rm/dispatch` is 134 commits behind origin, so the ticket lane still runs old code. Finding why its sync does not move it.",
+    "line": 237
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The ticket lane now keeps Claude for mod builds, and the switch is on.",
+    "line": 384
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Routing list tickets to Gemini",
+   "Reserving Claude for mod builds",
+   "Mutation testing and pipeline selftests",
+   "Adding ticket support to pipe why",
+   "Verifying live dispatch tick sync"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 17 mutants killed (one per routing case, plus the gate, send, brief, onboard, listing, try count and switch default). Writing a progress note, then running the neighbouring suites.",
+    "line": 148
+   },
+   {
+    "who": "agent",
+    "text": "`./pipe why` only knows mods. The brief asks that it show a held ticket's reason too, so I add a ticket form to `control.why`, test first. Checking that file's page and tests.",
+    "line": 312
+   },
+   {
+    "who": "agent",
+    "text": "The ticket lane now keeps Claude for mod builds, and the switch is on. I read one tick on the new code: it made no Claude run on ordinary list work, but Gemini took nothing either. The machine's load line was shut, so 12 list tickets and the old-ticket bundles are waiting.",
+    "line": 384
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is running autonomously across multiple AI providers with strict selftests and live timers, and now routes ordinary offline list tickets to Gemini to conserve Claude capacity for mod builds, though high machine load currently holds list tickets in waiting."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:49:20-0800",
+ "seconds": 64.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0545-a240adc6",
+ "record_path": "conversations/2026-12-06-0545-a240adc6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:43:41-0800",
+   "seconds": 75.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "14cb3ec2e626223a30db3a77add89c779f72a05b89e43693117fb6f2ffea6a5e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All four new tests red. Now the code change in `codex_lane.py`.\", \"line\": 112},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The door refused one thing: my cap test reads `list_dispatch.json` by name. Switching it to `list_dispatch.load_cfg()`, the way the test harness already reads the config.\", \"line\": 152},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"3. Cap raised 2 → 4: measured jobs hold about 1 GiB of real memory, not 6–12.5 GB.\", \"line\": 257}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gemini-first lane routing\",\n  \"Machinery reviews moved to Gemini\",\n  \"Graphics exclusion kept on Codex\",\n  \"Gemini cgroup memory peak measurement\",\n  \"Raising Gemini job cap\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The only ## Lukas turn is an automated launcher prompt for a detached RimMandrake helper.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Measured: of 7.2 GB charged to that live Gemini unit, only 0.34 GB is anonymous memory; 6.6 GB is reclaimable file cache. Now finding the machine's memory line.\",\n   \"line\": 72\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All green. Planting a fault to confirm the graphics test goes red when the exclusion is removed.\",\n   \"line\": 120\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The change is live on the runner, but no Gemini job has run under it yet. The first tick after it (10:15 PM PST) sent nothing to Gemini or Codex: Archmagi's load was 25.1 against its line of 17.5.\",\n   \"line\": 222\n  }\n ],\n \"project_state\": \"The project's autonomous RimMandrake dispatch pipeline is actively widening Gemini-first routing to include machinery reviews while keeping graphics on Codex and raising the Gemini concurrency cap from 2 to 4, though high host load on Archmagi and a queue without test-checked lane tickets have kept any live Gemini job from running under the new rule yet.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3767e3e84262e9cfb04de451713c1c50e359dcc7bfc553f9382d5f6823565778",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All four new tests red. Now the code change in `codex_lane.py`.",
+    "line": 112
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The door refused one thing: my cap test reads `list_dispatch.json` by name. Switching it to `list_dispatch.load_cfg()`, the way the test harness already reads the config.",
+    "line": 152
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "3. Cap raised 2 → 4: measured jobs hold about 1 GiB of real memory, not 6–12.5 GB.",
+    "line": 257
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Gemini-first lane routing",
+   "Machinery reviews moved to Gemini",
+   "Graphics exclusion kept on Codex",
+   "Gemini cgroup memory peak measurement",
+   "Raising Gemini job cap"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only ## Lukas turn is an automated launcher prompt for a detached RimMandrake helper.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Measured: of 7.2 GB charged to that live Gemini unit, only 0.34 GB is anonymous memory; 6.6 GB is reclaimable file cache. Now finding the machine's memory line.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "All green. Planting a fault to confirm the graphics test goes red when the exclusion is removed.",
+    "line": 120
+   },
+   {
+    "who": "agent",
+    "text": "The change is live on the runner, but no Gemini job has run under it yet. The first tick after it (10:15 PM PST) sent nothing to Gemini or Codex: Archmagi's load was 25.1 against its line of 17.5.",
+    "line": 222
+   }
+  ],
+  "project_state": "The project's autonomous RimMandrake dispatch pipeline is actively widening Gemini-first routing to include machinery reviews while keeping graphics on Codex and raising the Gemini concurrency cap from 2 to 4, though high host load on Archmagi and a queue without test-checked lane tickets have kept any live Gemini job from running under the new rule yet."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:43:41-0800",
+ "seconds": 75.3,
+ "state": "good"
+}

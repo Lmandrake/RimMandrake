@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0034-85a44cf7",
+ "record_path": "conversations/2026-12-06-0034-85a44cf7.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:25:41-0800",
+   "seconds": 50.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b596a6ef386ce49042b86c6ddb42e095408170cc7feba3ee2045ac47b1884f30",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Graffiti concept coverage re-judge\",\n    \"lived-in soak test verification\",\n    \"colonist graffiti mood debuff shape\",\n    \"round 5 gap repair check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 5.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 5. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them. You judge ONLY what is below.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"The soak now reads each colonist on their own, but its pass test is 'stays below the control's standing tax', and the control is painting forced every hour. So a colonist who carries a standing graffiti mood penalty every day, smaller than the forced maximum, passes.\",\n      \"line\": 21\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- `Bash — cd /home/mandrake/rm/runs/clones/RIMMANDRAKE_RETAKE_GRAFFITI_EXAM_AFTER_LOCKED_CHANGE_R...`\",\n      \"line\": 40\n    }\n  ],\n  \"project_state\": \"The RimMandrake Graffiti concept is in round 5 of automated coverage re-judging to verify a fix to the lived-in soak acceptance scene for the stories_not_tax requirement, with raider-pressure and site-settings items still pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bda32d0f749a44971543b0aca7249e33ffa829aa66d7015308747306df7477d1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti concept coverage re-judge",
+   "lived-in soak test verification",
+   "colonist graffiti mood debuff shape",
+   "round 5 gap repair check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 5.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 5. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them. You judge ONLY what is below.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "The soak now reads each colonist on their own, but its pass test is 'stays below the control's standing tax', and the control is painting forced every hour. So a colonist who carries a standing graffiti mood penalty every day, smaller than the forced maximum, passes.",
+    "line": 21
+   },
+   {
+    "who": "agent",
+    "text": "- `Bash — cd /home/mandrake/rm/runs/clones/RIMMANDRAKE_RETAKE_GRAFFITI_EXAM_AFTER_LOCKED_CHANGE_R...`",
+    "line": 40
+   }
+  ],
+  "project_state": "The RimMandrake Graffiti concept is in round 5 of automated coverage re-judging to verify a fix to the lived-in soak acceptance scene for the stories_not_tax requirement, with raider-pressure and site-settings items still pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:25:41-0800",
+ "seconds": 50.9,
+ "state": "good"
+}

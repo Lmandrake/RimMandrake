@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0812-759c2a7c",
+ "record_path": "conversations/2026-12-06-0812-759c2a7c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:57:19-0800",
+   "seconds": 57.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "78f29cc861aa6fca9d960cb19aa543b71e78fdd26431767ecf63f5618725d66a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"I released one more coverage-judge look on UtilityCreatures, which answers the incident (refusals-20261206080833).\",\n      \"line\": 41\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The coverage judge as a whole is still flagged for refusing 16 of its last 20 verdicts. This run did not deal with that.\",\n      \"line\": 49\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"So I released one look with `coverage_judge.py release`, published as 10cb9ea3ec. The concept's alarm row is now closed and the concept reads ready.\",\n      \"line\": 46\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor refusal incident triage\",\n    \"UtilityCreatures coverage judge release\",\n    \"Test scene fix review\",\n    \"Coverage judge refusal alarm\",\n    \"Low account quota runway\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796544726]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I released one more coverage-judge look on UtilityCreatures, which answers the incident (refusals-20261206080833).\",\n      \"line\": 41\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The lukas account has 0.08 runway left, so the new look may not launch until there is quota.\",\n      \"line\": 50\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Nothing here needs the owner.\",\n      \"line\": 53\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is running autonomously with the UtilityCreatures concept's coverage-judge refusal incident resolved and released for another look, though the coverage judge remains broadly flagged for refusing 16 of its last 20 verdicts and the lukas account is down to 0.08 quota runway.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f180fc4962c63986cdcfbd618c28ea09a35f88acb57770dca3a6b0cad4f2f901",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I released one more coverage-judge look on UtilityCreatures, which answers the incident (refusals-20261206080833).",
+    "line": 41
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The coverage judge as a whole is still flagged for refusing 16 of its last 20 verdicts. This run did not deal with that.",
+    "line": 49
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "So I released one look with `coverage_judge.py release`, published as 10cb9ea3ec. The concept's alarm row is now closed and the concept reads ready.",
+    "line": 46
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor refusal incident triage",
+   "UtilityCreatures coverage judge release",
+   "Test scene fix review",
+   "Coverage judge refusal alarm",
+   "Low account quota runway"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796544726]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I released one more coverage-judge look on UtilityCreatures, which answers the incident (refusals-20261206080833).",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "The lukas account has 0.08 runway left, so the new look may not launch until there is quota.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "Nothing here needs the owner.",
+    "line": 53
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running autonomously with the UtilityCreatures concept's coverage-judge refusal incident resolved and released for another look, though the coverage judge remains broadly flagged for refusing 16 of its last 20 verdicts and the lukas account is down to 0.08 quota runway."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:57:19-0800",
+ "seconds": 57.0,
+ "state": "good"
+}

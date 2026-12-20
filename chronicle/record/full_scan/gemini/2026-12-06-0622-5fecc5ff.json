@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0622-5fecc5ff",
+ "record_path": "conversations/2026-12-06-0622-5fecc5ff.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:47:27-0800",
+   "seconds": 80.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "50e1db34aac5032e1bcceaef3cf95516512336462544f5ebdda51b522e1f8f2f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Publishing the page, the plan fix and the two measurement scripts.\", \"line\": 255},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Explosive Knockback draws its smoke only when the blast is in the camera's view; the camera was elsewhere, so its smoke reading is blind. Finding a camera tool to frame the station first.\", \"line\": 206},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I measured both pairs in a live game. With both mods loaded, blast smoke, blast soot and ash are each made twice. Fire spread has one producer (Ignition). Pyrelands' own wind conflicts with Ignition's wind. Nothing needs Ignition to stand down before the handoffs.\", \"line\": 269}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 85,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition and Pyrelands interaction testing\",\n  \"Ignition and Explosive Knockback testing\",\n  \"Live-game doubled effects measurement\",\n  \"Harmony patch overlap survey\",\n  \"Ignition handoff order recommendations\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both-on result: all 370 spread cells were lit by Ignition's edge, none by Pyrelands' carry (which ran from all 380 cells); both ash stores filled. Now the two single-producer configs.\",\n   \"line\": 170\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Explosive Knockback draws its smoke only when the blast is in the camera's view; the camera was elsewhere, so its smoke reading is blind. Finding a camera tool to frame the station first.\",\n   \"line\": 206\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- I recommend moving Pyrelands' wind into the first batch of small wind-read patches, before Pyrelands 0.3.0, since it is the one real conflict. Ash and smoke harm can wait for Pyrelands 0.3.0 as planned.\",\n   \"line\": 291\n  }\n ],\n \"project_state\": \"The RimMandrake mod suite had Ignition 0.1.0 running alongside Pyrelands and Explosive Knockback without log exceptions, and an automated live-game compatibility measurement had just finished documenting their doubled blast smoke, soot, and ash effects and wind conflict to guide the upcoming 0.3.0 handoffs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "17fa5e43b16314b8b592cb7768657d10098bef880c580e299c4291b34c20e448",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Publishing the page, the plan fix and the two measurement scripts.",
+    "line": 255
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Explosive Knockback draws its smoke only when the blast is in the camera's view; the camera was elsewhere, so its smoke reading is blind. Finding a camera tool to frame the station first.",
+    "line": 206
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I measured both pairs in a live game. With both mods loaded, blast smoke, blast soot and ash are each made twice. Fire spread has one producer (Ignition). Pyrelands' own wind conflicts with Ignition's wind. Nothing needs Ignition to stand down before the handoffs.",
+    "line": 269
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition and Pyrelands interaction testing",
+   "Ignition and Explosive Knockback testing",
+   "Live-game doubled effects measurement",
+   "Harmony patch overlap survey",
+   "Ignition handoff order recommendations"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both-on result: all 370 spread cells were lit by Ignition's edge, none by Pyrelands' carry (which ran from all 380 cells); both ash stores filled. Now the two single-producer configs.",
+    "line": 170
+   },
+   {
+    "who": "agent",
+    "text": "Explosive Knockback draws its smoke only when the blast is in the camera's view; the camera was elsewhere, so its smoke reading is blind. Finding a camera tool to frame the station first.",
+    "line": 206
+   },
+   {
+    "who": "agent",
+    "text": "- I recommend moving Pyrelands' wind into the first batch of small wind-read patches, before Pyrelands 0.3.0, since it is the one real conflict. Ash and smoke harm can wait for Pyrelands 0.3.0 as planned.",
+    "line": 291
+   }
+  ],
+  "project_state": "The RimMandrake mod suite had Ignition 0.1.0 running alongside Pyrelands and Explosive Knockback without log exceptions, and an automated live-game compatibility measurement had just finished documenting their doubled blast smoke, soot, and ash effects and wind conflict to guide the upcoming 0.3.0 handoffs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:47:27-0800",
+ "seconds": 80.8,
+ "state": "good"
+}

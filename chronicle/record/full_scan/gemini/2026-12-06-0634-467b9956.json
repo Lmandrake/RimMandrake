@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0634-467b9956",
+ "record_path": "conversations/2026-12-06-0634-467b9956.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:49:33-0800",
+   "seconds": 77.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e7454310b95bec3f66e8a3d17acc81359281e71b4ca17b1b0f9e4b035e7a86d6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Ignition 0.2.0:** move-in, ash storm, hot walls, fire-start mark. I split the build in two parts so Explosive Knockback and Pyrelands can start once the move-in part has green offline tests, without waiting for the storm.\",\n   \"line\": 237\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **The mod pipeline's tick was dead from 10:32 to 11:47 PM PST.** The Dispatcher ran an old file beside a new one and crashed every minute. I restored it; later ticks ran with no error, and a repair line is open but has no worker.\",\n   \"line\": 256\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"I need to go AFK and go to bed. You need to shift the majority of this work to gemini now... it's draining our Claude account far too swiftly. Get it done! Do what's necessary.\",\n   \"line\": 210\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The Claude start pause is landed (`76ae100e60`) and the ticket lane reads it as on: it starts no new Claude run on a list ticket until the pause is lifted (`list_dispatch.py pause claude off`).\",\n   \"line\": 324\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Augur account reporting fix\",\n  \"Conductor wake and log watcher\",\n  \"Ignition handoffs and doubled effects\",\n  \"Next-version mod scoping cards\",\n  \"Shifting workloads from Claude to Gemini\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am at the keyboard...\",\n  \"line\": 138\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"So... if I don't ask how one of the actions taken by the last window is going, how will you know it's even there? Do you check if I don't remind you?\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"No: on this wake I checked nothing until you asked. The restart told the fresh window to write one line and end its turn, and I obeyed it. The record was there, but I had not read it.\",\n   \"line\": 82\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I need to go AFK and go to bed. You need to shift the majority of this work to gemini now... it's draining our Claude account far too swiftly. Get it done! Do what's necessary.\",\n   \"line\": 210\n  }\n ],\n \"project_state\": \"The RimWorld mod project has four passed mods ready for next-version scoping around Ignition handoffs, while its multi-agent pipeline is fixing wake-handoff and tick faults and urgently migrating design and build workloads from a nearly depleted Claude account onto Gemini.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ff6723676c3ca183547a72afa9ae237f53f2c237b149cd0541ff7d5e964e73b8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Ignition 0.2.0:** move-in, ash storm, hot walls, fire-start mark. I split the build in two parts so Explosive Knockback and Pyrelands can start once the move-in part has green offline tests, without waiting for the storm.",
+    "line": 237
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **The mod pipeline's tick was dead from 10:32 to 11:47 PM PST.** The Dispatcher ran an old file beside a new one and crashed every minute. I restored it; later ticks ran with no error, and a repair line is open but has no worker.",
+    "line": 256
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I need to go AFK and go to bed. You need to shift the majority of this work to gemini now... it's draining our Claude account far too swiftly. Get it done! Do what's necessary.",
+    "line": 210
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Claude start pause is landed (`76ae100e60`) and the ticket lane reads it as on: it starts no new Claude run on a list ticket until the pause is lifted (`list_dispatch.py pause claude off`).",
+    "line": 324
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Augur account reporting fix",
+   "Conductor wake and log watcher",
+   "Ignition handoffs and doubled effects",
+   "Next-version mod scoping cards",
+   "Shifting workloads from Claude to Gemini"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at the keyboard...",
+   "line": 138
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "So... if I don't ask how one of the actions taken by the last window is going, how will you know it's even there? Do you check if I don't remind you?",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "No: on this wake I checked nothing until you asked. The restart told the fresh window to write one line and end its turn, and I obeyed it. The record was there, but I had not read it.",
+    "line": 82
+   },
+   {
+    "who": "user",
+    "text": "I need to go AFK and go to bed. You need to shift the majority of this work to gemini now... it's draining our Claude account far too swiftly. Get it done! Do what's necessary.",
+    "line": 210
+   }
+  ],
+  "project_state": "The RimWorld mod project has four passed mods ready for next-version scoping around Ignition handoffs, while its multi-agent pipeline is fixing wake-handoff and tick faults and urgently migrating design and build workloads from a nearly depleted Claude account onto Gemini."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:49:33-0800",
+ "seconds": 77.9,
+ "state": "good"
+}

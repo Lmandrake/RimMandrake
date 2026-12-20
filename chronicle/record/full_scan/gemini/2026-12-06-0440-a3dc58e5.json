@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0440-a3dc58e5",
+ "record_path": "conversations/2026-12-06-0440-a3dc58e5.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:40:02-0800",
+   "seconds": 47.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e3b87e1402f1e0724d9959b5e14cbd3ebf103d5b145220f2b50c6bd37bcea57a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Green. Tightening one weak assert (the stale case's gate check was trivially true), then running the full dispatch selftest and the other tests that exercise `decide_blind`.\", \"line\": 80},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the cause of Graffiti's refusal and closed the item at `dca31056d5`. Graffiti still cannot move into in-game acceptance yet: its certificate refuses for real reasons, and the tick now sends those to the right repair.\", \"line\": 126}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimMandrake maturation dispatch bug fix\",\n    \"blind exit certificate gate\",\n    \"Graffiti form refusal diagnosis\",\n    \"maturation dispatch selftests\",\n    \"fresh read and lesson filing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Claimed. Now finding which tick path turned the card-completion refusal into a \\\"form\\\" repair, and why the tick tried to complete the card at all while the certificate refuses.\",\n      \"line\": 35\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Green. Tightening one weak assert (the stale case's gate check was trivially true), then running the full dispatch selftest and the other tests that exercise `decide_blind`.\",\n      \"line\": 80\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I fixed the cause of Graffiti's refusal and closed the item at `dca31056d5`. Graffiti still cannot move into in-game acceptance yet: its certificate refuses for real reasons, and the tick now sends those to the right repair.\",\n      \"line\": 126\n    }\n  ],\n  \"project_state\": \"The project runs an automated RimMandrake dispatch and verification pipeline with selftests, fresh-read checks, and lesson filing, while the Graffiti mod remains blocked from in-game acceptance due to failing or unproven certificate tests.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8bacdc26aceda17a5d633cbed1233d547f3614a26b7725f29ab0d55c82b60f18",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Green. Tightening one weak assert (the stale case's gate check was trivially true), then running the full dispatch selftest and the other tests that exercise `decide_blind`.",
+    "line": 80
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the cause of Graffiti's refusal and closed the item at `dca31056d5`. Graffiti still cannot move into in-game acceptance yet: its certificate refuses for real reasons, and the tick now sends those to the right repair.",
+    "line": 126
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimMandrake maturation dispatch bug fix",
+   "blind exit certificate gate",
+   "Graffiti form refusal diagnosis",
+   "maturation dispatch selftests",
+   "fresh read and lesson filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claimed. Now finding which tick path turned the card-completion refusal into a \"form\" repair, and why the tick tried to complete the card at all while the certificate refuses.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "Green. Tightening one weak assert (the stale case's gate check was trivially true), then running the full dispatch selftest and the other tests that exercise `decide_blind`.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the cause of Graffiti's refusal and closed the item at `dca31056d5`. Graffiti still cannot move into in-game acceptance yet: its certificate refuses for real reasons, and the tick now sends those to the right repair.",
+    "line": 126
+   }
+  ],
+  "project_state": "The project runs an automated RimMandrake dispatch and verification pipeline with selftests, fresh-read checks, and lesson filing, while the Graffiti mod remains blocked from in-game acceptance due to failing or unproven certificate tests."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:40:02-0800",
+ "seconds": 47.1,
+ "state": "good"
+}

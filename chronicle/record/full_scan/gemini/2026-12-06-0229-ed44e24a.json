@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0229-ed44e24a",
+ "record_path": "conversations/2026-12-06-0229-ed44e24a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:33:53-0800",
+   "seconds": 58.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "edd1adcecd7094af787a0be53b0fb0af845b0b8e4768e1184477f1419b0b0b3b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- **Fixed with no ticket:** a false comment in `save_site` (`src/RimMandrake/Utils/modcheck/test_site_saves.py`) said no test save keeps the compressed grid. Commit `2b05d8508fc` corrects it; comment only.\",\n      \"line\": 97\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The bundle's only ticket, `FIXTURES_FIX_REST_STILL_COMPRESSED`, is refused and parked until the integration phase. Its remaining checks can only run on the full mod list, which is retired until then.\",\n      \"line\": 88\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Earlier work still holds** [measured]: the four v3 test saves (cauldron, contagion, leaningscrub, river) pass the offline save check with their expected counts. The old v2 saves fail it, and its 2 selftests pass.\",\n      \"line\": 94\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Fixture save compression checks\",\n    \"Ticket refusal and parking\",\n    \"Pyrelands save compressed cells finding\",\n    \"Comment fix in test_site_saves.py\",\n    \"Graffiti restore leak handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The comment-fix publish is waiting for a check slot because the machine is under heavy load. While it waits, I'm writing the bundle's refusal note on the ticket.\",\n      \"line\": 56\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Published the comment fix as 2b05d85. Publish also reported a red check that was already red on origin (a restore leak in `RM_GraffitiProof_Bundle.cs`). Checking whether a ticket already covers it.\",\n      \"line\": 72\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The bundle's only ticket, `FIXTURES_FIX_REST_STILL_COMPRESSED`, is refused and parked until the integration phase. Its remaining checks can only run on the full mod list, which is retired until then.\",\n      \"line\": 88\n    }\n  ],\n  \"project_state\": \"The project is in a pre-integration phase where the full mod list is retired, offline v3 test-save checks pass, live checks requiring stackable-chunks and the unexpanded Pyrelands visit5 save are parked until integration, and a live Graffiti run is active alongside an existing restore-leak red check on origin.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "40f1879b3f62591331d5077755fc63f5b0212ae1e4a1491941bb7acb82fc96d4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Fixed with no ticket:** a false comment in `save_site` (`src/RimMandrake/Utils/modcheck/test_site_saves.py`) said no test save keeps the compressed grid. Commit `2b05d8508fc` corrects it; comment only.",
+    "line": 97
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The bundle's only ticket, `FIXTURES_FIX_REST_STILL_COMPRESSED`, is refused and parked until the integration phase. Its remaining checks can only run on the full mod list, which is retired until then.",
+    "line": 88
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Earlier work still holds** [measured]: the four v3 test saves (cauldron, contagion, leaningscrub, river) pass the offline save check with their expected counts. The old v2 saves fail it, and its 2 selftests pass.",
+    "line": 94
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fixture save compression checks",
+   "Ticket refusal and parking",
+   "Pyrelands save compressed cells finding",
+   "Comment fix in test_site_saves.py",
+   "Graffiti restore leak handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The comment-fix publish is waiting for a check slot because the machine is under heavy load. While it waits, I'm writing the bundle's refusal note on the ticket.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "Published the comment fix as 2b05d85. Publish also reported a red check that was already red on origin (a restore leak in `RM_GraffitiProof_Bundle.cs`). Checking whether a ticket already covers it.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "The bundle's only ticket, `FIXTURES_FIX_REST_STILL_COMPRESSED`, is refused and parked until the integration phase. Its remaining checks can only run on the full mod list, which is retired until then.",
+    "line": 88
+   }
+  ],
+  "project_state": "The project is in a pre-integration phase where the full mod list is retired, offline v3 test-save checks pass, live checks requiring stackable-chunks and the unexpanded Pyrelands visit5 save are parked until integration, and a live Graffiti run is active alongside an existing restore-leak red check on origin."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:33:53-0800",
+ "seconds": 58.6,
+ "state": "good"
+}

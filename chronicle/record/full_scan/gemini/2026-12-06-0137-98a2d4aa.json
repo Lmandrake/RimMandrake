@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0137-98a2d4aa",
+ "record_path": "conversations/2026-12-06-0137-98a2d4aa.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:30:53-0800",
+   "seconds": 62.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "efb8331686bd143013f7b865d99570052a6c0d17d6a9ba0fdf8ed75b05b9121f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Salvage winch item chain triage\",\n  \"Dropping item from Workshop queue\",\n  \"TheSump 0.2.0 scope handoff\",\n  \"KeelHoist pairing design status\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: the start command is still landing in the background; I've read the item, its parent SHIP_TOW_LINE_1 and TheSump's design state. Now deciding the chain verdict.\",\n   \"line\": 33\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I dropped the item. The chain is not a loop, but the remaining work belongs to TheSump, not to the Workshop list.\",\n   \"line\": 41\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Ledger:** I wrote a `CHAIN TAKE:` note with this evidence (43d5b7a7). The drop points at the new TheSump entry and is logged as a delegated evidence-for-ask call (4166be5c). I did none of the item's work and filed no new item.\",\n   \"line\": 46\n  }\n ],\n \"project_state\": \"The automated RimMandrake pipeline is triaging queued items while the salvage winch from SHIP_TOW_LINE_1 is already built, tested on ArchBig, and fitted with an offline-approved sprite, leaving only an in-game visual check and the unspecified KeelHoist pairing deferred to TheSump's 0.2.0 redesign.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "660e577384086d424a3e8323cce4fe353453915ccc2203ff917473c9a379cb50",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Salvage winch item chain triage",
+   "Dropping item from Workshop queue",
+   "TheSump 0.2.0 scope handoff",
+   "KeelHoist pairing design status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: the start command is still landing in the background; I've read the item, its parent SHIP_TOW_LINE_1 and TheSump's design state. Now deciding the chain verdict.",
+    "line": 33
+   },
+   {
+    "who": "agent",
+    "text": "I dropped the item. The chain is not a loop, but the remaining work belongs to TheSump, not to the Workshop list.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "- **Ledger:** I wrote a `CHAIN TAKE:` note with this evidence (43d5b7a7). The drop points at the new TheSump entry and is logged as a delegated evidence-for-ask call (4166be5c). I did none of the item's work and filed no new item.",
+    "line": 46
+   }
+  ],
+  "project_state": "The automated RimMandrake pipeline is triaging queued items while the salvage winch from SHIP_TOW_LINE_1 is already built, tested on ArchBig, and fitted with an offline-approved sprite, leaving only an in-game visual check and the unspecified KeelHoist pairing deferred to TheSump's 0.2.0 redesign."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:30:53-0800",
+ "seconds": 62.8,
+ "state": "good"
+}

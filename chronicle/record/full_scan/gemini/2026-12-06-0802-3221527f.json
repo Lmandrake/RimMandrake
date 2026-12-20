@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-0802-3221527f",
+ "record_path": "conversations/2026-12-06-0802-3221527f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:55:00-0800",
+   "seconds": 60.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c25f8582ce42bb7a6a4816a2c338d73be33c081f3de3e59f7b499e726559f994",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- `Bash — Apply judge fixes to sc_left_to_nature`\", \"line\": 76},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 81},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"UtilityCreatures concept coverage judging\",\n  \"proof-scene repair verification\",\n  \"FlowWorks dig depth and spoil checks\",\n  \"sc_left_to_nature scene fixes\",\n  \"refusal contract evidence formatting\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated pipeline prompts: a round-2 coverage judge brief and a refusal-contract validation rejection.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking the last repairs (g9 sapling kinds, g11 spoil wording) against the tree and FlowWorks code before writing the verdict.\",\n   \"line\": 72\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- `Bash — Apply judge fixes to sc_left_to_nature`\",\n   \"line\": 76\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n   \"line\": 81\n  }\n ],\n \"project_state\": \"The UtilityCreatures mod concept (built on FlowWorks) is in round 2 of automated coverage judging, with a judge verifying 11 prior scene repairs, applying further fixes to sc_left_to_nature, and resubmitting its verdict after a refusal-contract formatting rejection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4ff294d89e8b5b4d1487171cad29b32a1957d5657a12cb98a72c3f1358e690d0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- `Bash — Apply judge fixes to sc_left_to_nature`",
+    "line": 76
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 81
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "UtilityCreatures concept coverage judging",
+   "proof-scene repair verification",
+   "FlowWorks dig depth and spoil checks",
+   "sc_left_to_nature scene fixes",
+   "refusal contract evidence formatting"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated pipeline prompts: a round-2 coverage judge brief and a refusal-contract validation rejection.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the last repairs (g9 sapling kinds, g11 spoil wording) against the tree and FlowWorks code before writing the verdict.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "- `Bash — Apply judge fixes to sc_left_to_nature`",
+    "line": 76
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 81
+   }
+  ],
+  "project_state": "The UtilityCreatures mod concept (built on FlowWorks) is in round 2 of automated coverage judging, with a judge verifying 11 prior scene repairs, applying further fixes to sc_left_to_nature, and resubmitting its verdict after a refusal-contract formatting rejection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:55:00-0800",
+ "seconds": 60.7,
+ "state": "good"
+}
