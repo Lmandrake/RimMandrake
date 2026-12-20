@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-1404-e27e67bf",
+ "record_path": "conversations/2026-12-03-1404-e27e67bf.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:26:36-0800",
+   "seconds": 57.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a899af6040bd0b2bc38b13553d43ccec00ba163a99d31c573e29ba9d714c7c9e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Fix: the fake now reports a setting's prior value as unreadable. With each chain's own restore deliberately disabled, all 3 cases go red again; that planted fault is reverted.\",\n   \"line\": 65\n  },\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"`SELFTEST_FIX_EXTENSIONS_TQTM` is closed: `selftest_extensions.py` is green at `d28f6ca66bbd` (it was red in 3 cases at origin/main).\",\n   \"line\": 63\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"fixing selftest_extensions proof-harness failure\",\n  \"fake game session settings bug\",\n  \"planted fault test verification\",\n  \"detached RimMandrake pipeline task\",\n  \"publishing fix and lesson file\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The red reproduces at origin/main: `selftest_extensions` fails with 3 detail lines (the dig-finds plant cases and the ladder prison door case). I'm tracing the root cause now.\",\n   \"line\": 26\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Green. Now I'll plant a fault (the chains' own `_restore` does nothing) to confirm these cases can still go red.\",\n   \"line\": 39\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`SELFTEST_FIX_EXTENSIONS_TQTM` is closed: `selftest_extensions.py` is green at `d28f6ca66bbd` (it was red in 3 cases at origin/main).\",\n   \"line\": 63\n  }\n ],\n \"project_state\": \"The project's automated RimMandrake pipeline was running detached helper agents through a Conductor, ledger, proof-harness selftests, fresh-reader checks, and lesson publishing, with a broken `selftest_extensions.py` fake game session fixed and closed on `main` without touching the game, bridge, or mod code.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "732d8a8e539284b2b5b0c28d013e3a2229d72dfbfa2ddb8aa014a97c85f59da6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Fix: the fake now reports a setting's prior value as unreadable. With each chain's own restore deliberately disabled, all 3 cases go red again; that planted fault is reverted.",
+    "line": 65
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`SELFTEST_FIX_EXTENSIONS_TQTM` is closed: `selftest_extensions.py` is green at `d28f6ca66bbd` (it was red in 3 cases at origin/main).",
+    "line": 63
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "fixing selftest_extensions proof-harness failure",
+   "fake game session settings bug",
+   "planted fault test verification",
+   "detached RimMandrake pipeline task",
+   "publishing fix and lesson file"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The red reproduces at origin/main: `selftest_extensions` fails with 3 detail lines (the dig-finds plant cases and the ladder prison door case). I'm tracing the root cause now.",
+    "line": 26
+   },
+   {
+    "who": "agent",
+    "text": "Green. Now I'll plant a fault (the chains' own `_restore` does nothing) to confirm these cases can still go red.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "`SELFTEST_FIX_EXTENSIONS_TQTM` is closed: `selftest_extensions.py` is green at `d28f6ca66bbd` (it was red in 3 cases at origin/main).",
+    "line": 63
+   }
+  ],
+  "project_state": "The project's automated RimMandrake pipeline was running detached helper agents through a Conductor, ledger, proof-harness selftests, fresh-reader checks, and lesson publishing, with a broken `selftest_extensions.py` fake game session fixed and closed on `main` without touching the game, bridge, or mod code."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:26:36-0800",
+ "seconds": 57.7,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-0633-fc7f8441",
+ "record_path": "conversations/2026-12-04-0633-fc7f8441.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:56:14-0800",
+   "seconds": 59.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "045bf64a528a97f6bac13d3a64307a88985918c0795cd0577c737f99f9340ea2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Adding a \\\"background\\\" row kind: the door stops selecting the row by reads or `inputs`, and the tip refresh still runs it and rings on a red. Test first.\",\n      \"line\": 74\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Landed shas: `d161ba2d5d4`, `2b7a2a30452`, `c7204e0a362`, `47890ef16d7`, `460cf330d91`, `9f11e3ba23d`, `9a531c558a7`. Starting the fresh reader on the changed production files and the new test files.\",\n      \"line\": 367\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"An acceptance script that runs the door's tests in a check tree reports my new `selftest_settings_legacy_readers.py` red there. Finding out why.\",\n      \"line\": 228\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I cut the replayed wide publish from a median of 73 tests and 1,927 test-seconds to 52 tests and 688 test-seconds. That is −64% of the pipeline-test seconds (ESTIMATE). It is all on main, and the door ran 213 pipeline tests green on it.\",\n      \"line\": 394\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"cutting publish gate test time\",\n    \"door read-hook and selection scoping\",\n    \"isolating tests from live ledger\",\n    \"background test row kind\",\n    \"fault-planting test verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Adding a \\\"background\\\" row kind: the door stops selecting the row by reads or `inputs`, and the tip refresh still runs it and rings on a red. Test first.\",\n      \"line\": 74\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`list_dispatch`: 253 s → 12 s, the same 611 cases pass. Planting a fault in `host_facts` to confirm the cases still see it.\",\n      \"line\": 212\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I cut the replayed wide publish from a median of 73 tests and 1,927 test-seconds to 52 tests and 688 test-seconds. That is −64% of the pipeline-test seconds (ESTIMATE). It is all on main, and the door ran 213 pipeline tests green on it.\",\n      \"line\": 394\n    }\n  ],\n  \"project_state\": \"The project's RimMandrake agent pipeline is actively evolving with over 200 publish-gate tests and multi-machine orchestration, and this autonomous pass cut median wide-publish test cost by an estimated 64% while leaving 66 live-ledger tests for follow-up.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cd8496634213a3ce461be994ad6796c2f3166caf05f97c089d52d38fce3f3844",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Adding a \"background\" row kind: the door stops selecting the row by reads or `inputs`, and the tip refresh still runs it and rings on a red. Test first.",
+    "line": 74
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Landed shas: `d161ba2d5d4`, `2b7a2a30452`, `c7204e0a362`, `47890ef16d7`, `460cf330d91`, `9f11e3ba23d`, `9a531c558a7`. Starting the fresh reader on the changed production files and the new test files.",
+    "line": 367
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "An acceptance script that runs the door's tests in a check tree reports my new `selftest_settings_legacy_readers.py` red there. Finding out why.",
+    "line": 228
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I cut the replayed wide publish from a median of 73 tests and 1,927 test-seconds to 52 tests and 688 test-seconds. That is −64% of the pipeline-test seconds (ESTIMATE). It is all on main, and the door ran 213 pipeline tests green on it.",
+    "line": 394
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "cutting publish gate test time",
+   "door read-hook and selection scoping",
+   "isolating tests from live ledger",
+   "background test row kind",
+   "fault-planting test verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Adding a \"background\" row kind: the door stops selecting the row by reads or `inputs`, and the tip refresh still runs it and rings on a red. Test first.",
+    "line": 74
+   },
+   {
+    "who": "agent",
+    "text": "`list_dispatch`: 253 s → 12 s, the same 611 cases pass. Planting a fault in `host_facts` to confirm the cases still see it.",
+    "line": 212
+   },
+   {
+    "who": "agent",
+    "text": "I cut the replayed wide publish from a median of 73 tests and 1,927 test-seconds to 52 tests and 688 test-seconds. That is −64% of the pipeline-test seconds (ESTIMATE). It is all on main, and the door ran 213 pipeline tests green on it.",
+    "line": 394
+   }
+  ],
+  "project_state": "The project's RimMandrake agent pipeline is actively evolving with over 200 publish-gate tests and multi-machine orchestration, and this autonomous pass cut median wide-publish test cost by an estimated 64% while leaving 66 live-ledger tests for follow-up."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:56:14-0800",
+ "seconds": 59.9,
+ "state": "good"
+}

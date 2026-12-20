@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-1749-5ca2fbb5",
+ "record_path": "conversations/2026-12-03-1749-5ca2fbb5.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:40:20-0800",
+   "seconds": 79.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "39fcb995091581a75cb1b9810cd9c8bc76857185b32efef8d5bfc8c191317753",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"A new runner, `scenes/dense.py`, plays several scenes on one map on one clock, each reading what it reads alone.\",\n   \"line\": 802\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"I built each missing piece with its test first: painted smoke, glowing ember arcs, a crackle-to-roar fire sound, ash buried in Moving Dunes caches, and others.\",\n   \"line\": 792\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The early-look save is `EarlyLook_Ignition_0.1.0` on ArchSmall, with its grid key. It shows plumes, ash drift and the whole fire, but pass 1 found the whole fire never spread there and ash buried nothing.\",\n   \"line\": 811\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**Step 2, offline tests**: all green on `e0cb9cb7` (112/112 kernel tests, 19/19 scenes, Moving Dunes tests). The sealed fresh read of the build found 12 problems; I fixed the significant ones test first (`24a25f5b`, `e0cb9cb7`).\",\n   \"line\": 794\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition 0.1.0 feature implementation\",\n  \"Moving Dunes ash burial integration\",\n  \"Dense composite live scene runner\",\n  \"Offline selftests and fresh reads\",\n  \"ArchSmall live pass 1 diagnostics\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The census is in: 64 built, 34 partial, 13 not built. The most serious claim: Ignition's smoke is simulated but never drawn. Verifying that before acting on it.\",\n   \"line\": 185\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Offline is green (110/110 kernels, 19/19 scenes, 179 surface names). Now About.xml (uninstall/recovery guidance) and the regenerated surface page.\",\n   \"line\": 352\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I reached Step 4 (live tests): Steps 1–3 are complete and live pass 1 is done. Pass 1 left red rows, so the item stays open with a `LEFT OPEN` note that a fresh session will continue from.\",\n   \"line\": 790\n  }\n ],\n \"project_state\": \"The Ignition 0.1.0 mod has its planned features implemented and passing all offline tests (112/112 kernels, 19/19 scenes) including Moving Dunes ash-burial integration, with live pass 1 completed on ArchSmall and remaining red rows handed off for a second pass in a fresh session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c1f7a54d7a5ee75eb40a1dbcebfc5c7701a179d74e6d6b703354e34472c079a0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "A new runner, `scenes/dense.py`, plays several scenes on one map on one clock, each reading what it reads alone.",
+    "line": 802
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I built each missing piece with its test first: painted smoke, glowing ember arcs, a crackle-to-roar fire sound, ash buried in Moving Dunes caches, and others.",
+    "line": 792
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The early-look save is `EarlyLook_Ignition_0.1.0` on ArchSmall, with its grid key. It shows plumes, ash drift and the whole fire, but pass 1 found the whole fire never spread there and ash buried nothing.",
+    "line": 811
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Step 2, offline tests**: all green on `e0cb9cb7` (112/112 kernel tests, 19/19 scenes, Moving Dunes tests). The sealed fresh read of the build found 12 problems; I fixed the significant ones test first (`24a25f5b`, `e0cb9cb7`).",
+    "line": 794
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 50,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition 0.1.0 feature implementation",
+   "Moving Dunes ash burial integration",
+   "Dense composite live scene runner",
+   "Offline selftests and fresh reads",
+   "ArchSmall live pass 1 diagnostics"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The census is in: 64 built, 34 partial, 13 not built. The most serious claim: Ignition's smoke is simulated but never drawn. Verifying that before acting on it.",
+    "line": 185
+   },
+   {
+    "who": "agent",
+    "text": "Offline is green (110/110 kernels, 19/19 scenes, 179 surface names). Now About.xml (uninstall/recovery guidance) and the regenerated surface page.",
+    "line": 352
+   },
+   {
+    "who": "agent",
+    "text": "I reached Step 4 (live tests): Steps 1–3 are complete and live pass 1 is done. Pass 1 left red rows, so the item stays open with a `LEFT OPEN` note that a fresh session will continue from.",
+    "line": 790
+   }
+  ],
+  "project_state": "The Ignition 0.1.0 mod has its planned features implemented and passing all offline tests (112/112 kernels, 19/19 scenes) including Moving Dunes ash-burial integration, with live pass 1 completed on ArchSmall and remaining red rows handed off for a second pass in a fresh session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:40:20-0800",
+ "seconds": 79.4,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-0147-9ecc6950",
+ "record_path": "conversations/2026-12-04-0147-9ecc6950.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:50:32-0800",
+   "seconds": 113.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5b4dc82d209e704a950f7b60a7ecfa6fc0e6a6021e9cab9a7fc404d3fa6cc3db",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"What if Archmagi is the build machine and SteveDesktop is the publish machine. Would that help us? SteveDesktop seems underutilized anyway. Maybe that would help? Or are they too mismatched in some way? Can we simulate this situation to find an answer and optimize the publish pipeline problem away?\", \"line\": 81},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"57 work commits reached main since 5:45 PM. That count is all work, not only gate work.\", \"line\": 696},\n  \"despair_and_frustration\": {\"level\": 3, \"quote\": \"So why is everything acting as though it's forgotten all the lore of how to do almost anything? Waiting for 90 minutes without noticing? This is horrible.\", \"line\": 860},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Ignition's fourth live pass ended at 3:56 AM PST. It is converging now: 14 of its bars pass live, two of them for the first time.\", \"line\": 1405}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 18,\n  \"pipeline\": 70,\n  \"hardware\": 7,\n  \"other\": 0\n },\n \"topics\": [\n  \"Publish gate stalls and throughput\",\n  \"Publish test suite reduction\",\n  \"Ignition mod live test passes\",\n  \"Pipeline watchdogs and false alarms\",\n  \"RimWorld 1.7 mod compatibility probes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Use the cheap approach for now, immediately. No publish train.\",\n  \"line\": 66\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"So why is everything acting as though it's forgotten all the lore of how to do almost anything? Waiting for 90 minutes without noticing? This is horrible.\", \"line\": 860},\n  {\"who\": \"agent\", \"text\": \"You are right that it is bad. I looked at why, and the lore is not gone. My reading is that it is there but buried, and the alarms have taught the runs to ignore them.\", \"line\": 875},\n  {\"who\": \"agent\", \"text\": \"Ignition's fourth live pass ended at 3:56 AM PST. It is converging now: 14 of its bars pass live, two of them for the first time.\", \"line\": 1405}\n ],\n \"project_state\": \"The RimWorld mod project's automated agent pipeline is actively fighting publish-gate bottlenecks, false alarms, and tool defects while steadily improving throughput and test speed, and its Ignition mod and RimWorld 1.7 compatibility probes are converging despite recurring staging and infrastructure issues.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c057a1986129913f428a572d42540adabe0d266ea78ba557abf8841e4fb15a4c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "What if Archmagi is the build machine and SteveDesktop is the publish machine. Would that help us? SteveDesktop seems underutilized anyway. Maybe that would help? Or are they too mismatched in some way? Can we simulate this situation to find an answer and optimize the publish pipeline problem away?",
+    "line": 81
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "57 work commits reached main since 5:45 PM. That count is all work, not only gate work.",
+    "line": 696
+   },
+   "despair_and_frustration": {
+    "level": 3,
+    "quote": "So why is everything acting as though it's forgotten all the lore of how to do almost anything? Waiting for 90 minutes without noticing? This is horrible.",
+    "line": 860
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Ignition's fourth live pass ended at 3:56 AM PST. It is converging now: 14 of its bars pass live, two of them for the first time.",
+    "line": 1405
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 18,
+   "pipeline": 70,
+   "hardware": 7,
+   "other": 0
+  },
+  "topics": [
+   "Publish gate stalls and throughput",
+   "Publish test suite reduction",
+   "Ignition mod live test passes",
+   "Pipeline watchdogs and false alarms",
+   "RimWorld 1.7 mod compatibility probes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Use the cheap approach for now, immediately. No publish train.",
+   "line": 66
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "So why is everything acting as though it's forgotten all the lore of how to do almost anything? Waiting for 90 minutes without noticing? This is horrible.",
+    "line": 860
+   },
+   {
+    "who": "agent",
+    "text": "You are right that it is bad. I looked at why, and the lore is not gone. My reading is that it is there but buried, and the alarms have taught the runs to ignore them.",
+    "line": 875
+   },
+   {
+    "who": "agent",
+    "text": "Ignition's fourth live pass ended at 3:56 AM PST. It is converging now: 14 of its bars pass live, two of them for the first time.",
+    "line": 1405
+   }
+  ],
+  "project_state": "The RimWorld mod project's automated agent pipeline is actively fighting publish-gate bottlenecks, false alarms, and tool defects while steadily improving throughput and test speed, and its Ignition mod and RimWorld 1.7 compatibility probes are converging despite recurring staging and infrastructure issues."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:50:32-0800",
+ "seconds": 113.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-1119-14291915",
+ "record_path": "conversations/2026-12-03-1119-14291915.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:22:22-0800",
+   "seconds": 86.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "69b7c59263ec187c63ef76ce6b6ed6ec572582f89319f7f7f4424a517ed0adfa",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"**Landings:** `40cf202d`, `a0e68455`, `756f9ce0`, `25075a84`, `a74a9956`, run logs `0be3ac24` and `7297f280`, live rows `c22cbacd`, notes `1a740136` and `a03d3c50`, brittle-tools record `a335e138`.\",\n   \"line\": 506\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **fire_edge:** it passed 30/30 in batch b8, but that run has no identity because I wrote a ledger note into the clone while the batch ran. In b9 one row failed (the fire crew's water had no effect).\",\n   \"line\": 488\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Pass, with live rows:** turning_wind (earlier), settings 16/16, shelter 19/19 and blast 19/19. The settings and shelter planted-fault runs read red as they should; blast's planted run has not run.\",\n   \"line\": 487\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition 0.1.0 build and testing\",\n  \"Live scene batches on ArchSmall\",\n  \"Gas drift, fan, and flash fixes\",\n  \"Ash spread, path cost, and burial\",\n  \"Pipeline lessons and brittle tool logging\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The batch blocks edits in this clone (scenes refuse a dirty tree), and it will run for an hour or more. To keep working, I'll take a second clone from the pool for the code changes.\",\n   \"line\": 192\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Pass, with live rows:** turning_wind (earlier), settings 16/16, shelter 19/19 and blast 19/19. The settings and shelter planted-fault runs read red as they should; blast's planted run has not run.\",\n   \"line\": 487\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I repeated an already-recorded mistake (the mid-batch ledger note). I merged the case into that existing lesson and added two entries to the brittle-tools record: this one, and `game_instance.py stop` refusing a game name.\",\n   \"line\": 504\n  }\n ],\n \"project_state\": \"Ignition 0.1.0 is still in active build-and-test on ArchSmall with all 87 offline kernel tests green and four live scenes passing with recorded rows, while many remaining fire-and-air scenes still fail or await implementation and fresh-read fixes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0e3da3862255809df6b8f2a9160da2583521a006f64c6f4e82316eda60791dac",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Landings:** `40cf202d`, `a0e68455`, `756f9ce0`, `25075a84`, `a74a9956`, run logs `0be3ac24` and `7297f280`, live rows `c22cbacd`, notes `1a740136` and `a03d3c50`, brittle-tools record `a335e138`.",
+    "line": 506
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **fire_edge:** it passed 30/30 in batch b8, but that run has no identity because I wrote a ledger note into the clone while the batch ran. In b9 one row failed (the fire crew's water had no effect).",
+    "line": 488
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Pass, with live rows:** turning_wind (earlier), settings 16/16, shelter 19/19 and blast 19/19. The settings and shelter planted-fault runs read red as they should; blast's planted run has not run.",
+    "line": 487
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 50,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition 0.1.0 build and testing",
+   "Live scene batches on ArchSmall",
+   "Gas drift, fan, and flash fixes",
+   "Ash spread, path cost, and burial",
+   "Pipeline lessons and brittle tool logging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The batch blocks edits in this clone (scenes refuse a dirty tree), and it will run for an hour or more. To keep working, I'll take a second clone from the pool for the code changes.",
+    "line": 192
+   },
+   {
+    "who": "agent",
+    "text": "- **Pass, with live rows:** turning_wind (earlier), settings 16/16, shelter 19/19 and blast 19/19. The settings and shelter planted-fault runs read red as they should; blast's planted run has not run.",
+    "line": 487
+   },
+   {
+    "who": "agent",
+    "text": "I repeated an already-recorded mistake (the mid-batch ledger note). I merged the case into that existing lesson and added two entries to the brittle-tools record: this one, and `game_instance.py stop` refusing a game name.",
+    "line": 504
+   }
+  ],
+  "project_state": "Ignition 0.1.0 is still in active build-and-test on ArchSmall with all 87 offline kernel tests green and four live scenes passing with recorded rows, while many remaining fire-and-air scenes still fail or await implementation and fresh-read fixes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:22:22-0800",
+ "seconds": 86.1,
+ "state": "good"
+}

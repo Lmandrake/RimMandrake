@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-2205-85c6dc35",
+ "record_path": "conversations/2026-11-23-2205-85c6dc35.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:16:05-0800",
+   "seconds": 899.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "5b8d633b7bd866689131bb1e5e240e56b70c0707400f37a43410f075d18f1214",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The scene repairs are in. I'm extending the offline fakes so each repair is shown red on the old scene and green on the new one.\", \"line\": 919},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"a raider read held by the drained 4 m moat got out onto the plot and cut a warden, in 1 of 3 valid runs.\", \"line\": 1024},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Both repairs read red on the old scenes and green on the new ones.\", \"line\": 1013}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 90,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks in-game acceptance\",\n    \"Moat raider escape\",\n    \"Test scene repairs\",\n    \"Build matching and reruns\",\n    \"Deferred full-list checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a generated launch brief, identified as written by maturation.py.\",\n    \"line\": 547\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The mod changed twice mid-visit, so I reran everything on that build.\",\n      \"line\": 1023\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"a raider read held by the drained 4 m moat got out onto the plot and cut a warden, in 1 of 3 valid runs.\",\n      \"line\": 1024\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I let the modledger lease lapse (no append for over 45 minutes), so there is no closing checkpoint\",\n      \"line\": 1027\n    }\n  ],\n  \"project_state\": \"FlowWorks remained in in-game acceptance with 27 of 29 checks passing, an unresolved moat escape defect, and full-list checks still owed on ArchBig.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b87f8055164b865db6d4169c4650e8d2baefcd2c8a3a76c17199144533461724",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The scene repairs are in. I'm extending the offline fakes so each repair is shown red on the old scene and green on the new one.",
+    "line": 919
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "a raider read held by the drained 4 m moat got out onto the plot and cut a warden, in 1 of 3 valid runs.",
+    "line": 1024
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both repairs read red on the old scenes and green on the new ones.",
+    "line": 1013
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks in-game acceptance",
+   "Moat raider escape",
+   "Test scene repairs",
+   "Build matching and reruns",
+   "Deferred full-list checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a generated launch brief, identified as written by maturation.py.",
+   "line": 547
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The mod changed twice mid-visit, so I reran everything on that build.",
+    "line": 1023
+   },
+   {
+    "who": "agent",
+    "text": "a raider read held by the drained 4 m moat got out onto the plot and cut a warden, in 1 of 3 valid runs.",
+    "line": 1024
+   },
+   {
+    "who": "agent",
+    "text": "I let the modledger lease lapse (no append for over 45 minutes), so there is no closing checkpoint",
+    "line": 1027
+   }
+  ],
+  "project_state": "FlowWorks remained in in-game acceptance with 27 of 29 checks passing, an unresolved moat escape defect, and full-list checks still owed on ArchBig."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:16:05-0800",
+ "seconds": 899.0,
+ "state": "good"
+}

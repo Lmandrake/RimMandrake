@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0626-09029696",
+ "record_path": "conversations/2026-12-03-0626-09029696.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:15:31-0800",
+   "seconds": 59.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "729dbdda7745a625cea51e5335fa40d6fe1f97fa5dd021112c93b776507b7312",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Batch 3 running on c40503dc (hot wall, breathing, embers, fire orders, shelter, fire edge, settings). Meanwhile reading the next unbuilt scenes (cover, fan) to draft outside the repo.\", \"line\": 306},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**Live results on ArchSmall.** Each count is the number of the scene's checks that passed. No run is recorded as a live row yet: two runs lost their identity because I landed a ledger note while they ran, and the other scenes still had failing checks.\", \"line\": 382},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"**Built and landed this segment** (each piece tested offline first; game-rule tests went from 10 to 18, all green):\", \"line\": 374}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 50,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 5,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition 0.1.0 fire and air build\",\n  \"Embers, fire orders, and smoke fixes\",\n  \"Fire weather, hot walls, and breathing\",\n  \"ArchSmall live scene test batches\",\n  \"Staging drafts for cover and fans\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Game up on d5cc45f9. Running the six scenes back to back in the background (committing each run's log line locally so the next run starts clean); I'll only read code meanwhile.\",\n   \"line\": 230\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Ignition 0.1.0 game-side build is further along but not finished. The item stays open with a `LEFT OPEN` note that relaunches a fresh session. I stopped because my context reached its reload point, not because anything blocks the work.\",\n   \"line\": 372\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Not decided:** a campfire's plume is still visible 12 cells downwind, longer than the scene's idea of a small plume. I found no fix I trust that isn't just retuning a number to pass.\",\n   \"line\": 399\n  }\n ],\n \"project_state\": \"The Ignition 0.1.0 mod build is mid-implementation with embers, fire orders, smoke fixes, fire weather, hot walls, and breathing landed and passing offline tests, while live ArchSmall scene runs still have failing checks and regressions, cover and fans are drafted in staging, and several features and scenes remain unbuilt.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3b9fdfddbda2089382fe733aa80734f8e57495e1c0026d4a1c46cbe2f5e52161",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Batch 3 running on c40503dc (hot wall, breathing, embers, fire orders, shelter, fire edge, settings). Meanwhile reading the next unbuilt scenes (cover, fan) to draft outside the repo.",
+    "line": 306
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Live results on ArchSmall.** Each count is the number of the scene's checks that passed. No run is recorded as a live row yet: two runs lost their identity because I landed a ledger note while they ran, and the other scenes still had failing checks.",
+    "line": 382
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**Built and landed this segment** (each piece tested offline first; game-rule tests went from 10 to 18, all green):",
+    "line": 374
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 45,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition 0.1.0 fire and air build",
+   "Embers, fire orders, and smoke fixes",
+   "Fire weather, hot walls, and breathing",
+   "ArchSmall live scene test batches",
+   "Staging drafts for cover and fans"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Game up on d5cc45f9. Running the six scenes back to back in the background (committing each run's log line locally so the next run starts clean); I'll only read code meanwhile.",
+    "line": 230
+   },
+   {
+    "who": "agent",
+    "text": "The Ignition 0.1.0 game-side build is further along but not finished. The item stays open with a `LEFT OPEN` note that relaunches a fresh session. I stopped because my context reached its reload point, not because anything blocks the work.",
+    "line": 372
+   },
+   {
+    "who": "agent",
+    "text": "- **Not decided:** a campfire's plume is still visible 12 cells downwind, longer than the scene's idea of a small plume. I found no fix I trust that isn't just retuning a number to pass.",
+    "line": 399
+   }
+  ],
+  "project_state": "The Ignition 0.1.0 mod build is mid-implementation with embers, fire orders, smoke fixes, fire weather, hot walls, and breathing landed and passing offline tests, while live ArchSmall scene runs still have failing checks and regressions, cover and fans are drafted in staging, and several features and scenes remain unbuilt."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:15:31-0800",
+ "seconds": 59.8,
+ "state": "good"
+}

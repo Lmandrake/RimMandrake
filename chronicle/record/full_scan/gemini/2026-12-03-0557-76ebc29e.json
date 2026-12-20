@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0557-76ebc29e",
+ "record_path": "conversations/2026-12-03-0557-76ebc29e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:14:32-0800",
+   "seconds": 61.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a95c59607a0a08e1d9505f44e980afeb83fd5672378705927b03828fb72424e3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Parts 1+2 green with all 9 planted faults red. Now fixing the existing tests that assumed one test always takes the wide slot.\",\n      \"line\": 74\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"It took the wide slot and waited 47 minutes. Reading why it was wide.\",\n      \"line\": 223\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Small publishes no longer wait for a tree-check slot: they wait 0 s and land in about 9 to 11 minutes, all of it their own checks and check-slot waits (MEASURED: two real publishes, of 8 and 9 pipeline tests, landed while both slots were held).\",\n      \"line\": 324\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"small publish independent tree lane\",\n    \"publish door timing record\",\n    \"read-record refresh systemd timer\",\n    \"planted-fault selftests and code reviews\",\n    \"cutting publish slot wait times\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Parts 1+2 green with all 9 planted faults red. Now fixing the existing tests that assumed one test always takes the wide slot.\",\n      \"line\": 74\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Small publishes no longer wait for a tree-check slot: they wait 0 s and land in about 9 to 11 minutes, all of it their own checks and check-slot waits (MEASURED: two real publishes, of 8 and 9 pipeline tests, landed while both slots were held).\",\n      \"line\": 324\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **The refresh's effect on wide publishes is UNMEASURED.** The machine's load sits near the line tonight, so each refresh run gets through one batch of 6 and stops. No run has finished a full pass, and whether it keeps up with the rate of landings is unknown.\",\n      \"line\": 332\n    }\n  ],\n  \"project_state\": \"The RimMandrake agent pipeline is running an automated multi-agent workflow under heavy machine load and publish-door wait bottlenecks, where small publishes now bypass tree-check slot waits via a four-tree independent lane while a new systemd read-record refresh timer is deployed but not yet measured on wide publishes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "28a721b78011894149cb711339dbdd114b064bf7f6eca59160ccd7bb60d00f4b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Parts 1+2 green with all 9 planted faults red. Now fixing the existing tests that assumed one test always takes the wide slot.",
+    "line": 74
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "It took the wide slot and waited 47 minutes. Reading why it was wide.",
+    "line": 223
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Small publishes no longer wait for a tree-check slot: they wait 0 s and land in about 9 to 11 minutes, all of it their own checks and check-slot waits (MEASURED: two real publishes, of 8 and 9 pipeline tests, landed while both slots were held).",
+    "line": 324
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "small publish independent tree lane",
+   "publish door timing record",
+   "read-record refresh systemd timer",
+   "planted-fault selftests and code reviews",
+   "cutting publish slot wait times"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Parts 1+2 green with all 9 planted faults red. Now fixing the existing tests that assumed one test always takes the wide slot.",
+    "line": 74
+   },
+   {
+    "who": "agent",
+    "text": "Small publishes no longer wait for a tree-check slot: they wait 0 s and land in about 9 to 11 minutes, all of it their own checks and check-slot waits (MEASURED: two real publishes, of 8 and 9 pipeline tests, landed while both slots were held).",
+    "line": 324
+   },
+   {
+    "who": "agent",
+    "text": "- **The refresh's effect on wide publishes is UNMEASURED.** The machine's load sits near the line tonight, so each refresh run gets through one batch of 6 and stops. No run has finished a full pass, and whether it keeps up with the rate of landings is unknown.",
+    "line": 332
+   }
+  ],
+  "project_state": "The RimMandrake agent pipeline is running an automated multi-agent workflow under heavy machine load and publish-door wait bottlenecks, where small publishes now bypass tree-check slot waits via a four-tree independent lane while a new systemd read-record refresh timer is deployed but not yet measured on wide publishes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:14:32-0800",
+ "seconds": 61.4,
+ "state": "good"
+}

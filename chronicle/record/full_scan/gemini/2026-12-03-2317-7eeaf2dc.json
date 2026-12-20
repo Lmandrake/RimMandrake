@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-2317-7eeaf2dc",
+ "record_path": "conversations/2026-12-03-2317-7eeaf2dc.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:45:34-0800",
+   "seconds": 79.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a3b979389707e9641a1ae8423158d74080d9bc3a51c1a3d29a7100a07980cfaa",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Moving to 1.7, self-hosted:** we need to install Bun, decompile the 1.7 game code with a newer ILSpy (our ILSpy 8.2 fails on 1.7 files), import and build. A 1.6 copy and a 1.7 copy can run side by side as two separate servers.\",\n      \"line\": 146\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The 1.7 research page has landed on origin/main at `bef1f57`, and the item is closed.\",\n      \"line\": 125\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 45,\n    \"hardware\": 10,\n    \"other\": 20\n  },\n  \"topics\": [\n    \"RimWorld 1.7 mod compatibility research\",\n    \"RimSage 1.7 support investigation\",\n    \"ILSpy 8.2 decompiler 1.7 failure\",\n    \"ArchBig and ArchSmall game versions\",\n    \"Broken project tools on 1.7\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Four GPT web-research consults are running in the background (Ludeon facts, frameworks, player reports, RimSage). Meanwhile I'm checking the RimSage endpoint and local game facts directly.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Our mods:** none of the 105 mods deployed on ArchBig lists 1.7, so every one will show yellow. None carries the three marks that the sources tie to failure: its own copy of Harmony, a Prepatcher dependency, or Unity asset bundles. [measured]\",\n      \"line\": 131\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I also filed a lesson (`303e774`): RimSage gives 1.6 answers, and ILSpy 8.2 cannot read 1.7.\",\n      \"line\": 155\n    }\n  ],\n  \"project_state\": \"ArchBig has just updated to an as-yet-unlaunched RimWorld 1.7.5028 while ArchSmall remains on 1.6.4871, and although none of the 105 deployed mods carries known 1.7 failure markers, 51 internal tools will break on 1.7's new layout and RimSage and ILSpy 8.2 do not yet support 1.7.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ac527fa2ade250a7d42756c02ade1853e6398d406e9339f415be4bf52fc6977e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Moving to 1.7, self-hosted:** we need to install Bun, decompile the 1.7 game code with a newer ILSpy (our ILSpy 8.2 fails on 1.7 files), import and build. A 1.6 copy and a 1.7 copy can run side by side as two separate servers.",
+    "line": 146
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The 1.7 research page has landed on origin/main at `bef1f57`, and the item is closed.",
+    "line": 125
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 45,
+   "hardware": 10,
+   "other": 20
+  },
+  "topics": [
+   "RimWorld 1.7 mod compatibility research",
+   "RimSage 1.7 support investigation",
+   "ILSpy 8.2 decompiler 1.7 failure",
+   "ArchBig and ArchSmall game versions",
+   "Broken project tools on 1.7"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Four GPT web-research consults are running in the background (Ludeon facts, frameworks, player reports, RimSage). Meanwhile I'm checking the RimSage endpoint and local game facts directly.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "- **Our mods:** none of the 105 mods deployed on ArchBig lists 1.7, so every one will show yellow. None carries the three marks that the sources tie to failure: its own copy of Harmony, a Prepatcher dependency, or Unity asset bundles. [measured]",
+    "line": 131
+   },
+   {
+    "who": "agent",
+    "text": "I also filed a lesson (`303e774`): RimSage gives 1.6 answers, and ILSpy 8.2 cannot read 1.7.",
+    "line": 155
+   }
+  ],
+  "project_state": "ArchBig has just updated to an as-yet-unlaunched RimWorld 1.7.5028 while ArchSmall remains on 1.6.4871, and although none of the 105 deployed mods carries known 1.7 failure markers, 51 internal tools will break on 1.7's new layout and RimSage and ILSpy 8.2 do not yet support 1.7."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:45:34-0800",
+ "seconds": 79.9,
+ "state": "good"
+}

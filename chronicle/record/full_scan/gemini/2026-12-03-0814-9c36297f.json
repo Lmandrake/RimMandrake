@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0814-9c36297f",
+ "record_path": "conversations/2026-12-03-0814-9c36297f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:19:00-0800",
+   "seconds": 65.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "be8f42b930e68ec3eef09d8ebb87a93cac2df2e5167c9f04284bcc0fb16fbfb4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**Landings:** c388e3a2, 50bc68bb (merged with the blind-round fixers' new ash, black and blast code), 236a5708 (last code), plus notes, lessons and two entries in the brittle-tools record. The newest fixes (236a5708) have not been run in the game yet.\", \"line\": 455},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The batch refused to start: an already-published ledger line was sitting uncommitted in the clone. Levelling the clone with origin and rerunning batch 3.\", \"line\": 363},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**Scenes that now pass in the game:** fire_edge 30/30 (its planted fault goes red, as it should), settings 16/16 and shelter 19/19. turning_wind passed in an earlier session. No live row is recorded yet for this session's three: they need their planted runs on the newest build first.\", \"line\": 436}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition 0.1.0 mod bug fixes\",\n  \"Fire and smoke scene testing\",\n  \"Landing cover, fan, and gas drift\",\n  \"Live game batches on ArchSmall\",\n  \"Mask wear failure ticket filed\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Ember drift reading confirmed broken: in a gale of 18 east, the recorded drift points every which way (scatter only). Fixing it in the kernel so flights also ride the local flow, test first.\",\n   \"line\": 49\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Batch 3 is in its long breathing run (waitalive can't see Windows-side CPU, so it reports a hang). Reading the finished scenes while it continues.\",\n   \"line\": 370\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"This session landed the second-to-last stretch of the Ignition 0.1.0 game-side build. The item stays open, with a LEFT OPEN note that relaunches it.\",\n   \"line\": 434\n  }\n ],\n \"project_state\": \"The Ignition 0.1.0 mod is in the late build-and-test stretch, with offline checks and four live scenes passing after multiple fire, smoke, and airflow fixes, while several scenes, unbuilt red sun and shimmer features, and an external mask-wearing bug remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b3cbd334f82ca33f2aa0454dcc8ff3028790db89516d97950d4da58bf910b50f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Landings:** c388e3a2, 50bc68bb (merged with the blind-round fixers' new ash, black and blast code), 236a5708 (last code), plus notes, lessons and two entries in the brittle-tools record. The newest fixes (236a5708) have not been run in the game yet.",
+    "line": 455
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The batch refused to start: an already-published ledger line was sitting uncommitted in the clone. Levelling the clone with origin and rerunning batch 3.",
+    "line": 363
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Scenes that now pass in the game:** fire_edge 30/30 (its planted fault goes red, as it should), settings 16/16 and shelter 19/19. turning_wind passed in an earlier session. No live row is recorded yet for this session's three: they need their planted runs on the newest build first.",
+    "line": 436
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 50,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition 0.1.0 mod bug fixes",
+   "Fire and smoke scene testing",
+   "Landing cover, fan, and gas drift",
+   "Live game batches on ArchSmall",
+   "Mask wear failure ticket filed"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Ember drift reading confirmed broken: in a gale of 18 east, the recorded drift points every which way (scatter only). Fixing it in the kernel so flights also ride the local flow, test first.",
+    "line": 49
+   },
+   {
+    "who": "agent",
+    "text": "Batch 3 is in its long breathing run (waitalive can't see Windows-side CPU, so it reports a hang). Reading the finished scenes while it continues.",
+    "line": 370
+   },
+   {
+    "who": "agent",
+    "text": "This session landed the second-to-last stretch of the Ignition 0.1.0 game-side build. The item stays open, with a LEFT OPEN note that relaunches it.",
+    "line": 434
+   }
+  ],
+  "project_state": "The Ignition 0.1.0 mod is in the late build-and-test stretch, with offline checks and four live scenes passing after multiple fire, smoke, and airflow fixes, while several scenes, unbuilt red sun and shimmer features, and an external mask-wearing bug remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:19:00-0800",
+ "seconds": 65.0,
+ "state": "good"
+}

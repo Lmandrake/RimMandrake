@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-1511-9a5d8444",
+ "record_path": "conversations/2026-12-03-1511-9a5d8444.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:28:52-0800",
+   "seconds": 61.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3a299e117ac1c7a6448ccb6b31b877ad0610c60187a89216a0333f4761399d01",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I did not do this ticket's work, because the owner's game work pause covers it and I did not override the pause. I gave the ticket the home it was missing, shaped it, recorded the refusal and set a dated wait. I changed no code and ran nothing in game.\", \"line\": 106},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The ticket had no home, so the game-work pause (owner ruling 2026-12-02 9:28 AM PST: only Ignition advances) could not see it. Setting its true home, `game:ship`, the same as its parent.\", \"line\": 83},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"**For the resumed run:** the earlier \\\"no tool\\\" reason is out of date. The bridge's `jawa/world_tile_map_generate` can already build an asteroid map in orbit and a map of a chosen biome. The refusal note on the ticket has the steps for both maps, the probes, and the planted faults for the red run.\", \"line\": 118}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"game work pause refusal\",\n  \"missing ticket home metadata\",\n  \"doonium and phrikite ore tests\",\n  \"asteroid and biome map generation\",\n  \"ticket shaping and dated wait\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found `jawa/world_tile_map_generate` (supports `layer` and a test-fixture `biome`), so both maps can be generated in game. Now reading the ore probes' C#.\",\n   \"line\": 46\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The ticket had no home, so the game-work pause (owner ruling 2026-12-02 9:28 AM PST: only Ignition advances) could not see it. Setting its true home, `game:ship`, the same as its parent.\",\n   \"line\": 83\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I did not do this ticket's work, because the owner's game work pause covers it and I did not override the pause. I gave the ticket the home it was missing, shaped it, recorded the refusal and set a dated wait. I changed no code and ran nothing in game.\",\n   \"line\": 106\n  }\n ],\n \"project_state\": \"Non-Ignition game content work is under an owner-ordered pause while automated RimMandrake helpers triage tickets, with the doonium and phrikite ore test ticket now assigned its `game:ship` home, shaped with red checks and resume notes, and deferred until 2026-12-10 alongside six other open tickets still missing home metadata.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "17b69ca7a6aac9affeb874d15939d6d7b5ea0815718eb4287f792bb5f8b41f44",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I did not do this ticket's work, because the owner's game work pause covers it and I did not override the pause. I gave the ticket the home it was missing, shaped it, recorded the refusal and set a dated wait. I changed no code and ran nothing in game.",
+    "line": 106
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The ticket had no home, so the game-work pause (owner ruling 2026-12-02 9:28 AM PST: only Ignition advances) could not see it. Setting its true home, `game:ship`, the same as its parent.",
+    "line": 83
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**For the resumed run:** the earlier \"no tool\" reason is out of date. The bridge's `jawa/world_tile_map_generate` can already build an asteroid map in orbit and a map of a chosen biome. The refusal note on the ticket has the steps for both maps, the probes, and the planted faults for the red run.",
+    "line": 118
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 45,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "game work pause refusal",
+   "missing ticket home metadata",
+   "doonium and phrikite ore tests",
+   "asteroid and biome map generation",
+   "ticket shaping and dated wait"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found `jawa/world_tile_map_generate` (supports `layer` and a test-fixture `biome`), so both maps can be generated in game. Now reading the ore probes' C#.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "The ticket had no home, so the game-work pause (owner ruling 2026-12-02 9:28 AM PST: only Ignition advances) could not see it. Setting its true home, `game:ship`, the same as its parent.",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "I did not do this ticket's work, because the owner's game work pause covers it and I did not override the pause. I gave the ticket the home it was missing, shaped it, recorded the refusal and set a dated wait. I changed no code and ran nothing in game.",
+    "line": 106
+   }
+  ],
+  "project_state": "Non-Ignition game content work is under an owner-ordered pause while automated RimMandrake helpers triage tickets, with the doonium and phrikite ore test ticket now assigned its `game:ship` home, shaped with red checks and resume notes, and deferred until 2026-12-10 alongside six other open tickets still missing home metadata."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:28:52-0800",
+ "seconds": 61.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0908-4fb0afd9",
+ "record_path": "conversations/2026-12-03-0908-4fb0afd9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:19:46-0800",
+   "seconds": 49.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7ac8ea9c23ed6abb6794c12378c60f4e8e8f67f1739801bfd7a80c251f91cb1a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Red for the reported reason. Now the fix: on the flags-only route, a branch reads landed only when its change also reverse-applies on main.\",\n   \"line\": 58\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The door refused wave1: selftest_game_lock's work count reads 855 line events against a limit of 850. The likely cause is the 3 new FAMILIES entries in control.py. Checking.\",\n   \"line\": 122\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"All three Work Desktop branches are on main, and the item is closed (close event 0bd5591a55).\",\n   \"line\": 197\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Landing outside-review o17 branches\",\n  \"Branch lander flags-only bug fix\",\n  \"Game lock query limit refusal\",\n  \"Pipeline selftest runs and verification\",\n  \"Fresh reads and lesson filing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red for the reported reason. Now the fix: on the flags-only route, a branch reads landed only when its change also reverse-applies on main.\",\n   \"line\": 58\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The door refused wave1: selftest_game_lock's work count reads 855 line events against a limit of 850. The likely cause is the 3 new FAMILIES entries in control.py. Checking.\",\n   \"line\": 122\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All three Work Desktop branches are on main, and the item is closed (close event 0bd5591a55).\",\n   \"line\": 197\n  }\n ],\n \"project_state\": \"The automated RimMandrake agent pipeline is actively running detached helpers, fresh-read reviews, and gated publishes, with three waiting o17 pipeline branches and a branch-lander classification bug now landed and resolved on main.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "933ac324a099440f2dc424c15cc1882e12dd9a7517b8c8496daa4b31d3f0a8be",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red for the reported reason. Now the fix: on the flags-only route, a branch reads landed only when its change also reverse-applies on main.",
+    "line": 58
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The door refused wave1: selftest_game_lock's work count reads 855 line events against a limit of 850. The likely cause is the 3 new FAMILIES entries in control.py. Checking.",
+    "line": 122
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All three Work Desktop branches are on main, and the item is closed (close event 0bd5591a55).",
+    "line": 197
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Landing outside-review o17 branches",
+   "Branch lander flags-only bug fix",
+   "Game lock query limit refusal",
+   "Pipeline selftest runs and verification",
+   "Fresh reads and lesson filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red for the reported reason. Now the fix: on the flags-only route, a branch reads landed only when its change also reverse-applies on main.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "The door refused wave1: selftest_game_lock's work count reads 855 line events against a limit of 850. The likely cause is the 3 new FAMILIES entries in control.py. Checking.",
+    "line": 122
+   },
+   {
+    "who": "agent",
+    "text": "All three Work Desktop branches are on main, and the item is closed (close event 0bd5591a55).",
+    "line": 197
+   }
+  ],
+  "project_state": "The automated RimMandrake agent pipeline is actively running detached helpers, fresh-read reviews, and gated publishes, with three waiting o17 pipeline branches and a branch-lander classification bug now landed and resolved on main."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:19:46-0800",
+ "seconds": 49.0,
+ "state": "good"
+}

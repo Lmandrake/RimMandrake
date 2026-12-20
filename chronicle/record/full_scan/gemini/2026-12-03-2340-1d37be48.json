@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-2340-1d37be48",
+ "record_path": "conversations/2026-12-03-2340-1d37be48.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:47:03-0800",
+   "seconds": 89.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3b7309d90fc08cb965e3d0b75a9fa845e2351a6e82039c6a138d6a9d8074f0ac",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"- Publish jobs pinned to one commit, form checks before the wait, and a watchdog outside any agent run.\",\n      \"line\": 289\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **The first gate fix is on main** (`bdc15e7372bf`, 5:37 PM PST). It had waited 105 minutes in SteveDesktop's queue; I took Codex's commit and landed it through Archmagi in 11.5 minutes. One environment setting restores the old selection.\",\n      \"line\": 321\n    },\n    \"despair_and_frustration\": {\n      \"level\": 3,\n      \"quote\": \"ENOUGH. I am tired of you complaining about \\\"The Slow Publish Door.\\\" We're fixing this RIGHT NOW. I want a Fable 5.2 High-caliber three-possibility plan on how we can reduce the cost of this publish gate right away. This is absurd.\",\n      \"line\": 197\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- For game code, 1.7 is close to \\\"only a load\\\", not even a rebuild. All 305 game methods our patches target exist with the same signature, and all 6,341 game members our code calls still bind.\",\n      \"line\": 123\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 65,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimWorld 1.7 compatibility and sitting prep\",\n    \"Publish gate queue stall and redesign\",\n    \"1.6 to 1.7 source diff\",\n    \"Conductor monitoring and worker orchestration\",\n    \"SteveDesktop disk and slot capacity\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"ENOUGH. I am tired of you complaining about \\\"The Slow Publish Door.\\\" We're fixing this RIGHT NOW.\",\n    \"line\": 197\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"ENOUGH. I am tired of you complaining about \\\"The Slow Publish Door.\\\" We're fixing this RIGHT NOW. I want a Fable 5.2 High-caliber three-possibility plan on how we can reduce the cost of this publish gate right away. This is absurd.\",\n      \"line\": 197\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- For game code, 1.7 is close to \\\"only a load\\\", not even a rebuild. All 305 game methods our patches target exist with the same signature, and all 6,341 game members our code calls still bind.\",\n      \"line\": 123\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"You are right that I watched a stall I could have broken. That is now a standing rule for me: a stalled queue gets an act in the same turn.\",\n      \"line\": 268\n    }\n  ],\n  \"project_state\": \"The project's mods largely load unchanged on RimWorld 1.7 with ArchBig ready for a sitting and selective 1.7 probes running on Steve1, while the first publish-gate fix has landed on main and workers are expanding SteveDesktop's stalled publish capacity and repairing red lints.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9b11f36316098863fdb30e575a68317f847563f6e36601103ec063b663738b4a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- Publish jobs pinned to one commit, form checks before the wait, and a watchdog outside any agent run.",
+    "line": 289
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **The first gate fix is on main** (`bdc15e7372bf`, 5:37 PM PST). It had waited 105 minutes in SteveDesktop's queue; I took Codex's commit and landed it through Archmagi in 11.5 minutes. One environment setting restores the old selection.",
+    "line": 321
+   },
+   "despair_and_frustration": {
+    "level": 3,
+    "quote": "ENOUGH. I am tired of you complaining about \"The Slow Publish Door.\" We're fixing this RIGHT NOW. I want a Fable 5.2 High-caliber three-possibility plan on how we can reduce the cost of this publish gate right away. This is absurd.",
+    "line": 197
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- For game code, 1.7 is close to \"only a load\", not even a rebuild. All 305 game methods our patches target exist with the same signature, and all 6,341 game members our code calls still bind.",
+    "line": 123
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 65,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "RimWorld 1.7 compatibility and sitting prep",
+   "Publish gate queue stall and redesign",
+   "1.6 to 1.7 source diff",
+   "Conductor monitoring and worker orchestration",
+   "SteveDesktop disk and slot capacity"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "ENOUGH. I am tired of you complaining about \"The Slow Publish Door.\" We're fixing this RIGHT NOW.",
+   "line": 197
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "ENOUGH. I am tired of you complaining about \"The Slow Publish Door.\" We're fixing this RIGHT NOW. I want a Fable 5.2 High-caliber three-possibility plan on how we can reduce the cost of this publish gate right away. This is absurd.",
+    "line": 197
+   },
+   {
+    "who": "agent",
+    "text": "- For game code, 1.7 is close to \"only a load\", not even a rebuild. All 305 game methods our patches target exist with the same signature, and all 6,341 game members our code calls still bind.",
+    "line": 123
+   },
+   {
+    "who": "agent",
+    "text": "You are right that I watched a stall I could have broken. That is now a standing rule for me: a stalled queue gets an act in the same turn.",
+    "line": 268
+   }
+  ],
+  "project_state": "The project's mods largely load unchanged on RimWorld 1.7 with ArchBig ready for a sitting and selective 1.7 probes running on Steve1, while the first publish-gate fix has landed on main and workers are expanding SteveDesktop's stalled publish capacity and repairing red lints."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:47:03-0800",
+ "seconds": 89.1,
+ "state": "good"
+}

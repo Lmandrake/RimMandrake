@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0522-fbf5725a",
+ "record_path": "conversations/2026-12-03-0522-fbf5725a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:14:19-0800",
+   "seconds": 75.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3e6e490cf0c4e602a481172c2bb3c7e7c4cd40e27307b5112965bb69430e061b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"2. **Let a publish with few pipeline tests skip the tree-check slot.** It would use the independent lane, and the per-check limit still bounds the load.\",\n      \"line\": 177\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Writing the parser that turns all three sources into one row per publish call.\",\n      \"line\": 118\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The harvest is stuck walking all of `~/.seat-tmp` recursively. I'm stopping my own process and narrowing that glob to the tasks folders.\",\n      \"line\": 64\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Published `bbdb43aef91d`. Closing the item.\",\n      \"line\": 167\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Publish queue wait time measurement\",\n    \"Harvesting transcripts and waitalive logs\",\n    \"Tree-check slot contention\",\n    \"Stale read records and pipeline tests\",\n    \"Proposals to reduce publish wait times\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The harvest is stuck walking all of `~/.seat-tmp` recursively. I'm stopping my own process and narrowing that glob to the tasks folders.\",\n      \"line\": 64\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Most of the wait is the queue for the two tree-check slots. Each wide publish holds a slot for about 25 minutes. It runs about 220 pipeline tests one at a time, and about 180 of them run only because a stale or unreadable read record cannot rule them out.\",\n      \"line\": 173\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- The publish program writes no timing record of its own. Every number comes from agent transcripts and `waitalive` job outputs, which show only about half of the slot holders. The other half are publishes that left no transcript or `waitalive` job.\",\n      \"line\": 183\n    }\n  ],\n  \"project_state\": \"The project's automated publish pipeline was experiencing heavy tree-check slot congestion—40-minute median and up to 82-minute waits driven by stale read records forcing roughly 180 extra pipeline tests per wide publish—and an autonomous helper completed and published the measurement report with concrete wait-reduction proposals without modifying code.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2e2e2421f1747d01d90ef9c31ebca5f79f89ad28ec33ab70ae1264e017524a02",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "2. **Let a publish with few pipeline tests skip the tree-check slot.** It would use the independent lane, and the per-check limit still bounds the load.",
+    "line": 177
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the parser that turns all three sources into one row per publish call.",
+    "line": 118
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The harvest is stuck walking all of `~/.seat-tmp` recursively. I'm stopping my own process and narrowing that glob to the tasks folders.",
+    "line": 64
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Published `bbdb43aef91d`. Closing the item.",
+    "line": 167
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Publish queue wait time measurement",
+   "Harvesting transcripts and waitalive logs",
+   "Tree-check slot contention",
+   "Stale read records and pipeline tests",
+   "Proposals to reduce publish wait times"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The harvest is stuck walking all of `~/.seat-tmp` recursively. I'm stopping my own process and narrowing that glob to the tasks folders.",
+    "line": 64
+   },
+   {
+    "who": "agent",
+    "text": "Most of the wait is the queue for the two tree-check slots. Each wide publish holds a slot for about 25 minutes. It runs about 220 pipeline tests one at a time, and about 180 of them run only because a stale or unreadable read record cannot rule them out.",
+    "line": 173
+   },
+   {
+    "who": "agent",
+    "text": "- The publish program writes no timing record of its own. Every number comes from agent transcripts and `waitalive` job outputs, which show only about half of the slot holders. The other half are publishes that left no transcript or `waitalive` job.",
+    "line": 183
+   }
+  ],
+  "project_state": "The project's automated publish pipeline was experiencing heavy tree-check slot congestion—40-minute median and up to 82-minute waits driven by stale read records forcing roughly 180 extra pipeline tests per wide publish—and an autonomous helper completed and published the measurement report with concrete wait-reduction proposals without modifying code."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:14:19-0800",
+ "seconds": 75.6,
+ "state": "good"
+}

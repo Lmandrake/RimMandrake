@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1158-88678702",
+ "record_path": "conversations/2026-12-04-1158-88678702.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:59:11-0800",
+   "seconds": 59.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "522f62ef105cb2f5f7fe6d505d20c28f890292f44aa44b2fcf60bce164469552",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Fresh read:** the independent reader found that setting `RIMWORLD_MANAGED` by hand skipped the version check, so the test could pass against the wrong game version. It fixed that in `6d5080eb6f`, added a test, and flagged the file, so it gets no further review.\",\n      \"line\": 244\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Lesson filed:** tools that hard-code the Steam game-files path stopped working after the 1.7 update. I noticed others that do this but didn't check or change them.\",\n      \"line\": 248\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Both nightly reds this run covered are fixed, published and closed.\",\n      \"line\": 237\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Headless RimFlow Operations alarm run\",\n    \"Gas census selftest red fix\",\n    \"Sight-line test RimWorld 1.7 path fix\",\n    \"Sealed fresh read and version check\",\n    \"Closing alarms and filing lessons\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796385518]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Published as `36b7a705d9`. The code fix needs one fresh reader who didn't write it, so I'm running that now.\",\n      \"line\": 195\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both nightly reds this run covered are fixed, published and closed.\",\n      \"line\": 237\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Lesson filed:** tools that hard-code the Steam game-files path stopped working after the 1.7 update. I noticed others that do this but didn't check or change them.\",\n      \"line\": 248\n    }\n  ],\n  \"project_state\": \"The RimMandrake project is running an automated RimFlow operations pipeline with nightly selftests and independent fresh-read reviews, resolving a missing gas census row and a sight-line test broken by Steam's RimWorld 1.7 update while one unrelated census red remains for the automatic fixer and account runway stands at 0.19 with 29% of the week left.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "da6d1336d742ab9efbe523f2d0a6e40404f227cfdcc75dfc57dbe3ad822fc743",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fresh read:** the independent reader found that setting `RIMWORLD_MANAGED` by hand skipped the version check, so the test could pass against the wrong game version. It fixed that in `6d5080eb6f`, added a test, and flagged the file, so it gets no further review.",
+    "line": 244
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Lesson filed:** tools that hard-code the Steam game-files path stopped working after the 1.7 update. I noticed others that do this but didn't check or change them.",
+    "line": 248
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both nightly reds this run covered are fixed, published and closed.",
+    "line": 237
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Headless RimFlow Operations alarm run",
+   "Gas census selftest red fix",
+   "Sight-line test RimWorld 1.7 path fix",
+   "Sealed fresh read and version check",
+   "Closing alarms and filing lessons"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796385518]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Published as `36b7a705d9`. The code fix needs one fresh reader who didn't write it, so I'm running that now.",
+    "line": 195
+   },
+   {
+    "who": "agent",
+    "text": "Both nightly reds this run covered are fixed, published and closed.",
+    "line": 237
+   },
+   {
+    "who": "agent",
+    "text": "- **Lesson filed:** tools that hard-code the Steam game-files path stopped working after the 1.7 update. I noticed others that do this but didn't check or change them.",
+    "line": 248
+   }
+  ],
+  "project_state": "The RimMandrake project is running an automated RimFlow operations pipeline with nightly selftests and independent fresh-read reviews, resolving a missing gas census row and a sight-line test broken by Steam's RimWorld 1.7 update while one unrelated census red remains for the automatic fixer and account runway stands at 0.19 with 29% of the week left."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:59:11-0800",
+ "seconds": 59.7,
+ "state": "good"
+}

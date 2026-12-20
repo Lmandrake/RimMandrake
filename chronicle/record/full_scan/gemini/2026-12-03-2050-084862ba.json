@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-2050-084862ba",
+ "record_path": "conversations/2026-12-03-2050-084862ba.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:41:47-0800",
+   "seconds": 73.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7f6b48529881233c4e646379c86e27b23b161abb1fae79b15ecee91bdb221761",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"The trace keeps a read's status but not its reason text. So I'm recording an unavailable read as status `unbound` and adding a position track. Checking how `pawn.pos` reads.\",\n   \"line\": 61\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"**Tests:** the four new checks and the new build test each failed before their fix. All 6 related selftests and the build selftest now pass, and the C# compiles.\",\n   \"line\": 298\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"| Not ticketed: `build.py --instance ArchSmall` compiled against Steam's install. Steam's update to 1.7 removed that install's game assembly, so the ArchSmall build failed. It now compiles against the target game's own install. | `475efc99a6f`; reader's repair `0cbc1a3b4f9` |\",\n   \"line\": 296\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"`RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA` is fixed and closed at `31267aa7b09`. The live flight reading is still owed: it waits for the owner-present sitting, `FLYERFRAMES_PROVE_JOINT_SESSION`, which is not run.\",\n   \"line\": 288\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"off-camera flight frame gaps\",\n  \"RimWorld 1.6 render node behavior\",\n  \"C# bridge probe and judge fix\",\n  \"ArchSmall build.py Steam 1.7 fix\",\n  \"detached ticket verification and close\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated: a launcher brief ('written for you by the launcher on the Conductor's order') and a <task-notification>.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both red for the right reasons [measured]. The old judge drops the whole flight on any unreadable frame tick, and it hides a state fault in an unseen flight. Now the judge fix.\",\n   \"line\": 82\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA` is fixed and closed at `31267aa7b09`. The live flight reading is still owed: it waits for the owner-present sitting, `FLYERFRAMES_PROVE_JOINT_SESSION`, which is not run.\",\n   \"line\": 288\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I filed one lesson and wrote the bundle state file. Nothing was refused. Context was about 216k tokens after the one group, with no restart.\",\n   \"line\": 306\n  }\n ],\n \"project_state\": \"The automated RimMandrake testing pipeline and companion DLL build are updated and deployed to ArchSmall after Steam's 1.7 update disrupted ArchBig, leaving live verification of off-camera flight-frame readings awaiting an owner-present sitting.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "39f98f96b154ce665615330a62cb1d9bc61aae71945d09ded1e6db2311361aa5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The trace keeps a read's status but not its reason text. So I'm recording an unavailable read as status `unbound` and adding a position track. Checking how `pawn.pos` reads.",
+    "line": 61
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Tests:** the four new checks and the new build test each failed before their fix. All 6 related selftests and the build selftest now pass, and the C# compiles.",
+    "line": 298
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "| Not ticketed: `build.py --instance ArchSmall` compiled against Steam's install. Steam's update to 1.7 removed that install's game assembly, so the ArchSmall build failed. It now compiles against the target game's own install. | `475efc99a6f`; reader's repair `0cbc1a3b4f9` |",
+    "line": 296
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "`RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA` is fixed and closed at `31267aa7b09`. The live flight reading is still owed: it waits for the owner-present sitting, `FLYERFRAMES_PROVE_JOINT_SESSION`, which is not run.",
+    "line": 288
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "off-camera flight frame gaps",
+   "RimWorld 1.6 render node behavior",
+   "C# bridge probe and judge fix",
+   "ArchSmall build.py Steam 1.7 fix",
+   "detached ticket verification and close"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated: a launcher brief ('written for you by the launcher on the Conductor's order') and a <task-notification>.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both red for the right reasons [measured]. The old judge drops the whole flight on any unreadable frame tick, and it hides a state fault in an unseen flight. Now the judge fix.",
+    "line": 82
+   },
+   {
+    "who": "agent",
+    "text": "`RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA` is fixed and closed at `31267aa7b09`. The live flight reading is still owed: it waits for the owner-present sitting, `FLYERFRAMES_PROVE_JOINT_SESSION`, which is not run.",
+    "line": 288
+   },
+   {
+    "who": "agent",
+    "text": "I filed one lesson and wrote the bundle state file. Nothing was refused. Context was about 216k tokens after the one group, with no restart.",
+    "line": 306
+   }
+  ],
+  "project_state": "The automated RimMandrake testing pipeline and companion DLL build are updated and deployed to ArchSmall after Steam's 1.7 update disrupted ArchBig, leaving live verification of off-camera flight-frame readings awaiting an owner-present sitting."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:41:47-0800",
+ "seconds": 73.2,
+ "state": "good"
+}

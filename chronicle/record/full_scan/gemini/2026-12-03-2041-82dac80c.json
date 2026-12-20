@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-2041-82dac80c",
+ "record_path": "conversations/2026-12-03-2041-82dac80c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:41:25-0800",
+   "seconds": 65.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f16a3ef72b277b92346898be5a2aac5a88f21b2129bd29a54ead83dd32caf06c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Pocket fix green (kernel 115/115). Building and landing it; the shelter save/load fix goes to the next session with full notes, since my context is at its reload point.\",\n      \"line\": 528\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The publish door refused: its rebuild of the Ignition DLL failed. Likely the Steam 1.7 update removed the 1.6 game assemblies the build references. Reading the error.\",\n      \"line\": 442\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Build is green with the fallback (red: 660 CS errors). Publishing the props change alone; the door rebuilds what it reads.\",\n      \"line\": 473\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 20,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 30,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Ignition mod pass-1 test repairs\",\n    \"Scene library cut-def refusal\",\n    \"Steam RimWorld 1.7 build breakage\",\n    \"ArchSmall launcher and build fallbacks\",\n    \"Blind round judge smoke fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The Steam install now holds a different game layout (`RimWorld.exe`, `Waylith.CrashHandler.exe`, no `RimWorldWin64.exe`): Steam installed a new RimWorld build at 13:38. Reading its version.\",\n      \"line\": 386\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Build is green with the fallback (red: 660 CS errors). Publishing the props change alone; the door rebuilds what it reads.\",\n      \"line\": 473\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I didn't finish this session. I reached Step 4 (live tests), but live pass 2 never ran. The Conductor sent two orders: first fix three things offline before pass 2, then run the blind round before pass 2. The item stays open, with a LEFT OPEN note (5866af8a) for the next session.\",\n      \"line\": 547\n    }\n  ],\n  \"project_state\": \"The Ignition mod is in automated offline repair and blind-judge verification ahead of live test pass 2, while Steam's unexpected update of ArchBig to RimWorld 1.7.5028 forced builds and testing onto ArchSmall's remaining 1.6 install pending an owner decision on 1.6 versus 1.7.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5eeddda68beb7eb968790f38116f07aca0f561ad4c8286ee96531f48e2fcfb31",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Pocket fix green (kernel 115/115). Building and landing it; the shelter save/load fix goes to the next session with full notes, since my context is at its reload point.",
+    "line": 528
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish door refused: its rebuild of the Ignition DLL failed. Likely the Steam 1.7 update removed the 1.6 game assemblies the build references. Reading the error.",
+    "line": 442
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Build is green with the fallback (red: 660 CS errors). Publishing the props change alone; the door rebuilds what it reads.",
+    "line": 473
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 45,
+   "pipeline": 30,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Ignition mod pass-1 test repairs",
+   "Scene library cut-def refusal",
+   "Steam RimWorld 1.7 build breakage",
+   "ArchSmall launcher and build fallbacks",
+   "Blind round judge smoke fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The Steam install now holds a different game layout (`RimWorld.exe`, `Waylith.CrashHandler.exe`, no `RimWorldWin64.exe`): Steam installed a new RimWorld build at 13:38. Reading its version.",
+    "line": 386
+   },
+   {
+    "who": "agent",
+    "text": "Build is green with the fallback (red: 660 CS errors). Publishing the props change alone; the door rebuilds what it reads.",
+    "line": 473
+   },
+   {
+    "who": "agent",
+    "text": "I didn't finish this session. I reached Step 4 (live tests), but live pass 2 never ran. The Conductor sent two orders: first fix three things offline before pass 2, then run the blind round before pass 2. The item stays open, with a LEFT OPEN note (5866af8a) for the next session.",
+    "line": 547
+   }
+  ],
+  "project_state": "The Ignition mod is in automated offline repair and blind-judge verification ahead of live test pass 2, while Steam's unexpected update of ArchBig to RimWorld 1.7.5028 forced builds and testing onto ArchSmall's remaining 1.6 install pending an owner decision on 1.6 versus 1.7."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:41:25-0800",
+ "seconds": 65.3,
+ "state": "good"
+}

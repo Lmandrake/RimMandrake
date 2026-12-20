@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-1547-e6c0e995",
+ "record_path": "conversations/2026-12-03-1547-e6c0e995.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T15:29:48-0800",
+   "seconds": 56.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "43dad73525bb931709344942b81e7871ed61a4b480c435b2efb983954d43ff4f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"2. **Fixed:** the biome census was dropping 5 catchable fish that patches add to `RM_Greentide` and `RM_TwilightSea` (`341dd4fc4824`). The fresh reader also fixed a Wookieepedia timeout being counted as a canon match, and closed a test gap (`c2c1ca63e3bd`).\",\n      \"line\": 119\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"This slim clone holds no png files, so that 0/36 result means nothing. I'm filling in the media and running it again.\",\n      \"line\": 89\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The fix works: the new test passes and the five missing fish rows now show. Next I run the whole census on real data and the preflight tests, which takes a few minutes.\",\n      \"line\": 60\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"quiet file scan audit\",\n    \"biome census fish patch bug\",\n    \"Wookieepedia timeout canon hit fix\",\n    \"biome art sheet coverage check\",\n    \"slim clone media hydration\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm on `biome_census.py`, and it looks like it drops fish that patches add into a biome's fish group. I'm confirming that against the real patch files.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fresh reader found and fixed a second fault: a Wookieepedia timeout was counted as a real canon hit. I'm ending `biome_census.py` as flagged.\",\n      \"line\": 79\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. **Scan done at its 4-file limit:** `binding_sheet.py`, `biome_face_census.py` and `biome_sheet_coverage.py` ended clean; `biome_census.py` ended flagged.\",\n      \"line\": 118\n    }\n  ],\n  \"project_state\": \"Automated detached helpers are auditing RimMandrake's art and biome pipeline scripts under a Conductor workflow, where three scanned tools passed clean and two faults in `biome_census.py` were fixed while six uncovered fish rows and unrelated `rimflow/codex_lane.py` form-check failures remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "017b0021dd41b49d50e9fca7e77a6b07ced691415fd385cace7676ea68d8ef9d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. **Fixed:** the biome census was dropping 5 catchable fish that patches add to `RM_Greentide` and `RM_TwilightSea` (`341dd4fc4824`). The fresh reader also fixed a Wookieepedia timeout being counted as a canon match, and closed a test gap (`c2c1ca63e3bd`).",
+    "line": 119
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "This slim clone holds no png files, so that 0/36 result means nothing. I'm filling in the media and running it again.",
+    "line": 89
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The fix works: the new test passes and the five missing fish rows now show. Next I run the whole census on real data and the preflight tests, which takes a few minutes.",
+    "line": 60
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "quiet file scan audit",
+   "biome census fish patch bug",
+   "Wookieepedia timeout canon hit fix",
+   "biome art sheet coverage check",
+   "slim clone media hydration"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm on `biome_census.py`, and it looks like it drops fish that patches add into a biome's fish group. I'm confirming that against the real patch files.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "The fresh reader found and fixed a second fault: a Wookieepedia timeout was counted as a real canon hit. I'm ending `biome_census.py` as flagged.",
+    "line": 79
+   },
+   {
+    "who": "agent",
+    "text": "1. **Scan done at its 4-file limit:** `binding_sheet.py`, `biome_face_census.py` and `biome_sheet_coverage.py` ended clean; `biome_census.py` ended flagged.",
+    "line": 118
+   }
+  ],
+  "project_state": "Automated detached helpers are auditing RimMandrake's art and biome pipeline scripts under a Conductor workflow, where three scanned tools passed clean and two faults in `biome_census.py` were fixed while six uncovered fish rows and unrelated `rimflow/codex_lane.py` form-check failures remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T15:29:48-0800",
+ "seconds": 56.1,
+ "state": "good"
+}
