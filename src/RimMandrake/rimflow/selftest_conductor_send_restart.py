@@ -143,6 +143,25 @@ NOTICE = {"type": "user", "timestamp": "2026-12-20T18:39:20Z", "promptSource": "
 
 
 def t_notice_never_cancels_a_soft_backstop():
+    sch, st = T.bsched(grace_s=20, quiet_s=20, goodbye_quiet_s=0, backstop_quiet_tokens=LINE), T.fresh()
+
+    def tick(now, status, kind, at, inputs):
+        tx = {"ctx_tokens": LINE - 1, "last_kind": kind, "last_at": at, "last_user_at": T0 - 15000}
+        o = T.obs(sessions=[T.bsess(status=status)], tx=tx, last_human=(T0 - 15000, {}, 10, 100),
+                  cursor=T.clean_scan(inputs=inputs, last_at=at))
+        return T.dos(T.run(sch, st, o, now))
+
+    actions = tick(T0, "idle", "assistant_end", T0 - 4000, [])
+    pending = st["seat_restart"]["BENCH"]
+    check("restart_request" in actions and pending.get("source") == "backstop" and not pending.get("quiet"),
+          "notice: ordinary soft backstop armed below the quiet line")
+    for k in range(1, 5):
+        actions = tick(T0 + 60 * k, "busy", "assistant_tool", T0 + 45, [NOTICE])
+        check(T.bstate(st) == "pending" and "restart_kill" not in actions and "restart_cancel" not in actions,
+              "notice: soft restart stays pending through busy tick %d (%s)" % (k, actions))
+    actions = tick(T0 + 300, "idle", "assistant_end", T0 + 260, [NOTICE])
+    check("restart_kill" in actions, "notice: soft restart fires at the first quiet boundary (%s)" % actions)
+
     rs = {"source": "backstop", "quiet": False, "tx_offset": 0, "ts": T0, "cancel_after": T0 - 900}
     cfg = {"kind": "conductor", "goodbye_quiet_s": 0}
     v, why = SR.cursor_verdict(cfg, dict(rs), T.clean_scan(inputs=[NOTICE]), T0 + 60)

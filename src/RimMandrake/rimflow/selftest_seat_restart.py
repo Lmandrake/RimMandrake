@@ -2536,7 +2536,14 @@ def t_hard_limit_defers_on_a_helper_notice():
 
     # a helper's notice starts a turn; a second notice lands mid-turn as an attachment; the turn ends
     p, sch, st = arm()
-    append(p, note_enqueue(SR._iso(T0 + 4)), note_user(SR._iso(T0 + 5)), tool(SR._iso(T0 + 8)))
+    enqueue = note_enqueue(SR._iso(T0 + 4))
+    append(p, enqueue)
+    scan = SR.cursor_scan(p, st["seat_restart"]["BENCH"]["tx_offset"], [])
+    check(scan and scan["inputs"] == [enqueue], "HN the cursor sees the notice enqueue before delivery")
+    a = tick(sch, st, p, T0 + 4, "busy", "user", T0 + 4)
+    check(bstate(st) == "pending" and not {"restart_cancel", "restart_kill"}.intersection(dos(a)),
+          "HN the enqueue alone leaves the hard restart pending (%s)" % dos(a))
+    append(p, note_user(SR._iso(T0 + 5)), tool(SR._iso(T0 + 8)))
     a = tick(sch, st, p, T0 + 10, "busy", "assistant_tool", T0 + 8)
     check("restart_cancel" not in dos(a) and bstate(st) == "pending",
           "HN a helper's notice turn does not cancel the hard-limit restart (%s %s)" % (bstate(st), dos(a)))

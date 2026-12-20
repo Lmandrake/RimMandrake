@@ -152,13 +152,22 @@ def main():
     except ValueError:
         check(True, "non-timer name refused")
 
-    if not (shutil.which("systemctl") and shutil.which("systemd-run")):
-        print("UNMEASURED, not a pass or a fail: no systemctl/systemd-run on this host (live throwaway timer skipped)")
+    stop_condition()
+    concurrent_hold()
+    try:
+        available = (shutil.which("systemctl") and shutil.which("systemd-run")
+                     and SP.run(["systemctl", "--user", "show", "-p", "Version"],
+                                capture_output=True, timeout=10).returncode == 0)
+    except (OSError, SP.TimeoutExpired):
+        available = False
+    if not available:
+        print("UNMEASURED: user systemd manager or tools unavailable (live throwaway timer skipped)")
         print("%d failure(s)" % len(FAILS))
         return 1 if FAILS else 0
 
     name = "testq-selftestthrow-%d" % os.getpid()
     d = Path.home() / ".config/systemd/user"
+    d.mkdir(parents=True, exist_ok=True)
     (d / (name + ".service")).write_text("[Service]\nType=oneshot\nExecStart=/bin/true\n")
     (d / (name + ".timer")).write_text("[Timer]\nOnActiveSec=1d\n")
     try:
@@ -186,9 +195,33 @@ def main():
         for s in (".timer", ".service"):
             (d / (name + s)).unlink(missing_ok=True)
         SP.run(["systemctl", "--user", "daemon-reload"], timeout=60)
-    stop_condition()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
+
+
+def concurrent_hold():
+    """A new hold must survive a guard pass starting an older timer."""
+    from concurrent.futures import ThreadPoolExecutor, TimeoutError
+
+    def ok(argv, **kw):
+        return SP.CompletedProcess(argv, 0, "", "")
+
+    conds = {"old": lambda: True, "new": lambda: True}
+    TG.hold(["rm-a.timer"], "old", "R", "why", runner=ok, conds=conds)
+    conds["old"] = lambda: False
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        def start(argv, **kw):
+            future = pool.submit(TG.hold, ["rm-b.timer"], "new", "R", "why", runner=ok, conds=conds)
+            try:
+                future.result(timeout=0.5)
+            except TimeoutError:
+                pass  # the writer waits until resume_due releases the lock
+            return ok(argv)
+
+        TG.resume_due(runner=start, conds=conds)
+    check(set(TG.load_held()) == {"rm-b.timer"}, "a concurrent hold survives the previous timer's restart")
+    conds["new"] = lambda: False
+    check(TG.resume_due(runner=ok, conds=conds) == ["rm-b.timer"], "the new timer resumes when its own hold lifts")
 
 
 def stop_condition():

@@ -148,31 +148,35 @@ def hold(names, until, per_ruling, why, runner=subprocess.run, conds=None):
                          % (sorted(k for k in conds if k != "stop:"), "|".join(STOP_KINDS), until))
     if not (per_ruling or "").strip() or not (why or "").strip():
         raise ValueError("a hold names its ruling (--per-ruling) and says why (--why)")
-    if _waits({"until": until}, conds) is not True:
-        raise ValueError("%s no longer waits: nothing to hold for" % until)
-    from ops_watch import atomic_json
-    rec = load_held()
-    for n in names:
-        rec[n] = {"until": until, "per_ruling": per_ruling, "why": why, "at": iso(time.time())}
-    atomic_json(held_file(), rec)
-    r = runner(["systemctl", "--user", "stop"] + names, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
-    if r.returncode:
-        raise RuntimeError("stop failed (the hold stays recorded): %s" % (r.stderr or ""))
+    from cause_book import locked
+    with locked(held_file()):
+        if _waits({"until": until}, conds) is not True:
+            raise ValueError("%s no longer waits: nothing to hold for" % until)
+        from ops_watch import atomic_json
+        rec = load_held()
+        for n in names:
+            rec[n] = {"until": until, "per_ruling": per_ruling, "why": why, "at": iso(time.time())}
+        atomic_json(held_file(), rec)
+        r = runner(["systemctl", "--user", "stop"] + names, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
+        if r.returncode:
+            raise RuntimeError("stop failed (the hold stays recorded): %s" % (r.stderr or ""))
     return {"names": names, "until": until}
 
 
 def resume_due(runner=subprocess.run, conds=None):
     """Holds whose condition no longer waits: start their timers, then drop the records. -> [timers started]."""
     conds = CONDITIONS if conds is None else conds
-    rec = load_held()
-    due = sorted(t for t, r in rec.items() if _waits(r, conds) is False)
-    if not due:
-        return []
-    r = _sc(["start"] + due, runner)
-    if r.returncode:
-        raise RuntimeError("could not start held timers %s: %s" % (due, (r.stderr or "")))
-    from ops_watch import atomic_json
-    atomic_json(held_file(), {t: v for t, v in rec.items() if t not in due})
+    from cause_book import locked
+    with locked(held_file()):
+        rec = load_held()
+        due = sorted(t for t, r in rec.items() if _waits(r, conds) is False)
+        if not due:
+            return []
+        r = _sc(["start"] + due, runner)
+        if r.returncode:
+            raise RuntimeError("could not start held timers %s: %s" % (due, (r.stderr or "")))
+        from ops_watch import atomic_json
+        atomic_json(held_file(), {t: v for t, v in rec.items() if t not in due})
     return due
 
 

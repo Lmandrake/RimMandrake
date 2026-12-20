@@ -164,6 +164,13 @@ def t_his_message_still_cancels_a_quiet_restart():
     v, _ = SR.cursor_verdict({"kind": "conductor"}, rs, T.clean_scan(human=[human], inputs=[human]), NOW + 60)
     check(v == "cancel", "his message: the cursor verdict cancels for his input (%s)" % v)
 
+    st = fresh()
+    check(_pending_quiet(st, s), "cursor only: a quiet restart is pending")
+    stale = window(QUIET + 1, cursor=T.clean_scan(human=[human], inputs=[human], last_at=NOW + 30))
+    actions = dos(run(s, st, stale, NOW + 60))
+    check("restart_cancel" in actions and "restart_kill" not in actions and made(st).get("state") == "cancelled",
+          "cursor only: his message cancels despite the stale transcript summary (%s)" % actions)
+
 
 WATCHER = ("f=/mnt/d/ClaudeWork/rimmandrake/conductor/log.md; n=$(wc -c <\"$f\"); while true; do m=$(wc -c <\"$f\" "
            "2>/dev/null || echo \"$n\"); if [ \"$m\" -gt \"$n\" ]; then tail -c +$((n+1)) \"$f\" | grep -E "

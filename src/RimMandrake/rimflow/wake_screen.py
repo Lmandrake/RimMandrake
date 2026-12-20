@@ -50,10 +50,8 @@ DEADLINE_S = 45
 
 
 def cap(text, n, whole):
-    """-> at most n lines of text, each at most LINE_N chars; a cut names the command that prints it whole."""
+    """Limit source rows here. The width limit applies after state_block adds its time and source."""
     rows = [x.rstrip() for x in (text or "").splitlines() if x.strip()]
-    mark = " [cut: %s]" % whole
-    rows = [x if len(x) <= LINE_N else x[:max(0, LINE_N - len(mark))] + mark for x in rows]
     if len(rows) > n:
         rows = rows[:n - 1] + ["(+%d more line(s): %s)" % (len(rows) - n + 1, whole)]
     return "\n".join(rows)
@@ -177,7 +175,14 @@ def door_words(unread=None):
 
 def screen(srcs=None, unread=None, now=None, deadline_s=DEADLINE_S):
     block = W.state_block(capped(readers() if srcs is None else srcs), now=now, deadline_s=deadline_s)
-    return door_words(unread) + "\n\n" + block
+    commands = {name: whole for name, _, whole in CAPS}
+    lines = block.splitlines()
+    for i, line in enumerate(lines):
+        if len(line) > LINE_N:
+            name = W._ROW.match(line).group(2)
+            mark = " [cut: %s]" % commands[name]
+            lines[i] = line[:LINE_N - len(mark)] + mark
+    return door_words(unread) + "\n\n" + "\n".join(lines)
 
 
 def main(argv=None):

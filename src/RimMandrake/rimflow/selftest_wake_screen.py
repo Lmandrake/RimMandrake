@@ -103,7 +103,7 @@ def t_screen_size_holds_however_much_a_source_says():
     text = WS.screen(srcs, unread=lambda: ([], 0), deadline_s=10)
     block = text.split("\n\n", 1)[1].splitlines()
     check(len(block) <= WS.SCREEN_LINES, "size: %d lines <= SCREEN_LINES %d" % (len(block), WS.SCREEN_LINES))
-    longest = max(len(x.split(": ", 1)[1]) for x in block[1:])
+    longest = max(map(len, block))
     check(longest <= WS.LINE_N, "size: each shown line <= LINE_N (%d)" % longest)
     check(all(any(("more line(s): %s" % whole) in x for x in block) for _, _, whole in WS.CAPS),
           "size: each cut source names its whole command")
