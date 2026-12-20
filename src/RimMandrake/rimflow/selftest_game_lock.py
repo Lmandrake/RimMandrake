@@ -557,7 +557,7 @@ __future__ _collections _contextvars _datetime _functools _heapq _json _locale _
 _py_warnings _socket _sqlite3 _sre _strptime _types _weakrefset array calendar collections contextlib control
 collections.abc copyreg datetime difflib driver_lock enum errno fcntl fnmatch functools game_names glob grp
 heapq io ipaddress itertools json json.decoder json.encoder json.scanner keyword locale math ntpath operator
-pathlib pathlib._os probe_result pwd re re._casefix re._compiler re._constants re._parser reprlib rmpaths
+pathlib pathlib._os pinned_py probe_result pwd re re._casefix re._compiler re._constants re._parser reprlib rmpaths
 select selectors signal socket sqlite3 sqlite3.dbapi2 subprocess threading types urllib urllib.parse warnings
 """.split())
 # Danger: the query's Python work grows until it eats the 100 ms wall bound of a-query-answers-under-100-ms. That wall
