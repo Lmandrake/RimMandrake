@@ -73,6 +73,7 @@ import datetime as dt
 import difflib
 import json
 import os
+import re
 import signal
 import socket
 import sqlite3
@@ -102,6 +103,8 @@ SCHEMA_VERSION = 1
 DEFAULT_DB = os.path.join(os.path.expanduser("~"), ".local", "state", "rimmandrake", "control", "control.db")
 OK, REFUSED, UNREADABLE, FAILED = 0, 2, 3, 4
 LAUNCH_REFUSED_RC = 75              # the rc launch_unit returns for a refused launch (systemd-run was never called)
+LAUNCH_EXEC_ABSENT_RC = 76          # ... when an executable the unit names is absent here (systemd-run was never called)
+LAUNCH_EXEC_FAILED_RC = 77          # ... when the unit's start check never ran (systemd failed it at EXEC): nothing ran
 FAULT_LIMIT = 3                     # fail_system settlements per mod in 24 h before the system-fault alarm
 LAYERS = ("control", "owner")
 FAMILIES = {                        # the launch families of the re-measure (02m-remeasure.md) and later, plus the test probe
@@ -3043,6 +3046,72 @@ class Launch(subprocess.CompletedProcess):
     why = None
 
 
+def _launch_failure(argv, rc, why, run=None):
+    """A launch that failed, not a refusal: the caller records launch_failed and the Conductor hears it at once."""
+    r = Launch(argv, rc, "", "LAUNCH FAILED: %s" % why)
+    r.why, r.run = why, run
+    return r
+
+
+EXEC_PREFIXES = "-+@!:|"        # systemd's Exec line prefixes (ignore failure, full privilege, argv0, no expansion, ...)
+
+
+def unit_executables(full):
+    """-> the absolute executables a systemd-run line makes systemd exec: each Exec*= property's first word and the
+    payload's first word. A relative word (`true`, `python3`) is systemd's PATH search and is not read here."""
+    import shlex
+    words = list(full)
+    j = words.index("--") if "--" in words else len(words)
+    out = []
+    for i, w in enumerate(words[:j]):
+        prop = words[i + 1] if w == "-p" and i + 1 < j else w[len("--property="):] if w.startswith("--property=") else ""
+        name, eq, val = prop.partition("=")
+        if eq and name.startswith("Exec") and val.strip():
+            try:
+                first = shlex.split(val.lstrip(EXEC_PREFIXES))[:1]
+            except ValueError:
+                first = []
+            out += first
+    if j + 1 < len(words):
+        out.append(words[j + 1])
+    return [x for x in dict.fromkeys(out) if x.startswith("/")]
+
+
+def absent_executables(full):
+    """-> the absolute executables of a systemd-run line that are absent here. The pinned interpreter is provisioned
+    first when it is among them and a candidate fits (pinned_py.ensure): SteveDesktop, 2026-12-19, every unit that ran
+    it failed at EXEC for 4.5 h (RIMMANDRAKE_PROVISION_PINNED_PY_ON_EVERY_HOST_AND_REFUSE_ABSENT)."""
+    gone = [x for x in unit_executables(full) if not _pinned_py.present(x)]
+    if _pinned_py.PINNED_PY in gone:
+        _pinned_py.ensure()
+        gone = [x for x in gone if not _pinned_py.present(x)]
+    return gone
+
+
+EXEC_FAILED_RX = re.compile(r"Failed at step EXEC spawning (.+?): (.+)$", re.M)
+
+
+def exec_failure(unit, runner=subprocess.run, wait_s=0.0, sleep=time.sleep):
+    """-> the journal's EXEC failure line of a unit ("<path>: <error>"), or "" when it names none (or cannot be read).
+    wait_s: how long to keep reading for the line (journald writes it a moment after systemd-run returns)."""
+    u = unit if unit.endswith((".service", ".timer", ".scope")) else unit + ".service"
+    end = time.monotonic() + wait_s
+    while True:
+        try:
+            # budget: danger=a hung journalctl holds a launch or a finish; longest=0.02s (journalctl -u on SteveDesktop,
+            # budget: 2026-12-19)
+            r = runner(["journalctl", "--user", "-u", u, "-o", "cat", "--no-pager", "-n", "200"], capture_output=True,
+                       text=True, timeout=20, stdin=subprocess.DEVNULL)
+            m = EXEC_FAILED_RX.search(getattr(r, "stdout", "") or "")
+            if m:
+                return "%s: %s" % (m.group(1), m.group(2).strip())
+        except (OSError, subprocess.SubprocessError):
+            pass
+        if time.monotonic() >= end:
+            return ""
+        sleep(0.1)
+
+
 def _refusal(argv, why, unreadable=False, run=None):
     text = ("CONTROL UNREADABLE: %s" if unreadable else "REFUSED by control: %s") % why
     r = Launch(argv, LAUNCH_REFUSED_RC, "", text)
@@ -3133,7 +3202,15 @@ def launch_unit(args, spec, runner=None, p=None, clone=None, **kw):
     if "--" not in args:
         return _refusal(args, "launch-through-one-door: the payload follows `--` in a launch's arguments")
     try:
-        hook_cmd("condition", "run", p, clone)      # plain-paths, refused before anything is admitted
+        cond = hook_cmd("condition", "run", p, clone)      # plain-paths, refused before anything is admitted
+    except Refused as e:
+        return _refusal(args, str(e))
+    j = args.index("--")
+    gone = absent_executables(["systemd-run"] + args[:j] + ["-p", "ExecCondition=" + cond] + args[j:])
+    if gone:    # systemd would fail the unit at EXEC (status 203) and the start check would skip it, unseen
+        return _launch_failure(args, LAUNCH_EXEC_ABSENT_RC, "; ".join(
+            _pinned_py.absent_why(x) for x in gone))
+    try:
         adm = admit(spec, p)
     except Unreadable as e:
         return _refusal(args, str(e), unreadable=True)
@@ -3143,7 +3220,6 @@ def launch_unit(args, spec, runner=None, p=None, clone=None, **kw):
         return _refusal(args, adm["why"])
     rid = adm["run"]
     permit_sync(p=p)    # admitted means `all` is on: a timed all-off that lapsed by itself left no permit behind
-    j = args.index("--")
     # a unit a test launches is a test: its start check and end receipt run under systemd, outside the test's process
     # tree, and unmarked they read this machine's live state (SteveDesktop: Archmagi's copy of the switches) for the
     # test's store (selftest_control t_a_unit_a_test_launches_carries_the_test_mark)
@@ -3171,6 +3247,17 @@ def launch_unit(args, spec, runner=None, p=None, clone=None, **kw):
         return _refusal(args, "%s at start: %s" % (st["state"], st["why"]), run=rid)
     if st and st["state"] == "admitted" and r.returncode != 0:
         _mark(rid, "fail_launch", "systemd-run exit %d" % r.returncode, p, fault=True)
+    elif (st and st["state"] == "admitted" and r.returncode == 0 and runner is _REAL_RUN
+          and not any(a == "--no-block" or a.startswith(("--on-", "--timer-property", "--path-property",
+                                                          "--socket-property")) for a in args[:j])):
+        # systemd-run waits for the start job, so the start check has run by now: a run still `admitted` was never
+        # started. A start check that failed at EXEC leaves exactly this (SteveDesktop 2026-12-19: the pinned
+        # interpreter absent, the run read "killed: unknown" 6904 s later)
+        said = exec_failure(spec["unit"], wait_s=3.0)
+        why = ("the unit never ran: systemd failed it at EXEC (%s)" % said if said else
+               "the unit never ran: its start check did not mark it started and the journal names no EXEC failure")
+        _mark(rid, "fail_launch", why, p, fault=True)
+        return _launch_failure(getattr(r, "args", full), LAUNCH_EXEC_FAILED_RC, why, run=rid)
     return out
 
 

@@ -3481,6 +3481,7 @@ def conductor_log_path():
 
 
 _SHADOW_END_RULES = (
+    (r": launch failed", "run ended: launch failed, the unit never ran", "failed", "launch-failed"),
     (r": killed: killed by pipe stop", "run ended: killed by a pipe stop", "failed", "killed-by-stop"),
     (r": killed: exit-code", "run ended: killed, exit code", "failed", "killed-system"),
     (r": killed: unknown", "run ended: killed, cause unknown, no result", "failed", "killed-system"),
@@ -3578,7 +3579,7 @@ def end_ended_by(st, capped, restart):
         return "a person (a pipe stop)"
     if s.startswith("success"):
         return "the run itself"
-    if s.startswith(("killed", "timeout", "unknown")):
+    if s.startswith(("killed", "timeout", "unknown", "launch failed")):
         return "the system"
     return "the run itself (it failed)"
 
@@ -3708,9 +3709,11 @@ def cap_stopped(res):
 INTERRUPTED = "interrupted before it finished; its session can be resumed"
 
 
-def outcome(rec, env):
+def outcome(rec, env, exec_reader=None):
     """-> (short status, weighted_v2 tokens or None, result tail). Reads claude's JSON and systemd's ExecStopPost
-    variables. The tokens come from the result's modelUsage (the whole process, each model at its own list prices),
+    variables. A run with no result and no ExecStopPost variables (finished by a later sweep) whose unit the journal says
+    failed at EXEC ends "launch failed", naming the path, never "killed: unknown" (exec_reader: unit -> the journal's EXEC
+    line, default control.exec_failure; RIMMANDRAKE_PROVISION_PINNED_PY_ON_EVERY_HOST_AND_REFUSE_ABSENT). The tokens come from the result's modelUsage (the whole process, each model at its own list prices),
     else its usage as the record's model; a model not in role_launch.MODEL_PRICES leaves them UNMEASURED, named in
     rec["unknown_model"], never weighed as another model."""
     import role_launch as RL
@@ -3744,7 +3747,15 @@ def outcome(rec, env):
                 tail = "no result JSON; stderr tail: " + f.read()
         except OSError:
             tail = "no result JSON, no stderr"
-        if svc != "timeout" and (svc in ("unknown", "signal") or code in ("killed", "dumped") or status in KILL_STATUSES):
+        said = ""
+        if svc == "unknown" and rec.get("unit"):
+            if exec_reader is None:
+                import control as C
+                exec_reader = C.exec_failure
+            said = exec_reader(rec["unit"])
+        if said:
+            svc = "launch failed: the unit never ran, systemd failed it at EXEC (%s)" % said
+        elif svc != "timeout" and (svc in ("unknown", "signal") or code in ("killed", "dumped") or status in KILL_STATUSES):
             svc = "killed: " + svc
     return "%s (%s %s)" % (svc, code, status), tokens, " ".join(tail.split())
 

@@ -1091,6 +1091,7 @@ REASON_BY_KIND = {
     "run ended: killed by a pipe stop": "killed-by-stop",
     "run ended: killed, exit code": "killed-system",
     "run ended: killed, cause unknown, no result": "killed-system",
+    "run ended: launch failed, the unit never ran": "launch-failed",
     "run ended: killed (other cause)": "killed-system",
     "run ended: timeout": "killed-system",
     "run ended: claude error": "killed-system",

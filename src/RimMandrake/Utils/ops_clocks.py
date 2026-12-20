@@ -39,6 +39,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "rimflow"))
+import pinned_py as PP  # noqa: E402  (the one interpreter name; install provisions it)
 CONF = HERE / "systemd" / "ops_clocks.json"
 UNIT_GLOBS = ("rm-*", "testq-*", "timer-guard*", "account-plan*")
 EXEC_KEYS = ("ExecStart", "ExecStartPre", "ExecStartPost", "ExecStop", "ExecStopPost", "ExecReload")
@@ -214,6 +216,14 @@ def install(names=(), apply=False, enable=False, folder_dir=None, dest=None, sc=
     dest = Path(dest or install_dir())
     inst = installed_units(dest, globs=("*",)) or {}
     todo = _expand(names, folder) if names else sorted(n for n in folder if inst.get(n) != folder[n])
+    if apply and any(PP.PINNED_PY in folder[n] for n in todo) and not PP.present():
+        # a unit naming an absent pin fails at EXEC on every start (SteveDesktop 2026-12-19, 434 lines in 4.5 h):
+        # provision it first, or write nothing (RIMMANDRAKE_PROVISION_PINNED_PY_ON_EVERY_HOST_AND_REFUSE_ABSENT)
+        rc, line = PP.ensure()
+        out("pinned interpreter: " + line)
+        if rc:
+            out("refused: these units run %s, absent here: %s" % (PP.PINNED_PY, PP.ENSURE_CMD))
+            return 2
     wrote = []
     for n in todo:
         if inst.get(n) is MASK:

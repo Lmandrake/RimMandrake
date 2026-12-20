@@ -122,6 +122,16 @@ install_scratch_reap() {
         /usr/bin/python3 "$RUNNER/src/RimMandrake/Utils/ops_clocks.py" install rm-scratch-reap --apply --enable
 }
 
+pinned_py() {
+    # The ONE interpreter RimMandrake's units run (src/RimMandrake/rimflow/pinned_py.py PINNED_PY) exists on every host
+    # that runs them: absent here, every unit that named it failed at EXEC for 4.5 h on 2026-12-19
+    # (RIMMANDRAKE_PROVISION_PINNED_PY_ON_EVERY_HOST_AND_REFUSE_ABSENT). pinned_py.py decides the link; it needs the clone.
+    if [ ! -f "$RUNNER/src/RimMandrake/rimflow/pinned_py.py" ]; then
+        echo "PENDING pinned_py: no runner clone yet; the clone pass makes it"; return 0
+    fi
+    as_user "/usr/bin/python3 $RUNNER/src/RimMandrake/rimflow/pinned_py.py ensure"
+}
+
 install_tailscale() {
     command -v tailscale >/dev/null || curl -fsSL https://tailscale.com/install.sh | sh || return 1
     systemd_up && systemctl enable --now tailscaled
@@ -156,6 +166,9 @@ if [ -s /mnt/d/RimTest/testq/current ]; then
 elif [ -d "$RUNNER/.git" ]; then
     sudo -u $U -H git -C "$RUNNER" pull --ff-only; git_rc=$?
 fi
+# The pinned interpreter every RimMandrake unit runs: made again if it went missing (pinned_py.py, after the pull)
+pin_rc=skip
+[ -f "$RUNNER/src/RimMandrake/rimflow/pinned_py.py" ] && { sudo -u $U -H /usr/bin/python3 "$RUNNER/src/RimMandrake/rimflow/pinned_py.py" ensure; pin_rc=$?; }
 last_apt=$(cat $ST/last_apt_epoch 2>/dev/null || echo 0)
 if [ $(( $(date +%s) - last_apt )) -gt 604800 ]; then
     export DEBIAN_FRONTEND=noninteractive
@@ -172,8 +185,8 @@ sudo -u $U -H bash -c "cd $RUNNER || exit 1; [ -f $L ] || exit 0; PYTHONPATH=~/r
     && cmp -s $L ~/rm/pydeps/.requirements.lock || { python3 -m pip install -q --disable-pip-version-check --upgrade \
     --target ~/rm/pydeps -r $L && cp $L ~/rm/pydeps/.requirements.lock; }"; pydeps_rc=$?
 df_root=$(df -P / | awk 'NR==2{print $4}')
-printf '{"utc":"%s","git_pull":"%s","apt_upgrade":"%s","claude_update":"%s","pydeps":"%s","root_free_kb":%s}\n' \
-    "$(date -u +%FT%TZ)" "$git_rc" "$apt_rc" "$claude_rc" "$pydeps_rc" "$df_root" > $ST/last_selfupgrade.json
+printf '{"utc":"%s","git_pull":"%s","pinned_py":"%s","apt_upgrade":"%s","claude_update":"%s","pydeps":"%s","root_free_kb":%s}\n' \
+    "$(date -u +%FT%TZ)" "$git_rc" "$pin_rc" "$apt_rc" "$claude_rc" "$pydeps_rc" "$df_root" > $ST/last_selfupgrade.json
 cat $ST/last_selfupgrade.json
 EOF
     chmod 755 /opt/stevedesktop/selfupgrade.sh
@@ -223,6 +236,7 @@ step wsl_conf wsl_conf
 step journald_cap journald_cap
 if [ "$PASS" = clone ]; then
     step clone clone_runner
+    step pinned_py pinned_py
     step scratch_reap install_scratch_reap
 else
     step apt apt_basics
@@ -231,6 +245,7 @@ else
     step claude install_claude
     step keys user_keys
     step clone clone_runner
+    step pinned_py pinned_py
     step tailscale install_tailscale
     step selfupgrade selfupgrade_units
     step linger user_linger
