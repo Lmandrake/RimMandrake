@@ -347,13 +347,23 @@ def _det_repo_bound(repo):
         DH.REPO = real
 
 
+def _startable(clone):
+    """Make `clone` a clone a unit can start in: an executable claude_bounded.sh, as a real clone has. The launch
+    refuses an absent or non-executable one (control.absent_executables, pinned_py.present: systemd fails it at EXEC)."""
+    d = os.path.join(clone, "src", "RimMandrake", "Utils")
+    os.makedirs(d, exist_ok=True)
+    f = os.path.join(d, "claude_bounded.sh")
+    with open(f, "w") as fh:
+        fh.write("#!/bin/sh\n")
+    os.chmod(f, 0o755)
+
+
 def t_replay_launch_publishes_the_ledger_shard():
     item = "RIMMANDRAKE_PROBE_FILED_UNDER_A_RULING_NOT_PUBLISHED"
     repo, shards = _det_repo("launch_pub", item)
     clone = os.path.join(TMP, "launch_pub_clone")
     os.makedirs(clone)
-    os.makedirs(os.path.join(clone, "src", "RimMandrake", "Utils"), exist_ok=True)   # a clone a unit can start in
-    open(os.path.join(clone, "src", "RimMandrake", "Utils", "claude_bounded.sh"), "w").close()
+    _startable(clone)
     with _det_repo_bound(repo) as DH:
         fake = FakeSys(shards=shards)
         with as_caller(helper_env()):
@@ -395,8 +405,7 @@ def t_replay_launch_continues_when_the_item_is_already_published():
     item = "RIMMANDRAKE_PROBE_PUBLISH_FOUND_NOTHING_TO_LAND"
     repo, shards = _det_repo("launch_pub_landed", item)
     clone = os.path.join(TMP, "launch_pub_landed_clone")
-    os.makedirs(os.path.join(clone, "src", "RimMandrake", "Utils"), exist_ok=True)
-    open(os.path.join(clone, "src", "RimMandrake", "Utils", "claude_bounded.sh"), "w").close()
+    _startable(clone)
     with _det_repo_bound(repo) as DH:
         fake = FakeSysPublishRefuses(True, shards=shards)
         with as_caller(conductor_env()), contextlib.redirect_stderr(io.StringIO()) as err:
@@ -434,6 +443,7 @@ def t_replay_resume_takes_a_fresh_clone_and_restores_the_bundle():
     def fake_take(item_, runner=None, name=None, **_kw):
         dest = os.path.join(pool, "clones", name or item_ + ".det")
         os.makedirs(os.path.join(dest, ".git"), exist_ok=True)
+        _startable(dest)
         made.append(dest)
         return dest, "made " + dest
 
