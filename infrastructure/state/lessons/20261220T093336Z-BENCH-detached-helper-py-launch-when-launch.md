@@ -1,0 +1,1 @@
+detached_helper.py launch: when the launch routes REMOTE to SteveDesktop, --despite-park from the Conductor window is refused as 'not the Conductor window' (2026-12-20 1:32 AM PST); --host Archmagi passes the flag. Also rimflow unblock from the Conductor only reached 'proposed', so the park stayed.
