@@ -202,6 +202,13 @@ def designer_hold_checks(root):
         r = row()
         ok("coverage brief" in str(r.get("waits_on")) and not r.get("stalled"),
            "judge wait: a concept held on a calibrated coverage brief waits on it by name (read %s)" % r.get("status"))
+        fresh_state()
+        MD.tick(root, c, True, fx=fx, now=CLOCK)
+        rd = MD.tick(root, c, True, fx=fx, now=CLOCK + 660)
+        mc = rd["mods"].get("Cauldron") or {}
+        ok("coverage brief" in str(mc.get("waits_on")) and "Cauldron" not in (rd.get("stalled") or []),
+           "judge wait: after 11 minutes MD.tick names the coverage brief and keeps Cauldron off the stalled list "
+           "(read %s, stalled %s)" % (mc.get("status"), rd.get("stalled")))
         state(judge_waits={"/x/design/concepts/FeverWood": {"since": 1, "why": "coverage brief"}})
         ok(row().get("stalled"), "judge wait: another concept's coverage wait names no wait for this one")
         state(**asked)
