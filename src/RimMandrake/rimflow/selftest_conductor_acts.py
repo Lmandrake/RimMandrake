@@ -56,6 +56,11 @@ def t_why_states_act_and_reason():
         check(not ok, "a why of %r is refused" % why)
         ok, _ = CA.cli_gate(why, env=WINDOW)
         check(not ok, "a why of %r is refused at the cli" % why)
+    four_words = "certify because checks passed"
+    ok, _ = CA.check("first-touch certify", four_words, env=WINDOW)
+    check(ok, "a four-word why passes the act check")
+    ok, _ = CA.cli_gate(four_words, env=WINDOW)
+    check(ok, "a four-word why passes at the cli")
     ok, _ = CA.check("first-touch certify", CA.tagged(WHY), env=WINDOW)
     check(ok, "an already tagged why is read by its own words")
 
@@ -73,7 +78,7 @@ def t_mindful_names_loss_and_undo():
     ok, _ = CA.cli_gate("loosen the pyrelands heat bar per the blind judge", env=WINDOW)
     check(not ok, "the cli asks lost/undo of a why that names loosening a bar")
     ok, _ = CA.cli_gate(WHY, env=WINDOW)
-    check(ok, "a plain act passes the cli with a four-word why")
+    check(ok, "a plain act passes the cli without lost/undo")
 
 
 def _event(**kw):

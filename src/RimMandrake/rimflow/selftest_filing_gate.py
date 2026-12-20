@@ -1151,10 +1151,17 @@ def t_each_judgment_starts_fresh_with_the_earlier_refusals():
     FG.record_refusal(UNIT, st, SD["id"], "t", "bug", "the judge: no experiment was run; next: run the scene twice",
                       now="2026-11-25T10:10:00Z")
     FG.record_refusal(UNIT, st, "RIMMANDRAKE_ANOTHER_ID_HERE", "t", "bug", "OTHER ID REFUSAL", now="2026-11-25T10:11:00Z")
-    earlier = FG.refusals_of(UNIT, st, SD["id"])   # what the door reads (filing_gate.py, judge_fn call)
-    check("the earlier refusals of this unit and id", [r["why"][:9] for r in earlier] == ["the judge"], earlier)
     ask, seen = fake_judge('{"verdict": "PASS", "requirement": "fix-unknown", "missing": "", "next_act": ""}')
-    SJ.judge(SD, transcript(os.path.join(st, "t.jsonl"), tx_rows()), earlier, ask=ask)
+    tp = transcript(os.path.join(st, "t.jsonl"), tx_rows())
+
+    def judge(sd, earlier):
+        check("the door passes only the earlier refusal of this unit and id",
+              [r["why"] for r in earlier] == ["the judge: no experiment was run; next: run the scene twice"], earlier)
+        return SJ.judge(sd, tp, earlier, ask=ask)
+
+    FG.at_door("file", SD["id"], "t", "bug", unit=UNIT, owner=False, program="", not_now=THREE_THEORIES,
+               did_it=None, not_worth_it=None, state_dir=st, facts_fn=lambda: (LIVE, lambda m: False),
+               look_sha=lambda s: {}, now="2026-11-25T10:20:00Z", judge_fn=judge, binds=lambda: True)
     check("the prompt holds what the first refusal asked", "run the scene twice" in seen["prompt"] and
           "OTHER ID" not in seen["prompt"], seen.get("prompt", "")[-800:])
     src = open(os.path.join(HERE, "set_down_judge.py"), encoding="utf-8").read()
