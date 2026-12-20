@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-1822-3c56e4ad",
+ "record_path": "conversations/2026-11-26-1822-3c56e4ad.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T06:31:03-0800",
+   "seconds": 899.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "1bbceb0a4788bee47251fc1bca6ee697406d942e4311c591a37042790981f29e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Step C: adding the per-frame end to both CreatureBehaviors components, following the Cathedral fix.\", \"line\": 174},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish ran past my 15-minute cutoff and was killed. Checking what state it left, then I'll rerun it under the brief's waitalive wrapper.\", \"line\": 135},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I sorted the three game:audio tickets and fixed the one that was still real. Each has its outcome on the ledger, and all commits are published.\", \"line\": 253}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 45,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Paused map audio leaks\",\n    \"Soundscape regression tests\",\n    \"Audio ticket triage\",\n    \"Ledger workflow restrictions\",\n    \"Shared publishing lock\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction directing a detached helper to its brief.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"The leak is real in two of the four classes: the heat bed and the Thalquith hum have no pause-mute. The storm whine and Forge voices are already muted while paused. Checking the claim result.\", \"line\": 114},\n    {\"who\": \"agent\", \"text\": \"The fix passes 10/10. Doing the polish now: the \\\"UNVERIFIED\\\" comment in the Proximity file is false, since a later line records that `MapPosition` was measured.\", \"line\": 182},\n    {\"who\": \"agent\", \"text\": \"Publishing was slow: the fleet shares one push lock, and one publish ran past my 15-minute cutoff. It landed fine on the rerun.\", \"line\": 262}\n  ],\n  \"project_state\": \"The audio leak fix was built, checked offline and published; an obsolete ticket was dropped, while live verification remained constrained by occupied game instances and the FeverWood hold.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "744015850ccc6d6af691399dbea10702f979f34d8bd67f059cd156020d125c9d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Step C: adding the per-frame end to both CreatureBehaviors components, following the Cathedral fix.",
+    "line": 174
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish ran past my 15-minute cutoff and was killed. Checking what state it left, then I'll rerun it under the brief's waitalive wrapper.",
+    "line": 135
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I sorted the three game:audio tickets and fixed the one that was still real. Each has its outcome on the ledger, and all commits are published.",
+    "line": 253
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 30,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Paused map audio leaks",
+   "Soundscape regression tests",
+   "Audio ticket triage",
+   "Ledger workflow restrictions",
+   "Shared publishing lock"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction directing a detached helper to its brief.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The leak is real in two of the four classes: the heat bed and the Thalquith hum have no pause-mute. The storm whine and Forge voices are already muted while paused. Checking the claim result.",
+    "line": 114
+   },
+   {
+    "who": "agent",
+    "text": "The fix passes 10/10. Doing the polish now: the \"UNVERIFIED\" comment in the Proximity file is false, since a later line records that `MapPosition` was measured.",
+    "line": 182
+   },
+   {
+    "who": "agent",
+    "text": "Publishing was slow: the fleet shares one push lock, and one publish ran past my 15-minute cutoff. It landed fine on the rerun.",
+    "line": 262
+   }
+  ],
+  "project_state": "The audio leak fix was built, checked offline and published; an obsolete ticket was dropped, while live verification remained constrained by occupied game instances and the FeverWood hold."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T06:31:03-0800",
+ "seconds": 899.6,
+ "state": "good"
+}
