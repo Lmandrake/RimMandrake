@@ -617,3 +617,4 @@
 {"at": "2026-12-20T18:53:56Z", "by": "BENCH", "eid": "S20261220T185221Z-fead-a", "ev": "answered", "key": "S20261220T185221Z-fead", "why": ""}
 {"at": "2026-12-20T18:54:00Z", "by": "BENCH", "eid": "S20261220T185316Z-f829-a", "ev": "answered", "key": "S20261220T185316Z-f829", "why": ""}
 {"at": "2026-12-20T18:54:06Z", "by": "BENCH", "eid": "S20261220T185257Z-1257-b-ef2310", "ev": "bind", "key": "S20261220T185257Z-1257", "to": ["item:RIMMANDRAKE_SHOWCASE_WALKS_FOR_HIM_ON_ARCHMAGI_PYRELANDS"]}
+{"at": "2026-12-20T19:09:58Z", "eid": "S20261220T190958Z-1540", "ev": "said", "host": "Archmagi", "key": "S20261220T190958Z-1540", "session": "023964f4-59d1-4cc2-a755-f051cce741c1", "source": "typed", "words": "Please make a conductor note: issues that need fixing sound always have an attempt made before informing the user of future needed action (like the account issues)."}
