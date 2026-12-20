@@ -5130,8 +5130,40 @@ def doctor():
                             "(keep it) and `pipe init --import`; locked -> find the writer (fuser %s)" % db_path()]
 
 
+COPY_WRITE_VERBS = ("on", "off", "void", "grant", "queue", "model", "add", "reset", "limit", "undo")
+
+
+def copy_write_refusal(av):
+    """-> the REFUSED text when argv `av` is a write to the control store on a machine that reads only Archmagi's copy of
+    it (SteveDesktop: control_snapshot.use_snapshot), else None. Danger: such a write lands in this machine's own store, no
+    reader here reads that store, and the act printed a calm line while the stop stayed in force (2026-12-20,
+    RIMMANDRAKE_LIFT_THE_NO_FACTION_WORK_RULE_AND_THE_HELD). The text carries the whole command to run on Archmagi.
+    Reads, and the scopes this machine keeps itself (LOCAL_SCOPES), are not writes of the shared store."""
+    verb = av[0] if av else None
+    if verb not in COPY_WRITE_VERBS:
+        return None
+    import control_snapshot as SNAP
+    if not SNAP.use_snapshot():
+        return None
+    rest = [a for a in av[1:] if not a.startswith("-")]
+    if verb in ("on", "off") and rest and all(a.startswith(LOCAL_SCOPES) for a in rest[:1]):
+        return None
+    if verb == "queue" and (not rest or rest[0] == "list"):
+        return None
+    if verb == "model" and len(rest) < 2 and not any(a.split("=")[0] in ("--effort",) for a in av):
+        return None         # `pipe model` and `pipe model <role>` only read
+    import shlex
+    return ("this machine reads Archmagi's copy of the control store, so `pipe %s` here changes nothing any reader sees "
+            "(nothing was written). Run it on Archmagi: ssh mandrake@archmagi-wsl %s"
+            % (verb, shlex.quote("cd ~/rm/bench && ./pipe " + shlex.join(av))))
+
+
 def main(argv=None):
     av = list(sys.argv[1:] if argv is None else argv)
+    why_not = copy_write_refusal(av)
+    if why_not:
+        print("pipe: REFUSED: %s" % why_not)
+        return REFUSED
     if av[:1] in (["set"], ["settings"]):
         import control_settings as S
         if av[0] == "settings" or S.handles_set(av[1:]):
