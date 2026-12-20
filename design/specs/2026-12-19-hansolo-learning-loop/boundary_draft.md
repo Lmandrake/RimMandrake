@@ -1,6 +1,8 @@
 # BOUNDARY (DRAFT): how HanSolo runs learn between runs, Design Version 0.1.0
 
-Status: a draft. No code is built yet. The code goes in the HanSolo repo (`~/hansolo`, `git@github.com:Lmandrake/HanSolo.git`),
+Status: a draft. No code is built yet. This page is named `boundary_draft.md` because its code and tests belong to
+the HanSolo repo, and `src/RimMandrake/Utils/boundary_check.py` checks only pages whose tests are in RimMandrake. When
+the build starts, the builder moves this page to `~/hansolo/design/specs/` as its `boundary.md`. The code goes in the HanSolo repo (`~/hansolo`, `git@github.com:Lmandrake/HanSolo.git`),
 under `harness/`, and each promise below is owed a test of the same name in `harness/selftest_recall.py`.
 Line: `RIMMANDRAKE_ASSESS_WHOLEGAME_ORCHESTRATOR_AND_LEARNING_LOOP`, 2026-12-19. The evidence is `assessment.md` beside
 this page: the WholeGame run made four wrong decisions on 12-19 that were already written down as prose, and no
