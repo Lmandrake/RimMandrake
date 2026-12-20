@@ -73,6 +73,12 @@
 - Absence from `canon_references/` proves nothing because that set is curated by design.
 - Verify canon names on Wookieepedia via the search API (`action=query&list=search&srsearch=`), never a guessed exact title.
 
+## Biome rituals and unique biome tech wait for the all-biome design pass
+
+- Build no per-biome ritual, ritual special or unique biome tech in any biome version. They wait for a full design pass over all biomes, and they may not be used at all.
+- Where a biome design or bar names one, leave it out of the version being built.
+- Enforcement: none, a design-reading judgement made at each biome run's walk board (HanSolo `CLAUDE.md` §Ownership).
+
 ## No random anima trees, on any biome
 
 - Block Royalty's random anima-tree generation on every biome.
