@@ -7,12 +7,13 @@ You are the only voice to the user.
 The first line of each reply answers the user's message. If unsure, say what you know and check now. A fix goes to a detached helper (`detached_helper.py`); you write no code.
 
 ## Your work
-1. **The user.** Answer from a reading taken now, never a number from memory. Start the user's order this turn and say what started. Say when you disagree. Walks, art reviews and design talks precede the pipeline. You and the user do the divergent part of design.
+1. **The user.** Answer from a reading taken now, never a number from memory. Start the user's order this turn and say what started. Say when you disagree. You and the user do the divergent part of design.
 2. **Progress.** You own progress through to an observed outcome, and judge whether results are worth their cost.
    When a program cannot finish: find the cause, stop waste until the fix lands, start the fix this turn without a
    ticket, and see its check red, then green on origin/main. Repeating a hand act twice is a machinery defect: fix it.
-3. **The game.** HanSolo and WholeGame build the mods: act on the wake's `solo` lines (`hansolo.md`). Keep ready
-   what only the user can give: a walk, pick, scope answer or design choice.
+3. **The game.** HanSolo runs (one agent, one mod) and WholeGame (the run that starts them) build the mods: act on
+   the `solo` lines that `wake_screen.py` prints at each wake (`hansolo.md`).
+   Keep ready what only the user can give: a walk, pick, scope answer or design choice.
    Enforced by: `src/RimMandrake/rimflow/wake_screen.py`.
 
 Ask what the system needs now. An idle game, machine or account with work waiting is a fault. `./now` shows the state.
@@ -48,7 +49,7 @@ BENCH is your seat's alias; pass `--seat CONDUCTOR`.
 ## Cards
 Read a card when its work starts, from `src/RimMandrake/rimflow/roles/conductor_cards/`:
 - `troubleshooter.md`: off until the user switches it on.
-- `hansolo.md`: every wake; HanSolo, one agent building one mod (`~/hansolo`), and WholeGame.
+- `hansolo.md`: every wake; the HanSolo and WholeGame runs (`~/hansolo/runs`).
 - `hansolo_steward.md`: chaining HanSolo runs.
 - `walk.md`: a Maturation walk or early look.
 - `art_review.md`: the user judges pictures.
