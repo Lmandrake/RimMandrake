@@ -23,7 +23,6 @@ import os
 import socket
 import subprocess
 import sys
-import tempfile
 
 PINNED_PY = "/home/mandrake/ClaudeWork/python/py"
 PINNED_MINOR = (3, 14)
@@ -82,28 +81,6 @@ def check(path=None, runner=subprocess.run):
     return 0, "ok: %s -> %s (%s)" % (path, os.path.realpath(path), _v(v))
 
 
-def _replace_dangling(directory, path, candidate):
-    """Serialize repairs on the pin directory. A competing publisher may already have fixed the link."""
-    import fcntl
-
-    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
-    try:
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        with tempfile.TemporaryDirectory(dir=directory) as staging:
-            link = os.path.join(staging, "py")
-            os.symlink(candidate, link)
-            if not os.path.islink(path):
-                return False
-            try:
-                os.stat(path)
-            except FileNotFoundError:
-                os.replace(link, path)
-                return True
-            return False
-    finally:
-        os.close(fd)
-
-
 def ensure(path=None, candidates=None, runner=subprocess.run):
     """Make the path when it is absent or dangling: a link to the first candidate at PINNED_MINOR or newer.
     -> (exit code, line). A present path is checked, never re-pointed (someone made it on purpose)."""
@@ -115,13 +92,12 @@ def ensure(path=None, candidates=None, runner=subprocess.run):
         v = version_of(c, runner) if present(c) else None
         tried.append("%s (%s)" % (c, _v(v) if present(c) else "absent"))
         if v and v[:2] >= PINNED_MINOR:
-            directory = os.path.dirname(path) or "."
-            os.makedirs(directory, exist_ok=True)
-            try:
-                os.symlink(c, path)
-            except FileExistsError:
-                if present(path) or not _replace_dangling(directory, path, c):
-                    return check(path, runner)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            tmp = "%s.tmp%d" % (path, os.getpid())
+            if os.path.lexists(tmp):
+                os.unlink(tmp)
+            os.symlink(c, tmp)
+            os.replace(tmp, path)       # one step: a dangling link is replaced, never left half made
             return 0, "made: %s -> %s (%s)" % (path, c, _v(v))
     return 1, "FAILED: no candidate for %s runs Python %d.%d or newer: %s" % (path, *PINNED_MINOR, "; ".join(tried) or "none")
 

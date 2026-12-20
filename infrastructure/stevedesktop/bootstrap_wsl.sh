@@ -127,10 +127,6 @@ pinned_py() {
     # that runs them: absent here, every unit that named it failed at EXEC for 4.5 h on 2026-12-19
     # (RIMMANDRAKE_PROVISION_PINNED_PY_ON_EVERY_HOST_AND_REFUSE_ABSENT). pinned_py.py decides the link; it needs the clone.
     if [ ! -f "$RUNNER/src/RimMandrake/rimflow/pinned_py.py" ]; then
-        if [ -d "$RUNNER/.git" ]; then
-            echo "Missing pinned_py.py in $RUNNER. Please update the runner checkout and retry the clone pass."
-            return 1
-        fi
         echo "PENDING pinned_py: no runner clone yet; the clone pass makes it"; return 0
     fi
     as_user "/usr/bin/python3 $RUNNER/src/RimMandrake/rimflow/pinned_py.py ensure"

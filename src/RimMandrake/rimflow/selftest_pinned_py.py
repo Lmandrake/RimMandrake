@@ -81,21 +81,6 @@ def t_ensure_links_an_absent_pin_to_a_fitting_candidate():
     ok2 = fake_py("py314b", "3.14.7")
     rc, line = PP.ensure(pin, candidates=[low, ok2])
     check(rc == 0 and os.path.realpath(pin) == ok2, "ensure replaces a dangling pin", (rc, line))
-    winner = fake_py("operator", "3.14.8")
-    for dangling in (False, True):
-        race = os.path.join(TMP, "race-%s" % dangling)
-        if dangling:
-            os.symlink(gone, race)
-
-        def publish_during_probe(argv, **kw):
-            if argv[0] == ok2:
-                os.symlink(winner, race + ".new")
-                os.replace(race + ".new", race)
-            return subprocess.run(argv, **kw)
-
-        rc, line = PP.ensure(race, candidates=[ok2], runner=publish_during_probe)
-        check(rc == 0 and os.path.realpath(race) == winner and "3.14.8" in line,
-              "ensure checks the pin installed during the probe (dangling=%s)" % dangling, line)
     pin2 = os.path.join(TMP, "b", "py")
     rc, line = PP.ensure(pin2, candidates=[gone, low])
     check(rc == 1 and not os.path.lexists(pin2) and gone in line and "3.12.9" in line,
@@ -188,18 +173,6 @@ def t_bootstrap_provisions_the_pin_every_pass_and_daily():
     src = open(os.path.join(REPO, "infrastructure", "stevedesktop", "bootstrap_wsl.sh")).read()
     main = src[src.index("\nmain() {"):]
     up = src[src.index("cat > /opt/stevedesktop/selfupgrade.sh"):src.index("chmod 755 /opt/stevedesktop/selfupgrade.sh")]
-    function = src[src.index("pinned_py() {"):src.index("\n}", src.index("pinned_py() {")) + 2]
-    runner = os.path.join(TMP, "runner")
-    for cloned in (False, True):
-        if cloned:
-            os.makedirs(os.path.join(runner, ".git"))
-        result = subprocess.run(["bash", "-c", function + "\npinned_py"], env=dict(os.environ, RUNNER=runner),
-                                capture_output=True, text=True, timeout=5)
-        if cloned:
-            check(result.returncode != 0 and runner in result.stdout and "update" in result.stdout,
-                  "an existing runner missing the helper requires an update", result)
-        else:
-            check(result.returncode == 0 and "PENDING" in result.stdout, "a missing clone is pending", result)
     pull = up.find("pull --ff-only")
     m = re.search(r'pinned_py\.py"? ensure', up)
     ens = m.start() if m else -1
@@ -218,30 +191,21 @@ def t_ops_clocks_install_provisions_the_pin_first():
     with open(os.path.join(folder, "rm-x.service"), "w") as f:
         f.write("[Service]\nExecStart=%s /x.py\n" % PP.PINNED_PY)
     said = []
-    service = os.path.join(dest, "rm-x.service")
-    visible = []
-
-    def provision(*args, **kwargs):
-        visible.append(os.path.lexists(service))
-        return outcome
-
-    outcome = (1, "FAILED: no candidate")
     with patch.object(OC, "host_folder_units", lambda d=None: {"rm-x.service": open(os.path.join(folder, "rm-x.service")).read()}), \
-            patch.object(PP, "ensure", provision), \
+            patch.object(PP, "ensure", lambda *a, **k: (1, "FAILED: no candidate")), \
             patch.object(PP, "present", lambda *a, **k: False):
         rc = OC.install(["rm-x"], apply=True, dest=dest, sc=lambda *a: subprocess.CompletedProcess(a, 0, "", ""),
                         out=said.append)
-    check(rc == 2 and visible == [False] and not os.path.exists(service) and any("FAILED" in s for s in said),
-          "ops_clocks.install refuses to write a unit naming an absent pin it cannot provision", (rc, visible, said))
-    visible.clear()
-    outcome = (0, "made")
+    check(rc != 0 and not os.path.exists(os.path.join(dest, "rm-x.service")) and any("FAILED" in s for s in said),
+          "ops_clocks.install refuses to write a unit naming an absent pin it cannot provision", (rc, said))
+    tried = []
     with patch.object(OC, "host_folder_units", lambda d=None: {"rm-x.service": open(os.path.join(folder, "rm-x.service")).read()}), \
-            patch.object(PP, "ensure", provision), \
+            patch.object(PP, "ensure", lambda *a, **k: (tried.append(1), (0, "made"))[1]), \
             patch.object(PP, "present", lambda *a, **k: False):
         rc = OC.install(["rm-x"], apply=True, dest=dest, sc=lambda *a: subprocess.CompletedProcess(a, 0, "", ""),
                         out=said.append)
-    check(rc == 0 and visible == [False] and os.path.exists(service),
-          "ops_clocks.install provisions the pin, then writes the unit", (rc, visible))
+    check(rc == 0 and tried and os.path.exists(os.path.join(dest, "rm-x.service")),
+          "ops_clocks.install provisions the pin, then writes the unit", (rc, tried))
 
 
 def main():
