@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-2132-e9e42a30",
+ "record_path": "conversations/2026-11-26-2132-e9e42a30.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T07:31:01-0800",
+   "seconds": 901.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "70bc4557f23d698463005ba0d8022a3ab73b8380cb6cc36643e1a15e7f7a09cf",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Most came from the 0.1.0 program misreading the 0.2.0 files. I repaired four of its checks, and each one went red on a planted fault and green on the real build.\", \"line\": 271},\n    \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Publish still refuses on `selftest_maturation_dispatch`, which passed when I ran it locally. Reading the full output for the difference.\", \"line\": 190},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I ran Pyrelands 0.2.0's preflight (Stage 2) and moved the mod on to Offline build (Stage 3), landed at `09b6140a62`; the item is closed.\", \"line\": 267}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 70,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands 0.2.0 preflight\",\n    \"Validation gate repairs\",\n    \"Bar count synchronization\",\n    \"Publishing failures and merge conflicts\",\n    \"Offline build stage advancement\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction for a detached helper to read RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"All three planted faults went red (C9 on the deleted texture, C6 on a stale `new` flag, C1 on a missing bar), and the real build is green. Files restored. Now I write the real `preflight.json`.\", \"line\": 117},\n    {\"who\": \"agent\", \"text\": \"Publish waited 47 minutes for a tree-check slot and is now running the checks. Attaching to it again.\", \"line\": 238},\n    {\"who\": \"agent\", \"text\": \"I ran Pyrelands 0.2.0's preflight (Stage 2) and moved the mod on to Offline build (Stage 3), landed at `09b6140a62`; the item is closed.\", \"line\": 267}\n  ],\n  \"project_state\": \"Pyrelands 0.2.0 advanced to Offline build after preflight and pipeline repairs were published, with the crestfeather artwork still pending as Stage 3 work.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b475d3861bfd4dcb5dce33db36c7c737891d34ecc207e799aa3f414e6938c128",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Most came from the 0.1.0 program misreading the 0.2.0 files. I repaired four of its checks, and each one went red on a planted fault and green on the real build.",
+    "line": 271
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Publish still refuses on `selftest_maturation_dispatch`, which passed when I ran it locally. Reading the full output for the difference.",
+    "line": 190
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I ran Pyrelands 0.2.0's preflight (Stage 2) and moved the mod on to Offline build (Stage 3), landed at `09b6140a62`; the item is closed.",
+    "line": 267
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 25,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 preflight",
+   "Validation gate repairs",
+   "Bar count synchronization",
+   "Publishing failures and merge conflicts",
+   "Offline build stage advancement"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction for a detached helper to read RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All three planted faults went red (C9 on the deleted texture, C6 on a stale `new` flag, C1 on a missing bar), and the real build is green. Files restored. Now I write the real `preflight.json`.",
+    "line": 117
+   },
+   {
+    "who": "agent",
+    "text": "Publish waited 47 minutes for a tree-check slot and is now running the checks. Attaching to it again.",
+    "line": 238
+   },
+   {
+    "who": "agent",
+    "text": "I ran Pyrelands 0.2.0's preflight (Stage 2) and moved the mod on to Offline build (Stage 3), landed at `09b6140a62`; the item is closed.",
+    "line": 267
+   }
+  ],
+  "project_state": "Pyrelands 0.2.0 advanced to Offline build after preflight and pipeline repairs were published, with the crestfeather artwork still pending as Stage 3 work."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T07:31:01-0800",
+ "seconds": 901.9,
+ "state": "good"
+}

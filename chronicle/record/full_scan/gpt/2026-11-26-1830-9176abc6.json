@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-1830-9176abc6",
+ "record_path": "conversations/2026-11-26-1830-9176abc6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T06:46:12-0800",
+   "seconds": 908.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "fcde01159277189076c38bf7ac7d2cc9e549fcaa67b5404fad9de83619399bac",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"A spark in grass takes hold, becomes a front you must answer the same day, and walks downwind faster than 0.1.0's. It stays a line, never a flood. A \\\"Fire pace\\\" slider goes in Mod Settings.\",\n      \"line\": 311\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Correcting three statements I checked after writing: the fire-clock fix is already built (only its live check is owed), the comment count, and his 2026-11-13 count (10 things, not 9).\",\n      \"line\": 510\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"If we're opening 0.2.0 for Pyrelands, I want to review what we might put into it, ok? That's not an automatic decision\",\n      \"line\": 301\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Published `b55ab77432`. Writing the state note, then parking the item.\",\n      \"line\": 537\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 75,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands 0.2.0 scope\",\n    \"Polish backlog audit\",\n    \"Deferred mechanics\",\n    \"Owner approval of version scope\",\n    \"Design validation and publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both turns are automated helper briefs; the second explicitly comes from the Conductor.\",\n    \"line\": 195\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Certainly all of these and likely more too\",\n      \"line\": 270\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"If we're opening 0.2.0 for Pyrelands, I want to review what we might put into it, ok? That's not an automatic decision\",\n      \"line\": 301\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The item is parked until 2026-11-28, waiting for your review of the page.\",\n      \"line\": 571\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 had passed, and an expanded 0.2.0 scope proposal was published for owner review, with the next version still unopened and the item parked.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8e692587b1953740fc3cb2dd916ed5d9a7047c243df6b502f56d9e7c758debf3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "A spark in grass takes hold, becomes a front you must answer the same day, and walks downwind faster than 0.1.0's. It stays a line, never a flood. A \"Fire pace\" slider goes in Mod Settings.",
+    "line": 311
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Correcting three statements I checked after writing: the fire-clock fix is already built (only its live check is owed), the comment count, and his 2026-11-13 count (10 things, not 9).",
+    "line": 510
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "If we're opening 0.2.0 for Pyrelands, I want to review what we might put into it, ok? That's not an automatic decision",
+    "line": 301
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Published `b55ab77432`. Writing the state note, then parking the item.",
+    "line": 537
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 75,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 scope",
+   "Polish backlog audit",
+   "Deferred mechanics",
+   "Owner approval of version scope",
+   "Design validation and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both turns are automated helper briefs; the second explicitly comes from the Conductor.",
+   "line": 195
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Certainly all of these and likely more too",
+    "line": 270
+   },
+   {
+    "who": "user",
+    "text": "If we're opening 0.2.0 for Pyrelands, I want to review what we might put into it, ok? That's not an automatic decision",
+    "line": 301
+   },
+   {
+    "who": "agent",
+    "text": "The item is parked until 2026-11-28, waiting for your review of the page.",
+    "line": 571
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 had passed, and an expanded 0.2.0 scope proposal was published for owner review, with the next version still unopened and the item parked."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T06:46:12-0800",
+ "seconds": 908.6,
+ "state": "good"
+}

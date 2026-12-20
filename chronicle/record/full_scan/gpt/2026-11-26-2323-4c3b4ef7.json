@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-2323-4c3b4ef7",
+ "record_path": "conversations/2026-11-26-2323-4c3b4ef7.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T07:46:03-0800",
+   "seconds": 902.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "ad41f826ea2923165cddd27d7131303e9577a994f7338f6cd2f4a9c4d601d63a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Two pipeline faults fixed, each with a test seen failing first:**\",\n      \"line\": 257\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The publish was refused: `selftest_mod_owner_hold.py` pins \\\"Pyrelands and PyrelandsMechanics are not held\\\". Reading the test.\",\n      \"line\": 196\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The Deep Desert Tribes mod is now held with your words, the faction tickets are parked, and the rule is written. The item is closed at `e047237d5c`; three small follow-up publishes fixed wording, the last at `1fdd1205c7`.\",\n      \"line\": 243\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Faction work owner hold\",\n    \"Parking faction tickets\",\n    \"Blocked ticket filtering\",\n    \"Owner block expiry\",\n    \"Pipeline rules and publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a launcher prompt directing a detached helper to its generated brief.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found a real defect: `list_home.py offer` (the Codex lane's feed) lists blocked tickets the lanes never take. Fixing it test-first, then parking the tickets.\",\n      \"line\": 80\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The publish is still running: it waited 43 min for a slot, and a red test is now being re-run against the base commit. Waiting on it.\",\n      \"line\": 190\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The Deep Desert Tribes mod is now held with your words, the faction tickets are parked, and the rule is written. The item is closed at `e047237d5c`; three small follow-up publishes fixed wording, the last at `1fdd1205c7`.\",\n      \"line\": 243\n    }\n  ],\n  \"project_state\": \"Faction work was deferred under an owner hold, 14 tickets were parked, and two pipeline faults were fixed and published after test and wording corrections.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4b059914a7c50f6b53e0d562d3cc540e20705fbe76243a03c6a4d1202247a240",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Two pipeline faults fixed, each with a test seen failing first:**",
+    "line": 257
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish was refused: `selftest_mod_owner_hold.py` pins \"Pyrelands and PyrelandsMechanics are not held\". Reading the test.",
+    "line": 196
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Deep Desert Tribes mod is now held with your words, the faction tickets are parked, and the rule is written. The item is closed at `e047237d5c`; three small follow-up publishes fixed wording, the last at `1fdd1205c7`.",
+    "line": 243
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Faction work owner hold",
+   "Parking faction tickets",
+   "Blocked ticket filtering",
+   "Owner block expiry",
+   "Pipeline rules and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a launcher prompt directing a detached helper to its generated brief.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found a real defect: `list_home.py offer` (the Codex lane's feed) lists blocked tickets the lanes never take. Fixing it test-first, then parking the tickets.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "The publish is still running: it waited 43 min for a slot, and a red test is now being re-run against the base commit. Waiting on it.",
+    "line": 190
+   },
+   {
+    "who": "agent",
+    "text": "The Deep Desert Tribes mod is now held with your words, the faction tickets are parked, and the rule is written. The item is closed at `e047237d5c`; three small follow-up publishes fixed wording, the last at `1fdd1205c7`.",
+    "line": 243
+   }
+  ],
+  "project_state": "Faction work was deferred under an owner hold, 14 tickets were parked, and two pipeline faults were fixed and published after test and wording corrections."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T07:46:03-0800",
+ "seconds": 902.1,
+ "state": "good"
+}
