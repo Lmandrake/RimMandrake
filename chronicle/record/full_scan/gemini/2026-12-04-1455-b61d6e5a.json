@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1455-b61d6e5a",
+ "record_path": "conversations/2026-12-04-1455-b61d6e5a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:13:22-0800",
+   "seconds": 55.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b84e24aafb6edfed91afd27049b7a6a62c36befc2b6739b43fb36a964c922c97",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Probe 3 measured Cherry Picker working on 1.7 (Steve1, PASS), so the flag would ring the version alarm forever. Adding a measured-exception list, test first.\",\n      \"line\": 320\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Fixed on the way:** loading the Steve games turned up six more 1.7 faults on the test lane's own path. I fixed each one test first:\",\n      \"line\": 754\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The load ran past my 55-minute bound: `up --wait` never saw a bridge port. Reading what Steve1 did.\",\n      \"line\": 514\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Steve2 is up: bridge on port 5175 after 45 s, past the driver dialog. Reading its handshake fields.\",\n      \"line\": 712\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 15,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimWorld 1.7 test-machine cutover\",\n    \".NET 10 bridge companion port\",\n    \"Steve2 reinstall to RimWorld 1.7\",\n    \"Test-lane 1.7 launch bug fixes\",\n    \"Version guard and Cherry Picker alarm\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Only 7 distinct compile errors against 1.7 — the real port is feasible. Looking at where they are and at the warnings.\",\n      \"line\": 78\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The load ran past my 55-minute bound: `up --wait` never saw a bridge port. Reading what Steve1 did.\",\n      \"line\": 514\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Steve1 and Steve2 now run RimWorld 1.7 with a real 1.7 build of the bridge companion. ArchSmall is not moved, the 1.6 companion is not deleted, and no test-lane job ran, so the item stays open with a `LEFT OPEN` note and a dated wait to 2026-12-05.\",\n      \"line\": 745\n    }\n  ],\n  \"project_state\": \"The project is mid-cutover from RimWorld 1.6 to 1.7, with Steve1 and Steve2 now verified on 1.7 using a new .NET 10 bridge companion, ArchBig on 1.7 awaiting hold removal, ArchSmall still held on 1.6 by Ignition's in-game acceptance run, and the mods themselves still compiling against 1.6.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "41762e1f09a0bc5510b6c31361c260a1237fde06315c1fdd7b758306162a0d35",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Probe 3 measured Cherry Picker working on 1.7 (Steve1, PASS), so the flag would ring the version alarm forever. Adding a measured-exception list, test first.",
+    "line": 320
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Fixed on the way:** loading the Steve games turned up six more 1.7 faults on the test lane's own path. I fixed each one test first:",
+    "line": 754
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The load ran past my 55-minute bound: `up --wait` never saw a bridge port. Reading what Steve1 did.",
+    "line": 514
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Steve2 is up: bridge on port 5175 after 45 s, past the driver dialog. Reading its handshake fields.",
+    "line": 712
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "RimWorld 1.7 test-machine cutover",
+   ".NET 10 bridge companion port",
+   "Steve2 reinstall to RimWorld 1.7",
+   "Test-lane 1.7 launch bug fixes",
+   "Version guard and Cherry Picker alarm"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Only 7 distinct compile errors against 1.7 — the real port is feasible. Looking at where they are and at the warnings.",
+    "line": 78
+   },
+   {
+    "who": "agent",
+    "text": "The load ran past my 55-minute bound: `up --wait` never saw a bridge port. Reading what Steve1 did.",
+    "line": 514
+   },
+   {
+    "who": "agent",
+    "text": "Steve1 and Steve2 now run RimWorld 1.7 with a real 1.7 build of the bridge companion. ArchSmall is not moved, the 1.6 companion is not deleted, and no test-lane job ran, so the item stays open with a `LEFT OPEN` note and a dated wait to 2026-12-05.",
+    "line": 745
+   }
+  ],
+  "project_state": "The project is mid-cutover from RimWorld 1.6 to 1.7, with Steve1 and Steve2 now verified on 1.7 using a new .NET 10 bridge companion, ArchBig on 1.7 awaiting hold removal, ArchSmall still held on 1.6 by Ignition's in-game acceptance run, and the mods themselves still compiling against 1.6."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:13:22-0800",
+ "seconds": 55.2,
+ "state": "good"
+}

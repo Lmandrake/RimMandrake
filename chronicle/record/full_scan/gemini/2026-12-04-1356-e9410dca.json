@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1356-e9410dca",
+ "record_path": "conversations/2026-12-04-1356-e9410dca.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:08:54-0800",
+   "seconds": 79.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a2dac6cb9d0f11d3c3d63d43d57eb61375d11b27292d14710da70cb9c2f696fa",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Full T_CORE: 6067/6068; the one failure was that check, now repaired and green. Committing B (faults 2+3, with the deployed DLL), then the record commit.\",\n   \"line\": 604\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Minimized again (someone or something minimizes it). Restoring without activation and capturing at once.\",\n   \"line\": 348\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"I fixed the flat cords and the missing wall holes and sockets on ArchBig, landed the fix, and closed the item. Both live checks were red on the old build and are green on the fix. ArchBig is waiting for your look: walk save loaded, paused, camera on station 1 at your zoom, driver lock released.\",\n   \"line\": 804\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gimme Some Slack 1.7 rendering fixes\",\n  \"Waylith shader texture wrap clamping\",\n  \"Wall hole and socket altitude conflict\",\n  \"Live and offline visual regression checks\",\n  \"Fresh reader and 1.7 bridge defects\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fault 1 explained: 1.7's Transparent shader clamps the cord texture, so every strand shows its edge column. Now checking the overhead span wire texture, since its ribbon uses the same Repeat trick.\",\n   \"line\": 264\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Minimized again (someone or something minimizes it). Restoring without activation and capturing at once.\",\n   \"line\": 348\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed the flat cords and the missing wall holes and sockets on ArchBig, landed the fix, and closed the item. Both live checks were red on the old build and are green on the fix. ArchBig is waiting for your look: walk save loaded, paused, camera on station 1 at your zoom, driver lock released.\",\n   \"line\": 804\n  }\n ],\n \"project_state\": \"The project is actively validating and fixing its Gimme Some Slack mod on RimWorld 1.7's new Waylith renderer through an autonomous multi-agent pipeline, landing verified fixes for cord-clamping and cross-mod wall-altitude bugs while filing remaining visual issues and rough edges in the 1.7 bridge companion and fresh-reader tooling.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "05637dd3565de81edc1ae8195afd7d9b5b5bec2e765daa5486963d232c033b7e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Full T_CORE: 6067/6068; the one failure was that check, now repaired and green. Committing B (faults 2+3, with the deployed DLL), then the record commit.",
+    "line": 604
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Minimized again (someone or something minimizes it). Restoring without activation and capturing at once.",
+    "line": 348
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I fixed the flat cords and the missing wall holes and sockets on ArchBig, landed the fix, and closed the item. Both live checks were red on the old build and are green on the fix. ArchBig is waiting for your look: walk save loaded, paused, camera on station 1 at your zoom, driver lock released.",
+    "line": 804
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 60,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack 1.7 rendering fixes",
+   "Waylith shader texture wrap clamping",
+   "Wall hole and socket altitude conflict",
+   "Live and offline visual regression checks",
+   "Fresh reader and 1.7 bridge defects"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fault 1 explained: 1.7's Transparent shader clamps the cord texture, so every strand shows its edge column. Now checking the overhead span wire texture, since its ribbon uses the same Repeat trick.",
+    "line": 264
+   },
+   {
+    "who": "agent",
+    "text": "Minimized again (someone or something minimizes it). Restoring without activation and capturing at once.",
+    "line": 348
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the flat cords and the missing wall holes and sockets on ArchBig, landed the fix, and closed the item. Both live checks were red on the old build and are green on the fix. ArchBig is waiting for your look: walk save loaded, paused, camera on station 1 at your zoom, driver lock released.",
+    "line": 804
+   }
+  ],
+  "project_state": "The project is actively validating and fixing its Gimme Some Slack mod on RimWorld 1.7's new Waylith renderer through an autonomous multi-agent pipeline, landing verified fixes for cord-clamping and cross-mod wall-altitude bugs while filing remaining visual issues and rough edges in the 1.7 bridge companion and fresh-reader tooling."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:08:54-0800",
+ "seconds": 79.1,
+ "state": "good"
+}

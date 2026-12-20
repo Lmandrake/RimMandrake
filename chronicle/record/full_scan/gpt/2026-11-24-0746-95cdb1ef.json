@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-24-0746-95cdb1ef",
+ "record_path": "conversations/2026-11-24-0746-95cdb1ef.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:01:05-0800",
+   "seconds": 905.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "da165729b342aafe8eec6cdc25b7123d937c4c8328b6a6f77498756f82b0b230",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Couldn't we just have a gravship with literally every single thing we want to test on it, then just fly it and show them all at once? Including a wire connected from gravship to ground and watch it break?\",\n      \"line\": 99\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"I have the tables drafted. I am correcting four numbers against the records, adding the scene-library section, and writing the one-page summary.\",\n      \"line\": 242\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I'm very concerned that our tests are inefficient in many ways, including this one.\",\n      \"line\": 99\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The study is finished and published as `0e1a2d0c4f64`. The item is left open for you to file from.\",\n      \"line\": 252\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Live test efficiency\",\n    \"Gravship test consolidation\",\n    \"Telemetry cost census\",\n    \"Shared test staging\",\n    \"Ranked time savings\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a launcher brief for a detached helper, containing previously recorded owner remarks.\",\n    \"line\": 112\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"I'm very concerned that our tests are inefficient in many ways, including this one.\",\n      \"line\": 99\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The ship-to-ground wire does not break. The mod coils it at take-off, so a wire that snaps would be a mod change.\",\n      \"line\": 260\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"FlowWorks, up to 42 min: the mod changed during visit 9, so 26 passed checks ran again. [2,541 s measured]\",\n      \"line\": 264\n    }\n  ],\n  \"project_state\": \"Four mods were undergoing in-game acceptance, and a published efficiency study identified substantial potential savings and coverage gaps for the Conductor to act on.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9dec8e4bb01430c9f720f2414fc324dd2e509a913708744d84b79545081bef33",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Couldn't we just have a gravship with literally every single thing we want to test on it, then just fly it and show them all at once? Including a wire connected from gravship to ground and watch it break?",
+    "line": 99
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I have the tables drafted. I am correcting four numbers against the records, adding the scene-library section, and writing the one-page summary.",
+    "line": 242
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I'm very concerned that our tests are inefficient in many ways, including this one.",
+    "line": 99
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The study is finished and published as `0e1a2d0c4f64`. The item is left open for you to file from.",
+    "line": 252
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Live test efficiency",
+   "Gravship test consolidation",
+   "Telemetry cost census",
+   "Shared test staging",
+   "Ranked time savings"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a launcher brief for a detached helper, containing previously recorded owner remarks.",
+   "line": 112
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I'm very concerned that our tests are inefficient in many ways, including this one.",
+    "line": 99
+   },
+   {
+    "who": "agent",
+    "text": "The ship-to-ground wire does not break. The mod coils it at take-off, so a wire that snaps would be a mod change.",
+    "line": 260
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks, up to 42 min: the mod changed during visit 9, so 26 passed checks ran again. [2,541 s measured]",
+    "line": 264
+   }
+  ],
+  "project_state": "Four mods were undergoing in-game acceptance, and a published efficiency study identified substantial potential savings and coverage gaps for the Conductor to act on."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:01:05-0800",
+ "seconds": 905.6,
+ "state": "good"
+}

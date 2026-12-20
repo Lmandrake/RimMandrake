@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1258-743334f2",
+ "record_path": "conversations/2026-12-04-1258-743334f2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:04:32-0800",
+   "seconds": 67.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bcb6aeaadc7b08b55d10c44c5aa9f2f8885ab2d15b56a0961100ec63c7ba1cf4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Both red for the item's reason. Writing a progress note, then the fix.\", \"line\": 81},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The test lane's companion build works again: it builds against ArchSmall's 1.6 install, and the live stage has staged the companion for the current source hash. The item is closed at `7850c707`.\", \"line\": 181}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"companion build version guard\",\n  \"RimWorld 1.6 install selection\",\n  \"pipeline selftests and promises\",\n  \"live stage verification\",\n  \"fresh reader test repair\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Both red for the item's reason. Writing a progress note, then the fix.\", \"line\": 81},\n  {\"who\": \"agent\", \"text\": \"The fresh reader found one test gap (two matching games: the first, game a, must win) and repaired it in `bb02db34`. Checking that commit and the journal window:\", \"line\": 153},\n  {\"who\": \"agent\", \"text\": \"The test lane's companion build works again: it builds against ArchSmall's 1.6 install, and the live stage has staged the companion for the current source hash. The item is closed at `7850c707`.\", \"line\": 181}\n ],\n \"project_state\": \"The RimMandrake automation pipeline is running autonomously across split RimWorld 1.6 (ArchSmall) and 1.7 (ArchBig) installs, with the test lane's companion build now fixed and verified against 1.6 while 1.7 companion compatibility remains unmeasured.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d7722d40bdd02bcd1b8f5a7380185400cde683122895df69130e38c0658334c7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Both red for the item's reason. Writing a progress note, then the fix.",
+    "line": 81
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The test lane's companion build works again: it builds against ArchSmall's 1.6 install, and the live stage has staged the companion for the current source hash. The item is closed at `7850c707`.",
+    "line": 181
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "companion build version guard",
+   "RimWorld 1.6 install selection",
+   "pipeline selftests and promises",
+   "live stage verification",
+   "fresh reader test repair"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both red for the item's reason. Writing a progress note, then the fix.",
+    "line": 81
+   },
+   {
+    "who": "agent",
+    "text": "The fresh reader found one test gap (two matching games: the first, game a, must win) and repaired it in `bb02db34`. Checking that commit and the journal window:",
+    "line": 153
+   },
+   {
+    "who": "agent",
+    "text": "The test lane's companion build works again: it builds against ArchSmall's 1.6 install, and the live stage has staged the companion for the current source hash. The item is closed at `7850c707`.",
+    "line": 181
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is running autonomously across split RimWorld 1.6 (ArchSmall) and 1.7 (ArchBig) installs, with the test lane's companion build now fixed and verified against 1.6 while 1.7 companion compatibility remains unmeasured."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:04:32-0800",
+ "seconds": 67.6,
+ "state": "good"
+}

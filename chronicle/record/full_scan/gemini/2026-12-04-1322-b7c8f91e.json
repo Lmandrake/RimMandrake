@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1322-b7c8f91e",
+ "record_path": "conversations/2026-12-04-1322-b7c8f91e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:06:17-0800",
+   "seconds": 62.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1b5ddf16f4e38985fb48e4c46ba5e3c8de72dafe01678a4d85f8b4eddf92c188",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Prose reader is green. Now routing the remaining 32 starts through the door; reading the context of the ones whose detail isn't obvious.\", \"line\": 134},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Publish refused: in the merged tree `modledger_reader.py:173` reads UNTITLED. Checking whether origin changed that file under me.\", \"line\": 273},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Every Claude job this repo starts now has a title in plain words, set in one place, and a check at `./publish` fails any new start that skips it. The item is closed at `c50021a29a2` (on origin/main).\", \"line\": 371}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"naming Claude jobs by intention\",\n  \"job title helper and census\",\n  \"publish-door title enforcement check\",\n  \"mutation testing the title checker\",\n  \"status page wait text fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Plan set: mirror the existing `--effort` ladder (helper `effort.py` + tree scan in `launch_permissions.py`) with a title helper and a title scan. Checking how the effort scan is wired.\",\n   \"line\": 46\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"My own path filter (`grep -v ledger`) dropped `modledger_reader.py`. Rebuilding the list and publishing again.\",\n   \"line\": 296\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Every Claude job this repo starts now has a title in plain words, set in one place, and a check at `./publish` fails any new start that skips it. The item is closed at `c50021a29a2` (on origin/main).\",\n   \"line\": 371\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline is running autonomously with detached helpers, Conductor oversight, publish-door checks, fresh-reader audits, and selftests, and just landed repo-wide intention-based titling for all Claude jobs while leaving Augur's FLEET_NOW display unaddressed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "45e6da4e5f76296a7f03829ef7ac84ff97c541561eaa37acb46a7b4f4fd1beec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Prose reader is green. Now routing the remaining 32 starts through the door; reading the context of the ones whose detail isn't obvious.",
+    "line": 134
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused: in the merged tree `modledger_reader.py:173` reads UNTITLED. Checking whether origin changed that file under me.",
+    "line": 273
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Every Claude job this repo starts now has a title in plain words, set in one place, and a check at `./publish` fails any new start that skips it. The item is closed at `c50021a29a2` (on origin/main).",
+    "line": 371
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "naming Claude jobs by intention",
+   "job title helper and census",
+   "publish-door title enforcement check",
+   "mutation testing the title checker",
+   "status page wait text fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Plan set: mirror the existing `--effort` ladder (helper `effort.py` + tree scan in `launch_permissions.py`) with a title helper and a title scan. Checking how the effort scan is wired.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "My own path filter (`grep -v ledger`) dropped `modledger_reader.py`. Rebuilding the list and publishing again.",
+    "line": 296
+   },
+   {
+    "who": "agent",
+    "text": "Every Claude job this repo starts now has a title in plain words, set in one place, and a check at `./publish` fails any new start that skips it. The item is closed at `c50021a29a2` (on origin/main).",
+    "line": 371
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is running autonomously with detached helpers, Conductor oversight, publish-door checks, fresh-reader audits, and selftests, and just landed repo-wide intention-based titling for all Claude jobs while leaving Augur's FLEET_NOW display unaddressed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:06:17-0800",
+ "seconds": 62.1,
+ "state": "good"
+}

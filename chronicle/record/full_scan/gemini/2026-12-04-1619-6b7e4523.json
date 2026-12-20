@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1619-6b7e4523",
+ "record_path": "conversations/2026-12-04-1619-6b7e4523.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:17:45-0800",
+   "seconds": 52.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3838cb750f3da8874994bbe44974aefad610204f6e63504708cb9141c4c3f695",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"`disk.rimworld_version_off` reads 1, and one item causes it. Cherry Picker (Workshop 3521312241) is loaded by ArchBig, and its Workshop page lists only RimWorld 1.3 to 1.6. SteveDesktop's game reads 1.7, but its Workshop folder and mod list could not be read.\",\n      \"line\": 40\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 80,\n    \"hardware\": 20,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor incident triage\",\n    \"RimWorld 1.7 cutover alarm\",\n    \"Cherry Picker mod version mismatch\",\n    \"Owner incident status line\",\n    \"ArchBig and SteveDesktop game installs\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796401142]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking the live alarm reading against the cutover worker's progress, then writing the owner's line.\",\n      \"line\": 30\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I wrote the owner's line for incident `disk-20261204153840`. The owner has nothing to do on it.\",\n      \"line\": 38\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The incident closes only when the alarm reading clears, which needs that fix published and the Cherry Picker test to pass.\",\n      \"line\": 48\n    }\n  ],\n  \"project_state\": \"The project is in the middle of an automated cutover of all RimWorld game installations to version 1.7, with an open disk-version alarm caused by the Cherry Picker mod awaiting an unpublished worker fix and a queued 1.7 compatibility test.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4d67b479115c7443ab51c757dd97e83ce906be304c4bd6f8241ddd1276975b64",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`disk.rimworld_version_off` reads 1, and one item causes it. Cherry Picker (Workshop 3521312241) is loaded by ArchBig, and its Workshop page lists only RimWorld 1.3 to 1.6. SteveDesktop's game reads 1.7, but its Workshop folder and mod list could not be read.",
+    "line": 40
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "RimWorld 1.7 cutover alarm",
+   "Cherry Picker mod version mismatch",
+   "Owner incident status line",
+   "ArchBig and SteveDesktop game installs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796401142]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the live alarm reading against the cutover worker's progress, then writing the owner's line.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "I wrote the owner's line for incident `disk-20261204153840`. The owner has nothing to do on it.",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "The incident closes only when the alarm reading clears, which needs that fix published and the Cherry Picker test to pass.",
+    "line": 48
+   }
+  ],
+  "project_state": "The project is in the middle of an automated cutover of all RimWorld game installations to version 1.7, with an open disk-version alarm caused by the Cherry Picker mod awaiting an unpublished worker fix and a queued 1.7 compatibility test."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:17:45-0800",
+ "seconds": 52.4,
+ "state": "good"
+}

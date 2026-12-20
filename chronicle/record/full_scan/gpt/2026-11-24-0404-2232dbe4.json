@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-24-0404-2232dbe4",
+ "record_path": "conversations/2026-11-24-0404-2232dbe4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:46:00-0800",
+   "seconds": 894.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "21040f7d7ed0d8a73f8234754c58c14c1f71055fa7f34280e250cf1d62a0b961",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"A patch switches them to `VEF_AnimalWeirdEater` only when that tree is loaded. I also stopped `aa_port.py` from writing the bad guard again.\", \"line\": 97},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**Not fixed:** `RM_CrystalMit` is in Cauldron, which the owner holds, and a helper may not build there.\", \"line\": 99},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"the new test `selftest_weird_eater_think_tree.py` (in `src/RimMandrake/Utils`) had 4 failures before the fix and none after.\", \"line\": 98}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 50,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Creature think tree fallbacks\",\n    \"Optional framework compatibility\",\n    \"Regression tests\",\n    \"Owner hold restrictions\",\n    \"Dispatch hold detection gap\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 39\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"The item stays open: two of the three creatures are fixed, and the third needs the Conductor. I put a dated wait on it to 2026-11-30.\", \"line\": 95},\n    {\"who\": \"agent\", \"text\": \"the item's title names creatures, not the mod, so the hold check missed Cauldron.\", \"line\": 100}\n  ],\n  \"project_state\": \"Two creatures received published think tree fixes with passing offline tests, but CrystalMit remained blocked by an owner hold, leaving the item open and live-game validation unrun.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "85b014831d4998a35fc2bcc15ad39ddf4d9c2cf5455cc3c6112c879ffba0842c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "A patch switches them to `VEF_AnimalWeirdEater` only when that tree is loaded. I also stopped `aa_port.py` from writing the bad guard again.",
+    "line": 97
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Not fixed:** `RM_CrystalMit` is in Cauldron, which the owner holds, and a helper may not build there.",
+    "line": 99
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "the new test `selftest_weird_eater_think_tree.py` (in `src/RimMandrake/Utils`) had 4 failures before the fix and none after.",
+    "line": 98
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 30,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Creature think tree fallbacks",
+   "Optional framework compatibility",
+   "Regression tests",
+   "Owner hold restrictions",
+   "Dispatch hold detection gap"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 39
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The item stays open: two of the three creatures are fixed, and the third needs the Conductor. I put a dated wait on it to 2026-11-30.",
+    "line": 95
+   },
+   {
+    "who": "agent",
+    "text": "the item's title names creatures, not the mod, so the hold check missed Cauldron.",
+    "line": 100
+   }
+  ],
+  "project_state": "Two creatures received published think tree fixes with passing offline tests, but CrystalMit remained blocked by an owner hold, leaving the item open and live-game validation unrun."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:46:00-0800",
+ "seconds": 894.4,
+ "state": "good"
+}

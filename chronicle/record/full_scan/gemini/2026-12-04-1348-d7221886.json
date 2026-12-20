@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1348-d7221886",
+ "record_path": "conversations/2026-12-04-1348-d7221886.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:07:35-0800",
+   "seconds": 77.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7658c587b3e651e64c0dedaa65c5da150f5d2d710042b2b79270658c19ca27a8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All new checks are red on today's code for the reported reasons. Now the fix in `owner_queue.py`.\", \"line\": 151},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"The Conductor ordered plain-git landings now (the owner's words: \\\"Stop the publisher nonsense! COMMIT NOW\\\"). Stopping my waiting publish and pushing by git.\", \"line\": 252},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The detail page's lists are cleaned up and the rule that caused them is fixed. \\\"Needs Mandrake\\\" went from 12 lines to 5, and each of the 5 is a real act of yours. The page written at 6:31 AM PST uses the new rule. The item is closed at `9ece2d47bc8`.\", \"line\": 293}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"detail page stale asks cleanup\",\n  \"owner queue filtering rule fixes\",\n  \"Needs Conductor owed-visit rules\",\n  \"ledger item triage and routing\",\n  \"plain-git push bypassing publisher queue\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All new checks are red on today's code for the reported reasons. Now the fix in `owner_queue.py`.\",\n   \"line\": 151\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Conductor ordered plain-git landings now (the owner's words: \\\"Stop the publisher nonsense! COMMIT NOW\\\"). Stopping my waiting publish and pushing by git.\",\n   \"line\": 252\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The detail page's lists are cleaned up and the rule that caused them is fixed. \\\"Needs Mandrake\\\" went from 12 lines to 5, and each of the 5 is a real act of yours. The page written at 6:31 AM PST uses the new rule. The item is closed at `9ece2d47bc8`.\",\n   \"line\": 293\n  }\n ],\n \"project_state\": \"While game mod work is paused and several mods wait on holds or a few owner actions (live flyer tests, a D: NVMe reseat, and art checks), detached helpers are actively fixing the RimMandrake pipeline's queue rules and switching from the backed-up publisher to plain-git pushes on the owner's order.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2be2e5a768c04a7001bf119c79d86273e36bde148ee4625d63274a52995e9553",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All new checks are red on today's code for the reported reasons. Now the fix in `owner_queue.py`.",
+    "line": 151
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The Conductor ordered plain-git landings now (the owner's words: \"Stop the publisher nonsense! COMMIT NOW\"). Stopping my waiting publish and pushing by git.",
+    "line": 252
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The detail page's lists are cleaned up and the rule that caused them is fixed. \"Needs Mandrake\" went from 12 lines to 5, and each of the 5 is a real act of yours. The page written at 6:31 AM PST uses the new rule. The item is closed at `9ece2d47bc8`.",
+    "line": 293
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "detail page stale asks cleanup",
+   "owner queue filtering rule fixes",
+   "Needs Conductor owed-visit rules",
+   "ledger item triage and routing",
+   "plain-git push bypassing publisher queue"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All new checks are red on today's code for the reported reasons. Now the fix in `owner_queue.py`.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "The Conductor ordered plain-git landings now (the owner's words: \"Stop the publisher nonsense! COMMIT NOW\"). Stopping my waiting publish and pushing by git.",
+    "line": 252
+   },
+   {
+    "who": "agent",
+    "text": "The detail page's lists are cleaned up and the rule that caused them is fixed. \"Needs Mandrake\" went from 12 lines to 5, and each of the 5 is a real act of yours. The page written at 6:31 AM PST uses the new rule. The item is closed at `9ece2d47bc8`.",
+    "line": 293
+   }
+  ],
+  "project_state": "While game mod work is paused and several mods wait on holds or a few owner actions (live flyer tests, a D: NVMe reseat, and art checks), detached helpers are actively fixing the RimMandrake pipeline's queue rules and switching from the backed-up publisher to plain-git pushes on the owner's order."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:07:35-0800",
+ "seconds": 77.6,
+ "state": "good"
+}

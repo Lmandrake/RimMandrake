@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1356-72542753",
+ "record_path": "conversations/2026-12-04-1356-72542753.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:08:49-0800",
+   "seconds": 73.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "28d44354db9485889a9389e8464d15dd43c57b1a7f5b6d8edc0a8cc7f36c9fe0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **System account:** 25% left, resets Wed 12-09 at 11:59 AM PST. Since 7 PM PST yesterday it burned 1.37 points an hour; my test last night was 1.0, so the pace did not slow enough.\", \"line\": 111},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- I reran all three on main and they pass. The pit draw census item was still open after its fix landed, so I closed it.\", \"line\": 106}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Nightly red test incident review\",\n  \"Account quota burn rate forecast\",\n  \"Cross-mod census test failures\",\n  \"Operations ledger and graded forecasts\",\n  \"Conductor pace governor decision\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796392578]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm forecasting the account burn. At the last 11 hours' pace, work may run out of accounts before Wednesday's reset. Now I check the exact cross-over pace.\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- I reran all three on main and they pass. The pit draw census item was still open after its fix landed, so I closed it.\",\n   \"line\": 106\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- A fast pace wastes no quota, because both accounts are used up either way. The cost is a stop of up to about 1.5 days at the end of the week, with no account left for the Conductor window.\",\n   \"line\": 115\n  }\n ],\n \"project_state\": \"The nightly test failures from Ignition and ArchBig's RimWorld 1.7 move are already fixed and passing on main, while the autonomous agent pipeline is burning account quota too fast and risks a stop of up to 1.5 days before Wednesday's reset unless the Conductor decides to slow new work.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a904eb3ef1c1892b99e11eb7863397ffbd58fcd9f7c07161111a4e7ed67ad15e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **System account:** 25% left, resets Wed 12-09 at 11:59 AM PST. Since 7 PM PST yesterday it burned 1.37 points an hour; my test last night was 1.0, so the pace did not slow enough.",
+    "line": 111
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- I reran all three on main and they pass. The pit draw census item was still open after its fix landed, so I closed it.",
+    "line": 106
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Nightly red test incident review",
+   "Account quota burn rate forecast",
+   "Cross-mod census test failures",
+   "Operations ledger and graded forecasts",
+   "Conductor pace governor decision"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796392578]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm forecasting the account burn. At the last 11 hours' pace, work may run out of accounts before Wednesday's reset. Now I check the exact cross-over pace.",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "- I reran all three on main and they pass. The pit draw census item was still open after its fix landed, so I closed it.",
+    "line": 106
+   },
+   {
+    "who": "agent",
+    "text": "- A fast pace wastes no quota, because both accounts are used up either way. The cost is a stop of up to about 1.5 days at the end of the week, with no account left for the Conductor window.",
+    "line": 115
+   }
+  ],
+  "project_state": "The nightly test failures from Ignition and ArchBig's RimWorld 1.7 move are already fixed and passing on main, while the autonomous agent pipeline is burning account quota too fast and risks a stop of up to 1.5 days before Wednesday's reset unless the Conductor decides to slow new work."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:08:49-0800",
+ "seconds": 73.9,
+ "state": "good"
+}

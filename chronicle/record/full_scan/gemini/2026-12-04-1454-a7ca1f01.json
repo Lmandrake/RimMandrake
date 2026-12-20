@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1454-a7ca1f01",
+ "record_path": "conversations/2026-12-04-1454-a7ca1f01.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:12:27-0800",
+   "seconds": 59.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "839f1d81f1a46cfb4522a4dcb5352fc360fb2877cf84c45e6eb48cf13120ce39",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"I couldn't move the whole dispatch clone back to the pointer: the tick reads its own ledger from that clone and would lose acts it had already landed. Instead the clone keeps the newest data and lays the pointer's `.py`/`.sh` code over its working tree after every sync.\",\n      \"line\": 437\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"All promise tests go red on their planted fault and green on the real code. Now making the door budget hermetic for fixture tests, then running the existing tests that read the changed files.\",\n      \"line\": 159\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Bypass skipped the tip check.** The Conductor's bypass emptied the tip check and made door tests go falsely red. Those false reds held the pointer, which kept the old code running: a loop. Fixed in the code and by clearing the bypass variables in the tip check's unit.\",\n      \"line\": 451\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The 120 s bounds the checks only; total door time is still about 120–140 s. For comparison, today's full-door wide publishes took 450–928 s. Every promise on the page has a test that went red on a planted fault and green on the real code, and 38 related tests are green.\",\n      \"line\": 448\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Publish door 120-second test budget\",\n    \"Last-verified pointer code overlay\",\n    \"Tip check timer and alarms\",\n    \"Nightly and weekly selftest budgets\",\n    \"Bypass defect and live verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Selftest green (15 promises). Now the mutation pass: planting one fault per promise and confirming its test goes red.\",\n      \"line\": 147\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The tip check is doing its job: at tip `329bb3021732` it found two new reds (`selftest_boundary_check.py` and my own `selftest_test_budgets.py`) and held the pointer. Reading their outputs.\",\n      \"line\": 345\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I closed the item at `601237973f5` (close published as `acf22ce26cf`). The budget code passes its tests, and the smaller door set is in place and live on Archmagi only, so the Conductor can lift the bypass there.\",\n      \"line\": 433\n    }\n  ],\n  \"project_state\": \"The RimMandrake automation pipeline had been running under a Conductor bypass due to slow 450–928 s publishes, and this autonomous helper built, mutation-tested, debugged, and deployed a 120-second publish door budget, a last-verified code overlay with tip-check verification, and nightly/weekly test budgets live on Archmagi while SteveDesktop still needs its own setup.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ad9f82de9c2f386118fcbed4210e299273ca0ceb50012aa565b5b9416bd1aaa5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I couldn't move the whole dispatch clone back to the pointer: the tick reads its own ledger from that clone and would lose acts it had already landed. Instead the clone keeps the newest data and lays the pointer's `.py`/`.sh` code over its working tree after every sync.",
+    "line": 437
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All promise tests go red on their planted fault and green on the real code. Now making the door budget hermetic for fixture tests, then running the existing tests that read the changed files.",
+    "line": 159
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Bypass skipped the tip check.** The Conductor's bypass emptied the tip check and made door tests go falsely red. Those false reds held the pointer, which kept the old code running: a loop. Fixed in the code and by clearing the bypass variables in the tip check's unit.",
+    "line": 451
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The 120 s bounds the checks only; total door time is still about 120–140 s. For comparison, today's full-door wide publishes took 450–928 s. Every promise on the page has a test that went red on a planted fault and green on the real code, and 38 related tests are green.",
+    "line": 448
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Publish door 120-second test budget",
+   "Last-verified pointer code overlay",
+   "Tip check timer and alarms",
+   "Nightly and weekly selftest budgets",
+   "Bypass defect and live verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Selftest green (15 promises). Now the mutation pass: planting one fault per promise and confirming its test goes red.",
+    "line": 147
+   },
+   {
+    "who": "agent",
+    "text": "The tip check is doing its job: at tip `329bb3021732` it found two new reds (`selftest_boundary_check.py` and my own `selftest_test_budgets.py`) and held the pointer. Reading their outputs.",
+    "line": 345
+   },
+   {
+    "who": "agent",
+    "text": "I closed the item at `601237973f5` (close published as `acf22ce26cf`). The budget code passes its tests, and the smaller door set is in place and live on Archmagi only, so the Conductor can lift the bypass there.",
+    "line": 433
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline had been running under a Conductor bypass due to slow 450–928 s publishes, and this autonomous helper built, mutation-tested, debugged, and deployed a 120-second publish door budget, a last-verified code overlay with tip-check verification, and nightly/weekly test budgets live on Archmagi while SteveDesktop still needs its own setup."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:12:27-0800",
+ "seconds": 59.0,
+ "state": "good"
+}

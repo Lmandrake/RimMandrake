@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1453-e48371bb",
+ "record_path": "conversations/2026-12-04-1453-e48371bb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:12:10-0800",
+   "seconds": 77.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a987ea21a3d60ae6d4c6f15e5455e32624bd5a420224f4c7ccbb6e2b2c87c2a5",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- **Settings runs could never count:** their settings overlay marks the run as tuned by design. A settings check now names its overlay and counts a run under exactly that overlay (`aed08857695`, corrected in `91a2b6c29ab`).\",\n      \"line\": 824\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Scene repairs:** dn_turn_north no longer saves the early-look game again, which had excluded every later run in its process (`9ab96d20ec5`). sc_settings now loads its own map (`aa6f003c19f`) and waits for the stove's power (`9422fee07ca`).\",\n      \"line\": 826\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"`sc_settings`: 15 of 16 rows PASS. `staged_stove` failed, so the judge reads APPARATUS FAULT. Reading that row.\",\n      \"line\": 615\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I finished step 4 of Ignition 0.1.0 and closed the item at `cb2dd361752`. The Stage 6 exit now counts every live check as passed. It now waits only on the read of two older mod fixes, which the pipeline starts by itself now that my run has ended.\",\n      \"line\": 811\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 70,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Ignition 0.1.0 Stage 6 exit\",\n    \"scene receipt marks and ledger\",\n    \"live pass 7 on ArchSmall\",\n    \"sc_settings staging and map repairs\",\n    \"old row classification and fresh reads\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Read the brief: I'm continuing Ignition 0.1.0 step 4. The live rows exist, but the Stage 6 exit counts none of them. First I claim the item and read the recent history.\",\n      \"line\": 25\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pass 7 is running. Meanwhile I work in a second clone: the exit's ledger lookup, the settings-check rule and the row classes. Finding or making that clone.\",\n      \"line\": 277\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I finished step 4 of Ignition 0.1.0 and closed the item at `cb2dd361752`. The Stage 6 exit now counts every live check as passed. It now waits only on the read of two older mod fixes, which the pipeline starts by itself now that my run has ended.\",\n      \"line\": 811\n    }\n  ],\n  \"project_state\": \"Ignition 0.1.0 finished step 4 with all 18 live checks passing on ArchSmall and counted by the repaired Stage 6 exit, leaving only the pipeline's automated fresh reads of two older mod fixes (embers and ash) and the owner's walk decision on whole_fire.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e2628f0a1479924f6095177a70876b3bb5129ac854efeb3ec20ea954a2382ed5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Settings runs could never count:** their settings overlay marks the run as tuned by design. A settings check now names its overlay and counts a run under exactly that overlay (`aed08857695`, corrected in `91a2b6c29ab`).",
+    "line": 824
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Scene repairs:** dn_turn_north no longer saves the early-look game again, which had excluded every later run in its process (`9ab96d20ec5`). sc_settings now loads its own map (`aa6f003c19f`) and waits for the stove's power (`9422fee07ca`).",
+    "line": 826
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`sc_settings`: 15 of 16 rows PASS. `staged_stove` failed, so the judge reads APPARATUS FAULT. Reading that row.",
+    "line": 615
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I finished step 4 of Ignition 0.1.0 and closed the item at `cb2dd361752`. The Stage 6 exit now counts every live check as passed. It now waits only on the read of two older mod fixes, which the pipeline starts by itself now that my run has ended.",
+    "line": 811
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition 0.1.0 Stage 6 exit",
+   "scene receipt marks and ledger",
+   "live pass 7 on ArchSmall",
+   "sc_settings staging and map repairs",
+   "old row classification and fresh reads"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Read the brief: I'm continuing Ignition 0.1.0 step 4. The live rows exist, but the Stage 6 exit counts none of them. First I claim the item and read the recent history.",
+    "line": 25
+   },
+   {
+    "who": "agent",
+    "text": "Pass 7 is running. Meanwhile I work in a second clone: the exit's ledger lookup, the settings-check rule and the row classes. Finding or making that clone.",
+    "line": 277
+   },
+   {
+    "who": "agent",
+    "text": "I finished step 4 of Ignition 0.1.0 and closed the item at `cb2dd361752`. The Stage 6 exit now counts every live check as passed. It now waits only on the read of two older mod fixes, which the pipeline starts by itself now that my run has ended.",
+    "line": 811
+   }
+  ],
+  "project_state": "Ignition 0.1.0 finished step 4 with all 18 live checks passing on ArchSmall and counted by the repaired Stage 6 exit, leaving only the pipeline's automated fresh reads of two older mod fixes (embers and ash) and the owner's walk decision on whole_fire."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:12:10-0800",
+ "seconds": 77.4,
+ "state": "good"
+}

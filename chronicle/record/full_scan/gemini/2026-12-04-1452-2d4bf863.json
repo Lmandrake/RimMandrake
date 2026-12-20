@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1452-2d4bf863",
+ "record_path": "conversations/2026-12-04-1452-2d4bf863.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T16:10:53-0800",
+   "seconds": 64.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3e31f351d089c7e28e6718987230a779e659a48d3416c302ebbb74ccc6194845",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Now writing the A3 evidence (hash table and contact sheets) beside the sheet, then landing it all in one publish.\", \"line\": 111},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The ledger caps an event at 4096 bytes. Shortening the parts.\", \"line\": 135},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The ticket is done (built → done, A3 recorded at L3). Writing the final note naming the remainder and the bundle state file.\", \"line\": 175}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Lantern Deeps eyeless creature verification\",\n  \"Gated Gembug eye-repaint pick sheet\",\n  \"Megapleura pending Dec 3 sheet\",\n  \"Offline texture and def audit\",\n  \"Filing remainder ticket for owner\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pictures for the moth and grub were redrawn after the ticket was built (facing audits Oct 16 – Nov 1), so whether they are still eyeless is a real question. Pulling the live PNGs to look at them.\",\n   \"line\": 46\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The judge says OFFER: same creature in all three facings, only the eyes changed to pale blue gems, no flaws. Filling the pre-review record and serving the sheet.\",\n   \"line\": 100\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed `LANTERNDEEPS_SHEET_ART_REDO_1` (now done), but two of its eye repaints still wait on the owner. They replace pictures he kept, which is one of his five acts. I filed them as their own item, ready for his picks.\",\n   \"line\": 181\n  }\n ],\n \"project_state\": \"The Lantern Deeps mod's moth, grub, Blinker v2, plant variants, and FacetMoth cocoon textures are verified and deployed, while eye repaints for the Gembug and Megapleura remain blocked on owner art-sheet picks tracked in a new follow-up ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ac64fb90cf5ddf9a8d735327b6ee348b034dc368a28bc04d5d931f09e8512c15",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Now writing the A3 evidence (hash table and contact sheets) beside the sheet, then landing it all in one publish.",
+    "line": 111
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The ledger caps an event at 4096 bytes. Shortening the parts.",
+    "line": 135
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The ticket is done (built → done, A3 recorded at L3). Writing the final note naming the remainder and the bundle state file.",
+    "line": 175
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Lantern Deeps eyeless creature verification",
+   "Gated Gembug eye-repaint pick sheet",
+   "Megapleura pending Dec 3 sheet",
+   "Offline texture and def audit",
+   "Filing remainder ticket for owner"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Pictures for the moth and grub were redrawn after the ticket was built (facing audits Oct 16 – Nov 1), so whether they are still eyeless is a real question. Pulling the live PNGs to look at them.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "The judge says OFFER: same creature in all three facings, only the eyes changed to pale blue gems, no flaws. Filling the pre-review record and serving the sheet.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "I closed `LANTERNDEEPS_SHEET_ART_REDO_1` (now done), but two of its eye repaints still wait on the owner. They replace pictures he kept, which is one of his five acts. I filed them as their own item, ready for his picks.",
+    "line": 181
+   }
+  ],
+  "project_state": "The Lantern Deeps mod's moth, grub, Blinker v2, plant variants, and FacetMoth cocoon textures are verified and deployed, while eye repaints for the Gembug and Megapleura remain blocked on owner art-sheet picks tracked in a new follow-up ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T16:10:53-0800",
+ "seconds": 64.0,
+ "state": "good"
+}
