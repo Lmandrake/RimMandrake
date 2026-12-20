@@ -3,8 +3,8 @@
 - `assessment.md` (this folder) is the evidence: the WholeGame HanSolo run of 2026-12-19 made four wrong decisions that
   were already written down as prose, and no program stopped any of them.
 - The design was drafted here as `boundary_draft.md`. As the draft said, it moved to the HanSolo repo when it was built:
-  `~/hansolo/design/specs/2026-12-19-hansolo-learning-loop/boundary.md` (`git@github.com:Lmandrake/HanSolo.git`, commit
-  `e74f3f63`). That page is the one boundary page; its tests are `harness/selftest_recall.py` in HanSolo, so
+  `~/hansolo/design/specs/2026-12-19-hansolo-learning-loop/boundary.md` (`git@github.com:Lmandrake/HanSolo.git`, commits
+  `e74f3f63`, the build, and `5081276e`, the twelve findings of a fresh Opus reader fixed with a test each). That page is the one boundary page; its tests are `harness/selftest_recall.py` in HanSolo, so
   `src/RimMandrake/Utils/boundary_check.py` does not read it.
 - Line: `RIMMANDRAKE_BUILD_HANSOLO_LEARNING_LOOP_POINTER_NOT_READ`.
 
