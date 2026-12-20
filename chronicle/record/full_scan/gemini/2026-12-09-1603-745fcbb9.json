@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-09-1603-745fcbb9",
+ "record_path": "conversations/2026-12-09-1603-745fcbb9.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:55:47-0800",
+   "seconds": 42.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2f01a4267c82fe13e2246d47f11d5ebeb93ddf6331fc1819a8765e9a914571e2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The 08:00 scheduled check is finished and written to the Conductor log at `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md` (08:07 PST). One ticket was filed and both ledger changes landed; the clone is clean.\", \"line\": 55},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Incidents:** two incidents have no plan yet: the stuck publish and the red selftest on main. Operations' notes link both to the dispatch clone falling behind. That fix (e5753deb3b) is on main and waits for the verified pointer to move past it.\", \"line\": 60},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The 08:00 scheduled check is finished and written to the Conductor log at `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md` (08:07 PST). One ticket was filed and both ledger changes landed; the clone is clean.\", \"line\": 55}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Scheduled Conductor check\",\n  \"FlowWorks moat tolerance ticket\",\n  \"Ledger rulings and watch item\",\n  \"Main branch incidents status\",\n  \"Account quotas and pause lift\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796832175]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The 08:00 scheduled check is finished and written to the Conductor log at `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md` (08:07 PST). One ticket was filed and both ledger changes landed; the clone is clean.\",\n   \"line\": 55\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Incidents:** two incidents have no plan yet: the stuck publish and the red selftest on main. Operations' notes link both to the dispatch clone falling behind. That fix (e5753deb3b) is on main and waits for the verified pointer to move past it.\",\n   \"line\": 60\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Accounts:** steven is live at 11%, about 10.3 h from its 5% warning. System and lukas are at 1%, and codex reads 0% (an estimate). System is not the live account, so no account-switch line is owed.\",\n   \"line\": 62\n  }\n ],\n \"project_state\": \"The project's automated pipeline is running scheduled checks while advancing pipeline mods remain paused until the noon reset, with a FlowWorks moat tolerance ticket newly filed, two main-branch incidents awaiting verified pointer advancement, and accounts running low on weekly quota.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7952bc260d61610502f75969bf8d76544353d403bbb98f96722444d9e488871a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The 08:00 scheduled check is finished and written to the Conductor log at `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md` (08:07 PST). One ticket was filed and both ledger changes landed; the clone is clean.",
+    "line": 55
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Incidents:** two incidents have no plan yet: the stuck publish and the red selftest on main. Operations' notes link both to the dispatch clone falling behind. That fix (e5753deb3b) is on main and waits for the verified pointer to move past it.",
+    "line": 60
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The 08:00 scheduled check is finished and written to the Conductor log at `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md` (08:07 PST). One ticket was filed and both ledger changes landed; the clone is clean.",
+    "line": 55
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Scheduled Conductor check",
+   "FlowWorks moat tolerance ticket",
+   "Ledger rulings and watch item",
+   "Main branch incidents status",
+   "Account quotas and pause lift"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796832175]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The 08:00 scheduled check is finished and written to the Conductor log at `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md` (08:07 PST). One ticket was filed and both ledger changes landed; the clone is clean.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "- **Incidents:** two incidents have no plan yet: the stuck publish and the red selftest on main. Operations' notes link both to the dispatch clone falling behind. That fix (e5753deb3b) is on main and waits for the verified pointer to move past it.",
+    "line": 60
+   },
+   {
+    "who": "agent",
+    "text": "- **Accounts:** steven is live at 11%, about 10.3 h from its 5% warning. System and lukas are at 1%, and codex reads 0% (an estimate). System is not the live account, so no account-switch line is owed.",
+    "line": 62
+   }
+  ],
+  "project_state": "The project's automated pipeline is running scheduled checks while advancing pipeline mods remain paused until the noon reset, with a FlowWorks moat tolerance ticket newly filed, two main-branch incidents awaiting verified pointer advancement, and accounts running low on weekly quota."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:55:47-0800",
+ "seconds": 42.7,
+ "state": "good"
+}

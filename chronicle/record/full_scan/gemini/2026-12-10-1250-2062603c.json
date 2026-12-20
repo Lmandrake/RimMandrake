@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1250-2062603c",
+ "record_path": "conversations/2026-12-10-1250-2062603c.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:29:26-0800",
+   "seconds": 81.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c0562951d802896199389c0c53b23e40dc799228915f13e24932130f55a67697",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Three wrong checks were repaired, each shown red on a plant and green on the real build: the electrified-liquid scene (1b379d5703), the kink instrument (0be66767af) and the Ignition wind sway (07f640de44).\", \"line\": 691},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The judge refused to start: Archmagi's load is 20.3, over its 17.5 line. I'll stage the second scene in the meantime and retry when the load drops.\", \"line\": 83},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"SUMMARY: GimmeSomeSlack 0.4.0 in-game visit 1 has PASS rows for 231 of 234 stage-6 checks, a 51-station walk save and an early-look save on ArchSmall; the three looks that need a fresh judge are still unjudged because judge_beside.py found no free Claude slot.\", \"line\": 651}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack 0.4.0 in-game visit\",\n  \"Repairing failing validation checks\",\n  \"Building 0.4.0 walk review save\",\n  \"Fallen wire kink offline replay\",\n  \"Judge blocked by Claude slots\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The judge refused to start: Archmagi's load is 20.3, over its 17.5 line. I'll stage the second scene in the meantime and retry when the load drops.\",\n   \"line\": 83\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A quicktest colonist died of a heart attack within 60 ticks of staging, which stopped the clock. Checking who was zapped and by what before saving anything more.\",\n   \"line\": 538\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"SUMMARY: GimmeSomeSlack 0.4.0 in-game visit 1 has PASS rows for 231 of 234 stage-6 checks, a 51-station walk save and an early-look save on ArchSmall; the three looks that need a fresh judge are still unjudged because judge_beside.py found no free Claude slot.\",\n   \"line\": 651\n  }\n ],\n \"project_state\": \"GimmeSomeSlack 0.4.0 was in stage-6 in-game verification with 231 of 234 checks passing, zero open mod faults, and a 51-station walk save rebuilt on ArchSmall, leaving three visual checks blocked on free Claude judge slots and a whole-screen judge route alongside 25 owed repaired-check looks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8c308520c378279e6f32af6d2123a4d20cefce43da161decfe5c7c9c93686166",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Three wrong checks were repaired, each shown red on a plant and green on the real build: the electrified-liquid scene (1b379d5703), the kink instrument (0be66767af) and the Ignition wind sway (07f640de44).",
+    "line": 691
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The judge refused to start: Archmagi's load is 20.3, over its 17.5 line. I'll stage the second scene in the meantime and retry when the load drops.",
+    "line": 83
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "SUMMARY: GimmeSomeSlack 0.4.0 in-game visit 1 has PASS rows for 231 of 234 stage-6 checks, a 51-station walk save and an early-look save on ArchSmall; the three looks that need a fresh judge are still unjudged because judge_beside.py found no free Claude slot.",
+    "line": 651
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack 0.4.0 in-game visit",
+   "Repairing failing validation checks",
+   "Building 0.4.0 walk review save",
+   "Fallen wire kink offline replay",
+   "Judge blocked by Claude slots"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The judge refused to start: Archmagi's load is 20.3, over its 17.5 line. I'll stage the second scene in the meantime and retry when the load drops.",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "A quicktest colonist died of a heart attack within 60 ticks of staging, which stopped the clock. Checking who was zapped and by what before saving anything more.",
+    "line": 538
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: GimmeSomeSlack 0.4.0 in-game visit 1 has PASS rows for 231 of 234 stage-6 checks, a 51-station walk save and an early-look save on ArchSmall; the three looks that need a fresh judge are still unjudged because judge_beside.py found no free Claude slot.",
+    "line": 651
+   }
+  ],
+  "project_state": "GimmeSomeSlack 0.4.0 was in stage-6 in-game verification with 231 of 234 checks passing, zero open mod faults, and a 51-station walk save rebuilt on ArchSmall, leaving three visual checks blocked on free Claude judge slots and a whole-screen judge route alongside 25 owed repaired-check looks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:29:26-0800",
+ "seconds": 81.6,
+ "state": "good"
+}

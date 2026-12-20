@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1448-a34e5eef",
+ "record_path": "conversations/2026-12-10-1448-a34e5eef.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:31:15-0800",
+   "seconds": 108.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "16707c1a6658ebdc0ed07ae6381fb219bb8f70033ea1ac5b12414489c3042d64",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"- **Five classes, read by a program.** From highest: holds a live run or a game; holds every mod behind a pipeline fault; holds one mod's stage; holds only a design; holds nothing. A start whose facts cannot be read gets the middle class, never the lowest.\",\n   \"line\": 533\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The worker that lets a judge run on the other machine is done and landed (`e6c5ebd413`, with the fresh reader's repair `6f66ccdee3`); I did not rerun the two Gimme Some Slack looks myself, because the mod's own run is doing it right now.\",\n   \"line\": 469\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"For the judge that never appears how did you resolve it? This situation should be fixed now.\",\n   \"line\": 214\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **Proof so far:** the new test was red before and is green after. The worker ran a real judge across machines and got its transcript back.\",\n   \"line\": 473\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 75,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Stuck in-game judge launch repairs\",\n  \"Cross-lane pipeline prioritization design\",\n  \"Pipeline assessment after reopening mods\",\n  \"Archmagi overload and cross-machine balancing\",\n  \"Cold Storage standalone scope decisions\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"- **Your words on the record:** I recorded \\\"Cold Storage can be developed by itself at least initially.\\\" as your answer to the open point from 2026-12-05 (advance alone, fold into Cuisine, or stay parked), with your phone typo fixed.\",\n  \"line\": 180\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"For the judge that never appears how did you resolve it? This situation should be fixed now.\",\n   \"line\": 214\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The pipeline runs by itself and finds real mod faults, but no mod has reached your walk in the 17 hours since you reopened mod work. Five mods are stuck in or near the in-game stage, and Archmagi is too full to give them runs.\",\n   \"line\": 266\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"What I'm hearing is a need for prioritization. The queue simply has work items. They get in each others way. But reviews are least important. Design is nearly as low. Building matters. Repairs matter more. Judging is at least as important as repair I think.\",\n   \"line\": 390\n  }\n ],\n \"project_state\": \"Across 18 RimWorld mods (1 passed, 4 in-game, 4 in blind challenge, 1 in offline build, 5 with the Designer, and 3 at intake), the reopened autonomous pipeline was finding real mod faults but had delivered zero new mods to user review in 17 hours because of Archmagi overload, in-game judge-launch bugs, and missing cross-lane prioritization—prompting landed judge fixes, a newly designed prioritization system queued for build, and Cold Storage unblocked to enter design alone.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0c480b42122b70a50bbba8ce5070b8436c71da8c20c0086e205b7ca517283e66",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **Five classes, read by a program.** From highest: holds a live run or a game; holds every mod behind a pipeline fault; holds one mod's stage; holds only a design; holds nothing. A start whose facts cannot be read gets the middle class, never the lowest.",
+    "line": 533
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The worker that lets a judge run on the other machine is done and landed (`e6c5ebd413`, with the fresh reader's repair `6f66ccdee3`); I did not rerun the two Gimme Some Slack looks myself, because the mod's own run is doing it right now.",
+    "line": 469
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "For the judge that never appears how did you resolve it? This situation should be fixed now.",
+    "line": 214
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Proof so far:** the new test was red before and is green after. The worker ran a real judge across machines and got its transcript back.",
+    "line": 473
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 75,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Stuck in-game judge launch repairs",
+   "Cross-lane pipeline prioritization design",
+   "Pipeline assessment after reopening mods",
+   "Archmagi overload and cross-machine balancing",
+   "Cold Storage standalone scope decisions"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "- **Your words on the record:** I recorded \"Cold Storage can be developed by itself at least initially.\" as your answer to the open point from 2026-12-05 (advance alone, fold into Cuisine, or stay parked), with your phone typo fixed.",
+   "line": 180
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "For the judge that never appears how did you resolve it? This situation should be fixed now.",
+    "line": 214
+   },
+   {
+    "who": "agent",
+    "text": "The pipeline runs by itself and finds real mod faults, but no mod has reached your walk in the 17 hours since you reopened mod work. Five mods are stuck in or near the in-game stage, and Archmagi is too full to give them runs.",
+    "line": 266
+   },
+   {
+    "who": "user",
+    "text": "What I'm hearing is a need for prioritization. The queue simply has work items. They get in each others way. But reviews are least important. Design is nearly as low. Building matters. Repairs matter more. Judging is at least as important as repair I think.",
+    "line": 390
+   }
+  ],
+  "project_state": "Across 18 RimWorld mods (1 passed, 4 in-game, 4 in blind challenge, 1 in offline build, 5 with the Designer, and 3 at intake), the reopened autonomous pipeline was finding real mod faults but had delivered zero new mods to user review in 17 hours because of Archmagi overload, in-game judge-launch bugs, and missing cross-lane prioritization—prompting landed judge fixes, a newly designed prioritization system queued for build, and Cold Storage unblocked to enter design alone."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:31:15-0800",
+ "seconds": 108.6,
+ "state": "good"
+}

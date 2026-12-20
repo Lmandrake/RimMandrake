@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1520-9e413cca",
+ "record_path": "conversations/2026-12-10-1520-9e413cca.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:32:14-0800",
+   "seconds": 58.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f0715bc6f390c4de22a9674023321b4b3abb350c96b7047ff839079abcedc24c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Nobody has picked that item up since 2026-11-23, so these reds will come back every day until someone works it.\", \"line\": 108},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"daily findings fold triage\",\n  \"FlowWorks test harness failures\",\n  \"FlowWorks Bridge terrain readback abort\",\n  \"Pyrelands in-game check failures\",\n  \"regrade check and evidence metrics\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I decided all 11 findings that needed a decision in today's fold and published the result as `418c2e6abe`. Regrading was skipped because `regrade.py report` says it is stopped, and the daily evidence row was recorded.\",\n   \"line\": 106\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Nobody has picked that item up since 2026-11-23, so these reds will come back every day until someone works it.\",\n   \"line\": 108\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"SteveDesktop's FlowWorks run this morning stopped at the site check and measured nothing. Four cells read Bridge terrain after the site painted them Soil.\",\n   \"line\": 109\n  }\n ],\n \"project_state\": \"The project is running automated daily findings curation on its mod test runs, with an active Pyrelands in-game check hitting wind-fire and ash/smoke failures, recurring FlowWorks harness failures unworked since 2026-11-23, a new FlowWorks site-readback abort filed for investigation, and regrading currently stopped.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "caadd76978e153bd7c129ee59e939b8843dfb450d0e4a5df430bc37156d3b158",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Nobody has picked that item up since 2026-11-23, so these reds will come back every day until someone works it.",
+    "line": 108
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "daily findings fold triage",
+   "FlowWorks test harness failures",
+   "FlowWorks Bridge terrain readback abort",
+   "Pyrelands in-game check failures",
+   "regrade check and evidence metrics"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I decided all 11 findings that needed a decision in today's fold and published the result as `418c2e6abe`. Regrading was skipped because `regrade.py report` says it is stopped, and the daily evidence row was recorded.",
+    "line": 106
+   },
+   {
+    "who": "agent",
+    "text": "Nobody has picked that item up since 2026-11-23, so these reds will come back every day until someone works it.",
+    "line": 108
+   },
+   {
+    "who": "agent",
+    "text": "SteveDesktop's FlowWorks run this morning stopped at the site check and measured nothing. Four cells read Bridge terrain after the site painted them Soil.",
+    "line": 109
+   }
+  ],
+  "project_state": "The project is running automated daily findings curation on its mod test runs, with an active Pyrelands in-game check hitting wind-fire and ash/smoke failures, recurring FlowWorks harness failures unworked since 2026-11-23, a new FlowWorks site-readback abort filed for investigation, and regrading currently stopped."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:32:14-0800",
+ "seconds": 58.7,
+ "state": "good"
+}

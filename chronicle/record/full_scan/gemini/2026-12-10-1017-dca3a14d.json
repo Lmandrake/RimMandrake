@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1017-dca3a14d",
+ "record_path": "conversations/2026-12-10-1017-dca3a14d.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:22:18-0800",
+   "seconds": 67.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1e08ec67f29f7e63051fd1481b1a1a208415c292d4e32b77acbad831f9bebad5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Repaired zap-bodies: plant FAIL, real PASS. Wire clicks: old staging (wire jobs on) FAIL, repaired PASS. Next, the picture rows. Checking which of them the fresh judge beside the game can take.\", \"line\": 331},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"ArchSmall is at the main menu (the Pyrelands deploy restarted it), so the scene had no map; the fresh reader also could not look (machine load over its line). Starting a test map, then retrying both.\", \"line\": 116},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"GimmeSomeSlack 0.4.0 in-game visit 1 is not finished. 227 of 234 stage-6 checks now pass on the build that has the mod fix faba43d998, run on ArchSmall. The item is left open with a `LEFT OPEN:` note for the next session, and the ArchSmall bridge is released.\", \"line\": 534}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack 0.4.0 in-game visit\",\n  \"Test scene repairs and reruns\",\n  \"Planted fault blind testing round\",\n  \"D2 fix verification on ArchSmall\",\n  \"Electrified liquid and zap-bodies debugging\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The weak heart, mechanoid and elephant pass; the \\\"healthy\\\" colonist died of a heart attack. Reading that row before calling it anything.\",\n   \"line\": 158\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The liquid sources rebuild on the aerial component's 250-tick sweep (a floor-cord change does not mark it dirty), and my waits were 30 ticks. Waiting past one sweep.\",\n   \"line\": 439\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"GimmeSomeSlack 0.4.0 in-game visit 1 is not finished. 227 of 234 stage-6 checks now pass on the build that has the mod fix faba43d998, run on ArchSmall. The item is left open with a `LEFT OPEN:` note for the next session, and the ArchSmall bridge is released.\",\n   \"line\": 534\n  }\n ],\n \"project_state\": \"GimmeSomeSlack 0.4.0 is deep in automated live in-game verification on the RimMandrake pipeline, with 227 of 234 stage-6 checks passing after a mid-visit D2 mod fix and test-scene repairs, leaving 7 checks and the visit exit artifacts for a follow-up run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "df96b1584c04030fe4b6dd044594f5213da6391f049beae8663c603129b1d1b1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Repaired zap-bodies: plant FAIL, real PASS. Wire clicks: old staging (wire jobs on) FAIL, repaired PASS. Next, the picture rows. Checking which of them the fresh judge beside the game can take.",
+    "line": 331
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "ArchSmall is at the main menu (the Pyrelands deploy restarted it), so the scene had no map; the fresh reader also could not look (machine load over its line). Starting a test map, then retrying both.",
+    "line": 116
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "GimmeSomeSlack 0.4.0 in-game visit 1 is not finished. 227 of 234 stage-6 checks now pass on the build that has the mod fix faba43d998, run on ArchSmall. The item is left open with a `LEFT OPEN:` note for the next session, and the ArchSmall bridge is released.",
+    "line": 534
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack 0.4.0 in-game visit",
+   "Test scene repairs and reruns",
+   "Planted fault blind testing round",
+   "D2 fix verification on ArchSmall",
+   "Electrified liquid and zap-bodies debugging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The weak heart, mechanoid and elephant pass; the \"healthy\" colonist died of a heart attack. Reading that row before calling it anything.",
+    "line": 158
+   },
+   {
+    "who": "agent",
+    "text": "The liquid sources rebuild on the aerial component's 250-tick sweep (a floor-cord change does not mark it dirty), and my waits were 30 ticks. Waiting past one sweep.",
+    "line": 439
+   },
+   {
+    "who": "agent",
+    "text": "GimmeSomeSlack 0.4.0 in-game visit 1 is not finished. 227 of 234 stage-6 checks now pass on the build that has the mod fix faba43d998, run on ArchSmall. The item is left open with a `LEFT OPEN:` note for the next session, and the ArchSmall bridge is released.",
+    "line": 534
+   }
+  ],
+  "project_state": "GimmeSomeSlack 0.4.0 is deep in automated live in-game verification on the RimMandrake pipeline, with 227 of 234 stage-6 checks passing after a mid-visit D2 mod fix and test-scene repairs, leaving 7 checks and the visit exit artifacts for a follow-up run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:22:18-0800",
+ "seconds": 67.2,
+ "state": "good"
+}

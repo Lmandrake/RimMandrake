@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-0400-0793f07d",
+ "record_path": "conversations/2026-12-10-0400-0793f07d.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:06:00-0800",
+   "seconds": 41.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3ca25b30f6fa01fc36ca9a1aad4581d090477e3cf53cbad94b6d54bd1cca6259",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"FlowWorks, the one mod the user started at 00:20Z, is paused. It has passed its blind challenge but cannot move on to live testing: that step needs a live test plan, and nothing in the pipeline starts the work of writing it.\", \"line\": 60},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"scheduled conductor status check\",\n  \"owner rulings and ledger tracking\",\n  \"canon and daily digest verification\",\n  \"account quota and codex meter status\",\n  \"paused FlowWorks mod live testing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796875233]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The 20:00 scheduled check is done and its report is appended to `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md` (20:03 PST). It found no new problem, and I filed no tickets.\",\n   \"line\": 52\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Rulings:** the user's 13 rulings since the morning check name 12 items, and every one already has a ledger item: 8 done, 2 in progress and 2 filed but not yet started. [measured]\",\n   \"line\": 54\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks, the one mod the user started at 00:20Z, is paused. It has passed its blind challenge but cannot move on to live testing: that step needs a live test plan, and nothing in the pipeline starts the work of writing it.\",\n   \"line\": 60\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is operating steadily with healthy primary account quotas, zero canon contradictions, and all open incidents assigned, while the FlowWorks mod remains paused after its blind challenge because no pipeline step initiates writing a live test plan.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "56f5ac525b72a0d167f5b1ddaf268b913cc9694315347e4c37f7f048d9e9e44f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "FlowWorks, the one mod the user started at 00:20Z, is paused. It has passed its blind challenge but cannot move on to live testing: that step needs a live test plan, and nothing in the pipeline starts the work of writing it.",
+    "line": 60
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "scheduled conductor status check",
+   "owner rulings and ledger tracking",
+   "canon and daily digest verification",
+   "account quota and codex meter status",
+   "paused FlowWorks mod live testing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796875233]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The 20:00 scheduled check is done and its report is appended to `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md` (20:03 PST). It found no new problem, and I filed no tickets.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "- **Rulings:** the user's 13 rulings since the morning check name 12 items, and every one already has a ledger item: 8 done, 2 in progress and 2 filed but not yet started. [measured]",
+    "line": 54
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks, the one mod the user started at 00:20Z, is paused. It has passed its blind challenge but cannot move on to live testing: that step needs a live test plan, and nothing in the pipeline starts the work of writing it.",
+    "line": 60
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is operating steadily with healthy primary account quotas, zero canon contradictions, and all open incidents assigned, while the FlowWorks mod remains paused after its blind challenge because no pipeline step initiates writing a live test plan."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:06:00-0800",
+ "seconds": 41.1,
+ "state": "good"
+}

@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-09-0617-c92feb31",
+ "record_path": "conversations/2026-12-09-0617-c92feb31.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:47:51-0800",
+   "seconds": 35.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1de591ef61113d4e0bf8eade911e5cd58e35017088ef0058df08e1adcf909eb1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor seat restart handoff\",\n    \"Open pipeline tickets audit\",\n    \"Dirty pipeline code review status\",\n    \"Gemini blind code reads\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Please check pipeline tickets remaining open, or Pipeline code In need of review (has not been reviewed and Is marked dirty).\",\n    \"line\": 28\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Please check pipeline tickets remaining open, or Pipeline code In need of review (has not been reviewed and Is marked dirty).\",\n      \"line\": 28\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The pipeline has about 10 open tickets and 77 dirty files in `rimflow/`. Most of the dirty files are selftests, so little of it is product code. I haven't started on any of it, and I haven't separated the dirty files that need a fresh read from those that are only stale bookkeeping.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Do you want me to send the dirty `rimflow` modules and `infrastructure` files to Gemini for blind reads? That would also use up the unread-pipeline-code reads you asked for earlier.\",\n      \"line\": 74\n    }\n  ],\n  \"project_state\": \"The queue held roughly 1,000 mostly mod, art, and design items alongside about 10 open pipeline tickets (including ongoing hand-off form and Conductor rebuild work) and a backlog of unreviewed dirty pipeline files awaiting code review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3db6f8705015382cb4c54b272b22422d4c12a44b116b27c65ddd7111043a12b2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor seat restart handoff",
+   "Open pipeline tickets audit",
+   "Dirty pipeline code review status",
+   "Gemini blind code reads"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please check pipeline tickets remaining open, or Pipeline code In need of review (has not been reviewed and Is marked dirty).",
+   "line": 28
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please check pipeline tickets remaining open, or Pipeline code In need of review (has not been reviewed and Is marked dirty).",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "The pipeline has about 10 open tickets and 77 dirty files in `rimflow/`. Most of the dirty files are selftests, so little of it is product code. I haven't started on any of it, and I haven't separated the dirty files that need a fresh read from those that are only stale bookkeeping.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "Do you want me to send the dirty `rimflow` modules and `infrastructure` files to Gemini for blind reads? That would also use up the unread-pipeline-code reads you asked for earlier.",
+    "line": 74
+   }
+  ],
+  "project_state": "The queue held roughly 1,000 mostly mod, art, and design items alongside about 10 open pipeline tickets (including ongoing hand-off form and Conductor rebuild work) and a backlog of unreviewed dirty pipeline files awaiting code review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:47:51-0800",
+ "seconds": 35.7,
+ "state": "good"
+}

@@ -1,0 +1,97 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1044-a6c6b1bf",
+ "record_path": "conversations/2026-12-10-1044-a6c6b1bf.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:24:33-0800",
+   "seconds": 43.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9b876e60d9f7033f8febf94ffa8ee880d6bdad1def782f40889b5511e709a7e1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Stillsand coverage judge round 3\",\n    \"verifying twelve scene coverage repairs\",\n    \"acceptance scene contracts review\",\n    \"thumper, gale, and Duumma checks\",\n    \"sun elevation and shade pathing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Stillsand, on a re-judge: round 3.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Stillsand, on a re-judge: round 3. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm checking the twelve claimed repairs against the scene text and a few code spots (thumper overlay radius, gale launch restriction, Duumma states).\",\n      \"line\": 86\n    }\n  ],\n  \"project_state\": \"The Stillsand concept had carried a 20/20 Cold Reader exam with all runtime acceptance scenes still unrun, and an automated round-3 coverage judge was verifying twelve Designer-claimed repairs to the scene contracts against the specs and mod code.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "88e795beb729dfdc5de8f7693472af6c86cce181f56a4322305067d712da89b3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stillsand coverage judge round 3",
+   "verifying twelve scene coverage repairs",
+   "acceptance scene contracts review",
+   "thumper, gale, and Duumma checks",
+   "sun elevation and shade pathing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Stillsand, on a re-judge: round 3.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Stillsand, on a re-judge: round 3. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I'm checking the twelve claimed repairs against the scene text and a few code spots (thumper overlay radius, gale launch restriction, Duumma states).",
+    "line": 86
+   }
+  ],
+  "project_state": "The Stillsand concept had carried a 20/20 Cold Reader exam with all runtime acceptance scenes still unrun, and an automated round-3 coverage judge was verifying twelve Designer-claimed repairs to the scene contracts against the specs and mod code."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:24:33-0800",
+ "seconds": 43.0,
+ "state": "good"
+}

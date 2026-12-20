@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-09-2201-1e051bab",
+ "record_path": "conversations/2026-12-09-2201-1e051bab.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:02:20-0800",
+   "seconds": 89.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dbb53091f973ec9639febeb2fc33c35675e8f7dc0ff346ba63d6556b66242c02",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"2. **Proposals a program verifies.** For each rule Gemini proposes \\\"repeats that file\\\", \\\"already enforced by that check\\\" or \\\"names a dead tool\\\". A script checks each one against the tree; an unverified proposal is dropped and the rule stays as it was.\",\n   \"line\": 224\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The running worker now has the wider job: every sealed Codex run gets a Gemini route, not only the fresh reader. Your words are on the ticket (landed at `86b6523e739a`), and I sent the live run an order to read the new scope; I have not yet seen it acknowledge.\",\n   \"line\": 131\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"FlowWorks is switched on as the one mod, but it has not started: as of 3:28 PM PST the dispatcher has launched nothing for over half an hour.\",\n   \"line\": 256\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Yes on both, and FlowWorks has started: the dispatcher's clone levelled at about 3:50 PM PST and a repair run on one refused bar is live on the mod. Everything below is landed (`a81d71f79ef2`).\",\n   \"line\": 330\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gemini fresh and sealed reads\",\n  \"role models in control store\",\n  \"Gemini crystallization of ruling docs\",\n  \"reopening FlowWorks and dispatcher stall\",\n  \"fleet artifact and queue cleanup\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Is there any other ticket or effort we could do now to give the best chance of starting the game work well or ensuring the pipeline is strong?\",\n  \"line\": 40\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Please capture all model role definitions into the control store along with the conductor one so switching models and effort is trivial.\",\n   \"line\": 161\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Devise a Gemini based reduction method for the guidance documents and rulings documents to continue the crystallization efforts for files that remain very large.\",\n   \"line\": 193\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Yes on both, and FlowWorks has started: the dispatcher's clone levelled at about 3:50 PM PST and a repair run on one refused bar is live on the mod. Everything below is landed (`a81d71f79ef2`).\",\n   \"line\": 330\n  }\n ],\n \"project_state\": \"All eight advancing RimWorld mods read ready after a game-work pause and FlowWorks has just reopened with an active offline build repair run, while the Conductor hardens the multi-agent pipeline by adding Gemini routes for sealed reads and ruling-doc crystallization, moving role models and tunables into the control store, and clearing stale queues.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "84e97606feeee2a02971bbe882be20a850e78263396b52fd08ca68e868118407",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "2. **Proposals a program verifies.** For each rule Gemini proposes \"repeats that file\", \"already enforced by that check\" or \"names a dead tool\". A script checks each one against the tree; an unverified proposal is dropped and the rule stays as it was.",
+    "line": 224
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The running worker now has the wider job: every sealed Codex run gets a Gemini route, not only the fresh reader. Your words are on the ticket (landed at `86b6523e739a`), and I sent the live run an order to read the new scope; I have not yet seen it acknowledge.",
+    "line": 131
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "FlowWorks is switched on as the one mod, but it has not started: as of 3:28 PM PST the dispatcher has launched nothing for over half an hour.",
+    "line": 256
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Yes on both, and FlowWorks has started: the dispatcher's clone levelled at about 3:50 PM PST and a repair run on one refused bar is live on the mod. Everything below is landed (`a81d71f79ef2`).",
+    "line": 330
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gemini fresh and sealed reads",
+   "role models in control store",
+   "Gemini crystallization of ruling docs",
+   "reopening FlowWorks and dispatcher stall",
+   "fleet artifact and queue cleanup"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Is there any other ticket or effort we could do now to give the best chance of starting the game work well or ensuring the pipeline is strong?",
+   "line": 40
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please capture all model role definitions into the control store along with the conductor one so switching models and effort is trivial.",
+    "line": 161
+   },
+   {
+    "who": "user",
+    "text": "Devise a Gemini based reduction method for the guidance documents and rulings documents to continue the crystallization efforts for files that remain very large.",
+    "line": 193
+   },
+   {
+    "who": "agent",
+    "text": "Yes on both, and FlowWorks has started: the dispatcher's clone levelled at about 3:50 PM PST and a repair run on one refused bar is live on the mod. Everything below is landed (`a81d71f79ef2`).",
+    "line": 330
+   }
+  ],
+  "project_state": "All eight advancing RimWorld mods read ready after a game-work pause and FlowWorks has just reopened with an active offline build repair run, while the Conductor hardens the multi-agent pipeline by adding Gemini routes for sealed reads and ruling-doc crystallization, moving role models and tunables into the control store, and clearing stale queues."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:02:20-0800",
+ "seconds": 89.3,
+ "state": "good"
+}

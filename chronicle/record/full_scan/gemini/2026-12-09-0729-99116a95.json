@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-09-0729-99116a95",
+ "record_path": "conversations/2026-12-09-0729-99116a95.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:48:47-0800",
+   "seconds": 87.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f8eb54e2ae150dfd2751481eeac80bbf7f3b813dcf4f88983ed7998ae93382fc",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"In fact, I'd like you to do two redundant Gemini jobs on that same task so we have more chance to catch things and get different perspectives.\",\n      \"line\": 640\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- **Hold removed:** It was `codex_lane:mod_builds_only`, a test act from Dec 7 (`ct_000769`, filed by OUTSIDE_REVIEWER with the reason \\\"test\\\"). `pipe on` couldn't even name its scope, so I undid it with `pipe undo` (act `ct_000845`). `./pipe show` no longer lists it.\",\n      \"line\": 588\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Lift Designer role switch off ban. Ask me the FlowWorks question card. Can you write a census page for DirectSun? Do you know how? Check the judge calibrations. Drop \\\"only Ignition advances.\\\" Find any other nonsense holds... there are so many, they've really stacked up\",\n      \"line\": 484\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The codex_lane hold is gone, and the Dec 7 pause stays until tomorrow. Both are published at `7142422e2229`.\",\n      \"line\": 586\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor backstop restarts\",\n    \"Overnight Gemini pipeline jobs\",\n    \"FlowWorks footprints and moat rulings\",\n    \"Pipeline holds and noon readiness\",\n    \"Central control store tunables census\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Why are you constantly regenerating this CONDUCTOR window? I know you're not exceeding your context, so why?\",\n    \"line\": 27\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You're scanning self tests as clean dirty? Yet these are routinely already run and examined If found red, correct? So that's not very valuable It would seem...\",\n      \"line\": 174\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Lift Designer role switch off ban. Ask me the FlowWorks question card. Can you write a census page for DirectSun? Do you know how? Check the judge calibrations. Drop \\\"only Ignition advances.\\\" Find any other nonsense holds... there are so many, they've really stacked up\",\n      \"line\": 484\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Goodnight. I'm sending the two redundant Gemini jobs now, report-only. One sweeps files and code. The other starts from phrases like yours and traces each one to every place that would have to change. I'll synthesize the two reports tomorrow morning.\",\n      \"line\": 644\n    }\n  ],\n  \"project_state\": \"Game mod content work is paused under a Dec 7 hold while Claude and Codex quotas wait to reset the next day, with several mods marked READY and overnight Gemini jobs running on code review, a DirectSun census, and a control-store tunables audit before the pause lifts.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "17d455b2b5d55b8e7173444e1fdc7a5c5a8670c5b894b6829f52d4f89687b055",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "In fact, I'd like you to do two redundant Gemini jobs on that same task so we have more chance to catch things and get different perspectives.",
+    "line": 640
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Hold removed:** It was `codex_lane:mod_builds_only`, a test act from Dec 7 (`ct_000769`, filed by OUTSIDE_REVIEWER with the reason \"test\"). `pipe on` couldn't even name its scope, so I undid it with `pipe undo` (act `ct_000845`). `./pipe show` no longer lists it.",
+    "line": 588
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Lift Designer role switch off ban. Ask me the FlowWorks question card. Can you write a census page for DirectSun? Do you know how? Check the judge calibrations. Drop \"only Ignition advances.\" Find any other nonsense holds... there are so many, they've really stacked up",
+    "line": 484
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The codex_lane hold is gone, and the Dec 7 pause stays until tomorrow. Both are published at `7142422e2229`.",
+    "line": 586
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor backstop restarts",
+   "Overnight Gemini pipeline jobs",
+   "FlowWorks footprints and moat rulings",
+   "Pipeline holds and noon readiness",
+   "Central control store tunables census"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Why are you constantly regenerating this CONDUCTOR window? I know you're not exceeding your context, so why?",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You're scanning self tests as clean dirty? Yet these are routinely already run and examined If found red, correct? So that's not very valuable It would seem...",
+    "line": 174
+   },
+   {
+    "who": "user",
+    "text": "Lift Designer role switch off ban. Ask me the FlowWorks question card. Can you write a census page for DirectSun? Do you know how? Check the judge calibrations. Drop \"only Ignition advances.\" Find any other nonsense holds... there are so many, they've really stacked up",
+    "line": 484
+   },
+   {
+    "who": "agent",
+    "text": "Goodnight. I'm sending the two redundant Gemini jobs now, report-only. One sweeps files and code. The other starts from phrases like yours and traces each one to every place that would have to change. I'll synthesize the two reports tomorrow morning.",
+    "line": 644
+   }
+  ],
+  "project_state": "Game mod content work is paused under a Dec 7 hold while Claude and Codex quotas wait to reset the next day, with several mods marked READY and overnight Gemini jobs running on code review, a DirectSun census, and a control-store tunables audit before the pause lifts."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:48:47-0800",
+ "seconds": 87.6,
+ "state": "good"
+}

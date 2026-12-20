@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-0534-15556405",
+ "record_path": "conversations/2026-12-10-0534-15556405.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:10:56-0800",
+   "seconds": 63.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "063c2484a7618d65f7514fa41facf9beb122209b2daf9421fae12e86e66ae433",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Stopped the slow floor run (it sweeps every mod and reaches for live fixtures; the A1 pass is already on record). Recording the split now.\",\n      \"line\": 71\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"PropaneLakeMechanics validation ticket triage\",\n    \"Pending Conductor GREEN-MIN retirement ruling\",\n    \"Blocking obsolete ticket with dated wait\",\n    \"Offline static validation script check\",\n    \"Bundle state and ledger split\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found it: this ticket is one of ~40 GREEN-only items waiting on a pending Conductor ruling. Confirming it's on that list.\",\n      \"line\": 49\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Stopped the slow floor run (it sweeps every mod and reaches for live fixtures; the A1 pass is already on record). Recording the split now.\",\n      \"line\": 71\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I didn't do the live run this ticket asks for. `PROPANE_LAKE_MECHANICS_FIRST_SCRIPT_1` is now blocked until the Conductor decides whether the old north-star GREEN-MIN levels are retired.\",\n      \"line\": 95\n    }\n  ],\n  \"project_state\": \"The project is transitioning off an earlier every-mod validation-script wave toward a Maturation Pipeline and Ignition gas-engine absorption, while an automated RimMandrake agent pipeline triages roughly 40 older GREEN-only tickets pending a Conductor retirement ruling.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cf3cadf11e55d78b97921ee4a804adde6e4a253c506481df7ff587ca9b6f90c1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Stopped the slow floor run (it sweeps every mod and reaches for live fixtures; the A1 pass is already on record). Recording the split now.",
+    "line": 71
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "PropaneLakeMechanics validation ticket triage",
+   "Pending Conductor GREEN-MIN retirement ruling",
+   "Blocking obsolete ticket with dated wait",
+   "Offline static validation script check",
+   "Bundle state and ledger split"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found it: this ticket is one of ~40 GREEN-only items waiting on a pending Conductor ruling. Confirming it's on that list.",
+    "line": 49
+   },
+   {
+    "who": "agent",
+    "text": "Stopped the slow floor run (it sweeps every mod and reaches for live fixtures; the A1 pass is already on record). Recording the split now.",
+    "line": 71
+   },
+   {
+    "who": "agent",
+    "text": "I didn't do the live run this ticket asks for. `PROPANE_LAKE_MECHANICS_FIRST_SCRIPT_1` is now blocked until the Conductor decides whether the old north-star GREEN-MIN levels are retired.",
+    "line": 95
+   }
+  ],
+  "project_state": "The project is transitioning off an earlier every-mod validation-script wave toward a Maturation Pipeline and Ignition gas-engine absorption, while an automated RimMandrake agent pipeline triages roughly 40 older GREEN-only tickets pending a Conductor retirement ruling."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:10:56-0800",
+ "seconds": 63.0,
+ "state": "good"
+}

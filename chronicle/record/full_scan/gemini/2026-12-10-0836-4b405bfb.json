@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-0836-4b405bfb",
+ "record_path": "conversations/2026-12-10-0836-4b405bfb.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:17:10-0800",
+   "seconds": 91.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "99989cbfe3f70906bb8451f7665ec1974df99a457125f5c7bb4d9e3a98e54fd4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"2. Six mod faults fixed, each with a test that failed first; the independent reviewer added two more repairs.\", \"line\": 950},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The mod's plan reserved home biomes for your species sittings, but the filing gate refused three times to hand this to you, ruling it isn't one of your six acts.\", \"line\": 904},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The UtilityCreatures 0.1.0 in-game visit is done: all 7 checks pass on ArchBig on the final build (`018ba695`) [measured]. It took six mod fixes in the sitting and a full rewrite of the test scenes.\", \"line\": 891}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"UtilityCreatures in-game acceptance testing\",\n  \"Rewriting broken live test scenes\",\n  \"Fixing six animal behavior bugs\",\n  \"Assigning species home biomes\",\n  \"Walk save and pipeline sign-off\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Rather than guess, I'll watch it. On the live map from the last run, the digger is back in the pen after its handler roped it. Drag it to dig one cell and sample its job every 30 ticks.\",\n   \"line\": 373\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**The test scenes never worked.** As written they crashed before touching the game, 16 of 20 bridge calls used wrong parameter names, and the log check could never see an error.\",\n   \"line\": 894\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The UtilityCreatures 0.1.0 in-game visit is done: all 7 checks pass on ArchBig on the final build (`018ba695`) [measured]. It took six mod fixes in the sitting and a full rewrite of the test scenes.\",\n   \"line\": 891\n  }\n ],\n \"project_state\": \"UtilityCreatures 0.1.0 passed all seven in-game acceptance checks on ArchBig after a full test-harness rewrite and six mod fixes (plus two independent reviewer repairs), with a walk save staged and placeholder bear art still in place while awaiting steward fix reviews, a build-state update, and a fresh judge's visual check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1f4b09d143ed0d6662432e147f92169f399342a0dc33a7ae22618ccbd9ae1bf1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. Six mod faults fixed, each with a test that failed first; the independent reviewer added two more repairs.",
+    "line": 950
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The mod's plan reserved home biomes for your species sittings, but the filing gate refused three times to hand this to you, ruling it isn't one of your six acts.",
+    "line": 904
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The UtilityCreatures 0.1.0 in-game visit is done: all 7 checks pass on ArchBig on the final build (`018ba695`) [measured]. It took six mod fixes in the sitting and a full rewrite of the test scenes.",
+    "line": 891
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 60,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "UtilityCreatures in-game acceptance testing",
+   "Rewriting broken live test scenes",
+   "Fixing six animal behavior bugs",
+   "Assigning species home biomes",
+   "Walk save and pipeline sign-off"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Rather than guess, I'll watch it. On the live map from the last run, the digger is back in the pen after its handler roped it. Drag it to dig one cell and sample its job every 30 ticks.",
+    "line": 373
+   },
+   {
+    "who": "agent",
+    "text": "**The test scenes never worked.** As written they crashed before touching the game, 16 of 20 bridge calls used wrong parameter names, and the log check could never see an error.",
+    "line": 894
+   },
+   {
+    "who": "agent",
+    "text": "The UtilityCreatures 0.1.0 in-game visit is done: all 7 checks pass on ArchBig on the final build (`018ba695`) [measured]. It took six mod fixes in the sitting and a full rewrite of the test scenes.",
+    "line": 891
+   }
+  ],
+  "project_state": "UtilityCreatures 0.1.0 passed all seven in-game acceptance checks on ArchBig after a full test-harness rewrite and six mod fixes (plus two independent reviewer repairs), with a walk save staged and placeholder bear art still in place while awaiting steward fix reviews, a build-state update, and a fresh judge's visual check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:17:10-0800",
+ "seconds": 91.4,
+ "state": "good"
+}

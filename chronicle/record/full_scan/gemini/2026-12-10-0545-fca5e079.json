@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-0545-fca5e079",
+ "record_path": "conversations/2026-12-10-0545-fca5e079.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:12:07-0800",
+   "seconds": 70.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5ae623d9cbeed64e532c71a71a8e6ea8fe6a233343acec32424ffe500d488287",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"The new `selftest_live_retired_mutator_ports.py` failed on 4 cases before the fix and passes all 9 after. In the live game, a planted missing mutator next to its loaded landmark twin now exits 1.\",\n      \"line\": 261\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The earlier failed publish left a local commit in this clone, so the clone and origin have diverged. Reading the landing skill's recovery steps before touching git.\",\n      \"line\": 191\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The ticket is closed. Both mutator and landmark ports load in a running RimWorld 1.7 game, but the fix I made to the check itself hasn't had its required fresh read, because the pipeline wouldn't let my run order one.\",\n      \"line\": 253\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 55,\n    \"pipeline\": 45,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Live RimWorld 1.7 mutator port check\",\n    \"Fixing live check script bugs\",\n    \"Selftest for mutator port checker\",\n    \"Filing unrelated mod config errors\",\n    \"Pipeline landing and fresh-read gate\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The check passed (exit 0, 26 ports). Before trusting it, I'm planting a fake port name to confirm the check goes red, and reconciling 26 against the ticket's \\\"19 mutators + 3 landmarks\\\".\",\n      \"line\": 61\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The earlier failed publish left a local commit in this clone, so the clone and origin have diverged. Reading the landing skill's recovery steps before touching git.\",\n      \"line\": 191\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The ticket is closed. Both mutator and landmark ports load in a running RimWorld 1.7 game, but the fix I made to the check itself hasn't had its required fresh read, because the pipeline wouldn't let my run order one.\",\n      \"line\": 253\n    }\n  ],\n  \"project_state\": \"All 26 donor mutator and landmark ports load cleanly in a running RimWorld 1.7 game and two faults in the live check script are fixed and tested, though the fix awaits an externally ordered fresh read and nine unrelated creature and faction config errors remain filed in other mods.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d335fc694bcb7dd3f7b259a30b6165eb8af4323c1ef9c253743d6f00453d43f6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The new `selftest_live_retired_mutator_ports.py` failed on 4 cases before the fix and passes all 9 after. In the live game, a planted missing mutator next to its loaded landmark twin now exits 1.",
+    "line": 261
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The earlier failed publish left a local commit in this clone, so the clone and origin have diverged. Reading the landing skill's recovery steps before touching git.",
+    "line": 191
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The ticket is closed. Both mutator and landmark ports load in a running RimWorld 1.7 game, but the fix I made to the check itself hasn't had its required fresh read, because the pipeline wouldn't let my run order one.",
+    "line": 253
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 55,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Live RimWorld 1.7 mutator port check",
+   "Fixing live check script bugs",
+   "Selftest for mutator port checker",
+   "Filing unrelated mod config errors",
+   "Pipeline landing and fresh-read gate"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The check passed (exit 0, 26 ports). Before trusting it, I'm planting a fake port name to confirm the check goes red, and reconciling 26 against the ticket's \"19 mutators + 3 landmarks\".",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "The earlier failed publish left a local commit in this clone, so the clone and origin have diverged. Reading the landing skill's recovery steps before touching git.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "The ticket is closed. Both mutator and landmark ports load in a running RimWorld 1.7 game, but the fix I made to the check itself hasn't had its required fresh read, because the pipeline wouldn't let my run order one.",
+    "line": 253
+   }
+  ],
+  "project_state": "All 26 donor mutator and landmark ports load cleanly in a running RimWorld 1.7 game and two faults in the live check script are fixed and tested, though the fix awaits an externally ordered fresh read and nine unrelated creature and faction config errors remain filed in other mods."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:12:07-0800",
+ "seconds": 70.5,
+ "state": "good"
+}

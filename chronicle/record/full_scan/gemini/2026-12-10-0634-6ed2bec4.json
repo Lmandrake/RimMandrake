@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-0634-6ed2bec4",
+ "record_path": "conversations/2026-12-10-0634-6ed2bec4.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:12:43-0800",
+   "seconds": 66.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7ba2930abd9f83eb229e8b202e72e255c55c412d37f92d5d9b93152d5f36ef42",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I gave the component a public hook, `DebugRunFullPass`, and the proof now calls it directly. The build had 0 errors, the five offline selftests passed, and the live re-run passed.\", \"line\": 257},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The fresh reader refused: ExplosiveGrowth is not on the control store's advancing list (a ruling of 2026-12-02). Reading that ruling in full, since my live run may have crossed it.\", \"line\": 210},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"1. `EXPLOSIVE_PLANT_GROWTH_1` is DONE: the stalled-Cauldron check (A3) passed live on ArchSmall on a fresh RM_Cauldron map, at fix `568897e417`.\", \"line\": 294}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveGrowth stalled-Cauldron live test\",\n  \"fixing broken ProofStalled reflection lookup\",\n  \"adding DebugRunFullPass hook\",\n  \"RimFlow ticket ledger and criteria\",\n  \"fresh_reader advancing list refusal\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Control run read the proof but it returned `pass=MISSING`; checking the Cauldron run and the proof code.\", \"line\": 127},\n  {\"who\": \"agent\", \"text\": \"The fresh reader refused: ExplosiveGrowth is not on the control store's advancing list (a ruling of 2026-12-02). Reading that ruling in full, since my live run may have crossed it.\", \"line\": 210},\n  {\"who\": \"agent\", \"text\": \"`EXPLOSIVE_PLANT_GROWTH_1` is done. The stalled-Cauldron check (A3) passed in a live game on ArchSmall. The required fresh read of my code fix did not run, because the pipeline's tool refused it for this mod.\", \"line\": 251}\n ],\n \"project_state\": \"RimMandrake was running automated detached agents through a structured RimFlow pipeline with live RimWorld game instances (ArchSmall and ArchBig), completing ticket EXPLOSIVE_PLANT_GROWTH_1 after fixing a broken proof while the Conductor's advancing-list gating prevented the formal fresh_reader check on ExplosiveGrowth.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "36d6abfc05eaa065a8001ea70257368935699274e633ea2ad7bef43cf342c914",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I gave the component a public hook, `DebugRunFullPass`, and the proof now calls it directly. The build had 0 errors, the five offline selftests passed, and the live re-run passed.",
+    "line": 257
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The fresh reader refused: ExplosiveGrowth is not on the control store's advancing list (a ruling of 2026-12-02). Reading that ruling in full, since my live run may have crossed it.",
+    "line": 210
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1. `EXPLOSIVE_PLANT_GROWTH_1` is DONE: the stalled-Cauldron check (A3) passed live on ArchSmall on a fresh RM_Cauldron map, at fix `568897e417`.",
+    "line": 294
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 45,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveGrowth stalled-Cauldron live test",
+   "fixing broken ProofStalled reflection lookup",
+   "adding DebugRunFullPass hook",
+   "RimFlow ticket ledger and criteria",
+   "fresh_reader advancing list refusal"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Control run read the proof but it returned `pass=MISSING`; checking the Cauldron run and the proof code.",
+    "line": 127
+   },
+   {
+    "who": "agent",
+    "text": "The fresh reader refused: ExplosiveGrowth is not on the control store's advancing list (a ruling of 2026-12-02). Reading that ruling in full, since my live run may have crossed it.",
+    "line": 210
+   },
+   {
+    "who": "agent",
+    "text": "`EXPLOSIVE_PLANT_GROWTH_1` is done. The stalled-Cauldron check (A3) passed in a live game on ArchSmall. The required fresh read of my code fix did not run, because the pipeline's tool refused it for this mod.",
+    "line": 251
+   }
+  ],
+  "project_state": "RimMandrake was running automated detached agents through a structured RimFlow pipeline with live RimWorld game instances (ArchSmall and ArchBig), completing ticket EXPLOSIVE_PLANT_GROWTH_1 after fixing a broken proof while the Conductor's advancing-list gating prevented the formal fresh_reader check on ExplosiveGrowth."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:12:43-0800",
+ "seconds": 66.5,
+ "state": "good"
+}

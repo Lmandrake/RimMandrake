@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-0726-b32c61b1",
+ "record_path": "conversations/2026-12-10-0726-b32c61b1.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:15:39-0800",
+   "seconds": 121.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5d0a1162bcf9abe616e9fa46648c9d8602b1cfaeffc7dcaa7a9bc5058beb807e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**The test scenes had never worked.** They crashed before touching the game, 16 of 20 bridge calls used wrong parameter names, and the log check could not see an error. The driver rewrote them; each repaired check failed on a planted fault and passed on the real build.\", \"line\": 769},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"**Why the Claude launch kept failing:** Archmagi has two Claude slots, and the pipeline's own in-game drivers held both all night. My launch was refused eight times over about four hours, by full slots or by load.\", \"line\": 808},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**Utility Creatures finished its in-game visit: all 7 checks pass on ArchBig on the final build** (`a3401b281f11`). Its exit now waits only on independent reviews of the mod fixes, which the pipeline's steward owns.\", \"line\": 766}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 22,\n  \"pipeline\": 60,\n  \"hardware\": 3,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight autonomous Conductor shift\",\n  \"Pointer auto-ejection and pipeline fixes\",\n  \"Designer loop brakes and stalls\",\n  \"In-game mod testing and bug hunts\",\n  \"Machine saturation and Codex route failures\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Line 12 is an automated RimFlow seat restart ('nobody typed this'), and all other 34 Lukas turns are <task-notification> messages.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"**The pointer upgrade you asked for is built, landed and switched on.** A commit that breaks a check on origin/main is now reverted by the tip check itself, so one break no longer holds the verified pointer and every repair behind it.\", \"line\": 227},\n  {\"who\": \"agent\", \"text\": \"**Two things I reported as running were not, and I reversed one of my own decisions.** Read at 7:00 AM PST.\", \"line\": 953},\n  {\"who\": \"agent\", \"text\": \"**The new pointer design made its first live ejection at 6:45 AM PST.** The tip check reverted commit `5826c85823b4` on origin/main by itself (revert `d80301e139`).\", \"line\": 996}\n ],\n \"project_state\": \"The multi-machine autonomous pipeline is running overnight at full saturation across many RimWorld mods—landing major fixes and milestones like auto-ejecting broken commits, Utility Creatures' passing in-game visit, FlowWorks' Stage 3 and moat fix, Gimme Some Slack's cord fix, and Mod Settings kit completion—while contending with Designer loop stalls, silent Codex routing failures, and queued art and bar repairs waiting for free slots.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "12df60a653031c05f1d5c916db4d4acc597582d3d9ec0b9d41648a144a679957",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**The test scenes had never worked.** They crashed before touching the game, 16 of 20 bridge calls used wrong parameter names, and the log check could not see an error. The driver rewrote them; each repaired check failed on a planted fault and passed on the real build.",
+    "line": 769
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "**Why the Claude launch kept failing:** Archmagi has two Claude slots, and the pipeline's own in-game drivers held both all night. My launch was refused eight times over about four hours, by full slots or by load.",
+    "line": 808
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Utility Creatures finished its in-game visit: all 7 checks pass on ArchBig on the final build** (`a3401b281f11`). Its exit now waits only on independent reviews of the mod fixes, which the pipeline's steward owns.",
+    "line": 766
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 22,
+   "pipeline": 60,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "Overnight autonomous Conductor shift",
+   "Pointer auto-ejection and pipeline fixes",
+   "Designer loop brakes and stalls",
+   "In-game mod testing and bug hunts",
+   "Machine saturation and Codex route failures"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Line 12 is an automated RimFlow seat restart ('nobody typed this'), and all other 34 Lukas turns are <task-notification> messages.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**The pointer upgrade you asked for is built, landed and switched on.** A commit that breaks a check on origin/main is now reverted by the tip check itself, so one break no longer holds the verified pointer and every repair behind it.",
+    "line": 227
+   },
+   {
+    "who": "agent",
+    "text": "**Two things I reported as running were not, and I reversed one of my own decisions.** Read at 7:00 AM PST.",
+    "line": 953
+   },
+   {
+    "who": "agent",
+    "text": "**The new pointer design made its first live ejection at 6:45 AM PST.** The tip check reverted commit `5826c85823b4` on origin/main by itself (revert `d80301e139`).",
+    "line": 996
+   }
+  ],
+  "project_state": "The multi-machine autonomous pipeline is running overnight at full saturation across many RimWorld mods—landing major fixes and milestones like auto-ejecting broken commits, Utility Creatures' passing in-game visit, FlowWorks' Stage 3 and moat fix, Gimme Some Slack's cord fix, and Mod Settings kit completion—while contending with Designer loop stalls, silent Codex routing failures, and queued art and bar repairs waiting for free slots."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:15:39-0800",
+ "seconds": 121.2,
+ "state": "good"
+}

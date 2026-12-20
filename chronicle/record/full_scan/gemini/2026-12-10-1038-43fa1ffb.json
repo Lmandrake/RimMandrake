@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1038-43fa1ffb",
+ "record_path": "conversations/2026-12-10-1038-43fa1ffb.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:25:18-0800",
+   "seconds": 99.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dc0c52890b49e049d0183f2c499d350654453f377f8b58ae8f390b7ff766d040",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"coverage judge refusal second read\",\n  \"GelatinousSlime terminal belongings scene\",\n  \"caravan off-map dissolution test\",\n  \"passing bar rule grading\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated prompt: \\\"You are a second reader of a RimMandrake coverage judge's refusals.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"\\\"what\\\": \\\"The caravan dissolution arm added by the repair cannot be reached by a correct mod\\\",\",\n   \"line\": 27\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- `StructuredOutput`\",\n   \"line\": 48\n  }\n ],\n \"project_state\": \"The RimMandrake project was running an automated second-reader review of a late coverage-judge refusal on the GelatinousSlime mod's repaired terminal_belongings caravan dissolution test scene.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7fb10cbdf22cc665ecd8791c854bdc31b19922003c2b2fc6a5459e451fdf0030",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "coverage judge refusal second read",
+   "GelatinousSlime terminal belongings scene",
+   "caravan off-map dissolution test",
+   "passing bar rule grading"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated prompt: \"You are a second reader of a RimMandrake coverage judge's refusals.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "\"what\": \"The caravan dissolution arm added by the repair cannot be reached by a correct mod\",",
+    "line": 27
+   },
+   {
+    "who": "agent",
+    "text": "- `StructuredOutput`",
+    "line": 48
+   }
+  ],
+  "project_state": "The RimMandrake project was running an automated second-reader review of a late coverage-judge refusal on the GelatinousSlime mod's repaired terminal_belongings caravan dissolution test scene."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:25:18-0800",
+ "seconds": 99.4,
+ "state": "good"
+}

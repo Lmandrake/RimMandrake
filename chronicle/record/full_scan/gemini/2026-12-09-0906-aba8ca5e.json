@@ -1,0 +1,97 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-09-0906-aba8ca5e",
+ "record_path": "conversations/2026-12-09-0906-aba8ca5e.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:50:44-0800",
+   "seconds": 62.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cc5f3b68f8b41fcfbe7328a3c68672af2933893d1ad050157e8ec6a7d7dbb5e6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 40,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"MachineLooks concept coverage judge\",\n    \"proof scene repair verification\",\n    \"Mod Settings group switches\",\n    \"chemfuel generator vanilla gauge check\",\n    \"Gimme Some Slack integration rules\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/MachineLooks, on a re-judge: round 3.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/MachineLooks, on a re-judge: round 3. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm checking the six repairs in `scenes.json` against the tree; the game source confirms vanilla draws no fuel gauge on generators. Next is a quick look at the showcase rows for the inventory ids.\",\n      \"line\": 61\n    }\n  ],\n  \"project_state\": \"The RimMandrake MachineLooks mod concept was in stage-3 design validation, undergoing an automated round-3 coverage re-judge to verify six prior judge-made repairs to its proof scenes in scenes.json after its design exam scored 20/20.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5579754aa7bc50b183e07f3ad33404eb6fd67f7ddfbbfa07b02df02fa13f507d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "MachineLooks concept coverage judge",
+   "proof scene repair verification",
+   "Mod Settings group switches",
+   "chemfuel generator vanilla gauge check",
+   "Gimme Some Slack integration rules"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/MachineLooks, on a re-judge: round 3.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/MachineLooks, on a re-judge: round 3. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I'm checking the six repairs in `scenes.json` against the tree; the game source confirms vanilla draws no fuel gauge on generators. Next is a quick look at the showcase rows for the inventory ids.",
+    "line": 61
+   }
+  ],
+  "project_state": "The RimMandrake MachineLooks mod concept was in stage-3 design validation, undergoing an automated round-3 coverage re-judge to verify six prior judge-made repairs to its proof scenes in scenes.json after its design exam scored 20/20."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:50:44-0800",
+ "seconds": 62.6,
+ "state": "good"
+}

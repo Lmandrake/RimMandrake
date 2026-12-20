@@ -1,0 +1,93 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-0533-358dee4e",
+ "record_path": "conversations/2026-12-10-0533-358dee4e.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:09:53-0800",
+   "seconds": 25.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "48c4a556105cf7fb41d10600c80665ea1e19ed0b4d16561cedc49c4bf8798472",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 100\n  },\n  \"topics\": [\"minimal response check\"],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"say ok\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"say ok\", \"line\": 12},\n    {\"who\": \"agent\", \"text\": \"ok\", \"line\": 16}\n  ],\n  \"project_state\": \"The record shows only a single minimal exchange on the main branch and reveals nothing about the state of the project.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5c00db10872907a72680da46c19b7a755d3d875a2b7d3061c03d37e57e0778de",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 100
+  },
+  "topics": [
+   "minimal response check"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "say ok",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "say ok",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "ok",
+    "line": 16
+   }
+  ],
+  "project_state": "The record shows only a single minimal exchange on the main branch and reveals nothing about the state of the project."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:09:53-0800",
+ "seconds": 25.7,
+ "state": "good"
+}

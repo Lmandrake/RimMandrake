@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-1234-28817fa5",
+ "record_path": "conversations/2026-12-10-1234-28817fa5.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:28:39-0800",
+   "seconds": 79.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9200801d141100b3261d8169d1b113dd0e45e3f85863ff6a804af81dad86ccbc",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Other repairs:** two Player.log path faults and a truncated-list guard, each tested first. The registered test map was rebuilt as `v030`, because the old one holds a drug-policy entry for a TerminalBiomes item that is no longer a drug.\",\n      \"line\": 774\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"DIFFERENT FROM THE TICKET: the SteveDesktop lane's 88 earlier rows were all COULD NOT LOOK; the first pass ran on a site the fixture reload set on fire, so every check ran twice; sc_full_list_smoke was not run (full list retired, not in the 0.3.0 table)\",\n      \"line\": 812\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"SUMMARY: Pyrelands 0.3.0 in-game visit 1 on ArchBig has 35 of 42 stage-6 checks standing PASS, a smoke-weather mod fault fixed in the sitting, and a repaired site fixture; 7 checks, the walk savegame and one strange thing remain, so the visit exit is not met.\",\n      \"line\": 789\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands 0.3.0 in-game visit testing\",\n    \"Fixture reload wildfire bug fix\",\n    \"Smoke weather mod fault repair\",\n    \"Preflight and test harness repairs\",\n    \"Blind visual judging and visit landing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Capturing the whole fixture map in its current state (5,000 ticks after reload, 1,497 fires).\",\n      \"line\": 274\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The blind judge reads CHOKING SMOKE with high confidence. Now the other owed visual clauses: heat dome, grass under ash, regrowth, three skies. Listing their captures.\",\n      \"line\": 657\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The visit is LEFT OPEN: 35 of 42 checks pass and the exit is not met. The LEFT OPEN note relaunches this item in a fresh session with the remaining list in order.\",\n      \"line\": 766\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.3.0 is in live in-game verification on ArchBig with 35 of 42 stage-6 checks passing, a smoke-weather mod bug and several test-harness and site-fixture faults fixed, and 7 checks, one unexplained strange item, and a labelled walk savegame left open for a continuation session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8034939d9e9f5ceff01e27481a3ce36a68e84798a98d4dd84337106c95d1e7b1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Other repairs:** two Player.log path faults and a truncated-list guard, each tested first. The registered test map was rebuilt as `v030`, because the old one holds a drug-policy entry for a TerminalBiomes item that is no longer a drug.",
+    "line": 774
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "DIFFERENT FROM THE TICKET: the SteveDesktop lane's 88 earlier rows were all COULD NOT LOOK; the first pass ran on a site the fixture reload set on fire, so every check ran twice; sc_full_list_smoke was not run (full list retired, not in the 0.3.0 table)",
+    "line": 812
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "SUMMARY: Pyrelands 0.3.0 in-game visit 1 on ArchBig has 35 of 42 stage-6 checks standing PASS, a smoke-weather mod fault fixed in the sitting, and a repaired site fixture; 7 checks, the walk savegame and one strange thing remain, so the visit exit is not met.",
+    "line": 789
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 65,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.3.0 in-game visit testing",
+   "Fixture reload wildfire bug fix",
+   "Smoke weather mod fault repair",
+   "Preflight and test harness repairs",
+   "Blind visual judging and visit landing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Capturing the whole fixture map in its current state (5,000 ticks after reload, 1,497 fires).",
+    "line": 274
+   },
+   {
+    "who": "agent",
+    "text": "The blind judge reads CHOKING SMOKE with high confidence. Now the other owed visual clauses: heat dome, grass under ash, regrowth, three skies. Listing their captures.",
+    "line": 657
+   },
+   {
+    "who": "agent",
+    "text": "The visit is LEFT OPEN: 35 of 42 checks pass and the exit is not met. The LEFT OPEN note relaunches this item in a fresh session with the remaining list in order.",
+    "line": 766
+   }
+  ],
+  "project_state": "Pyrelands 0.3.0 is in live in-game verification on ArchBig with 35 of 42 stage-6 checks passing, a smoke-weather mod bug and several test-harness and site-fixture faults fixed, and 7 checks, one unexplained strange item, and a labelled walk savegame left open for a continuation session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:28:39-0800",
+ "seconds": 79.9,
+ "state": "good"
+}

@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-10-0954-64a686cc",
+ "record_path": "conversations/2026-12-10-0954-64a686cc.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:19:46-0800",
+   "seconds": 41.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d0699b5585a77c13557a2d9b945a9ffac3db479030ea3854cbb909de1b8d9c64",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Every earlier gap reads as repaired and I found no regression from the shrunk scenes. Writing the verdict.\",\n      \"line\": 62\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FeverWood coverage judge round two\",\n    \"proof-scene gap repair verification\",\n    \"regression check on shrunk scenes\",\n    \"design sheet and test alignment\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/FeverWood. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading the FeverWood artifacts and the earlier verdict. Next I check each of the ten earlier gaps against the current scenes.\",\n      \"line\": 35\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Gaps 6 to 10 also read as repaired. The scenes changed a lot since the last verdict (some were shrunk), so I'm checking that the shrunk scenes still cover what their leaves promise.\",\n      \"line\": 53\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Every earlier gap reads as repaired and I found no regression from the shrunk scenes. Writing the verdict.\",\n      \"line\": 62\n    }\n  ],\n  \"project_state\": \"The FeverWood concept is in round 2 of automated proof-scene coverage judging, where all ten earlier coverage gaps read as repaired with no regressions found in the revised scenes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "277ec91e917c1aba2476da120109609d75c4851de1c22686bacbe0d843edefdc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Every earlier gap reads as repaired and I found no regression from the shrunk scenes. Writing the verdict.",
+    "line": 62
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood coverage judge round two",
+   "proof-scene gap repair verification",
+   "regression check on shrunk scenes",
+   "design sheet and test alignment"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/FeverWood. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the FeverWood artifacts and the earlier verdict. Next I check each of the ten earlier gaps against the current scenes.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "Gaps 6 to 10 also read as repaired. The scenes changed a lot since the last verdict (some were shrunk), so I'm checking that the shrunk scenes still cover what their leaves promise.",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "Every earlier gap reads as repaired and I found no regression from the shrunk scenes. Writing the verdict.",
+    "line": 62
+   }
+  ],
+  "project_state": "The FeverWood concept is in round 2 of automated proof-scene coverage judging, where all ten earlier coverage gaps read as repaired with no regressions found in the revised scenes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:19:46-0800",
+ "seconds": 41.1,
+ "state": "good"
+}

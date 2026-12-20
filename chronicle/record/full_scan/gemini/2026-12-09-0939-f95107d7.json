@@ -1,0 +1,95 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-09-0939-f95107d7",
+ "record_path": "conversations/2026-12-09-0939-f95107d7.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:50:10-0800",
+   "seconds": 28.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0fb222c8975db5b7a6606b95d0992236e926681107b164b7d9c1872bc7c14149",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Conductor seat restart\",\n  \"Automated context limit rollover\",\n  \"Idle wake check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow seat restart] You are a FRESH Conductor window, seat BENCH: the last one closed out (quiet restart: context 274556 tokens >= 250000, turn ended 673 s ago, his last message answered) and the Dispatcher restarted it; nobody typed this.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"If you wrote in the last few minutes and I do not answer it, send it again.\",\n   \"line\": 20\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The wake shows no unanswered message from you and no Conductor log lines. I'm not writing a status report.\",\n   \"line\": 22\n  }\n ],\n \"project_state\": \"The RimFlow automation pipeline performed a routine Conductor seat restart on the main branch after hitting the context token threshold, finding no unanswered user messages or pending Conductor log items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "59d2903fb9b46d01a39d70bd1cc29caa2110b32d526c1d59cc4dfdba767cef0a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor seat restart",
+   "Automated context limit rollover",
+   "Idle wake check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow seat restart] You are a FRESH Conductor window, seat BENCH: the last one closed out (quiet restart: context 274556 tokens >= 250000, turn ended 673 s ago, his last message answered) and the Dispatcher restarted it; nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "If you wrote in the last few minutes and I do not answer it, send it again.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "The wake shows no unanswered message from you and no Conductor log lines. I'm not writing a status report.",
+    "line": 22
+   }
+  ],
+  "project_state": "The RimFlow automation pipeline performed a routine Conductor seat restart on the main branch after hitting the context token threshold, finding no unanswered user messages or pending Conductor log items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:50:10-0800",
+ "seconds": 28.9,
+ "state": "good"
+}

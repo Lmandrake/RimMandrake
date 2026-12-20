@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-25-0211-d8a7b92b",
+ "record_path": "conversations/2026-11-25-0211-d8a7b92b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T21:16:01-0800",
+   "seconds": 898.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "9e7c305864ed361e981628a281b6841126a90d13e2cda73a5fb81038bd23e8be",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Shaping the item: three checks written, all seen failing now; writing the split as large.\", \"line\": 236},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"After any `jawa/mod_settings_field set` with no session open, a mod's own `WriteSettings` code never runs again until the game restarts.\", \"line\": 250},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Shaped into three parts (`dcfe699ef7`), and I watched each check fail on the current tree [measured]:\", \"line\": 245}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline item shaping\",\n    \"Bridge deviation record\",\n    \"Settings write guard\",\n    \"Failing acceptance checks\",\n    \"Deferred patch integration\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated Shape-stage launch brief for a detached helper.\",\n    \"line\": 158\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Shape list item RIMMANDRAKE_BUILD_DEVIATION_RECORD_SETTINGS_FIELD_JOINS_FIRST, and do its work in this same run if it is small (the List Pipeline's Shape stage).\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Shaping the item: three checks written, all seen failing now; writing the split as large.\",\n      \"line\": 236\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I shaped the item as **large** and stopped there. The lane now gives it its own Work runs. Nothing was built or landed in this run.\",\n      \"line\": 243\n    }\n  ],\n  \"project_state\": \"The Bridge deviation-record patch remained unapplied and undeployed with a known settings-guard fault; this run established three failing checks and routed implementation to dedicated Work runs.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "662a45715af91d3211ed9fff69b83197e7275115ef757d5d0c8bf8b4fe8690c9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Shaping the item: three checks written, all seen failing now; writing the split as large.",
+    "line": 236
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "After any `jawa/mod_settings_field set` with no session open, a mod's own `WriteSettings` code never runs again until the game restarts.",
+    "line": 250
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Shaped into three parts (`dcfe699ef7`), and I watched each check fail on the current tree [measured]:",
+    "line": 245
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline item shaping",
+   "Bridge deviation record",
+   "Settings write guard",
+   "Failing acceptance checks",
+   "Deferred patch integration"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated Shape-stage launch brief for a detached helper.",
+   "line": 158
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Shape list item RIMMANDRAKE_BUILD_DEVIATION_RECORD_SETTINGS_FIELD_JOINS_FIRST, and do its work in this same run if it is small (the List Pipeline's Shape stage).",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Shaping the item: three checks written, all seen failing now; writing the split as large.",
+    "line": 236
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I shaped the item as **large** and stopped there. The lane now gives it its own Work runs. Nothing was built or landed in this run.",
+    "line": 243
+   }
+  ],
+  "project_state": "The Bridge deviation-record patch remained unapplied and undeployed with a known settings-guard fault; this run established three failing checks and routed implementation to dedicated Work runs."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T21:16:01-0800",
+ "seconds": 898.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-09-1233-8f8c31ab",
+ "record_path": "conversations/2026-12-09-1233-8f8c31ab.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:53:26-0800",
+   "seconds": 75.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1bdd4b1a2ad3dad67e371ef0862c575f7a1f2e5c60994fe05498f73263c30607",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Five tickets closed after I read their landed code and ran their selftests: the publish-job pin, the reserved recovery slot, the door cgroup bound, the climbing-gear fix and the Bacta fluid fix. I did not run any of the five against the live system or the game.\", \"line\": 576},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"WHY can't you start the Gemini worker on Archmagi?! GET IT DONE NOW!\", \"line\": 163},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Including the earlier sweep, 48 owed tickets have now closed on the staleness work. The 39 tickets read as STILL OWED stay open for the reasons their reports give, mostly your look or a trigger that has not happened.\", \"line\": 909}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gemini ticket dispatch on Archmagi\",\n  \"Owed ticket staleness sweep\",\n  \"Batch verification and ledger closing\",\n  \"Dispatch clone dirty tree fix\",\n  \"Fleet dashboard artifact publishing\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Check on the tickets completed since 1am\",\n  \"line\": 27\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"WHY can't you start the Gemini worker on Archmagi?! GET IT DONE NOW!\",\n   \"line\": 163\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Good! Let's find more tickets we can close In this way now directly. What about the Conductor houskeeping tickets. What are they?\",\n   \"line\": 403\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Including the earlier sweep, 48 owed tickets have now closed on the staleness work. The 39 tickets read as STILL OWED stay open for the reasons their reports give, mostly your look or a trigger that has not happened.\",\n   \"line\": 909\n  }\n ],\n \"project_state\": \"The project is operating a multi-agent pipeline under temporary Claude start and game-work pauses, routing backlog fixes and staleness audits through Gemini on Archmagi and Opus subagents to clear dozens of open tickets and unstick the shared dispatch clone.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a5d87664803a63f13b651fc1904aec5658cb6a4336e00ce6fc7c42cf9502f4c6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Five tickets closed after I read their landed code and ran their selftests: the publish-job pin, the reserved recovery slot, the door cgroup bound, the climbing-gear fix and the Bacta fluid fix. I did not run any of the five against the live system or the game.",
+    "line": 576
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "WHY can't you start the Gemini worker on Archmagi?! GET IT DONE NOW!",
+    "line": 163
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Including the earlier sweep, 48 owed tickets have now closed on the staleness work. The 39 tickets read as STILL OWED stay open for the reasons their reports give, mostly your look or a trigger that has not happened.",
+    "line": 909
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 5,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gemini ticket dispatch on Archmagi",
+   "Owed ticket staleness sweep",
+   "Batch verification and ledger closing",
+   "Dispatch clone dirty tree fix",
+   "Fleet dashboard artifact publishing"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Check on the tickets completed since 1am",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "WHY can't you start the Gemini worker on Archmagi?! GET IT DONE NOW!",
+    "line": 163
+   },
+   {
+    "who": "user",
+    "text": "Good! Let's find more tickets we can close In this way now directly. What about the Conductor houskeeping tickets. What are they?",
+    "line": 403
+   },
+   {
+    "who": "agent",
+    "text": "Including the earlier sweep, 48 owed tickets have now closed on the staleness work. The 39 tickets read as STILL OWED stay open for the reasons their reports give, mostly your look or a trigger that has not happened.",
+    "line": 909
+   }
+  ],
+  "project_state": "The project is operating a multi-agent pipeline under temporary Claude start and game-work pauses, routing backlog fixes and staleness audits through Gemini on Archmagi and Opus subagents to clear dozens of open tickets and unstick the shared dispatch clone."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:53:26-0800",
+ "seconds": 75.1,
+ "state": "good"
+}
