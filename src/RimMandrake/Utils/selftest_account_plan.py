@@ -2864,21 +2864,25 @@ def t_ls_a_schedule_is_set_in_one_line():
 def t_ls_a_bad_schedule_is_refused_at_the_command():
     n = "ls_a_bad_schedule_is_refused_at_the_command"
     f = F("lukas", FAR, codex=CX(60, (CR - NOW) / 3600))
+    fifteen_points = "; ".join(f"Wed {hour:02d}:00=40 hold" for hour in range(15))
     bad = (("a percent under 0", "codex", "Sat 23:59=-5", "0 to 100"), ("a percent over 100", "codex", "Sat 23:59=140", "0 to 100"),
            ("a weekday that does not exist", "codex", "Sax 23:59=40", "weekday"),
            ("a time that does not exist", "codex", "Sat 25:00=40", "no time"),
            ("a point that cannot be read", "codex", "Sat 23:59 40 hold", "cannot be read"), ("no point", "codex", " ; ", "no point"),
            ("a ramp on the first point", "codex", "Sat 23:59=40 ramp; Tue 13:30=0 hold", "no point before it"),
            ("two points at the same moment", "codex", "Sat 23:59=40; Sat 23:59=10", "same moment"),
+           ("a fifteenth point", "codex", fifteen_points, "more than 14; repair: fewer points"),
            ("points that run past a week", "codex", "Sat 23:59=40; Fri 12:00=30; Thu 12:00=20", "past a week"),
            ("a Claude point under the floor", "lukas", "Wed 12:00=30 hold; Tue 13:30=0.5 ramp", "floor"),
            ("a point outside the measured week", "codex", "Mon 12:00=40 hold; Wed 12:00=0 ramp", "outside the week"))
     for label, a, text, why in bad:
         fresh(frame=f)
         before = store_snap()
+        history = TMP / "plan" / "history.jsonl"
+        history_before = history.read_bytes()
         rc, out = acct("line", a, "--schedule", text)
         check(n + ": %s is refused with its reason (%s) and repair, nothing written" % (label, why), rc == AP.REFUSED
-              and why in out and "repair" in out and store_snap() == before, out)
+              and why in out and "repair" in out and store_snap() == before and history.read_bytes() == history_before, out)
 
 
 def t_ls_a_flat_line_clears_the_schedule():
