@@ -633,3 +633,4 @@
 {"at": "2026-12-20T20:30:11Z", "by": "BENCH", "eid": "S20261220T202956Z-7ba3-a", "ev": "answered", "key": "S20261220T202956Z-7ba3", "why": ""}
 {"at": "2026-12-20T20:37:01Z", "eid": "S20261220T203701Z-9a93", "ev": "said", "host": "Archmagi", "key": "S20261220T203701Z-9a93", "session": "319a31e6-55cc-4ab0-ad9c-3b00139aa9ea", "source": "typed", "words": "Go ahead with pipeline clone cleanup now."}
 {"at": "2026-12-20T20:38:02Z", "by": "BENCH", "eid": "S20261220T203701Z-9a93-b-96c9b9", "ev": "bind", "key": "S20261220T203701Z-9a93", "to": ["item:RIMMANDRAKE_DELETE_IDLE_PIPELINE_CLONES_NOW"]}
+{"at": "2026-12-20T20:38:57Z", "by": "detached_helper launch --said", "eid": "S20261220T203701Z-9a93-b-baf23a", "ev": "bind", "key": "S20261220T203701Z-9a93", "to": ["unit:rm-detached-bench-rimmandrake-delete-idle-pipeline-clones-1797799105", "item:RIMMANDRAKE_DELETE_IDLE_PIPELINE_CLONES_NOW"]}
