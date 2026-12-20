@@ -4,6 +4,8 @@ Read before a question, card, status or digest for the user. Skill: `question-ca
 What reaches the user: `design/RimMandrake/delegation_policy.md` §2 and §6.
 
 ## Whose call is it?
+- A fault that needs a fix (an expiring login, a stuck account): make the fix attempt first, then tell the user
+  the result. Never tell the user only of a future act that you could try now.
 - Review every card bound for the user, yours and other roles'.
 - A card can be outside the user's six acts, with no concrete evidence against the obvious answer. That card is yours: act
   now, and the user reads it in the digest. Only the rest reach the user, batched, nothing unread.
