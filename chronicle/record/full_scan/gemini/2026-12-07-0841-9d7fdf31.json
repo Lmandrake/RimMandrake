@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-0841-9d7fdf31",
+ "record_path": "conversations/2026-12-07-0841-9d7fdf31.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:47:11-0800",
+   "seconds": 92.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "10c56a43c509fd3118c4e117a705504800c77b4575ece70d9b8e608eba34f58d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Once the design is locked in, send some of those words to the LEXICON.md so they can be properly protected and used by the system talking to me.\",\n      \"line\": 134\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- **The ten build tickets** are filed in the page's order, each blocked on the one before it where the page says so. Each check currently reads \\\"fails\\\" until its file exists, which also hides a could-not-look; the run that builds each file replaces it with a true check.\",\n      \"line\": 159\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Ignition:** the stop at its blind look was a fault in the pipeline's judge loop, fixed at `1d711a56e8`, and the stop is cleared. Ignition stopped again three minutes later; a run the old window launched is working that. Whether the tick starts the next look is untested.\",\n      \"line\": 34\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Graffiti:** 0.1.0 reads passed [measured]; I closed its in-game visit item against the pass record `aede2b25ef`.\",\n      \"line\": 33\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor seat restart\",\n    \"Pipeline handoff design review\",\n    \"Filing ten pipeline build tickets\",\n    \"Work Desktop Gemini routing bug\",\n    \"Mod test queue status tracking\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"What is the review I owe you?\",\n    \"line\": 76\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You should send the design.md to CODEX for skeptical review and improvement, then combine it together and get it going. Don't stop for my further approval, just start implementation right away. I'm going to bed, AFK. Don't get stuck waiting for me. Keep things moving.\",\n      \"line\": 130\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Once the design is locked in, send some of those words to the LEXICON.md so they can be properly protected and used by the system talking to me.\",\n      \"line\": 134\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Decision for you:** both new runs are Opus on the steven account, although your Claude start pause of Dec 6 is on. I chose that because you said to start right away, and steven is 33 points above its line [measured]. Say so if you want that work moved to Gemini instead.\",\n      \"line\": 165\n    }\n  ],\n  \"project_state\": \"The project's agent pipeline is moving from free-text logs to a structured record-and-router hand-off—with the design approved, ten build tickets filed, and Codex review plus initial build runs launched—while Graffiti 0.1.0 has passed, FlowWorks and Ignition are in active test and repair runs, and an idle Work Desktop Gemini routing bug is being investigated.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cbbff3126946af3075e416e91897f71a3c21ce95c041cc8d05520cc55dcd66a4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Once the design is locked in, send some of those words to the LEXICON.md so they can be properly protected and used by the system talking to me.",
+    "line": 134
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **The ten build tickets** are filed in the page's order, each blocked on the one before it where the page says so. Each check currently reads \"fails\" until its file exists, which also hides a could-not-look; the run that builds each file replaces it with a true check.",
+    "line": 159
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Ignition:** the stop at its blind look was a fault in the pipeline's judge loop, fixed at `1d711a56e8`, and the stop is cleared. Ignition stopped again three minutes later; a run the old window launched is working that. Whether the tick starts the next look is untested.",
+    "line": 34
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Graffiti:** 0.1.0 reads passed [measured]; I closed its in-game visit item against the pass record `aede2b25ef`.",
+    "line": 33
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor seat restart",
+   "Pipeline handoff design review",
+   "Filing ten pipeline build tickets",
+   "Work Desktop Gemini routing bug",
+   "Mod test queue status tracking"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "What is the review I owe you?",
+   "line": 76
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You should send the design.md to CODEX for skeptical review and improvement, then combine it together and get it going. Don't stop for my further approval, just start implementation right away. I'm going to bed, AFK. Don't get stuck waiting for me. Keep things moving.",
+    "line": 130
+   },
+   {
+    "who": "user",
+    "text": "Once the design is locked in, send some of those words to the LEXICON.md so they can be properly protected and used by the system talking to me.",
+    "line": 134
+   },
+   {
+    "who": "agent",
+    "text": "**Decision for you:** both new runs are Opus on the steven account, although your Claude start pause of Dec 6 is on. I chose that because you said to start right away, and steven is 33 points above its line [measured]. Say so if you want that work moved to Gemini instead.",
+    "line": 165
+   }
+  ],
+  "project_state": "The project's agent pipeline is moving from free-text logs to a structured record-and-router hand-off—with the design approved, ten build tickets filed, and Codex review plus initial build runs launched—while Graffiti 0.1.0 has passed, FlowWorks and Ignition are in active test and repair runs, and an idle Work Desktop Gemini routing bug is being investigated."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:47:11-0800",
+ "seconds": 92.0,
+ "state": "good"
+}

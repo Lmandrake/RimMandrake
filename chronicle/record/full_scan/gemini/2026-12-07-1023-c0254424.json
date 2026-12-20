@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1023-c0254424",
+ "record_path": "conversations/2026-12-07-1023-c0254424.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:51:22-0800",
+   "seconds": 79.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4c3b452d6ef307d85f14e67d29831818323d0caef6a9c21a75ed6d2e2a19d93b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- **Two flaws found by planted faults, both fixed:** the pool-intake stop check passed with no pump at all, and the refill check's own colonists starved before its time limit.\", \"line\": 663},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Still refused, so something else keeps the record unclean. Printing the whole receipt.\", \"line\": 495},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All four repairs read PASS [measured]; R's hoses held 0 → 20,000 dL, as the theory said. Writing progress to the SUMMARY before the plants.\", \"line\": 183}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks 0.2.0 in-game visit checks\",\n  \"Test scene and offline fake repairs\",\n  \"Planted fault verification runs\",\n  \"scene.py Windows command-line length fix\",\n  \"Moat walker investigation and ticket filing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both Archmagi games are held by other BENCH runs (UtilityCreatures on ArchBig, Pyrelands on ArchSmall). I'll diagnose offline from the evidence until one is free.\",\n   \"line\": 41\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing the promise and its same-named test first (a fake `git` that refuses a command line past 32,767 characters, and a changed path at the end of a 500-path set that must still be reported).\",\n   \"line\": 447\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The stop hook blocked my stop because the two tickets I filed had no order between them. I added an INDEPENDENT note on the parent item (published `a819e7d681`). It says they need no order:\",\n   \"line\": 681\n  }\n ],\n \"project_state\": \"FlowWorks 0.2.0 was undergoing automated in-game verification (visit 1) with 14 more checks passing after test-scene repairs and a scene.py Windows command-line fix, but the visit remained open because no checks count toward exit until the 0.2.0 walk savegame is created and five no-map proofs are addressed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "45b9cb3a281a3bfbee9ce63cc8b78b6f31b42b88733af682a0a1f0ffef1f7acc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Two flaws found by planted faults, both fixed:** the pool-intake stop check passed with no pump at all, and the refill check's own colonists starved before its time limit.",
+    "line": 663
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Still refused, so something else keeps the record unclean. Printing the whole receipt.",
+    "line": 495
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All four repairs read PASS [measured]; R's hoses held 0 → 20,000 dL, as the theory said. Writing progress to the SUMMARY before the plants.",
+    "line": 183
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.2.0 in-game visit checks",
+   "Test scene and offline fake repairs",
+   "Planted fault verification runs",
+   "scene.py Windows command-line length fix",
+   "Moat walker investigation and ticket filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both Archmagi games are held by other BENCH runs (UtilityCreatures on ArchBig, Pyrelands on ArchSmall). I'll diagnose offline from the evidence until one is free.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "Writing the promise and its same-named test first (a fake `git` that refuses a command line past 32,767 characters, and a changed path at the end of a 500-path set that must still be reported).",
+    "line": 447
+   },
+   {
+    "who": "agent",
+    "text": "The stop hook blocked my stop because the two tickets I filed had no order between them. I added an INDEPENDENT note on the parent item (published `a819e7d681`). It says they need no order:",
+    "line": 681
+   }
+  ],
+  "project_state": "FlowWorks 0.2.0 was undergoing automated in-game verification (visit 1) with 14 more checks passing after test-scene repairs and a scene.py Windows command-line fix, but the visit remained open because no checks count toward exit until the 0.2.0 walk savegame is created and five no-map proofs are addressed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:51:22-0800",
+ "seconds": 79.8,
+ "state": "good"
+}

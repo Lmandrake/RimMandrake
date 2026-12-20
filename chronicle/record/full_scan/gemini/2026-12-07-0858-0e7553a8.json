@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-0858-0e7553a8",
+ "record_path": "conversations/2026-12-07-0858-0e7553a8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:48:02-0800",
+   "seconds": 50.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ae6a58384cb41bbb4d756b2704b31f7950ead7ace2ae31493fdaa232880e2d1c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Missing reasons:** 24 of 42 bundle refusals were next-version work, which the old table would have sent to an Opus run. I added the reasons \\\"next version\\\", \\\"held\\\" and \\\"other unit\\\".\",\n   \"line\": 334\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Both files read CLEAN, and the mutation pass is unchanged (only the equivalent mutant survives). Quick planted fault for the new replay test, then I publish the code.\",\n   \"line\": 230\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The code is right; a stale `__pycache__` file from the planted fault was being loaded. The fault and the original have the same size and the same second, so Python didn't recompile. Clearing it.\",\n   \"line\": 239\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The design is reviewed by Codex and locked, its words are in `LEXICON.md`, and build tickets 1 and 2 are built, published and closed. Everything is published and the clone is clean.\",\n   \"line\": 319\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Handoff record and routing table\",\n  \"Codex design review and locking\",\n  \"Two-week Conductor log replay\",\n  \"Mutation testing and code review\",\n  \"LEXICON updates and ticket bookkeeping\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All 19 pass on the first run, so I can't trust them until each one goes red on a planted fault. Running a mutation pass now.\",\n   \"line\": 143\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"That's a trap worth a lesson: a planted fault of the same size, written in the same second, runs the stale `.pyc`. Filing it, then publishing the code.\",\n   \"line\": 245\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The replay of the measured two weeks passes all its checks. Of 1,239 lines that went to the Conductor or to you, 90 records would now reach the Conductor; 30 of those are kinds of alarm that have no routing row yet.\",\n   \"line\": 343\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline had just locked its new handoff-record design, published `handoff_record.py` and its routing table after Codex and independent reviews, validated them on a two-week replay (reducing 1,239 lines to 90 Conductor records), and unblocked tickets 3 to 8 while live program cutover remained untested.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e8db9f6fe2aaef4be4cb5cbbd9dea1c6b7388923983904edb0e63ef6eebd4a2b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Missing reasons:** 24 of 42 bundle refusals were next-version work, which the old table would have sent to an Opus run. I added the reasons \"next version\", \"held\" and \"other unit\".",
+    "line": 334
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both files read CLEAN, and the mutation pass is unchanged (only the equivalent mutant survives). Quick planted fault for the new replay test, then I publish the code.",
+    "line": 230
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The code is right; a stale `__pycache__` file from the planted fault was being loaded. The fault and the original have the same size and the same second, so Python didn't recompile. Clearing it.",
+    "line": 239
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The design is reviewed by Codex and locked, its words are in `LEXICON.md`, and build tickets 1 and 2 are built, published and closed. Everything is published and the clone is clean.",
+    "line": 319
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Handoff record and routing table",
+   "Codex design review and locking",
+   "Two-week Conductor log replay",
+   "Mutation testing and code review",
+   "LEXICON updates and ticket bookkeeping"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 19 pass on the first run, so I can't trust them until each one goes red on a planted fault. Running a mutation pass now.",
+    "line": 143
+   },
+   {
+    "who": "agent",
+    "text": "That's a trap worth a lesson: a planted fault of the same size, written in the same second, runs the stale `.pyc`. Filing it, then publishing the code.",
+    "line": 245
+   },
+   {
+    "who": "agent",
+    "text": "The replay of the measured two weeks passes all its checks. Of 1,239 lines that went to the Conductor or to you, 90 records would now reach the Conductor; 30 of those are kinds of alarm that have no routing row yet.",
+    "line": 343
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline had just locked its new handoff-record design, published `handoff_record.py` and its routing table after Codex and independent reviews, validated them on a two-week replay (reducing 1,239 lines to 90 Conductor records), and unblocked tickets 3 to 8 while live program cutover remained untested."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:48:02-0800",
+ "seconds": 50.8,
+ "state": "good"
+}

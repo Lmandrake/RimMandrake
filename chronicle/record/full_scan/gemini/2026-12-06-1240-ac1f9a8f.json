@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1240-ac1f9a8f",
+ "record_path": "conversations/2026-12-06-1240-ac1f9a8f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:06:36-0800",
+   "seconds": 66.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "71194617b9c8e719a0eaf0339b07f25f77c41730054c58f5677c30f47c582852",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Others: free colonists painting on control walls, Home covering only part of the test site, waits longer than an outdoor mark's life, and a bridge read that reports no pawn jobs. All are repaired in the scene code (no mod change), in seven publishes ending at 47f5d8d091.\", \"line\": 426},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I did not meet the visit 1 exit for Graffiti 0.1.0. On the final build, 26 of the 31 checks pass and 5 do not [measured]. The labelled walk savegame is still not built, and until it exists the pipeline counts none of the rows. I left a LEFT OPEN note so a fresh session carries on.\", \"line\": 423},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Green: bias-on pick on the glyph's wall in 10 of 10 reads; no-glyph control reads plain and no longer throws. Now the red reading of the same repaired check on the parent hook.\", \"line\": 90}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti mod in-game acceptance testing\",\n  \"Fixing raider breach lure hook\",\n  \"Repairing spoiled test scene controls\",\n  \"Vanilla auto-undraft test harness trap\",\n  \"Planted-fault verification and visit record\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Green: bias-on pick on the glyph's wall in 10 of 10 reads; no-glyph control reads plain and no longer throws. Now the red reading of the same repaired check on the parent hook.\",\n   \"line\": 90\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Confirmed: vanilla's `AutoUndrafter` undrafts a drafted pawn after 10000 ticks of waiting, so every \\\"held\\\" pawn of a long scene goes free. Checking whether the bridge already has a control for it.\",\n   \"line\": 243\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I did not meet the visit 1 exit for Graffiti 0.1.0. On the final build, 26 of the 31 checks pass and 5 do not [measured]. The labelled walk savegame is still not built, and until it exists the pipeline counts none of the rows. I left a LEFT OPEN note so a fresh session carries on.\",\n   \"line\": 423\n  }\n ],\n \"project_state\": \"The Graffiti 0.1.0 RimWorld mod is in automated in-game acceptance testing on ArchBig, with its breach-lure bug fixed and 26 of 31 checks passing against planted-fault checks, while visit 1 remains open pending 5 unpassed checks, visual judge looks, two unrun checks, and the walk savegame.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c39cdedec0050ec9042d83da44d7f2d639103fde9ae4094465a134820609d7a2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Others: free colonists painting on control walls, Home covering only part of the test site, waits longer than an outdoor mark's life, and a bridge read that reports no pawn jobs. All are repaired in the scene code (no mod change), in seven publishes ending at 47f5d8d091.",
+    "line": 426
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I did not meet the visit 1 exit for Graffiti 0.1.0. On the final build, 26 of the 31 checks pass and 5 do not [measured]. The labelled walk savegame is still not built, and until it exists the pipeline counts none of the rows. I left a LEFT OPEN note so a fresh session carries on.",
+    "line": 423
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Green: bias-on pick on the glyph's wall in 10 of 10 reads; no-glyph control reads plain and no longer throws. Now the red reading of the same repaired check on the parent hook.",
+    "line": 90
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 75,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti mod in-game acceptance testing",
+   "Fixing raider breach lure hook",
+   "Repairing spoiled test scene controls",
+   "Vanilla auto-undraft test harness trap",
+   "Planted-fault verification and visit record"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Green: bias-on pick on the glyph's wall in 10 of 10 reads; no-glyph control reads plain and no longer throws. Now the red reading of the same repaired check on the parent hook.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "Confirmed: vanilla's `AutoUndrafter` undrafts a drafted pawn after 10000 ticks of waiting, so every \"held\" pawn of a long scene goes free. Checking whether the bridge already has a control for it.",
+    "line": 243
+   },
+   {
+    "who": "agent",
+    "text": "I did not meet the visit 1 exit for Graffiti 0.1.0. On the final build, 26 of the 31 checks pass and 5 do not [measured]. The labelled walk savegame is still not built, and until it exists the pipeline counts none of the rows. I left a LEFT OPEN note so a fresh session carries on.",
+    "line": 423
+   }
+  ],
+  "project_state": "The Graffiti 0.1.0 RimWorld mod is in automated in-game acceptance testing on ArchBig, with its breach-lure bug fixed and 26 of 31 checks passing against planted-fault checks, while visit 1 remains open pending 5 unpassed checks, visual judge looks, two unrun checks, and the walk savegame."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:06:36-0800",
+ "seconds": 66.5,
+ "state": "good"
+}

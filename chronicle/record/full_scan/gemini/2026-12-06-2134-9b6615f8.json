@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-2134-9b6615f8",
+ "record_path": "conversations/2026-12-06-2134-9b6615f8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:26:27-0800",
+   "seconds": 78.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "26500e62561c2185acc67db45081d099ccdba46862cb48219be4978054f0ead6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Precisely! It's time for a different kind of activity for the pipeline now. Not figuring out if each component is working (that can continue in the background as it already is) and not the mod contents themselves. This one is a system integration analysis and solution.\",\n      \"line\": 296\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Timing check:** it no longer counts time a `./pipe` call spent waiting for a CPU. With 28 burners running, the old check read 9.7 seconds and went red; the new one read 0.42 seconds and stayed green. A planted 1.1-second sleep still turns it red.\",\n      \"line\": 439\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Why have you not filed a ticket to fix the pipeline doing such things itself?\",\n      \"line\": 222\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The Gemini job built Utility Creatures 0.1.0 from nothing, and nothing in its result needs a hand from me.\",\n      \"line\": 119\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 70,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor pipeline triage and worker orchestration\",\n    \"Pipeline failure interfaces and integration analysis\",\n    \"Archmagi CPU load and runaway burners\",\n    \"Pipeline alarm, timing, and spend bugs\",\n    \"Mod builds, installs, and blind judges\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Why have you not filed a ticket to fix the pipeline doing such things itself?\",\n    \"line\": 222\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Why have you not filed a ticket to fix the pipeline doing such things itself?\",\n      \"line\": 222\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Ok! That's actually really useful thanks. What you are saying is that we wrote great specs for each components and they are working. But we didn't write great interfaces between components and it's being \\\"saved\\\" by a smart conductor. Is that right?\",\n      \"line\": 278\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"What nobody specified is the interface for a failure. Each component's page says which failures it does not survive, but not who receives that failure or what they do with it. So every component's \\\"I could not finish\\\" goes to the same default receiver, which is me.\",\n      \"line\": 284\n    }\n  ],\n  \"project_state\": \"Multiple RimWorld mods (Utility Creatures, Pyrelands, Ignition, Gimme Some Slack, Graffiti, FlowWorks, and Peko-peko flyers) are actively advancing through automated build, install, and blind-judge stages, while the pipeline itself frequently stalls on unspecified failure hand-offs and Archmagi CPU overload, prompting a newly commissioned system-integration analysis alongside targeted pipeline repairs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bc6663bc12f184825d05648c78777b7a7ec3e53054708889b1492d1638e0f314",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Precisely! It's time for a different kind of activity for the pipeline now. Not figuring out if each component is working (that can continue in the background as it already is) and not the mod contents themselves. This one is a system integration analysis and solution.",
+    "line": 296
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Timing check:** it no longer counts time a `./pipe` call spent waiting for a CPU. With 28 burners running, the old check read 9.7 seconds and went red; the new one read 0.42 seconds and stayed green. A planted 1.1-second sleep still turns it red.",
+    "line": 439
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Why have you not filed a ticket to fix the pipeline doing such things itself?",
+    "line": 222
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Gemini job built Utility Creatures 0.1.0 from nothing, and nothing in its result needs a hand from me.",
+    "line": 119
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 10,
+   "pipeline": 70,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Conductor pipeline triage and worker orchestration",
+   "Pipeline failure interfaces and integration analysis",
+   "Archmagi CPU load and runaway burners",
+   "Pipeline alarm, timing, and spend bugs",
+   "Mod builds, installs, and blind judges"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Why have you not filed a ticket to fix the pipeline doing such things itself?",
+   "line": 222
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Why have you not filed a ticket to fix the pipeline doing such things itself?",
+    "line": 222
+   },
+   {
+    "who": "user",
+    "text": "Ok! That's actually really useful thanks. What you are saying is that we wrote great specs for each components and they are working. But we didn't write great interfaces between components and it's being \"saved\" by a smart conductor. Is that right?",
+    "line": 278
+   },
+   {
+    "who": "agent",
+    "text": "What nobody specified is the interface for a failure. Each component's page says which failures it does not survive, but not who receives that failure or what they do with it. So every component's \"I could not finish\" goes to the same default receiver, which is me.",
+    "line": 284
+   }
+  ],
+  "project_state": "Multiple RimWorld mods (Utility Creatures, Pyrelands, Ignition, Gimme Some Slack, Graffiti, FlowWorks, and Peko-peko flyers) are actively advancing through automated build, install, and blind-judge stages, while the pipeline itself frequently stalls on unspecified failure hand-offs and Archmagi CPU overload, prompting a newly commissioned system-integration analysis alongside targeted pipeline repairs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:26:27-0800",
+ "seconds": 78.2,
+ "state": "good"
+}

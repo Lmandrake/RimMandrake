@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1209-894c3afa",
+ "record_path": "conversations/2026-12-07-1209-894c3afa.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:54:25-0800",
+   "seconds": 71.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "af98a6a123a1a5667e8abdccc278c3d1dd60193cf5607acdef135117a60e6246",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"All five green. Run 3's save is deleted. Staging the walk a fourth time; the game currently holds my deleted probe copy, so the guard gets that name as the current slot.\",\n      \"line\": 292\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Re-run of the pass:** a commit at 01:59 today changed the tier's load order, so no earlier row counted. I re-applied the list and ran every check on the tier it declares. That included the 21 checks added in 0.2.0, which declare the 13-mod list.\",\n      \"line\": 628\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Results [measured]:** 54 PASS, 0 FAIL, 7 UNMEASURED. `build_match`: 62 count, 0 to run.\",\n      \"line\": 629\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks 0.2.0 Visit 1 testing\",\n    \"Walk save staging tool repairs\",\n    \"Mod tier load-order check reruns\",\n    \"WATER_ONE_SURFACE_LIVE harness bug fix\",\n    \"Moat walker and prison hunts\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Only one Lukas turn, a program-written launcher brief: 'You are a detached RimMandrake helper... written for you by the launcher on the Conductor's order.'\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"After the walk the click works and screenshot mode reads off. So inside the walk something blocks selection until the end. Checking whether `prepare_site` (called before every row) touches the UI.\",\n      \"line\": 268\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`build_match`: all 62 cases count on the walk build, 0 to run. Now the strange things seen this sitting. The ArchBig render stall has no known cause, so it gets an item; the others have explanations.\",\n      \"line\": 551\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Visit 1 of FlowWorks 0.2.0 is still not met. All 61 checks now have rows that count against the walk build, but seven are held and the exit block says `exit_met: false`. I left the item open with exact next steps, and released ArchBig (FREE, on flowworks_list, FlowWorks deployed at `cbe16481`).\",\n      \"line\": 620\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.2.0 is in live Visit 1 verification with a clean 85-station walk save and all 61 checks run on the current load order (54 PASS, 0 FAIL, 7 UNMEASURED), but the visit exit remains unmet due to five no-map proofs, two open intermittent scene hunts, and a few unclassed or unread runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "85fd7d2030b44ce11f616991cbe3e0046f53355bb44d5700f401f7df0d2bed46",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All five green. Run 3's save is deleted. Staging the walk a fourth time; the game currently holds my deleted probe copy, so the guard gets that name as the current slot.",
+    "line": 292
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Re-run of the pass:** a commit at 01:59 today changed the tier's load order, so no earlier row counted. I re-applied the list and ran every check on the tier it declares. That included the 21 checks added in 0.2.0, which declare the 13-mod list.",
+    "line": 628
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Results [measured]:** 54 PASS, 0 FAIL, 7 UNMEASURED. `build_match`: 62 count, 0 to run.",
+    "line": 629
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.2.0 Visit 1 testing",
+   "Walk save staging tool repairs",
+   "Mod tier load-order check reruns",
+   "WATER_ONE_SURFACE_LIVE harness bug fix",
+   "Moat walker and prison hunts"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Only one Lukas turn, a program-written launcher brief: 'You are a detached RimMandrake helper... written for you by the launcher on the Conductor's order.'",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "After the walk the click works and screenshot mode reads off. So inside the walk something blocks selection until the end. Checking whether `prepare_site` (called before every row) touches the UI.",
+    "line": 268
+   },
+   {
+    "who": "agent",
+    "text": "`build_match`: all 62 cases count on the walk build, 0 to run. Now the strange things seen this sitting. The ArchBig render stall has no known cause, so it gets an item; the others have explanations.",
+    "line": 551
+   },
+   {
+    "who": "agent",
+    "text": "Visit 1 of FlowWorks 0.2.0 is still not met. All 61 checks now have rows that count against the walk build, but seven are held and the exit block says `exit_met: false`. I left the item open with exact next steps, and released ArchBig (FREE, on flowworks_list, FlowWorks deployed at `cbe16481`).",
+    "line": 620
+   }
+  ],
+  "project_state": "FlowWorks 0.2.0 is in live Visit 1 verification with a clean 85-station walk save and all 61 checks run on the current load order (54 PASS, 0 FAIL, 7 UNMEASURED), but the visit exit remains unmet due to five no-map proofs, two open intermittent scene hunts, and a few unclassed or unread runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:54:25-0800",
+ "seconds": 71.6,
+ "state": "good"
+}

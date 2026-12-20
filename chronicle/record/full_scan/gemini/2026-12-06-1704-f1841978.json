@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1704-f1841978",
+ "record_path": "conversations/2026-12-06-1704-f1841978.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:13:52-0800",
+   "seconds": 42.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b812a5dbfd2906cd97400126a0b6bd725e4bc735dc6aefad1c8cd7c1ce1f21c1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I did not stage either look. A stop order arrived about one minute into the run, and I stopped before touching the game.\",\n      \"line\": 42\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 70,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Detached helper automatic stop order\",\n    \"Cauldron hold blocking live staging\",\n    \"Crown shadow and cauldron soil looks\",\n    \"Reading save file mod list\",\n    \"Releasing ArchSmall and leaving item open\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The pipe-off hold's reason names this exact look; claiming despite it is what the hold was set for.\",\n      \"line\": 23\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I did not stage either look. A stop order arrived about one minute into the run, and I stopped before touching the game.\",\n      \"line\": 42\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. **The stop:** at 09:05:40 AM PST the pipeline issued an automatic stop (act `ct_000724`) because Cauldron has been held by the owner since 2026-11-16. Look 2 is a live Cauldron staging, so the stop covers this run. A helper may not route around a stop or lift a hold.\",\n      \"line\": 44\n    }\n  ],\n  \"project_state\": \"The project is using an automated Conductor pipeline to dispatch detached helpers for staging in-game visual review looks on an ArchSmall bench, while an active owner hold on Cauldron from 2026-11-16 automatically halted this staging run before the game was touched.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "661ed768efb53fb65f9ba4b1a6249ec33fbd434f171251792f9d9bce6f3e3ac8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I did not stage either look. A stop order arrived about one minute into the run, and I stopped before touching the game.",
+    "line": 42
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Detached helper automatic stop order",
+   "Cauldron hold blocking live staging",
+   "Crown shadow and cauldron soil looks",
+   "Reading save file mod list",
+   "Releasing ArchSmall and leaving item open"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The pipe-off hold's reason names this exact look; claiming despite it is what the hold was set for.",
+    "line": 23
+   },
+   {
+    "who": "agent",
+    "text": "I did not stage either look. A stop order arrived about one minute into the run, and I stopped before touching the game.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "1. **The stop:** at 09:05:40 AM PST the pipeline issued an automatic stop (act `ct_000724`) because Cauldron has been held by the owner since 2026-11-16. Look 2 is a live Cauldron staging, so the stop covers this run. A helper may not route around a stop or lift a hold.",
+    "line": 44
+   }
+  ],
+  "project_state": "The project is using an automated Conductor pipeline to dispatch detached helpers for staging in-game visual review looks on an ArchSmall bench, while an active owner hold on Cauldron from 2026-11-16 automatically halted this staging run before the game was touched."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:13:52-0800",
+ "seconds": 42.3,
+ "state": "good"
+}

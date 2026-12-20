@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-0018-284819b3",
+ "record_path": "conversations/2026-12-07-0018-284819b3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:30:19-0800",
+   "seconds": 46.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4bac4e01697aca6d0803187c39ef6733f14a786e2020bc9dc99dc06d111cd4ee",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Classification reaches 967 of 982 ask lines; adding rules for the 77 unclassified entries (multi-line check commands, owner-stop cards, ops_watch lines, hand notes).\", \"line\": 86},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish waits behind 11 others for a check slot, and the backgrounded call would be killed at 10 minutes. Restarting it under `waitalive.py` with the long limit.\", \"line\": 156},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I finished step 1, the measurement, and the item is closed. The page, the program and the data are on origin/main at `3584648609`. I changed no pipeline code.\", \"line\": 178}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline component inputs and outputs\",\n  \"Conductor log ask classification\",\n  \"Failed hand-offs and wait times\",\n  \"Reproducible measurement script and report\",\n  \"Publish queue timeout handling\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Program runs clean (0 unclassified of 982 ask lines). Adding launch-refusal kinds, then writing the owner page.\", \"line\": 100},\n  {\"who\": \"agent\", \"text\": \"The publish waits behind 11 others for a check slot, and the backgrounded call would be killed at 10 minutes. Restarting it under `waitalive.py` with the long limit.\", \"line\": 156},\n  {\"who\": \"agent\", \"text\": \"I finished step 1, the measurement, and the item is closed. The page, the program and the data are on origin/main at `3584648609`. I changed no pipeline code.\", \"line\": 178}\n ],\n \"project_state\": \"The RimMandrake agent pipeline was operating autonomously with heavy publish queuing and frequent failed hand-offs across components, and had just landed a complete baseline measurement before designing new failure detectors and routing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2f3a7531775ceff3b01d93163946aa5892e2d1a57a1be0e969dbb4ddb9e6b254",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Classification reaches 967 of 982 ask lines; adding rules for the 77 unclassified entries (multi-line check commands, owner-stop cards, ops_watch lines, hand notes).",
+    "line": 86
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish waits behind 11 others for a check slot, and the backgrounded call would be killed at 10 minutes. Restarting it under `waitalive.py` with the long limit.",
+    "line": 156
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I finished step 1, the measurement, and the item is closed. The page, the program and the data are on origin/main at `3584648609`. I changed no pipeline code.",
+    "line": 178
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline component inputs and outputs",
+   "Conductor log ask classification",
+   "Failed hand-offs and wait times",
+   "Reproducible measurement script and report",
+   "Publish queue timeout handling"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Program runs clean (0 unclassified of 982 ask lines). Adding launch-refusal kinds, then writing the owner page.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "The publish waits behind 11 others for a check slot, and the backgrounded call would be killed at 10 minutes. Restarting it under `waitalive.py` with the long limit.",
+    "line": 156
+   },
+   {
+    "who": "agent",
+    "text": "I finished step 1, the measurement, and the item is closed. The page, the program and the data are on origin/main at `3584648609`. I changed no pipeline code.",
+    "line": 178
+   }
+  ],
+  "project_state": "The RimMandrake agent pipeline was operating autonomously with heavy publish queuing and frequent failed hand-offs across components, and had just landed a complete baseline measurement before designing new failure detectors and routing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:30:19-0800",
+ "seconds": 46.2,
+ "state": "good"
+}

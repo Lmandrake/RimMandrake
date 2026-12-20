@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1401-7cc393de",
+ "record_path": "conversations/2026-12-06-1401-7cc393de.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:08:23-0800",
+   "seconds": 106.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cd71fb669527c278608a4646f28937240099832af084aae1f94d7ad7f9ec4761",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"So we need to emphasize what alien content is provided to us in the imagery (strange colors, eyes, etc.) to move it from just \\\"an owl with a tail\\\" towards more alien versions of what canon offers.\",\n      \"line\": 245\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **What I did:** I wrote the flags myself and landed them (`f9745982ec2e`). No test of the mod exists yet, so all 28 bars read \\\"not runnable today\\\", which is what the builder is there to change. The pipeline's own reader accepts the table now.\",\n      \"line\": 177\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"WHY DID YOU NOT FILE IT?\",\n      \"line\": 486\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **The build:** the Gemini job on Archmagi ended done at 10:19 AM after about seven hours. It took bars with no runnable check from 18 of 80 to 0, and reports all 145 offline tests green and a fresh Gemini census of all 80 bars with no faults. Every Stage 3 exit test passes.\",\n      \"line\": 691\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline stops and repair dispatch\",\n    \"Claude quota and Gemini routing\",\n    \"Flyer creature canon art review\",\n    \"Crown shadow walk and Great Arbole\",\n    \"Cauldron soils and Machine Looks rulings\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Are there any owner rulings in cards, review sheets to look at, walks, or other actions I can perform now to assist? I am at the keyboard.\",\n    \"line\": 185\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"So this morning has been three pipeline stops across three mods, not a clean run of game building.\",\n      \"line\": 181\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"lukas account about to deplete. You've got to find a way to use less Claude.\",\n      \"line\": 800\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Oh dear. [Image #1] So there's been a vast miscommunication about the Great Arbole.\",\n      \"line\": 970\n    }\n  ],\n  \"project_state\": \"Multiple RimWorld mod versions are advancing through automated offline builds and in-game acceptance tests (with FlowWorks 0.2.0 and Pyrelands 0.3.0 finishing Gemini builds and Cauldron soils approved), but the multi-agent pipeline is still fighting frequent routing, calibration, hold, and window-guard bugs while trying to shift work from a nearly depleted Claude account onto Gemini.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "80f346c1f0879c6b935777bd4d89b31186805bfd0c0522340cc575fa0f95af2f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "So we need to emphasize what alien content is provided to us in the imagery (strange colors, eyes, etc.) to move it from just \"an owl with a tail\" towards more alien versions of what canon offers.",
+    "line": 245
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **What I did:** I wrote the flags myself and landed them (`f9745982ec2e`). No test of the mod exists yet, so all 28 bars read \"not runnable today\", which is what the builder is there to change. The pipeline's own reader accepts the table now.",
+    "line": 177
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "WHY DID YOU NOT FILE IT?",
+    "line": 486
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **The build:** the Gemini job on Archmagi ended done at 10:19 AM after about seven hours. It took bars with no runnable check from 18 of 80 to 0, and reports all 145 offline tests green and a fresh Gemini census of all 80 bars with no faults. Every Stage 3 exit test passes.",
+    "line": 691
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 15,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline stops and repair dispatch",
+   "Claude quota and Gemini routing",
+   "Flyer creature canon art review",
+   "Crown shadow walk and Great Arbole",
+   "Cauldron soils and Machine Looks rulings"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Are there any owner rulings in cards, review sheets to look at, walks, or other actions I can perform now to assist? I am at the keyboard.",
+   "line": 185
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "So this morning has been three pipeline stops across three mods, not a clean run of game building.",
+    "line": 181
+   },
+   {
+    "who": "user",
+    "text": "lukas account about to deplete. You've got to find a way to use less Claude.",
+    "line": 800
+   },
+   {
+    "who": "user",
+    "text": "Oh dear. [Image #1] So there's been a vast miscommunication about the Great Arbole.",
+    "line": 970
+   }
+  ],
+  "project_state": "Multiple RimWorld mod versions are advancing through automated offline builds and in-game acceptance tests (with FlowWorks 0.2.0 and Pyrelands 0.3.0 finishing Gemini builds and Cauldron soils approved), but the multi-agent pipeline is still fighting frequent routing, calibration, hold, and window-guard bugs while trying to shift work from a nearly depleted Claude account onto Gemini."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:08:23-0800",
+ "seconds": 106.6,
+ "state": "good"
+}

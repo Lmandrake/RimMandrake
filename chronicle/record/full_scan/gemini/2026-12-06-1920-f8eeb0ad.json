@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1920-f8eeb0ad",
+ "record_path": "conversations/2026-12-06-1920-f8eeb0ad.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:24:16-0800",
+   "seconds": 110.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "064840b2cd716c818ef2ccc190ca19641ad736e1a6816c065cbf82536bfcd9b7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Please make sure to mark stations in the future in text, as well as outstanding issues that can be tested there.\",\n      \"line\": 444\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"A failed-timer alarm had been ringing about every 11 minutes since early this morning; I found the cause, stopped the alarm and filed the fix.\",\n      \"line\": 147\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I need you to mark the different galleries on the map in text. Coordinates don't help me.\",\n      \"line\": 414\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All convor round 2 are superior, accept. PekoPeko round2 superior, accept. Neebray round 2 accept.\",\n      \"line\": 338\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Graffiti walk and offense bug\",\n    \"Flyer art review and approval\",\n    \"Great Bole shadow experiment drop\",\n    \"Weekly selftest timer alarm triage\",\n    \"Pipeline queues and account transfer\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I didn't get to see the actions taken on the Great Bole shadow walk.\",\n    \"line\": 27\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"All convor round 2 are superior, accept. PekoPeko round2 superior, accept. Neebray round 2 accept.\",\n      \"line\": 338\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Done: each of the nine stations now has a yellow text label floating on the map, just above it, with its number, name and a one-line hint (for example \\\"4 GALLERY: every mark, vanilla filth in front\\\"). They are on ArchBig now; no reload needed.\",\n      \"line\": 430\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"It's time to do the account transfer, you're about to perish!\",\n      \"line\": 560\n    }\n  ],\n  \"project_state\": \"The automated RimWorld mod pipeline is running multiple mods in parallel under low account quota—accepting and installing updated flyer art, dropping the Great Bole shadow experiment, and advancing Graffiti through an in-game walk to one remaining offense bug—while queueing deferred fixes and builds for an imminent account switch from lukas to steven.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9ec921f00327d1eb116126cecc28e5cb38a09808258a5ecbd6bcb68e91f7f070",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Please make sure to mark stations in the future in text, as well as outstanding issues that can be tested there.",
+    "line": 444
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "A failed-timer alarm had been ringing about every 11 minutes since early this morning; I found the cause, stopped the alarm and filed the fix.",
+    "line": 147
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I need you to mark the different galleries on the map in text. Coordinates don't help me.",
+    "line": 414
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All convor round 2 are superior, accept. PekoPeko round2 superior, accept. Neebray round 2 accept.",
+    "line": 338
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 25,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti walk and offense bug",
+   "Flyer art review and approval",
+   "Great Bole shadow experiment drop",
+   "Weekly selftest timer alarm triage",
+   "Pipeline queues and account transfer"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I didn't get to see the actions taken on the Great Bole shadow walk.",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "All convor round 2 are superior, accept. PekoPeko round2 superior, accept. Neebray round 2 accept.",
+    "line": 338
+   },
+   {
+    "who": "agent",
+    "text": "Done: each of the nine stations now has a yellow text label floating on the map, just above it, with its number, name and a one-line hint (for example \"4 GALLERY: every mark, vanilla filth in front\"). They are on ArchBig now; no reload needed.",
+    "line": 430
+   },
+   {
+    "who": "user",
+    "text": "It's time to do the account transfer, you're about to perish!",
+    "line": 560
+   }
+  ],
+  "project_state": "The automated RimWorld mod pipeline is running multiple mods in parallel under low account quota—accepting and installing updated flyer art, dropping the Great Bole shadow experiment, and advancing Graffiti through an in-game walk to one remaining offense bug—while queueing deferred fixes and builds for an imminent account switch from lukas to steven."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:24:16-0800",
+ "seconds": 110.8,
+ "state": "good"
+}

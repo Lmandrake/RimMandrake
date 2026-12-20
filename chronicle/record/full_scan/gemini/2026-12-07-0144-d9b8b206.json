@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-0144-d9b8b206",
+ "record_path": "conversations/2026-12-07-0144-d9b8b206.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:33:55-0800",
+   "seconds": 56.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5d0c337fc27b5aedb8675371901ee7bc5d4a25c2f639d1eaf5efed431b7a9117",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **sc_art_skill and sc_temperament:** the scene repairs were real. Their records named the failing run in a field the exit reader does not read, so I added proper planted readings that point at real FAIL runs.\",\n      \"line\": 140\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- The refusal also raised REFUSAL_NOTHING_COULD_EVER_PASS on Graffiti 0.1.0 (4 refused verdicts in 24 hours). My refused advance was one of the four.\",\n      \"line\": 151\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Records published at 1aa623cebf. Now the road back for sc_gallery.\",\n      \"line\": 115\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Graffiti visit 2 failure triage\",\n    \"Repairing test and exit records\",\n    \"Inspecting 64px gallery art textures\",\n    \"Filing crimson smear trace item\",\n    \"Conductor walk brief routing conflict\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Judging the judge: viewing the four refused textures at 64 px beside passing siblings.\",\n      \"line\": 70\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The owner answered at about 6:00 PM (\\\"Let graffiti continue.\\\"): his pass stands and the Conductor already moved Graffiti to the walk brief. Reading the note on my item.\",\n      \"line\": 123\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"After the record repairs, `maturation.py next` named only sc_gallery as not met. My `advance --to offline_build` was refused because the record already stood at the walk brief, and it changed nothing.\",\n      \"line\": 147\n    }\n  ],\n  \"project_state\": \"The Graffiti mod (0.1.0) has had its visit 2 failure records repaired and was moved to the walk brief on the owner's ruling, leaving four low-readability gallery textures deferred to a next-version redraw, an open crimson-smear trace item, and a 4-refusal alert for the Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7b122c8681b548895a76b884587d4848e76ae853d57a97bcd3f0514064634582",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **sc_art_skill and sc_temperament:** the scene repairs were real. Their records named the failing run in a field the exit reader does not read, so I added proper planted readings that point at real FAIL runs.",
+    "line": 140
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The refusal also raised REFUSAL_NOTHING_COULD_EVER_PASS on Graffiti 0.1.0 (4 refused verdicts in 24 hours). My refused advance was one of the four.",
+    "line": 151
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Records published at 1aa623cebf. Now the road back for sc_gallery.",
+    "line": 115
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti visit 2 failure triage",
+   "Repairing test and exit records",
+   "Inspecting 64px gallery art textures",
+   "Filing crimson smear trace item",
+   "Conductor walk brief routing conflict"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Judging the judge: viewing the four refused textures at 64 px beside passing siblings.",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "The owner answered at about 6:00 PM (\"Let graffiti continue.\"): his pass stands and the Conductor already moved Graffiti to the walk brief. Reading the note on my item.",
+    "line": 123
+   },
+   {
+    "who": "agent",
+    "text": "After the record repairs, `maturation.py next` named only sc_gallery as not met. My `advance --to offline_build` was refused because the record already stood at the walk brief, and it changed nothing.",
+    "line": 147
+   }
+  ],
+  "project_state": "The Graffiti mod (0.1.0) has had its visit 2 failure records repaired and was moved to the walk brief on the owner's ruling, leaving four low-readability gallery textures deferred to a next-version redraw, an open crimson-smear trace item, and a 4-refusal alert for the Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:33:55-0800",
+ "seconds": 56.4,
+ "state": "good"
+}

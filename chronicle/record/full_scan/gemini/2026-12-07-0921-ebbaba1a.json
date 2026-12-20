@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-0921-ebbaba1a",
+ "record_path": "conversations/2026-12-07-0921-ebbaba1a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:50:15-0800",
+   "seconds": 82.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "68ae96fda09fa7b4c01eb1c6cfa80a5ff949ab894abd1dc1f64536666b81c671",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"So that a later fix needs no hand, I filed `RIMMANDRAKE_RESTART_GEMINI_WORKER_ITSELF_WHEN_ITS_CODE_CHANGES` for Gemini, with its acceptance test, and published it (`7f500de7b8`).\", \"line\": 249},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Ignition is moving again: I found a second cause of its wait, corrected the stored record by hand, and the 4:43 AM PST tick launched its certificate rerun.\", \"line\": 370},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Why Work Desktop jobs failed:** since 09:43 on 2026-12-06 all 20 slot jobs there failed with \\\"slot sync failed\\\". Each slot's `git fetch` from GitHub timed out after 300 s and started over from zero.\", \"line\": 239},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The Ignition fix held on a real tick: at 2:15 AM PST, with no other run live on Ignition, the tick read it `launched` instead of `stopped`. It started the certificate rerun that spends no tokens; a fresh card look follows it. I closed the direct line with that reading.\", \"line\": 102}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 75,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight Conductor pipeline monitoring\",\n  \"Ignition pipeline wait and gate fixes\",\n  \"FlowWorks 0.2.0 in-game visit progress\",\n  \"Work Desktop Gemini worker routing\",\n  \"Ticket lane alarms and account capacity\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am at keyboard. How can I help?\",\n  \"line\": 481\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Ignition is moving again: I found a second cause of its wait, corrected the stored record by hand, and the 4:43 AM PST tick launched its certificate rerun.\", \"line\": 370},\n  {\"who\": \"user\", \"text\": \"I am at keyboard. How can I help?\", \"line\": 481},\n  {\"who\": \"agent\", \"text\": \"Correction first: the Utility Creatures questions I named are not waiting for you. All five asks in that mod's record are answered, and the mod is already at its in-game stage. The ticket lane's status line that said otherwise is stale, and I repeated it without checking the record.\", \"line\": 494}\n ],\n \"project_state\": \"The project's automated multi-agent pipeline is running overnight to advance several RimWorld mods (including FlowWorks, Ignition, Pyrelands, Utility Creatures, and Gimme Some Slack), steadily clearing mod faults and pipeline snags while contending with tight account capacity and a Work Desktop worker needing a fresh restart.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dc47eca2b0eea42a82b2081598ac8ddd32b1376f16c37efeafa19bfdb1e3a910",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "So that a later fix needs no hand, I filed `RIMMANDRAKE_RESTART_GEMINI_WORKER_ITSELF_WHEN_ITS_CODE_CHANGES` for Gemini, with its acceptance test, and published it (`7f500de7b8`).",
+    "line": 249
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Ignition is moving again: I found a second cause of its wait, corrected the stored record by hand, and the 4:43 AM PST tick launched its certificate rerun.",
+    "line": 370
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Why Work Desktop jobs failed:** since 09:43 on 2026-12-06 all 20 slot jobs there failed with \"slot sync failed\". Each slot's `git fetch` from GitHub timed out after 300 s and started over from zero.",
+    "line": 239
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Ignition fix held on a real tick: at 2:15 AM PST, with no other run live on Ignition, the tick read it `launched` instead of `stopped`. It started the certificate rerun that spends no tokens; a fresh card look follows it. I closed the direct line with that reading.",
+    "line": 102
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 15,
+   "pipeline": 75,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Overnight Conductor pipeline monitoring",
+   "Ignition pipeline wait and gate fixes",
+   "FlowWorks 0.2.0 in-game visit progress",
+   "Work Desktop Gemini worker routing",
+   "Ticket lane alarms and account capacity"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at keyboard. How can I help?",
+   "line": 481
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Ignition is moving again: I found a second cause of its wait, corrected the stored record by hand, and the 4:43 AM PST tick launched its certificate rerun.",
+    "line": 370
+   },
+   {
+    "who": "user",
+    "text": "I am at keyboard. How can I help?",
+    "line": 481
+   },
+   {
+    "who": "agent",
+    "text": "Correction first: the Utility Creatures questions I named are not waiting for you. All five asks in that mod's record are answered, and the mod is already at its in-game stage. The ticket lane's status line that said otherwise is stale, and I repeated it without checking the record.",
+    "line": 494
+   }
+  ],
+  "project_state": "The project's automated multi-agent pipeline is running overnight to advance several RimWorld mods (including FlowWorks, Ignition, Pyrelands, Utility Creatures, and Gimme Some Slack), steadily clearing mod faults and pipeline snags while contending with tight account capacity and a Work Desktop worker needing a fresh restart."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:50:15-0800",
+ "seconds": 82.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1827-3dab9aa3",
+ "record_path": "conversations/2026-12-06-1827-3dab9aa3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:20:02-0800",
+   "seconds": 60.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cd93683f86b43ceb01d1326593531d1c2acca8262d4afe26550426e72f5f1618",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Published `06c12be02adc`. The door left one FORM note: could_not_look_lint calls the existing `_file_entry` except \\\"NEW\\\" because my insertion moved its line. Repairing it.\",\n      \"line\": 110\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Today another run's red holds the tip check back (`selftest_launch_wait_and_deploy.py`). Until then FlowWorks keeps waiting at the move into the blind challenge.\",\n      \"line\": 153\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I fixed the cause of the FlowWorks refusal and closed the item. The refusal was not a FlowWorks fault: FlowWorks's certificate passes in a clean clone at the same commit, and the fault was in how the dispatch clone holds files.\",\n      \"line\": 145\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks certificate refusal\",\n    \"dispatch clone file pinning\",\n    \"verified_pointer.py fix and tests\",\n    \"could_not_look_lint allowlist update\",\n    \"fresh reader and lesson filing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Claim landed. Root cause in progress: the dispatch clone's certificate refuses while a clean tree passes; the dispatch tree has uncommitted edits to FlowWorks selftests.\",\n      \"line\": 33\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Published `06c12be02adc`. The door left one FORM note: could_not_look_lint calls the existing `_file_entry` except \\\"NEW\\\" because my insertion moved its line. Repairing it.\",\n      \"line\": 110\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I fixed the cause of the FlowWorks refusal and closed the item. The refusal was not a FlowWorks fault: FlowWorks's certificate passes in a clean clone at the same commit, and the fault was in how the dispatch clone holds files.\",\n      \"line\": 145\n    }\n  ],\n  \"project_state\": \"The RimMandrake pipeline is running autonomous detached-helper repair jobs with automated certification, publish-door checks, and fresh-reader reviews, though an unrelated red selftest (`selftest_launch_wait_and_deploy.py`) is holding back the dispatch clone's tip check and delaying FlowWorks's move into the blind challenge.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "20607bd16fefb096a1934f08aa9154f006f14914b5fd66590585e2ba2525a701",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Published `06c12be02adc`. The door left one FORM note: could_not_look_lint calls the existing `_file_entry` except \"NEW\" because my insertion moved its line. Repairing it.",
+    "line": 110
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Today another run's red holds the tip check back (`selftest_launch_wait_and_deploy.py`). Until then FlowWorks keeps waiting at the move into the blind challenge.",
+    "line": 153
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the cause of the FlowWorks refusal and closed the item. The refusal was not a FlowWorks fault: FlowWorks's certificate passes in a clean clone at the same commit, and the fault was in how the dispatch clone holds files.",
+    "line": 145
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks certificate refusal",
+   "dispatch clone file pinning",
+   "verified_pointer.py fix and tests",
+   "could_not_look_lint allowlist update",
+   "fresh reader and lesson filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claim landed. Root cause in progress: the dispatch clone's certificate refuses while a clean tree passes; the dispatch tree has uncommitted edits to FlowWorks selftests.",
+    "line": 33
+   },
+   {
+    "who": "agent",
+    "text": "Published `06c12be02adc`. The door left one FORM note: could_not_look_lint calls the existing `_file_entry` except \"NEW\" because my insertion moved its line. Repairing it.",
+    "line": 110
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the cause of the FlowWorks refusal and closed the item. The refusal was not a FlowWorks fault: FlowWorks's certificate passes in a clean clone at the same commit, and the fault was in how the dispatch clone holds files.",
+    "line": 145
+   }
+  ],
+  "project_state": "The RimMandrake pipeline is running autonomous detached-helper repair jobs with automated certification, publish-door checks, and fresh-reader reviews, though an unrelated red selftest (`selftest_launch_wait_and_deploy.py`) is holding back the dispatch clone's tip check and delaying FlowWorks's move into the blind challenge."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:20:02-0800",
+ "seconds": 60.5,
+ "state": "good"
+}

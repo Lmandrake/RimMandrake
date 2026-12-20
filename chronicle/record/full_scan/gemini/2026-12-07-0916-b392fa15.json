@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-0916-b392fa15",
+ "record_path": "conversations/2026-12-07-0916-b392fa15.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:48:53-0800",
+   "seconds": 43.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f34e2e63996ef87486a3a2373fa47911098188591e5111c2f511dda5f9d0b646",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I couldn't tell whether SteveDesktop's runner clone has `31be7c94a4`. My ssh path guess for the clone was wrong.\",\n      \"line\": 208\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 15,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RIMWORLD_VERSION_OFF alarm triage\",\n    \"SteveDesktop mod list restore bug\",\n    \"RimWorld 1.7 Workshop mod versions\",\n    \"SteveDesktop runner clone verification\",\n    \"RimFlow Operations headless alarm run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796634978]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The `RIMWORLD_VERSION_OFF` alarm is real and its cause is fixed on `origin/main`. It hasn't cleared yet, because I couldn't confirm the fix has reached SteveDesktop.\",\n      \"line\": 201\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"4. **Fix:** nothing for me to change here, so I left it. The fix is already landed. Adding the mods to `workshop_measured` would hide the alarm with no 1.7 evidence.\",\n      \"line\": 206\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I couldn't tell whether SteveDesktop's runner clone has `31be7c94a4`. My ssh path guess for the clone was wrong. I put this on `OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ` as a note. If the alarm rings again after the next job ends, the next step is to read that clone for the commit.\",\n      \"line\": 208\n    }\n  ],\n  \"project_state\": \"The project is on RimWorld 1.7.5028 with an automated RimFlow operations and test-queue pipeline running active jobs on SteveDesktop, while a landed fix for an old 1.6 mod list restore alarm awaits confirmation on the SteveDesktop runner clone.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9accd633924ecb2e0e74454bd37daca840d30abcbd0217fd8d0f410294e96bfe",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I couldn't tell whether SteveDesktop's runner clone has `31be7c94a4`. My ssh path guess for the clone was wrong.",
+    "line": 208
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "RIMWORLD_VERSION_OFF alarm triage",
+   "SteveDesktop mod list restore bug",
+   "RimWorld 1.7 Workshop mod versions",
+   "SteveDesktop runner clone verification",
+   "RimFlow Operations headless alarm run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796634978]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The `RIMWORLD_VERSION_OFF` alarm is real and its cause is fixed on `origin/main`. It hasn't cleared yet, because I couldn't confirm the fix has reached SteveDesktop.",
+    "line": 201
+   },
+   {
+    "who": "agent",
+    "text": "4. **Fix:** nothing for me to change here, so I left it. The fix is already landed. Adding the mods to `workshop_measured` would hide the alarm with no 1.7 evidence.",
+    "line": 206
+   },
+   {
+    "who": "agent",
+    "text": "I couldn't tell whether SteveDesktop's runner clone has `31be7c94a4`. My ssh path guess for the clone was wrong. I put this on `OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ` as a note. If the alarm rings again after the next job ends, the next step is to read that clone for the commit.",
+    "line": 208
+   }
+  ],
+  "project_state": "The project is on RimWorld 1.7.5028 with an automated RimFlow operations and test-queue pipeline running active jobs on SteveDesktop, while a landed fix for an old 1.6 mod list restore alarm awaits confirmation on the SteveDesktop runner clone."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:48:53-0800",
+ "seconds": 43.1,
+ "state": "good"
+}

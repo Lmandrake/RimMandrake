@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-0034-0645e9bb",
+ "record_path": "conversations/2026-12-07-0034-0645e9bb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:32:02-0800",
+   "seconds": 103.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2bbb7a4fe88bcd6625fef8eae6f53126e0478935b27c9be9d5d3e6871ae8b30b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"I filed this for Gemini with that evidence: the look verdict gets separate classes for \\\"could not look\\\", \\\"later stage\\\", \\\"bar flawed\\\" and \\\"polish\\\", and only a real refusal starts a fixer. I have not counted how many of the 24 fall in each class; that count is part of the job.\", \"line\": 808},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- **The gate:** it now takes the Conductor window's own decision to pass a stage exit. A helper, a steward run and the tick are still refused. The test shows all three cases, and eight related gate tests still pass.\", \"line\": 792},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Fix that NOW, permanently, in our process. Second, you as the Conductor AGAIN knew the right answer and should not have been waiting on me. I am not a crutch for responsibility. You must have evidence that I am required due to my insights, abilities, knowledge, or brain power.\", \"line\": 773},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Done, and published (`9feddb8a7e`). FlowWorks 0.2.0 and Utility Creatures 0.1.0 are both at in-game acceptance, advanced as my call.\", \"line\": 789}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 5, \"pipeline\": 85, \"hardware\": 10, \"other\": 0},\n \"topics\": [\n  \"Slow git and publish door fixes\",\n  \"Opus-to-Gemini shift and account pacing\",\n  \"Judge context bloat and verdict classes\",\n  \"Conductor autonomy and mod stage advances\",\n  \"Archmagi load and Dispatcher incident fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"If there are any rulings that would help right now, or walks, or reviews, I am here at keyboard.\",\n  \"line\": 675\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"You are using a lot of opus and sonnet runs again! Please leverage Gemini more, unless you MUST use Opus for an evidence-based reason.\", \"line\": 659},\n  {\"who\": \"agent\", \"text\": \"- **The judge started at 719,000 tokens.** The prepared judge was clean at 4,151 tokens. The work packet the program then sent was 1.27 million characters, so the context read 719k before the judge had opened one file.\", \"line\": 344},\n  {\"who\": \"user\", \"text\": \"You didn't need me for this. You are Conductor and you act for me. You need evidence that I can do much better than you, and you yourself recognized it already should pass. Of course it should pass. Modify yourself to understand this more please, and do so without ceremony. Just do it now.\", \"line\": 773}\n ],\n \"project_state\": \"Multiple RimWorld mods are reaching late acceptance stages (Graffiti at the walk brief; Pyrelands, FlowWorks, and Utility Creatures at in-game acceptance; WreckedMachines and Explosive Knockback held on machinery bugs), while the automated RimFlow pipeline is being actively repaired for Archmagi load spikes, judge context and verdict bugs, and Claude-to-Gemini quota pacing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f680c4d90572b1812ad83fea1f7521740796f60966e894a5c65fdb16be24f14a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I filed this for Gemini with that evidence: the look verdict gets separate classes for \"could not look\", \"later stage\", \"bar flawed\" and \"polish\", and only a real refusal starts a fixer. I have not counted how many of the 24 fall in each class; that count is part of the job.",
+    "line": 808
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **The gate:** it now takes the Conductor window's own decision to pass a stage exit. A helper, a steward run and the tick are still refused. The test shows all three cases, and eight related gate tests still pass.",
+    "line": 792
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Fix that NOW, permanently, in our process. Second, you as the Conductor AGAIN knew the right answer and should not have been waiting on me. I am not a crutch for responsibility. You must have evidence that I am required due to my insights, abilities, knowledge, or brain power.",
+    "line": 773
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Done, and published (`9feddb8a7e`). FlowWorks 0.2.0 and Utility Creatures 0.1.0 are both at in-game acceptance, advanced as my call.",
+    "line": 789
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 85,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Slow git and publish door fixes",
+   "Opus-to-Gemini shift and account pacing",
+   "Judge context bloat and verdict classes",
+   "Conductor autonomy and mod stage advances",
+   "Archmagi load and Dispatcher incident fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "If there are any rulings that would help right now, or walks, or reviews, I am here at keyboard.",
+   "line": 675
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are using a lot of opus and sonnet runs again! Please leverage Gemini more, unless you MUST use Opus for an evidence-based reason.",
+    "line": 659
+   },
+   {
+    "who": "agent",
+    "text": "- **The judge started at 719,000 tokens.** The prepared judge was clean at 4,151 tokens. The work packet the program then sent was 1.27 million characters, so the context read 719k before the judge had opened one file.",
+    "line": 344
+   },
+   {
+    "who": "user",
+    "text": "You didn't need me for this. You are Conductor and you act for me. You need evidence that I can do much better than you, and you yourself recognized it already should pass. Of course it should pass. Modify yourself to understand this more please, and do so without ceremony. Just do it now.",
+    "line": 773
+   }
+  ],
+  "project_state": "Multiple RimWorld mods are reaching late acceptance stages (Graffiti at the walk brief; Pyrelands, FlowWorks, and Utility Creatures at in-game acceptance; WreckedMachines and Explosive Knockback held on machinery bugs), while the automated RimFlow pipeline is being actively repaired for Archmagi load spikes, judge context and verdict bugs, and Claude-to-Gemini quota pacing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:32:02-0800",
+ "seconds": 103.2,
+ "state": "good"
+}

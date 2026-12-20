@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-24-2045-38eac3ff",
+ "record_path": "conversations/2026-11-24-2045-38eac3ff.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:31:03-0800",
+   "seconds": 896.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "b4bef7699d765bde99370dd15b0b2c58cba37f9ffdd436670359ec86e30df8f0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I also corrected its \\\"no line has a ticket\\\" to say that older tickets are parked with a wait.\", \"line\": 195},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Terrible behavior for a locker...\", \"line\": 84},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The integration line is landed and the item has its wait.\", \"line\": 184}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 75,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Gun locker content visibility\",\n    \"Explosive Knockback compatibility\",\n    \"Full mod list investigation\",\n    \"Integration phase deferral\",\n    \"Ticket parking and documentation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only turn is a program-generated Shape-stage launch brief for a detached helper.\",\n    \"line\": 103\n  },\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"Terrible behavior for a locker... and I note you ruled to keep the guns safe within the locker [confirm this].\", \"line\": 84},\n    {\"who\": \"agent\", \"text\": \"The date is my recheck guess, not a schedule.\", \"line\": 192},\n    {\"who\": \"agent\", \"text\": \"I stopped an offline search for that mod unfinished, because nobody works these lines before the phase opens.\", \"line\": 193}\n  ],\n  \"project_state\": \"The locker discrepancy remained unresolved and outside the current release scope; the agent documented it and parked its ticket until integration opens.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "95881a57abd98ca13e2471ace24af7f4947900f8a2e05a83d18ada5b4ea74907",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I also corrected its \"no line has a ticket\" to say that older tickets are parked with a wait.",
+    "line": 195
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Terrible behavior for a locker...",
+    "line": 84
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The integration line is landed and the item has its wait.",
+    "line": 184
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gun locker content visibility",
+   "Explosive Knockback compatibility",
+   "Full mod list investigation",
+   "Integration phase deferral",
+   "Ticket parking and documentation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only turn is a program-generated Shape-stage launch brief for a detached helper.",
+   "line": 103
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Terrible behavior for a locker... and I note you ruled to keep the guns safe within the locker [confirm this].",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "The date is my recheck guess, not a schedule.",
+    "line": 192
+   },
+   {
+    "who": "agent",
+    "text": "I stopped an offline search for that mod unfinished, because nobody works these lines before the phase opens.",
+    "line": 193
+   }
+  ],
+  "project_state": "The locker discrepancy remained unresolved and outside the current release scope; the agent documented it and parked its ticket until integration opens."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:31:03-0800",
+ "seconds": 896.7,
+ "state": "good"
+}

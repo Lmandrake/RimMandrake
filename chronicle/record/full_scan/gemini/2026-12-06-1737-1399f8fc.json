@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1737-1399f8fc",
+ "record_path": "conversations/2026-12-06-1737-1399f8fc.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:15:39-0800",
+   "seconds": 57.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c71f24716afec134652c9dd25d93797de77b7e95fea4b07a8bebe3158aafbf1e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"My script cut its JSON output short, so I'm fixing that and running the read again.\", \"line\": 113},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The save's header lacks Ignition, so `walk_stage.py` would refuse to load the save and ask for a rebuild. I'll stage by hand instead: write the mod list, launch, then load through the bridge.\", \"line\": 79},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The look is ready on ArchSmall. The game is up and paused, with no hostiles and the camera on the greatbole.\", \"line\": 144}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"staging greatbole crown shadow look\",\n  \"ArchSmall mod deployment and backup\",\n  \"manual save staging via bridge\",\n  \"Baroque Biomes Ignition dependency cycle\",\n  \"visual inspection of crown shadows\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The save's header lacks Ignition, so `walk_stage.py` would refuse to load the save and ask for a rebuild. I'll stage by hand instead: write the mod list, launch, then load through the bridge.\",\n   \"line\": 79\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The look is ready on ArchSmall. The game is up and paused, with no hostiles and the camera on the greatbole.\",\n   \"line\": 144\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **New fault:** Baroque Biomes and Ignition each require the other and each loads after the other, so the load order has a cycle. Today's Pyrelands build (74758fafc05) caused it. I filed it for the Pyrelands work as `RIMMANDRAKE_BREAK_BIOMES_IGNITION_DEPENDENCY_CYCLE`.\",\n   \"line\": 154\n  }\n ],\n \"project_state\": \"The greatbole crown shadow experiment is live and staged for visual inspection on ArchSmall with today's mod build, while today's Pyrelands build introduced a circular dependency between Baroque Biomes and Ignition that was logged as a new fault.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "38fc8a9962ad9c4faeeceb66eee5f24b97b3722e7cdf9fb27c939de5078f29fa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "My script cut its JSON output short, so I'm fixing that and running the read again.",
+    "line": 113
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The save's header lacks Ignition, so `walk_stage.py` would refuse to load the save and ask for a rebuild. I'll stage by hand instead: write the mod list, launch, then load through the bridge.",
+    "line": 79
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The look is ready on ArchSmall. The game is up and paused, with no hostiles and the camera on the greatbole.",
+    "line": 144
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "staging greatbole crown shadow look",
+   "ArchSmall mod deployment and backup",
+   "manual save staging via bridge",
+   "Baroque Biomes Ignition dependency cycle",
+   "visual inspection of crown shadows"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The save's header lacks Ignition, so `walk_stage.py` would refuse to load the save and ask for a rebuild. I'll stage by hand instead: write the mod list, launch, then load through the bridge.",
+    "line": 79
+   },
+   {
+    "who": "agent",
+    "text": "The look is ready on ArchSmall. The game is up and paused, with no hostiles and the camera on the greatbole.",
+    "line": 144
+   },
+   {
+    "who": "agent",
+    "text": "- **New fault:** Baroque Biomes and Ignition each require the other and each loads after the other, so the load order has a cycle. Today's Pyrelands build (74758fafc05) caused it. I filed it for the Pyrelands work as `RIMMANDRAKE_BREAK_BIOMES_IGNITION_DEPENDENCY_CYCLE`.",
+    "line": 154
+   }
+  ],
+  "project_state": "The greatbole crown shadow experiment is live and staged for visual inspection on ArchSmall with today's mod build, while today's Pyrelands build introduced a circular dependency between Baroque Biomes and Ignition that was logged as a new fault."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:15:39-0800",
+ "seconds": 57.7,
+ "state": "good"
+}

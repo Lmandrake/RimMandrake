@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1816-bd4cfaf1",
+ "record_path": "conversations/2026-12-06-1816-bd4cfaf1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:18:10-0800",
+   "seconds": 49.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4418a0c31309fc9c877d32586d9a00e3cca391bcd7379c348500c9e29ba749e0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Machine Looks coverage judge review\",\n  \"Second reader grading refusal criteria\",\n  \"Acceptance test scene coverage gaps\",\n  \"Machine gauges, signs, and turret parts\",\n  \"Gimme Some Slack integration rules\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The tree's accept example of a no-power sign over a Gimme Some Slack battery is impossible in vanilla. A scene written from it would fail a correct mod.\",\n   \"line\": 43\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Answer `grades`, exactly one per refusal, in order.\",\n   \"line\": 311\n  }\n ],\n \"project_state\": \"The Machine Looks mod has no code yet and is undergoing automated coverage-judge and second-reader review of its concept tree and test scenes, while Gimme Some Slack, FlowWorks, and the shared StylePickerCore are already built.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "70612cfd98eed14699043d68323f2facc9fae4d7e7dda9fe522dfcf9fbee1343",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Machine Looks coverage judge review",
+   "Second reader grading refusal criteria",
+   "Acceptance test scene coverage gaps",
+   "Machine gauges, signs, and turret parts",
+   "Gimme Some Slack integration rules"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "The tree's accept example of a no-power sign over a Gimme Some Slack battery is impossible in vanilla. A scene written from it would fail a correct mod.",
+    "line": 43
+   },
+   {
+    "who": "user",
+    "text": "Answer `grades`, exactly one per refusal, in order.",
+    "line": 311
+   }
+  ],
+  "project_state": "The Machine Looks mod has no code yet and is undergoing automated coverage-judge and second-reader review of its concept tree and test scenes, while Gimme Some Slack, FlowWorks, and the shared StylePickerCore are already built."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:18:10-0800",
+ "seconds": 49.5,
+ "state": "good"
+}

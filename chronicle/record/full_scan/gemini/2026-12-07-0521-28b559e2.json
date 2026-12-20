@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-0521-28b559e2",
+ "record_path": "conversations/2026-12-07-0521-28b559e2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:40:18-0800",
+   "seconds": 81.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fdade5e4b983ae4c866877e107187c7534c67bcadfc329e3748d4942a8705cbc",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"- **Step 2, one hand-off record.** Every component ends with the same small record: who wrote it, which item, what kind of outcome, who receives it, and the next act. A log line addressed to the Conductor stops being the default receiver.\", \"line\": 162},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- `walk_stage.py` now places the station labels at every staging, for a single mod or a joint walk. It landed at `76d77a020e` with nine new tests that failed on the old code and pass on the fix.\", \"line\": 366},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"1 yes. 2 a (already ruled this). 3 b+c (already ruled in previous discussion). [for utility creatures] This is upsetting, I've already provided these answers.\", \"line\": 249},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"station 5: excellent, looks great. station 4: certify, the art does not look like dirt and reads acceptably, no English. Station 2: now makes sense, pass. station 3: pass. all remainders pass, art looks great. full pass!\", \"line\": 378}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline hand-off interface design\",\n  \"Graffiti 0.1.0 walk and tagging\",\n  \"FireHawk east art candidate approval\",\n  \"Walk script station labels fix\",\n  \"Ignition judge loop and FlowWorks\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Start the walk. I do not see a game up right now. Ready for the design talk. Ready for the Utility Creatures designer questions. Show me the firehawk new art to consider.\",\n  \"line\": 114\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"You failed to title the stations and what is needed at each for testing purposes yet again. Permanently modify the human walk preparation script/save to include this from now on, and ensure they are updated with what is being tested now.\", \"line\": 231},\n  {\"who\": \"user\", \"text\": \"station 5: excellent, looks great. station 4: certify, the art does not look like dirt and reads acceptably, no English. Station 2: now makes sense, pass. station 3: pass. all remainders pass, art looks great. full pass!\", \"line\": 378},\n  {\"who\": \"agent\", \"text\": \"Graffiti 0.1.0 is passed and tagged, FireHawk candidate B is installed, and the pipeline hand-off design page is open in front of you for review.\", \"line\": 412}\n ],\n \"project_state\": \"Graffiti 0.1.0 passed its human walk and was tagged and FireHawk's rebuilt east flight art was approved and installed, while the team designed a unified pipeline hand-off architecture and worked through live pipeline and in-game testing issues on Ignition and FlowWorks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9632843d1e67d3e0945601a50c7bc476164a2a384e21b92ab2991a6b04f22aa9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **Step 2, one hand-off record.** Every component ends with the same small record: who wrote it, which item, what kind of outcome, who receives it, and the next act. A log line addressed to the Conductor stops being the default receiver.",
+    "line": 162
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- `walk_stage.py` now places the station labels at every staging, for a single mod or a joint walk. It landed at `76d77a020e` with nine new tests that failed on the old code and pass on the fix.",
+    "line": 366
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "1 yes. 2 a (already ruled this). 3 b+c (already ruled in previous discussion). [for utility creatures] This is upsetting, I've already provided these answers.",
+    "line": 249
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "station 5: excellent, looks great. station 4: certify, the art does not look like dirt and reads acceptably, no English. Station 2: now makes sense, pass. station 3: pass. all remainders pass, art looks great. full pass!",
+    "line": 378
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 20,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline hand-off interface design",
+   "Graffiti 0.1.0 walk and tagging",
+   "FireHawk east art candidate approval",
+   "Walk script station labels fix",
+   "Ignition judge loop and FlowWorks"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Start the walk. I do not see a game up right now. Ready for the design talk. Ready for the Utility Creatures designer questions. Show me the firehawk new art to consider.",
+   "line": 114
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You failed to title the stations and what is needed at each for testing purposes yet again. Permanently modify the human walk preparation script/save to include this from now on, and ensure they are updated with what is being tested now.",
+    "line": 231
+   },
+   {
+    "who": "user",
+    "text": "station 5: excellent, looks great. station 4: certify, the art does not look like dirt and reads acceptably, no English. Station 2: now makes sense, pass. station 3: pass. all remainders pass, art looks great. full pass!",
+    "line": 378
+   },
+   {
+    "who": "agent",
+    "text": "Graffiti 0.1.0 is passed and tagged, FireHawk candidate B is installed, and the pipeline hand-off design page is open in front of you for review.",
+    "line": 412
+   }
+  ],
+  "project_state": "Graffiti 0.1.0 passed its human walk and was tagged and FireHawk's rebuilt east flight art was approved and installed, while the team designed a unified pipeline hand-off architecture and worked through live pipeline and in-game testing issues on Ignition and FlowWorks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:40:18-0800",
+ "seconds": 81.1,
+ "state": "good"
+}

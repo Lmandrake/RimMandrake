@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-2303-8307a32b",
+ "record_path": "conversations/2026-12-06-2303-8307a32b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:27:31-0800",
+   "seconds": 63.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d9cbb3b7069a3b063a271b0bb037a77a4e20e99c319213174fc96ade2a5967c3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Short update: measured how big each flyer draws on the ground and in flight. Now installing the female frames (A over the old art, B as new files).\", \"line\": 71},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Short update: the ordinary screenshot tool writes no file with the game unfocused. I'm switching to the off-screen capture tool, `jawa/artboard_capture`.\", \"line\": 113},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Tests:** `selftest_flyer_size.py` shows 34 pass and 0 fail. The flyer gate, variants, sheet-slots and lock selftests are green, and the flyer size census is ok for all four kinds.\", \"line\": 170}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Female Peko-peko texture variants\",\n  \"Flyer flight size multipliers\",\n  \"Pawn kind def wiring\",\n  \"ArchSmall ground capture verification\",\n  \"Flyer size selftests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Short update: I've settled the wiring (a second Female-only kind for B). Next I'll build the female flight frames and install both variants.\",\n   \"line\": 59\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Short update: the ordinary screenshot tool writes no file with the game unfocused. I'm switching to the off-screen capture tool, `jawa/artboard_capture`.\",\n   \"line\": 113\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both colours of the female Peko-peko are installed and published (`0a3d99d3ee24`), and the item is closed. I never ran or captured flight; the Convor still reads smaller in the air, because the existing size bar caps how far I can enlarge it.\",\n   \"line\": 149\n  }\n ],\n \"project_state\": \"The RimMandrake project is actively publishing flyer art and def updates through a Conductor-driven detached-agent pipeline with ArchSmall verification and green selftests, having just landed both female Peko-peko colour variants and adjusted flyer flight sizes while Convor's airborne scale remains capped by the existing size test limit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e145a876ad12a3e17bf7e9f82adca06b97615ff1166eba27228985597be2d25f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Short update: measured how big each flyer draws on the ground and in flight. Now installing the female frames (A over the old art, B as new files).",
+    "line": 71
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Short update: the ordinary screenshot tool writes no file with the game unfocused. I'm switching to the off-screen capture tool, `jawa/artboard_capture`.",
+    "line": 113
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Tests:** `selftest_flyer_size.py` shows 34 pass and 0 fail. The flyer gate, variants, sheet-slots and lock selftests are green, and the flyer size census is ok for all four kinds.",
+    "line": 170
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 45,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Female Peko-peko texture variants",
+   "Flyer flight size multipliers",
+   "Pawn kind def wiring",
+   "ArchSmall ground capture verification",
+   "Flyer size selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Short update: I've settled the wiring (a second Female-only kind for B). Next I'll build the female flight frames and install both variants.",
+    "line": 59
+   },
+   {
+    "who": "agent",
+    "text": "Short update: the ordinary screenshot tool writes no file with the game unfocused. I'm switching to the off-screen capture tool, `jawa/artboard_capture`.",
+    "line": 113
+   },
+   {
+    "who": "agent",
+    "text": "Both colours of the female Peko-peko are installed and published (`0a3d99d3ee24`), and the item is closed. I never ran or captured flight; the Convor still reads smaller in the air, because the existing size bar caps how far I can enlarge it.",
+    "line": 149
+   }
+  ],
+  "project_state": "The RimMandrake project is actively publishing flyer art and def updates through a Conductor-driven detached-agent pipeline with ArchSmall verification and green selftests, having just landed both female Peko-peko colour variants and adjusted flyer flight sizes while Convor's airborne scale remains capped by the existing size test limit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:27:31-0800",
+ "seconds": 63.6,
+ "state": "good"
+}

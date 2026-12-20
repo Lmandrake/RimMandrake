@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1604-a1343bb3",
+ "record_path": "conversations/2026-12-06-1604-a1343bb3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:12:37-0800",
+   "seconds": 42.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0644effbc750b8020d5f37afa4d9557c94bbed878200863eb9002463db1eab3c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Two mods stand paused [measured]. In `./pipe show`, Explosive Knockback's tick reads \\\"stopped\\\" at the blind challenge stage. The `maturation-20261206010108` incident rang again at 07:58Z and nobody has acknowledged it.\", \"line\": 55},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor scheduled check\",\n  \"Account runway and quota forecast\",\n  \"Paused mods and maturation incident\",\n  \"Owner rulings and queue review\",\n  \"Open ops failures and selftests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796573028]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I ran the 08:00 scheduled check and wrote the report to the Conductor log at `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`. I filed nothing and fixed nothing.\",\n   \"line\": 50\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Two mods stand paused [measured]. In `./pipe show`, Explosive Knockback's tick reads \\\"stopped\\\" at the blind challenge stage. The `maturation-20261206010108` incident rang again at 07:58Z and nobody has acknowledged it.\",\n   \"line\": 55\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"To raise with him first: the flight-frames card. Then the Claude burn he asked to cut. The accounts forecast says work first finds no account on Monday 12-07 at about 9:30 AM PST. [guess ~70%: it is a forecast at today's pace]\",\n   \"line\": 65\n  }\n ],\n \"project_state\": \"The automated pipeline is running with clean canon, ticketed owner rulings, and a daily digest, but two mods remain paused alongside an unacknowledged maturation incident, a failed weekly selftest service, an unclosed timer-repair ticket, and tightening account quota forecast to run out the next morning.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dbe7ab4b00591e692774d5499e98bf6cd81ad009482c68fada089700bda00d47",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two mods stand paused [measured]. In `./pipe show`, Explosive Knockback's tick reads \"stopped\" at the blind challenge stage. The `maturation-20261206010108` incident rang again at 07:58Z and nobody has acknowledged it.",
+    "line": 55
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor scheduled check",
+   "Account runway and quota forecast",
+   "Paused mods and maturation incident",
+   "Owner rulings and queue review",
+   "Open ops failures and selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796573028]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I ran the 08:00 scheduled check and wrote the report to the Conductor log at `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`. I filed nothing and fixed nothing.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "Two mods stand paused [measured]. In `./pipe show`, Explosive Knockback's tick reads \"stopped\" at the blind challenge stage. The `maturation-20261206010108` incident rang again at 07:58Z and nobody has acknowledged it.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "To raise with him first: the flight-frames card. Then the Claude burn he asked to cut. The accounts forecast says work first finds no account on Monday 12-07 at about 9:30 AM PST. [guess ~70%: it is a forecast at today's pace]",
+    "line": 65
+   }
+  ],
+  "project_state": "The automated pipeline is running with clean canon, ticketed owner rulings, and a daily digest, but two mods remain paused alongside an unacknowledged maturation incident, a failed weekly selftest service, an unclosed timer-repair ticket, and tightening account quota forecast to run out the next morning."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:12:37-0800",
+ "seconds": 42.7,
+ "state": "good"
+}

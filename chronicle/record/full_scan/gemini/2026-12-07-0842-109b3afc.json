@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-0842-109b3afc",
+ "record_path": "conversations/2026-12-07-0842-109b3afc.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:47:04-0800",
+   "seconds": 58.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "28e54d8af2991a0e6c29f1ebeda53a4da03cba5d8e11d35a89588f1ea0fdf328",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Building a static check of every bridge call in the 0.2.0 scenes against the declared tool schemas, so the repair catches all invented calls at once, not one per live run.\",\n   \"line\": 68\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Proof reader fixed. Now the mechanical repair of the scene calls in `concept_scenes.py` (screenshot params, `arg=`→real `ProofTank`, empty proof args, pawn spawns/kills, pawn clearing).\",\n   \"line\": 120\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **UNMEASURED:** sc_moat_walkers (the colonist never swam), and sc_swale_soaks. The swale scene never watered the swale. My repair spills water on it, but the game accepts none there.\",\n   \"line\": 384\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**Second pass on ArchBig, after the fixes** [measured]: 49 PASS of the 62 checks.\",\n   \"line\": 382\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks 0.2.0 in-game testing\",\n  \"RimWorld 1.7 swim-grid bug fix\",\n  \"Bridge call schema lint\",\n  \"Test scene and harness repairs\",\n  \"Live ArchBig verification pass\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Building a static check of every bridge call in the 0.2.0 scenes against the declared tool schemas, so the repair catches all invented calls at once, not one per live run.\",\n   \"line\": 68\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The publish door caught a real fault in my LIVE_SLUICE repair: the film write sits before the `try`, so a throw there would leave it unrestored. Moving it inside the `try`.\",\n   \"line\": 321\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks 0.2.0 in-game visit 1 is still not finished and its exit is not met. I left the item open with a `LEFT OPEN:` note that lists what is left, in order.\",\n   \"line\": 372\n  }\n ],\n \"project_state\": \"FlowWorks 0.2.0 is undergoing automated in-game verification on RimWorld 1.7 with 49 of 62 checks now passing after fixing a swim-grid compatibility bug and numerous test-scene faults, while several failing, unmeasured, and unrun checks plus red-run proofs remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dea064ea2ae0172adf2a55c2871af5bf287119c51d1e278773db31017474b732",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Building a static check of every bridge call in the 0.2.0 scenes against the declared tool schemas, so the repair catches all invented calls at once, not one per live run.",
+    "line": 68
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Proof reader fixed. Now the mechanical repair of the scene calls in `concept_scenes.py` (screenshot params, `arg=`→real `ProofTank`, empty proof args, pawn spawns/kills, pawn clearing).",
+    "line": 120
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **UNMEASURED:** sc_moat_walkers (the colonist never swam), and sc_swale_soaks. The swale scene never watered the swale. My repair spills water on it, but the game accepts none there.",
+    "line": 384
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Second pass on ArchBig, after the fixes** [measured]: 49 PASS of the 62 checks.",
+    "line": 382
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 70,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.2.0 in-game testing",
+   "RimWorld 1.7 swim-grid bug fix",
+   "Bridge call schema lint",
+   "Test scene and harness repairs",
+   "Live ArchBig verification pass"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Building a static check of every bridge call in the 0.2.0 scenes against the declared tool schemas, so the repair catches all invented calls at once, not one per live run.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "The publish door caught a real fault in my LIVE_SLUICE repair: the film write sits before the `try`, so a throw there would leave it unrestored. Moving it inside the `try`.",
+    "line": 321
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks 0.2.0 in-game visit 1 is still not finished and its exit is not met. I left the item open with a `LEFT OPEN:` note that lists what is left, in order.",
+    "line": 372
+   }
+  ],
+  "project_state": "FlowWorks 0.2.0 is undergoing automated in-game verification on RimWorld 1.7 with 49 of 62 checks now passing after fixing a swim-grid compatibility bug and numerous test-scene faults, while several failing, unmeasured, and unrun checks plus red-run proofs remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:47:04-0800",
+ "seconds": 58.5,
+ "state": "good"
+}

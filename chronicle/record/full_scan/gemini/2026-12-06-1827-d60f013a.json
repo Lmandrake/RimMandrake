@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1827-d60f013a",
+ "record_path": "conversations/2026-12-06-1827-d60f013a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:20:31-0800",
+   "seconds": 90.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d2b30d1e2abef951331f6442dc3486f4dbf9a4aa3ff243f29c9d32550dbee105",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **Form repairs:** I re-read the Graffiti code-census page (`version/build_state.md`) over the visit-1 mod fixes. I also renamed the bar sources in the test table to `record.json`/`tree.json`. Both were stopping every judge look.\",\n   \"line\": 527\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Same bytes at 60 frames: the artboard render stays blind to most marks regardless of frame count. Reading the `inv_mark_art_set` bar to weigh the judge's second refusal.\",\n   \"line\": 231\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Walk save passes `walk_twins` (9 signs, no aftermath) and every cell is labelled new. Committing the builder, config and look record.\",\n   \"line\": 141\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 45,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti mod acceptance visit\",\n  \"Labelled walk savegame builder\",\n  \"Judge looks and texture findings\",\n  \"Bridge JoyGiverDef support and redeploy\",\n  \"Artboard capture and fight trace\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fight between the mocker and the mocked stopped `safe_advance` (the mod working). Switching the builder to `rimworld/step_game_ticks` and rebuilding.\",\n   \"line\": 80\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Same bytes at 60 frames: the artboard render stays blind to most marks regardless of frame count. Reading the `inv_mark_art_set` bar to weigh the judge's second refusal.\",\n   \"line\": 231\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Graffiti 0.1.0 visit 1 is still not through its exit: 28 of the 30 checks on the test table pass [measured], two fail and one is unresolved. The walk savegame you'll walk now exists.\",\n   \"line\": 518\n  }\n ],\n \"project_state\": \"The Graffiti 0.1.0 mod is in its first in-game acceptance visit with a verified 9-station walk savegame built and 28 of 30 test checks passing, still blocked from exiting by single-texture mark art, an unresolved confrontation check, an artboard capture bug, and pending steward reviews.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "243319f091966b04389ab530f293e0737eb75e21133da04f910729622e0177ec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Form repairs:** I re-read the Graffiti code-census page (`version/build_state.md`) over the visit-1 mod fixes. I also renamed the bar sources in the test table to `record.json`/`tree.json`. Both were stopping every judge look.",
+    "line": 527
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Same bytes at 60 frames: the artboard render stays blind to most marks regardless of frame count. Reading the `inv_mark_art_set` bar to weigh the judge's second refusal.",
+    "line": 231
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Walk save passes `walk_twins` (9 signs, no aftermath) and every cell is labelled new. Committing the builder, config and look record.",
+    "line": 141
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 55,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti mod acceptance visit",
+   "Labelled walk savegame builder",
+   "Judge looks and texture findings",
+   "Bridge JoyGiverDef support and redeploy",
+   "Artboard capture and fight trace"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The fight between the mocker and the mocked stopped `safe_advance` (the mod working). Switching the builder to `rimworld/step_game_ticks` and rebuilding.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "Same bytes at 60 frames: the artboard render stays blind to most marks regardless of frame count. Reading the `inv_mark_art_set` bar to weigh the judge's second refusal.",
+    "line": 231
+   },
+   {
+    "who": "agent",
+    "text": "Graffiti 0.1.0 visit 1 is still not through its exit: 28 of the 30 checks on the test table pass [measured], two fail and one is unresolved. The walk savegame you'll walk now exists.",
+    "line": 518
+   }
+  ],
+  "project_state": "The Graffiti 0.1.0 mod is in its first in-game acceptance visit with a verified 9-station walk savegame built and 28 of 30 test checks passing, still blocked from exiting by single-texture mark art, an unresolved confrontation check, an artboard capture bug, and pending steward reviews."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:20:31-0800",
+ "seconds": 90.0,
+ "state": "good"
+}

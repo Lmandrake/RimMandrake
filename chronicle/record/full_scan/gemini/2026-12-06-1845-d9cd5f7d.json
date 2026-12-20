@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-06-1845-d9cd5f7d",
+ "record_path": "conversations/2026-12-06-1845-d9cd5f7d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:21:42-0800",
+   "seconds": 70.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d71f48a0846603d63c137fabd1f95ccb940ad6ed773660e0edf4d29d86b957a5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 86},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"MachineLooks concept coverage re-judge\",\n  \"proof-scene repair verification\",\n  \"RimWorld fuel gauge and turret checks\",\n  \"refusal contract validation retry\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/MachineLooks, on a re-judge: round 2.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/MachineLooks, on a re-judge: round 2. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- `mcp__rimsage__search_source — drawFuelGaugeInMap`\",\n   \"line\": 76\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n   \"line\": 86\n  }\n ],\n \"project_state\": \"The RimMandrake project is running an automated round-2 coverage re-judge on the MachineLooks mod concept's design leaves and proof scenes after 15 round-1 gaps were patched, with the judge checking RimWorld's source and defs and resubmitting its verdict after a refusal-contract formatting rejection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ec1a99570b5399a7daea546d7e53826b958b8baf11edc40ddaa3af95103f5531",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 86
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "MachineLooks concept coverage re-judge",
+   "proof-scene repair verification",
+   "RimWorld fuel gauge and turret checks",
+   "refusal contract validation retry"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/MachineLooks, on a re-judge: round 2.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/MachineLooks, on a re-judge: round 2. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "- `mcp__rimsage__search_source — drawFuelGaugeInMap`",
+    "line": 76
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 86
+   }
+  ],
+  "project_state": "The RimMandrake project is running an automated round-2 coverage re-judge on the MachineLooks mod concept's design leaves and proof scenes after 15 round-1 gaps were patched, with the judge checking RimWorld's source and defs and resubmitting its verdict after a refusal-contract formatting rejection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:21:42-0800",
+ "seconds": 70.9,
+ "state": "good"
+}
