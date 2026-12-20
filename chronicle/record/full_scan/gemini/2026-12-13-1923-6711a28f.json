@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1923-6711a28f",
+ "record_path": "conversations/2026-12-13-1923-6711a28f.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:41:07-0800",
+   "seconds": 200.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d06b3e99d5c6562bec5f460c72a84e06ac105c628fa4e403c4b90feb02b5ede6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Repair is done and mutation-checked. The selftest was red on the `static_call` hole and is green now. I'm running the neighbouring tests, then publishing.\", \"line\": 71},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- `Bash — git fetch -q origin; git merge-base --is-ancestor 4494a1cfe9c7 origin/main && echo on-m...`\", \"line\": 132},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Repair is done and mutation-checked. The selftest was red on the `static_call` hole and is green now. I'm running the neighbouring tests, then publishing.\", \"line\": 71}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"WreckedMachines test code review\",\n  \"Journey control selftest test gap\",\n  \"Tightening validation static_call check\",\n  \"Walk map builder review pass\",\n  \"Repeated sealed repair prompt loop\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every Lukas turn is a program prompt: turn 1 is the blind code-review packet and turns 2-31 repeat the same sealed-findings repair prompt.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Your judgment is sealed. Repair only your sealed findings now in /home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_WRECKEDMACHINES_IN_GAME_VISIT_ONE_RUN_TWO.det.\", \"line\": 43},\n  {\"who\": \"agent\", \"text\": \"Repair is done and mutation-checked. The selftest was red on the `static_call` hole and is green now. I'm running the neighbouring tests, then publishing.\", \"line\": 71},\n  {\"who\": \"agent\", \"text\": \"4494a1cfe9c7f54bea94873974a3149bacc44bbe\", \"line\": 784}\n ],\n \"project_state\": \"WreckedMachines 0.1.0 is undergoing automated blind code review of its walk-map builder and journey-control validation tests during in-game visit-one runs, where a selftest gap and static_call hole are fixed and published before the review pipeline gets stuck re-sending the same repair prompt 29 more times.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "87b006518226583b028a1e66ab8ae7de3d4f0a68b73ae669e94be234eb286532",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Repair is done and mutation-checked. The selftest was red on the `static_call` hole and is green now. I'm running the neighbouring tests, then publishing.",
+    "line": 71
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- `Bash — git fetch -q origin; git merge-base --is-ancestor 4494a1cfe9c7 origin/main && echo on-m...`",
+    "line": 132
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Repair is done and mutation-checked. The selftest was red on the `static_call` hole and is green now. I'm running the neighbouring tests, then publishing.",
+    "line": 71
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines test code review",
+   "Journey control selftest test gap",
+   "Tightening validation static_call check",
+   "Walk map builder review pass",
+   "Repeated sealed repair prompt loop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is a program prompt: turn 1 is the blind code-review packet and turns 2-31 repeat the same sealed-findings repair prompt.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Your judgment is sealed. Repair only your sealed findings now in /home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_WRECKEDMACHINES_IN_GAME_VISIT_ONE_RUN_TWO.det.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "Repair is done and mutation-checked. The selftest was red on the `static_call` hole and is green now. I'm running the neighbouring tests, then publishing.",
+    "line": 71
+   },
+   {
+    "who": "agent",
+    "text": "4494a1cfe9c7f54bea94873974a3149bacc44bbe",
+    "line": 784
+   }
+  ],
+  "project_state": "WreckedMachines 0.1.0 is undergoing automated blind code review of its walk-map builder and journey-control validation tests during in-game visit-one runs, where a selftest gap and static_call hole are fixed and published before the review pipeline gets stuck re-sending the same repair prompt 29 more times."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:41:07-0800",
+ "seconds": 200.0,
+ "state": "good"
+}

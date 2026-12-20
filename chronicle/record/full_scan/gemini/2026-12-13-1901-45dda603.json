@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1901-45dda603",
+ "record_path": "conversations/2026-12-13-1901-45dda603.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:37:18-0800",
+   "seconds": 54.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "05d79d9c3305453d199ff7a5c94138504ba0bdd2b9ee11dc88a36001e4d3cd95",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Status: build census fixed (live gate now OPEN, published bd5952a3fe); the five plant patches are saved as `git apply`-checked diffs. Waiting on the two analysts while I draft the per-plant page.\",\n      \"line\": 83\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- The ticket is not done. The five plants were not run in a game, because all four games are held. The live visit-1 run is still rehearsing the LeaningScrub range on Steve1 and has not completed a rehearsal yet. The ticket is blocked on that visit's item and refused as files-held.\",\n      \"line\": 162\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- I unblocked the live gate: the build census was stale over a one-sentence description change. It now reads BUILT, and the live gate reads OPEN.\",\n      \"line\": 163\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"LeaningScrub Stage 6 planted faults\",\n    \"Saved-range acceptance check analysis\",\n    \"Unblocking LeaningScrub live gate census\",\n    \"Outcome checker and selftest implementation\",\n    \"Blocked on visit-1 held games\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Status: build census fixed (live gate now OPEN, published bd5952a3fe); the five plant patches are saved as `git apply`-checked diffs. Waiting on the two analysts while I draft the per-plant page.\",\n      \"line\": 83\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- The ticket is not done. The five plants were not run in a game, because all four games are held. The live visit-1 run is still rehearsing the LeaningScrub range on Steve1 and has not completed a rehearsal yet. The ticket is blocked on that visit's item and refused as files-held.\",\n      \"line\": 162\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- No scene can ever catch the route-after-end plant. The game clears the job driver right after marking it ended, and this driver runs nothing in between. A guard check now holds that, and a lesson is filed.\",\n      \"line\": 165\n    }\n  ],\n  \"project_state\": \"LeaningScrub's Stage 6 live gate is back open with five planted-fault diffs, static coverage analysis, and a selftested outcome checker landed, while live in-game verification remains blocked on the concurrent visit-1 acceptance rehearsal holding all four game instances.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "da4f18df06079e7ff17131bf9e970fc8bfb6cc2246e4f40102e845171a9083c0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Status: build census fixed (live gate now OPEN, published bd5952a3fe); the five plant patches are saved as `git apply`-checked diffs. Waiting on the two analysts while I draft the per-plant page.",
+    "line": 83
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The ticket is not done. The five plants were not run in a game, because all four games are held. The live visit-1 run is still rehearsing the LeaningScrub range on Steve1 and has not completed a rehearsal yet. The ticket is blocked on that visit's item and refused as files-held.",
+    "line": 162
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- I unblocked the live gate: the build census was stale over a one-sentence description change. It now reads BUILT, and the live gate reads OPEN.",
+    "line": 163
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LeaningScrub Stage 6 planted faults",
+   "Saved-range acceptance check analysis",
+   "Unblocking LeaningScrub live gate census",
+   "Outcome checker and selftest implementation",
+   "Blocked on visit-1 held games"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: build census fixed (live gate now OPEN, published bd5952a3fe); the five plant patches are saved as `git apply`-checked diffs. Waiting on the two analysts while I draft the per-plant page.",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "- The ticket is not done. The five plants were not run in a game, because all four games are held. The live visit-1 run is still rehearsing the LeaningScrub range on Steve1 and has not completed a rehearsal yet. The ticket is blocked on that visit's item and refused as files-held.",
+    "line": 162
+   },
+   {
+    "who": "agent",
+    "text": "- No scene can ever catch the route-after-end plant. The game clears the job driver right after marking it ended, and this driver runs nothing in between. A guard check now holds that, and a lesson is filed.",
+    "line": 165
+   }
+  ],
+  "project_state": "LeaningScrub's Stage 6 live gate is back open with five planted-fault diffs, static coverage analysis, and a selftested outcome checker landed, while live in-game verification remains blocked on the concurrent visit-1 acceptance rehearsal holding all four game instances."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:37:18-0800",
+ "seconds": 54.9,
+ "state": "good"
+}

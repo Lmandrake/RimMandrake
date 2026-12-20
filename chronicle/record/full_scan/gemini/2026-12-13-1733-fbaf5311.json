@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1733-fbaf5311",
+ "record_path": "conversations/2026-12-13-1733-fbaf5311.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:34:18-0800",
+   "seconds": 83.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1fe8035d442d01476b461ed60ad0be78e067a3c79abdaf7c522fc492b4dade06",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"2. Journeys fixed: components rotting in the open (site) and the check counting its own screenshots (harness); planted runs FAIL as they should.\", \"line\": 807},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The account-end stop order came at 10:01 PST, so I stopped with WreckedMachines visit 1 still open and published a `LEFT OPEN:` note on the item.\", \"line\": 162},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"SUMMARY: WreckedMachines 0.1.0 in-game visit 1 reads exit met: 27 of 27 stage-6 checks PASS on the final build (mod_hash c7aeacb86e), both journeys included, with the labelled walk savegame on ArchBig; only the Conductor's steward confirmation remains.\", \"line\": 774}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"WreckedMachines in-game acceptance testing\",\n  \"Journey test site and harness fixes\",\n  \"Planted fault verification runs\",\n  \"Labelled walk savegame staging\",\n  \"Fresh reader unstamped repair bugfix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both turns are automated prompts: a detached launcher brief (line 12) and a left_open_continue.py continuation (line 176).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The planted run read PASS, which it must not. Checking whether the plant took effect and what happened to the Ancient Component.\", \"line\": 378},\n  {\"who\": \"agent\", \"text\": \"The filing judge refuses the hand-off: the theory is untested and the reader-room transcripts (`fresh-reads-claude-room-*`) are unopened. Opening them now to test the theory.\", \"line\": 698},\n  {\"who\": \"agent\", \"text\": \"1. WreckedMachines visit 1 exit met: 27 of 27 checks PASS, the walk save made, build match 27 of 27.\", \"line\": 806}\n ],\n \"project_state\": \"WreckedMachines 0.1.0 has passed all 27 Stage 6 in-game acceptance checks on its final build with its eight-station walk savegame staged on ArchBig, leaving only the Conductor's steward confirmation and steward fresh reads of two earlier mod fixes before advancing to the owner's walk.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "70a2e8b488a26f04e396ba359b35adc326ed18f724bfdded40e3808965977a2f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. Journeys fixed: components rotting in the open (site) and the check counting its own screenshots (harness); planted runs FAIL as they should.",
+    "line": 807
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The account-end stop order came at 10:01 PST, so I stopped with WreckedMachines visit 1 still open and published a `LEFT OPEN:` note on the item.",
+    "line": 162
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "SUMMARY: WreckedMachines 0.1.0 in-game visit 1 reads exit met: 27 of 27 stage-6 checks PASS on the final build (mod_hash c7aeacb86e), both journeys included, with the labelled walk savegame on ArchBig; only the Conductor's steward confirmation remains.",
+    "line": 774
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines in-game acceptance testing",
+   "Journey test site and harness fixes",
+   "Planted fault verification runs",
+   "Labelled walk savegame staging",
+   "Fresh reader unstamped repair bugfix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both turns are automated prompts: a detached launcher brief (line 12) and a left_open_continue.py continuation (line 176).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The planted run read PASS, which it must not. Checking whether the plant took effect and what happened to the Ancient Component.",
+    "line": 378
+   },
+   {
+    "who": "agent",
+    "text": "The filing judge refuses the hand-off: the theory is untested and the reader-room transcripts (`fresh-reads-claude-room-*`) are unopened. Opening them now to test the theory.",
+    "line": 698
+   },
+   {
+    "who": "agent",
+    "text": "1. WreckedMachines visit 1 exit met: 27 of 27 checks PASS, the walk save made, build match 27 of 27.",
+    "line": 806
+   }
+  ],
+  "project_state": "WreckedMachines 0.1.0 has passed all 27 Stage 6 in-game acceptance checks on its final build with its eight-station walk savegame staged on ArchBig, leaving only the Conductor's steward confirmation and steward fresh reads of two earlier mod fixes before advancing to the owner's walk."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:34:18-0800",
+ "seconds": 83.0,
+ "state": "good"
+}

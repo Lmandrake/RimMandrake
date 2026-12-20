@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1334-2d54ca5a",
+ "record_path": "conversations/2026-12-13-1334-2d54ca5a.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:30:29-0800",
+   "seconds": 93.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "da32f63c2bc9792145537d9179aa68b1d8156fa11cc02544d62013f5a4ac47e4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Lasting fix:** the direct line `RIMMANDRAKE_MAKE_A_GAME_S_SPEED_INDEPENDENT_OF_THE_WINDOWS` holds it: a route that lets the display sleep, a standing frame-rate check, and a repair of `tps_record.py`, whose verdict line printed \\\"OK\\\" at a tenth of the speed.\",\n   \"line\": 59\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **Third repair of one change:** the worker's placement, then the no-pilot-ledger case, now the router's lock read. Each layer only showed once the one above let the launch through, so a fourth is possible.\",\n   \"line\": 553\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **Pyrelands is still stuck, and this is now the worst thing:** it has waited since about 12:55 AM. The 8:24 AM tick again found no free game: Steve1 is on LeaningScrub's rehearsal 40, and Steve2 was held by a test-lane job at five readings in a row. I did not read whose job the latest one is.\",\n   \"line\": 523\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Pyrelands is running again: the tick launched its fixer on SteveDesktop at about 9:05 AM, after roughly 490 minutes of waiting. That confirms the chain of three fixes live. I fixed nothing new this wake.\",\n   \"line\": 595\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 80,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"Autonomous Conductor shift monitoring\",\n  \"Archmagi Windows display sleep throttling\",\n  \"Pyrelands fixer SteveDesktop routing fixes\",\n  \"Owner door spoofing guard\",\n  \"ExplosiveKnockback frame check machine pin\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow seat restart] You are a FRESH Conductor window, seat BENCH: the last one closed out (hard context limit: 400085 tokens >= 400000) and the Dispatcher restarted it; nobody typed this.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I found and fixed the cause of the slow DirectSun rehearsal: Windows switched Archmagi's display off at 3:59:40 AM, and both games there ran at a tenth of their speed until 5:48 AM.\",\n   \"line\": 51\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The line that came through your door at 5:57 AM was not written by you, so I acted on none of it. A Gemini fresh reader working in a scratch clone ran `./door` with its six changed file paths, apparently meaning to land them, and the door recorded the paths as your words.\",\n   \"line\": 154\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pyrelands is running again: the tick launched its fixer on SteveDesktop at about 9:05 AM, after roughly 490 minutes of waiting. That confirms the chain of three fixes live. I fixed nothing new this wake.\",\n   \"line\": 595\n  }\n ],\n \"project_state\": \"The autonomous multi-machine RimWorld mod pipeline is running continuously across Archmagi and SteveDesktop with three mods (Ignition, FlowWorks, GimmeSomeSlack) waiting for the user's walk, several other mods actively progressing through automated checks and fixes after resolving display-sleep throttling and multi-layer routing bugs, and a scheduled account switch approaching.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "704daee04716f12c90563668dd7d1165680635adcfc96d7c9738001a6d6b1fa3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Lasting fix:** the direct line `RIMMANDRAKE_MAKE_A_GAME_S_SPEED_INDEPENDENT_OF_THE_WINDOWS` holds it: a route that lets the display sleep, a standing frame-rate check, and a repair of `tps_record.py`, whose verdict line printed \"OK\" at a tenth of the speed.",
+    "line": 59
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Third repair of one change:** the worker's placement, then the no-pilot-ledger case, now the router's lock read. Each layer only showed once the one above let the launch through, so a fourth is possible.",
+    "line": 553
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Pyrelands is still stuck, and this is now the worst thing:** it has waited since about 12:55 AM. The 8:24 AM tick again found no free game: Steve1 is on LeaningScrub's rehearsal 40, and Steve2 was held by a test-lane job at five readings in a row. I did not read whose job the latest one is.",
+    "line": 523
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands is running again: the tick launched its fixer on SteveDesktop at about 9:05 AM, after roughly 490 minutes of waiting. That confirms the chain of three fixes live. I fixed nothing new this wake.",
+    "line": 595
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 80,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Autonomous Conductor shift monitoring",
+   "Archmagi Windows display sleep throttling",
+   "Pyrelands fixer SteveDesktop routing fixes",
+   "Owner door spoofing guard",
+   "ExplosiveKnockback frame check machine pin"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow seat restart] You are a FRESH Conductor window, seat BENCH: the last one closed out (hard context limit: 400085 tokens >= 400000) and the Dispatcher restarted it; nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I found and fixed the cause of the slow DirectSun rehearsal: Windows switched Archmagi's display off at 3:59:40 AM, and both games there ran at a tenth of their speed until 5:48 AM.",
+    "line": 51
+   },
+   {
+    "who": "agent",
+    "text": "The line that came through your door at 5:57 AM was not written by you, so I acted on none of it. A Gemini fresh reader working in a scratch clone ran `./door` with its six changed file paths, apparently meaning to land them, and the door recorded the paths as your words.",
+    "line": 154
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands is running again: the tick launched its fixer on SteveDesktop at about 9:05 AM, after roughly 490 minutes of waiting. That confirms the chain of three fixes live. I fixed nothing new this wake.",
+    "line": 595
+   }
+  ],
+  "project_state": "The autonomous multi-machine RimWorld mod pipeline is running continuously across Archmagi and SteveDesktop with three mods (Ignition, FlowWorks, GimmeSomeSlack) waiting for the user's walk, several other mods actively progressing through automated checks and fixes after resolving display-sleep throttling and multi-layer routing bugs, and a scheduled account switch approaching."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:30:29-0800",
+ "seconds": 93.2,
+ "state": "good"
+}

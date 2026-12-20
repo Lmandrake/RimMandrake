@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1520-42a2d4f0",
+ "record_path": "conversations/2026-12-13-1520-42a2d4f0.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:32:04-0800",
+   "seconds": 51.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "21c9f1eb0e794512d8f81648619cc7585b7a77db9d12803a7c86d29f424a8f9d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"WreckedMachines `start_three_looks_rows` failed again on the SteveDesktop filler at 10:33Z with \\\"not daylight (hour 6.0)\\\".\", \"line\": 96},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The fold had no new findings, and the one finding that failed again is decided. The commit is published as `ba0a8a409c`.\", \"line\": 93}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"scheduled daily findings judge run\",\n  \"WreckedMachines daylight test failure triage\",\n  \"regrade check skipped after stop\",\n  \"evidence metrics recording and publish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fold is fresh: 0 new, 20 contradictions (all decided in earlier runs), 1 failed-again signature (WreckedMachines \\\"not daylight\\\"). Checking that one against the code now.\",\n   \"line\": 75\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fold had no new findings, and the one finding that failed again is decided. The commit is published as `ba0a8a409c`.\",\n   \"line\": 93\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"JUDGED new=0 contradictions=20 again=1 decided=1 spawned=0 memory=0 regraded=0 published=ba0a8a409c\",\n   \"line\": 101\n  }\n ],\n \"project_state\": \"The automated RimMandrake pipeline is running steadily with no new findings and regrading stopped after 36 clean days, while a live worker is actively porting WreckedMachines validation scenes onto the quiet test range to resolve a recurring daylight start failure.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cd01cec23a9657b9ed585ceb3a98218406c8349e443ef9b7b6fa70f91cd6b51c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "WreckedMachines `start_three_looks_rows` failed again on the SteveDesktop filler at 10:33Z with \"not daylight (hour 6.0)\".",
+    "line": 96
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The fold had no new findings, and the one finding that failed again is decided. The commit is published as `ba0a8a409c`.",
+    "line": 93
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "scheduled daily findings judge run",
+   "WreckedMachines daylight test failure triage",
+   "regrade check skipped after stop",
+   "evidence metrics recording and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fold is fresh: 0 new, 20 contradictions (all decided in earlier runs), 1 failed-again signature (WreckedMachines \"not daylight\"). Checking that one against the code now.",
+    "line": 75
+   },
+   {
+    "who": "agent",
+    "text": "The fold had no new findings, and the one finding that failed again is decided. The commit is published as `ba0a8a409c`.",
+    "line": 93
+   },
+   {
+    "who": "agent",
+    "text": "JUDGED new=0 contradictions=20 again=1 decided=1 spawned=0 memory=0 regraded=0 published=ba0a8a409c",
+    "line": 101
+   }
+  ],
+  "project_state": "The automated RimMandrake pipeline is running steadily with no new findings and regrading stopped after 36 clean days, while a live worker is actively porting WreckedMachines validation scenes onto the quiet test range to resolve a recurring daylight start failure."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:32:04-0800",
+ "seconds": 51.7,
+ "state": "good"
+}

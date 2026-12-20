@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1411-3bc92247",
+ "record_path": "conversations/2026-12-13-1411-3bc92247.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:29:56-0800",
+   "seconds": 40.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "aceba396f961ac284d6da30bec82aa8f98069ebefc3ef051e6cc6297053445b0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- Of 17 jobs in the last 24 hours, 5 died INVALID, all from delivery faults.\",\n      \"line\": 128\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Operations alarm triage\",\n    \"Steve test queue invalid jobs\",\n    \"Codex runway low alarm\",\n    \"Stale companion DLL deploy failure\",\n    \"Graphics jobs stalled until reset\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797171053]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both alarms are real, and neither needs a code change or a new item. I've put my notes on the ledger.\",\n      \"line\": 125\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- Of 17 jobs in the last 24 hours, 5 died INVALID, all from delivery faults.\",\n      \"line\": 128\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- The \\\"only Codex makes graphics\\\" reservation will stall graphics jobs until the reset around Dec 18. Changing that needs a plan decision from the Conductor.\",\n      \"line\": 138\n    }\n  ],\n  \"project_state\": \"The project is running an automated multi-agent pipeline with headless Operations monitoring, where recent test-queue delivery faults are mostly already fixed and Codex quota is intentionally drained to 99% used, moving build and steward work to Gemini while stalling Codex-only graphics jobs until the Dec 18 reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ee2a068b4996a9da01a78dc6bac0b55f667d676950108ab03253cac8816bb50a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Of 17 jobs in the last 24 hours, 5 died INVALID, all from delivery faults.",
+    "line": 128
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Operations alarm triage",
+   "Steve test queue invalid jobs",
+   "Codex runway low alarm",
+   "Stale companion DLL deploy failure",
+   "Graphics jobs stalled until reset"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797171053]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both alarms are real, and neither needs a code change or a new item. I've put my notes on the ledger.",
+    "line": 125
+   },
+   {
+    "who": "agent",
+    "text": "- Of 17 jobs in the last 24 hours, 5 died INVALID, all from delivery faults.",
+    "line": 128
+   },
+   {
+    "who": "agent",
+    "text": "- The \"only Codex makes graphics\" reservation will stall graphics jobs until the reset around Dec 18. Changing that needs a plan decision from the Conductor.",
+    "line": 138
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent pipeline with headless Operations monitoring, where recent test-queue delivery faults are mostly already fixed and Codex quota is intentionally drained to 99% used, moving build and steward work to Gemini while stalling Codex-only graphics jobs until the Dec 18 reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:29:56-0800",
+ "seconds": 40.5,
+ "state": "good"
+}

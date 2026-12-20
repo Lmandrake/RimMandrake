@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1918-1dadf59d",
+ "record_path": "conversations/2026-12-13-1918-1dadf59d.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:39:02-0800",
+   "seconds": 104.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d59d04337600e0da26a8524d846eb235f2c489c665e997c9321f1e047d77616e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Your judgment is sealed. Repair only your sealed findings now in /home/mandrake/rm/runs/clones/RIMMANDRAKE_MARK_FLOWWORKS_MATERIAL_CLASSES_STATIC_LOADED.det.\",\n      \"line\": 46\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Only `-I` hid the user site-packages; rerun without it.\",\n      \"line\": 73\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"c173b4e7a84ceaa96e37a7595d1ec792c459fe1d\",\n      \"line\": 81\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 85,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"blind code review of FlowWorks\",\n    \"StaticConstructorOnStartup DLL lint check\",\n    \"selftest positive control test gap\",\n    \"FlowWorks static asset attribute repair\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the independent fresh reader of a code fix. Read each requested file whole, once, against its\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Your judgment is sealed. Repair only your sealed findings now in /home/mandrake/rm/runs/clones/RIMMANDRAKE_MARK_FLOWWORKS_MATERIAL_CLASSES_STATIC_LOADED.det.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Only field_type_token is checked, on 6 hand-made signatures. Nothing checks read_dll's static-flag filter, token_name, or lint()'s base-chain walk to ASSET_ROOTS.\",\n      \"line\": 35\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Only `-I` hid the user site-packages; rerun without it.\",\n      \"line\": 73\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.2.0 had locked its bars and was undergoing automated blind code review and offline selftest hardening to eliminate StaticConstructorOnStartup load warnings on its DLL.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4474c80c208020b839546150974c3d7a9210b8710669e34829843bd18a20a561",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Your judgment is sealed. Repair only your sealed findings now in /home/mandrake/rm/runs/clones/RIMMANDRAKE_MARK_FLOWWORKS_MATERIAL_CLASSES_STATIC_LOADED.det.",
+    "line": 46
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Only `-I` hid the user site-packages; rerun without it.",
+    "line": 73
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "c173b4e7a84ceaa96e37a7595d1ec792c459fe1d",
+    "line": 81
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 85,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "blind code review of FlowWorks",
+   "StaticConstructorOnStartup DLL lint check",
+   "selftest positive control test gap",
+   "FlowWorks static asset attribute repair"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the independent fresh reader of a code fix. Read each requested file whole, once, against its",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Your judgment is sealed. Repair only your sealed findings now in /home/mandrake/rm/runs/clones/RIMMANDRAKE_MARK_FLOWWORKS_MATERIAL_CLASSES_STATIC_LOADED.det.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "Only field_type_token is checked, on 6 hand-made signatures. Nothing checks read_dll's static-flag filter, token_name, or lint()'s base-chain walk to ASSET_ROOTS.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "Only `-I` hid the user site-packages; rerun without it.",
+    "line": 73
+   }
+  ],
+  "project_state": "FlowWorks 0.2.0 had locked its bars and was undergoing automated blind code review and offline selftest hardening to eliminate StaticConstructorOnStartup load warnings on its DLL."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:39:02-0800",
+ "seconds": 104.3,
+ "state": "good"
+}

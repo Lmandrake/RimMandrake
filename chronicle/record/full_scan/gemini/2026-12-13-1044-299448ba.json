@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1044-299448ba",
+ "record_path": "conversations/2026-12-13-1044-299448ba.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:26:06-0800",
+   "seconds": 90.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7d7e6539d4f5bfc56f0218b6f2d3d42a5c635f2bcaac90f32f577c06f601a065",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Tip check:** it is the largest standing consumer, at 1.3 to 1.65 CPUs. Lowering it means either a shared record of green checks between the publish door and the tip check, or a tip check that yields to the load line. That is a design choice; I have not started it.\",\n   \"line\": 509\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Troubleshooter wake, 5:26 to 5:45 AM PST: I found that code reviews on SteveDesktop had been spending Codex below its reserve line all night, and I closed that hole. No mod gained a stage.\",\n   \"line\": 558\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- Codex makes all the graphics. About 2 points went to code reads instead, so no art, including the three pictures you asked for, until the reset on Dec 18 at 8:00 PM PST, unless you lower the line.\",\n   \"line\": 571\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The load worker finished, and its result agrees with my own readings: Archmagi now stays under its load line while mods run.\",\n   \"line\": 499\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 80,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight pipeline troubleshooting wakes\",\n  \"Archmagi load line and reviewer hold\",\n  \"SteveDesktop disk checks and WSL interop\",\n  \"Codex reserve line leak fix\",\n  \"GimmeSomeSlack verdict deletion and mod queues\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Seat restart prompt states 'nobody typed this', and all 17 subsequent turns are automated Stop hook feedback task-notifications.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**What I got wrong:** I spent the wake's one fix on an alarm that blocks no mod, while the load line that holds two mods got only a measurement.\",\n   \"line\": 77\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Troubleshooter wake, 4:26 to 4:50 AM PST: GimmeSomeSlack went forward a stage and back again within six minutes, and I started one worker to find out which move was right. HANDLAUNCH. Nothing else needed a fix.\",\n   \"line\": 365\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- Codex makes all the graphics. About 2 points went to code reads instead, so no art, including the three pictures you asked for, until the reset on Dec 18 at 8:00 PM PST, unless you lower the line.\",\n   \"line\": 571\n  }\n ],\n \"project_state\": \"While no mod gained a stage overnight and all four game slots stayed busy with active mod runs and waiting queues, the autonomous Conductor and its workers brought Archmagi under its load line, fixed several pipeline and disk-check faults, investigated a GimmeSomeSlack stage bounce, and plugged a Codex reserve-line leak that left art generation blocked until December 18.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c08bd62a0f3559986d2e7e3e47d9c289278aeea78f30f5a53155b5c9b7668a81",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Tip check:** it is the largest standing consumer, at 1.3 to 1.65 CPUs. Lowering it means either a shared record of green checks between the publish door and the tip check, or a tip check that yields to the load line. That is a design choice; I have not started it.",
+    "line": 509
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Troubleshooter wake, 5:26 to 5:45 AM PST: I found that code reviews on SteveDesktop had been spending Codex below its reserve line all night, and I closed that hole. No mod gained a stage.",
+    "line": 558
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Codex makes all the graphics. About 2 points went to code reads instead, so no art, including the three pictures you asked for, until the reset on Dec 18 at 8:00 PM PST, unless you lower the line.",
+    "line": 571
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The load worker finished, and its result agrees with my own readings: Archmagi now stays under its load line while mods run.",
+    "line": 499
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 80,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Overnight pipeline troubleshooting wakes",
+   "Archmagi load line and reviewer hold",
+   "SteveDesktop disk checks and WSL interop",
+   "Codex reserve line leak fix",
+   "GimmeSomeSlack verdict deletion and mod queues"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Seat restart prompt states 'nobody typed this', and all 17 subsequent turns are automated Stop hook feedback task-notifications.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**What I got wrong:** I spent the wake's one fix on an alarm that blocks no mod, while the load line that holds two mods got only a measurement.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "Troubleshooter wake, 4:26 to 4:50 AM PST: GimmeSomeSlack went forward a stage and back again within six minutes, and I started one worker to find out which move was right. HANDLAUNCH. Nothing else needed a fix.",
+    "line": 365
+   },
+   {
+    "who": "agent",
+    "text": "- Codex makes all the graphics. About 2 points went to code reads instead, so no art, including the three pictures you asked for, until the reset on Dec 18 at 8:00 PM PST, unless you lower the line.",
+    "line": 571
+   }
+  ],
+  "project_state": "While no mod gained a stage overnight and all four game slots stayed busy with active mod runs and waiting queues, the autonomous Conductor and its workers brought Archmagi under its load line, fixed several pipeline and disk-check faults, investigated a GimmeSomeSlack stage bounce, and plugged a Codex reserve-line leak that left art generation blocked until December 18."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:26:06-0800",
+ "seconds": 90.0,
+ "state": "good"
+}

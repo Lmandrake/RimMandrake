@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1051-23e42e5b",
+ "record_path": "conversations/2026-12-13-1051-23e42e5b.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:27:07-0800",
+   "seconds": 60.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7c743fcc4aff8f71322c5d3e6c3524539de7c4b505ad50833fccd4b819265c92",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- `Bash — ./publish -m \\\"Fresh-read repair: reaper work-bounds selftest proves its zeros measure s...`\", \"line\": 77},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Green on real code. Next, planted faults, to confirm the new checks go red.\", \"line\": 71}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"automated fresh-reader code review\",\n    \"scratch reaper work-bounds selftest\",\n    \"test gap repair\",\n    \"positive controls and planted faults\",\n    \"orphan bundle cache verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Every Lukas turn is an automated fresh-reader prompt ('You are the independent fresh reader of a code fix.').\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"t_unchanged_folders_skipped_on_second_pass runs `R.main(['--apply'])` as pass 1 over `old_nonclone_{i}` dirs aged 48 h, which is past the 24 h TTL. It never asserts those dirs still exist before pass 2.\",\n      \"line\": 32\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Green on real code. Next, planted faults, to confirm the new checks go red.\",\n      \"line\": 71\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"aa95e6e0fb24eac5c169d1208d9c16410c72f5b4\",\n      \"line\": 81\n    }\n  ],\n  \"project_state\": \"An automated fresh-reader review pipeline is actively verifying work to bound the scratch reaper's resource cost, and just repaired and published a test gap in its work-bounds selftest.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "76ec39820836f85423ab34324af84fdd661dfb6a402521815b01800d5f3a1976",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- `Bash — ./publish -m \"Fresh-read repair: reaper work-bounds selftest proves its zeros measure s...`",
+    "line": 77
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Green on real code. Next, planted faults, to confirm the new checks go red.",
+    "line": 71
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "automated fresh-reader code review",
+   "scratch reaper work-bounds selftest",
+   "test gap repair",
+   "positive controls and planted faults",
+   "orphan bundle cache verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is an automated fresh-reader prompt ('You are the independent fresh reader of a code fix.').",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "t_unchanged_folders_skipped_on_second_pass runs `R.main(['--apply'])` as pass 1 over `old_nonclone_{i}` dirs aged 48 h, which is past the 24 h TTL. It never asserts those dirs still exist before pass 2.",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "Green on real code. Next, planted faults, to confirm the new checks go red.",
+    "line": 71
+   },
+   {
+    "who": "agent",
+    "text": "aa95e6e0fb24eac5c169d1208d9c16410c72f5b4",
+    "line": 81
+   }
+  ],
+  "project_state": "An automated fresh-reader review pipeline is actively verifying work to bound the scratch reaper's resource cost, and just repaired and published a test gap in its work-bounds selftest."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:27:07-0800",
+ "seconds": 60.6,
+ "state": "good"
+}

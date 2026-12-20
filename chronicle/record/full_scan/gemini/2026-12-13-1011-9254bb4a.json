@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-1011-9254bb4a",
+ "record_path": "conversations/2026-12-13-1011-9254bb4a.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:25:32-0800",
+   "seconds": 86.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3676321899662d6265e2bc160d74b411943f1f8c4795e34e08f71c72c6ba2aad",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Remaking the start save with the wildlife removed, then journey run 12.\", \"line\": 990},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Run 10 hangs too, without the thirst change, so that theory is refuted. Reading the clock and the journal again.\", \"line\": 510},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"1. 25 of 27 checks pass on the final build `39935886ad` `[measured]`; 0 checks fail against the mod; `sc_whole_journey` and `sc_whole_second_order` are unmeasured.\", \"line\": 1092}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"WreckedMachines in-game validation visit\",\n  \"whole-journey test scene repairs\",\n  \"live judge looks and mod fixes\",\n  \"Research Reinvented starving colonist bug\",\n  \"visit record and pipeline fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Run 10 hangs too, without the thirst change, so that theory is refuted. Reading the clock and the journal again.\",\n   \"line\": 510\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The gate read my word \\\"held\\\" (as in the job held the colonist) as an excuse about a held game. Rewording.\",\n   \"line\": 949\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"SUMMARY: WreckedMachines visit 1 now has 25 of 27 stage-6 checks PASS on the final build 39935886ad (two mod faults found by the fresh judge of sc_three_looks_rows and fixed in the sitting), while sc_whole_journey, sc_whole_second_order and the labelled walk savegame stay open.\",\n   \"line\": 1067\n  }\n ],\n \"project_state\": \"WreckedMachines is in stage-6 in-game validation with 25 of 27 checks passing on the latest build after two visual mod fixes, while its two whole-journey checks, an unexplained starving-colonist bug with Research Reinvented, and the labelled walk savegame remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c7078447bb01d578deda97302d57a278c1c3be434b4126ffc1b0211ee44713bc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Remaking the start save with the wildlife removed, then journey run 12.",
+    "line": 990
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Run 10 hangs too, without the thirst change, so that theory is refuted. Reading the clock and the journal again.",
+    "line": 510
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1. 25 of 27 checks pass on the final build `39935886ad` `[measured]`; 0 checks fail against the mod; `sc_whole_journey` and `sc_whole_second_order` are unmeasured.",
+    "line": 1092
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines in-game validation visit",
+   "whole-journey test scene repairs",
+   "live judge looks and mod fixes",
+   "Research Reinvented starving colonist bug",
+   "visit record and pipeline fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Run 10 hangs too, without the thirst change, so that theory is refuted. Reading the clock and the journal again.",
+    "line": 510
+   },
+   {
+    "who": "agent",
+    "text": "The gate read my word \"held\" (as in the job held the colonist) as an excuse about a held game. Rewording.",
+    "line": 949
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: WreckedMachines visit 1 now has 25 of 27 stage-6 checks PASS on the final build 39935886ad (two mod faults found by the fresh judge of sc_three_looks_rows and fixed in the sitting), while sc_whole_journey, sc_whole_second_order and the labelled walk savegame stay open.",
+    "line": 1067
+   }
+  ],
+  "project_state": "WreckedMachines is in stage-6 in-game validation with 25 of 27 checks passing on the latest build after two visual mod fixes, while its two whole-journey checks, an unexplained starving-colonist bug with Research Reinvented, and the labelled walk savegame remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:25:32-0800",
+ "seconds": 86.3,
+ "state": "good"
+}

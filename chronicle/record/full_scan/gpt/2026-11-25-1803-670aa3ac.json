@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-25-1803-670aa3ac",
+ "record_path": "conversations/2026-11-25-1803-670aa3ac.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:30:59-0800",
+   "seconds": 883.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "173663f4d2f444e23474a6eb3c28b6a3d6bd16fd5d4a2ddeec45d26b415d1f6c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"4. **Recorded:** a `LEFT OPEN:` note (published `0ab6c04abe`) and a wait until 2026-11-26 (published `97e0a0233e`), so this brief is not relaunched for nothing.\", \"line\": 190},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I'm not advancing the mod: it was sent back to Offline build at 09:58 for two mod repairs, and none have been built. Writing the ledger note and a wait now.\", \"line\": 179},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback stage advancement\",\n    \"Unfinished mod repairs\",\n    \"False passing exit checks\",\n    \"Road-back pipeline defect\",\n    \"Ledger notes and waits\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 102\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm not advancing the mod: it was sent back to Offline build at 09:58 for two mod repairs, and none have been built. Writing the ledger note and a wait now.\",\n      \"line\": 179\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The exit passes only because nothing on a road back checks for open repairs. Advancing now would skip the fixes.\",\n      \"line\": 187\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback 0.2.0 remained at Offline build with two unrepaired mod faults, while another agent addressed the pipeline defect that incorrectly allowed advancement.\"\n}",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7914c7fd9b1bd0f2365afe239f1ff1b28c6ad52cb4e3b90e318c809946084d8a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "4. **Recorded:** a `LEFT OPEN:` note (published `0ab6c04abe`) and a wait until 2026-11-26 (published `97e0a0233e`), so this brief is not relaunched for nothing.",
+    "line": 190
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I'm not advancing the mod: it was sent back to Offline build at 09:58 for two mod repairs, and none have been built. Writing the ledger note and a wait now.",
+    "line": 179
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback stage advancement",
+   "Unfinished mod repairs",
+   "False passing exit checks",
+   "Road-back pipeline defect",
+   "Ledger notes and waits"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 102
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm not advancing the mod: it was sent back to Offline build at 09:58 for two mod repairs, and none have been built. Writing the ledger note and a wait now.",
+    "line": 179
+   },
+   {
+    "who": "agent",
+    "text": "The exit passes only because nothing on a road back checks for open repairs. Advancing now would skip the fixes.",
+    "line": 187
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 remained at Offline build with two unrepaired mod faults, while another agent addressed the pipeline defect that incorrectly allowed advancement."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:30:59-0800",
+ "seconds": 883.8,
+ "state": "good"
+}
