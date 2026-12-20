@@ -1009,7 +1009,7 @@ control parameter. Ok?"
 - **Lifted 2026-12-19 (`S20261220T002426Z-f5bc`):** the user ruled "Remove the limit of no faction work. Remove the held biome restriction." No hold stands on `PyrelandsMechanics` (the Deep Desert Tribes) or on Cauldron, Contagion, FeverWood, GelatinousSlime and Stillsand; faction work is open and Pyrelands is no longer the only biome mod that advances. Holds that stand for another reason (`./pipe show`) still bind.
 - **Design text on held mods:** held mods are not deprecated and will return. Where a hold allows design passes (`mod_owner_hold.py allow-design`), helpers may write design text (while builds, tests, and live runs stay held) by launching with `--env RM_CONTROL_WORK=design` or `--read-only` (`design/specs/2026-12-01-stages-are-report-cards/boundary.md`, `a-design-pass-on-his-hold-leaves-a-text-run-alone`). Art follows §Art runs on its own schedule.
 - Scope: all mods held under `owner_holds.mods`.
-- Checked by: `src/RimMandrake/rimflow/mod_owner_hold.py` and `src/RimMandrake/rimflow/control.py`.
+- Enforced by: `src/RimMandrake/rimflow/mod_owner_hold.py` and `src/RimMandrake/rimflow/control.py`.
 - Root line: `CLAUDE.md` §Faction work and every biome mod are open.
 
 ## Resetting a test scene is harness housekeeping, never a mod deliverable
