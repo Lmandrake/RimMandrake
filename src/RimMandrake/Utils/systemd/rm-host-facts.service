@@ -6,7 +6,7 @@ Description=RimMandrake SteveDesktop host facts
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/host_facts.py refresh
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/host_facts.py refresh
 WorkingDirectory=/home/mandrake/rm/dispatch
 Nice=10
 TimeoutStartSec=600s

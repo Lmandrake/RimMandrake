@@ -13,7 +13,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-game-watch.service
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/game_watch_tick.py tick
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/game_watch_tick.py tick
 Nice=10
 # budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=23.2s (a measured look of 3.2 s plus a 10 s confirm for each of the two games)
 TimeoutStartSec=20min

@@ -17,4 +17,4 @@ Nice=15
 # budget: longest=896s (the longest whole rm-list-dispatch run, the same filing and launch, user journal, 14 days to
 # budget: 2026-11-24); 11400 s is 12.7 times that
 TimeoutStartSec=11400
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/crystallize_weekly.py tick --apply
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/crystallize_weekly.py tick --apply

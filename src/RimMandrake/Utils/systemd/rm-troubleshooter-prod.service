@@ -9,4 +9,4 @@ Description=RimMandrake Troubleshooter prod: one pending wake record for the Con
 [Service]
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/troubleshooter_prod.py post
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/troubleshooter_prod.py post

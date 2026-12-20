@@ -16,7 +16,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-outside-reviewer-keep.service
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/outside_reviewer_keeper.py tick --apply
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/outside_reviewer_keeper.py tick --apply
 # Exit 2 = unhealthy beat whose alarm was recorded cleanly (one alarm, not a duplicate timer incident); exit 3 = paused.
 SuccessExitStatus=2 3
 Nice=10

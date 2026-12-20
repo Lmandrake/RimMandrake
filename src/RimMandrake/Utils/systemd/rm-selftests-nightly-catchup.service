@@ -8,7 +8,7 @@ Description=RimMandrake nightly sweep catch-up (re-run a sweep that did not fini
 [Service]
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/nightly_catchup.py run
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/nightly_catchup.py run
 Nice=10
 MemoryMax=256M
 TimeoutStartSec=180s
