@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797789774.9074695,
+ "last_act_at": 1797795632.7695386,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -177,10 +177,10 @@
    "store": true
   }
  },
- "rev": 1252,
+ "rev": 1253,
  "schema": 1,
- "sent_at": 1797790191.5983706,
- "sent_at_utc": "2026-12-20T18:09:51Z",
+ "sent_at": 1797796498.5852857,
+ "sent_at_utc": "2026-12-20T19:54:58Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -755,7 +755,7 @@
   "role_schedule.seat_restart.bench.backstop_human_idle_s": 1200,
   "role_schedule.seat_restart.bench.backstop_idle_s": 1800,
   "role_schedule.seat_restart.bench.backstop_quiet_idle_s": 600,
-  "role_schedule.seat_restart.bench.backstop_quiet_tokens": 250000,
+  "role_schedule.seat_restart.bench.backstop_quiet_tokens": 150000,
   "role_schedule.seat_restart.bench.enabled": true,
   "role_schedule.seat_restart.bench.goodbye_quiet_s": 0,
   "role_schedule.seat_restart.bench.grace_s": 20,
