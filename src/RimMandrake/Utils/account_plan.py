@@ -2075,6 +2075,9 @@ def burn_mode(plan, f) -> dict:
             out[a] = {"state": "off", "why": "no step uses %s now" % a}
         elif not r["ok"] or h is None:
             out[a] = {"state": "unmeasured", "why": "the level or the reset of %s is not measured (%s)" % (a, r["state"])}
+        elif h <= 0:        # the reading is from before a reset that has passed: its level is gone, not usable
+            out[a] = {"state": "unmeasured", "why": "the reset of %s has passed (%s); its level is from before it"
+                                                     % (a, pacific(r["reset"]))}
         elif h > bm["window_h"]:
             out[a] = {"state": "off", "why": "%s resets in %s h, outside the %s h window" % (a, g(h), g(bm["window_h"]))}
         else:
@@ -2083,7 +2086,7 @@ def burn_mode(plan, f) -> dict:
                                            entry=env.entry_left))
                 rl = end or rl
             usable = max(0.0, r["left"] - rl["line"])
-            need = usable / h if h > 0 else None
+            need = usable / h
             row = {"usable_pts": round(usable, 1), "line": rl["line"], "hours_to_reset": round(h, 2),
                    "ends": iso(r["reset"]), "target_burn_pct_h": None if need is None else round(need, 2),
                    "measured_burn_pct_h": None if burn is None else round(burn, 2)}

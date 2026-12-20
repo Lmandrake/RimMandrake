@@ -1209,6 +1209,14 @@ def t_burn_mode_ends_at_the_reset():
           AP.burn_mode(BASE, f2)["accounts"]["lukas"]["state"] != "on", AP.burn_mode(BASE, f2))
 
 
+def t_burn_mode_reads_a_passed_reset_as_unmeasured():
+    n = "burn_mode_reads_a_passed_reset_as_unmeasured"
+    for h in (0, -2):
+        b = AP.burn_mode(BASE, F("lukas", FAR, codex=CX(60, h)))["accounts"]["codex"]
+        check("%s: a codex reset %s h from now is unmeasured, never on (it crashed `./acct status` on 2026-12-20)" % (n, h),
+              b["state"] == "unmeasured" and "passed" in b["why"], b)
+
+
 def t_the_reset_day_rule_is_plan_data():
     n = "the_reset_day_rule_is_plan_data"
     p = plan(system={"leave": 3})
@@ -3607,7 +3615,8 @@ def main():
               t_the_four_answers_stay_apart, t_every_account_is_listed_as_left, t_status_reads_no_slow_source,
               t_the_tool_never_touches_a_credential, t_burn_mode_enters_on_measured_allowance_at_risk,
               t_burn_mode_never_counts_under_a_leave_line, t_burn_mode_does_not_raise_on_a_loaded_machine,
-              t_burn_mode_ends_at_the_reset, t_the_reset_day_rule_is_plan_data,
+              t_burn_mode_ends_at_the_reset, t_burn_mode_reads_a_passed_reset_as_unmeasured,
+              t_the_reset_day_rule_is_plan_data,
               t_a_dated_line_overrides_the_default_reset_day_line, t_measured_short_window_exhaustion_refuses_a_new_run,
               t_measures_count_erased_points_and_switches,
               t_tick_drives_the_actuator, t_a_level_near_the_line_is_read_before_it_goes_old,
