@@ -14,16 +14,8 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797798621.3257725,
+ "last_act_at": 1797803201.0248005,
  "mod_switches": {
-  "Cauldron": {
-   "act": "ct_001008",
-   "at_pacific": "2026-12-13 04:30:26 PM PST",
-   "control": true,
-   "date": "2026-12-13",
-   "mod": "Cauldron",
-   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
-  },
   "ColdStorage": {
    "act": "ct_001172",
    "at_pacific": "2026-12-15 01:56:01 PM PST",
@@ -31,14 +23,6 @@
    "date": "2026-12-15",
    "mod": "ColdStorage",
    "said": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
-  },
-  "Contagion": {
-   "act": "ct_001009",
-   "at_pacific": "2026-12-13 04:30:26 PM PST",
-   "control": true,
-   "date": "2026-12-13",
-   "mod": "Contagion",
-   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   "DirectSun": {
    "act": "ct_001246",
@@ -56,14 +40,6 @@
    "mod": "ExplosiveKnockback",
    "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
-  "FeverWood": {
-   "act": "ct_001010",
-   "at_pacific": "2026-12-13 04:30:27 PM PST",
-   "control": true,
-   "date": "2026-12-13",
-   "mod": "FeverWood",
-   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
-  },
   "FlowWorks": {
    "act": "ct_001166",
    "at_pacific": "2026-12-15 01:56:01 PM PST",
@@ -71,14 +47,6 @@
    "date": "2026-12-15",
    "mod": "FlowWorks",
    "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
-  "GelatinousSlime": {
-   "act": "ct_001011",
-   "at_pacific": "2026-12-13 04:30:27 PM PST",
-   "control": true,
-   "date": "2026-12-13",
-   "mod": "GelatinousSlime",
-   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   "GimmeSomeSlack": {
    "act": "ct_001167",
@@ -128,14 +96,6 @@
    "mod": "Pyrelands",
    "said": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
   },
-  "PyrelandsMechanics": {
-   "act": "ct_000028",
-   "at_pacific": "2026-11-18 04:40:53 PM PST",
-   "control": true,
-   "date": "2026-11-18",
-   "mod": "PyrelandsMechanics",
-   "said": "owner 4:25 PM asked to slow the work and 4:38 PM made pipeline repairs top priority: repair lanes may start, mod runs and biome design reads stay off"
-  },
   "SacredRepair": {
    "act": "ct_001247",
    "at_pacific": "2026-12-19 09:38:38 AM PST",
@@ -143,14 +103,6 @@
    "date": "2026-12-19",
    "mod": "SacredRepair",
    "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  "Stillsand": {
-   "act": "ct_001012",
-   "at_pacific": "2026-12-13 04:30:27 PM PST",
-   "control": true,
-   "date": "2026-12-13",
-   "mod": "Stillsand",
-   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   "UtilityCreatures": {
    "act": "ct_001250",
@@ -169,18 +121,11 @@
    "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
   }
  },
- "owner_holds": {
-  "PyrelandsMechanics": {
-   "date": "2026-11-26",
-   "mod": "PyrelandsMechanics",
-   "said": "We are not ready to do faction work yet. The tribes sleep until we start faction work much later.",
-   "store": true
-  }
- },
- "rev": 1255,
+ "owner_holds": {},
+ "rev": 1262,
  "schema": 1,
- "sent_at": 1797799199.588275,
- "sent_at_utc": "2026-12-20T20:39:59Z",
+ "sent_at": 1797803701.5464554,
+ "sent_at_utc": "2026-12-20T21:55:01Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -513,13 +458,7 @@
   "mod_pipeline.whole_job_max_fails": 2,
   "modledger.lease_idle_minutes": 45,
   "modledger.packet_budget_tokens": 25000,
-  "owner_holds.mods": [
-   {
-    "date": "2026-11-26",
-    "mod": "PyrelandsMechanics",
-    "said": "We are not ready to do faction work yet. The tribes sleep until we start faction work much later."
-   }
-  ],
+  "owner_holds.mods": [],
   "quiet_scan.enabled": true,
   "quiet_scan.files_per_run": 4,
   "quiet_scan.quiet_days": 7,
@@ -1228,17 +1167,6 @@
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
   },
   {
-   "act": "ct_001008",
-   "at_pacific": "2026-12-13 04:30:26 PM PST",
-   "date": "2026-12-14",
-   "extra": "{\"standing\": {\"rule\": \"CLAUDE.md \\u00a7Biome mods on hold; Pyrelands is the only biome mod that advances (design/RimMandrake/standing_rulings.md \\u00a7Owner hold)\", \"migrated_at\": 1797366757.052173}}",
-   "layer": "control",
-   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
-   "scope": "mod:Cauldron",
-   "until": null,
-   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
-  },
-  {
    "act": "ct_001172",
    "at_pacific": "2026-12-15 01:56:01 PM PST",
    "date": "2026-12-15",
@@ -1248,17 +1176,6 @@
    "scope": "mod:ColdStorage",
    "until": null,
    "why": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
-  },
-  {
-   "act": "ct_001009",
-   "at_pacific": "2026-12-13 04:30:26 PM PST",
-   "date": "2026-12-14",
-   "extra": "{\"standing\": {\"rule\": \"CLAUDE.md \\u00a7Biome mods on hold; Pyrelands is the only biome mod that advances (design/RimMandrake/standing_rulings.md \\u00a7Owner hold)\", \"migrated_at\": 1797366757.052173}}",
-   "layer": "control",
-   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
-   "scope": "mod:Contagion",
-   "until": null,
-   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
    "act": "ct_001246",
@@ -1283,17 +1200,6 @@
    "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   {
-   "act": "ct_001010",
-   "at_pacific": "2026-12-13 04:30:27 PM PST",
-   "date": "2026-12-14",
-   "extra": "{\"standing\": {\"rule\": \"CLAUDE.md \\u00a7Biome mods on hold; Pyrelands is the only biome mod that advances (design/RimMandrake/standing_rulings.md \\u00a7Owner hold)\", \"migrated_at\": 1797366757.052173}}",
-   "layer": "control",
-   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
-   "scope": "mod:FeverWood",
-   "until": null,
-   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
-  },
-  {
    "act": "ct_001166",
    "at_pacific": "2026-12-15 01:56:01 PM PST",
    "date": "2026-12-15",
@@ -1303,17 +1209,6 @@
    "scope": "mod:FlowWorks",
    "until": 1797976561.2940984,
    "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
-  {
-   "act": "ct_001011",
-   "at_pacific": "2026-12-13 04:30:27 PM PST",
-   "date": "2026-12-14",
-   "extra": "{\"standing\": {\"rule\": \"CLAUDE.md \\u00a7Biome mods on hold; Pyrelands is the only biome mod that advances (design/RimMandrake/standing_rulings.md \\u00a7Owner hold)\", \"migrated_at\": 1797366757.052173}}",
-   "layer": "control",
-   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
-   "scope": "mod:GelatinousSlime",
-   "until": null,
-   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
    "act": "ct_001167",
@@ -1382,28 +1277,6 @@
    "why": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
   },
   {
-   "act": "ct_000028",
-   "at_pacific": "2026-11-18 04:40:53 PM PST",
-   "date": "2026-11-19",
-   "extra": "{\"standing\": {\"rule\": \"CLAUDE.md \\u00a7No faction work starts until the user says so; the Deep Desert Tribes mod is held (design/RimMandrake/delegation_policy.md \\u00a72.6)\", \"migrated_at\": 1797366757.052173}}",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:PyrelandsMechanics",
-   "until": null,
-   "why": "owner 4:25 PM asked to slow the work and 4:38 PM made pipeline repairs top priority: repair lanes may start, mod runs and biome design reads stay off"
-  },
-  {
-   "act": "ct_000249",
-   "at_pacific": "2026-11-26 03:26:48 PM PST",
-   "date": "2026-11-26",
-   "extra": null,
-   "layer": "owner",
-   "said": "We are not ready to do faction work yet. The tribes sleep until we start faction work much later.",
-   "scope": "mod:PyrelandsMechanics",
-   "until": null,
-   "why": "his hold: We are not ready to do faction work yet. The tribes sleep until we start faction work much later."
-  },
-  {
    "act": "ct_001247",
    "at_pacific": "2026-12-19 09:38:38 AM PST",
    "date": "2026-12-19",
@@ -1413,17 +1286,6 @@
    "scope": "mod:SacredRepair",
    "until": 1829203200.0,
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001012",
-   "at_pacific": "2026-12-13 04:30:27 PM PST",
-   "date": "2026-12-14",
-   "extra": "{\"standing\": {\"rule\": \"CLAUDE.md \\u00a7Biome mods on hold; Pyrelands is the only biome mod that advances (design/RimMandrake/standing_rulings.md \\u00a7Owner hold)\", \"migrated_at\": 1797366757.052173}}",
-   "layer": "control",
-   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
-   "scope": "mod:Stillsand",
-   "until": null,
-   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
    "act": "ct_001250",
