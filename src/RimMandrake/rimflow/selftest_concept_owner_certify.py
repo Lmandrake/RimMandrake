@@ -100,6 +100,12 @@ def conductor_certify():
         check("conductor: the gate passes on the Conductor's certificate", errs == [], errs)
         check("conductor: the summary says the Conductor's act",
               CT.coverage_summary(d, repo).startswith("passed as the Conductor's act"), CT.coverage_summary(d, repo))
+        tree = CT.load(d)
+        tree["coverage"] = dict(cov, owner_event="OWNER:3001", owner_at="2026-11-13T23:00:00Z")
+        CT.put(d, tree)
+        errs, _ = CT.gate(d, repo)
+        check("conductor: the gate rejects a forged stamp citing the launched helper",
+              len(errs) == 1 and "not the Conductor's act" in errs[0], errs)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

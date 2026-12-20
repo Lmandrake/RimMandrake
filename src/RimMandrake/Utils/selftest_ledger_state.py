@@ -175,6 +175,14 @@ check("2 unexpired leases" in sec["Live helpers"][0] and "BENCH holds `%s`" % id
       and "%s holds `STATENOW_TEST_OTHER_SEAT`" % O in body("Live helpers"),
       "live helpers: both live leases, every seat: %r" % sec["Live helpers"][0])
 check("STATENOW_TEST_OTHER_RELEASED" not in body("Live helpers"), "live helpers: a released lease is not one")
+events = ledger_state.model.read()
+world = ledger_state.model.replay(events)
+now = time.time()
+expired = world.items["STATENOW_TEST_OTHER_SEAT"]
+expired.lease["expires"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 1))
+helpers = "\n".join(ledger_state.live_helpers(world, now))
+check("1 unexpired lease," in helpers and expired.id not in helpers and ids[0] in helpers,
+      "live helpers exclude an expired lease even without a release")
 check(all(re.search(r"lease to \d{2}-\d{2} \d{2}:\d{2} P[SD]T$", ln) for ln in sec["Live helpers"][1:3]),
       "live helpers: a lease's end carries its date, so tomorrow never reads as today: %r" % sec["Live helpers"][1:3])
 check("NEXT: write the fix into the proof script" in body("NEXT") and "the stale action" not in body("NEXT"),

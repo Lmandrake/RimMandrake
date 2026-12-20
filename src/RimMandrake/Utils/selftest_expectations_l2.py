@@ -141,6 +141,8 @@ check("flyers: no flyer_refusals gate remains in the L2 batch", not hasattr(l2, 
 LIVE_MAP_INFO = {"success": True, "tile": 43716, "mapId": 0, "sizeX": 250, "sizeZ": 250, "cellCount": 62500,
                  "mapBiome": "RM_Webwork", "ticksGame": 93673}
 check("map_size reads sizeX/sizeZ from the live shape", l2.map_size(LIVE_MAP_INFO) == (250, 250), l2.map_size(LIVE_MAP_INFO))
+check("map_size preserves X, Z order on a rectangular map",
+      l2.map_size(dict(LIVE_MAP_INFO, sizeZ=180, cellCount=45000)) == (250, 180))
 check("map_size refuses a response with no size", raises(l2.map_size, {"success": True, "mapId": 0, "mapSize": {}}))
 check("map_size refuses a zero size", raises(l2.map_size, dict(LIVE_MAP_INFO, sizeX=0)))
 check("the live shape plans a batch", len(l2.plan_batch([m1, m2], l2.map_size(LIVE_MAP_INFO))) == 11)

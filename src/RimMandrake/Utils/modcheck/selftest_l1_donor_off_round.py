@@ -416,6 +416,16 @@ def test_bursts():
     r = go(rd, "burst")
     check(r["BURST_BLOODYMESS_KILLED"]["status"] == "FAIL", "a killed Bloody Mess with no acid FAILs (the row can go red)")
     check(r["BURST_BULLOO"]["status"] == "FAIL", "a bulloo death that hurts nothing FAILs")
+    B, rd = mk()
+
+    def seed_acid(bridge, rect, rows, rid):
+        bridge._add(L.ACID_FILTH, rect[0], rect[1])
+        return True
+
+    rd.V.prepare_site = seed_acid
+    killed = go(rd, "burst")["BURST_BLOODYMESS_KILLED"]
+    check(killed["detail"]["before"]["acid"] == 1 and killed["status"] == "FAIL",
+          "pre-existing acid cannot prove a burst on death", killed)
     B, rd = mk({"acid_kinds": ("RM_BloodyMess",), "gestation_bursts": True})
     r = go(rd, "burst")
     check(r["BURST_BLOODYMESS_GESTATION"]["status"] == "FAIL", "acid on the gestation death FAILs (owner Q3)")

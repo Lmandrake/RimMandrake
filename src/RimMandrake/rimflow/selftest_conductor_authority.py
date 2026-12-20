@@ -14,6 +14,7 @@ import sys
 import tempfile
 import types
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 UTILS = ROOT / "src/RimMandrake/Utils"
@@ -53,7 +54,7 @@ check(not CA.carried(None, "do it"), "a bare agent reason is not")
 
 
 
-# The parsers, on a nonexistent sha: a refused-by-authority line must not appear when the route is taken.
+# Check flag discovery here and exercise both commands on a disposable ledger below.
 for verb in ("unpurge", "unban"):
     h = subprocess.run([sys.executable, str(UTILS / "art/art.py"), verb, "-h"], capture_output=True, text=True)
     check("--per-ruling" in h.stdout and "--why" in h.stdout, "art.py %s takes --per-ruling and --why" % verb)
@@ -297,7 +298,27 @@ with tempfile.TemporaryDirectory() as tmp:
     check(rc1 == 2 and rc2 == 0 and CA.RULING in FD.RS.OWNER_PROMPTS.read_text(encoding="utf-8"), "fauna_drive owner-prompt: bare reason refused, the route taken")
 
 import artledger as AL  # noqa: E402
-src = (UTILS / "art/artledger.py").read_text(encoding="utf-8")
+with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, ARTSTORE=tmp + "/store",
+                                                       ART_LEDGER_DIR=tmp + "/ledger", ART_SRC_ROOT=tmp + "/src",
+                                                       ART_SEAT="BUILD"):
+    from PIL import Image
+
+    for verb, color in (("unpurge", "blue"), ("unban", "green")):
+        image = io.BytesIO()
+        Image.new("RGB", (16, 16), color).save(image, "PNG")
+        sha = AL.store_put_bytes(image.getvalue())
+        AL.purge(sha, owner_said="delete this picture", ban=verb == "unban")
+        cmd = [UTILS / "art/art.py", verb, sha]
+        before = AL.shard_path().read_bytes()
+        refused = run(*cmd, *BARE)
+        check(refused.returncode == 2 and "REFUSED:" in refused.stdout and AL.shard_path().read_bytes() == before,
+              "art.py %s refuses a bare reason without changing the ledger" % verb)
+        result = run(*cmd, *RIGHT)
+        lifts = [e for e in AL.read_events() if e["type"] == verb and e.get("sha") == sha]
+        check(result.returncode == 0 and len(lifts) == 1 and lifts[0].get("per_ruling") == CA.RULING
+              and lifts[0].get("why") == RIGHT[-1] and "said" not in lifts[0],
+              "art.py %s records the Conductor ruling and reason" % verb)
+
 sig = inspect.signature(AL.retire).parameters
 check("per_ruling" in sig and "why" in sig, "artledger.retire takes the route")
 

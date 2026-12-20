@@ -131,7 +131,12 @@ def test_library():
 
     # per ruling
     s3 = picture(L, next(colors), "per")
-    m = refused(L.purge, s3, per_ruling="OWNER.jsonl:1729700000")
+    keep(L, s3, "per")
+    m = refused(L.purge, s3, per_ruling="OWNER.jsonl:1729700000", release_keep=True)
+    rel = [e for e in events_for(L, s3, "ruling") if e.get("verdict") == "release"]
+    check(len(rel) == 1 and rel[0].get("releases") == "keep-per" and "said" not in rel[0]
+          and rel[0].get("per_ruling") == "OWNER.jsonl:1729700000" and not L.Index().protected(s3),
+          "the release cites the ruling and deactivates the named keep")
     pe = events_for(L, s3, "purge")
     check(m is None and pe and pe[0].get("per_ruling") == "OWNER.jsonl:1729700000" and "said" not in pe[0],
           "purge --per-ruling records per_ruling only")

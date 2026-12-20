@@ -101,7 +101,8 @@ def t_event_check():
     for kw, label in (({"perRuling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"}, "another ruling"),
                       ({"role_unit": "rm-detached-bench-x"}, "a launched run"),
                       ({"ranBy": "OPERATIONS"}, "another seat's hands"), ({"ranBy": ""}, "no hands recorded"),
-                      ({"why": WHY}, "an untagged why"), ({"ownerSaid": "yes"}, "his words on it")):
+                      ({"why": WHY}, "an untagged why"), ({"ownerSaid": "yes"}, "his words on it"),
+                      ({"byCard": "Keep it? → Yes"}, "his card on it")):
         ok, _ = CA.is_conductor_event(_event(**kw))
         check(not ok, "an event with %s is refused" % label)
     ok, _ = CA.is_conductor_event(_event(), act="loosen a bar")

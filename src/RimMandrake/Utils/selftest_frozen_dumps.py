@@ -200,22 +200,15 @@ def t_a_replaced_capture_is_not_reported_as_frozen():
     moved silently. That is the failure this file's README calls worse than a
     stale warning.
     """
-    d = with_registry(['{"id":"T","kind":"official","frozen":true,'
-                       '"modlist_count":578,"path":"DefDump",'
-                       '"capturedUtc":"2026-08-20T15:08:30Z"}\n'])
+    root = _capture("2026-08-21T08:20:20Z")
+    reg = with_registry([entry(path="DefDump", modlist_count=2, capturedUtc="2026-08-20T15:08:30Z",
+                               modlist_sha=refresh.dump_fingerprint(root)["hash"])])
     try:
-        fe = refresh.frozen_entry("/x/DefDump")
-        assert fe, "the test registry did not take"
-        assert fe["capturedUtc"] == "2026-08-20T15:08:30Z"
-        # the branch must compare capturedUtc, not only the mod count
-        src = open(os.path.join(HERE, "refresh.py"), encoding="utf-8").read()
-        assert "REPLACED" in src, (
-            "refresh.py no longer reports a replaced frozen capture")
-        assert 'fe.get("capturedUtc")' in src, (
-            "the frozen branch no longer compares capturedUtc, so a re-capture "
-            "on the same mod count would pass unnoticed again")
+        fe, state, detail = refresh.design_target_state(root=root)
+        assert fe and state == "REPLACED" and "2026-08-21T08:20:20Z" in detail, (state, detail)
     finally:
-        shutil.rmtree(d, ignore_errors=True)
+        shutil.rmtree(reg, ignore_errors=True)
+        shutil.rmtree(root, ignore_errors=True)
 
 
 def _target_root(frozen_id, captured, extra_ids=()):

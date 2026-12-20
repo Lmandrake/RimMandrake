@@ -254,6 +254,15 @@ def main():
                           "--by-card", "Q → B", "--dry-run"], capture_output=True, text=True, env=os.environ)
     check(out.returncode == 0 and '"planned"' in out.stdout, "art.py install --by-card parses as a CLI")
 
+    out = subprocess.run([sys.executable, str(HERE / "art.py"), "install", mod, "Things/Tank/Cli.png", sc,
+                          "--by-card", "Q → B"], capture_output=True, text=True, env=os.environ)
+    idx = L.Index()
+    live = idx.live.get((mod, L.rel_key("Things/Tank/Cli.png")), {})
+    check(out.returncode == 0 and live.get("sha") == sc and any(
+        k["id"] == live.get("ruling_id") and k.get("by") == "owner" and k.get("by_card") == "Q → B"
+        and "said" not in k for k in idx.protected(sc)),
+        "CLI install links the live picture to its by-card owner keep")
+
     import shutil
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"\n{'ALL PASS' if not FAILS else str(len(FAILS)) + ' FAIL'}")
