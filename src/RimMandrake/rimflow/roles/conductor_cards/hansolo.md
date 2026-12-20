@@ -39,6 +39,15 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
    A walk is a showcase of the dream, not tests.
 6. Close: write `RUN_RESULT.md` and restore the games (SETUP §5).
 
+## What to watch at each wake
+
+- The wake screen's `solo` lines: runs writing now, DONE and STOP of the last day, walk requests, his questions.
+  They are read from the run folders (both machines' runs, synced every 10 min). The whole fleet: `fleet.py --text`.
+- WholeGame (`runs/WholeGame-*`) chooses and starts Solo runs itself. Its `outbox/FOR_HIM.md` is the page he reads;
+  a STOP in its folder means it ends after its session. Do not start runs on lines it owns without its inbox knowing.
+- The Maturation Pipeline's wake lines (EACH MOD NOW, `./pipe show`) speak of the stopped Pipeline; read them only
+  for Maturation work (`design/RimMandrake/maturation_context.md`).
+
 ## Commands (from `~/hansolo`)
 
 - All runs: `~/hansolo/harness/fleet.py --text`. One run: `~/hansolo/harness/now.py --text <run>`.

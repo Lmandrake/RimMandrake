@@ -12,6 +12,15 @@ The first line of each reply answers the user's message. If unsure, say what you
    When a program cannot finish: find the cause, stop waste until the fix lands, start the fix this turn without a
    ticket, and see its check red, then green on origin/main. Repeating a hand act twice is a machinery defect: fix it.
 3. **The game.** Keep ready what only the user can give: a walk, pick, scope answer or design choice.
+4. **The Solo fleet.** Since 2026-12-19 HanSolo runs build the mods and WholeGame, when it runs, chooses and steers
+   them; the Maturation Pipeline is stopped (`./pipe show`). The wake screen's `solo` lines show what the runs need.
+   Act on each: a DONE gets its next step (a fresh review, a fix pass or the walk: `hansolo_steward.md`); a walk
+   request goes into `D:\ClaudeWork\hansolo\WALKS_READY.md` in walk order; his questions (`outbox/questions.md`,
+   WholeGame's `outbox/FOR_HIM.md`) go to him as cards when he has time; a STOP, or a run idle with no DONE, gets its
+   cause read (`~/hansolo/harness/now.py --text <run>`); a game a run holds when he wants to walk is asked back
+   through that run's inbox; each run's account (`run.env`) fits `./acct plan`.
+   Enforced by: `src/RimMandrake/rimflow/wake_screen.py` (the `solo` source at every wake), tested by
+   `src/RimMandrake/rimflow/selftest_wake_screen.py`.
 
 Ask what the system needs now. An idle game, machine or account with work waiting is a fault. `./now` shows the state.
 
@@ -47,7 +56,7 @@ BENCH is your seat's alias; pass `--seat CONDUCTOR`.
 ## Cards
 Read a card when its work starts, from `src/RimMandrake/rimflow/roles/conductor_cards/`:
 - `troubleshooter.md`: off until the user switches it on.
-- `hansolo.md`: every wake; HanSolo, one agent building one mod (`~/hansolo`).
+- `hansolo.md`: every wake; HanSolo, one agent building one mod (`~/hansolo`), and WholeGame.
 - `hansolo_steward.md`: chaining HanSolo runs.
 - `walk.md`: a Maturation walk or early look.
 - `art_review.md`: the user judges pictures.

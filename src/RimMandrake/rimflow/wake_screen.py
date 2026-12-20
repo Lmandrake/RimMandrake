@@ -9,6 +9,9 @@ WHAT. One screen, in this order:
       owed       the head of what the Conductor owes (`rimflow queue CONDUCTOR --owed`): promises to him, stops
       incidents  the open incidents (incident.py told.jsonl): the exceptions
       runs, locks, accounts, pipe   the system: live detached runs, the games, accounts LEFT, the pipe
+      solo       the HanSolo runs (WholeGame's included): running, DONE, walk requests, his questions, STOP set
+                 (_solo; read from the run folders, synced from both machines; owner 2026-12-20: "optimize you more for
+                 running multiple Solo runs and the WholeGame agent, tracking their needs")
       answer     today's answer-first line (answer_first.py): how long he waited for a first line
 A source that raises or hangs reads COULD NOT LOOK with its cause; an empty source reads none (looked)
 (run_end_wake.state_block). Each source shows at most its own count of lines and names the command that lists the
@@ -19,7 +22,9 @@ does not copy them. It only prints. Page: design/specs/2026-12-04-conductor-revi
     wake_screen.py          the screen
 """
 import os
+import re
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for _p in (HERE, os.path.dirname(HERE)):
@@ -35,7 +40,8 @@ CAPS = (("records", 6, "conductor_record.py list -n 50"),
         ("runs", 6, "detached_helper.py status"),
         ("locks", 3, "game_lock.py query all"),
         ("accounts", 4, "account_usage.py now"),
-        ("pipe", 3, "./pipe show"),
+        ("solo", 5, "~/hansolo/harness/fleet.py --text"),
+        ("pipe", 1, "./pipe show"),
         ("answer", 1, "answer_first.py report --date <day>"))
 SCREEN_LINES = 1 + sum(n for _, n, _ in CAPS)
 # budget: danger=a hung source (a ledger load on a stuck disk) holds the wake with no end; ends no work: that source
@@ -79,6 +85,49 @@ def _incidents():
     return "\n".join(out)
 
 
+SOLO_LIVE_S = 900          # a run that wrote within this is running (solo_loop.sh sessions write PROGRESS and metrics)
+SOLO_RECENT_S = 86400      # DONE and STOP older than this are history, not news
+
+
+def _solo(root=None, now=None):
+    """-> the HanSolo runs' needs in at most five lines, from the run folders alone (no ssh, no model): the runs
+    writing now, the DONE and STOP of the last day, the walk requests not yet answered (outbox/walk_request*.md;
+    walk.py end moves an answered one to outbox/answered/), and the runs with questions for him (outbox/questions.md,
+    outbox/FOR_HIM.md). Run files: ~/hansolo/harness/RUN_FILES.md."""
+    root = root or os.environ.get("HANSOLO_ROOT") or os.path.expanduser("~/hansolo")
+    runs = os.path.join(root, "runs")
+    if not os.path.isdir(runs):
+        raise RuntimeError("no HanSolo runs folder at %s" % runs)
+    now = time.time() if now is None else now
+    rows = {"running": [], "done": [], "stop": [], "walk": [], "questions": []}
+    for name in sorted(os.listdir(runs)):
+        d = os.path.join(runs, name)
+        if not os.path.isfile(os.path.join(d, "LABEL")):
+            continue
+        last = max((e.stat().st_mtime for e in os.scandir(d)), default=0)
+        out = os.path.join(d, "outbox")
+        done, stop = os.path.join(d, "DONE"), os.path.join(d, "STOP")
+        if os.path.exists(done):
+            if now - os.path.getmtime(done) < SOLO_RECENT_S:
+                rows["done"].append(name)
+        elif os.path.exists(stop):
+            if now - os.path.getmtime(stop) < SOLO_RECENT_S:
+                rows["stop"].append(name)
+        elif now - last < SOLO_LIVE_S:
+            rows["running"].append(name)
+        if os.path.isdir(out):
+            names = os.listdir(out)
+            if any(n.startswith("walk_request") and n.endswith(".md") for n in names):
+                rows["walk"].append(name)
+            if any(n in ("questions.md", "FOR_HIM.md") and os.path.getsize(os.path.join(out, n)) > 0 for n in names):
+                rows["questions"].append(name)
+    said = (("running", "running"), ("done", "DONE in the last day (next: review, fix pass or walk)"),
+            ("walk", "walk requests waiting (WALKS_READY.md)"), ("questions", "questions for him (outbox)"),
+            ("stop", "STOP set in the last day"))
+    short = lambda n: re.sub(r"-\d{8}T\d{6}Z$", "", n)            # noqa: E731 - the stamp is in the folder name
+    return "\n".join("%s %d: %s" % (label, len(rows[k]), ", ".join(map(short, rows[k]))) for k, label in said if rows[k])
+
+
 def _answer():
     import answer_first as AF
     return AF.report()
@@ -88,7 +137,8 @@ def readers():
     import now as N
     base = dict(W.default_readers())
     srcs = {"records": _records, "owed": _owed, "incidents": _incidents, "runs": N.live_runs,
-            "locks": base["locks"], "accounts": base["accounts"], "pipe": base["pipe"], "answer": _answer}
+            "locks": base["locks"], "accounts": base["accounts"], "solo": _solo, "pipe": base["pipe"],
+            "answer": _answer}
     return srcs
 
 

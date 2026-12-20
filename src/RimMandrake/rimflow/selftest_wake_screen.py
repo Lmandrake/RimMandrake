@@ -218,8 +218,49 @@ def t_ledger_decisions_are_records():
     check(len(rows) == 1, "ledger: a call with its own records file reads no ledger unless asked (%s)" % rows)
 
 
+def t_solo_reads_the_runs_needs():
+    """The solo source (RIMMANDRAKE_RETUNE_CONDUCTOR_AND_MACHINERY_FOR_SOLO_RUNS): running, DONE, walk requests,
+    questions, STOP, from the run folders alone; an absent folder is COULD NOT LOOK, never none."""
+    import time as _t
+    root = tempfile.mkdtemp(prefix="wake-solo-")
+    now = _t.time()
+
+    def run(name, files=(), age=0):
+        d = os.path.join(root, "runs", name)
+        os.makedirs(os.path.join(d, "outbox"), exist_ok=True)
+        for f in ("LABEL",) + tuple(files):
+            p = os.path.join(d, f)
+            with open(p, "w") as fh:
+                fh.write("x")
+            os.utime(p, (now - age, now - age))
+        os.utime(os.path.join(d, "outbox"), (now - age, now - age))
+    run("Live-20261220T001505Z", ("PROGRESS.md",), age=60)
+    run("Idle-1", ("PROGRESS.md",), age=7200)
+    run("Done-1", ("DONE", "outbox/walk_request.md"), age=600)
+    run("OldDone-1", ("DONE",), age=3 * 86400)
+    run("Stopped-1", ("STOP", "outbox/questions.md"), age=300)
+    os.makedirs(os.path.join(root, "runs", "HANSOLO_NOW.md"))           # not a run: no LABEL
+    out = WS._solo(root, now)
+    lines = out.splitlines()
+    check(lines[0] == "running 1: Live", "solo: a run that wrote just now is running, named without its stamp (%r)"
+          % lines[:1])
+    check("DONE in the last day (next: review, fix pass or walk) 1: Done-1" in lines and "OldDone-1" not in out,
+          "solo: DONE of the last day only (%r)" % out)
+    check("walk requests waiting (WALKS_READY.md) 1: Done-1" in lines, "solo: the walk request is named")
+    check("questions for him (outbox) 1: Stopped-1" in lines and "STOP set in the last day 1: Stopped-1" in lines,
+          "solo: his questions and the STOP are named")
+    check("Idle-1" not in out and "HANSOLO_NOW" not in out, "solo: an idle run and a folder with no LABEL are not news")
+    check(len(lines) <= {n: k for n, k, _ in WS.CAPS}["solo"], "solo: fits its share of the screen")
+    try:
+        WS._solo(os.path.join(root, "nowhere"), now)
+        check(False, "solo: no runs folder raises (COULD NOT LOOK), never reads none")
+    except RuntimeError:
+        check(True, "solo: no runs folder raises (COULD NOT LOOK), never reads none")
+    check("solo" in WS.readers(), "solo: the wake screen reads it")
+
+
 def main():
-    for fn in (t_compact_wake_carries_the_newest_records,
+    for fn in (t_solo_reads_the_runs_needs,t_compact_wake_carries_the_newest_records,
                t_record_takes_the_clock_time,
                t_record_refuses_without_decision_or_reason,
                t_long_field_is_kept_whole_and_cut_where_shown,
