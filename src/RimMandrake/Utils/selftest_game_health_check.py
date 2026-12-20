@@ -322,6 +322,16 @@ with tempfile.TemporaryDirectory() as tmp:
           "40x Tried loading non-compressible" in cen and "3 'Could not load reference'" in cen
           and "2x Exception ticking RM_Tree#" in cen and "1x Root level exception" in cen and "Verse.Foo" not in cen,
           cen)
+    # the 1.7 Waylith log indents a stack frame 4 spaces ("    at X"): counted as a repeated line it outranked the
+    # message (session d91d9755: 3x3197 "Tried to maintain ended sustainer" lost to 12755x "at ...Program.Main")
+    with tempfile.TemporaryDirectory() as lg:
+        plog = os.path.join(lg, "Player_w.log")
+        with open(plog, "w") as fh:
+            fh.write("2026-12-20 01:56:10.724 ERROR [Verse] Tried to maintain ended sustainer: Gravship_Engine_Loop\n"
+                     "    at Verse.Log.Error(String text) [0x97]\n    at RimWorld.GravshipAudio.Update()\n" * 40)
+        wcen = " | ".join(census(plog))
+    check("log_census: a 4-space Waylith stack frame is not a repeated message",
+          "Tried to maintain ended sustaine" in wcen and "Verse.Log.Error" not in wcen and "GravshipAudio" not in wcen, wcen)
     check("log_census: no log, no claim", "UNMEASURED" in census(None)[0] and "UNMEASURED" in
           census("C:\\none\\Player.log")[0], census(None))
     # LOAD vs PLAY (owner by card 2026-11-09, "What should the limit judge? -> Two limits: load and play"). The cold

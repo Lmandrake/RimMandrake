@@ -436,7 +436,7 @@ def log_census(player_log, top=5):
     rep, exc = collections.Counter(), collections.Counter()
     refs = 0
     for ln in lines:
-        if not ln.strip() or ln.startswith(LOG_FRAMES):
+        if not ln.strip() or ln.startswith(LOG_FRAMES) or ln.lstrip().startswith("at "):
             continue
         k = re.sub(r"\d+", "#", ln[:70])
         rep[k] += 1
