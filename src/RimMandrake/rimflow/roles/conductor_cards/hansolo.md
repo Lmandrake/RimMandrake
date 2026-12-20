@@ -36,6 +36,11 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
    A walk shows the mod's intent and bar-level capabilities, each station a scenario where he sees one happen and
    how it works. No station confirms a fix or ticket (review does that); decide lines ask intent only (SOLOWALK.md).
    Enforcement: none, intent-level is a reading judgement (the walk's fresh reader).
+   A walk is a showcase: a handsome map, staged so the bar-level capabilities and the design dream happen in
+   front of him. It is never a set of small mechanical tests. Confirming fixes is a by-product, not the focus.
+   The user, 2026-12-20: "The human needs beautiful scenarios set up that really show off the capabilities and bars
+   and design dreams of the mod, not little mechanical tests that confirm tickets closed or bugs are gone."
+   Enforcement: none, beauty is a reading judgement (the walk's fresh reader and the builder's own screenshot look).
 6. Close: write `RUN_RESULT.md` and restore the games (SETUP §5).
 
 ## Commands (from `~/hansolo`)
