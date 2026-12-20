@@ -349,7 +349,7 @@ def live_record():
         if run != ids:
             bad.append("launch %d ran %d mods, not the tier's %d: missing %s extra %s" % (
                 i, len(run), len(ids), sorted(ids - run)[:5], sorted(run - ids)[:5]))
-        if "= tier %s" % tier not in (L.get("line") or ""):
+        if "= tier %s, written by " % tier not in (L.get("line") or ""):
             bad.append("launch %d line does not read = tier %s: %s" % (i, tier, L.get("line")))
     for b in bad:
         print("FAIL " + b)
@@ -357,11 +357,29 @@ def live_record():
     return 1 if bad else 0
 
 
+def t_live_record_requires_the_exact_tier():
+    """live-record-requires-the-exact-tier"""
+    path = os.path.join(TMP, "record.json")
+    tier = "flowworks_list"
+    bad = []
+    for reported, expected in ((tier, 0), (tier + "_extra", 1)):
+        line = "list md5 abcdef12 = tier %s, written by BENCH at 04:08" % reported
+        record = {"game": "ArchSmall", "tier": tier, "tier_ids": TIER,
+                  "launches": [{"running": TIER, "line": line} for _ in range(2)]}
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(record, f)
+        with patched(sys.modules[__name__], "LIVE_RECORD", path), contextlib.redirect_stdout(None):
+            rc = live_record()
+        if rc != expected:
+            bad.append("record for %s reporting %s returned %s, expected %s" % (tier, reported, rc, expected))
+    return bad
+
+
 def main(argv):
     if "--live-record" in argv:
         return live_record()
     fails = 0
-    for t in (t_a_launch_on_modset_builders_last_write_names_its_tier_and_owner, t_a_launch_after_another_writer_says_list_changed_with_md5_mtime_and_the_copy, t_no_write_on_record_is_its_own_answer, t_a_list_or_journal_that_cannot_be_read_says_could_not_look, t_every_verified_live_write_of_modset_builder_is_journaled_and_a_temp_list_is_not, t_game_instance_launch_carries_the_line_on_both_games, t_the_line_never_fails_a_launch):
+    for t in (t_a_launch_on_modset_builders_last_write_names_its_tier_and_owner, t_a_launch_after_another_writer_says_list_changed_with_md5_mtime_and_the_copy, t_no_write_on_record_is_its_own_answer, t_a_list_or_journal_that_cannot_be_read_says_could_not_look, t_every_verified_live_write_of_modset_builder_is_journaled_and_a_temp_list_is_not, t_game_instance_launch_carries_the_line_on_both_games, t_the_line_never_fails_a_launch, t_live_record_requires_the_exact_tier):
         bad = t()
         print(("ok   " if not bad else "FAIL ") + t.__doc__)
         for b in bad:

@@ -48,8 +48,7 @@ def read(p):
 def t_a_list_stamped_for_another_major_minor_is_restamped_and_said():
     cfg, inst = site("1.6.4871 rev591")
     line = GI.stamp_list(cfg, inst)
-    assert "<version>%s</version>" % GAME in read(cfg), read(cfg)
-    assert "mandrake.rm.flowworks" in read(cfg), "the mods must stay"
+    assert read(cfg) == LIST % GAME, "restamping must change only the version"
     assert "restamped 1.6.4871 rev591 -> %s" % GAME in line, line
 
 

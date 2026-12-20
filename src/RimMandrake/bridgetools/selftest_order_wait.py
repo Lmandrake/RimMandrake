@@ -204,6 +204,9 @@ def t_paused_wait_stops():
             body = tool(filename, name)
             if "WaitForGameTicks(" not in body or "waitEnded" not in body:
                 return f"{name} has no pause-aware tick wait and waitEnded reply"
+            if name == "PrioritizedWork" and not re.search(
+                    r"WaitForGameTicks\(\s*ctx\s*,\s*cancellationToken\s*,", body):
+                return "PrioritizedWork must pass the caller's cancellationToken to WaitForGameTicks"
     return core_case("pause") or core_case("deadline")
 
 
