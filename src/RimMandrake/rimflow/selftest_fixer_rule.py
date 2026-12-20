@@ -6,6 +6,7 @@
 """
 import os
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -47,8 +48,9 @@ def t_the_program_briefs_cite_the_constant():
     import detached_helper as DH
     import maturation as M
     import maturation_autonomy as MA
-    foot = DH.FOOTER
-    chk("{fixer}" in foot or F.text() in flat(foot), "detached footer carries the fixer statement")
+    with patch.object(DH, "item_history", return_value=""), patch.object(DH, "card_footer", return_value=""):
+        foot = DH.brief_message("Fix the fault.", "RIMMANDRAKE_X_Y_Z", "BENCH", DH.REPO)
+    chk(F.text() in flat(foot), "detached footer carries the fixer statement")
     chk(F.text() in flat(M.SELF_FIX_RULE), "maturation.SELF_FIX_RULE carries fixer_rule.text()")
     briefs = {k: MA.fixer_brief("RIMMANDRAKE_X_Y_Z", "Mod", 5, fix_for=k) for k in ("walk", "blocked", "version", None)}
     for k, b in briefs.items():

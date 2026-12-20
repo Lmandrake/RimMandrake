@@ -1265,7 +1265,7 @@ def t_expect_carries_a_verdict_word(d, repo, exam):
     got = ex([dict(exam["scenarios"][0], expect=" Reject : wall")] + rest)
     check("expect-carries-a-verdict-word: case and spacing around the word are fine (no error beyond the exam's own)",
           sorted(got) == sorted(base), (got, base))
-    for verdict in ("accept", "reject", "Reject: wall: blocked"):
+    for verdict in ("accept", "reject", "Reject: wall: blocked", " ACCEPT : ladder path"):
         got = ex([dict(exam["scenarios"][0], expect=verdict)] + rest)
         check("expect-carries-a-verdict-word: %r passes" % verdict, got == [], got)
 
