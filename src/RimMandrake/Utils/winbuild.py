@@ -186,7 +186,10 @@ def source_sha(paths):
 
 
 def run_dotnet(csproj_win, cwd, config, extra):
-    cmd = [dotnet_exe(), "build", csproj_win, "-c", config, "--nologo", "-v", "minimal", *extra]
+    # No MSBuild node, MSBuild server or compiler server outlives the build: one that lingered kept dotnet.exe alive
+    # after "Build succeeded" until the timeout, so the copy-back never ran and the repo DLL stayed stale (exit 124).
+    cmd = [dotnet_exe(), "build", csproj_win, "-c", config, "--nologo", "-v", "minimal", "-nodeReuse:false",
+           "--disable-build-servers", *extra]
     print("+ dotnet.exe build %s -c %s" % (csproj_win, config), flush=True)
     return run_interop(cmd, cwd=cwd, timeout=900)
 

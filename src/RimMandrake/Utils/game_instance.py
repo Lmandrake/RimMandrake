@@ -1251,6 +1251,50 @@ def version_guard(name):
         raise Refused(off)
 
 
+# Danger guarded: one copy per launch grows the archive without end. Measured logs are 0.04-0.6 MB (instances b and c,
+# 2026-12-20; Archmagi's launch_ready archive: 221 logs in 126 MB), so 60 per game is under 40 MB and spans weeks of runs.
+LOG_ARCHIVE_KEEP = 60
+
+
+def _logs_of(name):
+    """-> the log files a start of game `name` rotates away: game a's Player.log; a named game's -logfile and Logs log."""
+    return [a_player_log()] if name == DEFAULT else _named_logs(name, data_dir(name))
+
+
+def _log_archive_dir(name):
+    """launch_ready's archive (scratch/playerlog_archive/<game>): one place holds every game's old logs."""
+    import rmpaths
+    return os.path.join(rmpaths.rm_str("scratch"), "playerlog_archive", name)
+
+
+def archive_logs(name):
+    """Copy each log a start of `name` is about to rotate away into its archive -> the copies made. A relaunch keeps
+    only one .prev (Unity's Player-prev.log in 1.7, our own .prev in 1.6), so the session before it was lost
+    (SharedWorkSpots-20261217T032942Z: about 900,000 ticks of log evidence). Copied, never moved: a reader of the live log
+    still finds it. Named by the log's own mtime, so a log already kept is not copied twice. Never raises: a launch never
+    fails on its archive."""
+    made = []
+    try:
+        dst_dir = _log_archive_dir(name)
+        for i, src in enumerate(_logs_of(name)):
+            if not os.path.isfile(src) or not os.path.getsize(src):
+                continue
+            stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(os.path.getmtime(src)))
+            dst = os.path.join(dst_dir, "Player.%s.%d.log" % (stamp, i))
+            if os.path.exists(dst):
+                continue
+            os.makedirs(dst_dir, exist_ok=True)
+            shutil.copy2(src, dst)
+            made.append(dst)
+        if made:
+            old = sorted((os.path.join(dst_dir, f) for f in os.listdir(dst_dir)), key=os.path.getmtime)
+            for f in old[:-LOG_ARCHIVE_KEEP]:
+                os.remove(f)
+    except OSError as e:
+        print("log archive: COULD NOT COPY (%s: %s); the launch goes on" % (type(e).__name__, e), file=sys.stderr)
+    return made
+
+
 @_named
 def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.time, despite=None, front=None):
     """Start a game -> (exit code, text). Game a through Steam, or directly when Steam will not (fire_a); a named game
@@ -1268,6 +1312,7 @@ def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.ti
     session_guard(name)
     if not _steam_running():
         raise Refused("Steam is not running, and a game started now would have no Workshop mods (rw_game.sh up starts it)")
+    archive_logs(name)
     if name == DEFAULT:
         version_guard(name)
         stamped = launch_stamp(name)

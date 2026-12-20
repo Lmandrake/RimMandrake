@@ -1223,6 +1223,7 @@ def cmd_mark_clean(path, sha, reviewer=None, gpt_job=None, tag=None):
             return 2
     import review_identity as RI
     if gpt_job:
+        gpt_job = RI.job_name(gpt_job)      # the job-dir path gpt_consult prints names the same job
         receipt = RI.find_receipt(gpt_job)
         if not RI.receipt_covers(receipt, rel, current_hash):
             why = ("no verifiable receipt for that job" if receipt is None else

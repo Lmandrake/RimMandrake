@@ -191,8 +191,7 @@ def main(argv=None):
               round_name=a.round, secs=ans.seconds, files=[p for p, _ in inlined])
     if ans.outcome == "ANSWERED":
         if a.out:
-            Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-            Path(a.out).write_text(ans.text, encoding="utf-8")
+            write_out(a.out, ans.text)
         print(ans.text)
         print("[consult] answered in %.0fs" % ans.seconds, file=sys.stderr)
         verdict("ANSWERED", 0)
@@ -201,8 +200,7 @@ def main(argv=None):
         # A refusal is not an answer. Written out anyway (--out and stdout) so the caller can read what was
         # said, but the exit code and the verdict say it did not happen.
         if a.out:
-            Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-            Path(a.out).write_text(ans.text, encoding="utf-8")
+            write_out(a.out, ans.text)
         print(ans.text)
         print("ERROR: the model refused rather than answered (%d chars, %s). Job kept: %s"
               % (len(ans.text.strip()), ans.detail, job), file=sys.stderr)
@@ -212,6 +210,13 @@ def main(argv=None):
         ans.outcome, ans.rc, ans.seconds, ", retried once" if ans.retried else "", job, ans.detail), file=sys.stderr)
     verdict(ans.outcome, ans.exit_code)
     return ans.exit_code
+
+
+def write_out(path, text):
+    """The --out file, always ending in a newline: `cat a.txt b.txt` of two answer files once joined the last JSON
+    line of one batch to the first of the next (24 verdict lines read as 20)."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
 
 
 def cli(argv=None):

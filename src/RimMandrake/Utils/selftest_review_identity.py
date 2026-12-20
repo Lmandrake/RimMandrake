@@ -43,6 +43,18 @@ ok("an unknown job has no receipt", RI.find_receipt("consult-9"), None)
 ok("the receipt covers the exact bytes it inlined", RI.receipt_covers(RI.find_receipt("consult-1"), "src/a.py", H), True)
 ok("other bytes are not covered", RI.receipt_covers(RI.find_receipt("consult-1"), "src/a.py", "0" * 64), False)
 ok("an unanswered job covers nothing", RI.receipt_covers(RI.find_receipt("consult-2"), "src/a.py", H), False)
+# the two path traps of mark-clean --gpt-job (tool_traps.md, gone): the job named by the full path gpt_consult prints,
+# and a file inlined by an absolute path (a scratch-clone cwd), both once refused as "no verifiable receipt"
+ok("a job named by its full job-dir path finds its receipt",
+   (RI.find_receipt("/mnt/d/ClaudeWork/scratch/consult-1/") or {}).get("model"), "m1")
+ok("a Windows job-dir path finds it too", (RI.find_receipt("D:\\ClaudeWork\\scratch\\consult-1") or {}).get("model"), "m1")
+RI.write_receipt("consult-abs", "m1", True, [("/home/x/clone/src/a.py", b"code v1\n")], rc=0)
+ok("a file inlined by an absolute path covers its repo-relative path",
+   RI.receipt_covers(RI.find_receipt("consult-abs"), "src/a.py", H), True)
+ok("an absolute path covers only a whole-component suffix (xsrc/a.py is another file)",
+   RI.receipt_covers(RI.find_receipt("consult-abs"), "rc/a.py", H), False)
+ok("an absolute path with other bytes covers nothing",
+   RI.receipt_covers(RI.find_receipt("consult-abs"), "src/a.py", "0" * 64), False)
 with open(os.environ["RM_CONSULT_RECEIPTS"], "a") as f:     # a hand-written receipt (no valid mac)
     f.write(json.dumps({"job": "consult-forged", "answered": True, "files": [{"path": "src/a.py", "sha256": H}],
                         "mac": "0" * 64}) + "\n")

@@ -1,1 +1,0 @@
-pipe off with --idem and several targets applies only the FIRST target: the other targets print 'already applied ... nothing changed' while the WHAT line lists them all (2026-12-19, 14 targets, only family:cert_rerun stopped). Give each target its own call, or no --idem, and read ./pipe show after.

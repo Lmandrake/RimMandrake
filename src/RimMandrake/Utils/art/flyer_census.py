@@ -15,6 +15,10 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+if "-h" in sys.argv or "--help" in sys.argv:    # a request for usage never runs the census
+    print(__doc__)
+    sys.exit(0)
+
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "src/RimMandrake/Utils"))
 sys.path.insert(0, str(REPO / "src/RimMandrake/Utils/artpipe"))

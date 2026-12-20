@@ -38,7 +38,7 @@
 
 ## Tools with surprising side effects
 
-By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons · GPT, Codex and image tools · Windows, WSL and paths · Units, timers, hooks and processes · Everything else.
+By tool family: Git, publish and clones · GPT, Codex and image tools · Windows, WSL and paths · Units, timers, hooks and processes · Everything else.
 
 ### Git, publish and clones
 
@@ -59,30 +59,9 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
   - When several stale readers agree, count them as one reader, not as corroboration.
   - A wrong revert diagnosis leads to destructive recovery or a double-applied wave.
   - Reads from your ext4 clone are never stale.
-- **`selftest_art_ledger_fixes.py` crashes before its verdict** (`git add
-  infrastructure/state/art/events/BUILD.jsonl: pathspec did not match`). Two causes act together:
-  - its `git_fixture` needs the shard to exist before `git add`;
-  - `artledger.seat()` reads `RIMFLOW_SEAT` before `ART_SEAT`.
-
-  So under `run_selftests` in a seat session, the fixture's `ART_SEAT=BUILD` loses to the inherited
-  `RIMFLOW_SEAT=BENCH`. The event then lands in BENCH.jsonl. Run the selftest with `env -u RIMFLOW_SEAT`.
-  - A fixture that sets `ART_SEAT` must also pop `RIMFLOW_SEAT`/`AGENT_SEAT`.
-- **`gpt_consult.py` and `code_review_status.py mark-clean --gpt-job` path traps.**
-  - From a scratch clone (no `skills/`), gpt_consult fails with `ModuleNotFoundError codex_image`. Run the bench copy
-    by absolute path, with cwd in the scratch clone and repo-relative `-f` paths. The receipt matches by repo-relative
-    path, so absolute paths can never mark clean.
-  - Give `--gpt-job` the bare job name from the `[consult] receipt job consult-...` line. If you give the full path
-    that the first output line prints, the tool refuses it as 'no verifiable receipt'.
-  - The receipt must cover the committed files themselves. A review of a diff file does not count. So after the
-    commit, the last review before mark-clean must inline the files (`-f <path>`).
-
-### Ledger, rimflow, handoffs and lessons
-
-- **`./pipe why <Mod>` and `./pipe show` cut the tick's reason line** (about 200 characters). The printed release
-  command and the true cause sit past the cut. On 2026-11-20, the cut hid that FlowWorks was stuck at an offline stage,
-  not waiting for a free game. To read a mod's tick reason, release command or true cause, read
-  `python3 src/RimMandrake/rimflow/maturation_dispatch.py status | grep "^<Mod>" | fold -w 250` or
-  `maturation.py next <Mod>`.
+- **A `code_review_status.py mark-clean --gpt-job` receipt must cover the committed files themselves.** A review of
+  a diff file does not count. So after the commit, the last review before mark-clean must inline the files
+  (`-f <path>`).
 
 ### GPT, Codex and image tools
 
@@ -134,10 +113,6 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
 - **`gpt_consult` is refused under a low Codex runway unless given `--required "<rule>"`.** The runway is low when
   its reading is under the `codex_conserve_runway` value in `src/RimMandrake/Utils/slot_rules.json`. A code review is
   rule-required, because code is not clean until a review says so.
-- **`gpt_consult --out` answer files end without a trailing newline.** So `cat a.txt b.txt` joins the last JSON line
-  of one batch to the first line of the next (24 verdict lines read as 20). Join with an explicit newline
-  (`for f; do cat $f; echo; done`). Count the lines against the item count before you trust a merged verdict file.
-
 ### Windows, WSL and paths
 
 - 🔴 **What outlives a dead parent (measured 2026-11-01, real `claude_bounded` runs;
@@ -257,9 +232,6 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
   - run with `LD_LIBRARY_PATH=~/.local/lib/pwlibs`.
 
   The shot script is `D:\ClaudeWork\rimmandrake\stream-metrics\shot.py` (url out width, full page).
-- ⚠️ **`src/RimMandrake/Utils/system_screenshot.py` refuses under WSL (Windows-only, `ctypes.windll`), though
-  an OS desktop capture is always allowed (`CLAUDE.md` §Tools).** From WSL, use PowerShell `CopyFromScreen` with
-  `SetProcessDPIAware`, and save under `D:\ClaudeWork\scratch`.
 - **A post-read 'same game?' recheck must use `live_log_check.same_game(started)`, never compare `game_started()` to
   the start time directly.** `game_started()` returns `None` for a flaky `powershell.exe` read too. So one hiccup read
   as 'the running game changed while the log was read'. `same_game` re-asks a `None`.
@@ -272,10 +244,6 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
     `RM_CliffMaskMath`. Include them.
   - Template: `D:\ClaudeWork\rimmandrake\excavation_slice\labelbench`.
   - Mono ran the label floods about 1.5x slower than CLR net472.
-- **`winbuild.py` fails because the Harmony workshop folder `2009463077` has no `Current/Assemblies`.** That folder
-  holds `1.4`..`1.7`, `About` and `LoadFolders.xml`. Every csproj defaults `HarmonyDll` to the `Current` path. Until
-  someone repoints the csproj defaults, pass the path explicitly after `--`:
-  `python3 src/RimMandrake/Utils/winbuild.py <Mod> -- "/p:HarmonyDll=C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.6\Assemblies\0Harmony.dll"`.
 - **`src/RimMandrake/Utils/show.sh` opens Explorer with the file selected; it does not open the file.** When the
   user asks to see an image or a page, open it with `powershell.exe Start-Process '<native path>'`. After `show.sh`,
   the user saw only one of two images.
@@ -361,8 +329,6 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
   model=us.anthropic.claude-haiku-4-5…`, because the summarizer model is unavailable to the key. The error says
   nothing about the URL. Use `curl -sS --max-time 25 <url>` directly. Mintlify-hosted docs serve clean markdown if you
   append `.md` to the page path.
-- **`broadcast.py` stores some emoji in comments as literal `\uXXXX` escape text, and the Edit tool fails to match
-  those regions** in both raw and rendered form. Patch such comment blocks with a python `re.sub` instead.
 - **robocopy's default `/R:1000000 /W:30` turns one unreadable file into a hang of hours.** A background robocopy of a
   USB stick held a seat past its hard restart for 3.6 h. Always pass `/R:2 /W:5`.
 

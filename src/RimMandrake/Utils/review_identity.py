@@ -32,6 +32,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -80,8 +81,16 @@ def write_receipt(job, model, answered, files, rc=None, key=None):
     return rec
 
 
+def job_name(job):
+    """The bare job id: gpt_consult's first line prints the job-dir path, its receipt line the bare `consult-...` name;
+    either names the same job."""
+    return re.split(r"[/\\]", str(job).strip().rstrip("/\\"))[-1]
+
+
 def find_receipt(job, key=None):
-    """The receipt for `job` whose mac verifies, else None (missing file, no such job, damaged line, no key)."""
+    """The receipt for `job` (a bare id or its job-dir path) whose mac verifies, else None (missing file, no such job,
+    damaged line, no key)."""
+    job = job_name(job)
     try:
         key = key or ce._key()
         lines = receipts_path().read_text(encoding="utf-8").splitlines()
@@ -104,9 +113,12 @@ def find_receipt(job, key=None):
 
 
 def receipt_covers(receipt, path, sha256) -> bool:
-    """The receipt answered and inlined exactly these bytes of `path`."""
+    """The receipt answered and inlined exactly these bytes of `path`. A file inlined by an absolute path (a consult run
+    from another clone's cwd) covers the repo-relative `path` it ends with, whole components only: the bytes decide."""
+    def same(shown):
+        return isinstance(shown, str) and (shown == path or (shown.startswith("/") and shown.endswith("/" + path)))
     return bool(receipt and receipt.get("answered") and any(
-        isinstance(f, dict) and f.get("path") == path and f.get("sha256") == sha256
+        isinstance(f, dict) and same(f.get("path")) and f.get("sha256") == sha256
         for f in receipt.get("files") or []))
 
 

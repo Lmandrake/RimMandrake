@@ -784,8 +784,8 @@ def _parser():
                     help=f"contained default {DEFAULT_WORKERS}; forced to 1 when NOT CONTAINED")
     ap.add_argument("--timings", action="store_true",
                     help="print the 10 slowest tests after the summary")
-    ap.add_argument("--only", nargs="+", metavar="PATH",
-                    help="run just these selftest files (spaces or commas), whatever their tier (still contained, still N/N; no suite lock)")
+    ap.add_argument("--only", nargs="+", action="extend", metavar="PATH",
+                    help="run just these selftest files (spaces or commas; a repeated --only adds its paths), whatever their tier (still contained, still N/N; no suite lock)")
     ap.add_argument("--tier", choices=TIERS + ("all",), default="default",
                     help="default: every unit test (deployed-tier tests print SKIPPED). deployed: only the "
                          "live-install checks — run after a deploy, a game update or a mod subscribe. all: both")

@@ -160,16 +160,20 @@ class _Py(ast.NodeVisitor):
     def __init__(self, rel, lines):
         self.rel, self.lines, self.stack, self.out = rel, lines, [], []
 
-    def add(self, node, name, expr, kind):
-        """expr: the value's node, evaluated only when the name is a time budget; kind: a text, or a function that makes it."""
+    def add(self, node, name, expr, kind, call=None):
+        """expr: the value's node, evaluated only when the name is a time budget; kind: a text, or a function that makes it.
+        call: the Call node an argument sits in; a tag above the call's first line covers an argument on a later line."""
         if not NAME.search(name) or NOT_TIME.search(name):
             return
         value = _num(expr)
         if value is None:
             return
         kind = kind() if callable(kind) else kind
+        tag = comment_tag(self.lines, node.lineno - 1)
+        if not tag and call is not None and call.lineno < node.lineno:
+            tag = comment_tag(self.lines, call.lineno - 1)
         self.out.append(Budget(self.rel, node.lineno, ".".join(self.stack) or "<module>", name, seconds(name, value),
-                               comment_tag(self.lines, node.lineno - 1), kind))
+                               tag, kind))
 
     def _scope(self, node):
         self.stack.append(node.name)
@@ -214,7 +218,7 @@ class _Py(ast.NodeVisitor):
                     self.add(node, flag, k.value, "argument default")
         for k in node.keywords:
             if k.arg and k.arg not in ("default",):
-                self.add(k.value, k.arg, k.value, lambda: "argument of %s()" % ast.unparse(func))
+                self.add(k.value, k.arg, k.value, lambda: "argument of %s()" % ast.unparse(func), call=node)
         self.generic_visit(node)
 
 
@@ -240,7 +244,16 @@ def budgets_in_json(rel, text):
             for i, v in enumerate(x):
                 name = v.get("name") if isinstance(v, dict) else None
                 walk(v, "%s[%s]" % (path, name or i))
-    walk(json.loads(text), "")
+    try:
+        walk(json.loads(text), "")
+    except ValueError:      # a file of one JSON record per line is read line by line; anything else stays unreadable
+        rows = [ln for ln in lines if ln.strip()]
+        try:
+            parsed = [json.loads(ln) for ln in rows]
+        except ValueError:
+            raise ValueError("neither JSON nor JSON lines") from None
+        for i, x in enumerate(parsed):
+            walk(x, "[line %d]" % (i + 1))
     return out
 
 
@@ -284,9 +297,11 @@ def scope_rx(globs):
 
 
 def scope_files(repo=REPO, files=None):
-    """-> the tracked files in scope, or None when git could not be read. COULD NOT LOOK is not an empty scope."""
+    """-> the tracked and new (untracked, not ignored) files in scope, or None when git could not be read. COULD NOT LOOK is not an empty scope."""
     if files is None:
-        r = subprocess.run(["git", "-C", repo, "ls-files", "-z"], capture_output=True, text=True, timeout=time_budget.CALL_S)
+        # tracked and new files alike: a new file not yet added read green here and red at ./publish (2026-11-26)
+        r = subprocess.run(["git", "-C", repo, "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                           capture_output=True, text=True, timeout=time_budget.CALL_S)
         if r.returncode != 0:
             return None
         files = [f for f in r.stdout.split("\0") if f]
@@ -364,7 +379,9 @@ def judge(budgets, known):
                         % (where, "lowered budget" if e and left.get(b.key) else "new budget",
                            "class=%s is not a class of time_budget.CLASSES (%s); " % (
                                bad.group(1), ", ".join(sorted(time_budget.CLASSES))) if bad else "",
-                           "; a number that the test feeds to the code under test: `# budget: fixture`" if is_test(b.rel) else ""))
+                           "; a number that the test feeds to the code under test: `# budget: fixture`" if is_test(b.rel) else
+                           "; a number that is no time (a count, a size) names its unit instead: %s" % (
+                               b.name + ("_COUNT" if b.name.isupper() else "_count"))))
             continue
         longest = e.get("longest_s")
         if not longest and not (e.get("in_test") and is_test(b.rel)):

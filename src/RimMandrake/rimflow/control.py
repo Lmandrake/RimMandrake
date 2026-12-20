@@ -4254,6 +4254,15 @@ def _switches_of_copy(now):
     return rows, doc["rev"], None
 
 
+def tick_detail_lines(tr):
+    """-> the tick row's reason and live list for `show <Mod>`, whole: a cut at 200 characters hid the release command
+    and the true cause (2026-11-20: FlowWorks read as waiting for a game while it was stuck at an offline stage)."""
+    out = ["  tick why: %s" % tr["why"]] if tr.get("why") else []
+    if tr.get("live"):
+        out.append("  live (tick): %s" % ", ".join(str(x) for x in tr["live"]))
+    return out
+
+
 def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     """-> lines (one screen): every live switch, the live runs, the look accounts and the tick's last decision. A stop
     order prints only while it can still act (its run is live, or its end is not yet known); orders on ended runs are
@@ -4386,10 +4395,7 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
         if mod:
             out += ["  %s" % describe(s) for s in ms]
             out += ["  look window %s: %s" % (w, fmt_acct(a)) for (am, w), a in accts.items() if am == m]
-            if tr.get("why"):
-                out.append("  tick why: %s" % str(tr["why"])[:200])  # cut-ok: terminal display
-            if tr.get("live"):
-                out.append("  live (tick): %s" % ", ".join(str(x) for x in tr["live"])[:200])  # cut-ok: terminal display
+            out += tick_detail_lines(tr)
             try:    # each consumable's count and limit (pipeline_control.py's census)
                 sys.path.insert(0, HERE) if HERE not in sys.path else None
                 import pipeline_control as PC
@@ -4775,7 +4781,10 @@ def cmd_switch(o, off, p=None, now=None):
     tail = ("; filled by default, ask him once: %s" % ", ".join(missing)) if missing else ""
     out = []
     for i, (t, scope) in enumerate(zip(targets, scopes)):
-        lines = _switch_one(o, off, t, scope, extra, p, now)
+        # one --idem key per target: a shared key made every target after the first read as a replay of it (2026-12-19:
+        # a `pipe off` of 14 targets stopped only the first). One target keeps the key as given.
+        idem = o.idem if not o.idem or len(targets) == 1 else "%s:%s" % (o.idem, scope)
+        lines = _switch_one(o, off, t, scope, extra, p, now, idem=idem)
         if i == 0 and head and len(lines) >= 1:
             lines[0] += ": " + head
         if i == len(targets) - 1 and tail and lines:
@@ -4784,13 +4793,13 @@ def cmd_switch(o, off, p=None, now=None):
     return out
 
 
-def _switch_one(o, off, target, scope, extra, p, now):
+def _switch_one(o, off, target, scope, extra, p, now, idem=None):
     import game_names
     shown = game_names.show_scope(scope)     # game:a is the store's key; people read game:ArchBig
-    r = switch(scope, off, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem, extra=extra, p=p,
+    r = switch(scope, off, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=idem, extra=extra, p=p,
                now=now)
     if r["replayed"]:
-        return ["%s: already applied as %s (idempotency key %s): nothing changed" % (shown, r["act"]["id"], o.idem)]
+        return ["%s: already applied as %s (idempotency key %s): nothing changed" % (shown, r["act"]["id"], idem)]
     glines = [r["guard"]] if r.get("guard") else []      # the launch guard's own line (game scopes, `pipe on`/`off`)
     if not off and not r["had"]:
         if r["still"]:

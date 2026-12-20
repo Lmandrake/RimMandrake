@@ -1428,5 +1428,13 @@ def cmd_watch(_a):
     return 0
 
 
+def main(argv):
+    """`watch` -> the heartbeat watcher; -h/--help -> this usage, no pass; anything else -> one steward pass."""
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    return cmd_watch(None) if argv == ["watch"] else cmd_steward(None)
+
+
 if __name__ == "__main__":
-    sys.exit(cmd_watch(None) if sys.argv[1:] == ["watch"] else cmd_steward(None))
+    sys.exit(main(sys.argv[1:]))

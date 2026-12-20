@@ -244,6 +244,9 @@ def _write(man):
 
 
 def main(argv):
+    if "-h" in argv or "--help" in argv:     # a request for usage never rebuilds or rewrites the manifest
+        print(__doc__)
+        return 0
     man = build()
     if "--mod" in argv:
         mod = argv[argv.index("--mod") + 1]

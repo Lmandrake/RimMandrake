@@ -359,7 +359,7 @@ def record_game(state, text):
     env = dict(os.environ, RIMFLOW_SEAT="OWNER")
     if ran_by and ran_by != "OWNER":
         env["RIMFLOW_RAN_BY"] = ran_by
-    # \u2b50 Carry his verbatim words onto the event when an agent is relaying him
+    # ⭐ Carry his verbatim words onto the event when an agent is relaying him
     # (./game --said "..."), so the ledger records WHO authorized the state and not
     # merely that it changed. Absent -> the event is OWNER's, unattributed, as before.
     # The other provenance fields (owner, by card 2026-10-11): ./game --why (the agent's
