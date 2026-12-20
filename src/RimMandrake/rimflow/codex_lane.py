@@ -2853,7 +2853,7 @@ def codex_prompt(job, clone, job_dir=None):
                 "and land each finished unit with ./publish -m <subject> <explicit paths>. Use rimflow "
                 "note or close --sha for this item and file any faults and required fresh reviews. "
                 "Never start Claude or use force push, stash, merge or rebase. Honor owner holds, "
-                "./pipe stops and the five owner acts. Keep the game out of fullscreen and focus. "
+                "./pipe stops and the owner's acts. Keep the game out of fullscreen and focus. "
                 "Before a new unit or publication run python3 src/RimMandrake/rimflow/control.py hook "
                 "and follow its stop order. "
                 "After each publication append local time, the change and its sha to {job_dir}/progress.md. "

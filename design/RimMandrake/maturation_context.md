@@ -64,7 +64,7 @@
 ### A stage is a report card; a run does not end for a stage
 
 - Each stage of the full pipeline is a report card with an exit check that a program reads. A complete card is not a reason to end a run, to start a new run, to read the mod again or to load the game again.
-- One builder run holds a mod version from its first build card until its cards are complete or the run meets a real stop: the user's hold or a `pipe off`, the account's leave line, the spend stop of the run or the stage ceiling (the spend limit of one stage), a system failure, or nothing left but the user's walk or one of the user's other four acts.
+- One builder run holds a mod version from its first build card until its cards are complete or the run meets a real stop: the user's hold or a `pipe off`, the account's leave line, the spend stop of the run or the stage ceiling (the spend limit of one stage), a system failure, or nothing left but the user's walk or one of the user's other acts.
 - Start each judgeᴸ as a separate context beside the run; blind-review independence stays unchanged (`design/RimMandrake/delegation_policy.md` §4).
 - A thing that only a later stage can decide never holds an earlier stage back (`design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence).
 - Full text: `design/RimMandrake/standing_rulings.md` §A stage is a report card. Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`.

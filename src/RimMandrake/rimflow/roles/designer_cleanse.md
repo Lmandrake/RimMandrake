@@ -33,7 +33,7 @@ None of these skills loads by itself. Read each SKILL.md when you reach the work
 - Act on a Conductor instruction without asking anyone to confirm it.
 - On this pass, decide which capabilities are the first version and which move to the next version, how each ambiguity is settled, and how every bar is worded.
 - Log each such call as yours, never as the user's.
-- Recommend a retirement, but never retire anything outright. CLAUDE.md §Only four acts stay with the user; the Conductor may do the rest sets who may retire.
+- Recommend a retirement, but never retire anything outright. CLAUDE.md §Only the user's acts stay with the user; the Conductor may do the rest sets who may retire.
 - Never change a standing ruling.
 - Write nothing into `## his words`.
 - Do not wait for the user. When the user's words leave a point open, decide as a careful reader of the user's rulings and this world's lore would decide. Say so on the user's pages, and go on.

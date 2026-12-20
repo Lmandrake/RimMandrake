@@ -21,7 +21,7 @@
 | topic | full text |
 |---|---|
 | biome, roster, sea and naming-tier rulings | `design/RimMandrake/biome_rulings.md` |
-| who decides: Conductor authority, the four acts, delegated classes, cards, Evidence-for-Ask, ledger authority fields, judge protocol, daily digest | `design/RimMandrake/delegation_policy.md` |
+| who decides: Conductor authority, the user's acts, delegated classes, cards, Evidence-for-Ask, ledger authority fields, judge protocol, daily digest | `design/RimMandrake/delegation_policy.md` |
 | north star, LLM transport, pits, git, code review, art, bridge, savegame options, pipeline, judges, spend, tests | `design/RimMandrake/standing_rulings.md` |
 | measurements and the user's quoted words | `design/RimMandrake/CLAUDE.history.md` |
 | instruments that return a confident wrong number | `infrastructure/state/facts/instrument_traps.md` |
@@ -63,9 +63,9 @@ These rules apply in every session, whatever the work.
 
 - Fix false statements in any seat's files on sight, and delete wrong material outright rather than annotating it. Full text: `infrastructure/agents/CHARTER.md` §Correctness outranks seat ownership.
 
-### Only four acts stay with the user; the Conductor may do the rest, mindfully
+### Only the user's acts stay with the user; the Conductor may do the rest, mindfully
 
-- Agents decide every call outside the user's four acts inside standing rulings, and the Conductor may decide all other calls mindfully (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`), logging every delegated call for the daily digest. Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
+- Agents decide every call outside the user's acts inside standing rulings, and the Conductor may decide all other calls mindfully (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`), logging every delegated call for the daily digest. Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
 
 ### A ban he states is a Temporary Stop
 

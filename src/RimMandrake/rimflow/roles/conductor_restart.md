@@ -67,6 +67,6 @@
 - Background commands of this window hold every restart but a goodbye (`seat_restart.conductor_holds`).
 - A dirty file that is not a ledger file holds the restart only when it stops the shard's publish.
 - The selftest for held and refused restarts is `selftest_seat_restart_held.py`.
-- **Authority:** `CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest, and §The Conductor speaks with the user's authority. Record an act done on a Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Put the Conductor's text in `--why`.
+- **Authority:** `CLAUDE.md` §Only the user's acts stay with the user; the Conductor may do the rest, and §The Conductor speaks with the user's authority. Record an act done on a Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Put the Conductor's text in `--why`.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

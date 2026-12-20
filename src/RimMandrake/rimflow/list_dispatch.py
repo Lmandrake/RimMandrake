@@ -5300,7 +5300,7 @@ item, and act on it. Log a call that you take for the Conductor or the owner wit
   --per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"
 Only these acts stay for the Conductor window. They are the window acts:
   - a looser bar (a bar that is cut, weakened or deleted);
-  - one of the owner's four acts (a replacement of art that he kept; the pass at his walk;
+  - one of the owner's acts (a replacement of art that he kept; the pass at his walk;
     a money spend; publication outside the private repos): the window carries it to him;
   - a lift of an owner hold (mod_owner_hold.py) or of his OWNER bridge hold.
 When what is left is a window act, and only then, write one note whose text starts `WINDOW ACT:` and names the class,
@@ -5349,7 +5349,7 @@ Log each call that you take for the Conductor with
   --per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"
 Only these acts stay for the Conductor window. They are the window acts:
   - a looser bar (a bar that is cut, weakened or deleted);
-  - one of the owner's four acts (a replacement of art that he kept; the pass at his walk;
+  - one of the owner's acts (a replacement of art that he kept; the pass at his walk;
     a money spend; publication outside the private repos);
   - a lift of an owner hold (mod_owner_hold.py) or of his OWNER bridge hold.
 

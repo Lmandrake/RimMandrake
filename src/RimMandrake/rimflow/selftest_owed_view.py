@@ -110,7 +110,7 @@ def t_take_check_reads_red_on_a_passed_conductor_wait():
     late = item("LATE", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z", window_note=None)
     ahead = item("AHEAD", wait_at="2026-11-22T08:00:00Z", window_note=None)
     win = item("WIN", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z",
-               window_note=("2026-11-22T09:00:00Z", "WINDOW ACT: four acts: a live flight test"))
+               window_note=("2026-11-22T09:00:00Z", "WINDOW ACT: user acts: a live flight test"))
     took = item("TOOK", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z", window_note=None)
     t_took = O.model.iso_epoch("2026-11-23T09:00:00Z")
     st = {"TOOK": [{"at": t_took, "unit": "u1", "failed": None}], "LATE": [{"at": t_took - 86400 * 3, "unit": "u0"}]}

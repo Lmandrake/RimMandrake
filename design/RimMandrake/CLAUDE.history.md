@@ -64,7 +64,7 @@ appear word for word in their home are not repeated here.
 ### Every mod ships superb Mod Settings — owner, 2026-09-12
 - "We can't guarantee they will work in other biomes beyond our framework. They should… but we're not going to validate that at this time."
 
-### 🔴 Agents decide nearly everything; only five acts stay his, and the Conductor may do the rest, mindfully — owner, 2026-10-22 and 2026-11-19
+### 🔴 Agents decide nearly everything; only the user's acts stay his, and the Conductor may do the rest, mindfully — owner, 2026-10-22 and 2026-11-19
 - "Nearly everything including art. An agent can absolutely ask another agent for an art ruling based on some prose constraints and requirements we can draft."
 - "I only want to preserve Flyer flights, replacing art I kept, pass at my walk, spending money, public publishing. Everything else the Conductor should mindfully be able to do."
 

@@ -114,7 +114,7 @@ Two writers on one mod are expected. Do not wait for a live run on {MOD}, and do
 - When `fast_add.py status {ID}` reads done, close the item with `--sha <the published sha>`. The close names the bar, the test rows, the live row or UNRUN, and the station number on the walk map.
 - When the run stops because the item is not small, make the stop above. Then close the item as dropped, with the reason that the stop wrote.
 - When the run is not done after a real attempt, write what is left in a note on the item. Start the note text with `LEFT OPEN:`.
-- Put a dated wait (the wait line at the end of this brief) on a `LEFT OPEN:` item only for one of these: one of the user's four acts (`CLAUDE.md` §Only four acts stay with the user; the Conductor may do the rest), a looser bar, a hold to lift, or a date. Make a choice between known fixes yourself.
+- Put a dated wait (the wait line at the end of this brief) on a `LEFT OPEN:` item only for one of these: one of the user's acts (`CLAUDE.md` §Only the user's acts stay with the user; the Conductor may do the rest), a looser bar, a hold to lift, or a date. Make a choice between known fixes yourself.
 - Make your last message a short report in plain words. Say what the player now sees, and what changes it and what does not. Give the test readings: red before, green after, and the live row or UNRUN. Say where the bar, the test rows and the walk station are, and what is not tested.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

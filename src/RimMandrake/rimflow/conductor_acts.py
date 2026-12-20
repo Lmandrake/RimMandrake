@@ -4,13 +4,13 @@
 Owner, Thu 2026-11-19 ~7:40 AM PST: "I only want to preserve [Flyer flights,] replacing art I kept, pass at my walk,
 spending money, public publishing. Everything else the Conductor should mindfully be able to do. Of course question
 cards for me should get to me, but the Conductor should review them to ensure it can't just do them now and alert me
-later." Full text: design/RimMandrake/standing_rulings.md §Only four acts stay his (the flyer flight test left the list on 2026-12-19). Page:
+later." Full text: design/RimMandrake/standing_rulings.md §Only the user's acts stay his (the flyer flight test left the list on 2026-12-19). Page:
 design/specs/2026-11-19-conductor-acts/boundary.md. Item RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS.
 
-The four KEPT acts are refused to everyone but him. Every other act a gate kept for him is open to the Conductor window
+The KEPT acts are refused to everyone but him. Every other act a gate kept for him is open to the Conductor window
 (seat BENCH, no RM_ROLE_UNIT: never a launched helper, role run, other seat or the tick), recorded as the Conductor's
 act: `--per-ruling RULING --why "<the act and the reason>"`, the why tagged `delegated: conductor act: …` so the daily
-digest (delegated_digest.py) lists it. Four MINDFUL acts also name what is lost if wrong and the undo:
+digest (delegated_digest.py) lists it. The MINDFUL acts also name what is lost if wrong and the undo:
 `lost: <…>` and `undo: <…>` in the why.
 
   python3 src/RimMandrake/rimflow/conductor_acts.py check "<act>" --why "<why>"   exit 0 allowed, 1 refused (reason)

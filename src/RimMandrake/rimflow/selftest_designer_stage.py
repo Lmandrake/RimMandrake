@@ -980,21 +980,21 @@ def evidence_for_ask(repo, root_src, good, flood, tree):
     ca_plain = cact("Foo floor f1 off", "disable the Foo multiplayer floor line, it cannot apply")
     ev2 = CT.owner_events(repo.root)
     croot = {"text": "climb out", "source": [ca_ok], "speaker": "conductor", "delegated": "conductor-act"}
-    check("four acts: a root approved by the Conductor window's act is accepted", rc(owner_ev=ev2, root=croot) == [], rc(owner_ev=ev2, root=croot))
-    refuses("four acts: a root under the same ruling from a launched helper is refused",
+    check("user acts: a root approved by the Conductor window's act is accepted", rc(owner_ev=ev2, root=croot) == [], rc(owner_ev=ev2, root=croot))
+    refuses("user acts: a root under the same ruling from a launched helper is refused",
             rc(owner_ev=ev2, root=dict(croot, source=[ca_helper])), "not a recorded Conductor act")
-    refuses("four acts: a Conductor act answering an ask with evidence against it still waits for him",
+    refuses("user acts: a Conductor act answering an ask with evidence against it still waits for him",
             rc(owner_ev=ev2, root=dict(croot, answers="a_root"),
                asks=[ask(id="a_root", decision="root", evidence_against="his 11-10 card says the opposite")]),
             "waits for him")
-    refuses("four acts: his_words is never the Conductor's act",
+    refuses("user acts: his_words is never the Conductor's act",
             rc(owner_ev=ev2, root=dict(croot), his_words=None, decisions=[{"id": "hw", "kind": "his_words", "text": "x",
                                                              "source": [ca_ok], "speaker": "conductor",
                                                              "delegated": "conductor-act"}]), "owner-only")
-    check("four acts: a floor disable as the Conductor's act with lost: and undo: is accepted",
+    check("user acts: a floor disable as the Conductor's act with lost: and undo: is accepted",
           rc(owner_ev=ev2, decisions=[{"id": "fd", "kind": "floor_disable", "text": "x", "source": [ca_mind], "speaker": "conductor",
                          "delegated": "conductor-act"}]) == [], "")
-    refuses("four acts: a floor disable as the Conductor's act without lost: and undo: is refused",
+    refuses("user acts: a floor disable as the Conductor's act without lost: and undo: is refused",
             rc(owner_ev=ev2, decisions=[{"id": "fd", "kind": "floor_disable", "text": "x", "source": [ca_plain],
                            "speaker": "conductor", "delegated": "conductor-act"}]), "lost:")
     oroot = {"text": "climb out", "source": [root_src], "speaker": "owner"}

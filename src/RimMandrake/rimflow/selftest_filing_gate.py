@@ -667,7 +667,7 @@ def t_a_choice_between_known_fixes_is_refused():
 def t_owner_act_names_an_act_not_a_conductor_call():
     for n in (2, 12):
         d = gate(not_now=real(n))
-        check("real %d (a Conductor call) is refused, names the four acts" % n, not d.ok and "four acts" in d.text, d)
+        check("real %d (a Conductor call) is refused, names the user's acts" % n, not d.ok and "owner's acts" in d.text, d)
     check("real 18 ('only his ear can judge') passes the program", gate(not_now=real(18)).ok)
     check("real 6 (relaxing a bar) passes the program", gate(not_now=real(6)).ok)
     check("the Conductor and a looser bar passes", gate(not_now="owner-act: loosening bar X is the Conductor's act").ok)
@@ -1290,7 +1290,7 @@ def t_the_judge_is_told_no_spend():
     SJ.judge(SD, transcript(os.path.join(scratch("spend"), "t.jsonl"), tx_rows()), [{"why": "x", "at": "t"}], ask=ask)
     p = seen["prompt"].lower()
     figure = r"\$\s?\d|\d[\d,.]*\s*(k |m )?(usd|dollars|weighted|tokens)|budget|spent|cost of|tokens? (left|used)"
-    check("no spend figure in the prompt (a money spend, one of his four acts, is no figure)", not re.search(figure, p),
+    check("no spend figure in the prompt (a money spend, one of his acts, is no figure)", not re.search(figure, p),
           re.findall(r".{0,20}(?:%s).{0,20}" % figure, p))
     check("no --max-budget-usd in the call", "--max-budget-usd" not in " ".join(SJ.judge_argv()))
 

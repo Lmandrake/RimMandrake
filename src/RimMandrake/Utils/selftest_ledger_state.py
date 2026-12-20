@@ -84,7 +84,7 @@ rf(B, "note", ids[6], "--text", "closed the loop. NEXT:\nno further step, this l
 rf(B, "note", ids[8], "--text", "Looked at it. NOT BEFORE Wed 3 PM. NEXT then: deploy it with him")       # the spoken form an owner note used
 # GPT broaden, 2026-11-11: a NEXT the ledger has since overtaken (blocked for him, then called off in a plain note)
 rf(B, "note", ids[7], "--text", "NEXT: deploy the DLL")
-rf(B, "block", ids[7], "--reason", "deploy waits on his approval at his walk", "--kind", "owner")   # names a five act (his walk): a park on his word is not an ask (owner_queue.word_wait)
+rf(B, "block", ids[7], "--reason", "deploy waits on his approval at his walk", "--kind", "owner")   # names one of his acts (his walk): a park on his word is not an ask (owner_queue.word_wait)
 rf(B, "note", ids[7], "--text", "Deployment cancelled; wait for the owner.")
 LONG = "RIMMANDRAKE_LENGTHEN_STATENOWTESTITEMNAME_UNTIL_THEY_HIT_CAPSXX"
 rf(B, "file", LONG, "--for", B, "--title", "long id")

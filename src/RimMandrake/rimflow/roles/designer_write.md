@@ -101,6 +101,6 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Stop when every built or in-scope inventory capability is covered. A capability is covered when a showcase exercises it, or when `coverage_rest` names its cheaper scene or leaf check.
 - Run `designer_stage.py showcases <dir>` before `done`.
 - Orthogonality (the rule of very different functionality) only chooses showcases. It deletes nothing: every interaction check and the whole bar stay.
-- Cite a Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, never as the user's quotation. The rules are in `designer.md`. For who may decide, read CLAUDE.md §Only four acts stay with the user; the Conductor may do the rest.
+- Cite a Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, never as the user's quotation. The rules are in `designer.md`. For who may decide, read CLAUDE.md §Only the user's acts stay with the user; the Conductor may do the rest.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

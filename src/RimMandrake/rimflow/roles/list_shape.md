@@ -17,7 +17,7 @@
 - See each check fail before the fix.
 - A part that is already met takes `holds_why` with its evidence.
 - A routed part uses `name` and `route`. The `route` value is an object with `who`, `ask` and `resumes`. The answerer updates the split to record the answer.
-- Set `who` by the kind of decision. Use `owner` for one of the user's four acts (CLAUDE.md §Only four acts stay with the user; the Conductor may do the rest). Use `conductor` for an act reserved to the Conductor window or a decision between goals. Use `judge` for an independent taste call. Use `review` for a look the user takes while present. A `review` route does not wait on the user's answer.
+- Set `who` by the kind of decision. Use `owner` for one of the user's acts (CLAUDE.md §Only the user's acts stay with the user; the Conductor may do the rest). Use `conductor` for an act reserved to the Conductor window or a decision between goals. Use `judge` for an independent taste call. Use `review` for a look the user takes while present. A `review` route does not wait on the user's answer.
 - Write the split with `python3 src/RimMandrake/rimflow/cli.py shape {item} --parts '<json list>' --seat BENCH --why "<work run or bundle ID>" --publish`. Keep any parts and checks already recorded.
 - If the command refuses, repair the refusal it names and run it again.
 - Then work the parts you can in this same run.
