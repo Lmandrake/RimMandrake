@@ -1,0 +1,24 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-27-0418-c258e6c0",
+ "record_path": "conversations/2026-11-27-0418-c258e6c0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T08:16:04-0800",
+   "seconds": 901.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "8893360abe9316e2ee89d295676ca47950d4aabf72e570ca3f206fa1aaa9672b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"The control copy also pins the tree hash, so the restamp also has to regenerate it. I'll do that only when the regenerated copy reads the same as the one the control Reader was shown.\",\n      \"line\": 684\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Writing the red tests for the planner fix now: a floor-hash-only re-pin should read \\\"none touched\\\", while a real floor change still reads \\\"whole\\\".\",\n      \"line\": 668\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Two lint faults of form in my new function: git calls with no hang guard, and a git failure that collapses into \\\"not found\\\". Measuring the git call, then repairing both.\",\n      \"line\": 816\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the stage 4 exam for ExplosiveKnockback now passes, and the launcher's check accepts `result.json` (outcome `done`). I did not rerun the 154-scenario exam with fresh agents. The answers were carried forward after the fix below.\",\n      \"line\": 887\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Exam retake planner repair\",\n    \"Floor hash repinning\",\n    \"Carrying forward exam answers\",\n    \"Regression tests and independent review\",\n    \"Publishing pipeline fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The launch identifies itself as a program; all subsequent Lukas turns are task notifications.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"No gate verdict changes on any of the 12 concepts. Only ExplosiveKnockback's plan moves, from whole to none-touched. Running the related selftests next.\",\n      \"line\": 697\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Publish found one more fault of form: my new timeout must use the shared hang-guard class. Switching to `time_budget.CALL_S`, then publishing again.\",\n      \"line\": 827\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The planner now reads \\\"none touched\\\". All 154 earlier answers were carried forward, and the score stays 154/154 with no accepts where a core line rejects.\",\n      \"line\": 902\n    }\n  ],\n  \"project_state\": \"The exam retake planner fix was published, allowing ExplosiveKnockback to pass stage 4 by carrying forward 154 prior answers, while an unrelated pre-existing pipeline test failure remained.\",\n}",
+   "parse_error": "no JSON object with a 'moods' key in the answer"
+  }
+ ],
+ "record_sha256": "901eaf3cb9bc245f8c82a638327ff4afa779d0c0c72025a53ba6a4da509e6554",
+ "state": "unreadable"
+}

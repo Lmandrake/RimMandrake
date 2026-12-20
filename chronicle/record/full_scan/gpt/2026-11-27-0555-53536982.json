@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-27-0555-53536982",
+ "record_path": "conversations/2026-11-27-0555-53536982.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T08:30:58-0800",
+   "seconds": 894.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "7bc318a9b2f07d56f2b48967bc492b9a959991c72b243a51748c6ae952e96d78",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The home is set (published 7480ce3a). Last steps: a state note on the item and a lesson about the false temperature theory.\", \"line\": 52},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the zero plants seen on 2026-09-30 now have no known cause.\", \"line\": 63},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The block is lifted (published ca323ef6). Now I'll give the item its mod's home, DivingInteraction.\", \"line\": 43}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 70,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"False blocker removal\",\n    \"Task ownership assignment\",\n    \"Pocket map temperature\",\n    \"Missing seabed plants\",\n    \"Pending live game checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is an automated launcher prompt directing a detached helper to read RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The unblock event is in the ledger shard, and its publish is still running. I'm waiting for the PUBLISHED line.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The block is lifted (published ca323ef6). Now I'll give the item its mod's home, DivingInteraction.\",\n      \"line\": 43\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"the zero plants seen on 2026-09-30 now have no known cause.\",\n      \"line\": 63\n    }\n  ],\n  \"project_state\": \"The dive-floor task was unblocked and assigned to DivingInteraction, but remained open because missing plants were unexplained and live Scald and Chill checks were still pending.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "67762f86bf422fe8f8e247fc2e62d72002c6c805ab8c645b23e8a4ee0f7e05b9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The home is set (published 7480ce3a). Last steps: a state note on the item and a lesson about the false temperature theory.",
+    "line": 52
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the zero plants seen on 2026-09-30 now have no known cause.",
+    "line": 63
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The block is lifted (published ca323ef6). Now I'll give the item its mod's home, DivingInteraction.",
+    "line": 43
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "False blocker removal",
+   "Task ownership assignment",
+   "Pocket map temperature",
+   "Missing seabed plants",
+   "Pending live game checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is an automated launcher prompt directing a detached helper to read RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The unblock event is in the ledger shard, and its publish is still running. I'm waiting for the PUBLISHED line.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "The block is lifted (published ca323ef6). Now I'll give the item its mod's home, DivingInteraction.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "the zero plants seen on 2026-09-30 now have no known cause.",
+    "line": 63
+   }
+  ],
+  "project_state": "The dive-floor task was unblocked and assigned to DivingInteraction, but remained open because missing plants were unexplained and live Scald and Chill checks were still pending."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T08:30:58-0800",
+ "seconds": 894.0,
+ "state": "good"
+}
