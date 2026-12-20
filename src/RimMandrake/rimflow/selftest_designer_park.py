@@ -14,6 +14,7 @@ The claude call, signature, exam and result validation are stubbed; every write 
 default alarm and told files are checked unchanged."""
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -205,10 +206,14 @@ def ek_unattended(base, rounds, ops):
     owner_line(root, perRuling=CA.RULING, why=cw, ranBy="BENCH", role_unit="rm-detached-bench-x-1")
     check("lift: the user-acts ruling from a launched helper does not lift it", CJ.plan(d, root)[0] == "parked",
           CJ.plan(d, root))
-    st0 = json.loads(json.dumps(DS.load_state(d)))
-    owner_line(root, perRuling=CA.RULING, why=cw, ranBy="BENCH")
-    check("lift: the Conductor window's act on the item lifts it", DS.standing_park(DS.load_state(d), d, root) is None)
-    check("lift: (the state was still parked before it)", isinstance(st0.get("park"), dict))
+    conductor_root = os.path.join(base, "conductor_lift")
+    shutil.copytree(root, conductor_root)
+    conductor_d = os.path.join(conductor_root, os.path.relpath(d, root))
+    st0 = DS.load_state(conductor_d)
+    check("lift: the copied park still stands", DS.standing_park(st0, conductor_d, conductor_root) is not None)
+    owner_line(conductor_root, perRuling=CA.RULING, why=cw, ranBy="BENCH")
+    check("lift: the Conductor window's act on the item lifts it",
+          DS.standing_park(st0, conductor_d, conductor_root) is None)
     owner_line(root, ownerSaid="rework gaps 3 and 5, waive the rest")
     check("lift: his ownerSaid on the item lifts it", DS.standing_park(DS.load_state(d), d, root) is None)
     judge.script[:] = [answer("covered", [], 700000)]

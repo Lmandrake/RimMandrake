@@ -310,9 +310,10 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, ARTSTORE=tmp +
         AL.purge(sha, owner_said="delete this picture", ban=verb == "unban")
         cmd = [UTILS / "art/art.py", verb, sha]
         before = AL.shard_path().read_bytes()
-        refused = run(*cmd, *BARE)
-        check(refused.returncode == 2 and "REFUSED:" in refused.stdout and AL.shard_path().read_bytes() == before,
-              "art.py %s refuses a bare reason without changing the ledger" % verb)
+        for flags, reason in ((BARE, "a bare reason"), (WRONG, "another ruling")):
+            refused = run(*cmd, *flags)
+            check(refused.returncode == 2 and "REFUSED:" in refused.stdout and AL.shard_path().read_bytes() == before,
+                  "art.py %s refuses %s without changing the ledger" % (verb, reason))
         result = run(*cmd, *RIGHT)
         lifts = [e for e in AL.read_events() if e["type"] == verb and e.get("sha") == sha]
         check(result.returncode == 0 and len(lifts) == 1 and lifts[0].get("per_ruling") == CA.RULING

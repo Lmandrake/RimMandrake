@@ -272,6 +272,9 @@ def _session_start(env_extra, drop=()):
                            input=json.dumps({"hook_event_name": "SessionStart", "session_id": "probe-identity-0001",
                                              "source": "startup", "cwd": tmp}),
                            capture_output=True, text=True, env=env, timeout=60)
+        check(r.returncode == 0, "SessionStart exited %d (stderr: %s)" % (r.returncode, r.stderr.strip()))
+        if r.returncode:
+            return ""
         out = json.loads(r.stdout)["hookSpecificOutput"] if r.stdout.strip() else {}
         return out.get("additionalContext") or ""
     finally:
