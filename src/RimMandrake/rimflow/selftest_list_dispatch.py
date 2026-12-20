@@ -477,6 +477,24 @@ def t_a_block_whose_predecessor_is_done_is_not_a_block():
 
 
 def t_the_gates_launch_nothing():
+    import contextlib
+    ld, ids, cfg, patches = _lag_world()
+    checked = []
+
+    def record(effects, *args, **kwargs):
+        checked.extend(effects)
+        return {e: ("fails", "red") for e in effects}, {}
+
+    with contextlib.ExitStack() as stack:
+        for p in patches:
+            stack.enter_context(p)
+        stack.enter_context(patch.object(ld, "host_facts", return_value={}))
+        stack.enter_context(patch.object(ld, "_paused", return_value="paused"))
+        facts = ld.gather({}, NOW, run_many=record)
+        rows, launches = ld.decide(cfg, {}, facts, NOW)
+    chk(lambda: not checked and not launches and {r["item"] for r in rows if r["decision"] == "pipeline_paused"}
+        == set(ids), "the pipeline pause runs no outcome checks (checked %r)" % checked)
+
     chk(lambda: dec({"A": it()}, cfg=dict(CFG, enabled=False)) == ("disabled", []), "disabled")
     chk(lambda: dec({"A": it()}, paused="paused by the Conductor") == ("pipeline_paused", []), "the pause")
     chk(lambda: dec({"A": it(off="pipe off family:list_dispatch")}) == ("off", []), "pipe off")

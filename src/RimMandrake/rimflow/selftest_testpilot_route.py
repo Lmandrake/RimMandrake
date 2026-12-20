@@ -71,6 +71,11 @@ def t_an_unmeasured_run_is_in_no_pilot_streak():
     assert kind(v) == "streak" and "3 non-pass" in v["why"] and "1 COULD NOT LOOK" in v["why"], (
         "the third fail routes, and the run left out is named: %r" % v)
     log = Log().runs("fail", "fail")
+    look(log, "COULD NOT LOOK", "pass")
+    v = log.runs("fail").verdict()
+    assert kind(v) == "streak" and "3 non-pass" in v["why"] and "1 COULD NOT LOOK" in v["why"], (
+        "an unmeasured pass cannot reset two measured failures: %r" % v)
+    log = Log().runs("fail", "fail")
     assert kind(look(log, "MOD FAILURE", "fail").verdict()) == "streak", "an outcome that is the work's own counts"
 
 

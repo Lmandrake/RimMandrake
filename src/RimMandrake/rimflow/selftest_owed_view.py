@@ -65,7 +65,8 @@ def t_the_first_line_says_the_count_even_when_the_lines_are_cut():
     many = [item("OWED_%03d" % n, kind="owed", wait_until=None, wait_reason=None) for n in range(60)]
     out = O.view(world(*(many + [item("W_ONE")])), "BENCH", NOW)
     assert len(out) <= O.MAX_LINES and out[0].endswith("1 wait names you") and "--all" in out[-1], (len(out), out[0])
-    assert O.banner(world(item("X", wait_until=None)), "BENCH", NOW) == "OWED 0 (actionable 0, waiting 0)"
+    empty = world(item("X", wait_until=None))
+    assert O.banner(empty, "BENCH", NOW) == O.view(empty, "BENCH", NOW)[0] == "OWED 0 (actionable 0, waiting 0)"
 
 
 # ---- design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md ----------------------------------------------

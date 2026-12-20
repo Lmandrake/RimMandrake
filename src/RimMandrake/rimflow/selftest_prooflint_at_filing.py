@@ -370,6 +370,12 @@ with tempfile.TemporaryDirectory() as root:
                 "live-proof A3: python3 src/a/gone.py\n")
     bad = C.prooflint("I0", None, root=root)
     ok(len(bad) == 2 and bad[0].startswith("A2:") and bad[1].startswith("A3:"), "7 prooflint names A2 and A3 only: %r" % bad)
+    output = io.StringIO()
+    with patch.object(C.model, "ROOT", root), patch.object(C.model, "read", return_value=[]), \
+            patch.dict(os.environ, RIMFLOW_SEAT="BENCH"), contextlib.redirect_stdout(output):
+        rc = C.main(["lint", "--proofs", "I0"])
+    ok(rc == 1 and "src/a/gone.py" in output.getvalue(),
+       "7 lint --proofs exits 1 and names the missing script: %r" % ((rc, output.getvalue()),))
     _real, buf = C.prooflint, io.StringIO()
     C.prooflint = lambda iid, it=None: bad
     with contextlib.redirect_stdout(buf):

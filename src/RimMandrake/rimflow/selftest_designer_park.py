@@ -352,7 +352,7 @@ def certification(base):
     try:
         built = [{"id": "knockback", "impl": "present", "impl_evidence": "src/x.cs"}]
         for name, away, inv, quick in (("cert_away", AWAY, built, True), ("cert_here", HERE_NOW, built, False),
-                                       ("cert_nocode", AWAY, [{"id": "k", "impl": "absent"}], False)):
+                                       ("cert_nocode", AWAY, [{"id": "k", "impl": "absent"}], True)):
             DS.owner_away = away
             root, d = stage_concept(base, name, inv)
             DS.open_run(d, "c1", repo=root)

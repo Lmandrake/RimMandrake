@@ -100,8 +100,11 @@ HOLDS_LINES = [
 
 
 def counts(r):
-    """A pass, a run whose writer named no outcome (as before), or an outcome that is the work's own (failure_class)."""
-    return r.result == "pass" or not getattr(r, "outcome", None) or FC.read(r.outcome).counts
+    """A measured pass resets the streak. An unmeasured run cannot reset it even if labelled pass."""
+    if not getattr(r, "outcome", None):
+        return True
+    reading = FC.read(r.outcome)
+    return reading.counts or (r.result == "pass" and reading.word == FC.LK.SUCCESS)
 
 
 def left_out(runs):

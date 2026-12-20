@@ -340,8 +340,14 @@ def t_not_worth_it_files_nothing_and_records_why():
 
 
 def t_one_way_at_a_time():
-    d = door(scratch("two"), did_it="abc1234", not_worth_it="a cosmetic typo in a log line nobody reads")
-    check("two ways: exit 2, nothing recorded", not d.go and d.rc == 2 and lines_of(os.path.join(TMP, "two")) == [], d)
+    from itertools import combinations
+    ways = dict(not_now="no-tool: the bridge DLL cannot be replaced while a game runs", did_it="abc1234",
+                not_worth_it="a cosmetic typo in a log line nobody reads")
+    for a, b in combinations(ways, 2):
+        st = scratch(a + "_" + b)
+        d = door(st, **{a: ways[a], b: ways[b]})
+        check("%s and %s: exit 2, nothing filed or recorded" % (a, b),
+              not d.go and d.rc == 2 and lines_of(st) == [], d)
 
 
 def t_unresolved_says_could_not_look():

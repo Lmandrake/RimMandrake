@@ -4099,13 +4099,14 @@ def pending_turn(d, repo=REPO, lines=None):
     asks = [{"id": a.get("id"), "text": " ".join(str(a.get("text") or "").split()),
              "evidence": " ".join(str(a.get("evidence_against") or "").split())}
             for a in rec.get("asks") or [] if isinstance(a, dict) and a.get("status") == "sent"]
+    # A parked turn advertises only what its page offers, even if the run requested a look without code.
+    quick_look = pk.get("quick_look") if pk else (last.get("quick_look") or {}).get("offer")
     if pk:      # a park's page is the turn, its reason the first ask
         asks = [{"id": "park", "text": "parked (%s): %s" % (pk.get("kind"), pk.get("why"))}] + asks
     return {"mod": st.get("mod") or os.path.basename(d), "item": item, "stage": st.get("stage"),
             "run": last.get("run"), "at": (pk or last).get("at"),
             "turn": os.path.join(d, pk.get("summary") or PARK_FILE) if pk else turn_file(d, last), "asks": asks,
-            "dir": d, "owner_unread": lines is None, "quick_look": bool((pk or {}).get("quick_look")
-                                                                        or (last.get("quick_look") or {}).get("offer"))}
+            "dir": d, "owner_unread": lines is None, "quick_look": bool(quick_look)}
 
 
 def pending_turns(root=None, repo=REPO):
