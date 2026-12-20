@@ -3096,12 +3096,13 @@ def exec_failure(unit, runner=subprocess.run, wait_s=0.0, sleep=time.sleep):
     wait_s: how long to keep reading for the line (journald writes it a moment after systemd-run returns)."""
     u = unit if unit.endswith((".service", ".timer", ".scope")) else unit + ".service"
     end = time.monotonic() + wait_s
+    utils = os.path.abspath(os.path.join(HERE, "..", "Utils"))
+    sys.path.insert(0, utils) if utils not in sys.path else None
+    import time_budget
     while True:
         try:
-            # budget: danger=a hung journalctl holds a launch or a finish; longest=0.02s (journalctl -u on SteveDesktop,
-            # budget: 2026-12-19)
             r = runner(["journalctl", "--user", "-u", u, "-o", "cat", "--no-pager", "-n", "200"], capture_output=True,
-                       text=True, timeout=20, stdin=subprocess.DEVNULL)
+                       text=True, timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL)
             m = EXEC_FAILED_RX.search(getattr(r, "stdout", "") or "")
             if m:
                 return "%s: %s" % (m.group(1), m.group(2).strip())
@@ -3253,6 +3254,9 @@ def launch_unit(args, spec, runner=None, p=None, clone=None, **kw):
         # systemd-run waits for the start job, so the start check has run by now: a run still `admitted` was never
         # started. A start check that failed at EXEC leaves exactly this (SteveDesktop 2026-12-19: the pinned
         # interpreter absent, the run read "killed: unknown" 6904 s later)
+        # budget: danger=a journal that lags drops the EXEC path from the launch failure line (the failure is still
+        # budget: said); evidence=5 transient units on SteveDesktop 2026-12-20, systemd-run start to the journal's EXEC
+        # budget: line 0.15 to 0.23 s; longest=0.23s (one measured run of 5)
         said = exec_failure(spec["unit"], wait_s=3.0)
         why = ("the unit never ran: systemd failed it at EXEC (%s)" % said if said else
                "the unit never ran: its start check did not mark it started and the journal names no EXEC failure")
