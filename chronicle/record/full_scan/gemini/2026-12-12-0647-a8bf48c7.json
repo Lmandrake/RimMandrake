@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0647-a8bf48c7",
+ "record_path": "conversations/2026-12-12-0647-a8bf48c7.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:35:26-0800",
+   "seconds": 81.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ee0bcc306a8f6b67deb93dbbcce38281cf88aa88a4ed693ef6b3d10dd27df156",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Status: the WreckedMachines port has six fixes in, all offline tests green. Checking that each new chain test goes red against the old `validation.py`.\", \"line\": 228},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The latest full restage (rehearsal 11) stopped at its first reload: the saved range carries a research entry for a project another mod removed, which logs load errors.\", \"line\": 522},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Each new test failed on the old code and passes on the new. The independent review of the code found nothing standing: its one finding was withdrawn by the reviewer.\", \"line\": 519}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 65,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"WreckedMachines quiet range port\",\n  \"Debugging standing and sleeping colonists\",\n  \"Quiet range staging and confinement fixes\",\n  \"Bridge study reset and uninstall claiming\",\n  \"Live range rehearsals on ArchSmall\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found it: the range's `daylight()` sets noon only before staging. If the saved range loads at night, every read starts with the cast on its sleep timetable. I'm reading the save's hour to confirm.\",\n   \"line\": 79\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Human145 is downed with a stab wound to the hand. With no hostiles on the range, the likely cause is a social fight between colonists staged side by side. Reading the thoughts of the three pawns.\",\n   \"line\": 367\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The WreckedMachines port is **LEFT OPEN**: `range_live.py check WreckedMachines` still reads REFUSED because the rehearsal is incomplete. The colonists that \\\"stood still\\\" are fixed, along with several other faults in the test machinery itself; none was a fault in the mod.\",\n   \"line\": 507\n  }\n ],\n \"project_state\": \"The project is porting its mods' automated validation scenes onto a shared quiet-range testing framework—with UtilityCreatures and Ignition already ported (though needing re-rehearsal after shared-library fixes), WreckedMachines still open after eight test-machinery fixes landed across two commits, and six other mods in the bundle not yet started.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ddbd1cecaf9214c298eede15639e517202deec0d51e97cbdfe9050e6bdc81280",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Status: the WreckedMachines port has six fixes in, all offline tests green. Checking that each new chain test goes red against the old `validation.py`.",
+    "line": 228
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The latest full restage (rehearsal 11) stopped at its first reload: the saved range carries a research entry for a project another mod removed, which logs load errors.",
+    "line": 522
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Each new test failed on the old code and passes on the new. The independent review of the code found nothing standing: its one finding was withdrawn by the reviewer.",
+    "line": 519
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 35,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines quiet range port",
+   "Debugging standing and sleeping colonists",
+   "Quiet range staging and confinement fixes",
+   "Bridge study reset and uninstall claiming",
+   "Live range rehearsals on ArchSmall"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found it: the range's `daylight()` sets noon only before staging. If the saved range loads at night, every read starts with the cast on its sleep timetable. I'm reading the save's hour to confirm.",
+    "line": 79
+   },
+   {
+    "who": "agent",
+    "text": "Human145 is downed with a stab wound to the hand. With no hostiles on the range, the likely cause is a social fight between colonists staged side by side. Reading the thoughts of the three pawns.",
+    "line": 367
+   },
+   {
+    "who": "agent",
+    "text": "The WreckedMachines port is **LEFT OPEN**: `range_live.py check WreckedMachines` still reads REFUSED because the rehearsal is incomplete. The colonists that \"stood still\" are fixed, along with several other faults in the test machinery itself; none was a fault in the mod.",
+    "line": 507
+   }
+  ],
+  "project_state": "The project is porting its mods' automated validation scenes onto a shared quiet-range testing framework—with UtilityCreatures and Ignition already ported (though needing re-rehearsal after shared-library fixes), WreckedMachines still open after eight test-machinery fixes landed across two commits, and six other mods in the bundle not yet started."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:35:26-0800",
+ "seconds": 81.5,
+ "state": "good"
+}

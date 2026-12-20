@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1109-37724941",
+ "record_path": "conversations/2026-12-12-1109-37724941.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:40:48-0800",
+   "seconds": 70.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "022c893c4065c4e49d2e385b0bb8a817dfabae0135eb3bf997cce2ac575c4362",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The switch to the steven account stranded two of your walk-fault runs on SteveDesktop; I found why, fixed it, and both are running again.\", \"line\": 129},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Certificate-rerun fix worker:** refused a fourth time. SteveDesktop is still on the system account at 1% left; its switch to the steven account waits for three runs that are force-ended at 3:16 AM PST. I launch the worker at the next wake.\", \"line\": 53},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The return-step fault is fixed and on origin/main (`0d3261bc0c`), so all three links of the chain that stranded your two walk runs now have a landed fix.\", \"line\": 277}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Account-switch stranded run recovery\",\n  \"Conductor record truncation bug fix\",\n  \"Stale account route launch refusals\",\n  \"FlowWorks rewalk and pick-sheet review\",\n  \"Overnight pipeline monitoring and tip check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Wake prompt states 'nobody typed this' and all seven remaining turns are Stop hook feedback task notifications.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Troubleshooter wake: I read the card and the state now, then fix the worst thing.\", \"line\": 67},\n  {\"who\": \"agent\", \"text\": \"- My first launch of the rewalk worker had a brief that told it to claim ArchBig, but the router sent it to SteveDesktop. I killed it after a minute, corrected the brief and relaunched. That brings my hand acts tonight to five.\", \"line\": 193},\n  {\"who\": \"agent\", \"text\": \"The tip check moved the verified pointer with 0 reds, and DirectSun and Pyrelands have left repair. No mod gained a stage: they now wait for a slot.\", \"line\": 302}\n ],\n \"project_state\": \"An automated multi-machine agent pipeline is running overnight across several RimWorld mods (including FlowWorks, DirectSun, Pyrelands, ExplosiveKnockback, and WreckedMachines), recovering from account-switch and record-truncation bugs while mod progression stalls at the three-live-mod slot limit and FlowWorks awaits rewalk review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c4c8a13dd90a6be63c426c00175568081270878ac4453fe4336579f7957b8ba1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The switch to the steven account stranded two of your walk-fault runs on SteveDesktop; I found why, fixed it, and both are running again.",
+    "line": 129
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Certificate-rerun fix worker:** refused a fourth time. SteveDesktop is still on the system account at 1% left; its switch to the steven account waits for three runs that are force-ended at 3:16 AM PST. I launch the worker at the next wake.",
+    "line": 53
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The return-step fault is fixed and on origin/main (`0d3261bc0c`), so all three links of the chain that stranded your two walk runs now have a landed fix.",
+    "line": 277
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Account-switch stranded run recovery",
+   "Conductor record truncation bug fix",
+   "Stale account route launch refusals",
+   "FlowWorks rewalk and pick-sheet review",
+   "Overnight pipeline monitoring and tip check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Wake prompt states 'nobody typed this' and all seven remaining turns are Stop hook feedback task notifications.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Troubleshooter wake: I read the card and the state now, then fix the worst thing.",
+    "line": 67
+   },
+   {
+    "who": "agent",
+    "text": "- My first launch of the rewalk worker had a brief that told it to claim ArchBig, but the router sent it to SteveDesktop. I killed it after a minute, corrected the brief and relaunched. That brings my hand acts tonight to five.",
+    "line": 193
+   },
+   {
+    "who": "agent",
+    "text": "The tip check moved the verified pointer with 0 reds, and DirectSun and Pyrelands have left repair. No mod gained a stage: they now wait for a slot.",
+    "line": 302
+   }
+  ],
+  "project_state": "An automated multi-machine agent pipeline is running overnight across several RimWorld mods (including FlowWorks, DirectSun, Pyrelands, ExplosiveKnockback, and WreckedMachines), recovering from account-switch and record-truncation bugs while mod progression stalls at the three-live-mod slot limit and FlowWorks awaits rewalk review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:40:48-0800",
+ "seconds": 70.1,
+ "state": "good"
+}

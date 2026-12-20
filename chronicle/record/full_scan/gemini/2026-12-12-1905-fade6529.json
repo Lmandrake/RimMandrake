@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1905-fade6529",
+ "record_path": "conversations/2026-12-12-1905-fade6529.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:54:00-0800",
+   "seconds": 51.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6c02910c139f8678a754ae823e105c0ca3641f5413b271fc8c390af8d0a12d54",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- Changed the test to check that `main` writes the view and `live_facts` writes nothing. It now passes 22 of 22 and is landed as `f17080a7c633`.\",\n      \"line\": 202\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- I left no graded note. The tip-check reds are not readings in `memory.json`, so `ops_episodes` refused the key.\",\n      \"line\": 209\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The test passes 22 of 22. Committing and landing.\",\n      \"line\": 153\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Operations incident run\",\n    \"Fixing outdated owner view selftest\",\n    \"Triaging tip-check red alerts\",\n    \"Landing fix and fresh-reader check\",\n    \"Closing incident with automated trigger\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797102319]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Only tip_red-20261212131335 is mine this run. Reading memory.md head and the two red tests.\",\n      \"line\": 127\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The test passes 22 of 22. Committing and landing.\",\n      \"line\": 153\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I ran the incident read for `tip_red-20261212131335`. Both reds are answered and nothing is left for anyone to do.\",\n      \"line\": 193\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is running headless Operations incident checks on a tight account runway (0.25, 49% of week left), and this run resolved a distressed tip-red incident by fixing and landing an outdated owner-view selftest while confirming the second red test was already passing and production owner-view updates were healthy.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ff75065bf8b8bd771f6592737892870c4042ee66c6dbbfb4b625934030339a1c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- Changed the test to check that `main` writes the view and `live_facts` writes nothing. It now passes 22 of 22 and is landed as `f17080a7c633`.",
+    "line": 202
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- I left no graded note. The tip-check reds are not readings in `memory.json`, so `ops_episodes` refused the key.",
+    "line": 209
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The test passes 22 of 22. Committing and landing.",
+    "line": 153
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Operations incident run",
+   "Fixing outdated owner view selftest",
+   "Triaging tip-check red alerts",
+   "Landing fix and fresh-reader check",
+   "Closing incident with automated trigger"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797102319]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Only tip_red-20261212131335 is mine this run. Reading memory.md head and the two red tests.",
+    "line": 127
+   },
+   {
+    "who": "agent",
+    "text": "The test passes 22 of 22. Committing and landing.",
+    "line": 153
+   },
+   {
+    "who": "agent",
+    "text": "I ran the incident read for `tip_red-20261212131335`. Both reds are answered and nothing is left for anyone to do.",
+    "line": 193
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running headless Operations incident checks on a tight account runway (0.25, 49% of week left), and this run resolved a distressed tip-red incident by fixing and landing an outdated owner-view selftest while confirming the second red test was already passing and production owner-view updates were healthy."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:54:00-0800",
+ "seconds": 51.4,
+ "state": "good"
+}

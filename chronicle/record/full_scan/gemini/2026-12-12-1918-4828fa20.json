@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1918-4828fa20",
+ "record_path": "conversations/2026-12-12-1918-4828fa20.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:55:26-0800",
+   "seconds": 86.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "80e8a63f6d6403d7ce4c1f3d3056018f5eeb65a7633f00e555d37238e1f93d75",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"2. The offline test failed before the change and passes after; the item is closed at `d75bc392228` with the work in `d75bc392228`, `65a424248f4`, `519fd041de0` and `5fe1f7e8555`.\", \"line\": 687},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"No reader has room after 13 tries over 25 minutes [measured]. Checking whether the fresh reader can queue the read for later instead.\", \"line\": 597},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I built the fast add and published it, and `fast_add.py status` now reads DONE. The live test did not run: all four games (ArchBig, ArchSmall, Steve1, Steve2) were held by other runs, so the live row is recorded UNRUN with its command.\", \"line\": 611}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Water-based liquid ground dampening\",\n  \"FlowWorks FluidDef and pit drawer changes\",\n  \"Offline tests and live scene staging\",\n  \"Fast-add pipeline records and bar locking\",\n  \"Fresh reader mismatch and load retries\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red on present code: all 4 cases fail [measured]. Now building: the field, the decider, the wiring.\", \"line\": 76},\n  {\"who\": \"agent\", \"text\": \"Status: work landed and the bar is locked; the last fast-add part is blocked by a pipeline mismatch (flagged files). Writing the test for that fix now.\", \"line\": 544},\n  {\"who\": \"agent\", \"text\": \"I built the fast add and published it, and `fast_add.py status` now reads DONE. The live test did not run: all four games (ArchBig, ArchSmall, Steve1, Steve2) were held by other runs, so the live row is recorded UNRUN with its command.\", \"line\": 611}\n ],\n \"project_state\": \"FlowWorks 0.2.0 is in active parallel multi-agent development with 81 locked bars, an automated fast-add and fresh-reader pipeline, four busy live test game instances, and heavy machine load plus a missing SteveDesktop Gemini sign-in delaying fresh reads.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4a93392dc980d3fdb337dcc9384bc9e09c1aad536370938332fb1934dd335cd3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. The offline test failed before the change and passes after; the item is closed at `d75bc392228` with the work in `d75bc392228`, `65a424248f4`, `519fd041de0` and `5fe1f7e8555`.",
+    "line": 687
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "No reader has room after 13 tries over 25 minutes [measured]. Checking whether the fresh reader can queue the read for later instead.",
+    "line": 597
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I built the fast add and published it, and `fast_add.py status` now reads DONE. The live test did not run: all four games (ArchBig, ArchSmall, Steve1, Steve2) were held by other runs, so the live row is recorded UNRUN with its command.",
+    "line": 611
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 30,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Water-based liquid ground dampening",
+   "FlowWorks FluidDef and pit drawer changes",
+   "Offline tests and live scene staging",
+   "Fast-add pipeline records and bar locking",
+   "Fresh reader mismatch and load retries"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on present code: all 4 cases fail [measured]. Now building: the field, the decider, the wiring.",
+    "line": 76
+   },
+   {
+    "who": "agent",
+    "text": "Status: work landed and the bar is locked; the last fast-add part is blocked by a pipeline mismatch (flagged files). Writing the test for that fix now.",
+    "line": 544
+   },
+   {
+    "who": "agent",
+    "text": "I built the fast add and published it, and `fast_add.py status` now reads DONE. The live test did not run: all four games (ArchBig, ArchSmall, Steve1, Steve2) were held by other runs, so the live row is recorded UNRUN with its command.",
+    "line": 611
+   }
+  ],
+  "project_state": "FlowWorks 0.2.0 is in active parallel multi-agent development with 81 locked bars, an automated fast-add and fresh-reader pipeline, four busy live test game instances, and heavy machine load plus a missing SteveDesktop Gemini sign-in delaying fresh reads."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:55:26-0800",
+ "seconds": 86.7,
+ "state": "good"
+}

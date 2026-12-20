@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1705-0b34e540",
+ "record_path": "conversations/2026-12-12-1705-0b34e540.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:51:59-0800",
+   "seconds": 97.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a36e719a197da683aae72ffd399522e7258ccab68956f59eb5c6be08a2056d93",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Next version question: can we have a churning/frothy effect at the edge where water is advancing along the ground? Could it even show a bleeding/advancing curve showing the water is \\\"on the move\\\" to give the appearance of flow in the expansion?\",\n      \"line\": 733\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"I changed the router so that when the ticket lane's reading is stale it reads SteveDesktop's free slots directly, with a test that failed before and passes after (`b129e1da29`, on origin/main).\",\n      \"line\": 855\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"How the HELL does the pipeline have almost 1500 scripts? That alone seems like it is in need of review and consolidation... NO there should not have been a cap of 15 findings! That's nuts! Remove such arbitrary caps right now please... that's so upsetting. More arbitrary caps.\",\n      \"line\": 298\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The bundle fix is now confirmed in the running system: the clone that just returned on Archmagi left a bundle of 10 KB of commits, where returns before the fix wrote about 469 MB each `[measured]`.\",\n      \"line\": 589\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 50,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks 0.2.0 live walkthrough\",\n    \"Pipeline code review coverage\",\n    \"Stale slot router launch block\",\n    \"Clone return orphan bundle bug\",\n    \"Spoil and drawbridge mechanic design\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I can walk FlowWorks now\",\n    \"line\": 121\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"How the HELL does the pipeline have almost 1500 scripts? That alone seems like it is in need of review and consolidation... NO there should not have been a cap of 15 findings! That's nuts! Remove such arbitrary caps right now please... that's so upsetting. More arbitrary caps.\",\n      \"line\": 298\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Ooh! I see damp ground around station 25 pit. Nice! We should indicate which of the fluids dampens ground. The slimes should also do so, but oil, chemfuel, astrofuel should not. Only water-based things.\",\n      \"line\": 683\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **My read:** the pipeline moves, but slowly and with daily hand repair. The scan says the core programs carry real waste and broken promises that nobody has yet confirmed.\",\n      \"line\": 172\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.2.0 is in live in-game walkthrough testing (with Ignition's walkthrough complete and its remaining faults in repair), while the multi-agent pipeline runs slowly with daily hand repairs, an uncapped code-review rescan and 17 Codex fix tickets underway, and newly verified fixes for 469 MB orphan clone bundles and stale-slot launch blocks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5929d9bf70858568e646d3cd3f87c3d8bf5bebdda4fd55deadded25e8f9ba0ff",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Next version question: can we have a churning/frothy effect at the edge where water is advancing along the ground? Could it even show a bleeding/advancing curve showing the water is \"on the move\" to give the appearance of flow in the expansion?",
+    "line": 733
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I changed the router so that when the ticket lane's reading is stale it reads SteveDesktop's free slots directly, with a test that failed before and passes after (`b129e1da29`, on origin/main).",
+    "line": 855
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "How the HELL does the pipeline have almost 1500 scripts? That alone seems like it is in need of review and consolidation... NO there should not have been a cap of 15 findings! That's nuts! Remove such arbitrary caps right now please... that's so upsetting. More arbitrary caps.",
+    "line": 298
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The bundle fix is now confirmed in the running system: the clone that just returned on Archmagi left a bundle of 10 KB of commits, where returns before the fix wrote about 469 MB each `[measured]`.",
+    "line": 589
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 35,
+   "pipeline": 50,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.2.0 live walkthrough",
+   "Pipeline code review coverage",
+   "Stale slot router launch block",
+   "Clone return orphan bundle bug",
+   "Spoil and drawbridge mechanic design"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I can walk FlowWorks now",
+   "line": 121
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "How the HELL does the pipeline have almost 1500 scripts? That alone seems like it is in need of review and consolidation... NO there should not have been a cap of 15 findings! That's nuts! Remove such arbitrary caps right now please... that's so upsetting. More arbitrary caps.",
+    "line": 298
+   },
+   {
+    "who": "user",
+    "text": "Ooh! I see damp ground around station 25 pit. Nice! We should indicate which of the fluids dampens ground. The slimes should also do so, but oil, chemfuel, astrofuel should not. Only water-based things.",
+    "line": 683
+   },
+   {
+    "who": "agent",
+    "text": "- **My read:** the pipeline moves, but slowly and with daily hand repair. The scan says the core programs carry real waste and broken promises that nobody has yet confirmed.",
+    "line": 172
+   }
+  ],
+  "project_state": "FlowWorks 0.2.0 is in live in-game walkthrough testing (with Ignition's walkthrough complete and its remaining faults in repair), while the multi-agent pipeline runs slowly with daily hand repairs, an uncapped code-review rescan and 17 Codex fix tickets underway, and newly verified fixes for 469 MB orphan clone bundles and stale-slot launch blocks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:51:59-0800",
+ "seconds": 97.5,
+ "state": "good"
+}

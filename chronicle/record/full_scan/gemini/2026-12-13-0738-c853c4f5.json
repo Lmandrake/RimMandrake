@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-0738-c853c4f5",
+ "record_path": "conversations/2026-12-13-0738-c853c4f5.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:18:39-0800",
+   "seconds": 86.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1bbbfa55ffca4ea987f58299d49c6ae6c5fe44474b7f29f189f58cbb2737a87c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Pipeline fix:** the modcheck runner refused the old-save maker on its own list (the one without the mod). Fixed in `d066b733a2` with a test that failed first. The fresh reader found a gap in that test and repaired it in `ed4d899b0a`.\",\n      \"line\": 475\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The visit's exit is not met: 24 of 27 checks PASS [measured] with no mod fault, and 3 are UNMEASURED. The item is LEFT OPEN for the next session.\",\n      \"line\": 465\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Landed as `d066b733a2` (tree and pipeline checks green). Recording the sc_marks_agree and sc_old_save runs, with the repair commit and the planted readings on the PASS rows.\",\n      \"line\": 335\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"WreckedMachines in-game verification visit\",\n    \"modcheck test harness debugging\",\n    \"modcheck runner without-mod fix\",\n    \"judge capacity stops and open exit\",\n    \"FlowWorks startup error filing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The site hold refused: a colonist (Human258) is dead, likely during my ~30k-tick daylight advance. Reading what killed them before going on.\",\n      \"line\": 115\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The screenshot agrees with PowerOn=True: no no-power mark on the Refurbished smelter or the emanator. Adding the PowerOn wait to the check.\",\n      \"line\": 326\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The visit's exit is not met: 24 of 27 checks PASS [measured] with no mod fault, and 3 are UNMEASURED. The item is LEFT OPEN for the next session.\",\n      \"line\": 465\n    }\n  ],\n  \"project_state\": \"The WreckedMachines mod passed 24 of 27 live stage-6 checks with no mod faults, while its first in-game visit remained open pending a hand-played journey save, capacity for fresh judge looks, and re-running whole-mod checks after test-harness and modcheck runner repairs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a2e9236c2fe4d91da47fa5c342afe0a627cac7b5af5d83b19af030bc6bc8fc0e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Pipeline fix:** the modcheck runner refused the old-save maker on its own list (the one without the mod). Fixed in `d066b733a2` with a test that failed first. The fresh reader found a gap in that test and repaired it in `ed4d899b0a`.",
+    "line": 475
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The visit's exit is not met: 24 of 27 checks PASS [measured] with no mod fault, and 3 are UNMEASURED. The item is LEFT OPEN for the next session.",
+    "line": 465
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Landed as `d066b733a2` (tree and pipeline checks green). Recording the sc_marks_agree and sc_old_save runs, with the repair commit and the planted readings on the PASS rows.",
+    "line": 335
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines in-game verification visit",
+   "modcheck test harness debugging",
+   "modcheck runner without-mod fix",
+   "judge capacity stops and open exit",
+   "FlowWorks startup error filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The site hold refused: a colonist (Human258) is dead, likely during my ~30k-tick daylight advance. Reading what killed them before going on.",
+    "line": 115
+   },
+   {
+    "who": "agent",
+    "text": "The screenshot agrees with PowerOn=True: no no-power mark on the Refurbished smelter or the emanator. Adding the PowerOn wait to the check.",
+    "line": 326
+   },
+   {
+    "who": "agent",
+    "text": "The visit's exit is not met: 24 of 27 checks PASS [measured] with no mod fault, and 3 are UNMEASURED. The item is LEFT OPEN for the next session.",
+    "line": 465
+   }
+  ],
+  "project_state": "The WreckedMachines mod passed 24 of 27 live stage-6 checks with no mod faults, while its first in-game visit remained open pending a hand-played journey save, capacity for fresh judge looks, and re-running whole-mod checks after test-harness and modcheck runner repairs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:18:39-0800",
+ "seconds": 86.0,
+ "state": "good"
+}

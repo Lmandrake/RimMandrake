@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0900-8dcf3e2c",
+ "record_path": "conversations/2026-12-12-0900-8dcf3e2c.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:37:54-0800",
+   "seconds": 85.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3b8548516743ab6e3eb534fa6c9333d7782da5520a7eb3cca8aa19d275ab088f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"The certificate goes stale before a slot opens. A route that reruns it only when a slot is free would end this; I judged it not worth touching code tonight and recorded it.\",\n   \"line\": 169\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"**1:15 AM PST wake.** No mod gained a verdict or a stage this wake; the one thing I fixed was a missing clock on SteveDesktop.\",\n   \"line\": 47\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"**2:45 AM PST wake** (you are away). I found the worst stall of the night but could not start its fix: the worker was refused for lack of a slot.\",\n   \"line\": 381\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **Last wake's fix works:** the sign-of-life clock on SteveDesktop fired by itself at 1:18 and 1:23 AM PST and read all 5 runs alive each time [measured].\",\n   \"line\": 107\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 70,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight Conductor pipeline monitoring\",\n  \"Slot caps and account quota\",\n  \"GimmeSomeSlack certificate rerun loop\",\n  \"Iliss art acceptance and install\",\n  \"Walk review pause and fault fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I cannot do any more reviews on the walk as it stands right now. Fix what you can, and I will rewalk later. Release the look for now, I'm going to bed AFK\",\n  \"line\": 211\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I cannot do any more reviews on the walk as it stands right now. Fix what you can, and I will rewalk later. Release the look for now, I'm going to bed AFK\",\n   \"line\": 211\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**1:15 AM PST wake.** No mod gained a verdict or a stage this wake; the one thing I fixed was a missing clock on SteveDesktop.\",\n   \"line\": 47\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**2:45 AM PST wake** (you are away). I found the worst stall of the night but could not start its fix: the worker was refused for lack of a slot.\",\n   \"line\": 381\n  }\n ],\n \"project_state\": \"The project's automated overnight RimFlow pipeline was stalled on mod verdicts by a nearly depleted account quota, Archmagi CPU overload, and a looping GimmeSomeSlack certificate rerun, while walk-fault workers kept fixing bugs and Lukas accepted new Iliss art before pausing his walk review for the night.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "959106442b1a76de184690f8e0495cec0192f29356aa8b921103c95bb3272a17",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The certificate goes stale before a slot opens. A route that reruns it only when a slot is free would end this; I judged it not worth touching code tonight and recorded it.",
+    "line": 169
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "**1:15 AM PST wake.** No mod gained a verdict or a stage this wake; the one thing I fixed was a missing clock on SteveDesktop.",
+    "line": 47
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "**2:45 AM PST wake** (you are away). I found the worst stall of the night but could not start its fix: the worker was refused for lack of a slot.",
+    "line": 381
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Last wake's fix works:** the sign-of-life clock on SteveDesktop fired by itself at 1:18 and 1:23 AM PST and read all 5 runs alive each time [measured].",
+    "line": 107
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 15,
+   "pipeline": 70,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Overnight Conductor pipeline monitoring",
+   "Slot caps and account quota",
+   "GimmeSomeSlack certificate rerun loop",
+   "Iliss art acceptance and install",
+   "Walk review pause and fault fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I cannot do any more reviews on the walk as it stands right now. Fix what you can, and I will rewalk later. Release the look for now, I'm going to bed AFK",
+   "line": 211
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I cannot do any more reviews on the walk as it stands right now. Fix what you can, and I will rewalk later. Release the look for now, I'm going to bed AFK",
+    "line": 211
+   },
+   {
+    "who": "agent",
+    "text": "**1:15 AM PST wake.** No mod gained a verdict or a stage this wake; the one thing I fixed was a missing clock on SteveDesktop.",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "**2:45 AM PST wake** (you are away). I found the worst stall of the night but could not start its fix: the worker was refused for lack of a slot.",
+    "line": 381
+   }
+  ],
+  "project_state": "The project's automated overnight RimFlow pipeline was stalled on mod verdicts by a nearly depleted account quota, Archmagi CPU overload, and a looping GimmeSomeSlack certificate rerun, while walk-fault workers kept fixing bugs and Lukas accepted new Iliss art before pausing his walk review for the night."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:37:54-0800",
+ "seconds": 85.0,
+ "state": "good"
+}

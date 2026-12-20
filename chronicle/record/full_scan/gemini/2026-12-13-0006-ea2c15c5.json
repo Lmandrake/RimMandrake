@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-0006-ea2c15c5",
+ "record_path": "conversations/2026-12-13-0006-ea2c15c5.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:06:15-0800",
+   "seconds": 84.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8ae9454c2d3ecac63f81c0a2199d4d165ccf7026186933e39d10410adbfd3608",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- **Fixes made, unlanded:** these scene fixes are in the clone only, each written test first and seen red on the parent (toy world ALL PASS). They touch `live_direct_sun_scenes.py`, `live_direct_sun_angle.py`, `live_tree_crowns.py` and `selftest_live_direct_sun_scenes.py`.\", \"line\": 522},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I stopped on the write-now order (ct_001037, \\\"running mods go to 0\\\"). The `LEFT OPEN: STOPPED` note is published (`f6cb84173656`). There is still no COMPLETE DirectSun range rehearsal, so no visit 2 rows exist and the item stays open.\", \"line\": 743},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Landed:** the first `./publish` was refused by the style door for two undeclared display cuts in `range_live.py` and `scene_modcheck.py`. I declared them and the second publish went through. The four selftests the change touches all pass.\", \"line\": 45}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"DirectSun in-game range rehearsals\",\n  \"Live test scene debugging and fixes\",\n  \"Game bridge contention on ArchBig\",\n  \"Fleet stops and orphan bundle restores\",\n  \"Flaky shade tent rubbling fault\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every Lukas turn is an automated prompt (detached launch brief at line 12, left_open_continue.py at lines 55 and 238, stop_resume.py at line 536).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Rehearsal 9 did not run: ArchBig and ArchSmall were both held, and the brief says not to wait for a game.\", \"line\": 228},\n  {\"who\": \"agent\", \"text\": \"- **Progress on ArchBig:** ArchBig is up on the DirectSun tier and my bridge claim still stands. Rehearsals 9 to 12 each read one fewer unread bar. Rehearsal 12 left only camp `upper_hot` unread, plus a `lees_high` FAIL reading.\", \"line\": 521},\n  {\"who\": \"agent\", \"text\": \"I stopped on the write-now order (ct_001037, \\\"running mods go to 0\\\"). The `LEFT OPEN: STOPPED` note is published (`f6cb84173656`). There is still no COMPLETE DirectSun range rehearsal, so no visit 2 rows exist and the item stays open.\", \"line\": 743}\n ],\n \"project_state\": \"An automated multi-machine maturation pipeline is running detached agents through DirectSun's Stage 6 in-game acceptance visit 2, landing scene-harness fixes across iterative live rehearsals on ArchBig while fleet stop orders and game-bridge contention leave the range rehearsal incomplete.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a78a863a73dc8177d27e7e6e31b9e0a161784dd4dbcc157f146f4a5f683f87ba",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Fixes made, unlanded:** these scene fixes are in the clone only, each written test first and seen red on the parent (toy world ALL PASS). They touch `live_direct_sun_scenes.py`, `live_direct_sun_angle.py`, `live_tree_crowns.py` and `selftest_live_direct_sun_scenes.py`.",
+    "line": 522
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I stopped on the write-now order (ct_001037, \"running mods go to 0\"). The `LEFT OPEN: STOPPED` note is published (`f6cb84173656`). There is still no COMPLETE DirectSun range rehearsal, so no visit 2 rows exist and the item stays open.",
+    "line": 743
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Landed:** the first `./publish` was refused by the style door for two undeclared display cuts in `range_live.py` and `scene_modcheck.py`. I declared them and the second publish went through. The four selftests the change touches all pass.",
+    "line": 45
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "DirectSun in-game range rehearsals",
+   "Live test scene debugging and fixes",
+   "Game bridge contention on ArchBig",
+   "Fleet stops and orphan bundle restores",
+   "Flaky shade tent rubbling fault"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is an automated prompt (detached launch brief at line 12, left_open_continue.py at lines 55 and 238, stop_resume.py at line 536).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Rehearsal 9 did not run: ArchBig and ArchSmall were both held, and the brief says not to wait for a game.",
+    "line": 228
+   },
+   {
+    "who": "agent",
+    "text": "- **Progress on ArchBig:** ArchBig is up on the DirectSun tier and my bridge claim still stands. Rehearsals 9 to 12 each read one fewer unread bar. Rehearsal 12 left only camp `upper_hot` unread, plus a `lees_high` FAIL reading.",
+    "line": 521
+   },
+   {
+    "who": "agent",
+    "text": "I stopped on the write-now order (ct_001037, \"running mods go to 0\"). The `LEFT OPEN: STOPPED` note is published (`f6cb84173656`). There is still no COMPLETE DirectSun range rehearsal, so no visit 2 rows exist and the item stays open.",
+    "line": 743
+   }
+  ],
+  "project_state": "An automated multi-machine maturation pipeline is running detached agents through DirectSun's Stage 6 in-game acceptance visit 2, landing scene-harness fixes across iterative live rehearsals on ArchBig while fleet stop orders and game-bridge contention leave the range rehearsal incomplete."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:06:15-0800",
+ "seconds": 84.7,
+ "state": "good"
+}

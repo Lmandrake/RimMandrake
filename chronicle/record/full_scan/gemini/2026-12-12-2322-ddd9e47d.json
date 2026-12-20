@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-2322-ddd9e47d",
+ "record_path": "conversations/2026-12-12-2322-ddd9e47d.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:03:16-0800",
+   "seconds": 61.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cfc94e1bf908c19eea280ae8c0b0746997d4f9fdc82b809396198912787c8d7f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Status: I'm writing the Breakdownable tests first. They must read red on the current defs and on the current stamp output. After that comes the fix in `onboard.py` and the shipped defs.\", \"line\": 35},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The item is LEFT OPEN: `range_live.py check WreckedMachines` still reads REFUSED. The rehearsal is unrun again, because ArchBig and ArchSmall were both still held when I looked at 16:02 and 16:12 PST.\", \"line\": 331},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Both fresh reads have ended with reader repairs, and all the tests are green after the repairs. Last step: write the RESULT block and check it.\", \"line\": 94}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"WreckedMachines quiet range port\",\n  \"Breakdownable component fix in onboard.py\",\n  \"Caravan home-cell offline selftest\",\n  \"Missing play saves spoiled not failed\",\n  \"Live rehearsal blocked on game locks\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated prompts: a detached launcher brief (line 12) and a left_open_continue.py continuation (line 123).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: I'm writing the Breakdownable tests first. They must read red on the current defs and on the current stamp output. After that comes the fix in `onboard.py` and the shipped defs.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both fresh reads have ended with reader repairs, and all the tests are green after the repairs. Last step: write the RESULT block and check it.\",\n   \"line\": 94\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The item is LEFT OPEN: `range_live.py check WreckedMachines` still reads REFUSED. The rehearsal is unrun again, because ArchBig and ArchSmall were both still held when I looked at 16:02 and 16:12 PST.\",\n   \"line\": 331\n  }\n ],\n \"project_state\": \"The project is running an automated detached-agent pipeline porting WreckedMachines' live tests onto a shared quiet range, with offline mod and test fixes landing cleanly while live rehearsals and play-save generation remain blocked on contention for the ArchBig and ArchSmall test game instances.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bfe909248242337d9e2d4d57f7427a880bddb14e8fd0d11f96a43967dbc37dff",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Status: I'm writing the Breakdownable tests first. They must read red on the current defs and on the current stamp output. After that comes the fix in `onboard.py` and the shipped defs.",
+    "line": 35
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The item is LEFT OPEN: `range_live.py check WreckedMachines` still reads REFUSED. The rehearsal is unrun again, because ArchBig and ArchSmall were both still held when I looked at 16:02 and 16:12 PST.",
+    "line": 331
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both fresh reads have ended with reader repairs, and all the tests are green after the repairs. Last step: write the RESULT block and check it.",
+    "line": 94
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 55,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines quiet range port",
+   "Breakdownable component fix in onboard.py",
+   "Caravan home-cell offline selftest",
+   "Missing play saves spoiled not failed",
+   "Live rehearsal blocked on game locks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated prompts: a detached launcher brief (line 12) and a left_open_continue.py continuation (line 123).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: I'm writing the Breakdownable tests first. They must read red on the current defs and on the current stamp output. After that comes the fix in `onboard.py` and the shipped defs.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "Both fresh reads have ended with reader repairs, and all the tests are green after the repairs. Last step: write the RESULT block and check it.",
+    "line": 94
+   },
+   {
+    "who": "agent",
+    "text": "The item is LEFT OPEN: `range_live.py check WreckedMachines` still reads REFUSED. The rehearsal is unrun again, because ArchBig and ArchSmall were both still held when I looked at 16:02 and 16:12 PST.",
+    "line": 331
+   }
+  ],
+  "project_state": "The project is running an automated detached-agent pipeline porting WreckedMachines' live tests onto a shared quiet range, with offline mod and test fixes landing cleanly while live rehearsals and play-save generation remain blocked on contention for the ArchBig and ArchSmall test game instances."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:03:16-0800",
+ "seconds": 61.2,
+ "state": "good"
+}

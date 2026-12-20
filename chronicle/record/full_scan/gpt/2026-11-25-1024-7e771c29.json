@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-25-1024-7e771c29",
+ "record_path": "conversations/2026-11-25-1024-7e771c29.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:16:15-0800",
+   "seconds": 900.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "20cfeef6d5d7a961fabdc4139da049bd413eb276cf7fc916eafa391e1aa5135f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"one \\\"score\\\" (the utterance, its emotion, its gestures) plays on any droid voice, and a \\\"dialect\\\" changes register, timing and timbre.\",\n      \"line\": 1123\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Passes when it should:** 17 of 17 in four runs, three of them while two other heavy selftests ran beside it, with identical work counts every time. The full selftest passes 5,921 of 5,921.\",\n      \"line\": 779\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The re-pin helper ended, and it showed that my premise was wrong. I corrected the ruling. Nothing needs you.\",\n      \"line\": 656\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**SteveDesktop's clones are on its NVMe drive.** The move survived a Linux-side restart and a full Windows reboot, and the test lane is taking jobs again. Both items are closed (`4997a6d33b`). Nothing needs you.\",\n      \"line\": 1183\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 2,\n    \"coding_and_implementation\": 6,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 62,\n    \"hardware\": 15,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Agent pipeline repairs\",\n    \"SteveDesktop SSD migration\",\n    \"Explosive Knockback acceptance failures\",\n    \"FlowWorks test repairs\",\n    \"Droid voice generation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I'm back. Have we finished stevedesktops move to the ssd?\",\n    \"line\": 1610\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Give me a brief summary of the explosive knock back issue in simple bullets. What's wrong with the mod, and what's wrong with the pipeline handling the mod?\",\n      \"line\": 1667\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A run ended without fixing its red. It asked me to close the item anyway; I did not, and sent a helper to fix the cause instead. Nothing needs you.\",\n      \"line\": 496\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**SteveDesktop's clones are on its NVMe drive.** The move survived a Linux-side restart and a full Windows reboot, and the test lane is taking jobs again. Both items are closed (`4997a6d33b`). Nothing needs you.\",\n      \"line\": 1183\n    }\n  ],\n  \"project_state\": \"SteveDesktop's SSD migration restored testing capacity, numerous pipeline and test repairs landed, FlowWorks remained in in-game acceptance, and Explosive Knockback returned to the offline build with unresolved faults while Pyrelands 0.1.0 remained passed.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e48852947a02c1c3934774e836b29b156c8af6946abe31778955d2ecb00eb0eb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "one \"score\" (the utterance, its emotion, its gestures) plays on any droid voice, and a \"dialect\" changes register, timing and timbre.",
+    "line": 1123
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Passes when it should:** 17 of 17 in four runs, three of them while two other heavy selftests ran beside it, with identical work counts every time. The full selftest passes 5,921 of 5,921.",
+    "line": 779
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The re-pin helper ended, and it showed that my premise was wrong. I corrected the ruling. Nothing needs you.",
+    "line": 656
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**SteveDesktop's clones are on its NVMe drive.** The move survived a Linux-side restart and a full Windows reboot, and the test lane is taking jobs again. Both items are closed (`4997a6d33b`). Nothing needs you.",
+    "line": 1183
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 2,
+   "coding_and_implementation": 6,
+   "testing_and_debugging": 15,
+   "pipeline": 62,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Agent pipeline repairs",
+   "SteveDesktop SSD migration",
+   "Explosive Knockback acceptance failures",
+   "FlowWorks test repairs",
+   "Droid voice generation"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I'm back. Have we finished stevedesktops move to the ssd?",
+   "line": 1610
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Give me a brief summary of the explosive knock back issue in simple bullets. What's wrong with the mod, and what's wrong with the pipeline handling the mod?",
+    "line": 1667
+   },
+   {
+    "who": "agent",
+    "text": "A run ended without fixing its red. It asked me to close the item anyway; I did not, and sent a helper to fix the cause instead. Nothing needs you.",
+    "line": 496
+   },
+   {
+    "who": "agent",
+    "text": "**SteveDesktop's clones are on its NVMe drive.** The move survived a Linux-side restart and a full Windows reboot, and the test lane is taking jobs again. Both items are closed (`4997a6d33b`). Nothing needs you.",
+    "line": 1183
+   }
+  ],
+  "project_state": "SteveDesktop's SSD migration restored testing capacity, numerous pipeline and test repairs landed, FlowWorks remained in in-game acceptance, and Explosive Knockback returned to the offline build with unresolved faults while Pyrelands 0.1.0 remained passed."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:16:15-0800",
+ "seconds": 900.9,
+ "state": "good"
+}

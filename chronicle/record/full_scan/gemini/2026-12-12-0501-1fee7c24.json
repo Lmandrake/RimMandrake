@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0501-1fee7c24",
+ "record_path": "conversations/2026-12-12-0501-1fee7c24.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:32:01-0800",
+   "seconds": 62.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "386d104bba2b37fea451ebe45e9f28b3739928ce6cebd8b14acadcbc3d78d49a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Fix landed at 8:00 PM PST for the same fault, yet WreckedMachines refused at 8:52 PM. Checking which launch path the tick took.\", \"line\": 24},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Test:** `selftest_host_launch_origin_gate.py` fails (6 fails) against the version of `detached_helper.py` before the fix, and passes (0 fails) at the current head.\", \"line\": 81}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Dispatch tick launch gate bypass\",\n  \"Pinned verified code pointer lag\",\n  \"Failed ledger push form refusal\",\n  \"Host launch selftest verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated detached helper launch brief on line 12 and a task-notification on line 88; no human-typed turns.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Fix landed at 8:00 PM PST for the same fault, yet WreckedMachines refused at 8:52 PM. Checking which launch path the tick took.\", \"line\": 24},\n  {\"who\": \"agent\", \"text\": \"Root cause found: the tick ran code `55c637c1e37` (6:59 PM), older than the gate fix `b2c2c44` (7:55 PM). Checking the runner pointer now.\", \"line\": 48},\n  {\"who\": \"agent\", \"text\": \"I didn't change any code in this run, because the fix for this refusal was already on origin/main (`b2c2c446d7f`, 7:55 PM PST). I closed the item on that commit.\", \"line\": 75}\n ],\n \"project_state\": \"The project's automated multi-host agent dispatch pipeline is running with a newly landed origin-gate fix on origin/main, waiting for rm-tip-check.service to advance the runner's pinned verified pointer past the older code that caused a host-launch form refusal.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "44890d930625b6a9ae87dcb5afe39593f5f085d19f58220eb510f4fb2b24bc0b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Fix landed at 8:00 PM PST for the same fault, yet WreckedMachines refused at 8:52 PM. Checking which launch path the tick took.",
+    "line": 24
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Test:** `selftest_host_launch_origin_gate.py` fails (6 fails) against the version of `detached_helper.py` before the fix, and passes (0 fails) at the current head.",
+    "line": 81
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Dispatch tick launch gate bypass",
+   "Pinned verified code pointer lag",
+   "Failed ledger push form refusal",
+   "Host launch selftest verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated detached helper launch brief on line 12 and a task-notification on line 88; no human-typed turns.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fix landed at 8:00 PM PST for the same fault, yet WreckedMachines refused at 8:52 PM. Checking which launch path the tick took.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "Root cause found: the tick ran code `55c637c1e37` (6:59 PM), older than the gate fix `b2c2c44` (7:55 PM). Checking the runner pointer now.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "I didn't change any code in this run, because the fix for this refusal was already on origin/main (`b2c2c446d7f`, 7:55 PM PST). I closed the item on that commit.",
+    "line": 75
+   }
+  ],
+  "project_state": "The project's automated multi-host agent dispatch pipeline is running with a newly landed origin-gate fix on origin/main, waiting for rm-tip-check.service to advance the runner's pinned verified pointer past the older code that caused a host-launch form refusal."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:32:01-0800",
+ "seconds": 62.6,
+ "state": "good"
+}

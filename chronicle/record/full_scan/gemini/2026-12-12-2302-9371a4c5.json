@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-2302-9371a4c5",
+ "record_path": "conversations/2026-12-12-2302-9371a4c5.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:02:15-0800",
+   "seconds": 73.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3e3f2765791fbffafc54e0f1150be1f4efd206ee6fd9adc3906fc52e8b0bcf8c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Scene recheck:** the exact-pixel recheck stopped every look with a water rect, because animated water differs by up to 25 of 255 between two captures of the same paused rect. `judge()` now ignores capture pixels in that recheck.\", \"line\": 159},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"SUMMARY: Five fresh judges looked at the FlowWorks fixes on ArchBig. None passed. Pit edges and damp ground were refused. The Orders button, drawbridges and steel bridges were not read.\", \"line\": 135},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"ACCEPTANCE: `python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`. RED before the change, GREEN at `247d9a0e04` and `7ac96756b3`.\", \"line\": 137}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks live judge looks\",\n  \"Pit edges and damp ground refusals\",\n  \"Judge water-shimmer recheck fix\",\n  \"ArchBig walk map staging\",\n  \"Unreadable UI and bridge scenes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Landed the shimmer fix (`247d9a0e04`, red then green). The fresh read of it runs in the background. Now running look 1 again.\", \"line\": 77},\n  {\"who\": \"agent\", \"text\": \"SUMMARY: Five fresh judges looked at the FlowWorks fixes on ArchBig. None passed. Pit edges and damp ground were refused. The Orders button, drawbridges and steel bridges were not read.\", \"line\": 135},\n  {\"who\": \"agent\", \"text\": \"ArchBig was free when I started. Another run (the Ignition ash fix) took it for 62 minutes before I could claim it, so I waited and re-staged. No look passed, so I did not run a look on the \\\"steel rails\\\" fix after the damp fix landed beyond the one recorded above.\", \"line\": 163}\n ],\n \"project_state\": \"FlowWorks 0.2.0 has a rebuilt walk map staged on ArchBig, but none of its five live judge looks passed—leaving pit-edge and damp-ground criteria for the Conductor to decide and UI, drawbridge, and steel-bridge scenes still unreadable—while three blocking faults in the live-look pipeline were fixed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "725bccc8f0013c544600b3610be2661308d48679f691cabbbb25597f5b3af06c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Scene recheck:** the exact-pixel recheck stopped every look with a water rect, because animated water differs by up to 25 of 255 between two captures of the same paused rect. `judge()` now ignores capture pixels in that recheck.",
+    "line": 159
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "SUMMARY: Five fresh judges looked at the FlowWorks fixes on ArchBig. None passed. Pit edges and damp ground were refused. The Orders button, drawbridges and steel bridges were not read.",
+    "line": 135
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "ACCEPTANCE: `python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`. RED before the change, GREEN at `247d9a0e04` and `7ac96756b3`.",
+    "line": 137
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks live judge looks",
+   "Pit edges and damp ground refusals",
+   "Judge water-shimmer recheck fix",
+   "ArchBig walk map staging",
+   "Unreadable UI and bridge scenes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Landed the shimmer fix (`247d9a0e04`, red then green). The fresh read of it runs in the background. Now running look 1 again.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: Five fresh judges looked at the FlowWorks fixes on ArchBig. None passed. Pit edges and damp ground were refused. The Orders button, drawbridges and steel bridges were not read.",
+    "line": 135
+   },
+   {
+    "who": "agent",
+    "text": "ArchBig was free when I started. Another run (the Ignition ash fix) took it for 62 minutes before I could claim it, so I waited and re-staged. No look passed, so I did not run a look on the \"steel rails\" fix after the damp fix landed beyond the one recorded above.",
+    "line": 163
+   }
+  ],
+  "project_state": "FlowWorks 0.2.0 has a rebuilt walk map staged on ArchBig, but none of its five live judge looks passed—leaving pit-edge and damp-ground criteria for the Conductor to decide and UI, drawbridge, and steel-bridge scenes still unreadable—while three blocking faults in the live-look pipeline were fixed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:02:15-0800",
+ "seconds": 73.7,
+ "state": "good"
+}

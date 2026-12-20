@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1117-fca4d7f5",
+ "record_path": "conversations/2026-12-12-1117-fca4d7f5.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:42:07-0800",
+   "seconds": 79.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "92979524b70bc6c65f6124ea1171f7f96097610b1b1d59398e6a4f7dfbfcd7cf",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"SUMMARY: The WreckedMachines quiet range now reads four of its five scenes. Fixed: one range-library fault (the 4.3-day naming dialog moved the camera off the range), one report-card fault (a card stamped on a local commit) and two WreckedMachines study faults.\", \"line\": 753},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I reset the wrong commit. HEAD was `45e721aa6d`, the fresh reader's own repair commit made on top of mine, not my red-proof commit. Checking the reflog to put both back exactly.\", \"line\": 628},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"At 4.3 game days RimWorld's colony-naming dialog moved the camera to another map and paused the game. The range save now names the colony (`d2da11e8de`), and a live rehearsal ran past that tick with every smelter standing.\", \"line\": 790}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"WreckedMachines quiet range port\",\n  \"Colony naming dialog camera stall\",\n  \"Machine study progress and cooldown fixes\",\n  \"Report card published commit stamping\",\n  \"World tile and caravan scene fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reproduced on Steve1: same failures, and the clock stall comes again at exactly 3445 of 15000 ticks, so it is deterministic. Reading the monitor for the moment the smelters vanish.\",\n   \"line\": 125\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I reset the wrong commit. HEAD was `45e721aa6d`, the fresh reader's own repair commit made on top of mine, not my red-proof commit. Checking the reflog to put both back exactly.\",\n   \"line\": 628\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"At 4.3 game days RimWorld's colony-naming dialog moved the camera to another map and paused the game. The range save now names the colony (`d2da11e8de`), and a live rehearsal ran past that tick with every smelter standing.\",\n   \"line\": 790\n  }\n ],\n \"project_state\": \"Autonomous detached agents are porting multiple RimWorld mods onto a shared quiet-range live test harness across a multi-machine game fleet, with WreckedMachines now reading four of its five scenes after mod study and pipeline fixes while six scene readings, play saves, and six other bundle mods remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "240a72a9d9551fbfc771df73a44cda5c976da2da3da8b208f600bddce327ed4a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "SUMMARY: The WreckedMachines quiet range now reads four of its five scenes. Fixed: one range-library fault (the 4.3-day naming dialog moved the camera off the range), one report-card fault (a card stamped on a local commit) and two WreckedMachines study faults.",
+    "line": 753
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I reset the wrong commit. HEAD was `45e721aa6d`, the fresh reader's own repair commit made on top of mine, not my red-proof commit. Checking the reflog to put both back exactly.",
+    "line": 628
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "At 4.3 game days RimWorld's colony-naming dialog moved the camera to another map and paused the game. The range save now names the colony (`d2da11e8de`), and a live rehearsal ran past that tick with every smelter standing.",
+    "line": 790
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 45,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines quiet range port",
+   "Colony naming dialog camera stall",
+   "Machine study progress and cooldown fixes",
+   "Report card published commit stamping",
+   "World tile and caravan scene fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reproduced on Steve1: same failures, and the clock stall comes again at exactly 3445 of 15000 ticks, so it is deterministic. Reading the monitor for the moment the smelters vanish.",
+    "line": 125
+   },
+   {
+    "who": "agent",
+    "text": "I reset the wrong commit. HEAD was `45e721aa6d`, the fresh reader's own repair commit made on top of mine, not my red-proof commit. Checking the reflog to put both back exactly.",
+    "line": 628
+   },
+   {
+    "who": "agent",
+    "text": "At 4.3 game days RimWorld's colony-naming dialog moved the camera to another map and paused the game. The range save now names the colony (`d2da11e8de`), and a live rehearsal ran past that tick with every smelter standing.",
+    "line": 790
+   }
+  ],
+  "project_state": "Autonomous detached agents are porting multiple RimWorld mods onto a shared quiet-range live test harness across a multi-machine game fleet, with WreckedMachines now reading four of its five scenes after mod study and pipeline fixes while six scene readings, play saves, and six other bundle mods remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:42:07-0800",
+ "seconds": 79.2,
+ "state": "good"
+}

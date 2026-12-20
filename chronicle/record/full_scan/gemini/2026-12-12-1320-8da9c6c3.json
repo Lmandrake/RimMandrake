@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1320-8da9c6c3",
+ "record_path": "conversations/2026-12-12-1320-8da9c6c3.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:44:38-0800",
+   "seconds": 39.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "768904ebed5ac159e36bbe86e9f3467d8210d1db4a78623153aa7b0d4b615343",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations incident run\",\n  \"Account runway monitoring\",\n  \"Lent account drain schedule\",\n  \"Incident acknowledgement and trigger update\",\n  \"Pager trigger verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797081624]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The accounts incident (`accounts-20261123022952`) is acked, and nothing is wrong that needs the user.\",\n   \"line\": 132\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **What crossed:** `accounts.steven.loan_runway` reads 1.09, below the 2 trigger. That is steven's reading as a lent account, and it is not a fault. The plan drains that account to its 1% line on purpose.\",\n   \"line\": 134\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I changed no code and touched no game or bridge.\",\n   \"line\": 144\n  }\n ],\n \"project_state\": \"The automated RimFlow operations pipeline is running on main with several open operational incidents (accounts, maturation, publish, timers, testing, tip_red), while fleet account runway remains healthy for at least 24 hours as the lent steven account intentionally drains toward its handoff to lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e64ffdab35c138c97616587d9989d38e13b72343dd6fd48b35222c0786c366d3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident run",
+   "Account runway monitoring",
+   "Lent account drain schedule",
+   "Incident acknowledgement and trigger update",
+   "Pager trigger verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1797081624]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The accounts incident (`accounts-20261123022952`) is acked, and nothing is wrong that needs the user.",
+    "line": 132
+   },
+   {
+    "who": "agent",
+    "text": "- **What crossed:** `accounts.steven.loan_runway` reads 1.09, below the 2 trigger. That is steven's reading as a lent account, and it is not a fault. The plan drains that account to its 1% line on purpose.",
+    "line": 134
+   },
+   {
+    "who": "agent",
+    "text": "I changed no code and touched no game or bridge.",
+    "line": 144
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline is running on main with several open operational incidents (accounts, maturation, publish, timers, testing, tip_red), while fleet account runway remains healthy for at least 24 hours as the lent steven account intentionally drains toward its handoff to lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:44:38-0800",
+ "seconds": 39.8,
+ "state": "good"
+}

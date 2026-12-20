@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-0631-c83bce10",
+ "record_path": "conversations/2026-12-12-0631-c83bce10.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:35:38-0800",
+   "seconds": 94.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3bd7c91151bc4b9dde68b0bec75311d84fe8c9fbfc37e79c98f78f21235000bb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"Station 91: We need a building that will officially allow a pump or pipe network to \\\"drink\\\" from a pit or natural water source. Right now it just... happens. But that makes little sense.\", \"line\": 787},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- Cause in the code: three end-of-run paths dropped the freeze record without thawing the unit. They now thaw first. Test seen red, then green; landed as `21bdf434f3`. Landed, not yet seen live.\", \"line\": 70},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"[Image #12] The tar refinery is terribly stretched and the rotations are literal rotations, NOT redraws of a rotation. Ridiculous. Desal plant (should be called Desalination) are also literal rotations, inappropriate.\", \"line\": 799},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Dispatch tick:** the worker's fix landed (`0179ec5ddb`). The last eight passes took 33 to 56 seconds; before they took 2 to 6 minutes. `[measured]`\", \"line\": 601}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 60,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline troubleshooting and dispatch fixes\",\n  \"Account run cap and Codex fallback\",\n  \"FlowWorks walk and visual bug reports\",\n  \"Creature diagonal art review and redraw\",\n  \"Frozen run thaw and fresh reviews\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I can do the FlowWorks walk now, I am at the keyboard. I can also review art or question cards now too\",\n  \"line\": 424\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Troubleshooter wake, 11:40 PM PST. I made the run-cap change myself this wake, reversing what I told you at 11:25 PM (that I would leave it for your word).\", \"line\": 314},\n  {\"who\": \"agent\", \"text\": \"Those three were already installed, and I wasted your time: I showed you sheets you had ruled on yesterday morning.\", \"line\": 590},\n  {\"who\": \"user\", \"text\": \"The pipe network monitor art is absolutely ridiculous, some kind of smaller pines on top of normal pipes?  Also it has no style selector. [Image #11] Fountains look ridiculous currently.\", \"line\": 787}\n ],\n \"project_state\": \"The automated multi-agent mod pipeline was actively running and resolving key throughput and reliability bugs while FlowWorks 0.2.0 entered Lukas's live in-game walk and surfaced substantial visual, pit-edge, and UI faults alongside ongoing creature art reviews.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e2e49d9cdc6c160cbcc12332c4fa80bf9afa07c4c859d3242fcaf69a758734fd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Station 91: We need a building that will officially allow a pump or pipe network to \"drink\" from a pit or natural water source. Right now it just... happens. But that makes little sense.",
+    "line": 787
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- Cause in the code: three end-of-run paths dropped the freeze record without thawing the unit. They now thaw first. Test seen red, then green; landed as `21bdf434f3`. Landed, not yet seen live.",
+    "line": 70
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "[Image #12] The tar refinery is terribly stretched and the rotations are literal rotations, NOT redraws of a rotation. Ridiculous. Desal plant (should be called Desalination) are also literal rotations, inappropriate.",
+    "line": 799
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Dispatch tick:** the worker's fix landed (`0179ec5ddb`). The last eight passes took 33 to 56 seconds; before they took 2 to 6 minutes. `[measured]`",
+    "line": 601
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 20,
+   "pipeline": 60,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline troubleshooting and dispatch fixes",
+   "Account run cap and Codex fallback",
+   "FlowWorks walk and visual bug reports",
+   "Creature diagonal art review and redraw",
+   "Frozen run thaw and fresh reviews"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I can do the FlowWorks walk now, I am at the keyboard. I can also review art or question cards now too",
+   "line": 424
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Troubleshooter wake, 11:40 PM PST. I made the run-cap change myself this wake, reversing what I told you at 11:25 PM (that I would leave it for your word).",
+    "line": 314
+   },
+   {
+    "who": "agent",
+    "text": "Those three were already installed, and I wasted your time: I showed you sheets you had ruled on yesterday morning.",
+    "line": 590
+   },
+   {
+    "who": "user",
+    "text": "The pipe network monitor art is absolutely ridiculous, some kind of smaller pines on top of normal pipes?  Also it has no style selector. [Image #11] Fountains look ridiculous currently.",
+    "line": 787
+   }
+  ],
+  "project_state": "The automated multi-agent mod pipeline was actively running and resolving key throughput and reliability bugs while FlowWorks 0.2.0 entered Lukas's live in-game walk and surfaced substantial visual, pit-edge, and UI faults alongside ongoing creature art reviews."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:35:38-0800",
+ "seconds": 94.6,
+ "state": "good"
+}

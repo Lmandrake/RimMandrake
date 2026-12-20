@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-0848-ceef90fd",
+ "record_path": "conversations/2026-12-13-0848-ceef90fd.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:22:34-0800",
+   "seconds": 98.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b21a926bc356bcd49c1caed400e4ba4bd49ca729e38e5171b5dadc45506bb452",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"A one off unusual request. Examine how we work with you and you with us. Characterize our discussions, topics, tone, and behavior between us. Then capture all of that into a prompt for codex to create an image of the two of us working together, mandrake and you.\", \"line\": 348},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Troubleshooter wake of 2:11 AM PST: I found why the owed fresh reads kept reading Gemini as missing on Archmagi, repaired the unit, and fixed the cause in the router. The router fix is tested but its publish is still running, and I have not yet seen a read complete.\", \"line\": 459},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Troubleshooter wake of 1:11 AM PST: nothing fixed by hand, and the worst thing is still open. Archmagi sits at its load line, and I have not found the cause.\", \"line\": 168},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"LeaningScrub's advance to in-game acceptance (Stage 6) is now on origin/main, published as `2ad48742e6`; the stage record there reads `in_game`.\", \"line\": 81}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 70,\n  \"hardware\": 10,\n  \"other\": 5\n },\n \"topics\": [\n  \"Overnight Conductor pipeline wakes\",\n  \"Archmagi CPU load bottleneck\",\n  \"Router Gemini PATH bug fix\",\n  \"Mod in-game test triage\",\n  \"User-agent collaboration image prompts\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"A one off unusual request. Examine how we work with you and you with us.\",\n  \"line\": 348\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"A one off unusual request. Examine how we work with you and you with us. Characterize our discussions, topics, tone, and behavior between us. Then capture all of that into a prompt for codex to create an image of the two of us working together, mandrake and you.\",\n   \"line\": 348\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Topics:** almost never the game. We talk about the factory that builds it: pipelines, stuck launches, account quotas, machine load, which reader can look, who holds which game. The mods are the stated measure, but most words go to machinery.\",\n   \"line\": 358\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Troubleshooter wake of 2:41 AM PST: the owed fresh reads are moving again, and the load worker landed its first fix. Nothing new fixed by hand, and no mod gained a stage.\",\n   \"line\": 613\n  }\n ],\n \"project_state\": \"Multiple RimWorld mods are moving through automated overnight in-game testing on two machines—with LeaningScrub reaching Stage 6 and WreckedMachines and ExplosiveKnockback finishing visits—while the Conductor pipeline battles Archmagi CPU load, full Claude run slots, and router and deploy-handover bugs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2165dd69872d304fc1f7019bbee2e7ee0a2364ebf8327c5cd461fe1cd7f425ed",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "A one off unusual request. Examine how we work with you and you with us. Characterize our discussions, topics, tone, and behavior between us. Then capture all of that into a prompt for codex to create an image of the two of us working together, mandrake and you.",
+    "line": 348
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Troubleshooter wake of 2:11 AM PST: I found why the owed fresh reads kept reading Gemini as missing on Archmagi, repaired the unit, and fixed the cause in the router. The router fix is tested but its publish is still running, and I have not yet seen a read complete.",
+    "line": 459
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Troubleshooter wake of 1:11 AM PST: nothing fixed by hand, and the worst thing is still open. Archmagi sits at its load line, and I have not found the cause.",
+    "line": 168
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "LeaningScrub's advance to in-game acceptance (Stage 6) is now on origin/main, published as `2ad48742e6`; the stage record there reads `in_game`.",
+    "line": 81
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 70,
+   "hardware": 10,
+   "other": 5
+  },
+  "topics": [
+   "Overnight Conductor pipeline wakes",
+   "Archmagi CPU load bottleneck",
+   "Router Gemini PATH bug fix",
+   "Mod in-game test triage",
+   "User-agent collaboration image prompts"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "A one off unusual request. Examine how we work with you and you with us.",
+   "line": 348
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "A one off unusual request. Examine how we work with you and you with us. Characterize our discussions, topics, tone, and behavior between us. Then capture all of that into a prompt for codex to create an image of the two of us working together, mandrake and you.",
+    "line": 348
+   },
+   {
+    "who": "agent",
+    "text": "- **Topics:** almost never the game. We talk about the factory that builds it: pipelines, stuck launches, account quotas, machine load, which reader can look, who holds which game. The mods are the stated measure, but most words go to machinery.",
+    "line": 358
+   },
+   {
+    "who": "agent",
+    "text": "Troubleshooter wake of 2:41 AM PST: the owed fresh reads are moving again, and the load worker landed its first fix. Nothing new fixed by hand, and no mod gained a stage.",
+    "line": 613
+   }
+  ],
+  "project_state": "Multiple RimWorld mods are moving through automated overnight in-game testing on two machines—with LeaningScrub reaching Stage 6 and WreckedMachines and ExplosiveKnockback finishing visits—while the Conductor pipeline battles Archmagi CPU load, full Claude run slots, and router and deploy-handover bugs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:22:34-0800",
+ "seconds": 98.6,
+ "state": "good"
+}

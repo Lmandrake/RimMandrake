@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1913-b81bb5cf",
+ "record_path": "conversations/2026-12-12-1913-b81bb5cf.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:54:11-0800",
+   "seconds": 52.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e14a9f836d9ea25962b4723603ec98f87d8b4f90545bdcac86bc20896575e47d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Status: the C# edits are in and the Python selftests are green. Next I'm building the mod's SelfTest project on Windows so the C# checks run too.\", \"line\": 56},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"SUMMARY: Pit water now keeps its drifting white ripple light at half of the shallows' strength at every depth, and a pawn moving in pit water at any depth throws its wake. I have not seen it in a game, because all four games were held.\", \"line\": 125},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"LANDED: `435344262ed0` (the change), `5dfea67ea91` (DLL rebuilt at landing) and `d8dbbe8da43` (fresh reader's repair), all on origin/main.\", \"line\": 126}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"pit water ripple patterns at depth\",\n  \"pawn water wakes in pits\",\n  \"offline Python and C# selftests\",\n  \"blocked live game visual check\",\n  \"fresh read wake bug repair\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red on today's build, as planned. Now I'll make the changes in the model, C#, target JSON, parity check and wake tick.\", \"line\": 46},\n  {\"who\": \"agent\", \"text\": \"SUMMARY: Pit water now keeps its drifting white ripple light at half of the shallows' strength at every depth, and a pawn moving in pit water at any depth throws its wake. I have not seen it in a game, because all four games were held.\", \"line\": 125},\n  {\"who\": \"agent\", \"text\": \"- **Wake fix:** `RM_WakeMath.Asked` lets the tick ask the pit's own water look on uncovered water. The fresh reader found that my first version also threw wakes over ThinIce and over a Bridge on a wet pit, and repaired it in `d8dbbe8da43`.\", \"line\": 132}\n ],\n \"project_state\": \"The RimMandrake FlowWorks mod is under active autonomous agent development with pit-water ripple and wake fixes landed and passing offline Python and C# tests on main, while live visual verification remains open because all four test game instances are occupied.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e1fdedd0fbfdf5c5ce55343bc576c0eeeb30c948b2abac31d3d20aac397753b3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Status: the C# edits are in and the Python selftests are green. Next I'm building the mod's SelfTest project on Windows so the C# checks run too.",
+    "line": 56
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "SUMMARY: Pit water now keeps its drifting white ripple light at half of the shallows' strength at every depth, and a pawn moving in pit water at any depth throws its wake. I have not seen it in a game, because all four games were held.",
+    "line": 125
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "LANDED: `435344262ed0` (the change), `5dfea67ea91` (DLL rebuilt at landing) and `d8dbbe8da43` (fresh reader's repair), all on origin/main.",
+    "line": 126
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 45,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "pit water ripple patterns at depth",
+   "pawn water wakes in pits",
+   "offline Python and C# selftests",
+   "blocked live game visual check",
+   "fresh read wake bug repair"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on today's build, as planned. Now I'll make the changes in the model, C#, target JSON, parity check and wake tick.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: Pit water now keeps its drifting white ripple light at half of the shallows' strength at every depth, and a pawn moving in pit water at any depth throws its wake. I have not seen it in a game, because all four games were held.",
+    "line": 125
+   },
+   {
+    "who": "agent",
+    "text": "- **Wake fix:** `RM_WakeMath.Asked` lets the tick ask the pit's own water look on uncovered water. The fresh reader found that my first version also threw wakes over ThinIce and over a Bridge on a wet pit, and repaired it in `d8dbbe8da43`.",
+    "line": 132
+   }
+  ],
+  "project_state": "The RimMandrake FlowWorks mod is under active autonomous agent development with pit-water ripple and wake fixes landed and passing offline Python and C# tests on main, while live visual verification remains open because all four test game instances are occupied."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:54:11-0800",
+ "seconds": 52.4,
+ "state": "good"
+}

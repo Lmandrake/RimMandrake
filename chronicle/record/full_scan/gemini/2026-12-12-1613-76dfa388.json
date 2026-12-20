@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1613-76dfa388",
+ "record_path": "conversations/2026-12-12-1613-76dfa388.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:50:21-0800",
+   "seconds": 80.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b5e718e88f1f7f837b3f363e548eabbb8b05ef492f4a0307c54fac0a33061341",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Red on the old code, green now. Running the selftest set, then publish, certificate, and the next rehearsal.\",\n      \"line\": 149\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Whole range marked unusable:** one of my own changes sampled a generator during setup, which logged a game error and failed the whole range. Setup no longer samples generators.\",\n      \"line\": 191\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The WreckedMachines port is **LEFT OPEN**. `range_live.py check WreckedMachines` still reads REFUSED. The latest rehearsal (ArchBig, 12:54–14:10) reached every scene for the first time, and 29 of 38 scene bars read PASS. What blocks it:\",\n      \"line\": 177\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"WreckedMachines quiet range port\",\n    \"Live game rehearsal debugging\",\n    \"Game-pausing window library guard\",\n    \"Smelter missing breakdown component bug\",\n    \"Validation script unit tests\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Adding the library guard: a read that leaves a game-pausing window open has it closed and named, so it cannot stall every later run.\",\n      \"line\": 80\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red on the old code, green now. Running the selftest set, then publish, certificate, and the next rehearsal.\",\n      \"line\": 149\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The WreckedMachines port is **LEFT OPEN**. `range_live.py check WreckedMachines` still reads REFUSED. The latest rehearsal (ArchBig, 12:54–14:10) reached every scene for the first time, and 29 of 38 scene bars read PASS. What blocks it:\",\n      \"line\": 177\n    }\n  ],\n  \"project_state\": \"The project is porting its mods' live test scenes onto the quiet range, with WreckedMachines now reaching every scene (29 of 38 bars passing, still blocked on missing saves, four failures, and a smelter breakdown bug), DirectSun in progress in another run, and five other mods not yet started.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c44041e414acdc69bb3c0f150d21dcc2e08c3031bcfbded76fdde07aeca27d8e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red on the old code, green now. Running the selftest set, then publish, certificate, and the next rehearsal.",
+    "line": 149
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Whole range marked unusable:** one of my own changes sampled a generator during setup, which logged a game error and failed the whole range. Setup no longer samples generators.",
+    "line": 191
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The WreckedMachines port is **LEFT OPEN**. `range_live.py check WreckedMachines` still reads REFUSED. The latest rehearsal (ArchBig, 12:54–14:10) reached every scene for the first time, and 29 of 38 scene bars read PASS. What blocks it:",
+    "line": 177
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines quiet range port",
+   "Live game rehearsal debugging",
+   "Game-pausing window library guard",
+   "Smelter missing breakdown component bug",
+   "Validation script unit tests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Adding the library guard: a read that leaves a game-pausing window open has it closed and named, so it cannot stall every later run.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "Red on the old code, green now. Running the selftest set, then publish, certificate, and the next rehearsal.",
+    "line": 149
+   },
+   {
+    "who": "agent",
+    "text": "The WreckedMachines port is **LEFT OPEN**. `range_live.py check WreckedMachines` still reads REFUSED. The latest rehearsal (ArchBig, 12:54–14:10) reached every scene for the first time, and 29 of 38 scene bars read PASS. What blocks it:",
+    "line": 177
+   }
+  ],
+  "project_state": "The project is porting its mods' live test scenes onto the quiet range, with WreckedMachines now reaching every scene (29 of 38 bars passing, still blocked on missing saves, four failures, and a smelter breakdown bug), DirectSun in progress in another run, and five other mods not yet started."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:50:21-0800",
+ "seconds": 80.3,
+ "state": "good"
+}

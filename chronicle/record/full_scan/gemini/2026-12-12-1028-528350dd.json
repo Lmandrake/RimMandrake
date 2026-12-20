@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1028-528350dd",
+ "record_path": "conversations/2026-12-12-1028-528350dd.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:39:38-0800",
+   "seconds": 62.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0a1a6c7796893bea60f6c37f1cc4dfa3217cf72e38d318843fe4f00a1dfb351d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Now the C# side: a `drop_missing` mode on `jawa/research_bulk`, plus a save-time prefix so the frame-by-frame alerts cannot write the key back between calls.\", \"line\": 91},\n  \"despair_and_frustration\":   {\"level\": 1, \"quote\": \"No drop happened: the reset does not write the key, so my theory of the writer is refuted. Reading the saved range to see the key's value, which tells which call wrote it.\", \"line\": 148},\n  \"triumph_and_overcoming\":    {\"level\": 1, \"quote\": \"Published as 2d31628b58. The bridge's lineage tracks items only, not buildings, so a restaged diagnostic is needed. Checking the rehearse options.\", \"line\": 208}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"WreckedMachines port onto Quiet Range\",\n  \"Dangling Anomaly research key bug\",\n  \"Bridge save-time drop and census fix\",\n  \"Vanishing staged smelters investigation\",\n  \"Account warning state save and publish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Now the C# side: a `drop_missing` mode on `jawa/research_bulk`, plus a save-time prefix so the frame-by-frame alerts cannot write the key back between calls.\",\n   \"line\": 91\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"No drop happened: the reset does not write the key, so my theory of the writer is refuted. Reading the saved range to see the key's value, which tells which call wrote it.\",\n   \"line\": 148\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Account warning: saving state and landing what is done now. Writing the note first, then publishing the census and drop fixes.\",\n   \"line\": 188\n  }\n ],\n \"project_state\": \"An autonomous detached helper was porting WreckedMachines scenes onto Quiet Range, implemented and published bridge and census fixes for a dangling Anomaly research key before an account warning hit, and was still diagnosing why three staged smelters vanish during study runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dbb55e1a735ce708963581d01ce206acda7f0de9ca33a49a3da77a533d60d656",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Now the C# side: a `drop_missing` mode on `jawa/research_bulk`, plus a save-time prefix so the frame-by-frame alerts cannot write the key back between calls.",
+    "line": 91
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "No drop happened: the reset does not write the key, so my theory of the writer is refuted. Reading the saved range to see the key's value, which tells which call wrote it.",
+    "line": 148
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Published as 2d31628b58. The bridge's lineage tracks items only, not buildings, so a restaged diagnostic is needed. Checking the rehearse options.",
+    "line": 208
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines port onto Quiet Range",
+   "Dangling Anomaly research key bug",
+   "Bridge save-time drop and census fix",
+   "Vanishing staged smelters investigation",
+   "Account warning state save and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Now the C# side: a `drop_missing` mode on `jawa/research_bulk`, plus a save-time prefix so the frame-by-frame alerts cannot write the key back between calls.",
+    "line": 91
+   },
+   {
+    "who": "agent",
+    "text": "No drop happened: the reset does not write the key, so my theory of the writer is refuted. Reading the saved range to see the key's value, which tells which call wrote it.",
+    "line": 148
+   },
+   {
+    "who": "agent",
+    "text": "Account warning: saving state and landing what is done now. Writing the note first, then publishing the census and drop fixes.",
+    "line": 188
+   }
+  ],
+  "project_state": "An autonomous detached helper was porting WreckedMachines scenes onto Quiet Range, implemented and published bridge and census fixes for a dangling Anomaly research key before an account warning hit, and was still diagnosing why three staged smelters vanish during study runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:39:38-0800",
+ "seconds": 62.6,
+ "state": "good"
+}

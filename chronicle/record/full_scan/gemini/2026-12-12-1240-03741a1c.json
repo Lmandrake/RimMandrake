@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1240-03741a1c",
+ "record_path": "conversations/2026-12-12-1240-03741a1c.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:45:43-0800",
+   "seconds": 121.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0798f1c3daca2d2778ab93d7f62957cc966f5e31eae7d090234e4162e0910904",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Follow the operator console concept, but make it more of a control panel with multiple screens and controls. We will create some real in-game animations showing warnings, different colors indicating the different liquids in the pipe network, oversupply or undersupply, etc.\",\n   \"line\": 815\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"The tick now reads a load-line refusal as a wait. The test went red, then green, and the fix is published as `ba44ab25c9c4`. It is landed, not yet seen live; a fresh read of it is running.\",\n   \"line\": 71\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"WAY more ash needs to stack up on the map and cover things... it reads like dust that's blown away as fast as it appears or something, confusing and not at all like ash falling everywhere.\",\n   \"line\": 1008\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"Soot on face reads great, soot on muffalo pass. Tar smoke reads well.\",\n   \"line\": 1008\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 55,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight RimFlow pipeline monitoring\",\n  \"Archmagi load brake and slot limits\",\n  \"FlowWorks looks pick sheet art review\",\n  \"Ignition 0.2.0 in-game walk testing\",\n  \"Ash, embers, and fire-start mark faults\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am back at the keyboard. Good morning. What walks might we do together?\",\n  \"line\": 694\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Getting it started took eight launch calls since 5:42 AM: one went to the wrong machine (my error), five were held by the load brake, and two were returned by the brief check.\",\n   \"line\": 626\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Please make a note somewhere in the art pipeline that doing actual \\\"image rotations\\\" to provide different \\\"facings\\\" on buildings is never going to work... don't do that.\",\n   \"line\": 848\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Starting walk. Soot on face reads great, soot on muffalo pass. Tar smoke reads well. The ash PLUME buries things under mounds of ash, but the ash on the ground is so sparse it reads strange that so much ash gathered around objects but not on the map.\",\n   \"line\": 1008\n  }\n ],\n \"project_state\": \"The RimWorld mod suite is mid-maturation under an automated multi-machine pipeline strained by Archmagi load and account-budget slot limits, with Iliss art finished, FlowWorks look picks running in Codex redraw and install jobs, Ignition 0.2.0 failing its second walk on three open visual faults (ash, green embers, and fire-start marks) with live fixers dispatched, and several other mods in testing or building.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9242708740ef3dc5a6e4bd928b71eff4b3a31f8ebf198e3a43e9b9890f115045",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Follow the operator console concept, but make it more of a control panel with multiple screens and controls. We will create some real in-game animations showing warnings, different colors indicating the different liquids in the pipe network, oversupply or undersupply, etc.",
+    "line": 815
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The tick now reads a load-line refusal as a wait. The test went red, then green, and the fix is published as `ba44ab25c9c4`. It is landed, not yet seen live; a fresh read of it is running.",
+    "line": 71
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "WAY more ash needs to stack up on the map and cover things... it reads like dust that's blown away as fast as it appears or something, confusing and not at all like ash falling everywhere.",
+    "line": 1008
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Soot on face reads great, soot on muffalo pass. Tar smoke reads well.",
+    "line": 1008
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 55,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Overnight RimFlow pipeline monitoring",
+   "Archmagi load brake and slot limits",
+   "FlowWorks looks pick sheet art review",
+   "Ignition 0.2.0 in-game walk testing",
+   "Ash, embers, and fire-start mark faults"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am back at the keyboard. Good morning. What walks might we do together?",
+   "line": 694
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Getting it started took eight launch calls since 5:42 AM: one went to the wrong machine (my error), five were held by the load brake, and two were returned by the brief check.",
+    "line": 626
+   },
+   {
+    "who": "user",
+    "text": "Please make a note somewhere in the art pipeline that doing actual \"image rotations\" to provide different \"facings\" on buildings is never going to work... don't do that.",
+    "line": 848
+   },
+   {
+    "who": "user",
+    "text": "Starting walk. Soot on face reads great, soot on muffalo pass. Tar smoke reads well. The ash PLUME buries things under mounds of ash, but the ash on the ground is so sparse it reads strange that so much ash gathered around objects but not on the map.",
+    "line": 1008
+   }
+  ],
+  "project_state": "The RimWorld mod suite is mid-maturation under an automated multi-machine pipeline strained by Archmagi load and account-budget slot limits, with Iliss art finished, FlowWorks look picks running in Codex redraw and install jobs, Ignition 0.2.0 failing its second walk on three open visual faults (ash, green embers, and fire-start marks) with live fixers dispatched, and several other mods in testing or building."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:45:43-0800",
+ "seconds": 121.0,
+ "state": "good"
+}

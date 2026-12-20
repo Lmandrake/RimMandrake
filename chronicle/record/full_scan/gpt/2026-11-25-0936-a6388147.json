@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-25-0936-a6388147",
+ "record_path": "conversations/2026-11-25-0936-a6388147.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:01:14-0800",
+   "seconds": 909.2,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "574d0858b473955ae02299b5e29c61e49eb4e77affc78b2620f5964f8df9461c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"The bar's own check reads its deciders (no `sc_walk`, only small scenes) and needs each one's last in-game result to read PASS.\",\n      \"line\": 230\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Split recorded (`7706e9fba9`). Now I'm correcting the false \\\"UNRUN\\\" text on the two deciding scenes.\",\n      \"line\": 205\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work.\",\n      \"line\": 89\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the item is closed (`32aadc8130`, ledger `ec0dc50d15`). No live run was needed: both small scenes that now decide the bar had already passed in the game.\",\n      \"line\": 226\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Minimal Pyrelands acceptance tests\",\n    \"Oversized scene gate\",\n    \"Stale test reports\",\n    \"Existing in-game pass evidence\",\n    \"Automated outcome checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole turn is a program-written launch brief for a detached helper; owner quotations appear only in its historical packet.\",\n    \"line\": 124\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work.\",\n      \"line\": 89\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"\\\"Does this play well over a season\\\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.\",\n      \"line\": 106\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the item is closed (`32aadc8130`, ledger `ec0dc50d15`). No live run was needed: both small scenes that now decide the bar had already passed in the game.\",\n      \"line\": 226\n    }\n  ],\n  \"project_state\": \"Pyrelands' oversized acceptance test had been replaced by small scenes with passing in-game evidence, and this run closed the item after verifying checks and correcting stale reports.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d6ae65b2e5cf337cbc771b367f13a48f65bbced12d228089f23d80c4a5251507",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The bar's own check reads its deciders (no `sc_walk`, only small scenes) and needs each one's last in-game result to read PASS.",
+    "line": 230
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Split recorded (`7706e9fba9`). Now I'm correcting the false \"UNRUN\" text on the two deciding scenes.",
+    "line": 205
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work.",
+    "line": 89
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the item is closed (`32aadc8130`, ledger `ec0dc50d15`). No live run was needed: both small scenes that now decide the bar had already passed in the game.",
+    "line": 226
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Minimal Pyrelands acceptance tests",
+   "Oversized scene gate",
+   "Stale test reports",
+   "Existing in-game pass evidence",
+   "Automated outcome checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole turn is a program-written launch brief for a detached helper; owner quotations appear only in its historical packet.",
+   "line": 124
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work.",
+    "line": 89
+   },
+   {
+    "who": "user",
+    "text": "\"Does this play well over a season\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.",
+    "line": 106
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the item is closed (`32aadc8130`, ledger `ec0dc50d15`). No live run was needed: both small scenes that now decide the bar had already passed in the game.",
+    "line": 226
+   }
+  ],
+  "project_state": "Pyrelands' oversized acceptance test had been replaced by small scenes with passing in-game evidence, and this run closed the item after verifying checks and correcting stale reports."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:01:14-0800",
+ "seconds": 909.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1236-8d110370",
+ "record_path": "conversations/2026-12-12-1236-8d110370.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:43:58-0800",
+   "seconds": 70.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a5cf5f8b0d5a373255e5eabbb12f89e534855e2cd8fb19922bc95db9d508f623",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"SUMMARY: DirectSun's 18 live checks now run on the quiet range (range.json, direct_sun_range_scenes.py, three new chains), with four range and harness faults found live and repaired; the range rehearsal is not yet COMPLETE, so no both-ways row of the nine repaired lines is recorded yet.\",\n      \"line\": 535\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**My mistake:** at 05:01 I chained `./game down; modset_builder --apply` with `;`. When `down` was refused, the list write still ran on ArchSmall while the WreckedMachines port's rehearsal held it, and that run's restart loaded the wrong list.\",\n      \"line\": 520\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Status: offline work is done. The adapter, range.json, three new chains and two selftests are all green. Next is the live rehearsal on ArchSmall, so checking that game's state first.\",\n      \"line\": 161\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"DirectSun quiet range scene port\",\n    \"live rehearsal debugging on ArchBig\",\n    \"modset_builder driver lock gate\",\n    \"range_live and fresh reader fixes\",\n    \"context reload state handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Status: offline work is done. The adapter, range.json, three new chains and two selftests are all green. Next is the live rehearsal on ArchSmall, so checking that game's state first.\",\n      \"line\": 161\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**My mistake:** at 05:01 I chained `./game down; modset_builder --apply` with `;`. When `down` was refused, the list write still ran on ArchSmall while the WreckedMachines port's rehearsal held it, and that run's restart loaded the wrong list.\",\n      \"line\": 520\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My context is near the reload line, and several hours of rehearsal work remain. I'm saving state to the bundle's state file so a fresh segment carries on from it.\",\n      \"line\": 477\n    }\n  ],\n  \"project_state\": \"DirectSun's 18 live checks have been ported onto the quiet range with multiple range, runner, and driver-lock faults fixed and verified, while the live rehearsal on ArchBig remains incomplete (blocked on crops sowing, camp herd dash, and four unreached scenes) and handed off to a fresh agent segment before the nine repaired checks can be shown both ways.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9d49d63672b09b83336d3f9fe9acd75cce8ca6a4e62aacf20dd69222631aa922",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "SUMMARY: DirectSun's 18 live checks now run on the quiet range (range.json, direct_sun_range_scenes.py, three new chains), with four range and harness faults found live and repaired; the range rehearsal is not yet COMPLETE, so no both-ways row of the nine repaired lines is recorded yet.",
+    "line": 535
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**My mistake:** at 05:01 I chained `./game down; modset_builder --apply` with `;`. When `down` was refused, the list write still ran on ArchSmall while the WreckedMachines port's rehearsal held it, and that run's restart loaded the wrong list.",
+    "line": 520
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Status: offline work is done. The adapter, range.json, three new chains and two selftests are all green. Next is the live rehearsal on ArchSmall, so checking that game's state first.",
+    "line": 161
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "DirectSun quiet range scene port",
+   "live rehearsal debugging on ArchBig",
+   "modset_builder driver lock gate",
+   "range_live and fresh reader fixes",
+   "context reload state handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: offline work is done. The adapter, range.json, three new chains and two selftests are all green. Next is the live rehearsal on ArchSmall, so checking that game's state first.",
+    "line": 161
+   },
+   {
+    "who": "agent",
+    "text": "**My mistake:** at 05:01 I chained `./game down; modset_builder --apply` with `;`. When `down` was refused, the list write still ran on ArchSmall while the WreckedMachines port's rehearsal held it, and that run's restart loaded the wrong list.",
+    "line": 520
+   },
+   {
+    "who": "agent",
+    "text": "My context is near the reload line, and several hours of rehearsal work remain. I'm saving state to the bundle's state file so a fresh segment carries on from it.",
+    "line": 477
+   }
+  ],
+  "project_state": "DirectSun's 18 live checks have been ported onto the quiet range with multiple range, runner, and driver-lock faults fixed and verified, while the live rehearsal on ArchBig remains incomplete (blocked on crops sowing, camp herd dash, and four unreached scenes) and handed off to a fresh agent segment before the nine repaired checks can be shown both ways."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:43:58-0800",
+ "seconds": 70.0,
+ "state": "good"
+}

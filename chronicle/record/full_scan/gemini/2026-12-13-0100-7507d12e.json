@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-0100-7507d12e",
+ "record_path": "conversations/2026-12-13-0100-7507d12e.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:09:05-0800",
+   "seconds": 76.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a078453df7032a4a7d71c51c8db05b4f91c80ca668a3949214cfe2254b40e866",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"SUMMARY: Nine causes were found live and repaired, two in the mod, so colonists walk in shade again; no both-ways row is recorded yet.\",\n      \"line\": 434\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Status: the fresh reader is still blocked by capacity (machine load 18.8 against its line of 17.5; no Codex room). Checking the load and retrying once before deciding how to proceed.\",\n      \"line\": 418\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"4. **Live proof of `1ff5e531bf`:** with an armed thicket on the map the walk went from 0 % to 100 % in shade; with the thicket on the strip the colonist steps round it and never onto it.\",\n      \"line\": 482\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 20,\n    \"testing_and_debugging\": 55,\n    \"pipeline\": 20,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"DirectSun live scene rehearsals\",\n    \"Colonist shade path customizer fixes\",\n    \"DirectSun test scene repairs\",\n    \"Range harness bug fixes\",\n    \"Host OOM and reader capacity limits\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The stop hook is right that the refusal still stands, and the only honest resolution is to do the work: build the composed customizer in DirectSun's own code, test first. Starting with the code it touches.\",\n      \"line\": 384\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"SUMMARY: Nine causes were found live and repaired, two in the mod, so colonists walk in shade again; no both-ways row is recorded yet.\",\n      \"line\": 434\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"4. **Live proof of `1ff5e531bf`:** with an armed thicket on the map the walk went from 0 % to 100 % in shade; with the thicket on the strip the colonist steps round it and never onto it.\",\n      \"line\": 482\n    }\n  ],\n  \"project_state\": \"DirectSun's shade-walking path customizer and seven scene and range-harness faults are repaired and proven live on ArchSmall, while the both-ways verification item remains open awaiting a fresh read, a final full rehearsal, and planted-fault visit rows after host OOM and reader-capacity blocks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5c19c01d72e072651984ecb0f1c568149c8bd7d93ef7b77a899a88917ba39b28",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "SUMMARY: Nine causes were found live and repaired, two in the mod, so colonists walk in shade again; no both-ways row is recorded yet.",
+    "line": 434
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Status: the fresh reader is still blocked by capacity (machine load 18.8 against its line of 17.5; no Codex room). Checking the load and retrying once before deciding how to proceed.",
+    "line": 418
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "4. **Live proof of `1ff5e531bf`:** with an armed thicket on the map the walk went from 0 % to 100 % in shade; with the thicket on the strip the colonist steps round it and never onto it.",
+    "line": 482
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 55,
+   "pipeline": 20,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "DirectSun live scene rehearsals",
+   "Colonist shade path customizer fixes",
+   "DirectSun test scene repairs",
+   "Range harness bug fixes",
+   "Host OOM and reader capacity limits"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The stop hook is right that the refusal still stands, and the only honest resolution is to do the work: build the composed customizer in DirectSun's own code, test first. Starting with the code it touches.",
+    "line": 384
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: Nine causes were found live and repaired, two in the mod, so colonists walk in shade again; no both-ways row is recorded yet.",
+    "line": 434
+   },
+   {
+    "who": "agent",
+    "text": "4. **Live proof of `1ff5e531bf`:** with an armed thicket on the map the walk went from 0 % to 100 % in shade; with the thicket on the strip the colonist steps round it and never onto it.",
+    "line": 482
+   }
+  ],
+  "project_state": "DirectSun's shade-walking path customizer and seven scene and range-harness faults are repaired and proven live on ArchSmall, while the both-ways verification item remains open awaiting a fresh read, a final full rehearsal, and planted-fault visit rows after host OOM and reader-capacity blocks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:09:05-0800",
+ "seconds": 76.7,
+ "state": "good"
+}

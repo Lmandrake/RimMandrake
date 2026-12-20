@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-12-1520-fec9f995",
+ "record_path": "conversations/2026-12-12-1520-fec9f995.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T22:48:26-0800",
+   "seconds": 58.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e1ab8b73632a23b726f83d232849d90bfb64bcc0b05a8a899c5e4e1bab50600c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The four without a signature can't be decided by signature, so I left them as they are.\",\n      \"line\": 95\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I judged today's fold, published the decisions as `1ee753ac61`, and filed no new items.\",\n      \"line\": 93\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"daily findings fold triage\",\n    \"FlowWorks and WreckedMachines test failures\",\n    \"Pyrelands failed-again finding routing\",\n    \"skipped regrade check\",\n    \"evidence metrics recording and publish\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I judged today's fold, published the decisions as `1ee753ac61`, and filed no new items.\",\n      \"line\": 93\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"JUDGED new=20 contradictions=20 again=5 decided=25 spawned=0 memory=0 regraded=0 published=1ee753ac61\",\n      \"line\": 105\n    }\n  ],\n  \"project_state\": \"The project is running an automated daily findings-triage pipeline (with regrading stopped) while tracking ongoing test failures across FlowWorks (unclaimed since 2026-11-23), WreckedMachines (actively being ported onto a quiet range), and Pyrelands 0.3.0 Stage 6.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "37189eb5290fd0282aefce673d788166034d64e6561f19dc5a4fd70332ecc503",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The four without a signature can't be decided by signature, so I left them as they are.",
+    "line": 95
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I judged today's fold, published the decisions as `1ee753ac61`, and filed no new items.",
+    "line": 93
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "daily findings fold triage",
+   "FlowWorks and WreckedMachines test failures",
+   "Pyrelands failed-again finding routing",
+   "skipped regrade check",
+   "evidence metrics recording and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I judged today's fold, published the decisions as `1ee753ac61`, and filed no new items.",
+    "line": 93
+   },
+   {
+    "who": "agent",
+    "text": "JUDGED new=20 contradictions=20 again=5 decided=25 spawned=0 memory=0 regraded=0 published=1ee753ac61",
+    "line": 105
+   }
+  ],
+  "project_state": "The project is running an automated daily findings-triage pipeline (with regrading stopped) while tracking ongoing test failures across FlowWorks (unclaimed since 2026-11-23), WreckedMachines (actively being ported onto a quiet range), and Pyrelands 0.3.0 Stage 6."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T22:48:26-0800",
+ "seconds": 58.6,
+ "state": "good"
+}

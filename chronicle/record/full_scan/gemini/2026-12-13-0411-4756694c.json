@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-13-0411-4756694c",
+ "record_path": "conversations/2026-12-13-0411-4756694c.md",
+ "span": 10,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T23:14:03-0800",
+   "seconds": 87.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b65f426712f4b7628f6d4dedd0c9d713034b7b93b79a40b63033b083a32d39ff",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"CHANGED: src/RimMandrake/Pyrelands/validation.py | burn_own, parse_burned, other_starts, lit_ground, lit_site, living_runs, model_watch and model_rain_end take scars, _burn_line_present polls and puts its relit fire out, anti-guessing notes\",\n   \"line\": 385\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Fresh read refused again for the same machine-load reasons, so it stays owed with its command. Final look at the game before I release it.\",\n   \"line\": 346\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Everything offline is green (73/73, eight planted faults all caught). Writing a progress note to keep the bridge hold fresh, then the live rerun.\",\n   \"line\": 270\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 35,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands burn watch test sitting\",\n  \"Fire-hawk blaze attribution fix\",\n  \"Burn model calibration and disagreement\",\n  \"Live gate and certificate stamps\",\n  \"Test harness and scene repairs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Hour-3 save loaded and 1,887 fires dumped. Clustering their positions to find what sits 200 cells from the lit cell.\",\n   \"line\": 160\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Everything offline is green (73/73, eight planted faults all caught). Writing a progress note to keep the bridge hold fresh, then the live rerun.\",\n   \"line\": 270\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"SUMMARY: The live watch of sc_burn_line_walks now reads only the watched Burn, on a site it asserts, against pyre_burn_rain_sim on the game's own map; the check stands UNMEASURED because the model still disagrees with the game on a strong wind, which is the Conductor's call.\",\n   \"line\": 371\n  }\n ],\n \"project_state\": \"Pyrelands is in automated in-game testing (visit 2) with its burn-watch harness repaired and 73 offline checks passing, while the strong-wind model disagreement remains open for the Conductor's ruling and 41 other visit-2 checks plus a fresh code review are still owed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a72f20b18d69f0b9df2e60fbe6e54201f3e57c4d85593b6264a597c55e0c363b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "CHANGED: src/RimMandrake/Pyrelands/validation.py | burn_own, parse_burned, other_starts, lit_ground, lit_site, living_runs, model_watch and model_rain_end take scars, _burn_line_present polls and puts its relit fire out, anti-guessing notes",
+    "line": 385
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Fresh read refused again for the same machine-load reasons, so it stays owed with its command. Final look at the game before I release it.",
+    "line": 346
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Everything offline is green (73/73, eight planted faults all caught). Writing a progress note to keep the bridge hold fresh, then the live rerun.",
+    "line": 270
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 35,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands burn watch test sitting",
+   "Fire-hawk blaze attribution fix",
+   "Burn model calibration and disagreement",
+   "Live gate and certificate stamps",
+   "Test harness and scene repairs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Hour-3 save loaded and 1,887 fires dumped. Clustering their positions to find what sits 200 cells from the lit cell.",
+    "line": 160
+   },
+   {
+    "who": "agent",
+    "text": "Everything offline is green (73/73, eight planted faults all caught). Writing a progress note to keep the bridge hold fresh, then the live rerun.",
+    "line": 270
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: The live watch of sc_burn_line_walks now reads only the watched Burn, on a site it asserts, against pyre_burn_rain_sim on the game's own map; the check stands UNMEASURED because the model still disagrees with the game on a strong wind, which is the Conductor's call.",
+    "line": 371
+   }
+  ],
+  "project_state": "Pyrelands is in automated in-game testing (visit 2) with its burn-watch harness repaired and 73 offline checks passing, while the strong-wind model disagreement remains open for the Conductor's ruling and 41 other visit-2 checks plus a fresh code review are still owed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T23:14:03-0800",
+ "seconds": 87.3,
+ "state": "good"
+}
