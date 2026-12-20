@@ -722,3 +722,4 @@
 {"at": "2026-12-20T21:44:28Z", "by": "BENCH", "eid": "S20261220T214402Z-56f3-b-1a6e0d", "ev": "bind", "key": "S20261220T214402Z-56f3", "to": ["item:RIMMANDRAKE_LIFT_THE_NO_FACTION_WORK_RULE_AND_THE_HELD"]}
 {"at": "2026-12-20T21:45:38Z", "by": "detached_helper launch --said", "eid": "S20261220T214402Z-56f3-b-a50e57", "ev": "bind", "key": "S20261220T214402Z-56f3", "to": ["unit:rm-detached-bench-rimmandrake-lift-the-no-faction-work-rul-1797803111", "item:RIMMANDRAKE_LIFT_THE_NO_FACTION_WORK_RULE_AND_THE_HELD"]}
 {"at": "2026-12-20T21:49:33Z", "eid": "S20261220T214933Z-0d78", "ev": "said", "host": "Archmagi", "key": "S20261220T214933Z-0d78", "session": "68d8f198-f9d3-4e76-9816-192dfa5f760e", "source": "typed", "words": "That is acceptable. Thanks for the explanation."}
+{"at": "2026-12-20T21:49:39Z", "by": "BENCH", "eid": "S20261220T214933Z-0d78-n", "ev": "noted", "key": "S20261220T214933Z-0d78", "why": "accepts the flight run continuing; no act"}
