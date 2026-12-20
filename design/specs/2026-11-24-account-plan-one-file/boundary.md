@@ -113,6 +113,11 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   the next account, and the erased points and switches of the choice taken and of the best other choice.
 - **the_forecast_is_the_pick.** `forecast` and the decision call the same function: the first target of the week
   ahead is the account that the decision keeps or switches to.
+- **a_held_account_drains_by_its_own_burn_in_the_week_ahead.** A Claude account that the plan holds at a 100% line
+  now (outside the fleet's accounts) is drained in the week ahead at its own MEASURED burn over
+  `forecast.burn_window_h` (`held_burn_h`), until its first reset, whatever account the fleet is on. The runs that
+  hold it keep spending. Danger: on 2026-12-20 `forecast` read 53 points erased at a held account's reset, while that
+  account's own runway read 0.87, so it would be empty before the reset.
 - **no_marker_decides.** With the same plan and readings, the decision is the same whatever marker files exist. Only
   an act in flight changes an act: a `pending` marker under 40 min old (a switcher call), a `failed` one, and the
   actuator's notice of a rescue drain (`a_rescue_drain_in_flight_goes_on`).

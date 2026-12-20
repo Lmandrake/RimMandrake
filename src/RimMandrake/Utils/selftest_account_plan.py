@@ -687,6 +687,27 @@ def t_a_reserved_account_burn_is_not_the_fleets():
           g_held["burn_h"] == 0.0 and g_base["burn_h"] == 1.0, (g_held["burn_h"], g_base["burn_h"]))
     check(n + ": frame_for_pass wires fleet_accounts into fleet_burn (0 reserved, 1 unreserved)",
           p_held["burn_h"] == 0.0 and p_base["burn_h"] == 1.0, (p_held["burn_h"], p_base["burn_h"]))
+    check(n + ": gather and frame_for_pass give the held account its own burn (1 an hour), none unreserved",
+          g_held.get("held_burn_h") == {"lukas": 1.0} == p_held.get("held_burn_h") and g_base.get("held_burn_h") == {}
+          == p_base.get("held_burn_h"), (g_held.get("held_burn_h"), p_held.get("held_burn_h"), g_base.get("held_burn_h")))
+
+
+def t_a_held_account_drains_by_its_own_burn_in_the_week_ahead():
+    """A held account keeps being spent by the runs that hold it, whatever the fleet does. The week ahead drains it at
+    its own burn (held_burn_h) until its reset. On 2026-12-20 ./acct forecast read 53 points erased at a held account's
+    reset while that account's own runway read 0.87 (empty before the reset): the forecast had kept it flat."""
+    n = "a_held_account_drains_by_its_own_burn_in_the_week_ahead"
+    held = plan(lukas={"leave": 100})
+    rows = {"system": R(20, 60), "lukas": R(60, 70), "steven": R(5, 100)}
+    flat = AP.week_ahead(held, F("system", rows, burn_h=0.5))
+    own = AP.week_ahead(held, F("system", rows, burn_h=0.5, held_burn_h={"lukas": 0.8}))
+    check(n + ": with no own burn the held account is kept flat (48 points erased at its reset)",
+          flat["erased"].get("lukas") == 48.0, flat["erased"])
+    check(n + ": with its own burn of 0.8 an hour it is near empty at its reset, nothing erased",
+          own["erased"].get("lukas") == 0.0, own["erased"])
+    sw = next((e for e in own["events"] if e["kind"] == "switch" and e["to"] == "lukas"), {"left": {}})
+    check(n + ": at the fleet's switch the held account has its own burn taken off (60 - 0.8 x 48 h = 21.6)",
+          sw["left"].get("lukas") == 21.6, sw)
 
 
 def t_an_account_outside_the_plan_is_left_alone():
@@ -3571,7 +3592,7 @@ def main():
               t_a_rescue_drain_in_flight_goes_on, t_an_account_end_drain_ends_at_its_bound,
               t_a_stopped_fleet_switches_when_an_account_refills,
               t_a_failed_switch_off_an_account_above_its_line_stops_nothing,
-              t_an_account_outside_the_plan_is_left_alone, t_a_reserved_account_burn_is_not_the_fleets, t_a_step_that_is_not_alive_says_so,
+              t_an_account_outside_the_plan_is_left_alone, t_a_reserved_account_burn_is_not_the_fleets, t_a_held_account_drains_by_its_own_burn_in_the_week_ahead, t_a_step_that_is_not_alive_says_so,
               t_one_file_binds_at_the_next_read, t_a_bad_write_keeps_the_old_plan, t_two_writers_lose_no_change,
               t_every_write_has_an_undo, t_a_write_is_never_refused_for_a_missing_flag,
               t_a_hold_needs_an_end_and_ends_by_itself, t_a_request_is_done_by_the_switchers_log, t_whatif_writes_nothing,

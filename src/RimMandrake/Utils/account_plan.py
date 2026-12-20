@@ -800,6 +800,20 @@ def fleet_accounts(plan, f):
     return {a for a in accts if not held(a)}
 
 
+def held_burn(plan, f, series, window_h):
+    """{account: points of its week an hour}: the own MEASURED burn of each account of the frame that the plan holds
+    now (outside fleet_accounts), over window_h. The week ahead drains a held account at this rate until its reset,
+    because the runs that hold it keep spending whatever the fleet does. Danger of leaving it out: on 2026-12-20 the
+    forecast read 53 points erased at a held account's reset, while its own runway read 0.87 (empty before it)."""
+    fleet = fleet_accounts(plan, f)
+    out = {}
+    for a in set(f.get("rows") or {}) - fleet:
+        r = fleet_burn(series, f["now"], window_h, accounts={a})
+        if r is not None:
+            out[a] = r
+    return out
+
+
 def series_rows(tail_bytes=1_200_000, path=None):
     """The tail of the reader's series (about six days), or None when it cannot be read."""
     try:
@@ -910,6 +924,7 @@ def gather(now=None, slow=False, series=None) -> dict:
             **gather_meters(now, plan, slow=slow)}
     f["burn_h"] = fleet_burn(series, now, dig(plan or {}, "numbers.forecast.burn_window_h") or 24,
                              accounts=fleet_accounts(plan, f))
+    f["held_burn_h"] = held_burn(plan, f, series, dig(plan or {}, "numbers.forecast.burn_window_h") or 24)
     return f
 
 
@@ -1347,8 +1362,10 @@ def week_ahead(plan, f, first=None, rate=None, hours=None, step_min=None):
     dt = (step_min or N["forecast"]["step_min"]) * 60
     # to just past the last next reset: the allowance that each account has now is counted at its own reset, once
     horizon = now + hours * 3600 if hours else min(max(known), now + WEEK) + dt
+    # a held account drains at its own burn until its first reset, whichever account the fleet is on (held_burn)
+    own = {a: (r, reset[a]) for a, r in (f.get("held_burn_h") or {}).items() if a in accts and is_num(r) and r > 0}
     st = {"t": now, "live": live, "left": left, "reset": reset, "entry": dict(f.get("entry") or {}),
-          "erased": {}, "switches": 0, "idle": 0.0, "events": []}
+          "erased": {}, "switches": 0, "idle": 0.0, "events": [], "own": own}
     if first is not None and first != live:
         _switch(st, first, "now")
     res = _run(plan, st, rate, horizon, dt)
@@ -1361,6 +1378,13 @@ def _switch(st, to, why):
                          "left": {a: (None if v is None else round(v, 1)) for a, v in st["left"].items()}})
     st["entry"][to] = st["left"].get(to)
     st["live"], st["switches"] = to, st["switches"] + 1
+
+
+def _drain_held(st, t, dt):
+    """One step of each held account's own burn (week_ahead's `own`), up to the account's first reset."""
+    for a, (r, until) in (st.get("own") or {}).items():
+        if st["left"].get(a) is not None and (until is None or t < until):
+            st["left"][a] = max(0.0, st["left"][a] - r * dt / 3600)
 
 
 def _cost(plan, st):
@@ -1413,9 +1437,11 @@ def _run(plan, st, rate, horizon, dt):
         elif done and under:
             st["idle"] += rate * dt / 3600      # nowhere to go: this burn finds no account
             st.setdefault("idle_from", t)       # the first moment of it: the fleet stops (ops_watch fleet_stop_h)
+            _drain_held(st, t, dt)
             st["t"] += dt
             continue
         st["left"][st["live"]] = max(0.0, st["left"][st["live"]] - rate * dt / 3600)
+        _drain_held(st, t, dt)
         st["t"] += dt
     return {"events": st["events"], "erased": {a: round(v, 1) for a, v in st["erased"].items()},
             "erased_total": round(sum(st["erased"].values()), 1), "switches": st["switches"],
@@ -3478,6 +3504,7 @@ def frame_for_pass(ACT, meter, live, now, state, markers, manual, live_runs, bur
             "switches": sws, "hand": bool(manual), "markers": markers, "state": state, "entry": entry,
             "draining": draining(ACT)}
     f["burn_h"] = fleet_burn(series, now, plan["numbers"]["forecast"]["burn_window_h"], accounts=fleet_accounts(plan, f))
+    f["held_burn_h"] = held_burn(plan, f, series, plan["numbers"]["forecast"]["burn_window_h"])
     return f
 
 
