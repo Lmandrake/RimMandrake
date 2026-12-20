@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-0224-f2730bff",
+ "record_path": "conversations/2026-11-26-0224-f2730bff.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T00:31:02-0800",
+   "seconds": 894.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "75020239c31a4be29b42342f91a6b700f172b2e3a2aa30a8b6ffcffefa6b2233",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Folding the two new acts against census lessons that already cover them: the Pyrelands relaunch after an outside kill, and the Conductor's own reword of locked bar words.\", \"line\": 247},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The tick gap may mean that the closed fix `RIMMANDRAKE_FIT_DISPATCH_TICK_IN_ITS_BEAT` did not hold, so that call is the Conductor's.\", \"line\": 280},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"two of the four overdue steps repeat lessons that the census already holds, so I recorded them against those rows with `maturation_hands.py fold`:\", \"line\": 277}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline incident review\",\n    \"Overdue manual actions\",\n    \"Recording existing operational lessons\",\n    \"Incident triggers and recovery windows\",\n    \"Conductor follow-up\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795659835]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I re-read incident `maturation-20261121225203`. It is not fixed yet, but nothing is wrong with the mods. I acked it again with a new plan.\",\n      \"line\": 274\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The ack set recover_by to only an hour from now. I'm re-acking with a recovery window that matches the plan's day.\",\n      \"line\": 262\n    }\n  ],\n  \"project_state\": \"No mods were paused or stalled, but a pipeline incident remained open after two overdue manual actions were folded into existing lessons, with two others awaiting the Conductor.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e0ab240d4104a3246745fa154f16c4086fde82dfffd899e5b5991bbac1f66815",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Folding the two new acts against census lessons that already cover them: the Pyrelands relaunch after an outside kill, and the Conductor's own reword of locked bar words.",
+    "line": 247
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The tick gap may mean that the closed fix `RIMMANDRAKE_FIT_DISPATCH_TICK_IN_ITS_BEAT` did not hold, so that call is the Conductor's.",
+    "line": 280
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "two of the four overdue steps repeat lessons that the census already holds, so I recorded them against those rows with `maturation_hands.py fold`:",
+    "line": 277
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline incident review",
+   "Overdue manual actions",
+   "Recording existing operational lessons",
+   "Incident triggers and recovery windows",
+   "Conductor follow-up"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795659835]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I re-read incident `maturation-20261121225203`. It is not fixed yet, but nothing is wrong with the mods. I acked it again with a new plan.",
+    "line": 274
+   },
+   {
+    "who": "agent",
+    "text": "The ack set recover_by to only an hour from now. I'm re-acking with a recovery window that matches the plan's day.",
+    "line": 262
+   }
+  ],
+  "project_state": "No mods were paused or stalled, but a pipeline incident remained open after two overdue manual actions were folded into existing lessons, with two others awaiting the Conductor."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T00:31:02-0800",
+ "seconds": 894.6,
+ "state": "good"
+}

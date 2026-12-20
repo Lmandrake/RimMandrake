@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-25-2005-bf568c15",
+ "record_path": "conversations/2026-11-25-2005-bf568c15.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T00:01:03-0800",
+   "seconds": 901.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "ca8789c3615815facc2f8e2393e4c21330f604d5652855290a1e320c823c3538",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Brief written; now advancing FlowWorks to his walk and landing.\", \"line\": 221},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"At 12:14 PM PST ArchBig was set to the 23-mod list visit 13 used for its big-pit check, but the walk save needs the 20-mod `flowworks_list` [measured].\", \"line\": 234},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"FlowWorks 0.1.0 is now at his walk (Stage 8). I wrote the walk brief, advanced the mod, and closed the item (published as `0962ae9d42`; it is closed at that commit).\", \"line\": 230}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks walk brief\",\n    \"Maturation stage advancement\",\n    \"Visit evidence review\",\n    \"Walk save mod list\",\n    \"Outstanding issues handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated steward launch brief for a detached helper.\",\n    \"line\": 108\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"FlowWorks 0.1.0 is now at his walk (Stage 8). I wrote the walk brief, advanced the mod, and closed the item (published as `0962ae9d42`; it is closed at that commit).\",\n      \"line\": 230\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Station 56 looking empty is by design (a concealed pit). Reading the deploy dry run, then writing the brief.\",\n      \"line\": 210\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"There is nothing for Mandrake to decide on a card. The ledger note is published (`17e71200ab`). Next step: run the wrong-list item so ArchBig loads the walk save on `flowworks_list`.\",\n      \"line\": 238\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 reached Stage 8 for the owner's walk after passing 35 in-game checks, with its brief published, 23 open items documented, and a mod-list correction still needed before the walk.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3e398940e94157c51d844b78ca8f405a312b8a71cb73f0f79813294dd5fb0053",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Brief written; now advancing FlowWorks to his walk and landing.",
+    "line": 221
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "At 12:14 PM PST ArchBig was set to the 23-mod list visit 13 used for its big-pit check, but the walk save needs the 20-mod `flowworks_list` [measured].",
+    "line": 234
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks 0.1.0 is now at his walk (Stage 8). I wrote the walk brief, advanced the mod, and closed the item (published as `0962ae9d42`; it is closed at that commit).",
+    "line": 230
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks walk brief",
+   "Maturation stage advancement",
+   "Visit evidence review",
+   "Walk save mod list",
+   "Outstanding issues handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated steward launch brief for a detached helper.",
+   "line": 108
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "FlowWorks 0.1.0 is now at his walk (Stage 8). I wrote the walk brief, advanced the mod, and closed the item (published as `0962ae9d42`; it is closed at that commit).",
+    "line": 230
+   },
+   {
+    "who": "agent",
+    "text": "Station 56 looking empty is by design (a concealed pit). Reading the deploy dry run, then writing the brief.",
+    "line": 210
+   },
+   {
+    "who": "agent",
+    "text": "There is nothing for Mandrake to decide on a card. The ledger note is published (`17e71200ab`). Next step: run the wrong-list item so ArchBig loads the walk save on `flowworks_list`.",
+    "line": 238
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 reached Stage 8 for the owner's walk after passing 35 in-game checks, with its brief published, 23 open items documented, and a mod-list correction still needed before the walk."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T00:01:03-0800",
+ "seconds": 901.0,
+ "state": "good"
+}

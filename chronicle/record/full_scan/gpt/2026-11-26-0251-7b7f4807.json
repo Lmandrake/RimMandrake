@@ -1,0 +1,101 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-0251-7b7f4807",
+ "record_path": "conversations/2026-11-26-0251-7b7f4807.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T00:46:03-0800",
+   "seconds": 900.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "48793002be58cb4f02d214d4a66da900756abe0143e23f341d91419c03c27f59",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Red on the planted fault, green on the real code. Landing the polish.\", \"line\": 261},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Pre-existing failure in files I did not touch (`filing_gate.py`, `work_bundle_monitor.py`, …); not on this path. Now the boundary pages.\", \"line\": 185},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I put your option A into the calibration check and reran it: `art_eval_first_pass` now reads CALIBRATED, and its acceptance command exits 0.\", \"line\": 282}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Art judge calibration\",\n    \"WEAK as second look\",\n    \"Planted fault regression tests\",\n    \"Recalibrating changed judge briefs\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole prompt is an automated work bundle launch for a detached helper running outside any window.\",\n    \"line\": 59\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Red for the reported reason (row has no `abstain`; old rule reads FAILED). Now the fix in `refusal_contract.py`.\", \"line\": 165},\n    {\"who\": \"agent\", \"text\": \"The six resets trace to upstream brief edits in `b39aa9f4e1` (builder-role merge), not to this change. Checking whether an item already covers recalibrating them.\", \"line\": 221},\n    {\"who\": \"agent\", \"text\": \"All four re-earned CALIBRATED. Landing it.\", \"line\": 236}\n  ],\n  \"project_state\": \"The automated worker implemented the approved first-pass calibration rule, passed its checks and closed the ticket, restored four other judges to CALIBRATED, and reported remaining documentation gaps, two untested judges and unrelated pipeline test failures.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d6e89b311dbf25269f29ca93e7ec3103393bf765b7515ca58cf3d2752b74aca7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red on the planted fault, green on the real code. Landing the polish.",
+    "line": 261
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Pre-existing failure in files I did not touch (`filing_gate.py`, `work_bundle_monitor.py`, …); not on this path. Now the boundary pages.",
+    "line": 185
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I put your option A into the calibration check and reran it: `art_eval_first_pass` now reads CALIBRATED, and its acceptance command exits 0.",
+    "line": 282
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Art judge calibration",
+   "WEAK as second look",
+   "Planted fault regression tests",
+   "Recalibrating changed judge briefs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole prompt is an automated work bundle launch for a detached helper running outside any window.",
+   "line": 59
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red for the reported reason (row has no `abstain`; old rule reads FAILED). Now the fix in `refusal_contract.py`.",
+    "line": 165
+   },
+   {
+    "who": "agent",
+    "text": "The six resets trace to upstream brief edits in `b39aa9f4e1` (builder-role merge), not to this change. Checking whether an item already covers recalibrating them.",
+    "line": 221
+   },
+   {
+    "who": "agent",
+    "text": "All four re-earned CALIBRATED. Landing it.",
+    "line": 236
+   }
+  ],
+  "project_state": "The automated worker implemented the approved first-pass calibration rule, passed its checks and closed the ticket, restored four other judges to CALIBRATED, and reported remaining documentation gaps, two untested judges and unrelated pipeline test failures."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T00:46:03-0800",
+ "seconds": 900.1,
+ "state": "good"
+}
