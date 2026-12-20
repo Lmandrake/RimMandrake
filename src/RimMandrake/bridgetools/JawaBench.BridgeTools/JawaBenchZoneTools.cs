@@ -17,7 +17,7 @@
 // THE SIX BUILT HERE:
 //   jawa/storage_settings   - StorageSettings.Priority + ThingFilter.SetAllow/
 //                             SetDisallowAll on a zone OR a storage building.
-//   jawa/bill_add           - new Bill_Production(recipe) + BillStack.AddBill,
+//   jawa/bill_add           - RecipeDef.MakeNewBill() + BillStack.AddBill,
 //                             the "does not ADD a bill" gap jawa/configure_bill
 //                             names explicitly in its own Description.
 //   jawa/prioritized_work   - Pawn_JobTracker.TryTakeOrderedJobPrioritizedWork,
@@ -240,7 +240,7 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/bill_add",
             Description =
-                "ADD a new production bill to a workbench's BillStack - new Bill_Production(recipe) " +
+                "ADD a new production bill to a workbench's BillStack - RecipeDef.MakeNewBill() (Bill_ProductionWithUft for an unfinished-thing recipe) " +
                 "+ BillStack.AddBill. This is the gap jawa/configure_bill names in its own Description " +
                 "('This does not ADD a bill') - together the two cover the whole bill lifecycle. " +
                 "'giverId' is a spawned IBillGiver's ThingID; 'recipe' must be in that workbench def's " +
@@ -341,7 +341,13 @@ namespace JawaBench.BridgeTools
                     };
                 }
 
-                var bill = new Bill_Production(rd);
+                // The game's own constructor (BillUtility.MakeNewBill, what ITab_Bills calls): a recipe with an
+                // unfinishedThingDef needs Bill_ProductionWithUft. A plain `new Bill_Production(rd)` made the
+                // worker throw InvalidCastException in MakeUnfinishedThingIfNeeded and loop, and the ingredients
+                // vanished (150 steel, HanSolo MovingDunesReview022; four runs met it separately).
+                var bill = rd.MakeNewBill() as Bill_Production;
+                if (bill == null)
+                    return Fail($"'{rd.defName}' makes a bill that is not a production bill. Nothing changed.");
                 bill.suspended = suspended;
 
                 if (repeatMode != null)
@@ -396,6 +402,7 @@ namespace JawaBench.BridgeTools
                     message = $"Bill for '{rd.defName}' added to '{giverId}' at index {stack.IndexOf(bill)}.",
                     giverId,
                     recipe = rd.defName,
+                    billClass = bill.GetType().Name,
                     billIndex = stack.IndexOf(bill),
                     billCount = stack.Count,
                     suspended = bill.suspended,

@@ -1270,15 +1270,54 @@ def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.ti
         raise Refused("Steam is not running, and a game started now would have no Workshop mods (rw_game.sh up starts it)")
     if name == DEFAULT:
         version_guard(name)
+        stamped = launch_stamp(name)
         line = list_line(name)
         rc, text = _launch_a(wait, wait_s, sleep, clock, front)
-        return rc, "%s; %s" % (text, line)
+        return rc, "%s; %s%s" % (text, line, stamped)
     d = prepare(name)
     version_guard(name)
     _need_appid("game %s" % name, name)
+    stamped = launch_stamp(name)
     line = list_line(name)
     rc, text = _launch_named(name, d, wait, wait_s, sleep, clock, front)
-    return rc, "%s; %s" % (text, line)
+    return rc, "%s; %s%s" % (text, line, stamped)
+
+
+def launch_stamp(name):
+    """stamp_list on the list and the install of the game `name` is about to start."""
+    return stamp_list(mods_config(name), game_dir(name))
+
+
+def stamp_list(config, install_dir):
+    """Give the list the coming load reads the <version> of the game that reads it, when its major.minor differs.
+
+    Danger: RimWorld resets a ModsConfig.xml stamped for another major.minor to Core + DLC and says so only in its
+    log, so the load runs without the mods. A run's own script wrote a list stamped 1.6 and its full-list load never
+    reached the bridge in 45 minutes (HanSolo FirstLanding-20261220T003459Z NOTES.md; RimMandrake lesson
+    20261206T074725Z); every launch passes here, whoever wrote the list. modlist_swap.stamp_live is the one stamper.
+    -> "" when nothing changed, else "; list restamped <old> -> <new>" or "; list stamp COULD NOT LOOK (...)". Never
+    raises: a launch never fails on its stamp."""
+    def stamp():
+        with open(config, encoding="utf-8-sig", errors="replace") as f:
+            m = re.search(r"<version>([^<]*)</version>", f.read())
+        return m.group(1).strip() if m else None
+
+    def mm(v):
+        m = re.match(r"\s*(\d+)\.(\d+)", v or "")
+        return m.groups() if m else None
+    try:
+        import game_version
+        import modlist_swap
+        have = game_version.installed(install_dir)[0]
+        old = stamp()
+        modlist_swap.stamp_live(config, have=have)
+        new = stamp()
+    except Exception as e:      # noqa: BLE001 - CouldNotLook (no Version.txt, no list) and any read fault
+        return "; list stamp COULD NOT LOOK (%s: %s): a list of another major.minor loads as Core + DLC" % (
+            type(e).__name__, e)
+    if mm(new) != mm(have):
+        return "; list stamp FAILED: the list reads %s and the game %s, so the load resets it to Core + DLC" % (new, have)
+    return "; list restamped %s -> %s" % (old, new) if new != old else ""
 
 
 def mods_config(name=None):

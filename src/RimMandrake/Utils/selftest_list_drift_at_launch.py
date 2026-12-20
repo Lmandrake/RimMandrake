@@ -220,7 +220,7 @@ def _gi():
 @contextlib.contextmanager
 def stub_launch(GI, calls):
     keep = {k: getattr(GI, k) for k in ("pid", "hold_refusal", "_steam_running", "_launch_a", "prepare", "_need_appid",
-                                        "_launch_named", "mods_config", "version_guard")}
+                                        "_launch_named", "mods_config", "version_guard", "launch_stamp")}
     d = fresh("gi")
     cfgs = {"a": write_list(os.path.join(d, "a", "ModsConfig.xml"), TIER),
             "b": write_list(os.path.join(d, "b", "Config", "ModsConfig.xml"), TIER)}
@@ -231,6 +231,7 @@ def stub_launch(GI, calls):
     GI.prepare = lambda name=None: os.path.join(d, name)
     GI._need_appid = lambda *a, **k: None
     GI.version_guard = lambda name: None     # this test is about the list line, not the installed version
+    GI.launch_stamp = lambda name: ""     # nor the list's version stamp (selftest_launch_stamps_list.py)
     GI._launch_named = lambda name, *a: calls.append("start " + name) or (0, "started game %s, pid 2" % name)
     GI.mods_config = lambda name=None: calls.append("list " + GI.check_name(name)) or cfgs[GI.check_name(name)]
     try:

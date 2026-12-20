@@ -88,16 +88,17 @@ def body_md5(p):
         return hashlib.md5(re.sub(rb"<version>[^<]*</version>", b"<version></version>", f.read(), count=1)).hexdigest()
 
 
-def stamp_live(path):
+def stamp_live(path, have=None):
     """Give the list at `path` the <version> of the game that reads it when its major.minor differs (modset_builder
     .game_version and _major_minor, the rule write_config follows): RimWorld resets a list of another major.minor to
     Core + DLC ("Mods config data is from version 1.6.4871 rev590 while we are running 1.7.5028 rev893. Resetting.",
     Steve1 2026-12-04), and the stored lists (MINIMAL, FULL.LATEST) read 1.6. An unreadable game version keeps the
-    stamp. -> the version written, or None."""
+    stamp. `have` is that game's Version.txt line when the caller has read it (game_instance.launch of a named game);
+    else the current game's. -> the version written, or None."""
     import re
     try:
         import modset_builder as MB
-        have = MB.game_version()
+        have = have or MB.game_version()
     except Exception as e:  # noqa: BLE001 - the list is written; say loudly that its stamp could not be checked
         print("  version  : COULD NOT LOOK at the game's version (%s: %s): the list keeps its stamp, and a game of "
               "another major.minor resets it" % (type(e).__name__, e))
