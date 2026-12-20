@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-0730-b216aa73",
+ "record_path": "conversations/2026-11-26-0730-b216aa73.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T02:01:08-0800",
+   "seconds": 904.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "c3e2a572a5d48a78a5dcb89679381cc5cbc3faab47d9be283f7e48b9e9966722",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The pictures read correctly. The A and B scenes start at different heights when the captions differ in length, so I'll align them and then ask the second reader.\", \"line\": 269},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A hook matched the sheet filename in my note text, and I also left a typo in a sha. I'll rewrite the notes without the filename.\", \"line\": 308},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Three pick images for the owner are ready, and the item is parked on a dated wait for you.\", \"line\": 326}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Art comparison images\",\n    \"True scale review\",\n    \"Independent visual review\",\n    \"Owner approval\",\n    \"Art revert safeguards\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole incoming turn is a Conductor launch brief for a detached helper.\",\n    \"line\": 123\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"The revert is refused without his words. That guard is the intended stop, so I won't route around it.\", \"line\": 295},\n    {\"who\": \"agent\", \"text\": \"The second reader found no flaw that blocks a decision. Next I need the revert commands.\", \"line\": 281},\n    {\"who\": \"agent\", \"text\": \"Three pick images for the owner are ready, and the item is parked on a dated wait for you.\", \"line\": 326}\n  ],\n  \"project_state\": \"The art comparison images were completed and independently reviewed, with owner decisions pending and no art installed, reverted or retired.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5eadfc09a2cfa431a600c9fb17a3b39f6e50759ffb8de43b9f43dc822f521cce",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The pictures read correctly. The A and B scenes start at different heights when the captions differ in length, so I'll align them and then ask the second reader.",
+    "line": 269
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A hook matched the sheet filename in my note text, and I also left a typo in a sha. I'll rewrite the notes without the filename.",
+    "line": 308
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Three pick images for the owner are ready, and the item is parked on a dated wait for you.",
+    "line": 326
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Art comparison images",
+   "True scale review",
+   "Independent visual review",
+   "Owner approval",
+   "Art revert safeguards"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole incoming turn is a Conductor launch brief for a detached helper.",
+   "line": 123
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The revert is refused without his words. That guard is the intended stop, so I won't route around it.",
+    "line": 295
+   },
+   {
+    "who": "agent",
+    "text": "The second reader found no flaw that blocks a decision. Next I need the revert commands.",
+    "line": 281
+   },
+   {
+    "who": "agent",
+    "text": "Three pick images for the owner are ready, and the item is parked on a dated wait for you.",
+    "line": 326
+   }
+  ],
+  "project_state": "The art comparison images were completed and independently reviewed, with owner decisions pending and no art installed, reverted or retired."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T02:01:08-0800",
+ "seconds": 904.3,
+ "state": "good"
+}
