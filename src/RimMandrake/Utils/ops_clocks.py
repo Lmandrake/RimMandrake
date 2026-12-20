@@ -412,6 +412,15 @@ def _git(dep, *a):
     return subprocess.run(["git", "-C", str(dep), *a], capture_output=True, text=True, timeout=60)
 
 
+def folder_note(here, here_head, dep, dep_head):
+    """Pure: the NOTE `check` prints when the unit texts it compares (this clone's folder) are not the deploy's: a
+    clone behind the deploy reads its own older texts as drift under a line that names the deploy's commit. None when
+    the two heads agree or either is unread."""
+    if not here_head or not dep_head or here_head == dep_head:
+        return None
+    return ("unit texts compared from %s at %s, not from the deploy %s at %s: drift read here may be this clone's "
+            "own age; run check from the deploy or a current clone" % (here, here_head[:10], dep, dep_head[:10]))
+
 def take_snapshot(dep, out=None):
     """Read the deploy (which must be readable here) and write the reading; returns it."""
     if not (Path(dep) / "src/RimMandrake").is_dir():
@@ -554,7 +563,12 @@ def main(argv=None):
         return 2
     notes = []
     probs = check(conf, notes)
-    head = _git(deploy(conf), "log", "-1", "--format=%h").stdout.strip() if readable(deploy(conf)) else ""
+    head = _git(deploy(conf), "log", "-1", "--format=%H").stdout.strip() if readable(deploy(conf)) else ""
+    here = HERE.parents[1].parent
+    note = folder_note(here, _git(here, "rev-parse", "HEAD").stdout.strip(), deploy(conf), head)
+    if note:
+        notes.append(note)
+    head = head[:10]
     for p in probs:
         print("FAIL " + p)
     for n in notes:

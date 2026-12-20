@@ -219,6 +219,14 @@ with tempfile.TemporaryDirectory() as tmp:
         check(r == [] and any("judged from snapshot" in n for n in notes),
               "check: an unreadable deploy is judged from the snapshot, and says so (%s %s)" % (r, notes))
 
+# 2026-12-19 16:29 PST: `check` run from a clone 2 commits behind the deploy printed 65 "installed text differs" FAILs
+# under a line naming the deploy's commit; the texts it compared were this clone's older folder, not the deploy's.
+n = OC.folder_note("/c", "a" * 40, DEP, "b" * 40)
+check(n and "/c" in n and "aaaaaaaaaa" in n and "bbbbbbbbbb" in n,
+      "check: unit texts read from a clone not at the deploy's commit say whose texts they are (%s)" % n)
+check(OC.folder_note("/c", "a" * 40, DEP, "a" * 40) is None, "check: a clone at the deploy's commit adds no note")
+check(OC.folder_note(DEP, "", DEP, "") is None, "check: an unread head adds no note, never a false one")
+
 # the committed snapshot is a reading of the real deploy
 real = json.loads(OC.SNAPSHOT.read_text(encoding="utf-8"))
 check(real["deploy"] == DEP and set(real) >= {"head", "head_on_origin", "porcelain_src", "taken", "uid"},
