@@ -340,6 +340,11 @@ def designer_hold(mod):
             why = RL.codex_held(roles.get(name) or {}, mod)
             if why:
                 return "Codex room for its queued %s run (%s)" % (name, why)
+            # role_launch.judge_waited keeps the concept it holds on a calibrated coverage brief in rs["judge_waits"]
+            # (keyed by the concept's path); the calibration's own alarm stands, so this is a named wait
+            for path, w in ((roles.get(name) or {}).get("judge_waits") or {}).items():
+                if os.path.basename(os.path.normpath(str(path))) == mod:
+                    return "a calibrated coverage brief (%s)" % str((w or {}).get("why") or "judge wait")[:160]  # cut-ok: a one-line display of the wait in the status text
     except (OSError, ImportError, ValueError, KeyError, TypeError, AttributeError, IndexError):
         return None
     return None

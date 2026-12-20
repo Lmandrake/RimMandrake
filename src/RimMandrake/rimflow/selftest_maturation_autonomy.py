@@ -194,6 +194,16 @@ def designer_hold_checks(root):
         ok("usage limit" in str(mc.get("waits_on")) and not rd.get("stalled"),
            "codex hold: MD.tick wires the real designer_hold hook so a queued run-now behind the hold never stalls "
            "(read %s, stalled %s)" % (mc.get("status"), rd.get("stalled")))
+        # a concept the launcher keeps from running until a calibrated coverage brief stands (role_launch.judge_waited,
+        # rs["judge_waits"]) is a named wait: measured 2026-12-20 1:56 PM PST, Contagion and GelatinousSlime read
+        # 'waiting on nothing running' and MATURATION_STALLED rang while their hold had just been lifted
+        state(judge_waits={"/x/design/concepts/Cauldron": {"since": 1, "why": "the not_covered verdict waits for a "
+                                                                              "calibrated coverage brief"}})
+        r = row()
+        ok("coverage brief" in str(r.get("waits_on")) and not r.get("stalled"),
+           "judge wait: a concept held on a calibrated coverage brief waits on it by name (read %s)" % r.get("status"))
+        state(judge_waits={"/x/design/concepts/FeverWood": {"since": 1, "why": "coverage brief"}})
+        ok(row().get("stalled"), "judge wait: another concept's coverage wait names no wait for this one")
         state(**asked)
         ok(row().get("stalled"), "codex hold: a queued run-now with no hold standing still reads stalled")
         state(codex_stop=["k", "Codex at its usage limit"], run_now_queue=[])
