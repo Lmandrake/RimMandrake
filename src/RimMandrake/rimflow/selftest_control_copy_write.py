@@ -65,10 +65,19 @@ def t_a_copy_machine_refuses_a_shared_scope_write():
 
 
 def t_a_copy_machine_keeps_its_own_scopes_and_reads():
-    os.environ["RM_CONTROL_SNAPSHOT"] = os.path.join(TMP, "copy.json")
+    import control_snapshot
+    snapshot = os.path.join(TMP, "copy.json")
+    control_snapshot.write_local(control_snapshot.build(), snapshot)
+    os.environ["RM_CONTROL_SNAPSHOT"] = snapshot
     try:
-        code, out = pipe("off", "unit:rm-nothing", "--why", "local scope binds here")
-        check(code != C.REFUSED or "archmagi-wsl" not in out, "a unit: stop is this machine's own: not forwarded", out)
+        scope = "unit:rm-nothing"
+        count = "SELECT COUNT(*) FROM acts WHERE kind='off' AND scope=?"
+        with contextlib.closing(sqlite3.connect(os.environ["RM_CONTROL_DB"])) as c:
+            before = c.execute(count, (scope,)).fetchone()[0]
+            code, out = pipe("off", scope, "--why", "local scope binds here")
+            after = c.execute(count, (scope,)).fetchone()[0]
+        check(code == C.OK and after == before + 1 and "archmagi-wsl" not in out,
+              "a unit: stop succeeds and records one local off act for that unit", (code, out, before, after))
         code, out = pipe("model")
         check("archmagi-wsl" not in out, "a read (pipe model listing) is not refused", out)
         code, out = pipe("queue", "list")
