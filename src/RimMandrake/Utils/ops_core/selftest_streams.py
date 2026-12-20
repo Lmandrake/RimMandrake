@@ -249,7 +249,7 @@ check("collect() records pacing every 15 min", "pacing" in S.collect.__code__.co
 
 # ---- CLI preview computes pacing without publishing the allocation used by the spawn hook
 allocation = SA.streams_dir() / "allocation.json"
-allocation.unlink()
+allocation_before = allocation.read_bytes()
 series_before = S.series_path().read_bytes()
 output = io.StringIO()
 with patch.object(S.pc, "read_ledger", return_value=[]), \
@@ -259,7 +259,12 @@ with patch.object(S.pc, "read_ledger", return_value=[]), \
      patch.object(S, "art_queue", return_value={}), \
      patch.object(S, "art_rates", return_value={}), \
      patch.object(S, "archmagi", return_value=({}, {"state": "UNKNOWN"})), redirect_stdout(output):
+    with redirect_stdout(io.StringIO()):
+        existing_rc = S.main(["collect", "--no-write", "--print"])
+    preserved = allocation.exists() and allocation.read_bytes() == allocation_before
+    allocation.unlink(missing_ok=True)
     rc = S.main(["collect", "--no-write", "--print"])
+check("collect --no-write: preserves the existing allocation byte for byte", existing_rc == 0 and preserved, allocation)
 preview, _ = json.JSONDecoder().raw_decode(output.getvalue())
 check("collect --no-write: prints the computed pacing", rc == 0 and preview["pacing"].get("seats") == pc_["seats"],
       preview["pacing"])
