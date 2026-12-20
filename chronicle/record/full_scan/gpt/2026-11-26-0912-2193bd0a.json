@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-0912-2193bd0a",
+ "record_path": "conversations/2026-11-26-0912-2193bd0a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T03:16:08-0800",
+   "seconds": 904.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "753865ecf3f03dbdbd8bcd5dab82750c8a92667709406942da142bde34349e48",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Writing the procedural generator now (deck strips with lane variants, abutments, rail beam texture; five looks).\",\n      \"line\": 843\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The new test failed on the old code (13 faults), passes now, and fails when I plant a fault in it.\",\n      \"line\": 1078\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The test caught my wrong rail-line number (0.7031 vs the painted curb's 0.6953). Fixing the defs.\",\n      \"line\": 885\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Judge: KEEP, no flaws. Recording the live row and landing the evidence. Looking at the rope bridge's row for the shape.\",\n      \"line\": 1001\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 55,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Timber bridge art replacement\",\n    \"Procedural bridge textures\",\n    \"Offline and live bridge checks\",\n    \"Independent art and code review\",\n    \"Work bundle ticket triage\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated work-bundle restart prompt.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"For the Timber bridge, it's just all wrong. Here are the right looks to emulate: No ropes tied to the ground for the wood bridge.\",\n      \"line\": 747\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Judge: KEEP, no flaws. Recording the live row and landing the evidence. Looking at the rope bridge's row for the shape.\",\n      \"line\": 1001\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I closed the timber-bridge item and dropped the held-flag ticket. The thirst classification is still open, and the bundle will relaunch on it in a fresh context. Everything is pushed and the clone is clean (2:21 AM PST).\",\n      \"line\": 1070\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0's timber bridge redraw was published and passed offline tests, live checks and independent review; the held-flag ticket was dropped, while thirst failures remained unresolved.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0e6f68b6067a7b28a87585e2d9672e21f5a243780d3ccf3bc0fa4c995d788d7d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Writing the procedural generator now (deck strips with lane variants, abutments, rail beam texture; five looks).",
+    "line": 843
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The new test failed on the old code (13 faults), passes now, and fails when I plant a fault in it.",
+    "line": 1078
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The test caught my wrong rail-line number (0.7031 vs the painted curb's 0.6953). Fixing the defs.",
+    "line": 885
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Judge: KEEP, no flaws. Recording the live row and landing the evidence. Looking at the rope bridge's row for the shape.",
+    "line": 1001
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 30,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Timber bridge art replacement",
+   "Procedural bridge textures",
+   "Offline and live bridge checks",
+   "Independent art and code review",
+   "Work bundle ticket triage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated work-bundle restart prompt.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "For the Timber bridge, it's just all wrong. Here are the right looks to emulate: No ropes tied to the ground for the wood bridge.",
+    "line": 747
+   },
+   {
+    "who": "agent",
+    "text": "Judge: KEEP, no flaws. Recording the live row and landing the evidence. Looking at the rope bridge's row for the shape.",
+    "line": 1001
+   },
+   {
+    "who": "agent",
+    "text": "I closed the timber-bridge item and dropped the held-flag ticket. The thirst classification is still open, and the bundle will relaunch on it in a fresh context. Everything is pushed and the clone is clean (2:21 AM PST).",
+    "line": 1070
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0's timber bridge redraw was published and passed offline tests, live checks and independent review; the held-flag ticket was dropped, while thirst failures remained unresolved."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T03:16:08-0800",
+ "seconds": 904.0,
+ "state": "good"
+}
