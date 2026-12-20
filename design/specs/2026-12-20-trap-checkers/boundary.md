@@ -45,8 +45,10 @@ imports it.
   command that carries `# trap-ok: <why>` passes whole. Registered in `.claude/settings.json` and in
   `bash_gate.CHECKS`. A hook added mid-session fires only in sessions that start after it lands (tool_traps.md).
 - `src/RimMandrake/Utils/trap_lint.py` reads every tracked `.py`, `.sh` and `.ps1` file (selftests, fixtures and
-  `infrastructure/state/` excepted) and all tracked paths. It runs at `./publish` from
-  `src/RimMandrake/Utils/publish_tree_checks.json` on a change to those file types and on any file added or removed.
+  `infrastructure/state/` excepted) and all tracked paths. At `./publish` the style door
+  (`src/RimMandrake/Utils/style_door.py`) reads only the change's own scripts and the case twins they take part in (under
+  1 s); the whole-tree row in `src/RimMandrake/Utils/publish_tree_checks.json` is `nightly_only`, and runs at the door
+  only when the change edits the lint or its baseline.
   Exit 0 none, 1 places named, 3 could not look. A line is allowed by a `# trap-ok: <why>` comment.
 
 ## PROMISES
@@ -63,8 +65,8 @@ Code: `src/RimMandrake/Utils/trap_lint.py`, `.claude/hooks/block_trap_commands.p
 - **selftests-and-fixtures-not-read.** Selftests and fixtures plant traps on purpose and are not read.
 - **could-not-look-is-not-green.** A tree git cannot list, or a file that does not parse, exits 3.
   Cost, measured 2026-12-20 on SteveDesktop: the fresh read (`796b998b42`) made the lint parse every tracked Python
-  file, so a whole-tree run takes 27 s (4.3 s when only files with a trap word were parsed). If the door budget
-  defers it, parse in a process pool rather than drop the syntax check.
+  file, so a whole-tree run takes 27 s (4.3 s when only files with a trap word were parsed). The door therefore reads
+  only the change's own files (style door), and the whole tree is read in the nightly.
 - **real-tree-read-and-green.** The lister sees more than 1,000 Python files of the real tree, and it reads green.
 - **hook-refuses-each-trap-and-passes-mentions.** The hook refuses each planted command with its rule and route, and
   allows each clean twin, mention, heredoc body, `trap-ok` command, other tool and unreadable input

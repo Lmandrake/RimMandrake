@@ -14,6 +14,7 @@ scope, with the lint's own rules and allowlist as the candidate holds them:
   failure counter   failure_counter_lint.check(only=...)      (and a stale list entry of a changed file)
   boundary check    boundary_check.check on each changed page, and each page whose tests file the change edits
   def dump          lint_def_existence.lint(only=...)          (src and skills .py files)
+  trap              trap_lint.lint(files=...)                  (changed .py/.sh/.ps1 files; case twins of changed paths)
 
 A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
 which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
@@ -29,6 +30,7 @@ Reads no record of any mod and writes nothing.
 """
 import contextlib
 import io
+import json
 import os
 import re
 import subprocess
@@ -171,6 +173,17 @@ def boundary(repo, changed):
     return out
 
 
+def trap(repo, changed):
+    L = _imp("trap_lint")
+    with open(os.path.join(repo, os.path.relpath(L.BASELINE, L.TOP)), encoding="utf-8") as f:   # the candidate's list
+        base = json.load(f)
+    fails, bad = L.lint(repo, [os.path.join(repo, p) for p in changed], base)
+    if bad:     # a changed file that does not parse: COULD NOT LOOK, as the whole-tree run says (exit 3), not a red
+        raise OSError("trap_lint could not read %s" % "; ".join("%s (%s)" % b for b in bad))
+    return ["%s%s: %s `%s` (%s)" % (rel, ":%d" % ln if ln else "", rule, text[:120], L.FIX[rule])  # cut-ok: display
+            for rule, rel, ln, text in fails]
+
+
 def def_dump(repo, changed):
     L = _imp("lint_def_existence")
     baseline = os.path.join(repo, os.path.relpath(L.BASELINE, L.REPO))
@@ -196,6 +209,9 @@ LINTS = (
     Lint("def dump", [U + "lint_def_existence.py"], [U + "lint_def_existence.py", U + "lint_def_existence.baseline.json"],
          def_dump, "ask 'is this def in the game' through game_defs.in_game(<Type>, <defName>) (import game_defs); a file "
                    "that reads only the dump's fields goes in src/RimMandrake/Utils/lint_def_existence.baseline.json"),
+    # a whole-tree parse of every tracked script took 27 s at the door (796b998b42); the change's own files take under 1 s
+    Lint("trap", [U + "trap_lint.py"], [U + "trap_lint.py", U + "trap_lint_baseline.json"], trap,
+         "follow the rule's route named on the line, or allow the line on purpose with a `# trap-ok: <why>` comment"),
     Lint("boundary check", [U + "boundary_check.py"],
          [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
          "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),

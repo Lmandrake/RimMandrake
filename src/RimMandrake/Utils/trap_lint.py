@@ -2,7 +2,8 @@
 """trap_lint.py - committed code that repeats a mistake the trap files and lessons recorded more than once.
 
 Page: design/specs/2026-12-20-trap-checkers/boundary.md (the sort of every trap and lesson, and why each rule is here).
-Runs at ./publish (publish_tree_checks.json) on a change to a .py, .sh or .ps1 file and on any file added or removed.
+At ./publish the style door (style_door.py) reads only the change's own files with it (--files); the whole tree is read
+in the nightly (publish_tree_checks.json, nightly_only), and at the door when the change edits this lint or its baseline.
 Agent-typed commands are held to the same rules by .claude/hooks/block_trap_commands.py.
 
     python3 src/RimMandrake/Utils/trap_lint.py [--root DIR] [--files P...] [--baseline PATH] [--seed]
@@ -236,13 +237,21 @@ def tracked(root):
     return [p for p in r.stdout.decode("utf-8", "surrogateescape").split("\0") if p]
 
 
+def touches(pair, paths):
+    """True when one of `paths` is a path of the case-twin pair or lies under it (a pair may be two folders)."""
+    return any(p == x or p.startswith(x + "/") for p in paths for x in pair)
+
+
 def lint(root, files=None, baseline=None):
-    """-> (fails [(rule, rel, line, text)], unreadable [(rel, why)])."""
+    """-> (fails [(rule, rel, line, text)], unreadable [(rel, why)]). files=None reads the whole tree; files=[...] reads
+    those files and the case twins they take part in (the door's reading of a change: style_door.py)."""
     every = tracked(root)
     chosen = every if files is None else [os.path.relpath(os.path.abspath(f), root) for f in files]
     fails, bad = [], []
-    if files is None:
-        fails.extend(("case-twin-paths", a, 0, "%s and %s" % (a, b)) for a, b in case_twins(every))
+    twins = case_twins(every)
+    if files is not None:
+        twins = [t for t in twins if touches(t, chosen)]
+    fails.extend(("case-twin-paths", a, 0, "%s and %s" % (a, b)) for a, b in twins)
     grandfathered = set((baseline or {}).get("help-acts", []))
     for rel in chosen:
         if not rel.endswith((".py", ".sh", ".ps1")) or is_test(rel) or rel.startswith("infrastructure/state/"):

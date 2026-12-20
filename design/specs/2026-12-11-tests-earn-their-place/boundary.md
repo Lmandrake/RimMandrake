@@ -48,12 +48,14 @@ took 40 s; a usual change takes about 1 s, and its sparse checkout about 2 s.
 - **style-lints-first-at-the-door.** `door_checks` runs `style_gate` on the change's paths (the ledger left out) before
   its selection, any slot or tree wait, the budget and every other check. A fault refuses the publish there, and no
   other check runs.
-- **style-lints-judge-the-change's-own-files.** The style door reads, for each of its six lints (bare cuts, time
-  budget, call deadline, failure counter, def dump, boundary check), only the changed files in the lint's scope, with
+- **style-lints-judge-the-change's-own-files.** The style door reads, for each of its seven lints (bare cuts, time
+  budget, call deadline, failure counter, def dump, trap, boundary check), only the changed files in the lint's scope, with
   the lint's own rules and list as the candidate holds them. The def dump lint (`lint_def_existence.py`, scope: the `.py`
   files under `src` and `skills`) is a census of every file, so its whole-tree row was one more check for the door's
   budget to defer: the door of 86338f6e63 deferred it with 57 others, and the change's own file went red on main
-  (`t_a_census_lint_judges_the_changed_files`). Each fault is one line `REPAIR: <lint>: <file>:<line>: <what>. Fix:
+  (`t_a_census_lint_judges_the_changed_files`). The trap lint (`trap_lint.py`) parsed every tracked script, 27 s at each
+  Python-touching door (796b998b42); the door reads the changed scripts and the case twins they take part in, and its
+  whole-tree row runs in the nightly (`t_the_trap_lint_judges_the_changed_files`). Each fault is one line `REPAIR: <lint>: <file>:<line>: <what>. Fix:
   <fix>`. A fault in a file that the change does not edit is not this change's and is not read. A page is read when the
   change edits it, or edits the tests file that the page's row names.
 - **style-lints-are-never-deferred.** The style door runs with no deadline (only `progress_guard`'s silence guard). A

@@ -16,6 +16,7 @@ for a candidate. Exit 0 = every case passes, 1 = a case failed.
 import atexit
 import contextlib
 import io
+import json
 import os
 import shutil
 import subprocess
@@ -59,7 +60,8 @@ LAID = ["src/RimMandrake/Utils/style_door.py", "src/RimMandrake/rimflow/selftest
         "src/RimMandrake/rimflow/bare_cuts_lint.py", "src/RimMandrake/Utils/selftest_call_deadline_lint.py",
         "src/RimMandrake/Utils/selftest_time_budget_lint.py", "src/RimMandrake/Utils/selftest_failure_counter_lint.py",
         "src/RimMandrake/Utils/selftest_boundary_check.py", "src/RimMandrake/Utils/publish_tree_checks.json",
-        "src/RimMandrake/Utils/lint_def_existence.py", "src/RimMandrake/Utils/lint_def_existence.baseline.json"]
+        "src/RimMandrake/Utils/lint_def_existence.py", "src/RimMandrake/Utils/lint_def_existence.baseline.json",
+        "src/RimMandrake/Utils/trap_lint.py", "src/RimMandrake/Utils/trap_lint_baseline.json"]
 # each lint: its fixture selftest and its whole-tree run (the lint's own row)
 ONE_RED = [("bare cuts", "src/RimMandrake/rimflow/selftest_no_bare_cuts.py", ["src/RimMandrake/rimflow/bare_cuts_lint.py"]),
            ("time budget", "src/RimMandrake/Utils/selftest_time_budget_lint.py",
@@ -213,6 +215,36 @@ def t_a_census_lint_judges_the_changed_files():
         got, err, out = gate(fx, rev3, ["src/RimMandrake/Utils/lint_def_existence.baseline.json"])
         check(err is None and got and "src/RimMandrake/Utils/lint_def_existence.py" in got["whole"],
               "a change to the lint's own list owes its whole-tree row", (err, got, out))
+
+
+def t_the_trap_lint_judges_the_changed_files():
+    """style-lints-judge-the-changes-own-files, the trap lint: a whole-tree parse of every tracked script took 27 s at each
+    Python-touching door (796b998b42). The style door reads the changed scripts and the case twins they take part in; the
+    whole-tree row is nightly_only, and a change to the lint's baseline owes it at the door."""
+    script = "src/RimMandrake/WreckedMachines/art_source/Redraw_x/wait_probe.py"
+    T = "src/RimMandrake/Utils/trap_lint.py"
+    with fixture() as fx:
+        rev = commit(fx, {script: 'import subprocess\nsubprocess.run(["pgrep", "-f", "wait_probe.py"])\n'})
+        got, err, out = gate(fx, rev, [script])
+        check(err is not None and "REPAIR: trap: %s:2: pgrep-f-self" % script in str(err),
+              "a changed script with a planted trap is a REPAIR line naming its rule and line", (err, out))
+        rev2 = commit(fx, {script: 'import subprocess\nsubprocess.run(["pgrep", "-A", "-f", "wait_probe.py"])\n'})
+        got, err, out = gate(fx, rev2, [script])
+        check(err is None and got and T in got["judged"], "its clean twin is green, and the row is judged on the change",
+              (err, got, out))
+        twin = "src/RimMandrake/utils/twin_probe.py"
+        rev3 = commit(fx, {twin: "x = 1\n"})
+        got, err, out = gate(fx, rev3, [twin])
+        check(err is not None and "REPAIR: trap: src/RimMandrake/Utils: case-twin-paths" in str(err),
+              "an added path that differs from a tracked one only by case is a REPAIR line", (err, out))
+        base = "src/RimMandrake/Utils/trap_lint_baseline.json"
+        rev4 = commit(fx, {base: open(os.path.join(fx, base)).read() + "\n"})
+        got, err, out = gate(fx, rev4, [base])
+        check(err is None and got and T in got["whole"], "a change to the lint's baseline owes its whole-tree row",
+              (err, got, out))
+    rows = {c["test"]: c for c in json.load(open(os.path.join(REPO, P.TREE_CHECKS)))["checks"]}
+    check(rows[T].get("nightly_only") and T not in [c["test"] for c in P.tree_selection(REPO, [script], {"checks": [rows[T]]})],
+          "the whole-tree trap row is nightly_only: no door or tip check selects it", rows[T])
 
 
 def t_a_style_red_touches_no_mod_stage():
@@ -832,7 +864,7 @@ def t_the_selftest_preserves_the_inherited_rm_root():
 
 
 def main():
-    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_style_lints_are_never_deferred,
+    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,
