@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -34,16 +34,17 @@ def run(outcome, text):
                           retried=False)
     with tempfile.TemporaryDirectory() as td:
         out = Path(td) / "a.jsonl"
-        with patch.object(G.codex_advice, "gate", return_value=0), patch.object(G.door, "ask", return_value=ans), \
-                patch.object(G, "_receipt"), patch.object(G, "_log_call"), \
+        door = SimpleNamespace(resolve_side=Mock(return_value="test"), build_prompt=Mock(return_value="q"),
+                               ask=Mock(return_value=ans))
+        with patch.object(G.codex_advice, "gate", return_value=0), patch.object(G, "door", door), \
+                patch.object(G, "_receipt") as receipt, patch.object(G, "_log_call"), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            G.cli(["q", "--out", str(out)])
+            rc = G.cli(["q", "--out", str(out)])
+        ok(rc == ans.exit_code, "%s returns its exit code" % outcome)
+        ok(receipt.call_args.args[2] == (outcome == "ANSWERED"), "%s receipt records whether it answered" % outcome)
         return out.read_text(encoding="utf-8") if out.exists() else None
 
 
-if G.door is None:
-    print("UNMEASURED: no Dispatch door on this machine (%s)" % G.DOOR_MISSING)
-    sys.exit(0)
 got = run("ANSWERED", '{"id": 1}\n{"id": 2}')
 ok(got == '{"id": 1}\n{"id": 2}\n', "an answer without a final newline is written with one (got %r)" % got)
 got = run("ANSWERED", '{"id": 1}\n')

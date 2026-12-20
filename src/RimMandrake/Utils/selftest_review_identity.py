@@ -10,6 +10,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -93,7 +94,6 @@ import os as _os  # noqa: E402
 (Path(T) / "codex_home" / "auth.json").write_text("{}")        # the door launches only against a home with a login
 _os.environ.update(CODEX_SCRATCH=str(Path(T) / "codex"), GPT_DOOR_CODEX="/bin/true",
                    GPT_DOOR_LOG_DIR=str(Path(T) / "door_log"), CODEX_HOME=str(Path(T) / "codex_home"))
-_real_run = GC.subprocess.run
 
 
 class _Done:
@@ -106,11 +106,9 @@ def _fake_run(cmd, cwd=None, **kw):
 
 
 src = Path(GC.ROOT) / "src" / "RimMandrake" / "Utils" / "review_identity.py"
-GC.door.RUNNER = _fake_run          # the door runs codex through RUNNER when a test sets it
-try:
+with patch.object(GC.door, "RUNNER", _fake_run), patch.object(GC.codex_advice, "gate", return_value=0), \
+        patch.object(GC, "_log_call"):
     rc = GC.main(["review this", "-f", str(src), "-m", "m2"])
-finally:
-    GC.door.RUNNER = None
 lines = [json.loads(l) for l in open(os.environ["RM_CONSULT_RECEIPTS"]) if l.strip()]
 last = lines[-1]
 ok("gpt_consult answers", rc, 0)

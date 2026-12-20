@@ -59,7 +59,9 @@ rc, out = pipe("off", "Graffiti", "Cauldron", "Pyrelands", "--why", "selftest", 
 ok(off_scopes() == got and out.count("already applied") == 3, "a replay of the same call writes nothing for any target "
    "and says so for each (%s)" % out.strip())
 rc, out = pipe("off", "Graffiti", "--why", "selftest", "--idem", "k-one")
+expected = sorted(got + ["mod:Graffiti"])
+ok(rc == 0 and off_scopes() == expected, "a fresh key records one more Graffiti act (%s)" % out.strip())
 rc, out = pipe("off", "Graffiti", "--why", "selftest", "--idem", "k-one")
-ok("already applied" in out, "a one-target --idem replay still reads as a replay (%s)" % out.strip())
+ok(rc == 0 and off_scopes() == expected and "already applied" in out, "a one-target --idem replay still reads as a replay (%s)" % out.strip())
 print("\n%s" % ("ALL PASS" if not FAILS else "%d failed" % len(FAILS)))
 sys.exit(1 if FAILS else 0)

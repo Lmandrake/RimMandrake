@@ -181,13 +181,13 @@ def main(argv=None):
                    keep=a.keep, caller="rimmandrake/gpt_consult" + ("/" + a.round if a.round else ""))
     job = Path(ans.job) if ans.job else None
     job_name = job.name if job else "consult-none"
-    answered = ans.outcome in ("ANSWERED", "MODEL_REFUSED")     # an answer file with text arrived
-    _receipt(job_name, a.model, answered, inlined, ans.rc)
+    has_text = ans.outcome in ("ANSWERED", "MODEL_REFUSED")
+    _receipt(job_name, a.model, ans.outcome == "ANSWERED", inlined, ans.rc)
     if events:
         meta = {"job": str(job) if job else None, "rc": ans.rc, "lockdown": bool(a.lockdown),
                 "codex_home": ans.home or None, "refused_tool_calls": ans.refused_tool_calls}
         Path(str(events) + ".meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-    _log_call(job_name, a.model, prompt, ans.text if answered else "", ans.rc, None, ans.tokens,
+    _log_call(job_name, a.model, prompt, ans.text if has_text else "", ans.rc, None, ans.tokens,
               round_name=a.round, secs=ans.seconds, files=[p for p, _ in inlined])
     if ans.outcome == "ANSWERED":
         if a.out:

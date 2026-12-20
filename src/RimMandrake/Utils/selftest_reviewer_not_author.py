@@ -168,6 +168,24 @@ def t_a_later_commit_by_another_run_names_the_maker():
 
 def t_could_not_look_refuses():
     land("h.py", "print('h')\n", **MAKER)
+    # Fail just the maker lookup, leaving the CLI's other git calls intact.
+    stub = """import sys
+sys.path.insert(0, sys.argv.pop(1))
+import code_review_status as crs
+import subprocess
+real_git = crs.git
+def git(args):
+    if any('trailers:only' in arg for arg in args):
+        return subprocess.CompletedProcess(args, 1, '', 'maker lookup timeout')
+    return real_git(args)
+crs.git = git
+crs.main()
+"""
+    r = subprocess.run([sys.executable, "-c", stub, HERE, "mark-clean", os.path.join(TMP, "h.py")],
+                       cwd=TMP, capture_output=True, text=True, env=base_env(**OTHER))
+    eq(r.returncode, 2, "failed maker lookup refuses the mark: %s" % r.stderr)
+    eq("maker lookup timeout" in r.stderr, True, "the refusal reports the git failure")
+    eq(records("h.py"), [], "a failed maker lookup records nothing")
     import review_identity as RI
 
     class Failed:

@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory() as td:
             os.utime(log, (1_800_000_000 + 600,) * 2)
             GI.archive_logs("b")
             ok(len(os.listdir(arch)) == 2, "the archive keeps only the newest LOG_ARCHIVE_KEEP copies per game")
-            ok("1.6 session\n" in {open(os.path.join(arch, k)).read() for k in os.listdir(arch)},
-               "the newest copy is the one kept")
+            retained = {open(os.path.join(arch, k)).read() for k in os.listdir(arch)}
+            ok(retained == {"1.6 session\n", "session three\n"}, "the two newest sessions survive (%r)" % retained)
 print("\n%s" % ("ALL PASS" if not FAILS else "%d failed" % len(FAILS)))
 sys.exit(1 if FAILS else 0)
