@@ -2462,8 +2462,10 @@ def test_conductor_backstop_foundry_limits():
 def test_conductor_backstop_cursor_is_eof_of_its_read():
     # blind review 3 F2 and F3, on a real transcript: what came before the bind cannot cancel, what comes after does
     def note(ts):
-        return {"type": "user", "timestamp": ts, "origin": {"kind": "task-notification"},
-                "message": {"role": "user", "content": "<task-notification>done</task-notification>"}}
+        # a machine input that is not his and still cancels a soft backstop: the Dispatcher's poke. A helper's notice
+        # no longer cancels one (_waits_out_notice, selftest_conductor_send_restart.py), so it cannot be the control.
+        return {"type": "user", "timestamp": ts, "origin": {"kind": "peer", "name": SR.MACHINE_PEER},
+                "message": {"role": "user", "content": "poke"}}
     p, ends = _bt("sid-old", [_hu("1970-01-12T09:00:00Z", "last thing he said"), _ha("1970-01-12T09:00:10Z"),
                               note("1970-01-12T09:30:00Z"), _ha("1970-01-12T09:30:10Z")])
     lh = SR.last_human(p, [])
@@ -2565,8 +2567,10 @@ def test_backstop_cursor_from_eligibility_snapshot():
     # a message that lands after that reading but before the last_human read must never sit behind the cursor. Real
     # files, real tx_summary / last_human / cursor_scan; his message is backdated or has no timestamp at all.
     def note(ts):
-        return {"type": "user", "timestamp": ts, "origin": {"kind": "task-notification"},
-                "message": {"role": "user", "content": "<task-notification>done</task-notification>"}}
+        # a machine input that is not his and still cancels a soft backstop: the Dispatcher's poke. A helper's notice
+        # no longer cancels one (_waits_out_notice, selftest_conductor_send_restart.py), so it cannot be the control.
+        return {"type": "user", "timestamp": ts, "origin": {"kind": "peer", "name": SR.MACHINE_PEER},
+                "message": {"role": "user", "content": "poke"}}
     # last_user_at as the size reading saw it (his 09:00 message), so a backdated late one passes the timestamp check
     LATE = "1970-01-12T09:00:05Z"   # arrives at 13:46 but stamped 4.7 h back: past the 4 h gate, after 09:00
     over = {"ctx_tokens": 150_000, "last_kind": "assistant_end", "last_at": T0 - 4000,

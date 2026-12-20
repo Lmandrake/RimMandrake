@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_conductor_send_restart.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/seat_restart.py",
+    ".claude/hooks/conductor_goodbye.py",
+    "src/RimMandrake/rimflow/reset_mode.py",
+    "src/RimMandrake/rimflow/selftest_seat_restart.py"
+  ],
+  "_why": "the Conductor's restart at his send past the quiet line, and notices that never cancel a size restart"
+}

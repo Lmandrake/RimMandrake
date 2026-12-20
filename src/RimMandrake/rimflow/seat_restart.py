@@ -763,6 +763,48 @@ def last_human(path, peers=None):
     return best + (size,)
 
 
+def last_human_start(path, peers=None):
+    """-> the byte offset where his LAST human input record starts (the cursor of a CONTEXT restart, so the wake carries
+    that message to the fresh window), or None: unreadable, malformed, or he never typed. Fails closed."""
+    best, prev = None, 0
+    try:
+        if peers is None:
+            sch, bad = _read_schedule()
+            if bad:
+                return None
+            peers = peer_names(sch)
+        for r, end in _lines_from(path, 0):
+            q = _queued_as_user(r) or r
+            if q.get("type") == "user" and not q.get("isSidechain") and _is_human_input(q, peers):
+                best = prev
+            prev = end
+    except (OSError, Malformed):
+        return None
+    return best
+
+
+def send_restart_reason(cfg, tx, mode, helpers, holds):
+    """The restart on his send (owner 2026-12-20: "you are past your context limit right now, and I don't know why you
+    aren't resetting"): -> the reason to restart the Conductor window at the message he just sent, or None.
+    MEASURED 2026-12-20 (journal, 12-15..12-20): every size restart of the Conductor fired with him away; while he
+    talks, the window idles neither backstop_idle_s nor backstop_quiet_idle_s, so it ran on to 205,627 tokens. His send
+    is the one natural break that cuts no reading and no typing (29% of his replies come within 60 s of an ended turn,
+    quiet_restart_replay.py gaps, 181 replies): the message is carried, whole, to the fresh window by the wake.
+    Only in auto, over backstop_quiet_tokens, with no live helper and nothing holding a restart (a background command,
+    a queued input): those would hold the kill while the old window has stopped working on his message."""
+    line = cfg.get("backstop_quiet_tokens")
+    if cfg.get("kind") != "conductor" or not cfg.get("backstop") or not line:
+        return None
+    if (mode or RM.AUTO) != RM.AUTO:
+        return None                               # hold stands the size lines down; ready restarts at the turn end
+    ctx = (tx or {}).get("ctx_tokens")
+    if ctx is None or ctx < line:
+        return None
+    if helpers is None or any(h.get("alive") for h in helpers) or holds is None or holds:
+        return None
+    return "context %d tokens >= backstop_quiet_tokens %d at his message" % (ctx, line)
+
+
 def _snapshot_cursor(tx, lh):
     """-> (cursor, None) or (None, why not). A backstop is judged on the tx reading (size, idle, ended turn) and its
     cursor must be that SAME reading's end, never the end of a later last_human read (blind review 3 P0-2, item
@@ -1067,7 +1109,10 @@ def work_since(clone, seat, req_ts):
 # --ticket values that name a moment, not an item (.claude/hooks/conductor_goodbye.py): the seat log and the journal
 # hold them; the ledger has nothing to note. Noting one failed "never been filed" at every goodbye (journal, 2026-11-01).
 HANDOFF_TICKET = "HANDOFF"                     # .claude/hooks/handoff_restart.py: the window said HANDOFF READY
-LABEL_TICKETS = ("GOODBYE", HANDOFF_TICKET)
+# .claude/hooks/conductor_goodbye.py: his message reached a window past the quiet line (send_restart_reason); the
+# fresh window answers that message, so the cursor sits BEFORE it (last_human_start)
+CONTEXT_TICKET = "CONTEXT"
+LABEL_TICKETS = ("GOODBYE", HANDOFF_TICKET, CONTEXT_TICKET)
 REFUSED_ALARM_S = 120                          # a refused handoff the window did not put right is the Conductor's after this
 
 
@@ -1872,6 +1917,15 @@ def _goodbye(cfg, rs):
     return cfg.get("kind") == "conductor" and rs.get("source") == "request"
 
 
+def _waits_out_notice(rs):
+    """A restart that a machine notice (a run's end, a Monitor event, Stop hook feedback) delays to the notice turn's
+    end and never cancels: a drain, the hard line, the quiet line and the soft backstop. MEASURED 2026-12-20 18:39Z:
+    a soft backstop of the Conductor at 180,947 tokens was cancelled by a "Stop hook feedback" notice, and with him back
+    at the desk no size line armed again (205,627 tokens at 19:16Z)."""
+    return (rs.get("deferred") is True or rs.get("hard") is True or rs.get("quiet") is True
+            or rs.get("source") == "backstop")
+
+
 def cursor_verdict(cfg, rs, sc, now, track=True):
     """Judge one full read of the window's transcript from rs's byte cursor (cursor_scan's dict, or None).
     -> ("cancel", why) | ("hold", why) | ("ok", None).
@@ -1905,7 +1959,7 @@ def cursor_verdict(cfg, rs, sc, now, track=True):
     # A quiet restart (RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET, part 4) is the same:
     # MEASURED 2026-12-05 by quiet_restart_replay.py over 25 Conductor windows, 39 of 47 quiet requests were cancelled by
     # a machine notice (a Monitor event, a run's end), so it never fired. His input still cancels it (sc["human"], above).
-    notice_ok = rs.get("deferred") is True or rs.get("hard") is True or rs.get("quiet") is True
+    notice_ok = _waits_out_notice(rs)
     inputs = [r for r in sc.get("inputs") or [] if not (notice_ok and _is_helper_notice(r))]
     if conductor and inputs:
         r = inputs[-1]
@@ -2273,9 +2327,9 @@ def _pending(seat, cfg, rs, st, obs, ro, cur, now, act):
                 why="deferred restart of %s never reached a boundary in %d s: %s" % (seat, now - rs["busy_since"], why))
         act(do="restart_hold", seat=seat, why=why)
         return
-    if not quiet and (hard or rs.get("quiet") is True):
-        # the window working on is what this limit waits out: no fail, no kill. A quiet restart waits out a machine
-        # notice's turn the same way (part 4): his input cancels it, a notice does not
+    if not quiet and (hard or rs.get("quiet") is True or rs.get("source") == "backstop"):
+        # the window working on is what this limit waits out: no fail, no kill. A quiet restart and a soft backstop wait
+        # out a machine notice's turn the same way (part 4, _waits_out_notice): his input cancels them, a notice does not
         why = "no boundary yet (status %s, last record %s)" % (cur.get("status"), (tx or {}).get("last_kind", "unreadable"))
         if hard:
             _no_boundary(seat, cfg, memo, now, act, why)
@@ -3517,6 +3571,14 @@ def cmd_request(args):
         # CONDUCTOR_REBOOT_FIX_THREE_WASTED_MINUTES: the window said HANDOFF READY itself; no goodbye of his is owed.
         # The cursor is the transcript's end now, so whatever he types after reaches the next window's wake.
         in_ts, cursor = None, os.path.getsize(path)
+    elif cfg.get("kind") == "conductor" and args.ticket == CONTEXT_TICKET:
+        # the restart on his send (send_restart_reason): his message is the first record after the cursor, so the
+        # fresh window's wake lists it and answers it first
+        cursor = last_human_start(path)
+        if in_rec is None or cursor is None:
+            print("seat_restart: REFUSED: no message of his to carry to the fresh window (transcript %s). Answer him "
+                  "in this window." % path)
+            return 3
     elif cfg.get("kind") == "conductor":
         import goodbye_phrase as GP
         phr = GP.phrases(cfg)
@@ -3538,7 +3600,7 @@ def cmd_request(args):
         req["now"] = True
     if deferred:
         req.update(deferred=True, helpers=[{"id": h["id"], "desc": h.get("desc")} for h in live], shard_owed=unpub)
-    if cfg.get("kind") == "conductor" and args.ticket != HANDOFF_TICKET:   # a handoff has no goodbye to check
+    if cfg.get("kind") == "conductor" and args.ticket not in (HANDOFF_TICKET, CONTEXT_TICKET):   # no goodbye to check
         req.update(closeout_check(path, cfg))
     _write_json(request_path(seat), req)
     if args.now:
@@ -3814,8 +3876,9 @@ def _wake_conductor(seat, cfg, rec, gen=None, root=None, me=None, emit=print):
     path = rec.get("tx_path")
     off = rec.get("tx_offset")
     since = rec.get("input_ts") or rec.get("req_ts") or rec.get("killed_at") or 0
-    emit("\n== his messages to the old window %s after his goodbye at %s (read in full from byte %s of %s):" % (
-        rec.get("session_id"), _iso(since), off, path))
+    emit("\n== his messages to the old window %s after %s at %s (read in full from byte %s of %s):" % (
+        rec.get("session_id"), "the context line (the first is the message that restarted it)"
+        if rec.get("ticket") == CONTEXT_TICKET else "his goodbye", _iso(since), off, path))
     msgs = human_since_offset(path, off) if path and off is not None else None
     if msgs is None:
         emit("UNMEASURED: the old transcript %s is unreadable, shorter than the cursor, has a malformed record, or "

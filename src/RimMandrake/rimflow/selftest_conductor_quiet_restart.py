@@ -145,7 +145,9 @@ def t_machine_notice_delays_never_cancels_a_quiet_restart():
     v, _ = SR.cursor_verdict(cfg, dict(rs), T.clean_scan(inputs=[NOTICE]), NOW + 60)
     check(v != "cancel", "notice: the cursor verdict does not cancel a quiet restart for a notice (%s)" % v)
     v, _ = SR.cursor_verdict(cfg, dict(rs, quiet=False), T.clean_scan(inputs=[NOTICE]), NOW + 60)
-    check(v == "cancel", "notice: a soft backstop restart keeps the old rule, a notice cancels it (%s)" % v)
+    # 2026-12-20 18:39Z a notice cancelled a soft backstop at 180,947 tokens and none armed again while he talked
+    # (selftest_conductor_send_restart.py): the soft line waits out a notice's turn too
+    check(v != "cancel", "notice: a soft backstop restart waits out a notice too, never cancelled by it (%s)" % v)
 
 
 def t_his_message_still_cancels_a_quiet_restart():

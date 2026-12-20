@@ -26,9 +26,13 @@ A goodbye or HANDOFF READY outranks all three. A fresh window starts on auto.
 Read `./pipe settings`. These keys are under `role_schedule.seat_restart.bench`:
 - quiet: context above `backstop_quiet_tokens`, turn idle beyond `backstop_quiet_idle_s`,
   the user's last message answered, no helper alive;
+- his send: context above `backstop_quiet_tokens` when the user sends a message, nothing holding. His prompt then
+  carries CONTEXT RESTART: do not work on the message, run the request it names and reply in one line. The fresh
+  window answers his message first;
 - idle: context above `backstop_ctx_tokens`, window idle beyond `backstop_idle_s`,
   no user message beyond `backstop_human_idle_s`, no helper alive;
 - busy: context above `backstop_hard_tokens`, at the next ended turn, even in a conversation.
+A machine notice delays a restart to its turn's end and never cancels it; his input cancels it.
 A background command of the window holds every restart but a goodbye. The Conductor log watcher does not: it ends
 with the window.
 
