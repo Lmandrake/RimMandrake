@@ -1,0 +1,1 @@
+A detached run reported 'killed: unknown' with no transcript may never have started: read journalctl --user -u <unit> on its host for status=203/EXEC first. 2026-12-19: the pinned interpreter /home/mandrake/ClaudeWork/python/py (commit 5b660aa9a5) existed only on Archmagi, so every SteveDesktop unit failed at EXEC for ~4 h.
