@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-28-1856-6325f478",
+ "record_path": "conversations/2026-11-28-1856-6325f478.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T15:16:03-0800",
+   "seconds": 902.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "39acf31fcffbddf9225fdc81244dbb8e241c8bd60f2a80778b541ea3ef5d059b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"I added `facing_ground_rows.json`, which the lint reads. An entry names the rigid-body row for one picture and is tied to that file's hash.\",\n      \"line\": 84\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"All three pictures now stand at the height of their side views, and the item is closed at `6ae28d85bc50`.\",\n      \"line\": 72\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Seating the tip would have lifted the Blixus claws about 0.9 cell above the side view's claws, a worse hop than the original.\",\n      \"line\": 84\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Item check:** exit 1 before and exit 0 after, on all three pictures.\",\n      \"line\": 87\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 60,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 5,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Creature sprite ground alignment\",\n    \"Facing scale lint\",\n    \"Hash-bound ground annotations\",\n    \"Offline regression tests\",\n    \"Art installation and publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a launcher-written instruction directing a detached helper to its brief.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Still measuring: the lint's \\\"feet row\\\" is the silhouette bottom, which for Blixus and Opee front views is a tentacle tip or tongue drip, not the claws. I'm checking the claw rows now.\",\n      \"line\": 38\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All three pictures now stand at the height of their side views, and the item is closed at `6ae28d85bc50`.\",\n      \"line\": 72\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Offline tests:** `selftest_facing_scale_lint` has four new cases, seen red first and then green. The `facing_view_fit`, `flier_guard` and `facing_truth_gate` selftests are green.\",\n      \"line\": 89\n    }\n  ],\n  \"project_state\": \"Three creature facings were repositioned and published with a hash-bound lint annotation and passing offline checks; live-game verification remained undone and a fresh-reader review ticket was filed.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a62f067df38a8b2f1acf7d232baa428e2155c22484a5719abb0f40d7e66c3b03",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I added `facing_ground_rows.json`, which the lint reads. An entry names the rigid-body row for one picture and is tied to that file's hash.",
+    "line": 84
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All three pictures now stand at the height of their side views, and the item is closed at `6ae28d85bc50`.",
+    "line": 72
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Seating the tip would have lifted the Blixus claws about 0.9 cell above the side view's claws, a worse hop than the original.",
+    "line": 84
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Item check:** exit 1 before and exit 0 after, on all three pictures.",
+    "line": 87
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 60,
+   "testing_and_debugging": 35,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Creature sprite ground alignment",
+   "Facing scale lint",
+   "Hash-bound ground annotations",
+   "Offline regression tests",
+   "Art installation and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a launcher-written instruction directing a detached helper to its brief.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Still measuring: the lint's \"feet row\" is the silhouette bottom, which for Blixus and Opee front views is a tentacle tip or tongue drip, not the claws. I'm checking the claw rows now.",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "All three pictures now stand at the height of their side views, and the item is closed at `6ae28d85bc50`.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "- **Offline tests:** `selftest_facing_scale_lint` has four new cases, seen red first and then green. The `facing_view_fit`, `flier_guard` and `facing_truth_gate` selftests are green.",
+    "line": 89
+   }
+  ],
+  "project_state": "Three creature facings were repositioned and published with a hash-bound lint annotation and passing offline checks; live-game verification remained undone and a fresh-reader review ticket was filed."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T15:16:03-0800",
+ "seconds": 902.4,
+ "state": "good"
+}

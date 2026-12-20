@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-28-2147-40fab332",
+ "record_path": "conversations/2026-11-28-2147-40fab332.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T15:46:05-0800",
+   "seconds": 907.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "f0be57adcf8878fcf05df1d91bdcf79c7c2de54bf21b17cf206393f31beceba4",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- The drop is `d96e05427c`, and the item's prose moved to the closed items folder.\", \"line\": 80},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Nothing is left open, and no fresh-reader or machinery-review ticket is owed, because no code changed.\", \"line\": 84}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Test runner migration review\",\n    \"Pit exposure runtime\",\n    \"Existing performance fix\",\n    \"Ticket closure\",\n    \"Bundle bookkeeping\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a launcher-written instruction directing a detached helper to its task brief.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The claim is done. Step A puts the single member in \\\"not worth the touch\\\": the measured run is now 64 s, not ~500 s. Recording the step, the note and the drop.\",\n      \"line\": 59\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- One lesson is `6111fbb05e`: before porting a test driver for speed, check its run time measured after the last speed fix.\",\n      \"line\": 82\n    }\n  ],\n  \"project_state\": \"The test-runner migration ticket was closed because an existing fix had already reduced pit-exposure runtime to 64 seconds; bookkeeping was committed and the bundle finished without code changes.\"\n}",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ce582d8976c9d3017539b91a803c89bf2aa489f82ed2cd02b05d67f9378e58bb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- The drop is `d96e05427c`, and the item's prose moved to the closed items folder.",
+    "line": 80
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Nothing is left open, and no fresh-reader or machinery-review ticket is owed, because no code changed.",
+    "line": 84
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Test runner migration review",
+   "Pit exposure runtime",
+   "Existing performance fix",
+   "Ticket closure",
+   "Bundle bookkeeping"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a launcher-written instruction directing a detached helper to its task brief.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The claim is done. Step A puts the single member in \"not worth the touch\": the measured run is now 64 s, not ~500 s. Recording the step, the note and the drop.",
+    "line": 59
+   },
+   {
+    "who": "agent",
+    "text": "- One lesson is `6111fbb05e`: before porting a test driver for speed, check its run time measured after the last speed fix.",
+    "line": 82
+   }
+  ],
+  "project_state": "The test-runner migration ticket was closed because an existing fix had already reduced pit-exposure runtime to 64 seconds; bookkeeping was committed and the bundle finished without code changes."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T15:46:05-0800",
+ "seconds": 907.1,
+ "state": "good"
+}

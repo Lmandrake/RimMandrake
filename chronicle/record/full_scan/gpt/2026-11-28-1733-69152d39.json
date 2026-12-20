@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-28-1733-69152d39",
+ "record_path": "conversations/2026-11-28-1733-69152d39.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T15:01:01-0800",
+   "seconds": 898.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "8ca3bf4470d0fed60202d1e3635fbbd18f915b8c16ac4524777e63b275ae3316",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"The ladder's own details (the masses, the 110 kg default) are left out, and one section is added: what to do when the idea is not small.\",\n      \"line\": 347\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The new case is red on the old behaviour and green on the fix. Publishing again.\",\n      \"line\": 238\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- Publishing was refused twice by repo-wide checks the new selftest does not run. Both were fixed in this run.\",\n      \"line\": 355\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The fast add lane is built and landed (`2b56689279`), and the item is closed. Its tests went from red to green, and the ladder ticket is in the lane as the first fast add.\",\n      \"line\": 329\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Fast add workflow\",\n    \"Detached worker launch automation\",\n    \"Pipeline status reporting\",\n    \"Regression and mutation tests\",\n    \"Publishing checks and prose repairs\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction directing a detached helper to its RM_BRIEF file.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Two more tree checks: a parser that takes his words must also offer `--per-ruling`, and no bare text cuts. Fixing both.\",\n      \"line\": 247\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Status reads the ladder's true state: code landed, none of the five recorded parts yet. Checking the page shows it, then landing the record.\",\n      \"line\": 294\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Everything in the brief's job list is built and landed. Closing the item.\",\n      \"line\": 322\n    }\n  ],\n  \"project_state\": \"The fast add pipeline was implemented, tested and landed with the ladder ticket adopted, while real launch execution remained untested and independent reviews were filed but not launched.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e03c35be0ef525c293de39d9839c850aaee4a6c27deb809140a19c4e0b033232",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The ladder's own details (the masses, the 110 kg default) are left out, and one section is added: what to do when the idea is not small.",
+    "line": 347
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The new case is red on the old behaviour and green on the fix. Publishing again.",
+    "line": 238
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Publishing was refused twice by repo-wide checks the new selftest does not run. Both were fixed in this run.",
+    "line": 355
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The fast add lane is built and landed (`2b56689279`), and the item is closed. Its tests went from red to green, and the ladder ticket is in the lane as the first fast add.",
+    "line": 329
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fast add workflow",
+   "Detached worker launch automation",
+   "Pipeline status reporting",
+   "Regression and mutation tests",
+   "Publishing checks and prose repairs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction directing a detached helper to its RM_BRIEF file.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Two more tree checks: a parser that takes his words must also offer `--per-ruling`, and no bare text cuts. Fixing both.",
+    "line": 247
+   },
+   {
+    "who": "agent",
+    "text": "Status reads the ladder's true state: code landed, none of the five recorded parts yet. Checking the page shows it, then landing the record.",
+    "line": 294
+   },
+   {
+    "who": "agent",
+    "text": "Everything in the brief's job list is built and landed. Closing the item.",
+    "line": 322
+   }
+  ],
+  "project_state": "The fast add pipeline was implemented, tested and landed with the ladder ticket adopted, while real launch execution remained untested and independent reviews were filed but not launched."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T15:01:01-0800",
+ "seconds": 898.0,
+ "state": "good"
+}
