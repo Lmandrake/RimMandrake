@@ -1,0 +1,3 @@
+HanSolo steward: the 2026-12-19 evening step scripts (md_fix026, gr_fix037, gr_rev037, gr_fix038, fw_fix036, fw_rev36, sws_rev037, sws_fix038, sws_rev038, pyre_fix023) and watch_until_change.sh (waits until a watched run leaves RUNNING, then prints each run's state) are in D:\ClaudeWork\hansolo\steward_scripts on Archmagi. Copy the newest of a kind; editing a script over ssh with nested quotes breaks, so edit it locally and scp it. HanSolo's now.py now takes a walk's save from outbox/walk_plan.json when the request has no Save: line (HanSolo 696dd796).
+item: NONE
+home: src/RimMandrake/rimflow/roles/conductor_cards/hansolo_steward.md
