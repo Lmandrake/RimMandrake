@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-19-pinned-py-every-host/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_pinned_py.py"
+}

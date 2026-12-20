@@ -7,6 +7,7 @@ unit that named it failed at EXEC (status 203) from 2026-12-19 18:59 PST, 434 jo
 check (ExecCondition) never ran, so the launch read as started, and the end watcher reported the one detached run among
 them 6904 s later as "killed: unknown" with no result.
 
+  (the page: design/specs/2026-12-19-pinned-py-every-host/boundary.md)
   ensure     an absent or dangling path is linked to the first candidate at PINNED_MINOR or newer; a lower candidate is
              passed over; with none, exit 1 naming each candidate and nothing made; a present path is never re-pointed
   precheck   control.launch_unit: an Exec line's or the payload's absolute interpreter that is absent here fails the launch
@@ -64,7 +65,7 @@ def fake_py(name, version):
     return p
 
 
-def t_ensure():
+def t_ensure_links_an_absent_pin_to_a_fitting_candidate():
     low, ok = fake_py("py312", "3.12.9"), fake_py("py314", "3.14.4")
     gone = os.path.join(TMP, "nope", "python3")
     pin = os.path.join(TMP, "a", "python", "py")
@@ -86,7 +87,7 @@ def t_ensure():
           "with no candidate at 3.14+, exit 1 names each candidate and makes nothing", (rc, line))
 
 
-def t_precheck():
+def t_launch_fails_before_admission_on_an_absent_executable():
     C.init(os.environ["RM_CONTROL_DB"])
     calls = []
 
@@ -132,7 +133,7 @@ def systemd_ok():
         return False
 
 
-def t_postcheck():
+def t_a_start_check_failed_at_exec_is_a_launch_failure():
     if not systemd_ok():
         UNRUN.append("postcheck: no user systemd here")
         return
@@ -154,7 +155,7 @@ def t_postcheck():
           (r.returncode, getattr(r, "refused", None), r.why, dict(row) if row else None, os.path.exists(marker)))
 
 
-def t_outcome():
+def t_finish_reads_an_exec_failure_as_launch_failed():
     out, err = os.path.join(TMP, "o.json"), os.path.join(TMP, "o.err")
     open(out, "w").close()
     open(err, "w").close()
@@ -168,7 +169,7 @@ def t_outcome():
     check(st.startswith("killed: unknown"), "with no EXEC line the old reading stands", st)
 
 
-def t_bootstrap():
+def t_bootstrap_provisions_the_pin_every_pass_and_daily():
     src = open(os.path.join(REPO, "infrastructure", "stevedesktop", "bootstrap_wsl.sh")).read()
     main = src[src.index("\nmain() {"):]
     up = src[src.index("cat > /opt/stevedesktop/selfupgrade.sh"):src.index("chmod 755 /opt/stevedesktop/selfupgrade.sh")]
@@ -183,7 +184,7 @@ def t_bootstrap():
           "the bootstrap names the pin's provisioning command", None)
 
 
-def t_ops():
+def t_ops_clocks_install_provisions_the_pin_first():
     import ops_clocks as OC
     folder, dest = os.path.join(TMP, "folder"), os.path.join(TMP, "dest")
     os.makedirs(folder)
@@ -208,7 +209,9 @@ def t_ops():
 
 
 def main():
-    for t in (t_ensure, t_precheck, t_postcheck, t_outcome, t_bootstrap, t_ops):
+    for t in (t_ensure_links_an_absent_pin_to_a_fitting_candidate, t_launch_fails_before_admission_on_an_absent_executable,
+              t_a_start_check_failed_at_exec_is_a_launch_failure, t_finish_reads_an_exec_failure_as_launch_failed,
+              t_bootstrap_provisions_the_pin_every_pass_and_daily, t_ops_clocks_install_provisions_the_pin_first):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a crash is a red line naming the test
