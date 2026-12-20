@@ -26,7 +26,7 @@ write this page (the helper that wrote it could start none).
 
 ## PROMISES
 
-- **six-acts-refused.** `check` refuses each of the six kept acts (flyer flight, kept art, walk pass, spending money,
+- **five-acts-refused.** `check` refuses each of the five kept acts (kept art, walk pass, spending money,
   public publishing, faction work) for every caller, the Conductor window included.
 - **only-the-window.** `check` and `cli_gate` refuse every act outside the Conductor window: a launched run
   (`RM_ROLE_UNIT` set) or any other seat.

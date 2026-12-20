@@ -98,16 +98,12 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   helpers and Windows user environment have no `RM_DATA_ROOT`: there every python.exe live check died `RmDataRootUnset`
   on a free Steve1 (measured 2026-11-28). When no root resolves, CMD runs as before.
 - **his-hold-refuses-with-exit-3.** `pipe off game:<g>`, his OWNER lock (live, or with its process gone, which a query
-  cannot measure), and a flyer's flight each make `query` or `claim` exit 3 by name. His own claim for a flight passes.
+  cannot measure) each make `query` or `claim` exit 3 by name.
   `claim` or `run --despite-hold WHY` with a nonempty reason passes the pipe hold, reports the hold and the reason on stderr,
   and leaves the switch set. A successful claim still records the driver for `query` to name. Another live driver's
   lock, his OWNER lock, and an unreadable control store still refuse the claim or run. `claim` or `run --with-owner WORDS`
-  with nonempty words (his sitting, him present) passes the pipe hold and a flyer's flight, and records the words on
+  with nonempty words (his sitting, him present) passes the pipe hold, and records the words on
   the lock's purpose. His OWNER lock, another live driver and an unreadable store still refuse it.
-- **the-flight-guard-refuses-creature-flyers-only.** `flight_purpose` refuses a purpose about a pawn's flight (any flight
-  word, `--flyer`, or a creature word beside one) for every seat but OWNER. It admits a flight word that sits only inside an
-  item ID (UPPER_SNAKE, no creature word in it), and a purpose that names a gravship or a world-map icon and no creature
-  word: a gravship on the world map is a world object, not a flyer. A paused flyer state read stays admitted.
 - **an-old-style-hold-is-seen-and-an-old-style-release-frees-it.** A take made through `host_guard.py take` or
   `driver_lock.acquire` (what `rimflow bridge take` calls) reads HELD with its purpose; `host_guard.py release` frees it;
   `host_guard.py status` reads a claim made here.
@@ -146,7 +142,7 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   release from it frees nothing and exits 75.
 - **the-tick-line-that-named-a-dead-run-as-live.** The tick's line about a game a run record names carries the lock's
   reading at that moment; its free-game reading (`maturation.bridge_idle`) is the lock's: HELD while a holder lives,
-  free the moment it is gone, never for a flyer's flight.
+  free the moment it is gone.
 
 - **the-old-shared-file-is-neither-written-nor-read.** A take or release writes no `BRIDGE_SHARED.json`, and one left
   on disk names no holder anywhere. `model.bridge_gate`, `testq`, `seat_restart` and `wrapup` name ArchBig's holder from

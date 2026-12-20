@@ -81,23 +81,19 @@ Why: on 2026-11-23 Fleet Now listed 4 things for him and Maturation Now's "Needs
   acts (`FIVE_ACTS_RX`), with no vetted lane ask (`vetted`) and no Conductor note `ASK HIS: <why>` after the last owner
   block. Such a ticket waits for his word or his hold (a not-for-now, a pause, "CANNOT SUCCEED NOW" until he says so). It is
   under `needs_you()["phase"]` with `kind` "word" (a phase or a mod hold has `kind` "phase"), never under his rows. A
-  block that names his act ("owner act 1, a live flight test") stays his. Why: on the page of 5:50 AM PST 2026-12-04, 8 of
+  block that names his act ("owner act 2, the pass at his walk") stays his. Why: on the page of 5:50 AM PST 2026-12-04, 8 of
   the 12 lines under "Needs Mandrake" were such waits (RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR).
 - **ours-never-holds-a-wait-of-his.** A ticket that waits on him (`waits_on_him`: a phase, a mod hold or his word) is under
   `phase` whether or not a note of his followed the routing; it is never under `answered` ("You answered; the next move is
   ours"). Why: on 2026-12-04 that list held three waits on his phase or hold, kept there by an OWNER-seat program note.
-- **ours-never-holds-a-sitting-of-his.** A ticket whose own ask is a sitting of his (`SITTING_RX`: a live flight or
-  flyer test or session, a physical act at the desk; read over its question line, title, owner block reason and lane ask)
+- **ours-never-holds-a-sitting-of-his.** A ticket whose own ask is a sitting of his (`SITTING_RX`: a physical act at the desk; read over its question line, title, owner block reason and lane ask)
   stays his after a note: a note cannot do a sitting. Any other answered ask stays ours. Why:
-  WEEPINGSTONES_NET_FLEEING_FLIER_1 sat 61 days under "ours" after his card picked the joint flyer test, never run.
+  WEEPINGSTONES_NET_FLEEING_FLIER_1 sat 61 days under "ours" after his card picked a joint sitting, never run.
 - **minutes-in-words.** A line that states its minutes in words ("about ten minutes") states them (`MIN_RX`); the page
   does not print "minutes: not stated" for it.
 - **the-waits-name-each-wait-on-his-word.** The Markdown view lists each wait of `kind` "word" with its line and item under
   the waits title (`PHASE_TITLE`), and counts the other waits in one line. A ticket that leaves his rows for the waits is
   moved and named, never dropped.
-- **the-flight-tag-is-for-a-flight-test.** `maturation_now.act_of` tags a row "live flight test" only when its words name a
-  test or session of flight or of a flyer ("live flight test of a flyer"); the word "flyers" alone tags nothing. Why: the
-  same ticket carried that tag though it asked for no test.
 - **the-page-builds-from-one-view.** `maturation_now` (its "Needs Mandrake" block on MATURATION_DETAIL; the short block on
   MATURATION_NOW draws the same rows and counts) calls `owner_queue.one_view`. `maturation_now.live_facts` writes the
   view it built (`write_view`).
