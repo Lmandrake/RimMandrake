@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-28-0954-4312d1d2",
+ "record_path": "conversations/2026-11-28-0954-4312d1d2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T14:01:03-0800",
+   "seconds": 903.2,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "a09ae5a7d6d1995172c2150779367851e31c5e8ddcbb89a1830d8cbf093cbb71",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"My first publish attempts died on it: 368 nested copies, then an out-of-memory kill. The test now fakes `FR.pages` and asserts it was asked once.\",\n      \"line\": 99\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"The publish was killed twice by the memory limit on my scope, during the tree checks. I'm looking at what the limit is.\",\n      \"line\": 62\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I landed the Codex lane fix and closed the item at `8321ba79c2`. The outcome check reads `holds`.\",\n      \"line\": 94\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Codex lane ticket routing\",\n    \"Failed launch retry limits\",\n    \"Recursive selftest memory exhaustion\",\n    \"Publish gate repairs\",\n    \"Fresh reader coverage\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction directing a detached helper to its task brief.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The selftest has spawned hundreds of copies of itself, which is a fork loop. That's what exhausted memory. I'm killing them and finding the parent.\",\n      \"line\": 72\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I landed the Codex lane fix and closed the item at `8321ba79c2`. The outcome check reads `holds`.\",\n      \"line\": 94\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"That ticket names only `boundary.md`. The two code files in my run were flagged without being filed as reader targets.\",\n      \"line\": 101\n    }\n  ],\n  \"project_state\": \"The agent pipeline fixes were published with all 13 lane tests passing after recursive selftest failures were repaired, while the filed fresh-reader ticket covered only the boundary document.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3d9450b50dca943745708be24750b3314b68b8ae028b0268c44fd0a67017cf42",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "My first publish attempts died on it: 368 nested copies, then an out-of-memory kill. The test now fakes `FR.pages` and asserts it was asked once.",
+    "line": 99
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The publish was killed twice by the memory limit on my scope, during the tree checks. I'm looking at what the limit is.",
+    "line": 62
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I landed the Codex lane fix and closed the item at `8321ba79c2`. The outcome check reads `holds`.",
+    "line": 94
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Codex lane ticket routing",
+   "Failed launch retry limits",
+   "Recursive selftest memory exhaustion",
+   "Publish gate repairs",
+   "Fresh reader coverage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction directing a detached helper to its task brief.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The selftest has spawned hundreds of copies of itself, which is a fork loop. That's what exhausted memory. I'm killing them and finding the parent.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "I landed the Codex lane fix and closed the item at `8321ba79c2`. The outcome check reads `holds`.",
+    "line": 94
+   },
+   {
+    "who": "agent",
+    "text": "That ticket names only `boundary.md`. The two code files in my run were flagged without being filed as reader targets.",
+    "line": 101
+   }
+  ],
+  "project_state": "The agent pipeline fixes were published with all 13 lane tests passing after recursive selftest failures were repaired, while the filed fresh-reader ticket covered only the boundary document."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T14:01:03-0800",
+ "seconds": 903.2,
+ "state": "good"
+}
