@@ -247,6 +247,13 @@ def verdict(d):
     return northstar_full.full_rung_verdict(d, expected=["bar_a", "bar_b"], compat_required=COMPAT_REQ)
 
 
+def green_walk_doc(expected):
+    doc = green_doc()
+    doc["bars"] = [{"id": e, "status": PASS} for e in expected] + [doc["bars"][2]]
+    doc["compat"] = [{"id": i, "status": UNMEASURED} for i in northstar_full.compat_ids_required()]
+    return doc
+
+
 def t5_verdict():
     ok, why = verdict(green_doc())
     check("5 a clean judged full-list doc is GREEN", ok, why)
@@ -280,9 +287,7 @@ def t5_verdict():
     exp, src = northstar_full.authoritative_expected()
     check("5 authoritative expected bars come from Graffiti's VALIDATED walk", len(exp) >= 8 and "VALIDATED" in src,
           (exp, src))
-    real = copy.deepcopy(green_doc())
-    real["bars"] = [{"id": e, "status": PASS} for e in exp] + [real["bars"][2]]
-    real["compat"] = [{"id": i, "status": UNMEASURED} for i in northstar_full.compat_ids_required()]
+    real = green_walk_doc(exp)
     ok, why = northstar_full.full_rung_verdict(real)
     check("5 authoritative sources: a doc with every walk bar PASS and both compat rows is GREEN", ok, why)
     check("5 compat rows required = one per foreign member", northstar_full.compat_ids_required() == {
@@ -403,8 +408,16 @@ def _drive(args):
 
     def fake_run(argv, timeout):
         seen.append(list(argv))
+        if argv[:2] == ["wslpath", "-w"]:
+            return 0, argv[2]  # The stub driver writes the local temporary path.
         if "run" in argv and "--plan" in argv:
-            return 2, "stub: stop after the run argv is seen"
+            if argv[argv.index("--config") + 1] != "full":
+                return 2, "stub: stop after the small run argv is seen"
+            expected, _ = northstar_full.authoritative_expected()
+            doc = green_walk_doc(expected)
+            doc["expected"] = list(expected)
+            with open(argv[argv.index("--out") + 1], "w", encoding="utf-8") as out:
+                json.dump(doc, out)
         return 0, "ok"
 
     def spy_verdict(doc, expected=None, compat_required=None, tier="full"):
@@ -428,7 +441,9 @@ def _f2_ok(line):
     a = _args_after(line or "", "Graffiti/northstar_full.py")
     if a is None or "--check" in a or "--no-judge" in a or "--no-quicktest" in a:
         return False, "not a full live run: %r" % (a,)
-    rc, seen, _ = _drive(a)
+    rc, seen, tiers = _drive(a)
+    if rc != 0 or "full" not in tiers:
+        return False, "expected a successful full verdict, got rc %s and tiers %r" % (rc, tiers)
     runs = [s for s in seen if "run" in s and "--plan" in s]
     if not runs:
         return False, "no driver run step (rc %s, steps %r)" % (rc, seen)
