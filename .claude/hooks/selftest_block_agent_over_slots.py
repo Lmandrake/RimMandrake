@@ -289,6 +289,8 @@ nt.write_text(json.dumps({"type": "user", "timestamp": SA.iso_z(time.time() + 1)
 rc, dec, why = run(reserve="90")
 check("... once the reserved helper's transcript shows (it ended), the reservation is spent: allow",
       dec is None, (dec, why[:300]))
+rc, dec, why = run(reserve="90")
+check("one transcript cannot clear a second reservation within the start slack", dec == "deny", why)
 nt.unlink()
 resf.unlink(missing_ok=True)
 # (c) a spawn that block_unbounded_agent.py refuses holds no slot (lesson 20261112T084018Z-BENCH-refused-spawn-holds-slot,

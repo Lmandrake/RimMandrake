@@ -22,6 +22,18 @@ def load(day):
 
 
 class FlightSceneWindow(unittest.TestCase):
+    def test_limit_refused_before_scene_open(self):
+        import sys
+        from unittest.mock import Mock, patch
+        import scene_flight_takeoff_and_flap as scene_cli
+
+        scene = Mock()
+        scene.open.side_effect = AssertionError("opened a scene outside the tick budget")
+        with patch.dict(sys.modules, {"scene": scene}), patch.object(flight_frames, "kind_of", return_value=REDRAWN_KIND):
+            for limit in ("0", "2501"):
+                with self.subTest(limit=limit):
+                    self.assertEqual(scene_cli.main(["test", "RM_Skinflap", "--limit", limit]), 4)
+
     def test_replay_preserves_complete_and_early_flights(self):
         pawn = "RM_Skinflap24292"
         result = flight_frames.judge_trace(load(27), {pawn: EARLIER_KIND})

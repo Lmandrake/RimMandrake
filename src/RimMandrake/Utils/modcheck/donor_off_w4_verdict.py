@@ -150,8 +150,12 @@ def wrong_load(res):
 
 
 def derive(out):
-    r = subprocess.run([sys.executable, ROUND, "derive", "--out", out], stdin=subprocess.DEVNULL,
-                       capture_output=True, text=True, timeout=300)
+    try:
+        r = subprocess.run([sys.executable, ROUND, "derive", "--out", out], stdin=subprocess.DEVNULL,
+                           capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired as exc:
+        print("UNMEASURED: derive ran past %d s" % exc.timeout)
+        return None
     if not os.path.exists(out):
         print("UNMEASURED: derive wrote no manifest (exit %d): %s" % (r.returncode, (r.stdout + r.stderr)[-400:]))
         return None

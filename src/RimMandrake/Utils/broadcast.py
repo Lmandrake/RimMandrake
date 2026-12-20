@@ -269,7 +269,7 @@ GAME_PHRASES = [
                     "about to close", "closing the game", "shutting down")),
     ("LOADING",    ("is loading", "game loading", "loading now", "loading the game")),
     ("DEPLOYING",  ("deploying", "deploy window", "is deploying")),
-    ("UP",         ("game is up", "game up", "at the main menu", "main menu",
+    ("UP",         ("game is up", "game up", "at the main menu",
                     "game's up", "we are up", "it is up", "it's up")),
     ("DOWN",       ("game is down", "game down", "game's down", "is closed",
                     "has closed", "went down", "is unstable", "brought it down")),
@@ -290,6 +290,8 @@ def game_state_in(text):
     ahead of the general ones.
     """
     low = " %s " % " ".join(text.lower().split())
+    if re.match(r"^ main menu(?:[.!]* $| [—–-] )", low):
+        return "UP"
     best, at = None, len(low)
     for state, phrases in GAME_PHRASES:
         for p in phrases:

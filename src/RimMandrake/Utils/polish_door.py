@@ -35,10 +35,10 @@ def helper_run(env=None):
 
 def _names(line, path):
     """True when `line` names `path`: its repo path, or its file name as a whole word (not the tail of a longer name)."""
-    if path in line:
-        return True
     base = os.path.basename(path)
-    return bool(base) and re.search(r"(?<![\w./-])%s(?![\w-])" % re.escape(base), line) is not None
+    # A final period may end the sentence. A further extension continues the filename.
+    return any(name and re.search(r"(?<![\w./-])%s(?![\w/-]|\.[\w.-])" % re.escape(name), line)
+               for name in (path, base))
 
 
 def returned(added, changed):

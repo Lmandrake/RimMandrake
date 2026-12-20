@@ -258,15 +258,16 @@ def reserve_s(rules):
     return float((rules.get("helpers") or {}).get("reserve_s", RESERVE_S))
 
 
-def _pending(res, starts, now, hold_s):
+def _pending(res, starts, now, hold_s, matched):
     """Reservations not yet matched by a helper transcript that started at or after them (greedy, oldest first).
     A reservation stamped AFTER this caller's `now` is live too: `now` is read before the lock, so a spawn that waited
     on the lock sees the winner's later stamp, and dropping it would let both pass and overwrite the winner's."""
     live = sorted(float(t) for t in res if abs(now - float(t)) < hold_s)
     left = list(live)
-    for st in sorted(starts):
+    for st, path in sorted(starts):
         for i, t in enumerate(left):
             if t <= st + START_SLACK_S:
+                matched[path] = st
                 del left[i]
                 break
     return left
@@ -314,10 +315,15 @@ def _gate(seat, rules, now, n, refuse, scope=None):
         else:
             running = [x for x in SA.running_helpers([Path(scope[1]).parent.parent], now, rules)
                        if Path(x["path"]).parent == Path(scope[1])] if scope[1] else []
+        # A transcript within the start slack can also precede the next reservation.
+        # Remember its identity until it is too old to match any remaining slot.
+        matched = allr.get("matched:" + key, {})
         starts = []
         if mine and hold_s > 0 and pattern:
             lo = min(mine) - START_SLACK_S
             for p in glob.glob(pattern):
+                if p in matched:
+                    continue
                 try:
                     if os.path.getmtime(p) < lo:
                         continue
@@ -325,13 +331,15 @@ def _gate(seat, rules, now, n, refuse, scope=None):
                     continue
                 st = SA._first_ts(p)
                 if st is not None and st >= lo:
-                    starts.append(st)
-        pend = _pending(mine, starts, now, hold_s) if hold_s > 0 else []
+                    starts.append((st, p))
+        pend = _pending(mine, starts, now, hold_s, matched) if hold_s > 0 else []
         if n is not None and len(running) + len(pend) >= n:
             held = running + [{"id": "reserved-" + time.strftime("%H%M%S", time.localtime(t))} for t in pend]
             return refuse(held)
         if hold_s > 0:
             allr[key] = sorted(pend + [max([now] + pend)])
+            cutoff = min(allr[key]) - START_SLACK_S
+            allr["matched:" + key] = {path: st for path, st in matched.items() if st >= cutoff}
             tmpf = rf.with_name(rf.name + f".{os.getpid()}.tmp")
             tmpf.write_text(json.dumps(allr))
             os.replace(tmpf, rf)

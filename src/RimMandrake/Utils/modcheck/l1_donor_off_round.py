@@ -571,6 +571,7 @@ class Round(object):
         self.B, self.man, self.args, self.rows = B, man, args, []
         self.V = V
         self.tap = None
+        self.log_alive = False
         self.home = None
         self.colonist = None
         self.site_x = None
@@ -685,6 +686,7 @@ class Round(object):
             self.row("P02_TOOLS", "FAIL" if miss else "PASS", "HARNESS", {"missing": miss, "tools": len(names)})
         if self.V is not None:
             alive = self.V.log_revive(self.B)
+            self.log_alive = bool(alive.get("alive"))
             self.tap = self.V.tap_start(self.B)
             self.row("P03_LOG_ALIVE", "PASS" if alive.get("alive") else "UNMEASURED", "HARNESS", alive)
         self.home = self.call("jawa/map_info")
@@ -763,6 +765,8 @@ class Round(object):
                     self.row("SPAWN_" + s["kind"], "UNMEASURED", "SITE", "batch site would not clear")
                 continue
             mark = self.log_mark()
+            lost_before = getattr(self.tap, "lost", 0)
+            clean = []
             spawned = {}
             for j, s in enumerate(chunk):
                 r = self.call("jawa/spawn_pawn", kindDef=s["kind"], x=rect[0] + 2 + 4 * j, z=rect[1] + 5,
@@ -797,10 +801,17 @@ class Round(object):
                           "graphic": "read" if readable else "unreadable (log is the texture evidence)",
                           "log": logged[:4] if logged else ([] if logged is not None else "UNMEASURED: no tap"),
                           "texOwed": s.get("texOwed")}
-                if seen is None or logged is None:
-                    self.row(rid, "UNMEASURED", "HARNESS", detail)
-                elif len(ids) < 2 or len(alive) < 2 or subst or bad or logged:
+                if len(ids) < 2 or (seen is not None and len(alive) < 2) or subst or bad or logged:
                     self.row(rid, "FAIL", "MOD", detail)
+                elif seen is None or logged is None:
+                    self.row(rid, "UNMEASURED", "HARNESS", detail)
+                else:
+                    clean.append((rid, detail))
+            # Each log_since polls the same tap. A gap on the last poll affects the whole batch.
+            lost = getattr(self.tap, "lost", 0) - lost_before
+            for rid, detail in clean:
+                if lost or not self.log_alive:
+                    self.row(rid, "UNMEASURED", "HARNESS", dict(detail, tapLost=lost, logAlive=self.log_alive))
                 else:
                     self.row(rid, "PASS", "MOD", detail)
             self.call("jawa/destroy_bulk", filter="factionlessAnimals", dryRun=False)

@@ -103,6 +103,13 @@ check("from-mode=prompting",          '<%s from-name="OWNER" from-mode="promptin
 print()
 print("the sentences ./game actually sends:")
 allok = True
+for phrase, expected in (("The main menu button needs a new label", None),
+                         ("Main menu", "UP"), ("At the main menu — ready", "UP"),
+                         ("Game is down — main menu crashes", "DOWN")):
+    actual = broadcast.game_state_in(phrase)
+    if actual != expected:
+        print("FAIL", phrase, actual, expected)
+        allok = False
 for phrase in ["Game is up", "Game is down", "Game is loading", "Game is deploying",
                "WRAP is initiated", 'Game is up (started for the vehicle look)',
                "Game is up & <ready>"]:

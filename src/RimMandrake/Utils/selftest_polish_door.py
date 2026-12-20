@@ -134,6 +134,9 @@ def t_a_polish_note_keeps_the_landing():
 
 
 def t_a_line_on_an_unchanged_file_passes():
+    for name in (CODE + ".bak", "x_part.py.bak", "other/" + CODE):
+        chk(not D.returned([(POLISH, "- Check " + name)], [CODE]), "unchanged longer path " + name)
+    chk(bool(D.returned([(POLISH, "- Check x_part.py.")], [CODE])), "sentence punctuation ends a filename")
     chk(D.returned([(POLISH, "- `y_part.py` reads the list twice.")], [CODE]) == [],
         "a line on an unchanged file passes")
 

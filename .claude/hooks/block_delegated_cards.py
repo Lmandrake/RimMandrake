@@ -74,11 +74,10 @@ Otherwise answer LEAK. Reply with exactly one word: LEAK or OWNER."""
 
 
 def ask_model(system, text):
-    """The model's first word, lower-cased. Run from a temp dir with no settings: no hooks, project files or tools."""
+    """The complete reply, lower-cased for exact classification. Run from a temp dir with no settings: no hooks, project files or tools."""
     r = subprocess.run(CLI + [system, PREFIX + text], capture_output=True, text=True, timeout=CALL_TIMEOUT_S, cwd=tempfile.gettempdir(),
                        stdin=subprocess.DEVNULL)
-    words = r.stdout.split()
-    return words[0].strip(":.,").lower() if r.returncode == 0 and words else ""
+    return r.stdout.strip().lower() if r.returncode == 0 else ""
 
 
 def question_texts(payload):

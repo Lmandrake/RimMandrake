@@ -54,6 +54,9 @@ def main(argv=None):
     ap.add_argument("--map", default=None, help="the save to load (default: the game's current map)")
     ap.add_argument("--limit", type=int, default=LIMIT)
     a = ap.parse_args(argv)
+    if not 1 <= a.limit <= LIMIT:
+        print("REFUSED: --limit must be between 1 and %d ticks" % LIMIT)
+        return 4
     kind = flight_frames.kind_of(a.kind)
     if kind is None:
         print("REFUSED: no PawnKindDef of ours named %s sets a flip-book (flight_frames.kind_of)" % a.kind)

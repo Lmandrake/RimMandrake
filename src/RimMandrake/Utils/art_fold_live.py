@@ -71,12 +71,16 @@ def _xml_roots(d, sub):
             continue
 
 
-def kind_texpaths(dirs):
+def kind_texpaths(dirs, folders=None):
     """{kindDefName: {texPath_lower}} over every PawnKindDef in the Defs/ trees of `dirs`, a ParentName's texPaths
     inherited when the child has no lifeStages of its own."""
     defs, named = {}, {}
     for d in dirs:
-        for _, root in _xml_roots(d, "Defs"):
+        for f, root in _xml_roots(d, "Defs"):
+            if folders is not None:
+                rel = os.path.relpath(f, d).replace(os.sep, "/")
+                if not rel.startswith(folders):
+                    continue
             for e in root.iter("PawnKindDef"):
                 own = {(t.text or "").strip().lower() for t in e.iter("texPath") if (t.text or "").strip()}
                 rec = (e.findtext("defName"), e.get("ParentName"), own, e.find("lifeStages") is not None)
@@ -149,6 +153,20 @@ def load_gates(d, version="v1.6"):
     return out
 
 
+def donor_texpaths(d, version="v1.6"):
+    """Scan only this version's Defs trees, keeping conditional kinds for gate_retired."""
+    import rimworld_loadset as loadset
+
+    gates = load_gates(d, version)
+    if gates:
+        folders = [rel for rel, _, _ in gates]
+    else:
+        paths = loadset.resolve_load_folders(d, version.lstrip("v"), set())
+        folders = [os.path.relpath(path, d).replace(os.sep, "/") for path in paths]
+    prefixes = tuple("Defs/" if rel in ("", ".") else rel + "/Defs/" for rel in folders)
+    return kind_texpaths([d], folders=prefixes)
+
+
 def kind_gates(d, version="v1.6"):
     """{kindDefName: [(kind, {pid})]} for each PawnKindDef of donor `d` that the `version` block loads ONLY through
     gated folders (ART_OVERRIDE_FAMILY_SCRIPT_1: GR_Beetlefleet lives in VGE's 1.6/Mods/AlphaAnimals, gated
@@ -208,7 +226,7 @@ def bind(rows, repo=REPO, donor_roots=afc.DONOR_ROOTS):
             if pid and (r.get("patch") or patched - set(ours)):
                 if pid not in donors:
                     dd = afc.donor_dir(pid, r.get("donor_hint"), donor_roots)
-                    donors[pid] = kind_texpaths([dd]) if dd else {}
+                    donors[pid] = donor_texpaths(dd) if dd else {}
                     dgates[pid] = kind_gates(dd) if dd else {}
                 if r.get("patch"):
                     ol = {o.lower() for o in olds} | nl
@@ -566,11 +584,13 @@ def selftest():
         w("donor/G/1.6/Mods/Gone/Defs/k.xml", kd % ("K_Gated", "Don/Gated"))
         w("donor/G/1.6/Defs/k.xml", kd % ("K_Open", "Don/Open"))
         w("donor/G/1.5/Mods/Gone/Defs/k.xml", kd % ("K_Open", "Don/Open"))  # another version's gate is not ours
+        w("donor/G/1.5/Defs/old.xml", kd % ("K_Removed", "Don/Open"))
         grows = [{"creature": c, "groups": [{"old": "Don/" + c, "new": "Ours/%s/%s" % (c, c)}], "patch": "p.xml",
                   "donor": "d.live", "donor_hint": os.path.join(td, "donor", "G")} for c in ("Gated", "Open")]
         gb = bind(grows, repo=td, donor_roots=(os.path.join(td, "donor"),))
         absent = {"K_Gated": None, "K_Open": None}
-        gcases = [("gated kind bound to the live donor", gb["Gated"]["kinds"] == {"K_Gated": "donor:d.live"}),
+        gcases = [("a 1.5-only kind is excluded", set(gb["Open"]["kinds"]) == {"K_Open"}),
+                  ("gated kind bound to the live donor", gb["Gated"]["kinds"] == {"K_Gated": "donor:d.live"}),
                   ("gate read, _copy alias folded", gb["Gated"]["gates"].get("K_Gated") == [("any", {"d.gone"})] * 2),
                   ("ungated kind has no gate", gb["Open"]["gates"] == {}),
                   ("gate on a retired mod -> DONOR-RETIRED",

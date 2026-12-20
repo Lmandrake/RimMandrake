@@ -374,6 +374,18 @@ def test_pre():
 
 
 def test_spawn():
+    for blind in ("lost", "dead"):
+        B, rd = mk({"die_after_spawn": ("RM_Zhissa",)})
+        if blind == "dead":
+            rd.V.log_revive = lambda bridge: {"alive": False}
+        rd.phase_pre()
+        if blind == "lost":
+            rd.tap.poll = lambda: setattr(rd.tap, "lost", rd.tap.lost + 1)
+        rd.phase_spawn()
+        states = {r["id"]: r["status"] for r in rd.rows}
+        check(states["SPAWN_RM_Wuum"] == "UNMEASURED" and states["SPAWN_RM_Zhissa"] == "FAIL",
+              blind + " journal prevents a clean spawn PASS and preserves death evidence")
+
     B, rd = mk()
     r = go(rd, "spawn")
     check(r["SPAWN_RM_Wuum"]["status"] == "PASS", "a species that stays alive PASSes", r["SPAWN_RM_Wuum"])

@@ -302,6 +302,14 @@ def logic_checks(check):
     mk = lambda *qs: {"tool_name": "AskUserQuestion", "tool_input": {"questions": [
         {"header": "h", "question": q, "options": []} for q in qs]}}
 
+    from unittest.mock import patch
+    for judge, veto, blocked in (("scope, but this asks for a design decision", "LEAK", False),
+                                 ("scope", "LEAK or OWNER", False), (" scope ", "LEAK", True)):
+        replies = [subprocess.CompletedProcess([], 0, stdout=w) for w in (judge, veto)]
+        with patch.object(H.subprocess, "run", side_effect=replies):
+            check("whole model replies " + judge + " / " + veto,
+                  bool(H.verdict(mk("Which item first?"))[1]) == blocked)
+
     def stub(system, text):
         if system == H.VETO:
             return "owner" if "vetoed" in text else "leak"

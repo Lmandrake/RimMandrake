@@ -96,6 +96,10 @@ def flyer_probe():
 
 
 def main():
+    from unittest.mock import patch
+    with patch.object(V.subprocess, "run", side_effect=V.subprocess.TimeoutExpired("derive", 300)):
+        ok(V.main(["--offline"]) == 2, "derive timeout reports UNMEASURED")
+
     # A1: L01's own FAIL on other mods' exceptions is not the bar; ours/donor/cap are
     ok(V.judge_live("A1", log_rows(), MAN)[0], "A1 holds with 0 ours / 0 donor though L01 itself reads FAIL")
     ok(not V.judge_live("A1", log_rows(ours=1), MAN)[0], "A1 fails on an exception naming ours")

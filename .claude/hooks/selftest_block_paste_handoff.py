@@ -60,6 +60,7 @@ def run_suite(hook_path=HOOK):
         # ---- must BLOCK: paste handoffs ----
         for label, text in (
             ("python handoff", "Run this:\n! python3 src/RimMandrake/rimflow/cli.py list"),
+            ("bare executable", "! pwd"),
             ("env-assignment handoff", "! RIMFLOW_SEAT=OWNER python3 cli.py close X"),
             ("dot-slash script handoff", "! ./publish -m msg file.py"),
             ("broadcast.py is no longer carved out", "! python3 src/RimMandrake/rimflow/broadcast.py hi"),

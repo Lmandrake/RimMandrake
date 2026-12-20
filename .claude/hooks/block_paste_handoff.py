@@ -91,7 +91,8 @@ def offending(text):
         cmd = m.group(1).strip().lstrip("`").strip()
         # `!` also starts ordinary prose ("!important", "!= 3"); require something
         # that looks like a command — a path, an executable, or an env assignment.
-        if not re.match(r"^([A-Za-z_][A-Za-z0-9_]*=|\.?/|[A-Za-z][\w.-]*\s)", cmd):
+        bare = re.fullmatch(r"\s*!\s+[A-Za-z][\w.-]*\s*", raw)
+        if not bare and not re.match(r"^([A-Za-z_][A-Za-z0-9_]*=|\.?/|[A-Za-z][\w.-]*\s)", cmd):
             continue
         if any(p.search(cmd) for p in OWNERS_OWN):
             continue
