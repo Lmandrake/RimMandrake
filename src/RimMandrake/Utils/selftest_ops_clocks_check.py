@@ -121,6 +121,7 @@ check(OC.effective("ExecStart=/home/mandrake/ClaudeWork/python/py \\\n  /x/src/R
       "effective: a backslash-continued ExecStart keeps its continuation")
 
 # --- the pinned clause: deploy_dirty and the snapshot a checker uses when it cannot read the deploy
+from io import StringIO  # noqa: E402
 import json  # noqa: E402
 import shutil  # noqa: E402
 import subprocess  # noqa: E402
@@ -138,6 +139,10 @@ with tempfile.TemporaryDirectory() as tmp:
     rep = Path(tmp) / "dep"
     (rep / "src/RimMandrake").mkdir(parents=True)
     (rep / "src/RimMandrake/a.py").write_text("x = 1\n")
+    service = Path("src/RimMandrake/Utils/systemd/rm-example.service")
+    (rep / service).parent.mkdir(parents=True)
+    current_unit = ok_unit.replace(DEP, str(rep))
+    (rep / service).write_text(current_unit.replace("x.py", "old.py"))
     (rep / "notes.txt").write_text("n\n")
     git(tmp, "init", "-q", "-b", "main", str(rep))
     git(rep, "add", "src", "notes.txt")
@@ -187,6 +192,7 @@ with tempfile.TemporaryDirectory() as tmp:
           "judge_snapshot: a snapshot without head_on_origin is not taken as published")
     # the deploy commits locally: the taker records it off origin, and a checker holding the commit disproves it too
     (rep / "src/RimMandrake/a.py").write_text("x = 3\n")
+    (rep / service).write_text(current_unit)
     git(rep, "commit", "-q", "-am", "local")
     s_local = OC.take_snapshot(str(rep), snapf)
     check(s_local["head_on_origin"] is False and s_local["porcelain_src"] == [],
@@ -219,8 +225,32 @@ with tempfile.TemporaryDirectory() as tmp:
         check(r == [] and any("judged from snapshot" in n for n in notes),
               "check: an unreadable deploy is judged from the snapshot, and says so (%s %s)" % (r, notes))
 
-# 2026-12-19 16:29 PST: `check` run from a clone 2 commits behind the deploy printed 65 "installed text differs" FAILs
-# under a line naming the deploy's commit; the texts it compared were this clone's older folder, not the deploy's.
+    # 2026-12-19 16:29 PST: `check` run from a clone 2 commits behind the deploy printed 65 "installed text differs" FAILs
+    # under a line naming the deploy's commit; the texts it compared were this clone's older folder, not the deploy's.
+    # The checker is at c1. Only the deploy and the installed copy have the new ExecStart.
+    installed = Path(tmp) / "one-clock"
+    installed.mkdir()
+    shutil.copy(rep / service, installed)
+    checker_dir = (other / service).parent
+    one_clock = dict(conf, deploy=str(rep), clocks={"rm-example": "rm-example.timer"})
+
+    def systemctl(command, *args):
+        output = {"cat": current_unit, "is-enabled": "enabled", "list-units": ""}[command]
+        return subprocess.CompletedProcess([command, *args], 0, output, "")
+
+    with patch.dict(os.environ, {"RM_UNIT_INSTALL_DIR": str(installed)}), \
+            patch.object(OC, "load_conf", return_value=one_clock), patch.object(OC, "_sc", systemctl), \
+            patch.object(OC, "owned_timers", return_value={}), patch.object(OC, "HOST_UNIT_DIRS", {}), \
+            patch.object(OC, "HERE", checker_dir.parent), patch.object(OC, "UNIT_DIR", checker_dir), \
+            patch("sys.stdout", new_callable=StringIO) as report:
+        status = OC.main(["check"])
+    lines = report.getvalue().splitlines()
+    check(status == 1 and any("rm-example.service: installed text differs" in line for line in lines),
+          "check: the older checker sees drift against the installed deploy unit (%s)" % lines)
+    check(any(line.startswith("NOTE ") and "unit texts compared from %s at %s" % (other, head[:10]) in line
+              and s_local["head"][:10] in line for line in lines),
+          "check: the drift report identifies the checker as the source and names both commits (%s)" % lines)
+
 n = OC.folder_note("/c", "a" * 40, DEP, "b" * 40)
 check(n and "/c" in n and "aaaaaaaaaa" in n and "bbbbbbbbbb" in n,
       "check: unit texts read from a clone not at the deploy's commit say whose texts they are (%s)" % n)
