@@ -3,8 +3,8 @@
 Line: `RIMMANDRAKE_ASSESS_WHOLEGAME_ORCHESTRATOR_AND_LEARNING_LOOP`. Written 2026-12-19 by a read-only BENCH helper.
 The run under assessment is `~/hansolo/runs/WholeGame-20261220T001505Z` on Archmagi: one Fable 5.2 agent that orchestrates
 the whole game. WholeGame started eight runs. This page reads its stream file, the stream files of those eight runs, their
-`PROGRESS.md`, `NOTES.md`, `BAR_STATUS.md`, `GAMES.md` and `outbox/`. The design that follows from it is `boundary_draft.md`
-beside this page.
+`PROGRESS.md`, `NOTES.md`, `BAR_STATUS.md`, `GAMES.md` and `outbox/`. The design that follows from it is in `README.md`
+beside this page (built 2026-12-20; its page moved to HanSolo).
 
 The scripts that produced every figure are in the agent storage root, `scratch/assess_wholegame/` (`spend.py`, `analyze.py`,
 `eff.py`). The scripts are not committed. Each figure below names the file it was read from, so a reader can measure it again.
@@ -126,4 +126,4 @@ stopped them:
 The runs keep 4,071 lines of `NOTES.md` across 40 runs. 3 of those lines are tagged as lessons, and no program reads
 them into a later run. `~/hansolo/LESSONS.md` (168 lines) is not copied into a run, and `harness/run_CLAUDE.md` does not
 name it. `field_guide/` is copied into every run, but only by hand from RimMandrake on 12-16.
-`boundary_draft.md` designs the loop that closes this gap.
+The loop that closes this gap was built on 2026-12-20: `README.md` beside this page.
