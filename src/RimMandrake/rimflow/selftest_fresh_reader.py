@@ -199,6 +199,8 @@ def t_the_check_holds_on_a_review_record():
 def t_the_rule_is_in_every_brief():
     import fixer_rule
     import detached_helper as DH
+    assert "python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>..." in DH.FOOTER, (
+        "the detached footer lacks the fresh reader command")
     assert fixer_rule.READER_RULE in DH.FOOTER, "the footer every brief gets lacks the reader rule"
 
 

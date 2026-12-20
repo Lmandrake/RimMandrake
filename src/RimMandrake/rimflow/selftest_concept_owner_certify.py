@@ -40,6 +40,7 @@ EVENTS = {
                      why="the owner passed it", text="PASS on the owner's word"),
     "why_only": ev(2003, "2026-11-13T22:31:00Z", why="record this as an actual Pass"),
     "older": ev(2004, "2026-11-13T19:00:00Z", ownerSaid="Yes, record this as an actual Pass."),
+    "equal": ev(2009, VERDICT_AT, ownerSaid="Pass it."),
     "other_item": ev(2005, "2026-11-13T22:40:00Z", item="OTHER_ITEM", ownerSaid="Pass it."),
     "card": ev(2006, "2026-11-13T22:50:00Z", byCard="Foo coverage -> pass it as it stands"),
 }
@@ -125,6 +126,7 @@ def main():
                  ("(b) an agent's --per-ruling event", "OWNER:2002", "no ownerSaid or byCard"),
                  ("(b) an agent's --why event", "OWNER:2003", "no ownerSaid or byCard"),
                  ("(c) an owner event older than the last verdict", "OWNER:2004", "not newer than the last judge verdict"),
+                 ("(c) an owner event at the verdict time", "OWNER:2009", "not newer than the last judge verdict"),
                  ("(d) an owner event on another item", "OWNER:2005", "not this concept's item")]
         for name, ref, want in cases:
             got = CT.certify(d, ref, repo, emit=emit)
@@ -160,6 +162,7 @@ def main():
         for name, key, want in [("(b) per-ruling", "per_ruling", "no ownerSaid or byCard"),
                                 ("(b) why-only", "why_only", "no ownerSaid or byCard"),
                                 ("(c) older", "older", "not newer than the last judge verdict"),
+                                ("(c) equal timestamp", "equal", "not newer than the last judge verdict"),
                                 ("(d) other item", "other_item", "not this concept's item")]:
             forge(d, good, EVENTS[key])
             errs, _ = CT.gate(d, repo)

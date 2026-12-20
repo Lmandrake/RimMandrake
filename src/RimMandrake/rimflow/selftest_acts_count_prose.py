@@ -23,9 +23,10 @@ sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
 from rule_prose import is_rule_prose, warning  # noqa: E402
 FAILS = []
 
-N = r"(?:four|five|six|seven)"
+N = r"(?:four|five|six|seven|eight)"
 BAD = re.compile(
     r"\b(?:user|owner)['’]s %(n)s acts?\b"          # the user's four acts
+    r"|\b(?:user|owner) retains %(n)s acts\b"
     r"|\bhis %(n)s acts\b"                           # his five acts
     r"|\bthe %(n)s (?:owner |user )?acts\b"          # the four acts, the five owner acts
     r"|\b%(n)s acts (?:stay|that stay)\b"           # Only four acts stay with the user
@@ -87,7 +88,7 @@ def t_live_prose_spells_no_count_of_acts():
 def t_the_check_can_see():
     bad = ["Only four acts stay with the user.", "one of the user's five acts", "under the five-acts ruling",
            "his six acts", "the four acts that stay with the user", "FIVE_ACTS = (", "the five owner acts",
-           "a list of four acts"]
+           "a list of four acts", "The owner retains eight acts."]
     good = ["Only the user's acts stay with the user.", "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS",
             "two acts after a stop order", "seven changes are seven acts", "the user's acts (delegation_policy.md §2)",
             "Those five act only with fixedIdeo."]
