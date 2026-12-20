@@ -225,6 +225,9 @@ def delete_refusal(a: Path, now: float | None = None, log_dir=None) -> str:
     left = t0 + KEEP_DAYS * 86400 - (time.time() if now is None else now)
     if left > 0:
         return "%.1f days of %d are left" % (left / 86400, KEEP_DAYS)
+    for name, row in m["rows"].items():
+        if row["state"] in ("MOVING", "PARTIAL"):
+            return "%s move is unfinished (%s)" % (name, row["state"])
     n, who, why = calls(a, log_dir)
     if n is None:
         return "UNMEASURED: %s" % why

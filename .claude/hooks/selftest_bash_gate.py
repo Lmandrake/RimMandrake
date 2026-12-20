@@ -216,6 +216,13 @@ def t_a_crash_refuses_and_the_other_checks_finish(root, pool, settings):
     assert crash.stderr.replace(crash_line, "") == reason + "\n", crash.stderr
     refused = run_hook(gate, payload("git status --short", root), root, env)
     assert refused.returncode == 2 and refused.stderr == "Bash hook crashed: block_shared_tree_merge.py\n"
+    mixed = payload("git commit skills/trial/SKILL.md -m trial; pkill -f my_probe.py", root)
+    results = pre_rows(pool, hooks, mixed, root, env)
+    _, denial, warning, _ = combine(results)
+    assert warning and "pgrep-f-self" in denial
+    ordered = run_hook(gate, mixed, root, env)
+    assert ordered.returncode == 2
+    assert ordered.stderr == crash_line + warning + "\n" + denial + "\n", ordered.stderr
     broken.write_text(original)
     stage = bad_hooks / "block_blanket_git_stage.py"
     original = stage.read_text()
@@ -262,6 +269,7 @@ def t_local_activation_preserves_other_wiring(root, settings):
     else:
         raise AssertionError("trial enabled on Archmagi")
     assert json.loads(path.read_text()) == settings
+    indexed = git(checkout, "rev-parse", ":.claude/settings.json")
     trial.enable(checkout, host="SteveDesktop")
     active = json.loads(path.read_text())
     assert len(list(bash_checks(active))) == 1
@@ -277,7 +285,7 @@ def t_local_activation_preserves_other_wiring(root, settings):
     }
     assert git(checkout, "status", "--porcelain") == ""
     git(checkout, "add", "--", ".claude/settings.json")
-    assert json.loads(git(checkout, "show", ":.claude/settings.json")) == settings
+    assert git(checkout, "rev-parse", ":.claude/settings.json") == indexed, "indexed settings bytes changed"
     git(checkout, "reset", "--keep", next_main)
     assert json.loads(path.read_text())["showTurnDuration"] is True
     assert len(list(bash_checks(json.loads(path.read_text())))) == 1

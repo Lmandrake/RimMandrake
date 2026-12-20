@@ -88,22 +88,24 @@ def main():
     if payload.get("tool_name") != "Bash":
         return 0
 
-    reasons, notices = [], []
+    reasons, notices, ordered = [], [], []
     crashed = False
     for name, hide_stderr in CHECKS:
         try:
             reason, notice = decision(name, *run_check(name, raw, hide_stderr))
         except (Exception, SystemExit):
             crashed = True
-            reasons.append(f"Bash hook crashed: {name}.py")
+            ordered.append(f"Bash hook crashed: {name}.py")
             continue
         if reason:
             reasons.append(reason)
+            ordered.append(reason)
         if notice:
             notices.append(notice)
+            ordered.append(notice)
 
     if crashed:
-        print("\n".join(reasons + notices), file=sys.stderr)
+        print("\n".join(ordered), file=sys.stderr)
         return 2
     result = {}
     if reasons:

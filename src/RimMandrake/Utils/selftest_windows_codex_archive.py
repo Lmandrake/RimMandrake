@@ -100,6 +100,27 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_("delete")[0], 1)
         self.assertTrue(self.a.exists())
 
+    def test_delete_refuses_an_unfinished_move_after_a_week(self):
+        def interrupted(src, dst):
+            dst.mkdir(parents=True)
+            (src / "artpipe").rename(dst / "artpipe")
+            raise OSError("interrupted")
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(W.move(self.p, self.a, [".codex_workers"], interrupted), 1)
+        self.rec("ANSWERED")
+        later = time.time() + 8 * 86400
+        for state in ("PARTIAL", "MOVING"):
+            manifest = W.manifest(self.a)
+            manifest["rows"][".codex_workers"]["state"] = state
+            W.save(self.a, manifest)
+            with mock.patch.object(time, "time", return_value=later):
+                rc, out = self.run_("delete")
+            self.assertEqual(rc, 1, out)
+            self.assertIn("REFUSED", out)
+            self.assertIn(".codex_workers", out)
+            self.assertTrue((self.a / ".codex_workers/artpipe/w0/f").is_file())
+
     def test_a_blind_reader_is_unmeasured_never_zero(self):
         self.run_("move")
         self.rec("ANSWERED", t=time.time() - 30 * 86400)               # only calls from before the move

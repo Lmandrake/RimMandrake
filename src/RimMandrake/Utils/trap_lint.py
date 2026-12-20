@@ -78,7 +78,7 @@ def is_test(rel):
 def head_words(seg):
     """The words of one command segment from its command word on: env assignments and wrappers (sudo, timeout N,
     while, if, ...) dropped. A mention (grep pgrep notes.txt, echo, a path) keeps its own command word in front."""
-    words = seg.strip().split()
+    words = seg.split() if isinstance(seg, str) else seg
     i = 0
     while i < len(words):
         w = os.path.basename(words[i].strip("'\"").replace("\\", "/")).lower()
@@ -172,6 +172,9 @@ def _is_mktime(n):
 def py_hits(rel, src):
     """[(rule, line, text)] for one Python file's source."""
     tree = ast.parse(src, filename=rel)
+    if not ("mktime" in src or "pgrep" in src or "pkill" in src or "taskkill" in src.lower()
+            or len(TOPDEF.findall(src)) != len(set(TOPDEF.findall(src)))):
+        return []
     lines = src.splitlines()
     found = []
     docs = _docstring_ids(tree)
@@ -254,13 +257,10 @@ def lint(root, files=None, baseline=None):
             bad.append((rel, "%s: %s" % (type(e).__name__, e)))
             continue
         if rel.endswith(".py"):
-            cheap = ("mktime" in src or "pgrep" in src or "pkill" in src or "taskkill" in src.lower()
-                     or len(TOPDEF.findall(src)) != len(set(TOPDEF.findall(src))))
-            if cheap:
-                try:
-                    fails.extend((r, rel, ln, t) for r, ln, t in py_hits(rel, src))
-                except (SyntaxError, ValueError) as e:
-                    bad.append((rel, "does not parse: %s" % e))
+            try:
+                fails.extend((r, rel, ln, t) for r, ln, t in py_hits(rel, src))
+            except (SyntaxError, ValueError) as e:
+                bad.append((rel, "does not parse: %s" % e))
             if rel not in grandfathered and not rel.startswith(".claude/hooks/") and help_acts(src):
                 fails.append(("help-acts", rel, 0, "reads sys.argv, answers no --help, and writes or runs"))
         else:

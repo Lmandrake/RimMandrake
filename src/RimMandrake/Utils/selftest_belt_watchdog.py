@@ -98,6 +98,17 @@ def t_gather(tmp):
     os.makedirs(tpsd)
     kw = dict(bridge=True, player_log=log, win=game, br=br, hb_dir=hb, transient=trans,
               results=os.path.join(tmp, "none.jsonl"), runners=[], tps_dir=tpsd)
+    cold = dict(game, game=dict(game["game"], responding=False, age=60))
+    startup = dict(kw, win=cold, br={"error": "connecting"}, transient=tmp)
+    sigs = w.gather(**startup)
+    check("focused cold load tolerates an unresponsive window", w.compose(sigs)[0] == "HEALTHY", w.report(sigs))
+    with open(log, "w") as f:
+        f.write("QuestNode_TradeRequest exception\n" * w.LOOP_MIN_REPEATS)
+    sigs = w.gather(**startup)
+    check("cold load still detects an exception loop", w.compose(sigs)[1].startswith("player_log:")
+          and w.compose(sigs)[0] == "WEDGED", w.report(sigs))
+    with open(log, "w") as f:
+        f.write("ok\n")
     # BRIDGE_TPS_REGULAR_REPORT_1 (C3): a sustained-low record prints a WARN tps line and never moves the verdict
     sigs = w.gather(**dict(kw, runners=["win:9 situational_rerun.py"]))
     tp = [s for s in sigs if s.name == "tps"]

@@ -494,6 +494,8 @@ def gather(run_output=None, bridge=True, player_log=PLAYER_LOG, now=None, win=No
                             "starved unless Options > Run in background is on (game_focus.py checks it; never "
                             "focus-steal without RM_FOCUS_OPT_IN), "
                             "re-check in 2 min before killing anything"))
+        elif game.get("responding") is False and loading and game.get("age") is not None:
+            sigs.append(Sig("game", INFO, bits + " -- window not responding within cold-load budget"))
         elif game.get("responding") is False:
             sigs.append(Sig("game", WEDGED, bits + " -- window NOT RESPONDING while focused",
                             "Windows says hung: re-check in 2 min (a long event can do this), then kill by PID"))

@@ -11,7 +11,18 @@ import sys
 
 HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "block_trap_commands.py")
 
+ROUTES = {
+    "pgrep-f-self": "add -A",
+    "taskkill-im": "taskkill.exe /PID",
+    "wslenv-missing": "WSLENV=$WSLENV:VAR",
+    "tail-mnt": "stat -c %s",
+}
+
 RED = [
+    ("wslenv-missing", "RM_GAME_INSTANCE=b python.exe cli.py; echo WSLENV=RM_GAME_INSTANCE"),
+    ("wslenv-missing", 'A=1 python.exe -c "import sys"; echo WSLENV=A'),
+    ("wslenv-missing", "export WSLENV=A; WSLENV=B A=1 python.exe cli.py"),
+    ("wslenv-missing", "WSLENV=A A=1 python.exe cli.py; A=2 python.exe cli.py"),
     ("pgrep-f-self", "while pgrep -f my_probe.py; do sleep 2; done"),
     ("pgrep-f-self", "kill $(pgrep -f 'lane2/plant_faults[.]py' | head -1)"),
     ("pgrep-f-self", "pkill -f 'claude -p'"),
@@ -58,7 +69,7 @@ def main():
     bad = 0
     for rule, cmd in RED:
         rc, err = run(cmd)
-        ok = rc == 2 and rule in err and "trap-ok" in err
+        ok = rc == 2 and rule in err and ROUTES[rule] in err and "trap-ok" in err
         bad += not ok
         print("%s refuse %-15s %s%s" % ("PASS" if ok else "FAIL", rule, cmd, "" if ok else "  -> rc=%s %s" % (rc, err)))
     for cmd in GREEN:

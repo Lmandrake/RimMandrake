@@ -22,6 +22,7 @@ Only invocations are read: a mention (grep, echo, a path, a quoted note) passes.
 import json
 import os
 import re
+import shlex
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,10 +31,6 @@ import trap_lint  # noqa: E402
 
 OK_MARK = "# trap-ok:"
 ASSIGN = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)=")
-EXPORT = re.compile(r"(?:^|[;&|\n]\s*)export\s+((?:[A-Za-z_][A-Za-z0-9_]*=\S*\s*)+)")
-WSLENV_VAL = re.compile(r"\bWSLENV=(\"[^\"]*\"|'[^']*'|[^\s;&|]*)")
-EXPANSION = re.compile(r"\$\{[^}]*\}|\$WSLENV\b")
-
 ROUTE = {
     "pgrep-f-self": "add -A (pgrep -A -f <pat>, pkill -A -f <pat>), or wait on the PID you started",
     "taskkill-im": "kill one process: taskkill.exe /PID <pid> /F (a game: game_instance.py stop)",
@@ -43,13 +40,14 @@ ROUTE = {
 }
 
 
-def _crossing(command):
+def _crossing(value, inherited):
     names = set()
-    for raw in [os.environ.get("WSLENV", "")] + WSLENV_VAL.findall(command):
-        for part in EXPANSION.sub("", raw).split(":"):
-            m = re.match(r"[\"']*([A-Za-z_][A-Za-z0-9_]*)", part)
-            if m:
-                names.add(m.group(1))
+    for part in value.split(":"):
+        name = part.split("/", 1)[0]
+        if name == "$WSLENV":
+            names.update(inherited)
+        elif name:
+            names.add(name)
     return names
 
 
@@ -59,24 +57,42 @@ WSL_SIDE = {"WSLENV", "WSL_INTEROP", "WSL_DISTRO_NAME", "PATH"}   # read by WSL'
 def wslenv_missing(command):
     """Variables set for a Windows .exe in this command that WSLENV does not carry across."""
     command = trap_lint.strip_heredocs(command)
-    crossing = _crossing(command)
+    crossing = _crossing(os.environ.get("WSLENV", ""), set())
     exported = set()
     missing = []
+    # Keep common WSLENV expansions together across shell segment boundaries.
+    command = command.replace("${WSLENV:+$WSLENV:}", "$WSLENV:").replace("${WSLENV}", "$WSLENV")
     for seg in trap_lint.SEG_SPLIT.split(command):
-        m = EXPORT.search(seg)
-        if m:
-            exported |= {ASSIGN.match(w).group(1) for w in m.group(1).split() if ASSIGN.match(w)}
+        try:
+            words = shlex.split(seg, comments=True)
+        except ValueError:
+            words = seg.split()
+        if not words:
             continue
-        words = seg.strip().split()
-        set_here = {ASSIGN.match(w).group(1) for w in words[:len(words) - len(trap_lint.head_words(seg))]
-                    if ASSIGN.match(w)}
-        rest = trap_lint.head_words(seg)
+        exporting = words[0] == "export"
+        rest = [] if exporting else trap_lint.head_words(words)
+        prefix = words[1:] if exporting else words[:len(words) - len(rest)]
+        effective = crossing
+        set_here = set()
+        for word in prefix:
+            if not ASSIGN.match(word):
+                continue
+            name, value = word.split("=", 1)
+            set_here.add(name)
+            if name == "WSLENV":
+                effective = _crossing(value, effective)
+        if exporting:
+            exported.update(set_here)
+            crossing = effective
+            continue
         if not rest:
+            if "WSLENV" in os.environ or "WSLENV" in exported:
+                crossing = effective
             continue
         head = os.path.basename(rest[0].strip("'\"").replace("\\", "/")).lower()
         if not head.endswith(".exe") or head in ("wsl.exe",):
             continue
-        for n in sorted((set_here | exported) - crossing - WSL_SIDE):
+        for n in sorted((set_here | exported) - effective - WSL_SIDE):
             if n not in missing:
                 missing.append(n)
     return missing

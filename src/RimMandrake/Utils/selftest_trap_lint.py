@@ -119,6 +119,8 @@ def t_could_not_look_is_not_green():
     assert rc == 3, out
     rc, out = lint(tree({"src/broken.py": "import time\ntime.mktime(\n"}))
     assert rc == 3 and "COULD NOT LOOK src/broken.py" in out, out
+    rc, out = lint(tree({"src/plain.py": "def broken(\n"}))
+    assert rc == 3 and "COULD NOT LOOK src/plain.py" in out, out
 
 
 def t_real_tree_read_and_green():
