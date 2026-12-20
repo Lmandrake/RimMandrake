@@ -14,6 +14,7 @@ import tempfile
 import time
 import types
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -292,10 +293,18 @@ def t_a_just_landed_unit_text_waits_one_deployer_cycle():
     (sysd / "rm-new.service.d").mkdir()
     (sysd / "rm-new.service.d/a.conf").write_text(DROPIN, encoding="utf-8")
     git("add", "-A")
-    git("commit", "-qm", "new")
+    now = int(time.time())
+    recent = "@%d +0000" % (now - 15 * 60)
+    git("commit", "-qm", "new", GIT_AUTHOR_DATE=old, GIT_COMMITTER_DATE=recent)
     check(OC.deployer_period_s(OC.folder_units(sysd)) == 600, "the wait is read from the deployer's own timer")
-    got = OC.landed_within(1200, root=root)
+    got = OC.landed_within(1200, root=root, now=now)
     check(got == {"rm-new.service.d/a.conf"}, "only the folder files of a recent landing wait", got)
+    drift = probs[0].replace("rm-x.timer", "rm-new.service.d/a.conf")
+    with patch.multiple(OC, HERE=sysd.parent, UNIT_DIR=sysd):
+        r = DM.units_arm(lambda: [drift], now=now)
+    rd = json.loads((d / "units.json").read_text())
+    check(r == {"units": None} and rd["status"] == "ok" and rd["waiting"] == [drift],
+          "15 minutes after landing, drift still waits during the second 10-minute deployer period", (r, rd))
 
 
 def main():
