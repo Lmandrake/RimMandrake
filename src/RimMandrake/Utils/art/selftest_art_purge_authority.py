@@ -172,6 +172,9 @@ def test_cli():
     pe = events_for(L, s5, "purge")
     check(pe and pe[0].get("by_card") == CARD and pe[0].get("why") == "enact cauldron phase 2",
           "CLI records by_card and why on the purge event")
+    releases = [e for e in events_for(L, s5, "ruling") if e.get("releases") == "keep-cli"]
+    check(len(releases) == 1 and releases[0].get("why") == "enact cauldron phase 2",
+          "CLI records why on the keep release")
     s6 = picture(L, (1, 1, 200, 255), "cliper")
     rc, out = run(["purge", s6[:12], "--per-ruling", "ART_PURGE_WIRE_BY_CARD_FLAG_MISSING"])
     check(rc == 0 and L.Index().is_purged(s6), f"art.py purge --per-ruling succeeds (rc={rc})")

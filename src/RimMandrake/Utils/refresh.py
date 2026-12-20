@@ -583,6 +583,10 @@ def freeze(dump=None, by="", id_="", note="", known_damage="", why="", per_rulin
     if by not in ("owner", "conductor"):
         return entry, False
 
+    if not fp:
+        raise RuntimeError("cannot fingerprint the capture at %s — check manifest.json and defs/*.json "
+                           "before freezing." % dump)
+
     tampered = registry_tamper()
     if tampered:
         raise RuntimeError(

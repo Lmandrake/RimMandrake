@@ -263,6 +263,16 @@ def main():
         and "said" not in k for k in idx.protected(sc)),
         "CLI install links the live picture to its by-card owner keep")
 
+    ruling = "FORD_STONES_REDRAW_LOOK_LIKE_A_SMUDGE"
+    why = "applying his ruling to the CLI picture"
+    out = subprocess.run([sys.executable, str(HERE / "art.py"), "install", mod, "Things/Tank/Cli.png", sa,
+                          "--per-ruling", ruling, "--why", why], capture_output=True, text=True, env=os.environ)
+    idx = L.Index()
+    live = idx.live.get((mod, L.rel_key("Things/Tank/Cli.png")), {})
+    check(out.returncode == 0 and live.get("sha") == sa and live.get("why") == why and any(
+        k["id"] == live.get("ruling_id") and k.get("per_ruling") == ruling for k in idx.protected(sa)),
+        "CLI install records why on the live picture and per_ruling on its keep")
+
     import shutil
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"\n{'ALL PASS' if not FAILS else str(len(FAILS)) + ' FAIL'}")

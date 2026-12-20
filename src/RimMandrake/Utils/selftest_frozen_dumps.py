@@ -358,9 +358,19 @@ def t_the_conductor_window_may_freeze_as_its_act():
             except RuntimeError:
                 pass
         assert not notes, "a refused freeze wrote a digest note"
+        incomplete = _capture()
+        shutil.rmtree(os.path.join(incomplete, "defs"))
+        before = refresh.registry(strict=True)
+        try:
+            refresh.freeze(incomplete, by="conductor", why=why, per_ruling=R, note_writer=lambda *a: notes.append(a))
+            raise AssertionError("a manifest without defs became the official target")
+        except RuntimeError as exc:
+            assert "defs/*.json" in str(exc), str(exc)
+        assert not notes and refresh.registry(strict=True) == before, "an incomplete freeze recorded an act"
         e, wrote = refresh.freeze(_capture(), by="conductor", why=why, per_ruling=R,
                                   note_writer=lambda *a: notes.append(a))
         assert wrote and e["by"] == "conductor" and e["per_ruling"] == R, e
+        assert refresh.registry(strict=True)[-1].get("why") == why, "the registry lost the Conductor's reason"
         assert len(notes) == 1, "the Conductor's freeze wrote %d digest notes" % len(notes)
         def boom(*a):
             raise RuntimeError("note not written")
