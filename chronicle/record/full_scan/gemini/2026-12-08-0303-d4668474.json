@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-0303-d4668474",
+ "record_path": "conversations/2026-12-08-0303-d4668474.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:22:39-0800",
+   "seconds": 94.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b1e6b30aeff446f9a7c0d13c259b8f72f36d2152d3d43c5f833c4492a36048a7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"For a board that refreshes without asking, I recommend a scheduled republish to this same link every few minutes — say the word and I will set it up.\",\n      \"line\": 185\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The launcher is repaired and four router tickets are now running on Archmagi's own Gemini (four job units active, read at 9:58 PM PST).\",\n      \"line\": 246\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Well that's depressing. We spent my whole travel time sitting and doing nothing. Well the Work Desktop gemini Is running. Please make sure we're doing what we can, not just waiting In serial for no reason. Perhaps we can test or Investigate the pieces that have already landed?\",\n      \"line\": 338\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The four Gemini router tickets all finished and landed, and the next two in the chain started by themselves at about 10:30 PM PST.\",\n      \"line\": 499\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"router pipeline ticket status\",\n    \"stuck Gemini ticket launcher repair\",\n    \"Work Desktop worker failures\",\n    \"remote fleet board Artifact\",\n    \"overnight pipeline verification plan\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"So I'm remote still, on a browser In my hotel room. How might I be able to see FLEET_NOW.md from Archmagi here? Could you make It an Artifact perhaps?\",\n    \"line\": 162\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"I don't even know what you mean when you talk about climb, and climb one step. This Is your strange jargon again. Could you please try that last prompt again using binding language?\",\n      \"line\": 113\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Well that's depressing. We spent my whole travel time sitting and doing nothing. Well the Work Desktop gemini Is running. Please make sure we're doing what we can, not just waiting In serial for no reason. Perhaps we can test or Investigate the pieces that have already landed?\",\n      \"line\": 338\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Very little: the Work Desktop Gemini worker has landed 7 pieces of work out of 113 claims since it started on 2 December, and 2 out of about 45 in the last day.\",\n      \"line\": 463\n    }\n  ],\n  \"project_state\": \"All mod work is paused while the team finishes and verifies the new router pipeline (17 of 26 tickets done after fixing a stalled Gemini launcher and a broken start check), with the Work Desktop worker largely failing and five overnight workers running to pass all internal checks, test the router, and possibly resume one mod by morning.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "318e6f231038dc29df563981047c5689437a83f771316523091eda8ee78c40b8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "For a board that refreshes without asking, I recommend a scheduled republish to this same link every few minutes — say the word and I will set it up.",
+    "line": 185
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The launcher is repaired and four router tickets are now running on Archmagi's own Gemini (four job units active, read at 9:58 PM PST).",
+    "line": 246
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Well that's depressing. We spent my whole travel time sitting and doing nothing. Well the Work Desktop gemini Is running. Please make sure we're doing what we can, not just waiting In serial for no reason. Perhaps we can test or Investigate the pieces that have already landed?",
+    "line": 338
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The four Gemini router tickets all finished and landed, and the next two in the chain started by themselves at about 10:30 PM PST.",
+    "line": 499
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "router pipeline ticket status",
+   "stuck Gemini ticket launcher repair",
+   "Work Desktop worker failures",
+   "remote fleet board Artifact",
+   "overnight pipeline verification plan"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "So I'm remote still, on a browser In my hotel room. How might I be able to see FLEET_NOW.md from Archmagi here? Could you make It an Artifact perhaps?",
+   "line": 162
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I don't even know what you mean when you talk about climb, and climb one step. This Is your strange jargon again. Could you please try that last prompt again using binding language?",
+    "line": 113
+   },
+   {
+    "who": "user",
+    "text": "Well that's depressing. We spent my whole travel time sitting and doing nothing. Well the Work Desktop gemini Is running. Please make sure we're doing what we can, not just waiting In serial for no reason. Perhaps we can test or Investigate the pieces that have already landed?",
+    "line": 338
+   },
+   {
+    "who": "agent",
+    "text": "Very little: the Work Desktop Gemini worker has landed 7 pieces of work out of 113 claims since it started on 2 December, and 2 out of about 45 in the last day.",
+    "line": 463
+   }
+  ],
+  "project_state": "All mod work is paused while the team finishes and verifies the new router pipeline (17 of 26 tickets done after fixing a stalled Gemini launcher and a broken start check), with the Work Desktop worker largely failing and five overnight workers running to pass all internal checks, test the router, and possibly resume one mod by morning."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:22:39-0800",
+ "seconds": 94.0,
+ "state": "good"
+}

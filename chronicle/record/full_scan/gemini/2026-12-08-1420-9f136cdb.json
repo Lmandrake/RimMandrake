@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-1420-9f136cdb",
+ "record_path": "conversations/2026-12-08-1420-9f136cdb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:30:54-0800",
+   "seconds": 47.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f3b5374ba52a1c54c22ff5da16c6f864a59a99a751b492e98fa684d37f1ee986",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The new test is red on the parent and green on the fix. I'm running the related existing router tests now, then the live plan.\", \"line\": 39},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The router plan now makes a read-only read wait when Gemini has no free slot, and it names the full slots. Ticket `RIMMANDRAKE_FIX_ROUTER_PLAN_READS_WAIT_WHEN_GEMINI_FULL` is closed at `7afd8964dfd`.\", \"line\": 72}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"router plan Gemini slot waiting\",\n    \"Claude start pause handling\",\n    \"router acceptance and promise tests\",\n    \"live plan verification\",\n    \"detached RimMandrake helper ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"The new test is red on the parent and green on the fix. I'm running the related existing router tests now, then the live plan.\", \"line\": 39},\n    {\"who\": \"agent\", \"text\": \"The router plan now makes a read-only read wait when Gemini has no free slot, and it names the full slots. Ticket `RIMMANDRAKE_FIX_ROUTER_PLAN_READS_WAIT_WHEN_GEMINI_FULL` is closed at `7afd8964dfd`.\", \"line\": 72},\n    {\"who\": \"agent\", \"text\": \"- **Binds not seen live:** a bound tick that starts a read on Gemini when a slot frees has not been seen. It cannot be until you switch binds on.\", \"line\": 92}\n  ],\n  \"project_state\": \"The RimMandrake work-router pipeline was being fixed so Gemini-first read tasks wait when Gemini slots are full and honor Claude start pauses, with router binding still switched off while multi-machine worker lanes ran live.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6d17181ddba53294ead63dd9590961fd01c5dc82bfeb95fe5a125c767d30ac12",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The new test is red on the parent and green on the fix. I'm running the related existing router tests now, then the live plan.",
+    "line": 39
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The router plan now makes a read-only read wait when Gemini has no free slot, and it names the full slots. Ticket `RIMMANDRAKE_FIX_ROUTER_PLAN_READS_WAIT_WHEN_GEMINI_FULL` is closed at `7afd8964dfd`.",
+    "line": 72
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "router plan Gemini slot waiting",
+   "Claude start pause handling",
+   "router acceptance and promise tests",
+   "live plan verification",
+   "detached RimMandrake helper ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The new test is red on the parent and green on the fix. I'm running the related existing router tests now, then the live plan.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "The router plan now makes a read-only read wait when Gemini has no free slot, and it names the full slots. Ticket `RIMMANDRAKE_FIX_ROUTER_PLAN_READS_WAIT_WHEN_GEMINI_FULL` is closed at `7afd8964dfd`.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "- **Binds not seen live:** a bound tick that starts a read on Gemini when a slot frees has not been seen. It cannot be until you switch binds on.",
+    "line": 92
+   }
+  ],
+  "project_state": "The RimMandrake work-router pipeline was being fixed so Gemini-first read tasks wait when Gemini slots are full and honor Claude start pauses, with router binding still switched off while multi-machine worker lanes ran live."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:30:54-0800",
+ "seconds": 47.0,
+ "state": "good"
+}

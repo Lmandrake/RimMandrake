@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-2356-4de66cf2",
+ "record_path": "conversations/2026-12-07-2356-4de66cf2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:17:35-0800",
+   "seconds": 72.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "275f4ab54f8a0ac172aa32fa2615464cfd89a515050d362e5a01b54d9b441275",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"The output templates the pipeline components write should be exposed to binding language to avoid nonsense in their Freeform reports and their chosen words to report templated parameters. They should stand lone in terms of legibility later on to other processes and debuggers.\",\n   \"line\": 751\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Step 1 is built and on origin/main, with its setting off. I kept the setting off, because switching it on now would strand three tickets. Two more builders are running.\",\n   \"line\": 267\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Could we use less obscure words than \\\"could not look?\\\" Like maybe something that has to do with git or repos?\",\n   \"line\": 684\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Ok. It seems like the design is holding up. Let's ticket it out to Gemini and get going!\",\n   \"line\": 510\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"One-decider router plan\",\n  \"Outcome forms and escalation ladder\",\n  \"Ticketing pipeline work to Gemini\",\n  \"Binding language for output templates\",\n  \"Pipeline simulator and Warp study\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Remind me of the conversation. I am on my phone.\",\n  \"line\": 27\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Go ahead and build some now. I'm flying so do it well.\",\n   \"line\": 171\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Step 1 is built and on origin/main, with its setting off. I kept the setting off, because switching it on now would strand three tickets. Two more builders are running.\",\n   \"line\": 267\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The output templates the pipeline components write should be exposed to binding language to avoid nonsense in their Freeform reports and their chosen words to report templated parameters. They should stand lone in terms of legibility later on to other processes and debuggers.\",\n   \"line\": 751\n  }\n ],\n \"project_state\": \"The project's automated agent pipeline was being consolidated under a streamlined one-decider router plan, with core pieces for fact-based outcome forms, ticket-lane binding (still switched off pending a bundle fix), and cross-provider escalation landed on main while a wave of follow-up pipeline tickets, a simulator update, and a Warp comparison study were dispatched to Gemini.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "eeb0d824b9c872418708881d084cfe03c532385331b3099354488f0d58463092",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The output templates the pipeline components write should be exposed to binding language to avoid nonsense in their Freeform reports and their chosen words to report templated parameters. They should stand lone in terms of legibility later on to other processes and debuggers.",
+    "line": 751
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Step 1 is built and on origin/main, with its setting off. I kept the setting off, because switching it on now would strand three tickets. Two more builders are running.",
+    "line": 267
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Could we use less obscure words than \"could not look?\" Like maybe something that has to do with git or repos?",
+    "line": 684
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Ok. It seems like the design is holding up. Let's ticket it out to Gemini and get going!",
+    "line": 510
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "One-decider router plan",
+   "Outcome forms and escalation ladder",
+   "Ticketing pipeline work to Gemini",
+   "Binding language for output templates",
+   "Pipeline simulator and Warp study"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Remind me of the conversation. I am on my phone.",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Go ahead and build some now. I'm flying so do it well.",
+    "line": 171
+   },
+   {
+    "who": "agent",
+    "text": "Step 1 is built and on origin/main, with its setting off. I kept the setting off, because switching it on now would strand three tickets. Two more builders are running.",
+    "line": 267
+   },
+   {
+    "who": "user",
+    "text": "The output templates the pipeline components write should be exposed to binding language to avoid nonsense in their Freeform reports and their chosen words to report templated parameters. They should stand lone in terms of legibility later on to other processes and debuggers.",
+    "line": 751
+   }
+  ],
+  "project_state": "The project's automated agent pipeline was being consolidated under a streamlined one-decider router plan, with core pieces for fact-based outcome forms, ticket-lane binding (still switched off pending a bundle fix), and cross-provider escalation landed on main while a wave of follow-up pipeline tickets, a simulator update, and a Warp comparison study were dispatched to Gemini."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:17:35-0800",
+ "seconds": 72.0,
+ "state": "good"
+}

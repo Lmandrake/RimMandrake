@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1941-08709deb",
+ "record_path": "conversations/2026-12-07-1941-08709deb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:12:11-0800",
+   "seconds": 114.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "12fbd5f55590af2e1244f8a01d96eb7774002f62000d171476fd836d2c95f321",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Recorded as your ruling: the Stop hold now on all three harnesses, and tool-call guards added one by one as a harm is seen. I am writing it into the hooks section of the design page now and filing the build of the Stop hold.\", \"line\": 349},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"| Idle tick and page cadence | Four fixes: the test relation kept between ticks, one batched git call in place of one git process per path, and two follow-ups (12:31 and 12:48 PM) | Edits in two files, in progress. It was working on the codebase page. |\", \"line\": 630},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"No, I'd like it closed sooner so we can get to work on much more than waiting for just these items. This is wasting our time. How soon will the 22m and 28m jobs last? I don't want to throw away their work, but NO, no more items!\", \"line\": 580},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I have read the whole grid: hooks work on all three harnesses in headless runs, so the doubt that held your ruling on the hook options is gone. The source is `D:\\\\Luke\\\\dev\\\\Dispatch\\\\docs\\\\research\\\\2026-12-07-hooks-across-harnesses\\\\FINDINGS.md` (124 runs on Claude Code, Codex CLI and agy).\", \"line\": 317}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 85,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"Idle pipeline CPU load profiling\",\n  \"Hooks results and one-decider design\",\n  \"Account quotas and Gemini routing\",\n  \"Machine reboots and pipeline shutdown\",\n  \"Conductor window pinning fix\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I will be leaving around 3pm, I'm not going yet. But we should wrap up our design work here and get everything to a tidy situation, so I can reboot the machine before 2pm.\",\n  \"line\": 422\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"We also will be rebooting Windows today. I will be leaving for a business trip until Thursday, so I want this system to be in as healthy a state as possible before I go in ~3 hours.\", \"line\": 234},\n  {\"who\": \"agent\", \"text\": \"Two workers are now running on the biggest CPU consumers. The corrected ranking, from the CPU each unit consumed over the last hour, shows where the load goes with barely any work on: an average of 5.7 cores. [measured]\", \"line\": 270},\n  {\"who\": \"user\", \"text\": \"That's NOT a ticket. Just do it.\", \"line\": 671}\n ],\n \"project_state\": \"Game mod work is paused while Lukas prepares the multi-machine pipeline for a pre-trip reboot, having finalized the one-decider design with cross-harness hooks (v0.2.0), rebooted SteveDesktop, landed initial idle-CPU fixes, and closed the pipeline to new starts while two Sonnet workers finish.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "88295ab3e2a70f6380fc3561181e2d80ecfa049600ea9cb6b6e52d7dccd01bdf",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Recorded as your ruling: the Stop hold now on all three harnesses, and tool-call guards added one by one as a harm is seen. I am writing it into the hooks section of the design page now and filing the build of the Stop hold.",
+    "line": 349
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "| Idle tick and page cadence | Four fixes: the test relation kept between ticks, one batched git call in place of one git process per path, and two follow-ups (12:31 and 12:48 PM) | Edits in two files, in progress. It was working on the codebase page. |",
+    "line": 630
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "No, I'd like it closed sooner so we can get to work on much more than waiting for just these items. This is wasting our time. How soon will the 22m and 28m jobs last? I don't want to throw away their work, but NO, no more items!",
+    "line": 580
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I have read the whole grid: hooks work on all three harnesses in headless runs, so the doubt that held your ruling on the hook options is gone. The source is `D:\\Luke\\dev\\Dispatch\\docs\\research\\2026-12-07-hooks-across-harnesses\\FINDINGS.md` (124 runs on Claude Code, Codex CLI and agy).",
+    "line": 317
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Idle pipeline CPU load profiling",
+   "Hooks results and one-decider design",
+   "Account quotas and Gemini routing",
+   "Machine reboots and pipeline shutdown",
+   "Conductor window pinning fix"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I will be leaving around 3pm, I'm not going yet. But we should wrap up our design work here and get everything to a tidy situation, so I can reboot the machine before 2pm.",
+   "line": 422
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We also will be rebooting Windows today. I will be leaving for a business trip until Thursday, so I want this system to be in as healthy a state as possible before I go in ~3 hours.",
+    "line": 234
+   },
+   {
+    "who": "agent",
+    "text": "Two workers are now running on the biggest CPU consumers. The corrected ranking, from the CPU each unit consumed over the last hour, shows where the load goes with barely any work on: an average of 5.7 cores. [measured]",
+    "line": 270
+   },
+   {
+    "who": "user",
+    "text": "That's NOT a ticket. Just do it.",
+    "line": 671
+   }
+  ],
+  "project_state": "Game mod work is paused while Lukas prepares the multi-machine pipeline for a pre-trip reboot, having finalized the one-decider design with cross-harness hooks (v0.2.0), rebooted SteveDesktop, landed initial idle-CPU fixes, and closed the pipeline to new starts while two Sonnet workers finish."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:12:11-0800",
+ "seconds": 114.9,
+ "state": "good"
+}

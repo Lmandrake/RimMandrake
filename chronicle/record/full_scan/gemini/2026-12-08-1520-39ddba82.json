@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-1520-39ddba82",
+ "record_path": "conversations/2026-12-08-1520-39ddba82.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:35:27-0800",
+   "seconds": 63.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e5721e20497080e9123ccde2b6e6686a1727db1cd625efe6446a18b387c93286",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"scheduled daily findings judge run\",\n    \"FlowWorks test harness failure triage\",\n    \"findings fold contradictions review\",\n    \"regrade noise guard check\",\n    \"evidence metrics recording and publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I merged all 7 new findings into the open FlowWorks harness item. Nothing needed reopening, the regrade step is stopped, and the run is published as `e1d1bc0844`.\",\n      \"line\": 96\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"X7 and S5 are rows that did not fail in the 03:37Z run. I put X7 in the same item on the guess that its failure also comes from the out-of-sync start [guess ~70%].\",\n      \"line\": 98\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"JUDGED new=7 contradictions=19 again=0 decided=7 spawned=0 memory=0 regraded=0 published=e1d1bc0844a0ffe4af75cd03aef7a282dde85bbc\",\n      \"line\": 104\n    }\n  ],\n  \"project_state\": \"The project's automated daily findings pipeline is running smoothly with regrading paused after 31 quiet days, while seven new FlowWorks test-harness failures from an out-of-sync test site remain tracked under an existing open repair item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b5e877a5d6d1186cb7bcaacc5cb653f49b0fb63a685a1298c3901b62e92a314b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "scheduled daily findings judge run",
+   "FlowWorks test harness failure triage",
+   "findings fold contradictions review",
+   "regrade noise guard check",
+   "evidence metrics recording and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I merged all 7 new findings into the open FlowWorks harness item. Nothing needed reopening, the regrade step is stopped, and the run is published as `e1d1bc0844`.",
+    "line": 96
+   },
+   {
+    "who": "agent",
+    "text": "X7 and S5 are rows that did not fail in the 03:37Z run. I put X7 in the same item on the guess that its failure also comes from the out-of-sync start [guess ~70%].",
+    "line": 98
+   },
+   {
+    "who": "agent",
+    "text": "JUDGED new=7 contradictions=19 again=0 decided=7 spawned=0 memory=0 regraded=0 published=e1d1bc0844a0ffe4af75cd03aef7a282dde85bbc",
+    "line": 104
+   }
+  ],
+  "project_state": "The project's automated daily findings pipeline is running smoothly with regrading paused after 31 quiet days, while seven new FlowWorks test-harness failures from an out-of-sync test site remain tracked under an existing open repair item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:35:27-0800",
+ "seconds": 63.8,
+ "state": "good"
+}

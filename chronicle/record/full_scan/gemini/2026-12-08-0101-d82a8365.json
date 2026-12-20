@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-0101-d82a8365",
+ "record_path": "conversations/2026-12-08-0101-d82a8365.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:19:16-0800",
+   "seconds": 55.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a3fcd71035ed4771ddfb3c3785f94a5841ce960d6e919487f6bf03a6286ec4ac",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Change:** the record now comes from the exit status, who ended the run, the ticket's state and closer, the landed sha, and unlanded work in the clone. It also carries a LEFT OPEN note and any unanswered `rimflow file` or `spawn` refusal.\", \"line\": 70},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The launcher's end step now writes one hand-off record for every detached run, built from facts. Landed as `aa64c304696` on origin/main, and the direct line is closed.\", \"line\": 67}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"detached run end hand-off records\",\n  \"detached_helper.py finish step fix\",\n  \"handoff_routes.json routing table\",\n  \"selftest_detached_end_record.py regression tests\",\n  \"fresh read code review\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red first: run it against today's `detached_helper.py` (my change set aside), then with the change.\",\n   \"line\": 37\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The launcher's end step now writes one hand-off record for every detached run, built from facts. Landed as `aa64c304696` on origin/main, and the direct line is closed. No real run has ended since the landing, so I have not seen a live record.\",\n   \"line\": 67\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Fresh read:** sealed. It found two test gaps and repaired them in `7667653e2e7`, which is also landed.\",\n   \"line\": 74\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline was actively refining its detached-run hand-off recording and routing machinery, with an autonomous helper landing fact-based end records and selftests on origin/main while awaiting a live detached run to observe the change in action.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "15ac3e64d932e7b3ea38fc36c0b737968a464c8a52ed6e58eec8bf327ee5b244",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Change:** the record now comes from the exit status, who ended the run, the ticket's state and closer, the landed sha, and unlanded work in the clone. It also carries a LEFT OPEN note and any unanswered `rimflow file` or `spawn` refusal.",
+    "line": 70
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The launcher's end step now writes one hand-off record for every detached run, built from facts. Landed as `aa64c304696` on origin/main, and the direct line is closed.",
+    "line": 67
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "detached run end hand-off records",
+   "detached_helper.py finish step fix",
+   "handoff_routes.json routing table",
+   "selftest_detached_end_record.py regression tests",
+   "fresh read code review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red first: run it against today's `detached_helper.py` (my change set aside), then with the change.",
+    "line": 37
+   },
+   {
+    "who": "agent",
+    "text": "The launcher's end step now writes one hand-off record for every detached run, built from facts. Landed as `aa64c304696` on origin/main, and the direct line is closed. No real run has ended since the landing, so I have not seen a live record.",
+    "line": 67
+   },
+   {
+    "who": "agent",
+    "text": "- **Fresh read:** sealed. It found two test gaps and repaired them in `7667653e2e7`, which is also landed.",
+    "line": 74
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline was actively refining its detached-run hand-off recording and routing machinery, with an autonomous helper landing fact-based end records and selftests on origin/main while awaiting a live detached run to observe the change in action."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:19:16-0800",
+ "seconds": 55.0,
+ "state": "good"
+}

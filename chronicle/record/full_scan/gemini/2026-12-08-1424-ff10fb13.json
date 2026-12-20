@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-1424-ff10fb13",
+ "record_path": "conversations/2026-12-08-1424-ff10fb13.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:33:25-0800",
+   "seconds": 72.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "16a21bf52d7540b4ba7856fa34258331a71510c72910dafffc4879f5df91f688",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"I'm adding a duplicate-name check to `tool_metadata` and a refusal in `build.py`, with a selftest that reads red on a planted duplicate.\",\n   \"line\": 527\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Green, including the planted duplicate. Registering the test, running the touched build selftests, and publishing.\",\n   \"line\": 535\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"A tool named `jawa/render_state` already exists in the companion; the duplicate name stopped the whole companion from registering. Finding the existing one.\",\n   \"line\": 487\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Both tickets in the bundle are fixed, proven live on ArchSmall (RimWorld 1.7.5028) and closed.\",\n   \"line\": 644\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 95,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimWorld 1.7 main-thread colonist reads\",\n  \"Waylith screenshot timeout diagnosis\",\n  \"RimBridge companion duplicate-name guard\",\n  \"ArchSmall live proof verification\",\n  \"Pipeline selftest repairs and reviews\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The sole ## Lukas turn is a detached-helper launch brief written by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Game content is paused for pipeline repair; this ticket is pipeline harness, so it goes on. Checking whether Pyrelands' site fixture would hit the same refusal next.\",\n   \"line\": 136\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The ticket was partly wrong.** Steve1 timed out the same way, and Steve2 wrote six captures on 2026-12-07 at 08:11. The custom save-folder theory is false: the bridge and RimWorld build the screenshot path the same way, and ArchSmall uses a custom folder and writes captures.\",\n   \"line\": 654\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The independent reviews of my changes made seven repairs (938563f4874, b4e0ccb2e06). I filed four lessons, stopped ArchSmall as I found it, and both games are free.\",\n   \"line\": 665\n  }\n ],\n \"project_state\": \"Game content work (including Pyrelands) is paused while autonomous RimMandrake agents repair and harden the automated testing pipeline and RimBridge companion tools for RimWorld 1.7 (Waylith) across the Archmagi and SteveDesktop test machines.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "223035eefebc4610aa45e0b729a65683d00dd0260a5c1f76cf77022a6faaffd5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I'm adding a duplicate-name check to `tool_metadata` and a refusal in `build.py`, with a selftest that reads red on a planted duplicate.",
+    "line": 527
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Green, including the planted duplicate. Registering the test, running the touched build selftests, and publishing.",
+    "line": 535
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A tool named `jawa/render_state` already exists in the companion; the duplicate name stopped the whole companion from registering. Finding the existing one.",
+    "line": 487
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Both tickets in the bundle are fixed, proven live on ArchSmall (RimWorld 1.7.5028) and closed.",
+    "line": 644
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "RimWorld 1.7 main-thread colonist reads",
+   "Waylith screenshot timeout diagnosis",
+   "RimBridge companion duplicate-name guard",
+   "ArchSmall live proof verification",
+   "Pipeline selftest repairs and reviews"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole ## Lukas turn is a detached-helper launch brief written by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Game content is paused for pipeline repair; this ticket is pipeline harness, so it goes on. Checking whether Pyrelands' site fixture would hit the same refusal next.",
+    "line": 136
+   },
+   {
+    "who": "agent",
+    "text": "- **The ticket was partly wrong.** Steve1 timed out the same way, and Steve2 wrote six captures on 2026-12-07 at 08:11. The custom save-folder theory is false: the bridge and RimWorld build the screenshot path the same way, and ArchSmall uses a custom folder and writes captures.",
+    "line": 654
+   },
+   {
+    "who": "agent",
+    "text": "The independent reviews of my changes made seven repairs (938563f4874, b4e0ccb2e06). I filed four lessons, stopped ArchSmall as I found it, and both games are free.",
+    "line": 665
+   }
+  ],
+  "project_state": "Game content work (including Pyrelands) is paused while autonomous RimMandrake agents repair and harden the automated testing pipeline and RimBridge companion tools for RimWorld 1.7 (Waylith) across the Archmagi and SteveDesktop test machines."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:33:25-0800",
+ "seconds": 72.5,
+ "state": "good"
+}

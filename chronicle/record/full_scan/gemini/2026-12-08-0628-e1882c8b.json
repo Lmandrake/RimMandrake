@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-0628-e1882c8b",
+ "record_path": "conversations/2026-12-08-0628-e1882c8b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:25:17-0800",
+   "seconds": 54.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0e6003beb95e7885c9be054afca756cf5055154828b4d8b4b2afd3f11597ecde",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Operations fleet stop alarm triage\",\n  \"account runway and burn analysis\",\n  \"pager triggers check\",\n  \"token-blind parent item note\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796711263]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I worked the one alarm, FLEET_STOP_NEAR on `accounts.fleet_stop_h`, and filed no item. I put the note on the parent item `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`. The pager triggers ran first: 5 of 5 read, and no page failed to leave.\",\n   \"line\": 194\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **Is it real?** Yes. The reading is MEASURED. Fleet burn is 0.94%/h, all of it on steven, and `fleet_stop_h` reads 3.25 h, so the stop is at about 09:39Z.\",\n   \"line\": 196\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The note carries no account, figure or runway words, because the blind roles read that item.\",\n   \"line\": 201\n  }\n ],\n \"project_state\": \"The project's automated RimFlow pipeline is running headless Operations alarm triage under tight account budgets, with Lukas and system at their 1% limits, Codex below its leave line, and steven approaching a scheduled 30% hold in 3.25 hours that will pause the fleet for about 4.3 hours to protect its 0.88 runway.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7ae93bfe28a5a97b09a9e0403028ba52bbf93b7cf9bcba4d1e1447eded89f11f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Operations fleet stop alarm triage",
+   "account runway and burn analysis",
+   "pager triggers check",
+   "token-blind parent item note"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796711263]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I worked the one alarm, FLEET_STOP_NEAR on `accounts.fleet_stop_h`, and filed no item. I put the note on the parent item `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`. The pager triggers ran first: 5 of 5 read, and no page failed to leave.",
+    "line": 194
+   },
+   {
+    "who": "agent",
+    "text": "1. **Is it real?** Yes. The reading is MEASURED. Fleet burn is 0.94%/h, all of it on steven, and `fleet_stop_h` reads 3.25 h, so the stop is at about 09:39Z.",
+    "line": 196
+   },
+   {
+    "who": "agent",
+    "text": "The note carries no account, figure or runway words, because the blind roles read that item.",
+    "line": 201
+   }
+  ],
+  "project_state": "The project's automated RimFlow pipeline is running headless Operations alarm triage under tight account budgets, with Lukas and system at their 1% limits, Codex below its leave line, and steven approaching a scheduled 30% hold in 3.25 hours that will pause the fleet for about 4.3 hours to protect its 0.88 runway."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:25:17-0800",
+ "seconds": 54.6,
+ "state": "good"
+}

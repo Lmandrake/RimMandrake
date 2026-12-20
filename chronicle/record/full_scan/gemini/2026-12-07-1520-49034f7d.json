@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1520-49034f7d",
+ "record_path": "conversations/2026-12-07-1520-49034f7d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:02:15-0800",
+   "seconds": 76.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "89818c66b70b671dd864546acfeb16e68f1183b3b9f72299111b8f69f98cff68",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Pyrelands' live test scripts still use settings and job names that moved to the Ignition mod (the wind-fire setting, the old step-away-from-fire job, the firefoam sprayer scene). Those tests fail every time, whatever the mod does.\", \"line\": 145},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Today's findings judging is done and published as 158c1230ce.\", \"line\": 141}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"daily findings fold triage\",\n    \"Pyrelands test failure classification\",\n    \"Ignition handoff stale test scripts\",\n    \"FlowWorks harness finding merges\",\n    \"regrade check and evidence metrics\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Judging the Pyrelands reds: Pyrelands 0.3.0 is at in-game acceptance after its handoff to Ignition, so I'm sorting stale-chain reds (features moved to Ignition) from rows in the live table.\",\n      \"line\": 88\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands' live test scripts still use settings and job names that moved to the Ignition mod (the wind-fire setting, the old step-away-from-fire job, the firefoam sprayer scene). Those tests fail every time, whatever the mod does.\",\n      \"line\": 145\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"JUDGED new=26 contradictions=19 again=0 decided=26 spawned=1 memory=0 regraded=0 published=158c1230ce\",\n      \"line\": 154\n    }\n  ],\n  \"project_state\": \"An automated daily findings-judge pipeline is running cleanly while Pyrelands 0.3.0 sits in in-game acceptance after handing features off to Ignition, FlowWorks has an open test-harness state issue, and the regrade tool remains stopped after 31 days.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e3e9fa8bbba0488ab99a9847e39b897bd90ac3f1def365e0640694fef8397576",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Pyrelands' live test scripts still use settings and job names that moved to the Ignition mod (the wind-fire setting, the old step-away-from-fire job, the firefoam sprayer scene). Those tests fail every time, whatever the mod does.",
+    "line": 145
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Today's findings judging is done and published as 158c1230ce.",
+    "line": 141
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "daily findings fold triage",
+   "Pyrelands test failure classification",
+   "Ignition handoff stale test scripts",
+   "FlowWorks harness finding merges",
+   "regrade check and evidence metrics"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the findings judge, a scheduled `claude -p` run on BENCH's clone (rm-findings-judge.timer).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Judging the Pyrelands reds: Pyrelands 0.3.0 is at in-game acceptance after its handoff to Ignition, so I'm sorting stale-chain reds (features moved to Ignition) from rows in the live table.",
+    "line": 88
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands' live test scripts still use settings and job names that moved to the Ignition mod (the wind-fire setting, the old step-away-from-fire job, the firefoam sprayer scene). Those tests fail every time, whatever the mod does.",
+    "line": 145
+   },
+   {
+    "who": "agent",
+    "text": "JUDGED new=26 contradictions=19 again=0 decided=26 spawned=1 memory=0 regraded=0 published=158c1230ce",
+    "line": 154
+   }
+  ],
+  "project_state": "An automated daily findings-judge pipeline is running cleanly while Pyrelands 0.3.0 sits in in-game acceptance after handing features off to Ignition, FlowWorks has an open test-harness state issue, and the regrade tool remains stopped after 31 days."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:02:15-0800",
+ "seconds": 76.0,
+ "state": "good"
+}

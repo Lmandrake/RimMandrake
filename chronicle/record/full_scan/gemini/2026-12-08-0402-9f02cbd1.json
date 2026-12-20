@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-0402-9f02cbd1",
+ "record_path": "conversations/2026-12-08-0402-9f02cbd1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:23:38-0800",
+   "seconds": 58.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "439352128b06b93a5d47684e29f0cda61160df1b416ba05a4799ed8bc43e1314",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- Four nightly selftests are red, and the red-test fixer has each one. The earliest is due 2026-12-09 13:00Z.\",\n      \"line\": 60\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor scheduled check\",\n    \"Rulings to ledger ticket audit\",\n    \"Account runway and quota monitoring\",\n    \"Open incidents and canon check\",\n    \"FlowWorks moat-walker unclassed test runs\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796702495]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I ran the 20:00 scheduled check at 20:05 PST and added the report to `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`. Nothing needed fixing and I filed no tickets.\",\n      \"line\": 48\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- New runs stop in about 4 h, when steven reaches its 30% line. They start again Tuesday 06:00 PST, when the line drops to 20%. [guess ~80%: the 4 h is the dashboard's projection]\",\n      \"line\": 59\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The background lookup has finished, and it confirms the rulings check. All 38 items named by today's rulings are in the ledger: 28 done, 3 being worked and 7 waiting to start. No ruling lacks a ticket, so the log entry stays as written.\",\n      \"line\": 80\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is in good order with no canon contradictions, all recent user rulings tracked in the ledger, and all nine open incidents owned, though four nightly selftests are red, two FlowWorks moat-walker test runs await user review, and low account quotas will pause new runs in about four hours.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cdb4569242d26a7126342d601f79b45c97e56fb745f221d118e83abead87835a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Four nightly selftests are red, and the red-test fixer has each one. The earliest is due 2026-12-09 13:00Z.",
+    "line": 60
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor scheduled check",
+   "Rulings to ledger ticket audit",
+   "Account runway and quota monitoring",
+   "Open incidents and canon check",
+   "FlowWorks moat-walker unclassed test runs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796702495]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I ran the 20:00 scheduled check at 20:05 PST and added the report to `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`. Nothing needed fixing and I filed no tickets.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "- New runs stop in about 4 h, when steven reaches its 30% line. They start again Tuesday 06:00 PST, when the line drops to 20%. [guess ~80%: the 4 h is the dashboard's projection]",
+    "line": 59
+   },
+   {
+    "who": "agent",
+    "text": "The background lookup has finished, and it confirms the rulings check. All 38 items named by today's rulings are in the ledger: 28 done, 3 being worked and 7 waiting to start. No ruling lacks a ticket, so the log entry stays as written.",
+    "line": 80
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is in good order with no canon contradictions, all recent user rulings tracked in the ledger, and all nine open incidents owned, though four nightly selftests are red, two FlowWorks moat-walker test runs await user review, and low account quotas will pause new runs in about four hours."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:23:38-0800",
+ "seconds": 58.5,
+ "state": "good"
+}

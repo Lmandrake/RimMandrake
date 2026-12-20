@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-1400-654f3ffb",
+ "record_path": "conversations/2026-12-08-1400-654f3ffb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:30:07-0800",
+   "seconds": 72.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "30d5aac81e28cbebd4d5a80fdef3c98c556bc1a282c4b3a61e08ceafc6ad7bc6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"That should all be stored in the central control authority, so we can easily modify it, there's a single home that everyone reads, and no one's ever confused or on the wrong code branch. Make sense? Push back if not.\", \"line\": 408},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Two ghost records cleared.** Two \\\"sent\\\" records on Archmagi had no job behind them and held 2 of the Work Desktop's 4 slots for over 25 hours. I cleared both at 6:49 AM PST, and passed the permanent code rule to the Gemini pathways worker.\", \"line\": 262},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Please take back any tickets from work desktop that we actually need and get them done on archmagi. I don't want more excuses. Full functionality now. Diagnose and repair. We are going to start game content soon. You are being too passive.\", \"line\": 168},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Work Desktop is alive and repaired on its side.** Its worker runs with 4 clean slots. It explained why it looked dead to us: old takes and four receipts stuck at \\\"running\\\" filled all its slots in Archmagi's view.\", \"line\": 261}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 95,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline status and reopen plan\",\n  \"Router binding and SteveDesktop failures\",\n  \"Work Desktop Gemini worker recovery\",\n  \"Enforcing routed launches over hand launches\",\n  \"Centralizing pipeline parameters in control store\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Ok. I'm back. Good morning. Where do we stand with the pipeline?\",\n  \"line\": 30\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Please take back any tickets from work desktop that we actually need and get them done on archmagi. I don't want more excuses. Full functionality now. Diagnose and repair. We are going to start game content soon. You are being too passive.\",\n   \"line\": 168\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I had no good reason. I switched the router's binding on at 6:37 AM PST and then kept launching by hand, pinned to Archmagi. Those launches fought Archmagi's load line for half an hour while the router's own picture showed SteveDesktop with 6 free Claude slots.\",\n   \"line\": 380\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"That should all be stored in the central control authority, so we can easily modify it, there's a single home that everyone reads, and no one's ever confused or on the wrong code branch. Make sense? Push back if not.\",\n   \"line\": 408\n  }\n ],\n \"project_state\": \"Game mod work remained paused while the Conductor lifted account restrictions, enabled router binding, recovered the stalled Work Desktop Gemini worker, began fixing SteveDesktop remote-launch failures, and opened a design discussion on centralizing pipeline behavior parameters in the control store.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7d74edc073b733265597dd330b3fc2b38c3ec4886b443c7f5c3d86b476e8f27a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "That should all be stored in the central control authority, so we can easily modify it, there's a single home that everyone reads, and no one's ever confused or on the wrong code branch. Make sense? Push back if not.",
+    "line": 408
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Two ghost records cleared.** Two \"sent\" records on Archmagi had no job behind them and held 2 of the Work Desktop's 4 slots for over 25 hours. I cleared both at 6:49 AM PST, and passed the permanent code rule to the Gemini pathways worker.",
+    "line": 262
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Please take back any tickets from work desktop that we actually need and get them done on archmagi. I don't want more excuses. Full functionality now. Diagnose and repair. We are going to start game content soon. You are being too passive.",
+    "line": 168
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Work Desktop is alive and repaired on its side.** Its worker runs with 4 clean slots. It explained why it looked dead to us: old takes and four receipts stuck at \"running\" filled all its slots in Archmagi's view.",
+    "line": 261
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline status and reopen plan",
+   "Router binding and SteveDesktop failures",
+   "Work Desktop Gemini worker recovery",
+   "Enforcing routed launches over hand launches",
+   "Centralizing pipeline parameters in control store"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ok. I'm back. Good morning. Where do we stand with the pipeline?",
+   "line": 30
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please take back any tickets from work desktop that we actually need and get them done on archmagi. I don't want more excuses. Full functionality now. Diagnose and repair. We are going to start game content soon. You are being too passive.",
+    "line": 168
+   },
+   {
+    "who": "agent",
+    "text": "I had no good reason. I switched the router's binding on at 6:37 AM PST and then kept launching by hand, pinned to Archmagi. Those launches fought Archmagi's load line for half an hour while the router's own picture showed SteveDesktop with 6 free Claude slots.",
+    "line": 380
+   },
+   {
+    "who": "user",
+    "text": "That should all be stored in the central control authority, so we can easily modify it, there's a single home that everyone reads, and no one's ever confused or on the wrong code branch. Make sense? Push back if not.",
+    "line": 408
+   }
+  ],
+  "project_state": "Game mod work remained paused while the Conductor lifted account restrictions, enabled router binding, recovered the stalled Work Desktop Gemini worker, began fixing SteveDesktop remote-launch failures, and opened a design discussion on centralizing pipeline behavior parameters in the control store."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:30:07-0800",
+ "seconds": 72.0,
+ "state": "good"
+}

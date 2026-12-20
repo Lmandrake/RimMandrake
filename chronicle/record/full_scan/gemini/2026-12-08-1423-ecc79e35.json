@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-1423-ecc79e35",
+ "record_path": "conversations/2026-12-08-1423-ecc79e35.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:33:11-0800",
+   "seconds": 70.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f2ca5d11c873a87b011e4961a48b417e1ef554bea91a248bcbafb99921b48992",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"CHANGED: design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md | the missing method for young looks and for colour variants with a defining colour feature\",\n      \"line\": 391\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"2. **Wired:** 25 more colour variants, made by program from the adults' kept pictures and accepted by the judge: 18 in the first pass and 7 after fixing speckled shading and a wrong comparison panel. They are installed and wired as alternate looks in 24 def files.\",\n      \"line\": 359\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Only RM_Muddal fails: its 3 views read as unruled, though the judge accepted it. Running the check here:\",\n      \"line\": 288\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Item EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN is closed at `6a9d2a7241`: `xart_wired.py` read 62 unwired looks at the start of this run and 0 now.\",\n      \"line\": 356\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 65,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"programmatic creature art recolouring\",\n    \"wiring alternate animal looks\",\n    \"art judge inherited fault rules\",\n    \"deferring refused young animal looks\",\n    \"publish guard verdict date fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The first new check passed for the wrong reason: the dark body swallowed the line into a thick dark region. I'm rebuilding the test on a mid-dark body, so the line really is thin ink:\",\n      \"line\": 167\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both planted faults go red, and the restored code is green. Now the boundary page section and the commission README:\",\n      \"line\": 245\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Item EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN is closed at `6a9d2a7241`: `xart_wired.py` read 62 unwired looks at the start of this run and 0 now.\",\n      \"line\": 356\n    }\n  ],\n  \"project_state\": \"The project runs a mature autonomous art and code pipeline with AI judging, selftests, mutation checks, and fresh-reader reviews, and has closed its unheld extra-looks backlog by wiring 25 programmatic colour variants across 24 XML-parsed (but not yet in-game tested) def files while deferring 38 remaining looks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9ebdf06b5c527a3f97b286a834559d116c7c54034ac1928b2171cc72f538b849",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "CHANGED: design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md | the missing method for young looks and for colour variants with a defining colour feature",
+    "line": 391
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. **Wired:** 25 more colour variants, made by program from the adults' kept pictures and accepted by the judge: 18 in the first pass and 7 after fixing speckled shading and a wrong comparison panel. They are installed and wired as alternate looks in 24 def files.",
+    "line": 359
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Only RM_Muddal fails: its 3 views read as unruled, though the judge accepted it. Running the check here:",
+    "line": 288
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Item EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN is closed at `6a9d2a7241`: `xart_wired.py` read 62 unwired looks at the start of this run and 0 now.",
+    "line": 356
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 5,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "programmatic creature art recolouring",
+   "wiring alternate animal looks",
+   "art judge inherited fault rules",
+   "deferring refused young animal looks",
+   "publish guard verdict date fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The first new check passed for the wrong reason: the dark body swallowed the line into a thick dark region. I'm rebuilding the test on a mid-dark body, so the line really is thin ink:",
+    "line": 167
+   },
+   {
+    "who": "agent",
+    "text": "Both planted faults go red, and the restored code is green. Now the boundary page section and the commission README:",
+    "line": 245
+   },
+   {
+    "who": "agent",
+    "text": "Item EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN is closed at `6a9d2a7241`: `xart_wired.py` read 62 unwired looks at the start of this run and 0 now.",
+    "line": 356
+   }
+  ],
+  "project_state": "The project runs a mature autonomous art and code pipeline with AI judging, selftests, mutation checks, and fresh-reader reviews, and has closed its unheld extra-looks backlog by wiring 25 programmatic colour variants across 24 XML-parsed (but not yet in-game tested) def files while deferring 38 remaining looks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:33:11-0800",
+ "seconds": 70.4,
+ "state": "good"
+}

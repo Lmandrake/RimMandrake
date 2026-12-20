@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-2207-16ad33e4",
+ "record_path": "conversations/2026-12-08-2207-16ad33e4.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:44:30-0800",
+   "seconds": 70.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4c7fda5dfa973a58cf2e6cead21bab11d6ef89612905a465f8fa939db1773d38",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Two repair tickets are stuck.** The ledger refused both closes at `e59badd9c3`, because each ticket's guard selftest fails. Both are old alarm tickets that were closed once and have since re-fired many times, so they look like recurring noise rather than new repairs:\", \"line\": 42},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Yes, with two caveats. All 10 tickets filed today for the guiding-document, crystallization and consolidation work are closed with evidence in the ledger. That is a ledger reading only: I did not re-run any selftest or re-read any document.\", \"line\": 105}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor wake and pipeline status check\",\n  \"Dispatching tickets to Gemini lane\",\n  \"Stuck OPS alarm repair tickets\",\n  \"Guiding document crystallization ticket audit\",\n  \"Token conservation with Sonnet Medium\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Hello Conductor. Be careful. You are only running Sonnet Medium right now, to save tokens, so It's not time to make any big decisions. We're just trying to make sure the gemini-based pipeline upgrades and repair tickets land.\",\n  \"line\": 24\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Hello Conductor. Be careful. You are only running Sonnet Medium right now, to save tokens, so It's not time to make any big decisions. We're just trying to make sure the gemini-based pipeline upgrades and repair tickets land.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"You are to stay a light orchestrator and dispatch work to Gemini to get things done, ok? Do that now on those Items.\",\n   \"line\": 55\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Yes, with two caveats. All 10 tickets filed today for the guiding-document, crystallization and consolidation work are closed with evidence in the ledger. That is a ledger reading only: I did not re-run any selftest or re-read any document.\",\n   \"line\": 105\n  }\n ],\n \"project_state\": \"No mod work is running forward while the project focuses on pipeline upkeep under a ~10-hour token burn limit; all 10 guiding-document crystallization and consolidation tickets filed that day are closed in the ledger (leaving 8 unresolved clashes and 6 standing-ruling sections for review), while four stuck OPS repair and Gemini pipeline tickets have just been ordered to the Gemini lane.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bf65511f4bcf38bbf6dea909e19388b06b89e5476b8a7cbd41dce17d82a5c362",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Two repair tickets are stuck.** The ledger refused both closes at `e59badd9c3`, because each ticket's guard selftest fails. Both are old alarm tickets that were closed once and have since re-fired many times, so they look like recurring noise rather than new repairs:",
+    "line": 42
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Yes, with two caveats. All 10 tickets filed today for the guiding-document, crystallization and consolidation work are closed with evidence in the ledger. That is a ledger reading only: I did not re-run any selftest or re-read any document.",
+    "line": 105
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor wake and pipeline status check",
+   "Dispatching tickets to Gemini lane",
+   "Stuck OPS alarm repair tickets",
+   "Guiding document crystallization ticket audit",
+   "Token conservation with Sonnet Medium"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Hello Conductor. Be careful. You are only running Sonnet Medium right now, to save tokens, so It's not time to make any big decisions. We're just trying to make sure the gemini-based pipeline upgrades and repair tickets land.",
+   "line": 24
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Hello Conductor. Be careful. You are only running Sonnet Medium right now, to save tokens, so It's not time to make any big decisions. We're just trying to make sure the gemini-based pipeline upgrades and repair tickets land.",
+    "line": 24
+   },
+   {
+    "who": "user",
+    "text": "You are to stay a light orchestrator and dispatch work to Gemini to get things done, ok? Do that now on those Items.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "Yes, with two caveats. All 10 tickets filed today for the guiding-document, crystallization and consolidation work are closed with evidence in the ledger. That is a ledger reading only: I did not re-run any selftest or re-read any document.",
+    "line": 105
+   }
+  ],
+  "project_state": "No mod work is running forward while the project focuses on pipeline upkeep under a ~10-hour token burn limit; all 10 guiding-document crystallization and consolidation tickets filed that day are closed in the ledger (leaving 8 unresolved clashes and 6 standing-ruling sections for review), while four stuck OPS repair and Gemini pipeline tickets have just been ordered to the Gemini lane."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:44:30-0800",
+ "seconds": 70.6,
+ "state": "good"
+}

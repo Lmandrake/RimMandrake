@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1934-9e4dec50",
+ "record_path": "conversations/2026-12-07-1934-9e4dec50.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:10:16-0800",
+   "seconds": 41.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4e7607d5cbd45095761ed1ef70190707abbfb1f32cc10a7b377fde6ae75a61e0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The scan answered `DONE` after 4 files. Nothing needed a fix, and I filed no ticket and ran no fresh reader.\",\n      \"line\": 66\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"quiet scan code review\",\n    \"art utility script audits\",\n    \"texture regeneration helper scripts\",\n    \"twitch rig preview XML check\",\n    \"detached helper automation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Only old transcripts name this one-shot 2026-10-04 script, so nothing reaches it. I'm ending it `noted` and not running it, because it writes into the art store.\",\n      \"line\": 51\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The tree XML gives `flip` explicitly for west, so the preview's west handling matches the design. Marking it clean. I couldn't run it, because this slim clone has no media.\",\n      \"line\": 60\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The scan answered `DONE` after 4 files. Nothing needed a fix, and I filed no ticket and ran no fresh reader.\",\n      \"line\": 66\n    }\n  ],\n  \"project_state\": \"The project was running automated detached quiet-scan code reviews over previously unread art utility scripts, finishing a four-file batch cleanly with three scripts published clean, one obsolete one-shot script noted, and no fixes needed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "69493b30aed99e0c3aaf8329c8ce6bc87734f871976d640f26cd81dac7cb48e6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The scan answered `DONE` after 4 files. Nothing needed a fix, and I filed no ticket and ran no fresh reader.",
+    "line": 66
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "quiet scan code review",
+   "art utility script audits",
+   "texture regeneration helper scripts",
+   "twitch rig preview XML check",
+   "detached helper automation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Only old transcripts name this one-shot 2026-10-04 script, so nothing reaches it. I'm ending it `noted` and not running it, because it writes into the art store.",
+    "line": 51
+   },
+   {
+    "who": "agent",
+    "text": "The tree XML gives `flip` explicitly for west, so the preview's west handling matches the design. Marking it clean. I couldn't run it, because this slim clone has no media.",
+    "line": 60
+   },
+   {
+    "who": "agent",
+    "text": "The scan answered `DONE` after 4 files. Nothing needed a fix, and I filed no ticket and ran no fresh reader.",
+    "line": 66
+   }
+  ],
+  "project_state": "The project was running automated detached quiet-scan code reviews over previously unread art utility scripts, finishing a four-file batch cleanly with three scripts published clean, one obsolete one-shot script noted, and no fixes needed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:10:16-0800",
+ "seconds": 41.6,
+ "state": "good"
+}

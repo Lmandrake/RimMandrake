@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-1425-0cc38986",
+ "record_path": "conversations/2026-12-08-1425-0cc38986.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:34:23-0800",
+   "seconds": 57.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "420b993364d55a18cf4edb66cfb67ec4e24e82120821e00369eb9012db02a6b4",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"3. A pipeline bug caused this launch: the Workshop lane started a run on a stopped mod because the ticket's title also mentions FlowWorks. The fix landed at 4fc0a0f, with a new test that failed before the fix and passes after it. The lane's existing tests and the bundle-options tests also pass.\",\n      \"line\": 197\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The claim landed. All game-content work is paused by the user's order of 2026-12-07, yet this game-work ticket was dispatched. I'm tracing the classifier that let it through.\",\n      \"line\": 66\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"4. The independent reader passed the fix in `mod_work.py`. It found two gaps in the tests and filled them itself at d0af7bf.\",\n      \"line\": 198\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 95,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Workshop dispatch hold-reading bug fix\",\n    \"UtilityCreatures live scene test blocked\",\n    \"Multi-mod ticket heading hold rule\",\n    \"Ticket refusal and dated wait\",\n    \"Fresh reader verification of fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The claim landed. All game-content work is paused by the user's order of 2026-12-07, yet this game-work ticket was dispatched. I'm tracing the classifier that let it through.\",\n      \"line\": 66\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"An existing list-dispatch test pins the opposite: \\\"GelatinousSlime: script scenes with Stillsand\\\" must add no hold. I'm reading that promise and its reason before deciding.\",\n      \"line\": 106\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"SUMMARY: The live both-ways run of the three repaired UtilityCreatures scenes waits on the owner's word (pipe off UtilityCreatures), and the Workshop tick no longer launches a homeless ticket whose title heading names a stopped mod when the title also mentions another mod.\",\n      \"line\": 176\n    }\n  ],\n  \"project_state\": \"All game-content work, including live scene testing for UtilityCreatures whose build census page is outdated, is paused under the owner's 2026-12-07 pipe-off order while autonomous agents maintain and debug the RimMandrake dispatch pipeline.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "32083198e27ef18161fcd07ff8150eb71de770f8633f4d39e068ab8acdc2bb33",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "3. A pipeline bug caused this launch: the Workshop lane started a run on a stopped mod because the ticket's title also mentions FlowWorks. The fix landed at 4fc0a0f, with a new test that failed before the fix and passes after it. The lane's existing tests and the bundle-options tests also pass.",
+    "line": 197
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The claim landed. All game-content work is paused by the user's order of 2026-12-07, yet this game-work ticket was dispatched. I'm tracing the classifier that let it through.",
+    "line": 66
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "4. The independent reader passed the fix in `mod_work.py`. It found two gaps in the tests and filled them itself at d0af7bf.",
+    "line": 198
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 95,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Workshop dispatch hold-reading bug fix",
+   "UtilityCreatures live scene test blocked",
+   "Multi-mod ticket heading hold rule",
+   "Ticket refusal and dated wait",
+   "Fresh reader verification of fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The claim landed. All game-content work is paused by the user's order of 2026-12-07, yet this game-work ticket was dispatched. I'm tracing the classifier that let it through.",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "An existing list-dispatch test pins the opposite: \"GelatinousSlime: script scenes with Stillsand\" must add no hold. I'm reading that promise and its reason before deciding.",
+    "line": 106
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: The live both-ways run of the three repaired UtilityCreatures scenes waits on the owner's word (pipe off UtilityCreatures), and the Workshop tick no longer launches a homeless ticket whose title heading names a stopped mod when the title also mentions another mod.",
+    "line": 176
+   }
+  ],
+  "project_state": "All game-content work, including live scene testing for UtilityCreatures whose build census page is outdated, is paused under the owner's 2026-12-07 pipe-off order while autonomous agents maintain and debug the RimMandrake dispatch pipeline."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:34:23-0800",
+ "seconds": 57.5,
+ "state": "good"
+}

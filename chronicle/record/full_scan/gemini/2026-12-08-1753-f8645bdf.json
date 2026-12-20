@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-1753-f8645bdf",
+ "record_path": "conversations/2026-12-08-1753-f8645bdf.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:38:15-0800",
+   "seconds": 41.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "33b511eb5b903695576f93be79fa60a680f2cc6ab273aff5a4f4105498300789",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- I fixed the heading in the live schedule and in its test fixture. `selftest_role_start_package` had been red on the fixture since that rename, and now passes 30 of 30. Published bd7e8bdfdf.\", \"line\": 114},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- The guard for that rule did not run at publish: the publish put it off until the next check of main, because the machine was busy. The fresh reader caught the break, and the guard then read red when I ran it.\", \"line\": 118},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- I put the test back as it was and published 4a771735fe. Both selftests now pass.\", \"line\": 119}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation.hand_acts_overdue incident triage\",\n  \"inline role instructions launch fault\",\n  \"schedule heading rename repair\",\n  \"selftest live-schedule rule violation\",\n  \"fresh reader review and revert\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796752424]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Incident `maturation-20261208171914` is read and acknowledged. Nothing needs the user.\",\n   \"line\": 103\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The guard reads red on my live read. Reverting the test to its fixture-only form; the heading fix in the live schedule and fixture stays.\",\n   \"line\": 89\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- One gap remains: no test reads the live schedule, so a future heading rename could break the launch again with no warning.\",\n   \"line\": 120\n  }\n ],\n \"project_state\": \"The autonomous RimFlow pipeline is running headless operations with an overdue hand-act alarm already resolved, a broken role-launch heading now fixed in both the live schedule and test fixture, and one remaining test gap where no selftest checks the live schedule.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e3adc77a19b0be0bb0e9284aa2af934307e226115e64fb6526ebc1a67832b2d0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- I fixed the heading in the live schedule and in its test fixture. `selftest_role_start_package` had been red on the fixture since that rename, and now passes 30 of 30. Published bd7e8bdfdf.",
+    "line": 114
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The guard for that rule did not run at publish: the publish put it off until the next check of main, because the machine was busy. The fresh reader caught the break, and the guard then read red when I ran it.",
+    "line": 118
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- I put the test back as it was and published 4a771735fe. Both selftests now pass.",
+    "line": 119
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation.hand_acts_overdue incident triage",
+   "inline role instructions launch fault",
+   "schedule heading rename repair",
+   "selftest live-schedule rule violation",
+   "fresh reader review and revert"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796752424]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Incident `maturation-20261208171914` is read and acknowledged. Nothing needs the user.",
+    "line": 103
+   },
+   {
+    "who": "agent",
+    "text": "The guard reads red on my live read. Reverting the test to its fixture-only form; the heading fix in the live schedule and fixture stays.",
+    "line": 89
+   },
+   {
+    "who": "agent",
+    "text": "- One gap remains: no test reads the live schedule, so a future heading rename could break the launch again with no warning.",
+    "line": 120
+   }
+  ],
+  "project_state": "The autonomous RimFlow pipeline is running headless operations with an overdue hand-act alarm already resolved, a broken role-launch heading now fixed in both the live schedule and test fixture, and one remaining test gap where no selftest checks the live schedule."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:38:15-0800",
+ "seconds": 41.3,
+ "state": "good"
+}

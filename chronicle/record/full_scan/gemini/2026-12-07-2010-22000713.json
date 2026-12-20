@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-2010-22000713",
+ "record_path": "conversations/2026-12-07-2010-22000713.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:14:09-0800",
+   "seconds": 61.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0af7ecf6bbc30e63a1125b7bc7fffe72ecc1ba4e9056e45f036d534a5ea84a2d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Test.** `selftest_door_record_files.py` was red before and is green now, and two planted faults turn it red. A fresh reader found two test gaps, and its repair `bb3249f74a` is landed.\", \"line\": 156},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Oops, the stash was a slip: it was refused and nothing ran. I'm just reading the boundary-check failure.\", \"line\": 113},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Equality.** I replayed the last 150 first-parent commits on the real read store. The new selection is a subset of the old one on every commit and equal on every commit with no record path. Summed pipeline picks fell from 8525 to 2090.\", \"line\": 157}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Tip check CPU load\",\n  \"Door read selection filtering\",\n  \"Record file glob exclusions\",\n  \"Pipeline history replay verification\",\n  \"Memory peak and slow selftests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Replay matches: 8 tree checks + 110 pipeline checks = 118. About 80 pipeline checks are selected only because they \\\"read\\\" `ledger/events/RUNNER.jsonl`. Next I'm finding what actually reads that file.\",\n   \"line\": 37\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Equality.** I replayed the last 150 first-parent commits on the real read store. The new selection is a subset of the old one on every commit and equal on every commit with no record path. Summed pipeline picks fell from 8525 to 2090.\",\n   \"line\": 157\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The main fix is landed (`22c1f68736`), but the item is still open. A pipe stop order arrived mid-run, so I wrote the `LEFT OPEN:` note (published as `2568538d65`) and stopped.\",\n   \"line\": 141\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline was running heavy tip-check workloads triggered by incidental ledger record reads, and a detached worker landed and verified a `door_reads.RECORD_GLOBS` filtering fix (`22c1f68736`) plus test-gap repairs before halting on a pipe stop order while awaiting a live record-only tip-check measurement.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "580a2899b88a6ac31c874d06f61c8958be99a0c6e503ab15bb24b8effaa4458c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Test.** `selftest_door_record_files.py` was red before and is green now, and two planted faults turn it red. A fresh reader found two test gaps, and its repair `bb3249f74a` is landed.",
+    "line": 156
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Oops, the stash was a slip: it was refused and nothing ran. I'm just reading the boundary-check failure.",
+    "line": 113
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Equality.** I replayed the last 150 first-parent commits on the real read store. The new selection is a subset of the old one on every commit and equal on every commit with no record path. Summed pipeline picks fell from 8525 to 2090.",
+    "line": 157
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Tip check CPU load",
+   "Door read selection filtering",
+   "Record file glob exclusions",
+   "Pipeline history replay verification",
+   "Memory peak and slow selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Replay matches: 8 tree checks + 110 pipeline checks = 118. About 80 pipeline checks are selected only because they \"read\" `ledger/events/RUNNER.jsonl`. Next I'm finding what actually reads that file.",
+    "line": 37
+   },
+   {
+    "who": "agent",
+    "text": "- **Equality.** I replayed the last 150 first-parent commits on the real read store. The new selection is a subset of the old one on every commit and equal on every commit with no record path. Summed pipeline picks fell from 8525 to 2090.",
+    "line": 157
+   },
+   {
+    "who": "agent",
+    "text": "The main fix is landed (`22c1f68736`), but the item is still open. A pipe stop order arrived mid-run, so I wrote the `LEFT OPEN:` note (published as `2568538d65`) and stopped.",
+    "line": 141
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline was running heavy tip-check workloads triggered by incidental ledger record reads, and a detached worker landed and verified a `door_reads.RECORD_GLOBS` filtering fix (`22c1f68736`) plus test-gap repairs before halting on a pipe stop order while awaiting a live record-only tip-check measurement."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:14:09-0800",
+ "seconds": 61.5,
+ "state": "good"
+}

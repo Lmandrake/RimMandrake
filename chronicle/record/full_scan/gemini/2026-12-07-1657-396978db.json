@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1657-396978db",
+ "record_path": "conversations/2026-12-07-1657-396978db.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:05:55-0800",
+   "seconds": 92.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "856a537ab5ed71e1c21923adf8edae7869b96e25f6abfeb83cb8118fe1aeb8a5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"4. **Pipeline fixes:** `selftest_list_dispatch.py` read the live settings file and was blocking publishes; the mutation census now copies all of `src` and links media. Fresh readers read both fixes, and each repaired one test gap.\", \"line\": 1237},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Still in the baseline after 55 minutes: 26 of the first 77 commands exit 1 in the copy. Checking whether those are copy gaps or real reds.\", \"line\": 1082},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"SUMMARY: FlowWorks 0.2.0 met every Stage 3 exit test, has a landed live plan, and its 49 stage-6 checks that the DLL rebuild changed all read PASS as early rows for in-game visit 2.\", \"line\": 1247}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks visit 1 steward routing\",\n  \"FlowWorks Stage 3 offline certification\",\n  \"Live pass on ArchBig and ArchSmall\",\n  \"Fixing mutation census copy bugs\",\n  \"Repairing list dispatch settings test\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are program-written prompts: a detached helper launch brief (line 12) and a resumed holder packet (line 93).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"I finished the steward step for FlowWorks in-game visit 1 and sent FlowWorks back to Stage 3 (offline build) (published 8432304fa0, item closed).\", \"line\": 84},\n  {\"who\": \"agent\", \"text\": \"LCB passes: one blast sized like vanilla, the inside colonist thrown, the outside one untouched. Now putting back the release EK DLL and the 22-mod list, then releasing ArchBig.\", \"line\": 1007},\n  {\"who\": \"agent\", \"text\": \"The filing judge refused the hand-off: the cause is known, so the fix is mine. Widening the census copy now, test first.\", \"line\": 1099}\n ],\n \"project_state\": \"FlowWorks 0.2.0 completed all Stage 3 offline build exit tests and advanced to Stage 6 with a landed 7-scenario live plan and 49 of 49 early live checks passing, while two visit-1 sc_moat_walkers runs still await owner classification and a background systemd unit runs the 250-file mutation census.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7f0c41ebca2e1df85656586042e96d706dd5a7bbbdf482bc7b55e939c560f963",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "4. **Pipeline fixes:** `selftest_list_dispatch.py` read the live settings file and was blocking publishes; the mutation census now copies all of `src` and links media. Fresh readers read both fixes, and each repaired one test gap.",
+    "line": 1237
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Still in the baseline after 55 minutes: 26 of the first 77 commands exit 1 in the copy. Checking whether those are copy gaps or real reds.",
+    "line": 1082
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "SUMMARY: FlowWorks 0.2.0 met every Stage 3 exit test, has a landed live plan, and its 49 stage-6 checks that the DLL rebuild changed all read PASS as early rows for in-game visit 2.",
+    "line": 1247
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 1 steward routing",
+   "FlowWorks Stage 3 offline certification",
+   "Live pass on ArchBig and ArchSmall",
+   "Fixing mutation census copy bugs",
+   "Repairing list dispatch settings test"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-written prompts: a detached helper launch brief (line 12) and a resumed holder packet (line 93).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I finished the steward step for FlowWorks in-game visit 1 and sent FlowWorks back to Stage 3 (offline build) (published 8432304fa0, item closed).",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "LCB passes: one blast sized like vanilla, the inside colonist thrown, the outside one untouched. Now putting back the release EK DLL and the 22-mod list, then releasing ArchBig.",
+    "line": 1007
+   },
+   {
+    "who": "agent",
+    "text": "The filing judge refused the hand-off: the cause is known, so the fix is mine. Widening the census copy now, test first.",
+    "line": 1099
+   }
+  ],
+  "project_state": "FlowWorks 0.2.0 completed all Stage 3 offline build exit tests and advanced to Stage 6 with a landed 7-scenario live plan and 49 of 49 early live checks passing, while two visit-1 sc_moat_walkers runs still await owner classification and a background systemd unit runs the 250-file mutation census."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:05:55-0800",
+ "seconds": 92.7,
+ "state": "good"
+}

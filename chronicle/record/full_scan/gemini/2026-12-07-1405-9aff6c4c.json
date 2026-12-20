@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1405-9aff6c4c",
+ "record_path": "conversations/2026-12-07-1405-9aff6c4c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:58:32-0800",
+   "seconds": 55.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c8292be17d0d77c9c80e4dc512ace18b29614f22b697b1d982318271fe7b6213",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Plan settled: per-writer state file plus `assess` command run daily from `rm-close-check.service`; writing a progress note, then the tests.\",\n   \"line\": 66\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"**Published:** `ec1148e6527` (the work), `aa6cc84226e` (the fresh reader's repair), `3e5493da624` (the writers test's measured run time). Also landed: the lifted 2026-12-14 wait, one lesson, and the `LEFT OPEN:` note.\",\n   \"line\": 342\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The dispatch clone's HEAD is at main but its working tree is a snapshot from 04:19 PST (57 files behind). Finding the program that syncs it:\",\n   \"line\": 294\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Each hand-off writer now switches from shadow to live on its own evidence, and a daily program does the assessment. No writer switched today: shadow only began at 11:35 UTC, and none has reached three events yet. The ticket stays open, with no dated wait.\",\n   \"line\": 340\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"handoff writers shadow to live\",\n  \"daily assessment systemd unit\",\n  \"writer state file and census\",\n  \"dispatch clone sync lag\",\n  \"relay and classifier fault fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Plan settled: per-writer state file plus `assess` command run daily from `rm-close-check.service`; writing a progress note, then the tests.\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The dispatch clone's HEAD is at main but its working tree is a snapshot from 04:19 PST (57 files behind). Finding the program that syncs it:\",\n   \"line\": 294\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Each hand-off writer now switches from shadow to live on its own evidence, and a daily program does the assessment. No writer switched today: shadow only began at 11:35 UTC, and none has reached three events yet. The ticket stays open, with no dated wait.\",\n   \"line\": 340\n  }\n ],\n \"project_state\": \"The RimMandrake agent pipeline is actively migrating its hand-off writers from shadow to live via automated daily evidence-based assessment, with the core switching logic, tests, and systemd unit landed while awaiting enough live events for writers to switch.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f7c14f0747245b084f025de0f8167fa2334e4c7fbdf15a18394ed0dbc3e162d5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Plan settled: per-writer state file plus `assess` command run daily from `rm-close-check.service`; writing a progress note, then the tests.",
+    "line": 66
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Published:** `ec1148e6527` (the work), `aa6cc84226e` (the fresh reader's repair), `3e5493da624` (the writers test's measured run time). Also landed: the lifted 2026-12-14 wait, one lesson, and the `LEFT OPEN:` note.",
+    "line": 342
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The dispatch clone's HEAD is at main but its working tree is a snapshot from 04:19 PST (57 files behind). Finding the program that syncs it:",
+    "line": 294
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Each hand-off writer now switches from shadow to live on its own evidence, and a daily program does the assessment. No writer switched today: shadow only began at 11:35 UTC, and none has reached three events yet. The ticket stays open, with no dated wait.",
+    "line": 340
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "handoff writers shadow to live",
+   "daily assessment systemd unit",
+   "writer state file and census",
+   "dispatch clone sync lag",
+   "relay and classifier fault fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Plan settled: per-writer state file plus `assess` command run daily from `rm-close-check.service`; writing a progress note, then the tests.",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "The dispatch clone's HEAD is at main but its working tree is a snapshot from 04:19 PST (57 files behind). Finding the program that syncs it:",
+    "line": 294
+   },
+   {
+    "who": "agent",
+    "text": "Each hand-off writer now switches from shadow to live on its own evidence, and a daily program does the assessment. No writer switched today: shadow only began at 11:35 UTC, and none has reached three events yet. The ticket stays open, with no dated wait.",
+    "line": 340
+   }
+  ],
+  "project_state": "The RimMandrake agent pipeline is actively migrating its hand-off writers from shadow to live via automated daily evidence-based assessment, with the core switching logic, tests, and systemd unit landed while awaiting enough live events for writers to switch."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:58:32-0800",
+ "seconds": 55.4,
+ "state": "good"
+}

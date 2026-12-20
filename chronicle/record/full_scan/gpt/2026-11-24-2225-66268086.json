@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-24-2225-66268086",
+ "record_path": "conversations/2026-11-24-2225-66268086.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:01:03-0800",
+   "seconds": 904.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "5b2cfb0cfd95bdd5108204719575a0b675e46c25b2f1de31a1b18257c0bfeb94",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"**Corrected:** visit 7's `rows.jsonl`, `strange.jsonl` and `SUMMARY.md`, plus the walk brief.\", \"line\": 208},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A leftover background search was stopped at its time limit.\", \"line\": 224},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The item is closed at `cf9f5c640b8a`, and its outcome check holds.\", \"line\": 203}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 85,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands burn stamp investigation\",\n    \"Recorded test evidence classification\",\n    \"Apparatus fault\",\n    \"Scene pass unblocked\",\n    \"Background search timeout\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The turns contain a detached-helper launch brief and an automated task notification.\",\n    \"line\": 96\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Visit 3 also has an UNMEASURED run of this check, so I need to see if it's the same symptom. \\\"Seen again\\\" would change the class.\", \"line\": 191},\n    {\"who\": \"agent\", \"text\": \"The item is closed at `cf9f5c640b8a`, and its outcome check holds. I used the recorded evidence, the site save and the code, and ran no live game.\", \"line\": 203},\n    {\"who\": \"agent\", \"text\": \"Who lit the pad is still unknown, and I did not check whether other copies of that save exist.\", \"line\": 226}\n  ],\n  \"project_state\": \"Recorded evidence supported classifying the blocked Pyrelands run as an apparatus fault, restoring the scene's passing status and closing the item, though the ignition source remained unknown.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c8b75e63cacfb45fa308696553b50bf342357d6fa4406dd6fd8736730c371e4a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "**Corrected:** visit 7's `rows.jsonl`, `strange.jsonl` and `SUMMARY.md`, plus the walk brief.",
+    "line": 208
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A leftover background search was stopped at its time limit.",
+    "line": 224
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The item is closed at `cf9f5c640b8a`, and its outcome check holds.",
+    "line": 203
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands burn stamp investigation",
+   "Recorded test evidence classification",
+   "Apparatus fault",
+   "Scene pass unblocked",
+   "Background search timeout"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The turns contain a detached-helper launch brief and an automated task notification.",
+   "line": 96
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Visit 3 also has an UNMEASURED run of this check, so I need to see if it's the same symptom. \"Seen again\" would change the class.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed at `cf9f5c640b8a`, and its outcome check holds. I used the recorded evidence, the site save and the code, and ran no live game.",
+    "line": 203
+   },
+   {
+    "who": "agent",
+    "text": "Who lit the pad is still unknown, and I did not check whether other copies of that save exist.",
+    "line": 226
+   }
+  ],
+  "project_state": "Recorded evidence supported classifying the blocked Pyrelands run as an apparatus fault, restoring the scene's passing status and closing the item, though the ignition source remained unknown."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:01:03-0800",
+ "seconds": 904.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1343-803cd472",
+ "record_path": "conversations/2026-12-07-1343-803cd472.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T19:57:37-0800",
+   "seconds": 86.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "de21cd8d2541db448f7d199c69573d472c3cae4242a1cfd00d0fb2b668865e96",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"I would suggest that shadow stays on only until we have the data we need, not a pure 7 day trial. Can we assess each stage independently as the data comes in, each day, to see what has sufficient evidence to switch over?\",\n      \"line\": 135\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The per-writer switch rule is built and on main (`ec1148e6527`), replacing the 7-day wait, but no writer switched today because none has three events yet.\",\n      \"line\": 376\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"you're using a TON of Opus again!\",\n      \"line\": 513\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The tip check starvation is fixed and seen working live: at 8:08 AM PST the tip check waited 51 seconds for the lock, the refresh job gave way, and the verified pointer moved at 8:18 AM PST while that same refresh run carried on `[measured by the worker]`.\",\n      \"line\": 854\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 3,\n    \"testing_and_debugging\": 22,\n    \"pipeline\": 75,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Tip check lock starvation and stalls\",\n    \"Pipeline hand-off evidence-based cutover\",\n    \"FlowWorks acceptance visit and hunts\",\n    \"Opus burn and run-slot cap\",\n    \"Test camera and Maturation page badges\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"What are these strange-looking live game runs that I see sometimes (going right now)?\",\n    \"line\": 27\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"It could be a rare game interaction. Warning: this is the sort of dragon-tail-chasing decision we should be wary of. Just because it \\\"can sometimes fail\\\" doesn't mean a fix is needed. Let's see what happens, together.\",\n      \"line\": 214\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"you're using a TON of Opus again!\",\n      \"line\": 513\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The tip check starvation is fixed and seen working live: at 8:08 AM PST the tip check waited 51 seconds for the lock, the refresh job gave way, and the verified pointer moved at 8:18 AM PST while that same refresh run carried on `[measured by the worker]`.\",\n      \"line\": 854\n    }\n  ],\n  \"project_state\": \"The project's automated pipeline is running live multi-mod acceptance visits and blind judge looks—with FlowWorks wrapping up its in-game visit, Ignition (renamed Ignition: Fire & Air) moving again after a tip-check lock-starvation fix, and new hand-off interfaces shifting to evidence-based daily cutover—while throughput remains constrained by tight Claude quota, a miscounted two-run slot cap, and open judge-scoping defects holding Wrecked Machines.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "79e265d53dca6181c25540c7b42befd2cf4e1d48080ea1aa21c79f06099bf534",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I would suggest that shadow stays on only until we have the data we need, not a pure 7 day trial. Can we assess each stage independently as the data comes in, each day, to see what has sufficient evidence to switch over?",
+    "line": 135
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The per-writer switch rule is built and on main (`ec1148e6527`), replacing the 7-day wait, but no writer switched today because none has three events yet.",
+    "line": 376
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "you're using a TON of Opus again!",
+    "line": 513
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The tip check starvation is fixed and seen working live: at 8:08 AM PST the tip check waited 51 seconds for the lock, the refresh job gave way, and the verified pointer moved at 8:18 AM PST while that same refresh run carried on `[measured by the worker]`.",
+    "line": 854
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 3,
+   "testing_and_debugging": 22,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Tip check lock starvation and stalls",
+   "Pipeline hand-off evidence-based cutover",
+   "FlowWorks acceptance visit and hunts",
+   "Opus burn and run-slot cap",
+   "Test camera and Maturation page badges"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "What are these strange-looking live game runs that I see sometimes (going right now)?",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "It could be a rare game interaction. Warning: this is the sort of dragon-tail-chasing decision we should be wary of. Just because it \"can sometimes fail\" doesn't mean a fix is needed. Let's see what happens, together.",
+    "line": 214
+   },
+   {
+    "who": "user",
+    "text": "you're using a TON of Opus again!",
+    "line": 513
+   },
+   {
+    "who": "agent",
+    "text": "The tip check starvation is fixed and seen working live: at 8:08 AM PST the tip check waited 51 seconds for the lock, the refresh job gave way, and the verified pointer moved at 8:18 AM PST while that same refresh run carried on `[measured by the worker]`.",
+    "line": 854
+   }
+  ],
+  "project_state": "The project's automated pipeline is running live multi-mod acceptance visits and blind judge looks—with FlowWorks wrapping up its in-game visit, Ignition (renamed Ignition: Fire & Air) moving again after a tip-check lock-starvation fix, and new hand-off interfaces shifting to evidence-based daily cutover—while throughput remains constrained by tight Claude quota, a miscounted two-run slot cap, and open judge-scoping defects holding Wrecked Machines."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T19:57:37-0800",
+ "seconds": 86.4,
+ "state": "good"
+}

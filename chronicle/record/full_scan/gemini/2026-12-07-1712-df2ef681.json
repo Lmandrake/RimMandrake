@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1712-df2ef681",
+ "record_path": "conversations/2026-12-07-1712-df2ef681.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:07:07-0800",
+   "seconds": 63.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "03742489dc8e86444f76b6b6b68a0308afd9edd664854b93590618934dc38fd7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- `c6b1f626a19` is the scene fixes that the live runs forced. Four were staging faults in the scenes, none in the mod: no bridge record, an empty `static_call` argument, a cold-snap window that was too short, and a plant that left the rig still stopped.\", \"line\": 291},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The fresh read is blocked: only the Conductor window can order it past the pause, and this run wasn't launched with that order. I'm landing the last evidence file, then closing the ticket.\", \"line\": 272},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All five checks read FAIL planted and PASS real on the live map. I'm committing the scene fixes the live runs forced, then recording the rows.\", \"line\": 229}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Rebuilding FlowWorks live map proofs\",\n  \"C# probe and steel-span refactoring\",\n  \"Offline fake-map and stock selftests\",\n  \"Live ArchSmall real and planted runs\",\n  \"Visit-row evidence and blocked fresh read\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Now the steel-span refactor: the railing gets one altitude method that its Print and the probe both call. The deck art gets one drawn-cable method, used by the end-posts printer and the probe.\", \"line\": 68},\n  {\"who\": \"agent\", \"text\": \"All five checks read FAIL planted and PASS real on the live map. I'm committing the scene fixes the live runs forced, then recording the rows.\", \"line\": 229},\n  {\"who\": \"agent\", \"text\": \"The five proofs now read the staged map, and each one reads PASS on the real run and FAIL on a planted bad state. Two things are still open: a fresh read of the fix that I'm blocked from running, and the FlowWorks stage, which is unchanged.\", \"line\": 280}\n ],\n \"project_state\": \"FlowWorks remains at Stage 3 (Offline build) under a pipeline pause with a stale build_state.md and no live_plan.md, while its five stage-6 live proofs have been rebuilt to read real staged map state, verified on ArchSmall with passing real and failing planted runs, and now await a Conductor-ordered fresh read to close the ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cae192c9bc0fc46c64cae6b999b73ff57e7152a3ba58ab39351da5dbe125ec69",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- `c6b1f626a19` is the scene fixes that the live runs forced. Four were staging faults in the scenes, none in the mod: no bridge record, an empty `static_call` argument, a cold-snap window that was too short, and a plant that left the rig still stopped.",
+    "line": 291
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The fresh read is blocked: only the Conductor window can order it past the pause, and this run wasn't launched with that order. I'm landing the last evidence file, then closing the ticket.",
+    "line": 272
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All five checks read FAIL planted and PASS real on the live map. I'm committing the scene fixes the live runs forced, then recording the rows.",
+    "line": 229
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 55,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Rebuilding FlowWorks live map proofs",
+   "C# probe and steel-span refactoring",
+   "Offline fake-map and stock selftests",
+   "Live ArchSmall real and planted runs",
+   "Visit-row evidence and blocked fresh read"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Now the steel-span refactor: the railing gets one altitude method that its Print and the probe both call. The deck art gets one drawn-cable method, used by the end-posts printer and the probe.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "All five checks read FAIL planted and PASS real on the live map. I'm committing the scene fixes the live runs forced, then recording the rows.",
+    "line": 229
+   },
+   {
+    "who": "agent",
+    "text": "The five proofs now read the staged map, and each one reads PASS on the real run and FAIL on a planted bad state. Two things are still open: a fresh read of the fix that I'm blocked from running, and the FlowWorks stage, which is unchanged.",
+    "line": 280
+   }
+  ],
+  "project_state": "FlowWorks remains at Stage 3 (Offline build) under a pipeline pause with a stale build_state.md and no live_plan.md, while its five stage-6 live proofs have been rebuilt to read real staged map state, verified on ArchSmall with passing real and failing planted runs, and now await a Conductor-ordered fresh read to close the ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:07:07-0800",
+ "seconds": 63.4,
+ "state": "good"
+}

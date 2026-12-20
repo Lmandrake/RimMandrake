@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1537-5097aacb",
+ "record_path": "conversations/2026-12-07-1537-5097aacb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:03:04-0800",
+   "seconds": 55.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8131bf1f2aca18f4a113a6cbd3241918e50ffea58db161234dbfb6e366134749",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Table:** `TICK_WAIT` in `maturation_now.py` maps every decision the tick can write to a short badge and a plain-words reason. A decision it lacks still names itself, for example `waits: <decision>`. A wait whose decision cannot be read says `could not look`, with the words it could not class.\", \"line\": 68},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- `selftest_mod_next_equivalence.py` timed out at 100 s on its own and was not run through.\", \"line\": 88},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"No badge on the Maturation page reads `waits: its step` any more. Each waiting mod now names what it waits for. The fix is published as `5c04b95c625a7ed89b33445adfd3e61e7a174338` and the line is closed.\", \"line\": 65}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Maturation page wait badges\",\n  \"Tick decision to badge mapping\",\n  \"RimMandrake mod_next wait reasons\",\n  \"Maturation page selftests and timeouts\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing the red test now. It uses the real chain: a tick row, then `next_for`, then the page badge.\",\n   \"line\": 51\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"No badge on the Maturation page reads `waits: its step` any more. Each waiting mod now names what it waits for. The fix is published as `5c04b95c625a7ed89b33445adfd3e61e7a174338` and the line is closed.\",\n   \"line\": 65\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- `selftest_maturation_now.py` has 3 failures: the FlowWorks and Ignition mod cards are missing from the page. The page built from the parent has no mod cards either, so they are not from this change. I did not touch them.\",\n   \"line\": 87\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline is actively running multiple RimWorld mods under Conductor orchestration, with a detached helper landing a fix so the Maturation page names specific wait reasons while a few pre-existing dashboard selftest failures and timeouts remain.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ae7ad551e96ba33dc7e84d0aef0ff958e820a7b0416fd7e814f16b38bf55afe1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Table:** `TICK_WAIT` in `maturation_now.py` maps every decision the tick can write to a short badge and a plain-words reason. A decision it lacks still names itself, for example `waits: <decision>`. A wait whose decision cannot be read says `could not look`, with the words it could not class.",
+    "line": 68
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- `selftest_mod_next_equivalence.py` timed out at 100 s on its own and was not run through.",
+    "line": 88
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "No badge on the Maturation page reads `waits: its step` any more. Each waiting mod now names what it waits for. The fix is published as `5c04b95c625a7ed89b33445adfd3e61e7a174338` and the line is closed.",
+    "line": 65
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Maturation page wait badges",
+   "Tick decision to badge mapping",
+   "RimMandrake mod_next wait reasons",
+   "Maturation page selftests and timeouts"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the red test now. It uses the real chain: a tick row, then `next_for`, then the page badge.",
+    "line": 51
+   },
+   {
+    "who": "agent",
+    "text": "No badge on the Maturation page reads `waits: its step` any more. Each waiting mod now names what it waits for. The fix is published as `5c04b95c625a7ed89b33445adfd3e61e7a174338` and the line is closed.",
+    "line": 65
+   },
+   {
+    "who": "agent",
+    "text": "- `selftest_maturation_now.py` has 3 failures: the FlowWorks and Ignition mod cards are missing from the page. The page built from the parent has no mod cards either, so they are not from this change. I did not touch them.",
+    "line": 87
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is actively running multiple RimWorld mods under Conductor orchestration, with a detached helper landing a fix so the Maturation page names specific wait reasons while a few pre-existing dashboard selftest failures and timeouts remain."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:03:04-0800",
+ "seconds": 55.4,
+ "state": "good"
+}

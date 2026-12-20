@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-1533-9a5914d3",
+ "record_path": "conversations/2026-12-08-1533-9a5914d3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:37:11-0800",
+   "seconds": 103.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0c0d4d64aeaefdf51121872f497155786b3ab51196ca6bed505ebe96ea38456a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Look, there's a simple principle here. Are we going to want to modify these numbers more. frequently than a \\\"software version?\\\" If so, they go into the control store, so that when the user or Conductor needs to change them, it's quick, easy, and has an immediate effect.\",\n   \"line\": 127\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The detangling is now four chained Gemini tickets, published at `403cdb9aa7`, and the three runs can no longer write the same file. ROUTED for all of it.\",\n   \"line\": 307\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"I know there's way too much stuck in prose, code, or worse still conflicting multiple locations. That must be cleaned up.\",\n   \"line\": 127\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The run on `EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN` ended clean and the ticket is closed at `6a9d2a7241`: 25 more colour variants are wired and 38 looks are deferred with their reasons. Its unwired count went from 62 to 0 by the run's own check; I did not rerun it.\",\n   \"line\": 88\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 95,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline parameter control store rules\",\n  \"Crystallizing and detangling guiding documents\",\n  \"Fourteen pipeline rule clash rulings\",\n  \"Tweak blind-read and unread-code policy\",\n  \"Gemini and Codex ticket routing\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Question card me\",\n  \"line\": 102\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Override: tweak.py does NOT Induce a new blind read, by definition. It will get picked up later In a clean/dirty pass. Tweaks are lightning fast, period.\",\n   \"line\": 188\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**My advice: keep your override (no read blocks a Tweak), and add one thing so that \\\"picked up later\\\" is actually true for game code.**\",\n   \"line\": 223\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"And help me finish the crystallization work by deciding/detangling the very convoluted ruling documents mess we've made. We need to simplify all of this together. Use a lot of Gemini for this so we don't blow up our remaining Claude, you may use CODEX as well.\",\n   \"line\": 245\n  }\n ],\n \"project_state\": \"With game work paused from Dec 7 aside from an exception to load-test 24 newly wired recoloured def files, the project is in a major pipeline-governance cleanup phase—running Gemini and Codex workers on Archmagi to apply 14 pipeline rulings, move steering parameters to the control store, run selftests and review calibration, and detangle the guiding documents in four chained stages.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c28d95f48eae1fe73737f6148266cc0b182211fd6c524ac4b3fa2d3e7365c1af",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Look, there's a simple principle here. Are we going to want to modify these numbers more. frequently than a \"software version?\" If so, they go into the control store, so that when the user or Conductor needs to change them, it's quick, easy, and has an immediate effect.",
+    "line": 127
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The detangling is now four chained Gemini tickets, published at `403cdb9aa7`, and the three runs can no longer write the same file. ROUTED for all of it.",
+    "line": 307
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I know there's way too much stuck in prose, code, or worse still conflicting multiple locations. That must be cleaned up.",
+    "line": 127
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The run on `EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN` ended clean and the ticket is closed at `6a9d2a7241`: 25 more colour variants are wired and 38 looks are deferred with their reasons. Its unwired count went from 62 to 0 by the run's own check; I did not rerun it.",
+    "line": 88
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 95,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline parameter control store rules",
+   "Crystallizing and detangling guiding documents",
+   "Fourteen pipeline rule clash rulings",
+   "Tweak blind-read and unread-code policy",
+   "Gemini and Codex ticket routing"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Question card me",
+   "line": 102
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Override: tweak.py does NOT Induce a new blind read, by definition. It will get picked up later In a clean/dirty pass. Tweaks are lightning fast, period.",
+    "line": 188
+   },
+   {
+    "who": "agent",
+    "text": "**My advice: keep your override (no read blocks a Tweak), and add one thing so that \"picked up later\" is actually true for game code.**",
+    "line": 223
+   },
+   {
+    "who": "user",
+    "text": "And help me finish the crystallization work by deciding/detangling the very convoluted ruling documents mess we've made. We need to simplify all of this together. Use a lot of Gemini for this so we don't blow up our remaining Claude, you may use CODEX as well.",
+    "line": 245
+   }
+  ],
+  "project_state": "With game work paused from Dec 7 aside from an exception to load-test 24 newly wired recoloured def files, the project is in a major pipeline-governance cleanup phase—running Gemini and Codex workers on Archmagi to apply 14 pipeline rulings, move steering parameters to the control store, run selftests and review calibration, and detangle the guiding documents in four chained stages."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:37:11-0800",
+ "seconds": 103.8,
+ "state": "good"
+}

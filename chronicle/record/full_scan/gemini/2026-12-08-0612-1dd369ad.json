@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-08-0612-1dd369ad",
+ "record_path": "conversations/2026-12-08-0612-1dd369ad.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:25:00-0800",
+   "seconds": 82.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "106c28984c38dd8f200abdde369f2ae9bba01183a3aa9b7be0374d5ac03662d8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"SUMMARY: I ran the five landed pieces on the real records. Three faults are fixed and one shipped-ON switch was missing in the live store. The router needs one decision from you and the simulation still needs work, both below.\", \"line\": 95},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- Found live: `router.route_marks` was missing from the control store, so the whole feature was off. I ran `control_settings.py migrate router-route-marks` at 22:24 PST (act `ct_000813`). To undo it, run `./pipe set router.route_marks false --why \\\"...\\\"`.\", \"line\": 107},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Now every real void classifies correctly: 110 `missing_program` and 0 false marks. I'm landing this fix.\", \"line\": 42}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"testing decider pieces on real records\",\n  \"fixing job result checker faults\",\n  \"Gemini void classification and route marks\",\n  \"auditing router plan and simulation\",\n  \"pipeline dispatch baseline metrics\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Now every real void classifies correctly: 110 `missing_program` and 0 false marks. I'm landing this fix.\", \"line\": 42},\n  {\"who\": \"agent\", \"text\": \"All three fresh reads are done. Each found only a test gap, and the reader repaired it in its own commit. I'm now writing `Transient/RESULT.md` and checking it with `job_result.py check`.\", \"line\": 83},\n  {\"who\": \"agent\", \"text\": \"SUMMARY: I ran the five landed pieces on the real records. Three faults are fixed and one shipped-ON switch was missing in the live store. The router needs one decision from you and the simulation still needs work, both below.\", \"line\": 95}\n ],\n \"project_state\": \"The RimMandrake agent pipeline is actively running dozens of Gemini and Claude jobs per day while its new unified decider and router pieces are being validated on real records, with route-marking now enabled and three tooling faults fixed, though live router binding still awaits a routing decision and the router simulation remains broken on outdated shapes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6bebb92ed826b2114afa066bb8b163322f49e9bb65a618e20685db07cea13c03",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "SUMMARY: I ran the five landed pieces on the real records. Three faults are fixed and one shipped-ON switch was missing in the live store. The router needs one decision from you and the simulation still needs work, both below.",
+    "line": 95
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Found live: `router.route_marks` was missing from the control store, so the whole feature was off. I ran `control_settings.py migrate router-route-marks` at 22:24 PST (act `ct_000813`). To undo it, run `./pipe set router.route_marks false --why \"...\"`.",
+    "line": 107
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Now every real void classifies correctly: 110 `missing_program` and 0 false marks. I'm landing this fix.",
+    "line": 42
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "testing decider pieces on real records",
+   "fixing job result checker faults",
+   "Gemini void classification and route marks",
+   "auditing router plan and simulation",
+   "pipeline dispatch baseline metrics"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Now every real void classifies correctly: 110 `missing_program` and 0 false marks. I'm landing this fix.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "All three fresh reads are done. Each found only a test gap, and the reader repaired it in its own commit. I'm now writing `Transient/RESULT.md` and checking it with `job_result.py check`.",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "SUMMARY: I ran the five landed pieces on the real records. Three faults are fixed and one shipped-ON switch was missing in the live store. The router needs one decision from you and the simulation still needs work, both below.",
+    "line": 95
+   }
+  ],
+  "project_state": "The RimMandrake agent pipeline is actively running dozens of Gemini and Claude jobs per day while its new unified decider and router pieces are being validated on real records, with route-marking now enabled and three tooling faults fixed, though live router binding still awaits a routing decision and the router simulation remains broken on outdated shapes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:25:00-0800",
+ "seconds": 82.6,
+ "state": "good"
+}

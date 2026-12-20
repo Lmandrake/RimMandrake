@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-07-1649-4a2fe74e",
+ "record_path": "conversations/2026-12-07-1649-4a2fe74e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T20:06:04-0800",
+   "seconds": 101.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7713278c8d24492388d00f6eae30573aa386916a5cda2a9e94714804eaf299c4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"The only reliable classifier for job type for a ladder router I've been exposed to yet is \\\"how checkable is the result?\\\" The more checkable, the lower you can go. It doesn't tend to be about job complexity so much as checkability in terms of limiting the harm an error could do.\",\n   \"line\": 721\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Game content development is paused, the ticket filer's authority is on, and all the hand-off contracts are live.\",\n   \"line\": 315\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"That's very upsetting. We should write the last 15 right now, correct? As for the judge calibration untested status... then how were judges sending work back? Were they untested, and thus they couldn't send work back, and yet no one was also checking that? How broken is this?\",\n   \"line\": 278\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The judges are back: 17 of 18 now read calibrated, confirmed in my clone just now, up from 6 this morning. A file edit near a judge can no longer switch it off.\",\n   \"line\": 558\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Shadow mode judges and contracts\",\n  \"Pausing game content development\",\n  \"One Decider multi-provider router design\",\n  \"Cross-harness hooks research\",\n  \"FlowWorks proofs and pipeline limit repairs\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Confirm the Gemini Work Desktop worker is helpful\",\n  \"line\": 79\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The ticket filer exists and it worked: it refused this exact hand-off, for the right reason. But its refusal has never been allowed to stop a filing, so the ticket went through anyway.\",\n   \"line\": 211\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Ok... pause game content dev again fully once current items finish naturally. Apparently the Pipeline... isn't really a pipeline yet. I thought we were ready. No wonder Conductor is having to do so much still...\",\n   \"line\": 293\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Let's not engineer in \\\"Conductor saves you\\\" for anything we know could reasilably happen and we also know what to do if it does.\",\n   \"line\": 904\n  }\n ],\n \"project_state\": \"Game content development is paused while FlowWorks 0.2.0's live-proof rebuild is closed, major pipeline gates (the ticket filer, 17 of 18 judges, hand-off contracts, Gemini worker, and 17 timeout limits) are repaired or switched live under tight Claude and Codex weekly quotas, and a Codex-reviewed One Decider multi-provider router design awaits cross-harness hook test results from the Work Laptop before commissioning to Gemini.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cf4daca62be3c86404a2c8a6b6f1c39362b7de7b58dd271773a59c657f4cdfdb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The only reliable classifier for job type for a ladder router I've been exposed to yet is \"how checkable is the result?\" The more checkable, the lower you can go. It doesn't tend to be about job complexity so much as checkability in terms of limiting the harm an error could do.",
+    "line": 721
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Game content development is paused, the ticket filer's authority is on, and all the hand-off contracts are live.",
+    "line": 315
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "That's very upsetting. We should write the last 15 right now, correct? As for the judge calibration untested status... then how were judges sending work back? Were they untested, and thus they couldn't send work back, and yet no one was also checking that? How broken is this?",
+    "line": 278
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The judges are back: 17 of 18 now read calibrated, confirmed in my clone just now, up from 6 this morning. A file edit near a judge can no longer switch it off.",
+    "line": 558
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Shadow mode judges and contracts",
+   "Pausing game content development",
+   "One Decider multi-provider router design",
+   "Cross-harness hooks research",
+   "FlowWorks proofs and pipeline limit repairs"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Confirm the Gemini Work Desktop worker is helpful",
+   "line": 79
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The ticket filer exists and it worked: it refused this exact hand-off, for the right reason. But its refusal has never been allowed to stop a filing, so the ticket went through anyway.",
+    "line": 211
+   },
+   {
+    "who": "user",
+    "text": "Ok... pause game content dev again fully once current items finish naturally. Apparently the Pipeline... isn't really a pipeline yet. I thought we were ready. No wonder Conductor is having to do so much still...",
+    "line": 293
+   },
+   {
+    "who": "user",
+    "text": "Let's not engineer in \"Conductor saves you\" for anything we know could reasilably happen and we also know what to do if it does.",
+    "line": 904
+   }
+  ],
+  "project_state": "Game content development is paused while FlowWorks 0.2.0's live-proof rebuild is closed, major pipeline gates (the ticket filer, 17 of 18 judges, hand-off contracts, Gemini worker, and 17 timeout limits) are repaired or switched live under tight Claude and Codex weekly quotas, and a Codex-reviewed One Decider multi-provider router design awaits cross-harness hook test results from the Work Laptop before commissioning to Gemini."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T20:06:04-0800",
+ "seconds": 101.5,
+ "state": "good"
+}
