@@ -254,5 +254,14 @@ class StatusTest(unittest.TestCase):
             self.assertNotIn("\n", line)
 
 
+class CommitPaceTest(unittest.TestCase):
+    def test_the_scan_lands_its_ratings_well_inside_the_seat_dirt_hour(self):
+        # The danger: the scan writes in the seat clone, and seat_dirt counts a path dirty past STALE_MIN as dirt.
+        # A time pace equal to that hour plus the wait for the next rating and the publish rang SEAT_CLONE_DIRT
+        # (incident work_belt-20261220011605: 12 gemini ratings dirty 60-69 min, landed by 12dfe6df6d at 17:12 PST).
+        import seat_dirt
+        self.assertLessEqual(FS.COMMIT_EVERY_S, seat_dirt.STALE_MIN * 60 // 2)
+
+
 if __name__ == "__main__":
     unittest.main()
