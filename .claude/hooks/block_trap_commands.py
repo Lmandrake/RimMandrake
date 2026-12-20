@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""PreToolUse/Bash hook: refuse a command that repeats a trap the trap files and lessons recorded more than once.
+
+Page: design/specs/2026-12-20-trap-checkers/boundary.md. Committed code is held to the first two rules by
+src/RimMandrake/Utils/trap_lint.py, whose `command_hits` is the one decider of them (imported here).
+
+Refuses (exit 2, reason on stderr):
+  pgrep-f-self    `pgrep -f` / `pkill -f` without -A. The pattern sits in this command's own text, so the call matches
+                  the agent's own shell (exit 144, or a wait loop that never ends). Five sightings; tool_traps.md.
+  taskkill-im     `taskkill /IM <image>`: it kills every game, or every seat's python.exe, on the machine.
+  wslenv-missing  `VAR=value something.exe` (or `export VAR=...` before it) where VAR is not named in WSLENV. A Windows
+                  child never sees a WSL variable that WSLENV does not name, so the setting is silently ignored
+                  (MODCHECK_SKIP_DEPLOY, RM_GAME_INSTANCE, RM_BRIDGE_CROSS_WHY: six sightings).
+  tail-mnt        `tail -f/-F` or `inotifywait` on a /mnt/ path. A Windows process's appends never reach the watcher,
+                  so it sits silent while the file grows (three sightings; tool_traps.md).
+
+Only invocations are read: a mention (grep, echo, a path, a quoted note) passes. A command carrying a
+`# trap-ok: <why>` comment passes whole. A crash or unreadable input lets the command through (fails open).
+
+    python3 .claude/hooks/selftest_block_trap_commands.py
+"""
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "src", "RimMandrake", "Utils"))
+import trap_lint  # noqa: E402
+
+OK_MARK = "# trap-ok:"
+ASSIGN = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)=")
+EXPORT = re.compile(r"(?:^|[;&|\n]\s*)export\s+((?:[A-Za-z_][A-Za-z0-9_]*=\S*\s*)+)")
+WSLENV_VAL = re.compile(r"\bWSLENV=(\"[^\"]*\"|'[^']*'|[^\s;&|]*)")
+EXPANSION = re.compile(r"\$\{[^}]*\}|\$WSLENV\b")
+
+ROUTE = {
+    "pgrep-f-self": "add -A (pgrep -A -f <pat>, pkill -A -f <pat>), or wait on the PID you started",
+    "taskkill-im": "kill one process: taskkill.exe /PID <pid> /F (a game: game_instance.py stop)",
+    "wslenv-missing": "name each variable in WSLENV on the same command: WSLENV=$WSLENV:VAR VAR=value x.exe "
+                      "(a path variable takes /p: VAR/p)",
+    "tail-mnt": "poll the file's size and read its end (stat -c %s, tail -c), or watch a Linux-side path",
+}
+
+
+def _crossing(command):
+    names = set()
+    for raw in [os.environ.get("WSLENV", "")] + WSLENV_VAL.findall(command):
+        for part in EXPANSION.sub("", raw).split(":"):
+            m = re.match(r"[\"']*([A-Za-z_][A-Za-z0-9_]*)", part)
+            if m:
+                names.add(m.group(1))
+    return names
+
+
+WSL_SIDE = {"WSLENV", "WSL_INTEROP", "WSL_DISTRO_NAME", "PATH"}   # read by WSL's interop layer, not meant to cross
+
+
+def wslenv_missing(command):
+    """Variables set for a Windows .exe in this command that WSLENV does not carry across."""
+    command = trap_lint.strip_heredocs(command)
+    crossing = _crossing(command)
+    exported = set()
+    missing = []
+    for seg in trap_lint.SEG_SPLIT.split(command):
+        m = EXPORT.search(seg)
+        if m:
+            exported |= {ASSIGN.match(w).group(1) for w in m.group(1).split() if ASSIGN.match(w)}
+            continue
+        words = seg.strip().split()
+        set_here = {ASSIGN.match(w).group(1) for w in words[:len(words) - len(trap_lint.head_words(seg))]
+                    if ASSIGN.match(w)}
+        rest = trap_lint.head_words(seg)
+        if not rest:
+            continue
+        head = os.path.basename(rest[0].strip("'\"").replace("\\", "/")).lower()
+        if not head.endswith(".exe") or head in ("wsl.exe",):
+            continue
+        for n in sorted((set_here | exported) - crossing - WSL_SIDE):
+            if n not in missing:
+                missing.append(n)
+    return missing
+
+
+def tail_on_mnt(command):
+    for seg in trap_lint.SEG_SPLIT.split(trap_lint.strip_heredocs(command)):
+        words = trap_lint.head_words(seg)
+        if not words:
+            continue
+        head = os.path.basename(words[0]).lower()
+        args = [w.strip("'\"") for w in words[1:]]
+        on_mnt = any(a.startswith("/mnt/") for a in args)
+        short = "".join(a[1:] for a in args if re.fullmatch(r"-[A-Za-z]+", a))
+        follow = "f" in short or "F" in short or any(a.startswith("--follow") for a in args)
+        if on_mnt and ((head == "tail" and follow) or head == "inotifywait"):
+            return True
+    return False
+
+
+def problems(command):
+    if not command or OK_MARK in command:
+        return []
+    out = list(dict.fromkeys(trap_lint.command_hits(command)))
+    miss = wslenv_missing(command)
+    if miss:
+        out.append("wslenv-missing")
+    if tail_on_mnt(command):
+        out.append("tail-mnt")
+    return [(r, ", ".join(miss) if r == "wslenv-missing" else "") for r in out]
+
+
+def main():
+    try:
+        data = json.load(sys.stdin)
+    except (ValueError, OSError):
+        return 0
+    if (data.get("tool_name") or "") != "Bash":
+        return 0
+    bad = problems((data.get("tool_input") or {}).get("command") or "")
+    if not bad:
+        return 0
+    lines = ["Blocked: this command repeats a recorded trap (design/specs/2026-12-20-trap-checkers/boundary.md)."]
+    for rule, detail in bad:
+        lines.append("  %s%s: %s" % (rule, " (%s)" % detail if detail else "", ROUTE[rule]))
+    lines.append("Meant on purpose? Add a `%s <why>` comment to the command." % OK_MARK)
+    print("\n".join(lines), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -42,6 +42,7 @@ CASES = [
     ("worktree and tmpfs", "git worktree add /tmp/trial origin/main",
      ("block_worktrees", "block_tmpfs_clone")),
     ("robocopy", r"robocopy.exe E:\ D:\ClaudeWork\usb /E", ("block_unbounded_robocopy",)),
+    ("trap command", "pkill -f my_probe.py", ("block_trap_commands",)),
     ("sheet", "rm Transient/biome_ffar/abyss_sheet_2026-10-04.html", ("block_hand_edited_sheet",)),
     ("owner document", "echo see /mnt/d/x >> /mnt/d/ClaudeWork/rimmandrake/Transient/x.md",
      ("block_hand_edited_sheet",)),

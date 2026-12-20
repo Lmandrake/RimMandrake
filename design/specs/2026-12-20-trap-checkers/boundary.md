@@ -1,0 +1,98 @@
+# Checkers mined from the trap files and the lessons inbox (boundary page)
+
+Line: RIMMANDRAKE_MINE_TRAP_FILES_FOR_UNGUARDED_CHECKERS. The user's order of 2026-12-20: extract Python checkers from work
+already done. His words: "Be discriminating. We aren't trying to overfit. Only generalizable lessons should be
+implemented. And only sharable lessons beyond one mod should be shared with other mods."
+
+## What was read, and how it was sorted
+
+- `infrastructure/state/facts/instrument_traps.md` and `infrastructure/state/facts/tool_traps.md`: 240 entries, sorted by
+  hand. Table: `sort_traps.tsv` (entry, kind, scope, verdict, reason).
+- The lessons inbox `infrastructure/state/lessons/`: 2,056 lessons, sorted by five Sonnet readers (each lesson's first
+  700 characters, the whole file when needed), then each mechanical and general row given a verdict here. Table:
+  `sort_lessons.tsv` (lesson, kind, scope, verdict, reason).
+- kind: MECHANICAL (a program can decide it) or JUDGEMENT. scope: GENERAL (the mistake can recur in other runs, tools or
+  mods) or LOCAL (one mod, def, tool bug or incident).
+- A rule was built only when its mistake was seen at least twice, independently, and a program can tell it from
+  legitimate code or commands by text alone. A pattern with an existing checker is marked EXISTING and was not rebuilt.
+
+| source | read | mechanical | mechanical and general | built from | existing | rejected |
+|---|---|---|---|---|---|---|
+| trap files | 240 | 33 | 24 | 6 | 9 | 225 |
+| lessons | 2,056 | 272 | 210 | 20 | 11 | 2,025 |
+
+No mod-specific lesson was shared with other mods: every rule below is about shell, Python, Windows/WSL or git, so it
+applies to all code and every run. Lessons about one mod's defs stay in that mod's notes.
+
+## The checkers
+
+Two programs, one decider each. `trap_lint.py` decides the pgrep and taskkill rules (`command_hits`), and the hook
+imports it.
+
+| rule | sightings | where it runs |
+|---|---|---|
+| `pgrep-f-self`: `pgrep -f` / `pkill -f` without `-A` matches the caller's own shell | 5 (tool_traps.md; 4 lessons) | hook and lint |
+| `taskkill-im`: `taskkill /IM` kills every game or every seat's python.exe | 3 (tool_traps.md; 1 lesson; the ExplosiveKnockback pilot of 2026-11-16) | hook and lint |
+| `wslenv-missing`: a variable set for a Windows `.exe` but not named in WSLENV is silently ignored | 6 (tool_traps.md; 5 lessons) | hook |
+| `tail-mnt`: `tail -f/-F` or `inotifywait` on `/mnt/` never sees a Windows process's appends | 3 (tool_traps.md; 2 lessons) | hook |
+| `mktime-timezone`: `time.mktime(...) - time.timezone` is an hour off under DST | 2 (tool_traps.md; a live instance) | lint |
+| `twice-defined`: a module defines one top-level name twice; the second silently wins | 2 lessons | lint |
+| `case-twin-paths`: two tracked paths differ only by case; NTFS folds them in the build stage | 2 (tool_traps.md; 1 lesson) | lint |
+| `help-acts`: a script that reads sys.argv with no help handling does its real work on `--help` | 5 lessons | lint (new scripts; 389 older ones on the baseline) |
+
+- `.claude/hooks/block_trap_commands.py` is a PreToolUse Bash hook. It refuses (exit 2) an invocation of a trap in the
+  agent's own command, names the route, and passes a mention (`grep`, `echo`, a quoted note) and a heredoc body. A
+  command that carries `# trap-ok: <why>` passes whole. Registered in `.claude/settings.json` and in
+  `bash_gate.CHECKS`. A hook added mid-session fires only in sessions that start after it lands (tool_traps.md).
+- `src/RimMandrake/Utils/trap_lint.py` reads every tracked `.py`, `.sh` and `.ps1` file (selftests, fixtures and
+  `infrastructure/state/` excepted) and all tracked paths. It runs at `./publish` from
+  `src/RimMandrake/Utils/publish_tree_checks.json` on a change to those file types and on any file added or removed.
+  Exit 0 none, 1 places named, 3 could not look. A line is allowed by a `# trap-ok: <why>` comment.
+
+## Promises and the tests that keep them
+
+- Each lint rule goes red alone on a planted instance and stays green on its clean twin; the real tree reads green, and
+  the lister saw more than 1,000 Python files: `src/RimMandrake/Utils/selftest_trap_lint.py`.
+- An unreadable tree or an unparsable file is exit 3, never green: the same selftest.
+- The hook refuses each planted trap with its rule and route, and allows each clean twin, mention, heredoc body,
+  `trap-ok` command, other tool and unreadable input: `.claude/hooks/selftest_block_trap_commands.py`.
+- The registered hook command still refuses: `.claude/hooks/selftest_hook_registrations_refuse.py` (row
+  `block_trap_commands.py`); the gate gives the same verdicts: `.claude/hooks/selftest_bash_gate.py` (case `trap command`).
+- Mutation check (skills `mutate-your-checker`), 2026-12-20: 22 mutants of the two checkers (each rule off, each
+  exception widened, the baseline, `trap-ok`, docstrings, heredocs and the could-not-look exit); all 22 killed by the
+  two selftests.
+
+## Calibration on real commands
+
+The hook was replayed over the Bash commands of the 400 newest Claude Code transcripts on SteveDesktop (17,111
+distinct commands, 2026-12-20):
+
+- `pgrep-f-self` 99. A sample of 15 read by hand: all 15 put the pattern in their own command text, so they matched
+  their own shell (for example `until ! pgrep -f "cli.py di..."`, a wait that cannot end, and
+  `pkill -f "maxdepth 6 -name"`, which kills its own shell).
+- `wslenv-missing` 3, all real: `PYTHONIOENCODING` and `EMBER_LOOK_LOAD` set for `python.exe` and never seen by it.
+  The seat's own WSLENV (it names the game variables) counts as crossing.
+- `tail-mnt` 0 and `taskkill-im` 0 in that window.
+- Two false sources found by the replay and fixed before landing: heredoc bodies read as commands, and WSL-side
+  interop variables (`WSL_INTEROP`) held to the WSLENV rule.
+
+## Faults fixed in the same run
+
+- `src/RimMandrake/Utils/windows_codex_archive.py` read its UTC start with `mktime - timezone`, so under Pacific
+  summer time the delete wait of its 100 GB archive ended an hour early. Now `calendar.timegm`; test
+  `test_a_summer_start_reads_the_true_utc_instant`, red before the fix.
+- `src/RimMandrake/Utils/scenes/l2_bacta_20261010.py` defined `hostile_count` and `calm` twice (a pasted copy).
+- `src/RimMandrake/Utils/belt_watchdog.py` `pgrep -af` keeps its form with a `trap-ok` reason: it drops its own and
+  wrapper lines from the output, and `-A` would hide a runner that launched it.
+
+## Rejected, by reason (the tables give one line for each)
+
+- Judgement, not text: how to read or trust a measurement, what a census asked, when a count is round (most rows).
+- Local: one tool's key name, one bridge tool's argument, one machine, one mod's def, a fixed incident.
+- One sighting only: `grep -c ... || echo 0`, `$?` after a command substitution, `while read` without `-r`,
+  `journalctl -k --since`, `grep` over `ModsConfig.xml`, most of the 210 mechanical lesson rows.
+- Not separable from legitimate code by text: `glob.glob`, `except Exception: continue`, `ls | wc -l`, module-level
+  `mkdtemp` (520 places), `/tmp` literals (59 files), `RimWorldWin64.exe` (84 files).
+
+Enforced by: `src/RimMandrake/Utils/trap_lint.py` (at ./publish) and `.claude/hooks/block_trap_commands.py` (each Bash
+call).

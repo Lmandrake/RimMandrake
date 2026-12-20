@@ -168,7 +168,7 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
     unit fired 1.5 ms after the write. Watch a Linux-native dir. Probe any WSL path watcher before you trust it.
   - **`tail -F` (and a Monitor on it) on a file under `/mnt/d` never sees appends made by a Windows process.** A
     Monitor on a Windows-written serve.log sat silent 30 min while a process wrote to the file. Poll the file's
-    size/mtime, or read its end, instead.
+    size/mtime, or read its end, instead. `.claude/hooks/block_trap_commands.py` refuses `tail -f/-F` and `inotifywait` on `/mnt/`.
 - **A systemd user unit or `systemd-run --user` one-shot starts with the manager's bare PATH.** That PATH has no
   `~/.local/bin` (34 of 39 units here set none), and on WSL it has no Windows dirs. So a bare `claude`,
   `claude-account`, `gh` or `shutil.which('curl.exe')` dies FileNotFoundError / returns None. (claude_bounded.sh exits
@@ -220,10 +220,10 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
 - **Never create a folder whose name differs from an existing one only by case** (`src/RimMandrake/FlowWorks/tools/`
   beside `Tools/`). The Windows build stage rsyncs to case-insensitive NTFS. NTFS folds the two folders, and
   `--delete` drops files. (The selftest failed 'Could not find file ...\Tools\generate_liquid_suite.py'.) Put new
-  files in the existing-cased dir.
+  files in the existing-cased dir. `src/RimMandrake/Utils/trap_lint.py` (`case-twin-paths`) refuses a tracked case twin at ./publish.
 - **Env vars meant for a Windows `python.exe` launched from WSL must be named in `WSLENV`, or the child never sees
   them.** `MODCHECK_SKIP_DEPLOY=1` was silently ignored until `WSLENV=$WSLENV:MODCHECK_SKIP_DEPLOY` was set. Path vars
-  need the `/p` suffix.
+  need the `/p` suffix. `.claude/hooks/block_trap_commands.py` refuses a variable set for an `.exe` that WSLENV does not name.
 - **A WSL crash leaves Claude Code transcripts (`~/.claude/projects/*.jsonl`, incl. `subagents/`) ending in one
   all-NUL line with no newline.**
   - `spend_census` counts each such line as a bad line.
@@ -236,7 +236,7 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
   image of such a run is `python3.13.exe`. So a 'stopped' run keeps driving the same game, and several concurrent runs
   corrupt one map.
   - **`taskkill /IM python.exe` from WSL kills every Windows python.exe** (other seats' harnesses, artpipe workers),
-    not just your stuck probe. Kill by PID (`taskkill /PID <pid>`).
+    not just your stuck probe. Kill by PID (`taskkill /PID <pid>`). `.claude/hooks/block_trap_commands.py` and `src/RimMandrake/Utils/trap_lint.py` refuse `taskkill /IM`.
 - 🔴 **A tool run from WSL with `RM_DATA_ROOT` unset, or set to a Windows-style literal (`D:\ClaudeWork\rimmandrake`),
   creates a directory named that string inside the repo root.** One such directory held player-log archives and
   launch receipts. If you export the variable shell-wide, WSL python3 tools read the backslash path as relative.
@@ -296,6 +296,7 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
   - Other routes: break the literal (`"litel[l]m"`), use `ps -eo pid,args | grep '[p]attern'`, and wait on a PID.
   - On macOS, BSD pgrep excludes ancestors by default, and `-a` means include them. So BSD pgrep acts the opposite of
     Linux pgrep (UNMEASURED).
+  - `.claude/hooks/block_trap_commands.py` refuses `pgrep -f`/`pkill -f` without `-A` in a command, and `src/RimMandrake/Utils/trap_lint.py` in committed code.
   - `setsid nohup cmd &` then `ps -p $!` shows nothing, even though the job lives. setsid forks when it leads a
     process group, so `$!` is the pid of setsid itself. Check liveness with `pgrep`, or launch with `systemd-run --user
     --slice=rm-harness.slice`. Never delete a job's clone on a `ps -p $!` miss.
@@ -331,7 +332,7 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
 
 - **Parsing a UTC `...Z` timestamp with `time.mktime(strptime(...)) + time.timezone` is an hour off whenever DST is
   in force.** `time.timezone` is the standard offset, and `mktime` applies DST. Use
-  `calendar.timegm(time.strptime(s, fmt))`. When an age looks exactly 1 h too big, grep for `mktime` near `timezone`.
+  `calendar.timegm(time.strptime(s, fmt))`. When an age looks exactly 1 h too big, grep for `mktime` near `timezone`. `src/RimMandrake/Utils/trap_lint.py` (`mktime-timezone`) refuses the shape at ./publish.
 - **`canon.yml` can hold two keys of one name (it had two `start_tile`, one a struck `null`); YAML keeps the last.**
   So every parser read `start_tile=None`, while a human grep saw 17007. **`safe_load` never complains about duplicate
   YAML keys.** An insert in `canon.yml` replaced the `cradle_memory:` header line. That left the user's ship-memory

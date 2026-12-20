@@ -18,6 +18,7 @@ Exit: 0 done; 1 something is left or refused (named); 2 could not look.
 from __future__ import annotations
 
 import argparse
+import calendar
 import json
 import os
 import re
@@ -167,7 +168,7 @@ def calls(a: Path, log_dir=None) -> tuple[int | None, list, str]:
     m = manifest(a)
     if not m["started"]:
         return None, [], "nothing is archived"
-    since = time.mktime(time.strptime(m["started"], "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
+    since = calendar.timegm(time.strptime(m["started"], "%Y-%m-%dT%H:%M:%SZ"))
     try:
         if log_dir is None:
             import dispatch_door
@@ -220,7 +221,7 @@ def delete_refusal(a: Path, now: float | None = None, log_dir=None) -> str:
     m = manifest(a)
     if not m["started"]:
         return "nothing is archived at %s" % a
-    t0 = time.mktime(time.strptime(m["started"], "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
+    t0 = calendar.timegm(time.strptime(m["started"], "%Y-%m-%dT%H:%M:%SZ"))
     left = t0 + KEEP_DAYS * 86400 - (time.time() if now is None else now)
     if left > 0:
         return "%.1f days of %d are left" % (left / 86400, KEEP_DAYS)

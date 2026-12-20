@@ -358,7 +358,7 @@ def probe_bridge():
 
 def wsl_runners():
     try:
-        out = subprocess.run(["pgrep", "-af", "live_queue/|situational_rerun|modcheck.cli run"],
+        out = subprocess.run(["pgrep", "-af", "live_queue/|situational_rerun|modcheck.cli run"],  # trap-ok: own and wrapper lines are dropped below; -A would hide a runner that launched this
                              capture_output=True, text=True, timeout=10).stdout
     except Exception:                                           # noqa: BLE001
         return []

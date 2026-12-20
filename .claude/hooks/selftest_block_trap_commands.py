@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""block_trap_commands.py, run as Claude Code runs it: each planted trap is refused (exit 2, its rule and route on
+stderr), and each clean twin or mention passes (exit 0).
+
+    python3 .claude/hooks/selftest_block_trap_commands.py
+"""
+import json
+import os
+import subprocess
+import sys
+
+HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "block_trap_commands.py")
+
+RED = [
+    ("pgrep-f-self", "while pgrep -f my_probe.py; do sleep 2; done"),
+    ("pgrep-f-self", "kill $(pgrep -f 'lane2/plant_faults[.]py' | head -1)"),
+    ("pgrep-f-self", "pkill -f 'claude -p'"),
+    ("taskkill-im", "taskkill.exe /IM RimWorldWin64.exe /F"),
+    ("taskkill-im", 'cmd.exe /c "taskkill /im dotnet.exe /f"'),
+    ("wslenv-missing", "MODCHECK_SKIP_DEPLOY=1 python.exe src/RimMandrake/Utils/modcheck/cli.py run X"),
+    ("wslenv-missing", "export RM_GAME_INSTANCE=b; cd /mnt/d/x && python.exe tool.py"),
+    ("wslenv-missing", "WSLENV=$WSLENV:A A=1 B=2 dotnet.exe build"),
+    ("tail-mnt", "tail -F /mnt/d/ClaudeWork/rimmandrake/serve.log"),
+    ("tail-mnt", "inotifywait -m /mnt/d/ClaudeWork/x"),
+    ("pgrep-f-self", "cat <<EOF > x\nbody\nEOF\npkill -f 'maxdepth 6 -name'"),
+]
+GREEN = [
+    "pgrep -A -f my_probe.py",
+    "pgrep -Af my_probe.py && echo up",
+    "pgrep rimworld",
+    'git grep -n "pgrep -f foo" -- "*.md"',
+    "echo 'never taskkill /IM'",
+    "taskkill.exe /PID 4242 /F",
+    "WSLENV=$WSLENV:MODCHECK_SKIP_DEPLOY MODCHECK_SKIP_DEPLOY=1 python.exe cli.py",
+    "RM_DATA_ROOT='D:\\ClaudeWork\\rimmandrake' WSLENV=RM_DATA_ROOT python.exe x.py",
+    "A=1 python3 x.py",
+    "tail -n 50 /mnt/d/ClaudeWork/x.log",
+    "tail -F ~/rm/restart.log",
+    "pkill -f my_job  # trap-ok: this command names no other process and holds no pattern twice",
+    "ls /mnt/d | wc -l",
+    "python3 - <<'E'\nimport subprocess\nsubprocess.run('taskkill /IM x.exe')  # pgrep -f y\nE\necho done",
+    "cat > f.sh <<-EOF\n\tpkill -f foo\n\tEOF\nbash -n f.sh",
+    "WSL_INTEROP=/run/WSL/1_interop timeout 5 /mnt/c/Windows/System32/cmd.exe /c ver",
+    "export SIT_SHOW='D:\\x'; export WSLENV=\"${WSLENV:+$WSLENV:}SIT_SHOW\"; python.exe runner_sit.py Steve1",
+    "export WSLENV=$WSLENV:RM_X/p; RM_X=/mnt/d/y python.exe a.py",
+]
+
+
+def run(cmd, tool="Bash"):
+    env = dict(os.environ)
+    env.pop("WSLENV", None)
+    r = subprocess.run([sys.executable, HOOK], input=json.dumps({"tool_name": tool, "tool_input": {"command": cmd}}),
+                       capture_output=True, text=True, timeout=60, env=env)
+    return r.returncode, r.stderr
+
+
+def main():
+    bad = 0
+    for rule, cmd in RED:
+        rc, err = run(cmd)
+        ok = rc == 2 and rule in err and "trap-ok" in err
+        bad += not ok
+        print("%s refuse %-15s %s%s" % ("PASS" if ok else "FAIL", rule, cmd, "" if ok else "  -> rc=%s %s" % (rc, err)))
+    for cmd in GREEN:
+        rc, err = run(cmd)
+        ok = rc == 0
+        bad += not ok
+        print("%s allow  %s%s" % ("PASS" if ok else "FAIL", cmd, "" if ok else "  -> rc=%s %s" % (rc, err)))
+    rc, _ = run(RED[0][1], tool="Read")
+    bad += rc != 0
+    print("%s another tool is never read" % ("PASS" if rc == 0 else "FAIL"))
+    r = subprocess.run([sys.executable, HOOK], input="not json", capture_output=True, text=True, timeout=60)
+    bad += r.returncode != 0
+    print("%s unreadable input fails open" % ("PASS" if r.returncode == 0 else "FAIL"))
+    print("RESULT: %s (%d failed)" % ("PASS" if not bad else "FAIL", bad))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

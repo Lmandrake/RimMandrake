@@ -129,6 +129,22 @@ class T(unittest.TestCase):
         self.rec("WINDOWS_RETIRED")
         self.assertEqual(W.calls(self.a)[0], 1)
 
+    def test_a_summer_start_reads_the_true_utc_instant(self):
+        # mktime(...) - time.timezone is an hour off while DST is in force (tool_traps.md, UTC `...Z` timestamps).
+        # 2026-07-01T00:00:00Z is 1782864000; a call one minute after it is after the move, and 7 days less 30 min
+        # after it is before the end of the wait.
+        self.a.mkdir(parents=True, exist_ok=True)
+        W.save(self.a, {"started": "2026-07-01T00:00:00Z", "rows": {}})
+        old = os.environ.get("TZ")
+        self.addCleanup(lambda: (os.environ.__setitem__("TZ", old) if old else os.environ.pop("TZ", None),
+                                 time.tzset()))
+        os.environ["TZ"] = "America/Los_Angeles"
+        time.tzset()
+        self.rec("ANSWERED", t=1782864000 + 60)
+        self.rec("WINDOWS_RETIRED", t=1782864000 + 60)
+        self.assertEqual(W.calls(self.a)[0], 1)
+        self.assertIn("days of", W.delete_refusal(self.a, 1782864000 + W.KEEP_DAYS * 86400 - 1800))
+
     def test_the_live_app_folder_can_never_match(self):
         for n in (".codex", ".codex_", ".codexfoo", "codex_workers", ".codex_workers2", ".codex_sandbox", "AppData"):
             self.assertFalse(W.TAKES.match(n), n)

@@ -26,6 +26,7 @@ CHECKS = (
     ("block_worktrees", False),
     ("block_tmpfs_clone", False),
     ("block_unbounded_robocopy", False),
+    ("block_trap_commands", False),
     ("block_hand_edited_sheet", False),
 )
 WARNING_EXITS = {"queue_lint", "warn_skill_unwired"}

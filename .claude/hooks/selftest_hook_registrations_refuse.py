@@ -185,6 +185,7 @@ REAL = [
     ("block_agent_without_model.py", "Agent", AGENT_OK, dict(AGENT_OK, model="haiku")),
     ("block_agent_coded_name.py", "Agent", AGENT_OK, dict(AGENT_OK, description="C6")),
     ("block_unbounded_agent.py", "Agent", AGENT_OK, dict(AGENT_OK, subagent_type="general-purpose")),
+    ("block_trap_commands.py", "Bash", {"command": "pgrep -A -f x"}, {"command": "pkill -f my_probe.py"}),
 ]
 
 

@@ -24,10 +24,6 @@ def hostile_count():
     return sum(1 for p in (S.call("jawa/list_pawns").get("pawns") or []) if p.get("hostile"))
 def calm(): S.call("jawa/kill_hostiles"); S.call("jawa/set_game_speed", speed=0)
 S.call("jawa/set_game_speed", speed=0)
-def hostile_count():
-    return sum(1 for p in (S.call("jawa/list_pawns").get("pawns") or []) if p.get("hostile"))
-def calm(): S.call("jawa/kill_hostiles"); S.call("jawa/set_game_speed", speed=0)
-S.call("jawa/set_game_speed", speed=0)
 mid = S.biome_map(TILE, "RM_GreySea", surface_biome="RM_GreySea")
 try:
     sc = S.Scene("bacta", 40, 60, 16, 9); sc.__enter__(); sc.room(roof=True)
