@@ -1,0 +1,1 @@
+SteveDesktop's journald keeps only about 5 hours (SystemMaxUse=200M; on 2026-12-20 the user journal began at 2026-12-19 18:43). A journal search there for an older failure reads nothing; use control.db run states and run records instead, and say the journal could not look.
