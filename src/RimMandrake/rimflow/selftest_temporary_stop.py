@@ -325,7 +325,7 @@ def t_pipe_show_excludes_passed_mods_from_the_count():
     clone_root = tempfile.mkdtemp(prefix="minclone_", dir=TMP)
     clone_rf = os.path.join(clone_root, "src", "RimMandrake", "rimflow")
     os.makedirs(clone_rf)
-    for sib in ("control.py", "probe_result.py", "mod_next.py", "settings_source.py", "test_process.py", "temporary_stop.py"):
+    for sib in ("control.py", "probe_result.py", "pinned_py.py", "mod_next.py", "settings_source.py", "test_process.py", "temporary_stop.py"):
         shutil.copy(os.path.join(HERE, sib), clone_rf)
     md_dir = tempfile.mkdtemp(prefix="md_", dir=TMP)
     env = dict(os.environ, RM_CONTROL_DB=p, RM_CONTROL_CONCEPTS=concepts, RM_CONTROL_UNSEEDED="1",

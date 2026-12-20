@@ -13,7 +13,7 @@ Description=RimMandrake canon sweep (check_canon.py when canon moves, on commits
 [Service]
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/canon_sweep.py run
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/canon_sweep.py run
 Nice=10
 MemoryMax=2G
 TimeoutStartSec=420s
