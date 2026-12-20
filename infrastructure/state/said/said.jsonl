@@ -584,3 +584,4 @@
 {"at": "2026-12-20T05:59:47Z", "eid": "S20261220T055947Z-d2c2", "ev": "said", "host": "Archmagi", "key": "S20261220T055947Z-d2c2", "session": "8caea21d-4b45-49e1-a81e-882101f42369", "source": "typed", "words": "I need to go afk"}
 {"at": "2026-12-20T06:00:14Z", "eid": "S20261220T060014Z-be52", "ev": "said", "host": "Archmagi", "key": "S20261220T060014Z-be52", "session": "8caea21d-4b45-49e1-a81e-882101f42369", "source": "typed", "words": "And please have it see the previous graphs we made last normalization pass"}
 {"at": "2026-12-20T06:00:32Z", "by": "BENCH", "eid": "S20261220T055947Z-d2c2-n", "ev": "noted", "key": "S20261220T055947Z-d2c2", "why": "he went AFK at 9:59 PM PST; steward chain and the WholeGame assessment run continue"}
+{"at": "2026-12-20T06:00:40Z", "by": "BENCH", "eid": "S20261220T060014Z-be52-b-ae0c27", "ev": "bind", "key": "S20261220T060014Z-be52", "to": ["item:RIMMANDRAKE_GRAPH_ALL_OBJECTS_THEN_SET_SHOTS_TO_KILL_WITH_HIM"]}
