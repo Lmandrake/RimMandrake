@@ -381,8 +381,6 @@ def main():
             ("owner_part form", on_leaf(0, owner_part="maybe"), "owner_part"),
             ("root id not in the north star", on_leaf(0, root=["ms9"]), "not in the north star"),
             ("needs worldgen", on_leaf(0, scenario="a new world generation tile"), "worldgen"),
-            ("live flight", on_leaf(0, scenario="the flyer takes off", tier_proposed="quicktest", tier_reason="x"),
-             "never live-tested"),
             ("worldgen with a blank cannot_show", on_leaf(0, scenario="a new world generation tile", cannot_show=" "), "worldgen"),
             ("floor is not an object", lambda t: t.update(floor="invalid"), "floor is not an object"),
             ("waived holds a non-object", lambda t: t.update(waived=["x"]), "waived is a list"),
@@ -447,11 +445,13 @@ def main():
             write_raw(d, t)
             errs, _ = CT.lint(d, repo)
             check("negative: " + name, any(want in e for e in errs), errs)
-        t = copy.deepcopy(base)
-        on_leaf(0, scenario="the flyer takes off", tier_proposed="quicktest", tier_reason="x", owner_part="yes: he watches it")(t)
-        write_raw(d, t)
-        errs, _ = CT.lint(d, repo)
-        check("flight with him present is not refused", not any("never live-tested" in e for e in errs), errs)
+        for owner_part in ("no", "yes: he watches it"):
+            t = copy.deepcopy(base)
+            on_leaf(0, scenario="the player watches the flyer take off", tier_proposed="quicktest",
+                    tier_reason="read Pawn_FlightTracker in the game", owner_part=owner_part)(t)
+            write_raw(d, t)
+            errs, _ = CT.lint(d, repo)
+            check("live flight passes with owner_part=" + owner_part, not errs, errs)
         for junk in ("{", "[]"):
             with open(os.path.join(d, "tree.json"), "w", encoding="utf-8") as f:
                 f.write(junk)

@@ -36,6 +36,14 @@ def stale(text):
 
 
 def t_the_program_briefs_cite_the_constant():
+    expected = (
+        "your verdict must stay independent of the work",
+        "you lack the tools or the access",
+        "the fix is not known after a real attempt: name what you tried",
+        "it needs one of the owner's five acts, or it changes a north-star bar (a looser bar is the Conductor's act)",
+        "another live run holds the files",
+    )
+    chk(F.EVIDENCE == expected, "all five test-2 reasons are present")
     import detached_helper as DH
     import maturation as M
     import maturation_autonomy as MA

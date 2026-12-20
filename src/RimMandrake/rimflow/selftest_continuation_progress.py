@@ -234,6 +234,9 @@ def t_the_briefs_require_a_progress_note():
     import testpilot_route as TR
     role = open(os.path.join(REPO, "src", "RimMandrake", "rimflow", "roles", "builder.md"), encoding="utf-8").read()
     sit = TR.brief({"id": "X_ITEM_FOR_A_SIT", "why": "w"}, None, detached=True, agent=True)
+    check("pilot records progress on its item after each experiment",
+          any("After each experiment" in line and 'rimflow note X_ITEM_FOR_A_SIT --text "PROGRESS:' in line
+              for line in sit.splitlines()))
     for name, text in (("FOOTER", DH.FOOTER), ("pilot sitting brief", sit), ("roles/builder.md", role)):
         ok = "PROGRESS:" in text and all(w in text.lower() for w in ("theory", "experiment", "reading", "next"))
         check("progress note asked in " + name, ok)

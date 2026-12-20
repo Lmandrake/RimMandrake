@@ -346,8 +346,6 @@ def leaf_errors(x, kind, tiers, root_ids):
     words = " ".join(txt(x.get(k)) for k in ("experience", "scenario"))
     if not txt(x.get("cannot_show")) and re.search(r"\b(worldgen|world generation|world gen)\b", words, re.I):
         e("needs worldgen: refused by standing ruling")
-    if tier and tier != "offline" and not re.match(r"^yes:\s*\S", op) and re.search(r"\b(flight|flyer|flying|takes? off)\b", words, re.I):
-        e("a flyer's flight is never live-tested without him: refused by standing ruling")
     return errs
 
 

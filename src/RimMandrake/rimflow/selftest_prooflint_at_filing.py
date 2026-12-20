@@ -320,6 +320,43 @@ finally:
     L.stale_build = _stale
 
 
+# A proof-only build inherits the cited mod changes, including a deletion followed by a restoration.
+def check_restored_file():
+    path = "src/RimMandrake/Demo/Defs/Lamp.xml"
+
+    class History:
+        def cited(self, item, sha):
+            return ["restore", "delete"]
+
+        def touched(self, sha):
+            return ["tools/proof.py"] if sha == "build" else [path]
+
+        def deleted(self, sha):
+            return [path] if sha == "delete" else []
+
+        def shippable(self, rel):
+            return rel.endswith(".xml")
+
+        def has_file(self, rel, sha=None):
+            return rel == path and sha == "build"
+
+        def changed_since(self, sha, paths):
+            return [(path, "later")] if self.changed and path in paths else []
+
+    history = History()
+    history.changed = False
+    result = L.stale_build(history, "build", "ITEM")
+    ok(result == (None, [("Demo", "Defs/Lamp.xml")]), "restored XML ships in the proof-only build: %r" % (result,))
+    history.changed = True
+    why, _ = L.stale_build(history, "build", "ITEM")
+    ok(why and why.startswith(L.STALE), "a later edit to restored XML makes the build stale")
+    with patch.object(history, "has_file", return_value=False):
+        why, _ = L.stale_build(history, "build", "ITEM")
+        ok(why and "build deleted" in why, "XML still absent at the build blocks the proof")
+
+
+check_restored_file()
+
 # 7. cli
 import cli as C                     # noqa: E402
 card_event = dict(event, criteria=criteria, card={"questions": [{"question": "One?"}, {"question": "Two?"}]})

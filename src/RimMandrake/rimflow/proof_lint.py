@@ -573,8 +573,10 @@ def stale_build(fx, sha, item_id=None):
         if m.group(1, 2) not in memo:
             memo[m.group(1, 2)] = reaches_game(fx, m.group(1), m.group(2), revs)
         return memo[m.group(1, 2)]
+    # A later commit may have restored a cited deletion before the proof-only build.
+    has_file = getattr(fx, "has_file", None)
     gone = [p for s in shas for p in fx.deleted(s) if SRC_MOD.match(p) and fx.shippable(SRC_MOD.match(p).group(3))
-            and loads(p)]
+            and loads(p) and (s == sha or not has_file or not has_file(p, sha))]
     if gone:
         return "the build deleted %s: a stale game copy cannot be told from the build" % ", ".join(gone[:5]), []
     touched = [p for p in dict.fromkeys(p for s in shas for p in fx.touched(s)) if loads(p)]

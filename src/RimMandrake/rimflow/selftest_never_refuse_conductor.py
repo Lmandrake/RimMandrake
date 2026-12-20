@@ -103,6 +103,8 @@ def _digest_real_shards():
 def t_principal_is_the_conductor_window_or_the_owner():
     import principal as PR
     check(PR.who(conductor_env()) == "conductor", "principal: seat BENCH, no RM_ROLE_UNIT -> the Conductor")
+    check(PR.who(conductor_env(RIMFLOW_SEAT="BENCH", AGENT_SEAT="OPERATIONS")) == "conductor",
+          "principal: RIMFLOW_SEAT takes precedence over AGENT_SEAT for form waivers")
     check(PR.who(conductor_env(RIMFLOW_SEAT="CONDUCTOR", AGENT_SEAT="CONDUCTOR")) == "conductor",
           "principal: seat typed CONDUCTOR -> the Conductor")
     check(PR.who(conductor_env(RIMFLOW_SEAT="OWNER", AGENT_SEAT="OWNER")) == "owner", "principal: seat OWNER -> the owner")

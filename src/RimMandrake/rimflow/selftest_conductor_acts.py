@@ -24,12 +24,13 @@ def check(ok, msg):
 
 
 def t_five_acts_refused():
-    for act in CA.KEPT:
+    expected = {"kept art", "walk pass", "spending money", "public publishing", "faction work"}
+    check(set(CA.KEPT) == expected, "the five owner-only acts match the ruling")
+    for act in sorted(expected):
         ok, txt = CA.check(act, WHY + " " + MINDFUL_WHY, env=WINDOW)
         check(not ok and "stays his" in txt, "the Conductor window is refused the kept act %r" % act)
         ok, _ = CA.is_conductor_event(_event(), act=act)
         check(not ok, "a recorded Conductor act never stands for the kept act %r" % act)
-    check(len(CA.KEPT) == 5 and "flyer flight" not in CA.KEPT, "exactly five kept acts, no flyer flight")
 
 
 def t_only_the_window():
