@@ -435,6 +435,8 @@ def live_measures(src, ledger, now, harness_mods=None):
             out["G6"]["judged_by"] = "steve.jobs_24h"
     out["G7"] = M(d["waste_pct"]["v"], asof, why=d.get("waste_why"), unit="% wasted attempts, 24 h") \
         if d.get("waste_pct", {}).get("m") == "MEASURED" else U((d.get("waste_pct") or {}).get("why") or "no attempts")
+    if out["G7"]["m"] == "UNMEASURED" and (d.get("busy_pct") or {}).get("v") is not None:
+        out["G7"]["judged_by"] = "steve.jobs_24h"   # read, only quiet (as G6; incident ops_watch-20261220061347)
     out["G8"] = U("no allocator yet measures useful-queue demand over capacity; SLOT_ALLOCATOR_BUILD_RULES_FILE")
     return out
 

@@ -189,6 +189,14 @@ check("G3 on a quiet lane is UNMEASURED and names the reading that judges it",
 blind3 = S.live_measures({"why": "unreadable", "attempts": [], "running": [], "pending": []}, [], NOW)["G3"]
 check("G3 on an unreadable lane is UNMEASURED with no judge",
       blind3.get("m") == "UNMEASURED" and blind3["v"] is None and not blind3.get("judged_by"), blind3)
+# ---- G7 with no attempt in 24 h is the same quiet lane (incident ops_watch-20261220061347: silent 72 h, jobs_24h 0)
+quiet7 = S.live_measures({"why": None, "commissioned": NOW - 30 * 86400, "attempts": [], "running": [], "pending": [],
+                          "probe": {}, "root": Path(tempfile.mkdtemp())}, [], NOW, harness_mods=0)["G7"]
+check("G7 on a quiet lane is UNMEASURED and names the reading that judges it",
+      quiet7.get("m") == "UNMEASURED" and quiet7.get("judged_by") == "steve.jobs_24h", quiet7)
+blind7 = S.live_measures({"why": "unreadable", "attempts": [], "running": [], "pending": []}, [], NOW)["G7"]
+check("G7 on an unreadable lane is UNMEASURED with no judge",
+      blind7.get("m") == "UNMEASURED" and blind7["v"] is None and not blind7.get("judged_by"), blind7)
 
 # ---- write, tail-read, backfill order, routes
 sfile = Path(os.environ["RM_STREAMS_DIR"]) / "series.jsonl"
