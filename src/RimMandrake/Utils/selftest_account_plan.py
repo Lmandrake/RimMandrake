@@ -426,6 +426,13 @@ def t_a_protected_line_can_keep_a_named_window_alive():
     p = plan(steven={"leave": 20, "when": None, "keep_window": "fable-conductor"})
     alone18 = {"steven": R(18, 26), "system": R(1, 24), "lukas": R(1, 27)}
 
+    def window_hook():
+        env = dict(os.environ, RM_SWITCH_PLAN_DIR=str(ACT.OUT), RM_SWITCH_SIGNAL_DIR=str(TMP / "keep_win_sig"),
+                   CLAUDE_CODE_ENTRYPOINT="cli")
+        env.pop("RM_DETACHED_UNIT", None)
+        return subprocess.run([sys.executable, str(hook)], input=json.dumps({"session_id": "fable-conductor-1"}),
+                              capture_output=True, text=True, env=env)
+
     # 1. Pure decision + actuator pass with steven at 18% under 20% line, no account to take over, no detached runs
     d = AP.decide(p, F("steven", alone18, runs=[]))
     check(n + ": decide holds the line as soft drain with keep_window (not stop)",
@@ -457,13 +464,7 @@ def t_a_protected_line_can_keep_a_named_window_alive():
               and bool(DH.drain_refusal(NOW, {"continued_from": "rm-x"}, None, path=str(ACT.OUT / "notice.json"))),
               nt)
         if hook.exists():
-            sig_dir = TMP / "keep_win_sig"
-            sig_dir.mkdir(exist_ok=True)
-            env_hook = dict(os.environ, RM_SWITCH_PLAN_DIR=str(ACT.OUT), RM_SWITCH_SIGNAL_DIR=str(sig_dir),
-                            CLAUDE_CODE_ENTRYPOINT="cli")
-            env_hook.pop("RM_DETACHED_UNIT", None)
-            hr = subprocess.run([sys.executable, str(hook)], input=json.dumps({"session_id": "fable-conductor-1"}),
-                                capture_output=True, text=True, env=env_hook)
+            hr = window_hook()
             check(n + ": the window is not signalled by switch_checkpoint_signal",
                   hr.returncode == 0 and hr.stdout.strip() == "", (hr.returncode, hr.stdout, hr.stderr))
     finally:
@@ -504,6 +505,13 @@ def t_a_protected_line_can_keep_a_named_window_alive():
             check(n + ": near emergency_pct the notice tells the kept window a stop is near (switch_pending true)",
                   nt4.get("state") == "soft" and nt4.get("keep_window") == "fable-conductor"
                   and nt4.get("switch_pending") is True and "fleet-stop" not in m.acts(), nt4)
+            if hook.exists():
+                hr = window_hook()
+                signal = json.loads(hr.stdout or "{}").get("hookSpecificOutput", {})
+                context = signal.get("additionalContext", "")
+                check(n + ": at 4% the kept window is told to publish and write its handoff",
+                      hr.returncode == 0 and signal.get("hookEventName") == "PostToolUse"
+                      and "./publish" in context and "handoff" in context, (hr.returncode, hr.stdout, hr.stderr))
             # At emergency_pct (1%), the brake STILL ACTS (both with live runs and without)
             alone1 = {"steven": R(1, 20, now=m.t), "system": R(1, 18, now=m.t), "lukas": R(1, 21, now=m.t)}
             d_em = AP.decide(p_disk, F("steven", alone1, runs=[], now=m.t))
