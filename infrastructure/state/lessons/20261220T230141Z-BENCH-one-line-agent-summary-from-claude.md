@@ -1,0 +1,1 @@
+A one-line agent summary from claude -p --model haiku costs about 3,300 tokens per call, and about 460 of the ~490 output tokens are thinking tokens that MAX_THINKING_TOKENS=0 and alwaysThinkingEnabled=false do not remove (--effort low cuts a third); measure usage.output_tokens_details before promising a summarizer is cheap (augur/research/2026-12-20-fleet-doing-line/README.md).
