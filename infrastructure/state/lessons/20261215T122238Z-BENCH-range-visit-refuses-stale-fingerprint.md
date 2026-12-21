@@ -2,4 +2,6 @@ A range visit refuses (UNRUN, rc 2, 'scene fingerprint is stale; rehearse again'
 distinct: this is about changing scene code under a running driver of visits, not about bays sharing one module or a second rehearse
 
 A range has two fingerprints. range_live.bay_fingerprints (what a rehearse restages) skips the shared harness (src/RimMandrake/Utils, bridgetools); range_live.scene_fingerprints (what a visit checks) does not. So an edit of the scene library (scene_names.py, 2026-12-15) refuses every visit of every mod's range as stale until a rehearse, while that rehearse restages no bay. Keep a library edit out of a clone whose driver still has visits to run.
+
+Corrected by Crystallize 2026W52 (2026-12-21): since 572dd8d312 and 21ab623067 (2026-12-15 evening), a range VISIT reads its fingerprints as provenance: it loads the recorded fixture when a global or selected-scene fingerprint changed (scene_range.py record_reading guards both stale-fingerprint refusals with `purpose != 'visit'`; range_live.py passes provenance_only for the visit verb). A scene-library edit no longer refuses visits. A rehearse and an acceptance reading still refuse a stale fingerprint.
 home: skills/rimbridge

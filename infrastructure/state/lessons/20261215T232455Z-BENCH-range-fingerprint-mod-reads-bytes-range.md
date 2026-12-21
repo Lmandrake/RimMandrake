@@ -1,4 +1,6 @@
 The range fingerprint of a mod reads the bytes of range_live.py, scene_range.py and scene.py: an edit of one of them between a rehearsal and a visit makes every visit refuse as stale (a rehearsal of UtilityCreatures is 2 hours). Edit them before the rehearsal, or after the last visit. Also: scene.py end-session does not leave the calm profile of the dead driver it ends; leave it with jawa/calm_profile action=leave driver=<dead id>. And a game_lock.py wait process stays alive after it claims (it is the holder): a loop that waits for it to exit never ends, read game_lock.py query instead.
 distinct: range fingerprint inputs, end-session calm leftovers and the game_lock wait holder are new facts of this speed comparison, not the 2 h task limit
+
+Corrected by Crystallize 2026W52 (2026-12-21): since 7f4c80d233 (2026-12-15 05:01 PST), `scene.py end-session` itself leaves the calm profile when the driver it ends armed it: it prints "calm profile left", and raises CALM_NOT_RELEASED when the leave is refused. A manual `jawa/calm_profile action=leave` is needed only after that refusal, or for a profile that another driver id armed.
 item: RIMMANDRAKE_COMPARE_UTILITYCREATURES_LIVE_SCENES_AT_SPEED_1
 home: skills/rimworld-load-round/SKILL.md
