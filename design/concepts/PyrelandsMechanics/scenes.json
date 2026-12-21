@@ -16,7 +16,7 @@
     "colony vitals and pending incidents recorded",
     "rite switch on"
    ],
-   "action": "force the next scheduled front through rite_force_hook and watch until the party leaves",
+   "action": "force the next scheduled front through the rite force hook (check C_rite_force_hook) and watch until the party leaves",
    "expect": "a party within group min-max walks in with a letter naming the Tribes; the first lit cells are within a few cells of the lead harvester; after the harvest hours each pawn walks off carrying 1 to fireRiteCarryPerPawn scorch-fruit; none dropped at the exit",
    "control": {
     "case": "the same front with the rite switch off",
@@ -281,7 +281,7 @@
     "Pyrelands home map, burn line and fire clock running (asserted)",
     "Deep Desert Tribes present, not hostile, goodwill recorded (asserted)",
     "small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)",
-    "a rite forced by rite_force_hook, its party picking (asserted)"
+    "a rite forced by the rite force hook (check C_rite_force_hook), its party picking (asserted)"
    ],
    "action": "read the digest (lord toil, party pawns, scar cells, carried counts, goodwill); save; run 60 ticks; reload; read it again; then run until the party leaves (at most 15,000 ticks)",
    "expect": "the digest after the reload equals the saved one; the party then walks off with its fruit; no Tribes pawn or lord is left; no log line names this mod",
@@ -310,7 +310,7 @@
     "Pyrelands home map, burn line and fire clock running (asserted)",
     "Deep Desert Tribes present, not hostile, goodwill recorded (asserted)",
     "small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)",
-    "a rite forced by rite_force_hook, its party picking and its scar recorded; one colonist outside the scar (asserted)"
+    "a rite forced by the rite force hook (check C_rite_force_hook), its party picking and its scar recorded; one colonist outside the scar (asserted)"
    ],
    "action": "order the colonist to pick scorch-fruit in the scar; at the warning order the colonist out (at most 2,500 ticks)",
    "expect": "a message that names the Tribes comes while the colonist picks in the scar; the party goes on with its harvest",
@@ -421,20 +421,27 @@
   },
   {
    "id": "sc_settings_switches",
-   "kind": "exploration",
+   "kind": "acceptance",
    "staged_by": "script",
    "entry_point": "src/RimUtinni/PyrelandsMechanics/validation.py::settings_switches",
    "entry_point_item": "TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE",
-   "question": "with the rite, the visit and the fruit defence each switched off, does a Pyrelands map play as an ordinary one with nothing of theirs left behind",
    "start": [
     "Pyrelands home map, burn line and fire clock running (asserted)",
     "Deep Desert Tribes present, not hostile, goodwill recorded (asserted)",
     "colony vitals and pending incidents recorded"
    ],
    "action": "flip each switch off in turn, force the front, fire the visit, pick in a scar",
-   "expect": "no party, no group, no warning for each switch off; every switch reads back",
+   "expect": "for each switch off alone, only its feature is absent (no party, no group or no warning) and the other two still run; all off, no Tribes pawn or lord is on the map; every default reads back as the shipped behaviour",
    "restore": "despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value",
-   "hold": "immediate"
+   "hold": "immediate",
+   "requirement": [
+    "switches_each_stop_their_feature"
+   ],
+   "control": {
+    "case": "the same three features run with every switch on, in the same session",
+    "expect": "the rite party arrives, the visit group arrives and the warning is sent",
+    "rules_out": "a feature that never fires at all, switch or not, read as a switch that works"
+   }
   }
  ],
  "showcases": [
@@ -479,7 +486,8 @@
   {
    "capability": "inv_mod_settings",
    "by": [
-    "sc_settings_switches"
+    "sc_settings_switches",
+    "switches_each_stop_their_feature"
    ],
    "why": "switches are checked by flipping each one; no showcase is built round a menu"
   },
