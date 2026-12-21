@@ -366,10 +366,17 @@
     "ref": "run rm-role-designer-1797205874",
     "stage": 5,
     "tokens": 4000000
+   },
+   {
+    "at": "2026-12-21T23:24:10Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1797895098",
+    "stage": 3,
+    "tokens": 319398
    }
   ],
   "reserve": 60000,
-  "spent": 28266153
+  "spent": 28585551
  },
  "coverage_releases": [
   {
@@ -1137,6 +1144,30 @@
    "stage": 5,
    "what": "void_system",
    "why": "run rm-role-designer-1797205874: the unit ended with no claude result of its own; its rejection spends no retry"
+  },
+  {
+   "at": "2026-12-21T23:21:47Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: sheet; back to stage 3"
+  },
+  {
+   "at": "2026-12-21T23:21:47Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "28266153 of 4000000 spent; run rm-role-designer-1797895098 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-21T23:21:47Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1797895098, stage 3, budget 4000000"
+  },
+  {
+   "at": "2026-12-21T23:24:10Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1797895098: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
@@ -1421,73 +1452,6 @@
    "why": "inputs changed since stage 3 was accepted: tree; back to stage 3"
   },
   {
-   "at": "2026-12-10T11:13:42Z",
-   "inputs": {
-    "exam": "84dac58b913a427c2ab7e9404849b3f58789ddd27ac6017709e6363b2ffb0f2c",
-    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
-    "scenes": "86c81e9ee279042e805398447c28d365b2f8ef805d3f096997a3da7b1debdd10",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606"
-   },
-   "manifest": {
-    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
-    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
-    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
-    "floor": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
-    "root": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
-    "scenes": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
-    "sheet": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
-    "tree": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac"
-   },
-   "quick_look": {
-    "offer": false,
-    "why": "No question goes to him: this run aligns two scene start lines with a bar the exam already repaired; nothing a look would settle."
-   },
-   "run": "rm-role-designer-1796900796",
-   "stage": 3,
-   "summary": "Stage 3 reopened only on the tree input: stage 4 (run rm-role-designer-1796900107, dcdc7c3cb3) repaired core leaf shelter_in_lead under designer_exam.md step 7 (reject and lazy line name near workers already indoors; sees.instrument needs all four pawns on open ground at the first tell). The repaired tree passes Gate A lint unchanged. The two scenes that stage that bar (sc_shelter_in_lead, sc_burn_dash) now assert the same start the instrument reads: all four colonists on open ground at the first tell, by a shade-grid read, so the scene cannot hand a judge the indoors picture the bar rejects. No bar, sheet line, floor line or showcase changed; showcase set accepted (burn_dash 10, living_map 36, genome_bench 7, unfinished_harvest 4 new). The scenes edit reopens nothing past stage 3; the stage 4 exam read the tree and sheet, which are unchanged by this run."
-  },
-  {
-   "at": "2026-12-10T11:53:28Z",
-   "inputs": {
-    "exam": "fc3d7042b6f9c09fd1d6e6383cdc6c4ad213cb5b0b5323c70dd1a6cf6b5a602d",
-    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
-    "scenes": "86c81e9ee279042e805398447c28d365b2f8ef805d3f096997a3da7b1debdd10",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606"
-   },
-   "manifest": {
-    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
-    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
-    "floor": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
-    "root": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
-    "scenes": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
-    "sheet": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
-    "tree": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1"
-   },
-   "quick_look": {
-    "offer": false,
-    "why": "A restamp of the exam's input hashes changes nothing a player sees; no ask is proposed."
-   },
-   "run": "rm-role-designer-1796903382",
-   "stage": 4,
-   "summary": "Stage 4 restamp only: exam_retake.py plan read NONE_TOUCHED (nothing any of the 20 scenarios read changed; 20 answers stand). exam_retake.py carry with an empty fresh file restamped exam.json inputs to the current tree and sheet hashes; exam_retake.py record rewrote exam_reads.json (20 scenarios over 25 leaves). No helper spawned, no scenario retaken, no design change. Next: the one granted coverage look (stage 5)."
-  },
-  {
    "at": "2026-12-13T23:47:04Z",
    "outcome": "rejected",
    "run": "rm-role-designer-1797205291",
@@ -1516,12 +1480,52 @@
    "why": [
     "no result.json (a closing message is not a result)"
    ]
+  },
+  {
+   "at": "2026-12-21T23:21:47Z",
+   "outcome": "invalidated",
+   "stage": 3,
+   "why": "inputs changed since stage 3 was accepted: sheet; back to stage 3"
+  },
+  {
+   "at": "2026-12-21T23:24:10Z",
+   "inputs": {
+    "exam": "fc3d7042b6f9c09fd1d6e6383cdc6c4ad213cb5b0b5323c70dd1a6cf6b5a602d",
+    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
+    "scenes": "e48273ee73c9578ad0c2b39ba210eb26e12cccc6f5ceb32c4d5609b09f60f519",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6"
+   },
+   "manifest": {
+    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
+    "designer_scene_contract.md": "cb3ab03717adb864ef0f01d3e24b7c3201d779be1d1c6cf0c906d79cf2c3c92b",
+    "designer_write.md": "ef36b326f31c1b307b9a9e43e9f0ad580fffb32841db329a09b17521767b817a"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "d764957100c52adc403f595882bb343683fa2cc6",
+    "floor": "d764957100c52adc403f595882bb343683fa2cc6",
+    "root": "d764957100c52adc403f595882bb343683fa2cc6",
+    "scenes": "d764957100c52adc403f595882bb343683fa2cc6",
+    "sheet": "d764957100c52adc403f595882bb343683fa2cc6",
+    "tree": "d764957100c52adc403f595882bb343683fa2cc6"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "no question goes to him in this run; the change is a corrected statement of the flight rule, not a design choice"
+   },
+   "run": "rm-role-designer-1797895098",
+   "stage": 3,
+   "summary": "Stage 3 reopened only because the sheet's flight lines were corrected (commit 0747fc84f0: a live flight test is allowed; stills show airborne state, track and speed, not smoothness). Took in his new words OWNER:1797833804921818006 (the Firehawk live flight test passed) as decision d_flight_live_test_allowed_2026_12_21 and corrected the three stale 'a live flight test is his act' lines to match: tree.json airborne_stats range.left_out and sees.instrument and rule R_flight (rewritten through concept_tree.py write; only those three lines changed), and scenes.json coverage_rest[flight].why. No bar's says, scope, showcase or floor line moved. concept_tree.py lint: PASS; designer_stage.py showcases: accepted (4 showcases). Stale fact left for its owner: src/RimMandrake/rimflow/concept_floor.json line 'flight' default still reads 'never live-tested without him'; changing it changes the floor hash every concept pins, so it is filed as a lesson, not edited in this run."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 5,
+ "stage": 4,
  "status": "ready",
  "waiting_owner_feed": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a"
 }
