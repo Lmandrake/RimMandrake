@@ -345,7 +345,8 @@ def t_a_renewal_held_by_a_stop_rings_nothing_and_clears_its_row():
 
 def t_the_look_rows_name_prompt_text_not_code():
     reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))["families"]
-    harness = [(fam, e) for fam, r in reg.items() for e in r.get("brief") or [] if e.endswith("_calibration.py")]
+    harness = [(fam, e) for fam, r in reg.items() for e in r.get("brief") or []
+               if e.partition("::")[0].endswith("_calibration.py")]
     check("no row's brief names the harness that runs its own cases", not harness, harness)
     look = ("blind_round", "code_fix", "live_game", "repaired_check", "art", "walk_brief")
     entries = {fam: [e for e in reg[fam]["brief"] if e.startswith("src/RimMandrake/rimflow/judge_beside.py")]
