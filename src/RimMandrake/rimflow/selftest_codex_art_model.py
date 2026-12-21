@@ -90,12 +90,13 @@ def model_of_call(kind, model):
 def worker_argv(model):
     """-> the argv the art daemon's worker script gets from imagecall.call for a job that names `model`."""
     out = Path(TMP) / "argv.txt"
+    out.unlink(missing_ok=True)
     w = Path(TMP) / "worker.py"
     w.write_text("import sys\nopen(%r,'w').write('\\n'.join(sys.argv))\nprint('[image] VERDICT=ANSWERED KIND=answered exit=0',"
                  "file=sys.stderr)\n" % str(out))
     imagecall.call(w, "generate", "p", Path(TMP) / "o.png", 5, Path(TMP) / "s.json", Path(TMP) / "m.json", None, model,
                    "low", False)
-    return out.read_text().split("\n")
+    return out.read_text().split("\n") if out.exists() else []
 
 
 def model_literals(path):
@@ -136,7 +137,8 @@ def run():
             worker_argv(SOL)
             check(False, "imagecall: an unreadable store raises RoleUnreadable and never runs the worker")
         except RM.RoleUnreadable:
-            check(True, "imagecall: an unreadable store raises RoleUnreadable and never runs the worker")
+            check(not (Path(TMP) / "argv.txt").exists(),
+                  "imagecall: an unreadable store raises RoleUnreadable and never runs the worker")
         except Exception as exc:
             check(False, "imagecall: an unreadable store raises RoleUnreadable and never runs the worker", exc)
         called = []
