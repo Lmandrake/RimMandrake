@@ -20,7 +20,8 @@ for k in ("RM_CLAUDE_ACCOUNT", "CLAUDE_CONFIG_DIR", "RM_ACCOUNT_ROUTE_FILE"):
     os.environ.pop(k, None)
 os.environ.update(RM_SWITCH_PLAN_DIR=str(TMP / "out"), RM_ACCOUNTS_DIR=str(TMP / "accounts"),
                   RM_CLAUDE_HOME=str(TMP / "home" / ".claude"), RM_CLAUDE_JSON=str(TMP / "home" / ".claude.json"),
-                  RM_ACCOUNT_PLAN_DIR=str(TMP / "plan"), RM_ACCOUNT_PLAN_SERIES=str(TMP / "no-series.jsonl"))
+                  RM_ACCOUNT_PLAN_DIR=str(TMP / "plan"), RM_ACCOUNT_PLAN_SERIES=str(TMP / "no-series.jsonl"),
+                  RM_ACCOUNT_USAGE_DIR=str(TMP / "usage"))
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
@@ -411,9 +412,52 @@ def t_another_machine_switches_per_process():
         check(n + ": a machine whose code has no route step reads as its login", got == ("system", None), got)
     finally:
         AL.read = real_read
+    import account_plan as AP
+    seen = []
+    real_step = MS.remote_step
+    MS.remote_step = lambda a, args, t: (seen.append((a, args)) or (True, {"ok": True, "guard": {"stopped": ["u1"]}}))
+    try:
+        ok, said = MS.guard_machine("box-wsl", 2)
+        check(n + ": guard_machine sends the remote guard step with emergency_pct",
+              ok and seen == [("box-wsl", {"do": "guard", "emergency_pct": 2})]
+              and json.loads(said) == {"stopped": ["u1"]}, (ok, said, seen))
+        MS.remote_step = lambda a, args, t: (False, "no guard step there")
+        ok, said = MS.guard_machine("box-wsl", 2)
+        check(n + ": guard_machine returns refusal without failing when a machine has no guard step",
+              not ok and "no guard step" in str(said), (ok, said))
+    finally:
+        MS.remote_step = real_step
+    pm = AP.first_plan()
+    pm["machines"] = {"box": {"ssh": "box-wsl"}}
+    pm["numbers"]["account_end"]["emergency_pct"] = 2
+    now = time.time()
+    frame = {"now": now, "live": "system", "runs": 0, "switches": [],
+             "rows": {a: {"source": "MEASURED", "week_pct_left": 60, "week_pct_used": 40,
+                          "week_resets_at": AP.iso(now + 86400 * 2), "age_min": 1, "stale": False}
+                      for a in ("system", "lukas", "steven")}}
+    saved_ms = (MS.machine_account, MS.send_notice, MS.machine_runs, MS.switch_machine, MS.remote_step)
+    guard_seen = []
+    try:
+        MS.machine_account = lambda a: ("lukas", None)
+        MS.send_notice = lambda a, nt: (True, "")
+        MS.machine_runs = lambda a: ([], None)
+        MS.switch_machine = lambda *a: (True, "")
+        MS.remote_step = lambda a, args, t: (guard_seen.append((a, args)) or (True, {"ok": True, "guard": None}))
+        out = AP.push_machines(pm, frame, now, carry=False)
+        check(n + ": each pass of push_machines runs guard_machine on the other machine",
+              out["box"]["ok"] and guard_seen == [("box-wsl", {"do": "guard", "emergency_pct": 2})]
+              and "guard" not in out["box"], (out, guard_seen))
+        MS.remote_step = lambda a, args, t: (False, "no guard step there")
+        out = AP.push_machines(pm, frame, now, carry=False)
+        check(n + ": push_machines reports a failed remote guard as COULD NOT LOOK without failing the pass",
+              out["box"]["ok"] and "COULD NOT LOOK" in (out["box"].get("guard") or "")
+              and "no guard step" in (out["box"].get("guard") or ""), out)
+    finally:
+        MS.machine_account, MS.send_notice, MS.machine_runs, MS.switch_machine, MS.remote_step = saved_ms
     world()
     repo = HERE.parent.parent.parent
-    for args, want in (({"do": "route", "set": "lukas", "why": "t"}, lambda o: o["ok"] and o["route"]["account"] == "lukas"),
+    for args, want in (({"do": "guard", "emergency_pct": 1}, lambda o: o.get("ok") is True and "guard" in o and o["guard"] is None),
+                       ({"do": "route", "set": "lukas", "why": "t"}, lambda o: o["ok"] and o["route"]["account"] == "lukas"),
                        ({"do": "route"}, lambda o: o["ok"] and o["usable"] and o["route"]["account"] == "lukas"),
                        ({"do": "route", "set": "steven"}, lambda o: not o["ok"] and "no login" in o["why"])):
         r = subprocess.run([sys.executable, "-", json.dumps(args)], input=MS.REMOTE_STEP, cwd=str(repo),
