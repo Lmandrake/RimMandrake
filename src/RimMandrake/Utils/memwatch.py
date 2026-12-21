@@ -329,6 +329,50 @@ def check(roots, tmpfs, sdir: Path, shmem_gb: float, do_toast: bool, now: float 
     return events
 
 
+# The seat windows' presence (RIMMANDRAKE_ARCHMAGI_FLEET_WINDOWS_DIED_OVERNIGHT_AND): each run stamps
+# $STATE/fleet_windows.json while a fleet window is alive, or while the account plan holds a stop on purpose; with
+# neither, the stamp goes old and rm-deadman's line (rimflow/live_baseline.txt, max_age=30m) turns red and rings the
+# phone. Danger guarded: on 2026-12-21 the plan stopped every window at 08:00:48 PST and the owner found none at 09:13.
+FLEET_FILE = "fleet_windows.json"
+PLAN_NOTICE = Path(os.environ.get("RM_SWITCH_PLAN_DIR", "/mnt/d/ClaudeWork/rimmandrake/switching_plan")) / "notice.json"
+
+
+def fleet_windows(seats_root: Path) -> list[str]:
+    """-> the names of the fleet windows alive under claude-seats.slice: a process in a seat scope whose command line
+    carries --remote-control <NAME> (every fleet window does; a detached run is claude -p and carries none)."""
+    names = set()
+    for procs in Path(seats_root).glob("*.scope/**/cgroup.procs"):
+        for pid in (_read(procs) or "").split():
+            try:
+                argv = Path("/proc/%s/cmdline" % pid).read_bytes().split(b"\0")
+            except OSError:
+                continue
+            if b"--remote-control" in argv and b"-p" not in argv:
+                i = argv.index(b"--remote-control") + 1
+                names.add(argv[i].decode(errors="replace") if i < len(argv) and argv[i] else "?")
+    return sorted(names)
+
+
+def record_fleet(seats_root: Path, sdir: Path, now: float, notice: Path = PLAN_NOTICE) -> dict | None:
+    """Stamp the presence file when a fleet window is alive or the plan's notice holds a stop; else write nothing, so
+    the stamp ages. -> what was written, or None."""
+    names = fleet_windows(seats_root)
+    rec = {"t": now, "windows": names}
+    if not names:
+        try:
+            nt = json.loads(notice.read_text())
+        except (OSError, ValueError):
+            nt = {}
+        if nt.get("state") not in ("stop", "stopped"):
+            return None
+        rec["excused"] = "the account plan holds a stop: %s" % (nt.get("why") or nt.get("message") or "")
+    sdir.mkdir(parents=True, exist_ok=True)
+    tmp = sdir / (FLEET_FILE + ".tmp")
+    tmp.write_text(json.dumps(rec))
+    os.replace(tmp, sdir / FLEET_FILE)
+    return rec
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == "host":
@@ -345,6 +389,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     roots = a.root or DEFAULT_ROOTS
     check(roots, a.tmpfs or DEFAULT_TMPFS, a.state_dir or state_dir(), a.shmem_gb, not a.no_toast)
+    seats = next((Path(r) for r in roots if Path(r).name == TOAST_ROOT_NAME), None)
+    if seats is not None:
+        record_fleet(seats, a.state_dir or state_dir(), time.time())
     if a.print:
         for name, (r, _) in watched(roots).items():
             cur = r["current"] / GB if isinstance(r["current"], int) else 0

@@ -69,11 +69,18 @@ as before."
 - **the-user-mcp-servers-follow.** The `mcpServers` of `~/.claude.json` (user-level MCP servers; Archmagi has
   `chrome-mine`) are copied into the vault's own `.claude.json`, its login record kept, only while no process uses
   the vault.
+- **a-vault-keeps-the-onboarding-state.** `share(A)` on an idle vault copies each first-run key of `~/.claude.json`
+  (`hasCompletedOnboarding`, `lastOnboardingVersion`, `theme`, `bypassPermissionsModeAccepted`) that the vault's
+  `.claude.json` lacks, keeping the vault's own values; `account_route.py check` exits 1 naming a vault that lacks one
+  (2026-12-21 09:13 PST on Archmagi [measured]: every routed window opened on the "Welcome to Claude Code" screen).
 - **no-merge-under-a-live-process.** `share(A)` merges nothing while a Claude process runs with A's vault; the route
   then still points new processes at the vault (HanSolo's old shape) and says so.
 - **the-plan-switch-writes-the-route-not-use.** The actuator's switch writes the route and calls no
   `claude-account use` and no `fleet-stop` when the target vault is usable; the selftest goes red on the old
   machine-wide `use`.
+- **a-route-switch-from-a-stopped-fleet-starts-it.** A route switch made while the plan's stop record stands runs
+  `claude-account fleet-start` (the old `use` relaunched; the route alone starts nothing), and a switch under a running
+  fleet starts nothing (2026-12-21 on Archmagi [measured]: stopped 08:00:48 PST, routed 08:10:15, no window came back).
 - **the-old-switch-stays-the-fallback.** When the target vault is not usable (not enrolled, expired), the actuator
   calls `claude-account use` as before.
 - **local-readers-see-the-route.** `account_live.read()` on this machine names the route account as `live` and keeps

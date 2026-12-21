@@ -402,6 +402,22 @@ def t_unknown_never_gives_permission():
           rule(q, "steven", F("lukas", {"steven": {**R(90, 60), "week_resets_at": None}})) is None)
 
 
+def t_an_unread_account_is_no_reason_to_stop_the_fleet():
+    # 2026-12-21 08:00:48 PST [measured] on Archmagi: system at 2.0%, lukas (53% at its last reading) and steven read
+    # ESTIMATE after a poll (the meter could not look); the plan said "no account can take over" and fleet-stopped
+    # every window. Danger guarded: COULD NOT LOOK read as "spent" stops the whole fleet while an account has room.
+    n = "an_unread_account_is_no_reason_to_stop_the_fleet"
+    rows = {"steven": R(60, 60, src="ESTIMATE"), "system": R(2.0, 110), "lukas": R(53, 120, src="ESTIMATE")}
+    d = AP.decide(OPEN, F("system", rows), polled=True)
+    check(n + ": the others unread after a poll -> no stop; it holds (no new start) and waits for a reading",
+          d["do"] == "soft" and d.get("drain") and "ESTIMATE" in d["why"], d)
+    d = AP.decide(OPEN, F("system", {**rows, "system": R(0.8, 110)}), polled=True)
+    check(n + ": at the emergency line the brake still stops, unread or not", d["do"] == "stop", d)
+    spent = {"steven": R(0.5, 60, src="ESTIMATE"), "system": R(2.0, 110), "lukas": R(0.5, 120, src="ESTIMATE")}
+    d = AP.decide(OPEN, F("system", spent), polled=True)
+    check(n + ": the others unread and last read under their lines -> the stop stands", d["do"] == "stop", d)
+
+
 def t_the_last_account_waits_at_its_wait_floor():
     n = "the_last_account_waits_at_its_wait_floor"
     alone = {"steven": R(90, 100), "system": R(1, 110), "lukas": R(10, 120)}
@@ -3607,6 +3623,7 @@ def main():
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,
               t_no_marker_decides, t_an_account_left_at_its_line_is_no_target, t_a_refilled_account_is_a_target_at_once,
               t_unknown_never_gives_permission, t_the_last_account_waits_at_its_wait_floor,
+              t_an_unread_account_is_no_reason_to_stop_the_fleet,
               t_a_protected_line_can_keep_a_named_window_alive,
               t_a_level_not_confirmed_near_the_line_refuses_starts, t_a_level_not_read_is_no_pending_switch,
               t_a_rescue_drain_in_flight_goes_on, t_an_account_end_drain_ends_at_its_bound,

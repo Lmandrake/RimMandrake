@@ -922,8 +922,13 @@ def _check(decide, load_plan, dry, now, meter_fn, poll_fn, runs_fn=default_runs,
                                 "under": d.get("under"), "line": d.get("line"), "result": res,
                                 "ended": iso(now + clock() - t_now)})
         if ok:
-            state.pop("stopped", None)
+            was_stopped = state.pop("stopped", None)
             save_state(state)
+            if act == "route" and was_stopped:
+                # a_route_switch_from_a_stopped_fleet_starts_it: the route stops nothing and starts nothing, and `use`
+                # (which relaunched) no longer runs: a fleet the plan stopped is started here, on the route account
+                # (2026-12-21 Archmagi [measured]: stopped 08:00:48 PST, switched 08:10:15, no window came back)
+                res = {**res, **armed_call(switcher_status() or st, ["fleet-start"])}
             write_notice({**d, "do": "normal"}, now)
             if saved is not None:
                 record_step(state, "switch", f"{live} -> {d['to']}; {facts(d, plan, burn, runs)}; before the switch: "

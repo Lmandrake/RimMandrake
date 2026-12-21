@@ -50,6 +50,37 @@ def host_tests():
         ok(memwatch.main(["host", "--state-dir", str(state)]) == 0, "host subcommand still exits 0")
 
 
+def fleet_tests():
+    """The seat windows' presence stamp: alive -> stamped with names; only a -p run -> no stamp; none but a plan stop
+    -> stamped, excused. Danger guarded: the 2026-12-21 08:00 PST fleet stop went unseen until the owner looked."""
+    import subprocess as sp
+    import time as _t
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        seats, state, notice = td / "claude-seats.slice", td / "state", td / "notice.json"
+        run = sp.Popen([sys.executable, "-c", "import time; time.sleep(60)", "-p", "--model", "x"])
+        win = sp.Popen([sys.executable, "-c", "import time; time.sleep(60)", "--remote-control", "CONDUCTOR"])
+        try:
+            (seats / "claude-seat-BENCH-rm-detached-x-1.scope").mkdir(parents=True)
+            (seats / "claude-seat-BENCH-rm-detached-x-1.scope" / "cgroup.procs").write_text("%d\n" % run.pid)
+            _t.sleep(0.3)
+            ok(memwatch.record_fleet(seats, state, 1.0, notice) is None and not (state / memwatch.FLEET_FILE).exists(),
+               "fleet: a detached -p run is no window; with no plan stop nothing is stamped (the stamp ages)")
+            notice.write_text(json.dumps({"state": "stop", "why": "no account can take over"}))
+            r = memwatch.record_fleet(seats, state, 2.0, notice)
+            ok(r and r["windows"] == [] and "no account" in r.get("excused", ""), f"fleet: a plan stop is stamped, excused: {r}")
+            notice.write_text(json.dumps({"state": "normal"}))
+            (seats / "claude-seat-unknown-2.scope" / "seat").mkdir(parents=True)
+            (seats / "claude-seat-unknown-2.scope" / "seat" / "cgroup.procs").write_text("%d\n" % win.pid)
+            r = memwatch.record_fleet(seats, state, 3.0, notice)
+            on_disk = json.loads((state / memwatch.FLEET_FILE).read_text())
+            ok(r and r["windows"] == ["CONDUCTOR"] and on_disk["t"] == 3.0 and "excused" not in on_disk,
+               f"fleet: a --remote-control window in a nested cgroup is found by name and stamped: {on_disk}")
+        finally:
+            run.kill()
+            win.kill()
+
+
 def main():
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
@@ -118,6 +149,7 @@ def main():
         ok(memwatch.main(["--root", str(seats), "--tmpfs", str(tmpfs), "--state-dir", str(state), "--no-toast", "--no-host"]) == 0,
            "CLI runs")
     host_tests()
+    fleet_tests()
     print(f"{'FAIL' if FAILS else 'PASS'} selftest_memwatch: {len(FAILS)} failure(s)")
     return 1 if FAILS else 0
 

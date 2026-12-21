@@ -19,6 +19,7 @@ grant itself can never be a link.
     account_route.py set <acct> --why ... point new processes at <acct>
     account_route.py share <acct>         link <acct>'s vault to ~/.claude now (merges its own state first)
     account_route.py census [--json]      the Claude processes of this user, by account
+    account_route.py check                exit 1 when a vault lacks the login's first-run state (PREFS)
 """
 import argparse
 import fcntl
@@ -266,17 +267,52 @@ def _merge(src: Path, dst: Path, account: str, moved: list, top: bool = True) ->
     moved.append(str(to))
 
 
+# The first-run state of Claude Code, kept in each config dir's .claude.json: a vault without it opens every window on
+# the "Welcome to Claude Code" screen (2026-12-21 09:13 PST Fleet launch on Archmagi [measured]). The login's values
+# are copied in where the vault holds none.
+PREFS = ("hasCompletedOnboarding", "lastOnboardingVersion", "theme", "bypassPermissionsModeAccepted")
+
+
+def _wanted(have: dict) -> dict:
+    """-> what the vault's .claude.json lacks of the login's: the user MCP servers (always the login's) and every PREFS
+    key the login holds and the vault does not."""
+    login_json = _json(claude_json(), {}) or {}
+    want = {}
+    mcp = login_json.get("mcpServers") or {}
+    if (have.get("mcpServers") or {}) != mcp:
+        want["mcpServers"] = mcp
+    for k in PREFS:
+        if login_json.get(k) is not None and have.get(k) is None:
+            want[k] = login_json[k]
+    return want
+
+
+def lacking() -> dict:
+    """-> {account: [keys]}: each vault whose .claude.json lacks a PREFS key that the login holds (`account_route.py
+    check` exits 1 on any)."""
+    out = {}
+    for a in sorted(registry()):
+        have = _json(vault(a) / ".claude.json")
+        if isinstance(have, dict):
+            miss = sorted(k for k in _wanted(have) if k in PREFS)
+            if miss:
+                out[a] = miss
+    return out
+
+
 def _sync_mcp(v: Path, idle) -> bool:
-    """The user-level MCP servers live in ~/.claude.json, which a vault does not share (it holds the account's own
-    login record): copy them into the vault's .claude.json. Only while no process uses the vault (the caller's rule), so
-    no live writer of that file is raced. -> True when it wrote."""
-    want = (_json(claude_json(), {}) or {}).get("mcpServers") or {}
+    """The user-level MCP servers and the first-run state (PREFS) live in ~/.claude.json, which a vault does not share
+    (it holds the account's own login record): copy them into the vault's .claude.json. Only while no process uses the
+    vault (the caller's rule), so no live writer of that file is raced. -> True when it wrote."""
     vj = v / ".claude.json"
     have = _json(vj)
-    if not isinstance(have, dict) or (have.get("mcpServers") or {}) == want or not idle():
+    if not isinstance(have, dict):
+        return False
+    want = _wanted(have)
+    if not want or not idle():
         return False
     tmp = vj.with_name(".claude.json.route-tmp")
-    tmp.write_text(json.dumps({**have, "mcpServers": want}, indent=2))
+    tmp.write_text(json.dumps({**have, **want}, indent=2))
     os.chmod(tmp, 0o600)
     os.replace(tmp, vj)
     return True
@@ -313,7 +349,7 @@ def share(account: str, users_fn=None) -> dict:
             out["linked"].append(name)
         if _sync_mcp(v, idle=lambda: not (busy if busy is not None else
                                           (users_fn or (lambda a: census().get(a, [])))(account))):
-            out["linked"].append(".claude.json mcpServers")
+            out["linked"].append(".claude.json mcpServers and first-run state")
         for name in sorted(os.listdir(home)):
             if name in KEEP or name.endswith(".tmp") or ".credentials.json" in name:
                 continue
@@ -366,6 +402,7 @@ def main(argv=None) -> int:
     s.add_argument("--why", required=True)
     s = sub.add_parser("share")
     s.add_argument("account")
+    sub.add_parser("check")
     s = sub.add_parser("census")
     s.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
@@ -391,6 +428,13 @@ def main(argv=None) -> int:
         print("route: new Claude processes start on %s (was %s)" % (rec["account"], rec["from"] or "the login"))
         print("undo: account_route.py set %s --why \"...\"" % (rec["from"] or login() or "<login>"))
         return 0
+    if a.cmd == "check":
+        bad = lacking()
+        for acct_, keys in bad.items():
+            print("LACKS %s: %s (repair: account_route.py share %s, while no Claude process uses it)" % (
+                acct_, ", ".join(keys), acct_))
+        print("every vault holds the login's first-run state" if not bad else "%d vault(s) lack it" % len(bad))
+        return 1 if bad else 0
     if a.cmd == "share":
         print(json.dumps(share(a.account), indent=1))
         return 0

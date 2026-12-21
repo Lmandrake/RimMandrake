@@ -204,6 +204,31 @@ def t_the_user_mcp_servers_follow():
           and vj["oauthAccount"]["emailAddress"] == EMAIL["lukas"], vj)
 
 
+def t_a_vault_keeps_the_onboarding_state():
+    # 2026-12-21 Archmagi [measured]: the 09:13 PST Fleet launch ran on the route's vault (CLAUDE_CONFIG_DIR
+    # ~/.claude-accounts/lukas), whose .claude.json had no hasCompletedOnboarding: every window opened on Claude Code's
+    # "Welcome" screen. Danger guarded: an unattended window waits on a first-run screen nobody answers.
+    n = "a-vault-keeps-the-onboarding-state"
+    world()
+    (HOME.parent / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL["system"]},
+                                                          "hasCompletedOnboarding": True, "lastOnboardingVersion": "2.1.9",
+                                                          "theme": "dark"}))
+    check(n + ": a vault with no onboarding state is named by check", "lukas" in AR.lacking(), AR.lacking())
+    AR.share("lukas", users_fn=lambda a: [4242])
+    vj = json.loads((ACC / "lukas" / ".claude.json").read_text())
+    check(n + ": nothing is written into a vault in use", "hasCompletedOnboarding" not in vj, vj)
+    AR.share("lukas", users_fn=lambda a: [])
+    vj = json.loads((ACC / "lukas" / ".claude.json").read_text())
+    check(n + ": the idle vault gets the login's onboarding state, its own login kept",
+          vj.get("hasCompletedOnboarding") is True and vj.get("lastOnboardingVersion") == "2.1.9"
+          and vj.get("theme") == "dark" and vj["oauthAccount"]["emailAddress"] == EMAIL["lukas"], vj)
+    check(n + ": check no longer names it", "lukas" not in AR.lacking(), AR.lacking())
+    (ACC / "lukas" / ".claude.json").write_text(json.dumps({**vj, "theme": "light", "lastOnboardingVersion": "2.9.0"}))
+    AR.share("lukas", users_fn=lambda a: [])
+    vj = json.loads((ACC / "lukas" / ".claude.json").read_text())
+    check(n + ": a value the vault already holds is kept", vj["theme"] == "light" and vj["lastOnboardingVersion"] == "2.9.0", vj)
+
+
 def t_no_merge_under_a_live_process():
     n = "no-merge-under-a-live-process"
     world()
@@ -259,6 +284,21 @@ def t_the_plan_switch_writes_the_route_not_use():
     import stop_resume as SR
     check(n + ": stop_resume finds no stop event in it", SR.stop_events(plan_dir=str(TMP / "out"),
                                                                        acct_log=str(TMP / "none.jsonl")) == [])
+
+
+def t_a_route_switch_from_a_stopped_fleet_starts_it():
+    # 2026-12-21 Archmagi [measured]: the plan fleet-stopped every window at 08:00:48 PST; at 08:10:15 it switched to
+    # lukas by the route ("no process stopped"), dropped its stop record, and nothing started the Fleet again: the owner
+    # found no windows. Danger guarded: a fleet stopped by the plan stays down after an account takes over.
+    n = "a-route-switch-from-a-stopped-fleet-starts-it"
+    world()
+    ACT.save_state({"stopped": {"account": "system", "at": "2026-12-21T08:00:48-08:00"}})
+    acts = switch_pass("lukas")
+    check(n + ": the switch writes the route and starts the fleet", "fleet-start" in acts and "use" not in acts, acts)
+    check(n + ": and the stop record is gone", "stopped" not in ACT.load_state(), ACT.load_state())
+    world()
+    acts = switch_pass("lukas")
+    check(n + ": a switch under a running fleet starts nothing", "fleet-start" not in acts, acts)
 
 
 def t_the_old_switch_stays_the_fallback():
@@ -498,9 +538,11 @@ def main():
     t_an_unusable_vault_falls_back_to_the_login()
     t_a_vault_shares_the_state()
     t_the_user_mcp_servers_follow()
+    t_a_vault_keeps_the_onboarding_state()
     t_no_merge_under_a_live_process()
     t_the_plan_switch_writes_the_route_not_use()
     t_the_old_switch_stays_the_fallback()
+    t_a_route_switch_from_a_stopped_fleet_starts_it()
     t_local_readers_see_the_route()
     t_a_process_is_counted_by_its_account()
     t_an_ending_account_stops_only_its_own()

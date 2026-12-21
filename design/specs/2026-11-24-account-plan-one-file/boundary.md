@@ -127,6 +127,10 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   account is at its own line and no other account can take over.
 - **a_refilled_account_is_a_target_at_once.** The same account, read above its entry line after its reset, is a
   target at the next pass, with no command.
+- **an_unread_account_is_no_reason_to_stop_the_fleet.** At its line with no account readable after a poll, the live
+  account holds the fleet (soft, unread, drain: no new start) instead of stopping it while an unread account last read
+  above its entry line; the emergency line still stops, and accounts last read under their lines still stop it
+  (2026-12-21 08:00:48 PST on Archmagi [measured]: lukas at 53% read ESTIMATE and the stop closed every window).
 - **a_stopped_fleet_switches_when_an_account_refills.** A fleet stopped on an account that it does not start again
   (the level is inside its warning zone plus `entry_margin_pct`) is finished there once another account can take over
   (a reset refilled it): the decision is the switch to it, behind the same fresh-reading guard as every switch. Found by

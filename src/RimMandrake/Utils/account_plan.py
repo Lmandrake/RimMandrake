@@ -1940,6 +1940,17 @@ def decide(plan, f, polled=True) -> dict:
         unread = [a for a in accts if a != live and rules.get(a) and not (rd.get(a) or {}).get("ok")]
         if unread and not polled:
             return {**base, "do": "poll", "poll": True, "why": "read %s before any stop" % ", ".join(unread)}
+        # an_unread_account_is_no_reason_to_stop_the_fleet: a meter that could not look is not an account with no room
+        # (2026-12-21 08:00 PST on Archmagi [measured]: lukas at 53% read ESTIMATE, and the stop closed every window). An
+        # unread account whose last level is above its entry line holds the fleet (no new start) until it is read;
+        # the emergency line still stops.
+        roomy = [a for a in unread if (rd.get(a) or {}).get("last_left") is not None
+                 and rd[a]["last_left"] > entry_line(plan, rules[a])]
+        if roomy and pl is not None and pl > em_pct:
+            return {**base, "do": "soft", "unread": True, "drain": True, "under": True,
+                    "why": "%s at %s%% is at its %s%% line; %s cannot be read now (%s) but last read above its line: "
+                           "no stop on a meter that could not look; no new start until it is read, and the %s%% "
+                           "emergency line still stops" % (live, g(pl), g(line), ", ".join(roomy), blockers, g(em_pct))}
         if keep_win and pl is not None and pl > em_pct:
             return {**base, "do": "soft", "drain": True, "account_end": True, "under": True,
                     "keep_window": keep_win, "near_emergency": near_em,

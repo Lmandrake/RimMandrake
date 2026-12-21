@@ -7,7 +7,9 @@ unit=rm-deadman.timer max_age=2h
 unit=rm-deploy-update.timer max_age=2h
 unit=rm-metronome.timer reading=/mnt/d/ClaudeWork/rimmandrake/ops_watch/restart_reconcile.json max_age=1h
 unit=rm-metronome-sense.timer reading=/mnt/d/ClaudeWork/rimmandrake/ops_watch/status.json max_age=2h
-unit=rm-memwatch.timer max_age=2h
+# The seat windows are alive (RIMMANDRAKE_ARCHMAGI_FLEET_WINDOWS_DIED_OVERNIGHT_AND): memwatch stamps fleet_windows.json each
+# minute while a --remote-control window runs or the account plan holds a stop; red = memwatch stopped OR every window is gone
+unit=rm-memwatch.timer reading=/home/mandrake/.local/state/rm-memwatch/fleet_windows.json max_age=30m host=archmagi
 unit=rm-mirror.timer max_age=2h
 unit=rm-objstore.timer max_age=3h
 unit=rm-scratch-reap.timer reading=/home/mandrake/.local/state/rm-scratch-reap/last_run.json max_age=3h
