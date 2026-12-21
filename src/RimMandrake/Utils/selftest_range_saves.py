@@ -183,6 +183,10 @@ class StandingTests(unittest.TestCase):
             S.adopt(root, 'Old', g, 'Steve2', 'before the default', 'BENCH', durable=False)
             self.assertFalse(S.entry(S.read(root, 'Old'), 'Old').get('durable'))
             self.assertTrue(S.adopt(root, 'Old', g, 'Steve2', 'again', 'BENCH')['durable'])
+            old_row = S.entry(S.read(root, 'Old'), 'Old')
+            self.assertTrue(old_row['durable'])
+            self.assertEqual(gzip.decompress((root / old_row['durable']).read_bytes()), g.read_bytes())
+            self.assertTrue(S._committed(root, old_row))
             # a gzip at or over COMMIT_LIMIT is never written: the note says why
             with patch.object(S, 'COMMIT_LIMIT', 1):
                 big = S.adopt(root, 'Big', g, 'Steve2', 'big', 'BENCH')
@@ -387,6 +391,9 @@ class StandingTests(unittest.TestCase):
             self.assertIn('staged again on RM_Stage_Example', row['changes'][-1]['evidence'])
             self.assertEqual(row['last_scan']['interferers'], 0)
             self.assertEqual(row['bays'][0]['revision'], row['revision'])
+            self.assertTrue(row['durable'])
+            self.assertEqual(gzip.decompress((root / row['durable']).read_bytes()), new.read_bytes())
+            self.assertTrue(S._committed(root, row))
             self.assertEqual(S.read(root, 'Example')['saves'][0], row)
             other = new.parent / 'other' / new.name
             other.parent.mkdir()

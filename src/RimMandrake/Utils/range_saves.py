@@ -378,6 +378,7 @@ def restage(root, mod, file, game, evidence, who, native_path=None, scan=None):
     row.update(path=native_path or game_paths.wsl_to_win(str(native)), sha256=digest, bytes=native.stat().st_size,
                game=game, machine=machine_of(game), build=build_id(root), revision=rev, updated=now(),
                bays=[dict(b, revision=rev) for b in row.get('bays') or []])
+    row['durable'], row['durable_note'] = keep_durable(root, mod, native.stem, native)
     change(row, pending['reason'], '%s; then: %s' % (pending.get('evidence'), evidence),
            'the save %s (%d bytes) was staged again' % (native.stem, row['bytes']), who, rev)
     row.pop('pending', None)
