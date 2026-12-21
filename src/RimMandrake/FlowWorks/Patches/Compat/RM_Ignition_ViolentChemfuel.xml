@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FlowWorks declares its burning chemfuel against Ignition's violent-fire contract (Ignition 0.1.5, CompProperties_RM_IgnitionViolentFlame;
+  the owner at the Explosive Knockback 0.4.4 walk, 2026-12-21: a lit chemfuel trench "should be a VIOLENT fire, twisting and
+  roiling and massively heating the area around"). Ignition owns the contract and the effect (heat, radiant heat, look);
+  FlowWorks only marks its own flame def. PatchOperationFindMod by Ignition's name: without Ignition this does nothing.
+-->
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Ignition: Fire &amp; Air</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="RM_LiquidFlame_Inferno"]/comps</xpath>
+      <value>
+        <li Class="RimMandrake.Ignition.CompProperties_RM_IgnitionViolentFlame">
+          <heat>1</heat>
+          <violence>1</violence>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>
