@@ -263,6 +263,14 @@
    "source": "CONDUCTOR:1796893606763344883",
    "date": "2026-12-10",
    "what": "The Conductor released the Designer loop ceiling on Contagion (stage 4 once, then the one final coverage look granted 2026-11-16). The act is spend and pacing only: it changes no root, scope, bar, ask or contradiction, so the design of 0.1.0 stands as accepted at stage 3 on 2026-12-10 (run rm-role-designer-1796876059)."
+  },
+  {
+   "id": "d_flight_live_test_allowed_2026_12_21",
+   "kind": "owner_ruling",
+   "speaker": "owner",
+   "source": "OWNER:1797833804921818006",
+   "date": "2026-12-21",
+   "what": "His live flight test of the Firehawk passed ('all four directions of the Firehawk looks awesome during flight') and he asked that it be recorded on every flight ticket. For Contagion this changes only how airborne_stats may be read: a live flight test of Blisterfloat, Sparkleech, Skinflap and Gorekite is allowed (stills show airborne state, track and speed, not smoothness). No bar, scope or showcase moves; the stale 'a live flight test is his act' lines in tree.json (airborne_stats range/sees, R_flight), scenes.json coverage_rest[flight] and the sheet are corrected. The owed flip-books for Blisterfloat and Gorekite (RIMMANDRAKE_DRAW_CONTAGION_FLIPBOOKS_TWO_FLYERS_HALF_DRAWN) stay owed."
   }
  ],
  "asks": [

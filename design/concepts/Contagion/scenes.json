@@ -990,7 +990,7 @@
    "by": [
     "airborne_stats"
    ],
-   "why": "flight is never live-tested without him; a def and frame read is the check allowed"
+   "why": "a def and frame read plus a Pawn_FlightTracker state read decides the bar; a live flight test is allowed (OWNER:1797833804921818006) but stills show only airborne state, track and speed, so it adds no showcase"
   },
   {
    "capability": "settings",

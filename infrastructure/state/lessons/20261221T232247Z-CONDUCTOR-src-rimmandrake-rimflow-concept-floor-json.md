@@ -1,0 +1,2 @@
+src/RimMandrake/rimflow/concept_floor.json line 'flight' default still reads 'never live-tested without him', against the current rule (a live flight test is allowed; stills show airborne state, track and speed, not smoothness; OWNER:1797833804921818006). Every concept pins the floor by hash, so editing it reopens stage 3 of every concept: the Conductor should time the fix with a floor bump.
+home: design/RimMandrake/standing_rulings.md

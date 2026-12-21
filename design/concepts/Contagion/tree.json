@@ -731,10 +731,10 @@
    "lazy": "A flyer carries the flight stat on its parent def only and never takes off.",
    "range": {
     "varies": "Blisterfloat, Sparkleech, Skinflap and Gorekite; four facings; the Gawpsack as the grounded case.",
-    "left_out": "Automated pawn flight testing (the bridge cannot capture it; a live flight test is his act)."
+    "left_out": "Animation smoothness: a live flight test is allowed, but stills show airborne state, track and speed, not how smooth the flip-book reads (OWNER:1797833804921818006, the Firehawk run)."
    },
    "sees": {
-    "instrument": "Offline def read of MaxFlightTime, race flags and the four-facing flip-book frames on disk for each flyer; Pawn_FlightTracker state read in game; the flight look itself is a human's (his) look.",
+    "instrument": "Offline def read of MaxFlightTime, race flags and the four-facing flip-book frames on disk for each flyer; Pawn_FlightTracker state read in game, with a live flight test allowed for airborne state, track and speed; smoothness of the flight animation stays a human look.",
     "start": "The shipped race defs and textures.",
     "on": "The shipped race defs and textures, read offline; in game, the mod's small_list.json.",
     "control": "The Gawpsack: no flight stat and no frames; rules out a check that passes any creature.",
@@ -1271,7 +1271,7 @@
   },
   {
    "id": "R_flight",
-   "rule": "Flyers carry MaxFlightTime, race flags and four-facing flip-books; flight is read from Pawn_FlightTracker; a live flight test is his act.",
+   "rule": "Flyers carry MaxFlightTime, race flags and four-facing flip-books; flight is read from Pawn_FlightTracker, and a live flight test is allowed (stills show airborne state, track and speed, not smoothness).",
    "touches": [
     "flight"
    ]
