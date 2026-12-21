@@ -13,8 +13,19 @@
   "Pyrelands",
   "LeaningScrub"
  ],
- "all_switches": [],
- "last_act_at": 1797804796.451437,
+ "all_switches": [
+  {
+   "act": "ct_001265",
+   "at_pacific": "2026-12-20 11:23:11 PM PST",
+   "date": "2026-12-21",
+   "layer": "control",
+   "said": "Please reserve Codex for art generation for the time being, no using it for secondary code reviews etc. We need its generating capacity for art this week.",
+   "scope": "all",
+   "until": 1798358400.0,
+   "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
+  }
+ ],
+ "last_act_at": 1797837791.1592343,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -122,10 +133,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1264,
+ "rev": 1265,
  "schema": 1,
- "sent_at": 1797805501.604068,
- "sent_at_utc": "2026-12-20T22:25:01Z",
+ "sent_at": 1797837909.1100585,
+ "sent_at_utc": "2026-12-21T07:25:09Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1056,6 +1067,17 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_001265",
+   "at_pacific": "2026-12-20 11:23:11 PM PST",
+   "date": "2026-12-21",
+   "extra": "{\"provider\": \"codex\", \"except_kind\": [\"art\"], \"temporary_stop\": {\"what\": \"every Codex start that is not art generation\", \"why\": \"his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini\", \"expected_end\": \"2026-12-27 23:59\", \"expected_end_at\": 1798444740.0, \"ages_out_at\": 1798358400.0, \"started_at\": 1797837791.1592343, \"stated_by\": \"user\", \"owner_words\": \"Please reserve Codex for art generation for the time being, no using it for secondary code reviews etc. We need its generating capacity for art this week.\", \"targets\": [\"all\"], \"missing\": []}}",
+   "layer": "control",
+   "said": "Please reserve Codex for art generation for the time being, no using it for secondary code reviews etc. We need its generating capacity for art this week.",
+   "scope": "all",
+   "until": 1798358400.0,
+   "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
+  },
   {
    "act": "ct_001238",
    "at_pacific": "2026-12-19 09:38:37 AM PST",
