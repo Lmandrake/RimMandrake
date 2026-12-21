@@ -1,0 +1,91 @@
+# BOUNDARY: the Claude account is chosen per process, not per machine, Design Version 0.1.0
+
+Code: `src/RimMandrake/Utils/account_route.py` (the route), `src/RimMandrake/Utils/claude_bounded.sh` (every launch
+reads it), `src/RimMandrake/Utils/account_actuator.py` (the plan's switch writes the route instead of
+`claude-account use`), `src/RimMandrake/Utils/account_live.py` (local readers see the route account as `live`).
+Line: `RIMMANDRAKE_PER_PROCESS_CLAUDE_ACCOUNTS_SWITCH_ACCOUNTS_PER`, written 2026-12-20.
+Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_route.py`.
+
+The user's words (2026-12-20 11:37 PM PST): "Use the accounts. Use mine first. Then Steven's thereafter. Do not lose
+work on existing Claude runs especially active solo runs. Be smart about this. You clearly have learned to launch
+different accounts on different processes. Time to use that even on these windows rather than switch a whole machine
+as before."
+
+## The shape
+
+- **The route** is one small file, `<plan dir>/route.json` (`/mnt/d/ClaudeWork/rimmandrake/switching_plan/route.json`
+  on each machine): the account that NEW Claude processes start on. The plan's switch writes it; nothing else does but
+  a hand (`account_route.py set`).
+- **The machine login** (`~/.claude/.credentials.json`, the `claude-account` live account) no longer moves when the
+  plan switches. A process routed to the login account starts with no `CLAUDE_CONFIG_DIR`, exactly as before.
+- **A process routed to another account** starts with `CLAUDE_CONFIG_DIR=~/.claude-accounts/<acct>`: the account's
+  own vault, where its one grant lives. This is the route HanSolo runs already use (`HANSOLO_CLAUDE_CONFIG_DIR`).
+- **Shared state.** Claude Code rewrites `.credentials.json` by tmp file and rename (measured 2026-12-20 on
+  SteveDesktop with strace: `rename(".credentials.json.tmp.68cc2ee2", ".credentials.json")`), so the grant cannot be
+  linked into another folder: a refresh would split it into two copies, one of them dead. The vault therefore stays the
+  config dir, and every OTHER entry of it (sessions, projects, settings.json, CLAUDE.md, skills, hooks, plugins, ...)
+  is a symlink to the same entry of `~/.claude`. Then every reader of `~/.claude/sessions` and `~/.claude/projects`
+  (seat_restart, wrapup, the doorbell, the censuses: 29 files) sees a routed process as it sees any other.
+- **Kept per account**: `.credentials.json`, `.claude.json` (the account's own login record), `backups` (its
+  `.claude.json` backups), `capture.json` (claude-account's).
+
+## ACCEPTS
+
+- **a-route-file.** `route.json` = `{"account": <name>, "at": <iso>, "why": <text>}`; missing or unreadable reads as
+  no route (the login account).
+- **the-registry.** `~/.claude-accounts/accounts.tsv` (name, email) and each vault's `.credentials.json` and
+  `.claude.json`.
+- **the-machine-login.** The email in `~/.claude.json` (`oauthAccount.emailAddress`), matched to the registry.
+- **seams.** `RM_ACCOUNT_ROUTE_FILE` (the route file), `RM_ACCOUNTS_DIR` (the vaults), `RM_CLAUDE_HOME` (`~/.claude`),
+  `RM_CLAUDE_JSON` (`~/.claude.json`), `RM_SWITCH_PLAN_DIR` (the plan dir: a test's plan dir holds a test route).
+
+## DOES NOT SURVIVE
+
+- **a-hand-claude-account-use.** `claude-account use <acct>` by hand still moves that account's grant out of its vault
+  and stops every Claude process. A process routed to that vault then has no credential file. The plan never calls it
+  while the route works.
+- **a-state-dir-written-while-merged.** The merge of a vault's own state into `~/.claude` runs only when no Claude
+  process uses that vault (read from `/proc/<pid>/environ`); a process that starts on the vault by another door
+  (HanSolo) during the merge of the same second may write one file into the old folder.
+- **a-file-rewritten-through-a-link.** Claude Code rewrites some top-level files by rename (measured 2026-12-20:
+  `mcp-needs-auth-cache.json`), which turns the vault's link into the vault's own file. It stays the vault's own until
+  the next merge with no process on the vault, where the newer of the two copies wins.
+- **a-remote-reader.** A reader on another machine (`account_live.read(target=...)`) sees that machine's login, not
+  its route.
+
+## PROMISES (each one is owed a check of the same name)
+
+- **a-new-process-gets-the-route-account.** With the route on account A that is not the login, `account_route.py dir`
+  prints A's vault; `claude_bounded.sh` exports it as `CLAUDE_CONFIG_DIR` before it runs claude.
+- **the-login-account-gets-no-config-dir.** With the route on the login account, or no route, `dir` prints nothing and
+  the launch is the old launch.
+- **a-caller-config-dir-is-kept.** A launch that already has `CLAUDE_CONFIG_DIR` (HanSolo, a test) is never rerouted.
+- **an-unusable-vault-falls-back-to-the-login.** A route to an account whose vault has no credential, an expired
+  refresh, or another email reads the login account, with the cause on stderr; a launch never fails for the route.
+- **a-vault-shares-the-state.** After `share(A)`, every entry of `~/.claude` but the kept ones is a symlink in A's
+  vault, and every entry the vault had of its own is merged into `~/.claude` with nothing lost (a clash keeps both).
+- **the-user-mcp-servers-follow.** The `mcpServers` of `~/.claude.json` (user-level MCP servers; Archmagi has
+  `chrome-mine`) are copied into the vault's own `.claude.json`, its login record kept, only while no process uses
+  the vault.
+- **no-merge-under-a-live-process.** `share(A)` merges nothing while a Claude process runs with A's vault; the route
+  then still points new processes at the vault (HanSolo's old shape) and says so.
+- **the-plan-switch-writes-the-route-not-use.** The actuator's switch writes the route and calls no
+  `claude-account use` and no `fleet-stop` when the target vault is usable; the selftest goes red on the old
+  machine-wide `use`.
+- **the-old-switch-stays-the-fallback.** When the target vault is not usable (not enrolled, expired), the actuator
+  calls `claude-account use` as before.
+- **local-readers-see-the-route.** `account_live.read()` on this machine names the route account as `live` and keeps
+  the login as `login`; a test world (`RM_CLAUDE_ACCOUNT` with no plan dir of its own) reads no live route.
+- **a-process-is-counted-by-its-account.** `census()` puts each Claude process on the account of its
+  `CLAUDE_CONFIG_DIR` vault, or on the login account when it has none.
+- **an-ending-account-stops-only-its-own.** At an account's emergency level, the pass stops only the detached runs on
+  that account (a `route-stop` stop event that `stop_resume` carries on the route account), never a process of
+  another account, never a seat window, never a process with no detached unit (HanSolo, a hand session).
+- **one-seat-moves-at-a-time.** A seat window on an account that is not the route account is set to `ready`
+  (seat_restart's reset switch, keyed by its session: the restart waits for its next ended turn), one seat at a time:
+  the next seat waits while a seat set before is still on its old window. A non-Conductor seat reads only `ready`
+  from the switch; the Conductor reads all three modes as before.
+
+## LIMITS
+
+- none new. The route read is a file read (no timeout needed); `claude-account` calls keep the actuator's 600 s.

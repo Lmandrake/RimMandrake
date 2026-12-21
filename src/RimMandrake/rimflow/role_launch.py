@@ -81,6 +81,7 @@ import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LA
 import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import calendar
 import datetime
+import glob
 import hashlib
 import json
 import math
@@ -154,11 +155,17 @@ LAUNCH_ARGS_OK = frozenset(("--strict-mcp-config", "--disable-slash-commands", "
 # loads as a parent-directory file) and would drop the user settings' promptCacheTtl and plugins; `claudeMdExcludes`
 # in --settings does drop it. The project CLAUDE.md stays.
 def user_claude_mds():
-    """The user-level CLAUDE.md paths a slim run excludes: ~/.claude/CLAUDE.md, and CLAUDE_CONFIG_DIR's if set."""
+    """The user-level CLAUDE.md paths a slim run excludes: ~/.claude/CLAUDE.md, CLAUDE_CONFIG_DIR's if set, and each
+    account vault's (claude_bounded.sh may route the run to ~/.claude-accounts/<acct>, whose CLAUDE.md links to
+    ~/.claude's: design/specs/2026-12-20-per-process-accounts/boundary.md)."""
     out = [os.path.join(os.path.expanduser("~"), ".claude", "CLAUDE.md")]
     cfg = os.environ.get("CLAUDE_CONFIG_DIR")
-    if cfg and os.path.join(cfg, "CLAUDE.md") not in out:
-        out.append(os.path.join(cfg, "CLAUDE.md"))
+    accts = os.environ.get("RM_ACCOUNTS_DIR") or os.path.join(os.path.expanduser("~"), ".claude-accounts")
+    vaults = sorted(os.path.join(os.path.dirname(c), "CLAUDE.md")
+                    for c in glob.glob(os.path.join(accts, "*", ".credentials.json")))
+    for p in ([os.path.join(cfg, "CLAUDE.md")] if cfg else []) + vaults:
+        if p not in out:
+            out.append(p)
     return out
 
 

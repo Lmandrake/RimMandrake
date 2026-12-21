@@ -1595,10 +1595,16 @@ def read_mode(seat, session_id, root=None):
 
 
 def _mode(seat, cfg, ro, cur):
-    """-> this window's reset switch, a Conductor's only; every other window, and a tick that cannot read it, is auto."""
-    if cfg.get("kind") != "conductor" or not cur or not callable(ro.get("mode")):
+    """-> this window's reset switch. A Conductor's reads all three modes. Every other seat reads only `ready`, which
+    the account plan's pass writes to move a window off an account new processes no longer start on, one at a time at
+    its next ended turn (account_actuator.route_guard; design/specs/2026-12-20-per-process-accounts/boundary.md). A tick
+    that cannot read it is auto."""
+    if not cur or not callable(ro.get("mode")):
         return {"mode": RM.AUTO, "at": None}
-    return ro["mode"](seat, cur) or {"mode": RM.AUTO, "at": None}
+    m = ro["mode"](seat, cur) or {"mode": RM.AUTO, "at": None}
+    if cfg.get("kind") != "conductor" and m.get("mode") != RM.READY:
+        return {"mode": RM.AUTO, "at": None}
+    return m
 
 
 def hold_past_ceiling(cfg, size, mode_at, last_human_at, now):

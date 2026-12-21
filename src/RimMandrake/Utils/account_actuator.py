@@ -393,6 +393,100 @@ def armed_call(st: dict, argv: list, still=None) -> dict:
     return out
 
 
+def route_switch(d: dict, live) -> dict | None:
+    """The plan's switch, per process (design/specs/2026-12-20-per-process-accounts/boundary.md): NEW Claude processes
+    start on d["to"] (account_route's route file); no login moves and no process is stopped, so live runs and windows
+    finish on the account they started on. -> {"route": (0, text)}, or None when d["to"]'s vault cannot carry a process
+    (not enrolled, expired, another email): the caller then makes the old machine-wide switch."""
+    import account_route as AR
+    if AR.route_file() is None or not AR.usable(d["to"]):
+        return None
+    if DRY:
+        return {"route": (0, "dry run: the route would go to %s" % d["to"])}
+    try:
+        rec = AR.write_route(d["to"], "the plan's switch %s -> %s: %s" % (live, d["to"], d.get("why") or ""), by="plan")
+    except (OSError, RuntimeError) as e:
+        return {"route": (1, "the route could not be written: %s" % e)}
+    return {"route": (0, "new processes start on %s (was %s); no process stopped" % (rec["account"],
+                                                                                    rec["from"] or live))}
+
+
+def route_guard(meter: dict, plan: dict, procs_fn=None, kill=None, move_seat=None) -> dict | None:
+    """The end of an account, per process (design/specs/2026-12-20-per-process-accounts/boundary.md). While a route is
+    in force, a process on another account keeps it until it ends, except: a detached run (RM_DETACHED_UNIT) on an
+    account at or under the emergency line is stopped (SIGTERM, as fleet-stop does, one process) and logged as a
+    `route-stop`, which stop_resume carries on the route account; a seat window on another account is set to `ready`,
+    one seat at a time, so seat_restart moves it at its next ended turn. HanSolo and hand sessions are never touched.
+    -> what it did, or None with no route in force."""
+    import account_route as AR
+    r = AR.read_route()
+    if AR.route_file() is None or not r:
+        return None
+    to = r["account"] if AR.usable(r["account"]) else AR.login()
+    em = plan["account_end"]["emergency_pct"]
+    procs = (procs_fn or AR.processes)()
+    names = set(AR.registry())
+    out = {"route": to, "stopped": [], "seat": None, "why": []}
+    for p in procs:
+        a = p["account"]
+        if a == to or a not in names or not p.get("unit"):
+            continue
+        lv = meter.get(a) or {}
+        if not usable(lv) or lv["week_pct_left"] > em:
+            continue
+        if DRY:
+            out["stopped"].append(p["unit"])
+            continue
+        try:
+            (kill or os.kill)(p["pid"], 15)
+            out["stopped"].append(p["unit"])
+        except OSError as e:
+            out["why"].append("%s (pid %s): %s" % (p["unit"], p["pid"], e))
+    seats = sorted({(p["seat"], p["pid"], p["account"]) for p in procs if p.get("seat") and not p.get("unit")
+                    and p["account"] in names and p["account"] != to})
+    if seats and not DRY:
+        try:
+            out["seat"] = (move_seat or move_one_seat)(seats, to)
+        except Exception as e:  # noqa: BLE001  a seat that cannot be moved now is tried again next pass
+            out["why"].append("seat move: %s: %s" % (type(e).__name__, e))
+    if out["stopped"] or out["seat"] or out["why"]:
+        rec = {"do": "route_guard", "to": to, "acted": bool(out["stopped"]) and not DRY,
+               "why": "account(s) at or under the emergency line %s%%: stop only their own detached runs; move one seat"
+                      % em}
+        if out["stopped"]:
+            rec["result"] = {"route-stop": [0, "stopped %s" % ", ".join(out["stopped"])]}
+        rec.update({"seat": out["seat"], "errors": out["why"] or None})
+        log(rec)
+    return out
+
+
+def move_one_seat(seats, to):
+    """Set `ready` for the first seat window on another account, unless a seat set before is still on its old window.
+    -> "<SEAT> ready" / "<SEAT> waits for its turn to end" / None (no restartable seat)."""
+    sys.path.insert(0, str(HERE.parent / "rimflow"))
+    import seat_restart as SRT
+    import reset_mode as RMODE
+    sch, bad = SRT._read_schedule()
+    if bad:
+        raise RuntimeError("the restart schedule could not be read (%s)" % bad)
+    cfgs = SRT.config(sch)
+    root = SRT.doorbell.state_dir()
+    for seat, pid, _acct in seats:
+        sid = (SRT.session_file(pid) or {}).get("sessionId")
+        seat = SRT.SEAT_ALIAS.get(seat.upper(), seat.upper())
+        if seat not in cfgs or not sid:
+            continue
+        if RMODE.read(seat, sid, root)["mode"] == RMODE.READY:
+            return "%s waits for its turn to end" % seat
+    for seat, pid, acct in seats:
+        sid = (SRT.session_file(pid) or {}).get("sessionId")
+        seat = SRT.SEAT_ALIAS.get(seat.upper(), seat.upper())
+        if seat in cfgs and sid:
+            SRT.set_mode(seat, RMODE.READY, sid, by="account_actuator.route_guard: %s -> %s" % (acct, to), root=root)
+            return "%s ready (%s -> %s)" % (seat, acct, to)
+    return None
+
+
 def live_detached_runs(runner=subprocess.run):
     """-> the live detached run units (rm-detached-* services, active or activating, less their -return and -continue
     steps), or None when systemd cannot be read."""
@@ -468,6 +562,11 @@ def check(decide, load_plan, dry: bool = False, now=None, meter_fn=meter_now, po
         if not dry and OUT == LIVE_OUT:
             flush_events()
     if not dry and OUT == LIVE_OUT and not (OUT / "HOLD").exists():
+        try:    # each pass, whatever it decided: the end of an account, per process (route_guard)
+            plan = load_plan()
+            route_guard(levelled(meter_fn(), plan.get("level_model")), plan)
+        except Exception as e:  # noqa: BLE001  the guard never breaks the plan's pass
+            log({"do": "route_guard", "acted": False, "why": "%s: %s" % (type(e).__name__, e)})
         resume_stopped_runs()
     return rc
 
@@ -812,9 +911,12 @@ def _check(decide, load_plan, dry, now, meter_fn, poll_fn, runs_fn=default_runs,
         write_marker(d["key"], {"phase": "pending", "at": iso(now), "from": live, "to": d["to"], "under": d.get("under"),
                                 "line": d.get("line")})
         write_notice({**d, "do": "soft", "drain": True, "account_end": True}, now)  # nothing starts inside the switch
-        res = armed_call(st, ["use", d["to"]], still)
-        ok = (res.get("use") or (1,))[0] == 0
-        lapsed = (res.get("use") or (1,))[0] is None and "lapsed" in str(res.get("use"))
+        res = route_switch(d, live)
+        if res is None:     # the old machine-wide switch is the fallback when the target's vault cannot carry a process
+            res = armed_call(st, ["use", d["to"]], still)
+        act = "route" if "route" in res else "use"
+        ok = (res.get(act) or (1,))[0] == 0
+        lapsed = (res.get(act) or (1,))[0] is None and "lapsed" in str(res.get(act))
         # `ended`: a switch of this transition in the log after the call returned is his, not this marker's
         write_marker(d["key"], {"phase": "done" if ok else "lapsed" if lapsed else "failed", "at": iso(now), "from": live, "to": d["to"],
                                 "under": d.get("under"), "line": d.get("line"), "result": res,

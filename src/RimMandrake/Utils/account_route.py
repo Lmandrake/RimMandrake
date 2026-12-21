@@ -1,0 +1,411 @@
+#!/usr/bin/env python3
+"""account_route.py - which Claude account a NEW process starts on: the account is chosen per process, not per machine.
+
+Page: design/specs/2026-12-20-per-process-accounts/boundary.md (tests: selftest_account_route.py).
+
+The route is one file (route.json in the account plan's folder), written by the plan's switch (account_actuator) or a
+hand (`set`). Every launch through claude_bounded.sh asks `dir`: a route to the machine's login account (or no route)
+prints nothing and the launch is the old one; a route to another account prints that account's vault
+(~/.claude-accounts/<acct>), which the launch exports as CLAUDE_CONFIG_DIR. Live processes keep the account they
+started on: a switch moves no login and stops no process.
+
+A vault keeps only the account's own login (.credentials.json, .claude.json, backups, capture.json); every other entry
+is a symlink to the same entry of ~/.claude, so sessions, transcripts, settings, hooks and skills are one set for
+every account (share()). Claude Code rewrites .credentials.json by tmp file and rename (strace, 2026-12-20), so the
+grant itself can never be a link.
+
+    account_route.py dir                  the config dir for a new process now ("" = the login); the cause on stderr
+    account_route.py show [--json]        the route, the login, and each account's processes
+    account_route.py set <acct> --why ... point new processes at <acct>
+    account_route.py share <acct>         link <acct>'s vault to ~/.claude now (merges its own state first)
+    account_route.py census [--json]      the Claude processes of this user, by account
+"""
+import argparse
+import fcntl
+import json
+import os
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+KEEP = (".credentials.json", ".claude.json", "backups", "capture.json")   # the account's own; never shared
+LIVE_PLAN_DIR = "/mnt/d/ClaudeWork/rimmandrake/switching_plan"           # account_actuator.LIVE_OUT
+
+
+def accounts_dir() -> Path:
+    return Path(os.environ.get("RM_ACCOUNTS_DIR") or Path.home() / ".claude-accounts")
+
+
+def claude_home() -> Path:
+    return Path(os.environ.get("RM_CLAUDE_HOME") or Path.home() / ".claude")
+
+
+def claude_json() -> Path:
+    return Path(os.environ.get("RM_CLAUDE_JSON") or Path.home() / ".claude.json")
+
+
+def route_file():
+    """-> the route file, or None in a test world that names no route of its own: a check that brings its own switcher
+    (RM_CLAUDE_ACCOUNT) or runs under a selftest without a plan dir of its own never reads the live route."""
+    if os.environ.get("RM_ACCOUNT_ROUTE_FILE"):
+        return Path(os.environ["RM_ACCOUNT_ROUTE_FILE"])
+    if os.environ.get("RM_SWITCH_PLAN_DIR"):
+        return Path(os.environ["RM_SWITCH_PLAN_DIR"]) / "route.json"
+    if os.environ.get("RM_CLAUDE_ACCOUNT") or os.environ.get("RM_UNDER_SELFTEST"):
+        return None
+    return Path(LIVE_PLAN_DIR) / "route.json"
+
+
+def _json(path, default=None):
+    try:
+        return json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def registry() -> dict:
+    """name -> email (lower case), from accounts.tsv."""
+    out = {}
+    try:
+        lines = (accounts_dir() / "accounts.tsv").read_text().splitlines()
+    except OSError:
+        return out
+    for ln in lines:
+        parts = ln.split()
+        if len(parts) >= 2 and not ln.lstrip().startswith("#"):
+            out[parts[0]] = parts[1].lower()
+    return out
+
+
+def email_in(path) -> str | None:
+    d = _json(path, {}) or {}
+    return ((d.get("oauthAccount") or {}).get("emailAddress") or "").lower() or None
+
+
+def login() -> str | None:
+    """The machine's login account (the one ~/.claude holds), by its email in ~/.claude.json; None when unknown."""
+    email = email_in(claude_json())
+    return next((n for n, e in registry().items() if e == email), None) if email else None
+
+
+def read_route() -> dict | None:
+    f = route_file()
+    d = _json(f) if f else None
+    return d if isinstance(d, dict) and isinstance(d.get("account"), str) and d["account"] else None
+
+
+def write_route(account: str, why: str, by: str = "hand") -> dict:
+    f = route_file()
+    if f is None:
+        raise RuntimeError("no route file in this world (RM_CLAUDE_ACCOUNT or a selftest without RM_SWITCH_PLAN_DIR)")
+    prev = read_route()
+    rec = {"account": account, "at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
+           "why": why, "by": by, "from": (prev or {}).get("account")}
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_name(f.name + ".tmp")
+    tmp.write_text(json.dumps(rec, sort_keys=True))
+    os.replace(tmp, f)
+    return rec
+
+
+def vault(account: str) -> Path:
+    return accounts_dir() / account
+
+
+def vault_problem(account: str) -> str | None:
+    """None when <account>'s vault can carry a process now; else why not."""
+    reg = registry()
+    if account not in reg:
+        return "%s is not in accounts.tsv" % account
+    v = vault(account)
+    cred = _json(v / ".credentials.json")
+    if not isinstance(cred, dict):
+        return "%s has no login in its vault (%s)" % (account, v / ".credentials.json")
+    o = cred.get("claudeAiOauth") or {}
+    if not o.get("refreshToken"):
+        return "%s's vault login has no refresh token" % account
+    exp = o.get("refreshTokenExpiresAt")
+    if isinstance(exp, (int, float)) and exp / 1000 < time.time():
+        return "%s's vault login expired" % account
+    em = email_in(v / ".claude.json")
+    if em and em != reg[account]:
+        return "%s's vault holds %s, the registry says %s" % (account, em, reg[account])
+    return None
+
+
+def usable(account: str) -> bool:
+    """May a process be routed to <account> now: it is the login, or its vault holds a good login."""
+    return account == login() or vault_problem(account) is None
+
+
+# ---------------------------------------------------------------- processes
+def _claude_pids():
+    me, uid, out = os.getpid(), os.getuid(), []
+    for name in os.listdir("/proc"):
+        if not name.isdigit() or int(name) == me:
+            continue
+        p = "/proc/" + name
+        try:
+            if os.stat(p).st_uid != uid:
+                continue
+            comm = Path(p, "comm").read_text().strip()
+            exe = os.readlink(p + "/exe")
+        except OSError:
+            continue
+        if comm == "claude" or "/claude/versions/" in exe:
+            out.append(int(name))
+    return sorted(out)
+
+
+def _config_dir_of(pid):
+    try:
+        raw = Path("/proc/%d/environ" % pid).read_bytes()
+    except OSError:
+        return None, False
+    for item in raw.split(b"\0"):
+        if item.startswith(b"CLAUDE_CONFIG_DIR="):
+            return item.split(b"=", 1)[1].decode(errors="replace"), True
+    return None, True
+
+
+def _environ(pid):
+    try:
+        raw = Path("/proc/%d/environ" % pid).read_bytes()
+    except OSError:
+        return None
+    return dict(x.decode(errors="replace").split("=", 1) for x in raw.split(b"\0") if b"=" in x)
+
+
+def processes(pids_fn=_claude_pids, env_fn=_environ) -> list:
+    """-> [{"pid", "account", "seat", "unit"}]: each Claude process of this user, its account (census's rule), its
+    AGENT_SEAT and its detached run unit (RM_DETACHED_UNIT; None for a seat window, HanSolo or a hand session)."""
+    envs = {pid: env_fn(pid) for pid in pids_fn()}
+    acct = {}
+    for a, pids in census(pids_fn=lambda: sorted(envs), env_fn=lambda p: (
+            None if envs[p] is None else envs[p].get("CLAUDE_CONFIG_DIR"), envs[p] is not None)).items():
+        for pid in pids:
+            acct[pid] = a
+    return [{"pid": pid, "account": acct[pid], "seat": (envs[pid] or {}).get("AGENT_SEAT") or None,
+             "unit": (envs[pid] or {}).get("RM_DETACHED_UNIT") or None} for pid in sorted(envs)]
+
+
+def census(pids_fn=_claude_pids, env_fn=_config_dir_of) -> dict:
+    """-> {account: [pid, ...]}: each Claude process on the account of its CLAUDE_CONFIG_DIR vault, or on the login
+    account when it has none. A config dir that is no vault counts under "other:<dir>"; an unreadable env under
+    "unreadable"."""
+    vaults = {}
+    for n in registry():
+        try:
+            vaults[os.path.realpath(vault(n))] = n
+        except OSError:
+            pass
+    home = os.path.realpath(claude_home())
+    lg = login() or "login-unknown"
+    out = {}
+    for pid in pids_fn():
+        d, ok = env_fn(pid)
+        if not ok:
+            acct = "unreadable"
+        elif not d:
+            acct = lg
+        else:
+            rd = os.path.realpath(os.path.expanduser(d))
+            acct = vaults.get(rd) or (lg if rd == home else "other:" + d)
+        out.setdefault(acct, []).append(pid)
+    return out
+
+
+# ---------------------------------------------------------------- the shared state
+def _aside(path: Path, account: str) -> Path:
+    cand = path.with_name(path.name + ".from-" + account)
+    i = 2
+    while cand.exists() or cand.is_symlink():
+        cand = path.with_name("%s.from-%s.%d" % (path.name, account, i))
+        i += 1
+    return cand
+
+
+def _same_file(a: Path, b: Path) -> bool:
+    try:
+        if a.stat().st_size != b.stat().st_size:
+            return False
+        return a.read_bytes() == b.read_bytes()
+    except OSError:
+        return False
+
+
+def _merge(src: Path, dst: Path, account: str, moved: list, top: bool = True) -> None:
+    """Move src (a vault's own entry) into dst (the same entry of ~/.claude). Inside a folder a clash keeps both. A
+    top-level FILE of both is one file that Claude Code rewrote by rename through the vault's link (measured
+    2026-12-20: mcp-needs-auth-cache.json), so the newer one wins, as it would have in one shared file; keeping both
+    would add a copy at every merge."""
+    if not (dst.exists() or dst.is_symlink()):
+        os.rename(src, dst)
+        moved.append(str(dst))
+        return
+    if src.is_dir() and not src.is_symlink() and dst.is_dir():
+        for child in sorted(src.iterdir()):
+            _merge(child, dst / child.name, account, moved, top=False)
+        src.rmdir()
+        return
+    if src.is_file() and dst.is_file() and _same_file(src, dst):
+        src.unlink()
+        return
+    if top and src.is_file() and dst.is_file() and not dst.is_symlink():
+        if src.stat().st_mtime > dst.stat().st_mtime:
+            os.replace(src, dst)
+            moved.append(str(dst))
+        else:
+            src.unlink()
+        return
+    to = _aside(dst, account)
+    os.rename(src, to)
+    moved.append(str(to))
+
+
+def _sync_mcp(v: Path, idle) -> bool:
+    """The user-level MCP servers live in ~/.claude.json, which a vault does not share (it holds the account's own
+    login record): copy them into the vault's .claude.json. Only while no process uses the vault (the caller's rule), so
+    no live writer of that file is raced. -> True when it wrote."""
+    want = (_json(claude_json(), {}) or {}).get("mcpServers") or {}
+    vj = v / ".claude.json"
+    have = _json(vj)
+    if not isinstance(have, dict) or (have.get("mcpServers") or {}) == want or not idle():
+        return False
+    tmp = vj.with_name(".claude.json.route-tmp")
+    tmp.write_text(json.dumps({**have, "mcpServers": want}, indent=2))
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, vj)
+    return True
+
+
+def share(account: str, users_fn=None) -> dict:
+    """Link every entry of ~/.claude but KEEP into <account>'s vault, merging the vault's own entries into ~/.claude
+    first. -> {"ok": bool, "linked": [...], "merged": [...], "why": text}. Merges nothing while a Claude process uses
+    the vault (then ok is False and the missing links are still made)."""
+    v, home = vault(account), claude_home()
+    out = {"ok": True, "linked": [], "merged": [], "why": ""}
+    if not v.is_dir() or not home.is_dir():
+        return {**out, "ok": False, "why": "no vault %s or no %s" % (v, home)}
+    lock = accounts_dir() / ".route.lock"
+    with open(lock, "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        busy = None
+        for name in sorted(os.listdir(v)):
+            if name in KEEP or name.startswith((".route", ".credentials.json.tmp")):
+                continue
+            p = v / name
+            target = home / name
+            if p.is_symlink():
+                continue
+            if busy is None:
+                busy = (users_fn or (lambda a: census().get(a, [])))(account)
+            if busy:
+                out["ok"] = False
+                out["why"] = "%d Claude process(es) use the vault now (%s); its own state is merged later" % (
+                    len(busy), ", ".join(map(str, busy[:5])))
+                continue
+            _merge(p, target, account, out["merged"])
+            os.symlink(target, p)
+            out["linked"].append(name)
+        if _sync_mcp(v, idle=lambda: not (busy if busy is not None else
+                                          (users_fn or (lambda a: census().get(a, [])))(account))):
+            out["linked"].append(".claude.json mcpServers")
+        for name in sorted(os.listdir(home)):
+            if name in KEEP or name.endswith(".tmp") or ".credentials.json" in name:
+                continue
+            p = v / name
+            if p.exists() or p.is_symlink():
+                continue
+            os.symlink(home / name, p)
+            out["linked"].append(name)
+    return out
+
+
+# ---------------------------------------------------------------- the decision for a new process
+def pick() -> dict:
+    """-> {"account", "dir" ("" = the login's ~/.claude), "why"}: where a new process starts now."""
+    lg = login()
+    r = read_route()
+    if not r:
+        return {"account": lg, "dir": "", "why": "no route: the machine login %s" % (lg or "UNKNOWN")}
+    want = r["account"]
+    if want == lg:
+        return {"account": lg, "dir": "", "why": "the route is the machine login %s" % lg}
+    bad = vault_problem(want)
+    if bad:
+        return {"account": lg, "dir": "", "why": "route %s not usable (%s): the machine login %s" % (want, bad, lg)}
+    sh = share(want)
+    why = "route %s (machine login %s)" % (want, lg or "UNKNOWN")
+    if not sh["ok"]:
+        why += "; vault not fully shared: " + sh["why"]
+    return {"account": want, "dir": str(vault(want)), "why": why}
+
+
+def overlay(status: dict) -> dict:
+    """A claude-account status with `live` set to the account new processes start on, the login kept as `login`."""
+    if not isinstance(status, dict) or not status.get("live"):
+        return status
+    r = read_route()
+    if not r or r["account"] == status["live"] or vault_problem(r["account"]):
+        return status
+    return {**status, "login": status["live"], "live": r["account"], "routed": True}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("dir")
+    s = sub.add_parser("show")
+    s.add_argument("--json", action="store_true")
+    s = sub.add_parser("set")
+    s.add_argument("account")
+    s.add_argument("--why", required=True)
+    s = sub.add_parser("share")
+    s.add_argument("account")
+    s = sub.add_parser("census")
+    s.add_argument("--json", action="store_true")
+    a = ap.parse_args(argv)
+    if a.cmd == "dir":
+        try:
+            p = pick()
+        except Exception as e:  # noqa: BLE001  a launch never fails for the route: the old launch
+            print("account_route: %s: %s; the machine login" % (type(e).__name__, e), file=sys.stderr)
+            print("")
+            return 0
+        print("account_route: %s" % p["why"], file=sys.stderr)
+        print("%s\t%s" % (p["dir"], p["account"] or ""))
+        return 0
+    if a.cmd == "set":
+        if a.account not in registry():
+            print("REFUSED: %s is not in %s" % (a.account, accounts_dir() / "accounts.tsv"))
+            return 2
+        bad = None if a.account == login() else vault_problem(a.account)
+        if bad:
+            print("REFUSED: %s" % bad)
+            return 2
+        rec = write_route(a.account, a.why)
+        print("route: new Claude processes start on %s (was %s)" % (rec["account"], rec["from"] or "the login"))
+        print("undo: account_route.py set %s --why \"...\"" % (rec["from"] or login() or "<login>"))
+        return 0
+    if a.cmd == "share":
+        print(json.dumps(share(a.account), indent=1))
+        return 0
+    c = census()
+    if a.cmd == "census":
+        print(json.dumps(c) if a.json else "\n".join("%s: %d (%s)" % (k, len(v), " ".join(map(str, v)))
+                                                       for k, v in sorted(c.items())) or "no Claude process")
+        return 0
+    info = {"route": read_route(), "login": login(), "pick": pick(), "processes": {k: len(v) for k, v in c.items()}}
+    if a.json:
+        print(json.dumps(info, indent=1))
+    else:
+        print("new processes: %s (%s)" % (info["pick"]["account"], info["pick"]["why"]))
+        print("machine login: %s" % info["login"])
+        print("processes by account: %s" % (", ".join("%s %d" % kv for kv in sorted(info["processes"].items())) or "none"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

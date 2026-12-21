@@ -232,9 +232,15 @@ def test_goodbye_outranks_hold():
 
 
 def test_only_the_conductor_has_a_switch():
+    """A doorbell seat reads only `ready`, which the account plan's pass writes to move it to the account new processes
+    start on (design/specs/2026-12-20-per-process-accounts/boundary.md, one-seat-moves-at-a-time); hold stays the
+    Conductor's alone."""
     st, s = fresh(), sch(kind="doorbell", backstop_human_idle_s=0)
     a = go(s, st, window(5_000, RM.READY))
-    check(not dos(a), "a doorbell seat ignores ready (%s)" % dos(a))
+    check("restart_request" in dos(a), "a doorbell seat honours ready, at any size (%s)" % dos(a))
+    st = fresh()
+    a = go(s, st, window(5_000, RM.AUTO))
+    check(not dos(a), "a doorbell seat on auto under the limits: nothing (%s)" % dos(a))
     st = fresh()
     a = go(s, st, window(HARD + 1, RM.HOLD, armed={"pid": 999, "session_id": "sid-old"}))
     check("restart_request" in dos(a), "a doorbell seat ignores hold (%s)" % dos(a))

@@ -1,0 +1,386 @@
+#!/usr/bin/env python3
+"""selftest: the Claude account is chosen per process, not per machine (page
+design/specs/2026-12-20-per-process-accounts/boundary.md). One check per promise, by its name. Scratch vaults, a scratch
+~/.claude, a fake claude-account and a fake claude only: it never reads or writes the live route, vaults or logins.
+
+    python3 src/RimMandrake/Utils/selftest_account_route.py
+"""
+import json
+import os
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+TMP = Path(tempfile.mkdtemp(prefix="selftest_account_route_"))
+for k in ("RM_CLAUDE_ACCOUNT", "CLAUDE_CONFIG_DIR", "RM_ACCOUNT_ROUTE_FILE"):
+    os.environ.pop(k, None)
+os.environ.update(RM_SWITCH_PLAN_DIR=str(TMP / "out"), RM_ACCOUNTS_DIR=str(TMP / "accounts"),
+                  RM_CLAUDE_HOME=str(TMP / "home" / ".claude"), RM_CLAUDE_JSON=str(TMP / "home" / ".claude.json"),
+                  RM_ACCOUNT_PLAN_DIR=str(TMP / "plan"), RM_ACCOUNT_PLAN_SERIES=str(TMP / "no-series.jsonl"))
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "rimflow"))
+import account_route as AR  # noqa: E402
+import account_live as AL  # noqa: E402
+import account_actuator as ACT  # noqa: E402
+
+FAILS = []
+ACC = TMP / "accounts"
+HOME = TMP / "home" / ".claude"
+EMAIL = {"lukas": "lukas@example.test", "steven": "steven@example.test", "system": "system@example.test"}
+
+
+def check(name, ok, detail=""):
+    print(("ok    " if ok else "FAIL  ") + name + ("" if ok or not detail else ": " + str(detail)[:400]))
+    if not ok:
+        FAILS.append(name)
+
+
+def world():
+    """Three accounts; the machine login is system; lukas has a good vault with its own state; steven has none."""
+    import shutil
+    shutil.rmtree(TMP / "accounts", ignore_errors=True)
+    shutil.rmtree(TMP / "home", ignore_errors=True)
+    shutil.rmtree(TMP / "out", ignore_errors=True)
+    ACC.mkdir(parents=True)
+    (ACC / "accounts.tsv").write_text("# test\n" + "".join("%s %s\n" % kv for kv in EMAIL.items()))
+    HOME.mkdir(parents=True)
+    (HOME.parent / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL["system"]}}))
+    (HOME / ".credentials.json").write_text("{}")
+    (HOME / "settings.json").write_text('{"hooks": {}}')
+    (HOME / "CLAUDE.md").write_text("global rules")
+    (HOME / "projects" / "slugA").mkdir(parents=True)
+    (HOME / "projects" / "slugA" / "home-session.jsonl").write_text("home\n")
+    (HOME / "sessions").mkdir()
+    v = ACC / "lukas"
+    (v / "projects" / "slugA").mkdir(parents=True)
+    (v / "projects" / "slugB").mkdir(parents=True)
+    (v / "projects" / "slugA" / "lukas-session.jsonl").write_text("lukas a\n")
+    (v / "projects" / "slugB" / "other.jsonl").write_text("lukas b\n")
+    (v / "sessions").mkdir()
+    (v / "sessions" / "4242.json").write_text('{"pid": 4242}')
+    (v / "rm-guard").mkdir()
+    (v / "rm-guard" / "state").write_text("vault guard")
+    (v / "backups").mkdir()
+    (v / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {
+        "refreshToken": "x", "refreshTokenExpiresAt": (time.time() + 86400 * 30) * 1000}}))
+    (v / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL["lukas"]}}))
+    (ACC / "steven").mkdir()
+
+
+def dir_cli():
+    r = subprocess.run([sys.executable, str(HERE / "account_route.py"), "dir"], capture_output=True, text=True,
+                       timeout=60)
+    return r.stdout.strip("\n").split("\t")[0], r.stderr
+
+
+def t_a_new_process_gets_the_route_account():
+    n = "a-new-process-gets-the-route-account"
+    world()
+    AR.write_route("lukas", "test")
+    d, why = dir_cli()
+    check(n + ": `dir` prints lukas's vault", d == str(ACC / "lukas"), (d, why))
+    got = bounded({})
+    check(n + ": claude_bounded.sh exports it as CLAUDE_CONFIG_DIR", got.get("CLAUDE_CONFIG_DIR") == str(ACC / "lukas")
+          and got.get("RM_CLAUDE_ACCOUNT_ROUTED") == "lukas", got)
+
+
+def t_the_login_account_gets_no_config_dir():
+    n = "the-login-account-gets-no-config-dir"
+    world()
+    d, why = dir_cli()
+    check(n + ": no route: `dir` prints nothing", d == "" and "no route" in why, (d, why))
+    AR.write_route("system", "test")
+    d, why = dir_cli()
+    check(n + ": a route to the login: `dir` prints nothing", d == "" and "machine login" in why, (d, why))
+    got = bounded({})
+    check(n + ": claude_bounded.sh sets no CLAUDE_CONFIG_DIR", "CLAUDE_CONFIG_DIR" not in got, got)
+
+
+def t_a_caller_config_dir_is_kept():
+    n = "a-caller-config-dir-is-kept"
+    world()
+    AR.write_route("lukas", "test")
+    got = bounded({"CLAUDE_CONFIG_DIR": str(TMP / "hansolo")})
+    check(n + ": a launch with its own CLAUDE_CONFIG_DIR keeps it", got.get("CLAUDE_CONFIG_DIR") == str(TMP / "hansolo")
+          and "RM_CLAUDE_ACCOUNT_ROUTED" not in got, got)
+
+
+def t_an_unusable_vault_falls_back_to_the_login():
+    n = "an-unusable-vault-falls-back-to-the-login"
+    world()
+    AR.write_route("steven", "test")
+    d, why = dir_cli()
+    check(n + ": a vault with no login: the machine login, with the cause", d == "" and "no login" in why, (d, why))
+    world()
+    cred = ACC / "lukas" / ".credentials.json"
+    cred.write_text(json.dumps({"claudeAiOauth": {"refreshToken": "x", "refreshTokenExpiresAt": 1000}}))
+    AR.write_route("lukas", "test")
+    d, why = dir_cli()
+    check(n + ": an expired vault login: the machine login", d == "" and "expired" in why, (d, why))
+    world()
+    (ACC / "lukas" / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": "else@example.test"}}))
+    AR.write_route("lukas", "test")
+    d, why = dir_cli()
+    check(n + ": a vault holding another email: the machine login", d == "" and "registry says" in why, (d, why))
+    (TMP / "out" / "route.json").write_text("{not json")
+    d, why = dir_cli()
+    check(n + ": an unreadable route file: the machine login", d == "" and "no route" in why, (d, why))
+
+
+def t_a_vault_shares_the_state():
+    n = "a-vault-shares-the-state"
+    world()
+    res = AR.share("lukas", users_fn=lambda a: [])
+    v = ACC / "lukas"
+    check(n + ": share reports ok", res["ok"], res)
+    for name in ("projects", "sessions", "rm-guard", "settings.json", "CLAUDE.md"):
+        p = v / name
+        check(n + ": %s is a link to ~/.claude's" % name, p.is_symlink() and os.path.realpath(p) ==
+              os.path.realpath(HOME / name), (p, os.path.realpath(p) if p.exists() else None))
+    for name in AR.KEEP:
+        p = v / name
+        check(n + ": %s stays the vault's own" % name, not p.is_symlink(), p)
+    check(n + ": the vault's transcripts are merged into ~/.claude with nothing lost",
+          (HOME / "projects" / "slugA" / "lukas-session.jsonl").read_text() == "lukas a\n"
+          and (HOME / "projects" / "slugA" / "home-session.jsonl").read_text() == "home\n"
+          and (HOME / "projects" / "slugB" / "other.jsonl").read_text() == "lukas b\n"
+          and (HOME / "sessions" / "4242.json").exists())
+    check(n + ": an entry only the vault had is moved to ~/.claude", (HOME / "rm-guard" / "state").read_text()
+          == "vault guard")
+    world()
+    (HOME / "rm-guard").mkdir()
+    (HOME / "rm-guard" / "state").write_text("home guard")
+    AR.share("lukas", users_fn=lambda a: [])
+    check(n + ": a clash keeps both", (HOME / "rm-guard" / "state").read_text() == "home guard"
+          and (HOME / "rm-guard" / "state.from-lukas").read_text() == "vault guard")
+    res = AR.share("lukas", users_fn=lambda a: [1 / 0])
+    check(n + ": a second share has nothing to merge and asks no census", res["ok"] and not res["merged"], res)
+    (HOME.parent / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL["system"]},
+                                                          "mcpServers": {"chrome-mine": {"command": "x"}}}))
+    AR.share("lukas", users_fn=lambda a: [4242])
+    vj = json.loads((ACC / "lukas" / ".claude.json").read_text())
+    check("the-user-mcp-servers-follow: the user MCP servers are not written into a vault in use", not vj.get("mcpServers"), vj)
+    AR.share("lukas", users_fn=lambda a: [])
+    vj = json.loads((ACC / "lukas" / ".claude.json").read_text())
+    check("the-user-mcp-servers-follow: the user MCP servers are copied into the idle vault's own .claude.json, its login kept",
+          vj.get("mcpServers") == {"chrome-mine": {"command": "x"}}
+          and vj["oauthAccount"]["emailAddress"] == EMAIL["lukas"], vj)
+    link = ACC / "lukas" / "settings.json"     # Claude Code rewrites a file by rename: the link becomes a real file
+    link.unlink()
+    link.write_text('{"newer": true}')
+    os.utime(link, (time.time() + 60, time.time() + 60))
+    AR.share("lukas", users_fn=lambda a: [])
+    check(n + ": a top-level file rewritten through the link: the newer wins, no copy is added",
+          (HOME / "settings.json").read_text() == '{"newer": true}' and link.is_symlink()
+          and not list(HOME.glob("settings.json.from-*")), sorted(p.name for p in HOME.iterdir()))
+    link.unlink()
+    link.write_text('{"older": true}')
+    os.utime(link, (time.time() - 3600, time.time() - 3600))
+    AR.share("lukas", users_fn=lambda a: [])
+    check(n + ": an older rewrite is dropped", (HOME / "settings.json").read_text() == '{"newer": true}'
+          and link.is_symlink() and not list(HOME.glob("settings.json.from-*")))
+
+
+def t_no_merge_under_a_live_process():
+    n = "no-merge-under-a-live-process"
+    world()
+    res = AR.share("lukas", users_fn=lambda a: [4242])
+    v = ACC / "lukas"
+    check(n + ": share says not ok, and why", not res["ok"] and "4242" in res["why"], res)
+    check(n + ": the vault's own folders stay real", (v / "projects").is_dir() and not (v / "projects").is_symlink()
+          and (v / "projects" / "slugA" / "lukas-session.jsonl").exists())
+    check(n + ": the missing user files are still linked", (v / "settings.json").is_symlink() and
+          (v / "CLAUDE.md").is_symlink())
+
+
+def fake_switcher(live):
+    calls = TMP / "calls.txt"
+    calls.write_text("")
+    (TMP / "live.txt").write_text(live)
+    sw = TMP / "claude-account"
+    sw.write_text("#!/bin/sh\necho \"$@\" >> %s\n[ \"$1\" = use ] && echo \"$2\" > %s\nif [ \"$1\" = \"--json\" ]; then "
+                  "echo '{\"live\": \"'$(cat %s)'\", \"machine\": \"testbox\", \"armed\": true}'; fi\nexit 0\n"
+                  % (calls, TMP / "live.txt", TMP / "live.txt"))
+    sw.chmod(sw.stat().st_mode | stat.S_IEXEC)
+    ACT.CA = str(sw)
+    return calls
+
+
+def switch_pass(to):
+    """One actuator pass whose decision is a switch from system to `to` at system's line, no run live."""
+    calls = fake_switcher("system")
+    meter = {"system": {"source": "MEASURED", "week_pct_left": 1, "age_min": 1, "stale": False},
+             to: {"source": "MEASURED", "week_pct_left": 53, "age_min": 1, "stale": False}}
+
+    def decide(_m, live, _now, _p, _s, _mk, **_kw):
+        return {"do": "switch", "to": to, "under": True, "account": live, "pct_left": 1, "line": 1,
+                "key": ACT.switch_key(live, to, meter[to]), "why": "system at its line"}
+    import account_plan as AP
+    numbers = AP.legacy_view(AP.first_plan(), {"now": time.time(), "rows": meter})
+    ACT.check(decide, lambda: numbers, meter_fn=lambda: meter, poll_fn=lambda: None, runs_fn=lambda: [])
+    return [ln.split()[0] for ln in calls.read_text().splitlines() if ln.split() and ln.split()[0] != "--json"]
+
+
+def t_the_plan_switch_writes_the_route_not_use():
+    n = "the-plan-switch-writes-the-route-not-use"
+    world()
+    acts = switch_pass("lukas")
+    check(n + ": no `claude-account use` and no fleet-stop: the machine-wide kill is gone",
+          "use" not in acts and "fleet-stop" not in acts, acts)
+    r = AR.read_route()
+    check(n + ": the route names lukas", (r or {}).get("account") == "lukas" and (r or {}).get("by") == "plan", r)
+    last = json.loads((TMP / "out" / "log.jsonl").read_text().splitlines()[-1])
+    check(n + ": the pass logs a route act, which stop_resume never reads as a kill", "route" in (last.get("result") or {})
+          and "use" not in (last.get("result") or {}), last)
+    sys.path.insert(0, str(HERE.parent / "rimflow"))
+    import stop_resume as SR
+    check(n + ": stop_resume finds no stop event in it", SR.stop_events(plan_dir=str(TMP / "out"),
+                                                                       acct_log=str(TMP / "none.jsonl")) == [])
+
+
+def t_the_old_switch_stays_the_fallback():
+    n = "the-old-switch-stays-the-fallback"
+    world()
+    acts = switch_pass("steven")
+    check(n + ": a target with no vault login gets `claude-account use`", "use" in acts, acts)
+    check(n + ": and no route is written", AR.read_route() is None, AR.read_route())
+
+
+def t_local_readers_see_the_route():
+    n = "local-readers-see-the-route"
+    world()
+    fake_switcher("system")
+    AR.write_route("lukas", "test")
+    st = AL.status_of(AL.read(exe_path=ACT.CA))
+    check(n + ": live reads lukas, login keeps system", st.get("live") == "lukas" and st.get("login") == "system", st)
+    check(n + ": a remote or seamed read is not overlaid", AL.name_of(AL.read(exe_path=ACT.CA, run=lambda a, t: (
+        0, json.dumps({"live": "system"})))) == "system")
+    saved = os.environ.pop("RM_SWITCH_PLAN_DIR")
+    os.environ["RM_CLAUDE_ACCOUNT"] = ACT.CA
+    try:
+        check(n + ": a test world with its own switcher and no plan dir reads no live route", AR.route_file() is None)
+    finally:
+        os.environ["RM_SWITCH_PLAN_DIR"] = saved
+        os.environ.pop("RM_CLAUDE_ACCOUNT")
+
+
+def t_a_process_is_counted_by_its_account():
+    n = "a-process-is-counted-by-its-account"
+    world()
+    envs = {1: (None, True), 2: (str(ACC / "lukas"), True), 3: (str(ACC / "lukas") + "/", True), 4: (None, False),
+            5: ("/elsewhere", True), 6: (str(HOME), True)}
+    c = AR.census(pids_fn=lambda: sorted(envs), env_fn=lambda p: envs[p])
+    check(n + ": by vault, login, unreadable and other", c == {"system": [1, 6], "lukas": [2, 3], "unreadable": [4],
+                                                                "other:/elsewhere": [5]}, c)
+
+
+def t_an_ending_account_stops_only_its_own():
+    n = "an-ending-account-stops-only-its-own"
+    world()
+    AR.write_route("lukas", "test")
+    procs = [{"pid": 1, "account": "system", "seat": "BENCH", "unit": "rm-detached-a"},
+             {"pid": 2, "account": "lukas", "seat": "BENCH", "unit": "rm-detached-b"},
+             {"pid": 3, "account": "system", "seat": "SERVER", "unit": None},
+             {"pid": 4, "account": "system", "seat": None, "unit": None},
+             {"pid": 5, "account": "steven", "seat": None, "unit": "rm-detached-c"},
+             {"pid": 6, "account": "unreadable", "seat": None, "unit": "rm-detached-d"}]
+    meter = {"system": {"source": "MEASURED", "week_pct_left": 1, "age_min": 1, "stale": False},
+             "lukas": {"source": "MEASURED", "week_pct_left": 0.5, "age_min": 1, "stale": False},
+             "steven": {"source": "MEASURED", "week_pct_left": 40, "age_min": 1, "stale": False}}
+    killed, moved = [], []
+    plan = {"account_end": {"emergency_pct": 1}}
+    out = ACT.route_guard(meter, plan, procs_fn=lambda: procs, kill=lambda pid, sig: killed.append(pid),
+                          move_seat=lambda seats, to: moved.append((seats, to)) or "SERVER ready")
+    check(n + ": only the detached run of the account at its emergency line is stopped", killed == [1], killed)
+    check(n + ": the route account's run, HanSolo or a hand session, a seat window, an account with room and an "
+          "unreadable process are never stopped", 2 not in killed and 3 not in killed and 4 not in killed
+          and 5 not in killed and 6 not in killed, killed)
+    check(n + ": the seat window on the other account is handed to the seat move", moved == [([("SERVER", 3, "system")],
+                                                                                              "lukas")], moved)
+    sys.path.insert(0, str(HERE.parent / "rimflow"))
+    import stop_resume as SR
+    ev = SR.stop_events(plan_dir=str(TMP / "out"), acct_log=str(TMP / "none.jsonl"))
+    check(n + ": the stop is a stop event stop_resume carries on", [e["kind"] for e in ev] == ["stop"], ev)
+    killed.clear()
+    meter["system"]["week_pct_left"] = 2
+    ACT.route_guard(meter, plan, procs_fn=lambda: procs, kill=lambda pid, sig: killed.append(pid),
+                    move_seat=lambda seats, to: None)
+    check(n + ": above the emergency line a run keeps its account", killed == [], killed)
+    (TMP / "out" / "route.json").unlink()
+    check(n + ": with no route in force the guard does nothing", ACT.route_guard(
+        meter, plan, procs_fn=lambda: 1 / 0) is None)
+
+
+def t_one_seat_moves_at_a_time():
+    n = "one-seat-moves-at-a-time"
+    world()
+    sys.path.insert(0, str(HERE.parent / "rimflow"))
+    os.environ["RM_DISPATCHER_STATE"] = str(TMP / "dispatcher")
+    import seat_restart as SRT
+    import reset_mode as RMODE
+    saved = (SRT._read_schedule, SRT.config, SRT.session_file, SRT._tick_soon)
+    sids = {3: "sid-server", 7: "sid-hestia"}
+    SRT._read_schedule = lambda: ({}, None)
+    SRT.config = lambda sch: {"SERVER": {"kind": "seat"}, "HESTIA": {"kind": "seat"}}
+    SRT.session_file = lambda pid: {"sessionId": sids.get(pid)}
+    SRT._tick_soon = lambda *a: None
+    try:
+        seats = [("HESTIA", 7, "system"), ("SERVER", 3, "system")]
+        first = ACT.move_one_seat(seats, "lukas")
+        root = str(TMP / "dispatcher")
+        check(n + ": the first seat is set ready", first.startswith("HESTIA ready")
+              and RMODE.read("HESTIA", "sid-hestia", root)["mode"] == RMODE.READY, first)
+        again = ACT.move_one_seat(seats, "lukas")
+        check(n + ": the next waits while the first is still on its old window", "waits" in again
+              and RMODE.read("SERVER", "sid-server", root)["mode"] == RMODE.AUTO, again)
+        nxt = ACT.move_one_seat([("SERVER", 3, "system")], "lukas")
+        check(n + ": once the first has moved the next is set ready", nxt.startswith("SERVER ready"), nxt)
+    finally:
+        SRT._read_schedule, SRT.config, SRT.session_file, SRT._tick_soon = saved
+    m = lambda mode: {"mode": lambda s, c: {"mode": mode, "at": 1.0}}  # noqa: E731
+    check(n + ": a non-Conductor seat reads ready", SRT._mode("SERVER", {"kind": "seat"}, m("ready"),
+                                                              {"sessionId": "x"})["mode"] == RMODE.READY)
+    check(n + ": a non-Conductor seat never reads hold", SRT._mode("SERVER", {"kind": "seat"}, m("hold"),
+                                                                    {"sessionId": "x"})["mode"] == RMODE.AUTO)
+    check(n + ": the Conductor still reads hold", SRT._mode("BENCH", {"kind": "conductor"}, m("hold"),
+                                                             {"sessionId": "x"})["mode"] == RMODE.HOLD)
+
+
+def bounded(extra):
+    """Run claude_bounded.sh with a fake claude that prints its environment; no scope (a fake systemd-run fails)."""
+    b = TMP / "bin"
+    b.mkdir(exist_ok=True)
+    (b / "claude").write_text("#!/bin/sh\nenv\n")
+    (b / "systemd-run").write_text("#!/bin/sh\nexit 1\n")
+    (b / "systemctl").write_text("#!/bin/sh\nexit 0\n")
+    for f in b.iterdir():
+        f.chmod(0o755)
+    env = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_CONFIG_DIR", "RM_CLAUDE_ACCOUNT_ROUTED")}
+    env.update(PATH="%s:%s" % (b, os.environ.get("PATH", "/usr/bin:/bin")), HOME=str(TMP / "home"),
+               AGENT_SEAT="selftest", **extra)
+    env.pop("RM_UNDER_SELFTEST", None)   # the launch reads the route of this test's plan dir (RM_SWITCH_PLAN_DIR)
+    r = subprocess.run(["bash", str(HERE / "claude_bounded.sh"), "-p", "x"], env=env, capture_output=True, text=True,
+                       timeout=120, stdin=subprocess.DEVNULL)
+    out = {}
+    for ln in r.stdout.splitlines():
+        if "=" in ln:
+            k, v = ln.split("=", 1)
+            out[k] = v
+    return out
+
+
+def main():
+    for name, fn in sorted(globals().items()):
+        if name.startswith("t_") and callable(fn):
+            fn()
+    print("%d FAIL" % len(FAILS) if FAILS else "ALL OK")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

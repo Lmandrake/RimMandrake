@@ -104,7 +104,8 @@ def stop_events(plan_dir=None, acct_log=None, now=None, cutoff=CUTOFF):
             continue
         # a failed switch off a spent account stops the fleet as its fallback; that stop is logged under `brake`
         for key, res in list((r.get("result") or {}).items()) + list((r.get("brake") or {}).items()):
-            if key in ("use", "fleet-stop") and isinstance(res, list) and res and res[0] == 0:
+            # route-stop: the route guard stopped the detached runs of one ending account (account_actuator.route_guard)
+            if key in ("use", "fleet-stop", "route-stop") and isinstance(res, list) and res and res[0] == 0:
                 kind = "switch" if key == "use" else "stop"
                 out.append({"ts": epoch(r.get("at")), "kind": kind,
                             "what": ("%s -> %s" % (r.get("live"), r.get("to"))) if kind == "switch" else (r.get("why") or "")})

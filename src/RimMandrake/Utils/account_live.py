@@ -90,7 +90,21 @@ def read(target=None, exe_path=None, run=None, timeout=DEADLINE_S):
         return PR.could_not_look("%s not found" % ("ssh" if target else "claude-account"))
     except OSError as e:
         return PR.could_not_look("claude-account could not run: %s" % e)
-    return parse(rc, out)
+    ans = parse(rc, out)
+    if target or run is not None or ans.kind != "value":
+        return ans
+    return PR.value(routed(ans.value))
+
+
+def routed(status):
+    """This machine's status with `live` = the account NEW Claude processes start on (account_route: the account is
+    chosen per process, design/specs/2026-12-20-per-process-accounts/boundary.md) and the login kept as `login`. A route
+    that cannot be read leaves the status as the switcher printed it."""
+    try:
+        import account_route as AR
+        return AR.overlay(status)
+    except Exception:  # noqa: BLE001  the route is an overlay; the switcher's own answer stands without it
+        return status
 
 
 def name_of(answer):
