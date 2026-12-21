@@ -104,8 +104,14 @@ def extras(mod):
                     if hours[-1] < 0:
                         E("ladder", "rung %d has a negative afterHours" % ri)
                     mb = r.findtext("maxBodySize")
-                    if mb is not None and float(mb) < 0:
-                        E("ladder", "rung %d maxBodySize is negative" % ri)
+                    if mb is not None:
+                        try:
+                            body_size = float(mb)
+                        except ValueError:
+                            E("ladder", "rung %d maxBodySize does not parse: %r" % (ri, mb))
+                        else:
+                            if body_size < 0:
+                                E("ladder", "rung %d maxBodySize is negative" % ri)
                 if any(b < a for a, b in zip(hours, hours[1:])):
                     E("ladder", "rungs are not in ascending afterHours order %s: the ladder opens the leading run of rungs, so a later-listed earlier rung waits for the rungs before it" % hours)
                 for tag in ("pullChance", "stayChance"):

@@ -106,6 +106,12 @@ def _rd(*parts):
     return open(_os.path.join(*parts), encoding="utf-8", errors="replace").read()
 
 
+COVERAGE_ASSIGNMENT = _re.compile(
+    r"\bCoverageField\s*\.\s*SetValue\s*\(\s*__instance\s*,"
+    r"\s*PlanetPresetPrimeMod\.Coverage\s*\)\s*;"
+)
+
+
 def mod_findings(cs):
     out = []
     cov = _re.search(r"public const float Coverage\s*=\s*([0-9.]+)f;", cs)
@@ -118,6 +124,9 @@ def mod_findings(cs):
                  'AccessTools.Field(t, "subcount")', "f.FieldType == typeof(int)", "PlanetLayerSettingsDefOf.Surface"):
         if need not in cs:
             out.append("mod source lost `%s`" % need)
+    code = _re.sub(r"/\*.*?\*/|//[^\n]*", "", cs, flags=_re.S)
+    if not COVERAGE_ASSIGNMENT.search(code):
+        out.append("the Reset postfix does not assign planetCoverage on the page instance")
     if "[StaticConstructorOnStartup]" not in cs or "loaded: will prime coverage" not in cs:
         out.append("the startup boot line / StaticConstructorOnStartup is gone (the mod would look unloaded)")
     i_mlp, i_van = cs.find("f.SetValue(null, n)"), cs.find("surface.settings.subdivisions = n")
@@ -179,6 +188,10 @@ def signatures_static(t):
             return
         cs = _rd(_HERE, "Source", "PlanetPresetPrime.cs")
         mod = mod_findings(cs)
+        if not mod:
+            planted, count = COVERAGE_ASSIGNMENT.subn("{}", cs, count=1)
+            if count != 1 or not any("does not assign planetCoverage" in issue for issue in mod_findings(planted)):
+                raise ExpectationFailed("planted removal of the planetCoverage assignment was missed")
         page = _rd(eng, "Page_CreateWorldParams.cs")
         if len(page) < 2000 or len(cs) < 2000:
             raise ExpectationFailed("blind read: engine page %d chars, mod %d chars" % (len(page), len(cs)))

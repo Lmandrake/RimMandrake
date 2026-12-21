@@ -72,7 +72,7 @@ def extras(mod):
         E("weapons", "RuinsWeights has %d entries but Weapons has %d rows (index-aligned)" % (n_w, len(weapons)))
     loot = nocom.get("RM_LootedKineticWeapons.cs", "")
     carried = re.findall(r'\("(\w+)",\s*"(\w+)",\s*(?:true|false)\)', loot)
-    if len(carried) < 4:
+    if len(carried) < 5:
         E("carried", "found %d Carried rows, expected the 5 looted weapons (parser blind?)" % len(carried))
     for field, d in carried:
         if d not in defnames:

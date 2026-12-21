@@ -26,6 +26,7 @@ PLANTS = [
     ("weapon toggle not a setting", M, '("enableKickerMine", "Kicker mine"', '("enableKickerMin", "Kicker mine"', "ka-weapons"),
     ("ninth weapon, no ruins weight", M, '("enableGravRam", "Grav-ram", "RM_Gun_GravRam"),', '("enableGravRam", "Grav-ram", "RM_Gun_GravRam"),\n            ("enableKickerMine", "Dup", "RM_KickerMine"),', "ka-weapons"),
     ("ruins weight dropped", K, "{ 30f, 20f, 15f, 10f, 12f, 15f, 5f, 3f }", "{ 30f, 20f, 15f, 10f, 12f, 15f, 5f }", "ka-weapons"),
+    ("looted row removed", "Source/RM_LootedKineticWeapons.cs", '            ("enableGravRam", "RM_Gun_GravRam", false),\n', "", "ka-carried"),
     ("looted row names a missing def", "Source/RM_LootedKineticWeapons.cs", '"RM_Gun_SlamLauncher", false)', '"RM_Gun_SlamLaunchr", false)', "ka-carried"),
     ("looted toggle not a setting", "Source/RM_LootedKineticWeapons.cs", '("enableRepulsorRifle", "RM_Gun_RepulsorRifle", false)', '("enableRepulsor", "RM_Gun_RepulsorRifle", false)', "ka-carried"),
     ("kernel imports Verse", K, "using System;", "using System;\nusing Verse;", "ka-kernel"),

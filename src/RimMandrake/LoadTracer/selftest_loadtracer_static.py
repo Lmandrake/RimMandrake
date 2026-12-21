@@ -60,8 +60,8 @@ def findings(cs, ctor_util, loader, atlas, floatmenu, about, csproj, dll_present
                         ("StaticConstructorOnStartupUtility.coreStaticAssetsLoaded = true", "completion flag")):
         if needle not in body:
             out.append("mod CallAllPrefix lost %s (%s): not equivalent to the engine loop" % (needle, why))
-    if not re.search(r"return false;\s*\}\s*$", body.strip() + "}") and "return false;" not in body:
-        out.append("mod CallAllPrefix never returns false: the original CallAll would run a second time")
+    if not re.search(r"(?:^|[;}])\s*return false;\s*\Z", body):
+        out.append("mod CallAllPrefix no longer unconditionally returns false at the end: the original CallAll could run a second time")
     if body.rfind("return false;") < body.rfind("coreStaticAssetsLoaded"):
         out.append("mod CallAllPrefix sets coreStaticAssetsLoaded after returning false (flag never set)")
     catch_part = body.split("catch (Exception ex)", 1)
@@ -145,6 +145,8 @@ def main():
 
     brk("error text changed", "cs", '"Error in static constructor of "', '"Error in ctor of "', "error text")
     brk("prefix never returns false", "cs", "return false;", "return true;", "returns false")
+    brk("prefix returns true after processing types", "cs", "return false;",
+        "if (i == 0) return false; return true;", "returns false")
     brk("completion flag dropped", "cs", "StaticConstructorOnStartupUtility.coreStaticAssetsLoaded = true;", "", "completion flag")
     brk("enumeration failure no longer falls back", "cs", "return true; // run the original", "return false; // run the original", "fall back")
     brk("per-type line moved to Verse.Log", "cs", 'UnityEngine.Debug.Log("[LoadTracer] ctor "', 'Log.Message("[LoadTracer] ctor "', "Debug.Log")

@@ -10,7 +10,6 @@ import subprocess
 import sys
 import tempfile
 import time
-from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -83,6 +82,11 @@ class World:
             os.environ.pop("RM_DETACHED_POOL", None)
             os.environ.pop("RM_RETIRED_TREES", None)
 
+    def parked(self, item):
+        return (self.aside(self.retired, item)
+                + self.aside(os.path.join(self.pool, "clones"), item + ".det.")
+                + self.aside(os.path.join(self.pool, "retired-trees"), item))
+
     def usable(self, d):
         return bool(d) and os.path.isfile(os.path.join(d, "sync")) and os.path.isfile(os.path.join(d, "f05.txt"))
 
@@ -108,10 +112,10 @@ def case_half_no_work(w):
     git(w.pool, "clone", "-q", "--no-checkout", w.origin, d)
     check(not os.path.exists(os.path.join(d, "sync")), "half-made fixture has no ./sync")
     got, line = w.take("B_HALF")
-    side = w.aside(os.path.join(w.pool, "clones"), "B_HALF.det.")
+    side = w.parked("B_HALF")
     check(got == d and w.usable(got) and not line.startswith("RAISED"),
           "half-made clone holding no work: the launch ends with a usable clone (%s)" % line[:160])
-    check(not side and not w.aside(w.retired, "B_HALF"),
+    check(not side,
           "half-made clone holding no work: deleted, nothing parked beside the pool or in retired-trees (%s)" % side)
     check("half-made" in line and "\n" not in line.strip(), "half-made clone: said in one line (%s)" % line[:160])
 
@@ -123,11 +127,10 @@ def case_half_files_deleted_no_work(w):
         if n != ".git":
             os.remove(os.path.join(d, n))
     got, line = w.take("C_DELETED")
-    check(got == d and w.usable(got) and not w.aside(w.retired, "C_DELETED"),
+    check(got == d and w.usable(got),
           "half-made (every file deleted): usable clone, nothing sent to retired-trees (%s)" % line[:120])
-    clones = Path(w.pool, "clones")
-    side = w.aside(clones, "C_DELETED.det.")
-    check(not side, "half-made (every file deleted): the old checkout is deleted, none parked beside the pool (%s)" % side)
+    side = w.parked("C_DELETED")
+    check(not side, "half-made (every file deleted): the old checkout is deleted, none parked (%s)" % side)
 
 
 def case_half_with_commit(w):
@@ -196,7 +199,8 @@ def t_a_directory_with_no_git_is_moved_aside_and_replaced(w):
     d = w.dest("H_EMPTYDIR")
     os.makedirs(d)
     got, line = w.take("H_EMPTYDIR")
-    check(got == d and w.usable(got), "empty directory with no .git: fresh clone made (%s)" % line[:120])
+    check(got == d and w.usable(got) and not w.parked("H_EMPTYDIR"),
+          "empty directory with no .git: fresh clone made, nothing parked (%s)" % line[:120])
 
 
 def t_a_stale_lock_file_never_blocks_a_launch(w):
@@ -411,16 +415,14 @@ def t_a_half_made_clone_holding_no_work_is_deleted_never_parked(w):
     d = w.dest("M_EMPTYGIT")
     os.makedirs(os.path.join(d, ".git"))
     got, line = w.take("M_EMPTYGIT")
-    check(got == d and w.usable(got) and not w.aside(w.retired, "M_EMPTYGIT") and
-          not w.aside(os.path.join(w.pool, "clones"), "M_EMPTYGIT.det.") and
-          not w.aside(os.path.join(w.pool, "retired-trees"), "M_EMPTYGIT") and "deleted" in line,
+    check(got == d and w.usable(got) and not w.parked("M_EMPTYGIT") and "deleted" in line,
           "an empty .git and nothing else: deleted, nothing parked anywhere (%s)" % line[:140])
     # (2) a checkout of deletions only, with a read-only member: still deleted whole
     d = w.whole_clone("M_READONLY")
     os.remove(os.path.join(d, "sync"))
     os.chmod(os.path.join(d, ".git", "objects"), 0o500)
     got, line = w.take("M_READONLY")
-    check(got == d and w.usable(got) and "deleted" in line, "a read-only member: the checkout is still deleted (%s)" % line[:140])
+    check(got == d and w.usable(got) and not w.parked("M_READONLY") and "deleted" in line, "a read-only member: the checkout is still deleted (%s)" % line[:140])
     # (3) the line for one holding work says so, and the work stays whole
     d = w.whole_clone("M_WORK")
     with open(os.path.join(d, "notes.md"), "w") as fh:
@@ -441,7 +443,8 @@ def t_a_half_made_clone_holding_no_work_is_deleted_never_parked(w):
     finally:
         os.environ.pop("RM_DETACHED_POOL", None)
         os.environ.pop("AGENT_STORAGE_ROOT", None)
-    check(os.listdir(fake_root) == [], "the agent storage root holds nothing after a no-work set-aside (%s)" % os.listdir(fake_root))
+    check(not w.parked("M_EMPTYGIT2") and os.listdir(fake_root) == [],
+          "a no-work checkout leaves nothing parked with the pool or in agent storage (%s)" % os.listdir(fake_root))
 
 
 def main():

@@ -80,12 +80,24 @@ def check_csharp():
           "RM_DuneKernel.CategoryBoundaries must match the vanilla WeatherBuildupUtility boundaries checked below.")
 
 
+def ambient_decay_calls(steady):
+    steady = re.sub(r"/\*.*?\*/|//[^\n]*", "", steady, flags=re.S)
+    return re.findall(r"sandGrid\.AddDepth\(\s*c\s*,\s*(-1f\s*/\s*180f)\s*\)", steady)
+
+
 def main():
     decompiled = resolve_decompiled()
     print("selftest_moving_dunes_constants")
 
     # ---- 0. the C# side still says what this test asserts (runs offline without decompile) ---
     check_csharp()
+
+    changed_decay = """// sandGrid.AddDepth(c, -1f / 180f);
+    sandGrid.AddDepth(c, -1f / 200f);
+    /* sandGrid.AddDepth(c, -1f / 180f); */
+    sandGrid.AddDepth(c, -1f / 200f);"""
+    check("commented-out decay sites do not count", not ambient_decay_calls(changed_decay),
+          "both live sites changed, so no call should match the old constant.")
 
     if not decompiled.is_dir():
         print(f"SKIP  decompiled RimWorld source not found at {decompiled} — "
@@ -101,7 +113,7 @@ def main():
     if steady is None:
         print("SKIP  SteadyEnvironmentEffects.cs absent from the decompile.")
         return 1 if FAILURES else 0
-    decay_calls = re.findall(r"sandGrid\.AddDepth\(\s*c\s*,\s*(-1f\s*/\s*180f)\s*\)", steady)
+    decay_calls = ambient_decay_calls(steady)
     check("ambient sand decay is still -1f/180f, in SteadyEnvironmentEffects",
           len(decay_calls) >= 1,
           "Patch_SandGrid_AddDepth matches that exact value and nothing else. "

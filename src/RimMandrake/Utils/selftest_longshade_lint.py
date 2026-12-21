@@ -20,6 +20,7 @@ PLANTS = [
     ("type typo in the commons extension Class=", B, 'Class="RimMandrake.LongShade.RM_ShipfallCommonsExtension"', 'Class="RimMandrake.LongShade.RM_ShipfallCommonsExtensio"', "class-resolves"),
     ("field typo under the commons extension", B, "<pullChance>0.3</pullChance>", "<pullChanc>0.3</pullChanc>", "fields-match"),
     ("rungs out of order", B, "<afterHours>8</afterHours>", "<afterHours>40</afterHours>", "ls-ladder"),
+    ("rung body size is not a number", B, "<maxBodySize>0.7</maxBodySize>", "<maxBodySize>large</maxBodySize>", "ls-ladder"),
     ("rung race undefined", B, "<li>RM_Pirrik</li>", "<li>RM_Pirrikk</li>", "ls-ladder"),
     ("pull chance above 1", B, "<pullChance>0.3</pullChance>", "<pullChance>1.3</pullChance>", "ls-ladder"),
     ("commons radius zero", B, "<radius>8</radius>", "<radius>0</radius>", "ls-ladder"),

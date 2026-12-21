@@ -27,6 +27,7 @@ PLANTS = [
     ("rung with no text", "xml", LAD, "<stage>3</stage>\n            <text>", "<stage>3</stage>\n            <txt>", "ERROR ls-fields"),
     ("no defType", "xml", LAD, "<defType>BiomeDef</defType>", "<defType></defType>", "ERROR ls-rules"),
     ("target names a def that does not exist", "xml", LAD, "<defName>RM_Warscar</defName>\n        <field>description</field>", "<defName>RM_Warsca</defName>\n        <field>description</field>", "ERROR ls-target"),
+    ("target type typo", "xml", LAD, "<defType>BiomeDef</defType>", "<defType>BiomeDeff</defType>", "ERROR ls-target"),
     ("field typo", "xml", LAD, "<field>settleWarning</field>", "<field>settleWarnin</field>", "ERROR ls-target"),
     ("field is not a string", "xml", LAD, "<field>description</field>", "<field>workerClass</field>", "ERROR ls-target"),
     ("R25: names the Rakata", "xml", LAD, "<stage>5</stage>\n            <text>", "<stage>5</stage>\n            <text>The Rakata built this. ", "ERROR ls-r25"),

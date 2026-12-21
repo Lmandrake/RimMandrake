@@ -24,6 +24,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 FAILS = []
 
@@ -59,7 +60,7 @@ def main() -> int:
         mod = tmp / "src" / "RimX" / "ModA"
         tex = mod / "Textures" / "Things" / "A"
         files = {k: w(tex / f"{k}.png", png(k)) for k in
-                 ("orphan", "kept", "named", "staged", "version", "onsheet", "collision")}
+                 ("orphan", "kept", "named", "staged", "version", "onsheet", "collision", "archive_failure")}
         files["face_north"] = w(tex / "Face" / "Face_north.png", png("face"))
         files["face_northm"] = w(tex / "Face" / "Face_northm.png", png("facem"))
         files["face_m"] = w(tex / "Face" / "Face_m.png", png("facem1"))
@@ -135,6 +136,20 @@ def main() -> int:
             rc, out = run("--apply", str(files[k]))
             check(rc != 0 and files[k].is_file() and "READ" in out, f"refused, still named by a {why}")
 
+        # A failed archive must leave the original and ledger intact.
+        def events():
+            return [json.loads(x) for f in (tmp / "ledger" / "events").glob("*.jsonl")
+                    for x in f.read_text().splitlines() if x]
+
+        before = events()
+        archive_failure = files["archive_failure"]
+        with patch.object(A, "store_put_file", side_effect=A.Refused("planted archive failure")) as put:
+            rc, out = run("--apply", str(archive_failure))
+        check(put.call_count == 1 and rc != 0 and "planted archive failure" in out
+              and archive_failure.is_file() and archive_failure.read_bytes() == png("archive_failure")
+              and events() == before,
+              "failed archive leaves the original bytes and ledger intact")
+
         # the true orphan is retired through the art store, never just deleted
         data = files["orphan"].read_bytes()
         sha = hashlib.sha256(data).hexdigest()
@@ -143,8 +158,7 @@ def main() -> int:
         check(not (tmp / "retired").exists() and not list(tmp.rglob("retired-trees")),
               "no copy is parked in a retired-trees folder")
         check(A.store_has(sha), "the bytes are archived in the art store")
-        evs = [json.loads(x) for f in (tmp / "ledger" / "events").glob("*.jsonl") for x in f.read_text().splitlines() if x]
-        check(any(e.get("type") == "live" and e.get("sha") is None and e.get("prev") == sha for e in evs),
+        check(any(e.get("type") == "live" and e.get("sha") is None and e.get("prev") == sha for e in events()),
               "a live event with sha None records the retire")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

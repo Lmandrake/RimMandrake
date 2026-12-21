@@ -56,17 +56,20 @@ def collect(src=SRC):
 
 
 def engine_string_fields(def_type):
-    """public string fields declared on the engine class (and its Def base), or None if the decompiled tree is not reachable."""
+    """Engine string fields, an empty set for an unresolved type, or None without the reference tree."""
+    def sources(cls):
+        return [p for d in ENGINE_DIRS if os.path.isfile(p := os.path.join(ENGINE, d, cls + ".cs"))]
+
+    type_sources = sources(def_type)
+    base_sources = sources("Def")
+    if not type_sources:
+        return set() if base_sources else None
+
     names = set()
-    found = False
-    for cls in (def_type, "Def"):
-        for d in ENGINE_DIRS:
-            p = os.path.join(ENGINE, d, cls + ".cs")
-            if os.path.isfile(p):
-                found = True
-                t = open(p, encoding="utf-8-sig", errors="replace").read()
-                names |= set(re.findall(r"public\s+string\s+(\w+)\s*(?:=[^;]*)?;", t))
-    return names if found else None
+    for p in dict.fromkeys(type_sources + base_sources):
+        with open(p, encoding="utf-8-sig", errors="replace") as f:
+            names.update(re.findall(r"public\s+string\s+(\w+)\s*(?:=[^;]*)?;", f.read()))
+    return names
 
 
 TABLE_FIELDS = {"defName", "ladderId", "maxStage", "targets", "label", "description"}
