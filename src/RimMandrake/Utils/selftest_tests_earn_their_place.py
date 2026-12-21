@@ -275,7 +275,8 @@ def t_whole_tree_audits_judge_the_changed_files():
     rows = {c["test"]: c for c in json.load(open(os.path.join(REPO, P.TREE_CHECKS)))["checks"]}
     audits = ["src/RimMandrake/Utils/selftest_proof_restore_check.py",
               "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py"]
-    picked = {c["test"] for c in P.tree_selection(REPO, [proof, test], {"checks": [rows[a] for a in audits]})}
+    picked = {c["test"] for c in P.tree_selection(REPO, [proof, test, "src/RimMandrake/rimflow/list_dispatch.py"],
+                                                  {"checks": [rows[a] for a in audits]})}
     check(not picked, "a change to a proof or a test selects neither whole-tree audit row", picked)
     own = {c["test"] for c in P.tree_selection(REPO, ["src/RimMandrake/Utils/proof_restore_check.py"],
                                                {"checks": [rows[a] for a in audits]})}
@@ -313,11 +314,11 @@ def t_name_rules_judge_the_changed_files():
 
 def t_a_change_reader_that_cannot_look_owes_its_row():
     """style-lints-judge-the-changes-own-files: a reader whose whole-tree row is selected only by its own files (restore,
-    live settings, retired era, retired word, one path seam) that cannot look leaves its row OWED at this door (WHOLE),
-    so the change is read by the whole row instead of by nothing."""
+    live settings, retired era, retired word, one path seam, biome twins) that cannot look leaves its row OWED at this
+    door (WHOLE), so the change is read by the whole row instead of by nothing."""
     picked = [x for x in SD.LINTS if not x.rows]
-    check(len(picked) == 5 and all(x.whole for x in picked), "each change reader names the row it stands in for",
-          [(x.name, x.whole) for x in picked])
+    check(len(picked) == 6 and all(x.whole and x.scope for x in picked),
+          "each change reader names the row it stands in for and the paths it reads", [(x.name, x.whole) for x in picked])
     saved = [(x, x.judge) for x in picked]
 
     def boom(_repo, _changed):
@@ -330,8 +331,41 @@ def t_a_change_reader_that_cannot_look_owes_its_row():
         for x, j in saved:
             x.judge = j
     owed = {row for _n, row in res["whole"]}
-    check(owed == {r for x in picked for r in x.whole} and len(res["unread"]) == 5,
+    check(owed == {r for x in picked for r in x.whole} and len(res["unread"]) == 6,
           "a reader that cannot look owes its whole-tree row, and says it could not look", res)
+
+
+def t_biome_twins_read_on_the_change():
+    """style-lints-judge-the-changes-own-files, biome twins (6.4 s at 665 doors 2026-12-14..20; its catch of 11-26 was a
+    twin name in a C# SelfTest file): the style door reads the changed src files for a twin name; a changed BiomeDef
+    can move every biome's ShortHash, so it owes the whole row (OweWhole)."""
+    cs = "src/RimMandrake/CreatureBehaviors/Source/SelfTest/ZzProbe.cs"
+    with fixture() as fx:
+        twin = "RUT_" + "Sump"            # spelled apart: this file is a tool the biome twins scan reads
+        rev = commit(fx, {cs: 'class Z { string b = "%s"; }\n' % twin})
+        got, err, out = gate(fx, rev, [cs])
+        check(err is not None and "REPAIR: biome twins: %s: a retired twin biome name in C# code" % cs in str(err),
+              "a changed C# file that names a twin biome is a REPAIR line", (err, out))
+        rev2 = commit(fx, {cs: 'class Z { string b = "RUT_Umbra"; } // %s was retired\n' % twin})
+        got, err, out = gate(fx, rev2, [cs])
+        check(err is None and got is not None, "a kept biome and a comment are green", (err, got, out))
+    res = SD.judge(REPO, ["src/RimMandrake/Abyss/Defs/BiomeDefs/RM_Abyss.xml"])
+    check(("biome twins", "src/RimMandrake/Utils/selftest_biome_twins_retired.py") in res["whole"] and not res["unread"],
+          "a changed BiomeDef owes the biome twins row", res)
+
+
+def t_an_inputs_only_row_is_not_picked_by_the_import_graph():
+    """style-lints-judge-the-changes-own-files: a row marked inputs_only is selected by its inputs and its own file only.
+    The import graph follows every file a check names as text and that file's imports (steering_numbers reads
+    maturation.py as text; its closure was 689 files), so without the mark the row ran at nearly every landing."""
+    row = {"test": "src/RimMandrake/rimflow/steering_numbers.py", "inputs": ["src/RimMandrake/rimflow/roles/*.md"]}
+    near = ["src/RimMandrake/rimflow/list_dispatch.py"]
+    plain = P.tree_selection(REPO, near, {"checks": [row]})
+    marked = P.tree_selection(REPO, near, {"checks": [dict(row, inputs_only=True)]})
+    own = P.tree_selection(REPO, [row["test"]], {"checks": [dict(row, inputs_only=True)]})
+    listed = P.tree_selection(REPO, ["src/RimMandrake/rimflow/roles/conductor.md"], {"checks": [dict(row, inputs_only=True)]})
+    check(plain and not marked, "a change in the import graph picks the plain row and not the inputs_only one", (plain, marked))
+    check(own and listed, "its own file and its inputs still pick the inputs_only row", (own, listed))
 
 
 def t_a_style_red_touches_no_mod_stage():
@@ -951,7 +985,7 @@ def t_the_selftest_preserves_the_inherited_rm_root():
 
 
 def main():
-    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_name_rules_judge_the_changed_files, t_a_change_reader_that_cannot_look_owes_its_row, t_style_lints_are_never_deferred,
+    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_name_rules_judge_the_changed_files, t_a_change_reader_that_cannot_look_owes_its_row, t_biome_twins_read_on_the_change, t_an_inputs_only_row_is_not_picked_by_the_import_graph, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,

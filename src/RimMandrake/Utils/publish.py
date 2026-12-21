@@ -1455,7 +1455,7 @@ def tree_selection(top, changed, cfg, *, missing=(), modes=None):
         listed |= bool(suffixes and any(p.endswith(tuple(suffixes)) and pipeline_scope([p], pipeline) for p in relevant))
         if listed or (c.get("file_modes") and (modes is None or modes & changes)) or c["test"] in changes:
             selected.append(c)
-        elif code_changes:
+        elif code_changes and not c.get("inputs_only"):     # inputs_only: a style-door reader reads the change's files
             try:
                 reads = door_inputs(top, c["test"], missing, strict=True)
             except (OSError, SyntaxError, ValueError):

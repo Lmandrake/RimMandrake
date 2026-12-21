@@ -20,6 +20,7 @@ scope, with the lint's own rules and allowlist as the candidate holds them:
   retired era       selftest_retired_era_gone (paths, text, roles, things of the changed paths)
   retired word      selftest_retired_word_gone.check (changed files)
   one path seam     selftest_one_path_seam.LITERAL (changed .py files)
+  biome twins       selftest_biome_twins_retired.NAME (changed src .xml/.cs/.py; a changed BiomeDef owes the whole row)
 
 A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
 which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
@@ -50,10 +51,17 @@ R = "src/RimMandrake/rimflow/"
 
 class Lint:
     """rows: the whole-tree rows the lint's green on the change judges out of the door. whole: the rows the door runs
-    whole instead when the change edits the lint's own files or the lint could not look (default: rows)."""
-    def __init__(self, name, rows, own, judge, fix, whole=None):
+    whole instead when the change edits the lint's own files, the lint could not look, or it raised OweWhole (default:
+    rows). scope: fnmatch globs of the paths a change reader reads (a reader with no row of its own; selftest_publish_delta
+    holds each historical catch to its row or to the reader whose scope holds its paths)."""
+    def __init__(self, name, rows, own, judge, fix, whole=None, scope=()):
         self.name, self.rows, self.own, self.judge, self.fix = name, rows, own, judge, fix
         self.whole = rows if whole is None else whole
+        self.scope = scope
+
+
+class OweWhole(Exception):
+    """A reader saw a change it cannot judge file by file (a BiomeDef moves every biome's hash): the door runs its row."""
 
 
 def _imp(name, where=HERE):
@@ -273,6 +281,27 @@ def one_path_seam(repo, changed):
     return out
 
 
+def biome_twins(repo, changed):
+    """selftest_biome_twins_retired's name scan on the changed src files: a retired twin biome name in XML, in C# code, or
+    in a tool not on its TOOLS list. A changed BiomeDef can move every biome's ShortHash: that owes the whole row."""
+    L = _imp("selftest_biome_twins_retired")
+    out = []
+    for rel in changed:
+        if not rel.startswith("src/") or not rel.endswith((".xml", ".cs", ".py")) or not _exists(repo, rel):
+            continue
+        text = _text(repo, rel)
+        if rel.endswith(".xml") and "BiomeDef" in text:
+            raise OweWhole("%s holds a BiomeDef" % rel)
+        if rel.endswith(".xml") and L.NAME.search(text):
+            out.append("%s: a retired twin biome name in XML" % rel)
+        elif rel.endswith(".cs") and L.NAME.search(L.cs_code(text)):
+            out.append("%s: a retired twin biome name in C# code" % rel)
+        elif (rel.endswith(".py") and rel[len("src/"):] not in L.TOOLS and rel != U + "selftest_biome_twins_retired.py"
+              and L.NAME.search(text)):
+            out.append("%s: a tool names a retired twin biome and is not on TOOLS with its reason" % rel)
+    return out
+
+
 def def_dump(repo, changed):
     L = _imp("lint_def_existence")
     baseline = os.path.join(repo, os.path.relpath(L.BASELINE, L.REPO))
@@ -306,18 +335,25 @@ LINTS = (
     # judged out by them, their rows are selected by their own inputs only
     Lint("restore", [], [U + "proof_restore_check.py", U + "modcheck/suite.py"], restore,
          "put each settings or def write back to the PRIOR value on every exit path (a try whose finally writes it "
-         "back); a reviewed exception carries `restore-check: ok <why>`", [U + "selftest_proof_restore_check.py"]),
+         "back); a reviewed exception carries `restore-check: ok <why>`", [U + "selftest_proof_restore_check.py"],
+         ("src/*.py", "src/*.cs")),
     Lint("live settings", [], [U + "selftest_tests_read_no_live_settings.py"], live_settings,
-         "give the test a named settings fixture or its own control database", [U + "selftest_tests_read_no_live_settings.py"]),
+         "give the test a named settings fixture or its own control database", [U + "selftest_tests_read_no_live_settings.py"],
+         ("src/*selftest*.py", "src/*_accept.py", "infrastructure/*selftest*.py", "infrastructure/*_accept.py",
+          "design/*selftest*.py", "design/*_accept.py")),
     Lint("retired era", [], [R + "selftest_retired_era_gone.py", R + "era_text.py",
                              "design/RimMandrake/retired_eras_index_2026-11-18.md"], retired_era,
          "delete the remnant (git is the archive) and add its Removed row to the index, or say on the line that the "
-         "thing is retired", [R + "selftest_retired_era_gone.py"]),
+         "thing is retired", [R + "selftest_retired_era_gone.py"], ("*",)),
     Lint("retired word", [], [R + "selftest_retired_word_gone.py", R + "era_text.py"], retired_word,
          "rename it for the pipeline that uses it, or delete it; a reader of old records gets an ALLOW row with its reason",
-         [R + "selftest_retired_word_gone.py"]),
+         [R + "selftest_retired_word_gone.py"], ("*",)),
     Lint("one path seam", [], [U + "selftest_one_path_seam.py"], one_path_seam,
-         "import the path from game_paths (LOCALLOW, PLAYER_LOG, MODS_CONFIG, DEF_DUMP)", [U + "selftest_one_path_seam.py"]),
+         "import the path from game_paths (LOCALLOW, PLAYER_LOG, MODS_CONFIG, DEF_DUMP)", [U + "selftest_one_path_seam.py"],
+         ("*.py",)),
+    Lint("biome twins", [], [U + "selftest_biome_twins_retired.py", "design/Jawa/worldbuilding/twin_save_scan_2026-11-06.json"],
+         biome_twins, "drop the twin name from src/, or list the tool in TOOLS with why it reads the record",
+         [U + "selftest_biome_twins_retired.py"], ("src/*.xml", "src/*.cs", "src/*.py")),
     Lint("boundary check", [U + "boundary_check.py"],
          [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
          "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),
@@ -338,6 +374,10 @@ def judge(repo, changed):
             continue
         try:
             faults = lint.judge(repo, changed)
+        except OweWhole as e:
+            res["whole"] += [(lint.name, row) for row in lint.whole]
+            print("%s: owes its whole-tree row (%s)" % (lint.name, e))
+            continue
         except (ImportError, OSError, SyntaxError, ValueError, KeyError, AttributeError) as e:
             res["unread"].append("%s: COULD NOT LOOK (%s: %s)" % (lint.name, type(e).__name__, e))
             # a lint whose row is selected only by its own files: the door reads that row whole instead of nothing

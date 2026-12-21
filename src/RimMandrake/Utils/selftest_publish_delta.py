@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline fixtures and refusal replay for the publish selection boundary."""
+import fnmatch
 import json
 import os
 from pathlib import Path
@@ -56,18 +57,16 @@ def t_historical_catches_keep_their_check():
         if key not in memo:
             memo[key] = real(top, test, missing, strict=strict)
         return memo[key]
+    # a row read on the change by a style-door reader (style_door.LINTS: whole names the row, scope holds the paths)
+    # keeps its catch at the door without being selected (design/specs/2026-12-11-tests-earn-their-place/boundary.md);
+    # every historical catch stays at the door, selected or read: none is left to the nightly
+    import style_door as SD
+    readers = {Path(row).name: lint.scope for lint in SD.LINTS if not lint.rows for row in lint.whole}
     with patch.object(P, "door_inputs", door_inputs):
-        # a row moved to the nightly (`nightly_only`, with its measured reason) is never selected at the door or the tip
-        # check by design (tree_selection); its historical catch is then held by the row staying declared nightly_only
-        nightly = {Path(c["test"]).name for c in cfg["checks"] if c.get("nightly_only")}
-        # the proof-restore audit's row is selected by its own files only; the style door reads a changed proof with the
-        # same scanner (selftest_tests_earn_their_place.py t_whole_tree_audits_judge_the_changed_files holds that catch)
-        style_door = {"selftest_proof_restore_check.py"}
         for case in cases:
-            if case["test"] in nightly | style_door:
-                continue
             selected = P.tree_selection(str(ROOT), case["paths"], cfg)
-            assert case["test"] in {Path(c["test"]).name for c in selected}, case
+            read = all(any(fnmatch.fnmatchcase(p, g) for g in readers.get(case["test"], ())) for p in case["paths"])
+            assert case["test"] in {Path(c["test"]).name for c in selected} or read, case
 
 
 def t_retired_name_paths_select_their_guard():

@@ -60,9 +60,13 @@ took 40 s; a usual change takes about 1 s, and its sparse checkout about 2 s.
   and `live_paths` of `selftest_tests_read_no_live_settings.py` on the changed tests; their rows are selected only by
   their own files and run whole in the nightly (`t_whole_tree_audits_judge_the_changed_files`); so are three name rules
   (`selftest_retired_era_gone.py`, `selftest_retired_word_gone.py`, `selftest_one_path_seam.py`), whose allow-list
-  staleness and installed units are read whole in the nightly (`t_name_rules_judge_the_changed_files`). A change reader
+  staleness and installed units are read whole in the nightly (`t_name_rules_judge_the_changed_files`); and the biome
+  twins name scan, where a changed BiomeDef owes the whole row (`t_biome_twins_read_on_the_change`). A change reader
   that cannot look leaves the row it stands in for owed at that door, so the change is read whole instead of by nothing
-  (`t_a_change_reader_that_cannot_look_owes_its_row`). Each fault is one line `REPAIR: <lint>: <file>:<line>: <what>. Fix:
+  (`t_a_change_reader_that_cannot_look_owes_its_row`). Such a row, and a row that reads its named files only as text,
+  is marked `inputs_only`: its inputs and its own file select it, never the import graph, which follows each file a
+  check names and that file's imports (689 files for steering_numbers) and so picked it at nearly every landing
+  (`t_an_inputs_only_row_is_not_picked_by_the_import_graph`). Each fault is one line `REPAIR: <lint>: <file>:<line>: <what>. Fix:
   <fix>`. A fault in a file that the change does not edit is not this change's and is not read. A page is read when the
   change edits it, or edits the tests file that the page's row names.
 - **style-lints-are-never-deferred.** The style door runs with no deadline (only `progress_guard`'s silence guard). A
