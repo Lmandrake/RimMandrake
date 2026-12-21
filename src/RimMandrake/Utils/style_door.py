@@ -21,6 +21,8 @@ scope, with the lint's own rules and allowlist as the candidate holds them:
   retired word      selftest_retired_word_gone.check (changed files)
   one path seam     selftest_one_path_seam.LITERAL (changed .py files)
   biome twins       selftest_biome_twins_retired.NAME (changed src .xml/.cs/.py; a changed BiomeDef owes the whole row)
+  launches          launch_permissions.launch_scan (changed launch files: --effort and a job_title title; a
+                    changed FOLLOWED module or a launch it cannot read owes the whole row)
 
 A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
 which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
@@ -302,6 +304,21 @@ def biome_twins(repo, changed):
     return out
 
 
+def launches(repo, changed):
+    """launch_permissions.launch_scan on the changed files: a launch with no --effort, or a start whose title does not
+    come from job_title.py. A change to a module that launches call into for their flags (launch_permissions.FOLLOWED)
+    can turn an unchanged file's launch red: that owes the whole row, as a launch it cannot read does."""
+    L = _imp("launch_permissions")
+    moved = sorted(set(changed) & set(L.FOLLOWED))
+    if moved:
+        raise OweWhole("launches call into %s for their flags" % ", ".join(moved))
+    erows, trows = L.launch_scan(repo, [p for p in changed if L.wanted(p)])
+    blind = ["%s:%s" % (p, ln) for p, ln, v, _w in erows + trows if v == L.BLIND]
+    if blind:
+        raise OweWhole("COULD NOT LOOK at %s" % ", ".join(sorted(set(blind))))
+    return ["%s:%s: %s (%s)" % (p, ln, v, w) for p, ln, v, w in erows + trows if v in (L.E_NO, L.T_NO)]
+
+
 def def_dump(repo, changed):
     L = _imp("lint_def_existence")
     baseline = os.path.join(repo, os.path.relpath(L.BASELINE, L.REPO))
@@ -354,6 +371,13 @@ LINTS = (
     Lint("biome twins", [], [U + "selftest_biome_twins_retired.py", "design/Jawa/worldbuilding/twin_save_scan_2026-11-06.json"],
          biome_twins, "drop the twin name from src/, or list the tool in TOOLS with why it reads the record",
          [U + "selftest_biome_twins_retired.py"], ("src/*.xml", "src/*.cs", "src/*.py")),
+    # the effort and title scans of every launch (two pipeline tests of 12 s and 9 s on each Python publish, 0 reds in
+    # 692 doors 2026-12-14..20): the change's own launches here; the row reads the tree when the reader or a module the
+    # launches call into changes, and in the nightly
+    Lint("launches", [], [U + "launch_permissions.py"], launches,
+         "add EF.effort_args(model) and JT.title_args(\"<Intention>\", <detail>) to the launch named "
+         "(design/specs/2026-11-25-effort-ladder/boundary.md, design/specs/2026-12-04-job-titles/boundary.md)",
+         [U + "launch_permissions.py"], ("*",)),
     Lint("boundary check", [U + "boundary_check.py"],
          [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
          "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),

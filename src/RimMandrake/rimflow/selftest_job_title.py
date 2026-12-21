@@ -179,15 +179,17 @@ def t_every_start_in_this_tree_is_titled():
     rows = LP.title_scan(root, [planted])
     check("a planted bare start in a tree reads UNTITLED, and the tree's exit is 1",
           [r[2] for r in rows] == [N] and LP.title_code([r[2] for r in rows]) == 1, rows)
-    if not ROWS:
-        ROWS.extend(LP.title_scan())
-    bad = ["%s:%s %s %s" % r for r in ROWS if r[2] not in (Y, W, LP.EXCEPTION)]
-    check("every Claude start in this repo takes its title from job_title.py (fix: add JT.title_args(\"<Intention>\", "
-          "<detail>) to the line named)", not bad, bad)
-    seen = {p for p, _l, v, _w in ROWS if v == Y}
+    # the tree is read by the style door on each change and by the row `launch_permissions.py launches` (whole when the
+    # reader or a FOLLOWED module changes, and in the nightly); here the reader reads the starts the brief named
     known = {"src/RimMandrake/" + x for x in ("Utils/guiding_prose.py", "rimflow/detached_helper.py",
                                              "rimflow/role_launch.py", "rimflow/judge_beside.py",
                                              "Utils/account_usage.py", "Utils/findings_judge.sh")}
+    if not ROWS:
+        ROWS.extend(LP.title_scan(LP.ROOT, sorted(known)))
+    bad = ["%s:%s %s %s" % r for r in ROWS if r[2] not in (Y, W, LP.EXCEPTION)]
+    check("every Claude start the brief named takes its title from job_title.py (fix: add JT.title_args(\"<Intention>\", "
+          "<detail>) to the line named)", not bad, bad)
+    seen = {p for p, _l, v, _w in ROWS if v == Y}
     check("the reader sees the starts the brief named (a reader gone blind is red)", known <= seen, known - seen)
     for p in sorted(seen):
         with open(os.path.join(LP.ROOT, p), encoding="utf-8") as f:

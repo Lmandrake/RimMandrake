@@ -2,12 +2,10 @@
   "test": "src/RimMandrake/rimflow/selftest_effort_ladder.py",
   "seconds": 12,
   "inputs": [
-    "src/RimMandrake/*.py",
-    "src/RimMandrake/*.sh",
-    "src/RimMandrake/*.ps1",
-    "src/RimMandrake/*.service",
-    "infrastructure/stevedesktop/*",
-    ".claude/hooks/*.py",
+    "src/RimMandrake/Utils/launch_permissions.py",
+    "src/RimMandrake/rimflow/effort.py",
+    "src/RimMandrake/rimflow/job_title.py",
+    "src/RimMandrake/rimflow/selftest_effort_ladder.py",
     "design/specs/2026-11-25-effort-ladder/boundary.md"
   ]
 }

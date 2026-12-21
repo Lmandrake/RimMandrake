@@ -101,8 +101,11 @@ The card of 2026-11-25 ("a Fable run on stuck work: High") still holds for these
   Fable 5.2 runs only.
 - **a-launch-without-effort-is-red.** A launch that is not sure to carry `--effort` reads NO EFFORT, exit 1. The planted
   launches of 2026-11-25 (no `--effort`) read NO EFFORT; the same launches with it read EFFORT.
-- **every-launch-in-this-tree-states-effort.** The selftest reads this tree at `./publish`. It is red on a NO EFFORT or a
-  COULD NOT LOOK. With `--effort` taken out of a file whose launches state it, that file reads red.
+- **every-launch-in-this-tree-states-effort.** At `./publish` the style door reads the changed files' launches
+  (`style_door.launches`); a change to `launch_permissions.py` or to a module the launches call into for their flags
+  (`launch_permissions.FOLLOWED`) runs the whole-tree row `launch_permissions.py launches`, which the nightly also runs.
+  Each is red on a NO EFFORT or a COULD NOT LOOK. The selftest reads the launches its brief named; with `--effort` taken
+  out of a file whose launches state it, that file reads red.
 - **the-detached-record-keeps-effort.** `detached_helper.py launch --effort L` puts `--effort L` on the run's command
   and `effort: L` on its record. With no `--effort`, the level comes from the table. A level under the floor of the
   run's model is refused.

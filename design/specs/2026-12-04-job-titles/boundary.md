@@ -68,8 +68,11 @@ words and a clock number) fail, and `DETACHED BENCH RIMMANDRAKE_FIX_X` passes.
   `title_args` (Python argv), or a `--name` whose value is not built by `job_title.py` or does not pass `faults` (a
   shell line or a command text). A literal `--name` in a Python argv is UNTITLED: it does not go through the door. A
   start that carries `--remote-control` is not counted.
-- **every-start-in-this-tree-is-titled.** The selftest reads this tree at `./publish`. It is red on an UNTITLED or a
-  COULD NOT LOOK. With the door taken out of a file whose starts carry it, that file reads red.
+- **every-start-in-this-tree-is-titled.** At `./publish` the style door reads the changed files' starts
+  (`style_door.launches`, the same read as the effort scan); a change to `launch_permissions.py` or to a module the starts
+  call into (`launch_permissions.FOLLOWED`) runs the whole-tree row `launch_permissions.py launches`, which the nightly
+  also runs. Each is red on an UNTITLED or a COULD NOT LOOK. The selftest reads a planted start and the starts its brief
+  named; with the door taken out of a file whose starts carry it, that file reads red.
 - **the-prose-reader-is-titled.** `guiding_prose.ask_model` starts its job with `--name "Prose check: <file> ..."` and
   its temp folder starts with words, not `rm-gprose-`.
 
@@ -81,5 +84,5 @@ words and a clock number) fail, and `DETACHED BENCH RIMMANDRAKE_FIX_X` passes.
 
 ## Offline simulation: yes
 
-The selftest runs the real door and the real title reader on planted sources and on this tree. It does not start a
-model. One real start of the prose reader was read from its process arguments on 2026-12-04 (the item's notes).
+The selftest runs the real door and the real title reader on planted sources and on the starts its brief named (the
+tree is read by the style door and the `launches` row). It does not start a model. One real start of the prose reader was read from its process arguments on 2026-12-04 (the item's notes).

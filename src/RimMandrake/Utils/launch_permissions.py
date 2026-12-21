@@ -665,27 +665,7 @@ def effort_scan(root=ROOT, paths=None):
     """-> [(path, line, EFFORT | NO EFFORT | EXCEPTION | COULD NOT LOOK, what)]: every launch that starts a session,
     and whether it states --effort (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM). Auth, /usage and
     the remote-control server start no session of their own and are not rows."""
-    loader = module_loader(root)
-    rows, used = [], set()
-    for p in (files(root) if paths is None else paths):
-        kind = wanted(p)
-        if not kind:
-            continue
-        for line, v, what, eff, _t in read_one4(root, p, kind, loader):
-            if v == BLIND:
-                ev = BLIND
-            elif v == NOSESSION or eff is None:
-                continue
-            else:
-                ev = E_YES if eff else E_NO
-            if ev in (E_NO, BLIND) and p in EFFORT_EXCEPTIONS:
-                ev, what = EXCEPTION, EFFORT_EXCEPTIONS[p]
-                used.add(p)
-            rows.append((p, line, ev, what))
-    if paths is None:
-        for p in sorted(set(EFFORT_EXCEPTIONS) - used):
-            rows.append((p, 0, E_NO, "a stale effort exception: no launch here needs it; take it off EFFORT_EXCEPTIONS"))
-    return rows
+    return launch_scan(root, paths)[0]
 
 
 def effort_code(verdicts):
@@ -705,25 +685,55 @@ def title_scan(root=ROOT, paths=None):
     """-> [(path, line, TITLED | UNTITLED | WINDOW | EXCEPTION | COULD NOT LOOK, what)]: every start of a Claude job,
     and whether its title comes from the one door (design/specs/2026-12-04-job-titles/boundary.md). Auth, the version
     and update start no job and are not rows; a seat window (--remote-control) reads WINDOW."""
-    loader = module_loader(root)
-    rows, used = [], set()
+    return launch_scan(root, paths)[1]
+
+
+# The modules a launch calls into for its flags (module_loader follows a call into them). A change to one can turn a
+# launch in an unchanged file red, so the style door reads the whole tree when one changes; `launches` is red on a
+# module followed that is not listed here.
+FOLLOWED = ("src/RimMandrake/rimflow/effort.py", "src/RimMandrake/rimflow/job_title.py",
+            "src/RimMandrake/rimflow/detached_helper.py", "src/RimMandrake/rimflow/role_launch.py",
+            "src/RimMandrake/rimflow/coverage_judge.py", "src/RimMandrake/Utils/art_eval/runner.py")
+
+
+def launch_scan(root=ROOT, paths=None, followed=None):
+    """-> (effort rows, title rows) from ONE read of each file: the effort and title scans read the same launches (two
+    passes cost 6.6 s each at the door, 2026-12-20). `followed`: a set that collects the modules the loader read."""
+    inner = module_loader(root)
+
+    def loader(mod, frm):
+        got = inner(mod, frm)
+        if got is not None and followed is not None:
+            followed.add(got.path)
+        return got
+    erows, trows, eused, tused = [], [], set(), set()
     for p in (files(root) if paths is None else paths):
         kind = wanted(p)
         if not kind:
             continue
-        for line, v, what, _e, t in read_one4(root, p, kind, loader):
+        for line, v, what, eff, t in read_one4(root, p, kind, loader):
             if v == BLIND:
-                t = BLIND
-            elif t is None:
-                continue
-            if t in (T_NO, BLIND) and p in TITLE_EXCEPTIONS:
-                t, what = EXCEPTION, TITLE_EXCEPTIONS[p]
-                used.add(p)
-            rows.append((p, line, t, what))
+                ev = t = BLIND
+            else:
+                ev = None if v == NOSESSION or eff is None else E_YES if eff else E_NO
+            if ev is not None:
+                ew = what
+                if ev in (E_NO, BLIND) and p in EFFORT_EXCEPTIONS:
+                    ev, ew = EXCEPTION, EFFORT_EXCEPTIONS[p]
+                    eused.add(p)
+                erows.append((p, line, ev, ew))
+            if t is not None:
+                tw = what
+                if t in (T_NO, BLIND) and p in TITLE_EXCEPTIONS:
+                    t, tw = EXCEPTION, TITLE_EXCEPTIONS[p]
+                    tused.add(p)
+                trows.append((p, line, t, tw))
     if paths is None:
-        for p in sorted(set(TITLE_EXCEPTIONS) - used):
-            rows.append((p, 0, T_NO, "a stale title exception: no start here needs it; take it off TITLE_EXCEPTIONS"))
-    return rows
+        for p in sorted(set(EFFORT_EXCEPTIONS) - eused):
+            erows.append((p, 0, E_NO, "a stale effort exception: no launch here needs it; take it off EFFORT_EXCEPTIONS"))
+        for p in sorted(set(TITLE_EXCEPTIONS) - tused):
+            trows.append((p, 0, T_NO, "a stale title exception: no start here needs it; take it off TITLE_EXCEPTIONS"))
+    return erows, trows
 
 
 def title_code(verdicts):
@@ -839,11 +849,26 @@ def code(verdicts):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("repo", "live", "effort", "titles"))
+    ap.add_argument("cmd", choices=("repo", "live", "effort", "titles", "launches"))
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--reading", default=None, help="live: write the reading here, only when every machine was looked at")
     ap.add_argument("--all", action="store_true", help="print the good rows too")
     a = ap.parse_args(argv)
+    if a.cmd == "launches":     # effort and titles in one read; the style door reads changed files, this the tree
+        seen = set()
+        erows, trows = launch_scan(a.root, None, seen)
+        stray = sorted(seen - set(FOLLOWED))
+        for p, ln, v, w in erows + trows:
+            if a.all or v in (E_NO, T_NO, BLIND):
+                print("%-14s %s:%s  (%s)" % (v, p, ln, w))
+        for p in stray:
+            print("NOT FOLLOWED   %s: a launch calls into it for its flags; add it to launch_permissions.FOLLOWED, so the "
+                  "style door reads every launch when it changes" % p)
+        ec, tc = effort_code([r[2] for r in erows]), title_code([r[2] for r in trows])
+        rc = 1 if 1 in (ec, tc) or stray else 3 if 3 in (ec, tc) else 0
+        print("%s: %d launches, %d starts, %d followed modules" % ({0: "OK", 1: "RED", 3: "COULD NOT LOOK"}[rc],
+                                                                     len(erows), len(trows), len(seen)))
+        return rc
     if a.cmd == "effort":       # every launch states --effort (design/specs/2026-11-25-effort-ladder/boundary.md)
         rows = effort_scan(a.root)
         vs = [r[2] for r in rows]

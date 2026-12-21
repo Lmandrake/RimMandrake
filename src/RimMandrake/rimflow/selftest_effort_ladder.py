@@ -240,14 +240,16 @@ ROWS = []
 
 
 def t_every_launch_in_this_tree_states_effort():
-    if not ROWS:
-        ROWS.extend(LP.effort_scan())
-    bad = ["%s:%s %s %s" % r for r in ROWS if r[2] not in (E, LP.EXCEPTION)]
-    check("every launch in this repo states --effort (fix: add EF.effort_args(model) to the line named)", not bad, bad)
-    seen = {p for p, _l, v, _w in ROWS if v == E}
+    # the tree is read by the style door on each change and by the row `launch_permissions.py launches` (whole when the
+    # reader or a FOLLOWED module changes, and in the nightly); here the reader reads the launches the brief named
     KNOWN = {"src/RimMandrake/" + x for x in ("rimflow/detached_helper.py", "rimflow/role_launch.py",
                                              "rimflow/modledger_reader.py", "rimflow/stop_rule_calibration.py",
                                              "Utils/guiding_prose.py")}
+    if not ROWS:
+        ROWS.extend(LP.effort_scan(LP.ROOT, sorted(KNOWN)))
+    bad = ["%s:%s %s %s" % r for r in ROWS if r[2] not in (E, LP.EXCEPTION)]
+    check("every launch the brief named states --effort (fix: add EF.effort_args(model) to the line named)", not bad, bad)
+    seen = {p for p, _l, v, _w in ROWS if v == E}
     check("the reader sees the launches the brief named (a reader gone blind is red)", KNOWN <= seen, KNOWN - seen)
     for p in sorted(seen):
         with open(os.path.join(LP.ROOT, p), encoding="utf-8") as f:
