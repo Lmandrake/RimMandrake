@@ -373,10 +373,52 @@
     "ref": "run rm-role-designer-1797895098",
     "stage": 3,
     "tokens": 319398
+   },
+   {
+    "at": "2026-12-21T23:29:51Z",
+    "kind": "helper",
+    "ref": "examiner rm-judge af199c5c5b65b06a6",
+    "stage": 4,
+    "tokens": 40272
+   },
+   {
+    "at": "2026-12-21T23:29:51Z",
+    "kind": "helper",
+    "ref": "challenger rm-judge aaed1626cf4147127",
+    "stage": 4,
+    "tokens": 61638
+   },
+   {
+    "at": "2026-12-21T23:33:55Z",
+    "kind": "helper",
+    "ref": "reader-a rm-judge a940f5dfb17d54d93",
+    "stage": 4,
+    "tokens": 61769
+   },
+   {
+    "at": "2026-12-21T23:33:55Z",
+    "kind": "helper",
+    "ref": "reader-b rm-judge af1f1431edf239077",
+    "stage": 4,
+    "tokens": 61734
+   },
+   {
+    "at": "2026-12-21T23:33:55Z",
+    "kind": "helper",
+    "ref": "control rm-judge a1a5f1d3b8c011ac7",
+    "stage": 4,
+    "tokens": 62524
+   },
+   {
+    "at": "2026-12-21T23:35:46Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1797895448",
+    "stage": 4,
+    "tokens": 928012
    }
   ],
   "reserve": 60000,
-  "spent": 28585551
+  "spent": 29801500
  },
  "coverage_releases": [
   {
@@ -1168,6 +1210,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1797895098: stage 3 done"
+  },
+  {
+   "at": "2026-12-21T23:24:52Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "28585551 of 4000000 spent; run rm-role-designer-1797895448 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-21T23:24:52Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1797895448, stage 4, budget 4000000"
+  },
+  {
+   "at": "2026-12-21T23:35:46Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1797895448: stage 4 done"
+  },
+  {
+   "at": "2026-12-21T23:35:47Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 20 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
@@ -1520,12 +1586,41 @@
    "run": "rm-role-designer-1797895098",
    "stage": 3,
    "summary": "Stage 3 reopened only because the sheet's flight lines were corrected (commit 0747fc84f0: a live flight test is allowed; stills show airborne state, track and speed, not smoothness). Took in his new words OWNER:1797833804921818006 (the Firehawk live flight test passed) as decision d_flight_live_test_allowed_2026_12_21 and corrected the three stale 'a live flight test is his act' lines to match: tree.json airborne_stats range.left_out and sees.instrument and rule R_flight (rewritten through concept_tree.py write; only those three lines changed), and scenes.json coverage_rest[flight].why. No bar's says, scope, showcase or floor line moved. concept_tree.py lint: PASS; designer_stage.py showcases: accepted (4 showcases). Stale fact left for its owner: src/RimMandrake/rimflow/concept_floor.json line 'flight' default still reads 'never live-tested without him'; changing it changes the floor hash every concept pins, so it is filed as a lesson, not edited in this run."
+  },
+  {
+   "at": "2026-12-21T23:35:46Z",
+   "inputs": {
+    "exam": "c1e29c7413e749db904075a7d078cce46c270af5a74d530b474be378a6ae1b17",
+    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
+    "scenes": "e48273ee73c9578ad0c2b39ba210eb26e12cccc6f5ceb32c4d5609b09f60f519",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6"
+   },
+   "manifest": {
+    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
+    "designer_exam.md": "9ab40347c469e9254d2319d339cc8b55ca33a7ed72b6ff0abdd3d0f35d911553"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "8c16b14eee9fe5d1faf4f507f053c84ee701c705",
+    "floor": "8c16b14eee9fe5d1faf4f507f053c84ee701c705",
+    "root": "8c16b14eee9fe5d1faf4f507f053c84ee701c705",
+    "scenes": "8c16b14eee9fe5d1faf4f507f053c84ee701c705",
+    "sheet": "8c16b14eee9fe5d1faf4f507f053c84ee701c705",
+    "tree": "8c16b14eee9fe5d1faf4f507f053c84ee701c705"
+   },
+   "run": "rm-role-designer-1797895448",
+   "stage": 4,
+   "summary": "Stage 4 exam retaken whole (exam_retake.py plan read WHOLE: the stage 3 flight-line correction moved the sheet). Fresh Examiner (14 scenarios, 8 reject-core) and Challenger (6 reject-core) froze 20 scenarios (scenarios_hash 9a05872c); two fresh Readers scored 20/20 with accept_where_reject_core 0 and no Challenger miss; the control Reader on the program-made copy without bodyprints_phased missed e14 and c6, both sourced on that leaf. exam.json is frozen against tree cc1bfdbc and sheet 1aa11da2; exam_reads.json recorded. No tree, sheet, scene or floor file changed."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a"
 }
