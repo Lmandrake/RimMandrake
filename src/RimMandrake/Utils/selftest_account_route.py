@@ -75,61 +75,73 @@ def world():
 def dir_cli():
     r = subprocess.run([sys.executable, str(HERE / "account_route.py"), "dir"], capture_output=True, text=True,
                        timeout=60)
-    return r.stdout.strip("\n").split("\t")[0], r.stderr
+    return r.stdout.strip("\n").split("\t")[0], r.stderr, r.returncode
 
 
 def t_a_new_process_gets_the_route_account():
     n = "a-new-process-gets-the-route-account"
     world()
     AR.write_route("lukas", "test")
-    d, why = dir_cli()
-    check(n + ": `dir` prints lukas's vault", d == str(ACC / "lukas"), (d, why))
-    got = bounded({})
-    check(n + ": claude_bounded.sh exports it as CLAUDE_CONFIG_DIR", got.get("CLAUDE_CONFIG_DIR") == str(ACC / "lukas")
-          and got.get("RM_CLAUDE_ACCOUNT_ROUTED") == "lukas", got)
+    d, why, rc = dir_cli()
+    check(n + ": `dir` prints lukas's vault", rc == 0 and d == str(ACC / "lukas"), (rc, d, why))
+    rc, got = bounded({})
+    check(n + ": claude_bounded.sh exports it as CLAUDE_CONFIG_DIR", rc == 0
+          and got.get("CLAUDE_CONFIG_DIR") == str(ACC / "lukas")
+          and got.get("RM_CLAUDE_ACCOUNT_ROUTED") == "lukas", (rc, got))
 
 
 def t_the_login_account_gets_no_config_dir():
     n = "the-login-account-gets-no-config-dir"
     world()
-    d, why = dir_cli()
-    check(n + ": no route: `dir` prints nothing", d == "" and "no route" in why, (d, why))
+    d, why, rc = dir_cli()
+    check(n + ": no route: `dir` prints nothing", rc == 0 and d == "" and "no route" in why, (rc, d, why))
     AR.write_route("system", "test")
-    d, why = dir_cli()
-    check(n + ": a route to the login: `dir` prints nothing", d == "" and "machine login" in why, (d, why))
-    got = bounded({})
-    check(n + ": claude_bounded.sh sets no CLAUDE_CONFIG_DIR", "CLAUDE_CONFIG_DIR" not in got, got)
+    d, why, rc = dir_cli()
+    check(n + ": a route to the login: `dir` prints nothing", rc == 0 and d == "" and "machine login" in why,
+          (rc, d, why))
+    rc, got = bounded({})
+    check(n + ": claude_bounded.sh sets no CLAUDE_CONFIG_DIR", rc == 0 and got.get("AGENT_SEAT") == "selftest"
+          and "CLAUDE_CONFIG_DIR" not in got, (rc, got))
 
 
 def t_a_caller_config_dir_is_kept():
     n = "a-caller-config-dir-is-kept"
     world()
     AR.write_route("lukas", "test")
-    got = bounded({"CLAUDE_CONFIG_DIR": str(TMP / "hansolo")})
-    check(n + ": a launch with its own CLAUDE_CONFIG_DIR keeps it", got.get("CLAUDE_CONFIG_DIR") == str(TMP / "hansolo")
-          and "RM_CLAUDE_ACCOUNT_ROUTED" not in got, got)
+    rc, got = bounded({"CLAUDE_CONFIG_DIR": str(TMP / "hansolo")})
+    check(n + ": a launch with its own CLAUDE_CONFIG_DIR keeps it", rc == 0
+          and got.get("CLAUDE_CONFIG_DIR") == str(TMP / "hansolo")
+          and "RM_CLAUDE_ACCOUNT_ROUTED" not in got, (rc, got))
 
 
 def t_an_unusable_vault_falls_back_to_the_login():
     n = "an-unusable-vault-falls-back-to-the-login"
     world()
     AR.write_route("steven", "test")
-    d, why = dir_cli()
-    check(n + ": a vault with no login: the machine login, with the cause", d == "" and "no login" in why, (d, why))
+    d, why, rc = dir_cli()
+    check(n + ": a vault with no login: the machine login, with the cause", rc == 0 and d == "" and "no login" in why,
+          (rc, d, why))
+    rc, got = bounded({})
+    check(n + ": a launch on an unusable vault falls back to the login", rc == 0
+          and got.get("AGENT_SEAT") == "selftest" and "CLAUDE_CONFIG_DIR" not in got, (rc, got))
     world()
     cred = ACC / "lukas" / ".credentials.json"
     cred.write_text(json.dumps({"claudeAiOauth": {"refreshToken": "x", "refreshTokenExpiresAt": 1000}}))
     AR.write_route("lukas", "test")
-    d, why = dir_cli()
-    check(n + ": an expired vault login: the machine login", d == "" and "expired" in why, (d, why))
+    d, why, rc = dir_cli()
+    check(n + ": an expired vault login: the machine login", rc == 0 and d == "" and "expired" in why, (rc, d, why))
     world()
     (ACC / "lukas" / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": "else@example.test"}}))
     AR.write_route("lukas", "test")
-    d, why = dir_cli()
-    check(n + ": a vault holding another email: the machine login", d == "" and "registry says" in why, (d, why))
+    d, why, rc = dir_cli()
+    check(n + ": a vault holding another email: the machine login", rc == 0 and d == "" and "registry says" in why,
+          (rc, d, why))
     (TMP / "out" / "route.json").write_text("{not json")
-    d, why = dir_cli()
-    check(n + ": an unreadable route file: the machine login", d == "" and "no route" in why, (d, why))
+    d, why, rc = dir_cli()
+    check(n + ": an unreadable route file: the machine login", rc == 0 and d == "" and "no route" in why, (rc, d, why))
+    rc, got = bounded({})
+    check(n + ": a launch on an unreadable route file falls back to the login", rc == 0
+          and got.get("AGENT_SEAT") == "selftest" and "CLAUDE_CONFIG_DIR" not in got, (rc, got))
 
 
 def t_a_vault_shares_the_state():
@@ -142,9 +154,9 @@ def t_a_vault_shares_the_state():
         p = v / name
         check(n + ": %s is a link to ~/.claude's" % name, p.is_symlink() and os.path.realpath(p) ==
               os.path.realpath(HOME / name), (p, os.path.realpath(p) if p.exists() else None))
-    for name in AR.KEEP:
+    for name in (".credentials.json", ".claude.json", "backups"):
         p = v / name
-        check(n + ": %s stays the vault's own" % name, not p.is_symlink(), p)
+        check(n + ": %s stays the vault's own" % name, p.exists() and not p.is_symlink(), p)
     check(n + ": the vault's transcripts are merged into ~/.claude with nothing lost",
           (HOME / "projects" / "slugA" / "lukas-session.jsonl").read_text() == "lukas a\n"
           and (HOME / "projects" / "slugA" / "home-session.jsonl").read_text() == "home\n"
@@ -390,7 +402,7 @@ def bounded(extra):
         if "=" in ln:
             k, v = ln.split("=", 1)
             out[k] = v
-    return out
+    return r.returncode, out
 
 
 def main():
