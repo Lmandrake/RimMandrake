@@ -68,3 +68,15 @@ What this changes for span 10 only:
 - Free generation of art is allowed (his words, 2026-12-20: "Codex is back! Please allow agents free generation of art").
 - The deliverables are the same as for every span: `chronicle/art/pass1/10/reading.md`, `prompt.md`, `frame.png`.
 - Span 09 used Gemini's ratings alone (the 1,457 records all rated) plus the few GPT second readings already made: the user ordered on 2026-12-20 that Codex be reserved for art generation, so its second readings of span 09 were stopped.
+
+## The model, and a later interest of his: a dance between the two (2026-12-20)
+
+His words, 11:18 PM PST 2026-12-20, word for word (said key S20261221T071816Z-3ee5):
+
+"I agreed. Let's get the spans 9 and 10, plus the unified-set pass done, then we'll decide. I am definitely interested in concepts 1, 3, and 4, where 4 is almost like a dance between the two, trying to learn each other, adapt to each other, growing toward and pulling away but never leaving. I want to really utilize the creativity of CODEX here and leverage the awesome abilities of the recently released Astra, so please utilize that model when calling Codex for art."
+
+What this changes:
+
+- Every Codex picture of this project runs on GPT-6.3 Astra (the control store's role `codex-art`; `rimflow/codex_art_model.py` reads it). Spans 09 and 10 were first drawn on Sol; each Sol picture stays beside the Astra one as `frame_sol.png` (with `reading_sol.md` and `prompt_sol.md`).
+- His later interest, for pass 2 (the unified set): across the ten frames, the two figures (the agent and the human) are in a dance, "trying to learn each other, adapt to each other, growing toward and pulling away but never leaving". Let the distance and the posture between them change from frame to frame by what each span's record shows; they never leave each other. Each figure keeps its own look in every frame, as pass 2 asks.
+- Codex chooses everything else: how the dance reads in each frame, the looks, the setting, the light, the style, and whether it states the idea in `characters.md`. He says "concepts 1, 3, and 4" without the concepts in this brief; the dance (4) is the one stated here, and no concept is guessed for 1 and 3.
