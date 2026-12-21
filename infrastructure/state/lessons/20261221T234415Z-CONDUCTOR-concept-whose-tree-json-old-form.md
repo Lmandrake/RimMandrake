@@ -1,0 +1,2 @@
+A concept whose tree.json is old-form (experience/false_pass/red leaves) cannot be restamped when concept_floor.json changes: lint refuses the stale floor hash and concept_tree.py write refuses an old-form mod draft, so the stage 3 run must convert the tree to six-part bars (keep the leaf ids so scenes.json requirements still resolve; an instrument leaf becomes a check, and every bar, does-not bars included, goes on a ## does line). Seen on PyrelandsMechanics 2026-12-21.
+home: src/RimMandrake/rimflow/roles/designer_write.md
