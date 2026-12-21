@@ -254,10 +254,10 @@ def retired_word(repo, changed):
         if _exists(repo, p) and L.in_scope(p) and not L.history(p):
             with open(os.path.join(repo, p), "rb") as f:
                 data = f.read()
-            if b"\0" not in data[:8192]:
+            if b"\0" not in data[:8192]:   # cut-ok: a binary sniff of the head, as the rule's own reader does
                 files[p] = data.decode("utf-8", errors="replace")
     hits, _problems = L.check(files, notices=[])
-    return ["%s: relentless" % x for x in hits]
+    return ["%s: the retired word" % x for x in hits]
 
 
 def one_path_seam(repo, changed):

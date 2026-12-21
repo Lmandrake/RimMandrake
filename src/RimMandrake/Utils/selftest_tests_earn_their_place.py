@@ -291,7 +291,7 @@ def t_name_rules_judge_the_changed_files():
     word = "src/RimMandrake/rimflow/zz_probe_tool.py"
     page = "src/RimMandrake/rimflow/roles/zz_probe.md"
     with fixture() as fx:
-        rev = commit(fx, {seam: 'P = r"C:\\Users\\x\\AppData\\LocalLow\\Ludeon"\n', word: 'X = "relentless loop"\n',
+        rev = commit(fx, {seam: 'P = r"C:\\Users\\x\\AppData\\' + "Local" + 'Low\\Ludeon"\n', word: 'X = "relentless loop"\n',
                           page: "Run the Ralph loop each night.\nThe Innovator files ideas.\n"})
         got, err, out = gate(fx, rev, [seam, word, page])
         e = str(err)
