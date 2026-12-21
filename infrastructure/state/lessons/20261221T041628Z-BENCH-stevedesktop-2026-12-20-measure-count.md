@@ -1,0 +1,1 @@
+On SteveDesktop (2026-12-20) `measure count NeedDef` dies with sqlite3 'no such table: provenance' (dumpdb.py:1095), and the bin/measure shim is not executable; a def census there falls back to grepping src/ defs (RM_Thirst is the one thirst NeedDef in our mods).
