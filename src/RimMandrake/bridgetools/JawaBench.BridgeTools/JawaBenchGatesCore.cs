@@ -46,14 +46,14 @@ namespace JawaBench.BridgeTools
             public string Name, Caller, Detail, Outcome;     // Outcome: "held" | "allowed"
         }
 
-        /// <summary>One allow entry: Left passes for Name up to and including tick Until (long.MaxValue: no expiry).</summary>
+        /// <summary>One allow entry: Left passes for Name up to and including tick Until when HasEnd is true.</summary>
         internal sealed class Window
         {
             public string Name;
             public int Left;
             public long Until = long.MaxValue;
             public bool Counted;                                   // given with a count: the readback keeps " xN" down to x1
-            public bool HasEnd { get { return Until != long.MaxValue; } }
+            public bool HasEnd;
             public bool OpenAt(long tick) { return Left > 0 && (!HasEnd || (tick >= 0 && tick <= Until)); }
             public string Text() { return Name + (Left > 1 || Counted ? " x" + Left.ToString(CultureInfo.InvariantCulture) : "") + (HasEnd ? " until " + Until.ToString(CultureInfo.InvariantCulture) : ""); }
         }
@@ -114,7 +114,7 @@ namespace JawaBench.BridgeTools
             long until = long.MaxValue;
             if (us != null && (!long.TryParse(us, NumberStyles.None, CultureInfo.InvariantCulture, out until) || us.IndexOf('@') >= 0))
                 return "'" + tok + "': untilTick '" + us + "' is not a whole game tick 0 or more";
-            w = new Window { Name = name, Left = count, Until = until, Counted = counted };
+            w = new Window { Name = name, Left = count, Until = until, HasEnd = us != null, Counted = counted };
             return null;
         }
 
@@ -137,13 +137,14 @@ namespace JawaBench.BridgeTools
                 count = (int)JawaBenchCondCore.Num(o);
             }
             long until = long.MaxValue;
-            if (d.TryGetValue("untilTick", out o) && o != null)
+            bool hasEnd = d.TryGetValue("untilTick", out o) && o != null;
+            if (hasEnd)
             {
                 if (!(o is double t) || t != Math.Floor(t) || t < 0 || t > 9e15)
                     return "'" + name + "': untilTick " + JawaBenchCondCore.Canon(o) + " is not a whole game tick 0 or more";
                 until = (long)JawaBenchCondCore.Num(o);
             }
-            w = new Window { Name = name, Left = count, Until = until, Counted = counted };
+            w = new Window { Name = name, Left = count, Until = until, HasEnd = hasEnd, Counted = counted };
             return null;
         }
 
@@ -226,15 +227,15 @@ namespace JawaBench.BridgeTools
                 lock (_lock)
                 {
                     var o = new List<Window>();
-                    void Put(string n, int c, long u, bool counted)
+                    void Put(string n, int c, long u, bool hasEnd, bool counted)
                     {
                         if (c <= 0) return;
                         foreach (var w in o)
-                            if (w.Until == u && string.Equals(w.Name, n, StringComparison.OrdinalIgnoreCase)) { w.Left += c; w.Counted |= counted; return; }
-                        o.Add(new Window { Name = n, Left = c, Until = u, Counted = counted });
+                            if (w.HasEnd == hasEnd && w.Until == u && string.Equals(w.Name, n, StringComparison.OrdinalIgnoreCase)) { w.Left += c; w.Counted |= counted; return; }
+                        o.Add(new Window { Name = n, Left = c, Until = u, HasEnd = hasEnd, Counted = counted });
                     }
-                    foreach (var w in _allow) Put(w.Name, w.Left, w.Until, w.Counted);
-                    foreach (var kv in _extra) Put(kv.Key, kv.Value, long.MaxValue, false);
+                    foreach (var w in _allow) Put(w.Name, w.Left, w.Until, w.HasEnd, w.Counted);
+                    foreach (var kv in _extra) Put(kv.Key, kv.Value, long.MaxValue, false, false);
                     return o;
                 }
             }
@@ -249,7 +250,7 @@ namespace JawaBench.BridgeTools
                 foreach (var w in _allow)
                 {
                     if (!string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase) || w.Left <= 0) continue;
-                    if (w.OpenAt(tick)) { if (best == null || w.Until < best.Until) best = w; }
+                    if (w.OpenAt(tick)) { if (best == null || (w.HasEnd && (!best.HasEnd || w.Until < best.Until))) best = w; }
                     else if (ended == null || w.Until > ended.Until) ended = w;
                 }
                 if (best != null) { best.Left--; return "window"; }

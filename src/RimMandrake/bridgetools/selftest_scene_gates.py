@@ -248,9 +248,18 @@ def t_with_a_canonical_save_loaded_every_gate_is_refused():
                 unit("with_a_canonical_save_loaded_every_gate_is_refused"))
 
 
+def category_wiring(text):
+    # Strip comments while preserving the literal that the hook passes to Decide.
+    text = re.sub(r'(@"(?:[^"]|"")*"|"(?:\\.|[^"\\\n])*")|//[^\n]*|/\*.*?\*/',
+                  lambda m: m.group(1) or " ", text, flags=re.S)
+    expected = 'Tick(), worker != null && worker.def != null && worker.def.category != null ? "category:" + worker.def.category.defName : null);'
+    if expected not in re.sub(r"\s+", " ", text):
+        return "FAIL %s does not pass category:<defName> to the incident gate" % VERSE
+    return None
+
+
 def t_a_category_window_lets_every_incident_of_its_category_through():
-    # the incident gate hands Decide the incident's category as its second name ("category:" + defName; strings blanked)
-    return both(wired(VERSE, 'Tick(), worker != null && worker.def != null && worker.def.category != null ? "" + worker.def.category.defName : null);'),
+    return both(category_wiring(read(os.path.join(CS, VERSE))),
                 unit("a_category_window_lets_every_incident_of_its_category_through"))
 
 
@@ -274,7 +283,7 @@ PLANTS = [
      [("public bool OpenAt(long tick) { return Left > 0 && (!HasEnd || (tick >= 0 && tick <= Until)); }",
        "public bool OpenAt(long tick) { return Left > 0; }")]),
     ("two windows for one name used in the order given, not the first to end first", "an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick",
-     [("if (best == null || w.Until < best.Until) best = w;", "if (best == null) best = w;")]),
+     [("if (best == null || (w.HasEnd && (!best.HasEnd || w.Until < best.Until))) best = w;", "if (best == null) best = w;")]),
     ("a count of 0 accepted", "an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick",
      [("out count) || count < 1))", "out count) || count < 0))")]),
     ("a held attempt with no caller", "a_held_attempt_is_counted_and_recorded_with_its_caller",
@@ -297,6 +306,8 @@ PLANTS = [
     ("a category window that never matches", "a_category_window_lets_every_incident_of_its_category_through",
      [("lock (_lock) allowed = Use(name, tick, out ended) != null || (alt != null && Use(alt, tick, out _) != null);",
        "lock (_lock) allowed = Use(name, tick, out ended) != null;")]),
+    ("a category window that ignores expiry", "a_category_window_lets_every_incident_of_its_category_through",
+     [("alt != null && Use(alt, tick, out _)", "alt != null && Use(alt, 0, out _)")]),
     ("a queue held under CAMPAIGN", "with_a_canonical_save_loaded_every_gate_is_refused",
      [('if (campaign) return "REFUSED: the incident queue', 'if (false) return "REFUSED: the incident queue')]),
 ]
@@ -316,6 +327,13 @@ def plants():
         hit = must in red
         good = good and hit
         print("%s plant %r turns red: %s" % ("ok  " if hit else "FAIL", name, red), flush=True)
+    verse = read(os.path.join(CS, VERSE))
+    prefix = '"category:" + worker.def.category.defName'
+    planted = verse.replace(prefix, '"cat:" + worker.def.category.defName')
+    hit = verse.count(prefix) == 1 and category_wiring(planted) is not None
+    good = good and hit
+    print("%s plant 'wrong incident category prefix' turns category wiring %s" %
+          ("ok  " if hit else "FAIL", "red" if hit else "NOT red"), flush=True)
     return good
 
 

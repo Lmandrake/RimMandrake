@@ -307,6 +307,15 @@ namespace JawaBench.BridgeTools
             // an unknown tick never opens a window that has an expiry
             var (gu, _) = Armed(K.Incident, "RaidEnemy@1000");
             True(!Try(gu, "RaidEnemy", tick: -1), "an unknown tick opened a window with an expiry");
+            var (gm, _) = Armed(K.Incident, "RaidEnemy,RaidEnemy@9223372036854775807");
+            True(Try(gm, "RaidEnemy", tick: -1), "the unbounded pass was held at an unknown tick");
+            True(!Try(gm, "RaidEnemy", tick: -1), "an unknown tick opened the maximum expiry");
+            var max = JsonDocument.Parse(gm.Summary()).RootElement.GetProperty("allow")[0];
+            Eq(max.GetProperty("untilTick").GetInt64(), long.MaxValue, "maximum expiry in the summary");
+            True(Try(gm, "RaidEnemy", tick: long.MaxValue), "a pass at the maximum expiry was held");
+            var (gp, _) = Armed(K.Incident, "RaidEnemy,RaidEnemy@9223372036854775807");
+            True(Try(gp, "RaidEnemy", tick: 10) && Try(gp, "RaidEnemy", tick: -1),
+                 "the maximum expiry was not used before the unbounded pass");
             // the JSON object and the JSON array
             var (gj, _) = Armed(K.Incident, "{\"def\":\"RaidEnemy\",\"count\":2,\"untilTick\":50}");
             True(Try(gj, "RaidEnemy", tick: 10) && Try(gj, "RaidEnemy", tick: 50) && !Try(gj, "RaidEnemy", tick: 20), "the JSON object window");
@@ -359,6 +368,9 @@ namespace JawaBench.BridgeTools
             Eq(g.Held, 4L, "held");
             Eq(g.AllowLeft(), "category:ThreatBig x1,category:ThreatSmall x2", "category passes left");
             True(g.Rows().Any(r => r.Name == "TraderCaravanArrival" && r.Outcome == "held"), "the held trader caravan is not recorded by its own name");
+            var (timed, _) = Armed(K.Incident, "category:ThreatBig*2@100");
+            True(TryCat(timed, "RaidEnemy", "ThreatBig", 100), "a threat at the category expiry was held");
+            True(!TryCat(timed, "ManhunterPack", "ThreatBig", 101), "a threat after the category expiry went through");
             // a window for the incident's own name is used before its category's
             var (g2, _) = Armed(K.Incident, "RaidEnemy, category:ThreatBig");
             True(TryCat(g2, "RaidEnemy", "ThreatBig"), "the named window");

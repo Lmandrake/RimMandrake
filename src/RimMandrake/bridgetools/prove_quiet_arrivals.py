@@ -83,7 +83,7 @@ def main(argv):
     # 1 + 2: the walk's old call: top-level minutes, a spec with none
     a = call(game, "jawa/calm_profile", action="arm", driver=DRIVER, minutes=240, spec=json.dumps({"profile": "standard"}))
     left = a.get("secondsLeft")
-    row("1 lease from the call's minutes", "PASS" if a.get("success") and isinstance(left, (int, float)) and left >= 239 * 60 else "FAIL",
+    row("1 lease from the call's minutes", "PASS" if a.get("success") and isinstance(left, (int, float)) and 239 * 60 <= left <= 240 * 60 else "FAIL",
         "success=%s secondsLeft=%s %s" % (a.get("success"), left, a.get("message") or ""))
     ctl = {c.get("name"): c.get("status") for c in a.get("controls") or []}
     print("           controls: %s" % ", ".join("%s=%s" % (k, ctl.get(k)) for k in ("storyteller", "incident_gate", "quest_gate", "incident_queue")))
