@@ -216,6 +216,38 @@ class StandingTests(unittest.TestCase):
             self.assertEqual(gzip.decompress((root / row['durable']).read_bytes()), f.read_bytes())
             self.assertTrue(S._committed(root, row))
 
+    def test_copy_skips_a_save_of_archmagi_whose_file_no_longer_matches_and_places_nothing(self):
+        # Seen 2026-12-21: RM_Range_DirectSun on ArchSmall was rewritten after adoption; copy placed the new bytes in
+        # the durable home under the standing name before it read the hash back.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            far = root / 'far' / 'Far.rws'
+            far.parent.mkdir()
+            far.write_bytes(b'<savegame>as adopted</savegame>')
+            S.adopt(root, 'Example', far, 'ArchSmall', 'adopted', 'BENCH', native_path=str(far), durable=False)
+            far.write_bytes(b'<savegame>rewritten later</savegame>')
+            home, dst = root / 'home', root / 'dst'
+
+            def local_ssh(command, stdin=None, timeout=60, stdout=None):
+                out = subprocess.run(['bash', '-c', command], stdin=stdin, stdout=stdout or subprocess.PIPE,
+                                     stderr=subprocess.PIPE, timeout=timeout)
+                if out.returncode:
+                    raise S.SaveFault(out.stderr.decode())
+                return '' if stdout else out.stdout.decode()
+            with patch.object(S, 'machine_of_here', return_value='stevedesktop'), \
+                 patch.object(S, '_ssh', side_effect=local_ssh), \
+                 patch.object(S, 'archmagi_dirs', return_value=(str(dst), str(home))):
+                done = S.copy_to(root, 'Example', 'BENCH')
+                self.assertIn('SKIPPED', done[0])
+                self.assertFalse((home / far.name).exists())
+                self.assertFalse((dst / far.name).exists())
+                # the file as adopted: the committed gzip is fetched over ssh, checked, and kept
+                far.write_bytes(b'<savegame>as adopted</savegame>')
+                done = S.copy_to(root, 'Example', 'BENCH')
+            row = S.entry(S.read(root, 'Example'), 'Far')
+            self.assertIn('mod folder: design/concepts/Example/version/range_saves/Far.rws.gz', done[0])
+            self.assertEqual(gzip.decompress((root / row['durable']).read_bytes()), far.read_bytes())
+
     def test_adopt_records_a_sitting_save_and_keeps_it_for_people(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

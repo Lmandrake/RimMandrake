@@ -282,7 +282,19 @@
         },
         "at": "2026-12-15T02:30:27-08:00",
         "sha256": "ec198d3913e492385af4b4354a71fe7b17b2fefb63b6a4333444ba48c83f06bf"
-      }
+      },
+      "durable": "design/concepts/Pyrelands/version/range_saves/NS_Pyrelands_site_1_417df172fdb5_v030q.rws.gz",
+      "durable_note": "committed gzip, 2.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/Pyrelands/NS_Pyrelands_site_1_417df172fdb5_v030q.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/NS_Pyrelands_site_1_417df172fdb5_v030q.rws",
+          "sha256": "ec198d3913e492385af4b4354a71fe7b17b2fefb63b6a4333444ba48c83f06bf",
+          "at": "2026-12-21T13:27:22-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "NS_Pyrelands_site_1_417df172fdb5_v030",
@@ -336,6 +348,18 @@
           "what": "the save NS_Pyrelands_site_1_417df172fdb5_v030 (30043254 bytes) is adopted as standing",
           "who": "RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_2",
           "at": "2026-12-15T02:30:20-08:00"
+        }
+      ],
+      "durable": "design/concepts/Pyrelands/version/range_saves/NS_Pyrelands_site_1_417df172fdb5_v030.rws.gz",
+      "durable_note": "committed gzip, 2.6 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/Pyrelands/NS_Pyrelands_site_1_417df172fdb5_v030.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/NS_Pyrelands_site_1_417df172fdb5_v030.rws",
+          "sha256": "a243b866c83e5a1621bb3aae4d96477851416d1e7817498e956fe008cdfbbcd4",
+          "at": "2026-12-21T13:27:36-08:00",
+          "who": "BENCH"
         }
       ]
     }

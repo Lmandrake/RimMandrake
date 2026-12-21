@@ -67,10 +67,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_every_switch_off.rws",
           "sha256": "72122930bfa25f31535b32551b2faedfd9be5fb1dfb3968a6aac14150d43f673",
-          "at": "2026-12-14T16:18:37-08:00",
+          "at": "2026-12-21T13:27:43-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_1_workshop_floor_and_looks_every_switch_off.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons",
@@ -137,10 +139,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons.rws",
           "sha256": "3ce02fb4dbb620c59c62de9003a2bcfa47c33a02a7bb8146124dd1956c58c623",
-          "at": "2026-12-14T16:18:38-08:00",
+          "at": "2026-12-21T13:27:47-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_1_workshop_floor_and_looks_proof_all_aerial",
@@ -375,10 +379,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_proof_all_core.rws",
           "sha256": "7f2326b1ba41f991154d872f74686a8016e0aaf60e213fc29370a10d9dbe196b",
-          "at": "2026-12-14T16:18:40-08:00",
+          "at": "2026-12-21T13:27:52-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_1_workshop_floor_and_looks_proof_all_core.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_1_workshop_floor_and_looks_proof_all_scenes",
@@ -589,10 +595,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_proof_all_style.rws",
           "sha256": "3f2c9704d6ecee5f8c1cdf4c49c6486eca2bbc527c9c52bace3158b2f6977554",
-          "at": "2026-12-14T16:18:41-08:00",
+          "at": "2026-12-21T13:27:56-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_1_workshop_floor_and_looks_proof_all_style.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line",
@@ -659,10 +667,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line.rws",
           "sha256": "03d694ec5dd764461b33b1b3fef3272a73954f0e59a7c17ecf0c15f79c09d922",
-          "at": "2026-12-14T16:18:42-08:00",
+          "at": "2026-12-21T13:28:01-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_1_workshop_floor_and_looks_switch_light",
@@ -729,10 +739,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_switch_light.rws",
           "sha256": "164bc3343fc85df2d1c94e67ee02e39e3698c26cb0694f19ef2b83cd69dcdcbc",
-          "at": "2026-12-14T16:18:43-08:00",
+          "at": "2026-12-21T13:28:07-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_1_workshop_floor_and_looks_switch_light.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends",
@@ -799,10 +811,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends.rws",
           "sha256": "91399ce65f47a502d37a3d56005460f55d2106f0006da56495f0f6830b43556e",
-          "at": "2026-12-14T16:18:44-08:00",
+          "at": "2026-12-21T13:28:13-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks",
@@ -869,10 +883,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks.rws",
           "sha256": "35125ae7b714b851eafa797070c0bb97943a40663a958bad6fb228132804705a",
-          "at": "2026-12-14T16:18:46-08:00",
+          "at": "2026-12-21T13:28:17-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches",
@@ -939,10 +955,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches.rws",
           "sha256": "fe9067f2b9a9c425f8c7206e495923f827171f88e7c30cebd4ef704627f1edd5",
-          "at": "2026-12-14T16:18:47-08:00",
+          "at": "2026-12-21T13:28:21-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_fallen_wire_curve",
@@ -1009,10 +1027,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_fallen_wire_curve.rws",
           "sha256": "29ea17d150381c93178e079de17d5df6d47b1bab345f9c22e72c92456023164b",
-          "at": "2026-12-14T16:18:48-08:00",
+          "at": "2026-12-21T13:28:24-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_fallen_wire_curve.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_no_roof_over_pole",
@@ -1079,10 +1099,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_no_roof_over_pole.rws",
           "sha256": "73a868b44cfe643401769ff4b19bf4901910500e0c3edf3f0c3ea6b0018e29af",
-          "at": "2026-12-14T16:18:50-08:00",
+          "at": "2026-12-21T13:28:28-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_no_roof_over_pole.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_icons",
@@ -1149,10 +1171,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_icons.rws",
           "sha256": "fe5745c4a4bcc996dd8e969e127914bccb19da7e31c346c78c04ff191bc1e0f9",
-          "at": "2026-12-14T16:18:51-08:00",
+          "at": "2026-12-21T13:28:32-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_icons.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_south_of_tree",
@@ -1219,10 +1243,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_south_of_tree.rws",
           "sha256": "c4c1cfc0263aa0d0ef20085fc48c1fbb1c8b4272081b6a78c6e2c01d495c3a2b",
-          "at": "2026-12-14T16:18:52-08:00",
+          "at": "2026-12-21T13:28:38-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_south_of_tree.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_wire_jobs",
@@ -1289,10 +1315,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_wire_jobs.rws",
           "sha256": "985c73996a4585f24abeebd687f14e1e4cde524924804a99016f66ab84365615",
-          "at": "2026-12-14T16:18:53-08:00",
+          "at": "2026-12-21T13:28:43-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_wire_jobs.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_3_shock_and_liquid_yard_electrified_liquid",
@@ -1359,10 +1387,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_3_shock_and_liquid_yard_electrified_liquid.rws",
           "sha256": "7a9ed107f9f6e43903cb4c5b3f0e0798d43e82f27a9f12babedc8aa747ff4648",
-          "at": "2026-12-14T16:18:54-08:00",
+          "at": "2026-12-21T13:28:49-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_3_shock_and_liquid_yard_electrified_liquid.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_3_shock_and_liquid_yard_shock_floor",
@@ -1429,10 +1459,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_3_shock_and_liquid_yard_shock_floor.rws",
           "sha256": "83a8bb0d783f30024b3c9cf61a51c04603f530ea7940b8efaaec12f3c167007d",
-          "at": "2026-12-14T16:18:56-08:00",
+          "at": "2026-12-21T13:28:55-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_3_shock_and_liquid_yard_shock_floor.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_3_shock_and_liquid_yard_zap_bodies",
@@ -1499,10 +1531,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_3_shock_and_liquid_yard_zap_bodies.rws",
           "sha256": "8f258e3d6d05fe1ea235badbe2363a3414d7613e6a09c9e07d562c8a34f25672",
-          "at": "2026-12-14T16:18:57-08:00",
+          "at": "2026-12-21T13:28:59-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_3_shock_and_liquid_yard_zap_bodies.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_5_flowworks_joint_yard_cord_entry_pump",
@@ -1731,10 +1765,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_5_flowworks_joint_yard_proof_all_core.rws",
           "sha256": "f72590f4c6cb38d0cc718f80ed544eb21ef277d1293cb2afe87459cddd793bf9",
-          "at": "2026-12-14T16:18:58-08:00",
+          "at": "2026-12-21T13:29:04-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_5_flowworks_joint_yard_proof_all_core.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_5_flowworks_joint_yard_proof_all_scenes",
@@ -1813,10 +1849,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_5_flowworks_joint_yard_proof_all_scenes.rws",
           "sha256": "d826e7f76ad12c63355fb7b756024021d9bc115e0bdc7f5f4a20278820bf3de5",
-          "at": "2026-12-14T16:18:59-08:00",
+          "at": "2026-12-21T13:29:07-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_5_flowworks_joint_yard_proof_all_scenes.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_5_flowworks_joint_yard_proof_all_style",
@@ -1883,10 +1921,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_5_flowworks_joint_yard_proof_all_style.rws",
           "sha256": "a2c300a38f2bb95f2eee139ec49adac44d20d04027bd0a2e2bb75258b6a69238",
-          "at": "2026-12-14T16:19:00-08:00",
+          "at": "2026-12-21T13:29:12-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_5_flowworks_joint_yard_proof_all_style.rws.gz",
+      "durable_note": "committed gzip, 1.0 MB"
     },
     {
       "save": "GSS_SITTING_6_ignition_joint_wind_yard_ignition_wind",
@@ -1953,10 +1993,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_6_ignition_joint_wind_yard_ignition_wind.rws",
           "sha256": "fd365c3e4ad7583326a1923c65209dd1f58bcc2068c69a3ce9dfa3a1c3d35151",
-          "at": "2026-12-14T16:19:02-08:00",
+          "at": "2026-12-21T13:29:19-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_SITTING_6_ignition_joint_wind_yard_ignition_wind.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB"
     },
     {
       "save": "GSS_STAND_cord_entry_pump",
@@ -1994,6 +2036,16 @@
           "what": "the save GSS_STAND_cord_entry_pump (7658227 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-15T03:52:13-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_cord_entry_pump.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_cord_entry_pump.rws",
+          "sha256": "67a73f748a8d701a375351504f37f144396259f03246f1d14d3892ef57c386d9",
+          "at": "2026-12-21T13:29:21-08:00",
+          "who": "BENCH"
         }
       ]
     },
@@ -2034,6 +2086,16 @@
           "who": "BENCH",
           "at": "2026-12-15T03:52:14-08:00"
         }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_electrified_liquid.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_electrified_liquid.rws",
+          "sha256": "da2d705aa7022cbac7e1de7c0c11caba49d964d6457e0a45c7cdc28dbbeb8f24",
+          "at": "2026-12-21T13:29:22-08:00",
+          "who": "BENCH"
+        }
       ]
     },
     {
@@ -2072,6 +2134,16 @@
           "what": "the save GSS_STAND_fallen_wire_curve (7493967 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-15T03:52:14-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_fallen_wire_curve.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_fallen_wire_curve.rws",
+          "sha256": "018d179c666dfbe188cb495b2786880707965f1a5f7664b743db135a9ee3c22c",
+          "at": "2026-12-21T13:29:24-08:00",
+          "who": "BENCH"
         }
       ]
     },
@@ -2112,6 +2184,16 @@
           "who": "BENCH",
           "at": "2026-12-15T03:52:14-08:00"
         }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_gravship.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_gravship.rws",
+          "sha256": "ed2930ccde21a1008a0b5b0130790f4c761ba22a4bac2cb546d6a2e03b420fd4",
+          "at": "2026-12-21T13:29:26-08:00",
+          "who": "BENCH"
+        }
       ]
     },
     {
@@ -2150,6 +2232,16 @@
           "what": "the save GSS_STAND_ignition_wind (7606847 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-15T03:52:15-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_ignition_wind.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_ignition_wind.rws",
+          "sha256": "5255451d68cbf3c77e355d40a1d0d922820fe5ac98d47743c7d0b32058b52c53",
+          "at": "2026-12-21T13:29:27-08:00",
+          "who": "BENCH"
         }
       ]
     },
@@ -2190,6 +2282,16 @@
           "who": "BENCH",
           "at": "2026-12-15T03:52:15-08:00"
         }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_look_menu_icons.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_look_menu_icons.rws",
+          "sha256": "fee9da3d1fdc79007942c1edfceb7e802470b4635fa7df2e552b2db4b41590e9",
+          "at": "2026-12-21T13:29:29-08:00",
+          "who": "BENCH"
+        }
       ]
     },
     {
@@ -2228,6 +2330,16 @@
           "what": "the save GSS_STAND_no_roof_over_pole (7533101 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-15T03:52:16-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_no_roof_over_pole.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_no_roof_over_pole.rws",
+          "sha256": "f4ed787f2dcba3005e2ff2c97d6ffbda4b1726ec29bf67f6d59dcfc89c5a3767",
+          "at": "2026-12-21T13:29:30-08:00",
+          "who": "BENCH"
         }
       ]
     },
@@ -2268,6 +2380,16 @@
           "who": "BENCH",
           "at": "2026-12-15T03:52:16-08:00"
         }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_pole_icons.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_pole_icons.rws",
+          "sha256": "fa8cfea4136b99cbaa3ee7db4157a84817ec322479834776e98ed624a1e28feb",
+          "at": "2026-12-21T13:29:32-08:00",
+          "who": "BENCH"
+        }
       ]
     },
     {
@@ -2306,6 +2428,16 @@
           "what": "the save GSS_STAND_pole_south_of_tree (7522244 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-15T03:52:16-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_pole_south_of_tree.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_pole_south_of_tree.rws",
+          "sha256": "f3f5a8dbe75761ee8d4c1387989cf8ee71e097a1b3b1be51a738f7c58edb338a",
+          "at": "2026-12-21T13:29:33-08:00",
+          "who": "BENCH"
         }
       ]
     },
@@ -2346,6 +2478,16 @@
           "who": "BENCH",
           "at": "2026-12-15T03:52:17-08:00"
         }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_restyle_whole_line.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_restyle_whole_line.rws",
+          "sha256": "8b67d3a88fc62fc1c7eb869a756829cec447a10d82f68b37486c99c45a1766d1",
+          "at": "2026-12-21T13:29:35-08:00",
+          "who": "BENCH"
+        }
       ]
     },
     {
@@ -2384,6 +2526,16 @@
           "what": "the save GSS_STAND_shock_floor (7628379 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-15T03:52:17-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_shock_floor.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_shock_floor.rws",
+          "sha256": "ba8a8cb5cebe65631647c19089dc6d90fa72cc9b44870d00f34957a837b36ba0",
+          "at": "2026-12-21T13:29:36-08:00",
+          "who": "BENCH"
         }
       ]
     },
@@ -2424,6 +2576,16 @@
           "who": "BENCH",
           "at": "2026-12-15T03:52:17-08:00"
         }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_switch_light.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_switch_light.rws",
+          "sha256": "62fd213bb731c0f61ba2af8a8455bd743b9095cc94d4dfa0b90ceae9f8b810d0",
+          "at": "2026-12-21T13:29:38-08:00",
+          "who": "BENCH"
+        }
       ]
     },
     {
@@ -2462,6 +2624,16 @@
           "what": "the save GSS_STAND_switch_off_ends (7529026 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-15T03:52:18-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_switch_off_ends.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_switch_off_ends.rws",
+          "sha256": "81262c5c86f30ccc7526d9631e75fcb89506720c89736839a7a9dc4d7fa24065",
+          "at": "2026-12-21T13:29:40-08:00",
+          "who": "BENCH"
         }
       ]
     },
@@ -2502,6 +2674,16 @@
           "who": "BENCH",
           "at": "2026-12-15T03:52:18-08:00"
         }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_wire_jobs.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_wire_jobs.rws",
+          "sha256": "5d51c5962a798d4f071135ca153d1403048775cf5d57a3137a72ae2f895ad3ed",
+          "at": "2026-12-21T13:29:41-08:00",
+          "who": "BENCH"
+        }
       ]
     },
     {
@@ -2540,6 +2722,16 @@
           "what": "the save GSS_STAND_zap_bodies (7503054 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-15T03:52:18-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_STAND_zap_bodies.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_STAND_zap_bodies.rws",
+          "sha256": "b110236b5b7dd22fdfd93bbfcabe22258f71df3335e27f9e406aaa7e1a3c047b",
+          "at": "2026-12-21T13:29:43-08:00",
+          "who": "BENCH"
         }
       ]
     }

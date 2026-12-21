@@ -77,7 +77,19 @@
         },
         "at": "2026-12-15T12:35:14-08:00",
         "sha256": "54602599b7b030d1fd9bda761612e2f5ae607dcb763b9e590f4ae3dad93531db"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water.rws",
+          "sha256": "54602599b7b030d1fd9bda761612e2f5ae607dcb763b9e590f4ae3dad93531db",
+          "at": "2026-12-21T13:23:39-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power",
@@ -178,7 +190,19 @@
         },
         "at": "2026-12-15T12:38:19-08:00",
         "sha256": "8a595b472272e2e2a6f7f1f2825c7c6b60cc8c3ac63994445cc721dec6bb750f"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power.rws",
+          "sha256": "8a595b472272e2e2a6f7f1f2825c7c6b60cc8c3ac63994445cc721dec6bb750f",
+          "at": "2026-12-21T13:23:42-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw",
@@ -255,7 +279,19 @@
         },
         "at": "2026-12-15T12:35:15-08:00",
         "sha256": "05351d65f3ec4f85bbee1ff0e59eb84352b9e073f851d1aac5a149f5fb3df93f"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw.rws",
+          "sha256": "05351d65f3ec4f85bbee1ff0e59eb84352b9e073f851d1aac5a149f5fb3df93f",
+          "at": "2026-12-21T13:23:46-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags",
@@ -332,7 +368,19 @@
         },
         "at": "2026-12-15T12:35:15-08:00",
         "sha256": "b0b76b547e1914263d50248964b34ed5f21ada21af563b8c870909e258c818cd"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags.rws",
+          "sha256": "b0b76b547e1914263d50248964b34ed5f21ada21af563b8c870909e258c818cd",
+          "at": "2026-12-21T13:23:51-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc",
@@ -409,7 +457,19 @@
         },
         "at": "2026-12-15T12:35:16-08:00",
         "sha256": "c8eeb3757c32c014e50f8a69907b80170ea89b9e7ee06251ba185632602c1dd3"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc.rws",
+          "sha256": "c8eeb3757c32c014e50f8a69907b80170ea89b9e7ee06251ba185632602c1dd3",
+          "at": "2026-12-21T13:23:54-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_bruise_sizes",
@@ -476,10 +536,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_bruise_sizes.rws",
           "sha256": "0c4d8418665b75ebcf8e83ba26bbdbb584bec11d70a19534f0f3b0de618cc34e",
-          "at": "2026-12-14T17:12:12-08:00",
+          "at": "2026-12-21T13:23:55-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_bruise_sizes.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB"
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_carried_thing",
@@ -546,10 +608,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_carried_thing.rws",
           "sha256": "93486dc0519d387ad87e7c05531ee3aa1365552206ddf5b3941f5523b8179b42",
-          "at": "2026-12-14T17:12:15-08:00",
+          "at": "2026-12-21T13:23:56-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_carried_thing.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB"
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_sandbag_no_contact",
@@ -616,10 +680,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_sandbag_no_contact.rws",
           "sha256": "4e00a1e6c46a7b2ce4108aa7984e5160f158d6680c822a75784b239070b101b3",
-          "at": "2026-12-14T17:12:18-08:00",
+          "at": "2026-12-21T13:23:57-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_sandbag_no_contact.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB"
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn",
@@ -696,7 +762,19 @@
         },
         "at": "2026-12-15T12:35:16-08:00",
         "sha256": "70bd8257320b6e6923ccaeeb1b054ee210cce7dc57431fb6d2bcb17ee5f4fc35"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn.rws",
+          "sha256": "70bd8257320b6e6923ccaeeb1b054ee210cce7dc57431fb6d2bcb17ee5f4fc35",
+          "at": "2026-12-21T13:24:00-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_land_on_pawn_sizes",
@@ -763,10 +841,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_land_on_pawn_sizes.rws",
           "sha256": "bc6d147e04737cade8c911f2bb4ad046e52f5679d6e57acc48f6a8d284438576",
-          "at": "2026-12-14T17:12:22-08:00",
+          "at": "2026-12-21T13:24:01-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_land_on_pawn_sizes.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB"
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery",
@@ -843,7 +923,19 @@
         },
         "at": "2026-12-15T12:35:17-08:00",
         "sha256": "eb0917ee04907e9f49519f51c5d6e5849717164edb309f281f10c90e878b033f"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery.rws",
+          "sha256": "eb0917ee04907e9f49519f51c5d6e5849717164edb309f281f10c90e878b033f",
+          "at": "2026-12-21T13:24:04-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield",
@@ -920,7 +1012,19 @@
         },
         "at": "2026-12-15T12:35:18-08:00",
         "sha256": "893852689c969a1b2d5c03a72933f054a06a29036c67ee726e008a97051fbcde"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield.rws",
+          "sha256": "893852689c969a1b2d5c03a72933f054a06a29036c67ee726e008a97051fbcde",
+          "at": "2026-12-21T13:24:07-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared",
@@ -1017,7 +1121,19 @@
         },
         "at": "2026-12-15T12:38:19-08:00",
         "sha256": "b64f8d14f06e106312e87cbb631092264076517c45adb5afa4a405bba5e15b27"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared.rws",
+          "sha256": "b64f8d14f06e106312e87cbb631092264076517c45adb5afa4a405bba5e15b27",
+          "at": "2026-12-21T13:24:10-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop",
@@ -1094,7 +1210,19 @@
         },
         "at": "2026-12-15T12:35:19-08:00",
         "sha256": "539dce8b1bf590f66f686ebb905817618edcd78e1bb2731ab5c6d67a4107a598"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop.rws",
+          "sha256": "539dce8b1bf590f66f686ebb905817618edcd78e1bb2731ab5c6d67a4107a598",
+          "at": "2026-12-21T13:24:14-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap",
@@ -1171,7 +1299,19 @@
         },
         "at": "2026-12-15T12:35:19-08:00",
         "sha256": "d6fba2fd7b192889e686d92e4d02ac0ad5816d8abf067e8764768487a0f19398"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap.rws",
+          "sha256": "d6fba2fd7b192889e686d92e4d02ac0ad5816d8abf067e8764768487a0f19398",
+          "at": "2026-12-21T13:24:17-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds",
@@ -1248,7 +1388,19 @@
         },
         "at": "2026-12-15T12:35:19-08:00",
         "sha256": "663abbc295ad482449432c01f1614ca9b4e4adc8a5f56505ad728778ad24c07f"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds.rws",
+          "sha256": "663abbc295ad482449432c01f1614ca9b4e4adc8a5f56505ad728778ad24c07f",
+          "at": "2026-12-21T13:24:20-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers",
@@ -1337,7 +1489,19 @@
         },
         "at": "2026-12-15T12:38:20-08:00",
         "sha256": "d720c65ae4931b6a70f0ebd8ef909bc5a0fa7dd8cd151dbcea72edad3e5fc594"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers.rws",
+          "sha256": "d720c65ae4931b6a70f0ebd8ef909bc5a0fa7dd8cd151dbcea72edad3e5fc594",
+          "at": "2026-12-21T13:24:24-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles",
@@ -1426,7 +1590,19 @@
         },
         "at": "2026-12-15T12:38:22-08:00",
         "sha256": "9a88b72f30aa2a6d1a5671e7dd743d395a92cee050b575132ea6e63244c3fdf8"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles.rws",
+          "sha256": "9a88b72f30aa2a6d1a5671e7dd743d395a92cee050b575132ea6e63244c3fdf8",
+          "at": "2026-12-21T13:24:27-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock",
@@ -1515,7 +1691,19 @@
         },
         "at": "2026-12-15T12:38:22-08:00",
         "sha256": "378b85bb046ecaeba87b6c3f0d504d394d90a4bbee5e979e68cf93e224d7e93d"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock.rws",
+          "sha256": "378b85bb046ecaeba87b6c3f0d504d394d90a4bbee5e979e68cf93e224d7e93d",
+          "at": "2026-12-21T13:24:30-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown",
@@ -1592,7 +1780,19 @@
         },
         "at": "2026-12-15T12:35:21-08:00",
         "sha256": "69faeaa41916db253b68e8a4d32186c1b1c8579a3d5151434de8aa23957e1021"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown.rws",
+          "sha256": "69faeaa41916db253b68e8a4d32186c1b1c8579a3d5151434de8aa23957e1021",
+          "at": "2026-12-21T13:24:33-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup",
@@ -1669,7 +1869,19 @@
         },
         "at": "2026-12-15T12:35:22-08:00",
         "sha256": "9076ac95fdad158e1dfdc6fc306300aab552c7ba754196c466d61911f959bc4b"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup.rws",
+          "sha256": "9076ac95fdad158e1dfdc6fc306300aab552c7ba754196c466d61911f959bc4b",
+          "at": "2026-12-21T13:24:37-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup_sources",
@@ -1736,10 +1948,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup_sources.rws",
           "sha256": "e39b01da8018d7e32e07c29560e284f5b12f7f627427240871372ad25b9dec14",
-          "at": "2026-12-14T17:12:25-08:00",
+          "at": "2026-12-21T13:24:38-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup_sources.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB"
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions",
@@ -1816,7 +2030,19 @@
         },
         "at": "2026-12-15T12:35:22-08:00",
         "sha256": "d3cf0f9d22780bfa6d9e4c5d4a4776552c08c4ec5705af09e607111d60fcfa4d"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions.rws",
+          "sha256": "d3cf0f9d22780bfa6d9e4c5d4a4776552c08c4ec5705af09e607111d60fcfa4d",
+          "at": "2026-12-21T13:24:42-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage",
@@ -1905,7 +2131,19 @@
         },
         "at": "2026-12-15T12:38:23-08:00",
         "sha256": "5025aa19655bab3be68053b4ee8255346ee7520b971fecc4b13e768f88b92658"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage.rws",
+          "sha256": "5025aa19655bab3be68053b4ee8255346ee7520b971fecc4b13e768f88b92658",
+          "at": "2026-12-21T13:24:46-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar",
@@ -1994,7 +2232,19 @@
         },
         "at": "2026-12-15T12:38:23-08:00",
         "sha256": "406467ba0cb23da96455f71b9547ee2b204c13ac7f484cbfcbaad0cb2c4a9bfd"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar.rws",
+          "sha256": "406467ba0cb23da96455f71b9547ee2b204c13ac7f484cbfcbaad0cb2c4a9bfd",
+          "at": "2026-12-21T13:24:50-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar_rebound_legs",
@@ -2061,10 +2311,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar_rebound_legs.rws",
           "sha256": "7a557c028ad4680547460fb9578e5deeafddaa530f727605538b73821a0ab3d2",
-          "at": "2026-12-14T17:12:28-08:00",
+          "at": "2026-12-21T13:24:51-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar_rebound_legs.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB"
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas",
@@ -2153,7 +2405,19 @@
         },
         "at": "2026-12-15T12:38:24-08:00",
         "sha256": "c4efa1fa258a2549d84d2b0504009b6f0cda32a2c5ce3be38c942f010b4e7816"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas.rws",
+          "sha256": "c4efa1fa258a2549d84d2b0504009b6f0cda32a2c5ce3be38c942f010b4e7816",
+          "at": "2026-12-21T13:24:55-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks",
@@ -2242,7 +2506,19 @@
         },
         "at": "2026-12-15T12:38:25-08:00",
         "sha256": "e42a0057038a354d4caa34221fd5338c35e66caaf3d1930e8dcf62e4966b8dc7"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks.rws",
+          "sha256": "e42a0057038a354d4caa34221fd5338c35e66caaf3d1930e8dcf62e4966b8dc7",
+          "at": "2026-12-21T13:24:58-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain",
@@ -2331,7 +2607,19 @@
         },
         "at": "2026-12-15T12:38:25-08:00",
         "sha256": "91f93e88d95c7bc17800ba2c9f656d94404804aa8d2fed95b959584f177590f4"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain.rws",
+          "sha256": "91f93e88d95c7bc17800ba2c9f656d94404804aa8d2fed95b959584f177590f4",
+          "at": "2026-12-21T13:25:01-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain_pawn_on_cover",
@@ -2398,10 +2686,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain_pawn_on_cover.rws",
           "sha256": "4a11bc336a039761a0bc108c03a6b05ee7a06793882a6ac03bc0c93aa6a3366d",
-          "at": "2026-12-14T17:12:30-08:00",
+          "at": "2026-12-21T13:25:03-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain_pawn_on_cover.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB"
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop",
@@ -2478,7 +2768,19 @@
         },
         "at": "2026-12-15T12:35:26-08:00",
         "sha256": "9825d238f3efa244ddced7025fa156d04c5db5b03cbd6812bbf3f09150f3d2cc"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop.rws",
+          "sha256": "9825d238f3efa244ddced7025fa156d04c5db5b03cbd6812bbf3f09150f3d2cc",
+          "at": "2026-12-21T13:25:07-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall",
@@ -2555,7 +2857,19 @@
         },
         "at": "2026-12-15T12:35:26-08:00",
         "sha256": "3be1c9033e009cb41429a7eeb634962f48aca38b0661a1ddf701e7fdc45110b7"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall.rws",
+          "sha256": "3be1c9033e009cb41429a7eeb634962f48aca38b0661a1ddf701e7fdc45110b7",
+          "at": "2026-12-21T13:25:11-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy",
@@ -2652,7 +2966,19 @@
         },
         "at": "2026-12-15T12:38:26-08:00",
         "sha256": "c341fac4d8297775c3fd075aa00f81b282e4593555c6ebbf7d2f8e644943ebd1"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy.rws",
+          "sha256": "c341fac4d8297775c3fd075aa00f81b282e4593555c6ebbf7d2f8e644943ebd1",
+          "at": "2026-12-21T13:25:15-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall",
@@ -2729,7 +3055,19 @@
         },
         "at": "2026-12-15T12:35:27-08:00",
         "sha256": "5a31ff3cf0571e50455c10c08c718914eafb1be81fea32f08fe49fd3469329d8"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall.rws",
+          "sha256": "5a31ff3cf0571e50455c10c08c718914eafb1be81fea32f08fe49fd3469329d8",
+          "at": "2026-12-21T13:25:20-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch",
@@ -2806,7 +3144,19 @@
         },
         "at": "2026-12-15T12:35:28-08:00",
         "sha256": "5f1a1e531ec0a88266f2dfe885d3023ef67849b3943ac2de5d5923bb8c38004d"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch.rws",
+          "sha256": "5f1a1e531ec0a88266f2dfe885d3023ef67849b3943ac2de5d5923bb8c38004d",
+          "at": "2026-12-21T13:25:24-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_4_blast_show_and_handoff__blast_show",
@@ -2873,10 +3223,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_4_blast_show_and_handoff__blast_show.rws",
           "sha256": "4289a055b4bf5111901b2a6bc845d2d2b67bf304f2fa4ddd80bf77f73887eac5",
-          "at": "2026-12-14T17:12:33-08:00",
+          "at": "2026-12-21T13:25:25-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_4_blast_show_and_handoff__blast_show.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB"
     },
     {
       "save": "SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off",
@@ -2953,7 +3305,19 @@
         },
         "at": "2026-12-15T12:35:28-08:00",
         "sha256": "df05c3f1d46bdf3216a1197b0e029a68258cc400a2bfaa089d68fffc0df026dc"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off.rws",
+          "sha256": "df05c3f1d46bdf3216a1197b0e029a68258cc400a2bfaa089d68fffc0df026dc",
+          "at": "2026-12-21T13:25:29-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep",
@@ -3050,7 +3414,19 @@
         },
         "at": "2026-12-15T12:38:26-08:00",
         "sha256": "62eab1544eec3d82c5e1cfe322ad19becc45bcbda576a6195a635b6db6386c33"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep.rws",
+          "sha256": "62eab1544eec3d82c5e1cfe322ad19becc45bcbda576a6195a635b6db6386c33",
+          "at": "2026-12-21T13:25:32-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep_show_switches",
@@ -3117,10 +3493,12 @@
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep_show_switches.rws",
           "sha256": "9dfb620eea1c42f3c21ae6d71a3fe4fc7837ee8095c927458332866eaa0aa42a",
-          "at": "2026-12-14T17:12:36-08:00",
+          "at": "2026-12-21T13:25:33-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep_show_switches.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB"
     },
     {
       "save": "SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage",
@@ -3209,7 +3587,19 @@
         },
         "at": "2026-12-15T12:38:25-08:00",
         "sha256": "ebe7cbaad56ee9d50463c26d479fdc5abea566b31e2545a52438def263bac1d7"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage.rws",
+          "sha256": "ebe7cbaad56ee9d50463c26d479fdc5abea566b31e2545a52438def263bac1d7",
+          "at": "2026-12-21T13:25:37-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf",
@@ -3278,7 +3668,19 @@
         },
         "at": "2026-12-15T12:35:29-08:00",
         "sha256": "a880ea6c2ae8bf9336a1435d0cbaa99d91f271248a7a58b4b19ae2388e58577b"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf.rws",
+          "sha256": "a880ea6c2ae8bf9336a1435d0cbaa99d91f271248a7a58b4b19ae2388e58577b",
+          "at": "2026-12-21T13:25:44-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off",
@@ -3347,7 +3749,19 @@
         },
         "at": "2026-12-15T12:35:30-08:00",
         "sha256": "78be005246c8eb70aaf6c693620b8793015ab270ad20650a1423e647609cb2c5"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off.rws",
+          "sha256": "78be005246c8eb70aaf6c693620b8793015ab270ad20650a1423e647609cb2c5",
+          "at": "2026-12-21T13:25:48-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check",
@@ -3424,7 +3838,19 @@
         },
         "at": "2026-12-15T12:35:30-08:00",
         "sha256": "ebb19e9bbd633daf8d0b0959a5a7848e5c3290ec0de5414bde93bfa1c3c72d97"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check.rws",
+          "sha256": "ebb19e9bbd633daf8d0b0959a5a7848e5c3290ec0de5414bde93bfa1c3c72d97",
+          "at": "2026-12-21T13:25:51-08:00",
+          "who": "BENCH"
+        }
+      ]
     },
     {
       "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony",
@@ -3493,7 +3919,215 @@
         },
         "at": "2026-12-15T12:35:31-08:00",
         "sha256": "1658f00760e18c8bd09f3cfbace94c35e5312a2e513cae8a313f1f926a03e144"
-      }
+      },
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony.rws",
+          "sha256": "1658f00760e18c8bd09f3cfbace94c35e5312a2e513cae8a313f1f926a03e144",
+          "at": "2026-12-21T13:25:55-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "EK_walk_0_4_4",
+      "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\EK_walk_0_4_4.rws",
+      "sha256": "5debd76c24d7ccaf32772733a7b580dce4f6c35e9536fc6a850a3ab3d3852a74",
+      "bytes": 14582935,
+      "game": "ArchSmall",
+      "machine": "archmagi",
+      "build": "2d77c9236d51",
+      "revision": 1,
+      "made": "2026-12-21T13:23:21-08:00",
+      "updated": "2026-12-21T13:23:21-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save EK_walk_0_4_4 --record"
+      },
+      "bays": [
+        {
+          "name": "walk_0_4_4_signed",
+          "place": "the scene walk_0_4_4_signed, staged on this save's map",
+          "landmark": "the camera the walk save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/EK_walk_0_4_4.rws.gz",
+      "durable_note": "committed gzip, 1.6 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "EK 0.4.4 walk save (13 signs, the chemfuel trench whoosh among its stations), built on Steve2 2026-12-20 18:27 PST and copied to ArchSmall; Mandrake walked it 2026-12-21; the Steve2 file read here has the same sha256",
+          "what": "the save EK_walk_0_4_4 (14582935 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-21T13:23:22-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/EK_walk_0_4_4.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/EK_walk_0_4_4.rws",
+          "sha256": "5debd76c24d7ccaf32772733a7b580dce4f6c35e9536fc6a850a3ab3d3852a74",
+          "at": "2026-12-21T13:25:58-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "EK_walk_2staged_0_4_4",
+      "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\EK_walk_2staged_0_4_4.rws",
+      "sha256": "08bfdaaf195add117fb42d2d0ae77ed9b7f78f7f1d43d4e6c3f5da3c16ae0c3c",
+      "bytes": 14592208,
+      "game": "Steve2",
+      "machine": "stevedesktop",
+      "build": "2d77c9236d51",
+      "revision": 1,
+      "made": "2026-12-21T13:23:22-08:00",
+      "updated": "2026-12-21T13:23:22-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save EK_walk_2staged_0_4_4 --record"
+      },
+      "bays": [
+        {
+          "name": "walk_0_4_4_staged",
+          "place": "the scene walk_0_4_4_staged, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/EK_walk_2staged_0_4_4.rws.gz",
+      "durable_note": "committed gzip, 1.8 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "EK 0.4.4 walk build, stage 2 (stations staged, before arming), 2026-12-20 18:15 PST; the start of the walk save EK_walk_0_4_4",
+          "what": "the save EK_walk_2staged_0_4_4 (14592208 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-21T13:23:22-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/EK_walk_2staged_0_4_4.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/EK_walk_2staged_0_4_4.rws",
+          "sha256": "08bfdaaf195add117fb42d2d0ae77ed9b7f78f7f1d43d4e6c3f5da3c16ae0c3c",
+          "at": "2026-12-21T13:26:14-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "EK_walk_3armed_0_4_4",
+      "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\EK_walk_3armed_0_4_4.rws",
+      "sha256": "470aa38867b66f9d02e72f6a57e508f23f8531e1d84a1894a31c609115c6c715",
+      "bytes": 14543859,
+      "game": "Steve2",
+      "machine": "stevedesktop",
+      "build": "2d77c9236d51",
+      "revision": 1,
+      "made": "2026-12-21T13:23:22-08:00",
+      "updated": "2026-12-21T13:23:22-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save EK_walk_3armed_0_4_4 --record"
+      },
+      "bays": [
+        {
+          "name": "walk_0_4_4_armed",
+          "place": "the scene walk_0_4_4_armed, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/EK_walk_3armed_0_4_4.rws.gz",
+      "durable_note": "committed gzip, 1.6 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "EK 0.4.4 walk build, stage 3 (stations armed, before signs), 2026-12-20 18:26 PST; the step before the walk save EK_walk_0_4_4",
+          "what": "the save EK_walk_3armed_0_4_4 (14543859 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-21T13:23:23-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/EK_walk_3armed_0_4_4.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/EK_walk_3armed_0_4_4.rws",
+          "sha256": "470aa38867b66f9d02e72f6a57e508f23f8531e1d84a1894a31c609115c6c715",
+          "at": "2026-12-21T13:26:33-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "RM_Stage_ExplosiveKnockback",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\RM_Stage_ExplosiveKnockback.rws",
+      "sha256": "6c762c330551d2514da55012790eb6de920f946ad2e37171f98e70ba4bf68a2a",
+      "bytes": 9352795,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "2d77c9236d51",
+      "revision": 1,
+      "made": "2026-12-21T13:23:29-08:00",
+      "updated": "2026-12-21T13:23:29-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save RM_Stage_ExplosiveKnockback --record"
+      },
+      "bays": [
+        {
+          "name": "burning_vent_gas",
+          "place": "the scene burning_vent_gas, staged on this save's map",
+          "landmark": "cell (26, 26): vent gas SeedCloud r2/250 seeded at (25,26), lit by Fire at (23,26), station (20,20)",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/ExplosiveKnockback/version/range_saves/RM_Stage_ExplosiveKnockback.rws.gz",
+      "durable_note": "committed gzip, 1.7 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the save the burning vent gas look was staged on, ArchBig 2026-12-21 13:13 PST (run RIMMANDRAKE_POINT_ARCHSMALL_S_CAMERA_AT_BURNING_VENT_GAS_FOR, tier explosiveknockback_visit); the staging wrote no new save, so this stage save is the start",
+          "what": "the save RM_Stage_ExplosiveKnockback (9352795 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-21T13:23:29-08:00"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/RM_Stage_ExplosiveKnockback.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/RM_Stage_ExplosiveKnockback.rws",
+          "sha256": "6c762c330551d2514da55012790eb6de920f946ad2e37171f98e70ba4bf68a2a",
+          "at": "2026-12-21T13:26:35-08:00",
+          "who": "BENCH"
+        }
+      ]
     }
   ]
 }

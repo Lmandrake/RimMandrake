@@ -290,11 +290,13 @@
         {
           "game": "ArchBig",
           "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/RM_Range_Ignition.rws",
-          "sha256": "208983e3e8a1db4b01bbf6fdc03f4892f766ad15df9b62ba92e24ae6079f7bc0",
-          "at": "2026-12-15T14:00:18-08:00",
+          "sha256": "d0666ac434248048fd56ccb6e472bdc42ef30975b9a2f9ee91915ed456a58164",
+          "at": "2026-12-21T13:26:44-08:00",
           "who": "BENCH"
         }
-      ]
+      ],
+      "durable": "design/concepts/Ignition/version/range_saves/RM_Range_Ignition.rws.gz",
+      "durable_note": "committed gzip, 2.0 MB"
     }
   ]
 }

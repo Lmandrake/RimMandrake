@@ -498,11 +498,18 @@ def native_of(row):
 ARCHMAGI = 'mandrake@archmagi-wsl'
 
 
-def _ssh(command, stdin=None, timeout=3600):
-    out = subprocess.run(['ssh', ARCHMAGI, command], stdin=stdin, capture_output=True, timeout=timeout)
+def _ssh(command, stdin=None, timeout=3600, stdout=None):
+    """Run a command on Archmagi; -> its output, or '' when stdout is a file the output is written to."""
+    out = subprocess.run(['ssh', ARCHMAGI, command], stdin=stdin, stdout=stdout or subprocess.PIPE,
+                         stderr=subprocess.PIPE, timeout=timeout)
     if out.returncode != 0:
         raise SaveFault('Archmagi refused %r: %s' % (command[:120], out.stderr[-300:].decode('utf-8', 'replace')))  # cut-ok: error text
-    return out.stdout.decode('utf-8', 'replace')
+    return '' if stdout else out.stdout.decode('utf-8', 'replace')
+
+
+def _src_on_archmagi(row):
+    import game_paths
+    return game_paths.win_to_wsl(row['path']) if not str(row['path']).startswith('/') else row['path']
 
 
 def archmagi_dirs(mod):
@@ -522,9 +529,7 @@ def _place(row, src_local, dst):
         with open(src_local, 'rb') as f:
             _ssh('mkdir -p "%s" && cat > "%s.part"' % (folder, dst), stdin=f)
     else:
-        import game_paths
-        src = game_paths.win_to_wsl(row['path']) if not str(row['path']).startswith('/') else row['path']
-        _ssh('mkdir -p "%s" && cp "%s" "%s.part"' % (folder, src, dst))
+        _ssh('mkdir -p "%s" && cp "%s" "%s.part"' % (folder, _src_on_archmagi(row), dst))
     got = _ssh('mv "%s.part" "%s" && sha256sum "%s"' % (dst, dst, dst)).split()[0]
     if got != row['sha256']:
         raise SaveFault('the copy at %s reads %s, not the save\'s %s' % (dst, got[:12], row['sha256'][:12]))
@@ -551,17 +556,14 @@ def _keep_committed(root, mod, row, local):
     if local is not None:
         row['durable'], row['durable_note'] = keep_durable(root, mod, row['save'], local)
         return
-    import game_paths
-    src = game_paths.win_to_wsl(row['path']) if not str(row['path']).startswith('/') else row['path']
+    src = _src_on_archmagi(row)
     import rmpaths
     scratch = Path(rmpaths.rm_str('scratch', 'range_saves_fetch'))
     scratch.mkdir(parents=True, exist_ok=True)
     tmp = scratch / (row['save'] + '.rws')
     try:
         with open(tmp, 'wb') as f:
-            out = subprocess.run(['ssh', ARCHMAGI, 'cat "%s"' % src], stdout=f, stderr=subprocess.PIPE, timeout=3600)
-        if out.returncode != 0:
-            raise SaveFault('Archmagi could not read %s: %s' % (src, out.stderr[-300:].decode('utf-8', 'replace')))  # cut-ok: error text
+            _ssh('cat "%s"' % src, stdout=f)
         if file_sha(tmp) != row['sha256']:
             raise SaveFault('the file at archmagi:%s does not match its manifest hash' % src)
         row['durable'], row['durable_note'] = keep_durable(root, mod, row['save'], tmp)
@@ -588,6 +590,14 @@ def copy_to(root, mod, who):
         elif row.get('machine') != 'archmagi':
             done.append('%s: SKIPPED, made on %s' % (row['save'], row.get('machine')))
             continue
+        else:       # read the source's hash on Archmagi before anything is placed: a rewritten file is not the save
+            src = _src_on_archmagi(row)
+            there = _ssh('test -f "%s" && sha256sum "%s" || true' % (src, src)).split()
+            if not there or there[0] != row.get('sha256'):
+                done.append('%s: SKIPPED, the file at archmagi:%s %s' % (
+                    row['save'], src, 'reads %s, not its manifest hash %s' % (there[0][:12], str(row.get('sha256'))[:12])
+                    if there else 'is missing'))
+                continue
         if not _committed(root, row):
             try:
                 _keep_committed(root, mod, row, local)

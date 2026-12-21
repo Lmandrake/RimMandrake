@@ -536,15 +536,24 @@ save: not a fingerprint, a def census, the plan, a scene's code, the shared harn
 - **test_each_change_writes_a_record**: first make, restage, added bay and rebuild each append a change with evidence,
   what, who and time; a dirty null before the save makes no standing save.
 - **test_manifest_lists_bays_with_place_and_landmark** and **test_adopt_records_a_sitting_save_and_keeps_it_for_people**:
-  a save made outside the range (a sitting's keeper save) is adopted with its hash, game, bays and change; `--durable`
+  a save made outside the range (a sitting's keeper save) is adopted with its hash, game, bays and change.
+- **test_every_adopt_keeps_the_committed_gzip_in_the_mod_folder_by_default**: every adopt (`adopt` and `adopt-sitting`)
   keeps a gzip in `<version>/range_saves/` when it is under 50 MB (danger: GitHub refuses large blobs, and each stays in
-  every clone). `copy <Mod>` keeps each standing save in two places on Archmagi and records both: the mod's durable home
+  every clone); a gzip at the limit is not written and `durable_note` says why. His words of 2026-12-21 (1:07 PM PST):
+  "You're keeping all these prepared savegames with the mods themselves so that if we return to them we start from
+  here, right?" A save adopted again with the same bytes and no copy gets its copy then.
+- **test_copy_writes_the_committed_gzip_of_a_save_that_lacks_it**: `copy <Mod>` writes the committed gzip of each
+  standing save that lacks it (a save on Archmagi is fetched over ssh and checked against its hash first), and keeps
+  each standing save in two places on Archmagi and records both: the mod's durable home
   (`rmpaths.rm_str('range_saves', <Mod>)` read on Archmagi, outside every clone) and ArchBig's saves folder, where the
   user loads it. A different file of the same name in ArchBig's folder is never overwritten: the copy is named
   `<save>_STANDING`. Each copy is read back and its sha256 must equal the manifest's, or the copy raises.
   A save marked pending is not copied: it waits for its rebuild. `adopt --native <path>` records the save's path on
   its own game's machine when `--file` is a local copy, and `scan <Mod> --save <S> --file <copy> --record` scans that
   copy and records against the manifest row (the hash must match).
+- **test_copy_skips_a_save_of_archmagi_whose_file_no_longer_matches_and_places_nothing**: before `copy <Mod>` places
+  a save of Archmagi anywhere, it reads the source file's sha256 there; a missing or rewritten file is SKIPPED with its
+  hash, and no copy is made under the standing name (seen 2026-12-21: RM_Range_DirectSun was rewritten on ArchSmall).
 - `adopt-sitting <Mod> --game <Game> --why "<the staging run>"` adopts every START save that a sitting staged for the
   mod in that game's saves folder (`SITTING_<Mod>_*.rws`, not `_AFTER`), with its scene (the name after `__`, or
   from `_sc_`) as its bay, and records a quiet scan of each; a save with an interferer is marked pending at once.

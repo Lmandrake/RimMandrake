@@ -127,6 +127,18 @@
           "who": "BENCH",
           "at": "2026-12-15T01:03:07-08:00"
         }
+      ],
+      "durable": "design/concepts/LeaningScrub/version/range_saves/RM_Range_LeaningScrub.rws.gz",
+      "durable_note": "committed gzip, 9.0 MB",
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/LeaningScrub/RM_Range_LeaningScrub.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/RM_Range_LeaningScrub.rws",
+          "sha256": "6d4c1cf8542077db0ef3bcaf2b3f024279af107553f2efcc05de906ca893090e",
+          "at": "2026-12-21T13:31:43-08:00",
+          "who": "BENCH"
+        }
       ]
     }
   ]
