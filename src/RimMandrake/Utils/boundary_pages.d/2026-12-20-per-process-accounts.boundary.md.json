@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-20-per-process-accounts/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_account_route.py"
+}
