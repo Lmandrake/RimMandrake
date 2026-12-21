@@ -2,7 +2,9 @@
 
 Code: `src/RimMandrake/Utils/account_route.py` (the route), `src/RimMandrake/Utils/claude_bounded.sh` (every launch
 reads it), `src/RimMandrake/Utils/account_actuator.py` (the plan's switch writes the route instead of
-`claude-account use`), `src/RimMandrake/Utils/account_live.py` (local readers see the route account as `live`).
+`claude-account use`), `src/RimMandrake/Utils/account_live.py` (local readers see the route account as `live`),
+`src/RimMandrake/Utils/account_plan_machines.py` and `account_plan.push_machines` (another machine: its switch
+writes its route, its account reads as its route, its guard runs there).
 Line: `RIMMANDRAKE_PER_PROCESS_CLAUDE_ACCOUNTS_SWITCH_ACCOUNTS_PER`, written 2026-12-20.
 Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_route.py`.
 
@@ -85,6 +87,12 @@ as before."
   (seat_restart's reset switch, keyed by its session: the restart waits for its next ended turn), one seat at a time:
   the next seat waits while a seat set before is still on its old window. A non-Conductor seat reads only `ready`
   from the switch; the Conductor reads all three modes as before.
+
+- **another-machine-switches-per-process.** The plan's switch of another machine (SteveDesktop,
+  `account_plan_machines.switch_machine`) writes the route there through the remote step and runs no
+  `claude-account use`; only a machine that refuses the route (no usable vault, or code with no route step) gets the
+  old `use`. The plan reads that machine's account as its route account when the route there can carry a process, else
+  as its login. Each pass also runs the route guard there (`guard_machine`).
 
 ## LIMITS
 

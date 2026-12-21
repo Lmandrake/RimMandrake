@@ -2525,7 +2525,7 @@ def dur(s):
 
 
 def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch=None, order=None, stop=None,
-                  kick=None, carry=True) -> dict:
+                  kick=None, carry=True, guard=None) -> dict:
     """Each machine of the plan gets the plan's decision for the account that it is on, from the readings of this pass.
     -> {machine: {ok, account, state, line}}. Never raises: a machine that could not be reached is said, and its own
     gate refuses new runs once its notice is older than NOTICE_FRESH_S. With `carry` (the pass that drives, as this
@@ -2536,8 +2536,9 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
     if send is not None:        # test seams for the notice: an act with no seam of its own does nothing
         none = lambda *a: (False, "no seam given")  # noqa: E731
         runs_of = runs_of or (lambda alias: (None, "no runs reader given"))
-        order, stop, kick = order or none, stop or none, kick or none
+        order, stop, kick, guard = order or none, stop or none, kick or none, guard or none
     runs_of, switch = runs_of or MS.machine_runs, switch or MS.switch_machine
+    guard = guard or MS.guard_machine
     order, kick = order or MS.order_machine, kick or MS.kick_machine
     stop = stop or (lambda alias, units, why: MS.stop_machine_runs(
         alias, units, why, per_ruling="RIMMANDRAKE_SWITCH_STEVEDESKTOP_PAST_A_RUN_THAT_ONLY_WAITS"))
@@ -2567,6 +2568,11 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
                          "COULD NOT LOOK: the notice did not reach %s (%s)" % (name, err)}
             if sw:
                 out[name]["switch"] = sw["line"]
+            if ok and account:      # the end of an account there, per process: only that account's runs stop
+                gok, gsaid = guard(m["ssh"], ((plan.get("numbers") or {}).get("account_end") or {}).get(
+                    "emergency_pct", 1))
+                if not gok:
+                    out[name]["guard"] = "COULD NOT LOOK: the route guard there: %s" % gsaid
             if carry and ok and n["state"] == "none":
                 kok, said = kick(m["ssh"])
                 out[name]["kick"] = said if kok else "COULD NOT LOOK: left_open_continue there: %s" % said

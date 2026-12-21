@@ -382,6 +382,48 @@ def t_one_seat_moves_at_a_time():
                                                              {"sessionId": "x"})["mode"] == RMODE.HOLD)
 
 
+def t_another_machine_switches_per_process():
+    n = "another-machine-switches-per-process"
+    import account_plan_machines as MS
+    import probe_result as PR
+    calls = []
+    real_run = MS.subprocess.run
+    MS.subprocess.run = lambda argv, **k: calls.append(argv) or subprocess.CompletedProcess(argv, 0, "switched", "")
+    try:
+        ok, said = MS.switch_machine("box-wsl", "box", "lukas", step=lambda a, args, t: (True, {"ok": True}))
+        check(n + ": the plan's switch of another machine writes its route and runs no `claude-account use`",
+              ok and "route" in said and not calls, (ok, said, calls))
+        ok, said = MS.switch_machine("box-wsl", "box", "steven", step=lambda a, args, t: (False, {"why": "no login"}))
+        check(n + ": a machine that refuses the route gets the old `claude-account use`", ok and calls
+              and "claude-account use steven --confirm box" in calls[-1][-1], calls)
+    finally:
+        MS.subprocess.run = real_run
+    real_read = AL.read
+    AL.read = lambda target=None, timeout=None, **k: PR.value({"live": "system"})
+    try:
+        got = MS.machine_account("box-wsl", step=lambda a, args, t: (True, {"route": {"account": "lukas"},
+                                                                            "usable": True}))
+        check(n + ": the plan reads the route account of that machine", got == ("lukas", None), got)
+        got = MS.machine_account("box-wsl", step=lambda a, args, t: (True, {"route": {"account": "lukas"},
+                                                                            "usable": False}))
+        check(n + ": a route there that cannot carry a process reads as its login", got == ("system", None), got)
+        got = MS.machine_account("box-wsl", step=lambda a, args, t: (False, "no route step there"))
+        check(n + ": a machine whose code has no route step reads as its login", got == ("system", None), got)
+    finally:
+        AL.read = real_read
+    world()
+    repo = HERE.parent.parent.parent
+    for args, want in (({"do": "route", "set": "lukas", "why": "t"}, lambda o: o["ok"] and o["route"]["account"] == "lukas"),
+                       ({"do": "route"}, lambda o: o["ok"] and o["usable"] and o["route"]["account"] == "lukas"),
+                       ({"do": "route", "set": "steven"}, lambda o: not o["ok"] and "no login" in o["why"])):
+        r = subprocess.run([sys.executable, "-", json.dumps(args)], input=MS.REMOTE_STEP, cwd=str(repo),
+                           capture_output=True, text=True, timeout=120)
+        got = [ln[len("REMOTE_STEP "):] for ln in r.stdout.splitlines() if ln.startswith("REMOTE_STEP ")]
+        out = json.loads(got[-1]) if got else {}
+        check(n + ": the remote step %s runs there and answers" % json.dumps(args), bool(got) and want(out),
+              (out, r.stderr[-300:]))
+
+
 def bounded(extra):
     """Run claude_bounded.sh with a fake claude that prints its environment; no scope (a fake systemd-run fails)."""
     b = TMP / "bin"
@@ -419,6 +461,7 @@ def main():
     t_a_process_is_counted_by_its_account()
     t_an_ending_account_stops_only_its_own()
     t_one_seat_moves_at_a_time()
+    t_another_machine_switches_per_process()
     print("%d FAIL" % len(FAILS) if FAILS else "ALL OK")
     return 1 if FAILS else 0
 

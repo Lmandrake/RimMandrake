@@ -29,11 +29,25 @@ SSH_DEADLINE_S = 120
 # budget: on stevedesktop-wsl over ssh took 4.0, 4.4, 6.7 and 16.8 s, measured 2026-11-24 with 8 Claude processes there)
 ACCOUNT_DEADLINE_S = 180
 
-def machine_account(alias):
-    """-> (the live account of the machine behind `alias`, None) or (None, why)."""
+def machine_account(alias, step=None):
+    """-> (the account NEW processes start on at the machine behind `alias`, None) or (None, why): its login, or the
+    route there when one names another usable account (design/specs/2026-12-20-per-process-accounts/boundary.md). A
+    machine whose code has no route step reads as its login, as before."""
     import account_live as AL
     ans = AL.read(target=alias, timeout=ACCOUNT_DEADLINE_S)
-    return AL.name_of(ans), AL.why_of(ans)
+    login = AL.name_of(ans)
+    if not login:
+        return login, AL.why_of(ans)
+    ok, r = (step or remote_step)(alias, {"do": "route"}, ACCOUNT_DEADLINE_S)
+    route = (r.get("route") or {}).get("account") if ok and isinstance(r, dict) and r.get("usable") else None
+    return route or login, None
+
+
+def guard_machine(alias, emergency_pct):
+    """account_actuator.route_guard on the machine behind `alias`, by its own code and readings: the detached runs of an
+    account at or under `emergency_pct` stop (stop_resume carries them on), and one seat window moves."""
+    ok, ans = remote_step(alias, {"do": "guard", "emergency_pct": emergency_pct}, SSH_DEADLINE_S)
+    return ok, (json.dumps(ans.get("guard")) if ok and isinstance(ans, dict) else ans)
 
 
 def send_notice(alias, n):
@@ -100,6 +114,19 @@ elif a["do"] == "probe":        # read only: the code there holds each function 
     has = {k: callable(getattr(mod, f, None)) for k, mod, f in (("order_runs", C, "order_runs"), ("stop", C, "stop"),
            ("kick_waiting", LOC, "kick_waiting"), ("store_runs", AE.Orders, "store_runs"), ("sr_kick", SR, "kick"))}
     out = {"ok": all(has.values()), "has": has, "echo": a.get("echo")}
+elif a["do"] == "route":        # the account new processes start on there (per-process accounts): read it, or set it
+    import account_route as AR
+    if a.get("set"):
+        bad = None if a["set"] == AR.login() else AR.vault_problem(a["set"])
+        out = {"ok": False, "why": bad} if bad else {"ok": True, "route": AR.write_route(a["set"], a.get("why") or "",
+                                                                                          by="plan")}
+    else:
+        r = AR.read_route()
+        out = {"ok": True, "route": r, "usable": bool(r) and AR.usable(r["account"]), "login": AR.login()}
+elif a["do"] == "guard":        # the end of an account there, per process (account_actuator.route_guard)
+    import account_actuator as ACT
+    g = ACT.route_guard(ACT.levelled(ACT.meter_now()), {"account_end": {"emergency_pct": a["emergency_pct"]}})
+    out = {"ok": True, "guard": g}
 elif a["do"] == "kick":         # the continuations that waited for the switch, and the runs a stop killed there
     import left_open_continue as LOC, stop_resume as SR
     out = {"ok": True, "said": "%s; %s" % (SR.kick(plan_dir=a["plan_dir"]), LOC.kick_waiting(plan_dir=a["plan_dir"]))}
@@ -157,9 +184,16 @@ def kick_machine(alias):
     return ok, (ans.get("said") if isinstance(ans, dict) else ans)
 
 
-def switch_machine(alias, name, account):
-    """Switch the machine behind `alias` (machine name `name`) to `account`: the switcher's own non-interactive verb,
-    which closes every Claude window there and relaunches its Fleet. -> (ok, its words)."""
+def switch_machine(alias, name, account, step=None):
+    """Switch the machine behind `alias` (machine name `name`) to `account`. First per process: the route there names
+    `account`, so new processes start on it and no window closes (design/specs/2026-12-20-per-process-accounts). Only
+    when that machine refuses the route (its vault of `account` cannot carry a process, or its code has no route step):
+    the switcher's own non-interactive verb, which closes every Claude window there and relaunches its Fleet.
+    -> (ok, its words)."""
+    ok, ans = (step or remote_step)(alias, {"do": "route", "set": account,
+                                            "why": "the account plan's switch of %s" % name}, SSH_DEADLINE_S)
+    if ok:
+        return True, "route: new Claude processes on %s start on %s; no window stopped" % (name, account)
     cmd = "PATH=$HOME/.local/bin:$PATH claude-account use %s --confirm %s" % (shlex.quote(account), shlex.quote(name))
     try:
         r = subprocess.run(SSH + [alias, cmd], capture_output=True, text=True, timeout=1800)  # budget: class=call
