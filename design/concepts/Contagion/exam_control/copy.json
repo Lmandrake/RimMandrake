@@ -1,10 +1,8 @@
 {
- "leaf": "touched_reads_early",
- "base_tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
- "base_sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
+ "leaf": "bodyprints_phased",
+ "base_tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+ "base_sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
  "by": "designer_stage.py exam-control",
- "strip": [
-  "the early state precedes any mutation"
- ],
- "at": "2026-12-10T11:00:55Z"
+ "strip": [],
+ "at": "2026-12-21T23:30:08Z"
 }

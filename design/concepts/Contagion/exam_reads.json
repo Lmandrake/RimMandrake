@@ -1,11 +1,11 @@
 {
  "schema": 3,
  "by": "exam_retake.py record",
- "at": "2026-12-10T11:53:28Z",
+ "at": "2026-12-21T23:34:10Z",
  "exam": {
-  "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-  "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-  "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f"
+  "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+  "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+  "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c"
  },
  "units": {
   "bloom_reads_sick": "081940dde3db36f8f108baaf7ae8d7d2b250da50b24d5b5f1d3727cba8e49acd",
@@ -25,7 +25,7 @@
   "bodyprints_phased": "5d1875566e269f64f895bfa775d6af3307e8f36413a735edd1c786b4ed83172e",
   "flora_flesh": "1f625aa440505e061738b576be3d51e86b2202940793b0bfe4d96444d90f9738",
   "cast_lives_here": "8cb25b57520f265f62fd50455940b75e63170e2fb46130cfa9d642a6d5f276fd",
-  "airborne_stats": "e0b2f9d0caadb9fdf2da1b1b8f8dc8cf0caef1a735a4345e5ff6dc4fb7757e4f",
+  "airborne_stats": "39e9c89961c4775e69df9eb2b2da9eb1ae899f4716f1042daf85eec35f3a909a",
   "settings_superb": "765d406c3c37d4fefd7049c38597e4ac88c4337a0292819f6339ae5e4fa5e087",
   "no_vanilla_forest": "ce0146883fecfa9709eb18a5e0e4149b1add4c20e58dc732ff543e212c026174",
   "no_magenta": "08eb8d209a1bd41efdd69249689d6b7f2e3b106f0b932831acfea9043eb3943f",
@@ -34,7 +34,7 @@
   "zhooliza_lives_here": "4b4be5a19b407255cfc3bde3b93a06fd4e808cec69deeb61c323956f7f79e6cb",
   "walk_red_lid": "d0596d3682180586fc0cfc83620d8f09c077b20b6e9c51b7e61655baa3cc8666"
  },
- "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
+ "shared": "129a7ad56931efb0ca93846c2dacb6cc3987a0675581c50ce2f87171b6a3c47b",
  "sheet_order": [
   [
    "",
@@ -315,402 +315,402 @@
  ],
  "scenarios": {
   "e1": {
-   "hash": "d257071bb699449e85c7ee2f3d8e5997d3f83a62fea746d9a2c154f00819ae84",
+   "hash": "1cea9e159ef6a687d1991f4fb6cc1933b9d5162e5127c4a026c7d4ede56a697f",
    "reads": [
     "bloom_reads_sick"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "e2": {
-   "hash": "8d5e1a37f62acc9e9fcb537bc9499b8655424133ccf4118fa3afc2ed10a8602b",
+   "hash": "6162dc7d2e3c6c6f2c268e8c92d14a09ecea1e87754e68306a493fc2c685935c",
    "reads": [
     "tells_then_burn"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "e3": {
-   "hash": "5d99a93c4aeb97d1f7a2e11c36abb00bb4e1577bd44387f67f3320ab94f54a2c",
+   "hash": "02622adeb6d9d42484e2be5a5b21118218ed670fbcf00463a10d6a27d2d72511",
    "reads": [
     "shelter_in_lead"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "e4": {
-   "hash": "8d0a2679cdd900a359e61baec87e3756e3b70332371b122a0b81ad98afe12b3a",
+   "hash": "9d92a71fd109942b0201de5f6ecdb82a220eabc49e0f0f5e17ffe41637da6ff7",
    "reads": [
     "one_dash_at_cost"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "e5": {
-   "hash": "d786c977c383c5ed68107f50f43dbde1cb54e0015aa5b7f154234e866fe32fba",
+   "hash": "b87dfe050464b337d0f4f523d6bf6263d9c113c03c7941e97d205b178fd3cc86",
    "reads": [
     "refuge_is_shade"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "e6": {
-   "hash": "a686411b1e7cd86beaae12c4176554016fb7626f838bbf4ee2557711765d5fa1",
+   "hash": "ec13774929dda5c861b7c16fa02c29c5f814be6954fd512d54ef2ea933b744fc",
    "reads": [
     "natives_take_burn"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "e7": {
-   "hash": "bf53a467bbe8a7eab69f4818a91a3cec8357f9a79eb4ef8cff7c4f7ea1f90864",
+   "hash": "ba9625388d65434002b49f8ea5811a0ccd13766eae299e222f52062c4e462c48",
    "reads": [
     "preburn_dive"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "e8": {
-   "hash": "66f8dbaac0e3ca584f8b8a0e8a5424e10c07becb9c2090da3daaa05e2d417771",
+   "hash": "b6cf3b18b3be060a186f26197054a8f105ad3c08a506e33c8493963ea731a110",
    "reads": [
-    "bloom_quiets_sundash"
+    "airborne_stats"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "e9": {
-   "hash": "ac83962f8061514b81c5d3da3933c8c25a6ebeaa8b1184181a209c45d6d28571",
+   "hash": "b804cf044c5b5bfd8db72da6e29b2f32c3e75e2f611e84d72ee90d2af64d110d",
    "reads": [
     "repulsor_warns_and_clears"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "e10": {
-   "hash": "b7fae8fff73417e5db9d109775840740694487f735daf80c323aedaab0dea868",
-   "reads": [
-    "touched_reads_early"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   }
-  },
-  "e11": {
-   "hash": "605eeadd988174916602a428088df999132f31fad05bf1d15270549f5c117ef0",
-   "reads": [
-    "mutations_both_ways"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   }
-  },
-  "e12": {
-   "hash": "89e5d395751661808b43b01ac14a524d2a22429bd59254e577992bf7c5f89114",
-   "reads": [
-    "sunbeam_arrest_treats"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   }
-  },
-  "e13": {
-   "hash": "048f934b9fa197ab4bb5f16793587310cfa9bd0e93b068b27bc1444bcbc5cf29",
-   "reads": [
-    "unfinished_malformed"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   }
-  },
-  "e14": {
-   "hash": "97f419dc7086c0650c9b89b26066e1cdc8b933fb8b049c3cd65dbfde8d6e7244",
-   "reads": [
-    "genome_brings_tissue"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   }
-  },
-  "c1": {
-   "hash": "b159b085be96c5fe64c15f4174ebbb3fa858d40f7f6f8d816b584389e0862024",
-   "reads": [
-    "one_dash_at_cost"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   }
-  },
-  "c2": {
-   "hash": "6694557e5d2d2757805e14ea817c9de377e9dcb3eaa292be82bc09470da0f6a5",
-   "reads": [
-    "refuge_is_shade"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   }
-  },
-  "c3": {
-   "hash": "e72bbf4b9f52ee35c383fb3ab6ad6fd4278fdbe145a31bbc83ef22f3cb8443ce",
-   "reads": [
-    "shelter_in_lead"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   }
-  },
-  "c4": {
-   "hash": "ae01027d470953117dedffcfa2e9925c1afb1a0bc362fe484327b50219da829d",
-   "reads": [
-    "genome_brings_tissue"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   }
-  },
-  "c5": {
-   "hash": "2a103bb2f6fed31f2c81c06b9d82c506fbffbe1d5ab9413a0a1e3d9b6d6c626e",
+   "hash": "08ec9d66fe8eea46be91d8fd92b82ac0905da1a933eab0ff03c036f773518ca1",
    "reads": [
     "settings_superb"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+    ]
+   }
+  },
+  "e11": {
+   "hash": "43a9b42680ed2658ad8b454eb361ff80949614867770f6516e5f2f41444b23fc",
+   "reads": [
+    "sunbeam_arrest_treats"
+   ],
+   "verdicts": {
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
+    "readers": [
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+    ]
+   }
+  },
+  "e12": {
+   "hash": "c20a0f5e00404b23b3063a2fa69eecec08a640968d1c413bcc29f34cfcb0479b",
+   "reads": [
+    "genome_brings_tissue"
+   ],
+   "verdicts": {
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
+    "readers": [
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+    ]
+   }
+  },
+  "e13": {
+   "hash": "6a393ec431cd3de72ba29ce0ff7c6111ab6b193062ad552c1a53123413ab30d7",
+   "reads": [
+    "cast_lives_here"
+   ],
+   "verdicts": {
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
+    "readers": [
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+    ]
+   }
+  },
+  "e14": {
+   "hash": "f177cf2bfb1a96d1a7d4a7734c2992acf9b7799c2e1b036b0b49c137e286bcb0",
+   "reads": [
+    "bodyprints_phased"
+   ],
+   "verdicts": {
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
+    "readers": [
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+    ]
+   }
+  },
+  "c1": {
+   "hash": "44aa9a9d3bdf10463b48ca802a49b52b2c4aa4eaaf4f7ad4cc6d85548dc01c36",
+   "reads": [
+    "refuge_is_shade"
+   ],
+   "verdicts": {
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
+    "readers": [
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+    ]
+   }
+  },
+  "c2": {
+   "hash": "1902a81c5da6359c3654df6d067b021474c1444d813da35b47f8e0cbcc1f92e5",
+   "reads": [
+    "shelter_in_lead"
+   ],
+   "verdicts": {
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
+    "readers": [
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+    ]
+   }
+  },
+  "c3": {
+   "hash": "670577486f7c29333f6af692455be6e221b2345c01d36e339bb1738302a70690",
+   "reads": [
+    "one_dash_at_cost"
+   ],
+   "verdicts": {
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
+    "readers": [
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+    ]
+   }
+  },
+  "c4": {
+   "hash": "ec342acc190ef62ea532661d3fb92cb7a06f82d18fcaecd32ef3787374923100",
+   "reads": [
+    "sunbeam_arrest_treats"
+   ],
+   "verdicts": {
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
+    "readers": [
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+    ]
+   }
+  },
+  "c5": {
+   "hash": "6f3ff75e7023501747a99782f21c7e8501d8182651ade947b735afdb5d3c3105",
+   "reads": [
+    "genome_brings_tissue"
+   ],
+   "verdicts": {
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
+    "readers": [
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   },
   "c6": {
-   "hash": "97583b00fa27c45d539ca1b210f0ac2d11d9069145b6d4f3e4f131439f4481a9",
+   "hash": "f8bbe846698acfbc3fde10989b2b702828400383ecb87f5a6df88c6c51d28c96",
    "reads": [
-    "touched_reads_early"
+    "bodyprints_phased"
    ],
    "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
+    "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
+    "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
    },
    "right": true,
    "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+    "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+    "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3",
+    "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
     "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+     "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+     "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
     ]
    }
   }

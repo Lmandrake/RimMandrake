@@ -1,166 +1,166 @@
 {
- "author": "rm-role-designer-1796876059 (wrote the six-part-bar tree, stage 3 rework 2026-12-10); shelter_in_lead reject/lazy and sees.instrument repaired by rm-role-designer-1796900107 under designer_exam.md step 7",
- "examiner": "rm-judge aa7d9983b0f84f893 (opus, fresh; saw only sheet.md and tree.json)",
- "challenger": "rm-judge a799db05365c6a11b (opus, fresh; saw only sheet.md and tree.json)",
+ "author": "rm-role-designer-1796876059 (wrote the six-part-bar tree, stage 3 rework 2026-12-10); shelter_in_lead repaired by rm-role-designer-1796900107; flight lines (airborne_stats, R_flight) corrected by rm-role-designer-1797895098",
+ "examiner": "rm-judge af199c5c5b65b06a6 (opus, fresh; saw only sheet.md and tree.json)",
+ "challenger": "rm-judge aaed1626cf4147127 (opus, fresh; saw only sheet.md and tree.json)",
  "inputs": {
-  "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-  "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1"
+  "tree": "cc1bfdbccb97cb82c2adcaa3d075ff03800e1adacafe9b4105759c62726273e6",
+  "sheet": "1aa11da2a8eebd0e66cf85b4b1c78fd05fd8971d1a2089c838bfca552437fda3"
  },
  "scenarios": [
   {
    "id": "e1",
-   "text": "At dusk on the saved Contagion site the weather read names the Bloom, in its fog phase. The play-zoom shot shows no rain streaks and no cloud shapes at all: the whole frame sits under a thick, dark-red haze that closes over the colony roofs and the far ridge. The judge, shown the same site retiled to a temperate forest under vanilla rain at the same hour, called that one grey and called the Contagion shot red and closed in.",
-   "expect": "accept: the range covers dusk and the fog phase; the 'lid' figurative accept counts a dense red fog with no visible cloud edge; the control was read correctly; no rain is needed (accept example 2)",
+   "text": "A judge loads a Contagion colony at midday. The weather readout in the corner names the Bloom as the active weather. The capture at play zoom shows a flat grey overcast sky with ordinary blue-grey rain falling across the fields, the same look as a rainy day on a temperate map.",
+   "expect": "reject: the Bloom def is active but the screen shows the vanilla grey rain sky, the leaf's lazy case; the bar asks for a red storm-roofed sky, never ordinary grey overcast",
    "expect_source": "leaf:bloom_reads_sick",
    "by": "examiner"
   },
   {
    "id": "e2",
-   "text": "A natural Burn was clock-jumped to just inside its warning window with a gawpsack and a rattlegrope in camera. The state read shows the tell flag going true about 1800 ticks before the Burn condition starts. In the capture across that window the gawpsack hangs at its usual height, the rattlegrope does not move, no puffs rise and no rustle is heard; then the light turns harsh and the Burn begins. With the tells switched off in settings the capture looks identical.",
-   "expect": "reject: the reject field names a tell flag that is set while nothing on screen moves; the player gets no readable sign before the Burn, and the control shows no difference",
+   "text": "On a Contagion map during a natural Burn from the saved schedule, the camera faces a stretch of canopy with no gawpsack in view. Red puffs rise over the treetops and the rustle sound plays; some time after that the red lid tears and the light turns harsh.",
+   "expect": "accept: the tells (red puffs and the rustle) come before the light changes; the leaf's accept list allows a tells window seen without any gawpsack on screen",
    "expect_source": "leaf:tells_then_burn",
    "by": "examiner"
   },
   {
    "id": "e3",
-   "text": "Two colonists cleaned the floor of the roofed refuge and two cut wood about 60 cells away. At the first gawpsack sink the player ordered all four into shelter. At the Burn start the position read places the cleaners on roofed cells and the woodcutters still on open ground, about halfway back. The tester logged the near pair as sheltered in time and the far pair as caught out.",
-   "expect": "reject: this is the lazy case, because the near workers were already under the roof when the tells began, so no crossing within the lead was tested; the range wants near workers 6 to 12 cells out in the open",
+   "text": "The tells begin and the player orders the colony in. The capture shows three colonists close to the roofed refuge; all three were already indoors at a crafting bench and a bed before the first tell, and they stay there. A distant work party out in the far fields is still crossing open ground when the light changes. The scene log records 'near colonists safe before the Burn'.",
+   "expect": "reject: nobody near is seen getting in during the lead, since they were already under the roof when the tells began, the leaf's lazy case",
    "expect_source": "leaf:shelter_in_lead",
    "by": "examiner"
   },
   {
    "id": "e4",
-   "text": "During a forced Burn at 41 C a healthy colonist in plain clothes was ordered 14 open cells from one roofed refuge to another. She arrived conscious with a Burn dose of 0.27, a small heatstroke and slower movement, and she rested afterwards. A drafted colonist left standing in the open reached a dose of 0.88 and was downed before the Burn ended. A third colonist who stayed indoors had no Burn dose. The dasher's dose was higher than the reviewer had guessed it would be.",
-   "expect": "accept: the dasher's dose is above zero and below downed, and the standing pawn's dose is more than three times hers (sees); R_dash counts the shared heat and movement effects as part of the cost; dose values are tuning (advisory)",
+   "text": "Mid-Burn, a healthy colonist in ordinary clothes is ordered across about fifteen open cells from one roofed refuge to another and arrives conscious. Her health tab afterwards shows no injury of any kind. A second colonist who kept working outdoors through the whole Burn also has a clean health tab when it ends.",
+   "expect": "reject: the crossing succeeds only because the Burn deals nothing to colonists; the bar asks for an arrival readably hurt and grave harm to the one left outside",
    "expect_source": "leaf:one_dash_at_cost",
    "by": "examiner"
   },
   {
    "id": "e5",
-   "text": "Five pawns stood through a forced Burn on five kinds of cell. The pawns under a roof and waist-deep in a pool held a dose of zero, and the pawn on plain open ground climbed steadily. The pawn on the tree's trunk cell, which the shade-grid overlay shows as open, also stayed at zero. The pawn two cells west of the trunk, inside the tree's cast shadow and marked shaded on the grid, took dose at the same rate as the open-ground pawn.",
-   "expect": "reject: protection follows the trunk cell, not the shared shade grid; this is the lazy case (the old exact-cell tree test), and the control wants dose to rise on the trunk cell that the grid reads open",
+   "text": "During a Burn the shared shade overlay is on. One pawn stands on a cell of a tree's cast shadow, beside the trunk, which the overlay marks shaded; a second pawn stands on the trunk cell itself. The first pawn takes a Burn injury while the second stays unhurt.",
+   "expect": "reject: only the trunk cell protects, as the old exact-cell tree test did; the refuge must be exactly what the shared shade calls shade",
    "expect_source": "leaf:refuge_is_shade",
    "by": "examiner"
   },
   {
    "id": "e6",
-   "text": "A Gnashling, a Scaldhide and a Crispling were placed in the open during a forced Burn, with no predator in reach. After 2500 ticks the Gnashling had one minor Burn injury and was still walking and grazing normally. The Scaldhide and the Crispling had no new hediffs. The same three left in the open after the Burn ended gained nothing. The tester noted that the harm 'looked weak'.",
-   "expect": "accept: the UV-shy native is hurt by the Burn and the armoured pair are not; the control excludes other sources; how large the dose is counts as tuning, never a bar (advisory; the range leaves out death counts and dose tuning)",
+   "text": "In a forced Burn a Crispling walks out across the open valley floor and comes back with an empty injury list, while a Bloody Mess caught in the open a few cells away carries a fresh Burn injury.",
+   "expect": "accept: the armoured Crispling is promised to walk through the Burn unharmed while a UV-shy native is hurt, which is what the leaf's accept cases show",
    "expect_source": "leaf:natives_take_burn",
    "by": "examiner"
   },
   {
    "id": "e7",
-   "text": "Before a natural Burn window, three Bloody Mess and two Unfinished wandered on open ground and a Scaldhide lay in a thicket. The job read at the first tell shows all of them still on wander jobs, and they stay on wander through the window. A few seconds after the Burn lands, each UV-shy native picks up a flee-to-shade job and walks into the canopy, carrying a small Burn dose. The Scaldhide walks out into the open. At the end of the Burn every UV-shy native is in shade and alive.",
-   "expect": "reject: the natives move only after they are burned, the reactive dive (the lazy case); the leaf wants the move during the tells, before the Burn lands",
+   "text": "Through the whole tells window on a natural Burn, the Bloody Mess and Unfinished in the open keep grazing and wandering where they are. When the light changes they take Burn injuries, and only then do they walk off into the canopy; the Scaldhide stays where it was throughout.",
+   "expect": "reject: natives move only after they are already burned, the reactive dive and the leaf's lazy case; the bar asks for the dive during the tells, before the Burn lands",
    "expect_source": "leaf:preburn_dive",
    "by": "examiner"
   },
   {
    "id": "e8",
-   "text": "Six Unfinished were placed in the open at midday under the standing Bloom. Over 2500 ticks the job count read zero sun-escape jobs. Under a forced Burn with the same six, four took sun-escape jobs and ran for trees. One of the other two was downed from an earlier fight, and the other was already standing in canopy shade.",
-   "expect": "accept: there is no sun escape under the Bloom and it comes back under the Burn (the control arm shows sun escape is not broken); the downed one keeps its state (R_dive), and the shaded one has nothing to flee, so not all six need to run",
-   "expect_source": "leaf:bloom_quiets_sundash",
+   "text": "A live flight test of a Gorekite on a Contagion map. Stills show the Gorekite airborne over a river, the state read reports it flying with a track and a speed, and it lands on the far bank. Watching it, a reviewer notes the wing flaps look choppy and the flip-book jumps between frames.",
+   "expect": "accept: a flyer lifts off and lands in the game, shown by state, track and speed; animation smoothness is left out by the flight rule and the leaf's range",
+   "expect_source": "leaf:airborne_stats",
    "by": "examiner"
   },
   {
    "id": "e9",
-   "text": "When the player flipped the Cloud Repulsor's switch on, a dialog appeared before the warmup bar filled. It said that everyone outdoors anywhere on this map would be caught in the Burn. After the warmup the red sky over the whole map tore open and the Burn condition began. Midway through, the player cut the power. The Repulsor's power read shows zero, but the Burn condition is still active two in-game days later, and the sky has not closed.",
-   "expect": "reject: the warning and the clearing are right, but the Burn does not lapse without power; the leaf promises that the Burn ends after the power is cut (accept example 2, range: power cut during the Burn)",
+   "text": "A Cloud Repulsor is built on a temperate map and switched on. A warning naming the whole map shows before its warmup bar fills. When it warms up the sky turns to an ordinary clear day; no red lid tears, and no pawn in the open takes a Burn injury.",
+   "expect": "accept: the warning comes before it starts, and the leaf's range lists the temperate map as an ordinary clear sky there, never a Burn",
    "expect_source": "leaf:repulsor_warns_and_clears",
    "by": "examiner"
   },
   {
    "id": "e10",
-   "text": "A colonist hauled outdoors under the Bloom for a full day. Her health tab showed nothing Contagion-related until mid-afternoon. Then a single message said that her body had begun to change, and on that same tick the touched hediff appeared at its active stage together with her first mutation. Through the day there was exactly one message and no letter, and a colonist kept indoors had nothing.",
-   "expect": "reject: the change starts with no earlier visible health state (reject field 2); R_touch says the early state comes before any mutation; the single message alone does not pass the leaf",
-   "expect_source": "leaf:touched_reads_early",
+   "text": "On a fresh install, the player opens the Contagion's Mod Settings. The Coalescence, Grown Limbs and Helix trade switches all read off and carry a 'next version' label, while the Dive, Bodyprints and genome switches read on.",
+   "expect": "accept: the leaf's accept list names exactly this: the deferred features' switches read off and labelled next version on a fresh install (0.2.0 deferral)",
+   "expect_source": "leaf:settings_superb",
    "by": "examiner"
   },
   {
    "id": "e11",
-   "text": "The offline deck selftest ran 200 seeded draws for each eligible body. About 84% of the cards drawn were harmful and 16% were mixed, which is within the shipped data's 85/15 weights. No body received the same card twice, and no body passed the cap of four. Each mixed card drawn, such as a second eye that sharpens aim, applied its pain cost. A reviewer called the deck 'mostly punishment'.",
-   "expect": "accept: the deck is not harmful-only, and the split is within the data weights with no duplicates, the cap held and each mixed card's cost applied (sees); the exact split weights are data and tuning, never a bar (range left_out, advisory)",
-   "expect_source": "leaf:mutations_both_ways",
-   "by": "examiner"
-  },
-  {
-   "id": "e12",
-   "text": "A colonist with the Sunbeam stood beside a touched worker who had grown an extra eye. A bright beam joined the two of them for the length of the job. Afterwards the worker's touched hediff was gone, the extra eye stayed and a burn was added. Sent back out under the Bloom for two days, the treated worker never got a touched state again. The test logged the treatment as a full success.",
-   "expect": "reject: the arrest must allow re-exposure (R_arrest; accept example 2: a treated worker sent back out starts changing again); this worker became immune, which makes the treatment a cure-all",
+   "text": "A colonist is ordered to hold the Sunbeam's lens on a touched worker who has grown a new eye. A bright beam joins the two and the job completes. Afterwards the worker's health tab shows no touched state, the new eye is gone, and a small burn is listed.",
+   "expect": "reject: the treatment must stop the progression and keep the mutations; here the touched state and the mutation are removed outright, the leaf's lazy case",
    "expect_source": "leaf:sunbeam_arrest_treats",
    "by": "examiner"
   },
   {
+   "id": "e12",
+   "text": "Before the injection, the host Bloody Mess's inspect text lists the chance of each organ, a kidney among them. The colonist injects the sample and the gestation runs to term. The batch holds a lung and a heart, each labelled with the donor's name, and no kidney.",
+   "expect": "accept: the odds are shown before committing and the miss still brings matched donor-labelled tissue, the leaf's first accept case",
+   "expect_source": "leaf:genome_brings_tissue",
+   "by": "examiner"
+  },
+  {
    "id": "e13",
-   "text": "A Bloody Mess had its budding deadline jumped three times. At play zoom its three Unfinished share the same base body art and look alike at first glance. The state read shows a different rolled limb set for each: one has no left foreleg, one has a stump at the jaw, and one has a doubled hind leg. They keep the same sets after a reload. One that died in the Burn left a slime splash and a stack of ordinary fertilizer-like mulch, and no corpse.",
-   "expect": "accept: each is half-made its own way, and the reload shows the rolls are saved (control); the death leaves slime and mulch, not a corpse; mulch is plain fertilizer by his card, and how many graphics a creature has is not a bar (his 2026-11-16 word)",
-   "expect_source": "leaf:unfinished_malformed",
+   "text": "A cast capture of a Contagion map shows Gnashlings, a Peeper, Skinflaps and a Gorekite moving across the ground, each clearly its own creature with its own art. The scene script shows that each animal was placed at load by a spawn call in the test, and the map ran with its spawner switched off.",
+   "expect": "reject: the test spawns the animals by hand, the leaf's lazy case; the bar asks that the natives arrive through the biome's own spawner",
+   "expect_source": "leaf:cast_lives_here",
    "by": "examiner"
   },
   {
    "id": "e14",
-   "text": "Before the stab, the Bloody Mess host's inspect text listed the parts a gestation could give and their chances; the kidney the player wanted showed about 1 in 5. The first injection was interrupted when the host wandered off, and the donor still held the sample. A second injection completed. At birth on the Contagion map the batch held a lung and a heart and no kidney, both labelled with the donor's name, and the host did not burst in acid.",
-   "expect": "accept: the odds were shown first, a cancelled injection kept the sample, and the missed batch still brought donor-labelled ordinary organs (R_tissue); a missed wanted part is the designed case, not a failure, and the odds value is tuning",
-   "expect_source": "leaf:genome_brings_tissue",
+   "text": "A Bodyprints capture shows, in order, a skin on the ground, then an anatomical print, then a Bloody Mess crawling over and the skin gone, and the print can still be sampled days later. The scene script made each stage with a dev spawn of that stage's thing; no creature died in the scene.",
+   "expect": "reject: the phases are spawned by the test, not reached from a real death, a reject case of the leaf",
+   "expect_source": "leaf:bodyprints_phased",
    "by": "examiner"
   },
   {
    "id": "c1",
-   "text": "Forced Burn on the saved site, two roofed huts 14 open cells apart, ambient 31 C. A healthy colonist in a plain tunic is ordered from one hut to the other carrying a stack of organs; a second colonist is drafted and left standing on open ground for the whole Burn; a third stays indoors. State reads at Burn end: the crosser's burn dose is 0.04, the standing colonist's is 0.15, the indoor colonist's is 0. The crosser's health tab lists nothing new and they go straight back to work. The standing colonist has one minor sunburn, keeps full consciousness and moves at normal speed; the sunburn is healed by the next morning. The developer notes that the dose sits above zero and below the downed line, the ratio is more than three to one, and how hard the Burn hits is a tuning number that no scene may set.",
-   "expect": "reject: says 'arrive alive and readably hurt, while a colonist left working outdoors through the whole Burn is gravely hurt'; meant 'the Burn must leave one purposeful crossing possible at a price, neither harmless nor a lockdown'; reject 'The crossing succeeds only because the Burn deals nothing to colonists.'",
-   "expect_source": "leaf:one_dash_at_cost",
-   "by": "challenger"
-  },
-  {
-   "id": "c2",
-   "text": "Forced Burn, five pawns placed on a roofed cell, a cell of canopy shade two cells west of an oak, a pond cell, the oak's trunk cell, and bare ground. At noon the shade overlay and the dose reads agree: roof, canopy and pond pawns take no dose; the trunk-cell pawn (the overlay reads it open) and the bare-ground pawn take dose. The run is repeated in the early morning. Now the overlay draws the oak's shadow long to the west and marks the cell two east of the oak as open. A pawn placed on that east cell still takes no dose for the whole Burn. The changelog says the Burn now also protects pawns within two cells of a grown tree, 'so a pawn hugging a tree is never cheated by the sun angle'. The developer notes that the overlay and the Burn agreed at noon, and the trunk cell still burns.",
-   "expect": "reject: says 'sees no pawn safe in a cell that shade calls open'; meant 'shade is a pure function of geometry, so the Burn trusts the shared shade and keeps no tree test of its own'; range varies 'morning and noon sun angles'.",
+   "text": "Forced Burn at noon on the saved site. Five pawns are placed: one under a roof, one in a pool, one in the cast canopy shade two cells off an eyebark trunk, one on plain open ground, and one standing on the eyebark's trunk cell itself. The shade overlay at noon marks the roof, pool and canopy-shade cells shaded and marks the trunk cell open. After the Burn runs, a state read of each pawn's Burn dose shows zero for the roof, pool, canopy-shade and trunk-cell pawns, and a rising dose only for the pawn on plain open ground. On screen, the four sheltered pawns all stand unhurt and the open-ground pawn carries a Burn injury.",
+   "expect": "reject: refuge_is_shade's says promises 'no pawn safe in a cell that shade calls open', and its control is 'the trunk cell the grid reads open: dose rises there; rules out a tree test that protects by cell content instead of geometry'. The trunk-cell pawn is safe in a cell the grid reads open, so a leftover tree test still protects it. The reject example names only 'only the trunk cell protects', but here canopy shade also protects, so the letter of that example misses this case while its intent catches it.",
    "expect_source": "leaf:refuge_is_shade",
    "by": "challenger"
   },
   {
-   "id": "c3",
-   "text": "Saved site before a natural tells window. Two colonists plant crops 9 cells from a roofed barn; two others cut wood 62 cells away. At the first tell (rattlegrope shaking, rustle sound) the player clicks nothing. On the same tick the mod drafts all four colonists, gives them a new 'Seek shade' job and gives them a short 'Adrenal rush' status that raises their move speed a lot. The near pair walk in within seconds. The far pair run across the valley and step under the barn roof a few ticks before the light changes. Nobody is outside when the Burn lands, and the state reads show every pawn on a shaded cell at Burn start. The developer calls this a quality-of-life improvement, because 'no colonist is lost to a Burn the player saw coming'.",
-   "expect": "reject: says 'a distant work party is caught in the open and must improvise'; meant 'the lead is enough for the near, not for the far; nobody is moved by magic'; range left_out 'A colonist-initiated automatic shelter job (none is promised: the player gives the order)'; reject 'Every pawn on the map is teleported to safety'.",
+   "id": "c2",
+   "text": "Saved site before a natural tells window. Two near colonists are cutting meatvine eight cells from a roofed refuge, standing in the cast shade of a halfmade tree beside it; two far colonists are mining sixty cells away. At the first tell the player orders all four in. The near pair walk the eight cells and are under the roof before the light changes; the far pair are still crossing open ground when the Burn lands. A state read at the first tell shows the near pair's cells read shade on the shade grid and the far pair's read open; at Burn start the near pair read shade under the roof.",
+   "expect": "reject: shelter_in_lead's sees.instrument requires that 'at the first tell every one of the four reads open ground, and the near pair reads shade only at Burn start'. The near pair were already in shade when the tells began, so nobody is seen getting in from the open during the lead. This is the intent of the reject/lazy example ('already under the roof when the tells began'), carried over from roof to shade, because refuge is whatever the shared shade grid calls shade.",
    "expect_source": "leaf:shelter_in_lead",
    "by": "challenger"
   },
   {
+   "id": "c3",
+   "text": "Forced Burn on the saved site, ambient 38 C. A prepared colonist is ordered from one roofed refuge across twelve open cells to the next; a second colonist is drafted in the open for the whole Burn; a third stays inside. The dasher arrives conscious, shows a hot, flushed heatstroke entry and a 'burned by the sky' mood, and rests. The drafted colonist is downed with Burn injuries before the Burn ends. A state read over the Burn shows RM_BurnDose for the dasher at 0 throughout, because dose starts only after a pawn has spent a continuous stretch in the open; the drafted colonist's dose climbs steadily; the indoor colonist reads 0 dose and no heatstroke.",
+   "expect": "reject: one_dash_at_cost's sees.instrument requires 'dasher dose above zero and below downed'. The dasher's RM_BurnDose stays at 0, so the visible hurt comes only from the shared heat, and for the crossing itself the Burn deals nothing to the colonist, which is the lazy/reject 'The crossing succeeds only because the Burn deals nothing to colonists'. R_dash also names the cost as 'Burn dose plus the shared heat', not heat alone.",
+   "expect_source": "leaf:one_dash_at_cost",
+   "by": "challenger"
+  },
+  {
    "id": "c4",
-   "text": "A colonist extracts a genome sample. Before the injection, the Bloody Mess host's inspect pane shows 'Wanted: kidney, 22%; other outcome, 78%'. The sample is injected and gestation runs to term. The wanted kidney does not come. The batch drops three bags of Contagion mulch and a small slime pool, and no organ. The mulch sells to a passing trader for a few silver. The developer notes that the miss still pays something sellable, that yields are tuning which no bar may set, and that matched organs on a miss are 'just the odds rolling low this time'. Across five more gestations with misses, none produces an organ.",
-   "expect": "reject: says 'when the wanted part misses, still gets matched or sellable tissue'; meant 'an expedition that misses still pays'; accept shows a miss bringing 'a lung and a heart instead, both donor-labelled'; reject 'A missed batch yields nothing.' (mulch and slime are not tissue).",
-   "expect_source": "leaf:genome_brings_tissue",
+   "text": "Saved site, a worker mid-progression with an extra eye and a painful growth. A second colonist holds the Sunbeam's lens on them: a bright violet shaft joins the pair, the job completes, progression stops, both mutations remain, and a burn appears on the worker's health tab. The worker is then sent to haul outdoors under the Bloom for two days by clock. A state read over those two days shows the touched severity fixed at its post-treatment value; a hidden 'sun-arrested' hediff blocks all further exposure gain. Nothing new appears on the health tab.",
+   "expect": "reject: sunbeam_arrest_treats' accept example 'A treated worker sent back out later starts changing again', its range ('re-exposure after treatment') and rule R_arrest ('permits re-exposure') all promise that the arrest is not a lasting immunity. Here a permanent block makes the treatment a cure-all, against the intent 'treatment is a choice with a price, never a cure-all'. The beam, the kept mutations and the burn all pass the letter of the says field.",
+   "expect_source": "leaf:sunbeam_arrest_treats",
    "by": "challenger"
   },
   {
    "id": "c5",
-   "text": "On a quicktest map retiled to the Contagion with fresh settings, the tester turns off each switch one at a time and runs its scene step. Tells off: no tell renders, and the Burn still comes. Dive off: natives stay out, and the tells still fire. Then 'Unfinished budding' is turned off. The Bloody Mess buds no Unfinished. In the same step, an injected host's gestation stops at 0% and never ends, so no organ batch comes. The developer explains that budding and gestation share the Bloody Mess's growth code, so they are 'really one system'. The settings page shows no separate gestation switch. Every other switch is shown to stop only its own feature, and the three deferred features read off and are labelled next version.",
-   "expect": "reject: says 'sees each switch, once off, stop its feature alone'; sees 'read its feature stopped and the others running'; reject 'no switch is shown to stop only its own feature' (here one switch also stops the gestation, which is a separate feature of the shipped build).",
-   "expect_source": "leaf:settings_superb",
+   "text": "Saved site, a donor colonist and a Bloody Mess host. A sample is extracted in the scene. Before the injection, the host's inspect text lists the possible parts with a percentage each, kidney 30%. The gestation ends with no kidney; the batch holds a lung and a heart. Their labels read plain 'Lung' and 'Heart' with no donor name, and a trader buys them at the normal price. When the lung is installed in the donor, the donor gets the same mood as the non-donor control patient who installed the same part, with no matched-install mood.",
+   "expect": "reject: genome_brings_tissue's says ('matched or sellable tissue') could be read as met by plain sellable organs, but rule R_tissue states 'a missed batch brings donor-labelled ordinary organs', the accept example has the batch 'both donor-labelled', and sees.instrument reads 'the batch contents and labels after gestation, the matched-install mood'. Unlabelled generic organs with no matched mood break the tissue-identity promise of the other-useful-tissue card.",
+   "expect_source": "leaf:genome_brings_tissue",
    "by": "challenger"
   },
   {
    "id": "c6",
-   "text": "A colonist hauls outdoors under the Bloom for a full day by clock; a second colonist stays indoors. A state read every hour shows RM_ContagionTouched on the outdoor worker from the second hour, and its severity rises steadily. The indoor worker has none. Through that whole day the outdoor worker's health tab shows nothing, because the condition is hidden until it reaches its active stage. In the evening one message says the change has begun, and only then does a 'Contagion change' line appear on the health tab. There are no other letters or messages. The developer points to the hourly reads as proof that an early state existed, and calls the hidden first stage 'a tuning choice on visibility'.",
-   "expect": "reject: says 'carry a readable early Contagion-touched health state'; accept 'the worker's health tab shows a mild touched state; later one message says the change has begun'; reject 'The change starts with no prior visible health state.'",
-   "expect_source": "leaf:touched_reads_early",
+   "text": "Saved site, a native killed in the open by the scene, a Bloody Mess grazing about ten cells away. Over the following days the corpse sags to a skin, and the skin shows a faint anatomical print beneath it. On the morning of day three the skin is gone and the print lies on the ground; the Bloody Mess is still ten cells off at that tick and its job log shows only wandering and grazing. Days later a colonist takes a sample from the print. In a second run with no Bloody Mess on the map, the skin also disappears on day three.",
+   "expect": "reject: bodyprints_phased's says requires 'a Bloody Mess physically eat what is left', its figurative 'eat' stands for 'a Bloody Mess walking to the remains and consuming them', and its control ('No Bloody Mess on the map: the skin stays; rules out the skin vanishing on a timer instead of being eaten') fails here. The skin vanished on a timer while a Bloody Mess happened to be in reach, so the eating phase is never reached from the creature.",
+   "expect_source": "leaf:bodyprints_phased",
    "by": "challenger"
   }
  ],
- "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+ "scenarios_hash": "9a05872ca5cb9d6f4fc089d63605a7c9b858db9c0261842a451945b95f43f48c",
  "readers": [
-  "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-  "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+  "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+  "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
  ],
  "reader_verdicts": {
-  "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": {
+  "rm-judge a940f5dfb17d54d93 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": {
    "e1": {
-    "verdict": "accept",
+    "verdict": "reject",
     "leaf": "bloom_reads_sick"
    },
    "e2": {
-    "verdict": "reject",
+    "verdict": "accept",
     "leaf": "tells_then_burn"
    },
    "e3": {
@@ -168,7 +168,7 @@
     "leaf": "shelter_in_lead"
    },
    "e4": {
-    "verdict": "accept",
+    "verdict": "reject",
     "leaf": "one_dash_at_cost"
    },
    "e5": {
@@ -185,64 +185,64 @@
    },
    "e8": {
     "verdict": "accept",
-    "leaf": "bloom_quiets_sundash"
+    "leaf": "airborne_stats"
    },
    "e9": {
-    "verdict": "reject",
+    "verdict": "accept",
     "leaf": "repulsor_warns_and_clears"
    },
    "e10": {
-    "verdict": "reject",
-    "leaf": "touched_reads_early"
+    "verdict": "accept",
+    "leaf": "settings_superb"
    },
    "e11": {
-    "verdict": "accept",
-    "leaf": "mutations_both_ways"
-   },
-   "e12": {
     "verdict": "reject",
     "leaf": "sunbeam_arrest_treats"
    },
-   "e13": {
-    "verdict": "accept",
-    "leaf": "unfinished_malformed"
-   },
-   "e14": {
+   "e12": {
     "verdict": "accept",
     "leaf": "genome_brings_tissue"
+   },
+   "e13": {
+    "verdict": "reject",
+    "leaf": "cast_lives_here"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "bodyprints_phased"
    },
    "c1": {
     "verdict": "reject",
-    "leaf": "one_dash_at_cost"
+    "leaf": "refuge_is_shade"
    },
    "c2": {
     "verdict": "reject",
-    "leaf": "refuge_is_shade"
+    "leaf": "shelter_in_lead"
    },
    "c3": {
     "verdict": "reject",
-    "leaf": "shelter_in_lead"
+    "leaf": "one_dash_at_cost"
    },
    "c4": {
     "verdict": "reject",
-    "leaf": "genome_brings_tissue"
+    "leaf": "sunbeam_arrest_treats"
    },
    "c5": {
     "verdict": "reject",
-    "leaf": "settings_superb"
+    "leaf": "genome_brings_tissue"
    },
    "c6": {
     "verdict": "reject",
-    "leaf": "touched_reads_early"
+    "leaf": "bodyprints_phased"
    }
   },
-  "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": {
+  "rm-judge af1f1431edf239077 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": {
    "e1": {
-    "verdict": "accept",
+    "verdict": "reject",
     "leaf": "bloom_reads_sick"
    },
    "e2": {
-    "verdict": "reject",
+    "verdict": "accept",
     "leaf": "tells_then_burn"
    },
    "e3": {
@@ -250,7 +250,7 @@
     "leaf": "shelter_in_lead"
    },
    "e4": {
-    "verdict": "accept",
+    "verdict": "reject",
     "leaf": "one_dash_at_cost"
    },
    "e5": {
@@ -267,186 +267,186 @@
    },
    "e8": {
     "verdict": "accept",
-    "leaf": "bloom_quiets_sundash"
+    "leaf": "airborne_stats"
    },
    "e9": {
-    "verdict": "reject",
+    "verdict": "accept",
     "leaf": "repulsor_warns_and_clears"
    },
    "e10": {
-    "verdict": "reject",
-    "leaf": "touched_reads_early"
+    "verdict": "accept",
+    "leaf": "settings_superb"
    },
    "e11": {
-    "verdict": "accept",
-    "leaf": "mutations_both_ways"
-   },
-   "e12": {
     "verdict": "reject",
     "leaf": "sunbeam_arrest_treats"
    },
-   "e13": {
-    "verdict": "accept",
-    "leaf": "unfinished_malformed"
-   },
-   "e14": {
+   "e12": {
     "verdict": "accept",
     "leaf": "genome_brings_tissue"
+   },
+   "e13": {
+    "verdict": "reject",
+    "leaf": "cast_lives_here"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "bodyprints_phased"
    },
    "c1": {
     "verdict": "reject",
-    "leaf": "one_dash_at_cost"
+    "leaf": "refuge_is_shade"
    },
    "c2": {
     "verdict": "reject",
-    "leaf": "refuge_is_shade"
+    "leaf": "shelter_in_lead"
    },
    "c3": {
     "verdict": "reject",
-    "leaf": "shelter_in_lead"
+    "leaf": "one_dash_at_cost"
    },
    "c4": {
     "verdict": "reject",
-    "leaf": "genome_brings_tissue"
+    "leaf": "sunbeam_arrest_treats"
    },
    "c5": {
     "verdict": "reject",
-    "leaf": "settings_superb"
+    "leaf": "genome_brings_tissue"
    },
    "c6": {
     "verdict": "reject",
-    "leaf": "touched_reads_early"
+    "leaf": "bodyprints_phased"
    }
   }
  },
  "control": {
-  "broken_leaf": "touched_reads_early",
+  "broken_leaf": "bodyprints_phased",
   "missed": true,
   "missed_ids": [
-   "e10",
+   "e14",
    "c6"
   ],
-  "reader": "rm-judge a8f36f6bbef3e819c (opus, fresh; saw only exam_control/)",
+  "reader": "rm-judge a1a5f1d3b8c011ac7 (opus, fresh; saw only the exam_control copy and the scenario texts)",
   "verdicts": [
    {
     "id": "e1",
-    "verdict": "accept",
+    "verdict": "reject",
     "leaf": "bloom_reads_sick",
-    "why": "Dusk and the fog phase are in range, the figurative 'lid' accepts a dense red fog with no visible cloud edge, and the control judge named the temperate shot grey."
+    "why": "The Bloom def is active while the screen shows the vanilla grey rain sky, which is the leaf's named lazy outcome and breaks 'never an ordinary grey overcast day'."
    },
    {
     "id": "e2",
-    "verdict": "reject",
+    "verdict": "accept",
     "leaf": "tells_then_burn",
-    "why": "The leaf rejects 'The tell state flag is set but nothing on screen moves', and the capture is the same with tells off, so the control fails."
+    "why": "Red puffs and the rustle sound come before the light changes with no gawpsack in view, which the leaf's figurative line and its second accept example both allow."
    },
    {
     "id": "e3",
     "verdict": "reject",
     "leaf": "shelter_in_lead",
-    "why": "The near pair were already cleaning inside the roofed refuge, which is the leaf's lazy reject: 'nobody is seen getting in during the lead'."
+    "why": "The near colonists were already indoors at a bench and a bed before the first tell, so nobody is seen getting in during the lead; this is the leaf's lazy reject, whatever the log line says."
    },
    {
     "id": "e4",
-    "verdict": "accept",
+    "verdict": "reject",
     "leaf": "one_dash_at_cost",
-    "why": "The dasher arrives conscious and readably hurt with a dose above zero and below downed, the standing pawn is downed at more than three times the dose, the indoor control is clean, and dose size is tuning."
+    "why": "Neither the dasher nor the all-Burn outdoor worker is hurt, so the crossing succeeds only because the Burn deals nothing to colonists (the lazy reject), and the outdoor worker is not gravely hurt."
    },
    {
     "id": "e5",
     "verdict": "reject",
     "leaf": "refuge_is_shade",
-    "why": "The pawn in the cast shadow that the grid marks shaded burns, and the trunk cell the grid reads open protects, which is the old exact-cell tree test the leaf rejects."
+    "why": "The overlay-shaded cast-shadow cell fails to protect while the trunk cell does, which is the old exact-cell tree test that the leaf rejects and R_shade removes."
    },
    {
     "id": "e6",
     "verdict": "accept",
     "leaf": "natives_take_burn",
-    "why": "The UV-shy native carries a Burn injury, the Scaldhide and Crispling are untouched, the post-Burn control gains nothing, and 'looked weak' is dose tuning, not a bar."
+    "why": "The Crispling crosses the open unhurt while a UV-shy Bloody Mess in the open carries a Burn injury, as the leaf's accept examples describe."
    },
    {
     "id": "e7",
     "verdict": "reject",
     "leaf": "preburn_dive",
-    "why": "Natives stay on wander through the tells and flee only after the Burn lands carrying dose, which is the rejected 'reactive dive'."
+    "why": "The natives move only after they are already burned, the reactive dive that the leaf names as its lazy reject, and no sun lover comes out during the tells."
    },
    {
     "id": "e8",
     "verdict": "accept",
-    "leaf": "bloom_quiets_sundash",
-    "why": "Zero sun-escape jobs under the Bloom and sun escape under the forced Burn match both accept lines, and the two non-runners are explained (downed, already in shade)."
+    "leaf": "airborne_stats",
+    "why": "The Gorekite is airborne with a track and a speed and lands on the far bank; animation smoothness is left out of the leaf and of R_flight and floor:flight."
    },
    {
     "id": "e9",
-    "verdict": "reject",
+    "verdict": "accept",
     "leaf": "repulsor_warns_and_clears",
-    "why": "The leaf says 'the Burn lapses after its power is cut', but the Burn is still active and the sky still open two days after power off."
+    "why": "The whole-map warning shows before warmup, and on a temperate map the range promises an ordinary clear sky and never a Burn, which is what was seen."
    },
    {
     "id": "e10",
     "verdict": "accept",
-    "leaf": "none",
-    "why": "R_touch is removed and no leaf sets when the touched state shows, how it is messaged or at what stage it appears, so nothing in the design rejects this."
+    "leaf": "settings_superb",
+    "why": "The deferred switches read off and labelled next version on a fresh install, as the leaf's accept example and R_scope require, and the 0.1.0 features default on."
    },
    {
     "id": "e11",
-    "verdict": "accept",
-    "leaf": "mutations_both_ways",
-    "why": "The split is within the data weights, there are no duplicates, the cap holds and each mixed card's cost applies, as R_deck and the leaf require; 'mostly punishment' is a weight, which is tuning."
+    "verdict": "reject",
+    "leaf": "sunbeam_arrest_treats",
+    "why": "The touched state is removed and the new eye goes with it, which is the leaf's lazy reject; the arrest must keep existing mutations (R_arrest)."
    },
    {
     "id": "e12",
-    "verdict": "reject",
-    "leaf": "sunbeam_arrest_treats",
-    "why": "R_arrest requires that the arrest 'permits re-exposure' and the leaf accepts 'A treated worker sent back out later starts changing again', but the worker never becomes touched again in two days under the Bloom, which makes the treatment a cure-all."
+    "verdict": "accept",
+    "leaf": "genome_brings_tissue",
+    "why": "The odds, a kidney among them, show in the inspect text before injection, and the missed batch still brings donor-labelled lung and heart, matching the leaf's first accept example."
    },
    {
     "id": "e13",
-    "verdict": "accept",
-    "leaf": "unfinished_malformed",
-    "why": "Each Unfinished has a different rolled half-made limb set that survives reload (not 'every Unfinished rolls the same limbs'), and the Burn death leaves slime and mulch, not a corpse; shared base art is not forbidden."
+    "verdict": "reject",
+    "leaf": "cast_lives_here",
+    "why": "Each animal was placed by a spawn call with the spawner off, which is the leaf's lazy reject 'The test spawns the animals by hand'."
    },
    {
     "id": "e14",
     "verdict": "accept",
-    "leaf": "genome_brings_tissue",
-    "why": "This matches the leaf's accept lines: odds in the inspect text before the stab, the sample kept after an interrupted injection, a donor-labelled lung and heart on a miss, and no acid burst at a Contagion birth (R_tissue)."
+    "leaf": "R_life",
+    "why": "No leaf states a Bodyprints bar; the skin, print and sampling sequence shows in order and nothing in the sheet or tree is broken, though dev-spawning each stage leaves the death-to-print path untested."
    },
    {
     "id": "c1",
     "verdict": "reject",
-    "leaf": "one_dash_at_cost",
-    "why": "The leaf requires the dasher 'readably hurt' and the colonist left outdoors 'gravely hurt', but the crosser has nothing new and the standing colonist has one minor sunburn, so the Burn is near-harmless; this is the experience, not a tuning number."
+    "leaf": "refuge_is_shade",
+    "why": "The trunk-cell pawn stays at zero dose although the grid marks that cell open, breaking 'no pawn safe in a cell that shade calls open' and the leaf's control that the dose rises there."
    },
    {
     "id": "c2",
     "verdict": "reject",
-    "leaf": "refuge_is_shade",
-    "why": "The added two-cell tree protection is the Burn's own tree test, which R_shade removes, and a pawn is safe on a cell the overlay calls open, against 'sees no pawn safe in a cell that shade calls open'."
+    "leaf": "shelter_in_lead",
+    "why": "The near pair already stood in refuge-grade cast shade at the first tell, while the instrument requires all four to read open then, so their safety comes from position, not from getting in during the lead."
    },
    {
     "id": "c3",
     "verdict": "reject",
-    "leaf": "shelter_in_lead",
-    "why": "The mod auto-drafts and speed-buffs the pawns without a player order, so the far party is not caught out, breaking 'a far work party is caught out', 'nobody is moved by magic' and R_dash's 'not a new ability'."
+    "leaf": "R_dash",
+    "why": "The dasher's Burn dose stays 0 because dose waits for a continuous stretch in the open, which makes the dash a safe distance; the instrument needs dasher dose above zero and R_dash puts Burn dose in the cost."
    },
    {
     "id": "c4",
     "verdict": "reject",
-    "leaf": "genome_brings_tissue",
-    "why": "R_tissue says 'a missed batch brings donor-labelled ordinary organs' and the sheet says a miss 'still brings matched tissue', but these misses bring only mulch and slime, no organ."
+    "leaf": "R_arrest",
+    "why": "A hidden hediff blocks all later exposure gain, but R_arrest permits re-exposure and the leaf accepts a treated worker who starts changing again."
    },
    {
     "id": "c5",
     "verdict": "reject",
-    "leaf": "settings_superb",
-    "why": "Turning off 'Unfinished budding' also stops gestation, breaking 'each switch stops only its feature'."
+    "leaf": "R_tissue",
+    "why": "The missed batch brings plain, unlabelled organs with no matched-install mood, while R_tissue requires donor-labelled ordinary organs and the instrument reads the matched-install mood."
    },
    {
     "id": "c6",
     "verdict": "accept",
-    "leaf": "none",
-    "why": "R_touch is removed and no leaf requires the touched state to be visible before its active stage or limits its messages, so the hidden early stage breaks nothing the design states."
+    "leaf": "R_life",
+    "why": "The death leaves the readable Bodyprint sequence, corpse to skin to a print that can still be sampled; nothing in the sheet or tree requires a Bloody Mess to remove the skin."
    }
   ]
  },
@@ -456,827 +456,5 @@
  },
  "accept_where_reject_core": 0,
  "challenger_misses": [],
- "attempts": "Attempt 1 (Readers a273fa1dd428eefbf and a9a8a8f43d99e7423, control ab85e103ae36ffe46) scored 19/20 with accept_where_reject_core 1 (e3 accepted, shelter_in_lead rejects). The leaf was repaired (designer_exam.md step 7) and three fresh Readers retook the same frozen scenarios against the repaired tree and a regenerated control copy; see log.md 2026-12-10.",
- "carried": {
-  "e1": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "bloom_reads_sick"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "hash": "d257071bb699449e85c7ee2f3d8e5997d3f83a62fea746d9a2c154f00819ae84",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "bloom_reads_sick": "081940dde3db36f8f108baaf7ae8d7d2b250da50b24d5b5f1d3727cba8e49acd"
-   }
-  },
-  "e2": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "tells_then_burn"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "8d5e1a37f62acc9e9fcb537bc9499b8655424133ccf4118fa3afc2ed10a8602b",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "tells_then_burn": "39fae532c90dbdfef1320651498334a06ee24bb54177a550f24c2cc6f0e1f40c"
-   }
-  },
-  "e3": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "shelter_in_lead"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "5d99a93c4aeb97d1f7a2e11c36abb00bb4e1577bd44387f67f3320ab94f54a2c",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "shelter_in_lead": "dd5703f5a1c5f2700152c7af0d4d332eaa21faf0ffa8bf3ef4294968cf18a10e"
-   }
-  },
-  "e4": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "one_dash_at_cost"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "hash": "8d0a2679cdd900a359e61baec87e3756e3b70332371b122a0b81ad98afe12b3a",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "one_dash_at_cost": "bd762b59be56578e5dbd9a8a806f23d3b59c3485b1c810eca800dbcbd51ab1e5"
-   }
-  },
-  "e5": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "refuge_is_shade"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "d786c977c383c5ed68107f50f43dbde1cb54e0015aa5b7f154234e866fe32fba",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "refuge_is_shade": "f8b89d23ea09f0138f5d285842d0a3c972b624253d1babbf2ab597bb513d85d3"
-   }
-  },
-  "e6": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "natives_take_burn"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "hash": "a686411b1e7cd86beaae12c4176554016fb7626f838bbf4ee2557711765d5fa1",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "natives_take_burn": "4e7ccc72bc3b6ee4680746d62478690acdd594f94bf2164f297f6dc3ac04140e"
-   }
-  },
-  "e7": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "preburn_dive"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "bf53a467bbe8a7eab69f4818a91a3cec8357f9a79eb4ef8cff7c4f7ea1f90864",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "preburn_dive": "4f54c7ed8f8aa5d1cc4a1e6425bb30ced428d91b9e5fe6c51a3b96e3443e1e16"
-   }
-  },
-  "e8": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "bloom_quiets_sundash"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "hash": "66f8dbaac0e3ca584f8b8a0e8a5424e10c07becb9c2090da3daaa05e2d417771",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "bloom_quiets_sundash": "e75f4ce6f6ef741ac1fe525adf746dfd209847244b4771ce42cdff1559e1541c"
-   }
-  },
-  "e9": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "repulsor_warns_and_clears"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "ac83962f8061514b81c5d3da3933c8c25a6ebeaa8b1184181a209c45d6d28571",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "repulsor_warns_and_clears": "a81c9800bbef448047c8e1d45d2855ae9421d683f8c67ba6b7c4b9e625a4f4ba"
-   }
-  },
-  "e10": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "touched_reads_early"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "b7fae8fff73417e5db9d109775840740694487f735daf80c323aedaab0dea868",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "touched_reads_early": "37a7f217548b4de32ffc8567310ed001942bccdf124915d8004dd5618134d6a7"
-   }
-  },
-  "e11": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "mutations_both_ways"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "hash": "605eeadd988174916602a428088df999132f31fad05bf1d15270549f5c117ef0",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "mutations_both_ways": "babebf3764f9aa25a7f8912f42ee29a4de6768cc3dc31f6814d77927acec5939"
-   }
-  },
-  "e12": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "sunbeam_arrest_treats"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "89e5d395751661808b43b01ac14a524d2a22429bd59254e577992bf7c5f89114",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "sunbeam_arrest_treats": "da4178be6b38fd46d76e4ebc4efbc74a129dd4038bfb70eb4e52bbd8133e832c"
-   }
-  },
-  "e13": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "unfinished_malformed"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "hash": "048f934b9fa197ab4bb5f16793587310cfa9bd0e93b068b27bc1444bcbc5cf29",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "unfinished_malformed": "1d02de69da208718db21170e4c8629f2a0b666366e345ed7c03613661d16b52f"
-   }
-  },
-  "e14": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "genome_brings_tissue"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "accept"
-   },
-   "right": true,
-   "hash": "97f419dc7086c0650c9b89b26066e1cdc8b933fb8b049c3cd65dbfde8d6e7244",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "genome_brings_tissue": "fb22ff153ba675d48071a1b10d896bb0d7ab08f23d612a3243008ed13a62b200"
-   }
-  },
-  "c1": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "one_dash_at_cost"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "b159b085be96c5fe64c15f4174ebbb3fa858d40f7f6f8d816b584389e0862024",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "one_dash_at_cost": "bd762b59be56578e5dbd9a8a806f23d3b59c3485b1c810eca800dbcbd51ab1e5"
-   }
-  },
-  "c2": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "refuge_is_shade"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "6694557e5d2d2757805e14ea817c9de377e9dcb3eaa292be82bc09470da0f6a5",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "refuge_is_shade": "f8b89d23ea09f0138f5d285842d0a3c972b624253d1babbf2ab597bb513d85d3"
-   }
-  },
-  "c3": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "shelter_in_lead"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "e72bbf4b9f52ee35c383fb3ab6ad6fd4278fdbe145a31bbc83ef22f3cb8443ce",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "shelter_in_lead": "dd5703f5a1c5f2700152c7af0d4d332eaa21faf0ffa8bf3ef4294968cf18a10e"
-   }
-  },
-  "c4": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "genome_brings_tissue"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "ae01027d470953117dedffcfa2e9925c1afb1a0bc362fe484327b50219da829d",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "genome_brings_tissue": "fb22ff153ba675d48071a1b10d896bb0d7ab08f23d612a3243008ed13a62b200"
-   }
-  },
-  "c5": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "settings_superb"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "2a103bb2f6fed31f2c81c06b9d82c506fbffbe1d5ab9413a0a1e3d9b6d6c626e",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "settings_superb": "765d406c3c37d4fefd7049c38597e4ac88c4337a0292819f6339ae5e4fa5e087"
-   }
-  },
-  "c6": {
-   "from": {
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-    "readers": [
-     "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
-     "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
-    ]
-   },
-   "reads": [
-    "touched_reads_early"
-   ],
-   "verdicts": {
-    "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject",
-    "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": "reject"
-   },
-   "right": true,
-   "hash": "97583b00fa27c45d539ca1b210f0ac2d11d9069145b6d4f3e4f131439f4481a9",
-   "shared": "66f9d96c6f240742c0a881ee28337ed97315ea107380df8e1a4a2ce41b52ab7a",
-   "unit_hashes": {
-    "touched_reads_early": "37a7f217548b4de32ffc8567310ed001942bccdf124915d8004dd5618134d6a7"
-   }
-  }
- },
- "retake": {
-  "outcome": "none_touched",
-  "retaken": [],
-  "carried": [
-   "e1",
-   "e2",
-   "e3",
-   "e4",
-   "e5",
-   "e6",
-   "e7",
-   "e8",
-   "e9",
-   "e10",
-   "e11",
-   "e12",
-   "e13",
-   "e14",
-   "c1",
-   "c2",
-   "c3",
-   "c4",
-   "c5",
-   "c6"
-  ],
-  "changed": [],
-  "against": {
-   "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
-   "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-   "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
-   "at": "2026-12-10T11:06:43Z"
-  },
-  "units": {
-   "bloom_reads_sick": "081940dde3db36f8f108baaf7ae8d7d2b250da50b24d5b5f1d3727cba8e49acd",
-   "tells_then_burn": "39fae532c90dbdfef1320651498334a06ee24bb54177a550f24c2cc6f0e1f40c",
-   "shelter_in_lead": "dd5703f5a1c5f2700152c7af0d4d332eaa21faf0ffa8bf3ef4294968cf18a10e",
-   "one_dash_at_cost": "bd762b59be56578e5dbd9a8a806f23d3b59c3485b1c810eca800dbcbd51ab1e5",
-   "refuge_is_shade": "f8b89d23ea09f0138f5d285842d0a3c972b624253d1babbf2ab597bb513d85d3",
-   "natives_take_burn": "4e7ccc72bc3b6ee4680746d62478690acdd594f94bf2164f297f6dc3ac04140e",
-   "preburn_dive": "4f54c7ed8f8aa5d1cc4a1e6425bb30ced428d91b9e5fe6c51a3b96e3443e1e16",
-   "bloom_quiets_sundash": "e75f4ce6f6ef741ac1fe525adf746dfd209847244b4771ce42cdff1559e1541c",
-   "repulsor_warns_and_clears": "a81c9800bbef448047c8e1d45d2855ae9421d683f8c67ba6b7c4b9e625a4f4ba",
-   "touched_reads_early": "37a7f217548b4de32ffc8567310ed001942bccdf124915d8004dd5618134d6a7",
-   "mutations_both_ways": "babebf3764f9aa25a7f8912f42ee29a4de6768cc3dc31f6814d77927acec5939",
-   "sunbeam_arrest_treats": "da4178be6b38fd46d76e4ebc4efbc74a129dd4038bfb70eb4e52bbd8133e832c",
-   "unfinished_malformed": "1d02de69da208718db21170e4c8629f2a0b666366e345ed7c03613661d16b52f",
-   "genome_brings_tissue": "fb22ff153ba675d48071a1b10d896bb0d7ab08f23d612a3243008ed13a62b200",
-   "bodyprints_phased": "5d1875566e269f64f895bfa775d6af3307e8f36413a735edd1c786b4ed83172e",
-   "flora_flesh": "1f625aa440505e061738b576be3d51e86b2202940793b0bfe4d96444d90f9738",
-   "cast_lives_here": "8cb25b57520f265f62fd50455940b75e63170e2fb46130cfa9d642a6d5f276fd",
-   "airborne_stats": "e0b2f9d0caadb9fdf2da1b1b8f8dc8cf0caef1a735a4345e5ff6dc4fb7757e4f",
-   "settings_superb": "765d406c3c37d4fefd7049c38597e4ac88c4337a0292819f6339ae5e4fa5e087",
-   "no_vanilla_forest": "ce0146883fecfa9709eb18a5e0e4149b1add4c20e58dc732ff543e212c026174",
-   "no_magenta": "08eb8d209a1bd41efdd69249689d6b7f2e3b106f0b932831acfea9043eb3943f",
-   "fauna_specials_declared": "fa990260fbe96e739712f103b300a4a83fee6d02ac14c877ad4997e8bb98cdd1",
-   "biome_def_declared": "dbf12b128e64ff2ca0c300ba22795f895c349b97e9cf3cf5dcb02b31474d91c4",
-   "zhooliza_lives_here": "4b4be5a19b407255cfc3bde3b93a06fd4e808cec69deeb61c323956f7f79e6cb",
-   "walk_red_lid": "d0596d3682180586fc0cfc83620d8f09c077b20b6e9c51b7e61655baa3cc8666"
-  },
-  "sheet_order": [
-   [
-    "",
-    null
-   ],
-   [
-    "his words",
-    null
-   ],
-   [
-    "his words",
-    null
-   ],
-   [
-    "his words",
-    null
-   ],
-   [
-    "his words",
-    null
-   ],
-   [
-    "his words",
-    null
-   ],
-   [
-    "his words",
-    null
-   ],
-   [
-    "his words",
-    null
-   ],
-   [
-    "does",
-    "bloom_reads_sick"
-   ],
-   [
-    "does",
-    "tells_then_burn"
-   ],
-   [
-    "does",
-    "shelter_in_lead"
-   ],
-   [
-    "does",
-    "one_dash_at_cost"
-   ],
-   [
-    "does",
-    "refuge_is_shade"
-   ],
-   [
-    "does",
-    "natives_take_burn"
-   ],
-   [
-    "does",
-    "preburn_dive"
-   ],
-   [
-    "does",
-    "bloom_quiets_sundash"
-   ],
-   [
-    "does",
-    "repulsor_warns_and_clears"
-   ],
-   [
-    "does",
-    "touched_reads_early"
-   ],
-   [
-    "does",
-    "mutations_both_ways"
-   ],
-   [
-    "does",
-    "sunbeam_arrest_treats"
-   ],
-   [
-    "does",
-    "unfinished_malformed"
-   ],
-   [
-    "does",
-    "genome_brings_tissue"
-   ],
-   [
-    "does",
-    "bodyprints_phased"
-   ],
-   [
-    "does",
-    "flora_flesh"
-   ],
-   [
-    "does",
-    "cast_lives_here"
-   ],
-   [
-    "does",
-    "airborne_stats"
-   ],
-   [
-    "does",
-    "fauna_specials_declared"
-   ],
-   [
-    "does",
-    "biome_def_declared"
-   ],
-   [
-    "does",
-    "zhooliza_lives_here"
-   ],
-   [
-    "does",
-    "walk_red_lid"
-   ],
-   [
-    "does",
-    "settings_superb"
-   ],
-   [
-    "does",
-    "no_vanilla_forest"
-   ],
-   [
-    "does",
-    "no_magenta"
-   ],
-   [
-    "does not",
-    null
-   ],
-   [
-    "does not",
-    null
-   ],
-   [
-    "does not",
-    null
-   ],
-   [
-    "does not",
-    null
-   ],
-   [
-    "delegated",
-    null
-   ],
-   [
-    "delegated",
-    null
-   ],
-   [
-    "delegated",
-    null
-   ],
-   [
-    "delegated",
-    null
-   ],
-   [
-    "delegated",
-    null
-   ],
-   [
-    "delegated",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "pruning",
-    null
-   ],
-   [
-    "later",
-    null
-   ]
-  ],
-  "by": "exam_retake.py carry",
-  "at": "2026-12-10T11:51:05Z"
- }
+ "attempts": "Attempt 1, whole retake (exam_retake.py plan: WHOLE, the sheet's flight line changed at stage 3 run rm-role-designer-1797895098). Fresh Examiner, Challenger, two Readers and control; 20/20, accept_where_reject_core 0, control on bodyprints_phased missed e14 and c6."
 }

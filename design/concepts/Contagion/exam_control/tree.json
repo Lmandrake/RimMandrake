@@ -385,6 +385,42 @@
    "experience": "The player switching on a Cloud Repulsor is told before it starts that its Burn covers the whole map and everyone in the open; once warm, the whole Contagion sky clears into the Burn, and the Burn lapses after its power is cut."
   },
   {
+   "id": "touched_reads_early",
+   "says": "The player sees a colonist who works out in the Bloom carry a readable early Contagion-touched health state and get one noticeable message when exposure turns into active change, never a letter for each small exposure.",
+   "meant": {
+    "intent": "His certified answer: a readable early state and one transition, judged together with the treatment it calls for.",
+    "source": "OWNER:1794772416196929336 (d_efa_q05)",
+    "figurative": []
+   },
+   "accept": [
+    "After a day of hauling outside the worker's health tab shows a mild touched state; later one message says the change has begun.",
+    "A worker who was only briefly outside shows the early state and gets no message at all."
+   ],
+   "reject": [
+    "Every exposure tick sends a letter.",
+    "The change starts with no prior visible health state."
+   ],
+   "lazy": "Every exposure tick sends a letter.",
+   "range": {
+    "varies": "Open Bloom work, Burn exposure and contact with an Unfinished; humanlike flesh colonists only.",
+    "left_out": "Non-flesh pawns; exact progression speed."
+   },
+   "sees": {
+    "instrument": "State read of RM_ContagionTouched severity and stage and a count of letters and messages across the day.",
+    "start": "Saved site, a colonist working outdoors under the Bloom for a day by clock.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "A colonist kept indoors the same day: no touched state, no message; rules out the state coming from anything but exposure.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "pawn-health"
+   ],
+   "live_only": true,
+   "experience": "The player sees a colonist who works out in the Bloom carry a readable early Contagion-touched health state and get one noticeable message when exposure turns into active change, never a letter for each small exposure."
+  },
+  {
    "id": "mutations_both_ways",
    "says": "The player sees a touched colonist's changes come from a mixed deck, some harmful and some mixed blessings with a real cost, capped and never repeated on one body.",
    "meant": {
@@ -554,48 +590,6 @@
    "experience": "The player who extracts a genome sample, injects a Bloody Mess and waits out the gestation sees the odds before committing and, when the wanted part misses, still gets matched or sellable tissue."
   },
   {
-   "id": "bodyprints_phased",
-   "says": "The player sees a corpse collapse to skin, the skin to a lasting anatomical print, a Bloody Mess physically eat what is left, and the final print still sampleable.",
-   "meant": {
-    "intent": "His keep-both-in card: a death in the valley leaves a readable sequence, not an instant splash.",
-    "source": "OWNER:1792162786418789127; OWNER:1794775188884938035",
-    "figurative": [
-     {
-      "word": "eat",
-      "stands_for": "a Bloody Mess walking to the remains and consuming them",
-      "accept": "A Bloody Mess that crawls onto the skin and leaves nothing behind counts as eating it."
-     }
-    ]
-   },
-   "accept": [
-    "A native corpse left in the open sags to skin, then to a print on the ground, and a Bloody Mess crawls over and the skin is gone.",
-    "Days later the print is still there and a colonist can take a sample from it."
-   ],
-   "reject": [
-    "A death goes straight to slime, the sequence absent today.",
-    "The phases are spawned by the test, not reached from a real death."
-   ],
-   "lazy": "A death goes straight to slime, the sequence absent today.",
-   "range": {
-    "varies": "Native and colonist corpses; with and without a Bloody Mess nearby; reload mid-sequence.",
-    "left_out": "Ridge husks and print scanning (Draftprints, 0.2.0); exact phase durations."
-   },
-   "sees": {
-    "instrument": "State read of the thing at each phase and of the sample job on the final print.",
-    "start": "Saved site, a native killed in the open, a Bloody Mess in reach.",
-    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
-    "control": "No Bloody Mess on the map: the skin stays; rules out the skin vanishing on a timer instead of being eaten.",
-    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
-    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
-   },
-   "touches": [
-    "tissue-identity",
-    "map-ecology"
-   ],
-   "live_only": true,
-   "experience": "The player sees a corpse collapse to skin, the skin to a lasting anatomical print, a Bloody Mess physically eat what is left, and the final print still sampleable."
-  },
-  {
    "id": "flora_flesh",
    "says": "The player at play zoom sees the Contagion's plants read as grown flesh, visibly unlike vanilla plants, and sees zhool haze turn ordinary plants in our biomes only.",
    "meant": {
@@ -694,10 +688,10 @@
    "lazy": "A flyer carries the flight stat on its parent def only and never takes off.",
    "range": {
     "varies": "Blisterfloat, Sparkleech, Skinflap and Gorekite; four facings; the Gawpsack as the grounded case.",
-    "left_out": "Automated pawn flight testing (the bridge cannot capture it; a live flight test is his act)."
+    "left_out": "Animation smoothness: a live flight test is allowed, but stills show airborne state, track and speed, not how smooth the flip-book reads (OWNER:1797833804921818006, the Firehawk run)."
    },
    "sees": {
-    "instrument": "Offline def read of MaxFlightTime, race flags and the four-facing flip-book frames on disk for each flyer; Pawn_FlightTracker state read in game; the flight look itself is a human's (his) look.",
+    "instrument": "Offline def read of MaxFlightTime, race flags and the four-facing flip-book frames on disk for each flyer; Pawn_FlightTracker state read in game, with a live flight test allowed for airborne state, track and speed; smoothness of the flight animation stays a human look.",
     "start": "The shipped race defs and textures.",
     "on": "The shipped race defs and textures, read offline; in game, the mod's small_list.json.",
     "control": "The Gawpsack: no flight stat and no frames; rules out a check that passes any creature.",
@@ -1008,6 +1002,7 @@
     "preburn_dive",
     "bloom_quiets_sundash",
     "repulsor_warns_and_clears",
+    "touched_reads_early",
     "walk_red_lid",
     "R_clock",
     "R_dive",
@@ -1072,6 +1067,7 @@
     "one_dash_at_cost",
     "refuge_is_shade",
     "natives_take_burn",
+    "touched_reads_early",
     "mutations_both_ways",
     "sunbeam_arrest_treats",
     "genome_brings_tissue",
@@ -1103,7 +1099,6 @@
    "thing": "map-ecology",
    "members": [
     "unfinished_malformed",
-    "bodyprints_phased",
     "flora_flesh",
     "cast_lives_here",
     "fauna_specials_declared",
@@ -1120,7 +1115,6 @@
    "members": [
     "unfinished_malformed",
     "genome_brings_tissue",
-    "bodyprints_phased",
     "walk_red_lid",
     "R_scope",
     "R_tissue",
@@ -1185,7 +1179,7 @@
   },
   {
    "id": "R_touch",
-   "rule": "(removed)",
+   "rule": "Exposure feeds touched progression only from the open Bloom, the Burn and contact with an Unfinished, on humanlike flesh; the early state precedes any mutation; the transition message is sent once per progression and saved.",
    "touches": [
     "sky-clock",
     "pawn-health"
@@ -1232,7 +1226,7 @@
   },
   {
    "id": "R_flight",
-   "rule": "Flyers carry MaxFlightTime, race flags and four-facing flip-books; flight is read from Pawn_FlightTracker; a live flight test is his act.",
+   "rule": "Flyers carry MaxFlightTime, race flags and four-facing flip-books; flight is read from Pawn_FlightTracker, and a live flight test is allowed (stills show airborne state, track and speed, not smoothness).",
    "touches": [
     "flight"
    ]
