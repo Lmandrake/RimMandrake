@@ -199,8 +199,8 @@ def test_open_phase_report_names_refusing_phase_and_what_was_put_back():
     W.game.calm["controls"][14] = {"name": "mental_states", "status": "NOT_CALM", "detail": "1 found", "things": ["Human12 Berserk"]}
     e = faulted("NOT_CALM", scene.open, "ArchSmall", needs={"map": "fresh:quicktest", "calm": "standard"})
     by = {p["phase"]: p for p in e.report}
-    must([p["phase"] for p in e.report] == ["lock", "identify", "load", "settle", "calm", "arm"], "six phases in order")
-    must([p["state"] for p in e.report] == ["done"] * 4 + ["refused", "not reached"], "states %s" % [p["state"] for p in e.report])
+    must([p["phase"] for p in e.report] == ["lock", "identify", "load", "settle", "calm", "provision", "arm"], "seven phases in order")
+    must([p["state"] for p in e.report] == ["done"] * 4 + ["refused", "not reached", "not reached"], "states %s" % [p["state"] for p in e.report])
     must(any("released the calm" in x for x in by["calm"]["put_back"]) and any("released" in x for x in by["lock"]["put_back"]), "put back: %r" % e.report)
     must(any("NOT PUT BACK" in x for x in by["load"]["put_back"]), "the load that stays is not said")
     must("Human12 Berserk" in str(e) and "calm" in str(e), "the thing is not named in the message")

@@ -66,7 +66,7 @@ LIFE_CYCLE = re.compile(r"(?:^rimworld/(?:load_game|load_game_ready|start_debug_
                         r"quit|shutdown|restart|set_mods|mod_list_set|enable_mod|disable_mod|modsconfig")
 OLD_LAYERS = {"validation_core", "helpers", "quiet_site", "scenelib", "scenes", "rimbridge_client", "modcheck", "clockgate", "rimdrive",
               "load_session", "scene_runner", "scene_world"}
-PHASES = ("lock", "identify", "load", "settle", "calm", "arm")
+PHASES = ("lock", "identify", "load", "settle", "calm", "provision", "arm")
 
 WORLD = None                            # scene_world.RealWorld(), made on first use; a test puts its fake here
 LAUNCH = {"mode": "script", "commit": None, "script": None, "plant": None, "game": None}   # scene.py accept / explore set this
@@ -125,9 +125,10 @@ def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the 
     game = LAUNCH.get("game") or game        # `accept --game <name>`: the free game, named at the command line (never the environment)
     name, key, letter = _game_key(game)
     needs = dict(needs or {})
-    odd = sorted(set(needs) - {"mods", "map", "calm", "overlay", "interferers", "declared"})
+    odd = sorted(set(needs) - {"mods", "map", "calm", "overlay", "interferers", "declared", "provision"})
     if odd:
-        raise Refused("BAD_ARGS", "needs takes mods, map, calm, overlay, interferers and declared, not %s" % ", ".join(odd))
+        raise Refused("BAD_ARGS", "needs takes mods, map, calm, overlay, interferers, declared and provision, not %s" % ", ".join(odd))
+    provision_off = _provision_off(needs.get("provision"))
     if needs.get("calm") not in (None,) + CALM_PROFILES:
         raise Refused("BAD_ARGS", "no calm profile %r; the profiles: %s" % (needs["calm"], ", ".join(CALM_PROFILES)))
     if LAUNCH.get("overlay"):                  # the drawn mutant of a red run (scene_mutants.py): the scene cannot add its own
@@ -182,7 +183,8 @@ def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the 
     at = 0
     try:
         for at, step in enumerate((s._lock, lambda p: s._identify(p, wanted, where, rec), lambda p: s._load(p, where, rec),
-                                   lambda p: s._settle(p, where), lambda p: s._calm(p, needs.get("calm"), rec), lambda p: s._arm(p, contract, rec, overlay))):
+                                   lambda p: s._settle(p, where), lambda p: s._calm(p, needs.get("calm"), rec),
+                                   lambda p: s._provision(p, provision_off, rec), lambda p: s._arm(p, contract, rec, overlay))):
             step(report[at])
             report[at]["state"] = "done"
         s.receipt = s._finish(rec, did=["%s: %s" % (p["phase"], d) for p in report for d in p["did"]])
@@ -199,6 +201,16 @@ def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the 
 
 
 # ------------------------------------------------------------------------------------------------- the session
+def _provision_off(value):
+    """needs['provision'] -> None (provision: the default) or the reason it is off ("off: <why>"). Anything else refuses."""
+    if value is None or value is True:
+        return None
+    if isinstance(value, str) and value.strip().lower().startswith("off:") and value.split(":", 1)[1].strip():
+        return value.split(":", 1)[1].strip()
+    raise Refused("BAD_ARGS", "needs['provision'] is absent (the colonists get food, water and full needs) or 'off: <the hunger, "
+                  "thirst or scarcity this scene tests>', not %r" % (value,))
+
+
 class State(object):
     def __init__(self, **kw):
         self.__dict__.update(kw)
@@ -237,6 +249,7 @@ class Session(object):
         self._site_since = time.time()          # site_watch: the journal window of this session's quiet readings
         self._declared = []                     # needs['declared']: the interferers its contract lets stand
         self.site_reading = None                # the judged quiet reading written to the run folder at the close
+        self.provisioned = None                 # the report of the open's provision phase (provision.py)
         self.fixture = None                     # {"name", "sha256"} of the save that _load loaded (scene_mutants.py: one fixture)
         self._begun = None                      # the status that the last _begin read (s.run starts from it)
 
@@ -659,6 +672,21 @@ class Session(object):
             raise Fault("NOT_CALM", done=list(p["did"]), detail="%s: %s" % (r.get("verdict") or r.get("message") or r, [
                 (c.get("name"), c.get("detail"), c.get("things")) for c in r.get("controls") or [] if c.get("status") in ("NOT_CALM", "COULD_NOT_READ")]))
         self._advance_site_since()
+
+    def _provision(self, p, off, rec):
+        """Food and water for the colonists and their needs full (provision.py), unless the scene said why not. A reading
+        that failed or fell short is a could-not-look line: the scene's own checks still run."""
+        import provision
+
+        def call(tool, **a):
+            try:
+                return self._call(tool, **a)
+            except (CallFailed, ReplyLost) as e:      # an unanswered read is the provisioning's COULD_NOT_LOOK, never a refusal
+                return {"success": False, "message": "%s: %s" % (tool, e)}
+        rep = provision.provide(call, off=off)
+        self.provisioned = rep
+        (p["did"] if rep["state"] in (provision.PROVISIONED, provision.OFF, provision.NO_COLONISTS)
+         else rec.could_not_look).append(provision.line(rep))
 
     def _advance_site_since(self):
         """Start the session's site_watch journal window after calm establishes the quiet site, past any pre-calm

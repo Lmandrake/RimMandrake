@@ -11,6 +11,7 @@
 | `needs["map"]` | a fixture save by name, or `"fresh:<kind>"` | `"RM_TestSite_river"` |
 | `needs["calm"]` | the calm profile | `"standard"` |
 | `needs["overlay"]` | named settings entries, or `"none"` to require a clean game | `{"name": "fall", "entries": [{"typeName": "...", "field": "fallDamageMultiplier", "value": "2"}]}` |
+| `needs["provision"]` | absent: the colonists get food and water near them and full needs (`provision.py`); `"off: <why>"` for a scene that tests hunger, thirst or scarcity | `"off: tests the thirst need falling"` |
 | `contract` | the scene's contract | `moat` |
 | `with_owner` | his words that he is present (a scene's `--with-owner`): his sitting passes the game's `pipe off game:<g>` hold, and the lock records the words. Without them a held game is refused `OWNER_HOLD` | `"I am at the desk"` |
 
@@ -18,7 +19,7 @@ Use it as `with scene.open(...) as s:`. The session closes at the end of the blo
 
 ## Returns
 
-A session `s`, and `s.opened`, the **phase report**. For each phase in order (lock, identify, load, settle, calm, arm) it
+A session `s`, and `s.opened`, the **phase report**. For each phase in order (lock, identify, load, settle, calm, provision, arm) it
 says: done or refused, what it changed, and what was put back when a later phase refused.
 
 Receipt: `game` and `build` as read from the game in the identify phase; `did`: the lock that was taken, the save that
@@ -30,7 +31,9 @@ requires a companion that can return this record.
 
 ## State changes
 
-The session takes the driver lock of that game. The session may load a map. The session applies the calm profile. The session arms the recorders that the contract needs. Standard cast taps are not yet available. At close: the trace gets its
+The session takes the driver lock of that game. The session may load a map. The session applies the calm profile. The session provisions the colonists: survival meals, and fresh-water
+bottles when a colonist has FlowWorks thirst, for 7 days, on free cells near them, and Food, thirst, Rest and Joy set
+full; a map that already holds that stock gets nothing more, and the stock stays at close. The session arms the recorders that the contract needs. Standard cast taps are not yet available. At close: the trace gets its
 closing record, live settings are put back, calm is undone, the lock is released, and the game stays paused. The session never restarts a game, never
 changes the mod list, and never puts the game in focus or in fullscreen.
 
@@ -54,7 +57,7 @@ changes the mod list, and never puts the game in focus or in fullscreen.
 ```python
 with scene.open("ArchSmall", contract=moat,
                 needs={"mods": ["FlowWorks"], "map": "RM_TestSite_river", "calm": "standard"}) as s:
-    print(s.opened)          # six phases, each done or refused
+    print(s.opened)          # seven phases, each done or refused
 ```
 
 On visit 9 that save was not on ArchSmall. The missing fixture reads `FIXTURE_MISSING` with the copy command, before any load.
@@ -70,7 +73,7 @@ With no `map`, nothing is loaded and the receipt says so. `fresh:quicktest` is t
 taps that are not built are lines of `could_not_look`. `NOT_CALM`, `LOAD_FAILED`, `LOAD_NOT_SETTLED`, `NO_MAP`, `NO_GAME` and
 `WRONG_GAME` are faults, and each carries the phase report. `WRONG_BUILD` compares the needed mods' DLLs with the DLLs of this commit;
 the companion is compared and reported (`is_source_at_this_commit`), and a difference does not refuse. `scene.attach` takes the session of a dead driver;
-`scene.py end-session <game>` ends it without a look. The call does six things. The phase report is the guard; if agents cannot diagnose a refusal from the report,
+`scene.py end-session <game>` ends it without a look. The call does seven things. The phase report is the guard; if agents cannot diagnose a refusal from the report,
 `open` is split. A load on the full mod list takes many minutes, and `open` does not hide that time.
 
 ## Quiet-range interferers

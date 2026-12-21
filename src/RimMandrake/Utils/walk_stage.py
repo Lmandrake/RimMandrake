@@ -28,6 +28,9 @@ The steps, each timed and printed as one `step` line:
             save is rebuilt, and a save the rebuild loads (a {load} before its first run step, a run step's `loads`)
             stops the staging at decide, naming the save.
   hostiles  jawa/kill_hostiles (corpses too), then a read: 0 hostile pawns.
+  provision provision.provide: survival meals (and fresh-water bottles when a colonist has FlowWorks thirst) for 7 days
+            near the colonists, their needs full, read back; short or unread is NOT READY. walk_stage.json
+            "provision": "off: <why>" keeps a walk that shows hunger, thirst or scarcity bare.
   pause     paused, and the tick does not move over 2 s.
   windows   each load window answered by quiet_site's modal broker (VEF's new-faction dialog: "Don't ask for this faction again"); a window
             still open over the map is NOT READY, since it would cover every capture.
@@ -496,6 +499,7 @@ def stage_job(cfg, action, name, mod, game=None, despite=None):
             "signposts": cfg.get("signposts") or ([post] if post else []),
             "rebuild": stamped(on_game(cfg.get("rebuild"), game), stamp), "stations": cfg["stations"], "mod": mod,
             "declared": list(cfg.get("declared") or []),
+            "provision": cfg.get("provision"),
             "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], stamp),
             "despite": despite.strip() if isinstance(despite, str) and despite.strip() else None}
 
@@ -1478,6 +1482,20 @@ def _stage(job, call, res, step):
             fail("hostiles", "%d hostile pawn(s) left after kill_hostiles: %s" % (
                 len(hostile), [p.get("label") or p.get("def") for p in hostile[:5]]))
         step("hostiles", "0 hostile pawns (%s killed)" % k.get("killed"))
+        # the walk's crew gets food and water and full needs (WreckedMachines review 005, WM5-1: no drink, every Jawa
+        # dehydrated by morning and one in a psychotic break on his showcase); walk_stage.json "provision": "off: <why>"
+        # keeps a walk that shows hunger, thirst or scarcity bare
+        import provision
+        pv = job.get("provision")
+        off = pv.split(":", 1)[1].strip() if isinstance(pv, str) and pv.strip().lower().startswith("off:") else None
+        if pv not in (None, True) and not off:
+            fail("provision", "walk_stage.json provision is %r: absent, or \"off: <the hunger, thirst or scarcity the walk "
+                 "shows>\"" % (pv,))
+        rep = provision.provide(call, off=off)
+        res["provision"] = rep
+        if rep["state"] not in (provision.PROVISIONED, provision.OFF, provision.NO_COLONISTS):
+            fail("provision", provision.line(rep), blind=rep["state"] == provision.COULD_NOT_LOOK)
+        step("provision", provision.line(rep))
         call("rimworld/pause_game", pause=True)
         a = call("rimworld/get_game_info").get("ticksGame")
         time.sleep(2)

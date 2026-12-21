@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""selftest_provision.py - a staged scene or walk is provisioned by its tool, unless it says why not (provision.py).
+
+The danger: WreckedMachines review 005 (WM5-1, 2026-12-20): the walk's Jawas had nothing to drink, all dehydrated by
+morning, one in a psychotic break. Red before the fix: a staged map with thirsty colonists and no stock reads SHORT.
+Green after: provide() leaves meals and water on free cells near them and every need full. The opt-out stays bare and
+says why. Offline: an in-memory game answering the bridge tools provision.py calls. Also the wiring: scene.open runs the
+provision phase by default and passes the opt-out; walk_stage._stage provisions and refuses a short map."""
+import os
+import sys
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import provision as P  # noqa: E402
+
+FAILS = []
+
+
+def check(name, ok, detail=""):
+    print("%s %s%s" % ("PASS" if ok else "FAIL", name, "" if ok else ": %s" % detail))
+    if not ok:
+        FAILS.append(name)
+
+
+class Game(object):
+    """A 40x40 map: soil, a pond (water) east of the crew, a wall row north, a 3x3 machine at (20,16) whose list_things
+    row gives its centre only. Pawns stand at (20,20), (21,20), (22,21)."""
+
+    def __init__(self, thirst=True, pawns=3):
+        self.size = 40
+        self.terrain = {(x, z): "Soil" for x in range(self.size) for z in range(self.size)}
+        for x in range(24, 30):
+            for z in range(18, 24):
+                self.terrain[(x, z)] = "WaterShallow"
+        self.things = [{"id": "Wall%d" % x, "def": "Wall", "x": x, "z": 25, "stackCount": 1, "kind": "building"} for x in range(14, 26)]
+        self.things.append({"id": "Machine1", "def": "RM_Kludge", "x": 20, "z": 16, "stackCount": 1, "kind": "building"})
+        self.things.append({"id": "Plant1", "def": "Plant_Grass", "x": 19, "z": 20, "stackCount": 1, "kind": "plant"})
+        self.pawns = []
+        for i, (x, z) in enumerate([(20, 20), (21, 20), (22, 21)][:pawns]):
+            needs = {"Food": 0.3, "Rest": 0.5, "Joy": 0.4, "Mood": 0.5}
+            if thirst:
+                needs[P.THIRST] = 0.1
+            self.pawns.append({"id": "Jawa%d" % i, "x": x, "z": z, "needs": needs})
+        self.log, self.defs, self.serial = [], {P.MEAL, P.WATER, "Wall"}, 0
+        self.fail = set()
+
+    def call(self, tool, **kw):
+        self.log.append((tool, kw))
+        if tool in self.fail:
+            return {"success": False, "message": "planted failure"}
+        if tool == "jawa/list_pawns":
+            return {"success": True, "pawns": [{"id": p["id"], "x": p["x"], "z": p["z"], "isPlayer": True, "dead": False,
+                                                "spawned": True, "intelligence": "Humanlike"} for p in self.pawns]}
+        if tool == "jawa/pawn_need":
+            p = next(p for p in self.pawns if p["id"] == kw["pawn"])
+            if kw.get("action") == "need":
+                p["needs"][kw["need"]] = float(kw["level"])
+            return {"success": True, "needs": [{"need": k, "pct": v} for k, v in p["needs"].items()]}
+        if tool == "jawa/get_def":
+            return {"success": kw["defName"] in self.defs}
+        if tool == "jawa/get_terrain_batch":
+            x0, z0, w, h = [int(v) for v in kw["rects"].split(",")]
+            ops = ["%s:%d,%d,1,1" % (self.terrain[(x, z)], x, z) for z in range(z0, z0 + h) for x in range(x0, x0 + w)
+                   if (x, z) in self.terrain]
+            return {"success": True, "ops": ";".join(ops)}
+        if tool == "jawa/list_things":
+            rows = self.things
+            if kw.get("defName"):
+                want = {d.lower() for d in kw["defName"].split(",")}
+                rows = [t for t in rows if t["def"].lower() in want]
+            if kw.get("rect"):
+                x0, z0, w, h = [int(v) for v in kw["rect"].split(",")]
+                rows = [t for t in rows if x0 <= t["x"] < x0 + w and z0 <= t["z"] < z0 + h]
+            g = kw.get("group")
+            if g:
+                kind = {"HaulableEver": "item", "Plant": "plant", "Filth": "filth"}[g]
+                rows = [t for t in rows if t["kind"] == kind]
+            return {"success": True, "isCompleteList": True, "countMatched": len(rows), "things": [dict(t) for t in rows]}
+        if tool == "jawa/spawn_batch":
+            for op in kw["ops"].split(";"):
+                d, rest = op.split(":")
+                x, z, n = [int(v) for v in rest.split(",")]
+                self.serial += 1
+                self.things.append({"id": "%s%d" % (d, self.serial), "def": d, "x": x, "z": z, "stackCount": n, "kind": "item"})
+            return {"success": True}
+        raise AssertionError("an unexpected tool: %s" % tool)
+
+    def spawned(self):
+        return [t for t in self.things if t["def"] in (P.MEAL, P.WATER)]
+
+
+def t_unprovisioned_scene_is_red_then_green():
+    g = Game()
+    before = P.stock(g.call)
+    check("red_a_bare_staged_map_reads_short", before["state"] == P.SHORT and before["short"].get(P.WATER) and before["short"].get(P.MEAL),
+          before)
+    rep = P.provide(g.call)
+    check("green_after_provide_the_map_reads_provisioned", rep["state"] == P.PROVISIONED, rep)
+    want = P.targets(3, True)
+    have = P.on_map(g.call, [P.MEAL, P.WATER])
+    check("green_holds_seven_days_of_meals_and_water", have[P.MEAL] >= want[P.MEAL] and have[P.WATER] >= want[P.WATER], (have, want))
+    check("green_every_need_full", all(v == 1.0 for p in g.pawns for k, v in p["needs"].items() if k in P.TOP_UP), g.pawns)
+    check("the_scenes_own_needs_untouched", all(p["needs"]["Mood"] == 0.5 for p in g.pawns), g.pawns)
+    cells = [(t["x"], t["z"]) for t in g.spawned()]
+    check("one_stack_per_cell", len(cells) == len(set(cells)), cells)
+    check("no_stack_on_water", all(not P.BLOCKING_TERRAIN.search(g.terrain[c]) for c in cells), cells)
+    blocked = {(t["x"] + dx, t["z"] + dz) for t in g.things if t["kind"] == "building" for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
+    check("no_stack_in_or_beside_a_building", not (set(cells) & blocked), sorted(set(cells) & blocked))
+    check("no_stack_on_a_plant", (19, 20) not in cells, cells)
+    check("stacks_within_the_stack_limit", all(t["stackCount"] <= P.STACK[t["def"]] for t in g.spawned()), g.spawned())
+    near = max(abs(x - 21) + abs(z - 20) for x, z in cells)
+    check("stacks_lie_near_the_crew", near <= 12, near)
+
+
+def t_provide_is_idempotent():
+    g = Game()
+    P.provide(g.call)
+    n = len(g.spawned())
+    rep = P.provide(g.call)
+    check("a_second_provide_spawns_nothing", rep["state"] == P.PROVISIONED and len(g.spawned()) == n
+          and not any(t == "jawa/spawn_batch" for t, _ in g.log[-20:]), rep)
+
+
+def t_opt_out_stays_unprovisioned():
+    g = Game()
+    rep = P.provide(g.call, off="tests the thirst need falling to dehydration")
+    check("opt_out_reads_off_with_its_why", rep["state"] == P.OFF and "dehydration" in rep["why"], rep)
+    check("opt_out_touches_nothing", g.log == [] and not g.spawned(), g.log)
+    check("opt_out_map_still_reads_short", P.stock(g.call)["state"] == P.SHORT)
+    try:
+        P.provide(g.call, off="  ")
+        check("an_opt_out_with_no_reason_is_refused", False, "accepted")
+    except ValueError:
+        check("an_opt_out_with_no_reason_is_refused", True)
+
+
+def t_no_thirst_no_water():
+    g = Game(thirst=False)
+    rep = P.provide(g.call)
+    check("without_flowworks_thirst_only_meals", rep["state"] == P.PROVISIONED and P.WATER not in rep["want"]
+          and not any(t["def"] == P.WATER for t in g.spawned()), rep)
+
+
+def t_unread_is_never_provisioned():
+    g = Game()
+    g.fail.add("jawa/list_pawns")
+    rep = P.provide(g.call)
+    check("an_unread_pawn_list_is_could_not_look", rep["state"] == P.COULD_NOT_LOOK and P.exit_code(rep) == 2, rep)
+    g = Game()
+    g.defs.discard(P.WATER)
+    rep = P.provide(g.call)
+    check("thirst_without_the_water_def_is_could_not_look", rep["state"] == P.COULD_NOT_LOOK and P.WATER in rep["why"], rep)
+    g = Game(pawns=0)
+    check("no_colonists_is_its_own_answer", P.provide(g.call)["state"] == P.NO_COLONISTS)
+
+
+def t_scene_open_provisions_by_default():
+    import scene
+    seen = []
+
+    def fake(call, days=P.DAYS, off=None):
+        seen.append(off)
+        return {"state": P.OFF if off else P.PROVISIONED, "why": off, "colonists": 1, "want": {}, "have": {}, "did": []}
+    check("scene_phases_name_provision_before_arm", scene.PHASES.index("provision") == scene.PHASES.index("arm") - 1, scene.PHASES)
+
+    class S(object):
+        _call = None
+        _provision = scene.Session._provision
+    rec = scene.Receipt("scene.open", None)
+    with patch.object(P, "provide", fake):
+        p = {"did": []}
+        S()._provision(p, scene._provision_off(None), rec)
+        S()._provision(p, scene._provision_off("off: tests hunger"), rec)
+    check("scene_open_provisions_when_needs_say_nothing", seen[:1] == [None], seen)
+    check("scene_open_passes_the_opt_out_with_its_why", seen[1:] == ["tests hunger"], seen)
+    for bad in (False, "off:", "no", 3):
+        try:
+            scene._provision_off(bad)
+            check("scene_refuses_provision_%r" % (bad,), False, "accepted")
+        except scene.Refused:
+            check("scene_refuses_provision_%r" % (bad,), True)
+
+
+def t_walk_stage_provisions_and_refuses_short():
+    import walk_stage as W
+    g = Game()
+    calls = []
+
+    class Done(Exception):
+        pass
+
+    def call(tool, **kw):
+        calls.append(tool)
+        if tool == "rimworld/pause_game":
+            raise Done()
+        if tool in ("jawa/list_pawns", "jawa/pawn_need", "jawa/get_def", "jawa/get_terrain_batch", "jawa/spawn_batch"):
+            return g.call(tool, **kw)
+        if tool == "jawa/list_things" and not kw.get("defName") and not kw.get("group") and kw.get("limit") == 1:
+            return {"success": True, "countMatched": 3}
+        if tool == "jawa/list_things":
+            return g.call(tool, **kw)
+        if tool == "jawa/companion_handshake":
+            return {"game": {"programState": "Playing", "save": "WALK"}}
+        if tool == "jawa/first_exception":
+            return {"state": "NONE_SEEN", "window": {}}
+        if tool == "jawa/kill_hostiles":
+            return {"success": True, "killed": 0}
+        return {"success": True}
+    job = {"action": "load", "save": "WALK", "mod": "M", "stations": [{"name": "a", "rect": [0, 0, 5, 5]}]}
+    res, steps = {}, []
+    try:
+        W._stage(job, call, res, lambda n, w: steps.append((n, w)))
+    except (Done, W._Done):
+        pass
+    check("walk_stage_provisions_its_crew", (res.get("provision") or {}).get("state") == P.PROVISIONED and g.spawned(), res)
+    g2 = Game()
+    g2.fail.add("jawa/spawn_batch")
+    g, res = g2, {}
+    try:
+        W._stage(job, call, res, lambda n, w: None)
+    except (Done, W._Done):
+        pass
+    check("walk_stage_refuses_a_short_crew", res.get("ok") is False and res.get("step") == "provision", res)
+    g, res = Game(), {}
+    try:
+        W._stage(dict(job, provision="off: shows the crew going thirsty"), call, res, lambda n, w: None)
+    except (Done, W._Done):
+        pass
+    check("walk_stage_honours_the_opt_out", (res.get("provision") or {}).get("state") == P.OFF and not g.spawned(), res)
+
+
+if __name__ == "__main__":
+    for name, fn in sorted(globals().items()):
+        if name.startswith("t_") and callable(fn):
+            fn()
+    print("%d failed" % len(FAILS) if FAILS else "all passed")
+    sys.exit(1 if FAILS else 0)

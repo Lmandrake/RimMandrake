@@ -58,6 +58,11 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 
 - Every walk follows `~/hansolo/SOLOWALK.md` (in-game board, numbered station signs, `outbox/walk_plan.json`),
   fresh-read before he sees it.
+- Walks and test maps are provisioned by the tools, never by a run's memory: `walk.py begin`'s hold, `walk_stage.py`
+  and `scene.open` give the crew 7 days of meals (and fresh water under FlowWorks thirst) and full needs; a walk or
+  scene that shows hunger, thirst or scarcity writes `"provision": "off: <why>"`. Builders and reviewers run
+  `provision.py apply` before they save a walk save (`design/specs/2026-12-20-provisioned-by-default/boundary.md`).
+  Enforced by: `src/RimMandrake/Utils/selftest_provision.py` and `~/hansolo/harness/selftest_walk.py`.
 - The user walks on ArchBig (C:) and ArchSmall (D:) only. Steve1-3 build and review, and their walks come over by
   `walk_port.py`.
 - A review holds its game for hours. Free a game by asking the run through its inbox or by `stop_run.sh`; never take
