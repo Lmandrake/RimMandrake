@@ -129,6 +129,7 @@ codex(50, ok=False)
 rc, err = consult()
 check("an unread meter: COULD NOT LOOK is said, and the job is sent", rc == "STARTED" and "COULD NOT LOOK" in err
       and "sent" in err, (rc, err))
+codex(LINE + 30)
 db_file = TMP / "control.db"
 kept = db_file.read_bytes()
 db_file.unlink()
@@ -184,9 +185,13 @@ _, meta = R.Reviewers().gpt("p", [], work)
 cmd = seen[-1]
 check("art-eval second look passes --required with the pipeline rule",
       "--required" in cmd and cmd[cmd.index("--required") + 1] == R.SECOND_LOOK_RULE, cmd)
+check("art-eval second look passes --kind art",
+      "--kind" in cmd and cmd[cmd.index("--kind") + 1] == "art", cmd)
 check("art-eval: exit 4 is read as Codex refused at its leave line", meta.get("codex_refused") == "LINE" and meta.get("error"), meta)
 _, meta = R.call_gpt("p", [], work)
 check("art-eval: a bare call_gpt (race.py's experiments) is not marked required", "--required" not in seen[-1], seen[-1])
+check("art-eval: a bare call_gpt still passes --kind art",
+      "--kind" in seen[-1] and seen[-1][seen[-1].index("--kind") + 1] == "art", seen[-1])
 import re  # noqa: E402
 race = (HERE / "art_eval" / "race.py").read_text()
 calls = [race[m.start():m.start() + 200] for m in re.finditer(r"R\.call_gpt\(", race)]   # each call, + its args

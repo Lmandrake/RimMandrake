@@ -20,12 +20,15 @@ art job:
 Temp store only: never the live control store, never a live Codex call.
 """
 import argparse
+import datetime
 import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(os.path.dirname(HERE), "Utils")
@@ -40,7 +43,7 @@ os.environ.pop("RM_ACCOUNT_PLAN_DIR", None)
 os.environ.pop("RM_CONTROL_SNAPSHOT", None)
 for d in (os.environ["RM_MATURATION_DISPATCH_DIR"], os.environ["RM_CONTROL_CONCEPTS"]):
     os.makedirs(d, exist_ok=True)
-for p in (UTILS, HERE):
+for p in (os.path.join(UTILS, "artpipe"), UTILS, HERE):
     sys.path.insert(0, p)
 if SHADOW:       # a mutant run: the mutated file is loaded by its path first, so no module that imports it finds the real one
     import importlib.util
@@ -61,6 +64,7 @@ import account_plan as AP  # noqa: E402
 import launch_providers as LP  # noqa: E402
 import work_router as WR  # noqa: E402
 import codex_lane as CL  # noqa: E402
+import canon_check as CC  # noqa: E402
 
 FAILS = []
 
@@ -90,12 +94,15 @@ def run():
     check(rc != 0 and "--provider" in out, "--except-kind with no --provider is refused", (rc, out[:160]))
     rc, out = pipe("off", "all", "--provider", "codex", "--except-kind", "pictures", "--why", "bad kind")
     check(rc != 0, "an unknown kind is refused", (rc, out[:160]))
+    future_day = (datetime.datetime.now() + datetime.timedelta(days=7)).strftime("%Y-%m-%d")
     rc, out = pipe("off", "all", "--provider", "codex", "--except-kind", "art", "--why", "Codex is for art generation only",
-                   "--owner-said", "reserve Codex for art generation", "--until", "2026-12-27 23:59",
-                   "--ages-out", "2026-12-27")
+                   "--owner-said", "reserve Codex for art generation", "--until", future_day + " 23:59",
+                   "--ages-out", "7d")
     check(rc == 0, "pipe off all --provider codex --except-kind art is written", (rc, out[:200]))
     row = CAO.stop_row()
     check(bool(row) and row["except_kind"] == ["art"], "the store holds the kind list", row)
+    check(bool(row) and row["until"] > time.time() + 6.5 * 86400,
+          "test stop expires ~7d from now (not a hardcoded calendar date)", row)
 
     # reader
     check(CAO.refusal("art") is None, "art Codex job: GO")
@@ -130,6 +137,7 @@ def run():
     check("held for" not in line, "./acct can-use codex --kind art is not the stop's NO", (rc, line))
     check(not AR_held("art"), "agent_runner.stop_gate lets an art job through")
     check(AR_held("other"), "agent_runner.stop_gate holds a non-art role worker")
+    check(canon_vision_passes(), "canon_check.codex_vision passes the art-only stop with kind=art")
 
     # routes
     stop = CAO.stop_row()
@@ -179,6 +187,22 @@ def AR_held(kind):
     return False
 
 
+def canon_vision_passes():
+    stub_door = types.SimpleNamespace(ask=lambda *a, **kw: types.SimpleNamespace(answered=True, text="ok"))
+    stub_mod = types.SimpleNamespace(load=lambda: stub_door)
+    prev = sys.modules.get("dispatch_door")
+    sys.modules["dispatch_door"] = stub_mod
+    try:
+        return CC.codex_vision("grade", []) == "ok"
+    except CC.CanonCheckError:
+        return False
+    finally:
+        if prev is None:
+            sys.modules.pop("dispatch_door", None)
+        else:
+            sys.modules["dispatch_door"] = prev
+
+
 # ---- the mutants: one decision each, in a shadow copy of its file; this test run against it must go RED
 P_RF, P_UT = "rimflow/", "Utils/"
 MUTANTS = [
@@ -191,6 +215,8 @@ MUTANTS = [
     ("the launcher refuses art", P_RF + "control.py",
      "and (provider != run_provider(spec) or except_kind_passes(r, spec)))", "and (provider != run_provider(spec)))"),
     ("the gate lets a non-art job go", P_UT + "codex_advice.py", 'if adv["state"] == "STOP":', 'if False:'),
+    ("canon_check omits kind=art", P_UT + "artpipe/canon_check.py",
+     'codex_advice.gate("canon_check", kind="art")', 'codex_advice.gate("canon_check")'),
     ("can-use codex reads no stop", P_UT + "account_plan.py", "    held = codex_stop_answer(a, kind)\n    if held:",
      "    held = None\n    if held:"),
     ("the role worker gate reads no stop", P_UT + "agent_runner.py", "    if why:\n        raise Held(why)", "    if False:\n        raise Held(why)"),
