@@ -932,7 +932,8 @@ def _delete_tree(path):
     """Remove a directory tree; a read-only member is made writable and the removal tried once more. Raises if it stays."""
     shutil.rmtree(path, ignore_errors=True)
     if os.path.lexists(path):
-        subprocess.run(["chmod", "-R", "u+rwx", path], capture_output=True, timeout=300)
+        import time_budget
+        subprocess.run(["chmod", "-R", "u+rwx", path], capture_output=True, timeout=time_budget.CALL_S)
         shutil.rmtree(path)
 
 
