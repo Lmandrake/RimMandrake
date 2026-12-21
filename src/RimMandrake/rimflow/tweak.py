@@ -619,6 +619,8 @@ def control_read(root, mod, stage, conn, art_only=False, hand=None, env=None, re
     spec = {"family": "tweak", "mod": mod, "ordered_fix": order}
     passed = []
     for row in C.blocking(conn, ["all", "family:tweak", scope, f"stage:{stage}", "role:Tweak"]):
+        if C.provider_scoped(row):      # one provider's stop: that provider's own door refuses its calls, the Tweak goes on
+            continue
         if not C.ordered_fix_passes(row, spec):
             gap = "" if order else C.order_gap(conn, [mod], env=env)
             raise Refused(C.describe(row) + ". Run the Tweak when that stop clears." + (gap or C.order_path(row, spec)))

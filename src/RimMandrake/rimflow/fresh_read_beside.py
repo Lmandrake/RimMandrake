@@ -543,7 +543,7 @@ def check_stops(paths, hand=None):
                     gap = control.order_gap(conn, sorted(mods)) if hold.get("control") else ""
                     raise Stopped(mod_owner_hold.status(hold)
                                        + ((gap or control.ORDER_PATH) if hold.get("control") else ""))
-            rows = control.blocking(conn, control.run_scopes(spec))
+            rows = [r for r in control.blocking(conn, control.run_scopes(spec)) if not control.provider_scoped(r)]
             gap = "" if order else control.order_gap(conn, sorted(mods))
         finally:
             conn.close()

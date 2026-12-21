@@ -827,6 +827,15 @@ def despite_hold_passes(r, spec):
     return r["scope"] in scopes
 
 
+def provider_scoped(r):
+    """-> True when switch row `r` holds one model provider only (`pipe off ... --provider codex`). A gate that decides
+    whether a piece of work may run at all (the fresh reader, ./tweak, a report card) never reads such a row as a stop of
+    its own: the provider's own door refuses that provider's calls (codex_art_only.py), and the work goes on another
+    provider. Reading it as a full stop made `fresh_reader.py read` refuse every read under the art-only Codex stop
+    (2026-12-20). Pure."""
+    return _extra(r).get("provider") in ("claude", "codex", "gemini")
+
+
 def run_provider(spec):
     """The model provider for a launch or preflight. A Claude model through agy still uses Claude."""
     model = str(spec.get("model") or "").strip().lower()

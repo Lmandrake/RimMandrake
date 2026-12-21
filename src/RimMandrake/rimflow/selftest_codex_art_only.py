@@ -15,7 +15,7 @@ art job:
   routes   the router leaves a Codex order and picks another provider for a non-art offer; launch_providers.resolve falls
            from codex to claude; the Codex lane's per-ticket read is art for graphics and other for the rest
   lift     `pipe on all` ends it: every kind goes again
-  mutants  each of the nine decisions above is mutated in a shadow copy of its file, and this test run against the copy goes red
+  mutants  each decision above is mutated in a shadow copy of its file, and this test run against the copy goes red
 
 Temp store only: never the live control store, never a live Codex call.
 """
@@ -42,12 +42,18 @@ for d in (os.environ["RM_MATURATION_DISPATCH_DIR"], os.environ["RM_CONTROL_CONCE
     os.makedirs(d, exist_ok=True)
 for p in (UTILS, HERE):
     sys.path.insert(0, p)
-if SHADOW:
-    sys.path.insert(0, SHADOW)
+if SHADOW:       # a mutant run: the mutated file is loaded by its path first, so no module that imports it finds the real one
+    import importlib.util
+    for _f in sorted(os.listdir(SHADOW)):
+        if _f.endswith(".py"):
+            _spec = importlib.util.spec_from_file_location(_f[:-3], os.path.join(SHADOW, _f))
+            _mod = importlib.util.module_from_spec(_spec)
+            sys.modules[_f[:-3]] = _mod
+            _spec.loader.exec_module(_mod)
 
-import agent_runner as AR  # noqa: E402  (first: a mutant copy of it must be the one that other modules find)
-if SHADOW:       # agent_runner put its own folder first: the mutant copy goes back in front
-    sys.path.insert(0, SHADOW)
+import agent_runner as AR  # noqa: E402
+import fresh_read_beside as FB  # noqa: E402
+import tweak as TW  # noqa: E402
 import control as C  # noqa: E402
 import codex_art_only as CAO  # noqa: E402
 import codex_advice as CA  # noqa: E402
@@ -142,6 +148,21 @@ def run():
     ok, why = CL.share({"state": "STOP", "why": "held"})
     check(not ok and "held" in why, "codex lane: share() reads STOP as no room", (ok, why))
 
+    # the gates that decide whether work may run at all read a one-provider stop as no stop of theirs
+    check(FB.check_stops(["src/RimMandrake/Utils/codex_advice.py"]) is None,
+          "fresh reader gate: a Codex-only stop does not refuse the read (it goes to another provider)")
+    check(all(C.provider_scoped(r) for r in C.blocking(C.read(), ["all"])), "control.provider_scoped reads the row as one provider's")
+    import sqlite3
+    c = C.read()
+    try:
+        try:
+            got = TW.control_read(".", "Graffiti", "offline_build", c, art_only=True)
+        except Exception as e:  # noqa: BLE001
+            got = "refused: %s" % e
+    finally:
+        c.close()
+    check("OFF (all" not in str(got), "tweak gate: a Codex-only stop does not refuse the Tweak", got)
+
     # lift
     rc, out = pipe("on", "all", "--why", "selftest lift")
     check(rc == 0 and CAO.refusal("other") is None, "pipe on all ends the stop: a non-art job goes again", (rc, out[:160]))
@@ -177,6 +198,10 @@ MUTANTS = [
     ("the router offers Codex to a non-art job", P_RF + "work_router.py",
      "return stop if stop and offer_kind(offer) not in (stop.get(\"except_kind\") or ()) else None",
      "return None"),
+    ("the fresh reader gate reads a Codex-only stop as a full stop", P_RF + "fresh_read_beside.py",
+     "if not control.provider_scoped(r)]", "if True]"),
+    ("the Tweak gate reads a Codex-only stop as a full stop", P_RF + "tweak.py",
+     "        if C.provider_scoped(row):      #", "        if False:      #"),
 ]
 
 

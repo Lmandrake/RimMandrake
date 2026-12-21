@@ -511,7 +511,7 @@ def pipe_off(mod, stage, item=None):
     try:
         c = C.read()
         try:
-            switches = {(r["scope"], r["layer"]): r for r in C.blocking(c, scopes)}
+            switches = {(r["scope"], r["layer"]): r for r in C.blocking(c, scopes) if not C.provider_scoped(r)}
         finally:
             c.close()
     except (C.Unreadable, sqlite3.Error) as e:
