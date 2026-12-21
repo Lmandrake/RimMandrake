@@ -111,8 +111,8 @@ def case_half_no_work(w):
     side = w.aside(os.path.join(w.pool, "clones"), "B_HALF.det.")
     check(got == d and w.usable(got) and not line.startswith("RAISED"),
           "half-made clone holding no work: the launch ends with a usable clone (%s)" % line[:160])
-    check(len(side) == 1 and os.path.isdir(os.path.join(w.pool, "clones", side[0], ".git")),
-          "half-made clone holding no work: moved aside beside the pool, not deleted (%s)" % side)
+    check(not side and not w.aside(w.retired, "B_HALF"),
+          "half-made clone holding no work: deleted, nothing parked beside the pool or in retired-trees (%s)" % side)
     check("half-made" in line and "\n" not in line.strip(), "half-made clone: said in one line (%s)" % line[:160])
 
 
@@ -122,14 +122,12 @@ def case_half_files_deleted_no_work(w):
     for n in os.listdir(d):
         if n != ".git":
             os.remove(os.path.join(d, n))
-    ino = os.stat(d).st_ino
     got, line = w.take("C_DELETED")
     check(got == d and w.usable(got) and not w.aside(w.retired, "C_DELETED"),
           "half-made (every file deleted): usable clone, nothing sent to retired-trees (%s)" % line[:120])
     clones = Path(w.pool, "clones")
-    side = [clones / name for name in w.aside(clones, "C_DELETED.det.halfcheckout-")]
-    check(len(side) == 1 and side[0].stat().st_ino == ino and (side[0] / ".git").is_dir(),
-          "half-made (every file deleted): original clone moved intact beside the pool (%s)" % side)
+    side = w.aside(clones, "C_DELETED.det.")
+    check(not side, "half-made (every file deleted): the old checkout is deleted, none parked beside the pool (%s)" % side)
 
 
 def case_half_with_commit(w):
@@ -279,27 +277,6 @@ def t_a_test_never_writes_the_real_retired_trees(w):
           "the real one holds %s (%s)" % (root, real, os.listdir(fake_root), line[:120]))
 
 
-def t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w):
-    # the failure that happened (2026-12-04T15:36Z): two set-aside checkouts, every file "D ", rang disk.pool_breach = 2
-    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
-    import scratch_clone as SC
-    d = w.dest("J_ASIDE")
-    git(w.pool, "clone", "-q", "--no-checkout", w.origin, d)
-    w.take("J_ASIDE")
-    clones = os.path.join(w.pool, "clones")
-    side = [Path(clones, n) for n in w.aside(clones, "J_ASIDE.det.")]
-    check(len(side) == 1 and SC.clone_unpushed(side[0]) == [],
-          "set-aside checkout holding no work: nothing is at risk (%s)" % [SC.clone_unpushed(c) for c in side])
-    check(len(side) == 1 and SC.clone_unpushed(side[0], strict=True) == ["dirty"],
-          "set-aside checkout: a reuse still passes it over (a reset would keep its deletions)")
-    with open(side[0] / "notes.md", "w") as fh:
-        fh.write("not committed\n")
-    check(SC.clone_unpushed(side[0]) == ["dirty"], "set-aside checkout that gained a file: dirty")
-    d = w.dest("K_INFLIGHT")
-    git(w.pool, "clone", "-q", "--no-checkout", w.origin, d)
-    check(SC.clone_unpushed(Path(d)) == ["dirty"], "a clone not set aside with every file deleted: still dirty")
-
-
 def t_a_half_made_clone_is_never_copied_to_another_disk(w):
     """The measured case (2026-12-09, Archmagi): retired-trees on another filesystem than the pool; the move must be a rename
     on the pool's own disk, never a file-by-file copy."""
@@ -428,6 +405,45 @@ def t_a_launch_says_what_it_does_before_a_slow_step(w):
           "a reused clone: a line on stderr before its ./sync (%r)" % err.getvalue()[:120])
 
 
+def t_a_half_made_clone_holding_no_work_is_deleted_never_parked(w):
+    # the user's order, 2026-12-20: "delete old things period don't just move aside". Three shapes of no work.
+    # (1) an empty .git and nothing else: what a test fixture leaves (twelve in the real retired-trees, 2026-12-01..08)
+    d = w.dest("M_EMPTYGIT")
+    os.makedirs(os.path.join(d, ".git"))
+    got, line = w.take("M_EMPTYGIT")
+    check(got == d and w.usable(got) and not w.aside(w.retired, "M_EMPTYGIT") and
+          not w.aside(os.path.join(w.pool, "clones"), "M_EMPTYGIT.det.") and
+          not w.aside(os.path.join(w.pool, "retired-trees"), "M_EMPTYGIT") and "deleted" in line,
+          "an empty .git and nothing else: deleted, nothing parked anywhere (%s)" % line[:140])
+    # (2) a checkout of deletions only, with a read-only member: still deleted whole
+    d = w.whole_clone("M_READONLY")
+    os.remove(os.path.join(d, "sync"))
+    os.chmod(os.path.join(d, ".git", "objects"), 0o500)
+    got, line = w.take("M_READONLY")
+    check(got == d and w.usable(got) and "deleted" in line, "a read-only member: the checkout is still deleted (%s)" % line[:140])
+    # (3) the line for one holding work says so, and the work stays whole
+    d = w.whole_clone("M_WORK")
+    with open(os.path.join(d, "notes.md"), "w") as fh:
+        fh.write("not committed\n")
+    os.remove(os.path.join(d, "sync"))
+    got, line = w.take("M_WORK")
+    check("HOLDS WORK" in line and "KEPT" in line and w.aside(w.retired, "M_WORK"),
+          "a clone holding work: kept, and the line says it holds work (%s)" % line[:160])
+    # (4) nothing of any of it reached the real retired-trees: a fixture root stands in for it
+    fake_root = os.path.join(os.path.dirname(w.pool), "agent-storage-m")
+    os.makedirs(fake_root)
+    os.environ["AGENT_STORAGE_ROOT"] = fake_root
+    try:
+        d = w.dest("M_EMPTYGIT2")
+        os.makedirs(os.path.join(d, ".git"))
+        os.environ["RM_DETACHED_POOL"] = w.pool
+        DH.take_clone("M_EMPTYGIT2", runner=w.runner)
+    finally:
+        os.environ.pop("RM_DETACHED_POOL", None)
+        os.environ.pop("AGENT_STORAGE_ROOT", None)
+    check(os.listdir(fake_root) == [], "the agent storage root holds nothing after a no-work set-aside (%s)" % os.listdir(fake_root))
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="half_made_clone_") as tmp:
         w = World(tmp)
@@ -436,13 +452,13 @@ def main():
         t_a_half_made_clone_holding_work_is_never_destroyed(w)
         t_a_directory_with_no_git_is_moved_aside_and_replaced(w)
         t_a_stale_lock_file_never_blocks_a_launch(w)
-        t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w)
+        t_a_half_made_clone_holding_no_work_is_deleted_never_parked(w)
         t_a_test_never_writes_the_real_retired_trees(w)
         t_a_half_made_clone_is_never_copied_to_another_disk(w)
         t_a_disk_that_cannot_be_read_is_could_not_look_not_another_disk(w)
         t_a_launch_says_what_it_does_before_a_slow_step(w)
     print("%s: %d failure(s) of %d checks read (cases: complete, half-made no work, all files deleted, local commit, "
-          "changed file, untracked file, no .git (full and empty), stale lock, set-aside reading)"
+          "changed file, untracked file, no .git (full and empty), stale lock, deleted not parked)"
           % ("FAIL" if FAILS else "PASS", len(FAILS), CASES[0]))
     return 1 if FAILS else 0
 

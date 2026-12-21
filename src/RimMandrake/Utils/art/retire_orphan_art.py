@@ -15,10 +15,9 @@ A shadowed stand-in is not refused as SHEET: `Textures/StandIn/<rel>` whose twin
 Nothing draws it, the sheet draws its bytes from the art store (which retire fills), and a pick of it on the sheet
 installs from the store, so the sheet loses nothing (RIMMANDRAKE_RETIRE_SIXTEEN_DEAD_DONOR_PICTURES_HELD_BY_SHEETS).
 This is THE route for leftover pictures: `leftovers.py` only pre-filters them and refuses to delete or retire one.
---apply MOVES, never just deletes: a byte-identical copy goes to the retired-trees root
-(`D:\\ClaudeWork\\rimmandrake\\retired-trees\\<ITEM>_<YYYYMMDD>\\<mod>\\Textures\\<rel>`, env RETIRED_TREES_DIR
-overrides the root) and is verified first; then artledger.retire archives the bytes in the art store, deletes the
-repo file and appends a `live` event with sha None, so `art.py install <mod> <rel> <sha>` puts it back.
+--apply never just deletes and never parks a copy in agent storage (the user's order, 2026-12-20: "delete old things period
+don't just move aside"): artledger.retire archives the bytes in the art store, deletes the repo file and appends a `live`
+event with sha None, so `art.py install <mod> <rel> <sha>` puts it back.
 
     python3 src/RimMandrake/Utils/art/retire_orphan_art.py --item <ITEM_ID> <Textures png path>...          # dry run
     python3 src/RimMandrake/Utils/art/retire_orphan_art.py --item <ITEM_ID> --apply <Textures png path>...  # retire
@@ -28,15 +27,12 @@ from __future__ import annotations
 import argparse
 import os
 import re
-import shutil
 import sys
-import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import artledger as A  # noqa: E402
-from rmpaths import rm_path  # noqa: E402
 
 FACING = re.compile(r"_(north|east|south|west|side|front|back)$")
 # a CutoutComplex mask of a drawn texPath X: X_m / X_Mask (single) or X_northm / X_north_m (per facing). Its
@@ -86,23 +82,6 @@ def sheet_shas() -> dict[str, str]:
 
 def folder_of(rel: str) -> list[str]:
     return [rel.rsplit("/", 1)[0]] if "/" in rel else []
-
-
-def retired_root(item: str) -> Path:
-    base = Path(os.environ["RETIRED_TREES_DIR"]) if os.environ.get("RETIRED_TREES_DIR") else rm_path("retired-trees")
-    return base / ("%s_%s" % (item, time.strftime("%Y%m%d")))
-
-
-def copy_out(path: Path, mod: str, rel: str, item: str) -> Path:
-    """Byte-identical copy of `path` under the retired-trees root, verified; raises A.Refused on any mismatch."""
-    dst = retired_root(item) / (mod[len("src/"):] if mod.startswith("src/") else mod) / "Textures" / rel
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    if dst.exists() and A.sha256_file(dst) != A.sha256_file(path):
-        raise A.Refused("retired-trees already holds different bytes at %s — nothing removed" % dst)
-    shutil.copy2(path, dst)
-    if A.sha256_file(dst) != A.sha256_file(path):
-        raise A.Refused("retired-trees copy did not verify — nothing removed")
-    return dst
 
 
 def shadowed_twin(path: Path) -> Path | None:
@@ -174,9 +153,8 @@ def main(argv: list[str]) -> int:
             print("WOULD   %s  %s" % (sha[:12], p))
             continue
         try:
-            dst = copy_out(path, mod, rel, a.item)
             r = A.retire(path, reason=reason)
-            print("%-7s %s  %s  -> %s" % (r["status"].upper(), (r.get("old") or "")[:12], p, dst))
+            print("%-7s %s  %s  -> art store" % (r["status"].upper(), (r.get("old") or "")[:12], p))
         except A.Refused as e:
             bad += 1
             print("REFUSED %s  %s" % (p, e))

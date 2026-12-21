@@ -27,7 +27,7 @@ from pathlib import Path
 _DECOMP_CANDIDATES = (
     "/mnt/d/ClaudeWork/rimmandrake/decomp/rw16/all",
     r"D:\ClaudeWork\rimmandrake\decomp\rw16\all",
-    "/mnt/d/ClaudeWork/retired-trees/archmagi-dev-2026-10-27/reference/rimworld-decompiled",
+    "/mnt/d/ClaudeWork/build/rimworld-source/1.7.5028/Assembly-CSharp",
 )
 
 

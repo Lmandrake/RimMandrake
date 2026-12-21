@@ -4,15 +4,15 @@
   * refuse any file a def, patch or C# file still names — including XML in a LoadFolders/version folder
     (`1.6/Defs`), a `Staged/` mod tree, a facing set (`X_north.png` named as `X`), its masks (`X_northm.png`, `X_m.png`), a Graphic_Random folder, and a
     C# literal that builds the path from a folder prefix (`"Things/A/" + name`);
-  * MOVE a true orphan: a byte-identical copy under the retired-trees root (RETIRED_TREES_DIR) and in the art
-    store BEFORE the repo file goes, plus a `live` event with sha None — never a bare delete;
+  * RETIRE a true orphan: its bytes in the art store BEFORE the repo file goes, plus a `live` event with sha None —
+    never a bare delete, and never a copy parked in agent storage (retired-trees);
   * refuse a picture shown on a review-sheet snapshot (SHEET), and refuse everything (UNMEASURED) when no
     snapshot sha can be read at all;
   * NOT refuse as SHEET a shadowed stand-in (Textures/StandIn/<rel> whose twin Textures/<rel> holds our render):
     nothing draws it, and the sheet shows its bytes from the art store, so it retires like any orphan; a stand-in
     with no twin on a sheet is still SHEET;
   * change nothing on a dry run.
-Runs entirely in a temp tree (ART_SRC_ROOT / ART_LEDGER_DIR / ARTSTORE / RETIRED_TREES_DIR)."""
+Runs entirely in a temp tree (ART_SRC_ROOT / ART_LEDGER_DIR / ARTSTORE)."""
 from __future__ import annotations
 
 import contextlib
@@ -46,11 +46,11 @@ def png(tag: str) -> bytes:
 
 def main() -> int:
     tmp = Path(tempfile.mkdtemp(prefix="selftest_retire_orphan_"))
-    env_keys = ("ART_SRC_ROOT", "ART_LEDGER_DIR", "ARTSTORE", "RETIRED_TREES_DIR", "RIMFLOW_SEAT", "ART_SHEETS_DIR")
+    env_keys = ("ART_SRC_ROOT", "ART_LEDGER_DIR", "ARTSTORE", "RIMFLOW_SEAT", "ART_SHEETS_DIR")
     saved_env = {k: os.environ.get(k) for k in env_keys}
     try:
         os.environ.update(ART_SRC_ROOT=str(tmp / "src"), ART_LEDGER_DIR=str(tmp / "ledger"),
-                          ARTSTORE=str(tmp / "store"), RETIRED_TREES_DIR=str(tmp / "retired"), RIMFLOW_SEAT="SELFTEST",
+                          ARTSTORE=str(tmp / "store"), RIMFLOW_SEAT="SELFTEST",
                           ART_SHEETS_DIR=str(tmp / "sheets"))
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import artledger as A  # noqa: E402
@@ -125,8 +125,6 @@ def main() -> int:
         rc, out = run("--apply", str(files["kept"]))
         check(rc != 0 and files["kept"].is_file() and files["kept"].read_bytes() == png("kept"),
               "--apply: an owner-kept picture is refused and stays byte-identical in the mod")
-        check(not list((tmp / "retired").rglob("kept.png")) if (tmp / "retired").exists() else True,
-              "--apply: an owner-kept picture is not copied to retired-trees")
 
         # still-named files are refused
         for k, why in (("named", "Defs texPath"), ("version", "1.6/Defs (LoadFolders) texPath"),
@@ -137,24 +135,13 @@ def main() -> int:
             rc, out = run("--apply", str(files[k]))
             check(rc != 0 and files[k].is_file() and "READ" in out, f"refused, still named by a {why}")
 
-        # destination collision in retired-trees: different bytes already at dst -> refused, neither file modified
-        dst_collision = w(R.retired_root("SELFTEST_ITEM") / "RimX" / "ModA" / "Textures" / "Things" / "A" / "collision.png",
-                          png("other-bytes"))
-        rc, out = run("--apply", str(files["collision"]))
-        check(rc != 0 and "REFUSED" in out and files["collision"].is_file()
-              and files["collision"].read_bytes() == png("collision")
-              and dst_collision.read_bytes() == png("other-bytes"),
-              "--apply: a retired-trees destination holding different bytes refuses and leaves both files untouched")
-
-        # the true orphan is moved, never just deleted
+        # the true orphan is retired through the art store, never just deleted
         data = files["orphan"].read_bytes()
         sha = hashlib.sha256(data).hexdigest()
         rc, out = run("--apply", str(files["orphan"]))
-        copies = list((tmp / "retired").rglob("orphan.png")) if (tmp / "retired").exists() else []
         check(rc == 0 and not files["orphan"].exists(), "an orphan is removed from the mod")
-        check(len(copies) == 1 and copies[0].read_bytes() == data, "a byte-identical copy sits under retired-trees")
-        check(bool(copies) and copies[0].as_posix().endswith("RimX/ModA/Textures/Things/A/orphan.png"),
-              "the retired copy keeps <mod>/Textures/<rel> so it can be put back by hand")
+        check(not (tmp / "retired").exists() and not list(tmp.rglob("retired-trees")),
+              "no copy is parked in a retired-trees folder")
         check(A.store_has(sha), "the bytes are archived in the art store")
         evs = [json.loads(x) for f in (tmp / "ledger" / "events").glob("*.jsonl") for x in f.read_text().splitlines() if x]
         check(any(e.get("type") == "live" and e.get("sha") is None and e.get("prev") == sha for e in evs),

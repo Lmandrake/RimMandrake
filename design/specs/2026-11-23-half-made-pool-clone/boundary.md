@@ -1,7 +1,7 @@
 # BOUNDARY: a launch never fails because a pool clone's checkout is incomplete, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/detached_helper.py` (`take_clone`, `move_half_made_aside`, `clone_holds_work`) and
-`src/RimMandrake/Utils/scratch_clone.py` (`set_aside_with_no_files`, `clone_unpushed`). Item
+`src/RimMandrake/Utils/scratch_clone.py` (`clone_unpushed`). Item
 `RIMMANDRAKE_REPLACE_HALF_MADE_POOL_CLONE_LAUNCH_FAILED_THRICE`, written 2026-11-23. Each promise has a test of its name in
 `src/RimMandrake/rimflow/selftest_take_clone_half_made.py` (real git, real ./sync; only scratch_clone is faked).
 
@@ -24,12 +24,14 @@ take_clone reused any pool directory that had a `.git`. A hand moved the clone a
 
 - **a-complete-clone-is-reused-unchanged.** A clone with `.git` and `./sync` is synced and reused: same directory, nothing
   moved, no new clone. Red on the base: never (must stay green).
-- **a-half-made-clone-is-replaced-not-failed.** A clone with no `./sync` that holds no work (nothing but deleted files, or no
-  files at all) is moved beside the pool's clones as `<name>.halfcheckout-<time>`, a fresh clone is made at its place, and the
-  returned line says so in one line. Red on the base: `FileNotFoundError: './sync'`.
+- **a-half-made-clone-is-replaced-not-failed.** A clone with no `./sync` that holds no work (nothing but deleted files, no
+  files at all, or only an empty `.git`) is DELETED (the user's order, 2026-12-20: "delete old things period don't just move
+  aside"; no `.halfcheckout-` folder is left beside the pool or in retired-trees), a fresh clone is made at its place, and the
+  returned line says so in one line. Red on the base: `FileNotFoundError: './sync'`; red on the move-aside base: a
+  `<name>.halfcheckout-<time>` folder is left.
 - **a-half-made-clone-holding-work-is-never-destroyed.** A clone with no `./sync` that holds a commit on no remote ref, a
   changed file or an untracked file is moved (whole, commit intact) to the agent storage root's retired-trees folder (or `<pool>/retired-trees` when that is on another filesystem), and a
-  fresh clone is used. Nothing is deleted. A deleted file is not work (HEAD still holds it); a git answer that cannot be read
+  fresh clone is used. Only this case is kept; every other half-made clone is deleted. A deleted file is not work (HEAD still holds it); a git answer that cannot be read
   counts as work.
 - **a-half-made-clone-is-never-copied-to-another-disk.** A half-made clone is set aside by a rename on its own filesystem, never
   by a file-by-file copy: when the retired-trees folder stands on another filesystem than the pool, a clone holding work is
@@ -45,9 +47,10 @@ take_clone reused any pool directory that had a `.git`. A hand moved the clone a
   empty one is taken away; a fresh clone is made. Red on the base: scratch_clone refused "already exists".
 - **a-stale-lock-file-never-blocks-a-launch.** A `.det.lock` file left by a dead holder never blocks (flock dies with its
   holder); the launch proceeds at once.
-- **a-set-aside-half-checkout-with-no-work-is-not-stranded.** A `.halfcheckout-` clone that holds only `.git`, with every
-  status entry a deletion, reads nothing unpushed, so `disk.pool_breach` does not count it. A reuse still passes it over.
-  A set-aside clone that holds a file, and any other clone with deleted files, reads dirty.
+- **a-half-made-clone-holding-no-work-is-deleted-never-parked.** No clone that holds no work is moved aside, anywhere: an empty
+  `.git` alone (what a test fixture leaves), a checkout of deletions with a read-only member, and a deleted-files checkout all
+  leave no folder in the pool, `<pool>/retired-trees` or the agent storage root; one that holds work says `HOLDS WORK` and
+  `KEPT` in its line. Red on the base: each is moved to a `.halfcheckout-` folder.
 - **a-test-never-writes-the-real-retired-trees.** A test process (`test_process.under_test`: run_selftests.py's mark, a
   program named selftest*.py, or a child of one) that names no `RM_RETIRED_TREES` gets a temp folder of its own from
   `retired_trees_root`, never the agent storage root's retired-trees. The measured case: 2026-12-01..08, the `syncfail` case of

@@ -891,7 +891,7 @@ _TEST_RETIRED_TREES = []
 
 
 def retired_trees_root():
-    """The agent storage root's retired-trees folder (a half-made clone that holds work is moved here, never deleted).
+    """The agent storage root's retired-trees folder (a half-made clone that holds work is kept here; one holding none is deleted).
     A test process (test_process.under_test) that names no RM_RETIRED_TREES gets a temp folder of its own, made once per
     process, never the real one: 2026-12-01..08, the syncfail case of selftest_codex_review_fixes.py left twelve
     SOME_ITEM_TO_BUILD.det.halfcheckout-<time> folders (each an empty .git) in the real retired-trees
@@ -928,19 +928,37 @@ def clone_holds_work(dest, runner=subprocess.run):
         return True
 
 
+def _delete_tree(path):
+    """Remove a directory tree; a read-only member is made writable and the removal tried once more. Raises if it stays."""
+    shutil.rmtree(path, ignore_errors=True)
+    if os.path.lexists(path):
+        subprocess.run(["chmod", "-R", "u+rwx", path], capture_output=True, timeout=300)
+        shutil.rmtree(path)
+
+
+def _only_an_empty_git_dir(dest):
+    """True when `dest` holds nothing but a `.git` directory with nothing in it: no commit and no file can be lost."""
+    try:
+        return os.listdir(dest) == [".git"] and os.path.isdir(os.path.join(dest, ".git")) and not os.listdir(
+            os.path.join(dest, ".git"))
+    except OSError:
+        return False
+
+
 def move_half_made_aside(dest, name, runner=subprocess.run, now=None):
-    """-> one line. `dest` cannot start a unit (its checkout died partway, or it is no clone): moved aside, never deleted.
-    One holding work goes to the retired-trees folder; one holding none goes beside the pool's clones (same disk, at once);
-    an empty directory is just taken away."""
+    """-> one line. `dest` cannot start a unit (its checkout died partway, or it is no clone). One holding no work is
+    DELETED (the user's order, 2026-12-20: "delete old things period don't just move aside"); one holding work that exists
+    nowhere else (a commit on no remote ref, a changed or untracked file, a git answer that cannot be read, a directory
+    with no .git) is kept whole in the retired-trees folder and the line says so."""
     stamp = time.strftime("%Y%m%d-%H%M%S", time.localtime(now or time.time()))
     is_git = os.path.isdir(os.path.join(dest, ".git"))
     if not is_git and not os.listdir(dest):
         os.rmdir(dest)
         return "an empty directory stood where the clone goes: taken away"
     unread = ""
-    if clone_holds_work(dest, runner) if is_git else True:
+    if not (_only_an_empty_git_dir(dest) or (not clone_holds_work(dest, runner) if is_git else False)):
         target = os.path.join(retired_trees_root(), "%s.halfcheckout-%s" % (name, stamp))
-        why = "holds work" if is_git else "is no git clone"
+        why = "HOLDS WORK that exists nowhere else" if is_git else "is no git clone (its files may be work)"
         same = _same_filesystem(dest, os.path.dirname(target))
         if same.kind != "value" or not same.value:
             # A move across filesystems is a file-by-file copy: 2026-12-09, a cut-off launch's half-made clone went to
@@ -949,12 +967,11 @@ def move_half_made_aside(dest, name, runner=subprocess.run, now=None):
             target = os.path.join(pool_root_of(dest) or pool_root(), "retired-trees", "%s.halfcheckout-%s" % (name, stamp))
             if same.kind != "value":
                 unread = " (COULD NOT LOOK at the disks, so kept on the pool's own: %s)" % same.cause
-    else:
-        target = "%s.halfcheckout-%s" % (dest, stamp)
-        why = "holds no work"
-    os.makedirs(os.path.dirname(target), exist_ok=True)
-    os.rename(dest, target)     # never shutil.move: it copies when the rename crosses a filesystem
-    return "%s %s, moved aside to %s%s" % (dest, why, target, unread)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        os.rename(dest, target)     # never shutil.move: it copies when the rename crosses a filesystem
+        return "%s %s, KEPT whole at %s%s" % (dest, why, target, unread)
+    _delete_tree(dest)
+    return "%s holds no work (a half-made checkout), deleted" % dest
 
 
 def _same_filesystem(path, folder):
@@ -1005,7 +1022,7 @@ def take_clone(item, runner=subprocess.run, name=None, full=True):
     root = os.path.dirname(os.path.dirname(dest))
     replaced = ""
     if os.path.isdir(dest) and not (os.path.isdir(os.path.join(dest, ".git")) and os.path.isfile(os.path.join(dest, "sync"))):
-        say("%s is a half-made clone: checking it for work, then setting it aside by a rename" % dest)
+        say("%s is a half-made clone: checking it for work: none is deleted, work is kept whole" % dest)
         replaced = "half-made clone replaced: " + move_half_made_aside(dest, name, runner) + "; "
     if os.path.isdir(os.path.join(dest, ".git")):
         say("syncing the reused clone %s (up to minutes)" % dest)
@@ -1023,7 +1040,7 @@ def take_clone(item, runner=subprocess.run, name=None, full=True):
                 raise RuntimeError("reused %s but its shape failed (exit %d): %s" % (dest, s.returncode, shaped))
         return dest, "reused %s (sync exit 0: %s; %s; %s)" % (dest, said, shaped, seat_identity(dest))
     env = dict(os.environ, RM_SCRATCH_ROOT=root, RM_SEAT="clones")
-    say("making the clone %s (a checkout: minutes; a cut-off launch leaves it half-made and the next launch sets it aside)"
+    say("making the clone %s (a checkout: minutes; a cut-off launch leaves it half-made and the next launch deletes it, or keeps it whole when it holds work)"
         % dest)
     r = runner(["python3", SCRATCH_CLONE, "clone",
                 "detached run for " + item, "--name", name, "--checkout" if full else "--slim", "--fetch"],
