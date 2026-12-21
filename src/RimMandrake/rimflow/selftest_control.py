@@ -1913,6 +1913,11 @@ def t_permit_never_ghosts():
     r = C.switch("all", True, "permit probe: off all")
     C.undo(r["act"]["id"], "permit probe: undo the off")
     check(os.path.exists(permit), "slice review 13: undoing off all writes the permit back")
+    fresh()     # 2026-12-21: `pipe off all --provider codex --except-kind art` removed the permit; every Claude launch skipped
+    C.permit_sync(p=DB)
+    C.switch("all", True, "permit probe: codex art only", extra={"provider": "codex", "except_kind": ["art"]})
+    C.permit_sync(p=DB)
+    check(os.path.exists(permit), "a provider-scoped off all keeps the permit (only that provider's door closes)")
     if not systemd_ok():
         UNRUN.append("permit ghost probe on a real probe unit: no user systemd here")
         return

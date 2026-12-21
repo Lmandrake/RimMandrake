@@ -2808,7 +2808,9 @@ def permit_sync(permit=None, p=None, now=None):
     try:
         c = read(p)
         try:
-            rows = blocking(c, ["all"], now)
+            # a provider-scoped `all` stop (`pipe off all --provider codex`) closes only that provider's door, never the
+            # permit: read as a full stop it blocked every Claude launch on both machines (2026-12-21).
+            rows = [x for x in blocking(c, ["all"], now) if not provider_scoped(x)]
             r = rev(c)
         finally:
             c.close()
