@@ -17,6 +17,9 @@ scope, with the lint's own rules and allowlist as the candidate holds them:
   trap              trap_lint.lint(files=...)                  (changed .py/.sh/.ps1 files; case twins of changed paths)
   restore           proof_restore_check.scan(paths=...)        (changed src .py/.cs proofs; their baseline entries)
   live settings     selftest_tests_read_no_live_settings.live_paths (changed selftests and *_accept.py files)
+  retired era       selftest_retired_era_gone (paths, text, roles, things of the changed paths)
+  retired word      selftest_retired_word_gone.check (changed files)
+  one path seam     selftest_one_path_seam.LITERAL (changed .py files)
 
 A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
 which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
@@ -46,8 +49,11 @@ R = "src/RimMandrake/rimflow/"
 
 
 class Lint:
-    def __init__(self, name, rows, own, judge, fix):
+    """rows: the whole-tree rows the lint's green on the change judges out of the door. whole: the rows the door runs
+    whole instead when the change edits the lint's own files or the lint could not look (default: rows)."""
+    def __init__(self, name, rows, own, judge, fix, whole=None):
         self.name, self.rows, self.own, self.judge, self.fix = name, rows, own, judge, fix
+        self.whole = rows if whole is None else whole
 
 
 def _imp(name, where=HERE):
@@ -223,6 +229,50 @@ def live_settings(repo, changed):
     return out
 
 
+def retired_era(repo, changed):
+    """selftest_retired_era_gone on the changed paths: an era path, an era text line, a retired role or thing. An allow
+    row that matches nothing, and installed units, are read whole (its row, and the nightly)."""
+    L = _imp("selftest_retired_era_gone", RIMFLOW)
+    paths = [p for p in changed if _exists(repo, p)]
+    _materialise(repo, L.INDEX)       # design/RimMandrake/ is outside the sparse door tree
+    allow = L.read_allow(_text(repo, L.INDEX)) or []
+    remnants, _stale = L.check_tree(paths, None, allow)
+    texts, _n = L.text_problems(paths)
+    roles, cause = L.role_problems(paths)
+    if roles is None:
+        raise OSError("retired roles unread: %s" % cause)
+    return (["%s: retired-era path" % p for p in remnants] + ["%s: era text" % x for x in texts]
+            + ["retired %s" % x for x in roles] + ["retired %s" % x for x in L.things_problems(paths, None)])
+
+
+def retired_word(repo, changed):
+    """selftest_retired_word_gone.check on the changed files; an ALLOW row that matches nothing is read whole."""
+    L = _imp("selftest_retired_word_gone", RIMFLOW)
+    files = {}
+    for p in changed:
+        files[p] = None
+        if _exists(repo, p) and L.in_scope(p) and not L.history(p):
+            with open(os.path.join(repo, p), "rb") as f:
+                data = f.read()
+            if b"\0" not in data[:8192]:
+                files[p] = data.decode("utf-8", errors="replace")
+    hits, _problems = L.check(files, notices=[])
+    return ["%s: relentless" % x for x in hits]
+
+
+def one_path_seam(repo, changed):
+    """selftest_one_path_seam's literal rule on the changed .py files: a LocalLow path outside the seam."""
+    L = _imp("selftest_one_path_seam")
+    out = []
+    for rel in changed:
+        if not rel.endswith(".py") or rel in L.EXEMPT or not _exists(repo, rel) or any(
+                rel.startswith(d + "/") for d in L.SKIP_DIRS) or (rel.startswith("whittle/") and "/evidence/" in rel):
+            continue
+        text = _text(repo, rel)
+        out += ["%s:%d: a LocalLow path literal" % (rel, text[:m.start()].count("\n") + 1) for m in L.LITERAL.finditer(text)]
+    return out
+
+
 def def_dump(repo, changed):
     L = _imp("lint_def_existence")
     baseline = os.path.join(repo, os.path.relpath(L.BASELINE, L.REPO))
@@ -256,9 +306,18 @@ LINTS = (
     # judged out by them, their rows are selected by their own inputs only
     Lint("restore", [], [U + "proof_restore_check.py", U + "modcheck/suite.py"], restore,
          "put each settings or def write back to the PRIOR value on every exit path (a try whose finally writes it "
-         "back); a reviewed exception carries `restore-check: ok <why>`"),
+         "back); a reviewed exception carries `restore-check: ok <why>`", [U + "selftest_proof_restore_check.py"]),
     Lint("live settings", [], [U + "selftest_tests_read_no_live_settings.py"], live_settings,
-         "give the test a named settings fixture or its own control database"),
+         "give the test a named settings fixture or its own control database", [U + "selftest_tests_read_no_live_settings.py"]),
+    Lint("retired era", [], [R + "selftest_retired_era_gone.py", R + "era_text.py",
+                             "design/RimMandrake/retired_eras_index_2026-11-18.md"], retired_era,
+         "delete the remnant (git is the archive) and add its Removed row to the index, or say on the line that the "
+         "thing is retired", [R + "selftest_retired_era_gone.py"]),
+    Lint("retired word", [], [R + "selftest_retired_word_gone.py", R + "era_text.py"], retired_word,
+         "rename it for the pipeline that uses it, or delete it; a reader of old records gets an ALLOW row with its reason",
+         [R + "selftest_retired_word_gone.py"]),
+    Lint("one path seam", [], [U + "selftest_one_path_seam.py"], one_path_seam,
+         "import the path from game_paths (LOCALLOW, PLAYER_LOG, MODS_CONFIG, DEF_DUMP)", [U + "selftest_one_path_seam.py"]),
     Lint("boundary check", [U + "boundary_check.py"],
          [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
          "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),
@@ -275,12 +334,14 @@ def judge(repo, changed):
     res = {"red": [], "whole": [], "judged": [], "unread": []}
     for lint in LINTS:
         if owed_whole(lint, changed):
-            res["whole"] += [(lint.name, row) for row in lint.rows]
+            res["whole"] += [(lint.name, row) for row in lint.whole]
             continue
         try:
             faults = lint.judge(repo, changed)
         except (ImportError, OSError, SyntaxError, ValueError, KeyError, AttributeError) as e:
             res["unread"].append("%s: COULD NOT LOOK (%s: %s)" % (lint.name, type(e).__name__, e))
+            # a lint whose row is selected only by its own files: the door reads that row whole instead of nothing
+            res["whole"] += [(lint.name, row) for row in lint.whole if row not in lint.rows]
             continue
         res["red"] += ["REPAIR: %s: %s. Fix: %s" % (lint.name, f.rstrip("."), lint.fix) for f in faults]
         if not faults:

@@ -62,7 +62,9 @@ LAID = ["src/RimMandrake/Utils/style_door.py", "src/RimMandrake/rimflow/selftest
         "src/RimMandrake/Utils/selftest_boundary_check.py", "src/RimMandrake/Utils/publish_tree_checks.json",
         "src/RimMandrake/Utils/lint_def_existence.py", "src/RimMandrake/Utils/lint_def_existence.baseline.json",
         "src/RimMandrake/Utils/trap_lint.py", "src/RimMandrake/Utils/trap_lint_baseline.json",
-        "src/RimMandrake/Utils/proof_restore_check.py", "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py"]
+        "src/RimMandrake/Utils/proof_restore_check.py", "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py",
+        "src/RimMandrake/rimflow/selftest_retired_era_gone.py", "src/RimMandrake/rimflow/selftest_retired_word_gone.py",
+        "src/RimMandrake/rimflow/era_text.py", "src/RimMandrake/Utils/selftest_one_path_seam.py"]
 # each lint: its fixture selftest and its whole-tree run (the lint's own row)
 ONE_RED = [("bare cuts", "src/RimMandrake/rimflow/selftest_no_bare_cuts.py", ["src/RimMandrake/rimflow/bare_cuts_lint.py"]),
            ("time budget", "src/RimMandrake/Utils/selftest_time_budget_lint.py",
@@ -278,6 +280,58 @@ def t_whole_tree_audits_judge_the_changed_files():
     own = {c["test"] for c in P.tree_selection(REPO, ["src/RimMandrake/Utils/proof_restore_check.py"],
                                                {"checks": [rows[a] for a in audits]})}
     check(audits[0] in own, "a change to the scanner selects its whole-tree row", own)
+
+
+def t_name_rules_judge_the_changed_files():
+    """style-lints-judge-the-changes-own-files, the three name rules whose rows read every tracked file (2026-12-14..20:
+    retired era 8.1 s at 941 doors, one path seam 5.9 s at 705, retired word 36 s at 73): the style door reads the
+    changed paths with each rule's own scanner; each row is selected only by its own files, and reads whole (an allow
+    row that matches nothing, an installed unit) in the nightly."""
+    seam = "src/RimMandrake/WreckedMachines/art_source/Redraw_x/seam_probe.py"
+    word = "src/RimMandrake/rimflow/zz_probe_tool.py"
+    page = "src/RimMandrake/rimflow/roles/zz_probe.md"
+    with fixture() as fx:
+        rev = commit(fx, {seam: 'P = r"C:\\Users\\x\\AppData\\LocalLow\\Ludeon"\n', word: 'X = "relentless loop"\n',
+                          page: "Run the Ralph loop each night.\nThe Innovator files ideas.\n"})
+        got, err, out = gate(fx, rev, [seam, word, page])
+        e = str(err)
+        check(err is not None and "REPAIR: one path seam: %s:1: a LocalLow path literal" % seam in e,
+              "a changed script with a LocalLow literal is a REPAIR line", (err, out))
+        check("REPAIR: retired word: STR %s:1:" % word in e, "a changed tool that says relentless is a REPAIR line", e)
+        check("REPAIR: retired era: %s:1: Run the Ralph loop" % page in e and "role Innovator: %s:2" % page in e,
+              "a changed page with an era line or a retired role is a REPAIR line", e)
+        rev2 = commit(fx, {seam: "from game_paths import LOCALLOW\n", word: 'X = "maturation loop"\n',
+                           page: "Run the Maturation Pipeline each night.\n"})
+        got, err, out = gate(fx, rev2, [seam, word, page])
+        check(err is None and got is not None, "their clean twins are green", (err, got, out))
+    rows = {c["test"]: c for c in json.load(open(os.path.join(REPO, P.TREE_CHECKS)))["checks"]}
+    names = ["src/RimMandrake/rimflow/selftest_retired_era_gone.py", "src/RimMandrake/rimflow/selftest_retired_word_gone.py",
+             "src/RimMandrake/Utils/selftest_one_path_seam.py"]
+    picked = {c["test"] for c in P.tree_selection(REPO, [seam, word, page, "CLAUDE.md"], {"checks": [rows[n] for n in names]})}
+    check(not picked, "a change to a script, a tool or a page selects none of the three whole-tree rows", picked)
+
+
+def t_a_change_reader_that_cannot_look_owes_its_row():
+    """style-lints-judge-the-changes-own-files: a reader whose whole-tree row is selected only by its own files (restore,
+    live settings, retired era, retired word, one path seam) that cannot look leaves its row OWED at this door (WHOLE),
+    so the change is read by the whole row instead of by nothing."""
+    picked = [x for x in SD.LINTS if not x.rows]
+    check(len(picked) == 5 and all(x.whole for x in picked), "each change reader names the row it stands in for",
+          [(x.name, x.whole) for x in picked])
+    saved = [(x, x.judge) for x in picked]
+
+    def boom(_repo, _changed):
+        raise OSError("planted: cannot look")
+    try:
+        for x in picked:
+            x.judge = boom
+        res = SD.judge(REPO, ["CLAUDE.md"])
+    finally:
+        for x, j in saved:
+            x.judge = j
+    owed = {row for _n, row in res["whole"]}
+    check(owed == {r for x in picked for r in x.whole} and len(res["unread"]) == 5,
+          "a reader that cannot look owes its whole-tree row, and says it could not look", res)
 
 
 def t_a_style_red_touches_no_mod_stage():
@@ -897,7 +951,7 @@ def t_the_selftest_preserves_the_inherited_rm_root():
 
 
 def main():
-    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_style_lints_are_never_deferred,
+    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_name_rules_judge_the_changed_files, t_a_change_reader_that_cannot_look_owes_its_row, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,
