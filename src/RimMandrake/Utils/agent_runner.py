@@ -244,8 +244,7 @@ def run(cwd, prompt, result, events, spend, *, model=None, effort=None, sandbox=
         if model in ("inherit", "config"):
             model = None
         import codex_art_model as CAM       # an art job runs on the art model, whatever model it was given (his order)
-        if CAM.is_art(kind):
-            model = CAM.art_model()
+        model = CAM.model_for(kind, model)
         effort = effort or os.environ.get("CODEX_EFFORT") or "high"
         if call is None:
             door = dispatch_door.load("door_agent")

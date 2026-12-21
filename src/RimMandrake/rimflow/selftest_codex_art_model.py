@@ -236,7 +236,7 @@ def run():
 # ---- the mutants: one decision each, in a shadow copy of its file; this test run against it must go RED
 MUTANTS = [
     ("agent_runner leaves an art call on the model it was given", "Utils/agent_runner.py",
-     "        if CAM.is_art(kind):\n", "        if False:\n"),
+     "        model = CAM.model_for(kind, model)\n", "        pass\n"),
     ("imagecall passes the job's own model", "Utils/artpipe/imagecall.py",
      'cmd += ["--model", codex_art_model.art_model()]', 'cmd += ["--model", model or "gpt-6.1-sol"]'),
     ("imagecall passes no model", "Utils/artpipe/imagecall.py",
