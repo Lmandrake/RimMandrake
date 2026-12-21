@@ -1070,6 +1070,8 @@ def launch_work(iid, job, unit=None):
     args = ["--user", "--quiet", "--collect", "--working-directory", REPO]
     model = request.get("model") if request.get("provider") == "gemini" else "codex"
     spec = {"family": FAMILY, "unit": unit, "item": iid, "model": model}
+    if item_kind(request) == "art":     # the art-only Codex stop (codex_art_only.py) lets only a job of work art launch
+        spec["work"] = "art"
     from detached_helper import machine_setenv
     # every unit: a ./publish in any Codex job keeps the machine's one kept check tree (page: every codex unit carries
     # the machine settings; 2026-12-02, two kept trees of 11 GB on SteveDesktop from rm-codex-host-* units)
