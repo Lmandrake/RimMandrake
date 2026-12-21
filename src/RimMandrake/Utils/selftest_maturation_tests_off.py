@@ -84,27 +84,35 @@ def t_unreadable_switch_turns_nothing_off_and_says_so():
         check("unreadable_switch_turns_nothing_off_and_says_so", got == frozenset() and "UNREADABLE" in err, err)
 
 
+def _door_fixture(d):
+    put(d, "src/RimMandrake/rimflow/maturation_x.py", "X = 1\n")
+    for n in ("selftest_maturation_x.py", "selftest_live_y.py"):
+        put(d, "src/RimMandrake/rimflow/" + n, "import maturation_x\n")
+    put(d, "src/RimMandrake/rimflow/other.py", "Y = 1\n")
+    put(d, "src/RimMandrake/rimflow/selftest_other.py", "import other\n")
+    switch(d, ["src/RimMandrake/rimflow/selftest_maturation_x.py"])
+    rows = [{"test": "src/RimMandrake/rimflow/" + n, "inputs": []}
+            for n in ("selftest_maturation_x.py", "selftest_live_y.py", "selftest_other.py")]
+    return M.apply_to_cfg({"tests": rows, "pipeline_files": ["src/RimMandrake/rimflow/*.py"]}, d)
+
+
 def t_door_skips_a_change_to_a_maturation_file_and_prints_the_line():
     with tempfile.TemporaryDirectory() as d:
-        put(d, "src/RimMandrake/rimflow/maturation_x.py", "X = 1\n")
-        for n in ("selftest_maturation_x.py", "selftest_live_y.py"):
-            put(d, "src/RimMandrake/rimflow/" + n, "import maturation_x\n")
-        put(d, "src/RimMandrake/rimflow/other.py", "Y = 1\n")
-        put(d, "src/RimMandrake/rimflow/selftest_other.py", "import other\n")
-        switch(d, ["src/RimMandrake/rimflow/selftest_maturation_x.py"])
-        rows = [{"test": "src/RimMandrake/rimflow/" + n, "inputs": []}
-                for n in ("selftest_maturation_x.py", "selftest_live_y.py", "selftest_other.py")]
-        cfg = {"tests": rows, "pipeline_files": ["src/RimMandrake/rimflow/*.py"]}
-        cfg = M.apply_to_cfg(cfg, d)
+        cfg = _door_fixture(d)
         sel, out, _ = captured(P.selected_pipeline, d, ["src/RimMandrake/rimflow/maturation_x.py"], cfg, (None, "t"))
         names = [os.path.basename(c["test"]) for c in sel]
         check("door_skips_a_change_to_a_maturation_file_and_prints_the_line",
               "selftest_maturation_x.py" not in names and "selftest_live_y.py" in names
               and "skipped 1 test(s)" in out and M.SWITCH_REL in out, (names, out))
-        sel2, out2, _ = captured(P.selected_pipeline, d, ["src/RimMandrake/rimflow/other.py"], cfg, (None, "t"))
+
+
+def t_door_leaves_a_live_change_unchanged_and_prints_no_skip_line():
+    with tempfile.TemporaryDirectory() as d:
+        cfg = _door_fixture(d)
+        sel, out, _ = captured(P.selected_pipeline, d, ["src/RimMandrake/rimflow/other.py"], cfg, (None, "t"))
         check("door_leaves_a_live_change_unchanged_and_prints_no_skip_line",
-              [os.path.basename(c["test"]) for c in sel2] == ["selftest_other.py"] and "SWITCHED OFF" not in out2,
-              (sel2, out2))
+              [os.path.basename(c["test"]) for c in sel] == ["selftest_other.py"] and "SWITCHED OFF" not in out,
+              (sel, out))
 
 
 def t_tree_checks_skip_the_listed_and_print_the_line():
@@ -158,9 +166,16 @@ def t_real_switch_keeps_the_live_tests_on():
 
 
 def main():
-    for name, fn in sorted(globals().items()):
-        if name.startswith("t_") and callable(fn):
-            fn()
+    for t in (t_switch_on_leaves_every_row, t_no_switch_file_leaves_every_row,
+              t_switch_off_removes_listed_rows_and_keeps_the_rest,
+              t_skip_line_names_the_switch_the_count_and_not_a_pass,
+              t_unreadable_switch_turns_nothing_off_and_says_so,
+              t_door_skips_a_change_to_a_maturation_file_and_prints_the_line,
+              t_door_leaves_a_live_change_unchanged_and_prints_no_skip_line,
+              t_tree_checks_skip_the_listed_and_print_the_line, t_nightly_set_skips_the_listed_and_counts_them,
+              t_nightly_door_list_skips_the_listed_pipeline_and_tree_rows,
+              t_real_switch_lists_only_files_that_exist, t_real_switch_keeps_the_live_tests_on):
+        t()
     print("FAIL %d" % len(FAILS) if FAILS else "PASS selftest_maturation_tests_off")
     return 1 if FAILS else 0
 

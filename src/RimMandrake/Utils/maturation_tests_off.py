@@ -113,8 +113,10 @@ def _write(root, on):
 
 
 def main(argv=None, root=TOP):
-    argv = list(sys.argv[1:] if argv is None else argv)
-    cmd = argv[0] if argv else "show"
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0] + " (show | on | off | check)")
+    ap.add_argument("cmd", nargs="?", default="show", choices=("show", "on", "off", "check"))
+    cmd = ap.parse_args(argv).cmd
     if cmd in ("on", "off"):
         doc = _write(root, cmd == "on")
         print("maturation tests %s: %d listed test(s); commit and ./publish %s" % (
@@ -129,15 +131,12 @@ def main(argv=None, root=TOP):
         for t in gone:
             print("FAIL listed test is not a file: %s" % t)
         return 1 if gone else 0
-    if cmd == "show":
-        print("%s: off=%s, %d test(s) listed; said %s (%s): %r" % (
-            SWITCH_REL, doc.get("off"), len(doc.get("tests", ())), doc.get("owner_said_id"), doc.get("owner_said_at"),
-            doc.get("owner_said")))
-        for t in doc.get("tests", ()):
-            print("  " + t)
-        return 0
-    print(__doc__)
-    return 2
+    print("%s: off=%s, %d test(s) listed; said %s (%s): %r" % (
+        SWITCH_REL, doc.get("off"), len(doc.get("tests", ())), doc.get("owner_said_id"), doc.get("owner_said_at"),
+        doc.get("owner_said")))
+    for t in doc.get("tests", ()):
+        print("  " + t)
+    return 0
 
 
 if __name__ == "__main__":
