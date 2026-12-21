@@ -220,8 +220,11 @@ def run(cwd, prompt, result, events, spend, *, model=None, effort=None, sandbox=
         if agent:
             p = cwd / ".claude/agents" / (agent + ".md")
             prompt = p.read_text(encoding="utf-8") + "\n\n" + prompt
-        # "inherit" leaves the model to the sign-in folder's config.toml, as before
-        model = model or os.environ.get("CODEX_MODEL") or "inherit"
+        # No model named (or the old words "inherit" and "config"): None, and the door names its own default model for the
+        # purpose. Never Codex's CLI default, which was GPT-6.3 Astra on 2026-12-20, too strong a model for review.
+        model = model or os.environ.get("CODEX_MODEL") or None
+        if model in ("inherit", "config"):
+            model = None
         effort = effort or os.environ.get("CODEX_EFFORT") or "high"
         if call is None:
             door = dispatch_door.load("door_agent")
@@ -231,7 +234,7 @@ def run(cwd, prompt, result, events, spend, *, model=None, effort=None, sandbox=
         r = call(prompt, cwd, result=result, events=events, model=model, effort=effort, sandbox=sandbox,
                  home=codex_home, timeout=timeout, caller="rimmandrake/agent_runner")
         rc = r.rc
-        rec.update(sandbox=r.sandbox, model="config" if model == "inherit" else model, effort=effort,
+        rec.update(sandbox=r.sandbox, model=r.model or model, effort=effort,
                    codex_side="wsl", codex_home=r.home, outcome=r.outcome, kind=r.kind, job=r.job)
         answer = r.text
         if not r.answered:

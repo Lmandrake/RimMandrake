@@ -879,7 +879,9 @@ def provider_read(provider, packet):
             allowed, why = provider_allowed("codex")     # Codex's leave line, asked at the call (codex_starters census)
             if not allowed:
                 raise Refused(f"codex reader not started: {why}")
-            argv = ["codex", "exec", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only", "-"]
+            # -m is required: a Codex call with no -m runs on the CLI default (GPT-6.3 Astra, 2026-12-20), too strong for review
+            argv = ["codex", "exec", "--ephemeral", "-m", FRB._reader_model(), "--skip-git-repo-check",
+                    "--sandbox", "read-only", "-"]
             prompt = prompt_text
         else:
             raise Refused(f"Unknown reader provider: {provider}")

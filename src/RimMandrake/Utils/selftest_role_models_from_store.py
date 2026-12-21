@@ -382,10 +382,18 @@ def t_no_second_copy_stays():
             ("a Gemini constant", "src/RimMandrake/Utils/z.py", 'DEFAULT_MODEL = "gemini-4-neon-high"\n'),
             ("a launcher's --model default", "src/RimMandrake/rimflow/judge_beside.py",
              'import argparse\nargparse.ArgumentParser().add_argument("--model", default="opus")\n'),
+            # 2026-12-20: a `codex exec` argv with no -m runs on Codex's CLI default (GPT-6.3 Astra), too strong for review
+            ("a codex exec argv with no -m", "src/RimMandrake/rimflow/q.py",
+             'import subprocess\nsubprocess.run(["codex", "exec", "--json", "resume", "abc", "-"])\n'),
             ("a JSON key", "src/RimMandrake/rimflow/maturation_dispatch.json", '{"seat": "BENCH", "model": "opus"}\n')):
         root = _tiny_repo("copies_" + label.replace(" ", "_").replace("'", ""), dict(clean, **{rel: text}))
         got = RM.copies(root)
         check(len(got) == 1 and rel in got[0], "no-second-copy-stays: %s planted is red" % label, got)
+    named = _tiny_repo("copies_codex_named", dict(clean, **{
+        "src/RimMandrake/rimflow/q.py": 'import subprocess\nsubprocess.run(["codex", "exec", "-m", "x", "-"])\n'
+                                        'subprocess.run(["codex", "exec", "fork", "--help"])\n'}))
+    check(RM.copies(named) == [], "no-second-copy-stays: a codex exec argv that names -m (or only asks --help) is clean",
+          RM.copies(named))
     # this tree's code only: its settings JSON is the fleet's live settings, which a test may not open (the JSON cases
     # above run on planted trees; `role_models.py check` reads this tree's JSON outside the tests)
     rc, lines = RM.check(REPO, agents_too=False, json_too=False)

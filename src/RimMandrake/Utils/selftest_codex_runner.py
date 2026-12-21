@@ -195,7 +195,10 @@ class CodexRunnerTests(unittest.TestCase):
                 res = AR.run(d, "native prompt", Path(d)/"last", Path(d)/"events", Path(d)/"spend", call=call, meter=meter())
             self.assertFalse(res["is_error"], res)
             self.assertEqual((seen["prompt"], seen["cwd"], seen["model"], seen["effort"], seen["home"], seen["timeout"]),
-                             ("native prompt", Path(d).resolve(), "inherit", "high", None, 7200))
+                             ("native prompt", Path(d).resolve(), None, "high", None, 7200))   # None: the door names its own default model, never Codex's CLI default (GPT-6.3 Astra, 2026-12-20)
+            for said in ("inherit", "config"):    # the old words for "Codex's own default": the door's default now
+                AR.run(d, "p", Path(d)/"last", Path(d)/"events", Path(d)/"spend", call=call, meter=meter(), model=said)
+                self.assertIsNone(seen["model"], said)
             AR.run(d, "p", Path(d)/"last", Path(d)/"events", Path(d)/"spend", call=call, meter=meter(),
                    model="configured-model", effort="medium", sandbox="read-only")
             self.assertEqual((seen["model"], seen["effort"], seen["sandbox"]), ("configured-model", "medium", "read-only"))

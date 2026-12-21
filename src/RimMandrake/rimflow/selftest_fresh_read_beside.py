@@ -211,6 +211,29 @@ class ReaderTests(unittest.TestCase):
                     self.assertEqual(FR.main([command, "--fix", self.sha, *self.paths]), 0)
             self.assertEqual(seen, ["read"])
 
+    def test_every_codex_call_of_the_reader_names_the_readers_model(self):
+        # 2026-12-20: the repair (`codex exec resume`) passed no -m, so Codex ran it on its CLI default (GPT-6.3 Astra,
+        # a model too strong for review) while the blind read and the fork ran on the role's Sol. The user's words:
+        # "Likely through a default." Every argv of codex_call carries -m with the role's model, on all three paths.
+        seen = []
+        events = "\n".join(json.dumps(e) for e in (
+            {"type": "thread.started", "thread_id": "session-new"},
+            {"type": "item.completed", "item": {"type": "agent_message", "text": "READY"}}))
+
+        def run(argv, **kw):
+            seen.append(argv)
+            return subprocess.CompletedProcess(argv, 0, stdout=events, stderr="")
+
+        with patch.object(codex_advice, "gate", return_value=0), patch.object(self.module.subprocess, "run", side_effect=run), \
+                patch.object(self.module, "_reader_model", return_value="gpt-test-sol"):
+            self.module.codex_call(self.root, "p")
+            self.module.codex_call(self.root, "p", fork="prepared")
+            self.module.codex_call(self.root, "p", resume="independent-session")
+        self.assertEqual(len(seen), 3)
+        for argv in seen:
+            self.assertIn("-m", argv, argv)
+            self.assertEqual(argv[argv.index("-m") + 1], "gpt-test-sol", argv)
+
     def _gemini_route_cases(self, *classes):
         """The Gemini route's promises are checked by Utils/selftest_fresh_reader_gemini_route.py; each page promise of the
         route has its named test here, which runs those cases."""

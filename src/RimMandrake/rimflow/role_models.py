@@ -586,12 +586,22 @@ def copies(root=None, json_too=True):
                 text = f.read()
         except FileNotFoundError:
             continue
-        if "model" not in text.lower() and rel not in ROLE_CLI:
+        if "model" not in text.lower() and rel not in ROLE_CLI and '"codex"' not in text:
             continue
         try:
             tree = ast.parse(text, filename=rel)
         except SyntaxError as exc:
             raise OSError("%s does not parse: %s" % (rel, exc))
+        # A `codex exec` argv names its model (-m): with none, Codex runs on its CLI default (GPT-6.3 Astra, 2026-12-20,
+        # too strong a model for review). `--help` argvs start no model.
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.List) and len(node.elts) >= 2
+                    and all(isinstance(e, ast.Constant) for e in node.elts[:2])
+                    and tuple(e.value for e in node.elts[:2]) == ("codex", "exec")):
+                words = [e.value for e in node.elts if isinstance(e, ast.Constant)]
+                if "-m" not in words and "--help" not in words:
+                    out.append("%s:%d: a `codex exec` argv names no model (-m): Codex would run on its CLI default; pass "
+                               "-m role_models.model(<role>)" % (rel, node.lineno))
         for node in tree.body:
             if isinstance(node, (ast.Assign, ast.AnnAssign)):
                 targets = node.targets if isinstance(node, ast.Assign) else [node.target]

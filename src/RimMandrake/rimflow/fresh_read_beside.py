@@ -611,7 +611,8 @@ def codex_call(room, prompt, *, fork=None, resume=None, name=None):
         raise CouldNotLook("Codex is at its leave line (./acct can-use codex): the Codex reader starts no call")
     if resume:
         # Tool access is added only after the independent decision is sealed. The reader is a distinct run.
-        argv = ["codex", "exec", "--json", "resume", "--skip-git-repo-check",
+        # -m is required: a resume with no -m runs on Codex's CLI default (GPT-6.3 Astra, 2026-12-20), not the reader's model
+        argv = ["codex", "exec", "--json", "resume", "--skip-git-repo-check", "-m", _reader_model(),
                 "--dangerously-bypass-approvals-and-sandbox", resume, "-"]
         env = dict(os.environ, RM_INLINE_READER_REPAIR="1", CODEX_THREAD_ID=resume)
         for var in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID",
