@@ -171,6 +171,12 @@ def gate_hook(path=GATE):
 
 def t_bash_verdicts_and_words_match(root, pool, settings, compare):
     hooks = list(bash_checks(settings))
+    gate = None
+    if compare:
+        from bash_hook_trial import replace_bash
+
+        assert GATE.is_file(), "comparison gate does not exist"
+        gate = next(bash_checks(replace_bash(settings)))
     cases = CASES + [
         (row["check"], row["command"], tuple(row["expected"]))
         for row in json.loads((DATA / "refusals.json").read_text())
@@ -194,8 +200,7 @@ def t_bash_verdicts_and_words_match(root, pool, settings, compare):
                 assert denied, f"{name}: expected a refusal from {hook}"
         observed.update(signalled)
         if compare:
-            assert GATE.is_file(), "comparison gate does not exist"
-            candidate = run_hook(gate_hook(), event, root, env)
+            candidate = run_hook(gate, event, root, env)
             assert words(candidate) == combine(legacy), (
                 f"{name}: gate {words(candidate)!r} != legacy {combine(legacy)!r}"
             )
@@ -281,7 +286,9 @@ def t_local_activation_preserves_other_wiring(root, settings):
     trial.enable(checkout, host="SteveDesktop")
     active = json.loads(path.read_text())
     assert len(list(bash_checks(active))) == 1
-    assert "bash_gate.py" in next(bash_checks(active))["command"]
+    gate = next(bash_checks(active))
+    assert "bash_gate.py" in gate["command"]
+    assert gate.get("timeout") == sum(h.get("timeout", 600) for h in bash_checks(settings))
     assert every_tool(active) == every_tool(settings), "a hook on every tool was lost on activation"
     for tool in ("Read", "Write", "Edit", "MultiEdit", "NotebookEdit", "Agent", "AskUserQuestion", "SendMessage"):
         assert list(matching(active, "PreToolUse", tool)) == list(matching(settings, "PreToolUse", tool)), tool
