@@ -265,13 +265,27 @@ def t_local_readers_see_the_route():
     check(n + ": live reads lukas, login keeps system", st.get("live") == "lukas" and st.get("login") == "system", st)
     check(n + ": a remote or seamed read is not overlaid", AL.name_of(AL.read(exe_path=ACT.CA, run=lambda a, t: (
         0, json.dumps({"live": "system"})))) == "system")
-    saved = os.environ.pop("RM_SWITCH_PLAN_DIR")
-    os.environ["RM_CLAUDE_ACCOUNT"] = ACT.CA
+    saved = {k: os.environ.pop(k, None) for k in ("RM_SWITCH_PLAN_DIR", "RM_UNDER_SELFTEST", "RM_DOOR_NO_LIVE_READS")}
+    orig_live = AR.LIVE_PLAN_DIR
+    AR.LIVE_PLAN_DIR = str(TMP / "out")
     try:
+        check(n + ": without test-world vars, route_file reads the live route",
+              AR.route_file() == TMP / "out" / "route.json", AR.route_file())
+        os.environ["RM_CLAUDE_ACCOUNT"] = ACT.CA
         check(n + ": a test world with its own switcher and no plan dir reads no live route", AR.route_file() is None)
-    finally:
-        os.environ["RM_SWITCH_PLAN_DIR"] = saved
         os.environ.pop("RM_CLAUDE_ACCOUNT")
+        os.environ["RM_DOOR_NO_LIVE_READS"] = "1"
+        check(n + ": under the door guard with no plan dir, route_file reads no live route", AR.route_file() is None,
+              AR.route_file())
+        check(n + ": under the door guard, account_live.read(exe_path=...) is not overlaid by a live route",
+              AL.name_of(AL.read(exe_path=ACT.CA)) == "system", AL.status_of(AL.read(exe_path=ACT.CA)))
+    finally:
+        AR.LIVE_PLAN_DIR = orig_live
+        os.environ.pop("RM_CLAUDE_ACCOUNT", None)
+        os.environ.pop("RM_DOOR_NO_LIVE_READS", None)
+        for k, v in saved.items():
+            if v is not None:
+                os.environ[k] = v
 
 
 def t_a_process_is_counted_by_its_account():

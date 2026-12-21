@@ -47,12 +47,14 @@ def claude_json() -> Path:
 
 def route_file():
     """-> the route file, or None in a test world that names no route of its own: a check that brings its own switcher
-    (RM_CLAUDE_ACCOUNT) or runs under a selftest without a plan dir of its own never reads the live route."""
+    (RM_CLAUDE_ACCOUNT) or runs under a selftest or the door guard without a plan dir of its own never reads the live
+    route."""
     if os.environ.get("RM_ACCOUNT_ROUTE_FILE"):
         return Path(os.environ["RM_ACCOUNT_ROUTE_FILE"])
     if os.environ.get("RM_SWITCH_PLAN_DIR"):
         return Path(os.environ["RM_SWITCH_PLAN_DIR"]) / "route.json"
-    if os.environ.get("RM_CLAUDE_ACCOUNT") or os.environ.get("RM_UNDER_SELFTEST"):
+    if (os.environ.get("RM_CLAUDE_ACCOUNT") or os.environ.get("RM_UNDER_SELFTEST")
+            or os.environ.get("RM_DOOR_NO_LIVE_READS")):
         return None
     return Path(LIVE_PLAN_DIR) / "route.json"
 
