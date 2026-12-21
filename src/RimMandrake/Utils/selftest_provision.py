@@ -90,7 +90,7 @@ class Game(object):
         return [t for t in self.things if t["def"] in (P.MEAL, P.WATER)]
 
 
-def t_unprovisioned_scene_is_red_then_green():
+def t_provisioned_by_default():
     g = Game()
     before = P.stock(g.call)
     check("red_a_bare_staged_map_reads_short", before["state"] == P.SHORT and before["short"].get(P.WATER) and before["short"].get(P.MEAL),
@@ -102,18 +102,24 @@ def t_unprovisioned_scene_is_red_then_green():
     check("green_holds_seven_days_of_meals_and_water", have[P.MEAL] >= want[P.MEAL] and have[P.WATER] >= want[P.WATER], (have, want))
     check("green_every_need_full", all(v == 1.0 for p in g.pawns for k, v in p["needs"].items() if k in P.TOP_UP), g.pawns)
     check("the_scenes_own_needs_untouched", all(p["needs"]["Mood"] == 0.5 for p in g.pawns), g.pawns)
+
+
+def t_placed_where_a_pawn_can_take_it():
+    g = Game()
+    P.provide(g.call)
     cells = [(t["x"], t["z"]) for t in g.spawned()]
+    check("stacks_were_placed", bool(cells), cells)
     check("one_stack_per_cell", len(cells) == len(set(cells)), cells)
     check("no_stack_on_water", all(not P.BLOCKING_TERRAIN.search(g.terrain[c]) for c in cells), cells)
     blocked = {(t["x"] + dx, t["z"] + dz) for t in g.things if t["kind"] == "building" for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
     check("no_stack_in_or_beside_a_building", not (set(cells) & blocked), sorted(set(cells) & blocked))
     check("no_stack_on_a_plant", (19, 20) not in cells, cells)
     check("stacks_within_the_stack_limit", all(t["stackCount"] <= P.STACK[t["def"]] for t in g.spawned()), g.spawned())
-    near = max(abs(x - 21) + abs(z - 20) for x, z in cells)
-    check("stacks_lie_near_the_crew", near <= 12, near)
+    near = max(abs(x - 21) + abs(z - 20) for x, z in cells) if cells else None
+    check("stacks_lie_near_the_crew", near is not None and near <= 12, near)
 
 
-def t_provide_is_idempotent():
+def t_idempotent():
     g = Game()
     P.provide(g.call)
     n = len(g.spawned())
@@ -122,7 +128,7 @@ def t_provide_is_idempotent():
           and not any(t == "jawa/spawn_batch" for t, _ in g.log[-20:]), rep)
 
 
-def t_opt_out_stays_unprovisioned():
+def t_opt_out_is_stated():
     g = Game()
     rep = P.provide(g.call, off="tests the thirst need falling to dehydration")
     check("opt_out_reads_off_with_its_why", rep["state"] == P.OFF and "dehydration" in rep["why"], rep)
@@ -142,7 +148,7 @@ def t_no_thirst_no_water():
           and not any(t["def"] == P.WATER for t in g.spawned()), rep)
 
 
-def t_unread_is_never_provisioned():
+def t_four_answers():
     g = Game()
     g.fail.add("jawa/list_pawns")
     rep = P.provide(g.call)
@@ -155,7 +161,7 @@ def t_unread_is_never_provisioned():
     check("no_colonists_is_its_own_answer", P.provide(g.call)["state"] == P.NO_COLONISTS)
 
 
-def t_scene_open_provisions_by_default():
+def t_scene_open_provisions():
     import scene
     seen = []
 
@@ -230,9 +236,13 @@ def t_walk_stage_provisions_and_refuses_short():
     check("walk_stage_honours_the_opt_out", (res.get("provision") or {}).get("state") == P.OFF and not g.spawned(), res)
 
 
-if __name__ == "__main__":
-    for name, fn in sorted(globals().items()):
-        if name.startswith("t_") and callable(fn):
-            fn()
+def main():
+    for fn in (t_provisioned_by_default, t_idempotent, t_placed_where_a_pawn_can_take_it, t_opt_out_is_stated,
+               t_four_answers, t_no_thirst_no_water, t_scene_open_provisions, t_walk_stage_provisions_and_refuses_short):
+        fn()
     print("%d failed" % len(FAILS) if FAILS else "all passed")
-    sys.exit(1 if FAILS else 0)
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
