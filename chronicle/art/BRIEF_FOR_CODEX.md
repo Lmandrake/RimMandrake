@@ -67,3 +67,4 @@ What this changes for span 10 only:
 - Codex still writes its own reading and its own prompt, and chooses everything else: how each person looks (keep your look of each from the earlier spans if you have seen them; the pass 2 set will unify them), the setting, the symbols, the light, the style. He invites questions: if something in his words is unclear, write it under "Questions for the owner" in `reading.md`.
 - Free generation of art is allowed (his words, 2026-12-20: "Codex is back! Please allow agents free generation of art").
 - The deliverables are the same as for every span: `chronicle/art/pass1/10/reading.md`, `prompt.md`, `frame.png`.
+- Span 09 used Gemini's ratings alone (the 1,457 records all rated) plus the few GPT second readings already made: the user ordered on 2026-12-20 that Codex be reserved for art generation, so its second readings of span 09 were stopped.
