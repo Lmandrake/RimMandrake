@@ -52,6 +52,12 @@ registry, a temp brief file and a fake launcher.
   (the fixed id; one row per family, subject `calibration:<family>`). A repeat updates the row and tells nobody again. A
   family back to CALIBRATED at its current brief closes the row. Danger: twelve judges refusing into the air for days with
   nobody told.
+- **a-renewal-held-by-a-stop-rings-nothing-and-clears-its-row.** A STALE or UNTESTED family with no live unit, while a
+  stop refuses every watch unit (`control.blocked` on the look_cal watch spec), starts no unit, rings nothing, closes
+  its open row ("held by a stop, not a refusal: <the stop, with its act id>"), and its day restarts each held tick, so
+  a renewal still unfinished a day after the lift rings as before. A FAILED family still rings under a stop. Danger:
+  his intended stop rang the Conductor as a refusal nothing could ever pass, 10650 trips on coverage_judge (incident
+  refusals-20261221212234, 2026-12-21).
 - **the-look-rows-name-prompt-text-not-code.** No row's `brief` names the harness that runs its own cases
   (`*_calibration.py`, `look_judge_calibration.py`); the six look rows name `judge_beside.py` by the roots that hold the
   judge's words (`JUDGE_INSTRUCTIONS`, the lane-2 text, `judge_launch_spec`), not `prepare,look`.
