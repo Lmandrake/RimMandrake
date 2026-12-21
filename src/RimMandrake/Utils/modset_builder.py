@@ -32,6 +32,8 @@ the OS whether the game runs, and refuses, loudly. Always back up first; --apply
     python src/RimMandrake/Utils/modset_builder.py --repair-reset                               # a crash reset the list to Core+DLC mid-swap: before-copy back
     python src/RimMandrake/Utils/modset_builder.py --clear-stale [DIR]                          # set aside a marker whose holder is dead; no list written
 
+SWAP BOOKS. Every swap keeps its marker and before-copy in agent storage, one book per game: <agent storage>/modset_swaps/
+unowned.swap[.<game>]/ without --by (swap_book), so a clone deleted after its run never takes the marker with it.
 OWNED SWAPS (LANE_TIER_WIRE_A_WHOLE_LIST_LOAD). `--by NAME` keeps the swap's marker and before-copy in agent storage
 (<agent storage>/modset_swaps/NAME/), not in this clone's deployed/config: Relentless's staging worker writes the tier
 from the item's clone and the supervisor restores it from the books clone, so a per-clone marker would never be seen
@@ -76,14 +78,30 @@ GAME = os.path.dirname(LOCAL_MODS)      # ...\common\RimWorld
 DATA = GAME_DATA
 CONFIG = os.path.join(LOWDIR, "Config", "ModsConfig.xml")
 PLAYERLOG = os.path.join(LOWDIR, "Player.log")
-BACKUPS = os.path.join(ROOT, "deployed", "config")
-# One swap book per game, as owned_backups already keeps: a marker written on game a (2026-11-12) refused a swap on
-# game b twelve days later, because b's ModsConfig is another file (MEASURED 2026-11-24,
-# RIMMANDRAKE_STAGE_SLACK_WALK_SMALL_LIST_ARCHSMALL_NO_FULL_LIST; selftest_modset_swap_books_per_game.py). Game a keeps
-# the old folder, so its live markers still read.
+# The swap book (marker + before-copy) of a swap without --by. It lived in this clone's deployed/config until 2026-12-21:
+# a detached run's clone is deleted when the run ends, and its gitignored marker and before-copy went with it, so ArchBig
+# was left on tier explosiveknockback_visit with no marker --restore could read (MEASURED 2026-12-21 13:07 PST, list
+# journal list_writes.a.jsonl; RIMMANDRAKE_AFTER_HIS_BROWN_SQUARE_LOOK_ON_ARCHBIG_STOP; selftest_modset_swap_books_per_game.py).
+# One live list per game, so one book per game, in agent storage, which every clone on the machine reads. Resolved on
+# first use (swap_book), not at import: many tools import this file only for TIERS. A test sets BACKUPS to its own folder.
+BACKUPS = None
 _GAME = (os.environ.get("RM_GAME_INSTANCE") or "").strip().lower()
-if _GAME not in ("", "a"):
-    BACKUPS = os.path.join(BACKUPS, "game_" + _GAME)
+# The folder name holds a dot, which no --by owner name may hold, so it never meets an owned swap's folder.
+UNOWNED_BOOK = "unowned.swap" if _GAME in ("", "a") else "unowned.swap." + _GAME
+
+
+def swap_book():
+    """-> this game's book for swaps without --by (BACKUPS when a test set it); ValueError naming the variables when agent
+    storage is unset (never a fallback into the clone)."""
+    if BACKUPS:
+        return BACKUPS
+    import rmpaths
+    try:
+        return rmpaths.rm_str("modset_swaps", UNOWNED_BOOK)
+    except rmpaths.RmDataRootUnset as e:
+        raise ValueError("agent storage is unset, so no swap book can be kept: %s" % e)
+
+
 # 🔴 Was a dated one-off snapshot (ModsConfig.full-568.2026-08-11.xml, 568 mods)
 # that drifted stale as the owner's real list grew -- measured 2026-09-06: it
 # silently dropped 30 mods (568 vs the then-live 598) on a --restore after a
@@ -2304,6 +2322,7 @@ def restore_full(despite=None):
     writing nothing, when FULL.LATEST loads a Workshop mod that lost the game's RimWorld version
     (game_version.list_refusal_here) and no `despite` reason is given. The caller holds config_lock."""
     import game_version
+    book = swap_book()      # before any write: an unset agent storage refuses here, not after the list is written
     why = game_version.list_refusal_here(FULL_BACKUP, act="restore")
     if why and not despite:
         raise RestoreRefused(why)
@@ -2311,7 +2330,7 @@ def restore_full(despite=None):
         print("writing FULL.LATEST despite its lost mods (--despite-lost %r): %s" % (despite, why))
     atomic_copy(FULL_BACKUP, CONFIG)
     journal(CONFIG, "restore-full", by="clone %s" % os.path.basename(ROOT))
-    if clear_swap_marker(BACKUPS):
+    if clear_swap_marker(book):
         print("cleared the active-swap marker (the swap is over)")
     print("restored FULL.LATEST (explicit --restore-full) from %s" % os.path.relpath(FULL_BACKUP, ROOT))
 
@@ -2345,7 +2364,7 @@ def main():
     if a.clear_stale is not None:       # writes no list, so no bridge gate and the game may be up
         try:
             with config_lock():
-                print(clear_stale(a.clear_stale or (owned_backups(a.by) if a.by else BACKUPS)))
+                print(clear_stale(a.clear_stale or (owned_backups(a.by) if a.by else swap_book())))
         except (RestoreRefused, ValueError) as e:
             print("REFUSING --clear-stale: %s" % e)
             return 1
@@ -2355,7 +2374,7 @@ def main():
             return 1
         try:
             with config_lock():
-                print(repair_game_reset(CONFIG, owned_backups(a.by) if a.by else BACKUPS)
+                print(repair_game_reset(CONFIG, owned_backups(a.by) if a.by else swap_book())
                       or "no game-reset list to repair; nothing written")
         except (RestoreRefused, ValueError) as e:
             print("REFUSING --repair-reset: %s" % e)
@@ -2371,7 +2390,7 @@ def main():
             print("REFUSING --restore-own: %s" % e)
             return 1
         return 0
-    backups = BACKUPS
+    backups = None      # swap_book() unless --by; resolved only when a list is written
     if a.by:
         try:
             backups = owned_backups(a.by)
@@ -2410,8 +2429,8 @@ def main():
                 if a.restore_full:
                     restore_full(a.despite_lost)
                 else:
-                    print(restore_before(CONFIG, BACKUPS))
-        except RestoreRefused as e:
+                    print(restore_before(CONFIG, swap_book()))
+        except (RestoreRefused, ValueError) as e:
             print("REFUSING --restore: %s" % e)
             return 1
         return 0
@@ -2453,6 +2472,7 @@ def main():
         return 1
 
     try:
+        backups = backups or swap_book()
         with config_lock():     # the before-copy, the write and its md5 stamp are one act
             if game_running():      # it may have started while this waited for the lock
                 raise RestoreRefused("RimWorld looks live (rechecked under the lock). Exit the game, then re-run.")
@@ -2460,10 +2480,10 @@ def main():
             write_config(ordered, CONFIG, before_replace=lambda h: record_tier_written(CONFIG, backups, h))
             record_tier_written(CONFIG, backups)
             journal(CONFIG, "apply", tier=a.tier, by=a.by or "clone %s" % os.path.basename(ROOT))
-    except RestoreRefused as e:
+    except (RestoreRefused, ValueError) as e:
         print("\n  REFUSING TO WRITE: %s" % e)
         return 1
-    print("\n  backed up  -> %s" % (stamp if a.by else os.path.relpath(stamp, ROOT)))     # another drive: no relpath
+    print("\n  backed up  -> %s" % stamp)     # agent storage, another drive: no relpath
     print("  wrote      -> ModsConfig.xml (%d active)" % len(ordered))
     try:  # telemetry `modlist` event (TELEMETRY_BUILD_EVERY_TICK_ACCOUNTED); never fails the write
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "telemetry"))

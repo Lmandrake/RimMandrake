@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""selftest_modset_swap_books_per_game.py -- each game keeps its own swap marker and before-copy.
+"""selftest_modset_swap_books_per_game.py -- every swap's marker outlives the clone that wrote it, one book per game.
 
-Found 2026-11-24 (item RIMMANDRAKE_STAGE_SLACK_WALK_SMALL_LIST_ARCHSMALL_NO_FULL_LIST): a swap marker written on one
-game (ArchBig, 2026-11-12) sat in the clone's one deployed/config folder and refused a swap on ArchSmall twelve days
-later ("the live ModsConfig is neither its tier list nor its before-copy"), because ArchSmall's ModsConfig is another
-file. What must hold: modset_builder.BACKUPS for game a stays deployed/config (old markers keep working), and for any
-other game it is a folder of its own under it, named by the game.
+Danger 1, found 2026-11-24 (RIMMANDRAKE_STAGE_SLACK_WALK_SMALL_LIST_ARCHSMALL_NO_FULL_LIST): a marker written on one game
+(ArchBig) refused a swap on ArchSmall twelve days later, because both games shared one book. So each game has its own.
+
+Danger 2, found 2026-12-21 (RIMMANDRAKE_AFTER_HIS_BROWN_SQUARE_LOOK_ON_ARCHBIG_STOP): a detached run swapped ArchBig to
+tier explosiveknockback_visit from its own clone without --by; the marker and before-copy went into that clone's
+gitignored deployed/config and were deleted with the clone, so --restore from any other clone refused and the list
+before the swap was lost. So a swap without --by keeps its book in agent storage (RM_DATA_ROOT), never in a clone.
+
+What must hold: modset_builder.swap_book() is under $RM_DATA_ROOT/modset_swaps and not under the clone; game b's book is
+not game a's; an apply in one clone is undone by --restore run from another clone, after the first clone is deleted.
 """
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -22,24 +30,97 @@ def ok(cond, msg):
         FAILS.append(msg)
 
 
-def backups(inst):
-    env = dict(os.environ)
+def env_for(inst, root):
+    env = dict(os.environ, RM_DATA_ROOT=root)
     env.pop("RM_GAME_INSTANCE", None)
     if inst:
         env["RM_GAME_INSTANCE"] = inst
-    r = subprocess.run([sys.executable, "-c", "import modset_builder as M; print(M.BACKUPS)"], cwd=HERE, env=env,
+    return env
+
+
+def book(inst, root, cwd=HERE):
+    code = "import modset_builder as M; print(getattr(M, 'swap_book', lambda: M.BACKUPS)())"
+    r = subprocess.run([sys.executable, "-c", code], cwd=cwd, env=env_for(inst, root),
                        capture_output=True, text=True, timeout=120)
     return r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "ERR " + r.stderr[-300:]
 
 
-base = os.path.join(REPO, "deployed", "config")
-a = backups(None)
-a2 = backups("a")
-b = backups("b")
-ok(os.path.normpath(a) == os.path.normpath(base), "game a keeps deployed/config (%s)" % a)
-ok(os.path.normpath(a2) == os.path.normpath(base), "RM_GAME_INSTANCE=a keeps deployed/config (%s)" % a2)
-ok(os.path.normpath(b) != os.path.normpath(base), "game b does not share game a's swap books (%s)" % b)
-ok(os.path.normpath(os.path.dirname(b)) == os.path.normpath(base), "game b's books sit under deployed/config (%s)" % b)
+def under(p, top):
+    p, top = os.path.normcase(os.path.abspath(p)), os.path.normcase(os.path.abspath(top))
+    return p == top or p.startswith(top + os.sep)
+
+
+def write_list(path, ids):
+    root = ET.Element("ModsConfigData")
+    ET.SubElement(root, "version").text = "1.6"
+    act = ET.SubElement(root, "activeMods")
+    for i in ids:
+        ET.SubElement(act, "li").text = i
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    ET.ElementTree(root).write(path)
+
+
+def fake_clone(dst):
+    """Mirror REPO at dst with links, real folders along src/RimMandrake/Utils, no deployed/ -> dst's Utils folder."""
+    path = ["src", "RimMandrake", "Utils"]
+    here, there = REPO, dst
+    os.makedirs(there)
+    for step in path + [None]:
+        for f in os.listdir(here):
+            if f in (step, "deployed", ".git", "__pycache__"):
+                continue
+            os.symlink(os.path.join(here, f), os.path.join(there, f))
+        if step:
+            here, there = os.path.join(here, step), os.path.join(there, step)
+            os.makedirs(there)
+    return there
+
+
+# Runs in a child so that each "clone" imports its own copy of modset_builder, as two clones on one machine do.
+CHILD = r"""
+import os, sys
+sys.path.insert(0, sys.argv[1])
+import modset_builder as M
+M.CONFIG = sys.argv[3]
+book = getattr(M, "swap_book", lambda: M.BACKUPS)       # the code before 2026-12-21 kept its book in M.BACKUPS
+if sys.argv[2] == "apply":
+    M.take_before_copy(M.CONFIG, book(), "t")
+    open(M.CONFIG, "w").write(open(sys.argv[4]).read())
+    M.record_tier_written(M.CONFIG, book())
+else:
+    print(M.restore_before(M.CONFIG, book()))
+"""
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = os.path.join(tmp, "storage")
+    a, a2, b = book(None, root), book("a", root), book("b", root)
+    ok(under(a, os.path.join(root, "modset_swaps")), "game a's book is in agent storage (%s)" % a)
+    ok(not under(a, REPO), "game a's book is not inside the clone (%s)" % a)
+    ok(os.path.normpath(a2) == os.path.normpath(a), "RM_GAME_INSTANCE=a is game a's book (%s)" % a2)
+    ok(under(b, os.path.join(root, "modset_swaps")) and os.path.normpath(b) != os.path.normpath(a),
+       "game b has its own book in agent storage (%s)" % b)
+
+    # Two "clones": each mirrors this repo through links (deployed/ left out, so a clone's own swap book starts empty),
+    # with real folders down to Utils so modset_builder finds its clone root from its own path. Clone 1 applies and is
+    # deleted; clone 2 restores.
+    clones = [fake_clone(os.path.join(tmp, n)) for n in ("clone1", "clone2")]
+    cfg = os.path.join(tmp, "Config", "ModsConfig.xml")
+    tier = os.path.join(tmp, "tier.xml")
+    write_list(cfg, ["ludeon.rimworld", "mandrake.before"])
+    write_list(tier, ["ludeon.rimworld", "mandrake.tier"])
+    before = open(cfg).read()
+    env = env_for(None, root)
+    r1 = subprocess.run([sys.executable, "-c", CHILD, clones[0], "apply", cfg, tier], env=env, capture_output=True,
+                        text=True, timeout=300)
+    ok(r1.returncode == 0 and "mandrake.tier" in open(cfg).read(), "clone 1 swapped the list (rc %d %s)"
+       % (r1.returncode, r1.stderr[-300:]))
+    shutil.rmtree(os.path.join(tmp, "clone1"))      # the detached run ends; its clone is deleted
+    r2 = subprocess.run([sys.executable, "-c", CHILD, clones[1], "restore", cfg], env=env, capture_output=True,
+                        text=True, timeout=300)
+    ok(r2.returncode == 0 and open(cfg).read() == before,
+       "clone 2 restores the list from before the swap after clone 1 is gone (rc %d: %s)"
+       % (r2.returncode, (r2.stdout + r2.stderr).strip()[-300:]))
 
 print("\n%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
 sys.exit(1 if FAILS else 0)

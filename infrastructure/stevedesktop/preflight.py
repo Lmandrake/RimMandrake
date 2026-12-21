@@ -419,8 +419,9 @@ def check(job, runner, clone=None, config=None, backups=None, env=None, audio_re
             res["skipped"].append("swap_marker: modset_builder not importable")
         else:
             cfg = config or MB.CONFIG
-            bk = backups or MB.BACKUPS
-            r = run("swap_marker", lambda: check_swap_marker(job, MB, cfg, bk, env.get("TESTQ_PREFLIGHT_MARKER_FIX") != "0"))
+            # a runner clone not yet synced has no swap_book (its book was still BACKUPS); an unset agent storage is a skip
+            book = lambda: backups or (MB.swap_book() if hasattr(MB, "swap_book") else MB.BACKUPS)
+            r = run("swap_marker", lambda: check_swap_marker(job, MB, cfg, book(), env.get("TESTQ_PREFLIGHT_MARKER_FIX") != "0"))
             if r:
                 if r[0]:
                     res["refused"].append(("swap_marker", r[0]))
