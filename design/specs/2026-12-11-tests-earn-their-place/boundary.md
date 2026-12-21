@@ -55,7 +55,10 @@ took 40 s; a usual change takes about 1 s, and its sparse checkout about 2 s.
   budget to defer: the door of 86338f6e63 deferred it with 57 others, and the change's own file went red on main
   (`t_a_census_lint_judges_the_changed_files`). The trap lint (`trap_lint.py`) parsed every tracked script, 27 s at each
   Python-touching door (796b998b42); the door reads the changed scripts and the case twins they take part in, and its
-  whole-tree row runs in the nightly (`t_the_trap_lint_judges_the_changed_files`). Each fault is one line `REPAIR: <lint>: <file>:<line>: <what>. Fix:
+  whole-tree row runs in the nightly (`t_the_trap_lint_judges_the_changed_files`). Two whole-tree audits are read the
+  same way, with no row judged out: `proof_restore_check.py` on the changed `src` proofs (and their baseline entries)
+  and `live_paths` of `selftest_tests_read_no_live_settings.py` on the changed tests; their rows are selected only by
+  their own files and run whole in the nightly (`t_whole_tree_audits_judge_the_changed_files`). Each fault is one line `REPAIR: <lint>: <file>:<line>: <what>. Fix:
   <fix>`. A fault in a file that the change does not edit is not this change's and is not read. A page is read when the
   change edits it, or edits the tests file that the page's row names.
 - **style-lints-are-never-deferred.** The style door runs with no deadline (only `progress_guard`'s silence guard). A

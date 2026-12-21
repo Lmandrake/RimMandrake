@@ -418,7 +418,33 @@ def _kw(call: ast.Call, name: str):
     return None
 
 
+# One file's walks, kept while check_py reads it: the fixed-point setter search and each poke's guard walked the same
+# functions again and again (32 million nodes for 688 files, 51 s of the 65 s selftest, 2026-12-20). None outside check_py.
+_MEMO = None
+
+
+def _walk(n):
+    """ast.walk(n), as a list kept for the file check_py is reading (the same nodes in the same order)."""
+    if _MEMO is None:
+        return ast.walk(n)
+    k = ("w", id(n))
+    got = _MEMO.get(k)
+    if got is None:
+        got = _MEMO[k] = list(ast.walk(n))
+    return got
+
+
 def py_poke_kind(call: ast.Call):
+    """The kind of settings write a call is (see _poke_kind), kept per call while check_py reads one file."""
+    if _MEMO is None:
+        return _poke_kind(call)
+    k = ("k", id(call))
+    if k not in _MEMO:
+        _MEMO[k] = _poke_kind(call)
+    return _MEMO[k]
+
+
+def _poke_kind(call: ast.Call):
     """'harness' for .set_setting, 'raw' for a jawa/mod_settings_field set (modcheck's chain session sees and restores
     it), 'raw-other' for any other settings write (update_mod_settings, a proof's Settings("f=v") static call),
     'reset' for a Settings reset, None else."""
@@ -457,7 +483,7 @@ def _fixed(v) -> bool:
         return True
     if isinstance(v, ast.IfExp):
         return _fixed(v.body) and _fixed(v.orelse)     # `prior if prior is not None else DEFAULT` restores the prior
-    for n in ast.walk(v):
+    for n in _walk(v):
         if isinstance(n, ast.Name) and re.search(r"default", n.id, re.I):
             return True
         if isinstance(n, ast.Attribute) and re.search(r"default", n.attr, re.I):
@@ -471,7 +497,7 @@ def _fixed(v) -> bool:
 def _resolved_fixed(v, env) -> bool:
     """One level through a local: `want = P.DEFAULTS[f]` then `value=str(want)` is a fixed value too -- when EVERY
     assignment to that local is fixed (`old = None` ... `old = read()` is a captured prior)."""
-    for n in ast.walk(v):
+    for n in _walk(v):
         if isinstance(n, ast.Name) and env and n.id in env:
             return all(_fixed(x) for x in env[n.id])
     return False
@@ -503,7 +529,7 @@ def _is_revert(call: ast.Call) -> bool:
 
 def _has_settings_write(nodes, setters=()) -> bool:
     for n in nodes:
-        for c in ast.walk(n):
+        for c in _walk(n):
             if isinstance(c, ast.Call) and (py_poke_kind(c) is not None or _is_revert(c)):
                 return True
             if isinstance(c, ast.Call) and isinstance(c.func, (ast.Name, ast.Attribute)):
@@ -518,7 +544,7 @@ def _locals(fn):
     env = {}
     if fn is None:
         return env
-    for n in ast.walk(fn):
+    for n in _walk(fn):
         if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
             env.setdefault(n.targets[0].id, []).append(n.value)
         elif isinstance(n, ast.For) and isinstance(n.target, ast.Tuple):
@@ -548,7 +574,7 @@ def _remembered_before(call: ast.Call, chain) -> bool:
     if fn is None:
         return False
     return any(isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute) and c.func.attr == "remember_settings"
-               and c.lineno <= call.lineno for c in ast.walk(fn))
+               and c.lineno <= call.lineno for c in _walk(fn))
 
 
 def _chain_of(node, parents):
@@ -588,6 +614,15 @@ def _guarded(chain, setters) -> bool:
 
 
 def check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool = False):
+    global _MEMO
+    _MEMO = {}
+    try:
+        return _check_py(rel, text, harness_restores, harness_tracks)
+    finally:
+        _MEMO = None
+
+
+def _check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool):
     try:
         tree = ast.parse(text)
     except SyntaxError:
@@ -595,15 +630,15 @@ def check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool =
     hits = []
     suite_file = "modcheck" in text and ".chain(" in text
     parents = {}
-    for p in ast.walk(tree):
+    for p in _walk(tree):
         for c in ast.iter_child_nodes(p):
             parents[c] = p
     # wrappers: a function whose body pokes and takes the value as a parameter is a setter; its call sites are the pokes
     # (the write inside it is judged where it is called from). Found to a fixed point, so a wrapper over a wrapper
     # (`setting` -> `put` in scene_settings_sweep_show_switches.py) is one too.
     setters, setter_params, setter_pokes = {}, {}, set()
-    called = {c.func.id for c in ast.walk(tree) if isinstance(c, ast.Call) and isinstance(c.func, ast.Name)}
-    fns = [f for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    called = {c.func.id for c in _walk(tree) if isinstance(c, ast.Call) and isinstance(c.func, ast.Name)}
+    fns = [f for f in _walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))]
 
     def value_args(c):
         """The expressions a poke or a setter call writes as the value."""
@@ -616,9 +651,9 @@ def check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool =
 
     def self_guarded(fn, pk):
         """A write of fn sits in a try of fn's own whose finally writes settings back: fn restores itself."""
-        for t in ast.walk(fn):
+        for t in _walk(fn):
             if isinstance(t, ast.Try) and t.finalbody and _has_settings_write(t.finalbody, setters):
-                inner = {id(n) for st in t.body for n in ast.walk(st)}
+                inner = {id(n) for st in t.body for n in _walk(st)}
                 if any(id(c) in inner for c in pk):
                     return True
         return False
@@ -629,12 +664,12 @@ def check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool =
         for fn in fns:
             if id(fn) in done:
                 continue
-            pk = [c for c in ast.walk(fn) if isinstance(c, ast.Call) and ((py_poke_kind(c) or "").startswith("raw") or
+            pk = [c for c in _walk(fn) if isinstance(c, ast.Call) and ((py_poke_kind(c) or "").startswith("raw") or
                   (py_poke_kind(c) is None and isinstance(c.func, ast.Name) and c.func.id in setters and c.func.id != fn.name))]
             params = {a.arg for a in fn.args.args}
 
             def uses_param(c):
-                return any(isinstance(n, ast.Name) and n.id in params for v in value_args(c) for n in ast.walk(v))
+                return any(isinstance(n, ast.Name) and n.id in params for v in value_args(c) for n in _walk(v))
             # a setter by name (set|poke|flip|toggle), or by shape: any other module-level function (a nested one is the
             # closure rule's, below) whose write takes its value from a parameter, that is called by name in this file, does not guard the write itself and carries no reviewed
             # waiver on it (`def put(s, field, value)` of nine ExplosiveKnockback scenes,
@@ -649,14 +684,14 @@ def check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool =
                 done.add(id(fn))
                 setter_pokes.update(id(c) for c in pk)
                 names = [a.arg for a in fn.args.args]
-                vp = {n.id for c in pk for v in value_args(c) for n in ast.walk(v) if isinstance(n, ast.Name) and n.id in params}
+                vp = {n.id for c in pk for v in value_args(c) for n in _walk(v) if isinstance(n, ast.Name) and n.id in params}
                 if vp:
                     setter_params[fn.name] = (names, vp)
                 grew = True
     # a function whose body sends a revert is a restore wherever a finally or a catch-all handler calls it
     # (range_live.guard_load_tick's end_hold)
-    restorers = set(setters) | {f.name for f in fns if any(isinstance(c, ast.Call) and _is_revert(c) for c in ast.walk(f))}
-    for c in ast.walk(tree):
+    restorers = set(setters) | {f.name for f in fns if any(isinstance(c, ast.Call) and _is_revert(c) for c in _walk(f))}
+    for c in _walk(tree):
         if not isinstance(c, ast.Call):
             continue
         kind = py_poke_kind(c)
@@ -694,7 +729,7 @@ def check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool =
             # (Pyrelands wind_burn_live.py:56, RIMMANDRAKE_TEACH_RESTORE_CHECK_CLOSURES_PYRELANDS_TRIPPED_EK)
             outer = next((p for p, _ in chain if isinstance(p, (ast.FunctionDef, ast.AsyncFunctionDef)) and p is not fn),
                          None)
-            sites = [s for s in ast.walk(outer) if isinstance(s, ast.Call) and isinstance(s.func, ast.Name)
+            sites = [s for s in _walk(outer) if isinstance(s, ast.Call) and isinstance(s.func, ast.Name)
                      and s.func.id == fn.name] if outer is not None else []
             guarded = bool(sites) and all(_guarded(_chain_of(s, parents), restorers) or
                                           any(isinstance(p, ast.Try) and ch in p.finalbody for p, ch in _chain_of(s, parents))

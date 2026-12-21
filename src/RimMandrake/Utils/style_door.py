@@ -15,6 +15,8 @@ scope, with the lint's own rules and allowlist as the candidate holds them:
   boundary check    boundary_check.check on each changed page, and each page whose tests file the change edits
   def dump          lint_def_existence.lint(only=...)          (src and skills .py files)
   trap              trap_lint.lint(files=...)                  (changed .py/.sh/.ps1 files; case twins of changed paths)
+  restore           proof_restore_check.scan(paths=...)        (changed src .py/.cs proofs; their baseline entries)
+  live settings     selftest_tests_read_no_live_settings.live_paths (changed selftests and *_accept.py files)
 
 A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
 which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
@@ -184,6 +186,43 @@ def trap(repo, changed):
             for rule, rel, ln, text in fails]
 
 
+def restore(repo, changed):
+    """proof_restore_check on the changed proofs: a new settings or def write with no restore on a throw, and a baseline
+    entry of a changed file that its fix left too high. The whole tree is read when the check or its harness changes
+    (the selftest's row), and in the nightly."""
+    L = _imp("proof_restore_check")
+    paths = [p for p in changed if p.startswith("src/") and p.endswith((".py", ".cs")) and _exists(repo, p)]
+    if not paths:
+        return []
+    hits, _seen, _harness = L.scan(L.Path(repo), paths)
+    out = ["%s:%d: %s %s `%s`" % (h["path"], h["line"], h["kind"], h["target"], h["text"][:120])  # cut-ok: display
+           for h in L.new_hits(hits)]
+    have = {}
+    for h in hits:
+        have[L.key(h)] = have.get(L.key(h), 0) + 1
+    out += ["%s:1: stale baseline entry %s (%d filed, %d left): lower or remove it in proof_restore_check.BASELINE"
+            % (k.split("::")[0], k, n, have.get(k, 0)) for k, (_item, n) in sorted(L.BASELINE.items())
+            if k.split("::")[0] in paths and have.get(k, 0) < n]
+    return out
+
+
+LIVE_TEST = re.compile(r"^(?:src|infrastructure|design)/(?:.*/)?(?:selftest[^/]*|[^/]*_accept)\.py$")
+
+
+def live_settings(repo, changed):
+    """selftest_tests_read_no_live_settings.live_paths on the changed tests: a test that reads a live settings file."""
+    L = _imp("selftest_tests_read_no_live_settings")
+    out = []
+    for rel in changed:
+        if LIVE_TEST.match(rel) and _exists(repo, rel):
+            try:
+                found = L.live_paths(_text(repo, rel))
+            except SyntaxError:
+                continue    # a file that does not parse is the compiler's red, not this lint's
+            out += ["%s:%d: %s read live" % (rel, line, setting) for line, setting in found]
+    return out
+
+
 def def_dump(repo, changed):
     L = _imp("lint_def_existence")
     baseline = os.path.join(repo, os.path.relpath(L.BASELINE, L.REPO))
@@ -212,6 +251,14 @@ LINTS = (
     # a whole-tree parse of every tracked script took 27 s at the door (796b998b42); the change's own files take under 1 s
     Lint("trap", [U + "trap_lint.py"], [U + "trap_lint.py", U + "trap_lint_baseline.json"], trap,
          "follow the rule's route named on the line, or allow the line on purpose with a `# trap-ok: <why>` comment"),
+    # whole-tree audits whose rows read every proof or every test (28 s and 17 s a door, 2026-12-14..20): the door reads
+    # the change's own files here; the row runs when the check itself changes, and in the nightly. rows=[]: no row is
+    # judged out by them, their rows are selected by their own inputs only
+    Lint("restore", [], [U + "proof_restore_check.py", U + "modcheck/suite.py"], restore,
+         "put each settings or def write back to the PRIOR value on every exit path (a try whose finally writes it "
+         "back); a reviewed exception carries `restore-check: ok <why>`"),
+    Lint("live settings", [], [U + "selftest_tests_read_no_live_settings.py"], live_settings,
+         "give the test a named settings fixture or its own control database"),
     Lint("boundary check", [U + "boundary_check.py"],
          [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
          "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),

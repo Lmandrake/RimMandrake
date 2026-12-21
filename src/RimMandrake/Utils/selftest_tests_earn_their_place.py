@@ -61,7 +61,8 @@ LAID = ["src/RimMandrake/Utils/style_door.py", "src/RimMandrake/rimflow/selftest
         "src/RimMandrake/Utils/selftest_time_budget_lint.py", "src/RimMandrake/Utils/selftest_failure_counter_lint.py",
         "src/RimMandrake/Utils/selftest_boundary_check.py", "src/RimMandrake/Utils/publish_tree_checks.json",
         "src/RimMandrake/Utils/lint_def_existence.py", "src/RimMandrake/Utils/lint_def_existence.baseline.json",
-        "src/RimMandrake/Utils/trap_lint.py", "src/RimMandrake/Utils/trap_lint_baseline.json"]
+        "src/RimMandrake/Utils/trap_lint.py", "src/RimMandrake/Utils/trap_lint_baseline.json",
+        "src/RimMandrake/Utils/proof_restore_check.py", "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py"]
 # each lint: its fixture selftest and its whole-tree run (the lint's own row)
 ONE_RED = [("bare cuts", "src/RimMandrake/rimflow/selftest_no_bare_cuts.py", ["src/RimMandrake/rimflow/bare_cuts_lint.py"]),
            ("time budget", "src/RimMandrake/Utils/selftest_time_budget_lint.py",
@@ -245,6 +246,38 @@ def t_the_trap_lint_judges_the_changed_files():
     rows = {c["test"]: c for c in json.load(open(os.path.join(REPO, P.TREE_CHECKS)))["checks"]}
     check(rows[T].get("nightly_only") and T not in [c["test"] for c in P.tree_selection(REPO, [script], {"checks": [rows[T]]})],
           "the whole-tree trap row is nightly_only: no door or tip check selects it", rows[T])
+
+
+def t_whole_tree_audits_judge_the_changed_files():
+    """style-lints-judge-the-changes-own-files, the two whole-tree audits that cost the most door seconds (2026-12-14..20:
+    proof_restore 28 s at 482 doors, live settings 17 s at 646): the style door reads the changed proof or test with the
+    audit's own scanner, and the audit's row is selected only by its own files (and runs whole in the nightly)."""
+    proof = "src/RimMandrake/WreckedMachines/proof/restore_probe.py"
+    test = "src/RimMandrake/WreckedMachines/selftest_settings_probe.py"
+    leak = 'def run(b):\n    b.call("jawa/mod_settings_field", action="set", field="enabled", value="false")\n'
+    kept = ('def run(b):\n    prior = b.call("jawa/mod_settings_field", action="get", field="enabled")\n    try:\n'
+            '        b.call("jawa/mod_settings_field", action="set", field="enabled", value="false")\n    finally:\n'
+            '        b.call("jawa/mod_settings_field", action="set", field="enabled", value=prior)\n')
+    live = 'from pathlib import Path\nHERE = Path(__file__).parent\nopen(HERE / "list_dispatch.json")\n'
+    fixture_read = 'from pathlib import Path\nHERE = Path(__file__).parent\nopen(HERE / "fixtures" / "list_dispatch.json")\n'
+    with fixture() as fx:
+        rev = commit(fx, {proof: leak, test: live})
+        got, err, out = gate(fx, rev, [proof, test])
+        check(err is not None and "REPAIR: restore: %s:2: unrestored-on-throw raw" % proof in str(err),
+              "a changed proof that writes a setting with no restore on a throw is a REPAIR line", (err, out))
+        check(err is not None and "REPAIR: live settings: %s:3: list_dispatch.json read live" % test in str(err),
+              "a changed test that reads a live settings file is a REPAIR line", (err, out))
+        rev2 = commit(fx, {proof: kept, test: fixture_read})
+        got, err, out = gate(fx, rev2, [proof, test])
+        check(err is None and got is not None, "their clean twins are green", (err, got, out))
+    rows = {c["test"]: c for c in json.load(open(os.path.join(REPO, P.TREE_CHECKS)))["checks"]}
+    audits = ["src/RimMandrake/Utils/selftest_proof_restore_check.py",
+              "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py"]
+    picked = {c["test"] for c in P.tree_selection(REPO, [proof, test], {"checks": [rows[a] for a in audits]})}
+    check(not picked, "a change to a proof or a test selects neither whole-tree audit row", picked)
+    own = {c["test"] for c in P.tree_selection(REPO, ["src/RimMandrake/Utils/proof_restore_check.py"],
+                                               {"checks": [rows[a] for a in audits]})}
+    check(audits[0] in own, "a change to the scanner selects its whole-tree row", own)
 
 
 def t_a_style_red_touches_no_mod_stage():
@@ -864,7 +897,7 @@ def t_the_selftest_preserves_the_inherited_rm_root():
 
 
 def main():
-    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_style_lints_are_never_deferred,
+    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,
