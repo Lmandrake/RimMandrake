@@ -177,10 +177,80 @@
     "ref": "run rm-role-designer-1797896313",
     "stage": 3,
     "tokens": 712215
+   },
+   {
+    "at": "2026-12-21T23:50:17Z",
+    "kind": "helper",
+    "ref": "rm-judge aa80e5ae3440a3920 examiner (run rm-role-designer-1797896745)",
+    "stage": 4,
+    "tokens": 36081
+   },
+   {
+    "at": "2026-12-21T23:50:17Z",
+    "kind": "helper",
+    "ref": "rm-judge a890687fa50bdb0c1 challenger (run rm-role-designer-1797896745)",
+    "stage": 4,
+    "tokens": 47960
+   },
+   {
+    "at": "2026-12-21T23:53:31Z",
+    "kind": "helper",
+    "ref": "rm-judge a5ea2e053541e90a1 reader-A (run rm-role-designer-1797896745)",
+    "stage": 4,
+    "tokens": 45235
+   },
+   {
+    "at": "2026-12-21T23:53:31Z",
+    "kind": "helper",
+    "ref": "rm-judge a75cbd77425a0cb16 reader-B (run rm-role-designer-1797896745)",
+    "stage": 4,
+    "tokens": 45094
+   },
+   {
+    "at": "2026-12-21T23:53:31Z",
+    "kind": "helper",
+    "ref": "rm-judge a18a6ec335b12a9e7 control-attack_brings_raids (run rm-role-designer-1797896745)",
+    "stage": 4,
+    "tokens": 43631
+   },
+   {
+    "at": "2026-12-21T23:53:31Z",
+    "kind": "helper",
+    "ref": "rm-judge a1aceb56a1cf3da06 control-walk_tribes_season (run rm-role-designer-1797896745)",
+    "stage": 4,
+    "tokens": 43694
+   },
+   {
+    "at": "2026-12-21T23:53:31Z",
+    "kind": "helper",
+    "ref": "rm-judge ae58a35863c8870b7 control-visit_picks_and_leaves (run rm-role-designer-1797896745)",
+    "stage": 4,
+    "tokens": 43647
+   },
+   {
+    "at": "2026-12-21T23:53:31Z",
+    "kind": "helper",
+    "ref": "rm-judge a722f9997bf20b93d control-switches (run rm-role-designer-1797896745)",
+    "stage": 4,
+    "tokens": 43578
+   },
+   {
+    "at": "2026-12-21T23:53:31Z",
+    "kind": "helper",
+    "ref": "rm-judge aab96a2a14f884a53 control-fruit_defence_warns_then_drives (run rm-role-designer-1797896745)",
+    "stage": 4,
+    "tokens": 43532
+   },
+   {
+    "at": "2026-12-21T23:57:24Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1797896745",
+    "stage": 4,
+    "tokens": 1268764
    }
   ],
   "reserve": 60000,
-  "spent": 5113910
+  "spent": 6775126
  },
  "coverage_releases": [
   {
@@ -406,6 +476,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1797896313: stage 3 done"
+  },
+  {
+   "at": "2026-12-21T23:46:22Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "5113910 of 4000000 spent; run rm-role-designer-1797896745 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-21T23:46:22Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1797896745, stage 4, budget 4000000"
+  },
+  {
+   "at": "2026-12-21T23:57:25Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1797896745: stage 4 done"
+  },
+  {
+   "at": "2026-12-21T23:57:25Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 21 scenarios"
   }
  ],
  "item": "PYRELANDSMECHANICS_DESIGN_FIRST_TOUCH",
@@ -660,12 +754,45 @@
    "run": "rm-role-designer-1797896313",
    "stage": 3,
    "summary": "Tree rewritten in six-part bars on the current floor (the old-form tree's floor stamp was stale; the floor's biome_scope line changed 2026-11-21 and 2026-12-08, conversion owed at the next version, no bar moves). 11 bars with the same ids as before plus switches_each_stop_their_feature (standing Mod Settings ruling, north star must-be-true); rite_force_hook became check C_rite_force_hook (no player sees it); 5 checks, 5 rules, 7 argued meetings; whole bar walk_tribes_season with reload and second order. Sheet does/does not rewritten to the bars; sc_settings_switches made an acceptance scene for the new bar with a control; plan.md gains offline simulation (yes, the rite roll only), entries 1/3/5 and an Early look mark. Lint PASS, showcases accepted (rite_party, his pick). Stage 4 owes a fresh exam against the new tree and sheet."
+  },
+  {
+   "at": "2026-12-21T23:57:25Z",
+   "inputs": {
+    "exam": "009e89ac9153eafa89df5d5a2d6da359b4f2f31bf5f3ddb68509cf0c9861971f",
+    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
+    "scenes": "e4c9ad9893751edce93d97f63586d2b1dd0cd26cca9ccf9675264e3ff9051bb5",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819"
+   },
+   "manifest": {
+    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
+    "designer_exam.md": "9ab40347c469e9254d2319d339cc8b55ca33a7ed72b6ff0abdd3d0f35d911553"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
+    "floor": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
+    "root": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
+    "scenes": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
+    "sheet": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
+    "tree": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No question goes to him; stage 4 examines the written design and needs no decision from him."
+   },
+   "run": "rm-role-designer-1797896745",
+   "stage": 4,
+   "summary": "Whole cold-reader exam retaken on the six-part tree (tree 59f7d01a, sheet 142ec079): 21 scenarios frozen (14 Examiner, 7 Challenger; 16 probe a core reject), two fresh Readers right on 21/21, accept_where_reject_core 0, no Challenger miss. Control: fruit_defence_warns_then_drives removed with eight paraphrase strips; the control Reader accepted c1 (a goodwill drop after a picker kills a harvester), which both real Readers reject. Four earlier controls (attack_brings_raids, walk_tribes_season, visit_picks_and_leaves, switches_each_stop_their_feature) did not discriminate: each rule is also readable from other leaves; recorded in exam.json control.earlier_attempts. No tree or sheet change."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
