@@ -306,6 +306,39 @@ check("not-due: a second warm runs once the token has expired, not an hour later
       SW.warmed == [("four", "one"), ("four", "one")], SW.warmed)
 SW.result = None
 
+# ---- the meter is never unread across a token expiry (owner 2026-12-21: "Why the hell couldn't we read the meters?").
+# Measured on Archmagi 2026-12-21: lukas warmed 07:52:28 "ok-not-due", read ESTIMATE until the warm "renewed" at
+# 08:10:13; steven ok-not-due 08:00:43 to renewed 08:22:32. An "ok-not-due" warm proves claude does not refresh the
+# token now, so the probe right after it refreshes nothing: it must read. And the warm after expiry is due AT the
+# expiry, so a 15-minute poll that lands just after it renews and reads instead of waiting another poll.
+(pulse / "usage.json").unlink(missing_ok=True)   # RimPulse's reading would stand in for the probe here
+rearm()
+(acc / "four" / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": (NOW + 600) * 1000}}))
+SW.renew, SW.result = False, "ok-not-due"
+recs = au.poll(NOW)
+check("expiry: an ok-not-due warm is followed by the vault probe, and the meter reads MEASURED",
+      "dormant" in recs["four"]["method"] and ("local", str(acc / "four"), "d@x.test") in calls,
+      (recs["four"], calls))
+SW.renew, SW.result = True, None
+calls.clear()
+recs = au.poll(NOW + 620)   # 20 s after the token expired (the old reservation held the warm to expiry + 60 s)
+check("expiry: the first poll after the expiry renews and reads MEASURED",
+      SW.warmed == [("four", "one"), ("four", "one")] and "dormant" in recs["four"]["method"], (SW.warmed, recs["four"]))
+# a 15-minute poll cadence across expiries: every poll of the dormant login reads MEASURED
+rearm()
+expiry = NOW + 400
+(acc / "four" / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": expiry * 1000}}))
+SW.renew, SW.result, unread = False, "ok-not-due", []
+for k in range(4):
+    t = NOW + k * 900
+    if t >= expiry:
+        SW.renew, SW.result = True, None
+    r = au.poll(t)["four"]
+    if "dormant" not in r["method"]:
+        unread.append((k, r["source"], r["why"]))
+check("expiry: polls every 15 min across a token expiry never leave the meter unread", unread == [], unread)
+SW.renew, SW.result = False, None
+
 # ---- the real switcher still offers what the locked warm uses (loaded, never called)
 real = Path.home() / ".local" / "bin" / "claude-account"
 if real.exists():

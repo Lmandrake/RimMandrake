@@ -22,7 +22,10 @@ Where each account is read, in order (the first that answers wins):
                      call), at most once an hour per account, only when every remote answered and none has it
                      live, and only under the switcher's machine lock after its live_account() is read again
                      there: no switch can land between that check and the refresh, so the live login is never
-                     warmed (a refresh of the live credential is an "auto log out"). Then the token is read again.
+                     warmed (a refresh of the live credential is an "auto log out"). Then the token is read again;
+                     a warm that answered "ok-not-due" proved claude will not refresh it now, so the probe runs at
+                     once inside the margin (the meter is never unread across a token expiry), and the next warm is
+                     due at the expiry itself.
   3b. RimPulse     - usage.json under $RM_PULSE_STATE, if under 20 minutes old: the reading RimPulse's daemon
                      wrote until it retired (2026-11-03). Nothing writes the file now, so this step finds none.
   4. ESTIMATE      - none answered: the last MEASURED reading carried forward while its window has not
@@ -78,11 +81,16 @@ WARM_EVERY = 60 * 60        # at most one switcher warm per dormant account per 
 PULSE_USAGE = Path(os.environ.get("RM_PULSE_STATE", Path.home() / ".local/state/rm-dashboard")) / "usage.json"
 PULSE_FRESH = 20 * 60       # RimPulse's own endpoint reading counts as a measurement of now for this long
 # After a warm that answered "ok-not-due" (the token was still valid, so claude did not refresh it) the next warm is due
-# when the token has expired, never later than WARM_EVERY. Danger of the hour's wait: the token expires inside the margin
-# and the account reads UNMEASURED until the hour ends (lukas 2026-12-09: warm 22:45 not due, token out 23:00, next warm
-# 23:45). Danger of no wait: a model call per poll while the token stays valid. Ends no work: only times the next warm.
-NOT_DUE_GRACE_S = 60
+# AT the token's expiry (claude refreshes an expired token), never later than WARM_EVERY. Danger of a later warm: the
+# account reads unmeasured until it (lukas 2026-12-09: warm 22:45 not due, token out 23:00, next warm 23:45; with a
+# 60 s grace, 2026-12-21: a 15-minute poll landing inside the grace left lukas and steven ESTIMATE one poll more).
+# Danger of no wait: a model call per poll while the token stays valid. Ends no work: only times the next warm.
 NOT_DUE_MIN_WAIT_S = 5 * 60
+# An "ok-not-due" warm proves claude does not refresh this token now, so the vault probe run right after it refreshes
+# nothing and reads the meter (2026-12-21: lukas and steven read ESTIMATE 15-20 min at each 8-hour token expiry
+# because the poll skipped the probe after an ok-not-due warm). The probe still needs this much validity left, so a
+# token that would expire during the probe is never run. Danger it guards: a probe refreshing outside the warm.
+NOT_DUE_PROBE_FLOOR_S = 60
 VAULT_MARGIN = 15 * 60      # a vault token must stay valid this long, so the probe never triggers a refresh
 STALE_AFTER = 45 * 60       # a reader treats an older record as stale (three missed polls)
 LOCK_WAIT = 30
@@ -322,11 +330,11 @@ def switcher_module():
 
 
 def _reserve_until_expiry(name: str, t: float) -> None:
-    """A warm that was not due holds the hour only until the vault token has expired (see NOT_DUE_GRACE_S)."""
+    """A warm that was not due holds the hour only until the vault token has expired (see NOT_DUE_MIN_WAIT_S)."""
     exp = vault_token_valid_until(name)
     if not exp:
         return
-    retry_at = max(exp + NOT_DUE_GRACE_S, t + NOT_DUE_MIN_WAIT_S)
+    retry_at = max(exp, t + NOT_DUE_MIN_WAIT_S)
     path = DATA_DIR / "warm_state.json"
     with open(DATA_DIR / ".warm.lock", "a") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
@@ -562,6 +570,7 @@ def poll(now: float | None = None) -> dict:
         if not exp:
             why[name].append(f"no vault login on {here}")
             continue
+        not_due = False   # a warm just proved claude does not refresh this token now
         if exp < now + VAULT_MARGIN:
             # remotes cannot be locked from here: a warm needs every remote to have answered and none to hold this
             # login live. Here, warm() re-reads the live login under the switcher's own lock.
@@ -571,7 +580,8 @@ def poll(now: float | None = None) -> dict:
                 continue
             res = warm(name, reg[name], now, cfg.get("remotes") or [])
             exp = vault_token_valid_until(name)
-            if not exp or exp < now + VAULT_MARGIN:
+            not_due = res == "warm ok-not-due" and bool(exp) and exp >= max(now, clock()) + NOT_DUE_PROBE_FLOOR_S
+            if not not_due and (not exp or exp < now + VAULT_MARGIN):
                 why[name].append(f"vault token on {here} needs a refresh ({res})")
                 continue
         try:
@@ -584,14 +594,15 @@ def poll(now: float | None = None) -> dict:
                     fig, w = None, "the live login here is unreadable under the switcher's lock; not vault-probed"
                 elif now_live == reg[name]:
                     fig, w = None, "became the live login here during the poll; not vault-probed"
-                elif not exp or exp < max(now, clock()) + VAULT_MARGIN:
+                elif not exp or exp < max(now, clock()) + (NOT_DUE_PROBE_FLOOR_S if not_due else VAULT_MARGIN):
                     fig, w = None, "vault token came inside the refresh margin during the poll; not vault-probed"
                 else:
                     fig, w = probe_local(str(ACCOUNTS_DIR / name), reg[name], now)
         except (OSError, TimeoutError) as e:
             fig, w = None, str(e)
         if fig:
-            got[name] = record(name, now, "MEASURED", "claude /usage, dormant login (valid token)", here, fig, iso(now))
+            got[name] = record(name, now, "MEASURED", "claude /usage, dormant login (valid token%s)"
+                               % (", not due for a refresh" if not_due else ""), here, fig, iso(now))
         else:
             why[name].append(f"vault on {here}: {w}")
     # 3b. RimPulse's endpoint reading, when fresh; 4/5. carry the newest measurement, or give up
