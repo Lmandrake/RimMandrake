@@ -365,8 +365,10 @@ So "takes effect next restart" is false for an assembly. You cannot write the fi
   as drift.
 
 **The same gap is the only time the previous `Player.log` exists** under that name. The next launch replaces the file, and
-only one old generation stays (`Player-prev.log` for ArchBig, `.prev` for ArchSmall). **Copy it out before you launch**, or
-you can lose the evidence of everything you just did. `launch_ready.py` moves the old log to an archive for you.
+only one old generation stays (`Player-prev.log` for ArchBig, `.prev` for ArchSmall). `game_instance.py launch` (and
+`rw_game.sh up` for a named game) copies each log that the start rotates away to `scratch/playerlog_archive/<game>` and keeps 60 per game.
+`launch_ready.py` moves the old log to the same archive. **If you start the game by any other path, copy the log out before
+you launch**, or you can lose the evidence of everything you just did.
 
 ## 7. At launch: take the doctrine delta
 

@@ -65,7 +65,7 @@ Pick the source by the QUESTION, not by habit:
   - A "not found" from `search_defs` or `get_def_details` is **not** evidence that a def does not exist.
   - Each `OuterRim_`, `BTD_`, `AB_` and `GarryFlowers_` def of our campaign is invisible to `rimsage` by construction.
   - For a def that we author or patch, the def dump is the authority. `rimsage` cannot help there.
-- **Use `rimsage` before you choose a Harmony patch target**, and before you write again what vanilla already does. Root `CLAUDE.md` says: "Do not guess a defName, field or namespace."
+- **Use `rimsage` before you choose a Harmony patch target**, and before you write again what vanilla already does. `design/RimMandrake/standing_rulings.md` §Facts you cannot guess says: "Never guess a defName, field, or namespace."
 - ⚠️ **A `merged` def view of `get_def_details` is not the merge of the engine.** The `rimsage` resolver concatenates the parent list and the child list. RimWorld does not always do that. Settle an argument about inheritance with the def dump, not with `get_def_details`.
 - ⚠️ **The text inside `DefDump/dump_request.txt` is the capture mode**: `all` or `animals`. The file is not an on/off flag.
   - If the file is empty or holds another word, for example `1`, you get an animals-only capture with no `defs/`. That wastes the dump. Write `all`.

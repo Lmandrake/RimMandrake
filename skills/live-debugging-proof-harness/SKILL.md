@@ -530,7 +530,7 @@ discipline: `references/validation-plan-and-thresholds.md`. For handing a check 
 ## Helper budget for live proofs — the user, 2026-10-23 (token burn)
 
 This section governs a helper started for one proof outside a pipeline builder run. A builder run of the Maturation
-Pipeline holds its mod version until its cards are complete or a real stop comes (root `CLAUDE.md` §A stage is a
+Pipeline holds its mod version until its cards are complete or a real stop comes (`design/RimMandrake/maturation_context.md` §A stage is a
 report card); a budget below is not such a stop.
 
 A live proof helper is ONE bridge driver with a hard budget:

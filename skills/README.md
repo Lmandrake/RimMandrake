@@ -87,6 +87,7 @@ everywhere:
 | `effort-medium` | For Fable 5.2 runs only (the Conductor window and Fable helpers, which start at low effort) |
 | `generating-rimworld-sprites` | Produces RimWorld-ready sprite art that matches an existing reference asset — correct canvas, real alpha, silhouette inside the… |
 | `gravship-layout` | Author, save and load RimWorld gravship layouts (ShipLayoutDefV2) as XML — write a ship directly with no map, no build and no… |
+| `live-acceptance-design` | Design and steer a RimWorld mod's live acceptance pass (Stage 6, the quiet range, scene chains, a visit) so that its faults are… |
 | `live-debugging-proof-harness` | Write, run and read a LIVE proof of a RimWorld mod through the bridge — proof_all.py, proof_hose.py, a northstar/ runner… |
 | `northstar-validation` | Run a mod's north-star suites live without the harness eating the sitting — the bland world (generated per game, or the saved… |
 | `reading-rimworld-graphics` | Finding and reading RimWorld texture assets from disk — loose PNGs, Unity AssetBundles, and the base game's resources.assets… |

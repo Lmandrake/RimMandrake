@@ -260,7 +260,7 @@ pop up at the beginning of a new colony."*
 - **Spawn a batch (3-5+) of the same kind, run the same test on each, and confirm that the result is consistent across
   the batch.** Only then report a mechanism as proven or broken. First check `jawa/list_pawns` for an unrelated pawn
   near the test site.
-- A batch is the sample of one run. How many runs decide a scene is in root `CLAUDE.md` §A live test declares its kind.
+- A batch is the sample of one run. How many runs decide a scene is in `design/RimMandrake/maturation_context.md` §A live test declares its kind.
 
 🔴 **A flying creature needs a BIGGER batch than most mechanisms — the RNG gate is per job-start, not per pawn.**
 
@@ -322,8 +322,8 @@ what a field says. A screenshot tells you what the player sees. The v1 gate aske
 > **"Every v1 item must be seen working in-game once. Not 'the log is clean' —
 > SEEN."**
 
-**A def query cannot close that gate. A screenshot can.** A passing bar is an experience of the player too (root
-`CLAUDE.md` §A passing bar is an experience).
+**A def query cannot close that gate. A screenshot can.** A passing bar is an experience of the player too
+(`design/RimMandrake/maturation_context.md` §A passing bar is an experience).
 
 ### What only a screenshot will tell you
 

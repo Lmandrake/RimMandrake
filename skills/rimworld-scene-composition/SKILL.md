@@ -122,8 +122,8 @@ impressive on four metrics and broken on the fifth is not done. Metric 5 exists 
 inside a good average.
 
 This gate is the builder's own bar. The rubric has no family in `infrastructure/state/judge_calibration/`. So a low
-score does not by itself send work back through the pipeline. Only a calibrated brief does that (root
-`CLAUDE.md`, "A refusal carries its path to pass"). The builder still repairs a score below 3 before the scene ships.
+score does not by itself send work back through the pipeline. Only a calibrated brief does that
+(`design/RimMandrake/standing_rulings.md` §A refusal carries its path to pass). The builder still repairs a score below 3 before the scene ships.
 A judge look before the user sees the scene uses `design/RimMandrake/scene_look_judge_brief.md`.
 
 ## 5. The critical-reviewer pass — how to run it

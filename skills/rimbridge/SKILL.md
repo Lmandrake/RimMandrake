@@ -79,7 +79,7 @@ python3 src/RimMandrake/rimflow/game_lock.py release ArchBig
   retired (`design/RimMandrake/standing_rulings.md` §Mod development runs on small lists).
 - Never write "waiting for the live game". Name the game. Say why no other game can take the work.
 
-Four rules for a driver:
+Rules for a driver:
 
 - 🔴 **A holder is a PROCESS.** A live holder holds the game, with or without events. The game is free at once when that
   process ends. The 20-minute rule covers only the user's OWNER hold (root `CLAUDE.md` §The bridge is passed through one file).
