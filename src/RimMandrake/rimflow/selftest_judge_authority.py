@@ -305,6 +305,44 @@ def t_a_failed_or_long_untested_family_rings_one_alarm():
         check("and the row still binds meanwhile", RC.advisory("fam") is False)
 
 
+def t_a_renewal_held_by_a_stop_rings_nothing_and_clears_its_row():
+    """2026-12-21: the user's Temporary Stop on family:look_cal (HanSolo replaces the Maturation Pipeline) refused every
+    renewal unit, and after a day the watch rang REFUSAL_NOTHING_COULD_EVER_PASS for six families (coverage_judge 10650
+    trips), each a distressed incident for the Conductor about a hold the user ordered. A held renewal is not a refusal."""
+    from unittest.mock import patch
+
+    with Reg(brief=("j.md",)) as F, patch("incident.signal", return_value=True) as signal:
+        go = F.launcher()
+        F.put("j.md", "changed words\n")
+        W.tick(NOW, launcher=go, alive=lambda u: False, result=go.done)
+        W.tick(NOW + DAY + 1, launcher=go, alive=lambda u: False, result=go.done)
+        check("held-test setup: an unrenewed stale row rings after a day",
+              [r["subject"] for r in RC.open_alarms()] == ["calibration:fam"], RC.open_alarms())
+        signal.reset_mock()
+        n = len(go.calls)
+        r = W.tick(NOW + DAY + 120, launcher=go, alive=lambda u: False, result=go.done, held=lambda: "OFF (family:look_cal)")
+        check("a renewal held by a stop starts no unit", len(go.calls) == n, go.calls)
+        check("a renewal held by a stop rings nothing and clears the open row",
+              RC.open_alarms() == [] and r["rang"] == [] and r["cleared"] == ["fam"] and not signal.called, (RC.open_alarms(), r))
+        check("the held family says why it waits", "OFF (family:look_cal)" in r["waiting"].get("fam", ""), r["waiting"])
+        W.tick(NOW + 3 * DAY, launcher=go, alive=lambda u: False, result=go.done, held=lambda: "OFF (family:look_cal)")
+        check("days under the stop still ring nothing", RC.open_alarms() == [], RC.open_alarms())
+        lifted = NOW + 3 * DAY + 60
+        W.tick(lifted, launcher=lambda f, k: (1, "no free slot", None), alive=lambda u: False, held=lambda: None)
+        check("the day counts again from the lift, not from the words' change", RC.open_alarms() == [], RC.open_alarms())
+        W.tick(lifted + DAY + 1, launcher=lambda f, k: (1, "no free slot", None), alive=lambda u: False, held=lambda: None)
+        check("a day after the lift with no renewal, it rings again",
+              [r["subject"] for r in RC.open_alarms()] == ["calibration:fam"], RC.open_alarms())
+    with Reg(brief=("j.md",)) as F, patch("incident.signal", return_value=True):
+        go = F.launcher()
+        F.put("j.md", "changed words\n")
+        F.put("chk.py", verdict_script(got_bad="pass"))
+        RC.calibrate(model=("fam",))
+        W.tick(NOW, launcher=go, alive=lambda u: False, held=lambda: "OFF (family:look_cal)")
+        check("a FAILED family still rings under a stop (its words need repair, no run renews them)",
+              [r["subject"] for r in RC.open_alarms()] == ["calibration:fam"], RC.open_alarms())
+
+
 def t_the_look_rows_name_prompt_text_not_code():
     reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))["families"]
     harness = [(fam, e) for fam, r in reg.items() for e in r.get("brief") or [] if e.endswith("_calibration.py")]
@@ -783,6 +821,7 @@ def main():
              t_a_run_with_no_verdict_removes_nothing,
              t_calibrate_never_resets_a_row,
              t_a_failed_or_long_untested_family_rings_one_alarm,
+             t_a_renewal_held_by_a_stop_rings_nothing_and_clears_its_row,
              t_the_look_rows_name_prompt_text_not_code,
              t_the_watch_unit_calibrates_one_family_and_publishes_its_row,
              t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work,

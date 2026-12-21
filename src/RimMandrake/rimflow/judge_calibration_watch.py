@@ -8,7 +8,10 @@ The tick calls `tick()` once a pass. For each model family on the registry:
     calibration unit for that family at that brief hash (a program; the row keeps its status until the unit ends);
   - a family reads FAILED, or UNTESTED for more than ALARM_AFTER_S, or stale with no run finished for more than
     ALARM_AFTER_S: ring the one alarm (`refusal_contract.alarm`, id REFUSAL_NOTHING_COULD_EVER_PASS, subject
-    `calibration:<family>`); a family that reads CALIBRATED at its current brief closes its row.
+    `calibration:<family>`); a family that reads CALIBRATED at its current brief closes its row;
+  - a stale or UNTESTED family whose renewal unit a stop refuses (`control.blocked`, e.g. the user's Temporary Stop on
+    family:look_cal) is held, not refused: no unit, no ring, its open row closes, and its day counts from the lift.
+    A FAILED family rings under a stop too: its words need repair, and no run renews them.
 The book is <RM_REFUSAL_DIR>/calibration_watch.json. Each family keeps its alarm state, active brief hash,
 and the launch history for each brief hash.
 
@@ -123,19 +126,34 @@ def _ensure_family_book(book, fam):
     return family_book
 
 
-def tick(now=None, launcher=None, alive=None, result=None):
+def _held_default():
+    """-> why a stop refuses every watch unit now, or None. A store that cannot be read reads None (could not look: the
+    watch rings as before, so a broken store hides no alarm)."""
+    try:
+        import control as C
+        return C.blocked({"family": "look_cal", "work": "pipeline", "unit": "rm-judge-cal-0"})
+    except Exception:       # noqa: BLE001
+        return None
+
+
+def tick(now=None, launcher=None, alive=None, result=None, held=None):
     """One pass. -> {"launched": [family], "rang": [family], "cleared": [family], "waiting": {family: why}}.
     launcher(family, key) -> (rc, text, unit); alive(unit) -> True, False or None (could not look: counts as alive);
-    result(family) -> the last unit's result dict or None. At most one watch unit runs at a time across all families
+    result(family) -> the last unit's result dict or None; held() -> why a stop refuses every watch unit, or None (default:
+    the control store when the launcher is the real one, else never held). At most one watch unit runs at a time across all families
     (all watch units share the one calibration pool clone). A unit that ended with no result of its own (a system kill),
     a key_mismatch, or a setup error before calibrate ran spends no try (CLAUDE.md, a system failure spends no trial)."""
     now = time.time() if now is None else now
+    if held is None:
+        held = _held_default if launcher is None else (lambda: None)
     launcher = launcher or default_launcher
     alive = alive or _alive_default
     result = result or _result_default
     book = _book()
     res = {"launched": [], "rang": [], "cleared": [], "waiting": {}}
     rows = [r for r in readings() if not r["free"]]
+    hold = held()       # one store read a pass
+    open_subjects = None    # the open alarm rows, read once and only when a family is held
 
     # Pass 1: settle finished units across all families and check whether any watch unit is currently live.
     live_units = {}
@@ -177,6 +195,15 @@ def tick(now=None, launcher=None, alive=None, result=None):
             family_book.update(state=state, since=now)
         b = family_book["briefs"].setdefault(r["key"], {"tries": 0})
         own_unit = live_units.get(fam)
+        if state != "FAILED" and hold and not own_unit:
+            family_book["since"] = now      # the day counts from the lift
+            res["waiting"][fam] = "held by a stop: %s" % hold
+            if open_subjects is None:
+                open_subjects = {r.get("subject") for r in RC.open_alarms()}
+            if "calibration:%s" % fam in open_subjects and RC.clear("calibration:%s" % fam, "held by a stop, not a refusal: %s" % hold, now=now,
+                                by="judge_calibration_watch"):
+                res["cleared"].append(fam)
+            continue
         if state != "FAILED":       # the same words that FAILED would fail the same way: no run
             if own_unit:
                 res["waiting"][fam] = "unit %s is calibrating it" % own_unit
