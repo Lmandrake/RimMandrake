@@ -1516,6 +1516,7 @@ _cxs.readings = lambda *a, **k: ([(OW.iso(NOW - 12 * 3600), 20.0, 10080, _rs, No
 _cnew = OW.c_codex(NOW, RULES, {})["codex.runway"]          # silent only because the newest record cannot be read
 _cspent = _cxrun((30, 90.0), (10, 100.0))
 _cdrop = _cxrun((9, 50.0), (7, 20.0), (4, 20.0))             # the window fell: never a negative rate
+_cquiet = _cxrun((20, 1.0), (7, 5.0), (5, 8.0), (3.2, 11.0), (1, 11.0))    # burst inside the last 6 h, then flat 3.2 h
 check("codex: a moving meter keeps the 24 h slope, MEASURED",
       _cbusy["m"] == "MEASURED" and _cbusy["x"]["rate_pct_h"] == round(20 / 9.5, 3), _cbusy)
 check("codex: flat 4 h reads the last 6 h to now, not the 24 h slope",
@@ -1530,6 +1531,8 @@ check("codex: one old reading counts as flat, zero burn since it", _cone["x"]["r
 check("codex: a wobble that came back an hour ago is not flat", _cwob["m"] == "MEASURED", _cwob)
 check("codex: a spent quota stays 0 however flat", _cspent["v"] == 0.0, _cspent)
 check("codex: a falling meter is no burn, never negative", _cdrop["x"]["rate_pct_h"] == 0, _cdrop)
+check("codex: a meter gone quiet never reads a higher burn than its 24 h slope (2026-12-21: 1.43 -> 0.64 false RUNWAY_LOW)",
+      _cquiet["x"]["rate_pct_h"] == round(10 / 19, 3) and _cquiet["v"] > 1, _cquiet)
 check("flat_rate: moved inside flat_h -> None", OW.flat_rate([(NOW - 7200, 5.0), (NOW - 60, 6.0)], NOW, 3, 6) is None)
 check("flat_rate: no reading before the window: span runs from the first reading to now",
       OW.flat_rate([(NOW - 5 * 3600, 5.0), (NOW - 4 * 3600, 15.0)], NOW, 3, 6) == (2.0, NOW - 4 * 3600))

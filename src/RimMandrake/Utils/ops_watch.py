@@ -832,15 +832,19 @@ def c_codex(now, rules, ctx):
     window = [(a, b) for a, b, c in week if abs(c - reset) < HOUR]
     same = [w for w in window if w[0] >= now - cr["slope_window_h"] * HOUR]
     rate, how = None, None
-    flat = None if newer else flat_rate(window, now)
-    if flat:
-        rate, how = flat[0], "the last %d h to now: the meter is flat since %s; spend elsewhere is unseen" % (
-            RECENT_H, iso(flat[1]))
-    elif len(same) >= 2 and (same[-1][0] - same[0][0]) / HOUR >= cr["slope_min_span_h"]:
+    if len(same) >= 2 and (same[-1][0] - same[0][0]) / HOUR >= cr["slope_min_span_h"]:
         rate = max(0.0, (same[-1][1] - same[0][1]) / ((same[-1][0] - same[0][0]) / HOUR))
         how = "readings over the last %d h" % cr["slope_window_h"]
     if rate is None:
         rate, how = week_avg_rate(used, h)
+    # Quiet only lowers the burn: a burst still inside the last RECENT_H would otherwise read above the slope
+    # (2026-12-21: flat 3 h after a burst, 0.448 -> 1.0 %/h, runway 1.43 -> 0.64, a false RUNWAY_LOW)
+    flat = None if newer else flat_rate(window, now)
+    if flat and (rate is None or flat[0] <= rate):
+        rate, how = flat[0], "the last %d h to now: the meter is flat since %s; spend elsewhere is unseen" % (
+            RECENT_H, iso(flat[1]))
+    else:
+        flat = None
     rw = runway(100.0 - used, rate, h)
     if rw is None:
         out["codex.runway"] = U("no burn rate")
