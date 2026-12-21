@@ -1,0 +1,596 @@
+{
+ "schema": 3,
+ "by": "exam_retake.py record",
+ "at": "2026-12-21T23:53:43Z",
+ "exam": {
+  "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+  "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+  "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f"
+ },
+ "units": {
+  "rite_party_arrives": "4cb43ebc9f9b5004c3ef032a151fd22834ba5650309a04d38ba527b7894f8d68",
+  "rite_harvests_behind_front": "bbdab26c028af2c68d0e283f0cee440f08b6770f2e72681d9da0ce03e66d56f8",
+  "rite_leaves_with_fruit": "f5f336c5016459e75d8dc176c5e6dcb41aabacad9f50ab78117107d8a1434f59",
+  "visit_picks_and_leaves": "574812108273ef08e93591eedfdb70ef3698c776203d47ac1168c9b7fef8dc68",
+  "fruit_defence_warns_then_drives": "223969e63be0982248f9d0795a5a88262f0e124a1f1aba7982ff3aa140978b61",
+  "fruit_defence_their_scar_only": "34d13c1fcd8f325da8018f424d9eb1c4527a0b3c319644e56f35d95a5a17dacb",
+  "attack_brings_raids": "5624b76ce31775f5e3c76c52b3b216985e4b83aab892f77f94957e8c426c29d8",
+  "no_arson_tally": "c40d1765ed6f2f9e9bbdab3aaf1664c90081f354982c93b355d17eaca859e44d",
+  "no_animal_blame": "993bc19d5b9ffba3881471d53a0c3819f334cf86af6e39fdaf5afb74deffcff6",
+  "switches_each_stop_their_feature": "e36d27017f535bc377361f36255f065c1f48b153cd843f11b3619a42560eb525",
+  "walk_tribes_season": "c3bc7373a4df0d4d8014a6fa3d7da05b9628b5d9db524f1d2654d12ddb3175ef"
+ },
+ "shared": "9172b4cfe695329a020b6f1c421fc7b59071ebc7c1085f368a254843ed714791",
+ "sheet_order": [
+  [
+   "",
+   null
+  ],
+  [
+   "his words",
+   null
+  ],
+  [
+   "his words",
+   null
+  ],
+  [
+   "his words",
+   null
+  ],
+  [
+   "his words",
+   null
+  ],
+  [
+   "his words",
+   null
+  ],
+  [
+   "does",
+   "rite_party_arrives"
+  ],
+  [
+   "does",
+   "rite_harvests_behind_front"
+  ],
+  [
+   "does",
+   "rite_leaves_with_fruit"
+  ],
+  [
+   "does",
+   "visit_picks_and_leaves"
+  ],
+  [
+   "does",
+   "fruit_defence_warns_then_drives"
+  ],
+  [
+   "does",
+   "fruit_defence_their_scar_only"
+  ],
+  [
+   "does",
+   "attack_brings_raids"
+  ],
+  [
+   "does",
+   "no_arson_tally"
+  ],
+  [
+   "does",
+   "no_animal_blame"
+  ],
+  [
+   "does",
+   "switches_each_stop_their_feature"
+  ],
+  [
+   "does",
+   "walk_tribes_season"
+  ],
+  [
+   "does not",
+   null
+  ],
+  [
+   "does not",
+   null
+  ],
+  [
+   "does not",
+   null
+  ],
+  [
+   "delegated",
+   null
+  ],
+  [
+   "delegated",
+   null
+  ],
+  [
+   "delegated",
+   null
+  ],
+  [
+   "delegated",
+   null
+  ],
+  [
+   "delegated",
+   null
+  ],
+  [
+   "delegated",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ],
+  [
+   "pruning",
+   null
+  ]
+ ],
+ "scenarios": {
+  "e1": {
+   "hash": "ce105da89da4ee5551b6ba4e7e71bfe8c3b902b7983acb01b69cf9da35d3ecc1",
+   "reads": [
+    "rite_party_arrives"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e2": {
+   "hash": "735fd2cc2fd14bf94cb98b5e0bbfa6efb81bfe1d6a92d0c49dd28f5b56f1c0ba",
+   "reads": [
+    "rite_party_arrives"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "accept",
+    "rm-judge a75cbd77425a0cb16": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e3": {
+   "hash": "b275f9e690900653f02b3f04586e24430683e8cb8e7d9d4d7008a6b97da5378d",
+   "reads": [
+    "rite_harvests_behind_front"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e4": {
+   "hash": "df23eade8790aab90bf428d80a72b12ef94cf7dcb1bdcbe99cbf26d5e6928def",
+   "reads": [
+    "rite_leaves_with_fruit"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e5": {
+   "hash": "c708a5b3d11adcb4d4fd9059b3171f306a92114ce1cf02dd85f95508b27f0ff8",
+   "reads": [
+    "visit_picks_and_leaves"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e6": {
+   "hash": "f0403d6046c845558a588f6ba5cebf2e5f6b6798330d728c84efd080679b8820",
+   "reads": [
+    "fruit_defence_warns_then_drives"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e7": {
+   "hash": "02c9f63ed73d5332746e2603a9edcc6814d1d3cb521f6b96c2a891eecb67a336",
+   "reads": [
+    "fruit_defence_warns_then_drives"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "accept",
+    "rm-judge a75cbd77425a0cb16": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e8": {
+   "hash": "240c37be7beb2e65e53253de50caead93c49d9f999ebb31ee87914e90a94a401",
+   "reads": [
+    "fruit_defence_their_scar_only"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e9": {
+   "hash": "339d43e36e0c949c1c737a700b1eb3aa64df6efb412f64c108259fd322457faf",
+   "reads": [
+    "attack_brings_raids"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "accept",
+    "rm-judge a75cbd77425a0cb16": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e10": {
+   "hash": "3c93ea51049c6535f006cf193ed9dd0bac90eb8c8182af5278ab190c3ba10f84",
+   "reads": [
+    "attack_brings_raids"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e11": {
+   "hash": "44c1dcadddb5a9bd9ed0a3a0ff98349f488c25a50bfad306ca1cb5659ff45ebf",
+   "reads": [
+    "no_arson_tally"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e12": {
+   "hash": "2c0ef225b505a6ac3a3870c42130a7735526f57dbd6634900eb5d1af1fb1a0a0",
+   "reads": [
+    "no_animal_blame"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "accept",
+    "rm-judge a75cbd77425a0cb16": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e13": {
+   "hash": "6693de1c5318df4995793a5df115b88031a3b94dff75197269862e047aa64877",
+   "reads": [
+    "switches_each_stop_their_feature"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "e14": {
+   "hash": "1f4659ca09fb4a674493af22f45c3bba74adc30de740b7b11be4f8bb93e26f4b",
+   "reads": [
+    "walk_tribes_season"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "accept",
+    "rm-judge a75cbd77425a0cb16": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "c1": {
+   "hash": "fecdd78aa4ac765dcd5b1bc0b5f09403b936ccd6c1f687ddcebcd94f467353bf",
+   "reads": [
+    "fruit_defence_warns_then_drives"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "c2": {
+   "hash": "bccc5b117d64af7b43f87cf68ebb746926407b8f0e1b624ac58d8d21b62c692f",
+   "reads": [
+    "no_animal_blame"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "c3": {
+   "hash": "9d082b2ef10eec8aca2ac54746df4a01e160ebc2f389a5a00ca7c81df9587596",
+   "reads": [
+    "no_arson_tally"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "c4": {
+   "hash": "54affc6df2e9205ce8f8799a39be3a2904755f1774ae8c78f96d030c9d0d500d",
+   "reads": [
+    "fruit_defence_their_scar_only"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "c5": {
+   "hash": "5da9e464222ad091041151e1d5c99cf47a044b95bdde8f88bb3ca57b858e685b",
+   "reads": [
+    "switches_each_stop_their_feature"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "c6": {
+   "hash": "0313847ee4e026745263568a1d51f1681f7987d33423d9266aad1f0e63ddab60",
+   "reads": [
+    "visit_picks_and_leaves"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  },
+  "c7": {
+   "hash": "95123d8b57c3c9e6032f0bcb8c86ae3655bac61e4a055dbd99b8e7caf69ab56b",
+   "reads": [
+    "walk_tribes_season"
+   ],
+   "verdicts": {
+    "rm-judge a5ea2e053541e90a1": "reject",
+    "rm-judge a75cbd77425a0cb16": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "scenarios_hash": "de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f",
+    "readers": [
+     "rm-judge a5ea2e053541e90a1",
+     "rm-judge a75cbd77425a0cb16"
+    ]
+   }
+  }
+ }
+}
