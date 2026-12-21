@@ -673,5 +673,11 @@
   "speaker": "owner",
   "quote": "If you try to pick the scorchfruit during one of their events, they issue warnings, then attack to drive you away (not a full blown raid, just defense of the fruit). Actually just remove the count thing... that's a mechanic we don't even need. They can't see you all the time. And never do they react to an animal doing something to blame the player. Attacking them overtly makes them raid you back of course, and they may continue to do so later.",
   "note": "turn_01 root corrected by his card answer 2026-11-05 to ask_root (\"Correct any word, or say yes\"), card: rewrite the root as he says, then continue. Applied: arson count and the animal-blame clause removed; fruit defence (warn, then drive off) added; the raid-back on an overt attack added; the old 'a rite never turns into an attack' sentence dropped because his fruit defence is an attack. Rest unchanged. Shown back in turn_02.md for undo."
- }
+ },
+ "owner_elsewhere_reviewed": [
+  {
+   "source": "OWNER:1794611176582091058",
+   "not_design_input": "His 'Yes, we're going to do what you recommend.' (2026-11-13) approves a process step, not the mod's behaviour: the Designer loop held while the Design Version 0.1.0 entry landed, with the version to lock on his word after he reads its entry summary (the ExplosiveKnockback way). It moves no root, decision, bar, scene or ask. The hold it approved was lifted 2026-12-21 (coverage_release in stage.json). The lock route it names is for stage 5: the 0.1.0 lock is certified on his word or the Conductor's recorded act."
+  }
+ ]
 }

@@ -163,10 +163,17 @@
     "ref": "run rm-role-designer-1793930288",
     "stage": 4,
     "tokens": 414262
+   },
+   {
+    "at": "2026-12-21T23:38:35Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1797896144",
+    "stage": 2,
+    "tokens": 207966
    }
   ],
   "reserve": 60000,
-  "spent": 4193729
+  "spent": 4401695
  },
  "coverage_releases": [
   {
@@ -350,11 +357,34 @@
    "stage": 4,
    "what": "coverage_release",
    "why": "the user lifted the PyrelandsMechanics hold (CLAUDE.md §Faction work and every biome mod are open); the row is stale"
+  },
+  {
+   "at": "2026-12-21T23:36:13Z",
+   "stage": 2,
+   "what": "invalidated",
+   "why": "inputs changed since stage 2 was accepted: owner; back to stage 2 (his new words to take in: OWNER:1794611176582091058)"
+  },
+  {
+   "at": "2026-12-21T23:36:13Z",
+   "stage": 2,
+   "what": "over_budget",
+   "why": "4193729 of 4000000 spent; run rm-role-designer-1797896144 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-21T23:36:13Z",
+   "stage": 2,
+   "what": "open",
+   "why": "run rm-role-designer-1797896144, stage 2, budget 4000000"
+  },
+  {
+   "at": "2026-12-21T23:38:35Z",
+   "stage": 3,
+   "what": "close",
+   "why": "run rm-role-designer-1797896144: stage 2 done"
   }
  ],
  "item": "PYRELANDSMECHANICS_DESIGN_FIRST_TOUCH",
  "mod": "RimMandrake/PyrelandsMechanics",
- "pending_decision": "sheet.md's ## open still said the flagship pick and the north-star validation were waiting on him; both were taken by card 2026-11-05 (OWNER:1793908890260302861, OWNER:1793908893473496687). Corrected (lines removed from ## open, his two card answers added to ## his words); Gate A lint PASS. Stage 3 must re-accept the edited sheet.",
  "recovery": [],
  "results": [
   {
@@ -443,27 +473,6 @@
    "summary": "Stage 2 turn 3 (turn_03.md): arson count/raid removal resolved as his decision (does-not lines, Relentless build after lock); raid-back delegated as vanilla hostility; fighting back delegated as self-defence. Reviewed (fresh Opus) and sent: a_fruit_defence_reach (scar-only vs whole map; goodwill cost) and a_harvest_visit_at_the_fire (what the visit party does at the fire). a_fight_back struck on review as answered by 'overtly'."
   },
   {
-   "at": "2026-11-05T17:22:45Z",
-   "inputs": {
-    "exam": null,
-    "floor": null,
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
-    "scenes": null,
-    "sheet": null,
-    "tree": null
-   },
-   "manifest": {
-    "designer.md": "5b1fbc61dc021f231a11a801d8fed782a2b6ec8d4904e0ea58a4a897a5b3a8c8",
-    "designer_dialogue.md": "0ea41f0fa7dab84bb7da3c6338bc81339fec2c808460d6635315208b374621a2"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "run": "rm-role-designer-1793899225",
-   "stage": 2,
-   "summary": "Both stage-2 card answers applied: the rite defends only the scar it lit and driving a picker off costs no goodwill; the visit group picks and carries off like the rite. Delegated: the visit defends the burn it harvests; warning = message + harvester approach, then a bounded drive-off of the picker only. Core contradictions resolved; thornvine tier and the two unclosed fix items carried to stage 3 as Relentless fixes. No ask sent."
-  },
-  {
    "at": "2026-11-05T17:48:46Z",
    "decision": "his flagship pick: which showcase is this mod's face (showcase 1 must be bound to an owner decision with flagship; the root's 'Judged first' line was agent text inside the root he approved, and a root approval is not a pick)",
    "inputs": {
@@ -510,49 +519,6 @@
    "summary": "Trigger's root revision was already done (sitting 3). turn_04.md sends a_flagship_pick (which showcase is the face; recommended the plain rite party) and a_validate_north_star (the new DRAFT north star, bars summarised, four delegated readings listed as undoable). Fresh-Opus review rm-judge a592f41e9d9d73006 passed both after wording fixes."
   },
   {
-   "at": "2026-11-05T20:11:22Z",
-   "inputs": {
-    "exam": null,
-    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
-    "scenes": "d04b035536f8a26df0dd9b4f713b7ee2cdda696d26de9a2e4888bd3f9c430b9b",
-    "sheet": "94fab6e39e72a0259432138a571bed4eb087d4da1b568773131296dda35bc3ff",
-    "tree": "8d85249f7028c05470902cc08c2f4a3c7e7daf856bbd461b86c28da750d11f3b"
-   },
-   "manifest": {
-    "designer.md": "5b1fbc61dc021f231a11a801d8fed782a2b6ec8d4904e0ea58a4a897a5b3a8c8",
-    "designer_dialogue.md": "0ea41f0fa7dab84bb7da3c6338bc81339fec2c808460d6635315208b374621a2"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "run": "rm-role-designer-1793909339",
-   "stage": 2,
-   "summary": "Both turn_04 asks answered by card 2026-11-05: flagship is (1) the rite party (OWNER:1793908890260302861, recorded as d_flagship_rite_party for showcase 1); north star validated as written (OWNER:1793908893473496687). No ask is sent; contradictions are Relentless fixes or settled by his answers. Note for stage 3: the validated north-star section still says 'DRAFT, binds nothing until he validates it' (false now, inside the hashed text; correcting it needs a same-sitting re-validation on his word)."
-  },
-  {
-   "at": "2026-11-05T21:38:13Z",
-   "inputs": {
-    "exam": null,
-    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
-    "scenes": "ef625cc5e068d07ed85aeed41537c3d9a2faac9a25507165b95643efa4171c21",
-    "sheet": "94fab6e39e72a0259432138a571bed4eb087d4da1b568773131296dda35bc3ff",
-    "tree": "8d85249f7028c05470902cc08c2f4a3c7e7daf856bbd461b86c28da750d11f3b"
-   },
-   "manifest": {
-    "designer.md": "5b1fbc61dc021f231a11a801d8fed782a2b6ec8d4904e0ea58a4a897a5b3a8c8",
-    "designer_scene_contract.md": "76f5d3ebf79e4cee4cfb9962f33e61d478decfd2236504e78bd08e95d95752d7",
-    "designer_write.md": "2d93c81308fff5f7a37cf5c40cbfae398599cd0aa6a238d1a325a1fabff2e441"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "run": "rm-role-designer-1793914531",
-   "stage": 3,
-   "summary": "Showcase 1 (rite_party) now bound to his flagship pick: decision d_flagship_rite_party (OWNER:1793908890260302861) carries flagship=rite_party, and the showcase cites that decision and tsn (it had pointed at a non-existent d_flagship and the root approval). Gate A lint PASS; showcase set accepted; floor and scenes unchanged."
-  },
-  {
    "at": "2026-11-06T01:55:40Z",
    "decision": "sheet.md's ## open still said the flagship pick and the north-star validation were waiting on him; both were taken by card 2026-11-05 (OWNER:1793908890260302861, OWNER:1793908893473496687). Corrected (lines removed from ## open, his two card answers added to ## his words); Gate A lint PASS. Stage 3 must re-accept the edited sheet.",
    "inputs": {
@@ -576,28 +542,6 @@
    "to": 3
   },
   {
-   "at": "2026-11-06T01:58:10Z",
-   "inputs": {
-    "exam": "322fc068d0c4ad38d7d4307e6d39ba4d20f6a636dcca7d2337bef43be02f04a3",
-    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
-    "scenes": "ef625cc5e068d07ed85aeed41537c3d9a2faac9a25507165b95643efa4171c21",
-    "sheet": "9cf7e207f758b8c0967d3101163bf178297216c080800466e5db3790d58a67c5",
-    "tree": "8d85249f7028c05470902cc08c2f4a3c7e7daf856bbd461b86c28da750d11f3b"
-   },
-   "manifest": {
-    "designer.md": "41dfd764d103828df69df029eea914873897039a1d7855ad7083c647f3d43cc0",
-    "designer_scene_contract.md": "76f5d3ebf79e4cee4cfb9962f33e61d478decfd2236504e78bd08e95d95752d7",
-    "designer_write.md": "2d93c81308fff5f7a37cf5c40cbfae398599cd0aa6a238d1a325a1fabff2e441"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "run": "rm-role-designer-1793930137",
-   "stage": 3,
-   "summary": "Re-accepted the sheet as corrected by stage 4: ## open is empty (flagship pick OWNER:1793908890260302861 and north-star validation OWNER:1793908893473496687 are in ## his words, bound to d_flagship_rite_party and d_north_star_validated). Gate A lint PASS; showcase set accepted (rite_party, 6 new, overlap 0.00, rest in coverage_rest); scenes.json and floor.json unchanged and validate. Tree, scenes and floor not edited this run, so stage 4's exam.json (written against the corrected sheet and current tree hashes) should still stand."
-  },
-  {
    "at": "2026-11-06T02:02:53Z",
    "inputs": {
     "exam": "25cdac6e7fc7041fe113a300f4d7772006fa6ff052fa22169025f79dfa0dc873",
@@ -618,11 +562,51 @@
    "run": "rm-role-designer-1793930288",
    "stage": 4,
    "summary": "Exam inputs still match (tree 8d85249f, sheet 9cf7e207; 23/23, accept_where_reject_core 0), but the control requirement fails: two more control Readers this run, each with a core rule stripped from tree AND sheet (scar reach; visit picks), still scored every scenario right, as did the two earlier controls. The scenarios do not discriminate, so the exam is not passed, though designer_stage.py check would accept it (exam_errors never reads control; filed as system item EXAM_CONTROL_ENFORCE_FOUR_NEVER_MISSED). Unblock: a fresh scenario set built to target rules a Reader cannot infer from neighbouring leaves (e.g. the visit's own reach, goodwill unchanged after drive-off, self-defence ending with the fight), refrozen and re-read. About 150k budget left above the reserve cannot fund Examiner, Challenger, two Readers and a control; the Conductor raises the cap or rules on the control. No tree defect found: the redundancy is between the root and the leaves."
+  },
+  {
+   "at": "2026-12-21T23:36:13Z",
+   "outcome": "invalidated",
+   "stage": 2,
+   "why": "inputs changed since stage 2 was accepted: owner; back to stage 2 (his new words to take in: OWNER:1794611176582091058)"
+  },
+  {
+   "at": "2026-12-21T23:38:35Z",
+   "inputs": {
+    "exam": "25cdac6e7fc7041fe113a300f4d7772006fa6ff052fa22169025f79dfa0dc873",
+    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
+    "scenes": "fb8656d2ab5c27f0f47eb9fac6f5d06121675343a651f69cae18a42584b765df",
+    "sheet": "9cf7e207f758b8c0967d3101163bf178297216c080800466e5db3790d58a67c5",
+    "tree": "fea36c2f1cb4877c8706bc8d69f1dc90bc9130cd98e30f70d1a212a1e45c6a3e"
+   },
+   "manifest": {
+    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
+    "designer_dialogue.md": "92914816dfe01637abdf79eb549589208c7cb6c8726c41d8f26bd27ff06ef48a"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "5942dd689d82cc073ed73b19bbb533422375780d",
+    "floor": "5942dd689d82cc073ed73b19bbb533422375780d",
+    "root": "5942dd689d82cc073ed73b19bbb533422375780d",
+    "scenes": "5942dd689d82cc073ed73b19bbb533422375780d",
+    "sheet": "5942dd689d82cc073ed73b19bbb533422375780d",
+    "tree": "5942dd689d82cc073ed73b19bbb533422375780d"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No question goes to him this run; the reopen was a process word with no design effect."
+   },
+   "run": "rm-role-designer-1797896144",
+   "stage": 2,
+   "summary": "Reopened on OWNER:1794611176582091058 ('Yes, we're going to do what you recommend.', 2026-11-13). That word approves the Designer-loop hold pending the 0.1.0 lock on his word; it is process, not design input, and is cited in record.json owner_elsewhere_reviewed. The hold was lifted 2026-12-21. No ask is sent (all answered or struck); every core contradiction is resolved by his decisions (visit picks; no arson count; fruit defence). Nothing in the design changes. Stage 3 owes the re-acceptance of the corrected sheet (pending_decision), and stage 4 still owes an exam whose control Readers miss."
   }
  ],
+ "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 3,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
