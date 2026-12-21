@@ -63,6 +63,7 @@ STEPS = {
     "seat-window-models": 2,
     "role-models": 2,
     "role-model-fresh-reader-claude": 2,
+    "role-model-codex-art": 2,
     "lane-flags": 2,
 }
 SCOPE = "settings"
@@ -373,6 +374,9 @@ ROLE_SEEDS = {
     "guiding-prose-reader": ("opus", "high"),
     "fresh-reader": ("gpt-6.2-sol", None),
     "fresh-reader-claude": ("sonnet", "high"),
+    # The owner, S20261221T071816Z-3ee5, 2026-12-20 11:18 PM PST: "I want to really utilize the creativity of CODEX here and
+    # leverage the awesome abilities of the recently released Astra, so please utilize that model when calling Codex for art."
+    "codex-art": ("gpt-6.3-astra", None),
     "gemini-lane": ("gemini-4-neon-high", None),
     "outside-reviewer": ("gemini-4-neon-high", None),
     "art-image": ("gemini-3-pro-image", None),
@@ -386,7 +390,7 @@ ROLE_SEEDS = {
 ROLE_MODEL_STEP = "role-models"
 # A role added after the `role-models` import has its own step: `migrate` imports a step once, so a row added to a step
 # that a store already imported would read MISSING there for good (the live store imported `role-models` on 2026-12-11).
-ROLE_STEPS = {"fresh-reader-claude": "role-model-fresh-reader-claude"}
+ROLE_STEPS = {"fresh-reader-claude": "role-model-fresh-reader-claude", "codex-art": "role-model-codex-art"}
 
 
 def role_setting(role, field):

@@ -115,6 +115,8 @@ ROLES = {
                                   calibration="refusal_contract.status, row guiding_prose_reader"),
     "fresh-reader-claude": _role("launched", "claude", "fresh_read_claude.py (the Claude fresh reader of a fix, asked after "
                                  "Codex and Gemini)", tiers=True, models_ok=("opus", "sonnet"), models_why=_MODES_WHY),
+    "codex-art": _role("launched", "codex", "codex_art_model.py (every Codex art job: a picture call, a whole art job, "
+                       "the art daemon's image call)", effort=False),
     "fresh-reader": _role("launched", "codex", "fresh_read_beside.py (the fresh reader of a fix)", effort=False),
     "gemini-lane": _role("launched", "gemini", "gemini_lane.py's default model (whole jobs, tweak's Gemini reader)",
                          effort=False),
@@ -295,7 +297,7 @@ def cfg_model(cfg, key):
 # ---------------------------------------------------------------- the guards of a value
 
 def _codex_ok(m):
-    return EF.rung_of("codex", m) is not None and m not in (None, "", "inherit", "config", "default")
+    return (EF.rung_of("codex", m) is not None or m in EF.CODEX_ART_MODELS) and m not in (None, "", "inherit", "config", "default")
 
 
 def _gemini_ok(m):

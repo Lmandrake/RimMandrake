@@ -28,6 +28,13 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 R = HERE.parents[4]
+
+
+def _art_model():
+    """The model of every Codex picture: the control store's role codex-art (rimflow/codex_art_model.py), never a copy here."""
+    sys.path.insert(0, str(R / "src/RimMandrake/rimflow"))
+    import codex_art_model
+    return codex_art_model.art_model()
 TEX = R / "src/RimMandrake/FlowWorks/Textures"
 SB = "RimMandrake/FlowWorks/SuspensionBridge"
 BASE = "Things/Building/FlowWorks/SuspensionBridge"
@@ -548,7 +555,7 @@ def _run_slot(j, timeout):
     )
     art_job_name.write_item_txt(RAW, job_name)
     prompt = j["prompt"] + f" Output size {w}x{h} pixels."
-    cmd = CI + (["edit"] if j["images"] else ["generate"]) + ["--model", "gpt-6.1-sol", "--timeout", str(timeout),
+    cmd = CI + (["edit"] if j["images"] else ["generate"]) + ["--model", _art_model(), "--timeout", str(timeout),
                                                              "--out", str(out), "--job-name", job_name,
                                                              "--prompt", prompt]
     missing = [i for i in j["images"] if not Path(i).is_file()]

@@ -46,6 +46,7 @@ BEFORE = {
     "set-down-judge": ("opus", "high"), "tweak-reader": ("opus", "high"), "codex-lander": ("sonnet", "high"),
     "guiding-prose-reader": ("opus", "high"), "fresh-reader": ("gpt-6.2-sol", None),
     "fresh-reader-claude": ("sonnet", "high"),     # added 2026-12-13 (the third fresh reader): its launch value from the first
+    "codex-art": ("gpt-6.3-astra", None),          # added 2026-12-20 (his order: Codex art runs on Astra)
     "gemini-lane": ("gemini-4-neon-high", None), "outside-reviewer": ("gemini-4-neon-high", None),
     "art-image": ("gemini-3-pro-image", None), "rm-bridge": ("opus", None), "rm-builder": ("opus", None),
     "rm-consult": ("opus", None), "rm-fixer": ("sonnet", None), "rm-judge": ("opus", None),

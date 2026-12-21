@@ -43,7 +43,8 @@ sys.path.insert(0, str(HERE.parent))
 import art_job_name  # noqa: E402
 import image_skills  # noqa: E402  (the image skills live in MandrakeWorkflows)
 CODEX = image_skills.CODEX_IMAGE
-MODEL = os.environ.get("CODEX_MODEL", "gpt-5.6-sol")      # what rm-artpiped runs
+sys.path.insert(0, str(HERE.parents[1] / "rimflow"))
+import codex_art_model  # noqa: E402  (the one reader of the model every Codex picture runs on: the control store)
 
 SURFACE = {
     "north": ("REAR view", "seen from directly behind: its back, hindquarters, tail base and the backs of its legs "
@@ -127,7 +128,7 @@ def gen(row, facing, out: Path, extra: str, pose: str, timeout: int) -> int:
     t0 = time.time()
     p = subprocess.run([sys.executable, str(CODEX), "edit", "--out", str(raw), "--prompt", prompt,
                         "--image", f["east"], "--image", img2, "--timeout", str(timeout),
-                        "--model", MODEL, "--job-name", job_name],
+                        "--model", codex_art_model.art_model(), "--job-name", job_name],
                        capture_output=True, text=True, timeout=float(timeout) + 60, env=env)
     dt = round(time.time() - t0, 1)
     rec = {"texPath": row["texPath"], "facing": facing, "raw": (str(raw.relative_to(REPO)) if raw.is_relative_to(REPO) else str(raw)), "seconds": dt,

@@ -62,6 +62,7 @@
   "guiding-prose-reader": {"model": "opus", "effort": "high"},
   "fresh-reader": {"model": "gpt-6.2-sol", "effort": null},
   "fresh-reader-claude": {"model": "sonnet", "effort": "high"},
+  "codex-art": {"model": "gpt-6.3-astra", "effort": null},
   "gemini-lane": {"model": "gemini-4-neon-high", "effort": null},
   "outside-reviewer": {"model": "gemini-4-neon-high", "effort": null},
   "art-image": {"model": "gemini-3-pro-image", "effort": null},

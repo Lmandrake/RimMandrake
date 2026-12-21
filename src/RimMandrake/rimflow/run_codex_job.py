@@ -67,7 +67,7 @@ def run(job, *, canary=None):
                 prompt = re.sub(r"\{(?:clone|job)\}", lambda match: paths[match[0]], f.read() + rules)
             sb = CL.job_sandbox(job)
             named = {}
-            for name in ("model", "effort"):    # a climb's step names them (whole_jobs.run writes the files)
+            for name in ("model", "effort", "kind"):    # a climb's step names them (whole_jobs.run writes the files)
                 if os.path.exists(os.path.join(job, name + ".txt")):
                     with open(os.path.join(job, name + ".txt"), encoding="utf-8") as f:
                         text = f.read().strip()

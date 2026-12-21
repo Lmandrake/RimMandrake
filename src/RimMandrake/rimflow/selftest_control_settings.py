@@ -937,7 +937,7 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
         for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits",
-                          "lane-flags", "role-models", "role-model-fresh-reader-claude"):
+                          "lane-flags", "role-models", "role-model-fresh-reader-claude", "role-model-codex-art"):
             S.migrate(step_name, root=stage)
         S.seed_fixture_store(db, steps=[name for name in S.STEPS if name.startswith("steering-")])
         # Step 1 & Step 5 direct readers: store-backed configs equal pre-move files on every migrated key.
@@ -1205,7 +1205,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider", "mod-blind-provider", "mod-in-game-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts", "router-reserve-work",
-                     "mod-auto-max-live", "mods-at-once", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "lane-flags", "role-caps",
+                     "mod-auto-max-live", "mods-at-once", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "role-model-codex-art", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds", "steering-walk-look"):
             S.migrate(step, root=stage, p=db)
@@ -1371,7 +1371,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider", "mod-blind-provider", "mod-in-game-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts",
-                     "mod-auto-max-live", "mods-at-once", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "lane-flags", "role-caps",
+                     "mod-auto-max-live", "mods-at-once", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "role-model-codex-art", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds", "steering-walk-look"):
             S.migrate(step, root=stage, p=db)

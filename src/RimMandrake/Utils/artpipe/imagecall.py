@@ -16,6 +16,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import dispatch_door  # noqa: E402
 
+_RIMFLOW = str(Path(__file__).resolve().parents[2] / "rimflow")
+if _RIMFLOW not in sys.path:
+    sys.path.insert(0, _RIMFLOW)
+import codex_art_model  # noqa: E402  (every picture is a Codex art job: the model is the store's, his order of 2026-12-20)
+
 GRACE_S = 30            # on top of the picture deadline, so the outer kill never beats the door's own
 SLOT_WAIT_S = 3600      # danger: a stuck image-slot holder would hold a daemon worker for ever
 VERDICT_RX = re.compile(r"^\[image\] VERDICT=(\w+) KIND=(\w+) exit=(\d+)\s*$", re.M)
@@ -56,8 +61,7 @@ def call(worker_script: Path, subcmd: str, prompt: str, out_png: Path, timeout: 
            "--output-last-message", str(last_msg_path)]
     if codex_home:
         cmd += ["--codex-home", str(codex_home)]
-    if model:
-        cmd += ["--model", model]
+    cmd += ["--model", codex_art_model.art_model()]     # the job's own `model` never lowers an art call; Raises when the store cannot be read
     if reference:
         cmd += ["--image", str(reference)]
     if job_name:

@@ -881,6 +881,19 @@ def release_lease(iid, token, unit, provider):
     return True
 
 
+def art_job_files(job, item, model):
+    """A Codex whole job of an art ticket runs on the art model, whatever model a climb or the router named (his order,
+    S20261221T071816Z-3ee5: "please utilize that model when calling Codex for art"). Writes <job>/model.txt and kind.txt
+    (run_codex_job passes the kind on, so agent_runner holds the same line at the call). -> the model the job runs on."""
+    import codex_art_model as CAM
+    if CL.item_kind(item) != CAM.KIND:
+        return model
+    model = CAM.art_model()
+    (job / "model.txt").write_text(model + "\n", encoding="utf-8")
+    (job / "kind.txt").write_text(CAM.KIND + "\n", encoding="utf-8")
+    return model
+
+
 def run(packet):
     """Run in the admitted service. Keep the provider's files separate from the lane result."""
     from start_check import ROUTE_ENV
@@ -974,6 +987,8 @@ def run(packet):
             for name in ("model", "effort"):    # router or climb names its model and effort (effort.py)
                 if packet.get(name):
                     (job / f"{name}.txt").write_text(str(packet[name]) + "\n", encoding="utf-8")
+            if provider == "codex":
+                model = art_job_files(job, facts["items"][iid], model)
         (job / "prompt.md").write_text(job_prompt(packet), encoding="utf-8")
         if packet.get("sealed_steward"):
             (job / "steward_decisions.sealed.md").write_text(str(packet["sealed_steward"]), encoding="utf-8")

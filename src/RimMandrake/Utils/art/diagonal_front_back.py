@@ -162,6 +162,13 @@ def prompt(facing: str, name: str, design: str, low: bool = False, extra: str = 
     return PROMPT[facing].format(name=name, design=design.strip(), slant=slant, camera=camera, extra=more)
 
 
+def _art_model():
+    """The model of every Codex picture: the control store's role codex-art (rimflow/codex_art_model.py)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "rimflow"))
+    import codex_art_model
+    return codex_art_model.art_model()
+
+
 def draw(east: Path, out: Path, name: str, design: str, facings=("south", "north"), deg: int | None = None,
          low: bool | None = None, extra: str = "", rnd: str = "r1", runner=subprocess.run) -> dict:
     """One image-model edit per facing, [kept side, guide] -> out/<rnd>/raw_<f>.png. `runner` is the subprocess call
@@ -178,7 +185,8 @@ def draw(east: Path, out: Path, name: str, design: str, facings=("south", "north
         raw = rdir / f"raw_{f}.png"
         job = art_job_name.art_job_name(art_job_name.plain_thing_name(name), size_or_view=f"diagonal {f}", job_id=rnd)
         cmd = [sys.executable, str(image_skills.CODEX_IMAGE), "edit", "--image", str(east), "--image",
-               g["guides"][f], "--prompt", p, "--out", str(raw), "--force", "--job-name", job]
+               g["guides"][f], "--prompt", p, "--out", str(raw), "--force", "--job-name", job,
+               "--model", _art_model()]
         # budget: danger=a hung image call holds the run; codex_image's own --timeout (default 2100 s, >= 10x the
         # slowest 210 s measured sprite) is the guard, and this outer bound only adds a margin over it
         r = runner(cmd, capture_output=True, text=True, timeout=2400)
