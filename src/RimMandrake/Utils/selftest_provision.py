@@ -97,9 +97,9 @@ def t_provisioned_by_default():
           before)
     rep = P.provide(g.call)
     check("green_after_provide_the_map_reads_provisioned", rep["state"] == P.PROVISIONED, rep)
-    want = P.targets(3, True)
+    want = {P.MEAL: 42, P.WATER: 105}
     have = P.on_map(g.call, [P.MEAL, P.WATER])
-    check("green_holds_seven_days_of_meals_and_water", have[P.MEAL] >= want[P.MEAL] and have[P.WATER] >= want[P.WATER], (have, want))
+    check("green_holds_seven_days_of_meals_and_water", have[P.MEAL] >= want[P.MEAL] and have[P.WATER] >= want[P.WATER], "have %s, want %s" % (have, want))
     check("green_every_need_full", all(v == 1.0 for p in g.pawns for k, v in p["needs"].items() if k in P.TOP_UP), g.pawns)
     check("the_scenes_own_needs_untouched", all(p["needs"]["Mood"] == 0.5 for p in g.pawns), g.pawns)
 
@@ -153,6 +153,16 @@ def t_four_answers():
     g.fail.add("jawa/list_pawns")
     rep = P.provide(g.call)
     check("an_unread_pawn_list_is_could_not_look", rep["state"] == P.COULD_NOT_LOOK and P.exit_code(rep) == 2, rep)
+    g = Game(pawns=1)
+    g.call("jawa/spawn_batch", ops="%s:20,19,10;%s:21,19,4" % (P.MEAL, P.MEAL))
+
+    def missing_needs(tool, **kw):
+        if tool == "jawa/pawn_need" and kw["action"] == "list":
+            return {}
+        return g.call(tool, **kw)
+
+    rep = P.provide(missing_needs)
+    check("a_missing_pawn_needs_list_is_could_not_look", rep["state"] == P.COULD_NOT_LOOK and P.exit_code(rep) == 2, rep)
     g = Game()
     g.defs.discard(P.WATER)
     rep = P.provide(g.call)

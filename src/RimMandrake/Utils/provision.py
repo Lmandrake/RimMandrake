@@ -76,7 +76,10 @@ def colonists(call):
         if p.get("isPlayer") is False or p.get("isMechanoid"):
             continue
         n = _ok(call("jawa/pawn_need", pawn=p["id"], action="list"), "jawa/pawn_need list %s" % p["id"])
-        needs = {x.get("need"): x.get("pct") for x in n.get("needs") or [] if isinstance(x, dict)}
+        rows = n.get("needs")
+        if not isinstance(rows, list):
+            raise Unread("jawa/pawn_need list %s gave no needs list" % p["id"])
+        needs = {x.get("need"): x.get("pct") for x in rows if isinstance(x, dict)}
         out.append({"id": p["id"], "x": int(p.get("x", -1)), "z": int(p.get("z", -1)), "needs": needs})
     return out
 
