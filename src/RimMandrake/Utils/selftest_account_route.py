@@ -160,16 +160,6 @@ def t_a_vault_shares_the_state():
           and (HOME / "rm-guard" / "state.from-lukas").read_text() == "vault guard")
     res = AR.share("lukas", users_fn=lambda a: [1 / 0])
     check(n + ": a second share has nothing to merge and asks no census", res["ok"] and not res["merged"], res)
-    (HOME.parent / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL["system"]},
-                                                          "mcpServers": {"chrome-mine": {"command": "x"}}}))
-    AR.share("lukas", users_fn=lambda a: [4242])
-    vj = json.loads((ACC / "lukas" / ".claude.json").read_text())
-    check("the-user-mcp-servers-follow: the user MCP servers are not written into a vault in use", not vj.get("mcpServers"), vj)
-    AR.share("lukas", users_fn=lambda a: [])
-    vj = json.loads((ACC / "lukas" / ".claude.json").read_text())
-    check("the-user-mcp-servers-follow: the user MCP servers are copied into the idle vault's own .claude.json, its login kept",
-          vj.get("mcpServers") == {"chrome-mine": {"command": "x"}}
-          and vj["oauthAccount"]["emailAddress"] == EMAIL["lukas"], vj)
     link = ACC / "lukas" / "settings.json"     # Claude Code rewrites a file by rename: the link becomes a real file
     link.unlink()
     link.write_text('{"newer": true}')
@@ -184,6 +174,21 @@ def t_a_vault_shares_the_state():
     AR.share("lukas", users_fn=lambda a: [])
     check(n + ": an older rewrite is dropped", (HOME / "settings.json").read_text() == '{"newer": true}'
           and link.is_symlink() and not list(HOME.glob("settings.json.from-*")))
+
+
+def t_the_user_mcp_servers_follow():
+    n = "the-user-mcp-servers-follow"
+    world()
+    (HOME.parent / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL["system"]},
+                                                          "mcpServers": {"chrome-mine": {"command": "x"}}}))
+    AR.share("lukas", users_fn=lambda a: [4242])
+    vj = json.loads((ACC / "lukas" / ".claude.json").read_text())
+    check(n + ": the user MCP servers are not written into a vault in use", not vj.get("mcpServers"), vj)
+    AR.share("lukas", users_fn=lambda a: [])
+    vj = json.loads((ACC / "lukas" / ".claude.json").read_text())
+    check(n + ": the user MCP servers are copied into the idle vault's own .claude.json, its login kept",
+          vj.get("mcpServers") == {"chrome-mine": {"command": "x"}}
+          and vj["oauthAccount"]["emailAddress"] == EMAIL["lukas"], vj)
 
 
 def t_no_merge_under_a_live_process():
@@ -375,9 +380,19 @@ def bounded(extra):
 
 
 def main():
-    for name, fn in sorted(globals().items()):
-        if name.startswith("t_") and callable(fn):
-            fn()
+    t_a_new_process_gets_the_route_account()
+    t_the_login_account_gets_no_config_dir()
+    t_a_caller_config_dir_is_kept()
+    t_an_unusable_vault_falls_back_to_the_login()
+    t_a_vault_shares_the_state()
+    t_the_user_mcp_servers_follow()
+    t_no_merge_under_a_live_process()
+    t_the_plan_switch_writes_the_route_not_use()
+    t_the_old_switch_stays_the_fallback()
+    t_local_readers_see_the_route()
+    t_a_process_is_counted_by_its_account()
+    t_an_ending_account_stops_only_its_own()
+    t_one_seat_moves_at_a_time()
     print("%d FAIL" % len(FAILS) if FAILS else "ALL OK")
     return 1 if FAILS else 0
 
