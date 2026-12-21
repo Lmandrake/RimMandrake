@@ -170,10 +170,17 @@
     "ref": "run rm-role-designer-1797896144",
     "stage": 2,
     "tokens": 207966
+   },
+   {
+    "at": "2026-12-21T23:45:47Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1797896313",
+    "stage": 3,
+    "tokens": 712215
    }
   ],
   "reserve": 60000,
-  "spent": 4401695
+  "spent": 5113910
  },
  "coverage_releases": [
   {
@@ -381,6 +388,24 @@
    "stage": 3,
    "what": "close",
    "why": "run rm-role-designer-1797896144: stage 2 done"
+  },
+  {
+   "at": "2026-12-21T23:39:11Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "4401695 of 4000000 spent; run rm-role-designer-1797896313 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-21T23:39:11Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1797896313, stage 3, budget 4000000"
+  },
+  {
+   "at": "2026-12-21T23:45:48Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1797896313: stage 3 done"
   }
  ],
  "item": "PYRELANDSMECHANICS_DESIGN_FIRST_TOUCH",
@@ -601,12 +626,46 @@
    "run": "rm-role-designer-1797896144",
    "stage": 2,
    "summary": "Reopened on OWNER:1794611176582091058 ('Yes, we're going to do what you recommend.', 2026-11-13). That word approves the Designer-loop hold pending the 0.1.0 lock on his word; it is process, not design input, and is cited in record.json owner_elsewhere_reviewed. The hold was lifted 2026-12-21. No ask is sent (all answered or struck); every core contradiction is resolved by his decisions (visit picks; no arson count; fruit defence). Nothing in the design changes. Stage 3 owes the re-acceptance of the corrected sheet (pending_decision), and stage 4 still owes an exam whose control Readers miss."
+  },
+  {
+   "at": "2026-12-21T23:45:47Z",
+   "inputs": {
+    "exam": "25cdac6e7fc7041fe113a300f4d7772006fa6ff052fa22169025f79dfa0dc873",
+    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
+    "scenes": "e4c9ad9893751edce93d97f63586d2b1dd0cd26cca9ccf9675264e3ff9051bb5",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819"
+   },
+   "manifest": {
+    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
+    "designer_scene_contract.md": "cb3ab03717adb864ef0f01d3e24b7c3201d779be1d1c6cf0c906d79cf2c3c92b",
+    "designer_write.md": "ef36b326f31c1b307b9a9e43e9f0ad580fffb32841db329a09b17521767b817a"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "458d14cbe0d08f2352e0d112b518c742b2e67531",
+    "floor": "458d14cbe0d08f2352e0d112b518c742b2e67531",
+    "root": "458d14cbe0d08f2352e0d112b518c742b2e67531",
+    "scenes": "458d14cbe0d08f2352e0d112b518c742b2e67531",
+    "sheet": "458d14cbe0d08f2352e0d112b518c742b2e67531",
+    "tree": "458d14cbe0d08f2352e0d112b518c742b2e67531"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No question goes to him this run; stage 3 writes the design and asks nothing."
+   },
+   "run": "rm-role-designer-1797896313",
+   "stage": 3,
+   "summary": "Tree rewritten in six-part bars on the current floor (the old-form tree's floor stamp was stale; the floor's biome_scope line changed 2026-11-21 and 2026-12-08, conversion owed at the next version, no bar moves). 11 bars with the same ids as before plus switches_each_stop_their_feature (standing Mod Settings ruling, north star must-be-true); rite_force_hook became check C_rite_force_hook (no player sees it); 5 checks, 5 rules, 7 argued meetings; whole bar walk_tribes_season with reload and second order. Sheet does/does not rewritten to the bars; sc_settings_switches made an acceptance scene for the new bar with a control; plan.md gains offline simulation (yes, the rite roll only), entries 1/3/5 and an Early look mark. Lint PASS, showcases accepted (rite_party, his pick). Stage 4 owes a fresh exam against the new tree and sheet."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 3,
+ "stage": 4,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
