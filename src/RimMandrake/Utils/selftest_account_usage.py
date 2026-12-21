@@ -52,7 +52,8 @@ check("parse: other model week kept apart", f and f["other_weeks"] == {"Fable": 
 check("parse: year rolls over at new year", au.parse_reset("resets Jan 2, 1am (UTC)", 1798675200.0)  # 2026-12-31Z
       == "2027-01-02T01:00+00:00")
 check("parse: a time-only reset is today or tomorrow",
-      au.parse_reset("resets 3:30pm (America/Los_Angeles)", NOW) == "2026-10-26T15:30-07:00")
+      au.parse_reset("resets 3:30pm (America/Los_Angeles)", NOW) == "2026-10-26T15:30-07:00"
+      and au.parse_reset("resets 12:15am (America/Los_Angeles)", 1793604600.0) == "2026-11-02T00:15-08:00")
 check("parse: no weekly line is no reading", au.parse_usage("Current session: 5% used\n", NOW) is None)
 unused = au.parse_usage(
     "Current session: 0% used\nCurrent week (all models): 93% used · resets Oct 28, 4pm (America/Los_Angeles)", NOW)
@@ -317,13 +318,24 @@ rearm()
 SW.renew, SW.result = False, "ok-not-due"
 recs = au.poll(NOW)
 check("expiry: an ok-not-due warm is followed by the vault probe, and the meter reads MEASURED",
-      "dormant" in recs["four"]["method"] and ("local", str(acc / "four"), "d@x.test") in calls,
+      recs["four"]["source"] == "MEASURED" and "dormant" in recs["four"]["method"]
+      and ("local", str(acc / "four"), "d@x.test") in calls,
       (recs["four"], calls))
 SW.renew, SW.result = True, None
 calls.clear()
 recs = au.poll(NOW + 620)   # 20 s after the token expired (the old reservation held the warm to expiry + 60 s)
 check("expiry: the first poll after the expiry renews and reads MEASURED",
-      SW.warmed == [("four", "one"), ("four", "one")] and "dormant" in recs["four"]["method"], (SW.warmed, recs["four"]))
+      SW.warmed == [("four", "one"), ("four", "one")] and recs["four"]["source"] == "MEASURED"
+      and "dormant" in recs["four"]["method"] and ("local", str(acc / "four"), "d@x.test") in calls,
+      (SW.warmed, recs["four"], calls))
+# an unexpired in-margin token whose warm is refused (e.g. a switch landed under the lock) is never vault-probed
+rearm()
+(acc / "four" / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": (NOW + 600) * 1000}}))
+SW.switch_on_lock = ("four", "d@x.test")
+recs = au.poll(NOW)
+check("expiry: an unexpired in-margin token whose warm is refused is never vault-probed",
+      SW.warmed == [] and ("local", str(acc / "four"), "d@x.test") not in calls, (SW.warmed, calls))
+SW.switch_on_lock, SW.live = None, ("one", "a@x.test")
 # a 15-minute poll cadence across expiries: every poll of the dormant login reads MEASURED
 rearm()
 expiry = NOW + 400
@@ -334,7 +346,7 @@ for k in range(4):
     if t >= expiry:
         SW.renew, SW.result = True, None
     r = au.poll(t)["four"]
-    if "dormant" not in r["method"]:
+    if r["source"] != "MEASURED" or "dormant" not in r["method"]:
         unread.append((k, r["source"], r["why"]))
 check("expiry: polls every 15 min across a token expiry never leave the meter unread", unread == [], unread)
 SW.renew, SW.result = False, None
