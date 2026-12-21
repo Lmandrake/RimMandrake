@@ -27,13 +27,22 @@ expensive) and ensure we only check things we absolutely must check for."
 - `inputs_only` rows: the import graph follows every file a check names as text and that file's imports (689 files for
   `steering_numbers.py`), so 13 rows ran at nearly every pipeline landing. A row that reads its files only as text is
   now picked by its own inputs.
+- The effort and title scans of every launch (`launch_permissions.py`): two pipeline tests each read the whole tree,
+  11.8 s and 9.0 s, 692 and 696 doors in the week, never red. `launch_scan` now reads each file once for both verdicts
+  (6.7 s, the same rows as the two old passes); the style door reads the changed launches; the new row
+  `launch_permissions.py launches` reads the tree when the reader or a module the launches call into for their flags
+  (`launch_permissions.FOLLOWED`, six modules, checked by the row) changes, and in the nightly. The two selftests now read
+  the launches their briefs named: 4.8 s and 2.8 s. Over the week's 1,102 Python change sets they would have run 442 and
+  441 times (their import closure is 705 files) and the row 26 times: about 3,500 door check-seconds against 14,411
+  (an estimate from the recorded change sets).
 - `proof_restore_check.check_py` keeps one file's walks: the whole-tree scan went from 51 s to 28 s with the same 34
   hits (its selftest from 65.7 s to 30.8 s).
 
 ## Every whole-tree row
 
-Pipeline tests (`src/RimMandrake/Utils/pipeline_tests.d/`, 595 rows) were not changed: the door already picks each by
-the change's import closure and its last green run's reads (`door_reads.py`), and defers the rest to the tip check.
+Pipeline tests (`src/RimMandrake/Utils/pipeline_tests.d/`, 595 rows) are picked by the change's import closure and their
+last green run's reads (`door_reads.py`); the door defers the rest to the tip check. Of them only the two launch scans
+were changed (above); the section after this table lists the ten that cost the most.
 `rule_enforcement.py` is the row below; the fresh read (`fresh_reader.py`) is not a door check (it runs when a line
 closes). Every row below also runs once a night (`publish.nightly_door_list` reads the whole list), and the tip check
 runs what a door deferred. Places: "door, inputs and import graph" is picked when the change touches its inputs or the
@@ -90,14 +99,44 @@ whole only when its own code changes.
 | `lint_def_existence.py` | door: style door on the change | 21 / 8.0 | 18 of 1640 | KEPT as before: the style door judges the change. |
 | `tests_name_their_part.py` | door, inputs and import graph | 536 / 0.9 | 35 of 2005 | KEPT: 35 reds; 0.9 s. |
 | `steering_numbers.py` | nightly | 237 / 5.1 | 0 of 684 | MOVED to nightly: 0 reds in 684 doors; a number in a role page is a form fault the nightly finds within a day. |
+| `launch_permissions.py launches` | style door on the change; door, its own inputs; nightly | new (as 2 pipeline tests: 692 and 696 / 11.8 and 9.0) | 0 of 1,388 | COMBINED: one read for effort and title; the style door reads the changed launches; the row runs when the reader or a FOLLOWED module changes (26 of 1,102 Python change sets). |
 | `trap_lint.py` | nightly | 11 / 17.0 | 0 of 11 | MOVED to nightly; the style door reads the change's scripts and their case twins (<1 s). Whole-tree parse was 27 s a Python door. |
 | `selftest_trap_lint.py` | door, inputs and import graph | 2 / 20.3 | 0 of 2 | KEPT: runs only when the lint or the hook changes (its inputs). |
 | `selftest_block_trap_commands.py` | door, inputs and import graph | 3 / 3.7 | 0 of 3 | KEPT: runs only when the hook or the lint changes. |
 
+## Pipeline tests that cost the most
+
+Pipeline tests ran 167371 door check-seconds 2026-12-14..20 (both machines); the ten that cost the most:
+
+| test | door runs | mean s | door seconds | reds |
+|---|---|---|---|---|
+| `selftest_effort_ladder.py` | 692 | 11.8 | 8160 | 0 |
+| `selftest_job_title.py` | 696 | 9.0 | 6251 | 0 |
+| `selftest_maturation_dispatch.py` | 162 | 36.9 | 5970 | 0 |
+| `selftest_test_budgets.py` | 103 | 52.6 | 5415 | 0 |
+| `selftest_report_cards.py` | 192 | 25.4 | 4878 | 3 |
+| `selftest_list_dispatch.py` | 68 | 70.9 | 4823 | 0 |
+| `selftest_maturation.py` | 213 | 20.2 | 4302 | 0 |
+| `selftest_source_escapes.py` | 661 | 5.3 | 3500 | 0 |
+| `selftest_dispatch_two_games.py` | 170 | 20.3 | 3459 | 0 |
+| `selftest_tick_game_only_exit.py` | 298 | 11.2 | 3324 | 0 |
+
+The first two are the launch scans, combined above. The rest read their own module's code and run when the change
+touches that code; none was moved here. Their cost is the next place to look: `selftest_list_dispatch.py` (70.9 s a run)
+and `selftest_test_budgets.py` (52.6 s) are long single tests, and `selftest_source_escapes.py` (661 runs, never red)
+is picked by a wide input glob.
+
+## Measured after the landings
+
+The door records since the first landing (2026-12-21 00:56 UTC to 01:59 UTC, both machines; publishes that edit
+the check list itself left out, because every row runs then): 2 Python publishes, door 101 s median, tree
+check-seconds 30 median (54 before), pipeline check-seconds 169 (both changed `detached_helper.py`, whose closure picks
+most pipeline tests, so not comparable); no text-only publish. The numbers above stay estimates until more publishes land.
+
 ## What is untested
 
-- The door seconds after the change are an estimate from replayed selection until real publishes accumulate; the
-  after line of the timing records is not read here.
+- The door seconds after the change are an estimate from replayed selection: only 2 Python publishes and no text-only
+  publish landed after it (section above).
 - The nightly's reading of the moved rows was not run here: each moved row keeps its row, and `nightly_door_list`
   reads every row of the list.
 - Each style-door reader was proved red on a planted fault and green on its clean twin
