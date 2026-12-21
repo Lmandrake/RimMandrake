@@ -76,19 +76,28 @@ def fake_clone(dst):
     return there
 
 
-# Runs in a child so that each "clone" imports its own copy of modset_builder, as two clones on one machine do.
+# Runs in a child so that each "clone" imports its own copy of modset_builder, as two clones on one machine do, and
+# exercises M.main()'s real --apply and --restore book selection rather than passing swap_book() from the test.
 CHILD = r"""
-import os, sys
+import sys
+from types import SimpleNamespace
+from unittest.mock import patch
+
 sys.path.insert(0, sys.argv[1])
 import modset_builder as M
-M.CONFIG = sys.argv[3]
-book = getattr(M, "swap_book", lambda: M.BACKUPS)       # the code before 2026-12-21 kept its book in M.BACKUPS
-if sys.argv[2] == "apply":
-    M.take_before_copy(M.CONFIG, book(), "t")
-    open(M.CONFIG, "w").write(open(sys.argv[4]).read())
-    M.record_tier_written(M.CONFIG, book())
-else:
-    print(M.restore_before(M.CONFIG, book()))
+
+ordered = [M.CORE, M.ZOOM, "mandrake.tier"]
+installed = {pid: {"name": pid} for pid in ordered}
+argv = ["modset_builder.py", "--tier", "bridge", "--apply"] if sys.argv[2] == "apply" else ["modset_builder.py", "--restore"]
+with patch.multiple(
+    M, CONFIG=sys.argv[3], CONFIG_LOCK=sys.argv[4],
+    scan=lambda: installed, bridge_ok=lambda *_: True, driver_ok=lambda *_: True,
+    game_running=lambda: False, resolve_tier=lambda tier, inst: (ordered, [], []),
+    full_mod_count=lambda: 0, game_version=lambda: None, journal=lambda *a, **kw: None,
+), patch.object(sys, "argv", argv), patch.dict(
+    sys.modules, {"telemetry_emit": SimpleNamespace(emit_change=lambda *a, **kw: None)},
+):
+    sys.exit(M.main())
 """
 
 
@@ -103,20 +112,30 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # Two "clones": each mirrors this repo through links (deployed/ left out, so a clone's own swap book starts empty),
     # with real folders down to Utils so modset_builder finds its clone root from its own path. Clone 1 applies and is
-    # deleted; clone 2 restores.
+    # deleted; while game a's swap is active, game b swaps and restores in its own book; then clone 2 restores game a.
     clones = [fake_clone(os.path.join(tmp, n)) for n in ("clone1", "clone2")]
     cfg = os.path.join(tmp, "Config", "ModsConfig.xml")
-    tier = os.path.join(tmp, "tier.xml")
+    cfg_b = os.path.join(tmp, "Config_b", "ModsConfig.xml")
+    lock = os.path.join(tmp, ".modset-config.lock")
     write_list(cfg, ["ludeon.rimworld", "mandrake.before"])
-    write_list(tier, ["ludeon.rimworld", "mandrake.tier"])
+    write_list(cfg_b, ["ludeon.rimworld", "mandrake.before_b"])
     before = open(cfg).read()
+    before_b = open(cfg_b).read()
     env = env_for(None, root)
-    r1 = subprocess.run([sys.executable, "-c", CHILD, clones[0], "apply", cfg, tier], env=env, capture_output=True,
+    env_b = env_for("b", root)
+    r1 = subprocess.run([sys.executable, "-c", CHILD, clones[0], "apply", cfg, lock], env=env, capture_output=True,
                         text=True, timeout=300)
     ok(r1.returncode == 0 and "mandrake.tier" in open(cfg).read(), "clone 1 swapped the list (rc %d %s)"
-       % (r1.returncode, r1.stderr[-300:]))
+       % (r1.returncode, (r1.stdout + r1.stderr).strip()[-300:]))
     shutil.rmtree(os.path.join(tmp, "clone1"))      # the detached run ends; its clone is deleted
-    r2 = subprocess.run([sys.executable, "-c", CHILD, clones[1], "restore", cfg], env=env, capture_output=True,
+    rb1 = subprocess.run([sys.executable, "-c", CHILD, clones[1], "apply", cfg_b, lock], env=env_b,
+                         capture_output=True, text=True, timeout=300)
+    rb2 = subprocess.run([sys.executable, "-c", CHILD, clones[1], "restore", cfg_b, lock], env=env_b,
+                         capture_output=True, text=True, timeout=300)
+    ok(rb1.returncode == 0 and rb2.returncode == 0 and open(cfg_b).read() == before_b,
+       "game b swaps and restores while game a's swap is active (rc %d/%d: %s)"
+       % (rb1.returncode, rb2.returncode, (rb1.stdout + rb1.stderr + rb2.stdout + rb2.stderr).strip()[-300:]))
+    r2 = subprocess.run([sys.executable, "-c", CHILD, clones[1], "restore", cfg, lock], env=env, capture_output=True,
                         text=True, timeout=300)
     ok(r2.returncode == 0 and open(cfg).read() == before,
        "clone 2 restores the list from before the swap after clone 1 is gone (rc %d: %s)"
