@@ -1,0 +1,16 @@
+Steve1: held for `python3 src/RimMandrake/bridgetools/prove_quiet_arrivals.py Steve1` (gen 3890)
+           dry run TraderCaravanArrival: canFireNow=True 
+           dry run VisitorGroup: canFireNow=True 
+           dry run TravelerGroup: canFireNow=True 
+           dry run ManhunterPack: canFireNow=True 
+PASS       1 lease from the call's minutes: success=True secondsLeft=14400.0 
+           controls: storyteller=ARMED UNPROVEN, incident_gate=ARMED UNPROVEN, quest_gate=ARMED UNPROVEN, incident_queue=ARMED UNPROVEN
+PASS       2 TraderCaravanArrival refused under the calm: fired=False canFireNow=True TraderCaravanArrival did NOT fire. canFireNow=True.
+PASS       2 VisitorGroup refused under the calm: fired=False canFireNow=True VisitorGroup did NOT fire. canFireNow=True.
+PASS       2 TravelerGroup refused under the calm: fired=False canFireNow=True TravelerGroup did NOT fire. canFireNow=True.
+PASS       2 each refusal is a gate breach by name: named ['TraderCaravanArrival', 'VisitorGroup', 'TravelerGroup'] of ['TraderCaravanArrival', 'VisitorGroup', 'TravelerGroup']; rows ['TraderCaravanArrival held by the incident gate; caller JawaBench.BridgeTools.JawaBenchTerrainTools+<>c__DisplayClass858_0.<FireIncident>b__0; map 0, forced', 'TraderCaravanArrival held by the incident gate; caller JawaBench.BridgeTools.JawaBenchTerrainTools+<>c__DisplayClass858_0.<FireIncident>b__0; map 0, forced', 'VisitorGroup held by the incident gate; caller JawaBench.BridgeTools.JawaBenchTerrainTools+<>c__DisplayClass858_0.<FireIncident>b__0; map 0, forced', 'TravelerGroup held by the incident gate; caller JawaBench.BridgeTools.JawaBenchTerrainTools+<>c__DisplayClass858_0.<FireIncident>b__0; map 0, forced']
+           threats-on arm: success=True storyteller=EXCEPTED incident_gate=ARMED UNPROVEN 
+PASS       3 threats on: the trader caravan refused: fired=False canFireNow=True
+PASS       3 threats on: the threat ManhunterPack let through: fired=True canFireNow=True category=ThreatBig ManhunterPack fired with 35 points.
+PASS       4 control: with no calm the trader caravan fires: fired=True canFireNow=True TraderCaravanArrival fired with 623 points.
+RESULT PASS

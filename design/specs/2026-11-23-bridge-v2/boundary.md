@@ -493,6 +493,12 @@ driver's 0.1-minute lease put everything back. The certificate did not match thi
 The load row was red on 69a553b3f6 (the re-arm read CAMPAIGN before the loaded save was known) and green after the fix. On ArchSmall
 one run of the edge row could not look (the run did not start); not seen again.
 
+**LIVE PROOF** (2026-12-20): Steve1 (1.7.5028, 12 mods), `prove_quiet_arrivals.py`, RESULT PASS
+(`live/quiet_arrivals_live_2026-12-20_Steve1.log`): an arm with only the call's minutes=240 read a 240-min lease; under the calm
+TraderCaravanArrival, VisitorGroup and TravelerGroup (each canFireNow, forced) did not fire and were each a gate breach by name;
+under the threats-on calm the trader caravan was refused and ManhunterPack (ThreatBig) fired; with the calm left the trader
+caravan fired (the control). A raid was not fired: the client refuses every raid in a test.
+
 ## Flight probes
 
 The flight probes and the flapping-bird judge have their own page: `../2026-11-24-flight-frames/boundary.md`.
