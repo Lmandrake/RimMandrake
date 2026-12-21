@@ -13,7 +13,7 @@
 
 ## The Maturation Pipeline is stopped; its rules load only on need
 
-- The Maturation Pipeline is stopped by the user's order of 2026-12-19; HanSolo runs build the mods now (`src/RimMandrake/rimflow/roles/conductor_cards/hansolo.md`). Enforced by: `./pipe show` (the Temporary Stops on the Maturation families and mods).
+- The Maturation Pipeline is stopped by the user's order; HanSolo runs build the mods now (`src/RimMandrake/rimflow/roles/conductor_cards/hansolo.md`). Enforced by: `src/RimMandrake/rimflow/control.py` (`admit` refuses a start under the Temporary Stops on the Maturation families and mods; `./pipe show` lists them).
 - Before you build, run, judge, test, advance or walk a mod through the Maturation Pipeline, read `design/RimMandrake/maturation_context.md`: it holds the Maturation rules that were in this file.
 
 ## Where the full text lives
@@ -178,7 +178,7 @@ python3 src/RimMandrake/Utils/gpt_consult.py "q" -f <file>...  ask GPT via the o
 python3 src/RimMandrake/Utils/scene.py help         write a live test on the scene library (ten names; `help <name>`)
 python3 src/RimMandrake/Utils/refresh.py            what went stale since the mod list changed (changes nothing);
                                                     --offline rebuilds what needs no game load
-~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; never a bare number;
+bash ~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; never a bare number;
                                                     `measure` is not on PATH
 python3 skills/rimworld-modding/scripts/validate_patch.py <path> --defs ...
 ./src/RimMandrake/Utils/show.sh <path>              open it in Explorer, in front
@@ -219,7 +219,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### Faction work and every biome mod are open
 
-- No hold stands on faction work, the Deep Desert Tribes mod (`PyrelandsMechanics`) or the biome mods Cauldron, Contagion, FeverWood, GelatinousSlime and Stillsand (the user lifted all of them 2026-12-19, `S20261220T002426Z-f5bc`); a hold or stop of the user's that is still listed by `./pipe show` binds. Full text: `design/RimMandrake/standing_rulings.md` §Owner hold.
+- No hold stands on faction work, the Deep Desert Tribes mod (`PyrelandsMechanics`) or the biome mods Cauldron, Contagion, FeverWood, GelatinousSlime and Stillsand (the user lifted all of them); a hold or stop of the user's that is still listed by `./pipe show` binds. Full text: `design/RimMandrake/standing_rulings.md` §Owner hold.
 - Enforcement: none, a pointer to the lifted rule; `./pipe show` prints every hold and stop that stands.
 
 ### Biomes, rosters and seas
