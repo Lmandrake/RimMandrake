@@ -156,6 +156,62 @@ class StandingTests(unittest.TestCase):
             doc = json.loads((Path(tmp) / 'design/concepts/Example/version/range_saves.json').read_text())
             self.assertEqual(doc['saves'][0]['save'], out['save'])
 
+    def test_every_adopt_keeps_the_committed_gzip_in_the_mod_folder_by_default(self):
+        # danger: a prepared save that stays only in a game's Saves folder is lost to the mod (His words of
+        # 2026-12-21: "keeping all these prepared savegames with the mods themselves"); the copy was opt-in before.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            f = root / 'SITTING_Example_1_whoosh.rws'
+            f.write_bytes(b'<savegame><game/></savegame>' * 40)
+            with patch.object(S, 'ROOT', root), redirect_stdout(StringIO()):
+                self.assertEqual(S.main(['adopt', 'Example', '--file', str(f), '--game', 'Steve2', '--why', 'sitting']), 0)
+            row = S.entry(S.read(root, 'Example'), f.stem)
+            kept = root / 'design/concepts/Example/version/range_saves' / (f.stem + '.rws.gz')
+            self.assertEqual(row['durable'], str(kept.relative_to(root)))
+            self.assertEqual(gzip.decompress(kept.read_bytes()), f.read_bytes())
+            # adopt-sitting goes through the same default
+            saves = root / 'saves'
+            saves.mkdir()
+            (saves / 'SITTING_Other_1__vent.rws').write_bytes(b'<savegame/>' * 30)
+            with patch.object(S, 'game_saves_dir', return_value=saves):
+                S.adopt_sitting(root, 'Other', 'Steve2', 'sitting', 'BENCH',
+                                scan=lambda path, bays: dict(state='READ', interferers=0, findings=[], sha256=None))
+            self.assertTrue(S.entry(S.read(root, 'Other'), 'SITTING_Other_1__vent')['durable'])
+            # a save adopted before the default (no copy) gets its copy when adopted again with the same bytes
+            g = root / 'Old.rws'
+            g.write_bytes(b'<savegame>old</savegame>')
+            S.adopt(root, 'Old', g, 'Steve2', 'before the default', 'BENCH', durable=False)
+            self.assertFalse(S.entry(S.read(root, 'Old'), 'Old').get('durable'))
+            self.assertTrue(S.adopt(root, 'Old', g, 'Steve2', 'again', 'BENCH')['durable'])
+            # a gzip at or over COMMIT_LIMIT is never written: the note says why
+            with patch.object(S, 'COMMIT_LIMIT', 1):
+                big = S.adopt(root, 'Big', g, 'Steve2', 'big', 'BENCH')
+            self.assertIsNone(big['durable'])
+            self.assertIn('over the', big['durable_note'])
+            self.assertFalse((root / 'design/concepts/Big/version/range_saves/Old.rws.gz').exists())
+
+    def test_copy_writes_the_committed_gzip_of_a_save_that_lacks_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            f = root / 'Prepared.rws'
+            f.write_bytes(b'<savegame>prepared</savegame>' * 20)
+            S.adopt(root, 'Example', f, 'Steve2', 'before the default', 'BENCH', durable=False)
+            home, dst = root / 'home', root / 'dst'
+
+            def local_ssh(command, stdin=None, timeout=60):
+                out = subprocess.run(['bash', '-c', command], stdin=stdin, capture_output=True, timeout=timeout)
+                if out.returncode:
+                    raise S.SaveFault(out.stderr.decode())
+                return out.stdout.decode()
+            with patch.object(S, 'machine_of_here', return_value='stevedesktop'), \
+                 patch.object(S, '_ssh', side_effect=local_ssh), \
+                 patch.object(S, 'archmagi_dirs', return_value=(str(dst), str(home))):
+                done = S.copy_to(root, 'Example', 'BENCH')
+            row = S.entry(S.read(root, 'Example'), 'Prepared')
+            self.assertIn('mod folder: design/concepts/Example/version/range_saves/Prepared.rws.gz', done[0])
+            self.assertEqual(gzip.decompress((root / row['durable']).read_bytes()), f.read_bytes())
+            self.assertTrue(S._committed(root, row))
+
     def test_adopt_records_a_sitting_save_and_keeps_it_for_people(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -3,18 +3,22 @@
 
   range_saves.py saves                          each mod under development: its standing saves, or NONE and the REPAIR
   range_saves.py show <Mod>                     the manifest (design/concepts/<Mod>/version/range_saves.json)
-  range_saves.py adopt <Mod> --file <rws> --game <Game> --why "<what made it>" [--bay NAME] [--who W] [--durable]
+  range_saves.py adopt <Mod> --file <rws> --game <Game> --why "<what made it>" [--bay NAME] [--who W]
                      [--native <the path on the game's machine, when --file is a local copy>]
   range_saves.py adopt-sitting <Mod> --game <Game> --why "<the staging run>"   adopt and scan every START sitting save
   range_saves.py restage <Mod> --file <rws> --game <Game> --evidence "<how it was staged again>" [--native <path>]
                      a pending save staged again: its reason of the closed list is the change, the new scan decides
-  range_saves.py copy <Mod>                     keep each standing save in its durable home and ArchBig's saves
+  range_saves.py copy <Mod>                     keep each standing save in the mod folder (a committed gzip), its
+                                                durable home and ArchBig's saves
   range_saves.py scan <Mod> [--save NAME] [--record] | scan --file <rws>   the quiet scan (save_scan.py)
   range_saves.py reason <Mod> --save NAME --reason <load_failed|interferer|placement|mod_list> --evidence "<seen>"
 
 The user's order of 2026-12-14 (3:25 PM PST): "Maps should ONLY be modified after creation when there's a reason to do
 so". Page: design/specs/2026-12-10-quiet-range/boundary.md, Standing saves. The manifest is the one record of which save
 stands for a mod; a rehearsal record (range_live.py) is the record of one run.
+His words of 2026-12-21 (1:07 PM PST): "You're keeping all these prepared savegames with the mods themselves so that if
+we return to them we start from here, right?" Every adopt keeps a committed gzip of the save in the mod folder
+(<version>/range_saves/<save>.rws.gz), unless the gzip is over COMMIT_LIMIT.
 """
 import argparse
 import datetime
@@ -266,7 +270,7 @@ def record_rehearsal(root, mod, out, *, who, rebuild=None, sizes=None):
     return row
 
 
-def adopt(root, mod, file, game, why, who, bays=(), durable=False, camera=None, native_path=None):
+def adopt(root, mod, file, game, why, who, bays=(), durable=True, camera=None, native_path=None):
     """Adopt a save made outside the range (a sitting's keeper save) as a standing save of the mod. native_path is the
     save's path on its game's machine when file is a local copy of it (a save on Archmagi read on SteveDesktop)."""
     native = Path(file)
@@ -281,6 +285,9 @@ def adopt(root, mod, file, game, why, who, bays=(), durable=False, camera=None, 
         doc['saves'].append(row)
     digest = file_sha(native)
     if not first and row.get('sha256') == digest:
+        if durable and not row.get('durable_note'):      # adopted before the copy was the default: keep it now
+            row['durable'], row['durable_note'] = keep_durable(root, mod, save, native)
+            write(root, mod, doc)
         return row
     import game_paths
     row.update(path=native_path or game_paths.wsl_to_win(str(native)),
@@ -523,6 +530,44 @@ def _place(row, src_local, dst):
     return got
 
 
+def _committed(root, row):
+    """True when the mod folder holds the gzip of exactly this save (its bytes read back to the manifest hash)."""
+    if not row.get('durable'):
+        return False
+    path = Path(root) / row['durable']
+    if not path.is_file():
+        return False
+    h = hashlib.sha256()
+    with gzip.open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest() == row.get('sha256')
+
+
+def _keep_committed(root, mod, row, local):
+    """Keep the committed gzip of a standing save: from this machine's file, or fetched from Archmagi over ssh into
+    the agent storage root and checked against the manifest hash first."""
+    if local is not None:
+        row['durable'], row['durable_note'] = keep_durable(root, mod, row['save'], local)
+        return
+    import game_paths
+    src = game_paths.win_to_wsl(row['path']) if not str(row['path']).startswith('/') else row['path']
+    import rmpaths
+    scratch = Path(rmpaths.rm_str('scratch', 'range_saves_fetch'))
+    scratch.mkdir(parents=True, exist_ok=True)
+    tmp = scratch / (row['save'] + '.rws')
+    try:
+        with open(tmp, 'wb') as f:
+            out = subprocess.run(['ssh', ARCHMAGI, 'cat "%s"' % src], stdout=f, stderr=subprocess.PIPE, timeout=3600)
+        if out.returncode != 0:
+            raise SaveFault('Archmagi could not read %s: %s' % (src, out.stderr[-300:].decode('utf-8', 'replace')))  # cut-ok: error text
+        if file_sha(tmp) != row['sha256']:
+            raise SaveFault('the file at archmagi:%s does not match its manifest hash' % src)
+        row['durable'], row['durable_note'] = keep_durable(root, mod, row['save'], tmp)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def copy_to(root, mod, who):
     """Keep each standing save of the mod for people: one copy in the mod's durable home on Archmagi (the agent storage
     root's range_saves/<Mod>/, outside every clone) and one in ArchBig's saves folder, where the user loads it. A save of
@@ -542,6 +587,11 @@ def copy_to(root, mod, who):
         elif row.get('machine') != 'archmagi':
             done.append('%s: SKIPPED, made on %s' % (row['save'], row.get('machine')))
             continue
+        if not _committed(root, row):
+            try:
+                _keep_committed(root, mod, row, local)
+            except SaveFault as exc:
+                row['durable'], row['durable_note'] = None, 'not committed: %s' % exc
         name = row['save'] + '.rws'
         kept = []
         for folder, label in ((home, 'home'), (saves_dir, 'ArchBig')):
@@ -556,7 +606,8 @@ def copy_to(root, mod, who):
         row['home'] = 'archmagi:' + dict(kept)['home']
         row['copies'] = [c for c in row.get('copies') or [] if c.get('game') != 'ArchBig'] + [
             dict(game='ArchBig', path='archmagi:' + dict(kept)['ArchBig'], sha256=row['sha256'], at=now(), who=who)]
-        done.append('%s -> %s' % (row['save'], ', '.join('%s %s' % kv for kv in kept)))
+        done.append('%s -> %s; mod folder: %s' % (row['save'], ', '.join('%s %s' % kv for kv in kept),
+                                                  row.get('durable') or row.get('durable_note')))
     write(root, mod, doc)
     return done
 
@@ -580,7 +631,7 @@ def main(argv=None):
     ad.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
     ad.add_argument('--bay', action='append', default=[])
     ad.add_argument('--camera')
-    ad.add_argument('--durable', action='store_true', help='also keep a gzip copy in the repo (under 50 MB)')
+    ad.add_argument('--durable', action='store_true', help='kept for old callers: every adopt keeps the gzip copy now')
     ad.add_argument('--native', help="the save's path on its game's machine, when --file is a local copy of it")
     cp = sub.add_parser('copy')
     cp.add_argument('mod')
@@ -627,7 +678,7 @@ def main(argv=None):
             print(json.dumps(read(ROOT, a.mod), indent=2))
             return 0
         if a.cmd == 'adopt':
-            row = adopt(ROOT, a.mod, a.file, a.game, a.why, a.who, a.bay, a.durable, a.camera, a.native)
+            row = adopt(ROOT, a.mod, a.file, a.game, a.why, a.who, a.bay, True, a.camera, a.native)
             print('ADOPTED %s for %s, rev %s, %s' % (row['save'], a.mod, row['revision'], row.get('durable_note', '')))
             return 0
         if a.cmd == 'copy':
