@@ -302,8 +302,8 @@ own, said a month earlier, and it is built. This design adds no hull system and 
 | Rhossak keep to their grove and say so; galled ones give edible galls. | A bound herd with its tree, then with the tree felled. | With no tree left they read as unbound animals; none disappears. |
 
 Settings: one switch per major feature, defaults as shipped, everything off leaves a dim wet forest with ordinary
-animals (standing rule, every mod). The suush's flight is checked by reading its flight state, never by watching it
-unattended (standing rule).
+animals (standing rule, every mod). The suush's flight is checked by reading its flight state (airborne, track, speed); a live flight test is
+allowed, but stills do not show animation smoothness (standing rule).
 
 ## Shared machinery
 

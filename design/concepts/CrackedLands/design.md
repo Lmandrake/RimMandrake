@@ -327,7 +327,7 @@ hates it... patrols through the best ambush terrain on the planet, where the loc
 | The flood leaves salvage on its line and half-buried wrecks in the bed. | Two floods, the bed compared. | The second flood deals a different hand. |
 
 Settings: one switch per major feature, defaults as shipped, everything off leaves a dry shaded canyon with
-ordinary animals (standing rule, every mod). Flight is read from state, never watched unattended (standing rule).
+ordinary animals (standing rule, every mod). Flight is read from state (airborne, track, speed); a live flight test is allowed (standing rule).
 
 ## Shared machinery
 

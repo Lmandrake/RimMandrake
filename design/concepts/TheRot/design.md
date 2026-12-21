@@ -318,7 +318,7 @@ source, named beside it.
 | Stored native food warms its store, visibly in proportion to how much is stored. | A cold room filled in steps. | The same weight of imported food does nothing. |
 | A Prime gasses what comes near in the ordinary course of play, and feeds on what dies there; a Skulltop does the lesser version. | An animal wandering near each, with nobody forcing anything. | A burst fired by a debug helper proves nothing: it has to happen on the plant's own tick. |
 | Under Sheen-fall an unscreened ship's outside fouls, slowly and with a letter; a ship under the light screen does not. | Two ships through a fall, one screened. | Under a clear sky neither fouls. (The frame does not see Sheen today; this is the row that says it must.) |
-| The fliers fly, by the flight state. | A state read of the illoth's and dustveil's flight trackers (never a live look without the owner). | |
+| The fliers fly, by the flight state. | A state read of the illoth's and dustveil's flight trackers (a live flight test is allowed; stills do not show smoothness). | |
 | Nothing vanishes. | Every loss above; the mod's master setting switched off with someone swallowed. | The swallowed person is released, not deleted. |
 
 **Promises that moved to 0.2.0 with their features** (his first-version answer of 2026-11-19):

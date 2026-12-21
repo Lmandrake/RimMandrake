@@ -27,7 +27,7 @@
 - [leaf:bodyprints_phased] A corpse becomes skin, then a lasting print, and a Bloody Mess eats the rest, owed
 - [leaf:flora_flesh] The plants read as grown flesh, and zhool haze turns plants in our biomes only
 - [leaf:cast_lives_here] The natives arrive through the biome's own spawner and each reads as its own creature
-- [leaf:airborne_stats] Each creature that flies in the fiction flies in the game; the Gawpsack stays grounded; its flight is never live-tested without him
+- [leaf:airborne_stats] Each creature that flies in the fiction flies in the game; the Gawpsack stays grounded; its flight may be tested live (state, track and speed)
 - [leaf:fauna_specials_declared] Each native dies or behaves as its description promises; no number is a bar
 - [leaf:biome_def_declared] Nothing native feeds a forager, the ground is the biome's own, RustPuff only with TheRot
 - [leaf:zhooliza_lives_here] The new smaller Zhool'Iza lives here and reads as its own creature, owed
@@ -40,7 +40,7 @@
 - [advisory] Burn doses, tells lead, stage timings, deck weights, yields and creature numbers are tuning; scenes check sign and order, never a value
 - [floor:worldgen] No worldgen of any kind
 - [floor:multiplayer] No multiplayer support
-- [floor:flight] No live flight test without him
+- [floor:flight] A live flight test is allowed; stills show airborne state, track and speed, not animation smoothness
 
 ## waived
 

@@ -6348,7 +6348,7 @@ def build_parser():
                    help="a doc may not cite a closed/dropped/superseded item "
                         "as still live (DETERMINISM_ASSESSMENT.md SS8, C6)")
     s.add_argument("--proofs", metavar="ID",
-                   help="the item's live-proof lines the live lane would refuse (cut criterion, `$`, a load, a flyer, "
+                   help="the item's live-proof lines the live lane would refuse (cut criterion, `$`, a load, "
                         "his ledger, a missing script); exit 1 on any (PROOFLINT_WIRE_AT_FILING_NOT_AT_RUN)")
 
     s = add("artifact", "accept a new game artifact. DRY RUN unless --apply",

@@ -410,7 +410,7 @@ willingly, and it can be lit into a terrible smoky horror nothing can cross."*
 | Glasswalk never fouls and is never walked at full speed. | A dirty walker on glasswalk, on ordinary floor and on bare pan. | Glasswalk does not clean the walker's boots. |
 | Sump-mice cross tar freely and bend around what is under it. | A map with a dormant bulge and open pools; watch the lines. | Remove the bulge: the lines straighten. |
 | The pallick fails under a walker, mires and hurts and does not kill; mice never cross it. | A pawn walks onto pallick and onto mirrelin crust beside it; a helper stands by. | Mirrelin holds. A mouse routed at the pallick goes around. |
-| The skellarn really flies, lands, and walks the open tar. | A skellarn over a pool with mice on it (flight read from its flight state, never from a screenshot). | It is not mired where a pawn would be. |
+| The skellarn really flies, lands, and walks the open tar. | A skellarn over a pool with mice on it (flight read from its flight state: airborne, track, speed; a screenshot does not show smoothness). | It is not mired where a pawn would be. |
 | An unlit crew in the dusk is not seen by a watcher beyond a few cells; a lit one is. | A probe passes an unlit camp and a lamplit camp at the same distance. | The same pass on a daylit map sees both. |
 | Native plants grow with no sun and no sunlamp, and nothing native glows. | Skelver, korveth and lanneth growing through the visit. | A plant from elsewhere planted beside them does not grow. |
 

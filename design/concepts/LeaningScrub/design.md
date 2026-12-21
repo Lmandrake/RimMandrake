@@ -233,7 +233,7 @@ Each can happen inside the visit. Each says what is on screen.
     pile outside a hole. (Built, live rows owed.)
 14. **The umbrella opens.** *On screen:* the wind dies; the hunched thing that sat all week on the turbine head
     *"like a folded umbrella nobody wants"* unfolds and goes up, and drops through the still canopy onto something
-    that *"believed, until that hour, that the roof was theirs."* (A flyer: looked at only with the owner present.)
+    that *"believed, until that hour, that the roof was theirs."* (A flyer: a live flight test is allowed; stills show airborne state, track and speed.)
 15. **The fire they cannot reach.** *On screen:* a fire burning deep inside a venomvine island, and thundersteps
     ringed at its edge, too big to enter, stamping the fuzz in fury. (The venomvine design's intent, 2026-10-16;
     the stamping code has not been checked against the size gate: `UNMEASURED`.)
@@ -403,7 +403,7 @@ herds. He cut both at the sitting. Both stay cut (`Answered on 2026-11-19` 1).
 | the player sees | the scene | what rules out a fake |
 |---|---|---|
 | Small animals under the fuzz cannot be seen or targeted but shimmer; in a built lee they show; in the Stall the ones that hold still are safe and a hunter picks from the ones it can see and reach. | Watch the runs on an ordinary day, behind the hull, and in a Stall with a hunter present. | A hidden marker on an animal that can still be shot; a hunt assigned by hand. |
-| Walking the fuzz sets off the runs, and what flies really flies. | A hauling party across untouched fuzz. | (Flight in the air is looked at only with the owner present; unattended it is a state read.) |
+| Walking the fuzz sets off the runs, and what flies really flies. | A hauling party across untouched fuzz. | (Flight may be tested live; stills show airborne state, track and speed, not animation smoothness.) |
 | A big open blaze brings thundersteps to stamp it out, and they go for the maker only if they watched it lit or can follow a fresh trail. | A fire lit in view; a fire lit unseen with the maker gone and the trail cold. | A herd teleported in; the nearest person blamed. |
 
 Settings: one switch per major feature, defaults as shipped, everything off leaves an ordinary windy scrubland

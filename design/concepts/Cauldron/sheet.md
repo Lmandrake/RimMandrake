@@ -28,7 +28,7 @@
 
 - [floor:worldgen] Add world creation or new placement requirements; the inherited worker receives only an isolated legacy check.
 - [floor:multiplayer] Promise multiplayer support.
-- [floor:flight] Review visible aerial motion unattended.
+- [floor:flight] A live flight test is allowed; stills show airborne state, track and speed, not animation smoothness.
 
 ## waived
 

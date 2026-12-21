@@ -663,7 +663,7 @@
    "why_game": "in_pit, carrying, in_bed and flying are live pawn states read by the map component, not kernel inputs",
    "why_full_list": null,
    "entry_exists": true,
-   "partial": "too_heavy_creature, in_pit (pawn and stack), carrying_pawn, in_bed and the heavy corpse. Not yet: the flying lane (a flyer's flight is never live-tested without the owner present)",
+   "partial": "too_heavy_creature, in_pit (pawn and stack), carrying_pawn, in_bed and the heavy corpse. Not yet: the flying lane (a flight test reads airborne state, track and speed live)",
    "item": "RIMMANDRAKE_REWRITE_KNOCKBACK_PROOFS_REAL_CONTROLS",
    "runs_today": {
     "ran": false,

@@ -312,7 +312,7 @@ wear below has a source, named beside it.
 | Cracks warn; uncut gardens leave with dust and a count; the crust returns to lava and what was left on it is lost with a readable account. | A crew that leaves on the warning, one that leaves late, a crate left behind. | No pawn vanishes: a body or a located loss, every time. |
 | The rain wakes the dhokkur, the julmox and the dhuvvox, and they seal again after. | Watch one of each through a turn. | The same animal after reload is the same animal. |
 | Bulloos float in the vapor columns and are fed by them; away from a column they need ordinary feed. | A wild herd over a vent; a tame one led away. | A bulloo with no column and no feed starves. |
-| The fliers fly, by the flight state. | A state read of the fleet flier's and the jossur's flight trackers (never a live look without the owner). | |
+| The fliers fly, by the flight state. | A state read of the fleet flier's and the jossur's flight trackers (a live flight test is allowed; stills do not show smoothness). | |
 | The jossur hunts; a hurt native can turn. | A jossur with a small colony animal in reach; a provoked julmox. | A roster where nothing can hurt anyone fails his line. |
 | Fire reaches the parked ship's outside like anything else's, and a bare apron keeps it off; a crew member on an open deck in the rain is scalded. | A ship with stores on an open apron and one with a bare apron, through a turn. | |
 | A crew that studies ripe gardens learns to lay a floatstone hull and hang a floatstone door on the ship, and neither burns in the gas wash. | Researchers at ripe gardens through one growth phase; then one hull cell and one door built aboard; then a gas wash. | Before the study the two are not offered. A wooden fitting beside them burns. |

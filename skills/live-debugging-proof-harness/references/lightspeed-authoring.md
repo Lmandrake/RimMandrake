@@ -45,7 +45,6 @@ less: a cut criterion shows only once the item is `implemented`, and no rimflow 
 |---|---|
 | `$`, backticks, `eval`, `{a,b}`, a backslash line-continuation. The one exception is a whole-word `$(wslpath -w <literal path>)` | The command must be the literal text that runs, with no shell building it. A `$`-built command cannot be replayed or audited. |
 | `modlist_swap`, `modcheck run`, `deploy_custom_mods.py ... --apply`, `game UP/DOWN/...` | A proof is read-only. It must not load, restart, swap or mutate the game. |
-| Flyer words (fly, flight, wings, airborne, take off...), unless it is a vehicle | Flight is never live-tested unattended (CLAUDE.md). See §5. |
 | Reading `OWNER.jsonl` | A proof measures the game, not the user's ledger. |
 | A criterion cut at 160 chars (`model.CRITERION_TEXT_MAX`) with no prose holding the rest, or a re-tiered one | A truncated criterion is a different test. Keep each criterion ≤160 chars, or put the full text in the item prose. |
 | A `live-site` that is not `python.exe src/RimMandrake/Utils/live_site.py <plain args>` | `SITE_CMD`: there is one site builder, and only plain arguments are accepted. |
@@ -106,11 +105,11 @@ not a mod FAIL. Do not rely on that. Exit 2 yourself (§1).
 - `order_pawn` with `waitTicks` ≤600, then reconcile and `pause_game`. The reason: a long
   wait hits the 30 s client timeout and leaves the game unpaused, with the outcome unknown.
 
-## 5. Flyers are state reads only
+## 5. A flyer's flight may be tested live
 
-Read a flyer's defs, comps, job and position state. Never prove its flight live: flight
-needs the user present (CLAUDE.md). Flyer-frame proofs are a joint session, item
-FLYERFRAMES_PROVE_JOINT_SESSION (needs=owner). The proof-line lint marks flyer words as refused (§2).
+A live flight test is allowed (CLAUDE.md). Flight is fast and hard to capture: stills show
+airborne state, track and speed, not animation smoothness. Read `Pawn_FlightTracker` state
+(airborne, track, speed) for the bar; a smoothness verdict from stills is not evidence.
 
 ## 6. Prefer the minimal list
 

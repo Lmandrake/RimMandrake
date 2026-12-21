@@ -75,7 +75,7 @@ checks belong in the suite.
      `infrastructure/state/live_proofs/<ID>.txt`.
    - Keep each criterion ≤160 chars, or put the full text in the prose.
    - Advance with `B.ticks` (safe_advance), never with an advance-read-repeat loop.
-   - Read flyers as state only.
+   - Read a flyer's flight as state, track and speed (a live flight test is allowed; stills do not show animation smoothness).
    - Declare the smallest tier (the smallest mod-list tier that holds the mod).
 
    The reason: 93% of test units need no model. But only a proof written this way can run in that lane. The rules,
