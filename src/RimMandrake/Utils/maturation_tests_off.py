@@ -45,7 +45,8 @@ def read(root=TOP):
     except (OSError, ValueError) as e:
         print("maturation tests switch UNREADABLE (%s: %s): nothing is switched off" % (SWITCH_REL, e), file=sys.stderr)
         return None
-    if not isinstance(doc, dict) or not isinstance(doc.get("tests", []), list):
+    tests = doc.get("tests", []) if isinstance(doc, dict) else None
+    if not isinstance(tests, list) or any(not isinstance(t, str) for t in tests):
         print("maturation tests switch MALFORMED (%s): nothing is switched off" % SWITCH_REL, file=sys.stderr)
         return None
     return doc
@@ -56,7 +57,7 @@ def off_set(root=TOP):
     doc = read(root)
     if not doc or doc.get("off") is not True:
         return frozenset()
-    return frozenset(t for t in doc.get("tests", ()) if isinstance(t, str))
+    return frozenset(doc.get("tests", ()))
 
 
 def split(rows, root=TOP, key=lambda r: r["test"]):

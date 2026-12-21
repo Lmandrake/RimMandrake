@@ -64,11 +64,13 @@ def t_no_switch_file_leaves_every_row():
 def t_switch_off_removes_listed_rows_and_keeps_the_rest():
     with tempfile.TemporaryDirectory() as d:
         switch(d, ["a.py"])
-        cfg = {"tests": [{"test": "a.py"}, {"test": "b.py"}], "pipeline_files": ["x"]}
-        got = M.apply_to_cfg(cfg, d)
+        for test in ("a.py", "b.py"):
+            put(d, os.path.join(P.PIPELINE_TESTS, "tests", test + ".json"), json.dumps({"test": test}))
+        put(d, os.path.join(P.PIPELINE_TESTS, "pipeline_files", "x.json"), json.dumps({"glob": "x"}))
+        got = P.pipeline_cfg(d)
         check("switch_off_removes_listed_rows_and_keeps_the_rest",
-              [c["test"] for c in got["tests"]] == ["b.py"] and [c["test"] for c in got["switched_off"]] == ["a.py"]
-              and got["pipeline_files"] == ["x"] and len(cfg["tests"]) == 2, got)
+              got["tests"] == [{"test": "b.py"}] and got.get("switched_off") == [{"test": "a.py"}]
+              and got["pipeline_files"] == ["x"], got)
 
 
 def t_skip_line_names_the_switch_the_count_and_not_a_pass():
@@ -82,6 +84,14 @@ def t_unreadable_switch_turns_nothing_off_and_says_so():
         put(d, M.SWITCH_REL, "{not json")
         got, _out, err = captured(M.off_set, d)
         check("unreadable_switch_turns_nothing_off_and_says_so", got == frozenset() and "UNREADABLE" in err, err)
+
+
+def t_malformed_test_path_turns_nothing_off_and_says_so():
+    with tempfile.TemporaryDirectory() as d:
+        switch(d, ["a.py", None])
+        got, _out, err = captured(M.off_set, d)
+        check("malformed_test_path_turns_nothing_off_and_says_so",
+              got == frozenset() and "MALFORMED" in err, (got, err))
 
 
 def _door_fixture(d):
@@ -170,6 +180,7 @@ def main():
               t_switch_off_removes_listed_rows_and_keeps_the_rest,
               t_skip_line_names_the_switch_the_count_and_not_a_pass,
               t_unreadable_switch_turns_nothing_off_and_says_so,
+              t_malformed_test_path_turns_nothing_off_and_says_so,
               t_door_skips_a_change_to_a_maturation_file_and_prints_the_line,
               t_door_leaves_a_live_change_unchanged_and_prints_no_skip_line,
               t_tree_checks_skip_the_listed_and_print_the_line, t_nightly_set_skips_the_listed_and_counts_them,
