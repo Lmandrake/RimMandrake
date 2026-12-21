@@ -1428,7 +1428,14 @@ TREE_CHECKS = os.path.join("src", "RimMandrake", "Utils", "publish_tree_checks.j
 
 
 def tree_selection(top, changed, cfg, *, missing=(), modes=None):
-    """Select whole-tree checks from declared inputs and the local Python import graph."""
+    """Select whole-tree checks from declared inputs and the local Python import graph, less the Maturation tests that
+    maturation_tests_off.json switches off (a skip line says how many)."""
+    kept, skipped = _maturation_off().split(_tree_selection(top, changed, cfg, missing=missing, modes=modes), top)
+    _maturation_off().say(len(skipped), "tree checks", "check")
+    return kept
+
+
+def _tree_selection(top, changed, cfg, *, missing=(), modes=None):
     # the_could_not_look_lint_reports_and_does_not_block: a `nightly_only` row runs in the nightly alone, never at the door
     # or the tip check (tree_selection is their one selection of whole-tree rows)
     checks = [c for c in cfg.get("checks", ()) if not c.get("nightly_only")]
@@ -1589,7 +1596,14 @@ def pipeline_cfg(tree):
     file per row), or None when the tree has none. Raises shared_lists.Unreadable (a ValueError) when a row is bad."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import shared_lists
-    return shared_lists.read_pipeline_tests(tree)
+    return _maturation_off().apply_to_cfg(shared_lists.read_pipeline_tests(tree), tree)
+
+
+def _maturation_off():
+    """The one switch that leaves the Maturation Pipeline's tests out (maturation_tests_off.py, his order 2026-12-20)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import maturation_tests_off
+    return maturation_tests_off
 
 
 # Where the selection and style trees are made: this folder when set (SteveDesktop: /dev/shm/rm-publish, RAM; the same tree
@@ -2428,7 +2442,12 @@ def on_this_platform(selected, platform=None):
 
 
 def selected_pipeline(top, changed, cfg, base, rev="HEAD"):
-    return style_judged_out(on_this_platform(_selected_pipeline(top, changed, cfg, base, rev)))
+    sel = style_judged_out(on_this_platform(_selected_pipeline(top, changed, cfg, base, rev)))
+    off = (cfg or {}).get("switched_off")
+    if off:      # what this change would have selected among the switched-off rows: the skip line's count
+        would = pipeline_selection(top, changed, dict(cfg, tests=off))
+        _maturation_off().say(len(would), "pipeline checks")
+    return sel
 
 
 def style_judged_out(checks):
@@ -3441,7 +3460,11 @@ def nightly_door_list(top):
     pipeline = pipeline_cfg(top) or {}
     checks = {(c["test"], tuple(c.get("args") or ())): dict(c, nightly_pipeline=True)
               for c in pipeline.get("tests", ()) if c["test"] not in pipeline.get("live_excluded", ())}
-    checks.update(((c["test"], tuple(c.get("args") or ())), c) for c in tree.get("checks", ()))
+    tree_rows, tree_off = _maturation_off().split(tree.get("checks", ()), top)
+    checks.update(((c["test"], tuple(c.get("args") or ())), c) for c in tree_rows)
+    # the nightly's pipeline rows run only when pipeline_tests.d says nightly: true; the skip line counts what the switch
+    # removed from the rows, so nobody reads the nightly's silence on them as a pass
+    _maturation_off().say(len(tree_off) + len(pipeline.get("switched_off", ())), "the nightly door")
     return checks
 
 

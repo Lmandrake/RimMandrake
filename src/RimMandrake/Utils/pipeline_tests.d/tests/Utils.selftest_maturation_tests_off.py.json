@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_maturation_tests_off.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/Utils/maturation_tests_off.json"
+  ],
+  "_why": "the one switch that leaves the Maturation tests out of the door, the tip check and the nightly (his order 2026-12-20)"
+}

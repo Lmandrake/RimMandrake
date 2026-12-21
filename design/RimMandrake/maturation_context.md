@@ -104,3 +104,8 @@
 ### Spare capacity: finish, then strengthen, then explore
 
 - Spend spare capacity in order—finish, strengthen, explore—stopping at a conditional pass (which never passes a mod version). Full text: `design/RimMandrake/standing_rulings.md` §Spare capacity.
+
+## The Maturation Pipeline's tests are switched off
+
+- His order 2026-12-20 7:35 PM PST (said `S20261221T033525Z-c923`): the tests of the Maturation Pipeline do not run at the publish door, the tip check or the nightly, because that code is not maintained now. The one switch is `src/RimMandrake/Utils/maturation_tests_off.json`; each skip prints a line that names it and the count. Turn it back on with `python3 src/RimMandrake/Utils/maturation_tests_off.py on` when the Maturation Pipeline is turned back on.
+- Enforced by: `src/RimMandrake/Utils/selftest_maturation_tests_off.py`. Page: `design/specs/2026-12-20-maturation-tests-off/boundary.md`.

@@ -1136,7 +1136,10 @@ def nightly_plan(root, args):
         return None
     door = sorted({c["test"] for c in publish.nightly_door_list(str(root)).values()}) \
         if (root / publish.TREE_CHECKS).is_file() else []
-    mods = list(nightly_scope.tests_for(str(root))["tests"])
+    _scope = nightly_scope.tests_for(str(root))
+    import maturation_tests_off
+    maturation_tests_off.say(len(_scope.get("switched_off", ())), "the nightly sweep")
+    mods = list(_scope["tests"])
     rec = TB.record(str(root))
     # the hour counts from this runner's start, less the reserve for what runs after the checks (NIGHTLY_TAIL_S); the
     # door checks fit on the machine's check line now (workers_now), the mod tests on this runner's pool
@@ -1466,7 +1469,10 @@ def _suite(args) -> int:
     elif args.nightly:
         # the owner, by card 2026-11-15: the nightly checks mods with a passed Design Version only (nightly_scope.py)
         import nightly_scope
-        want = {(REPO_ROOT / t).resolve() for t in nightly_scope.tests_for(str(REPO_ROOT))["tests"]}
+        _scope = nightly_scope.tests_for(str(REPO_ROOT))
+        import maturation_tests_off
+        maturation_tests_off.say(len(_scope.get("switched_off", ())), "the nightly sweep")
+        want = {(REPO_ROOT / t).resolve() for t in _scope["tests"]}
         if not want:
             print(nightly_scope.nothing_line())
             return 0

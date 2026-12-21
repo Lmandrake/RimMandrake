@@ -85,8 +85,12 @@ def tests_for(root=REPO):
     mods = finished_mods(root)
     by = {m: mod_tests(root, m) for m in mods}
     pipe = pipeline_nightly(root)
-    return {"finished": mods, "by_mod": by, "pipeline": pipe,
-            "tests": sorted({t for ts in by.values() for t in ts} | set(pipe))}
+    sys.path.insert(0, HERE)
+    import maturation_tests_off as MTO
+    wanted = {t for ts in by.values() for t in ts} | set(pipe)
+    off = MTO.off_set(root)
+    return {"finished": mods, "by_mod": by, "pipeline": pipe, "switched_off": sorted(wanted & off),
+            "tests": sorted(wanted - off)}
 
 
 def pipeline_nightly(root=REPO):
@@ -210,7 +214,10 @@ def main(argv=None):
     t = tests_for()
     if a.json:
         print(json.dumps(t, indent=1))
-    elif not t["finished"]:
+        return 0
+    import maturation_tests_off as MTO
+    MTO.say(len(t["switched_off"]), "the nightly sweep")
+    if not t["finished"]:
         print("nightly set: empty, %s" % NOTHING)
     else:
         for m in t["finished"]:
