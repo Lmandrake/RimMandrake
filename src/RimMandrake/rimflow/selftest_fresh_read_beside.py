@@ -1757,6 +1757,7 @@ def main():
         t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired(),
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),
         ReaderTests("test_a_codex_fresh_read_asks_the_line"),
+        ReaderTests("test_every_codex_call_of_the_reader_names_the_readers_model"),
         ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
         t_an_ordered_fix_passes_the_mod_off_and_none_does_not(),
         ReaderTests("test_a_homed_mods_files_read_as_that_mod"),

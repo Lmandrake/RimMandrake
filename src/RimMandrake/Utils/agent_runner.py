@@ -216,6 +216,7 @@ def run(cwd, prompt, result, events, spend, *, model=None, effort=None, sandbox=
     rec = {"runner": "codex", "usage": "UNMEASURED", "state": "failed"}
     answer, error, read_result, rc = "", None, None, 1
     try:
+        result.unlink(missing_ok=True)              # a result of an earlier run is never this run's answer
         rec["quota"] = quota_gate(meter)
         if agent:
             p = cwd / ".claude/agents" / (agent + ".md")
@@ -230,7 +231,6 @@ def run(cwd, prompt, result, events, spend, *, model=None, effort=None, sandbox=
             door = dispatch_door.load("door_agent")
             call = door.agent
             timeout = door.DEFAULT_TIMEOUT_S if timeout is None else timeout
-        result.unlink(missing_ok=True)              # a result of an earlier run is never this run's answer
         r = call(prompt, cwd, result=result, events=events, model=model, effort=effort, sandbox=sandbox,
                  home=codex_home, timeout=timeout, caller="rimmandrake/agent_runner")
         rc = r.rc

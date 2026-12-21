@@ -245,11 +245,16 @@ class CodexRunnerTests(unittest.TestCase):
 
     def test_unreadable_does_not_launch(self):
         with tempfile.TemporaryDirectory() as d:
+            result = Path(d) / "last"
+            result.write_text("yesterday's answer")
+
             def unexpected(*a, **kw):
                 self.fail("quota refusal still launched a process")
-            res = AR.run(d, "prompt", Path(d)/"last", Path(d)/"events", Path(d)/"spend", call=unexpected, meter={})
+
+            res = AR.run(d, "prompt", result, Path(d)/"events", Path(d)/"spend", call=unexpected, meter={})
             self.assertTrue(res["is_error"])
             self.assertIn("unreadable", res["result"])
+            self.assertFalse(result.exists(), "a refused retry left the previous answer")
 
     def test_designer_argv(self):
         role = {"name":"designer", "seat":"BENCH", "clone":"/clone", "model":"opus", "run_max_s":600}
