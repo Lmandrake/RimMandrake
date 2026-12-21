@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-12-02-2005-695be9fa",
+ "record_path": "conversations/2026-12-02-2005-695be9fa.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T22:01:03-0800",
+   "seconds": 901.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "58999d458de142daa1f87a0cb70b6019fe09a82e44f3c3dde912af54da4062b2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Bring the Lodestar checkout level with its origin so the model catalog exists\", \"line\": 20},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Check where the model catalog file should be and why it is missing\", \"line\": 18},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor startup\",\n    \"Missing model catalog\",\n    \"Lodestar checkout synchronization\",\n    \"Stranded sweep commit\",\n    \"Seat readiness\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"from a fleet launch, boot or account switch: nobody typed this.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Then report in a few lines what is open, what needs the owner and what the last quick check found, and wait for the owner.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Check where the model catalog file should be and why it is missing\",\n      \"line\": 18\n    }\n  ],\n  \"project_state\": \"An automated Conductor startup encountered a missing model catalog and a stranded Lodestar sweep commit, prompting infrastructure repair actions without a visible final status report.\"\n}\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "55619e866d0126ed435a4ca777bb2be0e3b767b849634367582467a8d867fe68",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Bring the Lodestar checkout level with its origin so the model catalog exists",
+    "line": 20
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Check where the model catalog file should be and why it is missing",
+    "line": 18
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor startup",
+   "Missing model catalog",
+   "Lodestar checkout synchronization",
+   "Stranded sweep commit",
+   "Seat readiness"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "from a fleet launch, boot or account switch: nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Then report in a few lines what is open, what needs the owner and what the last quick check found, and wait for the owner.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Check where the model catalog file should be and why it is missing",
+    "line": 18
+   }
+  ],
+  "project_state": "An automated Conductor startup encountered a missing model catalog and a stranded Lodestar sweep commit, prompting infrastructure repair actions without a visible final status report."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T22:01:03-0800",
+ "seconds": 901.7,
+ "state": "good"
+}

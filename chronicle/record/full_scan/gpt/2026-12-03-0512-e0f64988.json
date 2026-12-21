@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-12-03-0512-e0f64988",
+ "record_path": "conversations/2026-12-03-0512-e0f64988.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T22:46:07-0800",
+   "seconds": 902.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "87cfdf5a1cfcb00ced3884848f281f596512ac19af1ce9ea04f97d94f211af8c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"But the results could be STUNNING, so it's worth it for sure. Especially for the really inhuman faces. There's an entire effort we haven't yet much undertaken to extend the facial animation to the aliens in a believable manner.\",\n      \"line\": 163\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Both are fixed test-first, landed and installed, and each passed its fresh read.\",\n      \"line\": 381\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"At 10:08 PM PST its work disk had 9.8 GB free against a floor of 12 GB, with nine runs live [measured]. Two launches then failed for lack of room.\",\n      \"line\": 446\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The judge-brief calibration finished at 10:04 PM PST, after about 9 hours. The four kinds of judge that Ignition's path uses now read calibrated on main, and nothing in it needs you.\",\n      \"line\": 406\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 7,\n    \"coding_and_implementation\": 4,\n    \"testing_and_debugging\": 3,\n    \"pipeline\": 78,\n    \"hardware\": 8,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Publish queue bottlenecks\",\n    \"Agent coordination and publishing rules\",\n    \"Clone cleanup and disk capacity\",\n    \"Alien heads and facial animation\",\n    \"Ignition build progress\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I asked Gemini Work Desktop whether it was able to fully publish items back or not. What is the problem you thought you saw?\",\n    \"line\": 299\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"But the results could be STUNNING, so it's worth it for sure. Especially for the really inhuman faces.\",\n      \"line\": 163\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"There is no technical problem that I can find: the Work Desktop can publish, and does. The old window's line \\\"It cannot land code itself\\\" was wrong as worded; I repeated its reader launches without correcting it.\",\n      \"line\": 310\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"in every paid run the judges' verdicts were right. Each failure was in the form of the answer, such as a sentence before the JSON, and each cost a rerun. The answer reader and the briefs are repaired.\",\n      \"line\": 409\n    }\n  ],\n  \"project_state\": \"Pipeline repairs and publishing-rule changes were landing amid persistent queue and disk bottlenecks, while Ignition remained partly built and alien head redraws were paused pending facial animation experiments.\"\n}\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a1f2b49d11d666414502a76a970ccdaa35c4e7789b5fac90b7619b8d4d1b8d85",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "But the results could be STUNNING, so it's worth it for sure. Especially for the really inhuman faces. There's an entire effort we haven't yet much undertaken to extend the facial animation to the aliens in a believable manner.",
+    "line": 163
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both are fixed test-first, landed and installed, and each passed its fresh read.",
+    "line": 381
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "At 10:08 PM PST its work disk had 9.8 GB free against a floor of 12 GB, with nine runs live [measured]. Two launches then failed for lack of room.",
+    "line": 446
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The judge-brief calibration finished at 10:04 PM PST, after about 9 hours. The four kinds of judge that Ignition's path uses now read calibrated on main, and nothing in it needs you.",
+    "line": 406
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 7,
+   "coding_and_implementation": 4,
+   "testing_and_debugging": 3,
+   "pipeline": 78,
+   "hardware": 8,
+   "other": 0
+  },
+  "topics": [
+   "Publish queue bottlenecks",
+   "Agent coordination and publishing rules",
+   "Clone cleanup and disk capacity",
+   "Alien heads and facial animation",
+   "Ignition build progress"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I asked Gemini Work Desktop whether it was able to fully publish items back or not. What is the problem you thought you saw?",
+   "line": 299
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But the results could be STUNNING, so it's worth it for sure. Especially for the really inhuman faces.",
+    "line": 163
+   },
+   {
+    "who": "agent",
+    "text": "There is no technical problem that I can find: the Work Desktop can publish, and does. The old window's line \"It cannot land code itself\" was wrong as worded; I repeated its reader launches without correcting it.",
+    "line": 310
+   },
+   {
+    "who": "agent",
+    "text": "in every paid run the judges' verdicts were right. Each failure was in the form of the answer, such as a sentence before the JSON, and each cost a rerun. The answer reader and the briefs are repaired.",
+    "line": 409
+   }
+  ],
+  "project_state": "Pipeline repairs and publishing-rule changes were landing amid persistent queue and disk bottlenecks, while Ignition remained partly built and alien head redraws were paused pending facial animation experiments."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T22:46:07-0800",
+ "seconds": 902.9,
+ "state": "good"
+}
