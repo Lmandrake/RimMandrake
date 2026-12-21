@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-29-2338-52db2f42",
+ "record_path": "conversations/2026-11-29-2338-52db2f42.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T17:31:04-0800",
+   "seconds": 904.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "7191654b869ba5234d4efb111e5c8ef7f0384fd8d489df41fd23485526c0e11c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"`list_dispatch.json` has a new `narrowed` list for settings lowered by a dated act. It holds SteveDesktop's 2 lane slots and the game onboarding switch.\",\n      \"line\": 286\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"All 12 tests go red on a planted fault and green on the real code. Running the neighbouring selftests that my changes touch.\",\n      \"line\": 155\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Two lint refusals, both form: a new timeout must use the shared hang class, and an `or {}` in the readiness reader. Fixing both.\",\n      \"line\": 225\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The live page (`D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\MATURATION_NOW.md` and `.html`, built 4:30 PM PST) carries the section first. Filing the fresh reader and the blind machinery review.\",\n      \"line\": 252\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline restriction dashboard\",\n    \"Pause and hold visibility\",\n    \"Mutation testing\",\n    \"Publishing and live verification\",\n    \"Account quota constraints\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction directing a detached helper to RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"I need to make the tokens last until Wednesday.\",\n      \"line\": 311\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 12 tests go red on a planted fault and green on the real code. Running the neighbouring selftests that my changes touch.\",\n      \"line\": 155\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Published `0ef68b1a15`. Checking which clone `rm-maturation-page.timer` builds from, so the live page will carry the section.\",\n      \"line\": 238\n    }\n  ],\n  \"project_state\": \"A tested restriction dashboard was published and verified live while account limits constrained the pipeline, most game work remained paused, and follow-up reviews awaited the reset.\"\n}\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "98465330f5b2b2f46627487ca81ed7e0ec39e48f954d42d824e46f76d0d09926",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "`list_dispatch.json` has a new `narrowed` list for settings lowered by a dated act. It holds SteveDesktop's 2 lane slots and the game onboarding switch.",
+    "line": 286
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All 12 tests go red on a planted fault and green on the real code. Running the neighbouring selftests that my changes touch.",
+    "line": 155
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two lint refusals, both form: a new timeout must use the shared hang class, and an `or {}` in the readiness reader. Fixing both.",
+    "line": 225
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The live page (`D:\\ClaudeWork\\rimmandrake\\conductor\\MATURATION_NOW.md` and `.html`, built 4:30 PM PST) carries the section first. Filing the fresh reader and the blind machinery review.",
+    "line": 252
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline restriction dashboard",
+   "Pause and hold visibility",
+   "Mutation testing",
+   "Publishing and live verification",
+   "Account quota constraints"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction directing a detached helper to RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I need to make the tokens last until Wednesday.",
+    "line": 311
+   },
+   {
+    "who": "agent",
+    "text": "All 12 tests go red on a planted fault and green on the real code. Running the neighbouring selftests that my changes touch.",
+    "line": 155
+   },
+   {
+    "who": "agent",
+    "text": "Published `0ef68b1a15`. Checking which clone `rm-maturation-page.timer` builds from, so the live page will carry the section.",
+    "line": 238
+   }
+  ],
+  "project_state": "A tested restriction dashboard was published and verified live while account limits constrained the pipeline, most game work remained paused, and follow-up reviews awaited the reset."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T17:31:04-0800",
+ "seconds": 904.0,
+ "state": "good"
+}

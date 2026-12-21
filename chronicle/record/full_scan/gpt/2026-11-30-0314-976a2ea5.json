@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-30-0314-976a2ea5",
+ "record_path": "conversations/2026-11-30-0314-976a2ea5.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T18:01:04-0800",
+   "seconds": 904.5,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "0990f41244ad959ce0a0e2b38593e109c4819d705645ac314616abc26edf4265",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All 13 rebuilt with the corrected builder. Rechecking every gate and recapturing through the running servers (their URLs stay the same).\", \"line\": 317},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"My first version of that fix made the bridge sheets worse (the rope icon row went from 46 entries to 281).\", \"line\": 394},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All 13 answer 200 from Windows, the Conductor's clone matches origin on every touched path, and the 13 pictures are 1600 px wide. Filing the two lessons, then closing.\", \"line\": 374}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks art review sheets\",\n    \"Missing sheet assets\",\n    \"Sheet builder regression fixes\",\n    \"Durable review servers\",\n    \"Browser screenshot verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated launcher prompt directing a detached helper to read RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Gone; the sheets must be rebuilt. Looking for how each sheet was built (snapshot args / `refresh_sheets.py`).\", \"line\": 72},\n    {\"who\": \"agent\", \"text\": \"My first version of that fix made the bridge sheets worse (the rope icon row went from 46 entries to 281).\", \"line\": 394},\n    {\"who\": \"agent\", \"text\": \"Every spec line of the brief is met. Closing the item on the result page's commit.\", \"line\": 381}\n  ],\n  \"project_state\": \"All 13 FlowWorks art review sheets were rebuilt, served and captured after builder repairs and regression tests, with decisions preserved and some presentation issues documented.\"\n}\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4c214dba27b9a62563e09b1489441c56d0eaf4681043fae5add6bb9c6f805610",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All 13 rebuilt with the corrected builder. Rechecking every gate and recapturing through the running servers (their URLs stay the same).",
+    "line": 317
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My first version of that fix made the bridge sheets worse (the rope icon row went from 46 entries to 281).",
+    "line": 394
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All 13 answer 200 from Windows, the Conductor's clone matches origin on every touched path, and the 13 pictures are 1600 px wide. Filing the two lessons, then closing.",
+    "line": 374
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks art review sheets",
+   "Missing sheet assets",
+   "Sheet builder regression fixes",
+   "Durable review servers",
+   "Browser screenshot verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated launcher prompt directing a detached helper to read RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Gone; the sheets must be rebuilt. Looking for how each sheet was built (snapshot args / `refresh_sheets.py`).",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "My first version of that fix made the bridge sheets worse (the rope icon row went from 46 entries to 281).",
+    "line": 394
+   },
+   {
+    "who": "agent",
+    "text": "Every spec line of the brief is met. Closing the item on the result page's commit.",
+    "line": 381
+   }
+  ],
+  "project_state": "All 13 FlowWorks art review sheets were rebuilt, served and captured after builder repairs and regression tests, with decisions preserved and some presentation issues documented."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T18:01:04-0800",
+ "seconds": 904.5,
+ "state": "good"
+}
