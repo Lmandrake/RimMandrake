@@ -1,3 +1,5 @@
 After a landing, Archmagi's ~/rm/dispatch (the clone the timers run from) moved HEAD to the new commit about 10 minutes before its working tree took the new files (2026-12-14: HEAD 03:08 and 03:53, list_dispatch.py written 03:18 and 04:02; git status there showed the file as modified). A tick in that gap runs the old code while git log shows the fix. Before you read a tick as the live pass of a fix, check the file itself (grep the new symbol, or git status in ~/rm/dispatch), not git log or merge-base.
+
+A seat clone whose HEAD is moved by 'reset: moving to <sha>' can keep older bytes of a file the landing changed (measured 2026-12-18, Archmagi ~/rm/dispatch: public_monitors.py and its selftest read ' M' against HEAD, so the 2-min public-monitors timer kept running the old code after ./publish). After a landing the timer must run, read git status of that clone, and 'git checkout -- <those paths>' (pathspec only).
 item: RIMMANDRAKE_CUT_OVER_BUNDLE_REFUSALS_AFTER_SHADOW_CENSUS
 home: infrastructure/state/facts/instrument_traps.md

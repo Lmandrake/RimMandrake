@@ -1,4 +1,7 @@
 The Desktop cannot ssh to SteveDesktop at all: soak_read.py and fault_monitor.py use the bare host 'stevedesktop' (STEVE_WIN default), which resolves only in Archmagi's ssh config, and the tailnet IP times out because this machine's only tailnet route lives inside the Colima container. Every Steve reading taken here is therefore UNREACHABLE while the machine is up — measured 2026-11-17, when soak_read exit 3 said 'nothing is known' and `docker exec tailscale-gmail tailscale ssh stevedesktop-wsl` read a LIVE soak at pass 8, 0 fails, resumed after the reboot. Two UNREACHABLE readings are a blind instrument, not evidence about the CPU; a handoff pointer had already recorded the soak dead on exactly that mistake (filed: RIMMANDRAKE_ROUTE_SOAK_READ_VIA_TAILNET_DESKTOP_SEES_NOTHING).
 
 Plain ssh also works for Archmagi WSL from the Desktop through the container: ssh -o 'ProxyCommand=docker exec -i tailscale-gmail tailscale nc %h %p' -o HostKeyAlias=archmagi-wsl mandrake@100.110.211.103 (measured 2026-12-16).
+
+A waste read on the Work Desktop (macOS) can still measure a Linux live store: plain ssh to archmagi or stevedesktop does not resolve on the Mac, but docker exec tailscale-gmail tailscale ssh mandrake@archmagi-wsl (or stevedesktop-wsl) '<cmd>' reaches /home/mandrake/rm. Pipe a script in on stdin (cat x.py | docker exec -i ... 'cat > /tmp/x.py; python3 /tmp/x.py'), never write into the live clone, and delete the copy after. Without this a store size or growth finding is wrongly written COULD NOT LOOK.
+item: NONE
 home: NONE
