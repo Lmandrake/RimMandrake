@@ -13,6 +13,7 @@ On a debug game of the game you hold (run it under `game_lock.py run <game> -- p
 Every fire is forced (IncidentParms.forced skips the storyteller's gates, never TryExecute nor the scene incident gate).
 Each row is PASS, FAIL or UNMEASURED (an incident that cannot fire now on this map proves nothing: UNMEASURED).
 Prints one line per row and `RESULT PASS|FAIL|UNMEASURED`; exit 0 only on PASS."""
+import argparse
 import json
 import os
 import re
@@ -50,7 +51,9 @@ def call(game, tool, timeout=120, **p):
 
 
 def main(argv):
-    game = argv[0] if argv else "Steve1"
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("game", nargs="?", default="Steve1", help="the game you hold (Steve1, ArchSmall, ...)")
+    game = ap.parse_args(argv).game
     rows = []
 
     def row(name, verdict, why):
