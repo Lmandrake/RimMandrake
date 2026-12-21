@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1797838675.9000468,
+ "last_act_at": 1797838948.0361567,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -133,10 +133,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1271,
+ "rev": 1272,
  "schema": 1,
- "sent_at": 1797838809.3402383,
- "sent_at_utc": "2026-12-21T07:40:09Z",
+ "sent_at": 1797839709.3878822,
+ "sent_at_utc": "2026-12-21T07:55:09Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -481,6 +481,8 @@
   "role_models.art_image.model": "gemini-3-pro-image",
   "role_models.builder.effort": "high",
   "role_models.builder.model": "opus",
+  "role_models.codex_art.effort": null,
+  "role_models.codex_art.model": "gpt-6.3-astra",
   "role_models.codex_lander.effort": "high",
   "role_models.codex_lander.model": "sonnet",
   "role_models.conductor_check.effort": "high",
