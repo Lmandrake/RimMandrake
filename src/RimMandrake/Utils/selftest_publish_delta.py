@@ -57,12 +57,23 @@ def t_historical_catches_keep_their_check():
             memo[key] = real(top, test, missing, strict=strict)
         return memo[key]
     with patch.object(P, "door_inputs", door_inputs):
+        # a row moved to the nightly (`nightly_only`, with its measured reason) is never selected at the door or the tip
+        # check by design (tree_selection); its historical catch is then held by the row staying declared nightly_only
+        nightly = {Path(c["test"]).name for c in cfg["checks"] if c.get("nightly_only")}
+        # the proof-restore audit's row is selected by its own files only; the style door reads a changed proof with the
+        # same scanner (selftest_tests_earn_their_place.py t_whole_tree_audits_judge_the_changed_files holds that catch)
+        style_door = {"selftest_proof_restore_check.py"}
         for case in cases:
+            if case["test"] in nightly | style_door:
+                continue
             selected = P.tree_selection(str(ROOT), case["paths"], cfg)
             assert case["test"] in {Path(c["test"]).name for c in selected}, case
 
 
 def t_retired_name_paths_select_their_guard():
+    """The retired-word row is selected by its own files only (the style door reads a changed path with the same scanner,
+    selftest_tests_earn_their_place.py t_name_rules_judge_the_changed_files); a path that says the word is still caught."""
+    import style_door
     cfg = json.loads((ROOT / P.TREE_CHECKS).read_text())
     guard = "src/RimMandrake/rimflow/selftest_retired_word_gone.py"
     for path, expected in (
@@ -72,7 +83,10 @@ def t_retired_name_paths_select_their_guard():
         ("src/fixture/archive/testdata/rm-relentless.service", False),
     ):
         picked = P.tree_selection(str(ROOT), [path], cfg, modes={path})
-        assert any(row["test"] == guard for row in picked) == expected, (path, picked)
+        assert not any(row["test"] == guard for row in picked), (path, picked)
+        assert bool(style_door.retired_word(str(ROOT), [path])) == expected, path
+    own = P.tree_selection(str(ROOT), [guard], cfg)
+    assert any(row["test"] == guard for row in own), own
 
 
 def t_test_declaration_guard_selected():
