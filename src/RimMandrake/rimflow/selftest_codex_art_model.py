@@ -119,14 +119,49 @@ def run():
           "a change in the store reaches the next art call (no copy in code)", (CAM.art_model(), model_of_call("art", None)))
     RM.set_role("codex-art", model_name="default", why="selftest: back to the seed")
     check(CAM.art_model() == ASTRA, "`default` restores the seed", CAM.art_model())
+    check(CAM.model_for("art", SOL) == ASTRA and CAM.model_for("other", SOL) == SOL,
+          "codex_art_model.model_for returns the art model for art and keeps model unchanged otherwise",
+          (CAM.model_for("art", SOL), CAM.model_for("other", SOL)))
+    missing_db = os.path.join(TMP, "missing.db")
+    try:
+        CAM.art_model(missing_db)
+        check(False, "an unreadable store raises RoleUnreadable from codex_art_model.art_model")
+    except RM.RoleUnreadable:
+        check(True, "an unreadable store raises RoleUnreadable from codex_art_model.art_model")
+    except Exception as exc:
+        check(False, "an unreadable store raises RoleUnreadable from codex_art_model.art_model", exc)
+    os.environ["RM_CONTROL_DB"] = missing_db
+    try:
+        try:
+            worker_argv(SOL)
+            check(False, "imagecall: an unreadable store raises RoleUnreadable and never runs the worker")
+        except RM.RoleUnreadable:
+            check(True, "imagecall: an unreadable store raises RoleUnreadable and never runs the worker")
+        except Exception as exc:
+            check(False, "imagecall: an unreadable store raises RoleUnreadable and never runs the worker", exc)
+        called = []
+        with tempfile.TemporaryDirectory() as d:
+            res = AR.run(d, "p", Path(d) / "last", Path(d) / "events", Path(d) / "spend",
+                         call=lambda *a, **kw: called.append(kw) or door_result(text="done"),
+                         meter=meter(), model=SOL, kind="art")
+        check(res["is_error"] and "RoleUnreadable" in res["result"] and not called,
+              "agent_runner: an unreadable store fails an art call with RoleUnreadable and never calls the door",
+              (res["is_error"], res["result"], called))
+    finally:
+        os.environ["RM_CONTROL_DB"] = DB
 
     # call
     for given in (None, SOL, "gpt-6.2-sol", "inherit", ASTRA):
         check(model_of_call("art", given) == ASTRA, "agent_runner: an art call given %r runs on the art model" % (given,),
               model_of_call("art", given))
     os.environ["RM_CODEX_KIND"] = "art"
-    check(model_of_call(None, SOL) == ASTRA, "agent_runner: $RM_CODEX_KIND=art names the kind of a call that names none")
-    os.environ.pop("RM_CODEX_KIND")
+    try:
+        check(model_of_call(None, SOL) == ASTRA, "agent_runner: $RM_CODEX_KIND=art names the kind of a call that names none")
+        check(CAM.is_art("other") is False and CAM.model_for("other", SOL) == SOL and model_of_call("other", SOL) == SOL,
+              "an explicit non-art kind overrides $RM_CODEX_KIND=art",
+              (CAM.is_art("other"), CAM.model_for("other", SOL), model_of_call("other", SOL)))
+    finally:
+        os.environ.pop("RM_CODEX_KIND", None)
     try:
         # no stop stands in the temp store: a non-art call goes, on the model it was given
         check(model_of_call("other", SOL) == SOL, "agent_runner: a non-art call keeps the model it was given (the floor)",
@@ -219,6 +254,17 @@ MUTANTS = [
     ("the climb gets the art model", "rimflow/effort.py",
      '"codex": {"family": "gpt-6.2-sol", "start": "high", "top": "xhigh", "model": "gpt-6.2-sol"},',
      '"codex": {"family": "gpt-6.3-astra", "start": "high", "top": "xhigh", "model": "gpt-6.3-astra"},'),
+    ("the reader swallows RoleUnreadable", "rimflow/codex_art_model.py",
+     "    return RM.model(ROLE, p)",
+     "    try:\n        return RM.model(ROLE, p)\n    except RM.RoleUnreadable:\n        return None"),
+    ("imagecall swallows RoleUnreadable", "Utils/artpipe/imagecall.py",
+     '    cmd += ["--model", codex_art_model.art_model()]',
+     '    try:\n        cmd += ["--model", codex_art_model.art_model()]\n    except Exception:\n        pass'),
+    ("model_for returns the job's own model", "rimflow/codex_art_model.py",
+     "    return art_model(p) if is_art(kind) else model", "    return model"),
+    ("is_art lets $RM_CODEX_KIND override an explicit kind", "rimflow/codex_art_model.py",
+     '    return str(kind or os.environ.get("RM_CODEX_KIND") or "").strip().lower() == KIND',
+     '    return str(os.environ.get("RM_CODEX_KIND") or kind or "").strip().lower() == KIND'),
 ]
 
 
