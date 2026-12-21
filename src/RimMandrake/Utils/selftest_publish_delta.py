@@ -616,9 +616,10 @@ def t_footer_lands_pipeline_code_once():
 def t_a_form_red_the_commit_caused_is_handed_back():
     form_red_handback({"form": True})
     form_red_handback({"form_diagnostic": r"^NEW src/"}, clean_origin_only=True)
+    form_red_handback({"form": True}, mechanical=True)
 
 
-def form_red_handback(form_fields, *, clean_origin_only=False):
+def form_red_handback(form_fields, *, clean_origin_only=False, mechanical=False):
     form_lint = (
         "from pathlib import Path\n"
         "import sys\n"
@@ -660,6 +661,18 @@ def form_red_handback(form_fields, *, clean_origin_only=False):
         up = fixtures.head_of(bare, "main")
         before = fixtures.head_of(work)
         fixtures.script(work, "src/bad.py", "BAD_FORM = 1\n")
+        if mechanical:
+            def regenerate(tree, _output):
+                fixtures.script(tree, "src/bad.py", "GOOD = 1\n")
+                return ["src/bad.py"]
+
+            with patch.dict(P.MECHANICAL, {"form_lint.py": regenerate}):
+                error, log = fixtures.publish_call(work, ["src/bad.py"])
+            assert error is None and "PUBLISHED " in log and "FORM REPAIRED:" in log, (error, log)
+            assert fixtures.head_of(bare, "main") != up, log
+            assert P.out(bare, "show", "main:src/bad.py") == "GOOD = 1", log
+            return
+
         error, log = fixtures.publish_call(work, ["src/bad.py"])
         assert error and "form_lint.py" in error and "NEW src/bad.py:1 planted form fault" in error, (error, log)
         assert "fix the form fault" in error and "a fault of form" in error, (error, log)

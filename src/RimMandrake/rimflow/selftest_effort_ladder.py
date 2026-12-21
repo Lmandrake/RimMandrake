@@ -68,8 +68,10 @@ def t_one_table_fable_low_others_high():
           {"default", "sonnet", "opus", "fable"} <= set(EF.EFFORT) and not EF.check_table())
     check("a table with medium for Opus is refused by name", any("medium" in x for x in EF.check_table({"default": "high",
                                                                                                     "opus": "medium"})))
-    check("a floor of Opus, Sonnet or the default under high is refused (the card of 2026-11-25 stands for them)",
-          any("floor" in x for x in EF.check_table(floors=dict(EF.FLOORS, sonnet="medium"))))
+    for tier in ("opus", "sonnet", "default"):
+        faults = EF.check_table(floors=dict(EF.FLOORS, **{tier: "medium"}))
+        check("a floor below high is refused for %s" % tier,
+              any(fault.startswith(tier + ":") and "floor" in fault for fault in faults), faults)
     check("a call at medium or low for Opus, Sonnet or no tier is refused",
           raises(lambda: EF.effort_args("opus", "medium")) and raises(lambda: EF.level("sonnet", "low"))
           and raises(lambda: EF.level(None, "low")) and raises(lambda: EF.level(None, "turbo")))

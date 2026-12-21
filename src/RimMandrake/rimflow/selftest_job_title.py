@@ -87,9 +87,11 @@ def t_a_bad_title_is_repaired_and_the_job_starts():
 def t_title_args_are_the_name_flag():
     got, _ = quiet(JT.title_args, "Prose check", "debug_process.md")
     check("title_args is [--name, the title]", got == ["--name", "Prose check: debug_process.md"], got)
-    expected, _ = quiet(JT.title, "Prose check", "a.md")
-    got, _ = quiet(JT.title_args, "Prose check", "a.md")
-    check("title_args returns exactly the repair from title", got == ["--name", expected], got)
+    got, err = quiet(JT.title_args, "rm-gprose", "fa2hzck-82")
+    check("title_args returns --name and a repaired title for rejected parts",
+          len(got) == 2 and got[0] == "--name" and not JT.faults(got[1]), got)
+    check("title_args emits the repair note", err.count("\n") == 1 and "NOTE:" in err, err)
+
 
 
 def t_folders_are_named_in_words():
