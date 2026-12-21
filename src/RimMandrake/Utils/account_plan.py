@@ -2144,12 +2144,30 @@ def can_use(plan, f, a, carried=False):
     return NO, "NO: %s has %s%% left, at or under its %s%% line%s" % (a, g(r["left"]), g(rl["line"]), tail)
 
 
-def meter_answer(a, now=None, slow=False, points=None, plan=None):
+def codex_stop_answer(a, kind=None):
+    """-> (NO, one line) when a Temporary Stop holds Codex for a job of `kind` (default $RM_CODEX_KIND, else `other`), else
+    None. His order of 2026-12-20 (S20261221T065703Z-a67b): Codex is for art generation only; the stop is `pipe off all
+    --provider codex --except-kind art` and rimflow/codex_art_only.py reads it. Every program that asks whether a job
+    may go to Codex asks here, so a route that would have picked Codex reads NO and picks another provider."""
+    if a != "codex":
+        return None
+    rf = str(HERE.parent / "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import codex_art_only
+    held = codex_art_only.refusal(kind)
+    return (NO, "NO: " + held) if held else None
+
+
+def meter_answer(a, now=None, slow=False, points=None, plan=None, kind=None):
     """`./acct can-use <a meter account>` for a program (Codex's door, the allocator's advice line). -> (OK | NO |
     COULD_NOT_LOOK, one line). slow: read the meter now (about 2 s); else the last timed pass's reading, which is could
     not look once it is older than NOTICE_FRESH_S. points: Codex's meter as its caller just read it
     (agent_runner.quota_gate), judged as given. No plan file is could not look: a caller then sends its job."""
     now = clock() if now is None else now
+    held = codex_stop_answer(a, kind)
+    if held:
+        return held
     if plan is None:
         plan, why = load_plan()
         if plan is None:
@@ -3659,6 +3677,8 @@ def parser():
     p = sub.add_parser("can-use", help="may a job go to this account now; with no account: may a new run start here")
     p.add_argument("account", nargs="?")
     p.add_argument("--carried", action="store_true", help="the run is a continuation of a live run")
+    p.add_argument("--kind", choices=("art", "design", "pipeline", "other"),
+                   help="the kind of job, for a Temporary Stop that holds Codex for some kinds only (default other)")
     p = sub.add_parser("account", parents=[who], help="add a meter account (a pool our work spends, paced by its "
                        "leave line); Claude accounts come from the account switcher")
     p.add_argument("act", choices=("add", "lend", "unlend"), help="add a meter account; lend|unlend: mark an account "
@@ -3861,7 +3881,7 @@ def run(argv) -> int:
         return rc
     if a.cmd == "can-use":
         if dig(plan, "accounts.%s.kind" % a.account) == "meter":
-            rc, text = meter_answer(a.account, now=now, slow=True, plan=plan)
+            rc, text = meter_answer(a.account, now=now, slow=True, plan=plan, kind=a.kind)
         else:
             rc, text = can_use(plan, gather(now), a.account, a.carried)
         print(text)

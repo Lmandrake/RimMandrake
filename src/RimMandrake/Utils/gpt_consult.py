@@ -149,11 +149,14 @@ def main(argv=None):
                                      "<EVENTS>.meta.json naming the job dir and home")
     ap.add_argument("--required", help="the rule that requires this review round: recorded with a refusal. It does "
                                        "not pass Codex's leave line; ./acct line codex changes that line")
+    ap.add_argument("--kind", choices=("art", "design", "pipeline", "other"),
+                    help="the kind of job (default $RM_CODEX_KIND, else other): while Codex is held for art generation "
+                         "only (pipe off all --provider codex --except-kind art), only --kind art is sent")
     a = ap.parse_args(argv)
     side = door.resolve_side(a.codex or os.environ.get("RM_CODEX_SIDE") or None)
     if a.round is not None and not ROUND_RE.match(a.round):
         ap.error("--round %r: 1-80 chars of A-Z a-z 0-9 _ . : - (starting alphanumeric)" % a.round)
-    refused = codex_advice.gate("gpt_consult", a.required)
+    refused = codex_advice.gate("gpt_consult", a.required, kind=a.kind)
     if refused:
         verdict("LEAVE_LINE", refused)
         return refused

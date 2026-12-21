@@ -309,7 +309,13 @@ def build_prompt(lines, path):
 # ------------------------------------------------------------------------------------------------ the gate
 
 def can_use(reader):
-    """-> (yes, the plan's line). The account plan decides; a plan that cannot be read is a no (a wait)."""
+    """-> (yes, the plan's line). The account plan decides; a plan that cannot be read is a no (a wait). A GPT reading is
+    no art: while Codex is held for art generation only (his order of 2026-12-20), the answer is no and the scan waits."""
+    if reader == "gpt":
+        import codex_art_only
+        held = codex_art_only.refusal("other")
+        if held:
+            return False, held
     try:
         p = subprocess.run([os.path.join(REPO, "acct"), "can-use", ACCOUNT[reader]], capture_output=True, text=True,
                            timeout=300, cwd=REPO)

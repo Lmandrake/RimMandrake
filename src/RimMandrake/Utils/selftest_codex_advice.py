@@ -132,11 +132,14 @@ check("an unread meter: COULD NOT LOOK is said, and the job is sent", rc == "STA
 db_file = TMP / "control.db"
 kept = db_file.read_bytes()
 db_file.unlink()
+rc, err = consult("--kind", "art")
+check("no control store: COULD NOT LOOK is said, and an art job is sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
 rc, err = consult()
-check("no control store: COULD NOT LOOK is said, and the job is sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
+check("no control store: a non-art job is refused, naming the stop it could not read (the art-only order of 2026-12-20)",
+      rc == CA.EXIT_LINE and "COULD NOT LOOK at the Codex stop" in err, (rc, err))
 db_file.write_text("{broken")
-rc, err = consult()
-check("a corrupt control store: COULD NOT LOOK, sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
+rc, err = consult("--kind", "art")
+check("a corrupt control store: COULD NOT LOOK, an art job is sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
 db_file.write_bytes(kept)
 codex(LINE - 5)
 saved_dir = os.environ.pop("RM_ACCOUNT_PLAN_DIR")

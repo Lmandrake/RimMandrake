@@ -102,7 +102,7 @@ def main():
        "its code is one of the named ones (got %d)" % r.returncode)
 
     # ---- leave-line refusal (exit 4) and retired Windows route (exit 22) still end with VERDICT= ---
-    def _gate_refuses(caller, req=None):
+    def _gate_refuses(caller, req=None, **_):
         print("REFUSED (Codex at its leave line): stub", file=sys.stderr)
         return 4
 

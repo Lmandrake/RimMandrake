@@ -840,12 +840,31 @@ def run_provider(spec):
     return "gemini" if provider == "agy" else provider or "claude"
 
 
+# A provider stop that names kinds it lets through (`pipe off all --provider codex --except-kind art`: his order of
+# 2026-12-20, S20261221T065703Z-a67b, Codex is for art generation only). A job carries its kind: JOB_KINDS. The kind of
+# a launch spec is its `work` (art | design | pipeline) or, for the Codex door's direct callers, the kind the caller
+# declares (codex_art_only.kind_of); a job that declares none is `other` and the stop holds it.
+JOB_KINDS = ("art", "design", "pipeline", "other")
+
+
+def spec_kind(spec):
+    """-> the kind of a job: its `work` when that is a kind, else `other`. Pure."""
+    w = str((spec or {}).get("kind") or (spec or {}).get("work") or "").strip().lower()
+    return w if w in JOB_KINDS else "other"
+
+
+def except_kind_passes(r, spec):
+    """-> True when provider-stop row `r` names the kind of `spec` among the kinds it lets through. Pure."""
+    kinds = _extra(r).get("except_kind")
+    return isinstance(kinds, list) and spec_kind(spec) in kinds
+
+
 def run_passes(r, spec):
     """-> True when an allowance of the run lets it through switch row `r` (design-only, zero-token cert_rerun on a
     mod switched OFF, the Conductor's despite_off, an ordered fix, or a despite_hold on its own game). Pure."""
     provider = _extra(r).get("provider")
     return ((r["layer"] == "control" and provider in ("claude", "codex", "gemini")
-             and provider != run_provider(spec))
+             and (provider != run_provider(spec) or except_kind_passes(r, spec)))
             or design_passes(r, spec) or cert_rerun_passes(r, spec)
             or despite_off_passes(r, spec) or ordered_fix_passes(r, spec) or despite_hold_passes(r, spec))
 
@@ -1043,6 +1062,8 @@ def describe(r):
     ok = "; its Designer runs (design text only)" if _extra(r).get("design_ok") else ""
     if _extra(r).get("provider"):
         ok += "; provider=%s" % _extra(r)["provider"]
+        if _extra(r).get("except_kind"):
+            ok += ", except kind %s" % "/".join(_extra(r)["except_kind"])
     return "OFF (%s, act %s at %s%s%s): %s" % (sc, r["act"], r["at_pacific"], until, ok, r["why"])
 
 
@@ -1113,6 +1134,11 @@ def switch(scope, off, why, layer="control", until=None, said=None, owner_said=N
         raise Refused("his hold carries his words (--owner-said)")
     if extra and "provider" in extra and extra["provider"] not in ("claude", "codex", "gemini"):
         raise Refused("switch provider must be claude, codex or gemini")
+    if extra and "except_kind" in extra:
+        kinds = extra["except_kind"]
+        if not (extra.get("provider") and isinstance(kinds, list) and kinds
+                and all(isinstance(k, str) and k in JOB_KINDS for k in kinds)):
+            raise Refused("--except-kind needs --provider and names kinds from %s" % ", ".join(JOB_KINDS))
     try:
         res = _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra,
                       expect_act)
@@ -4241,7 +4267,7 @@ def _switches_of_copy(now):
         cls = {}
         try:        # the class of the row (temporary_stop.py): a Temporary Stop or a standing hold
             raw = json.loads(s.get("extra") or "{}") if not isinstance(s.get("extra"), dict) else s["extra"]
-            cls = {k: raw[k] for k in ("temporary_stop", "standing", "provider")     # provider: run_passes reads it
+            cls = {k: raw[k] for k in ("temporary_stop", "standing", "provider", "except_kind")     # provider, except_kind: run_passes reads them
                    if isinstance(raw, dict) and raw.get(k)}
         except (ValueError, TypeError):
             pass
@@ -4754,6 +4780,10 @@ def cmd_switch(o, off, p=None, now=None):
     extra, rec, missing = None, None, []
     if off and getattr(o, "provider", None):
         extra = {"provider": o.provider}
+        if getattr(o, "except_kind", None):
+            extra["except_kind"] = [k.strip() for k in o.except_kind.split(",") if k.strip()]
+    elif off and getattr(o, "except_kind", None):
+        raise Refused("--except-kind needs --provider (it names the kinds of that provider's jobs that the stop lets through)")
     if off and getattr(o, "end", None):     # its end condition: the Maturation tick lifts the off when it reads true
         import pipe_off_end as POE
         try:
@@ -5211,6 +5241,10 @@ def main(argv=None):
         if v == "off":
             p.add_argument("--provider", choices=("claude", "codex", "gemini"),
                            help="hold only this model provider; omitted holds every provider")
+            p.add_argument("--except-kind", dest="except_kind",
+                           help="with --provider: the job kinds the stop lets through, comma-separated from "
+                                "art,design,pipeline,other (Codex is for art generation only: --provider codex "
+                                "--except-kind art)")
             p.add_argument("--what", help="what it bans (default: new starts on the targets)")
             p.add_argument("--until", help="the expected end: an event, or a date (YYYY-MM-DD HH:MM Pacific) that "
                                            "reads DUE when it passes")

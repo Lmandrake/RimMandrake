@@ -11,6 +11,9 @@ does not reroute.
   LINE         Codex is at or under its line: every call is refused with that line, exit 4, and the refusal is
                appended to <ops watch dir>/codex_refusals.jsonl. A call marked required is refused too: the line is the
                owner's reserve, and one command of his or the Conductor's changes it
+  STOP         a Temporary Stop holds Codex for the job's kind (`pipe off all --provider codex --except-kind art`: his order
+               of 2026-12-20, Codex is for art generation only; rimflow/codex_art_only.py reads it): the job is refused
+               with exit 4 as at the line, and the caller takes another provider. An art job is never stopped by it
   UNMEASURED   the plan or the meter could not be read: the call runs, and the gate says COULD NOT LOOK
 
     python3 src/RimMandrake/Utils/codex_advice.py            # print the advice line
@@ -33,14 +36,28 @@ EXIT_LINE = 4       # art_eval/runner.py reads 4 as "refused before Codex ran"
 EXIT_HOLD = EXIT_LINE
 
 
-def advice(now=None, slow=True) -> dict:
-    """-> {"state": OK|LINE|UNMEASURED, "why": the plan's one line}. slow: read Codex's meter now (about 2 s)."""
+def _stop(kind, now=None):
+    """-> the refusal line of a Codex stop for a job of `kind`, or None."""
+    rf = str(HERE.parent / "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import codex_art_only
+    return codex_art_only.refusal(kind, now=now)
+
+
+def advice(now=None, slow=True, kind=None) -> dict:
+    """-> {"state": OK|LINE|STOP|UNMEASURED, "why": the plan's one line}. slow: read Codex's meter now (about 2 s).
+    kind: the job's kind (control.JOB_KINDS; default $RM_CODEX_KIND, else `other`): a Temporary Stop on Codex that does not
+    name the kind answers STOP before the plan is asked."""
+    held = _stop(kind, now)
+    if held:
+        return {"state": "STOP", "why": held}
     if os.environ.get("RM_UNDER_SELFTEST") and not os.environ.get("RM_ACCOUNT_PLAN_DIR"):
         # a test child (run_selftests marks every one) never inherits a refusal from the live machine: a stubbed Codex
         # spends no quota. A test of the gate itself names its own plan folder.
         return {"state": "UNMEASURED", "why": "selftest child: the live account plan is not read"}
     try:
-        rc, line = AP.meter_answer("codex", now, slow=slow)
+        rc, line = AP.meter_answer("codex", now, slow=slow, kind=kind or "art")
     except Exception as e:  # noqa: BLE001  a gate that broke is could not look, by name
         return {"state": "UNMEASURED", "why": "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)}
     return {"state": {AP.OK: "OK", AP.NO: "LINE"}.get(rc, "UNMEASURED"), "why": line}
@@ -61,10 +78,17 @@ def _record(adv, caller, required):
         print("codex_advice: could not append the refusal to %s: %s" % (refusals_path(), e), file=sys.stderr)
 
 
-def gate(caller: str, required: str | None = None, adv: dict | None = None) -> int:
-    """0 = go. Otherwise the exit code the caller returns; the refusal is printed and recorded."""
+def gate(caller: str, required: str | None = None, adv: dict | None = None, kind: str | None = None) -> int:
+    """0 = go. Otherwise the exit code the caller returns; the refusal is printed and recorded. kind: the job's kind
+    (art for a picture or its judging; default $RM_CODEX_KIND, else other)."""
     required = (required or os.environ.get("RM_CODEX_REQUIRED") or "").strip() or None
-    adv = adv or advice()
+    adv = adv or advice(kind=kind)
+    if adv["state"] == "STOP":
+        print("REFUSED (Codex is held): %s. %s sends no Codex job%s; the caller's other provider takes it. This refusal "
+              "is in %s." % (adv["why"], caller, " (marked required: %s; the stop binds it too)" % required
+                             if required else "", refusals_path()), file=sys.stderr)
+        _record(adv, caller, required)
+        return EXIT_LINE
     if adv["state"] == "LINE":
         print("REFUSED (Codex at its leave line): %s. %s sends no Codex job%s; no Claude fallback. The line is a step "
               "of the account plan: `./acct line codex <percent> --until-reset --why \"...\"` changes it. This refusal "

@@ -383,6 +383,19 @@ def resolve(kind, cfg=None, mod=None, *, table=None):
       2. Stage fallback setting in `cfg` (e.g. `build_provider`, `steward_provider`, `blind_provider`, `in_game_provider`)
       3. 'claude'
     """
+    chosen = _chosen(kind, cfg, mod, table)
+    if chosen == "codex":
+        # his order of 2026-12-20: Codex is for art generation only; no launch kind here makes art, so a stop on Codex
+        # that does not name `other` sends the launch to Claude (or the first other provider the kind lists)
+        import codex_art_only
+        if codex_art_only.refusal("other"):
+            provs = tuple(LAUNCH_KINDS[kind].get("providers") or ())
+            return "claude" if (not provs or "claude" in provs) else next(
+                (p for p in provs if p != "codex"), DEFAULT_PROVIDER)
+    return chosen
+
+
+def _chosen(kind, cfg, mod, table):
     spec = LAUNCH_KINDS.get(kind)
     if spec is None:
         raise KeyError("unknown launch kind %r" % (kind,))

@@ -634,7 +634,7 @@ def codex_use(now):
     codex_advice's gate."""
     try:
         import account_plan as AP
-        rc, line = AP.meter_answer("codex", now)
+        rc, line = AP.meter_answer("codex", now, kind="art")     # the leave line only; each start asks its own kind
     except Exception as e:  # noqa: BLE001
         return "UNMEASURED", "COULD NOT LOOK: %s: %s" % (type(e).__name__, e)
     return {AP.OK: "OK", AP.NO: "LINE"}.get(rc, "UNMEASURED"), line

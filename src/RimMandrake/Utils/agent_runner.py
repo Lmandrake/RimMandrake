@@ -72,7 +72,7 @@ class AtLine(Refused):
         self.points = points
 
 
-def plan_answer(points):
+def plan_answer(points, kind=None):
     """-> (account_plan OK | NO | COULD_NOT_LOOK, one line): the account plan's answer to `./acct can-use codex` on this
     reading. The Codex leave line has one home, a step of the account plan (`./acct line codex N --until-reset --why
     "..."`); this gate holds no number of its own. A test child that names no plan folder of its own never reads the
@@ -81,16 +81,33 @@ def plan_answer(points):
     if os.environ.get("RM_UNDER_SELFTEST") and not os.environ.get("RM_ACCOUNT_PLAN_DIR"):
         return AP.COULD_NOT_LOOK, "COULD NOT LOOK: selftest child: the live account plan is not read"
     try:
-        return AP.meter_answer("codex", points=points)
+        return AP.meter_answer("codex", points=points, kind=kind or "art")     # the stop was asked by stop_gate
     except Exception as e:  # noqa: BLE001  a plan that broke is could not look, by name
         return AP.COULD_NOT_LOOK, "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)
 
 
-def quota_gate(points=None, probe=None, reader=None, answer=None):
-    """probe/reader/answer are injectable. The default probe fires only when the gate read the meter itself (points
+class Held(Refused):
+    """A Temporary Stop holds Codex for this kind of job (rimflow/codex_art_only.py): no job of the kind is sent."""
+
+
+def stop_gate(kind=None):
+    """Raises Held when a Temporary Stop on Codex does not name `kind` (default $RM_CODEX_KIND, else `other`); the stop is
+    his order of 2026-12-20: Codex is for art generation only. The caller's other provider takes the job."""
+    rf = str(Path(__file__).resolve().parents[1] / "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import codex_art_only
+    why = codex_art_only.refusal(kind)
+    if why:
+        raise Held(why)
+
+
+def quota_gate(points=None, probe=None, reader=None, answer=None, kind=None):
+    """kind: the job's kind (stop_gate). probe/reader/answer are injectable. The default probe fires only when the gate read the meter itself (points
     None) or the caller passed a probe; a caller-supplied snapshot is otherwise judged as given. At most one probe.
     answer(points) -> (rc, line): the plan's answer (plan_answer). At or under the plan's line: AtLine. A plan that
     cannot be read: the call runs and stderr says COULD NOT LOOK (codex_advice.gate, the one rule for Codex callers)."""
+    stop_gate(kind)
     reader = reader or _read_meter
     from_meter = points is None
     if from_meter:
@@ -204,7 +221,7 @@ def usage_of_files(spend, events, home=None):
 
 
 def run(cwd, prompt, result, events, spend, *, model=None, effort=None, sandbox=None, timeout=7200, call=None,
-        meter=None, agent=None, codex_home=None):
+        meter=None, agent=None, codex_home=None, kind=None):
     """Always persist a runner-specific spend/result envelope, including refused runs.
 
     The events file streams during the run; `result` gets the last message only of a run that answered. The envelope
@@ -217,7 +234,7 @@ def run(cwd, prompt, result, events, spend, *, model=None, effort=None, sandbox=
     answer, error, read_result, rc = "", None, None, 1
     try:
         result.unlink(missing_ok=True)              # a result of an earlier run is never this run's answer
-        rec["quota"] = quota_gate(meter)
+        rec["quota"] = quota_gate(meter, kind=kind)
         if agent:
             p = cwd / ".claude/agents" / (agent + ".md")
             prompt = p.read_text(encoding="utf-8") + "\n\n" + prompt

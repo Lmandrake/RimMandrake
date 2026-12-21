@@ -131,7 +131,8 @@ def call_gpt(prompt: str, images: list, workdir: Path, timeout: int = 900,
     pf.write_text(prompt)
     out = workdir / "gpt_answer.md"
     out.unlink(missing_ok=True)   # a reply left by an earlier attempt must never be read as this one's
-    cmd = [sys.executable, str(GPT_CONSULT), "--prompt-file", str(pf), "--out", str(out), "--timeout", str(timeout)]
+    cmd = [sys.executable, str(GPT_CONSULT), "--prompt-file", str(pf), "--out", str(out), "--timeout", str(timeout),
+           "--kind", "art"]       # a look at a picture is art work: a Codex stop that spares art only lets it through
     if required:
         cmd += ["--required", required]
     for im in images:

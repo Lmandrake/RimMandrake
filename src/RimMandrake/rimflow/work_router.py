@@ -1065,6 +1065,34 @@ ORDER_OUT_HOURS = 24
 ORDER_PROVIDERS = ("codex", "gemini")
 
 
+def offer_kind(offer):
+    """-> the kind of job an offer is for a provider stop that names kinds (control.JOB_KINDS): `art` for picture work, its
+    `work` when that is a kind, else `other`. Pure."""
+    if _is_art_job(offer):
+        return "art"
+    w = str(offer.get("work") or "").strip().lower()
+    return w if w in ("design", "pipeline") else "other"
+
+
+def codex_stop_of(snapshot):
+    """-> {act, why, except_kind} of the Temporary Stop that holds Codex (his order of 2026-12-20: Codex is for art
+    generation only; codex_art_only.py), as the snapshot carries it or the control store holds it now; None when none
+    stands or the store cannot be read (the launcher and every Codex door ask the store again and refuse there)."""
+    if "codex_stop" in snapshot:
+        return snapshot["codex_stop"] or None
+    try:
+        import codex_art_only
+        return codex_art_only.stop_row()
+    except Exception:  # noqa: BLE001 - the router places work; admission is the gate that refuses it
+        return None
+
+
+def codex_stop_for(offer, snapshot):
+    """-> the Codex stop (codex_stop_of) when it holds this offer's kind of job, else None. Pure but for that read."""
+    stop = codex_stop_of(snapshot)
+    return stop if stop and offer_kind(offer) not in (stop.get("except_kind") or ()) else None
+
+
 def provider_out(snapshot, provider):
     """-> {provider, left, line, reset, hours} when the account of `provider` (codex, gemini) is MEASURED, fresh, at or
     under its line, and resets more than ORDER_OUT_HOURS ahead; else None. An unmeasured, stale or passed-reset meter is
@@ -1575,6 +1603,16 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
     if order_left:      # a preference whose provider is out: the ticket is placed as if it carried no mark
         offer = dict(offer, provider_order=None, **({"codex_only": False} if "codex_only" in offer else {}))
         ordered = None
+    cstop = codex_stop_for(offer, snapshot)
+    if cstop:           # his order of 2026-12-20: Codex is for art generation only; any other job goes to Claude or Gemini
+        if ordered == "codex" or offer.get("codex_only"):
+            offer = dict(offer, provider_order=None, **({"codex_only": False} if "codex_only" in offer else {}))
+            ordered = None
+        if keep_model and stated_model_prov == "codex":
+            offer = dict(offer, keep_model=False, model=None)
+            offer_model, keep_model, stated_model_prov = None, False, None
+        codex = dict(codex, stopped="Codex is held for %s jobs only (stop %s)" % (
+            "/".join(cstop.get("except_kind") or ()) or "no kind of", cstop.get("act") or "-"))
 
     if offer.get("owner_hold"):
         route["held"] = True
@@ -2230,6 +2268,8 @@ def plan(snapshot, *, group_bundles=False, apply_starts=False):
 
 
 def codex_block(meter, host, slots, offline):
+    if meter.get("stopped"):
+        return meter["stopped"]
     if not offline:
         return "a Codex host that fits its work"
     if meter.get("stale") or not number(meter.get("left")):

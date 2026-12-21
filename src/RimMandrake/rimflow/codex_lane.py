@@ -17,6 +17,7 @@ selftest_codex_lane.py; settings: the `codex_lane` block of list_dispatch.json. 
     exit 0 done; 2 could not look; 4 refused (Codex at its leave line)
 """
 import argparse
+import contextlib
 import fcntl
 import json
 import os
@@ -235,12 +236,26 @@ def share(adv, label="Codex"):
         return True, adv.get("why") or "%s is over its line" % label
     if st == "LINE":
         return False, "%s is at its leave line: %s" % (label, adv.get("why") or "")
+    if st == "STOP":      # a Temporary Stop holds Codex for this kind of job (codex_art_only.py): another provider takes it
+        return False, "%s is held for another kind of job: %s" % (label, adv.get("why") or "")
     return False, "COULD NOT LOOK at %s's leave line: %s" % (label, (adv or {}).get("why") or "no advice")
 
 
-def read_advice():
+def read_advice(kind=None):
+    """codex_advice.advice() for a job of `kind` (default: the plain leave line, asked for art, which a Codex stop never holds)."""
     import codex_advice
-    return codex_advice.advice()
+    return codex_advice.advice(kind=kind or "art")
+
+
+def item_kind(item):
+    """-> the kind of Codex job a ticket or job is: `art` for graphics work, else `other` (control.JOB_KINDS). Pure."""
+    return "art" if graphics(item) else "other"
+
+
+def read_item_advice(item):
+    """The Codex door's answer for this ticket's kind of job: a Codex stop that spares art only (codex_art_only.py) is
+    read here, never in the lane's own leave-line reading (read_advice), which keeps running art jobs thawed."""
+    return read_advice(item_kind(item))
 
 
 def reading_stale():
@@ -1462,7 +1477,7 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
         if any(r["item"] == iid and r["status"] == "running" for r in records):
             why = "another whole job is running this ticket"
     if not why and provider == "codex":
-        allowed, reason = share((fx.get("codex_advice") or read_advice)())
+        allowed, reason = share((fx.get("codex_advice") or (lambda: read_item_advice(item)))())
         if not allowed:
             why = reason
     elif not why and provider == "gemini":
@@ -2684,7 +2699,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
             if over:
                 return refuse(why)
         if provider == "codex":
-            allowed, share_why = share((fx.get("codex_advice") or read_advice)())
+            allowed, share_why = share((fx.get("codex_advice") or (lambda: read_item_advice(item)))())
             if not allowed:
                 return refuse(share_why)
         out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": "whole item sent by hand"}],
@@ -2974,9 +2989,25 @@ def job_sandbox(job_dir):
     return name
 
 
+@contextlib.contextmanager
+def kind_env(kind):
+    """$RM_CODEX_KIND is `kind` inside the block: the Codex stop that spares art only reads the job's kind there
+    (codex_art_only.kind_of), from the door's callers that take no kind argument."""
+    old = os.environ.get("RM_CODEX_KIND")
+    os.environ["RM_CODEX_KIND"] = kind
+    try:
+        yield
+    finally:
+        if old is None:
+            os.environ.pop("RM_CODEX_KIND", None)
+        else:
+            os.environ["RM_CODEX_KIND"] = old
+
+
 def run_codex(cwd, prompt, result, events, spend, sandbox=None, **options):
     import agent_runner as AR
     effort = options.pop("effort", None) or "high"      # a climb's step names its effort (effort.py)
+    # the job's kind rides in $RM_CODEX_KIND (work() sets it): a Codex stop that spares art only reads it in AR.quota_gate
     return AR.run(cwd, prompt, result, events, spend, sandbox=sandbox or "workspace-write", effort=effort, **options)
 
 
@@ -2994,14 +3025,15 @@ def note(iid, text):
     return r.returncode
 
 
-def gate():
+def gate(kind=None):
     """0 = go. Codex over its leave line goes; at the line the plan's gate refuses and records it (exit 4); a line that
-    cannot be read sends nothing here (exit 2): the lane is a bulk sender, and a blind meter could spend his share."""
+    cannot be read sends nothing here (exit 2): the lane is a bulk sender, and a blind meter could spend his share.
+    kind: the job's kind (item_kind): a Codex stop that spares art only refuses any other (exit 4)."""
     import codex_advice
-    adv = codex_advice.advice()
+    adv = codex_advice.advice(kind=kind) if kind else codex_advice.advice()
     if adv["state"] == "OK":
         return 0
-    if adv["state"] == "LINE":
+    if adv["state"] in ("LINE", "STOP"):
         return codex_advice.gate("codex_lane", adv=adv)
     print("[codex_lane] %s: no Codex job is sent" % adv.get("why"), file=sys.stderr)
     return 2
@@ -3060,9 +3092,9 @@ def work(job_dir, fx=None):
 
         os.environ["RM_ACCOUNT_PLAN_DIR"] = os.path.join(job_dir, "account-plan")
         account_plan.write_atomic(Path(os.environ["RM_ACCOUNT_PLAN_DIR"], "plan.json"), job["policy"])
-    if job.get("provider") != "gemini" and (fx.get("gate") or gate)():
+    if job.get("provider") != "gemini" and (fx.get("gate") or (lambda: gate(item_kind(job))))():
         return done("queued" if job.get("direct") else "void",
-                    "refused before Codex ran: Codex is at its leave line (his share of the week)",
+                    "refused before Codex ran: Codex is at its leave line (his share of the week) or held for art only",
                     refused=True)
     if job.get("check_first"):
         from whole_jobs import refusal
@@ -3147,9 +3179,10 @@ def work(job_dir, fx=None):
         if job.get("effort"):
             options["effort"] = job["effort"]
         try:
-            r = (fx.get("codex") or run_codex)(clone, codex_prompt(job, clone, job_dir), os.path.join(job_dir, "answer.md"),
-                                               os.path.join(job_dir, "events.jsonl"), os.path.join(job_dir, "spend.json"),
-                                               **options)
+            with kind_env(item_kind(job)):
+                r = (fx.get("codex") or run_codex)(clone, codex_prompt(job, clone, job_dir), os.path.join(job_dir, "answer.md"),
+                                                   os.path.join(job_dir, "events.jsonl"), os.path.join(job_dir, "spend.json"),
+                                                   **options)
         except (OSError, subprocess.SubprocessError) as exc:
             _maybe_mark_route_down(job.get("host") or "Archmagi", "codex", "codex", str(exc), state="void",
                                    control_db=fx.get("control_db"), alarm_fn=fx.get("alarm_fn"))

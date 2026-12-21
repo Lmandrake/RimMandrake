@@ -46,6 +46,8 @@ _IMAGE = ("it draws a picture through codex_image.py; picture calls do not show 
 EXCUSED = {
     "rimflow/fresh_read_beside.py::read_with_codex": "its `codex exec fork --help` reads the help text: no model call; "
                                                      "its reads go through codex_call, which asks",
+    "rimflow/role_models.py::copies": "it reads source text for a (\"codex\", \"exec\") argv to name a missing -m: a pattern "
+                                      "it compares against, no argv it runs",
     "Utils/art/diagonal_front_back.py::draw": _IMAGE,
     "Utils/art/facing_regen.py::gen": _IMAGE,
     "Utils/mockups/messy_conduit/round5_art_jobs.py::run": "a person's one-off script of one mockup round; " + _IMAGE,
