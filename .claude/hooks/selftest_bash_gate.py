@@ -148,7 +148,15 @@ def fixture(root):
     put(root, ART, "another unledgered PNG change\n")
     put(root, "skills/trial/SKILL.md", "# An unwired skill\n")
     put(root, "design/trial.md", "Water is ~25% of tiles, accept 22-28%.\n")
-    (root / "src/RimMandrake/Utils").symlink_to(ROOT / "src/RimMandrake/Utils")
+    # Utils is linked entry by entry, but doc_roster.py is a copy: it finds its repo from its own resolved path, so a
+    # link would read the REAL design/INDEX.md and the queue_lint drift warning would follow the real repo's state.
+    utils = root / "src/RimMandrake/Utils"
+    utils.mkdir(parents=True, exist_ok=True)
+    for entry in (ROOT / "src/RimMandrake/Utils").iterdir():
+        if entry.name == "doc_roster.py":
+            (utils / entry.name).write_bytes(entry.read_bytes())
+        else:
+            (utils / entry.name).symlink_to(entry)
     (root / "src/RimMandrake/rimflow").symlink_to(ROOT / "src/RimMandrake/rimflow")
     put(root, "infrastructure/state/canon.yml", (ROOT / "infrastructure/state/canon.yml").read_text())
 

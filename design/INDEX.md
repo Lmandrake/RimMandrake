@@ -6,7 +6,7 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **3320 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **3926 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
@@ -21,6 +21,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `NAMING_SCHEME_PLAN.md` | The Three-Tier Naming Scheme — RimMandrake / RimStarWars / RimUtinni | ? live as the grammar |
 | `RIMPROPERTY_ANIMAL_THEFT_SPEC.md` | RimProperty animal theft — RIMPROPERTY_ANIMAL_THEFT_1 | — |
 | `RM_GRAFFITI_SCOPE_WIDENING.md` | RM Graffiti — widening the base mod: punk-urban marks and ideoligion sigils | ? ruled and built, 2026-09-24 — forks f1-f10 ruled 2026-10-09 by question card, every recommendation accepted (§7) · 📜 names a retired era |
+| `SOUND_ARCHIVE_LUKE_SOUNDS.md` | The owner's sound archive, `D:\Luke\sounds` (catalogued 2026-12-17) | — |
+| `SOUND_NEEDS_MASTER.md` | Sound needs: the master list (2026-12-17) | — |
 | `V2_DREAMS.md` | V2 — dreams and hopes | ☁ aspirational · 📜 names a retired era |
 | `mondayreviewitems.md` | mondayreviewitems — design questions waiting on the owner | — |
 
@@ -769,6 +771,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `concept_agent_gpt_review_2026-11-01.md` | Skeptical external review of the concept agent design (verbatim; not applied; the Conductor judges it) | 📜 names a retired era |
 | `concept_tree_schema.md` | The acceptance tree: file format (2026-11-01) | 📜 names a retired era |
 | `conductor_briefing_2026-10-28.md` | Conductor Briefing and the goodbye lifecycle | 📜 names a retired era |
+| `conductor_preferences.md` | Conductor preferences | — |
+| `control_rerun_utilitycreatures_2026-12-14.md` | Control rerun: UtilityCreatures 0.1.0's passed live tests, again on 2026-12-14 | — |
 | `convenience_replacements.md` | Convenience/automation mods: what we keep by building it ourselves | 📜 names a retired era |
 | `could_not_look_census_2026-12-13.md` | Why live checks came back "COULD NOT LOOK": a census of the rows, 2026-12-13 | — |
 | `creature_size_verdicts_2026-11-27.md` | Creature size verdicts: the animals drawn off vanilla's size curve | — |
@@ -917,6 +921,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `gss_gpt_source_read_prompt_2026-10-06.md` | GPT source read of Gimme Some Slack - prompt (2026-10-06) | — |
 | `gss_looks_prereview.md` | Gimme Some Slack: looks pre-review recipe (2026-10-06) | — |
 | `gss_offline_fuzz_B.md` | Gimme Some Slack offline fuzz - Approach B (2026-10-06) | — |
+| `gss_scene_sitting_2026-12-14.md` | GimmeSomeSlack 0.4.0: the six live scenarios staged and kept, 2026-12-14 | — |
 | `gss_ship_path_2026-10-22.md` | GimmeSomeSlack ship path — 2026-10-22 (FOUNDRY helper, offline) | 📜 names a retired era |
 | `hook_dispatcher_decision_2026-11-06.md` | One dispatcher per tool: measured, not built | — |
 | `hose_carry_design_2026-10-04.md` | Hose carry design — colonist-deployed flexible hose (FLOWWORKS_HOSE_DEPLOY_DRAG_1) | — |
@@ -931,6 +936,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `integration_phase_list.md` | What waits for the integration phase | — |
 | `jawa_scavenge_system_design_2026-10-03.md` | Jawa scavenging system: synthesis design (DRAFT for owner decisions) | 📜 names a retired era |
 | `jawa_scavenge_system_pitch_2026-10-03.md` | Jawa scavenging system: inventory and pitch (DRAFT, for owner cards) | 📜 names a retired era |
+| `judge_pedantry_decision_2026-12-15.md` | Decision on the twenty pedantry candidates | — |
+| `judge_pedantry_scan_2026-12-14.md` | Judge pedantry scan, 2026-12-14 | — |
+| `keeper_check_2026-12-14.md` | The keeper saves of seven mods, checked on 2026-12-14 | — |
 | `kinetic_blast_weapons_design_2026-10-06.md` | Kinetic blast weapons — design (KINETIC_BLAST_WEAPONS_1) | 📜 names a retired era |
 | `kinetic_blast_weapons_gpt_eval_2026-10-06.md` | — | — |
 | `kit_art_designs_2026-10-16.md` | Biome-sprint kit art: guessed designs, 2026-10-16 (FOUNDRY helper) | 📜 names a retired era |
@@ -951,6 +959,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `live_needs_enforce_evidence_2026-11-06.md` | LIVE_NEEDS_ENFORCE_ABSENCE_NOW_EXPLICIT: evidence (2026-11-06) | 📜 names a retired era |
 | `live_test_hang_runbook.md` | Live-test hang runbook | — |
 | `live_test_speed_assessment_2026-11-12.md` | Live-test speed: assessment and plan, 2026-11-12 | 📜 names a retired era |
+| `live_test_time_2026-12-14.md` | Where a live visit's wall time goes, and what was cut, 2026-12-14 | — |
+| `live_test_waste_review_2026-12-14.md` | Wasted time in the live test code: a deep check, 2026-12-14 | — |
+| `live_testing_failure_map_2026-12-14.md` | Where live testing fails, mod by mod (2026-12-14) | — |
 | `llm_ingame_wiring_spec.md` | The Oracle — in-game LLM wiring | ? spec — llm_ingame_wiring_1, bench 2026-08-31, green-lit by the user, verbatim |
 | `llm_stack_assessment.md` | llm_stack_assessment.md — how far the live LLM stack gets us |  |
 | `llm_voice_preauthoring.md` | llm_voice_preauthoring.md — paste-ready LLM voice prompts (RimAI + RimDialogue) |  |
@@ -962,6 +973,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `map_generator_chooser_spec.md` | Map generator v0 — the CHOOSER (spec) | — |
 | `map_generator_round4_options.md` | Map generator round 4 — the chooser, as OPTIONS (Fable design pass, not ruled) | 📜 names a retired era |
 | `mattpocock_design_suggestions.md` | Matt Pocock's design skills: what they do, what to keep | 📜 names a retired era |
+| `maturation_context.md` | Maturation Pipeline context (load only when you work on the Maturation Pipeline) | — |
 | `maturation_pipeline.md` | The Maturation Pipeline, as built | — |
 | `memory_clones_drives_2026-10-08.md` | Memory, clones, drives and configuration — audit and redesign (2026-10-08) | 📜 names a retired era |
 | `messy_conduit_design_2026-10-02.md` | Messy Conduit — design pass (2026-10-02) | — |
@@ -986,6 +998,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `mod_deepdive_yayo_full.md` | Yayo's Combat 3 — the full engine analysis | — |
 | `mod_definition_lessons_2026-11-02.md` | What three mods taught us about defining a mod (2026-11-02) — DRAFT | — |
 | `mod_description_designs_gpt_2026-11-02.md` | Mod description designs: GPT consult with web research (2026-11-02) | 📜 names a retired era |
+| `mod_testing_lessons.md` | What we learned about testing mods in the game (2026-12-14) | — |
 | `mod_validation_runner_spec.md` | modcheck — scripted mod-functionality validation (pre-playtest) | 📜 names a retired era |
 | `monitoring_concepts_2026-10-25.md` | RimMandrake monitoring concepts (2026-10-25) | 📜 names a retired era |
 | `music_protocol.md` | music_protocol.md — adding our own music to the gravship campaign |  |
@@ -995,6 +1008,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `natural_bodies_as_canals_gpt_review_2026-10-11.md` | — | — |
 | `next_bridge_runbook_2026-10-22.md` | Next bridge sitting: one runbook (written 2026-10-22, offline) | 📜 names a retired era |
 | `next_sprint_plan_2026-10-15.md` | Next sprint — replicate the ratchet across more biomes (BENCH, 2026-10-15) | 📜 names a retired era |
+| `next_version_design_questions_2026-12-14.md` | Next versions of three passed mods: your design questions | — |
 | `nine_voices_cast_bible.md` | The Nine Voices — cast bible for the thing in the walls | ? cast bible — nine_voices_cast_bible_1, bench 2026-08-31, green-lit by the user.
      supersedes llm_voice_preauthoring.md part a (the single cradle-mind persona), which r-w6
      invalidated. part b (dynamic jawaese) of that doc is untouched and still live.
@@ -1033,6 +1047,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `phase0_save_mutators_restore_NOTE.md` | Donor tile mutators stripped from the donor-free save — where to put them back | — |
 | `pipeline_diagnosis_20261116.md` | Why the mod pipeline keeps stopping: measured diagnosis, Mon 2026-11-16 | — |
 | `pipeline_interventions_census_2026-11-15.md` | Census: every time the Conductor stepped into the Maturation Pipeline | — |
+| `pipeline_joint_checks_census_2026-12-15.md` | Pipeline joint checks census, 2026-12-15: a Python check before and after each module | — |
 | `pipeline_launch_paths_census_2026-11-18.md` | Pipeline launch paths census, 2026-11-18 | — |
 | `pipeline_sleepers_census_2026-11-15.md` | Pipeline sleepers census, 2026-11-15 | 📜 names a retired era |
 | `pipeline_trial_counters_census_2026-11-18.md` | Every counter a Maturation Pipeline run can consume, and whether a system death spends it (2026-11-18) | — |
@@ -1055,6 +1070,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `production_system_map_2026-11-12.md` | The RimMandrake production system: a map, 2026-11-12 | 📜 names a retired era |
 | `pyrelands_ash_redesign_2026-10-12.md` | Pyrelands ground: deep ash everywhere, and the burn feeds the field (2026-10-12) | 📜 names a retired era |
 | `queue_judgment_2026-11-01.md` | Queue judgment, 1 November 2026 | 📜 names a retired era |
+| `quiet_enforcement_2026-12-14.md` | Quiet enforcement: no live test, staging or judge look runs on a map that is not quiet (2026-12-14) | — |
+| `quiet_scan_of_saved_maps_2026-12-14.md` | The quiet scan of the saved test maps (2026-12-14) | — |
 | `ratchet_workflow_and_token_burst_design_2026-10-11.md` | The ratchet workflow and the token burst to Wed 16:00 | 📜 names a retired era |
 | `reaction_mechanism_spec.md` | One reaction mechanism, four scales — spec | — |
 | `reel_fairlead_swivel_decision_2026-11-05.md` | Hose reel: payout guide (fairlead) and supply swivel — decided not needed (2026-11-05) | — |
@@ -1085,11 +1102,28 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `rot_northstar_bars_draft_2026-10-22.md` | The Rot: four north-star bars, drafted for the owner | 📜 names a retired era |
 | `rot_open_questions_2026-10-22.md` | The Rot: open questions for the owner, 2026-10-22 | 📜 names a retired era |
 | `rot_warm_mat_portable_2026-10-22.md` | The Rot's warm mat, portable — design spec (2026-10-22) | 📜 names a retired era |
+| `rule_enforcement_census_2026-12-14.md` | Rule enforcement census, 2026-12-14: every prose requirement against the program that enforces it | — |
+| `rulings_audit_2026-12-14.md` | Rulings audit, 2026-12-10 to 2026-12-14: what he said, what was done, what a window restart lost | — |
+| `rulings_audit_2026-12-14.tables.md` | Rulings audit 2026-12-14: every message, by day | — |
 | `salvage_lift_policy_2026-11-01.md` | What Salvage may lift: the one list | — |
 | `salvage_wreckage_everywhere_design_2026-10-02.md` | SALVAGE_WRECKAGE_EVERYWHERE_1: design (placement, repair and salvage ruled 2026-10-03) | 📜 names a retired era |
 | `save_authoring_pipeline.md` | Save-Based World Authoring Pipeline — RimWorld 1.6 Jawa Gravship Campaign | ⛔ dead |
 | `scald_steam_and_hazards_spec.md` | The Scald — steam weather and boiling-water hazards (design spec) | — |
 | `scene_look_judge_brief.md` | Scene look judge brief: a fresh player's eyes on a staged in-game scene | — |
+| `scene_sitting_DirectSun_2026-12-14.md` | Scene sitting: DirectSun 0.1.0's live scenes, staged for the user on 2026-12-14 | — |
+| `scene_sitting_ExplosiveKnockback_2026-12-14.md` | Explosive Knockback 0.3.0: every live scene, staged for a sitting (2026-12-14) | — |
+| `scene_sitting_FlowWorks_2026-12-14.md` | Scene sitting: FlowWorks, 2026-12-14 | — |
+| `scene_sitting_Ignition_2026-12-14.md` | Ignition 0.2.0: every live scene, staged for a sitting (2026-12-14) | — |
+| `scene_sitting_LeaningScrub_2026-12-14.md` | Scene sitting: LeaningScrub 0.1.0's live scenes, staged for Mandrake on 2026-12-14 | — |
+| `scene_sitting_Pyrelands_2026-12-14.md` | Scene sitting: Pyrelands, 2026-12-14 | — |
+| `scene_speed_compare_2026-12-15.md` | Do UtilityCreatures' live scenes read the same at the fastest speed as at speed 1? 2026-12-15 | — |
+| `scene_walk_DirectSun_2026-12-15.md` | DirectSun live checks: the walk of 2026-12-15 (Steve2) | — |
+| `scene_walk_FlowWorks_2026-12-15.md` | Scene walk: FlowWorks stage-6 live checks, 2026-12-15 | — |
+| `scene_walk_GimmeSomeSlack_2026-12-15.md` | GimmeSomeSlack: every stage-6 live check walked, shortened and put on a standing saved map (2026-12-15) | — |
+| `scene_walk_Ignition_2026-12-15.md` | Ignition live checks: the walk of 2026-12-15 (ArchSmall, then ArchBig) | — |
+| `scene_walk_LeaningScrub_2026-12-15.md` | LeaningScrub live scenes: the walk of 2026-12-15 (Steve3) | — |
+| `scene_walk_Pyrelands_2026-12-15.md` | Scene walk: Pyrelands live checks, 2026-12-15 | — |
+| `scene_walk_WreckedMachines_2026-12-15.md` | WreckedMachines: every live check walked, repaired and shortened, 2026-12-15 | — |
 | `scurrier_male_commission_2026-10-14.md` | Scurrier male art commission (2026-10-14) | — |
 | `sea_dive_maps_spec.md` | Sea dive maps — design spec | 📜 names a retired era |
 | `sea_floor_census_2026-10-29.md` | Sea floor and catch census, 2026-10-29 | 📜 names a retired era |
@@ -1113,6 +1147,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `statue_expansion_assessment.md` | Statue Art Expansion — Assessment (STATUE_ART_EXPANSION_1) | — |
 | `statue_mods_spec.md` | Statue mods spec — Utinni statues (RUT_) and Flame statues (RM_) | 📜 names a retired era |
 | `steering_keep_window_blind_read_2026-12-08.md` | Blind read of the steering-numbers move and keep_window, 2026-12-08 | — |
+| `step_through_sitting_2026-12-14.md` | Sheet for tonight's step-through sitting (2026-12-14) | — |
 | `stevedesktop_bringup_plan_2026-10-24.md` | SteveDesktop: second test machine, bring-up plan (2026-10-24) | 📜 names a retired era |
 | `stevedesktop_fourth_game_2026-12-14.md` | Does SteveDesktop hold a fourth game? Readings of 2026-12-14 | — |
 | `sun_and_shade_modularity_2026-10-19.md` | Sun & Shade: standalone mod or part of Baroque Biomes? Design pass, 2026-10-19 | — |
@@ -1152,8 +1187,10 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `validation_map_and_rules.md` | Validation map and rules | — |
 | `vee_port_plan_2026-10-22.md` | VEE world layers: port plan (2026-10-22) | — |
 | `venomvine_design_2026-10-16.md` | Venomvine: the Leaning Scrub grows teeth (design, 2026-10-16) | 📜 names a retired era |
+| `visit_timeline_gimmesomeslack_2026-12-14.md` | One costly Gimme Some Slack visit — agent timeline | — |
 | `walk_look_judge_repeat_2026-12-13.md` | Does the walk look's judge name the same faults twice on the same pictures? | — |
 | `warp_cloud_factory_study_2026-11-11.md` | Warp cloud factory study — 2026-11-11 | 📜 names a retired era |
+| `waste_scan_2026-12-14.md` | Waste scan of the pipeline and of live testing, 2026-12-14 | — |
 | `watcher_creatures_kit_design_2026-10-02.md` | Watcher creatures kit — design (WATCHER_CREATURES_MOD_1) | 📜 names a retired era |
 | `watcher_creatures_pitch.md` | Watcher creatures — the full pitch (WATCHER_CREATURES_MOD_1) | — |
 | `watchers_mod_pitch_2026-09-30.md` | Watchers: a cross-biome mod of shy creatures (pitch, 2026-09-30) | — |
@@ -1162,7 +1199,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `webwork_spider_siege_2026-10-22.md` | The Webwork siege: the ollathrix come to you and spin (design spec, 2026-10-22) | 📜 names a retired era |
 | `webworks_open_questions_2026-10-22.md` | The Webwork: open questions for the owner (2026-10-22) | 📜 names a retired era |
 | `weir_review_2026-10-23.md` | Weir review — 2026-10-23 | — |
+| `whole_run_study_2026-12-15.md` | Whole live-test runs studied for wasted time, 2026-12-15 | — |
 | `work_allocation_framework_2026-10-26.md` | Work allocation: where Archmagi, SteveDesktop and the agents should spend their time (2026-10-26) | 📜 names a retired era |
+| `workshop_conductor_decisions_2026-12-15.md` | Workshop tickets waiting on the Conductor: decisions and stopping evidence | — |
 | `world_physics_audit_2026-10-20.md` | World physics audit — tidal lock, sun per tile, temperatures, Rings (2026-10-20) | 📜 names a retired era |
 | `world_remake_reinstate_list.md` | World remake: the mods to reinstate, and how | — |
 
@@ -1223,6 +1262,14 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `codex_review.md` | The RimMandrake code review standard | — |
+
+### `design/RimMandrake/crystallize_2026W50_review/`
+
+| doc | title | status |
+|---|---|---|
+| `decisions.md` | Crystallize 2026W50: decisions on the report | — |
+| `skill_moves_card.md` | One card: eight user-level lesson moves | — |
+| `source_sections.md` | Source: Crystallize 2026W50 sections 4 and 5 | — |
 
 ### `design/RimMandrake/designer_codex_2026-11-09/`
 
@@ -1492,6 +1539,430 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `gpt_review_2026-11-03.md` | — | — |
 
+### `design/RimMandrake/facing_capped_2026-12-15/`
+
+| doc | title | status |
+|---|---|---|
+| `COMPLETED.md` | Commissioned whole facing sets, 2026-12-15 | — |
+| `PLAN.md` | Capped facing sets, 2026-12-15 | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | — | — |
+| `UNIT.md` | RM_CrimsonOpee_ns whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | — | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | RM_Huldu_n candidate | — |
+| `UNIT.md` | RM_Huldu_n whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | RM_Irqit desiccated corpse candidate | — |
+| `UNIT.md` | RM_Irqit__RM_Irqit_RM_Irqit_n whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | RM_Siezer_n candidate set | — |
+| `UNIT.md` | RM_Siezer_n whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | RM_Sytheclaw__dessicated_n candidate | — |
+| `UNIT.md` | RM_Sytheclaw__dessicated_n whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | RSW_Blarth swimming candidate attempt | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | Swimming Blarth whole-set candidate | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | Swimming Blarth: corrected r2 whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | Bursa swimming candidate | — |
+| `UNIT.md` | RSW_Bursa__Bursa_Swimming_n whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | Dragonsnake A candidate set | — |
+| `UNIT.md` | RSW_Dragonsnake__Dragonsnake_A_n whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | Dragonsnake B candidate | — |
+| `UNIT.md` | RSW_Dragonsnake__Dragonsnake_B_n whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | Dragonsnake C whole-set candidate | — |
+| `UNIT.md` | RSW_Dragonsnake__Dragonsnake_C_n whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | Dragonsnake D candidate set | — |
+| `UNIT.md` | RSW_Dragonsnake__Dragonsnake_D_n whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | RSW_Falumpaset__FalumpasetE candidate set | — |
+| `UNIT.md` | RSW_Falumpaset__FalumpasetE whole set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | Gullipud swimming candidate set | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `REPORT.md` | Gullipud swimming corrected candidate, whole set r2 | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/input_repair_archive/fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `summary.md` | art_eval run fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1 | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/input_repair_archive/fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `summary.md` | art_eval run fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r1 | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/input_repair_archive/wholeset_20261215_RM_CrimsonOpee_ns/`
+
+| doc | title | status |
+|---|---|---|
+| `summary.md` | art_eval run wholeset_20261215_RM_CrimsonOpee_ns | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/input_repair_archive/wholeset_20261215_RM_CrimsonOpee_ns_canvas_fixed/`
+
+| doc | title | status |
+|---|---|---|
+| `summary.md` | art_eval run wholeset_20261215_RM_CrimsonOpee_ns_canvas_fixed | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/input_repair_archive/wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n/`
+
+| doc | title | status |
+|---|---|---|
+| `summary.md` | art_eval run wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/input_repair_archive/wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `summary.md` | art_eval run wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_r2 | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/input_repair_archive/wholeset_20261215_RM_Sytheclaw__dessicated_n/`
+
+| doc | title | status |
+|---|---|---|
+| `summary.md` | art_eval run wholeset_20261215_RM_Sytheclaw__dessicated_n | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/input_repair_archive/wholeset_20261215_RSW_Bursa__Bursa_Swimming_n/`
+
+| doc | title | status |
+|---|---|---|
+| `summary.md` | art_eval run wholeset_20261215_RSW_Bursa__Bursa_Swimming_n | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/input_repair_archive/wholeset_20261215_RSW_Bursa__Bursa_Swimming_n_refs_fixed/`
+
+| doc | title | status |
+|---|---|---|
+| `summary.md` | art_eval run wholeset_20261215_RSW_Bursa__Bursa_Swimming_n_refs_fixed | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2/RM_CrimsonOpee_ns__whole_20261215_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_CrimsonOpee_ns — crimson opee | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1/RM_Huldu_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Huldu_n — huldu | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief/RM_Huldu_n__whole_20261215_r1_current_brief/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Huldu_n — huldu | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief/RM_Huldu_n__whole_20261215_r1_current_brief/gpt/`
+
+| doc | title | status |
+|---|---|---|
+| `gpt_answer.md` | — | — |
+| `gpt_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2/RM_Irqit__RM_Irqit_RM_Irqit_n__whole_20261215_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Irqit__RM_Irqit_RM_Irqit_n — irqit | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2/RM_Irqit__RM_Irqit_RM_Irqit_n__whole_20261215_r2/gpt/`
+
+| doc | title | status |
+|---|---|---|
+| `gpt_answer.md` | — | — |
+| `gpt_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r1/RM_Siezer_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Siezer_n — siezer | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r1_reviewed_camera/RM_Siezer_n__whole_20261215_r1_reviewed_camera/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Siezer_n — siezer | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r1_reviewed_camera/RM_Siezer_n__whole_20261215_r1_reviewed_camera/gpt/`
+
+| doc | title | status |
+|---|---|---|
+| `gpt_answer.md` | — | — |
+| `gpt_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2/RM_Siezer_n__whole_20261215_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Siezer_n — siezer | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated/RM_Sytheclaw__dessicated_n__whole_20261215_r1_reseated/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Sytheclaw__dessicated_n — sytheclaw | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated/RM_Sytheclaw__dessicated_n__whole_20261215_r1_reseated/gpt/`
+
+| doc | title | status |
+|---|---|---|
+| `gpt_answer.md` | — | — |
+| `gpt_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r1/RSW_Blarth__Blarth_Swimming_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Blarth__Blarth_Swimming_n — blarth | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r1/RSW_Blarth__Blarth_Swimming_n__whole_20261215_r1/gpt/`
+
+| doc | title | status |
+|---|---|---|
+| `gpt_answer.md` | — | — |
+| `gpt_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2/RSW_Blarth__Blarth_Swimming_n__whole_20261215_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Blarth__Blarth_Swimming_n — blarth | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed/RSW_Bursa__Bursa_Swimming_n__whole_20261215_r1_references_fixed/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Bursa__Bursa_Swimming_n — bursa | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1/RSW_Dragonsnake__Dragonsnake_A_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Dragonsnake__Dragonsnake_A_n — dragonsnake | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1/RSW_Dragonsnake__Dragonsnake_B_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Dragonsnake__Dragonsnake_B_n — dragonsnake | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1/RSW_Dragonsnake__Dragonsnake_C_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Dragonsnake__Dragonsnake_C_n — dragonsnake | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1/RSW_Dragonsnake__Dragonsnake_D_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Dragonsnake__Dragonsnake_D_n — dragonsnake | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1/RSW_Falumpaset__FalumpasetE__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Falumpaset__FalumpasetE — falumpaset | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r1/RSW_Gullipud__Gullipud_Swimming_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Gullipud__Gullipud_Swimming_n — gullipud | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r1/RSW_Gullipud__Gullipud_Swimming_n__whole_20261215_r1/gpt/`
+
+| doc | title | status |
+|---|---|---|
+| `gpt_answer.md` | — | — |
+| `gpt_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2/RSW_Gullipud__Gullipud_Swimming_n__whole_20261215_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Gullipud__Gullipud_Swimming_n — gullipud | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_CrimsonOpee_ns/RM_CrimsonOpee_ns__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_CrimsonOpee_ns — crimson opee | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_CrimsonOpee_ns_canvas_fixed/RM_CrimsonOpee_ns__whole_20261215_r1_canvas_fixed/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_CrimsonOpee_ns — crimson opee | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_CrimsonOpee_ns_canvas_fixed/RM_CrimsonOpee_ns__whole_20261215_r1_canvas_fixed/gpt/`
+
+| doc | title | status |
+|---|---|---|
+| `gpt_answer.md` | — | — |
+| `gpt_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n/RM_Irqit__RM_Irqit_RM_Irqit_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Irqit__RM_Irqit_RM_Irqit_n — irqit | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n/RM_Irqit__RM_Irqit_RM_Irqit_n__whole_20261215_r1/gpt/`
+
+| doc | title | status |
+|---|---|---|
+| `gpt_answer.md` | — | — |
+| `gpt_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_r2/RM_Irqit__RM_Irqit_RM_Irqit_n__whole_20261215_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Irqit__RM_Irqit_RM_Irqit_n — irqit | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_r2/RM_Irqit__RM_Irqit_RM_Irqit_n__whole_20261215_r2/gpt/`
+
+| doc | title | status |
+|---|---|---|
+| `gpt_answer.md` | — | — |
+| `gpt_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_Sytheclaw__dessicated_n/RM_Sytheclaw__dessicated_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RM_Sytheclaw__dessicated_n — sytheclaw | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RSW_Bursa__Bursa_Swimming_n/RSW_Bursa__Bursa_Swimming_n__whole_20261215_r1/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Bursa__Bursa_Swimming_n — bursa | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RSW_Bursa__Bursa_Swimming_n_refs_fixed/RSW_Bursa__Bursa_Swimming_n__whole_20261215_r1_references_fixed/`
+
+| doc | title | status |
+|---|---|---|
+| `card.md` | RSW_Bursa__Bursa_Swimming_n — bursa | — |
+| `opus_prompt.md` | Art review for a RimWorld mod (RimMandrake) — shared preamble | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/shadow_review/`
+
+| doc | title | status |
+|---|---|---|
+| `RESTORE.md` | Whole-set restoration after an owner reply | — |
+
+### `design/RimMandrake/facing_capped_2026-12-15/shadow_review/reviews/`
+
+| doc | title | status |
+|---|---|---|
+| `sheet_east_review.md` | — | — |
+| `sheet_repair_review.md` | — | — |
+| `sheet_review.md` | — | — |
+| `sheet_visual_review.md` | — | — |
+
 ### `design/RimMandrake/fast_testing_2026-11-05/`
 
 | doc | title | status |
@@ -1734,6 +2205,30 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `ruled_values_questions.md` | Open question from review R (ruled values), 2026-10-22 | — |
 | `shell_bodypart_blast_radius.md` | BodyPartDef `Shell` blast radius (2026-10-22, run S) | — |
 
+### `design/RimMandrake/rule_enforcement_census_2026-12-14/`
+
+| doc | title | status |
+|---|---|---|
+| `builder.md` | — | — |
+| `charter.md` | — | — |
+| `claude.md` | — | — |
+| `deleg.md` | — | — |
+| `desA.md` | — | — |
+| `desB.md` | — | — |
+| `gpcrs.md` | — | — |
+| `misc.md` | — | — |
+| `ops.md` | — | — |
+| `proofA.md` | proofA: plant the violation, see the check go red | — |
+| `proofB.md` | proofB: plant the violation, see the check go red | — |
+| `proof_brief.md` | Proof brief: plant the violation, see the check go red | — |
+| `ranked.md` | Ranked UNENFORCED and PARTLY rows, 2026-12-14 | — |
+| `reader_brief.md` | Census reader brief (one Sonnet reader per file or file group) | — |
+| `review.md` | — | — |
+| `sr1.md` | — | — |
+| `sr2.md` | — | — |
+| `sr3.md` | — | — |
+| `sr4.md` | — | — |
+
 ### `design/RimMandrake/test_control/`
 
 | doc | title | status |
@@ -1769,6 +2264,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `flowworks_walk_20261120.md` | FlowWorks walk of 2026-11-20 (HELD, not yet ingested into any validation ladder) | — |
 | `flowworks_walk_20261125.md` | FlowWorks walk of 2026-11-25 (version 0.1.0, NOT PASSED) | — |
 | `flowworks_walk_20261129.md` | FlowWorks walk of 2026-11-29 (version 0.1.0, PASSED with a polish list) | — |
+| `gss_sitting_20261214.md` | Gimme Some Slack: what the user saw in the sitting of 2026-12-14 (ArchBig, tier gimmesomeslack) | — |
 | `gss_walk_20261120.md` | Gimme Some Slack walk of 2026-11-20 (version 0.1.0, PASSED by his card) | — |
 | `gss_walk_20261124.md` | Gimme Some Slack walk of 2026-11-24 (version 0.2.0, NOT PASSED) | — |
 | `owner_look_defects_2026-11-12.md` | Owner-look defects of 2026-11-12 (HELD, not yet ingested into any validation ladder) | — |
@@ -1790,6 +2286,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `STAGE3_gpt_skeptical_review_2026-10-16.md` | V&V methods, stage 3: GPT additions, skeptical review, minimum stack, graded (2026-10-16) | 📜 names a retired era |
 | `pilot1_shipped_matrix_2026-10-16.md` | V&V pilot 1: the shipped-configuration matrix, with honest counts (2026-10-16) | 📜 names a retired era |
 | `water_scenes_for_approval_2026-10-16.md` | Six water scenes for your approval (about 10 minutes) | — |
+
+### `design/RimMandrake/whole_run_study_2026-12-15/`
+
+| doc | title | status |
+|---|---|---|
+| `BRIEF.md` | Brief: classify every stage-6 live check of some RimMandrake mods by the cheapest test that still decides it | — |
 
 ### `design/RimMandrake/world_remake_2026-10-19/`
 
@@ -3721,7 +4223,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `SUMMARY.md` | DirectSun 0.1.0 in-game acceptance, visit 2 (Steve1) | — |
+| `SUMMARY.md` | DirectSun 0.1.0 in-game acceptance, visit 2 (ArchSmall) | — |
 
 ### `design/concepts/EnvironmentalHazards/version/next_version/`
 
@@ -3758,7 +4260,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `closed_0.1.0.md` | ExplosiveKnockback — closed in Design Version 0.1.0 (54) | — |
 | `closed_0.2.0.md` | ExplosiveKnockback — closed in Design Version 0.2.0 (2) | — |
 | `closed_0.3.0.md` | ExplosiveKnockback — closed in Design Version 0.3.0 (0) | — |
-| `history.md` | ExplosiveKnockback — mod ledger history (997 events, merged across shards) | — |
+| `history.md` | ExplosiveKnockback — mod ledger history (998 events, merged across shards) | — |
 | `state.md` | ExplosiveKnockback — mod ledger packet | — |
 
 ### `design/concepts/ExplosiveKnockback/version/`
@@ -3891,6 +4393,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `art_judge_sc_settings_sweep_show_switches.md` | — | — |
 | `art_judge_sc_settings_sweep_show_switches_2.md` | — | — |
 | `art_judge_sc_settings_sweep_show_switches_3.md` | — | — |
+| `ignition_smoke_seam_probe.md` | Ignition smoke "stopping at section edges": a capture artefact of the off-screen texture render | — |
 
 ### `design/concepts/ExplosiveKnockback/version/next_version/`
 
@@ -4087,7 +4590,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `closed_0.1.0.md` | FlowWorks — closed in Design Version 0.1.0 (188) | — |
 | `closed_0.2.0.md` | FlowWorks — closed in Design Version 0.2.0 (57) | — |
-| `history.md` | FlowWorks — mod ledger history (2319 events, merged across shards) | — |
+| `history.md` | FlowWorks — mod ledger history (2336 events, merged across shards) | — |
 | `state.md` | FlowWorks — mod ledger packet | — |
 
 ### `design/concepts/FlowWorks/version/`
@@ -4095,6 +4598,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `bars.md` | FlowWorks 0.2.0: the bars, locked as they stood on 2026-11-30 | — |
+| `bridge_grid.md` | The bridge and jetty grid: one standing save for every later look at FlowWorks' bridges | — |
 | `build_state.md` | FlowWorks 0.2.0: the build state (a census of the code) | — |
 | `bundle_0_2_0.md` | FlowWorks 0.2.0: the one bundle for the Stage 3 builder | — |
 | `gaps_sorted.md` | FlowWorks 0.1.0: open judge gaps, sorted | — |
@@ -4566,7 +5070,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `closed_0.2.0.md` | GimmeSomeSlack — closed in Design Version 0.2.0 (0) | — |
 | `closed_0.3.0.md` | GimmeSomeSlack — closed in Design Version 0.3.0 (0) | — |
 | `closed_0.4.0.md` | GimmeSomeSlack — closed in Design Version 0.4.0 (0) | — |
-| `history.md` | GimmeSomeSlack — mod ledger history (876 events, merged across shards) | — |
+| `history.md` | GimmeSomeSlack — mod ledger history (888 events, merged across shards) | — |
 | `state.md` | GimmeSomeSlack — mod ledger packet | — |
 
 ### `design/concepts/GimmeSomeSlack/owner_captures/`
@@ -4849,7 +5353,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `bundle_0_1_0.md` | Graffiti 0.1.0: the one bundle | — |
 | `gaps_sorted.md` | Graffiti 0.1.0: open judge gaps, sorted | — |
 | `live_plan.md` | Live plan: Graffiti 0.1.0 | — |
-| `polish.md` | Graffiti: Polish list | — |
+| `polish.md` | Graffiti polish list | — |
 | `read_keys_plan.md` | Read keys plan: Graffiti 0.1.0 | — |
 | `readiness.md` | Graffiti 0.1.0 pipeline readiness | — |
 | `test_table.md` | Graffiti 0.1.0 test table (read view of test_table.json) | — |
@@ -4879,6 +5383,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `SUMMARY.md` | Graffiti 0.1.0 in-game acceptance, visit 2 | — |
+
+### `design/concepts/Graffiti/version/next_version/`
+
+| doc | title | status |
+|---|---|---|
+| `scope_proposal_0.2.0.md` | Graffiti 0.2.0: scope proposal | — |
 
 ### `design/concepts/Graffiti/version/walk_brief/`
 
@@ -4925,7 +5435,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `closed_0.1.0.md` | Ignition — closed in Design Version 0.1.0 (9) | — |
 | `closed_0.2.0.md` | Ignition — closed in Design Version 0.2.0 (0) | — |
-| `history.md` | Ignition — mod ledger history (300 events, merged across shards) | — |
+| `history.md` | Ignition — mod ledger history (366 events, merged across shards) | — |
 | `state.md` | Ignition — mod ledger packet | — |
 
 ### `design/concepts/Ignition/version/`
@@ -4946,6 +5456,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `grid_key.md` | Grid key: IGNITION_SMOKE_DRIFT_LOOK (Ignition's smoke that drifts, and the smoky-sky sign) | — |
+
+### `design/concepts/Ignition/version/in_game/foam_six_20261216/`
+
+| doc | title | status |
+|---|---|---|
+| `SUMMARY.md` | Ignition foam: six counted runs, 2026-12-16 | — |
 
 ### `design/concepts/Ignition/version/in_game/second_look/`
 
@@ -5087,6 +5603,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `economics_ranges.md` | Smother and material fuel offline range | — |
 | `live_plan.md` | Live plan: LeaningScrub 0.1.0 | — |
 | `log_ranges.md` | Whole-scene log window | — |
+| `polish.md` | LeaningScrub polish list | — |
 | `recovery_ranges.md` | Preflight recovery range | — |
 | `route_witness_ranges.md` | Route and witness implementation ranges | — |
 | `test_table.md` | LeaningScrub 0.1.0 test table (read view of test_table.json) | — |
@@ -5324,6 +5841,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `SUMMARY.md` | Pyrelands 0.3.0 in-game visit 5 | — |
 
+### `design/concepts/Pyrelands/version/in_game/visit_6/`
+
+| doc | title | status |
+|---|---|---|
+| `SUMMARY.md` | Pyrelands 0.3.0 in-game visit 6 | — |
+
 ### `design/concepts/Pyrelands/version/next_version/`
 
 | doc | title | status |
@@ -5530,6 +6053,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `next_version.md` | Next version — switched off | — |
 | `owner_pages.md` | Page one — what I propose | — |
 | `tickets.md` | Proposed work tickets | — |
+
+### `design/concepts/SacredRepair/`
+
+| doc | title | status |
+|---|---|---|
+| `design.md` | Sacred Repair (`SacredRepair`): RimUtinni-tier Wrecked Machines specialization | — |
+| `journal.md` | SacredRepair: journal | — |
 
 ### `design/concepts/SleepingIce/`
 
@@ -5750,6 +6280,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `SUMMARY.md` | UtilityCreatures 0.1.0 in-game acceptance, visit 3 | — |
 | `polish.md` | Polish lines from visit 3 (2026-12-11) | — |
 
+### `design/concepts/UtilityCreatures/version/next_version/`
+
+| doc | title | status |
+|---|---|---|
+| `scope_proposal_0.2.0.md` | UtilityCreatures 0.2.0 scope proposal | — |
+
 ### `design/concepts/UtilityCreatures/version/walk_brief/`
 
 | doc | title | status |
@@ -5906,6 +6442,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `art_smelter_grades_2026-11-30.md` | The automated smelter in the grades Wrecked, Kludged and Refurbished, from his Pristine pick C | — |
 | `art_smelter_lights_2026-11-30.md` | The automated smelter, cold and working: its light is the fire within (2026-11-30) | — |
 | `art_smelter_pristine_2026-11-30.md` | The Pristine automated smelter, redrawn from the Vanilla Expanded smelter: three candidates | — |
+| `scope_proposal_0.2.0.md` | Wrecked Machines 0.2.0: scope proposal | — |
 
 ### `design/concepts/WreckedMachines/version/walk_brief/`
 
@@ -6858,7 +7395,14 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `analysis.md` | Agent work that plain Python can do: the census | — |
 | `conductor_context_cause.md` | Why the Conductor's turn grew from 30.0k to 37.8k weighted tokens | — |
 | `one_page.md` | Agent work that Python can do: one page | — |
+| `rank1_measured.md` | Rank 1 (the landing command), measured 7 and 14 days after it went live, and the pick of the next item | — |
 | `small_items_measured.md` | The five small items, measured 7 days after they went live, and the pick of the next item | — |
+
+### `design/specs/2026-11-23-alarm-facts/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: alarm incident packet and slow-rise program answer (`incident_packet.py`), Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-23-bridge-v2/`
 
@@ -6964,7 +7508,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the filled commands in each detached brief (brief_commands.py), Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: the filled commands in each detached brief (brief_commands.py), Design Version 0.2.0 | — |
 | `polish.md` | Polish lines of the fresh reader, 2026-11-23 (a record; nobody works it) | — |
 
 ### `design/specs/2026-11-23-brief-out-of-argv/`
@@ -7028,6 +7572,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `2026-11-29.md` | Follow-through audit, week ending 2026-11-29 | — |
 | `2026-12-06.md` | Follow-through audit, week ending 2026-12-06 | — |
 | `2026-12-13.md` | Follow-through audit, week ending 2026-12-13 | — |
+| `2026-12-20.md` | Follow-through audit, week ending 2026-12-20 | — |
 
 ### `design/specs/2026-11-23-follow-through-audit/audit/planted/`
 
@@ -7037,6 +7582,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `2026-12-06.md` | Planted need, week ending 2026-12-06 | — |
 | `2026-12-13.md` | Planted need, week ending 2026-12-13 | — |
 | `2026-12-20.md` | Planted need, week ending 2026-12-20 | — |
+| `2026-12-27.md` | Planted need, week ending 2026-12-27 | — |
 
 ### `design/specs/2026-11-23-gravship-layout-library/`
 
@@ -7057,7 +7603,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a launch never fails because a pool clone's checkout is incomplete, Design Version 0.1.0 | — |
-| `polish.md` | — | — |
 
 ### `design/specs/2026-11-23-helper-receipts-empty-markers/`
 
@@ -7181,6 +7726,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: one live ledger run per mod, Design Version 0.1.0 | — |
 | `polish.md` | Polish: one live ledger run per mod | — |
 
+### `design/specs/2026-11-23-one-test-call/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: one test call across parent, fix, and planted faults (`redgreen.py`), Design Version 0.1.0 | — |
+| `polish.md` | Polish | — |
+
 ### `design/specs/2026-11-23-owed-sources-retired/`
 
 | doc | title | status |
@@ -7220,7 +7772,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.1 | — |
+| `boundary.md` | BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.3 | — |
 | `polish.md` | Polish of run_alive (a record; nobody fixes these lines) | — |
 
 ### `design/specs/2026-11-23-scene-judge/`
@@ -7329,6 +7881,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the graph of tickets by hour on MATURATION_NOW, Design Version 0.1.0 | — |
+
+### `design/specs/2026-11-23-visit-and-cycle-kits/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: live visit kit and blind cycle lane-2 kit (`visit_kit.py`, `cycle_kit.py`), Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-23-wake-carries-result/`
 
@@ -7788,7 +8346,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the peek at what each live mod run spends its time on, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: the peek at what each live mod run spends its time on, and the pause at an hour on one check, Design Version 0.2.0 | — |
 | `polish.md` | Polish: run peek | — |
 
 ### `design/specs/2026-11-25-sleep-and-resume/`
@@ -9008,6 +9566,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | Tweak boundary | — |
 | `design.md` | Tweak process | — |
 | `one_page.md` | Tweak | — |
+| `polish.md` | Tweak polish | — |
 | `publish_door.md` | Publish door examination for Tweak | — |
 
 ### `design/specs/2026-12-01-waiting-tickets/`
@@ -9451,6 +10010,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Test time budgets: the door, the tip check and the nightly | — |
 | `polish.md` | Polish: test-time-budgets | — |
+| `reading_pointer_ejection_week_2026-12-17.md` | The pointer ejection's one-week bar: the reading of 2026-12-10 to 2026-12-16 | — |
 
 ### `design/specs/2026-12-04-tests-name-their-part/`
 
@@ -9652,7 +10212,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a timer's run in flight is alive (`live_line.check`), Design Version 0.2.0 | — |
+| `boundary.md` | BOUNDARY: a timer's run in flight is alive (`live_line.check`), Design Version 0.3.0 | — |
 | `polish.md` | Polish: `live_line.check` run-in-flight and on-demand runs | — |
 
 ### `design/specs/2026-12-06-mod-build-provider/`
@@ -9764,6 +10324,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `parameters.md` | Pipeline behaviour parameters: values, files, evidence and confidence | — |
 | `polish.md` | Polish: one decider | — |
 | `records_stand_alone_boundary.md` | Pipeline component records stand alone | — |
+| `reserve_work_boundary.md` | BOUNDARY: useful reserve work before an allowance reset | — |
 | `result_template.md` | The result template: what every job of this plan writes at its end | — |
 | `route_down_boundary.md` | BOUNDARY: mark a broken route down once with one alarm and a probe that reopens it | — |
 | `route_journal_boundary.md` | BOUNDARY: route journal for every start and its outcome | — |
@@ -9940,11 +10501,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `readings_2026-12-10.md` | Kind-bundle sample reading, 2026-12-10 20:33 PST | — |
+| `readings_2026-12-17.md` | Kind-bundle sample reading, 2026-12-17 00:30 PST | — |
 
 ### `design/specs/2026-12-10-lean-live-visits/`
 
 | doc | title | status |
 |---|---|---|
+| `cold_reader_verdict.md` | Cold-reader verdict: the live-test skills stage a scene on the quiet range | — |
 | `design.md` | Lean live visits: a quiet test range, rehearsed scenes, the smallest rerun, and "to his eye" | — |
 
 ### `design/specs/2026-12-10-quiet-range/`
@@ -10057,6 +10620,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: SteveDesktop's two disks, a job type decides its disk, Design Version 0.1.0 | — |
 | `measurements.md` | Measurements: SteveDesktop's two Linux volumes, job by job (2026-12-11) | — |
+| `runner_pointer_read.md` | SteveDesktop runner-pointer disposition | — |
 
 ### `design/specs/2026-12-11-stop-reaches-codex-host-job/`
 
@@ -10076,9 +10640,363 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
+| `2026-12-16-desktop-fleet-result.md` | Waste-read queue: positions 29–365 settled by the Work Desktop fleet (2026-12-16) | — |
+| `2026-12-16-job-handoff.md` | Job continuation record | — |
 | `list_dispatch.md` | Waste and rot: `src/RimMandrake/rimflow/list_dispatch.py` (the ticket scheduler) | — |
 | `list_dispatch_fix_brief.md` | Job: make the fixes of the waste read of list_dispatch.py, one landing for each fix | — |
 | `ops_watch.md` | Waste and rot read: `src/RimMandrake/Utils/ops_watch.py`, 2026-12-11 | — |
+| `queue.md` | Owed pipeline waste reads | — |
+
+### `design/specs/2026-12-11-waste-reads/reads/`
+
+| doc | title | status |
+|---|---|---|
+| `.claude__hooks__bash_gate.py.md` | Waste read (light): bash_gate.py | — |
+| `.claude__hooks__bash_hook_trial.py.md` | Whole waste read: bash_hook_trial.py | — |
+| `.claude__hooks__block_card_when_he_is_away.py.md` | Whole waste read: block_card_when_he_is_away.py | — |
+| `.claude__hooks__declaration_names_part.py.md` | Whole waste read: .claude/hooks/declaration_names_part.py | — |
+| `.claude__hooks__filing_refusal_before_stop.py.md` | Whole waste read: .claude/hooks/filing_refusal_before_stop.py | — |
+| `.claude__hooks__first_line_before_tools.py.md` | Whole waste read: first_line_before_tools.py | — |
+| `.claude__hooks__role_result_before_stop.py.md` | Whole waste read: role_result_before_stop.py | — |
+| `.claude__hooks__selftest_bash_gate.py.md` | Whole waste read: selftest_bash_gate.py | — |
+| `.claude__hooks__selftest_filing_refusal_before_stop.py.md` | waste read 323 (light): .claude/hooks/selftest_filing_refusal_before_stop.py | — |
+| `.claude__hooks__selftest_first_line_before_tools.py.md` | Waste read 293 (light): .claude/hooks/selftest_first_line_before_tools.py | — |
+| `acct.md` | Waste read 360 (light): `acct` | — |
+| `door.md` | waste read 359 (light): `door` | — |
+| `pipe.md` | — | — |
+| `src__RimMandrake__GimmeSomeSlack__review__stations_040.py.md` | Whole waste read: stations_040.py | — |
+| `src__RimMandrake__GimmeSomeSlack__review__walk_save.py.md` | Whole waste read: walk_save.py (GimmeSomeSlack review) | — |
+| `src__RimMandrake__Utils__account_end.py.md` | Whole waste read: account_end.py | — |
+| `src__RimMandrake__Utils__account_end_mutants.py.md` | Whole waste read: account_end_mutants.py | — |
+| `src__RimMandrake__Utils__account_plan_machines.py.md` | Whole waste read: account_plan_machines.py | — |
+| `src__RimMandrake__Utils__account_plan_mutants.py.md` | Whole waste read: account_plan_mutants.py | — |
+| `src__RimMandrake__Utils__account_plan_sweep.py.md` | Whole waste read: account_plan_sweep.py | — |
+| `src__RimMandrake__Utils__claude_bounded.sh.md` | Whole waste read: claude_bounded.sh | — |
+| `src__RimMandrake__Utils__def_index_build.py.md` | Whole waste read: def_index_build.py | — |
+| `src__RimMandrake__Utils__defdump_db_tick.py.md` | Whole waste read: defdump_db_tick.py | — |
+| `src__RimMandrake__Utils__door_cgroup.py.md` | Whole waste read: door_cgroup.py | — |
+| `src__RimMandrake__Utils__door_reads.py.md` | Whole waste read: door_reads.py | — |
+| `src__RimMandrake__Utils__door_reads_hook__door_cache_tracer.py.md` | Whole waste read: door_cache_tracer.py | — |
+| `src__RimMandrake__Utils__door_reads_hook__live_settings_guard.py.md` | Whole waste read: live_settings_guard.py | — |
+| `src__RimMandrake__Utils__door_reads_hook__sitecustomize.py.md` | Whole waste read: door_reads_hook/sitecustomize.py | — |
+| `src__RimMandrake__Utils__door_reads_refresh.py.md` | Whole waste read: door_reads_refresh.py | — |
+| `src__RimMandrake__Utils__door_result_cache.py.md` | Whole waste read: door_result_cache.py | — |
+| `src__RimMandrake__Utils__door_timing.py.md` | Whole waste read: door_timing.py | — |
+| `src__RimMandrake__Utils__findings_judge.sh.md` | Whole waste read: findings_judge.sh | — |
+| `src__RimMandrake__Utils__finish.py.md` | Whole waste read: finish.py | — |
+| `src__RimMandrake__Utils__flight_frames.py.md` | Whole waste read: flight_frames.py | — |
+| `src__RimMandrake__Utils__follow_through.py.md` | Whole waste read: follow_through.py | — |
+| `src__RimMandrake__Utils__follow_through_mutants.py.md` | waste read 310 (light): src/RimMandrake/Utils/follow_through_mutants.py | — |
+| `src__RimMandrake__Utils__game_defs.py.md` | Whole waste read: game_defs.py | — |
+| `src__RimMandrake__Utils__game_version.py.md` | Whole waste read: game_version.py | — |
+| `src__RimMandrake__Utils__game_watch_tick.py.md` | Whole waste read: game_watch_tick.py | — |
+| `src__RimMandrake__Utils__game_watcher.py.md` | Whole waste read: game_watcher.py | — |
+| `src__RimMandrake__Utils__guiding_prose.py.md` | Whole waste read: guiding_prose.py | — |
+| `src__RimMandrake__Utils__guiding_prose_calibration.py.md` | Whole waste read: guiding_prose_calibration.py | — |
+| `src__RimMandrake__Utils__install_wt_seat_profiles.py.md` | Whole waste read: install_wt_seat_profiles.py | — |
+| `src__RimMandrake__Utils__land.sh.md` | Whole waste read: land.sh | — |
+| `src__RimMandrake__Utils__land_door.py.md` | Whole waste read: land_door.py | — |
+| `src__RimMandrake__Utils__landed_content.py.md` | Whole waste read: landed_content.py | — |
+| `src__RimMandrake__Utils__launch_fleet.ps1.md` | Whole waste read: launch_fleet.ps1 | — |
+| `src__RimMandrake__Utils__launch_permissions.py.md` | Whole waste read: launch_permissions.py | — |
+| `src__RimMandrake__Utils__lint_def_existence.py.md` | Whole waste read: lint_def_existence.py | — |
+| `src__RimMandrake__Utils__look_changed_labels.py.md` | Whole waste read: look_changed_labels.py | — |
+| `src__RimMandrake__Utils__look_notes.py.md` | Whole waste read: look_notes.py | — |
+| `src__RimMandrake__Utils__maturation_convergence.py.md` | Whole waste read: maturation_convergence.py | — |
+| `src__RimMandrake__Utils__maturation_nonmod.py.md` | Whole waste read: maturation_nonmod.py | — |
+| `src__RimMandrake__Utils__maturation_trend.py.md` | Whole waste read: maturation_trend.py | — |
+| `src__RimMandrake__Utils__messenger_loop.sh.md` | Whole waste read: messenger_loop.sh | — |
+| `src__RimMandrake__Utils__pointer_pull.py.md` | Whole waste read: pointer_pull.py | — |
+| `src__RimMandrake__Utils__polish_door.py.md` | Whole waste read: polish_door.py | — |
+| `src__RimMandrake__Utils__pre_design_concepts.py.md` | Whole waste read: pre_design_concepts.py | — |
+| `src__RimMandrake__Utils__progress_guard.py.md` | Whole waste read: progress_guard.py | — |
+| `src__RimMandrake__Utils__publish_job.py.md` | Whole waste read: publish_job.py | — |
+| `src__RimMandrake__Utils__run_selftests.py.md` | Waste and rot: `src/RimMandrake/Utils/run_selftests.py` | — |
+| `src__RimMandrake__Utils__scene.py.md` | Whole waste read: scene.py | — |
+| `src__RimMandrake__Utils__scene_compare.py.md` | Whole waste read: scene_compare.py | — |
+| `src__RimMandrake__Utils__scene_compare_plans__colony_drift.py.md` | Waste read: src/RimMandrake/Utils/scene_compare_plans/colony_drift.py | — |
+| `src__RimMandrake__Utils__scene_compare_plans__colony_drift_rand.py.md` | Waste read 363: src/RimMandrake/Utils/scene_compare_plans/colony_drift_rand.py | — |
+| `src__RimMandrake__Utils__scene_compare_plans__make_fixture.py.md` | waste read 358 (light): src/RimMandrake/Utils/scene_compare_plans/make_fixture.py | — |
+| `src__RimMandrake__Utils__scene_cond.py.md` | Whole waste read: scene_cond.py | — |
+| `src__RimMandrake__Utils__scene_core.py.md` | Whole waste read: scene_core.py | — |
+| `src__RimMandrake__Utils__scene_fake.py.md` | Whole waste read: scene_fake.py | — |
+| `src__RimMandrake__Utils__scene_hands.py.md` | Whole waste read: scene_hands.py | — |
+| `src__RimMandrake__Utils__scene_library_mutants.py.md` | Whole waste read: scene_library_mutants.py | — |
+| `src__RimMandrake__Utils__scene_mutants.py.md` | Whole waste read: scene_mutants.py | — |
+| `src__RimMandrake__Utils__scene_names.py.md` | Whole waste read: scene_names.py | — |
+| `src__RimMandrake__Utils__scene_repeats.py.md` | Whole waste read: scene_repeats.py | — |
+| `src__RimMandrake__Utils__scene_stations.py.md` | Whole waste read: scene_stations.py | — |
+| `src__RimMandrake__Utils__scene_world.py.md` | Whole waste read: scene_world.py | — |
+| `src__RimMandrake__Utils__selftest_account_end.py.md` | Whole waste read: selftest_account_end.py | — |
+| `src__RimMandrake__Utils__selftest_account_plan_double_switch.py.md` | Whole waste read: selftest_account_plan_double_switch.py | — |
+| `src__RimMandrake__Utils__selftest_defdump_db_tick.py.md` | Whole waste read: selftest_defdump_db_tick.py | — |
+| `src__RimMandrake__Utils__selftest_door_result_cache.py.md` | Whole waste read: selftest_door_result_cache.py | — |
+| `src__RimMandrake__Utils__selftest_finish.py.md` | Whole waste read: selftest_finish.py | — |
+| `src__RimMandrake__Utils__selftest_flight_frames.py.md` | Whole waste read: selftest_flight_frames.py | — |
+| `src__RimMandrake__Utils__selftest_free_game_stopped.py.md` | Whole waste read: selftest_free_game_stopped.py | — |
+| `src__RimMandrake__Utils__selftest_game_watch_tick.py.md` | Waste read 302 (light): selftest_game_watch_tick.py | — |
+| `src__RimMandrake__Utils__selftest_guiding_prose.py.md` | Whole waste read: selftest_guiding_prose.py | — |
+| `src__RimMandrake__Utils__selftest_land_door.py.md` | waste read 297 (light): src/RimMandrake/Utils/selftest_land_door.py | — |
+| `src__RimMandrake__Utils__selftest_look_changed_labels.py.md` | Whole waste read: selftest_look_changed_labels.py | — |
+| `src__RimMandrake__Utils__selftest_pre_design_concepts.py.md` | Whole waste read: selftest_pre_design_concepts.py | — |
+| `src__RimMandrake__Utils__selftest_publish_control_first_read.py.md` | Whole waste read: selftest_publish_control_first_read.py | — |
+| `src__RimMandrake__Utils__selftest_publish_delta.py.md` | Whole waste read: selftest_publish_delta.py | — |
+| `src__RimMandrake__Utils__selftest_publish_form_lint_keeps_commit.py.md` | Whole waste read: selftest_publish_form_lint_keeps_commit.py | — |
+| `src__RimMandrake__Utils__selftest_publish_one_setting_selects_few.py.md` | Whole waste read: selftest_publish_one_setting_selects_few.py | — |
+| `src__RimMandrake__Utils__selftest_scene_library.py.md` | Whole waste read: selftest_scene_library.py | — |
+| `src__RimMandrake__Utils__selftest_scene_mutants.py.md` | Whole waste read: selftest_scene_mutants.py | — |
+| `src__RimMandrake__Utils__selftest_scene_repeats.py.md` | Whole waste read: selftest_scene_repeats.py | — |
+| `src__RimMandrake__Utils__selftest_scene_stage_station.py.md` | Whole waste read: selftest_scene_stage_station.py | — |
+| `src__RimMandrake__Utils__selftest_test_budgets.py.md` | Whole waste read: selftest_test_budgets.py | — |
+| `src__RimMandrake__Utils__selftest_tick_sweep.py.md` | Whole waste read: selftest_tick_sweep.py | — |
+| `src__RimMandrake__Utils__selftest_treecheck_slots.py.md` | Whole waste read: selftest_treecheck_slots.py | — |
+| `src__RimMandrake__Utils__shared_lists.py.md` | Whole waste read: shared_lists.py | — |
+| `src__RimMandrake__Utils__small_list.py.md` | Whole waste read: small_list.py | — |
+| `src__RimMandrake__Utils__stage_map.py.md` | Whole waste read: stage_map.py | — |
+| `src__RimMandrake__Utils__test_budget.py.md` | Whole waste read: test_budget.py | — |
+| `src__RimMandrake__Utils__test_camera.py.md` | Whole waste read: test_camera.py | — |
+| `src__RimMandrake__Utils__tick_sweep.py.md` | Whole waste read: tick_sweep.py | — |
+| `src__RimMandrake__Utils__time_budget.py.md` | Whole waste read: time_budget.py | — |
+| `src__RimMandrake__Utils__time_budget_lint.py.md` | Whole waste read: time_budget_lint.py | — |
+| `src__RimMandrake__Utils__treecheck_slots.py.md` | Whole waste read: treecheck_slots.py | — |
+| `src__RimMandrake__Utils__waitalive.py.md` | Whole waste read: waitalive.py | — |
+| `src__RimMandrake__Utils__walk_order.py.md` | Whole waste read: walk_order.py | — |
+| `src__RimMandrake__Utils__walk_stage.py.md` | Waste and rot: `src/RimMandrake/Utils/walk_stage.py` | — |
+| `src__RimMandrake__Utils__walk_twins.py.md` | Whole waste read: walk_twins.py | — |
+| `src__RimMandrake__bridgetools__selftest_stage_stations.py.md` | Waste read 316 (light): src/RimMandrake/bridgetools/selftest_stage_stations.py | — |
+| `src__RimMandrake__rimflow__acceptance__control_acts_export_breaks_accept.py.md` | waste read 308 (light): control_acts_export_breaks_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__game_only_exit_guards_break_accept.py.md` | Whole waste read: game_only_exit_guards_break_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__lint_reads_dispatch_trio_breaks_accept.py.md` | waste read 338 (light): lint_reads_dispatch_trio_breaks_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__lint_reads_promise_breaks_accept.py.md` | Whole waste read: acceptance/lint_reads_promise_breaks_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__list_effect_mutants.py.md` | Waste read 333 (light): src/RimMandrake/rimflow/acceptance/list_effect_mutants.py | — |
+| `src__RimMandrake__rimflow__acceptance__list_shape_mutants.py.md` | Whole waste read: acceptance/list_shape_mutants.py | — |
+| `src__RimMandrake__rimflow__acceptance__list_stage_view_mutants.py.md` | Whole waste read: acceptance/list_stage_view_mutants.py | — |
+| `src__RimMandrake__rimflow__acceptance__sealed_dispatch_test_repairs_accept.py.md` | Whole waste read: sealed_dispatch_test_repairs_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__step1_outcome_check_accept.py.md` | Waste read 349 (light): src/RimMandrake/rimflow/acceptance/step1_outcome_check_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__step2_list_lane_accept.py.md` | waste read 304 (light): step2_list_lane_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__step3_one_view_accept.py.md` | waste read 345 (light): step3_one_view_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__step3b_stage_view_accept.py.md` | waste read 335 (light): step3b_stage_view_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__step4_shape_accept.py.md` | waste read 346 (light): src/RimMandrake/rimflow/acceptance/step4_shape_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__step5_follow_through_accept.py.md` | Light waste read: step5_follow_through_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__tick_peak_accept.py.md` | Whole waste read: tick_peak_accept.py | — |
+| `src__RimMandrake__rimflow__acceptance__wake_his_words_accept.py.md` | Whole waste read: wake_his_words_accept.py | — |
+| `src__RimMandrake__rimflow__answer_first.py.md` | Whole waste read: answer_first.py | — |
+| `src__RimMandrake__rimflow__art_calibration.py.md` | Whole waste read: art_calibration.py | — |
+| `src__RimMandrake__rimflow__art_first_pass_calibration.py.md` | waste read: src/RimMandrake/rimflow/art_first_pass_calibration.py | — |
+| `src__RimMandrake__rimflow__bar_rule.py.md` | Whole waste read: bar_rule.py | — |
+| `src__RimMandrake__rimflow__brief_commands.py.md` | Whole waste read: brief_commands.py | — |
+| `src__RimMandrake__rimflow__brief_text.py.md` | Whole waste read: brief_text.py | — |
+| `src__RimMandrake__rimflow__bundle_replay.py.md` | Whole waste read: bundle_replay.py | — |
+| `src__RimMandrake__rimflow__card_capture.py.md` | Whole waste read: card_capture.py | — |
+| `src__RimMandrake__rimflow__check_margin.py.md` | Whole waste read: check_margin.py | — |
+| `src__RimMandrake__rimflow__check_once.py.md` | Whole waste read: check_once.py | — |
+| `src__RimMandrake__rimflow__check_reads_hook__sitecustomize.py.md` | Whole waste read: check_reads_hook/sitecustomize.py | — |
+| `src__RimMandrake__rimflow__close_check.py.md` | Whole waste read: close_check.py | — |
+| `src__RimMandrake__rimflow__close_remainder.py.md` | Whole waste read: close_remainder.py | — |
+| `src__RimMandrake__rimflow__conductor_acts.py.md` | Whole waste read: conductor_acts.py | — |
+| `src__RimMandrake__rimflow__conductor_closeout.py.md` | Whole waste read: conductor_closeout.py | — |
+| `src__RimMandrake__rimflow__conductor_measure.py.md` | Whole waste read: conductor_measure.py | — |
+| `src__RimMandrake__rimflow__conductor_record.py.md` | Whole waste read: conductor_record.py | — |
+| `src__RimMandrake__rimflow__conductor_stops.py.md` | Whole waste read: conductor_stops.py | — |
+| `src__RimMandrake__rimflow__control_acts_export.py.md` | Whole waste read: control_acts_export.py | — |
+| `src__RimMandrake__rimflow__control_copy.py.md` | Whole waste read: control_copy.py | — |
+| `src__RimMandrake__rimflow__control_snapshot.py.md` | Whole waste read: control_snapshot.py | — |
+| `src__RimMandrake__rimflow__coverage_calibration.py.md` | Whole waste read: coverage_calibration.py | — |
+| `src__RimMandrake__rimflow__coverage_judge.py.md` | Whole waste read: coverage_judge.py | — |
+| `src__RimMandrake__rimflow__dead_ticket_drop.py.md` | Whole waste read: dead_ticket_drop.py | — |
+| `src__RimMandrake__rimflow__declaration_check.py.md` | Whole waste read: declaration_check.py | — |
+| `src__RimMandrake__rimflow__demand_line.py.md` | Whole waste read: demand_line.py | — |
+| `src__RimMandrake__rimflow__designer_mend.py.md` | Whole waste read: designer_mend.py | — |
+| `src__RimMandrake__rimflow__early_look.py.md` | Whole waste read: early_look.py | — |
+| `src__RimMandrake__rimflow__effort.py.md` | Whole waste read: effort.py | — |
+| `src__RimMandrake__rimflow__enomem_read.py.md` | Whole waste read: enomem_read.py | — |
+| `src__RimMandrake__rimflow__exam_retake.py.md` | Whole waste read: exam_retake.py | — |
+| `src__RimMandrake__rimflow__failure_class.py.md` | Whole waste read: failure_class.py | — |
+| `src__RimMandrake__rimflow__fast_add.py.md` | Waste and rot: `src/RimMandrake/rimflow/fast_add.py` | — |
+| `src__RimMandrake__rimflow__filing_gate.py.md` | Whole waste read: filing_gate.py | — |
+| `src__RimMandrake__rimflow__fixer_rule.py.md` | Whole waste read: fixer_rule.py | — |
+| `src__RimMandrake__rimflow__fresh_read_beside.py.md` | Waste and rot: `src/RimMandrake/rimflow/fresh_read_beside.py` | — |
+| `src__RimMandrake__rimflow__fresh_read_gemini.py.md` | Whole waste read: fresh_read_gemini.py | — |
+| `src__RimMandrake__rimflow__game_lock.py.md` | Waste and rot: `src/RimMandrake/rimflow/game_lock.py` | — |
+| `src__RimMandrake__rimflow__game_names.py.md` | Whole waste read: game_names.py | — |
+| `src__RimMandrake__rimflow__gemini_scan_census.py.md` | Whole waste read: gemini_scan_census.py | — |
+| `src__RimMandrake__rimflow__handoff_record.py.md` | Waste and rot: `src/RimMandrake/rimflow/handoff_record.py` | — |
+| `src__RimMandrake__rimflow__host_work_switch.py.md` | Whole waste read: host_work_switch.py | — |
+| `src__RimMandrake__rimflow__hunt_open.py.md` | Whole waste read: hunt_open.py | — |
+| `src__RimMandrake__rimflow__idle_assets_check.py.md` | Whole waste read: idle_assets_check.py | — |
+| `src__RimMandrake__rimflow__incident.py.md` | Waste and rot: `src/RimMandrake/rimflow/incident.py` | — |
+| `src__RimMandrake__rimflow__item_packet.py.md` | Whole waste read: item_packet.py | — |
+| `src__RimMandrake__rimflow__job_clone_return.py.md` | Whole waste read: job_clone_return.py | — |
+| `src__RimMandrake__rimflow__job_result.py.md` | Waste and rot: `src/RimMandrake/rimflow/job_result.py` | — |
+| `src__RimMandrake__rimflow__job_title.py.md` | Whole waste read: job_title.py | — |
+| `src__RimMandrake__rimflow__judge_calibration_watch.py.md` | Whole waste read: judge_calibration_watch.py | — |
+| `src__RimMandrake__rimflow__judge_certificate.py.md` | Waste and rot: `src/RimMandrake/rimflow/judge_certificate.py` | — |
+| `src__RimMandrake__rimflow__kind_bundles.py.md` | Whole waste read: kind_bundles.py | — |
+| `src__RimMandrake__rimflow__lane_sweep.py.md` | Whole waste read: lane_sweep.py | — |
+| `src__RimMandrake__rimflow__launch_checks.py.md` | Whole waste read: launch_checks.py | — |
+| `src__RimMandrake__rimflow__ledger_landing.py.md` | Whole waste read: ledger_landing.py | — |
+| `src__RimMandrake__rimflow__left_open_continue.py.md` | Waste and rot: `src/RimMandrake/rimflow/left_open_continue.py` | — |
+| `src__RimMandrake__rimflow__list_pipeline.py.md` | Whole waste read: list_pipeline.py | — |
+| `src__RimMandrake__rimflow__list_shape.py.md` | Whole waste read: list_shape.py | — |
+| `src__RimMandrake__rimflow__live_kinds.py.md` | Whole waste read: live_kinds.py | — |
+| `src__RimMandrake__rimflow__live_plan.py.md` | Whole waste read: live_plan.py | — |
+| `src__RimMandrake__rimflow__machine_line.py.md` | Whole waste read: machine_line.py | — |
+| `src__RimMandrake__rimflow__maturation_hands.py.md` | Whole waste read: maturation_hands.py | — |
+| `src__RimMandrake__rimflow__maturation_read_cache.py.md` | Whole waste read: maturation_read_cache.py | — |
+| `src__RimMandrake__rimflow__maturation_rescue.py.md` | Whole waste read: maturation_rescue.py | — |
+| `src__RimMandrake__rimflow__messenger.py.md` | Whole waste read: messenger.py | — |
+| `src__RimMandrake__rimflow__mod_built.py.md` | Whole waste read: mod_built.py | — |
+| `src__RimMandrake__rimflow__mod_live_count.py.md` | Whole waste read: mod_live_count.py | — |
+| `src__RimMandrake__rimflow__mod_next.py.md` | Whole waste read: mod_next.py | — |
+| `src__RimMandrake__rimflow__mod_owner_hold.py.md` | Whole waste read: mod_owner_hold.py | — |
+| `src__RimMandrake__rimflow__mod_work.py.md` | Whole waste read: mod_work.py | — |
+| `src__RimMandrake__rimflow__modledger.py.md` | Waste and rot: `src/RimMandrake/rimflow/modledger.py` | — |
+| `src__RimMandrake__rimflow__modledger_backfill.py.md` | Waste and rot: `src/RimMandrake/rimflow/modledger_backfill.py` | — |
+| `src__RimMandrake__rimflow__modledger_reader.py.md` | Waste and rot: `src/RimMandrake/rimflow/modledger_reader.py` | — |
+| `src__RimMandrake__rimflow__modledger_sample.py.md` | waste read 339 (light): src/RimMandrake/rimflow/modledger_sample.py | — |
+| `src__RimMandrake__rimflow__new_machinery_review.py.md` | Whole waste read: new_machinery_review.py | — |
+| `src__RimMandrake__rimflow__one_mod_rule.py.md` | Whole waste read: one_mod_rule.py | — |
+| `src__RimMandrake__rimflow__order_signals.py.md` | Whole waste read: order_signals.py | — |
+| `src__RimMandrake__rimflow__outside_review_lander.py.md` | Whole waste read: outside_review_lander.py | — |
+| `src__RimMandrake__rimflow__overmeasure.py.md` | Whole waste read: overmeasure.py | — |
+| `src__RimMandrake__rimflow__owed.py.md` | Whole waste read: owed.py | — |
+| `src__RimMandrake__rimflow__own_cgroup.py.md` | Whole waste read: own_cgroup.py | — |
+| `src__RimMandrake__rimflow__owner_door.py.md` | Whole waste read: owner_door.py | — |
+| `src__RimMandrake__rimflow__pipe_off_end.py.md` | Whole waste read: pipe_off_end.py | — |
+| `src__RimMandrake__rimflow__pipeline_control.py.md` | Whole waste read: pipeline_control.py | — |
+| `src__RimMandrake__rimflow__pipeline_pause.py.md` | Whole waste read: pipeline_pause.py | — |
+| `src__RimMandrake__rimflow__pipeline_stops.py.md` | Whole waste read: pipeline_stops.py | — |
+| `src__RimMandrake__rimflow__preflight.py.md` | Whole waste read: preflight.py | — |
+| `src__RimMandrake__rimflow__principal.py.md` | Whole waste read: principal.py | — |
+| `src__RimMandrake__rimflow__probe_result.py.md` | Whole waste read: probe_result.py | — |
+| `src__RimMandrake__rimflow__publish_watchdog.py.md` | Whole waste read: publish_watchdog.py | — |
+| `src__RimMandrake__rimflow__quiet_restart_replay.py.md` | Whole waste read: quiet_restart_replay.py | — |
+| `src__RimMandrake__rimflow__quiet_scan.py.md` | Whole waste read: quiet_scan.py | — |
+| `src__RimMandrake__rimflow__raid_pause.py.md` | Whole waste read: raid_pause.py | — |
+| `src__RimMandrake__rimflow__red_dispatch.py.md` | Waste and rot: `src/RimMandrake/rimflow/red_dispatch.py` | — |
+| `src__RimMandrake__rimflow__refusal_contract.py.md` | Waste and rot: `src/RimMandrake/rimflow/refusal_contract.py` | — |
+| `src__RimMandrake__rimflow__rerun_relation.py.md` | Waste and rot: `src/RimMandrake/rimflow/rerun_relation.py` (the change relation) | — |
+| `src__RimMandrake__rimflow__role_clones.py.md` | Whole waste read: role_clones.py | — |
+| `src__RimMandrake__rimflow__route_journal.py.md` | Whole waste read: route_journal.py | — |
+| `src__RimMandrake__rimflow__router_sim.py.md` | Whole waste read: router_sim.py | — |
+| `src__RimMandrake__rimflow__run_alive.py.md` | Whole waste read: run_alive.py | — |
+| `src__RimMandrake__rimflow__run_codex_job.py.md` | Whole waste read: run_codex_job.py | — |
+| `src__RimMandrake__rimflow__run_end_class.py.md` | Whole waste read: run_end_class.py | — |
+| `src__RimMandrake__rimflow__run_end_wake.py.md` | Whole waste read: run_end_wake.py | — |
+| `src__RimMandrake__rimflow__run_gemini_job.py.md` | Whole waste read: run_gemini_job.py | — |
+| `src__RimMandrake__rimflow__run_peek.py.md` | Whole waste read: run_peek.py | — |
+| `src__RimMandrake__rimflow__run_void.py.md` | Waste and rot: `src/RimMandrake/rimflow/run_void.py` | — |
+| `src__RimMandrake__rimflow__scene_judge.py.md` | Whole waste read: scene_judge.py | — |
+| `src__RimMandrake__rimflow__scene_size.py.md` | Whole waste read: scene_size.py | — |
+| `src__RimMandrake__rimflow__scene_size_tree_check.py.md` | Whole waste read: scene_size_tree_check.py | — |
+| `src__RimMandrake__rimflow__scene_verdicts.py.md` | Whole waste read: scene_verdicts.py | — |
+| `src__RimMandrake__rimflow__seat_model.py.md` | Whole waste read: seat_model.py | — |
+| `src__RimMandrake__rimflow__selftest_accept_bundle_route.py.md` | Whole waste read: selftest_accept_bundle_route.py | — |
+| `src__RimMandrake__rimflow__selftest_accept_climb_route.py.md` | Whole waste read: selftest_accept_climb_route.py | — |
+| `src__RimMandrake__rimflow__selftest_accept_route_down.py.md` | Whole waste read: selftest_accept_route_down.py | — |
+| `src__RimMandrake__rimflow__selftest_accept_router_model.py.md` | Whole waste read: selftest_accept_router_model.py | — |
+| `src__RimMandrake__rimflow__selftest_accept_tweak_readers.py.md` | Whole waste read: selftest_accept_tweak_readers.py | — |
+| `src__RimMandrake__rimflow__selftest_blind_one_round.py.md` | Whole waste read: selftest_blind_one_round.py | — |
+| `src__RimMandrake__rimflow__selftest_blind_readers_fix.py.md` | Whole waste read: selftest_blind_readers_fix.py | — |
+| `src__RimMandrake__rimflow__selftest_brief_commands.py.md` | Whole waste read: selftest_brief_commands.py | — |
+| `src__RimMandrake__rimflow__selftest_card_capture_reads.py.md` | Waste read 354 (light): src/RimMandrake/rimflow/selftest_card_capture_reads.py | — |
+| `src__RimMandrake__rimflow__selftest_check_once.py.md` | Whole waste read: selftest_check_once.py | — |
+| `src__RimMandrake__rimflow__selftest_close_check.py.md` | Whole waste read: selftest_close_check.py | — |
+| `src__RimMandrake__rimflow__selftest_close_repaired_in_run.py.md` | Whole waste read: selftest_close_repaired_in_run.py | — |
+| `src__RimMandrake__rimflow__selftest_codex_host_outcome_hold.py.md` | Whole waste read: selftest_codex_host_outcome_hold.py | — |
+| `src__RimMandrake__rimflow__selftest_conductor_stops.py.md` | Whole waste read: selftest_conductor_stops.py | — |
+| `src__RimMandrake__rimflow__selftest_control.py.md` | Whole waste read: selftest_control.py | — |
+| `src__RimMandrake__rimflow__selftest_control_acts_export.py.md` | Whole waste read: selftest_control_acts_export.py | — |
+| `src__RimMandrake__rimflow__selftest_conversion_owed.py.md` | Whole waste read: selftest_conversion_owed.py | — |
+| `src__RimMandrake__rimflow__selftest_coverage_judge_reads_only.py.md` | waste read 357 (light): selftest_coverage_judge_reads_only.py | — |
+| `src__RimMandrake__rimflow__selftest_cut_fetch.py.md` | Whole waste read: selftest_cut_fetch.py | — |
+| `src__RimMandrake__rimflow__selftest_dead_ticket_drop.py.md` | Whole waste read: selftest_dead_ticket_drop.py | — |
+| `src__RimMandrake__rimflow__selftest_deploy_small_list.py.md` | Whole waste read: selftest_deploy_small_list.py | — |
+| `src__RimMandrake__rimflow__selftest_designer_stage_reads.py.md` | Waste read 320 (light): src/RimMandrake/rimflow/selftest_designer_stage_reads.py | — |
+| `src__RimMandrake__rimflow__selftest_detached_wake.py.md` | Whole waste read: selftest_detached_wake.py | — |
+| `src__RimMandrake__rimflow__selftest_dispatch_road_back_hold.py.md` | Whole waste read: selftest_dispatch_road_back_hold.py | — |
+| `src__RimMandrake__rimflow__selftest_end_receipt_off_result.py.md` | waste read 309 (light): selftest_end_receipt_off_result.py | — |
+| `src__RimMandrake__rimflow__selftest_failed_before_reads.py.md` | Whole waste read: selftest_failed_before_reads.py | — |
+| `src__RimMandrake__rimflow__selftest_file_order.py.md` | Whole waste read: selftest_file_order.py | — |
+| `src__RimMandrake__rimflow__selftest_handoff_record_bundle.py.md` | Whole waste read: selftest_handoff_record_bundle.py | — |
+| `src__RimMandrake__rimflow__selftest_handoff_record_settled.py.md` | Waste read 329 (light): src/RimMandrake/rimflow/selftest_handoff_record_settled.py | — |
+| `src__RimMandrake__rimflow__selftest_handoff_record_shape.py.md` | waste read 326 (light): src/RimMandrake/rimflow/selftest_handoff_record_shape.py | — |
+| `src__RimMandrake__rimflow__selftest_host_work_switch.py.md` | Whole waste read: selftest_host_work_switch.py | — |
+| `src__RimMandrake__rimflow__selftest_idle_room_gate_agreement.py.md` | waste read 315 (light): src/RimMandrake/rimflow/selftest_idle_room_gate_agreement.py | — |
+| `src__RimMandrake__rimflow__selftest_item_packet.py.md` | Whole waste read: selftest_item_packet.py | — |
+| `src__RimMandrake__rimflow__selftest_kind_bundles.py.md` | waste read 300 (light): src/RimMandrake/rimflow/selftest_kind_bundles.py | — |
+| `src__RimMandrake__rimflow__selftest_lane_sweep.py.md` | Whole waste read: selftest_lane_sweep.py | — |
+| `src__RimMandrake__rimflow__selftest_list_home.py.md` | Whole waste read: selftest_list_home.py | — |
+| `src__RimMandrake__rimflow__selftest_list_pipeline.py.md` | Whole waste read: selftest_list_pipeline.py | — |
+| `src__RimMandrake__rimflow__selftest_list_shape.py.md` | Whole waste read: selftest_list_shape.py | — |
+| `src__RimMandrake__rimflow__selftest_live_kinds.py.md` | Whole waste read: selftest_live_kinds.py | — |
+| `src__RimMandrake__rimflow__selftest_lock_commit_is_landed.py.md` | Whole waste read: selftest_lock_commit_is_landed.py | — |
+| `src__RimMandrake__rimflow__selftest_maturation_dispatch_reads.py.md` | Whole waste read: selftest_maturation_dispatch_reads.py | — |
+| `src__RimMandrake__rimflow__selftest_maturation_game_only_exit.py.md` | Whole waste read: selftest_maturation_game_only_exit.py | — |
+| `src__RimMandrake__rimflow__selftest_maturation_launch_twin.py.md` | Whole waste read: selftest_maturation_launch_twin.py | — |
+| `src__RimMandrake__rimflow__selftest_maturation_pass_tag.py.md` | Whole waste read: selftest_maturation_pass_tag.py | — |
+| `src__RimMandrake__rimflow__selftest_maturation_reads.py.md` | Waste read 347 (light): src/RimMandrake/rimflow/selftest_maturation_reads.py | — |
+| `src__RimMandrake__rimflow__selftest_maturation_record.py.md` | Whole waste read: selftest_maturation_record.py | — |
+| `src__RimMandrake__rimflow__selftest_maturation_road_back_hold.py.md` | Whole waste read: selftest_maturation_road_back_hold.py | — |
+| `src__RimMandrake__rimflow__selftest_maturation_tripwires.py.md` | Whole waste read: selftest_maturation_tripwires.py | — |
+| `src__RimMandrake__rimflow__selftest_mod_next_equivalence.py.md` | Whole waste read: selftest_mod_next_equivalence.py | — |
+| `src__RimMandrake__rimflow__selftest_modledger_version_bars.py.md` | Whole waste read: selftest_modledger_version_bars.py | — |
+| `src__RimMandrake__rimflow__selftest_new_machinery_review.py.md` | Whole waste read: selftest_new_machinery_review.py | — |
+| `src__RimMandrake__rimflow__selftest_order_signals.py.md` | Whole waste read: selftest_order_signals.py | — |
+| `src__RimMandrake__rimflow__selftest_owed_sources.py.md` | waste read 303 (light): src/RimMandrake/rimflow/selftest_owed_sources.py | — |
+| `src__RimMandrake__rimflow__selftest_own_cgroup.py.md` | Whole waste read: selftest_own_cgroup.py | — |
+| `src__RimMandrake__rimflow__selftest_preflight_enforce.py.md` | Whole waste read: selftest_preflight_enforce.py | — |
+| `src__RimMandrake__rimflow__selftest_quiet_restart_replay.py.md` | Light waste read: selftest_quiet_restart_replay.py | — |
+| `src__RimMandrake__rimflow__selftest_quiet_self_close.py.md` | Whole waste read: selftest_quiet_self_close.py | — |
+| `src__RimMandrake__rimflow__selftest_raid_pause.py.md` | Whole waste read: selftest_raid_pause.py | — |
+| `src__RimMandrake__rimflow__selftest_red_seen_owner.py.md` | Whole waste read: selftest_red_seen_owner.py | — |
+| `src__RimMandrake__rimflow__selftest_road_back_holder_first.py.md` | Whole waste read: selftest_road_back_holder_first.py | — |
+| `src__RimMandrake__rimflow__selftest_road_back_holds_own_work.py.md` | Whole waste read: selftest_road_back_holds_own_work.py | — |
+| `src__RimMandrake__rimflow__selftest_route_down.py.md` | Whole waste read: selftest_route_down.py | — |
+| `src__RimMandrake__rimflow__selftest_router_sim.py.md` | Whole waste read: selftest_router_sim.py | — |
+| `src__RimMandrake__rimflow__selftest_rows_across_versions.py.md` | Whole waste read: selftest_rows_across_versions.py | — |
+| `src__RimMandrake__rimflow__selftest_run_end_wake_slim.py.md` | Whole waste read: selftest_run_end_wake_slim.py | — |
+| `src__RimMandrake__rimflow__selftest_run_now_levels_role_clone.py.md` | Whole waste read: selftest_run_now_levels_role_clone.py | — |
+| `src__RimMandrake__rimflow__selftest_scene_size.py.md` | Light waste read: selftest_scene_size.py | — |
+| `src__RimMandrake__rimflow__selftest_seal_steward_section.py.md` | Light waste read: selftest_seal_steward_section.py | — |
+| `src__RimMandrake__rimflow__selftest_seat_restart_reads.py.md` | waste read 295 (light): src/RimMandrake/rimflow/selftest_seat_restart_reads.py | — |
+| `src__RimMandrake__rimflow__selftest_stale_red_rerun_first.py.md` | Waste read 342 (light): src/RimMandrake/rimflow/selftest_stale_red_rerun_first.py | — |
+| `src__RimMandrake__rimflow__selftest_steering_context.py.md` | Whole waste read: selftest_steering_context.py | — |
+| `src__RimMandrake__rimflow__selftest_steering_judges.py.md` | Whole waste read: selftest_steering_judges.py | — |
+| `src__RimMandrake__rimflow__selftest_steering_presence.py.md` | Waste read: src/RimMandrake/rimflow/selftest_steering_presence.py | — |
+| `src__RimMandrake__rimflow__selftest_steering_rest.py.md` | waste read 313: src/RimMandrake/rimflow/selftest_steering_rest.py | — |
+| `src__RimMandrake__rimflow__selftest_steering_testq.py.md` | waste read 328 (light): src/RimMandrake/rimflow/selftest_steering_testq.py | — |
+| `src__RimMandrake__rimflow__selftest_stray_cx_return.py.md` | Whole waste read: selftest_stray_cx_return.py | — |
+| `src__RimMandrake__rimflow__selftest_tick_game_only_exit.py.md` | Whole waste read: selftest_tick_game_only_exit.py | — |
+| `src__RimMandrake__rimflow__selftest_tick_live_steward_card_brief.py.md` | Light waste read: selftest_tick_live_steward_card_brief.py | — |
+| `src__RimMandrake__rimflow__selftest_tick_names.py.md` | Whole waste read: selftest_tick_names.py | — |
+| `src__RimMandrake__rimflow__selftest_tick_page_own_unit.py.md` | Whole waste read: selftest_tick_page_own_unit.py | — |
+| `src__RimMandrake__rimflow__selftest_visit_fix_reads.py.md` | Whole waste read: selftest_visit_fix_reads.py | — |
+| `src__RimMandrake__rimflow__selftest_walk_small_list.py.md` | Whole waste read: selftest_walk_small_list.py | — |
+| `src__RimMandrake__rimflow__selftest_walk_twins.py.md` | Whole waste read: selftest_walk_twins.py | — |
+| `src__RimMandrake__rimflow__selftest_work_bundle_monitor.py.md` | Whole waste read: selftest_work_bundle_monitor.py | — |
+| `src__RimMandrake__rimflow__selftest_workshop_intake.py.md` | Whole waste read: selftest_workshop_intake.py | — |
+| `src__RimMandrake__rimflow__set_down_judge.py.md` | Whole waste read: set_down_judge.py | — |
+| `src__RimMandrake__rimflow__shortfall.py.md` | Whole waste read: shortfall.py | — |
+| `src__RimMandrake__rimflow__spend_lines.py.md` | Whole waste read: spend_lines.py | — |
+| `src__RimMandrake__rimflow__spend_talk.py.md` | Whole waste read: spend_talk.py | — |
+| `src__RimMandrake__rimflow__spend_watchdog.py.md` | Whole waste read: spend_watchdog.py | — |
+| `src__RimMandrake__rimflow__stage_host.py.md` | Whole waste read: stage_host.py | — |
+| `src__RimMandrake__rimflow__steering_numbers.py.md` | Whole waste read: steering_numbers.py | — |
+| `src__RimMandrake__rimflow__stop_hold.py.md` | Whole waste read: stop_hold.py | — |
+| `src__RimMandrake__rimflow__tests_name_their_part.py.md` | Whole waste read: tests_name_their_part.py | — |
+| `src__RimMandrake__rimflow__ticket_preflight.py.md` | Waste and rot: `src/RimMandrake/rimflow/ticket_preflight.py` | — |
+| `src__RimMandrake__rimflow__tweak.py.md` | Waste and rot: `src/RimMandrake/rimflow/tweak.py` | — |
+| `src__RimMandrake__rimflow__visit_fix_reads.py.md` | Whole waste read: visit_fix_reads.py | — |
+| `src__RimMandrake__rimflow__waiting_replay.py.md` | Whole waste read: waiting_replay.py | — |
+| `src__RimMandrake__rimflow__waiting_starts.py.md` | Whole waste read: waiting_starts.py | — |
+| `src__RimMandrake__rimflow__wake_screen.py.md` | Whole waste read: wake_screen.py | — |
+| `src__RimMandrake__rimflow__wake_words.py.md` | Whole waste read: wake_words.py | — |
+| `src__RimMandrake__rimflow__whole_jobs.py.md` | Waste and rot: `src/RimMandrake/rimflow/whole_jobs.py` | — |
+| `src__RimMandrake__rimflow__work_bundle.py.md` | Waste and rot: `src/RimMandrake/rimflow/work_bundle.py` | — |
+| `src__RimMandrake__rimflow__work_bundle_monitor.py.md` | Waste and rot: `src/RimMandrake/rimflow/work_bundle_monitor.py` | — |
+| `src__RimMandrake__rimflow__work_starters.py.md` | Whole waste read: work_starters.py | — |
+| `tweak.md` | Waste and rot: `tweak` (queue position 365) | — |
 
 ### `design/specs/2026-12-12-art-install-recorded-state/`
 
@@ -10145,7 +11063,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | A live look reuses the native inputs it actually judged | — |
+| `boundary.md` | A sealed live look stands for what it looked at | — |
 
 ### `design/specs/2026-12-12-machine-closed/`
 
@@ -10389,6 +11307,329 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: no walk reaches the user before a fresh judge has looked at close captures of every station | — |
+| `polish.md` | Polish: walk needs a judged look | — |
+
+### `design/specs/2026-12-14-a-judge-no-needs-grounds/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: a judge's NO stands only on the bar's words or on a fault a player would mind | — |
+
+### `design/specs/2026-12-14-bridge-split-record/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the bridge split record, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-14-game-kept-for-its-run/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the game a launch chose is kept for that run until the run takes it, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-14-his-words-stay-open/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | The user's typed words are captured by a program and stay open until their work is done | — |
+| `brief.md` | Brief: the user's words are captured by a program the moment he sends them, and stay open until the work is done | — |
+| `polish.md` | polish: his words stay open | — |
+
+### `design/specs/2026-12-14-judge-loop-preflight/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | A judge loop checks the loaded build and its prompt size before it starts, and repairs a malformed verdict | — |
+
+### `design/specs/2026-12-14-judge-malformed-alert/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | A judge whose verdict is malformed twice alerts the Conductor at once and is not asked again | — |
+
+### `design/specs/2026-12-14-keeper-check/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | The keeper check: does a saved scene hold its scene? Version 0.1.0 | — |
+
+### `design/specs/2026-12-14-list-open-direct-lines/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: every open direct line of the Conductor is listed at each wake and in the owed list, until it is closed, Design Version 0.1.0 | — |
+| `wake_words.md` | BOUNDARY: a typed message of his has a home only when each order in it is on the ledger, and it stays in the wake until it has one, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-14-live-wait-lint/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: a fixed wait or a long clock advance in live test code names what it is for, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-14-owner-row/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | The user's verdict on a check is recorded by one command | — |
+
+### `design/specs/2026-12-14-queued-game-wait/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: one queued wait for a held game, and a take of any free game, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-14-rule-enforcement/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: every changed requirement names the program that enforces it, Design Version 0.1.0 | — |
+| `brief.md` | Brief: every prose requirement names the program that enforces it, or is listed as an unenforced fault | — |
+
+### `design/specs/2026-12-14-rule-repairs/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: three lints that enforce three rules the census found unenforced, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-14-sitting-stepper/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | The sitting stepper, version 0.1.0 | — |
+| `polish.md` | polish: sitting stepper | — |
+
+### `design/specs/2026-12-15-act-record/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | The act record of a headless role run, read at the run's end | — |
+
+### `design/specs/2026-12-15-art-pick-grid/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: one picture grid for art picks | — |
+
+### `design/specs/2026-12-15-blind-check-pass/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | One planted-fault pass per check, then validation of the original repair | — |
+
+### `design/specs/2026-12-15-dispatch-sync-cost/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Dispatch clone synchronization: overlay import search cost | — |
+
+### `design/specs/2026-12-15-gss-proof-gate/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: Gimme Some Slack proof gate per commit | — |
+
+### `design/specs/2026-12-15-hand-launch-queue/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Hand launch queue: a hand launch refused for machine load or full slots waits, and the dispatcher starts it | — |
+
+### `design/specs/2026-12-15-judge-investigation/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Judges investigate the standing live scene | — |
+
+### `design/specs/2026-12-15-provider-scoped-stops/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Provider-scoped control stops | — |
+
+### `design/specs/2026-12-15-scene-telemetry/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: scene telemetry and the three fast-diagnosis rules, Design Version 0.1.0 | — |
+| `polish.md` | Polish notes: scene telemetry | — |
+
+### `design/specs/2026-12-15-temporary-stop/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary: the Temporary Stop, the standing hold and the count of mods at once (`src/RimMandrake/rimflow/temporary_stop.py`) | — |
+| `polish.md` | Polish: the Temporary Stop, the standing hold and the count of mods at once | — |
+
+### `design/specs/2026-12-15-timer-cost/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Timer job cost lines, boundary 0.1.0 | — |
+
+### `design/specs/2026-12-15-tip-check-on-stevedesktop/`
+
+| doc | title | status |
+|---|---|---|
+| `trial.md` | The tip check on SteveDesktop: the side-by-side trial and its decision | — |
+
+### `design/specs/2026-12-15-tip-check-range-in-pieces/`
+
+| doc | title | status |
+|---|---|---|
+| `analysis.md` | Can the tip check verify a range in pieces? | — |
+
+### `design/specs/2026-12-16-coverage-waste/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: shared coverage input readings | — |
+
+### `design/specs/2026-12-16-judge-held-game/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: a judge look on a game held for the user's walk | — |
+
+### `design/specs/2026-12-16-modledger-static-metadata/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: static mod-ledger metadata does not reread operational controls | — |
+
+### `design/specs/2026-12-16-old-companion-claim-guard/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: a game with an old JawaBench companion refuses a claim, Design Version 0.1.0 | — |
+| `polish.md` | Polish: old companion claim guard (a record; nobody works it) | — |
+
+### `design/specs/2026-12-16-refusal-store-reading/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: refusal record appends share one line count | — |
+
+### `design/specs/2026-12-16-scene-paused-reading/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: paused scene operations share their begin reading | — |
+
+### `design/specs/2026-12-16-scene-state-reading/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: one status reading per scene state request | — |
+
+### `design/specs/2026-12-17-bridge-raid-tools/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary for the bridge raid tools: `jawa/raid_catalog`, `jawa/raid_trace`, `jawa/screen_cells` and the richer `jawa/fire_raid` | — |
+| `polish.md` | Polish: bridge raid tools | — |
+
+### `design/specs/2026-12-17-game-ready-overlay/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary for `game_ready.py` and `capture_overlay.py` | — |
+
+### `design/specs/2026-12-17-log-since-save-peek/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary for `log_since.py` and `save_peek.py` | — |
+
+### `design/specs/2026-12-17-reap-seat-tmp-backstop/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the scratch reap's /tmp backstop also sweeps each seat TMPDIR, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-17-root-two-days-line/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the root disk's two-days line has one decider, set from the measured falls, Design Version 0.1.0 | — |
+| `polish.md` | Polish: root disk two-days line (a record; nobody works it) | — |
+
+### `design/specs/2026-12-17-run-cache-leak-sweep/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: a selftest runner removes the run caches that killed runs left, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-18-public-monitors/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Public monitor pages boundary | — |
+
+### `design/specs/2026-12-19-hansolo-learning-loop/`
+
+| doc | title | status |
+|---|---|---|
+| `assessment.md` | Assessment of the WholeGame HanSolo run, session 1 (2026-12-19 4:15 PM to 11:30 PM PST) | — |
+
+### `design/specs/2026-12-19-pinned-py-every-host/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | The pinned Python exists on every host that runs units, and no launch starts a unit whose interpreter is absent | — |
+
+### `design/specs/2026-12-19-sound-roster/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the sound roster (`./sound`), Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-20-conductor-for-solo/`
+
+| doc | title | status |
+|---|---|---|
+| `report.md` | The Conductor and the machinery for Solo runs (2026-12-20) | — |
+
+### `design/specs/2026-12-20-door-cost/`
+
+| doc | title | status |
+|---|---|---|
+| `table.md` | What the door checks, how often, and why (2026-12-20) | — |
+
+### `design/specs/2026-12-20-maturation-tests-off/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | The Maturation Pipeline's tests are switched off at the door, the tip check and the nightly | — |
+
+### `design/specs/2026-12-20-per-process-accounts/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the Claude account is chosen per process, not per machine, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-20-pipeline-vs-solo-vs-wholegame/`
+
+| doc | title | status |
+|---|---|---|
+| `report.md` | The Pipeline, the Solo runs and WholeGame: what each spends and what each achieves | — |
+
+### `design/specs/2026-12-20-provisioned-by-default/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: every staged walk and test scene is provisioned by its tool, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-20-tool-quirks-instead-of-lessons/`
+
+| doc | title | status |
+|---|---|---|
+| `rest.md` | Tool quirks taught as lessons: the ones not fixed on 2026-12-20 | — |
+
+### `design/specs/2026-12-20-trap-checkers/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Checkers mined from the trap files and the lessons inbox (boundary page) | — |
 
 ### `design/specs/annotated-facing-elevation/`
 
