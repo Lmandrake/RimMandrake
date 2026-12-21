@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1797837791.1592343,
+ "last_act_at": 1797838675.9000468,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -133,10 +133,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1265,
+ "rev": 1271,
  "schema": 1,
- "sent_at": 1797837909.1100585,
- "sent_at_utc": "2026-12-21T07:25:09Z",
+ "sent_at": 1797838809.3402383,
+ "sent_at_utc": "2026-12-21T07:40:09Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -244,38 +244,8 @@
     "why": "no reason given"
    }
   ],
-  "account_plan.rev": 50,
+  "account_plan.rev": 56,
   "account_plan.steps": [
-   {
-    "ends": "2026-12-01T23:59:00-08:00",
-    "from": "2026-12-01T11:34:58-08:00",
-    "leave": 3,
-    "name": "system.T10",
-    "use": "system"
-   },
-   {
-    "ends_at_reset_of": "system",
-    "from": "2026-11-26T20:16:17-08:00",
-    "leave": 5,
-    "name": "system.T4",
-    "use": "system"
-   },
-   {
-    "ends": "2026-11-27T16:00:00-08:00",
-    "ends_at_reset_of": "steven",
-    "from": "2026-11-20T16:45:00-08:00",
-    "leave": 3,
-    "name": "SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20.system",
-    "use": "system",
-    "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
-   },
-   {
-    "ends_at_reset_of": "lukas",
-    "from": "2026-12-18T14:20:12-08:00",
-    "leave": 100,
-    "name": "lukas.T49",
-    "use": "lukas"
-   },
    {
     "ends": "2026-11-27T16:00:00-08:00",
     "ends_at_reset_of": "steven",
@@ -286,11 +256,10 @@
     "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
    },
    {
-    "ends_at_reset_of": "steven",
-    "from": "2026-12-18T17:17:15-08:00",
-    "leave": 100,
-    "name": "steven.T50",
-    "use": "steven"
+    "leave": 1,
+    "name": "lukas",
+    "use": "lukas",
+    "why": "from switching_plan.json (standing)"
    },
    {
     "ends_at_reset_of": "steven",
@@ -330,23 +299,39 @@
     "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
    },
    {
-    "leave": 52.0,
+    "leave": 1,
     "name": "steven",
-    "schedule": "Mon 00:00=52 hold; Tue 06:00=30 hold; Wed 06:00=20 hold; Wed 13:00=10 hold",
     "use": "steven",
     "when": "hours_since_reset <= 48 or hours_to_reset <= 62",
     "why": "from switching_plan.json (standing)"
    },
    {
-    "leave": 1,
-    "name": "system",
+    "ends": "2026-12-01T23:59:00-08:00",
+    "from": "2026-12-01T11:34:58-08:00",
+    "leave": 3,
+    "name": "system.T10",
+    "use": "system"
+   },
+   {
+    "ends_at_reset_of": "system",
+    "from": "2026-11-26T20:16:17-08:00",
+    "leave": 5,
+    "name": "system.T4",
+    "use": "system"
+   },
+   {
+    "ends": "2026-11-27T16:00:00-08:00",
+    "ends_at_reset_of": "steven",
+    "from": "2026-11-20T16:45:00-08:00",
+    "leave": 3,
+    "name": "SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20.system",
     "use": "system",
-    "why": "from switching_plan.json (standing)"
+    "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
    },
    {
     "leave": 1,
-    "name": "lukas",
-    "use": "lukas",
+    "name": "system",
+    "use": "system",
     "why": "from switching_plan.json (standing)"
    },
    {
