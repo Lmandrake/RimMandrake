@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-12-01-0640-f296fde0",
+ "record_path": "conversations/2026-12-01-0640-f296fde0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T19:46:02-0800",
+   "seconds": 900.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "5cb7501b7764caa8a26630d0f2d8224264a4b5b79811a58b17671d520abe9c2d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All 14 Codex edits came back (4 tie repairs, 10 unlit pictures). Next I look at the tie repairs and pick one for each facing.\", \"line\": 48},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The note was refused. I need the full refusal text.\", \"line\": 58},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"the two red Kludged pictures are repaired, one edit each, picked by eye from two drafts.\", \"line\": 69}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 60,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Smelter light separation\",\n    \"Kludged artwork repairs\",\n    \"Power-off image variants\",\n    \"Corrected task brief\",\n    \"Stop-note publication\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction directing the detached helper to RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 14 Codex edits came back (4 tie repairs, 10 unlit pictures). Next I look at the tie repairs and pick one for each facing.\",\n      \"line\": 48\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The note was refused. I need the full refusal text.\",\n      \"line\": 58\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I stopped on the Conductor's stop order. Your correction (the smelter's light is the flame and smoke inside, not bulbs) changes what this brief asks for, so nothing here is finished and the item stays open.\",\n      \"line\": 66\n    }\n  ],\n  \"project_state\": \"Smelter artwork edits and a partial tool remained unlanded and incompletely checked after a corrected lighting brief stopped the task, with a published handoff note leaving the item open.\"\n}\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "14af08559d53414d7f976606690a2190ef78320976de51ac83479ec09bf67216",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All 14 Codex edits came back (4 tie repairs, 10 unlit pictures). Next I look at the tie repairs and pick one for each facing.",
+    "line": 48
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The note was refused. I need the full refusal text.",
+    "line": 58
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "the two red Kludged pictures are repaired, one edit each, picked by eye from two drafts.",
+    "line": 69
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 60,
+   "testing_and_debugging": 15,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Smelter light separation",
+   "Kludged artwork repairs",
+   "Power-off image variants",
+   "Corrected task brief",
+   "Stop-note publication"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction directing the detached helper to RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 14 Codex edits came back (4 tie repairs, 10 unlit pictures). Next I look at the tie repairs and pick one for each facing.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "The note was refused. I need the full refusal text.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "I stopped on the Conductor's stop order. Your correction (the smelter's light is the flame and smoke inside, not bulbs) changes what this brief asks for, so nothing here is finished and the item stays open.",
+    "line": 66
+   }
+  ],
+  "project_state": "Smelter artwork edits and a partial tool remained unlanded and incompletely checked after a corrected lighting brief stopped the task, with a published handoff note leaving the item open."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T19:46:02-0800",
+ "seconds": 900.0,
+ "state": "good"
+}
