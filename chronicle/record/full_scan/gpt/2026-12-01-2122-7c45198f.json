@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-12-01-2122-7c45198f",
+ "record_path": "conversations/2026-12-01-2122-7c45198f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T21:01:00-0800",
+   "seconds": 901.5,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "7afcb26de2ca56e570d82c1322f8749f06bcb023908bdc254bafcdc98e08f70b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All three alarms are handled, and I've stopped at the account-end save order.\", \"line\": 275},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"My note on `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM` names an account and a percentage, which that item's rule forbids.\", \"line\": 281},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Pool breach is cleared; now checking the helpers incident.\", \"line\": 214}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Stranded scratch clone recovery\",\n    \"Account runway monitoring\",\n    \"Helper budget memory failure\",\n    \"Operations alarm handling\",\n    \"Ledger disclosure mistake\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both Lukas turns are automated: a Dispatcher launch brief and a background task notification.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking whether the stranded `hunt-old-ruling` clone's staged work is already on main, then I'll park or land it.\",\n      \"line\": 193\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The ledger is append-only, so I could not remove it. The Conductor may want to scrub it.\",\n      \"line\": 281\n    }\n  ],\n  \"project_state\": \"The agent fleet's three operational alarms were addressed, but formal pool closure, publication of the final handoff, and correction of a forbidden ledger disclosure remained outstanding.\"\n}\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e9404d4c84440e87693077354b54655903ab202eca9193a592b28683052eabaa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All three alarms are handled, and I've stopped at the account-end save order.",
+    "line": 275
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My note on `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM` names an account and a percentage, which that item's rule forbids.",
+    "line": 281
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Pool breach is cleared; now checking the helpers incident.",
+    "line": 214
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stranded scratch clone recovery",
+   "Account runway monitoring",
+   "Helper budget memory failure",
+   "Operations alarm handling",
+   "Ledger disclosure mistake"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated: a Dispatcher launch brief and a background task notification.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking whether the stranded `hunt-old-ruling` clone's staged work is already on main, then I'll park or land it.",
+    "line": 193
+   },
+   {
+    "who": "agent",
+    "text": "The ledger is append-only, so I could not remove it. The Conductor may want to scrub it.",
+    "line": 281
+   }
+  ],
+  "project_state": "The agent fleet's three operational alarms were addressed, but formal pool closure, publication of the final handoff, and correction of a forbidden ledger disclosure remained outstanding."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T21:01:00-0800",
+ "seconds": 901.5,
+ "state": "good"
+}
