@@ -410,12 +410,15 @@ def t_an_unread_account_is_no_reason_to_stop_the_fleet():
     rows = {"steven": R(60, 60, src="ESTIMATE"), "system": R(2.0, 110), "lukas": R(53, 120, src="ESTIMATE")}
     d = AP.decide(OPEN, F("system", rows), polled=True)
     check(n + ": the others unread after a poll -> no stop; it holds (no new start) and waits for a reading",
-          d["do"] == "soft" and d.get("drain") and "ESTIMATE" in d["why"], d)
+          d["do"] == "soft" and d.get("unread") is True and d.get("drain") and "ESTIMATE" in d["why"], d)
     d = AP.decide(OPEN, F("system", {**rows, "system": R(0.8, 110)}), polled=True)
     check(n + ": at the emergency line the brake still stops, unread or not", d["do"] == "stop", d)
     spent = {"steven": R(0.5, 60, src="ESTIMATE"), "system": R(2.0, 110), "lukas": R(0.5, 120, src="ESTIMATE")}
     d = AP.decide(OPEN, F("system", spent), polled=True)
     check(n + ": the others unread and last read under their lines -> the stop stands", d["do"] == "stop", d)
+    thin = {"steven": R(7.0, 60, src="ESTIMATE"), "system": R(2.0, 110), "lukas": R(3.0, 120, src="ESTIMATE")}
+    d = AP.decide(OPEN, F("system", thin), polled=True)
+    check(n + ": the others unread and last read above leave but under entry line -> the stop stands", d["do"] == "stop", d)
 
 
 def t_the_last_account_waits_at_its_wait_floor():

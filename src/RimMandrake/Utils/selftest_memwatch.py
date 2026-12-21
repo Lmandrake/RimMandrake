@@ -70,6 +70,10 @@ def fleet_tests():
             r = memwatch.record_fleet(seats, state, 2.0, notice)
             ok(r and r["windows"] == [] and "no account" in r.get("excused", ""), f"fleet: a plan stop is stamped, excused: {r}")
             notice.write_text(json.dumps({"state": "normal"}))
+            r = memwatch.record_fleet(seats, state, 2.5, notice)
+            on_disk = json.loads((state / memwatch.FLEET_FILE).read_text())
+            ok(r is None and on_disk["t"] == 2.0,
+               f"fleet: non-stop notice with no window stamps nothing (existing stamp ages): {r}, {on_disk}")
             (seats / "claude-seat-unknown-2.scope" / "seat").mkdir(parents=True)
             (seats / "claude-seat-unknown-2.scope" / "seat" / "cgroup.procs").write_text("%d\n" % win.pid)
             r = memwatch.record_fleet(seats, state, 3.0, notice)
