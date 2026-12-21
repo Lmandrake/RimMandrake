@@ -228,7 +228,14 @@ class StandingTests(unittest.TestCase):
             far.write_bytes(b'<savegame>rewritten later</savegame>')
             home, dst = root / 'home', root / 'dst'
 
+            kept = root / 'design/concepts/Example/version/range_saves/Far.rws.gz'
+            corrupt_fetch = False
+
             def local_ssh(command, stdin=None, timeout=60, stdout=None):
+                if corrupt_fetch and stdout is not None:
+                    stdout.write(b'<savegame>corrupted in transit</savegame>')
+                    stdout.flush()
+                    return ''
                 out = subprocess.run(['bash', '-c', command], stdin=stdin, stdout=stdout or subprocess.PIPE,
                                      stderr=subprocess.PIPE, timeout=timeout)
                 if out.returncode:
@@ -241,12 +248,24 @@ class StandingTests(unittest.TestCase):
                 self.assertIn('SKIPPED', done[0])
                 self.assertFalse((home / far.name).exists())
                 self.assertFalse((dst / far.name).exists())
-                # the file as adopted: the committed gzip is fetched over ssh, checked, and kept
+                self.assertFalse(kept.exists())
+                self.assertFalse(S.entry(S.read(root, 'Example'), 'Far').get('durable'))
+                # a corrupted ssh fetch fails its hash check and commits nothing to the mod folder
                 far.write_bytes(b'<savegame>as adopted</savegame>')
+                corrupt_fetch = True
+                done = S.copy_to(root, 'Example', 'BENCH')
+                self.assertFalse(kept.exists())
+                bad_row = S.entry(S.read(root, 'Example'), 'Far')
+                self.assertIsNone(bad_row['durable'])
+                self.assertIn('does not match its manifest hash', bad_row['durable_note'])
+                self.assertIn('not committed:', done[0])
+                # the file as adopted: the committed gzip is fetched over ssh, checked, and kept
+                corrupt_fetch = False
                 done = S.copy_to(root, 'Example', 'BENCH')
             row = S.entry(S.read(root, 'Example'), 'Far')
             self.assertIn('mod folder: design/concepts/Example/version/range_saves/Far.rws.gz', done[0])
             self.assertEqual(gzip.decompress((root / row['durable']).read_bytes()), far.read_bytes())
+            self.assertTrue(S._committed(root, row))
 
     def test_adopt_records_a_sitting_save_and_keeps_it_for_people(self):
         with tempfile.TemporaryDirectory() as tmp:
