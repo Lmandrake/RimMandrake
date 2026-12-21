@@ -103,7 +103,7 @@ have been calibrated. The former setup failures are not a failed model verdict.
 
 No model was launched, no game or bridge was used, and the Work Desktop worker was
 not restarted. Its last committed handoff,
-`infrastructure/state/handoffs/MACBENCH_HANDOFF_202612090025.md`, records the owner's
+`infrastructure/state/handoffs/MACBENCH_HANDOFF_202612090025.md` (culled; read it with `git show f6c68283ba:infrastructure/state/handoffs/MACBENCH_HANDOFF_202612090025.md`), records the owner's
 stop and disable order, ten landed completions in the preceding 9.5 hours, and zero
 open takes. This job does not claim a new live throughput measurement or a current
 Mac launchd reading. No source needed for the incident diagnosis remained unread.
