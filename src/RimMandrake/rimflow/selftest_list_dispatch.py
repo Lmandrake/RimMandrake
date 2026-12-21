@@ -1982,8 +1982,10 @@ def t_a_run_now_tick_keeps_the_whole_lane_reading():
     chk(lambda: (on_disk.get("run_now") or {}).get("items") == ["B", "GONE"]
         and (on_disk.get("run_now") or {}).get("at") == NOW + 60, "the reading names the run-now tick (%s)"
         % on_disk.get("run_now"))
-    chk(lambda: sum(on_disk["counts"].values()) == len(on_disk["items"]),
-        "the merged counts are the merged rows' (%s, %d rows)" % (on_disk["counts"], len(on_disk["items"])))
+    from collections import Counter
+    expected_counts = dict(Counter(row["decision"] for row in on_disk["items"].values()))
+    chk(lambda: on_disk["counts"] == expected_counts,
+        "the merged counts match each decision (%s, expected %s)" % (on_disk["counts"], expected_counts))
     # the reader that told him "repairs complete": over this reading, the live pipeline ticket P still counts
     sys.path.insert(0, os.path.join(REPO, "design", "specs", "2026-11-28-pipeline-repairs-told"))
     import types
