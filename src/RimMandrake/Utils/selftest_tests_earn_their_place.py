@@ -65,7 +65,8 @@ LAID = ["src/RimMandrake/Utils/style_door.py", "src/RimMandrake/Utils/launch_per
         "src/RimMandrake/Utils/trap_lint.py", "src/RimMandrake/Utils/trap_lint_baseline.json",
         "src/RimMandrake/Utils/proof_restore_check.py", "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py",
         "src/RimMandrake/rimflow/selftest_retired_era_gone.py", "src/RimMandrake/rimflow/selftest_retired_word_gone.py",
-        "src/RimMandrake/rimflow/era_text.py", "src/RimMandrake/Utils/selftest_one_path_seam.py"]
+        "src/RimMandrake/rimflow/era_text.py", "src/RimMandrake/Utils/selftest_one_path_seam.py",
+        "src/RimMandrake/Utils/selftest_source_escapes.py"]
 # each lint: its fixture selftest and its whole-tree run (the lint's own row)
 ONE_RED = [("bare cuts", "src/RimMandrake/rimflow/selftest_no_bare_cuts.py", ["src/RimMandrake/rimflow/bare_cuts_lint.py"]),
            ("time budget", "src/RimMandrake/Utils/selftest_time_budget_lint.py",
@@ -315,10 +316,10 @@ def t_name_rules_judge_the_changed_files():
 
 def t_a_change_reader_that_cannot_look_owes_its_row():
     """style-lints-judge-the-changes-own-files: a reader whose whole-tree row is selected only by its own files (restore,
-    live settings, retired era, retired word, one path seam, biome twins, launches) that cannot look leaves its row OWED at this
+    live settings, retired era, retired word, one path seam, biome twins, launches, source escapes) that cannot look leaves its row OWED at this
     door (WHOLE), so the change is read by the whole row instead of by nothing."""
     picked = [x for x in SD.LINTS if not x.rows]
-    check(len(picked) == 7 and all(x.whole and x.scope for x in picked),
+    check(len(picked) == 8 and all(x.whole and x.scope for x in picked),
           "each change reader names the row it stands in for and the paths it reads", [(x.name, x.whole) for x in picked])
     saved = [(x, x.judge) for x in picked]
 
@@ -332,7 +333,7 @@ def t_a_change_reader_that_cannot_look_owes_its_row():
         for x, j in saved:
             x.judge = j
     owed = {row for _n, row in res["whole"]}
-    check(owed == {r for x in picked for r in x.whole} and len(res["unread"]) == 7,
+    check(owed == {r for x in picked for r in x.whole} and len(res["unread"]) == 8,
           "a reader that cannot look owes its whole-tree row, and says it could not look", res)
 
 
@@ -375,6 +376,26 @@ def t_launches_read_on_the_change():
     res = SD.judge(REPO, ["src/RimMandrake/rimflow/effort.py"])
     check(("launches", "src/RimMandrake/Utils/launch_permissions.py") in res["whole"] and not res["unread"],
           "a change to a module the launches call into owes the launches row", res)
+
+
+def t_source_escapes_read_on_the_change():
+    """style-lints-judge-the-changes-own-files, source escapes (every tracked .py compiled at 661 doors 2026-12-14..20,
+    5.3 s each, never red): the style door compiles the changed .py files with selftest_source_escapes' own reader; a
+    change to anything but the check selects none of its whole-tree row."""
+    py = "src/RimMandrake/rimflow/zz_escape_probe.py"
+    with fixture() as fx:
+        rev = commit(fx, {py: 'P = "C:\\Program Files\\."\n'})
+        got, err, out = gate(fx, rev, [py])
+        check(err is not None and "REPAIR: source escapes: %s:1: SyntaxWarning" % py in str(err),
+              "a changed .py with an invalid escape is a REPAIR line", (err, out))
+        rev2 = commit(fx, {py: 'P = r"C:\\Program Files\\."\nQ = "a\\\\.b"\n'})
+        got, err, out = gate(fx, rev2, [py])
+        check(err is None and got is not None, "a raw string and a doubled backslash are green", (err, got, out))
+    rows = {c["test"]: c for c in json.load(open(os.path.join(REPO, P.TREE_CHECKS)))["checks"]}
+    row = rows["src/RimMandrake/Utils/selftest_source_escapes.py"]
+    check(not P.tree_selection(REPO, [py, "src/RimMandrake/Utils/publish.py"], {"checks": [row]}),
+          "a change to other .py files selects no whole-tree source escapes row", row)
+    check(P.tree_selection(REPO, [row["test"]], {"checks": [row]}), "a change to the check selects its row", row)
 
 
 def t_an_inputs_only_row_is_not_picked_by_the_import_graph():
@@ -1008,7 +1029,7 @@ def t_the_selftest_preserves_the_inherited_rm_root():
 
 
 def main():
-    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_name_rules_judge_the_changed_files, t_a_change_reader_that_cannot_look_owes_its_row, t_biome_twins_read_on_the_change, t_launches_read_on_the_change, t_an_inputs_only_row_is_not_picked_by_the_import_graph, t_style_lints_are_never_deferred,
+    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_name_rules_judge_the_changed_files, t_a_change_reader_that_cannot_look_owes_its_row, t_biome_twins_read_on_the_change, t_launches_read_on_the_change, t_source_escapes_read_on_the_change, t_an_inputs_only_row_is_not_picked_by_the_import_graph, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,

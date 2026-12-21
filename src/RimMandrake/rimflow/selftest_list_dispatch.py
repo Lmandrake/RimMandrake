@@ -4316,12 +4316,38 @@ def t_room_is_published_before_launches():
             chk(lambda: Path(path).read_bytes() == before_dry, "a dry tick does not publish room")
 
 
+FIXTURE_MODS = ("Pyrelands", "ExplosiveKnockback", "FlowWorks", "GimmeSomeSlack", "Graffiti", "Contagion", "Ignition",
+                "Stillsand", "GelatinousSlime", "HugeThings", "CreatureBehaviors", "LeaningScrub")
+
+
+def fixture_mod_tree():
+    """The mods' folders and their readiness lists come from a fixture: an empty concepts folder and a named list of
+    shipping folders. Read live, every tick ran `git log` over the advancing mods' readiness lists (2.7 s a tick, 60% of
+    the test's 142 s on SteveDesktop, 2026-12-20), and a mod folder or visit added on main selected this test at the door
+    (2026-12-14..20: 128 of its 398 door selections came from a listing of src/RimMandrake or design/concepts). A case
+    that reads a mod's records builds its own (RM_CONTROL_CONCEPTS or a root it hands in)."""
+    import pipe_off_end as POE
+    import visit_first as VF
+    root = tempfile.mkdtemp(prefix="ld_repo_")
+    concepts = os.path.join(root, "design", "concepts")
+    os.makedirs(concepts)
+    POE.CONCEPTS = concepts
+    os.environ["RM_CONTROL_CONCEPTS"] = concepts
+    os.environ["RM_CONTROL_MOD_FOLDERS"] = ",".join(FIXTURE_MODS)
+    real = VF.Waits.__init__     # the visit-first reader of a mod's version folder: the fixture's, unless a case names one
+
+    def waits(self, items, root=root, **kw):
+        real(self, items, root, **kw)
+    VF.Waits.__init__ = waits
+
+
 def main():
-    import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
+    import selftest_maturation as _SM     # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
+    fixture_mod_tree()
     for t in (t_room_is_published_before_launches,
               t_scan_gather_reads_each_mod_reading_once,
               t_scan_a_full_cfg_reads_no_shipped_settings,

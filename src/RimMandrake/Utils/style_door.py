@@ -23,6 +23,7 @@ scope, with the lint's own rules and allowlist as the candidate holds them:
   biome twins       selftest_biome_twins_retired.NAME (changed src .xml/.cs/.py; a changed BiomeDef owes the whole row)
   launches          launch_permissions.launch_scan (changed launch files: --effort and a job_title title; a
                     changed FOLLOWED module or a launch it cannot read owes the whole row)
+  source escapes    selftest_source_escapes.warns (changed .py files compile with no SyntaxWarning; its probe first)
 
 A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
 which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
@@ -319,6 +320,20 @@ def launches(repo, changed):
     return ["%s:%s: %s (%s)" % (p, ln, v, w) for p, ln, v, w in erows + trows if v in (L.E_NO, L.T_NO)]
 
 
+def source_escapes(repo, changed):
+    """selftest_source_escapes.warns on the changed .py files: an invalid escape (SyntaxWarning) or a file that does not
+    compile. Its probe runs first: an instrument that cannot see a planted bad escape could not look."""
+    L = _imp("selftest_source_escapes")
+    seen, got = L.probe()
+    if not seen:
+        raise OSError("the probe failed (planted bad escape caught: %s; good spellings flagged: %s)" % got)
+    out = []
+    for rel in changed:
+        if rel.endswith(".py") and _exists(repo, rel):
+            out += L.warns(_text(repo, rel), rel)
+    return out
+
+
 def def_dump(repo, changed):
     L = _imp("lint_def_existence")
     baseline = os.path.join(repo, os.path.relpath(L.BASELINE, L.REPO))
@@ -378,6 +393,11 @@ LINTS = (
          "add EF.effort_args(model) and JT.title_args(\"<Intention>\", <detail>) to the launch named "
          "(design/specs/2026-11-25-effort-ladder/boundary.md, design/specs/2026-12-04-job-titles/boundary.md)",
          [U + "launch_permissions.py"], ("*",)),
+    # every tracked .py compiled at each Python publish (5.3 s at 661 doors 2026-12-14..20, never red): the change's own
+    # .py files here; the row reads the tree when the check changes, and in the nightly
+    Lint("source escapes", [], [U + "selftest_source_escapes.py"], source_escapes,
+         "write the backslash as a raw string (r\"...\") or double it, or repair the syntax the compiler names",
+         [U + "selftest_source_escapes.py"], ("*.py",)),
     Lint("boundary check", [U + "boundary_check.py"],
          [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
          "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),

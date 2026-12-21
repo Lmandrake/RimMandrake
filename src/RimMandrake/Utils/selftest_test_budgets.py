@@ -3782,16 +3782,27 @@ def t_maturation_page_shows_door_time():
     ok("COULD NOT LOOK" in TB.door_time_line(root=ROOT, door_log=log).split("Tip check")[1], "a reading with no seconds says COULD NOT LOOK")
     # no log named at all (None) is COULD NOT LOOK too
     ok("COULD NOT LOOK" in TB.door_time_line(root=ROOT, door_log=""), "no door log named: COULD NOT LOOK")
-    # the page carries the line, from the same module (the real page, built with no live reads, on the fixtures)
+    # the page carries the line, from the same module: the page's own door_time reads the fixtures, and its build puts
+    # that line in both the Markdown and the HTML. In-process on a page dict of no mod: a page gathered from this repo
+    # read every concept folder (306 files) and imported the page's whole closure, so an edit of any mod's record on
+    # main selected this 50 s test at the door (2026-12-14..20: 563 selections, 103 runs)
+    import datetime as dt
+    import maturation_now as MN
+    import maturation_nonmod as MNM
     write(log, json.dumps({"budget": "on: 120 s", "total_s": 7}) + "\n")
     write(os.path.join(ROOT, "tip-check", "reading.json"), json.dumps({"seconds": 33.0}))
-    env = dict(os.environ, PUBLISH_TIMING_LOG=log, PUBLISH_RM_ROOT=ROOT)
-    r = subprocess.run([sys.executable, os.path.join(HERE, "maturation_now.py"), "--root", os.path.dirname(os.path.dirname(os.path.dirname(HERE))),
-                        "--print", "--no-live"], capture_output=True, text=True, env=env,
-                       timeout=600)   # budget: danger=a hung page build holds the selftest; longest=2s (one measured run, 2026-12-04); 300x
-    ok(r.returncode == 0 and "Publish door: 1 publish ran with the budget on: median 7 s" in r.stdout
-       and "Tip check: its last pass took 33 s (budget %d s)" % TB.TIP_BUDGET_S in r.stdout,
-       "the Maturation page carries the door time line (exit %d): %s" % (r.returncode, r.stderr[-300:]))
+    with mock.patch.dict(os.environ, PUBLISH_TIMING_LOG=log, PUBLISH_RM_ROOT=ROOT):
+        line = MN.door_time(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
+    now = time.time()
+    d = {"mods": [], "others": [], "held": {"total": 0, "counted": 0, "counted_files": 0, "uncounted": [], "per_mod": {}},
+         "needs": {"mandrake": [], "conductor": [], "pipeline": []}, "now": now, "errors": [], "convergence": None,
+         "intake": {"count": 0, "questions_total": 0}, "nonmod": MNM.section(MNM.off_stores("fixture"), now),
+         "door_time": line}
+    md, page = MN.build(d, dt.datetime.fromtimestamp(now, dt.timezone.utc))
+    want = ("Publish door: 1 publish ran with the budget on: median 7 s",
+            "Tip check: its last pass took 33 s (budget %d s)" % TB.TIP_BUDGET_S)
+    ok(all(w in line and w in md and w in page for w in want),
+       "the Maturation page carries the door time line in its Markdown and HTML: %s" % line)
 
 
 def t_nightly_yields_to_the_machine_line():

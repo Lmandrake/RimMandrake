@@ -149,11 +149,6 @@
    ]
   },
   "design/concepts/WreckedMachines/version/test_table.json": {
-   "T_DISTILLATION_LOADS": [
-    "src/RimMandrake/FlowWorks/Defs",
-    "src/RimMandrake/FlowWorks/Patches",
-    "src/RimMandrake/FlowWorks/Source"
-   ],
    "T_FORGE_GATES_GONE": [
     "src/RimMandrake/WreckedMachines/Defs",
     "src/RimMandrake/WreckedMachines/Patches",
@@ -303,8 +298,7 @@
     "src/RimMandrake/HugeThings/Source/*.cs",
     "src/RimMandrake/MovingDunes/Source/*.cs",
     "src/RimMandrake/Pyrelands/Source/*.cs",
-    "src/RimMandrake/_Shared/FlowWorksShovels/*.cs",
-    "src/RimUtinni/UtinniPatches/Defs/ScenarioDefs/*.xml"
+    "src/RimMandrake/_Shared/FlowWorksShovels/*.cs"
    ]
   },
   "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_land_door.py.json": {
@@ -358,11 +352,6 @@
     "src/RimMandrake/Utils/pipeline_tests.d/*"
    ]
   },
-  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_source_escapes.py.json": {
-   "src/RimMandrake/Utils/selftest_source_escapes.py": [
-    "*.py"
-   ]
-  },
   "src/RimMandrake/Utils/pipeline_tests.d/tests/bridgetools.selftest_bridge_hooks.py.json": {
    "src/RimMandrake/bridgetools/selftest_bridge_hooks.py": [
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/*.cs"
@@ -396,35 +385,9 @@
     "src/RimMandrake/rimflow/fixtures/settings/**"
    ]
   },
-  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_effort_ladder.py.json": {
-   "src/RimMandrake/rimflow/selftest_effort_ladder.py": [
-    ".claude/hooks/*.py",
-    "infrastructure/stevedesktop/*",
-    "src/RimMandrake/*.ps1",
-    "src/RimMandrake/*.py",
-    "src/RimMandrake/*.service",
-    "src/RimMandrake/*.sh"
-   ]
-  },
-  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_job_title.py.json": {
-   "src/RimMandrake/rimflow/selftest_job_title.py": [
-    ".claude/hooks/*.py",
-    "infrastructure/stevedesktop/*",
-    "src/RimMandrake/*.ps1",
-    "src/RimMandrake/*.py",
-    "src/RimMandrake/*.service",
-    "src/RimMandrake/*.sh"
-   ]
-  },
   "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_calibration.py.json": {
    "src/RimMandrake/rimflow/selftest_judge_calibration.py": [
     "infrastructure/state/judge_calibration/*.json"
-   ]
-  },
-  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_no_bare_cuts.py.json": {
-   "src/RimMandrake/rimflow/selftest_no_bare_cuts.py": [
-    "src/RimMandrake/Utils/*.py",
-    "src/RimMandrake/rimflow/*.py"
    ]
   },
   "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_start_check.py.json": {
@@ -477,25 +440,6 @@
    "src/RimMandrake/Utils/selftest_alpha_biomes_census.py": [
     "src/*"
    ],
-   "src/RimMandrake/Utils/selftest_biome_twins_retired.py": [
-    "src/*.cs",
-    "src/*.py",
-    "src/*.xml"
-   ],
-   "src/RimMandrake/Utils/selftest_call_deadline_lint.py": [
-    "infrastructure/*.bat",
-    "infrastructure/*.cmd",
-    "infrastructure/*.ps1",
-    "infrastructure/*.psm1",
-    "infrastructure/*.sh",
-    "src/*.bat",
-    "src/*.cmd",
-    "src/*.ps1",
-    "src/*.psm1",
-    "src/*.sh",
-    "src/RimMandrake/Utils/*.py",
-    "src/RimMandrake/rimflow/*.py"
-   ],
    "src/RimMandrake/Utils/selftest_chain_rows_left_table.py": [
     "src/RimMandrake/*/*.py"
    ],
@@ -524,12 +468,7 @@
    "src/RimMandrake/Utils/selftest_modlist_order_lint.py": [
     "src/*/About/About.xml"
    ],
-   "src/RimMandrake/Utils/selftest_one_path_seam.py": [
-    "*.py"
-   ],
    "src/RimMandrake/Utils/selftest_proof_restore_check.py": [
-    "src/*.cs",
-    "src/*.py",
     "src/RimMandrake/Utils/selftest_fixtures/proof_restore/*"
    ],
    "src/RimMandrake/Utils/selftest_rmpaths.py": [
@@ -549,18 +488,8 @@
     "src/RimUtinni/PyrelandsMechanics/*.cs"
    ],
    "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py": [
-    "design/*/selftest*.py",
-    "infrastructure/*/selftest*.py",
-    "src/*/selftest*.py",
     "src/RimMandrake/Utils/door_reads_hook/*.py",
     "src/RimMandrake/rimflow/fixtures/settings/*"
-   ],
-   "src/RimMandrake/Utils/selftest_time_budget_lint.py": [
-    "infrastructure/stevedesktop/*.py",
-    "infrastructure/stevedesktop/*.sh",
-    "src/RimMandrake/Utils/pipeline_tests.d/*",
-    "src/RimMandrake/Utils/systemd/*",
-    "src/RimMandrake/Utils/testq/*.py"
    ],
    "src/RimMandrake/Utils/time_budget_lint.py": [
     "infrastructure/stevedesktop/*.py",
@@ -611,26 +540,6 @@
    ],
    "src/RimMandrake/rimflow/selftest_modledger_tree.py": [
     "design/concepts/*/ledger/*"
-   ],
-   "src/RimMandrake/rimflow/selftest_retired_era_gone.py": [
-    "*.md",
-    ".claude/*",
-    "Fable_Review/*",
-    "infrastructure/*",
-    "ralph/*",
-    "skills/*",
-    "src/RimMandrake/Utils/*",
-    "src/RimMandrake/bridgetools/*",
-    "src/RimMandrake/rimflow/*",
-    "tickets/*",
-    "whittle/*"
-   ],
-   "src/RimMandrake/rimflow/selftest_retired_word_gone.py": [
-    ".claude/*",
-    "infrastructure/agents/*",
-    "infrastructure/stevedesktop/*",
-    "skills/*",
-    "src/*"
    ],
    "src/RimMandrake/rimflow/selftest_stage_folders_in_record.py": [
     "design/concepts/*/version/in_game/visit_*/*"

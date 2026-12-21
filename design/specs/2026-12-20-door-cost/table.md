@@ -121,10 +121,28 @@ Pipeline tests ran 167371 door check-seconds 2026-12-14..20 (both machines); the
 | `selftest_dispatch_two_games.py` | 170 | 20.3 | 3459 | 0 |
 | `selftest_tick_game_only_exit.py` | 298 | 11.2 | 3324 | 0 |
 
-The first two are the launch scans, combined above. The rest read their own module's code and run when the change
-touches that code; none was moved here. Their cost is the next place to look: `selftest_list_dispatch.py` (70.9 s a run)
-and `selftest_test_budgets.py` (52.6 s) are long single tests, and `selftest_source_escapes.py` (661 runs, never red)
-is picked by a wide input glob.
+The first two are the launch scans, combined above. Three more were cut on line
+RIMMANDRAKE_CUT_THE_THREE_COSTLIEST_DOOR_PIPELINE_TESTS (next section). The rest read their own module's code and run
+when the change touches that code.
+
+## The three cut next (2026-12-20)
+
+None of the three is a recorded door catch (`design/specs/2026-12-01-publish-door-delta/refusal_paths.json`);
+`selftest_list_dispatch.py` (3) and `selftest_test_budgets.py` (5) have refused door reds
+(`design/specs/2026-12-11-tests-earn-their-place/tests.tsv`), so both stay at the door. Seconds are one run alone on
+SteveDesktop, old and new back to back at load 4 to 5. Picks are the week's 2,585 published change sets
+(2026-12-14..20, both machines) replayed through each test's read record before and after (`door_reads` hook; file
+reads, folders listed that gain an added path, git path reads, the row's globs): an estimate, as above.
+
+| test | where it runs now | seconds old / new | picks old / new (replayed) | change and reason |
+|---|---|---|---|---|
+| `selftest_list_dispatch.py` | door, its reads | 142.0 / 31.4 | 209 / 189 | NARROWED: the lane's mod folders and readiness lists come from a fixture (an empty concepts folder, a named mod list, the visit-first reader's root). Each tick ran `git log` over the live readiness lists (2.7 s a tick, 60% of the run), and a mod or visit folder added on main picked the test. Same 880 checks pass. |
+| `selftest_test_budgets.py` | door, its reads | 67.5 / 69.7 | 468 / 110 | NARROWED: `t_maturation_page_shows_door_time` builds the page in-process from a page dict of no mod; it built the whole page from this repo (306 concept files, 106 folders, and the page's import closure: 150 to 92 Python files read). Run time is unchanged; the cases are fixture git repos of the tip check. |
+| `selftest_source_escapes.py` | style door on the change; door, its own inputs; nightly | 5.0 / 0.04 (the style door, 5 files) | 1,104 / 0 (whole row) | MOVED: the style door compiles the change's own `.py` files after the probe (`style_door.py` "source escapes"); the whole-tree row is a tree check on its own file (`inputs_only`) and runs in the nightly. Was a pipeline test picked by `*.py` at every Python publish. |
+
+Estimated door check-seconds for the week, from the recorded runs (103 and 68 ran, the rest deferred) scaled by picks
+and run time: `selftest_test_budgets.py` 5,415 to about 1,270; `selftest_list_dispatch.py` 4,823 to about 960;
+`selftest_source_escapes.py` 3,500 to under 50 (the style door reads a median of 2 `.py` files a Python publish).
 
 ## Measured after the landings
 
@@ -142,3 +160,6 @@ most pipeline tests, so not comparable); no text-only publish. The numbers above
 - Each style-door reader was proved red on a planted fault and green on its clean twin
   (`src/RimMandrake/Utils/selftest_tests_earn_their_place.py`); an allow-list row that matches nothing, installed
   units, and the biome hash sim are proved only by the whole rows, in the nightly.
+- The three cuts of the next section: their picks are a replay of the week's change sets, not door records after the
+  landing. `t_maturation_page_shows_door_time` now checks the page's `door_time` reader and its `build`; the one line of
+  `maturation_now.gather` that puts the reading in the page dict is no longer run by it.
