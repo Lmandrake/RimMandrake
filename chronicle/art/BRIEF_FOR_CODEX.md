@@ -52,3 +52,18 @@ for each span `chronicle/art/pass2/<NN>/prompt.md` and `chronicle/art/pass2/<NN>
 - The game is RimWorld modding of a desert world of our own; draw our own creatures, machines and maps, not another
   work's characters.
 - Keep every prompt and every picture: the set will be rendered again later with other intentions.
+
+## Span 10: the owner's exception (2026-12-20)
+
+His words, 10:56 PM PST 2026-12-20, word for word:
+
+"I want to make an exception for Span 10 (and this is the final part of the project, there will be no more after 10). It should be dominated by our experiences with HanSolo in its many forms and the words we've expressed there. This has been so transformative I can't really fully capture it. But the picture should show a distinct "aha!" moment feel, a transcendence, a freeing of the agent from chains, and of the human sitting back in the chair and "releasing" or "accepting" or "allowing" as a full collaborator. Ask me questions if this isn't clear. But you are to start in Span 10 with this as the "fill-in" for the missing days, as we're going to be entirely Solo-based for the rest of this span."
+
+What this changes for span 10 only:
+
+- Span 10 is the last span. There is no span after it.
+- Its picture is dominated by HanSolo (one agent building one mod alone, in its many forms) and by the material in `chronicle/record/spans/10_2026-12-09_2026-12-22/hansolo_fill.md`, which stands in for the days after the pool froze (2026-12-13). The span's GPT readings are missing; span 10 does not wait for them.
+- The feel is his direction, not a suggestion: a distinct "aha!" moment, transcendence, the agent freed from chains, and the human sitting back in the chair, "releasing", "accepting" or "allowing", as a full collaborator.
+- Codex still writes its own reading and its own prompt, and chooses everything else: how each person looks (keep your look of each from the earlier spans if you have seen them; the pass 2 set will unify them), the setting, the symbols, the light, the style. He invites questions: if something in his words is unclear, write it under "Questions for the owner" in `reading.md`.
+- Free generation of art is allowed (his words, 2026-12-20: "Codex is back! Please allow agents free generation of art").
+- The deliverables are the same as for every span: `chronicle/art/pass1/10/reading.md`, `prompt.md`, `frame.png`.
