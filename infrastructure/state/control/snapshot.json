@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1797838948.0361567,
+ "last_act_at": 1797843096.872075,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -133,10 +133,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1272,
+ "rev": 1273,
  "schema": 1,
- "sent_at": 1797839709.3878822,
- "sent_at_utc": "2026-12-21T07:55:09Z",
+ "sent_at": 1797843311.5943615,
+ "sent_at_utc": "2026-12-21T08:55:11Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -244,7 +244,7 @@
     "why": "no reason given"
    }
   ],
-  "account_plan.rev": 56,
+  "account_plan.rev": 57,
   "account_plan.steps": [
    {
     "ends": "2026-11-27T16:00:00-08:00",
@@ -299,8 +299,9 @@
     "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
    },
    {
-    "leave": 1,
+    "leave": 52.0,
     "name": "steven",
+    "schedule": "Mon 00:00=52 hold; Tue 06:00=30 hold; Wed 06:00=20 hold; Wed 13:00=10 hold",
     "use": "steven",
     "when": "hours_since_reset <= 48 or hours_to_reset <= 62",
     "why": "from switching_plan.json (standing)"
