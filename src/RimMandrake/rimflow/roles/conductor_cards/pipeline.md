@@ -1,8 +1,9 @@
 # Card: commanding the pipeline
 
 Read this card before you use `./pipe`, lift a hold, open a fast add, set goals, decide a cut or act on the pipeline
-by hand, and when a gate refuses your act. The rules: `CLAUDE.md` §No mod runs forward on a broken pipeline,
-§There are several live games and `design/RimMandrake/standing_rulings.md` §One control store and `pipe`.
+by hand, and when a gate refuses your act. The rules: `design/RimMandrake/maturation_context.md` §No mod runs
+forward on a broken pipeline, `CLAUDE.md` §There are several live games and
+`design/RimMandrake/standing_rulings.md` §One control store and `pipe`.
 
 ## The controls
 One store holds the controls. Each launch reads it when it starts, so an act binds at once. Each write takes `--why`

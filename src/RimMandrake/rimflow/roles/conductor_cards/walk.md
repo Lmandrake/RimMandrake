@@ -1,8 +1,8 @@
 # Card: a walk with him, a showing or an early look
 
 Read before a walk, staged look or early look.
-Walk rules: `CLAUDE.md` §One walk may cover several mods, §Mod development runs on small lists and §There are
-several live games.
+Walk rules: `design/RimMandrake/maturation_context.md` §One walk may cover several mods, `CLAUDE.md` §Mod
+development runs on small lists and §There are several live games.
 
 ## Before the walk
 - Show only an item whose latest note says READY TO SHOW. Read its line under "Ready for his review" on the Maturation

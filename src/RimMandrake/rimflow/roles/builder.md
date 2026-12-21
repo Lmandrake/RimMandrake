@@ -42,8 +42,10 @@ Most project skills are not registered, so none loads by itself. For other kinds
   `skills/rimbridge/SKILL.md`, `skills/rimworld-debug-testing/SKILL.md`, `skills/rimworld-live-review/SKILL.md`.
 - The user-level skill `test-pilot-sitting`: the method of "When you are stuck". Load it when you get there.
 - `design/RimMandrake/debug_process.md` sections 0, 2.4, 3 and 7, before the first live call of a Sitting.
-- `CLAUDE.md` §Touching code has a cost, §A live test declares its kind, §After a change, only the checks that the
-  change touches run again.
+- `CLAUDE.md` §Touching code has a cost and §After a change, only the checks that the change touches run again;
+  `design/RimMandrake/maturation_context.md` §A live test declares its kind.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## What the owner wants from every builder
 
@@ -146,7 +148,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - More than one game runs on this machine (`python3 src/RimMandrake/Utils/game_instance.py status`). Never report that you wait for "the game".
 - If a take is refused, use another game (`claim --any` does). Never `--force`.
 - Release the game on every path out, failure included.
-- When no game can take the pass, do not wait. Record each check UNRUN with its command. Name the holder of every game that could take it (root `CLAUDE.md` §The test is built with the item). The Maturation Pipeline's in-game stage runs the UNRUN checks when a game is free.
+- When no game can take the pass, do not wait. Record each check UNRUN with its command. Name the holder of every game that could take it (`design/RimMandrake/maturation_context.md` §The test is built with the item; the live tests come last). The Maturation Pipeline's in-game stage runs the UNRUN checks when a game is free.
 - A Sitting is a debugging sitting on a stuck item. A Sitting changes the game through the bridge, never the mod: its proven cause leaves as a check that goes red for the reported reason and a filed defect.
 - A Sitting's brief names the host that `rimflow pilot` picked. Before its first call, a Sitting reads `rimflow show <ID>` and the FIRST exception in Player.log.
 - **Deploy and run.** Deploy the small list (`design/concepts/<Mod>/version/small_list.json`) once for the pass. Run the scenarios of the pass.

@@ -21,7 +21,7 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
 
 ## How to chain (scripts: `D:\ClaudeWork\hansolo\steward_scripts\`; copy one and edit the names)
 
-- New review (`md_rev24.sh`, `pyre_rev21.sh`, `fw_rev35.sh`): copy the builder's `mod/` and `concept/` into
+- New review (`gr_rev038.sh`, `sws_rev038.sh`, `fw_rev37.sh`): copy the builder's `mod/` and `concept/` into
   `runs/<Mod>ReviewNNN-<stamp>/`, and add these files:
   - `BUILDER_BAR_STATUS.md`, `PREVIOUS_FINDINGS_<n>.md` and `BUILDER_DONE.md`;
   - `CLAUDE.md` (the review brief), `GAMES.md`, and `run.env` with the chosen account;
@@ -29,7 +29,7 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
   The brief asks the reviewer to give every finding its own `## <ID>.` heading, earlier findings that still hold
   included: the builder closes each finding by its heading. Then run `land_fix.py --check-run`. Pipe the script into `bash -s` on the run's machine, then run
   `HANSOLO_MODEL_VAR=ANTHROPIC_DEFAULT_OPUS_MODEL fleet.py start <machine> <run>`.
-- Fix pass (`md_fix024.sh`): do these steps in order.
+- Fix pass (`gr_fix039.sh`, `sws_fix039.sh`): do these steps in order.
   1. Copy the review's `findings.md` and code notes into the builder's `inbox/`.
   2. Move the builder's `DONE` to `outbox/DONE_<ver>_<ts>.md`.
   3. Write `inbox/<ts>_steward_fix_pass_<ver>.md`. List the faults a player would mind first, then the polish: the
@@ -37,6 +37,8 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
      his Graffiti walk saves on ArchBig".
   4. Run `fleet.py start <machine> <builder run>` (HANSOLO_MODEL_VAR picks the model; none means the default).
 - Watch with `fleetwatch.sh` (set W to the run names) or `fleet.py --text`.
+
+Enforced by: `~/hansolo/harness/land_fix.py` (`--check-run`) and `~/hansolo/harness/fix_batch.py` (`check-review`).
 
 ## Standing constraints
 

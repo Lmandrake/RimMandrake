@@ -92,7 +92,7 @@ Two writers on one mod are expected. Do not wait for a live run on {MOD}, and do
 
 ## Rules that bind this job
 
-- Follow these `CLAUDE.md` sections: §Every mod ships superb Mod Settings; §A passing bar is an experience, never a tuning number; §A live test declares its kind; §The test is built with the item; the live tests come last; §Each mod has its own Design Version.
+- Follow `CLAUDE.md` §Every mod ships superb Mod Settings. Follow these `design/RimMandrake/maturation_context.md` sections: §A passing bar is an experience, never a tuning number; §A live test declares its kind; §The test is built with the item; the live tests come last; §Each mod has its own Design Version.
 - When you meet a fault on the way and its fix is known, fix it in this run, test first (`CLAUDE.md` §Touching code has a cost).
 - Polish the files that you change in a commit of its own. Start its subject with `polish:`.
 - Never put the game in fullscreen.
@@ -108,6 +108,8 @@ Two writers on one mod are expected. Do not wait for a live run on {MOD}, and do
 - Start no helper of your own. The one exception is the judge in §The fresh judge beside the game.
 - Run each command in the foreground and let it finish. Never end your turn to wait for a command: nothing wakes you.
 - Take every time that you write from `date` in the same command.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## How the run ends
 

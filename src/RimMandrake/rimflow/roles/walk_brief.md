@@ -23,9 +23,11 @@
 
 - You never refuse: nothing that you find sends the mod back.
 - Put each thing that you notice in the brief, under "What I noticed first".
-- For a thing worth fixing, fix it in this run when its fix is known (`CLAUDE.md` §Touching code has a cost). The mod at the walk is a locked version: a known fix that adds no bar lands as a Tweak (`./tweak`, `CLAUDE.md` §A small change can land after an offline check). Any other change to the mod is a ticket. File a ticket only with test-2 evidence: run `rimflow namecheck`, then `rimflow file`.
+- For a thing worth fixing, fix it in this run when its fix is known (`CLAUDE.md` §Touching code has a cost). The mod at the walk is a locked version: a known fix that adds no bar lands as a Tweak (`./tweak`, `design/RimMandrake/maturation_context.md` §A small change can land after an offline check). Any other change to the mod is a ticket. File a ticket only with test-2 evidence: run `rimflow namecheck`, then `rimflow file`.
 - You never ask for a re-run.
 - You advance nothing except the one `advance ... --to his_walk` move at the end of "What you write".
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## What you read
 

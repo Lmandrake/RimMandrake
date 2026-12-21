@@ -1,7 +1,8 @@
 # Card: an art review with him
 
 Read this card before you show the user any picture to judge: creature, plant, building, item or icon art, a render, or a
-design mockup. The rules: `CLAUDE.md` §Art and §Canon stands beside every creature picture he judges. The skill:
+design mockup. The rules: `CLAUDE.md` §Art and `design/RimMandrake/standing_rulings.md` §Canon stands beside every
+creature picture he judges. The skill:
 `skills/rimworld-review-sheets/SKILL.md`.
 
 ## Before he sees a picture

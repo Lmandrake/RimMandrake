@@ -43,7 +43,9 @@
   2. **Diagnostic.** Each bar has its own reading in its scene. A red reading names one bar. A scene whose one reading decides many bars is refused.
   3. **Few.** Write the fewest scenes that satisfy rules 1 and 2. One scene that decides several bars, each with its own reading, is preferred. Two scenes that only walk the same code path are a fault: cut one.
   4. **Spoiled is not failed.** Put independent readings first. When an early reading fails and a later reading can no longer be read, record the later reading `spoiled_by` the earlier one, never FAIL.
-- After the build and the offline tests are complete, and before any live test, the builder lands this set as the version's live plan (`design/concepts/<Mod>/version/live_plan.md`) (`CLAUDE.md` §The test is built with the item; the live tests come last).
+- After the build and the offline tests are complete, and before any live test, the builder lands this set as the version's live plan (`design/concepts/<Mod>/version/live_plan.md`) (`design/RimMandrake/maturation_context.md` §The test is built with the item; the live tests come last).
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Each scene on the quiet range
 
