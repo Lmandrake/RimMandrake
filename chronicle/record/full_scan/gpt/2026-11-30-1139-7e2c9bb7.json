@@ -1,0 +1,96 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-30-1139-7e2c9bb7",
+ "record_path": "conversations/2026-11-30-1139-7e2c9bb7.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T18:30:59-0800",
+   "seconds": 898.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "492640d060d5b9f3ae68c908aba9820efe3a7c97681ed4a6e59883d6cde4feab",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Then I deleted the clone. The Codex unit was no longer running and its lane record is `void_seen`, so nothing live used it.\", \"line\": 227},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The Codex unit then ended with no result, so the clone was left behind.\", \"line\": 225},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"`scratch_clone.py pool` now reads breach 0 and no stranded clones.\", \"line\": 228}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Stranded Codex clone cleanup\",\n    \"Operations alarm investigation\",\n    \"Blocked ticket scheduling\",\n    \"Unlanded work preservation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796038740]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Saying where I am: the alarm is a Codex clone holding a built result for a ticket that's now correctly parked. I'm checking how the stranded test treats it.\",\n      \"line\": 202\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Acknowledging the incident with the plan. The cause is fixed and the clone is cleared.\",\n      \"line\": 216\n    }\n  ],\n  \"project_state\": \"An automated operations run preserved and removed a stranded Codex clone after confirming the scheduling fix had already landed; the pool check passed, while alarm clearance awaited the next monitoring pass.\"\n}\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "55af70bcd0d06eaea24018ab2b1209ad93a30da0f70ebca61584bdb4dd4b1ace",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Then I deleted the clone. The Codex unit was no longer running and its lane record is `void_seen`, so nothing live used it.",
+    "line": 227
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The Codex unit then ended with no result, so the clone was left behind.",
+    "line": 225
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`scratch_clone.py pool` now reads breach 0 and no stranded clones.",
+    "line": 228
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stranded Codex clone cleanup",
+   "Operations alarm investigation",
+   "Blocked ticket scheduling",
+   "Unlanded work preservation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796038740]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Saying where I am: the alarm is a Codex clone holding a built result for a ticket that's now correctly parked. I'm checking how the stranded test treats it.",
+    "line": 202
+   },
+   {
+    "who": "agent",
+    "text": "Acknowledging the incident with the plan. The cause is fixed and the clone is cleared.",
+    "line": 216
+   }
+  ],
+  "project_state": "An automated operations run preserved and removed a stranded Codex clone after confirming the scheduling fix had already landed; the pool check passed, while alarm clearance awaited the next monitoring pass."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T18:30:59-0800",
+ "seconds": 898.8,
+ "state": "good"
+}

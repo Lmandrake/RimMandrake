@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-30-1434-fa3376d3",
+ "record_path": "conversations/2026-11-30-1434-fa3376d3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T18:46:03-0800",
+   "seconds": 904.2,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "495fe4621c9085df1d421be9f7c6816962c5f8727c22062bf92c887276dfeff4",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 3,\n      \"quote\": \"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes.\",\n      \"line\": 300\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"**Blocks are now enforced, not requested.** Every launcher reads blocks and dated waits through one shared check, and the eight private copies are deleted.\",\n      \"line\": 792\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!\",\n      \"line\": 28\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The shared start check you ordered this morning is built and published (`0e55d43f10a`).\",\n      \"line\": 790\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 45,\n    \"coding_and_implementation\": 7,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 43,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Ignition fire and smoke design\",\n    \"Planetary wind and canon preservation\",\n    \"FlowWorks fluids and pump mechanics\",\n    \"Automated work controls and pauses\",\n    \"Machine art review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Let's do the Ignition discussion now.\",\n    \"line\": 205\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!\",\n      \"line\": 28\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Chimneys are suddenly valuable beyond aesthetics, that's awesome.\",\n      \"line\": 365\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**The wind ruling asked to be carried and was not.** It said the world definition should hold the model as the single cited source. Nothing checked that, so nobody did it for twelve weeks.\",\n      \"line\": 475\n    }\n  ],\n  \"project_state\": \"Ignition and FlowWorks designs were being settled while automation controls were repaired, neglected canon was queued for a Codex census, and further work faced token limits and pending art verdicts.\"\n}\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f767b94e7fbc52a7dca5d2ee268d6b7f5f599635ce6ef4f9abdbcb185678bbaa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 3,
+    "quote": "Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes.",
+    "line": 300
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**Blocks are now enforced, not requested.** Every launcher reads blocks and dated waits through one shared check, and the eight private copies are deleted.",
+    "line": 792
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!",
+    "line": 28
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The shared start check you ordered this morning is built and published (`0e55d43f10a`).",
+    "line": 790
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 45,
+   "coding_and_implementation": 7,
+   "testing_and_debugging": 5,
+   "pipeline": 43,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition fire and smoke design",
+   "Planetary wind and canon preservation",
+   "FlowWorks fluids and pump mechanics",
+   "Automated work controls and pauses",
+   "Machine art review"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Let's do the Ignition discussion now.",
+   "line": 205
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!",
+    "line": 28
+   },
+   {
+    "who": "user",
+    "text": "Chimneys are suddenly valuable beyond aesthetics, that's awesome.",
+    "line": 365
+   },
+   {
+    "who": "agent",
+    "text": "**The wind ruling asked to be carried and was not.** It said the world definition should hold the model as the single cited source. Nothing checked that, so nobody did it for twelve weeks.",
+    "line": 475
+   }
+  ],
+  "project_state": "Ignition and FlowWorks designs were being settled while automation controls were repaired, neglected canon was queued for a Codex census, and further work faced token limits and pending art verdicts."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T18:46:03-0800",
+ "seconds": 904.2,
+ "state": "good"
+}

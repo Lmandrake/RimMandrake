@@ -1,0 +1,101 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-30-0803-098d8571",
+ "record_path": "conversations/2026-11-30-0803-098d8571.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T18:16:00-0800",
+   "seconds": 895.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "639a9fdf9b9220e15f60fa57f75590779cf8b8a0fcffb7ea6e3692013d83a720",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"This close names `rm-metronome-sense.timer`, which writes that reading, with a maximum age of 1 hour.\", \"line\": 45},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The older `rm-ops-watch.timer` that earlier closes named no longer exists on this machine.\", \"line\": 45},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I closed `OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL` as a true reading, published at `ea823d16`. No code changed.\", \"line\": 42}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 80,\n    \"hardware\": 20,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Machine load monitoring\",\n    \"Operations alarm closure\",\n    \"Systemd timer identification\",\n    \"Live evidence requirements\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written brief directing a detached helper to RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"The load check holds again, so I'm closing the item with the live line it needs. First I'm checking which timer still runs the load alarm.\", \"line\": 24},\n    {\"who\": \"agent\", \"text\": \"The load fell on its own [measured]:\", \"line\": 44},\n    {\"who\": \"agent\", \"text\": \"Nothing is left open on this item.\", \"line\": 48}\n  ],\n  \"project_state\": \"The machine load alarm had cleared on its own, and the agent closed the operations item using the current monitoring timer as live evidence, without changing code or shedding work.\"\n}\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8cfa10740602010aee48660e9a1ffcee5f201bb6b4f7d1f92d88530d181dd7fd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "This close names `rm-metronome-sense.timer`, which writes that reading, with a maximum age of 1 hour.",
+    "line": 45
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The older `rm-ops-watch.timer` that earlier closes named no longer exists on this machine.",
+    "line": 45
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I closed `OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL` as a true reading, published at `ea823d16`. No code changed.",
+    "line": 42
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "Machine load monitoring",
+   "Operations alarm closure",
+   "Systemd timer identification",
+   "Live evidence requirements"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written brief directing a detached helper to RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The load check holds again, so I'm closing the item with the live line it needs. First I'm checking which timer still runs the load alarm.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "The load fell on its own [measured]:",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "Nothing is left open on this item.",
+    "line": 48
+   }
+  ],
+  "project_state": "The machine load alarm had cleared on its own, and the agent closed the operations item using the current monitoring timer as live evidence, without changing code or shedding work."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T18:16:00-0800",
+ "seconds": 895.3,
+ "state": "good"
+}

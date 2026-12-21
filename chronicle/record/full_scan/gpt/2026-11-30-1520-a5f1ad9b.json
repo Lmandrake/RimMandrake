@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-30-1520-a5f1ad9b",
+ "record_path": "conversations/2026-11-30-1520-a5f1ad9b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T19:16:02-0800",
+   "seconds": 901.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "a409c037d90e36ea0529545d03b09eea43f3da08839e8690dd530e8b0b77fc2e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Decisions written. Now regrade check and evidence record.\", \"line\": 104},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish is queued behind other checks because the machine is under heavy load. Waiting for it.\", \"line\": 126},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I decided 11 findings and retired all of them. The regrade was skipped because it is stopped, and the evidence row is recorded. Both files are published at `635dd73ae3`.\", \"line\": 152}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Scheduled findings judge\",\n    \"Stale contradiction retirement\",\n    \"Failed ignition finding\",\n    \"Regrade stop condition\",\n    \"Evidence recording and publication\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The opening turn identifies a scheduled run; the only subsequent input is a task notification.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Enough: each signature under CONTRADICTIONS, NEW and DECIDED-and-failed-again has one decision.\",\n      \"line\": 35\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The publish is queued behind other checks because the machine is under heavy load. Waiting for it.\",\n      \"line\": 126\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I decided 11 findings and retired all of them. The regrade was skipped because it is stopped, and the evidence row is recorded. Both files are published at `635dd73ae3`.\",\n      \"line\": 152\n    }\n  ],\n  \"project_state\": \"Scheduled maintenance retired and published 11 findings without spawning fixes; regrading remained stopped, and fuel-sap ignition remained unresolved pending redesign.\"\n}\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "22e49981271d262730276ad281145a64f48c75d0c5aa3a32d8f287d156744bfc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Decisions written. Now regrade check and evidence record.",
+    "line": 104
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish is queued behind other checks because the machine is under heavy load. Waiting for it.",
+    "line": 126
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I decided 11 findings and retired all of them. The regrade was skipped because it is stopped, and the evidence row is recorded. Both files are published at `635dd73ae3`.",
+    "line": 152
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Scheduled findings judge",
+   "Stale contradiction retirement",
+   "Failed ignition finding",
+   "Regrade stop condition",
+   "Evidence recording and publication"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The opening turn identifies a scheduled run; the only subsequent input is a task notification.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Enough: each signature under CONTRADICTIONS, NEW and DECIDED-and-failed-again has one decision.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "The publish is queued behind other checks because the machine is under heavy load. Waiting for it.",
+    "line": 126
+   },
+   {
+    "who": "agent",
+    "text": "I decided 11 findings and retired all of them. The regrade was skipped because it is stopped, and the evidence row is recorded. Both files are published at `635dd73ae3`.",
+    "line": 152
+   }
+  ],
+  "project_state": "Scheduled maintenance retired and published 11 findings without spawning fixes; regrading remained stopped, and fuel-sap ignition remained unresolved pending redesign."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T19:16:02-0800",
+ "seconds": 901.0,
+ "state": "good"
+}
