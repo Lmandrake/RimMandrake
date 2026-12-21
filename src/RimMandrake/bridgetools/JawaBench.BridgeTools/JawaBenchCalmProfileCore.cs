@@ -75,6 +75,15 @@ namespace JawaBench.BridgeTools
             internal string Id => Name + "/" + Version;
         }
 
+        /// <summary>An arm's lease: the spec's `minutes`, else the call's top-level `minutes`, else the default. The walk harness
+        /// sent its 240 beside the spec and got the default 30: the calm left by itself half an hour into the owner's Pyrelands
+        /// walk (2026-12-20), and the storyteller's traders came into the quiet map.</summary>
+        internal static void LeaseFromCall(IDictionary<string, string> keys, double callMinutes)
+        {
+            if (keys != null && callMinutes > 0 && !keys.ContainsKey("minutes"))
+                keys["minutes"] = callMinutes.ToString("R", CultureInfo.InvariantCulture);
+        }
+
         /// <summary>Parse the keys of a profile. null with the refusal when any key, the profile, the version or an exception is unknown.</summary>
         internal static Profile Parse(IDictionary<string, string> args, out string refusal)
         {

@@ -296,6 +296,27 @@ namespace JawaBench.BridgeTools
                 True(s.R.NotUndoneLines().Any(x => x == "clear_site (NOT UNDONE, reach save): 3 hostiles vanished"), "not listed: " + string.Join(" | ", s.R.NotUndoneLines()));
             });
 
+            Check("an_arm_takes_its_lease_from_the_spec_or_else_the_call", () =>
+            {
+                // the walk harness sent `minutes` beside the spec and got the default 30: the calm left by itself and the
+                // storyteller's traders came into the owner's quiet walk map (Pyrelands, 2026-12-20)
+                Func<Dictionary<string, string>, double, double> lease = (d, call) =>
+                {
+                    d["driver"] = "A";
+                    P.LeaseFromCall(d, call);
+                    string why;
+                    var p = P.Parse(d, out why);
+                    True(p != null, "parse refused: " + why);
+                    var s = new P.Session();
+                    True(s.Arm(p, Game, false, 0, AllOk(null)) == null, "arm refused");
+                    return s.L.SecondsLeft(0) / 60.0;
+                };
+                Eq(lease(new Dictionary<string, string>(), 240), 240.0, "the call's minutes, the spec naming none");
+                Eq(lease(new Dictionary<string, string> { ["minutes"] = "60" }, 240), 60.0, "the spec's minutes beside the call's");
+                Eq(lease(new Dictionary<string, string>(), 0), P.DefaultMinutes, "neither: the default");
+                Eq(lease(new Dictionary<string, string>(), 1000), P.MaxMinutes, "the call's minutes above the longest lease");
+            });
+
             Console.WriteLine("U-count " + _n);
             return _bad == 0 ? 0 : 1;
         }

@@ -336,6 +336,35 @@ namespace JawaBench.BridgeTools
             True(err != null && err.Contains("count") && err.Contains("1 or more"), "count<1 refusal: " + err);
         }
 
+        // ------------------------------------------------------------------------------------------------ 11
+        /// <summary>A window "category:X" lets every incident of category X through (the incident gate hands the category as
+        /// the second name) and holds the rest: a walk whose station tests a threat keeps its traders and visitors out
+        /// (the owner, 2026-12-20: "traders came in to the settlement: That should NOT be happening in a quiet test map!").</summary>
+        static bool TryCat(K.Gate g, string name, string category, long tick = 5000)
+        {
+            return g.Decide(true, true, Game, false, name, () => "RimWorld.Storyteller.TryFire", () => "detail of " + name, tick, "category:" + category);
+        }
+
+        static void CategoryWindow()
+        {
+            var (g, sink) = Armed(K.Incident, "category:ThreatBig*3, category:ThreatSmall*3");
+            True(TryCat(g, "RaidEnemy", "ThreatBig"), "a big threat was held by a gate that lets big threats through");
+            True(TryCat(g, "ManhunterPack", "ThreatBig"), "a second big threat was held");
+            True(TryCat(g, "Infestation", "ThreatSmall"), "a small threat was held");
+            True(!TryCat(g, "TraderCaravanArrival", "Misc"), "a trader caravan went through a gate that lets only threats through");
+            True(!TryCat(g, "VisitorGroup", "Misc"), "a visitor group went through a gate that lets only threats through");
+            True(!TryCat(g, "WandererJoin", "Misc"), "a wanderer went through a gate that lets only threats through");
+            True(!Try(g, "RaidEnemy"), "an attempt with no category matched a category window");
+            Eq(g.Allowed, 3L, "allowed");
+            Eq(g.Held, 4L, "held");
+            Eq(g.AllowLeft(), "category:ThreatBig x1,category:ThreatSmall x2", "category passes left");
+            True(g.Rows().Any(r => r.Name == "TraderCaravanArrival" && r.Outcome == "held"), "the held trader caravan is not recorded by its own name");
+            // a window for the incident's own name is used before its category's
+            var (g2, _) = Armed(K.Incident, "RaidEnemy, category:ThreatBig");
+            True(TryCat(g2, "RaidEnemy", "ThreatBig"), "the named window");
+            Eq(g2.AllowLeft(), "category:ThreatBig", "the category window was used before the incident's own");
+        }
+
         static int Main()
         {
             Check("the_allow_list_lets_one_named_incident_through_once", AllowOnce);
@@ -348,6 +377,7 @@ namespace JawaBench.BridgeTools
             Check("the_mental_gate_follows_the_hook_rules", () => HookRules(K.Mental));
             Check("with_a_canonical_save_loaded_every_gate_is_refused", CampaignRefused);
             Check("an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick", AllowWindow);
+            Check("a_category_window_lets_every_incident_of_its_category_through", CategoryWindow);
             Console.WriteLine("U-count " + _n);
             return _bad == 0 ? 0 : 1;
         }

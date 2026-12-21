@@ -208,7 +208,7 @@ namespace JawaBench.BridgeTools
                                 () => CallerOf(typeof(IncidentWorker), "TryExecute"),
                                 () => parms == null ? null : (parms.target is Map m ? "map " + m.uniqueID : parms.target != null ? parms.target.GetType().Name : "no target") +
                                                               (parms.quest != null ? ", quest " + parms.quest.id : "") + (parms.forced ? ", forced" : ""),
-                                Tick());
+                                Tick(), worker != null && worker.def != null && worker.def.category != null ? "category:" + worker.def.category.defName : null);
             }
             catch { return true; }
         }

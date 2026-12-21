@@ -3,7 +3,7 @@
 """Selftest: the scene gates of BRIDGE v2.0 - incident, quest and mental-state gates with an allow list and an attempt count, and
 the incident queue held aside and given back (JawaBenchGatesCore.cs; the Verse half JawaBenchGates.cs and the incident gate's call
 in JawaBenchAwareness.IncPre). Item RIMMANDRAKE_BUILD_INCIDENT_QUEST_MENTAL_GATES_BEFORE_CERTIFICATE.
-Page: design/specs/2026-11-23-bridge-v2/boundary.md §SCENE GATES; one test per promise there, 10 checks:
+Page: design/specs/2026-11-23-bridge-v2/boundary.md §SCENE GATES; one test per promise there, 11 checks:
 
   1 the allow list lets one named incident through once    2 a held attempt is counted and recorded with its caller
   3 a gate that is off changes nothing and records nothing
@@ -11,6 +11,8 @@ Page: design/specs/2026-11-23-bridge-v2/boundary.md §SCENE GATES; one test per 
   6 an entry past its retry window when held is reported, never dropped in silence
   7-8 the hook rules of the two new gate sites (quest, mental), and their rows on HOOKS.md (selftest_bridge_hooks.py)
   9 with a canonical save loaded (CAMPAIGN), every gate is refused
+ 10 an allow entry is a window of a count and an expiry tick
+ 11 a category window lets every incident of its category through (a walk that tests a threat keeps traders out)
 
 Each plant breaks one rule of a COPY of the gates core and must turn its named check red. The build order's plant is
 "a queue return that moves the fire tick only" (GPT's case: the entry expires at once).
@@ -33,7 +35,7 @@ CORE = "JawaBenchGatesCore.cs"
 VERSE = "JawaBenchGates.cs"
 AWARE = "JawaBenchAwareness.cs"
 PROJ = os.path.join(HERE, "GatesSelfTest", "GatesSelfTest.csproj")
-N_UNITS = 10                    # fewer printed = the harness did not run whole
+N_UNITS = 11                    # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -155,7 +157,7 @@ def both(*vals):
     return "ok" if not bad else "; ".join(bad)
 
 
-# ------------------------------------------------------------------------------------------------ the 10 checks
+# ------------------------------------------------------------------------------------------------ the 11 checks
 _HOOKS = [None]
 
 
@@ -246,12 +248,19 @@ def t_with_a_canonical_save_loaded_every_gate_is_refused():
                 unit("with_a_canonical_save_loaded_every_gate_is_refused"))
 
 
+def t_a_category_window_lets_every_incident_of_its_category_through():
+    # the incident gate hands Decide the incident's category as its second name ("category:" + defName; strings blanked)
+    return both(wired(VERSE, 'Tick(), worker != null && worker.def != null && worker.def.category != null ? "" + worker.def.category.defName : null);'),
+                unit("a_category_window_lets_every_incident_of_its_category_through"))
+
+
 CHECKS = [t_the_allow_list_lets_one_named_incident_through_once, t_a_held_attempt_is_counted_and_recorded_with_its_caller,
           t_a_gate_that_is_off_changes_nothing_and_records_nothing, t_a_held_queue_entry_comes_back_with_its_fire_tick_moved,
           t_a_held_queue_entry_comes_back_with_its_retry_window_moved,
           t_an_entry_past_its_retry_window_when_held_is_reported_never_dropped_in_silence, t_the_quest_gate_follows_the_hook_rules,
           t_the_mental_gate_follows_the_hook_rules, t_with_a_canonical_save_loaded_every_gate_is_refused,
-          t_an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick]
+          t_an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick,
+          t_a_category_window_lets_every_incident_of_its_category_through]
 
 # ------------------------------------------------------------------------------------------------ plants
 PLANTS = [
@@ -285,6 +294,9 @@ PLANTS = [
      [('if (campaign) return "REFUSED: the " + Kind', 'if (false) return "REFUSED: the " + Kind')]),
     ("an armed gate that holds on under CAMPAIGN", "with_a_canonical_save_loaded_every_gate_is_refused",
      [("if (campaign) { Release(", "if (false) { Release(")]),
+    ("a category window that never matches", "a_category_window_lets_every_incident_of_its_category_through",
+     [("lock (_lock) allowed = Use(name, tick, out ended) != null || (alt != null && Use(alt, tick, out _) != null);",
+       "lock (_lock) allowed = Use(name, tick, out ended) != null;")]),
     ("a queue held under CAMPAIGN", "with_a_canonical_save_loaded_every_gate_is_refused",
      [('if (campaign) return "REFUSED: the incident queue', 'if (false) return "REFUSED: the incident queue')]),
 ]

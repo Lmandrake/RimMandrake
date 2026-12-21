@@ -323,6 +323,11 @@ and names each entry.
   an entry with no def is refused naming the accepted forms, and the gate stays off. The readback (`allowLeft`, and `allow` rows of
   name, count, untilTick and expired at the tick now) shows what is left; JSON windows given in the calm profile's spec reach the gate
   as JSON.
+- **a-category-window-lets-every-incident-of-its-category-through.** A window named `category:X` lets through, count times, each
+  incident whose IncidentCategoryDef is X, and holds the others: a walk that tests a threat allows `category:ThreatBig` and
+  `category:ThreatSmall` and keeps trader caravans, visitors and joiners out (the owner, 2026-12-20: "traders came in to the
+  settlement: That should NOT be happening in a quiet test map!"). A window for the incident's own name is used first; the row keeps
+  the incident's own name.
 
 ## TAP CERTIFICATE
 
@@ -477,6 +482,9 @@ driver is refused, and is a breach of class APPARATUS. `read` is open to anyone 
 - **unknown-profile-keys-are-refused.** A key that is not a profile key, an unknown profile or version, and an exception that names
   no control are refused by name, and nothing is armed.
 - **a-not-undone-control-is-listed-as-such.** A NOT UNDONE entry is never put back and is listed in `notUndone` with its reach.
+- **an-arm-takes-its-lease-from-the-spec-or-else-the-call.** An arm's lease is the spec's `minutes`, else the call's top-level
+  `minutes`, else 30, and never above 240. (The walk harness sent 240 beside the spec and got 30: its calm left by itself during the
+  owner's Pyrelands walk of 2026-12-20, and traders came into the quiet map.)
 
 **LIVE PROOF** (2026-11-25): ArchBig, `prove_calm_profile.py` at 4df311b91b, 7 of 7 PASS (`live/calm_profile_live_2026-11-25_ArchBig.log`):
 the planted Eclipse, the Muffalo at the edge (an act inside a run) and the locked Rain each gave one breach that names it; the

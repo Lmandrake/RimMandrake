@@ -4,14 +4,14 @@
 record and its put-back, the lease, the scene's exceptions, the breach log and one driver (JawaBenchCalmProfileCore.cs; the Verse
 half JawaBenchCalmProfile.cs and its two calls in JawaBenchCalm.cs; the certificate lines calm_profile.py).
 Item RIMMANDRAKE_BUILD_CALM_PROFILE_BREACH_LOG_AND_LEASE. Page: design/specs/2026-11-23-bridge-v2/boundary.md §CALM PROFILE; one
-test per promise there, 11 checks:
+test per promise there, 12 checks:
 
   1 a control reads HELD only with its certificate line      2 a scene's exception opens one gate for one named event
   3 a hold on needs is two entries                            4 the put-back runs in reverse order with read-back
   5 a lease that ran out puts back                            6 a value that could not be put back is named
   7 a destructive control is refused under CAMPAIGN only      8 attempts stopped and scheduling switched off are two numbers
   9 a second driver is an APPARATUS breach                   10 unknown profile keys are refused
- 11 a NOT UNDONE control is listed as such
+ 11 a NOT UNDONE control is listed as such               12 an arm takes its lease from the spec, else from the call
 
 Each check is the C# unit of its promise (CalmProfileSelfTest, on the PRODUCTION core) and the wiring of the Verse half that makes the
 rule reachable in the game. Each plant breaks one rule of a COPY of a core and must turn its named check red.
@@ -36,7 +36,7 @@ VERSE = "JawaBenchCalmProfile.cs"
 CALM = "JawaBenchCalm.cs"
 PY = os.path.join(HERE, "calm_profile.py")
 PROJ = os.path.join(HERE, "CalmProfileSelfTest", "CalmProfileSelfTest.csproj")
-N_UNITS = 11                    # fewer printed = the harness did not run whole
+N_UNITS = 12                    # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -211,7 +211,7 @@ def py_clean():
     return _PY[0]
 
 
-# ------------------------------------------------------------------------------------------------ the 11 checks
+# ------------------------------------------------------------------------------------------------ the 12 checks
 def t_a_control_reads_held_only_with_its_certificate_line():
     return both(py_clean(),
                 wired(VERSE, "var why = S.Arm(p, Current.Game, Campaign(), Now, (c, r) => Apply(c, r, map, p, minutes));"),
@@ -292,11 +292,18 @@ def t_a_not_undone_control_is_listed_as_such():
                 unit("a_not_undone_control_is_listed_as_such"))
 
 
+def t_an_arm_takes_its_lease_from_the_spec_or_else_the_call():
+    return both(wired(VERSE, "JawaBenchCalmProfileCore.LeaseFromCall(keys, minutes);\n var p = JawaBenchCalmProfileCore.Parse(keys, out bad);"
+                      .replace("\n", "")),
+                unit("an_arm_takes_its_lease_from_the_spec_or_else_the_call"))
+
+
 CHECKS = [t_a_control_reads_held_only_with_its_certificate_line, t_a_scene_exception_opens_one_gate_for_one_named_event,
           t_a_hold_on_needs_is_two_entries, t_the_put_back_runs_in_reverse_order_with_read_back, t_a_lease_that_ran_out_puts_back,
           t_a_value_that_could_not_be_put_back_is_named, t_a_destructive_control_is_refused_under_campaign_only,
           t_attempts_stopped_and_scheduling_switched_off_are_two_numbers, t_a_second_driver_is_an_apparatus_breach,
-          t_unknown_profile_keys_are_refused, t_a_not_undone_control_is_listed_as_such]
+          t_unknown_profile_keys_are_refused, t_a_not_undone_control_is_listed_as_such,
+          t_an_arm_takes_its_lease_from_the_spec_or_else_the_call]
 
 # ------------------------------------------------------------------------------------------------ plants
 PLANTS = [
@@ -339,6 +346,8 @@ PLANTS = [
      [('if (!Keys.Contains(k)) { refusal = "REFUSED: unknown profile key', 'if (false) { refusal = "REFUSED: unknown profile key')]),
     ("a bad allow window taken at arm", "unknown_profile_keys_are_refused",
      [('if (bad != null) { refusal = bad.Replace("REFUSED: allow", "REFUSED: " + kv[0]); return null; }', '')]),
+    ("an arm that drops the call's minutes", "an_arm_takes_its_lease_from_the_spec_or_else_the_call",
+     [("if (keys != null && callMinutes > 0 && !keys.ContainsKey(\"minutes\"))", "if (false)")]),
     ("a NOT UNDONE entry put back", "a_not_undone_control_is_listed_as_such",
      [("if (e.Class == NotUndone) { NotUndoneDone.Add(e); continue; }", "if (false) { NotUndoneDone.Add(e); continue; }")]),
 ]

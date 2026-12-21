@@ -260,8 +260,11 @@ namespace JawaBench.BridgeTools
 
             /// <summary>The prefix half. true: the original runs; false: the attempt is held (the hook skips the original and
             /// returns the method's refusal). The order is the contract: off, thread, an original already skipped, the decision.
-            /// caller is read only when the gate decides (it walks the stack).</summary>
-            public bool Decide(bool onMain, bool runOriginal, object game, bool campaign, string name, Func<string> caller, Func<string> detail, long tick)
+            /// caller is read only when the gate decides (it walks the stack). alt: a second name a window may match when none
+            /// matches the attempt's own, "category:X" for an incident of category X (a walk that tests a threat lets
+            /// category:ThreatBig through and holds the trader caravans and visitors); the row keeps the attempt's own name.</summary>
+            public bool Decide(bool onMain, bool runOriginal, object game, bool campaign, string name, Func<string> caller, Func<string> detail, long tick,
+                               string alt = null)
             {
                 if (!_on) return true;                                         // off: nothing counted, nothing recorded
                 if (!onMain) { System.Threading.Interlocked.Increment(ref ForeignPassed); return true; }
@@ -272,7 +275,7 @@ namespace JawaBench.BridgeTools
                     if (!ReferenceEquals(game, _game)) { Release("the game changed (a load or a new game)"); return true; }
                     bool allowed;
                     Window ended;
-                    lock (_lock) allowed = Use(name, tick, out ended) != null;
+                    lock (_lock) allowed = Use(name, tick, out ended) != null || (alt != null && Use(alt, tick, out _) != null);
                     Attempts++;
                     if (allowed) Allowed++; else Held++;
                     var a = new Attempt { Tick = tick, Name = name, Outcome = allowed ? "allowed" : "held" };

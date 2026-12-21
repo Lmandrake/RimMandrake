@@ -491,7 +491,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "arm | read | renew | except | leave", DefaultValue = "read")] string action = "read",
             [ToolParameter(Description = "who drives: the profile belongs to the driver that arms it; another driver may only read", DefaultValue = null)] string driver = null,
             [ToolParameter(Description = "arm: a JSON object of profile keys: profile, version, except, allowIncidents, allowQuests, allowMental (each a window list: Name, Name*count, Name*count@untilTick, or JSON {def,count,untilTick} or an array of those), weather, minutes, clear, holdNeeds (ThingID, thingIDNumber or pawn name), keepDefs, keepIds, certified. An unknown key is refused.", DefaultValue = null)] string spec = null,
-            [ToolParameter(Description = "renew: lease minutes from now (max 240)", DefaultValue = 0.0)] double minutes = 0.0,
+            [ToolParameter(Description = "renew: lease minutes from now (max 240); arm: the lease when spec names no minutes", DefaultValue = 0.0)] double minutes = 0.0,
             [ToolParameter(Description = "except: incident | quest | mental", DefaultValue = null)] string gate = null,
             [ToolParameter(Description = "except: the one event (incident def, quest root def, mental state def) let through once", DefaultValue = null)] string name = null,
             [ToolParameter(Description = "arm: map uniqueID, -1 = current map", DefaultValue = -1)] int mapId = -1,
@@ -522,6 +522,7 @@ namespace JawaBench.BridgeTools
                     var keys = JawaBenchCalmProfile.Keys(spec, out bad);
                     if (keys == null) return Done("REFUSED: " + bad);
                     if (!string.IsNullOrEmpty(driver)) keys["driver"] = driver;
+                    JawaBenchCalmProfileCore.LeaseFromCall(keys, minutes);
                     var p = JawaBenchCalmProfileCore.Parse(keys, out bad);
                     if (p == null) return Done(bad);
                     string err;
