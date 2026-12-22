@@ -275,10 +275,17 @@
     "ref": "run rm-role-designer-1797897442",
     "stage": 5,
     "tokens": 0
+   },
+   {
+    "at": "2026-12-22T00:14:11Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1797898271",
+    "stage": 3,
+    "tokens": 277368
    }
   ],
   "reserve": 60000,
-  "spent": 7847890
+  "spent": 8125258
  },
  "coverage_releases": [
   {
@@ -607,6 +614,30 @@
    "stage": 5,
    "what": "judge_look",
    "why": "run rm-role-designer-1797897442: the stage-5 coverage judge rm-coverage-judge-1797897492 answered not_covered; next: a fresh judge look (the judge fixed scenes.json itself); its rejection spends no retry"
+  },
+  {
+   "at": "2026-12-22T00:11:49Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-22T00:11:49Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "7847890 of 4000000 spent; run rm-role-designer-1797898271 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-22T00:11:49Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1797898271, stage 3, budget 4000000"
+  },
+  {
+   "at": "2026-12-22T00:14:11Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1797898271: stage 3 done"
   }
  ],
  "item": "PYRELANDSMECHANICS_DESIGN_FIRST_TOUCH",
@@ -829,73 +860,6 @@
    "summary": "Reopened on OWNER:1794611176582091058 ('Yes, we're going to do what you recommend.', 2026-11-13). That word approves the Designer-loop hold pending the 0.1.0 lock on his word; it is process, not design input, and is cited in record.json owner_elsewhere_reviewed. The hold was lifted 2026-12-21. No ask is sent (all answered or struck); every core contradiction is resolved by his decisions (visit picks; no arson count; fruit defence). Nothing in the design changes. Stage 3 owes the re-acceptance of the corrected sheet (pending_decision), and stage 4 still owes an exam whose control Readers miss."
   },
   {
-   "at": "2026-12-21T23:45:47Z",
-   "inputs": {
-    "exam": "25cdac6e7fc7041fe113a300f4d7772006fa6ff052fa22169025f79dfa0dc873",
-    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
-    "scenes": "e4c9ad9893751edce93d97f63586d2b1dd0cd26cca9ccf9675264e3ff9051bb5",
-    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
-    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819"
-   },
-   "manifest": {
-    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
-    "designer_scene_contract.md": "cb3ab03717adb864ef0f01d3e24b7c3201d779be1d1c6cf0c906d79cf2c3c92b",
-    "designer_write.md": "ef36b326f31c1b307b9a9e43e9f0ad580fffb32841db329a09b17521767b817a"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "458d14cbe0d08f2352e0d112b518c742b2e67531",
-    "floor": "458d14cbe0d08f2352e0d112b518c742b2e67531",
-    "root": "458d14cbe0d08f2352e0d112b518c742b2e67531",
-    "scenes": "458d14cbe0d08f2352e0d112b518c742b2e67531",
-    "sheet": "458d14cbe0d08f2352e0d112b518c742b2e67531",
-    "tree": "458d14cbe0d08f2352e0d112b518c742b2e67531"
-   },
-   "quick_look": {
-    "offer": false,
-    "why": "No question goes to him this run; stage 3 writes the design and asks nothing."
-   },
-   "run": "rm-role-designer-1797896313",
-   "stage": 3,
-   "summary": "Tree rewritten in six-part bars on the current floor (the old-form tree's floor stamp was stale; the floor's biome_scope line changed 2026-11-21 and 2026-12-08, conversion owed at the next version, no bar moves). 11 bars with the same ids as before plus switches_each_stop_their_feature (standing Mod Settings ruling, north star must-be-true); rite_force_hook became check C_rite_force_hook (no player sees it); 5 checks, 5 rules, 7 argued meetings; whole bar walk_tribes_season with reload and second order. Sheet does/does not rewritten to the bars; sc_settings_switches made an acceptance scene for the new bar with a control; plan.md gains offline simulation (yes, the rite roll only), entries 1/3/5 and an Early look mark. Lint PASS, showcases accepted (rite_party, his pick). Stage 4 owes a fresh exam against the new tree and sheet."
-  },
-  {
-   "at": "2026-12-21T23:57:25Z",
-   "inputs": {
-    "exam": "009e89ac9153eafa89df5d5a2d6da359b4f2f31bf5f3ddb68509cf0c9861971f",
-    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
-    "scenes": "e4c9ad9893751edce93d97f63586d2b1dd0cd26cca9ccf9675264e3ff9051bb5",
-    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
-    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819"
-   },
-   "manifest": {
-    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
-    "designer_exam.md": "9ab40347c469e9254d2319d339cc8b55ca33a7ed72b6ff0abdd3d0f35d911553"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
-    "floor": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
-    "root": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
-    "scenes": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
-    "sheet": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4",
-    "tree": "c380a31f6f2ed9681ec260e032ed3c5725fe25a4"
-   },
-   "quick_look": {
-    "offer": false,
-    "why": "No question goes to him; stage 4 examines the written design and needs no decision from him."
-   },
-   "run": "rm-role-designer-1797896745",
-   "stage": 4,
-   "summary": "Whole cold-reader exam retaken on the six-part tree (tree 59f7d01a, sheet 142ec079): 21 scenarios frozen (14 Examiner, 7 Challenger; 16 probe a core reject), two fresh Readers right on 21/21, accept_where_reject_core 0, no Challenger miss. Control: fruit_defence_warns_then_drives removed with eight paraphrase strips; the control Reader accepted c1 (a goodwill drop after a picker kills a harvester), which both real Readers reject. Four earlier controls (attack_brings_raids, walk_tribes_season, visit_picks_and_leaves, switches_each_stop_their_feature) did not discriminate: each rule is also readable from other leaves; recorded in exam.json control.earlier_attempts. No tree or sheet change."
-  },
-  {
    "at": "2026-12-22T00:11:13Z",
    "judge_look": {
     "at": "2026-12-21T23:58:12Z",
@@ -909,12 +873,52 @@
    "why": [
     "no result.json (a closing message is not a result)"
    ]
+  },
+  {
+   "at": "2026-12-22T00:11:49Z",
+   "outcome": "invalidated",
+   "stage": 3,
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-22T00:14:11Z",
+   "inputs": {
+    "exam": "009e89ac9153eafa89df5d5a2d6da359b4f2f31bf5f3ddb68509cf0c9861971f",
+    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
+    "scenes": "6c9a6c8304f3cacbe3bdf4975eef1261ea887370c695fff0c6d4e726c19a039e",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819"
+   },
+   "manifest": {
+    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
+    "designer_scene_contract.md": "cb3ab03717adb864ef0f01d3e24b7c3201d779be1d1c6cf0c906d79cf2c3c92b",
+    "designer_write.md": "ef36b326f31c1b307b9a9e43e9f0ad580fffb32841db329a09b17521767b817a"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "c201a2f92d766b896f29173e0e04984c2c5a38f4",
+    "floor": "c201a2f92d766b896f29173e0e04984c2c5a38f4",
+    "root": "c201a2f92d766b896f29173e0e04984c2c5a38f4",
+    "scenes": "c201a2f92d766b896f29173e0e04984c2c5a38f4",
+    "sheet": "c201a2f92d766b896f29173e0e04984c2c5a38f4",
+    "tree": "c201a2f92d766b896f29173e0e04984c2c5a38f4"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No question goes to him; the run only re-accepts scene edits the judge made."
+   },
+   "run": "rm-role-designer-1797898271",
+   "stage": 3,
+   "summary": "Reopened only because coverage judge rm-coverage-judge-1797897492 edited scenes.json itself (judge_fixed, all 11 gaps, criteria sound). Tree, sheet, plan and floor are unchanged. Rechecked the judge's scenes: lint (Gate A) PASS on tree 59f7d01a; showcase set accepted (rite_party, his pick, 5 new, overlap 0.00). The two new scenes (sc_rite_timeout_arrival, sc_fruit_defence_visit) cite the existing scene build items TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE and RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON, whose scope is every scenes.json scene. No coverage_fixes.json: judge-fixed gaps are not claimed (designer_lock.md); the next fresh judge checks them as repairs. Stage 4's exam is on the same tree and sheet hashes."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 5,
+ "stage": 4,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
