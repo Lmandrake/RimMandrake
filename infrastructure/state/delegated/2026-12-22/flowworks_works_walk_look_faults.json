@@ -1,0 +1,293 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "judge_run": "rm-detached-bench-rimmandrake-redraw-flowworks-walk-look-a-1797977259",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3",
+ "item": "RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX",
+ "part": "works_facings_and_grades_art",
+ "subject": "FlowWorks works: RM_DesalPlant, RM_TarRefinery, RM_PumpingStation, RM_DetoxWorks",
+ "scope": "Only the faults that notes 1 and 4 of the item name. This file is not a judgement of the whole brief: no human-scale panel and no 32 px/cell copy was given or needed for these faults.",
+ "result": "No REDO. No redraw had been made when this judge ran, so the pictures judged are the installed ones.",
+ "captures": [
+  "SteveDesktop /mnt/d/RimTest/data/showings/walk_look_FlowWorks_20261214_075733_rm_walk_look_flowworks_1797263830/look/95_Works_three_grades",
+  "SteveDesktop /mnt/d/RimTest/data/showings/walk_look_FlowWorks_20261214_075733_rm_walk_look_flowworks_1797263830/look/96_Works_turned_four_ways"
+ ],
+ "measured": "Sizes and offsets are measured from the PNG alpha and the def values. src/RimMandrake/FlowWorks/selftest_flowworks_walk_look_faults_1214_r5.py: PASS (0 fail), 2026-12-22.",
+ "not_seen": "No in-game capture later than 9e1f95e899 (2026-12-14 11:32 AM PST) exists on SteveDesktop or in Archmagi's showings folder, so the corrected turns are proved by arithmetic and the selftest, not by a picture of the game.",
+ "verdicts": [
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Wrecked_south.png",
+   "sha": "11b2677690e1",
+   "facing": "south",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). The ask names no fault on this picture; the captures show the Repaired plant turned."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Wrecked_east.png",
+   "sha": "36dde7445345",
+   "facing": "east",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). The ask names no fault on this picture; the captures show the Repaired plant turned. Scaled width of the east picture is 3.38 cells and of the west picture 3.57 cells in a footprint 3 cells wide: up to 0.28 cell over on each side; polish line, no redraw."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Wrecked_north.png",
+   "sha": "14cba9916626",
+   "facing": "north",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). The ask names no fault on this picture; the captures show the Repaired plant turned."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Wrecked_west.png",
+   "sha": "906a821d2be3",
+   "facing": "west",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). The ask names no fault on this picture; the captures show the Repaired plant turned. Scaled width of the east picture is 3.38 cells and of the west picture 3.57 cells in a footprint 3 cells wide: up to 0.28 cell over on each side; polish line, no redraw."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Kludged_south.png",
+   "sha": "e0b7b6ca93bb",
+   "facing": "south",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). The ask names no fault on this picture; the captures show the Repaired plant turned."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Kludged_east.png",
+   "sha": "a01cc0bfbb11",
+   "facing": "east",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). The ask names no fault on this picture; the captures show the Repaired plant turned."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Kludged_north.png",
+   "sha": "1445ac7443e1",
+   "facing": "north",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). The ask names no fault on this picture; the captures show the Repaired plant turned."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Kludged_west.png",
+   "sha": "f55cfeae3d26",
+   "facing": "west",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). The ask names no fault on this picture; the captures show the Repaired plant turned."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired_south.png",
+   "sha": "f8b56df61f78",
+   "facing": "south",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). Boiler and intake stand at opposite ends of the frame. The intake elbow and grille stand at the intake end, a part of the machine's own design, not a pipe port; the drain grate is under the boiler."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired_north.png",
+   "sha": "091bae9d25d3",
+   "facing": "north",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). The rear view: the boiler's stand has a plain X-brace where the front has the grate and the vent box. A rear is not a mirror of a front (C3a: four drawings, one for each side), so the unlike boiler ends are correct."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired_east.png",
+   "sha": "794a93bd9ceb",
+   "facing": "east",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). Fixed after the captures by 9e1f95e899 in the def and RM_FacingScale.cs, with no pixel of the kept picture changed. Footprint: body length 3.39 cells, drawn at scale 1.114 = 3.78, against 3.97 for south."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired_west.png",
+   "sha": "5e2d1b07c677",
+   "facing": "west",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). Fixed after the captures by 9e1f95e899 in the def and RM_FacingScale.cs, with no pixel of the kept picture changed. Footprint: body length 2.96 cells, drawn at scale 1.275 = 3.77. Offset: the body stood 0.49 cell right of centre; at scale 1.275 that is 0.622, and drawOffsetWest is -0.622, so it stands on the centre. The boiler end is nearest the viewer, so the intake elbow at the far end is hidden, which is correct; the drain grate is present under the boiler."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Wrecked_south.png",
+   "sha": "f12399ea0aaa",
+   "facing": "south",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) No named fault left on this picture."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Wrecked_east.png",
+   "sha": "c1bc929bc82a",
+   "facing": "east",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) No named fault left on this picture."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Wrecked_north.png",
+   "sha": "1f90eaac6e32",
+   "facing": "north",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) No named fault left on this picture."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Wrecked_west.png",
+   "sha": "fa0128ee07ae",
+   "facing": "west",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) No named fault left on this picture."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Kludged_south.png",
+   "sha": "dd1200635be3",
+   "facing": "south",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) No named fault left on this picture."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Kludged_east.png",
+   "sha": "1eb8e70f4c78",
+   "facing": "east",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) Fixed after the captures by 9e1f95e899 in the def and RM_FacingScale.cs, with no pixel of the kept picture changed."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Kludged_north.png",
+   "sha": "b23d91223e2b",
+   "facing": "north",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) Fixed after the captures by 9e1f95e899 in the def and RM_FacingScale.cs, with no pixel of the kept picture changed."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Kludged_west.png",
+   "sha": "ceae1fa65aad",
+   "facing": "west",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) No named fault left on this picture."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Repaired_south.png",
+   "sha": "0f33e614c0ff",
+   "facing": "south",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) No named fault left on this picture."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Repaired_east.png",
+   "sha": "fae9066ddca8",
+   "facing": "east",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) Fixed after the captures by 9e1f95e899 in the def and RM_FacingScale.cs, with no pixel of the kept picture changed. Height: 4.36 cells at scale 0.798 = 3.48, against 3.43 for west; no longer taller than its opposite turn."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Repaired_north.png",
+   "sha": "87ed0b59042e",
+   "facing": "north",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) Fixed after the captures by 9e1f95e899 in the def and RM_FacingScale.cs, with no pixel of the kept picture changed. Base width: 3.48 cells at scale 1.088 = 3.79, against 3.80 for south."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_TarRefinery_Repaired_west.png",
+   "sha": "dd829648897f",
+   "facing": "west",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). (The user also wrote \"Tar refinery clamps look good now, pass\" on 2026-12-01.) No named fault left on this picture."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_PumpingStation_Wrecked.png",
+   "sha": "605d5d2ebd7d",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). Concern for the user, no refusal (E3 over E4): the three pumping station states are three different machines. The user's words of 2026-11-30: \"They really should look like the same machine in different states of destruction & strange patched repairs, not totally different machines. ... Same with Pumping Station and Tar Refinery.\" Wrecked has a valve and a goose-neck pipe that no other state has. The strap below the skid is wreck debris inside the 3x3 footprint: no fault."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_PumpingStation_Kludged.png",
+   "sha": "33699438b1fb",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-10-23 (\"Revert to my original\"; E3: verdict KEEP). Concern for the user, no refusal (E3 over E4): the three pumping station states are three different machines. The user's words of 2026-11-30: \"They really should look like the same machine in different states of destruction & strange patched repairs, not totally different machines. ... Same with Pumping Station and Tar Refinery.\" Kludged has open pipe mouths at the west end, the east end and the top; the other states have none there."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_PumpingStation_Repaired.png",
+   "sha": "bea8985307ee",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's words of 2026-10-23 on its couplers (E3: verdict KEEP). Concern for the user, no refusal (E3 over E4): the three pumping station states are three different machines. The user's words of 2026-11-30: \"They really should look like the same machine in different states of destruction & strange patched repairs, not totally different machines. ... Same with Pumping Station and Tar Refinery.\" Repaired has a red volute and two valve elbows, and no open port."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Wrecked.png",
+   "sha": "5f0d04462870",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Kept by the user's card of 2026-12-12 (E3: verdict KEEP). Same plant and layout as the other two states."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Kludged.png",
+   "sha": "e48709c2b1f2",
+   "facing": "single",
+   "user_kept": false,
+   "verdict": "KEEP",
+   "notes": "Same plant and layout as Repaired, a condition-only edit; both filter beds are fouled dark brown."
+  },
+  {
+   "picture": "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Repaired.png",
+   "sha": "2f136f92a801",
+   "facing": "single",
+   "user_kept": false,
+   "verdict": "KEEP",
+   "notes": "The north bed holds grey gravel and the south bed holds pale sand: two filter media in two beds, which reads as a filter works. No line of the brief is broken, and a player would not mind it."
+  }
+ ],
+ "follow_up": "Pumping station: draw one pristine machine, then degrade it to Repaired, Kludged and Wrecked (method: design/concepts/FlowWorks/version/next_version/works_four_levels_guidance_2026-11-30.md). 3x3, fixed facing, ports in the same places in each state, much more powerful to look at than the one-cell pump. The user picks before any install over a kept picture.",
+ "proposals": [],
+ "contract": {
+  "item": "RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX",
+  "family": "art_judge_brief",
+  "sha": "",
+  "passed": [
+   {
+    "clause": "C2",
+    "evidence": [
+     "RM_DesalPlant_Repaired_*",
+     "RM_TarRefinery_*"
+    ]
+   },
+   {
+    "clause": "C3a",
+    "evidence": [
+     "RM_DesalPlant_Repaired_*"
+    ]
+   },
+   {
+    "clause": "B3",
+    "evidence": [
+     "RM_DetoxWorks_*"
+    ]
+   },
+   {
+    "clause": "E3",
+    "evidence": [
+     "the 28 user-kept pictures"
+    ]
+   }
+  ],
+  "refusals": []
+ }
+}
