@@ -73,8 +73,6 @@ namespace RimMandrake.Abyss
         public static bool darkMuffleEnabled = true;
         // ABYSS_DARK_MUFFLE_ALL_SOUNDS_1: the Dark also muffles every map sound (gunshots, footsteps, calls), via one Harmony postfix on Sample.Update. Needs darkMuffleEnabled too. Safe mid-game.
         public static bool darkMuffleAllSounds = true;
-        // ABYSS_FREE_CRYPTID_1 (RM_AbyssCryptid.cs): rumor-sites, the exchange, the clear pocket around nothing, the whisper, the dream.
-        public static bool cryptidSignsEnabled = true;
 
         // ABYSS_LIGHTFALL_BROOD_WRECK_1 (RM_BroodLair.cs, RM_BroodEgg.cs, RM_ShipWreck.cs): the brood lair, the wreck in
         // its wall, the egg's storms, the bonded beast's bane and hunger, and how deeply she sleeps.
@@ -122,7 +120,6 @@ namespace RimMandrake.Abyss
             Scribe_Values.Look(ref gustSoundscapeEnabled, "gustSoundscapeEnabled", true, true);
             Scribe_Values.Look(ref darkMuffleEnabled, "darkMuffleEnabled", true, true);
             Scribe_Values.Look(ref darkMuffleAllSounds, "darkMuffleAllSounds", true, true);
-            Scribe_Values.Look(ref cryptidSignsEnabled, "cryptidSignsEnabled", true, true);
             RimMandrake.Shared.PatchApplier.AfterExpose();
         }
 
@@ -322,16 +319,6 @@ namespace RimMandrake.Abyss
                     "On: the gust sounds come through muffled while the camera looks into the Dark and sharp over a warm clear pocket. Off: always sharp. Safe mid-game.");
                 list.CheckboxLabeled("The Dark swallows EVERY map sound", ref darkMuffleAllSounds,
                     "On: gunshots, footsteps, animal calls and every other sound placed on an Abyss map are muffled by the Dark at the camera, not only the Abyss's own. Needs the setting above. Off: only the Abyss's own sounds. Safe mid-game.");
-                list.GapLine();
-            }
-
-            if (Group(list, "Cryptid signs", RimMandrake.Shared.SettingScope.Now, new[] { "cryptidSignsEnabled" }))
-            {
-                list.CheckboxLabeled("Abyss: cryptid signs", ref cryptidSignsEnabled,
-                    "On: people whisper of visitors who come for the Dark, and are never seen. New maps may carry extra rings and "
-                    + "caches; an item left unwatched on a ring of shards in the Dark is sometimes swapped for goods of about its "
-                    + "value; a clear pocket rarely opens over nothing; colonists whisper, and after a long stay one may dream of not "
-                    + "needing the light. Off: none of it; the biome is whole without it. Rumor-sites affect maps generated afterwards.");
                 list.GapLine();
             }
 

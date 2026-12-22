@@ -129,7 +129,7 @@ def planted(cfg, inp):
     trial("bogus def literal", "STRING_LITERAL", sub("cs", "RM_AbyssKernel.cs", '"RM_AbyssDark"', '"RM_AbyssDarkk"'))
     trial("duplicate Scribe label", "SCRIBE_DUP", sub("cs", "RM_GustController.cs", 'Scribe_Values.Look(ref gust.count, "gustCount", 0);', 'Scribe_Values.Look(ref gust.count, "gustCount", 0); Scribe_Values.Look(ref gust.count, "gustCount", 0);'))
     trial("settings default drift", "SETTINGS_DRIFT", sub("cs", "RM_AbyssMod.cs", 'Scribe_Values.Look(ref darkStrength, "darkStrength", 1f, true);', 'Scribe_Values.Look(ref darkStrength, "darkStrength", 2f, true);'))
-    trial("setting never Scribed", "SETTINGS_DRIFT", sub("cs", "RM_AbyssMod.cs", '            Scribe_Values.Look(ref cryptidSignsEnabled, "cryptidSignsEnabled", true, true);\n', ''))
+    trial("setting never Scribed", "SETTINGS_DRIFT", sub("cs", "RM_AbyssMod.cs", '            Scribe_Values.Look(ref darkMuffleAllSounds, "darkMuffleAllSounds", true, true);\n', ''))
     trial("save label renamed", "STATE_SCRIBE", sub("cs", "RM_MapComponentShipCover.cs", '"cooldownUntil"', '"cooldown"'))
     trial("kernel imports Unity", "KERNEL_PURE", sub("cs", "RM_AbyssKernel.cs", "using System;", "using System;\nusing UnityEngine;"))
     trial("keyed-on weather missing", "WEATHER_DEF", _drop_weather)

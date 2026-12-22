@@ -44,7 +44,7 @@ reconcile.
 `UNSETTLED` is a fact the sources do not fix. `UNMEASURED` is an engine fact nobody has checked. "Built" means the
 census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mean it has passed anything. Nothing
 of the Abyss has been watched working in the game except one recorded run of 2026-10-07 (loading, sign placement,
-flight eligibility and four cryptid checks) and the cold grip, seen once on an older build of the animal.
+flight eligibility and four checks of the unseen visitors, since removed) and the cold grip, seen once on an older build of the animal.
 
 ---
 
@@ -354,8 +354,8 @@ It arrives late, and it arrives into the same Dark.
   bolt-holes of everyone the Empire ever chased into the sensor shadow; some still occupied, some now just supplies
   in the dark."* Nothing builds them yet. They are the natural answer to "who here might fight the Empire" and they
   are in "later", campaign layer.
-- **The Nhaleth never appear.** The visitors who come for the Dark are a rumour: *"sworn to by nobody credible,
-  believed by everybody a little."* No faction, no pawn, no certain structure, in any version.
+- **No unseen visitors.** The Nhaleth and all their signs are switched off by the user, 2026-12-22 (*"drop
+  visitors keep beast"*); the record is `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Abyss).
 - *0.2.0:* in a Witchfire storm, a summ may come down and cross the map. *"A storm does not bring the summ; the
   summ brings the storm."*
 
@@ -373,10 +373,8 @@ It arrives late, and it arrives into the same Dark.
   close threats and frightening reversals gradually leave fewer peaceful stretches, giving a practical reason to
   depart at the cost of breathing room."* Nothing built does this yet and no source says how; it is the hide's own
   clock in his words, and it is 0.2.0 by the move card (`Answered on 2026-11-19` 4).
-- *0.2.0:* the dread. *"You fear staying here too long will find the source of the nightmares themselves."* The
-  free tier's whisper about the Nhaleth is that they *"are not visitors at all. They are whoever stays"*, and its
-  sign after a long stay is a dream: *"Dreamt I didn't need the light."* For a crew in hiding, the rumour is about
-  them.
+- *0.2.0:* the dread. *"You fear staying here too long will find the source of the nightmares themselves."* (The
+  Nhaleth whisper and the long-stay dream that carried this are switched off by the user, 2026-12-22.)
 
 **Stay, longer than anywhere else:**
 - The pursuit's fourfold delay, and the cover on top of it.
@@ -502,8 +500,6 @@ see); each line goes back by one move:*
 - The Ship in the Wall and the fittings it yields; the great bone aboard. The ship takes four kinds of part and
   refuses three, in plain words: *"The ship will not take this. It does not want to be something else."* Where the
   greed line lies may be learned by saving and loading (his words: *"that's pretty normal in these games"*).
-- The cryptid: rings, stocked dens and caches the sorter may or may not have made; the unwatched exchange; a clear
-  pocket around nothing; whispers, tales and the long-stay dream.
 - Drifting clear pockets outdoors; the nevarithia's worn knot of Dark and its release at death.
 - A summ answering a Witchfire storm; summ regeneration and its hurt in daylight.
 - Trade ships unable to find a covered ship.
@@ -517,7 +513,7 @@ see); each line goes back by one move:*
 - The four darkness rites the deep dark teaches (the Dark Vigil, the Blind Offering, the Snuffing, the Lightless
   Burial): campaign layer, and deferred with every biome rite by his ruling of 2026-10-23, *"hereby documented and
   deferred to v2."* The first version of this page had them at 0.2.0. Each is found at a place a hiding crew
-  would pass: an inscription where no light has reached, a Nhaleth circle, a ring of dead lamps, the rescue ship
+  would pass: an inscription where no light has reached, a sorter's ring of shards, a ring of dead lamps, the rescue ship
   in Lightfall. A fifth thing waits with them, the Unlit Wedding. The Snuffing's reason is the hide's own: the
   hungry god is starved by *"staying dark, hidden, and unfought"*.
 - Fugitive holds, seep-works and their explosions, the wind-farm ruins as inhabited sites: campaign layer.
@@ -530,7 +526,10 @@ see); each line goes back by one move:*
 - A ship touch in the free tier (declined by card, 2026-10-01).
 - The lasting etch scar, moths on the ship's own lamps lifting the cover, and the heatless stealth lamp (passed over
   on his card of 2026-10-01; they stay down by his answer of 2026-11-19, and he can bring any one back by name).
-- Any on-screen Nhaleth; the name "Forsakens" for them (his words, 2026-10-01).
+- The unseen visitors (the Nhaleth, the "cryptid") and every sign of them: rumour sites, the unwatched exchange, the
+  clear pocket around nothing, whispers, tales and the dream. Switched off by the user, 2026-12-22 (*"drop visitors keep
+  beast"*), and removed from the code; the record is `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Abyss). The sorter, its den,
+  cache and rings stay.
 - Anything that reads as a fantasy dragon: no fire breath, no hoard, never the word (his words, 2026-10-01).
 - Geothermal anything; steady wind; water rain; permanent clear weather; clean sensing; sun-fed residents (the
   sheet's bans, all kept).
@@ -570,7 +569,7 @@ can undo any one by name.
    set it back to *No* here and strike the cover lines added to "The Unveiling" and "The ship while it sits here".
    *Delegated call.*
 4. **[scope] "Danger becomes more frequent" the longer the crew stays: which version?** *His ruling:* the move card of
-   2026-11-18 (*"Move it, list every move"*): 0.2.0, as the hide's clock, with the cryptid's signs.
+   2026-11-18 (*"Move it, list every move"*): 0.2.0, as the hide's clock.
 6. **[hull] Wear against the hiding rule.** *His ruling:* his card of 2026-11-18, hull wear *"Yes in 0.1.0"*. The
    "salvage and progress — not hit points" note is not his words. Both stand: the wear is slow and answered by hand,
    and it is not the hide's main price.

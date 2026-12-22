@@ -128,7 +128,6 @@
     <!-- ABYSS_DURRGAK_BUILD_1: the durrgak's den, shard rings and salvage cache on each new map (Mod Setting). -->
     <extraGenSteps>
       <li>RM_DurrgakSigns</li>
-      <li>RM_AbyssRumorSites</li>
       <li>RM_WreckField_Abyss</li>  <!-- SALVAGE_WRECKAGE_EVERYWHERE_1 -->
     </extraGenSteps>
     <modExtensions>

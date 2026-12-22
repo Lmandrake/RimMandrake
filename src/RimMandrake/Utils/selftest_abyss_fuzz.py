@@ -2,11 +2,11 @@
 """Approach B fuzz of the Abyss kernels (RM_AbyssKernel.cs, RM_AbyssStateKernel.cs), no game.
 
 Seeded action sequences over the production kernels (Dark darkness + murk hysteresis, lamps shared by the Dark and the krizzak,
-fold-lamp lanes on walled grids, cryptid rings/exchange/phantoms, hidden-ship cover + probe schedule, gust controller + gharrek
+fold-lamp lanes on walled grids, hidden-ship cover + probe schedule, gust controller + gharrek
 feeding, storm-call timers, soundscape scheduler, summ sunburn, biome score), with design invariants checked after every step.
 The existing BroodSelfTest (RM_BroodWakeLogic.cs) is a separate project and is not run here.
 
-    python3 src/RimMandrake/Utils/selftest_abyss_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only dark|lamp|lane|cryptid|cover|gust|storm|sound|units]
+    python3 src/RimMandrake/Utils/selftest_abyss_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only dark|lamp|lane|cover|gust|storm|sound|units]
 
 A failing case is shrunk and printed as `family seed N: message | actions`; --fuzz-seed N replays it.
 """

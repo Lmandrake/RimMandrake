@@ -64,7 +64,7 @@ BREAKS = [
     ("brood-mother killable", "Defs/BroodLair/RM_BroodLair.xml",
      "<IncomingDamageFactor>0.03</IncomingDamageFactor>", "<IncomingDamageFactor>0.5</IncomingDamageFactor>"),
     ("a setting lost its control", "Source/RM_AbyssMod.cs",
-     'list.CheckboxLabeled("A bonded summ kills what it finds", ref baneEnabled,', 'list.CheckboxLabeled("A bonded summ kills what it finds", ref cryptidSignsEnabled,'),
+     'list.CheckboxLabeled("A bonded summ kills what it finds", ref baneEnabled,', 'list.CheckboxLabeled("A bonded summ kills what it finds", ref summUVSensitive,'),
     ("a file dropped from the csproj", "Source/RM_Abyss.csproj",
      '<Compile Include="RM_ShipWreck.cs" />', ""),
     ("whole haul no longer wakes her", "Source/RM_BroodWakeLogic.cs",

@@ -1,5 +1,5 @@
 // Approach B for the Abyss: seeded random ACTION SEQUENCES over the two Verse-free kernels the mod calls
-// (RM_AbyssKernel.cs: Dark math, murk, lamps + krizzak, fold lane, cryptid signs, sunburn, biome score;
+// (RM_AbyssKernel.cs: Dark math, murk, lamps + krizzak, fold lane, sunburn, biome score;
 //  RM_AbyssStateKernel.cs: gust + gharrek, storm call, soundscape scheduler, hidden-ship cover + probe bookkeeping).
 // The model (reference grids, double-precision oracles, event logs) is this file's own; every number under test comes from
 // the production kernel. A failing sequence is shrunk by delta debugging and printed as `family seed N: message | actions`.
@@ -90,7 +90,7 @@ namespace RimMandrake.Abyss.Fuzz
         private sealed class DarkWorld
         {
             public string weather = RM_DarkKernel.DarkWeather;
-            public float temp = 5f, noise = 0.5f, lane, phantom, strength = 1f, initSev = 0.5f;
+            public float temp = 5f, noise = 0.5f, lane, strength = 1f, initSev = 0.5f;
             public bool roofed, enabled = true, has;
             public float sev;
         }
@@ -101,21 +101,21 @@ namespace RimMandrake.Abyss.Fuzz
             {
                 case 1: w.weather = Weathers[a.a % Weathers.Length]; break;
                 case 2: w.temp = Temps[a.a % Temps.Length] + (a.b % 7) * 0.31f; break;
-                case 3: w.noise = Unit[a.a % Unit.Length]; w.lane = Unit[a.b % Unit.Length]; w.phantom = Unit[a.c % Unit.Length]; break;
+                case 3: w.noise = Unit[a.a % Unit.Length]; w.lane = Unit[a.b % Unit.Length]; break;
                 case 4: w.strength = Strengths[a.a % Strengths.Length]; w.enabled = a.b % 4 != 0; break;
                 case 5: w.roofed = !w.roofed; break;
                 case 0:
                 {
-                    float dark = RM_DarkKernel.DarknessAt(w.weather, true, w.temp, w.roofed, w.noise, w.lane, w.phantom);
+                    float dark = RM_DarkKernel.DarknessAt(w.weather, true, w.temp, w.roofed, w.noise, w.lane);
                     Check(dark >= 0f && dark <= 1f && !float.IsNaN(dark), "darkness " + dark + " outside [0,1]");
                     bool present = w.weather == RM_DarkKernel.DarkWeather || w.weather == RM_DarkKernel.StormWeather;
                     if (!present) Check(dark == 0f, "darkness " + dark + " with no Dark in weather " + (w.weather ?? "null"));
                     if (w.weather == RM_DarkKernel.UnveilWeather) Check(RM_DarkKernel.GrainMultiplier(w.weather) == 2f && dark == 0f, "the Unveiling must be clear air with double grain");
-                    Check(RM_DarkKernel.DarknessAt(w.weather, false, w.temp, w.roofed, w.noise, w.lane, w.phantom) == 0f, "a cell off the map has darkness");
-                    if (w.roofed) Check(RM_DarkKernel.DarknessAt(w.weather, true, w.temp, true, 0f, w.lane, w.phantom) == RM_DarkKernel.DarknessAt(w.weather, true, w.temp, true, 1f, w.lane, w.phantom), "roofed darkness depends on the outdoor noise");
-                    Check(RM_DarkKernel.DarknessAt(w.weather, true, w.temp + 1.7f, w.roofed, w.noise, w.lane, w.phantom) <= dark + 1e-6f, "warmer air is darker");
-                    Check(dark <= RM_DarkKernel.DarknessAt(w.weather, true, w.temp, w.roofed, w.noise, 0f, 0f) + 1e-6f, "a lane or phantom pocket made the Dark darker");
-                    if (w.lane >= 1f || w.phantom >= 1f) Check(dark == 0f, "a fully cleared cell is dark");
+                    Check(RM_DarkKernel.DarknessAt(w.weather, false, w.temp, w.roofed, w.noise, w.lane) == 0f, "a cell off the map has darkness");
+                    if (w.roofed) Check(RM_DarkKernel.DarknessAt(w.weather, true, w.temp, true, 0f, w.lane) == RM_DarkKernel.DarknessAt(w.weather, true, w.temp, true, 1f, w.lane), "roofed darkness depends on the outdoor noise");
+                    Check(RM_DarkKernel.DarknessAt(w.weather, true, w.temp + 1.7f, w.roofed, w.noise, w.lane) <= dark + 1e-6f, "warmer air is darker");
+                    Check(dark <= RM_DarkKernel.DarknessAt(w.weather, true, w.temp, w.roofed, w.noise, 0f) + 1e-6f, "a lane made the Dark darker");
+                    if (w.lane >= 1f) Check(dark == 0f, "a fully cleared cell is dark");
                     // murk
                     bool active = w.enabled && w.strength > 0.001f;
                     float target = RM_DarkKernel.MurkTarget(active, dark, w.strength);
@@ -346,84 +346,6 @@ namespace RimMandrake.Abyss.Fuzz
                         Check(w.grid.clear[i] > 0f && w.grid.clear[i] <= 1f, "clearance " + w.grid.clear[i] + " out of (0,1]");
                         if (w.wall[i] && !w.lamps.Any(l => l[0] + l[1] * w.W == i)) Check(false, "a wall cell was cleared");
                     }
-                    break;
-                }
-            }
-        }
-
-        // ===================================================================== cryptid: ring cells, exchange payout, phantom pockets
-
-        private static readonly float[] Bmv = { 32f, 1.2f, 1.9f };
-        private static readonly int[] Stacks = { 50, 75, 75 };
-        private static readonly bool[] Full = { false, false, true };
-
-        private sealed class CryptidWorld
-        {
-            public int W, H;
-            public List<int[]> cairns = new List<int[]>();
-        }
-
-        private static CryptidWorld MakeCryptid(int seed)
-        {
-            var r = new Random(seed * 59 + 2);
-            return new CryptidWorld { W = r.Next(5, 22), H = r.Next(5, 22) };
-        }
-
-        private static void CryptidStep(CryptidWorld w, Act a)
-        {
-            switch (a.kind)
-            {
-                case 0: w.cairns.Add(new[] { a.a % w.W, a.b % w.H }); break;
-                case 1: if (w.cairns.Count > 0) w.cairns.RemoveAt(a.a % w.cairns.Count); break;
-                case 2: // ring cells vs a brute-force Euclid count
-                {
-                    HashSet<int> got = RM_DarkKernel.CircleCells(w.cairns, w.W, w.H);
-                    for (int x = 0; x < w.W; x++)
-                        for (int z = 0; z < w.H; z++)
-                        {
-                            int n = 0;
-                            foreach (int[] c in w.cairns) if (Math.Sqrt((c[0] - x) * (c[0] - x) + (c[1] - z) * (c[1] - z)) <= 2.9) n++;
-                            Check(got.Contains(x + z * w.W) == (n >= 3), "cell (" + x + "," + z + ") has " + n + " cairns in range, in ring set = " + got.Contains(x + z * w.W));
-                        }
-                    Check(got.All(k => k >= 0 && k < w.W * w.H), "ring set holds an off-map key");
-                    if (got.Count > 0) Hit("cryptid.rings");
-                    break;
-                }
-                case 3: // exchange payout
-                {
-                    float mv = new float[] { 0f, 0.5f, 3f, 32f, 120f, 900f, 7000f, 1e6f }[a.a % 8];
-                    int stack = new[] { 1, 1, 3, 75, 500 }[a.b % 5];
-                    float roll = (a.c % 101) / 100f;
-                    float v = RM_DarkKernel.ExchangeValue(mv, stack, roll);
-                    float baseV = Math.Max(5f, mv * stack);
-                    Check(v >= baseV * 0.8f - 1e-3f && v <= baseV * 1.3f + 1e-3f, "exchange value " + v + " outside 0.8..1.3 of " + baseV);
-                    var counts = new int[3];
-                    float left = RM_DarkKernel.ExchangeGoods(v, Bmv, Stacks, Full, counts);
-                    double paid = 0;
-                    for (int i = 0; i < 3; i++)
-                    {
-                        Check(counts[i] >= 0 && counts[i] <= Stacks[i], "goods " + i + " count " + counts[i] + " beyond its stack " + Stacks[i]);
-                        paid += counts[i] * Bmv[i];
-                    }
-                    Check(paid <= v + 1e-3, "paid " + F(paid) + " for a value of " + F(v));
-                    Check(Math.Abs((v - paid) - left) < 1e-2 + 1e-5 * v, "returned remainder " + left + " != value - paid " + F(v - paid));
-                    Check(left >= -1e-3f, "negative remainder " + left);
-                    // all the value is spent unless the steel stack (the last, uncapped-share rung) ran out
-                    Check(left < Bmv[2] || counts[2] == Stacks[2], "value " + v + " left " + left + " unspent with steel not at its stack cap");
-                    Hit("cryptid.exchange"); if (counts[2] == Stacks[2]) Hit("cryptid.exchange.capped");
-                    if (v < Bmv[0]) Check(counts[0] == 0, "a component was paid for a value under its price");
-                    break;
-                }
-                case 4: // phantom clearance profile
-                {
-                    float radius = 2.5f + (a.a % 16) / 10f;
-                    float d1 = (a.b % 100) / 20f, d2 = d1 + (a.c % 50) / 25f;
-                    float c1 = RM_DarkKernel.PhantomClearance(d1, radius), c2 = RM_DarkKernel.PhantomClearance(d2, radius);
-                    Check(c1 >= 0f && c1 <= 1f && c2 >= 0f && c2 <= 1f, "phantom clearance outside [0,1]");
-                    Check(c2 <= c1 + 1e-6f, "phantom clearance rose with distance: " + c1 + " at " + d1 + ", " + c2 + " at " + d2);
-                    Check(RM_DarkKernel.PhantomClearance(0f, radius) == 1f, "phantom centre is not fully clear");
-                    Check(RM_DarkKernel.PhantomClearance(radius, radius) == 0f && RM_DarkKernel.PhantomClearance(radius + 1f, radius) == 0f, "phantom reaches past its radius");
-                    Check(RM_DarkKernel.PhantomClearance(radius * 0.999f, radius) < 0.01f, "phantom edge is not soft");
                     break;
                 }
             }
@@ -861,24 +783,6 @@ namespace RimMandrake.Abyss.Fuzz
                 for (int d = 1; d <= 14; d++) { float v = RM_DarkKernel.LaneValue(d); if (v > pv || v <= 0f) bad("lane value not a positive non-increasing fade at " + d); pv = v; }
             }
 
-            // --- exchange: saturation, and the payout table with the shipped numbers (info)
-            Cases++;
-            {
-                var counts = new int[3];
-                float left = RM_DarkKernel.ExchangeGoods(3.0e38f, Bmv, Stacks, Full, counts);
-                if (counts[0] != 50 || counts[1] != 75 || counts[2] != 75) bad("a huge value did not fill every stack: " + string.Join(",", counts));
-                left = RM_DarkKernel.ExchangeGoods(float.NaN, Bmv, Stacks, Full, counts);
-                if (counts.Any(c => c < 0)) bad("a NaN value paid a negative stack");
-                var sb = new List<string>();
-                foreach (float v in new[] { 50f, 100f, 500f, 1000f, 5000f })
-                {
-                    RM_DarkKernel.ExchangeGoods(v, Bmv, Stacks, Full, counts);
-                    double paid = counts[0] * 32.0 + counts[1] * 1.2 + counts[2] * 1.9;
-                    sb.Add(v + ":" + (100 * paid / v).ToString("F0") + "%");
-                }
-                Info.Add("exchange payout as a share of the value taken (component 32 x50, tholin 1.2 x75, steel 1.9 x75): " + string.Join("  ", sb));
-            }
-
             // --- biome score
             Cases++;
             {
@@ -948,7 +852,7 @@ namespace RimMandrake.Abyss.Fuzz
                 // PROVISIONAL tuning, pinned so a change is a deliberate edit of kernel and test together
                 if (RM_DarkKernel.PocketAmplitude != 10f || RM_DarkKernel.ClearStart != 8f || RM_DarkKernel.ClearFull != 14f || RM_DarkKernel.LampFloor != 0.3f || RM_DarkKernel.LampSlack != 0.15f) bad("a pinned Dark constant moved");
                 if (!RM_DarkKernel.DarkPresent(RM_DarkKernel.StormWeather) || !RM_DarkKernel.DarkPresent(RM_DarkKernel.DarkWeather) || RM_DarkKernel.DarkPresent(RM_DarkKernel.UnveilWeather) || RM_DarkKernel.DarkPresent(null)) bad("DarkPresent table");
-                if (RM_DarkKernel.DarknessAt(RM_DarkKernel.StormWeather, true, 5f, true, 0.5f, 0f, 0f) != 1f) bad("the Witchfire storm is not dark at 5 C");
+                if (RM_DarkKernel.DarknessAt(RM_DarkKernel.StormWeather, true, 5f, true, 0.5f, 0f) != 1f) bad("the Witchfire storm is not dark at 5 C");
                 if (RM_DarkKernel.PocketOffset(0f) != -10f || RM_DarkKernel.PocketOffset(0.5f) != 0f || RM_DarkKernel.PocketOffset(1f) != 10f) bad("the pocket offset is not symmetric about noise 0.5 (-10 .. +10)");
                 // the murk step is >= : find a severity/target pair exactly one step apart in float arithmetic
                 bool foundStep = false;
@@ -984,12 +888,6 @@ namespace RimMandrake.Abyss.Fuzz
                     RM_DarkKernel.SunStep(true, 0.1f, false, 0.04f, 0.01f, 1f, out h, out sv); if (!h || Math.Abs(sv - 0.09f) > 1e-6f) bad("a burn at 0.1 did not cool to 0.09 and stay");
                     RM_DarkKernel.SunStep(true, 0.01f, false, 0.04f, 0.005f, 1f, out h, out sv); if (!h || Math.Abs(sv - 0.005f) > 1e-6f) bad("a burn at 0.01 cooled to 0.005 should still exist");
                 }
-                {
-                    var counts = new int[1];
-                    RM_DarkKernel.ExchangeGoods(100f, new float[] { 10f }, new[] { 99 }, new[] { false }, counts); if (counts[0] != 4) bad("a non-final good should take 40% of the value: 100 / 10 x 0.4 = 4, got " + counts[0]);
-                    RM_DarkKernel.ExchangeGoods(100f, new float[] { 10f }, new[] { 99 }, new[] { true }, counts); if (counts[0] != 10) bad("the final good takes all of the value: 10, got " + counts[0]);
-                    if (RM_DarkKernel.PhantomClearance(0f, 10f) != 1f || RM_DarkKernel.PhantomClearance(10f, 10f) != 0f || Math.Abs(RM_DarkKernel.PhantomClearance(2.5f, 10f) - 0.84375f) > 1e-5f) bad("phantom clearance is not a smoothstep from 1 to 0");
-                }
                 {   // the storm: first call schedules, does not rumble at once
                     var st = StormState.Fresh(); Func<int, int, int> lo = (a, b) => a; Func<float, bool> no = p => false;
                     var o = RM_StormKernel.Step(ref st, 1000, true, true, 1f, lo, no);
@@ -1021,7 +919,6 @@ namespace RimMandrake.Abyss.Fuzz
                 ("dark", () => RunFamily("dark", N(2500), S(1), 7919, new[] { "Murk", "Weather", "Temp", "Cell", "Strength", "Roof" }, new[] { 14, 2, 4, 3, 2, 1 }, 150, seed => new DarkWorld { initSev = new[] { 0f, 0.5f, 1f }[seed % 3] }, DarkStep, 100, 100, 100)),
                 ("lamp", () => RunFamily("lamp", N(3000), S(1), 104729, new[] { "DarkPass", "Feed", "Recover", "Time", "Setting" }, new[] { 6, 5, 4, 2, 3 }, 160, MakeLamp, LampStep, 100, 100, 100)),
                 ("lane", () => RunFamily("lane", N(1500), S(1), 6007, new[] { "AddLamp", "Wall", "DropLamp", "Rebuild" }, new[] { 3, 3, 1, 6 }, 70, MakeLane, LaneStep, 60, 60, 60)),
-                ("cryptid", () => RunFamily("cryptid", N(2000), S(1), 30011, new[] { "AddCairn", "DropCairn", "Rings", "Exchange", "Phantom" }, new[] { 6, 1, 4, 6, 3 }, 60, MakeCryptid, CryptidStep, 800, 800, 800)),
                 ("cover", () => RunFamily("cover", N(3000), S(1), 15485863, new[] { "Tick", "ProbeEyes", "ProbeGone", "Lamps", "Setting", "LongIdle", "Reload" }, new[] { 8, 2, 1, 2, 2, 7, 1 }, 60, MakeCover, CoverStep, 400, 10, 10)),
                 ("gust", () => RunFamily("gust", N(2500), S(1), 32452843, new[] { "Samples", "Force", "GillTick", "Reload", "Feeders" }, new[] { 8, 2, 3, 1, 1 }, 120, MakeGust, GustStep, 1000, 10, 10)),
                 ("storm", () => RunFamily("storm", N(3000), S(1), 49979687, new[] { "Tick", "Storm", "Enabled", "Strength", "Reload" }, new[] { 20, 2, 1, 1, 1 }, 200, seed => new StormWorld { rng = new Random(seed * 11 + 1) }, StormStepFn, 100, 10, 10)),
@@ -1043,8 +940,8 @@ namespace RimMandrake.Abyss.Fuzz
             if (only == null && !oneSeed.HasValue && scale >= 1)
             {
                 // a fuzz whose interesting events never happened proved nothing: every one of these must have fired
-                string[] mustSee = { "murk.added", "murk.removed", "murk.set", "lamp.shrunk", "lamp.restored", "lamp.fed", "lamp.recovered", "lane.cells", "lane.walled", "cryptid.rings",
-                    "cryptid.exchange", "cryptid.exchange.capped", "cover.covered", "cover.lapse", "cover.probe", "cover.report", "gust.natural", "gust.forced", "gust.fed",
+                string[] mustSee = { "murk.added", "murk.removed", "murk.set", "lamp.shrunk", "lamp.restored", "lamp.fed", "lamp.recovered", "lane.cells", "lane.walled",
+                    "cover.covered", "cover.lapse", "cover.probe", "cover.report", "gust.natural", "gust.forced", "gust.fed",
                     "storm.rumble", "storm.flash", "storm.summ", "sound.impact", "sound.rustle", "sound.grain", "sound.reload" };
                 var missing = mustSee.Where(k => !Stats.ContainsKey(k)).ToList();
                 Console.WriteLine("coverage: " + string.Join(" ", mustSee.Select(k => k + "=" + (Stats.TryGetValue(k, out long v) ? v : 0))));

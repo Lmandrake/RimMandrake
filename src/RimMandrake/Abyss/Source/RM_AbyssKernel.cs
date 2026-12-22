@@ -1,5 +1,5 @@
 // Abyss pure kernel, part 1: the arithmetic of the Dark, the lamps (Dark shrink + krizzak dimming), the fold-lane geometry,
-// the cryptid's signs, summ sunburn, etchfall and the biome score. Every rule used to be an inline expression in a map component or
+// summ sunburn, etchfall and the biome score. Every rule used to be an inline expression in a map component or
 // comp, tangled with Verse/Unity calls; they live here so an offline fuzz (Source/AbyssFuzz) can drive the SAME code the game runs.
 // NO `using Verse;` / `using UnityEngine;` may ever land in this file: the fuzz project compiles it on plain net8.0 and the build
 // breaks - the guard rail working. Part 2 (timers and state machines): RM_AbyssStateKernel.cs.
@@ -63,14 +63,14 @@ namespace RimMandrake.Abyss
 
         /// <summary>
         /// Darkness at a cell: 0 with no Dark or off the map; else the temperature curve (with the outdoor pocket noise) times
-        /// what is left after a fold-lamp lane and a phantom pocket have each cleared their share.
+        /// what is left after a fold-lamp lane has cleared its share.
         /// </summary>
-        public static float DarknessAt(string weather, bool inBounds, float cellTemperature, bool roofed, float noise01, float laneClear, float phantomClear)
+        public static float DarknessAt(string weather, bool inBounds, float cellTemperature, bool roofed, float noise01, float laneClear)
         {
             if (!DarkPresent(weather) || !inBounds) return 0f;
             float t = cellTemperature;
             if (!roofed) t += PocketOffset(noise01);
-            return DarknessForTemperature(t) * (1f - laneClear) * (1f - phantomClear);
+            return DarknessForTemperature(t) * (1f - laneClear);
         }
 
         // ── murk (the blindness hediff) ──────────────────────────────
@@ -253,75 +253,6 @@ namespace RimMandrake.Abyss
                 for (int i = 0; i < touched.Count; i++) clear[touched[i]] = 0f;
                 touched.Clear();
             }
-        }
-
-        // ── the cryptid's signs ──────────────────────────────────────
-
-        public const float CircleRadius = 2.9f;
-        public const int CircleNeed = 3;
-
-        /// <summary>Cells within CircleRadius of a cairn (the engine's radial cells, centre included).</summary>
-        public static List<int[]> RadialOffsets(float radius)
-        {
-            var list = new List<int[]>();
-            int r = (int)Math.Ceiling(radius);
-            for (int dx = -r; dx <= r; dx++)
-                for (int dz = -r; dz <= r; dz++)
-                    if (dx * dx + dz * dz <= radius * radius) list.Add(new[] { dx, dz });
-            return list;
-        }
-
-        /// <summary>Cells (x * width... packed as x + z * width) with at least CircleNeed cairns in range, on a width x height map.</summary>
-        public static HashSet<int> CircleCells(IList<int[]> cairns, int width, int height)
-        {
-            var counts = new Dictionary<int, int>();
-            var result = new HashSet<int>();
-            List<int[]> offs = RadialOffsets(CircleRadius);
-            foreach (int[] c in cairns)
-            {
-                foreach (int[] o in offs)
-                {
-                    int x = c[0] + o[0], z = c[1] + o[1];
-                    if (x < 0 || z < 0 || x >= width || z >= height) continue;
-                    int key = x + z * width;
-                    counts.TryGetValue(key, out int n);
-                    counts[key] = n + 1;
-                    if (n + 1 >= CircleNeed) result.Add(key);
-                }
-            }
-            return result;
-        }
-
-        /// <summary>The value an exchange is worth: the stack's market value (at least 5) times a 0.8..1.3 roll.</summary>
-        public static float ExchangeValue(float marketValue, int stackCount, float roll01)
-        {
-            return Math.Max(5f, marketValue * stackCount) * (0.8f + 0.5f * roll01);
-        }
-
-        /// <summary>
-        /// Goods left in return, in the order given (component, tholin, steel): each gets 40% of the value still unspent, steel (isFull)
-        /// all of it, at most one full stack each. counts[i] is the stack size left of goods i; the return is the value left unspent.
-        /// The count is computed in double and saturated: a float beyond int range used to floor to int.MinValue and pay nothing.
-        /// </summary>
-        public static float ExchangeGoods(float value, IList<float> baseValue, IList<int> stackLimit, IList<bool> isFull, int[] counts)
-        {
-            for (int i = 0; i < baseValue.Count; i++)
-            {
-                counts[i] = 0;
-                if (value < baseValue[i]) continue;
-                float quota = value * (isFull[i] ? 1f : 0.4f) / baseValue[i];
-                int n = (int)Math.Min(stackLimit[i], Math.Floor((double)quota));
-                if (n <= 0) continue;
-                counts[i] = n;
-                value -= n * baseValue[i];
-            }
-            return value;
-        }
-
-        /// <summary>One phantom pocket's clearance at distance d: 1 at the centre falling smoothly to 0 at its radius.</summary>
-        public static float PhantomClearance(float d, float radius)
-        {
-            return d < radius ? 1f - SmoothStep01(d / radius) : 0f;
         }
 
         // ── the biome worker ─────────────────────────────────────────

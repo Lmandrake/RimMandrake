@@ -3,8 +3,8 @@
      The shape of vanilla OpportunitySite_ItemStash: auto-accepted, a site on an RM_Abyss tile near a player map (the one
      custom node, RSW_QuestNode_GetAbyssSiteTile, whose TestRun also enforces the Mod Setting and one open lair at a
      time), a 25-40 day timeout. rootSelectionWeight and minRefireDays are overwritten from Mod Settings at startup
-     (RSW_SithLineStartup.ApplyLairTuning); the values here are the shipped defaults. The voice is the Abyss cryptid's
-     whisper (UtinniPatches Abyss_CryptidSithWhisper.xml). PROVISIONAL text. -->
+     (RSW_SithLineStartup.ApplyLairTuning); the values here are the shipped defaults. The voice is the
+     sleeper's own whisper in the Dark. PROVISIONAL text. -->
 <Defs>
   <QuestScriptDef>
     <defName>RSW_SithLairRumour</defName>

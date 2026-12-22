@@ -171,7 +171,6 @@ MODS = {
         "Fold-lamps": "Now",
         "Heat-folding discovery": "NextGameStart",
         "Sound": "Now",
-        "Cryptid signs": "Now",
         "Brood lair switch": "Now",
         "Brood lair details (fixed at map generation)": "NewMapsOnly",
         "Stolen egg and bonded summ": "Now",

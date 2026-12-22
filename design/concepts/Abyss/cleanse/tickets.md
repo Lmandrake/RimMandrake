@@ -128,6 +128,9 @@ Not built: retain the promise under a next-version switch that ships off; no fir
 
 Acceptance test: defaults produce no dynamic cover suppression of trade and pursuit; when implemented and enabled, a state trace must demonstrate the specified transition with an absent-cause control and save/load. Until then report unimplemented, never a passing def-presence check.
 
+> **SWITCHED OFF by the user, 2026-12-22 (*"drop visitors keep beast"*):** T14 to T18 (cryptid sites, exchange, phantom, lore, dream) ask for a switch; the code and
+> defs are removed instead, so nothing of T14 to T18 is owed. Record: `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Abyss).
+
 ## T14: Switch off built extra — cryptid sites
 
 Designer disposition: next_version. Additional deniable sites are lore set pieces, not ordinary habitat.

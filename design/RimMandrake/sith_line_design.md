@@ -41,8 +41,8 @@ from RimSage (decompiled 1.6 + Biotech/Royalty defs) on 2026-10-09, not guessed.
 - `src/RimUtinni/UtinniPatches/Patches/XenotypeCut_SpawnSets.xml` already strips `Sanguophage` from the
   `Empire_*` noble xenotype sets. **Keep it.** Sith reach the Empire only through the inquisitor kind (§4),
   never as random nobles.
-- `src/RimUtinni/UtinniPatches/Patches/Abyss_CryptidSithWhisper.xml` already has Abyss whispers naming the
-  Sith. The lair rumour (§3) reuses that voice.
+- The Abyss whispers that named the Sith are gone: the user switched the Abyss's unseen visitors off on 2026-12-22
+  (`design/RimMandrake/biome_switch_off_2026-12-22.md`). The lair rumour (§3) carries its own whisper text.
 - `src/RimMandrake/Abyss/Defs/BroodLair/RM_BroodLair.xml` is the existing rare-Abyss-feature pattern: a
   `TileMutatorDef` plus a global self-gating `GenStepDef`. §3 compares against it.
 - `src/RimMandrake/Inhabited/Defs/CastRosters/CastRoster_EMPIRE.xml` already has
@@ -237,7 +237,7 @@ harmless.
 **How it is found (recommended):** a rare rumour quest, `RSW_SithLairRumour`, built on the shape of vanilla
 `OpportunitySite_ItemStash`. It runs `autoAccept`, uses `QuestNode_GetMap`, generates the site with
 `Util_GenerateSite`, places it with `QuestNode_SpawnWorldObjects`, and sets a `QuestNode_WorldObjectTimeout`.
-The text is a whisper of the Dark ("the sleeper below …"), reusing the cryptid's voice. Until the quest fires
+The text is a whisper of the Dark ("the sleeper below …"), in the sleeper's own voice. Until the quest fires
 there is no marker anywhere, which is what "hidden" means here. Vanilla `QuestNode_GetSiteTile` has **no
 biome filter** (its fields are storeAs, preferCloserTiles, allowCaravans, canSelectSpace,
 clampRangeBySiteParts, selectLandmarkChance, canSelectComboLandmarks), so it needs one small C# node:

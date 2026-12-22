@@ -70,9 +70,8 @@ namespace RimMandrake.Abyss
             float noise = roofed ? 0f : Mathf.PerlinNoise(c.x * PocketScale + map.uniqueID * 17.31f,
                                                           c.z * PocketScale + Find.TickManager.TicksGame * PocketDrift);
             // ABYSS_FOLD_LAMP_BUILD_1: a lit fold-lamp's lane of warm air holds the Dark open toward its throat.
-            // ABYSS_FREE_CRYPTID_1: and, very rarely, a clear pocket opens over nothing at all.
             return RM_DarkKernel.DarknessAt(weather, true, t, roofed, noise,
-                RM_MapComponent_FoldLanes.ClearanceAt(map, c), RM_MapComponent_AbyssCryptid.PhantomClearanceAt(map, c));
+                RM_MapComponent_FoldLanes.ClearanceAt(map, c));
         }
 
         /// <summary>0..1 darkness of air at an effective temperature (no lane, no slider).</summary>

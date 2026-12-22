@@ -61,7 +61,6 @@
     <Compile Include="RM_AbyssLight.cs" />
     <Compile Include="RM_AbyssSoundscape.cs" />
     <Compile Include="RM_AbyssSoundHook.cs" />
-    <Compile Include="RM_AbyssCryptid.cs" />
     <Compile Include="RM_BroodWakeLogic.cs" />
     <Compile Include="RM_AbyssKernel.cs" />
     <Compile Include="RM_AbyssStateKernel.cs" />

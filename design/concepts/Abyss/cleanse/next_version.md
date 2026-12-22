@@ -74,6 +74,9 @@ What: End-to-end orbital trade suppression and raid/pursuit response to dynamic 
 
 Why: Designer delegated: Orbital trade isolation and dynamic pursuit response are deferred with active cover; do not mistake an exposed API for working consumers. Ticket: T13.
 
+> **SWITCHED OFF by the user, 2026-12-22 (*"drop visitors keep beast"*):** the five cryptid entries below (sites, exchange, phantom, lore, dream) are not
+> in any version. Record: `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Abyss).
+
 ### cryptid sites
 
 What: 0–2 extra runs of sorter placement; identical material signs, no certain Nhaleth structure/pawn/faction. Toggle does not remove already placed ordinary sites.

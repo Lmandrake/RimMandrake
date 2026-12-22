@@ -1,5 +1,9 @@
 # The Abyss's free-tier cryptid: the Nhaleth (2026-10-01)
 
+> **SWITCHED OFF by the user, 2026-12-22 (*"drop visitors keep beast"*):** the unseen visitors and all their signs, in every tier. The code, the defs and the Sith whisper
+> patch are removed. Build nothing from this page. The junk sorter (durrgak) with its den, cache and rings stays.
+> Record: `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Abyss).
+
 Item: `ABYSS_FREE_CRYPTID_1` (FOUNDRY). Sitting: `BLACKCRAGS_BEDAZZLE_SITTING_1`. Sheet:
 `design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) §6 ban 7 and §8. Review:
 `design/concepts/Abyss/rewrite_choices.md` (old Abyss bedazzle review; deleted 2026-11-28) §2, "The word

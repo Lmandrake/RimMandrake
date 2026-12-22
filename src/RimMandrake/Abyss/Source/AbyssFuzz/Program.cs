@@ -1,5 +1,5 @@
 // Abyss offline fuzz entry. Knobs (forwarded by selftest_abyss_fuzz.py): --fuzz-scale F (multiplies every case count, 0 skips),
-// --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (dark|lamp|lane|cryptid|cover|gust|storm|sound|units).
+// --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (dark|lamp|lane|cover|gust|storm|sound|units).
 using System;
 
 namespace RimMandrake.Abyss.Fuzz

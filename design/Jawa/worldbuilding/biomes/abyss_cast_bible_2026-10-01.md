@@ -7,6 +7,10 @@
 
 ## 0. Rulings this ticket-out carries
 
+> **SWITCHED OFF by the user, 2026-12-22 (*"drop visitors keep beast"*):** the Nhaleth (the cryptid), its whisper, rumour sites and art tales; ruling 13 below and every
+> later line about the Nhaleth are void. The durrgak keeps its den, salvage cache and shard rings as its own work.
+> Record: `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Abyss).
+
 **Authorities:** `design/concepts/Abyss/rewrite_choices.md` (old Abyss bedazzle review; deleted 2026-11-28) §§7–14 (the ruling tables are the truth;
 §§1–6 predate the rename, so `ForsakenCrags` there is `Abyss` now), every `ABYSS_*` item,
 `SALVATION_RITES_UNIFICATION_1` (`design/Jawa/salvation_rites_2026-10-01.md`), and `abyss_free_cryptid_2026-10-01.md`. Card selections are

@@ -386,6 +386,10 @@ pages, owner marks, definition, next-version list, ambiguities, census); *mechan
 
 ### The cryptid, the rites, the people
 
+> **SWITCHED OFF by the user, 2026-12-22 (*"drop visitors keep beast"*):** the cryptid (the Nhaleth) and all its signs, in every version. Each row of this page that keeps
+> the cryptid, its whisper, exchange, clear pocket, dream, tales or rumour sites is void. The sorter and its rings stay.
+> Record: `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Abyss).
+
 | idea | source | what happened | why | the other choice, and its cost |
 |---|---|---|---|---|
 | The Nhaleth come for the Dark and are never seen | sheet §8, cryptid spec | kept; never on screen in any version | | |

@@ -11,9 +11,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mutate_explosivegrowth_fuzz import run_mutations  # noqa: E402
 
-# Dropped as equivalent (cannot change an observable result): InverseLerp / SmoothStep01 clamp the same input twice (DarknessForTemperature and
-# PhantomClearance feed them only already-clamped values); Math.Floor on a float widens to double exactly as the (double) cast does; a phantom
-# at distance == radius is 1 - SmoothStep(1) = 0 either way; a Witchfire flash delay (<= 300 ticks) is always shorter than the rumble interval
+# Dropped as equivalent (cannot change an observable result): InverseLerp / SmoothStep01 clamp the same input twice (DarknessForTemperature
+# feeds them only already-clamped values); a Witchfire flash delay (<= 300 ticks) is always shorter than the rumble interval
 # (>= 3000), so "rumble while a flash is pending" is unreachable.
 KERNEL = [
     ("clear band start", "public const float ClearStart = 8f;", "public const float ClearStart = 9f;"),
@@ -28,8 +27,7 @@ KERNEL = [
     ("pocket offset one-sided", "return (noise01 - 0.5f) * 2f * PocketAmplitude;", "return noise01 * PocketAmplitude;"),
     ("roofed cells get the pocket", "if (!roofed) t += PocketOffset(noise01);", "t += PocketOffset(noise01);"),
     ("out of bounds is dark", "if (!DarkPresent(weather) || !inBounds) return 0f;", "if (!DarkPresent(weather)) return 0f;"),
-    ("lane clear ignored", "return DarknessForTemperature(t) * (1f - laneClear) * (1f - phantomClear);", "return DarknessForTemperature(t) * (1f - phantomClear);"),
-    ("phantom clear ignored", "return DarknessForTemperature(t) * (1f - laneClear) * (1f - phantomClear);", "return DarknessForTemperature(t) * (1f - laneClear);"),
+    ("lane clear ignored", "return DarknessForTemperature(t) * (1f - laneClear);", "return DarknessForTemperature(t);"),
     ("murk target ignores the switch", "return active ? darkness * strength : 0f;", "return darkness * strength;"),
     ("murk floor removed", "if (target < MurkOffBelow)", "if (target < 0f)"),
     ("murk never removed", "if (has) { r.has = false; r.removed = true; }", ""),
@@ -69,16 +67,6 @@ KERNEL = [
     ("clear grid keeps the smaller value", "if (v > clear[idx]) clear[idx] = v;", "clear[idx] = v;"),
     ("clear grid touches twice", "if (clear[idx] <= 0f) touched.Add(idx);", "touched.Add(idx);"),
     ("clear grid reset forgets", "for (int i = 0; i < touched.Count; i++) clear[touched[i]] = 0f;", ""),
-    ("circle radius", "public const float CircleRadius = 2.9f;", "public const float CircleRadius = 3.1f;"),
-    ("circle needs two cairns", "public const int CircleNeed = 3;", "public const int CircleNeed = 2;"),
-    ("circle cells ignore the map edge", "if (x < 0 || z < 0 || x >= width || z >= height) continue;", ""),
-    ("radial offsets square", "if (dx * dx + dz * dz <= radius * radius) list.Add(new[] { dx, dz });", "list.Add(new[] { dx, dz });"),
-    ("exchange value floor", "return Math.Max(5f, marketValue * stackCount) * (0.8f + 0.5f * roll01);", "return (marketValue * stackCount) * (0.8f + 0.5f * roll01);"),
-    ("exchange roll band", "(0.8f + 0.5f * roll01)", "(0.8f + 0.7f * roll01)"),
-    ("exchange goods pay full not 40%", "float quota = value * (isFull[i] ? 1f : 0.4f) / baseValue[i];", "float quota = value / baseValue[i];"),
-    ("exchange goods ignore the stack limit", "int n = (int)Math.Min(stackLimit[i], Math.Floor((double)quota));", "int n = (int)Math.Floor((double)quota);"),
-    ("exchange goods spend nothing", "value -= n * baseValue[i];", ""),
-    ("phantom clearance not smooth", "return d < radius ? 1f - SmoothStep01(d / radius) : 0f;", "return d < radius ? 1f - d / radius : 0f;"),
     ("biome score water not refused", "if (tileNull || waterCovered) return -100f;", "if (tileNull) return -100f;"),
     ("biome rarity gate", "if (rarity <= 0.001f) return -100f;", ""),
     ("biome rain upper edge inclusive", "if (rainfall < r.rainMin || rainfall >= r.rainMax) return 0f;", "if (rainfall < r.rainMin || rainfall > r.rainMax) return 0f;"),
