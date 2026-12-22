@@ -1,0 +1,2 @@
+A flame drawn on pure black and turned into alpha by its brightness loses its black soot. Ask the art prompt for soot as dull dark brown-grey smoke, clearly lighter than the backdrop, then turn the low-saturation, dark pixels near-black and opaque in the conversion (to_frames.py in D:\ClaudeWork\art\ignition-fire-kinds-2026-12-22\src). Under an additive shader (GlowAnimated) the soot still disappears.
+home: skills/generating-rimworld-sprites
