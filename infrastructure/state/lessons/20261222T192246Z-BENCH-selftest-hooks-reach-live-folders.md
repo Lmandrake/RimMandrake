@@ -1,0 +1,3 @@
+A selftest that redirects the control store or a lock to a temp file still reaches every OTHER live folder that the hooks behind those acts write. Six selftests that held a game in their own store paused the real launch guards (scratch/launch_behind) at each landing, and test games came over the user's windows with no game held. Find such a leak with a sys.addaudithook in a sitecustomize.py on PYTHONPATH that logs and refuses an open of the live folder, and run the candidate selftests under it; fix it with test_process.under_test in the one function that names the folder.
+item: NONE
+home: NONE
