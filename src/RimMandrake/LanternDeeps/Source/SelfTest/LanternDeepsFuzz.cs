@@ -110,10 +110,14 @@ namespace RimMandrake.LanternDeeps.SelfTest
             {
                 var before = w.marked.ToList();
                 w.s.Filter(w.marked, w.now, w.window);
-                // model: every cell Filter removed from the buffer is now pending with a deadline (keeping an older one),
+                // every cell Resolve just released must pass through Filter untouched and collapse
+                foreach (int c in w.authorised)
+                    if (before.Contains(c))
+                        Check(w.marked.Contains(c), $"released cell {c} was re-held by Filter instead of collapsing");
+                // model: every non-authorised cell Filter removed from the buffer is now pending with a deadline (keeping an older one),
                 // except the cells a Resolve just released, which stay marked and fall
                 foreach (int c in before)
-                    if (!w.marked.Contains(c) && !w.deadline.ContainsKey(c)) w.deadline[c] = w.now + w.window;
+                    if (!w.authorised.Contains(c) && !w.deadline.ContainsKey(c)) w.deadline[c] = w.now + w.window;
             }
             else
             {
@@ -184,6 +188,7 @@ namespace RimMandrake.LanternDeeps.SelfTest
                     w.s = new DeepCollapseState<int> { due = d, forced = f };
                     w.s.EnsureNotNull();
                     w.marked.Clear();
+                    w.expectForced.RemoveWhere(c => !w.deadline.ContainsKey(c));
                     break;
                 }
                 case 9: // ForceDueNow
@@ -196,7 +201,7 @@ namespace RimMandrake.LanternDeeps.SelfTest
 
         private static void ResolveAndCollapse(CollapseWorld w, List<int> ripe)
         {
-            var wasForced = ripe.ToDictionary(c => c, c => w.s.forced.Contains(c));
+            var wasForced = ripe.ToDictionary(c => c, c => w.expectForced.Contains(c));
             var res = w.s.Resolve(ripe, c => w.roofed[c], c => w.supported[c]);
             foreach (int c in ripe)
             {
@@ -225,7 +230,7 @@ namespace RimMandrake.LanternDeeps.SelfTest
             foreach (var kv in w.deadline) Check(s.due[kv.Key] == kv.Value, $"cell {kv.Key} deadline {s.due[kv.Key]} != {kv.Value} (extended or shortened)");
             // a forced mark is alive only while its cell is still on its way to a resolve: pending, or in the vanilla buffer awaiting the filter
             foreach (int c in s.forced) Check(s.due.ContainsKey(c) || w.marked.Contains(c), $"stale forced mark on cell {c}: not pending and not marked (a later unrelated collapse there would ignore its supports)");
-            Check(s.forced.IsSubsetOf(w.expectForced), "forced mark without a blast");
+            Check(s.forced.SetEquals(w.expectForced), $"forced {string.Join(",", s.forced.OrderBy(x => x))} != model {string.Join(",", w.expectForced.OrderBy(x => x))}");
             Check(s.released.Count == 0, $"released leftovers {string.Join(",", s.released)} outside a resolver run (they wave a later marking through unwarned)");
         }
 
@@ -242,6 +247,14 @@ namespace RimMandrake.LanternDeeps.SelfTest
 
         // ===================================================================== family: units
 
+        private sealed class FakeBattery
+        {
+            public string name;
+            public Wave3Kernel.Rect2 rect;
+            public float stored;
+            public float canAccept;
+        }
+
         public static List<string> Units()
         {
             var fails = new List<string>();
@@ -254,6 +267,52 @@ namespace RimMandrake.LanternDeeps.SelfTest
             if (fresh || s.due[4] != 1000) Fail("re-marking a pending cell moved its deadline to " + s.due[4]);
             if (m2.Count != 0) Fail("re-marking a pending cell left it in the vanilla buffer");
             Steps++;
+
+            // Tapper beside a 2-battery bank: wild skips an empty adjacent battery and drains the charged neighbour
+            Cases++;
+            var bankWild = new[]
+            {
+                new FakeBattery { name = "empty", rect = new Wave3Kernel.Rect2(10, 10, 10, 11), stored = 0f, canAccept = 600f },
+                new FakeBattery { name = "charged", rect = new Wave3Kernel.Rect2(11, 10, 11, 11), stored = 600f, canAccept = 0f },
+            };
+            var pickedWild = Wave3Kernel.PickBeside(bankWild, 11, 12, b => b.rect, b => b.stored > 0f);
+            if (pickedWild == null || pickedWild.name != "charged")
+                Fail("wild tapper at (11,12) picked " + (pickedWild?.name ?? "null") + " instead of charged battery");
+            Steps++;
+
+            // Tame tapper beside a 2-battery bank: skips a full adjacent battery and pours into the empty neighbour
+            Cases++;
+            var bankTame = new[]
+            {
+                new FakeBattery { name = "full", rect = new Wave3Kernel.Rect2(10, 10, 10, 11), stored = 600f, canAccept = 0f },
+                new FakeBattery { name = "empty", rect = new Wave3Kernel.Rect2(11, 10, 11, 11), stored = 0f, canAccept = 600f },
+            };
+            var pickedTame = Wave3Kernel.PickBeside(bankTame, 11, 12, b => b.rect, b => b.canAccept > 0f);
+            if (pickedTame == null || pickedTame.name != "empty")
+                Fail("tame tapper at (11,12) picked " + (pickedTame?.name ?? "null") + " instead of empty battery");
+            Steps++;
+
+            // 1x2 middle battery in a 3-battery bank against a south wall (z=9): open hall at z=12 must be approachable
+            Cases++;
+            var blocked = new HashSet<(int, int)>
+            {
+                (9, 9), (10, 9), (11, 9),
+                (9, 10), (10, 10), (11, 10),
+                (9, 11), (10, 11), (11, 11),
+            };
+            var midBat = new Wave3Kernel.Rect2(10, 10, 10, 11);
+            bool okApproach = Wave3Kernel.TryApproach(midBat, 10, 15, (x, z) => !blocked.Contains((x, z)), out int ax, out int az);
+            if (!okApproach || ax != 10 || az != 12)
+                Fail($"approach to 1x2 middle battery got ok={okApproach} ({ax},{az}), expected (10,12)");
+            Steps++;
+
+            // 1x1 standable target (e.g. loose fire) still approaches its own cell directly
+            Cases++;
+            bool okFire = Wave3Kernel.TryApproach(new Wave3Kernel.Rect2(5, 5, 5, 5), 1, 5, (x, z) => true, out int fx, out int fz);
+            if (!okFire || fx != 5 || fz != 5)
+                Fail($"approach to 1x1 standable fire got ok={okFire} ({fx},{fz}), expected (5,5)");
+            Steps++;
+
             return fails;
         }
 

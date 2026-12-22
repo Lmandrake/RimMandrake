@@ -42,19 +42,30 @@ namespace RimMandrake.LanternDeeps
             return d?.modExtensions != null && d.modExtensions.Any(e => e != null && e.GetType().Name == "RM_HydrocarbonBloodExtension");
         }
 
-        // A standable cell at or beside c, for walking up to a building or a fire.
-        public static IntVec3 Approach(Map map, IntVec3 c, IntVec3 from)
+        // A standable (and, when pawn is given, reachable) cell at or beside c, for walking up to a building or a fire.
+        public static IntVec3 Approach(Map map, IntVec3 c, IntVec3 from, Pawn pawn = null)
         {
-            if (c.Standable(map)) return c;
-            IntVec3 best = IntVec3.Invalid;
-            float bestD = float.MaxValue;
-            foreach (IntVec3 a in GenAdj.CellsAdjacent8Way(new TargetInfo(c, map)))
+            return Approach(map, new Wave3Kernel.Rect2(c.x, c.z, c.x, c.z), from, pawn);
+        }
+
+        // A standable (and, when pawn is given, reachable) cell beside target's full OccupiedRect().
+        public static IntVec3 Approach(Map map, Thing target, IntVec3 from, Pawn pawn = null)
+        {
+            CellRect rect = target.OccupiedRect();
+            return Approach(map, new Wave3Kernel.Rect2(rect.minX, rect.minZ, rect.maxX, rect.maxZ), from, pawn);
+        }
+
+        private static IntVec3 Approach(Map map, Wave3Kernel.Rect2 rect, IntVec3 from, Pawn pawn)
+        {
+            if (Wave3Kernel.TryApproach(rect, from.x, from.z, (x, z) =>
             {
-                if (!a.InBounds(map) || !a.Standable(map)) continue;
-                float d = a.DistanceToSquared(from);
-                if (d < bestD) { bestD = d; best = a; }
+                IntVec3 a = new IntVec3(x, 0, z);
+                return a.InBounds(map) && a.Standable(map) && (pawn == null || pawn.CanReach(a, PathEndMode.OnCell, Danger.Deadly));
+            }, out int bx, out int bz))
+            {
+                return new IntVec3(bx, 0, bz);
             }
-            return best;
+            return IntVec3.Invalid;
         }
 
         public static void GoTo(Pawn pawn, IntVec3 cell)
@@ -265,13 +276,13 @@ namespace RimMandrake.LanternDeeps
             }
         }
 
-        private static CompPowerBattery Beside(Pawn p)
+        private static CompPowerBattery Beside(Pawn p, System.Func<CompPowerBattery, bool> usable = null)
         {
-            foreach (CompPowerBattery bat in Batteries(p.Map))
+            return Wave3Kernel.PickBeside(Batteries(p.Map), p.Position.x, p.Position.z, b =>
             {
-                if (bat.parent.OccupiedRect().ExpandedBy(1).Contains(p.Position)) return bat;
-            }
-            return null;
+                CellRect r = b.parent.OccupiedRect();
+                return new Wave3Kernel.Rect2(r.minX, r.minZ, r.maxX, r.maxZ);
+            }, usable);
         }
 
         /// <summary>One pass over `ticks`: returns what happened, for the proof.</summary>
@@ -281,7 +292,7 @@ namespace RimMandrake.LanternDeeps
             if (p.Faction == Faction.OfPlayer)
             {
                 charge = Mathf.Min(Props.capacity, charge + Props.chargePerDay * ticks / 60000f);
-                CompPowerBattery bat = Beside(p);
+                CompPowerBattery bat = Beside(p, b => b.AmountCanAccept > 0f);
                 if (bat != null && charge > 0f)
                 {
                     float give = Mathf.Min(charge, bat.AmountCanAccept);
@@ -290,8 +301,8 @@ namespace RimMandrake.LanternDeeps
                 return "tame charge=" + charge.ToString("0.0");
             }
             if (p.Faction != null || Wave3Util.Busy(p)) return "busy";
-            CompPowerBattery here = Beside(p);
-            if (here != null && here.StoredEnergy > 0f)
+            CompPowerBattery here = Beside(p, b => b.StoredEnergy > 0f);
+            if (here != null)
             {
                 float take = Mathf.Min(here.StoredEnergy, Props.drainPerDay * ticks / 60000f);
                 here.DrawPower(take);
@@ -306,7 +317,7 @@ namespace RimMandrake.LanternDeeps
                 if (d < best) { best = d; target = bat; }
             }
             if (target == null) return "nothing to drink";
-            Wave3Util.GoTo(p, Wave3Util.Approach(map, target.parent.Position, p.Position));
+            Wave3Util.GoTo(p, Wave3Util.Approach(map, target.parent, p.Position, p));
             return "seeking " + target.parent.LabelShort;
         }
     }
@@ -449,7 +460,7 @@ namespace RimMandrake.LanternDeeps
             Map map = p.Map;
             bool tame = p.Faction == Faction.OfPlayer;
             // a tame pooler never holds a heater: one tamed while smothering lets go at once, not when it next walks off
-            if (smothered != null && (tame || !smothered.Spawned || !p.Position.InHorDistOf(smothered.Position, 1.9f))) Release();
+            if (smothered != null && (tame || !smothered.Spawned || !smothered.OccupiedRect().ExpandedBy(1).Contains(p.Position))) Release();
             if (Find.TickManager.TicksGame < letGoUntil || Wave3Util.Busy(p)) return "resting";
 
             // 1. loose fires (a tame one only ever hunts these)
@@ -465,7 +476,7 @@ namespace RimMandrake.LanternDeeps
             if (fire != null)
             {
                 if (p.Position.InHorDistOf(fire.Position, 1.5f)) { fire.Destroy(); return "put out a fire"; }
-                Wave3Util.GoTo(p, Wave3Util.Approach(map, fire.Position, p.Position));
+                Wave3Util.GoTo(p, Wave3Util.Approach(map, fire.Position, p.Position, p));
                 return "seeking fire";
             }
             if (tame) return "no fire";
@@ -484,7 +495,7 @@ namespace RimMandrake.LanternDeeps
             }
             if (heater != null)
             {
-                if (p.Position.InHorDistOf(heater.Position, 1.9f))
+                if (heater.OccupiedRect().ExpandedBy(1).Contains(p.Position))
                 {
                     CompRefuelable fuel = heater.TryGetComp<CompRefuelable>();
                     if (fuel != null && fuel.HasFuel)
@@ -495,7 +506,7 @@ namespace RimMandrake.LanternDeeps
                     HoldOff(heater);
                     return "smothering " + heater.LabelShort;
                 }
-                Wave3Util.GoTo(p, Wave3Util.Approach(map, heater.Position, p.Position));
+                Wave3Util.GoTo(p, Wave3Util.Approach(map, heater, p.Position, p));
                 return "seeking " + heater.LabelShort;
             }
 
@@ -590,7 +601,8 @@ namespace RimMandrake.LanternDeeps
             if (map == null) return "no map";
             CompPowerBattery bat = RM_CompTapper.Batteries(map).FirstOrDefault();
             if (bat == null) return "no colony battery";
-            IntVec3 c = Wave3Util.Approach(map, bat.parent.Position, bat.parent.Position + IntVec3.South * 2);
+            IntVec3 c = Wave3Util.Approach(map, bat.parent, bat.parent.Position + IntVec3.South * 2);
+            if (!c.IsValid) return "no cell beside battery";
             Pawn t = SpawnAt("RM_Tapper", c, map);
             var comp = t?.TryGetComp<RM_CompTapper>();
             if (comp == null) return "no tapper";

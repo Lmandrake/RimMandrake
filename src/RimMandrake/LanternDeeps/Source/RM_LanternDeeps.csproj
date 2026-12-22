@@ -67,6 +67,7 @@
     <Compile Include="RM_CreepCleavers.cs" />
     <Compile Include="RM_DeepCollapse.cs" />
     <Compile Include="RM_HydrocarbonWave3.cs" />
+    <Compile Include="RM_Wave3Kernel.cs" />
     <Compile Include="RM_DeepCollapseKernel.cs" />
   </ItemGroup>
 
