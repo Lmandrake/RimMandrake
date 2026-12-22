@@ -58,11 +58,14 @@ AN EXPLICIT FLAG. A launch for a named reason that must come to the front (an ow
 The guard's log is a JSON-lines file under the agent storage root: scratch/launch_behind/guard_<stamp>.jsonl. Each act
 is one line; its last line says why it ended.
 """
+import atexit
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 FRONT_ENV = "RM_LAUNCH_FRONT"
@@ -580,7 +583,26 @@ elseif ($Mode -eq 'guard') { [void][RmWin]::Guard($A1, $A2, $A3, [int]$A4, [int]
 '''
 
 
+def _under_test():
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import test_process
+    return test_process.under_test()
+
+
+_TEST_DIR = []
+
+
 def _storage():
+    """The guards' folder. A test process gets a folder of its own. Danger: a selftest that holds a game in its own store
+    or lock (`pipe off game:b`, an OWNER claim) reaches pause() through the hooks, and it turned the live guards off for
+    both games at each landing (MEASURED 2026-12-22: six selftests)."""
+    if _under_test():
+        if not _TEST_DIR:
+            _TEST_DIR.append(tempfile.mkdtemp(prefix="launch_behind_test_"))
+            atexit.register(shutil.rmtree, _TEST_DIR[0], ignore_errors=True)
+        return _TEST_DIR[0]
     try:
         out = subprocess.run([sys.executable, os.path.expanduser("~/dev/Lodestar/bin/lib/agent_storage.py")],
                              capture_output=True, text=True, timeout=30)

@@ -106,6 +106,8 @@ promise on planted faults and fails unless each fault turns it red. The live beh
 - **lifting-his-windows-never-sets-topmost.** `RmWin.Sink` skips `WS_EX_TOPMOST` windows when choosing `hWndInsertAfter`
   (`LiftAnchor`, falling back to `HWND_TOP`), skips already-topmost windows when lifting, and clears accidental topmost
   with `HWND_NOTOPMOST`, so lifting his windows never pins his terminal or any other window always-on-top.
+- **a-test-never-reaches-a-live-guard.** In a test process (`test_process.under_test`) the guards' folder is a folder of
+  the test, so a test's `pipe off game:<name>` or OWNER claim turns no live guard off.
 - **a-launch-under-a-hold-spares-the-held-game.** `guarded` for a game that is held for his look starts no new guard
   and pauses every already-running live guard for it; launching the other local game while one is held starts a guard that
   keeps the launched game behind and leaves the held one alone, and tells the live guards; `pipe off game:<name>` (`control.switch`) and an OWNER lock acquire (`driver_lock.acquire`)

@@ -1363,7 +1363,27 @@ def t_the_window_check_can_read_red():
     check("a_test_window_is_no_game", refused, "RimWorld.exe refused: %s" % refused)
 
 
+def t_a_test_never_reaches_a_live_guard():
+    """MEASURED 2026-12-22: six selftests that hold a game in a store or lock of their own (`pipe off game:b`, an OWNER
+    claim) paused the REAL guards through the hooks, at each landing, for both games; test games then came up over his
+    windows with no game held. In a test the guard folder is a folder of the test."""
+    rim = os.path.join(HERE, "..", "rimflow")
+    if rim not in sys.path:
+        sys.path.insert(0, rim)
+    import test_process
+    from unittest import mock
+    L = launch_behind
+    mine = L._storage()
+    with mock.patch.object(test_process, "under_test", lambda: False):
+        real = L._storage()
+    check("a_test_never_reaches_a_live_guard", mine != real and os.path.isdir(mine) and not L.list_guards()
+          and real.endswith(os.path.join("scratch", "launch_behind")), "a test's folder %s, the real one %s" % (mine, real))
+    r = L.pause("b")
+    check("a_tests_pause_finds_no_guard", r["off"] and "0 paused" in r["line"], r["line"])
+
+
 def main():
+    t_a_test_never_reaches_a_live_guard()
     t_the_window_check_can_read_red()
     t_a_hold_is_per_game_window()
     t_a_per_game_guard_answers_for_its_games()
