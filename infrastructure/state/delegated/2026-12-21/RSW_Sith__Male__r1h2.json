@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4096052
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 24.9
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Sith__Male",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "1395e4e651f2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "8161a59e96e7b77bb2d7e9556f45ce3e59afa953afcf8aeb3924913666edf09d",
+  "east.png": "69c7dea057e6264b0bd7ecaf82861135ffed2a7f4f546fa3f6cca19d33591810",
+  "north.png": "98b26db9e3fb122b8155186c527bb6d392be5d1e35b4346e518f7087f0bc0ca0",
+  "scale.png": "6348b64fd54273bbe389d2996d17a0e6641080aa6a17a7b4a8e675dd4b24e7c0",
+  "facings.png": "e71d085333c72be6e93dd4b913891f52d7a8dff5f4ab6f101ce5f19a7b209575"
+ },
+ "source_sha256": {
+  "south": "8161a59e96e7b77bb2d7e9556f45ce3e59afa953afcf8aeb3924913666edf09d",
+  "east": "69c7dea057e6264b0bd7ecaf82861135ffed2a7f4f546fa3f6cca19d33591810",
+  "north": "98b26db9e3fb122b8155186c527bb6d392be5d1e35b4346e518f7087f0bc0ca0",
+  "scale": "6348b64fd54273bbe389d2996d17a0e6641080aa6a17a7b4a8e675dd4b24e7c0"
+ }
+}

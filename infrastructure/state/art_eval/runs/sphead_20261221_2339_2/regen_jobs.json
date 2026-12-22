@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Pantoran__Male2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Pantoran__Male2",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nThe head of a Pantoran man: a fully human head and face, with human eyes with light irises, a human nose and mouth, a broad jaw, a heavy brow, and a bare scalp (hair is a separate layer).\n\nBoth ears are ordinary rounded human ears: short, with a smoothly curved, semicircular upper rim and a soft lobe, lying flat and close to the skull, the top of each ear level with the brow and the bottom level with the base of the nose. In the front view, eyes toward the viewer, each ear is a small, narrow, rounded shape hugging the side of the head. In the side view, the ear is a compact rounded oval with a curved top, sitting within the profile of the skull. In the rear view, seen from behind, the back of the bare skull fills the picture, with the small rounded rims of the two ears close against its sides.\n\nA few simple, sparse, near-white facial tattoo marks read clearly lighter than the light grey skin, with one thin vertical line running down from each eye.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic. The scalp and face are living skin with an even, dry matte finish, built from broad, visible brushstrokes and gently varied painted value patches that follow the forms of the skull, cheeks and jaw. The light on the upper left of the scalp is a soft, muted, wide brushed tone only a little lighter than the skin around it. Detail is simplified, with soft painted edges; value and contrast carry the silhouette. The eyes, lids, nose, lips and ears are painted with the same broad brushstrokes as the skull, as a few simplified shapes each.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_2339_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Pantoran/Male_Pantoran2"
+ }
+]

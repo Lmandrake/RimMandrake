@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_weap_kotorbowcaster_war_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorbowcaster_war",
+  "prompt": "A RimWorld weapon sprite: a Wookiee bowcaster, a crossbow-shaped energy weapon with a carved stock, a heavy forged receiver, a scope tube on top of the receiver, two short curved bow limbs at the front with round metal polarizer spheres on their tips and a taut bowstring, finished in dark brown orange and dark gunmetal. Keep the design and colours of the reference, redrawn as a flat orthographic side elevation, like a technical profile drawing. The viewer looks square-on at the left flank of the weapon. Every part lies in one flat picture plane, and the only surfaces showing on the stock, receiver, scope and barrel are their side faces. The muzzle end, both ends of the scope tube and the butt end each appear as a single thin straight edge. The two bow limbs lie flat in that same picture plane, one curving out above the front of the barrel and one below it, each tipped with a round metal sphere, with the taut bowstring joining them, so the crossbow shape reads clearly in pure profile. This flat side profile is rotated forty-five degrees on the page: the long axis runs diagonally from the butt at the lower left corner to the muzzle at the upper right corner. The whole weapon alone, filling most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261221_1",
+  "module": "ranged",
+  "target_texpath": "kotorbowcaster_war"
+ },
+ {
+  "id": "arteval_weap_vibroglaive_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_vibroglaive",
+  "prompt": "A RimWorld weapon sprite: a vibroglaive: a long dark pole with a heavy counterweight and a long broad single-edged polished blade joined by a powered collar, finished in grey steel and brown orange. The whole weapon alone, seen exactly from its side, lying on the diagonal at forty-five degrees, its blade pointing toward the upper right and its grip end toward the lower left. The whole weapon is drawn small enough to sit well inside the canvas, centred, spanning about three quarters of the canvas width and height, with a wide band of empty transparent space on all four sides. The blade ends in a complete sharp point, fully visible short of the upper right corner, with clear transparent space above the tip and to its right. The counterweight ends the pole short of the lower left corner, with the same clear space below it and to its left. The background is fully transparent. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: X_CROP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261221_1",
+  "module": "melee",
+  "target_texpath": "Weapons/Melee_Sovereign/vibroglaive"
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Kaminoan__MaleNormal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kaminoan__MaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish on the skin. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the handling of the rest of the head. The head of a Kaminoan: an oblong hairless head, bulbous behind and tapering down to a narrow rounded chin; a small keeled nose with two nostrils; a small closed mouth with full lips a little darker than the skin; smooth unbroken skin on the sides of the head; pale, finely wrinkled skin, brightest on the crown. A male: a broader jaw and heavier brow. A low fin crest runs front to back along the crown. THE EYES: enormous almond eyes, upswept at the outer corner. Each eye is filled with solid glossy black from the inner corner to the outer corner, right up to the lids. In the exact middle of that black sits one large round pale grey-white disc, about half the height of the eye, plain and evenly pale. The black surrounds the disc on every side, so each eye reads as a dark almond with a light centre, giving a calm, level, straight-ahead gaze. In the front view the two eyes mirror each other, both discs centred. In the side view the one visible eye is the same: black from corner to corner with the pale disc centred in it.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "headv2_ctl_b",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Kaminoan/Male_Normal"
+ }
+]

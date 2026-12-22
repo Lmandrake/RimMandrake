@@ -1,0 +1,22 @@
+[
+ {
+  "id": "arteval_RM_Vhakk__fb2-r3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Vhakk",
+  "prompt": "RimWorld creature sprite of a vhakk, a low, broad ambush predator of muddy shallows, in three views: south (front), east (side) and north (rear). Painterly vanilla RimWorld style, realistic, on a transparent background, with soft painted edges; value and colour contrast carry the silhouette.\n\nBody, identical in every view: a wide, flattened body like a bottom-dwelling fish, lying low to the ground, thickly built through the shoulders. A blunt, heavy, broad head. Two short eyestalks rise from the top of the head, clearly separate, each swivelling on its own. Coarse, shaggy fur covers the back. Short, powerful digging forelimbs like a badger's, with strong digging claws. Skin and fur are mottled in silt and mud browns, matching the colouring of the reference, with enough light and dark variation to read clearly against the ground.\n\nScale, identical in every view: one animal seen from three sides at one size. It has the same body length and the same bulk in the south, east and north views, and fills the same generous share of each canvas.\n\nSouth view: front view, the head and eyes toward the viewer, both eyestalks raised, the broad shoulders and digging forelimbs prominent.\n\nEast view: side view facing screen right, the full low, flattened, heavy body in profile.\n\nNorth view: rear view, seen from behind and above, in a rear diagonal pose, with the haunches and tail nearest the viewer at the lower left and the head farthest away at the upper right. The head points straight away from the viewer, in line with the spine. Above the shoulders we see the furred back of the skull and the backs of the two eyestalks. The furred back fills the middle of the view. The haunches, rump and thick tail are broad and heavy, as massive as the shoulders in the south view. From the crown of the head to the tip of the tail, the north body spans the same length on the canvas as the south body.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, F_SIZE_JUMP, F_NORTH_FACE",
+  "reference": "",
+  "priority": 40,
+  "source_run": "vhakk_v10_1",
+  "drawsize": 1.85,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Vhakk/RM_Vhakk"
+ }
+]

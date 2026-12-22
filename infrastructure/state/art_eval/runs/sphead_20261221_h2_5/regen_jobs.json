@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_RSW_Cerean__FemaleNormal__r1h2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Cerean__FemaleNormal",
+  "prompt": "A flat, hand-painted 2D game sprite in the style of vanilla RimWorld pawn art: a simple, realistic oil illustration blocked in with a wide brush. The whole head is built from a few large matte value shapes (a light tone, a middle tone and a soft shadow tone), laid down as broad brushstrokes that stay clearly visible on the surface and follow the forms of the skull, cheeks and jaw. The paint has a dry, hand-brushed texture, detail is simplified so the head reads clearly at very small size, and the edges are soft painted edges, with value and colour contrast carrying the silhouette.\n\nSubject: a RimWorld humanlike HEAD texture for the game's head layer, a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside. Below that edge and all around the head is empty transparent background (the game draws the neck, body, hair, hats and clothing).\n\nThe head of a Cerean: an ordinary human face with human eyes, nose, ears and mouth under a tall, narrow, bald cone of a skull that rises straight up from the temples, about as tall again as the face, side-pinched and tapering to a blunt rounded top, with a few soft horizontal creases across it, each painted as a single broad stroke. A female: finer, narrower features.\n\nThe face is painted as coarsely and simply as the cone above it, with the same wide brush: each eye is a small dark almond shape under one soft lid stroke, the nose is one light plane beside one shadow plane, the mouth is one short dark stroke with a soft lighter lower lip, and each ear is one simple shape with a single shadow dab. Cheeks, brow and chin are broad, plain painted planes.\n\nPainted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head, with soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Cerean/Female_Normal"
+ },
+ {
+  "id": "arteval_RSW_Hutt__Male__r1h2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Hutt__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, never finer or smoother than the rest of the head. The head of an adult Hutt: a broad, flat, neckless head, wider than tall, with heavy jowl and chin folds stacked under the jaw; an enormous thin-lipped downturned mouth spanning the whole width of the head; a broad flat nose with two slit nostrils; thick wet hide with deep horizontal furrows, darker on the crown and paler on the jaw. A male: a broader jaw and heavier brow. The eyes are a key feature: two eyes set high and wide under heavy shelf-like brows, each a broad almond-shaped opening showing a pale grey iris crossed by one bold, dark, HORIZONTAL slit pupil. Each pupil is a flat sideways bar shaped like a dash, at least three times as wide as it is tall, running from the inner corner toward the outer corner of the eye, level and parallel to the eyelids, with pale iris visible above and below it. Every eye that shows, both eyes in the front view and the single eye in the side view, has this same sideways pupil, large and dark enough against the pale iris to read clearly when the head is shrunk to small game size.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/hutt/Male_FatHead"
+ },
+ {
+  "id": "arteval_RSW_Hutt__Female__r1h2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Hutt__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, never finer or smoother than the rest of the head. The head of an adult Hutt: a broad, flat, neckless head, wider than tall, with heavy jowl and chin folds stacked under the jaw; an enormous thin-lipped downturned mouth spanning the whole width of the head; a broad flat nose with two slit nostrils; two eyes set high and wide under heavy shelf-like brows; thick wet hide with deep horizontal furrows, darker on the crown and paler on the jaw. A female: finer, narrower features.\n\nTHE EYES, an essential feature: each eye has a broad pale light-grey iris crossed by a HORIZONTAL pupil, one dark narrow bar lying level from side to side, about three times as wide as it is tall, parallel to the mouth line and the brow furrows. Pale iris shows clearly above the bar and below the bar, and the lids are open far enough to show the whole bar. In the front view the two pupils read as two level dashes side by side, one under each brow. In the side view the visible eye has the same level bar, running from the front of the eye toward the back. The bar is bold and dark against the pale iris so that it reads at small game size.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/hutt/Female_FatHead"
+ }
+]

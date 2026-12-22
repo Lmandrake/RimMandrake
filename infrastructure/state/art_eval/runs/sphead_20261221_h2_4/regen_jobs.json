@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Sullustan__Normal__r1h2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Sullustan__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is formed by the rounded bottoms of two huge hanging jowl lobes in front and the rounded base of the skull behind; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jowls, simplified detail and soft painted edges, an even matte finish; value and colour contrast carry the silhouette. The eyes, lids and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of detail as the rest of the head.\n\nThe head of a Sullustan, an alien with its own distinct face: a broad, high, domed bald cranium; large round glossy solid-black eyes; large round ears set low, at mouth level, standing out sideways; a small pursed mouth. The middle of the face is one smooth, flat, continuous surface of skin running from between the eyes straight down to the upper lip. The head is widest low down, at two enormous, heavy, pendulous jowl lobes, like thick hanging dewflaps, that start below the eyes, hang well past the level of the jaw and curve under to meet each other beneath the mouth. Each lobe is its own rounded mass, set off from the cheek by a deep soft-shadowed fold.\n\nFront view, eyes toward the viewer: the two jowl lobes hang low on either side of the mouth and curve inward until their inner ends touch at the centre line under the mouth. Together they frame the small pursed mouth and form the whole bottom of the face, ending in two full rounded curves with a short soft crease where they meet; the chin is tucked completely behind them.\n\nSide view in profile, facing the right side of the picture: the face contour runs in one smooth, even slope from below the eye to the small pursed lips, which are the first small shape to stand out below the eye. The near jowl is a large separate hanging lobe in front of and below the ear, starting below the eye, with a deep fold behind and above it. Its clear rounded lower edge is the lowest point of the face, well below the line of the jaw, at the same depth as in the front view, and it tucks in beneath the chin to join the far lobe.\n\nRear view, seen from behind: the smooth back of the domed bald cranium, the two round ears standing out low on either side, and the outer curves of the jowl lobes showing at the lower sides.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Sullustan/Normal"
+ }
+]

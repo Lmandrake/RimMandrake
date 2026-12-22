@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Bith__Normal_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Bith__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). The head of a Bith, with a huge, hairless, bulbous cranium swelling up and backward past the face. THE CROWN IS TWO LOBES: one deep, broad vertical furrow runs down the exact middle of the crown and divides the top of the skull into a left lobe and a right lobe, each softly rounded, lumpy and full. At the top of the head the furrow makes a clear rounded notch in the silhouette, so the upper edge reads as two domes side by side. Below the notch the furrow continues as a wide, soft, mid-grey painted valley, with a near-white highlight on the swell of each lobe beside it, so the two lobes read clearly even when the picture is very small. The same skull shape holds in every facing. Front view: eyes toward the viewer, the furrow running from the top notch down to the brow between the two lobes. Rear view, seen from behind: the smooth back of the skull, the furrow running from the top notch down the back of the cranium toward its base, a full lobe on each side. Side view: the near lobe is a full rounded swelling, with a shallow dip and the rounded edge of the far lobe showing along the top. The face has two very large round glossy lidless black eyes set low and wide, each with a highlight; smooth unbroken skin across the middle of the face and the sides of the skull; two vertical wrinkled fleshy folds from between the eyes down to a small thin-lipped closed mouth; pale waxy skin. Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the two cranial lobes, the furrow, the cheeks and the jaw, with simplified detail, softly blended painted edges and an even matte finish. Value contrast carries the silhouette. The eyes, folds and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the brushwork of the rest of the head.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_2339_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Bith/Normal"
+ }
+]

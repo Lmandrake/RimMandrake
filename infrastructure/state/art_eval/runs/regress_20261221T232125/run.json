@@ -1,0 +1,20 @@
+{
+ "run_id": "regress_20261221T232125",
+ "test": true,
+ "started": "2026-12-21T23:21:25-08:00",
+ "subjects": [
+  "RM_Shadefern",
+  "RM_Huldu",
+  "RM_Ssurr",
+  "RM_Vellak",
+  "RM_Murrin",
+  "RM_Dewblade",
+  "RM_DecayDrake",
+  "RM_Peeper",
+  "RM_Danglemaw",
+  "RM_FireHawk",
+  "RSW_Porg",
+  "RM_Vhakk"
+ ],
+ "versions_key": "regress#8cf92103455574b1f4a14a8c67ebc27ef96a45bd44e51c45d528c794cabdab9a"
+}

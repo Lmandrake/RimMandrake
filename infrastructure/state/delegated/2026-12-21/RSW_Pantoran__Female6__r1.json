@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4040334
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Pantoran__Female6",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['HEAD_DRIFT', 'HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "1395e4e651f2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "dc3ce26849336b2f2f6c902e8b33f6406b2c42267d34928f202c2d7f348dce56",
+  "east.png": "76f09a5f966932aa0ef458e785a4a4b52e43eae8391416a037c0ebc50edd2384",
+  "north.png": "f06e811ea61fde31237d7cb44cdc4c62b6be59eaa456bc22d6a5d6dd32ac3bed",
+  "scale.png": "5f5c8d1b7e038b053bebb9b20a31e7c9c89b778f68ef0b43bd58c6f32c6e1558",
+  "facings.png": "7063f0924324b3267c48a6d1a9c435aef8b44fdf75a6ecb8d37a9acfa979d564"
+ },
+ "source_sha256": {
+  "south": "dc3ce26849336b2f2f6c902e8b33f6406b2c42267d34928f202c2d7f348dce56",
+  "east": "76f09a5f966932aa0ef458e785a4a4b52e43eae8391416a037c0ebc50edd2384",
+  "north": "f06e811ea61fde31237d7cb44cdc4c62b6be59eaa456bc22d6a5d6dd32ac3bed",
+  "scale": "5f5c8d1b7e038b053bebb9b20a31e7c9c89b778f68ef0b43bd58c6f32c6e1558"
+ }
+}

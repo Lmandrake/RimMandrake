@@ -1,0 +1,22 @@
+[
+ {
+  "id": "arteval_RM_Vhakk__fb2-r3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Vhakk",
+  "prompt": "A RimWorld creature sprite of a vhakk, a low, broad ambush predator of the shallows, painted in realistic, painterly vanilla RimWorld style on a transparent background. Its body is wide and flattened like a bottom-fish, yet thickly built and heavy through the shoulders. It has a blunt, heavy, rounded head, two short eyestalks rising from the top of the head, each swivelling on its own, a coarse shaggy fur coat across the back, and short, powerful, badger-like digging forelimbs with strong claws. The hide and fur are mottled in silt tones that match the reference image. It lies low and flat, belly close to the ground, ready to lunge.\n\nAll views show one full-grown animal at one shared scale, with equal body length, equal width through the shoulders, equal head size and equal limb thickness. Each view fills its frame equally generously.\n\nFront view: facing the viewer, eyes toward the viewer on their two short stalks, broad head and wide shoulders, both digging forelimbs planted out to the sides.\n\nSide view: the long, low, flattened profile with the blunt head, raised eyestalks, furred back and stout forelimb.\n\nRear view: seen from behind in a diagonal pose, showing the broad furred back, wide rump and the backs of the two eyestalks. This rear view is drawn large: its body from the crown of the head to the rump spans the same length on the canvas as the body in the front view, about one fifth longer than a compact rear drawing. The torso is long, wide and deep, the shoulders massive, the head large and blunt, and the digging forelimbs thick and sturdy, spread clearly beyond the flanks.\n\nSoft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, F_SIZE_JUMP",
+  "reference": "",
+  "priority": 40,
+  "source_run": "vhakk_v10_3",
+  "drawsize": 1.85,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Vhakk/RM_Vhakk"
+ }
+]

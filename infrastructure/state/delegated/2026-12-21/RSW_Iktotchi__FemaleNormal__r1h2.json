@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4083666
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Iktotchi__FemaleNormal",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['HEAD_DRIFT', 'HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "1395e4e651f2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "76b2b54551acb174e5b79a670f497f00ced66003600afd8af0acbfb548244360",
+  "east.png": "144e5fdfd78791c17d67ee4f946348598dd1d767000ca08f2d9d63140f1b4606",
+  "north.png": "0160dd727fcb42c3d522934791c7df7f947fd1a38c425f80d3fbac06e31cff9b",
+  "scale.png": "7335b56a85c8824ebae359b385489c6781a97652bbc50a68e270e595bfdf0857",
+  "facings.png": "849272cb4453b84ae8e703e2248ca739c6aa92452583f4b661b6d87057dac66a"
+ },
+ "source_sha256": {
+  "south": "76b2b54551acb174e5b79a670f497f00ced66003600afd8af0acbfb548244360",
+  "east": "144e5fdfd78791c17d67ee4f946348598dd1d767000ca08f2d9d63140f1b4606",
+  "north": "0160dd727fcb42c3d522934791c7df7f947fd1a38c425f80d3fbac06e31cff9b",
+  "scale": "7335b56a85c8824ebae359b385489c6781a97652bbc50a68e270e595bfdf0857"
+ }
+}

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Pantoran__Male8_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Pantoran__Male8",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic, with a flat, dry, chalky matte surface. The skin is painted in clearly separate broad value planes, laid on with a wide bristle brush, with visible brushstrokes and slight tonal variation that follow the forms of the crown, skull, cheeks and jaw. The crown is an even matte mid-light grey with the same brush texture as the rest of the head. Detail is simplified, edges are softly painted, and value contrast carries the silhouette. The eyes, lids, nose and lips are a few simplified shapes each, painted with the same broad, textured brushstrokes as the skull. The head of a Pantoran: a fully human face with human eyes with light irises, a human nose and mouth, and a bare scalp (hair is a separate layer). Both ears are ordinary small human ears with a fully rounded upper rim curving smoothly over the top and a soft rounded lobe, lying close and flat to the skull, with the top of the ear level with the brow and the bottom of the lobe level with the base of the nose. The front, side and rear views all show this same rounded human ear, adding only a small soft curve to the head's silhouette. A male: a broader jaw and heavier brow. A few simple, sparse, near-white facial tattoo marks read clearly lighter than the light grey skin: one thin wavy line across both cheeks and the bridge of the nose. The front view shows the face with eyes toward the viewer; the side view shows the profile with one ear; the rear view, seen from behind, shows the rounded bare back of the skull with a rounded ear at each side.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_2339_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Pantoran/Male_Pantoran8"
+ }
+]

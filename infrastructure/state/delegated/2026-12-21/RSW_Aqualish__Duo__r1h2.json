@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 22.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40552200000000005
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Aqualish__Duo",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['HEAD_DRIFT', 'HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "1395e4e651f2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f038e265af44cba038381a09e7210a1911082502817ce7b01fef2df06d230230",
+  "east.png": "b4abd358181cf8e74315f12d8bc1931e397fe503fc26a449b6c2af7ddb03b9c3",
+  "north.png": "1224f6eb2cbe5562802e06c7132d89f7b6933ee7498a1133978e68343f820c96",
+  "scale.png": "6776c698bd96a7ce69d1a33aabdbb82c2334eb6462614293695b9c60c4ee6002",
+  "facings.png": "53d87bae65906f031048e9f5a361aab77f058e0c96bc281a0ea79fa414126c4d"
+ },
+ "source_sha256": {
+  "south": "f038e265af44cba038381a09e7210a1911082502817ce7b01fef2df06d230230",
+  "east": "b4abd358181cf8e74315f12d8bc1931e397fe503fc26a449b6c2af7ddb03b9c3",
+  "north": "1224f6eb2cbe5562802e06c7132d89f7b6933ee7498a1133978e68343f820c96",
+  "scale": "6776c698bd96a7ce69d1a33aabdbb82c2334eb6462614293695b9c60c4ee6002"
+ }
+}

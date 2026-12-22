@@ -651,6 +651,26 @@
     </symbolPack>
   </GeneDef>
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_ZygerrianHead</defName>
+    <label>zygerrian head</label>
+    <description>Carriers of this gene have the Zygerrian racial head type.</description>
+    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_CatharHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Zygerrian_MaleNormal</li>
+      <li>RSW_Zygerrian_FemaleNormal</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9100</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>zygerrian</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_CereanHead</defName>
     <label>cerean head</label>
     <description>Carriers of this gene have the Cerean racial head type.</description>

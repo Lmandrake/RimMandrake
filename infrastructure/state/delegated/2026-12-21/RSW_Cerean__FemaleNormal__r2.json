@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 22.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40678139999999996
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Cerean__FemaleNormal",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['HEAD_DRIFT', 'HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "1395e4e651f2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d98d363b4a819be2981cd75fba6e0ff1e60a3c2ac1187ed2af433da3d9c0e5a3",
+  "east.png": "9fe6014caa1420a7b1c7f35d9c644388a21373909c4fff5e2508c73915b22fbd",
+  "north.png": "dd4c96c0186095927cfc9e159d59e26e8ed6695a9282e6e2e17ad9e758e02405",
+  "scale.png": "27297c3a9d4b6e1b172ef5f29b207b73b1007a89c7ee0ad834db1f077b12fc44",
+  "facings.png": "1af790b9cea8aca79bd4711f7cd1eb0f8a85d737796dcec0804decac58ed9171"
+ },
+ "source_sha256": {
+  "south": "d98d363b4a819be2981cd75fba6e0ff1e60a3c2ac1187ed2af433da3d9c0e5a3",
+  "east": "9fe6014caa1420a7b1c7f35d9c644388a21373909c4fff5e2508c73915b22fbd",
+  "north": "dd4c96c0186095927cfc9e159d59e26e8ed6695a9282e6e2e17ad9e758e02405",
+  "scale": "27297c3a9d4b6e1b172ef5f29b207b73b1007a89c7ee0ad834db1f077b12fc44"
+ }
+}

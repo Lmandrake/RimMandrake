@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_RSW_Pantoran__Female4_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Pantoran__Female4",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure neutral grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic and simplified: the skin is built from broad, flat, faceted matte value planes with bold, clearly visible brushstrokes that follow the forms of the skull, cheeks and jaw, with soft painted edges and an even matte finish. Value contrast against the ground carries the silhouette. Every view, the front view included, has the same coarse, chunky, hand-brushed handling, so the face reads as rough-painted game art at the same level of detail as the back of the skull.\n\nThe face is painted with large brushes in a few simplified shapes. Each eye is a thick soft shadow shape for the upper lid, one flat light iris disc and one dark pupil dot. The nose is two or three value planes. The lips are two simple matte shapes, a darker upper and a lighter lower. The cheeks, forehead and chin are broad patches of distinct value with the brush direction showing.\n\nThe head of a Pantoran: a fully human face with human eyes with light irises, a human nose, ears and mouth, and a bare scalp (hair is a separate layer). A female: finer, narrower features. A few simple, sparse, near-white facial tattoo marks read clearly lighter than the light grey skin: a small arc over a dot in the middle of the forehead, and a short bar on the chin.\n\nFront view, eyes toward the viewer: the whole forehead arc and dot are centred on the forehead, and the short bar is centred on the chin.\n\nSide view, in profile: the forehead mark stays centred on the forward surface of the forehead, so it is seen almost edge-on as a narrow sliver hugging the front silhouette, well ahead of the eye. Only the near half of the arc shows, strongly foreshortened to half its front-view width or less, with the dot just beneath it at the front edge. Plain skin fills the side of the forehead and the temple. The chin bar shows as a short foreshortened tick at the front of the chin.\n\nRear view, seen from behind: the back of the bare skull and the ears, painted in the same broad brush planes, all plain skin.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, F_INCONSISTENT, STYLE_OFF, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_12",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Pantoran/Female_Pantoran4"
+ },
+ {
+  "id": "arteval_RSW_Pyke__Normal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Pyke__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). The head of a Pyke, a fish-faced alien. Its defining feature is the snout: a broad, heavy, bulbous, fleshy fish-like snout, about as wide as the distance between the centres of the two eyes, the largest mass of the lower face. It starts between the eyes, swells outward and droops down, so that its rounded end overhangs a small downturned mouth. Flat nostril folds lie low on the sides of the snout. Beneath the mouth is a small receding chin. Two fleshy barbels hang from the upper lip to about the chin. Above the snout are large, glossy, solid black, slanted almond eyes set wide on a broad flat brow. The skull is compact and rounded, the skin pale and wrinkled. Front view, eyes toward the viewer: the wide drooping snout fills the middle of the lower face and covers the top of the mouth. Side view, seen in profile: the snout bulges far forward beyond the brow line and chin, then sags downward over the mouth. Rear view, seen from behind: the rounded back of the bare skull and the back of the jaw.\n\nPainted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface a pure grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art, with an even matte finish. Every part of the head, the face as much as the crown and back of the skull, is built from broad, flat painted value planes laid down with a wide brush, the individual brushstrokes clearly visible and following the forms of the skull, brow, cheeks, snout and jaw. The eyes, lids, snout and lips are each a few simplified shapes in the same bold brushwork as the skull. Each wrinkle is a single broad stroke of darker value beside a lighter one. Soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, STYLE_OFF, CANON_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_12",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Pyke/Normal"
+ },
+ {
+  "id": "arteval_RSW_Sullustan__Normal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Sullustan__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the rest of the head in brush size and texture. The head of a Sullustan, an alien with a completely smooth mid-face: a broad, high, domed bald cranium; the head is widest low down, at two enormous hanging jowl lobes that run from below the eyes past the jaw line and frame a small pursed mouth; large round glossy solid-black eyes; large round ears set low, at mouth level, standing out sideways. The skin between the eyes and the upper lip is one flat, even plane, level with the cheeks, shaded as a single soft value that runs unbroken into the upper lip. In the front view, a broad stretch of plain smooth skin lies between the two eyes and continues down to the mouth. In the side view, the front edge of the face is one smooth, continuous, gently sloping curve that starts below the eye and flows straight into the small pursed lips, which are the foremost point of the lower face.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_12",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Sullustan/Normal"
+ }
+]

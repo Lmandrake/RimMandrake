@@ -33,7 +33,6 @@
     </requiredGenes>
     <modExtensions>
       <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
-        <shaderType>CutoutComplex</shaderType>
       </li>
     </modExtensions>
   </HeadTypeDef>
@@ -46,7 +45,6 @@
     </requiredGenes>
     <modExtensions>
       <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
-        <shaderType>CutoutComplex</shaderType>
       </li>
     </modExtensions>
   </HeadTypeDef>
@@ -97,7 +95,6 @@
     </requiredGenes>
     <modExtensions>
       <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
-        <shaderType>CutoutComplex</shaderType>
       </li>
     </modExtensions>
   </HeadTypeDef>
@@ -110,7 +107,30 @@
     </requiredGenes>
     <modExtensions>
       <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
-        <shaderType>CutoutComplex</shaderType>
+      </li>
+    </modExtensions>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Zygerrian_FemaleNormal</defName>
+    <graphicPath>RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Zygerrian/Female_Head</graphicPath>
+    <gender>Female</gender>
+    <requiredGenes>
+      <li>RSW_ZygerrianHead</li>
+    </requiredGenes>
+    <modExtensions>
+      <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
+      </li>
+    </modExtensions>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Zygerrian_MaleNormal</defName>
+    <graphicPath>RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Zygerrian/Male_Head</graphicPath>
+    <gender>Male</gender>
+    <requiredGenes>
+      <li>RSW_ZygerrianHead</li>
+    </requiredGenes>
+    <modExtensions>
+      <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
       </li>
     </modExtensions>
   </HeadTypeDef>
@@ -346,8 +366,6 @@
     </requiredGenes>
     <modExtensions>
       <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
-        <useSkinShader>false</useSkinShader>
-        <shaderType>CutoutComplex</shaderType>
       </li>
     </modExtensions>
   </HeadTypeDef>
@@ -412,7 +430,6 @@
     </requiredGenes>
     <modExtensions>
       <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
-        <shaderType>CutoutComplex</shaderType>
       </li>
     </modExtensions>
   </HeadTypeDef>
@@ -425,7 +442,6 @@
     </requiredGenes>
     <modExtensions>
       <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
-        <shaderType>CutoutComplex</shaderType>
       </li>
     </modExtensions>
   </HeadTypeDef>
@@ -626,8 +642,6 @@
     </requiredGenes>
     <modExtensions>
       <li Class="TabulaRasa.DefModExt_HeadTypeStuff" MayRequire="neronix17.toolbox">
-        <useSkinShader>false</useSkinShader>
-        <shaderType>CutoutComplex</shaderType>
       </li>
     </modExtensions>
   </HeadTypeDef>

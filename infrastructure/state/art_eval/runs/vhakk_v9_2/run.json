@@ -1,0 +1,9 @@
+{
+ "run_id": "vhakk_v9_2",
+ "test": true,
+ "started": "2026-12-21T23:41:21-08:00",
+ "subjects": [
+  "RM_Vhakk"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v9#b49e7a+creature@v6#ad07ca"
+}

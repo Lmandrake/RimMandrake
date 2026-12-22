@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 31.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.42540579999999995
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 26.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Aqualish__Quad",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'DESC_MISS']; polish ['HEAD_DRIFT', 'HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "8c87c3d663ac"
+  }
+ },
+ "image_sha256": {
+  "south.png": "9bf36e9b9e71fc84c6060d2ee900229a611d5a6b5c3302a826fc109c6de874f2",
+  "east.png": "8f92708f1ce51ee111740e4ecb01e20558b659bca02c9c0aab5ad986d45bc7e7",
+  "north.png": "43f3d736323f24a0373aaceb7f11b6f063cdbad82f890f853766efccb3f75132",
+  "scale.png": "8d2ec058ce855ce4df608d08bcd2e4c81aa8cfd7e25a2185b613bc802c6bc21b",
+  "facings.png": "f22686824e72fbac477f058e771abd038b9afbd9bedd4ea98a0399c12c141d1e"
+ },
+ "source_sha256": {
+  "south": "9bf36e9b9e71fc84c6060d2ee900229a611d5a6b5c3302a826fc109c6de874f2",
+  "east": "8f92708f1ce51ee111740e4ecb01e20558b659bca02c9c0aab5ad986d45bc7e7",
+  "north": "43f3d736323f24a0373aaceb7f11b6f063cdbad82f890f853766efccb3f75132",
+  "scale": "8d2ec058ce855ce4df608d08bcd2e4c81aa8cfd7e25a2185b613bc802c6bc21b"
+ }
+}

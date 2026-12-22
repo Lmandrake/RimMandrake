@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_RSW_Pantoran__Female1__control_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Pantoran__Female1",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: an original, individually painted head of an adult Pantoran woman, made for this mod. It is a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nAnatomy: a realistic, fully human female head with true human proportions and finer, narrower features: a rounded bare cranium (hair is a separate layer), temples, a soft brow ridge, eye sockets, defined cheekbones, gentle cheek hollows, a narrow tapering jaw and a small chin. The contour is organic and slightly irregular, following the skull, cheek and jaw.\n\nViews, all of the same woman with the same skull shape and size. Front view, eyes toward the viewer: two almond-shaped human eyes with upper and lower lids, light grey irises and small darker pupils; a modelled nose with bridge, tip and nostrils; shaped upper and lower lips; two human ears. Side view, in profile facing right: the brow, nose, lips and chin form a human profile, with one eye with a light iris, one human ear and the full rounded back of the skull. Rear view, seen from behind: the rounded bare back of the skull, the backs of both ears and the base of the jaw, painted with soft value planes that show the volume of the head.\n\nTattoo: one small round mark high on each cheekbone, just below the outer part of the eye, with clear skin all around it. The marks are neutral near-white, clearly lighter than the light grey skin. In the front view both marks are level and symmetrical; in the side view the near-side mark sits at the same height and size.\n\nColour: neutral greyscale values only, because the game multiplies the picture by the pawn's skin colour. The skin is light grey with soft mid-grey shading, its highlights a step darker than the tattoo marks; eyes, lips and marks are all pure neutral greys and near-whites.\n\nStyle: a hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic. The skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, with simplified detail and an even matte finish. The eyes, lids, nose, lips and ears are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same brush size and finish as the rest of the head. Soft painted edges; value contrast carries the silhouette.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_CARTOON, CANON_MISS, DONOR, PLACEHOLDER, DESC_MISS, SKIN_NOT_GREY, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "headv2_ctl_a",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Pantoran/Female_Pantoran1"
+ },
+ {
+  "id": "arteval_RSW_Gand__Head__control_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Gand__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, never finer or smoother than the rest of the head. The bare head of a Gand: a smooth chitinous insect skull sweeping backward, with heavy folded plating; two enormous domed compound eyes on the sides of the head, standing proud of the skull, pale and glassy; a small faceted central face with mandible-like structures and no lips; hard wrinkled chitin with seams. Seat the skull on the vanilla head box: same height, chin on the vanilla chin, centred, every facing the same size; keep horns, ears and lekku inside the canvas (measured: north skull chin above vanilla chin).",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: HEAD_ENVELOPE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "headv2_ctl_a",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/gand/gand"
+ }
+]

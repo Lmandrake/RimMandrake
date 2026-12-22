@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.4,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.41087599999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 17.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Pantoran__Female1",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'HEAD_BAKED_EXTRAS']; polish ['HEAD_DRIFT', 'LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "1395e4e651f2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "0e8088f801c59c2a1c9b6fc93e4ba64b778b661c0b3202a266ef6a671e5802d0",
+  "east.png": "4daaf4955cf26b2dd76feb6dfc2d5f5ce8ca80eb8a9c3f57aa5dfebbbd5387a6",
+  "north.png": "41167dbdf429f54549f0610f7391ddb5549fcd6302438c105a04225422e8f120",
+  "scale.png": "4ecd0874aa4097cc69da53002f11378ad089f07a5f93f0fb785ccb92c6629102",
+  "facings.png": "699eabb9c7f06a531c7799935e6e86e4c8e3c419285212ee189e7f800d14a005"
+ },
+ "source_sha256": {
+  "south": "0e8088f801c59c2a1c9b6fc93e4ba64b778b661c0b3202a266ef6a671e5802d0",
+  "east": "4daaf4955cf26b2dd76feb6dfc2d5f5ce8ca80eb8a9c3f57aa5dfebbbd5387a6",
+  "north": "41167dbdf429f54549f0610f7391ddb5549fcd6302438c105a04225422e8f120",
+  "scale": "4ecd0874aa4097cc69da53002f11378ad089f07a5f93f0fb785ccb92c6629102"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.408916
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 14.3,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1296068
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Pantoran__Male8",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band REALLY_BAD (model said really_bad); blocking ['CANON_MISS', 'STYLE_OFF']; polish ['HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "1395e4e651f2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "1725540d1314237f1fb796f85c8a33402cc598707f9ae20a9ce39d65c1d5d8af",
+  "east.png": "72d3ff9a738f8e180e7c52771bcc2689a9c551aeadc728340514f75e1c495f2f",
+  "north.png": "3b0a770f6eef21c019d94c64eb9eb5e603fc4268e2bf0957c7ddbceb54e88b8b",
+  "scale.png": "214e12c73a71e140c4d670fc3e8c03b5f6806cff7fdfc41296d9c0a25b223abc",
+  "facings.png": "c4035b341ed44243e8bcaeb7c0cc0240f7da33d461b4b83c757ec742b2e60d55"
+ },
+ "source_sha256": {
+  "south": "1725540d1314237f1fb796f85c8a33402cc598707f9ae20a9ce39d65c1d5d8af",
+  "east": "72d3ff9a738f8e180e7c52771bcc2689a9c551aeadc728340514f75e1c495f2f",
+  "north": "3b0a770f6eef21c019d94c64eb9eb5e603fc4268e2bf0957c7ddbceb54e88b8b",
+  "scale": "214e12c73a71e140c4d670fc3e8c03b5f6806cff7fdfc41296d9c0a25b223abc"
+ }
+}

@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_RSW_Taung__Female__r1h2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Taung__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, never finer or smoother than the rest of the head. The head of a Taung: a broad, angular, plated skull with heavy bony ridges over the brow and crown sweeping back into pointed flanges at the temples; a wedge-shaped face narrowing to a pointed, downturned, beak-like chin; no outer nose; small deep-set eyes, pale and bright in dark sockets under the brow shelf. A female: finer, narrower features. Every view is the same solid head turned in place, at one size and one seating in the canvas: the highest point of the crown sits on the same horizontal line in the front view, the profile view and the rear view, and the pointed tips of the temple flanges also sit on one shared horizontal line across all three. The rear view, seen from behind, shows the plated back of the skull with a tall, high-seated ridged cap, exactly as tall as in the front and profile views: its crown peak reaches just as high and its flange tips are carried just as high, and below them the back of the skull curves smoothly down into its rounded base.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, F_SIZE_JUMP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/taung/taung_female"
+ },
+ {
+  "id": "arteval_RSW_Muun__Male__r1h2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Muun__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, never finer or smoother than the rest of the head. The head of a Muun: a tall, narrow, smooth hairless cranium sweeping up and back, with the long gaunt face in the lower half. The forehead runs down in one smooth, unbroken, flat slope directly into the upper eyelids: the heavy hooded lids fold straight out of the forehead skin and droop over small dark deep-set eyes resting in shallow, softly shaded sockets. In side view, the front line from the crown, down the forehead, over the eyelid to the nose is one continuous gentle curve. In front view, the skin above the eyelids is one broad, even, light value flowing from the forehead into the lids, and the darkest accents sit in the eye openings beneath the lids. A long shallow nose with almost no bridge; a small thin-lipped downturned mouth; a small flat ear disc low and far back on each side; fine vertical creases in the cheeks; long, fine, shallow horizontal creases high on the flat forehead; irregular darker freckles over the cranium. A male: a broader, squarer jaw, and a heavier expression carried by thick, weighty hooded eyelids with soft horizontal folds of lid skin.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/quarren/Male_Egghead"
+ },
+ {
+  "id": "arteval_RSW_Sith__Female__r1h2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Sith__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure neutral grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes and the same level of simplification as the skull, as a few simple shapes each. The head of a Sith of the ancient species, an alien face: a bald, high-domed cranium with heavy vertical bony ridges on the forehead and cheeks, a heavy brow, small bright eyes, a long bony chin, and a pair of short fleshy tendrils hanging from the cheekbones to the jaw line. The nose is a distinctive alien feature: very wide and flat, with a low, broad bridge lying close against the face and spreading into a wide nasal base. Seen from the front, the nose is clearly wider than one eye is long, with broad, widely spaced nostrils and a blunt, rounded end. Seen from the side, the nose is a short, low, blunt swelling that rises only slightly from the face, its end sitting well behind the line of the heavy brow and the long chin. The front and side views show this same low, wide nose. A female: finer, narrower eyes, lips, jaw and chin, with the nose keeping its broad, flat Sith shape.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/Sov_sith/Female_Bone_Normal"
+ }
+]

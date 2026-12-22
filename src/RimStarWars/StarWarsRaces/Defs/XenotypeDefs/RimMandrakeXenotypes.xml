@@ -187,7 +187,6 @@
       <li>Hair_DarkBrown</li>
       <li>Hair_DarkReddish</li>
       <li>Hair_MidBlack</li>
-      <li>Outland_ElvenEars</li>
       <li>Tail_Furry</li>
       <li>VoiceRoar</li>
       <li>Hair_Grayless</li>
@@ -223,7 +222,6 @@
       <li>Outland_Skin_DeepBrown</li>
       <li>Outland_Skin_PaleBrown</li>
       <li>Skin_SlateGray</li>
-      <li>Ears_Pointed</li>
       <li>Outland_Eye_Orange</li>
       <li>Outland_Eye_Green</li>
       <li>Outland_Eye_Yellow</li>
@@ -1660,7 +1658,6 @@
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_NamerPersonPureblood</nameMaker>
     <genes>
-      <li>RSW_Beard_chintendril</li>
       <li>PsychicAbility_Enhanced</li>
       <li>Turn_Gene_LatentPsychic</li>
       <li>Turn_Gene_FastNeuralHeat</li>
@@ -1700,7 +1697,6 @@
       <li>Pain_Reduced</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
-      <li>Outland_FaceTendrils</li>
       <li>RSW_Head_Bone</li>
       <li>Body_Hulk</li>
       <li>Skin_DeepRed</li>
@@ -1819,10 +1815,6 @@
     <combatPowerFactor>1.7999999523162842</combatPowerFactor>
     <nameMaker>RSW_NamerTaungInvented</nameMaker>
     <genes>
-      <li>RSW_FacialRidges_bumpy</li>
-      <li>RSW_Brow_pointy</li>
-      <li>RSW_Headbone_taung</li>
-      <li>RSW_Ears_smallwebbed</li>
       <li>RSW_statgene_predator</li>
       <li>RSW_Head_taung</li>
       <li>RSW_BodySizeGene_big</li>
@@ -1837,7 +1829,6 @@
       <li>Body_Standard</li>
       <li>RSW_Skin_DarkGreen</li>
       <li>RSW_Skin_MidGray</li>
-      <li>RSW_Eyes_BigYellow</li>
       <li>Outland_Hands_Talons</li>
       <li>Unstoppable</li>
       <li>Outland_AcceleratedMaturation</li>
@@ -2243,7 +2234,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
       <li>Turn_Gene_HighBeautyStandard</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
-      <li>RSW_CatharHead</li>
+      <li>RSW_ZygerrianHead</li>
       <li>Body_Thin</li>
       <li>Outland_Skin_PaleBrown</li>
       <li>Skin_LightGray</li>

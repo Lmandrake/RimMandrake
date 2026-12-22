@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40431400000000006
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 13.1,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1271748
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Pantoran__Male2",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band REALLY_BAD (model said really_bad); blocking ['CANON_MISS', 'STYLE_OFF']; polish ['HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "1395e4e651f2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e0a0f1fc52a795577e021e989473328a3ae6625edac018160bfcd78c99f767c4",
+  "east.png": "d70f89ba1fd9bb166f7db82e7d75b5ce9f9cd54786bf93e553fbe32f91f117e0",
+  "north.png": "baffc8cea86c771ea84e7015922e0d3824d70c8f40e9ecef2f8b3e4d877e63e7",
+  "scale.png": "47396ce3e7c069890273a82321f0429b4924b60b2148a754ccb5f927a4b49cd0",
+  "facings.png": "43dc7e0b7c1b165751eb6afe4e80c641efc637013804a88018527e9ccae5f7a6"
+ },
+ "source_sha256": {
+  "south": "e0a0f1fc52a795577e021e989473328a3ae6625edac018160bfcd78c99f767c4",
+  "east": "d70f89ba1fd9bb166f7db82e7d75b5ce9f9cd54786bf93e553fbe32f91f117e0",
+  "north": "baffc8cea86c771ea84e7015922e0d3824d70c8f40e9ecef2f8b3e4d877e63e7",
+  "scale": "47396ce3e7c069890273a82321f0429b4924b60b2148a754ccb5f927a4b49cd0"
+ }
+}

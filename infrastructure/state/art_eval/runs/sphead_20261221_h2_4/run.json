@@ -1,0 +1,14 @@
+{
+ "run_id": "sphead_20261221_h2_4",
+ "test": false,
+ "started": "2026-12-21T23:24:05-08:00",
+ "subjects": [
+  "RSW_Pantoran__Female0",
+  "RSW_Pantoran__Female1",
+  "RSW_Pantoran__Female2",
+  "RSW_Pantoran__Female3",
+  "RSW_Pantoran__Female4",
+  "RSW_Sullustan__Normal"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v10#1395e4+creature@v6#ad07ca"
+}

@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_RSW_Mirialan__Female0_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Mirialan__Female0",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nA realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art, with one brush handling across the whole head: broad matte painted value planes, large soft visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail, softly blended painted edges and an even matte finish. Value contrast carries the silhouette and the features.\n\nThe face is painted as boldly and simply as the scalp. The eyes, nose and lips are built from a few large, flat, matte value shapes, laid down with the same broad visible brushstrokes and the same size of paint patches as the scalp: each eye is a simple dark almond under one lid plane, the nose is one light plane beside one soft shadow plane, the lips are two simple dark shapes.\n\nThe head of a Mirialan woman: a fully human face with human eyes, nose, ears and mouth, finer and narrower features, darkened lips and a bare scalp (hair is a separate layer).\n\nHer facial tattoos are near-black, small, solid geometric diamonds in three places, all clearly visible: one diamond on the forehead; a cluster of three diamonds on each cheekbone, just below the outer corner of the eye, standing out sharply against the light skin and large enough to read at small size; and a lattice of small diamonds on the chin below the lower lip.\n\nFront view, eyes toward the viewer: the forehead diamond on the centre line, the two cheekbone clusters as a mirrored pair, the chin lattice centred. Side view, head in profile: the cheekbone cluster on the visible cheek at the same height below the outer eye corner, with the forehead diamond and chin lattice seen edge-on in their same places. Rear view, seen from behind: the bare back of the skull and the ears, in the same broad brushwork.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, STYLE_OFF, CANON_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_9",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Mirialan/Female_Mirialan0"
+ },
+ {
+  "id": "arteval_RSW_Mirialan__Female1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Mirialan__Female1",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the whole head is built from broad matte painted value planes with coarse, soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, with simplified detail, softly blended painted edges and an even matte finish. One brush size and one level of detail run across the whole head, so the face and the scalp read as painted together. The facial features are a few bold simplified shapes with clearly visible brush texture: each eye is a simple dark almond shape under one broad lid stroke with one small soft glint; the nose is one light plane down the bridge and one soft shadow plane beneath the tip; the lips are two broad darker grey shapes.\n\nThe head of a Mirialan: a fully human face with human eyes, nose, ears and mouth, the lips darkened, and a bare scalp (hair is a separate layer). A female: finer, narrower features.\n\nNear-black facial tattoos made only of small geometric diamonds, painted crisply enough in value to read at small game size, in three places. Forehead: at the centre of the forehead, a small tight cluster of four diamonds arranged as one larger diamond. Cheeks: a row of small diamonds across each cheekbone. Chin: directly below the lower lip, a compact lattice block of eight small diamonds in three tight staggered rows (three, two, three), wider than it is tall.\n\nThe front view, eyes toward the viewer, shows the forehead cluster, both cheekbone rows and the chin lattice block. The side profile view shows the same forehead cluster at the front of the brow, the cheekbone row on the visible cheek and the chin lattice block below the lower lip, matching the front view in size and placement. The rear view, seen from behind, shows the smooth bare back of the scalp and the ears.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, STYLE_OFF, CANON_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_9",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Mirialan/Female_Mirialan1"
+ },
+ {
+  "id": "arteval_RSW_Mirialan__Female2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Mirialan__Female2",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface a pure neutral grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nStyle: a simple, realistic, hand-painted game sprite in the painterly manner of vanilla RimWorld pawn art, with an even matte finish. The whole head is painted with one wide, soft brush, at one level of simplified detail and one softness of edge. The scalp is a smooth, continuous rounded surface modelled in a few large soft masses of light and shadow, with wide strokes of varied length that follow the cranium, cheeks and jaw and melt into one another. Soft painted edges; value and colour contrast carry the silhouette.\n\nThe head of a Mirialan: a fully human head with human eyes, nose, ears and mouth, darkened lips and a bare scalp (hair is a separate layer). A female: finer, narrower features. The eyes, nose, lips and cheeks are painted with the same broad matte strokes as the scalp, each built from two or three simple value shapes: each eye a simple dark almond with a soft lid shadow, the nose one light ridge and one soft shadow, the lips two plain darkened shapes, the cheeks broad gentle gradations. Facial tattoos are near-black and made only of small, simple geometric diamonds: at the outer corners of the eyes, a cluster on the forehead and a diamond block on the chin.\n\nViews: the front view has the eyes toward the viewer. The side view shows a clean human profile, with brow, nose, lips and chin as simple soft shapes in the same broad brushwork as the skull. The rear view, seen from behind, shows the back of the bare skull and the backs of the ears, painted with long, broad, softly blended strokes that curve with the form: a light crown, a rounded occipital bulge with a soft shadow beneath it, and a gentle nape hollow above the rounded base.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_OFF, STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_9",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Mirialan/Female_Mirialan2"
+ }
+]

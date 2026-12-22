@@ -1,0 +1,22 @@
+[
+ {
+  "id": "arteval_RM_Vhakk__fb2-r3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Vhakk",
+  "prompt": "A RimWorld creature sprite of the vhakk, a single low, broad water's-edge ambusher, painterly vanilla RimWorld style, realistic, on a transparent background, the body standing alone, complete and fully visible, with a wide, flattened body like a bottom-fish, thickly built through the shoulders, heavy, solid and bulky, with a broad heavy torso and hindquarters, a blunt, heavy, rounded head with a blunt face, two short eyestalks rising from the head, each with its own eye and each swivelled a slightly different way, coarse, shaggy fur covering the broad back, and short, powerful, full-size digging forelimbs like a badger's, thick at the shoulder, with broad clawed paws spread out to both sides of the body, the whole animal crouching low and flat to the ground in a watchful ambush pose, its hide and fur silt-mottled, keeping the palette and mottling of the reference, with soft painted edges and value and colour contrast against the ground carrying the silhouette, with a clear light-to-dark range across the back, head, eyestalks and paws.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, F_SIZE_JUMP; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "vhakk_v10_2",
+  "drawsize": 1.85,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Vhakk/RM_Vhakk"
+ }
+]

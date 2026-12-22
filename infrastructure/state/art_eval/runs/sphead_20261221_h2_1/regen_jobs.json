@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_RSW_Aqualish__Quad__r1h2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Aqualish__Quad",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, headgear and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The eyes, lids, nostrils and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, never finer or smoother than the rest of the head. The head of an Aqualish: a smooth, domed crown; very large round glossy domed black eyes set wide and low, each with a bright highlight; two flat slit nostrils set flush in the face; two thick blunt pale tusks joined at the top and curving down over the mouth, the lightest part of the face. The head is entirely hairless: bare, finely wrinkled skin covers the crown, cheeks, sides of the jaw, chin and rear of the skull, painted in the same light greys as the rest of the head, with soft folds giving the cheeks and jaw their texture. This individual has four eyes: a large upper pair and a smaller lower pair directly beneath. The front view, side view and rear view all show this same bare wrinkled skin; the rear view, seen from behind, is a smooth domed skull with soft wrinkles running down to its rounded base and lower sides.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Aqualish/Quad"
+ },
+ {
+  "id": "arteval_RSW_Kubaz__Female__r1h2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kubaz__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the rest of the head in breadth and texture.\n\nThe head of a Kubaz: a long, stiff, tapering tubular snout angling down from the middle of the face to a blunt open tip a short way below the jaw. THE PITS BELONG ON THE SNOUT: a regular row of small, round, dark pits runs along each flank of the tubular snout itself, evenly spaced from the base of the tube to near its tip, sitting on the tube's own surface. The snout skin is light and smooth between the pits, so each pit reads clearly as a dark dot against the pale tube. The cheeks beside and behind the snout are plain, softly mottled skin. In the front view, the snout hangs down the middle of the face with one row of pits down its left edge and one row down its right edge, both inside the outer shape of the tube. In the side view, a row of pits follows the whole length of the visible flank of the tube, from base to near the tip.\n\nRound strapped goggles with dark lenses cover the eyes; a crest of stiff, spiky, near-white bristles runs from the brow back over the crown; the cranium has dark mottled skin and the snout is lighter. A female: finer, narrower features.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/kubaz/Female_Kubaz"
+ },
+ {
+  "id": "arteval_RSW_Selkath__Male__r1h2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Selkath__Male",
+  "prompt": "A RimWorld pawn HEAD texture for the game's head layer: the bare head of an aquatic alien, the Selkath, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; around and below the head is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, snout and jaw, simplified detail, soft painted edges, an even matte finish; value and colour contrast carry the silhouette. The eyes, nostril pits and mouth are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of detail as the rest of the head.\n\nAnatomy: a large smooth-domed manta-like head, wider than tall, sloping forward into a broad blunt snout with two nostril pits. The eyes are small, round, dark beads set far back on the side walls of the skull, pointing out to the left and right like the eyes of a manta ray. Two thick fleshy lobes hang from the corners of the wide mouth and reach clearly below the chin. Irregular polygonal plates divided by pale cracks cover the cranium and snout, and the throat is paler and wrinkled. A male: a broader jaw and a heavier brow, shaped as a thick smooth ridge of the dome above each side eye. The expression is calm and neutral.\n\nFront view, the snout toward the viewer: the face is a broad, smooth, plated expanse of snout with the two nostril pits and the wide mouth. Each eye sits at the extreme outer edge of the head, one on the far left and one on the far right of the silhouette, seen edge-on as a small dark bulge looking sideways. Both lobes are long, and their rounded tips hang well below the chin line, about one lobe-thickness lower than the chin, as the lowest points of the head.\n\nSide view, facing right: an exact flat profile. The domed cranium slopes down to the blunt snout tip at the right, with one nostril pit. One eye is seen face-on, placed behind the middle of the head, well back from the snout in the rear half of the skull. One lobe, the near one, hangs from the mouth corner to below the jaw and completely covers the far lobe. Skull, snout, mouth, eye and lobe all face right together.\n\nRear view, seen from behind: the broad plated dome and the rounded back of the skull, wider than tall, with the snout, mouth and face hidden on the far side.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, F_EAST_NOT_PROFILE, CANON_MISS, CANON_MISS, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_h2_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/selkath/fishy_male"
+ }
+]

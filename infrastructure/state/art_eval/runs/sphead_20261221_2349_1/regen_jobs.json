@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_RSW_Muun__Male_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Muun__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the handling of the rest of the head. The head of a Muun: a tall, narrow, smooth hairless cranium sweeping up and back, with the long gaunt face in the lower half. The forehead is smooth and flat and runs straight down into the eyelids. The small dark half-closed eyes are each hooded by a thick, soft, heavy fold of eyelid skin that drapes over the eye and sits level with the forehead above it. In the side profile view, the front of the head is one smooth continuous line: the tall forehead slopes evenly down into the soft hooded upper eyelid and flows on into the long shallow nose, with the forehead surface lying flush above the eye. The nose is long and low, rising only slightly from the face. A small thin-lipped downturned mouth; a small flat ear disc low and far back on each side; fine vertical creases in the cheeks, long shallow horizontal creases painted flat across the smooth forehead, irregular darker freckles over the cranium. A male: a broader, heavier jaw and thicker, weightier upper eyelids beneath the smooth flat forehead.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_2349_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/quarren/Male_Egghead"
+ },
+ {
+  "id": "arteval_RSW_Kaminoan__FemaleNormal_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kaminoan__FemaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nThe head of a Kaminoan: an oblong hairless head, bulbous behind and tapering down to a narrow rounded chin; enormous almond eyes, upswept at the outer corner, glossy black with a large pale disc in each; a small keeled nose with two nostrils; a small closed mouth with full lips a little darker than the skin; the sides of the head are continuous earless skin. A female: finer, narrower features. The crown is an unbroken rounded dome, brightest at the top.\n\nThe skin is pale and finely wrinkled, like thin aged skin, and the wrinkles are clearly visible: short, soft creases in a slightly darker mid grey, each with a pale ridge beside it. Three or four gentle folds cross the forehead, a small fan of creases sits at each temple and outer eye corner, soft creases curve under each eye, a few curved folds follow each cheek, and faint creases run around the crown. The creases are bold enough to read when the head is shown small, and they have the same placement and strength wherever that surface is seen, from the front, the side or the rear.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes, blended with soft rounded brushstrokes that follow the forms of the skull, cheeks and jaw, build the underlying volumes, and the fine creases are painted over those planes as the one layer of small detail. Softly blended painted edges, value contrast carrying the silhouette, an even matte finish. The eyes, lids, nose and lips are each a few simplified shapes, painted with the same brushwork and coarseness as the skull.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_2349_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Kaminoan/Female_Normal"
+ }
+]

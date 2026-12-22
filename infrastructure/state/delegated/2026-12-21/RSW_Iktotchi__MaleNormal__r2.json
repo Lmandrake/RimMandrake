@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4091426
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Iktotchi__MaleNormal",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['HEAD_DRIFT', 'HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "8c87c3d663ac"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b9773acb5a472dd47167fced997e13c41cf94a084185c6a98af5bcb03c88267d",
+  "east.png": "6985d0f3d1f5197bfc6906701f25391b55316a8e194a8771e40791564c989a9d",
+  "north.png": "df4008d6cd617de082d1ec1f8a302a4b2ba603535a78f2a4df249f1dee9204e4",
+  "scale.png": "063f67dd6dad9be837a3f82b5a675d425c19772518cfc06d5e02db5136b9f013",
+  "facings.png": "d7e04ff9c297ab2cd52d1f298b49fe185f003d78f3dde635e03e2ef195b5fafe"
+ },
+ "source_sha256": {
+  "south": "b9773acb5a472dd47167fced997e13c41cf94a084185c6a98af5bcb03c88267d",
+  "east": "6985d0f3d1f5197bfc6906701f25391b55316a8e194a8771e40791564c989a9d",
+  "north": "df4008d6cd617de082d1ec1f8a302a4b2ba603535a78f2a4df249f1dee9204e4",
+  "scale": "063f67dd6dad9be837a3f82b5a675d425c19772518cfc06d5e02db5136b9f013"
+ }
+}
