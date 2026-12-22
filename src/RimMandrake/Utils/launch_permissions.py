@@ -51,6 +51,8 @@ NO_LAUNCH = {
     "infrastructure/stevedesktop/bootstrap_wsl.sh": "installs and updates the program, and writes the settings default",
     "infrastructure/stevedesktop/claude_account.sh": "reads the login (auth status)",
     "src/RimMandrake/rimflow/run_host.py": "reads the program's version over ssh (claude --version)",
+    "src/RimMandrake/Utils/claude_routed.sh": "execs claude with its caller's arguments unchanged (\"$@\"): the caller's "
+                                              "own line, read as a launch, carries the flag, effort and title",
 }
 
 SKIP_DIRS = ("design/", "conversations/", "Transient/", "infrastructure/state/", "infrastructure/output/", "observed/",
