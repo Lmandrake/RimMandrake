@@ -129,7 +129,10 @@ def main() -> int:
         m_sp = json.loads((root / "specs" / f"{I.PREFIX}{medpac['slot']}.spec.json").read_text())
         c_px = np.asarray(Image.open(c_sp["images"]["single"]).convert("RGBA"))
         c_vis = c_px[c_px[..., 3] > 128, :3]
-        c_grey = len(c_vis) > 0 and int(np.abs(c_vis[:, 0].astype(int) - c_vis[:, 1].astype(int)).max()) <= 1
+        c_grey = len(c_vis) > 0 and int((c_vis.max(axis=1).astype(int) - c_vis.min(axis=1).astype(int)).max()) <= 1
+        m_px = np.asarray(Image.open(m_sp["images"]["single"]).convert("RGBA"))
+        m_vis = m_px[m_px[..., 3] > 128, :3]
+        m_col = len(m_vis) > 0 and int((m_vis.max(axis=1).astype(int) - m_vis.min(axis=1).astype(int)).max()) > 50
         m_dir = Path(m_sp["images"]["single"]).parent
         now = {t: D.sha(I.picture(medpac, t)) for t in medpac["pics"]}
         with patch.object(W, "donor_shas", lambda: set(now.values())):
@@ -140,9 +143,9 @@ def main() -> int:
               and set(c_sp["pictures"]) == {"p0.png"} and c_grey
               and m_sp["template"] == "item" and m_sp["module"] == "pile" and m_sp["tinted"] is False
               and set(m_sp["images"]) == {"single", "scale"} and all(Path(p).is_file() for p in m_sp["images"].values())
-              and set(m_sp["pictures"]) == {f"p{i}.png" for i in range(len(medpac["pics"]))}
+              and set(m_sp["pictures"]) == {f"p{i}.png" for i in range(len(medpac["pics"]))} and m_col
               and m_plan == [(f"{t}.png", m_dir / f"p{i}.png") for i, t in enumerate(medpac["pics"])],
-              (spec_rc, c_sp, m_sp, c_grey, m_plan))
+              (spec_rc, c_sp, m_sp, c_grey, m_col, m_plan))
     with tempfile.TemporaryDirectory() as td:
         names = ["south"] + [f"p{i}" for i in range(3)]
         for n in names:
