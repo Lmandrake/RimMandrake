@@ -156,8 +156,6 @@
     <Compile Include="RM_MentalState_ParentalEnrage.cs" />
     <Compile Include="RM_CompProperties_ParentalEnrage.cs" />
     <Compile Include="RM_CompParentalEnrage.cs" />
-    <Compile Include="RM_DirectedAssaultExtension.cs" />
-    <Compile Include="RM_JobGiver_DirectedAssault.cs" />
     <Compile Include="RM_HediffCompProperties_SeedPassage.cs" />
     <Compile Include="RM_HediffComp_SeedPassage.cs" />
     <Compile Include="RM_SpeciesSpacingExtension.cs" />

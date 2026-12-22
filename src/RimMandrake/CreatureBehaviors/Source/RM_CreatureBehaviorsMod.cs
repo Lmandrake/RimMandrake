@@ -157,10 +157,6 @@ namespace RimMandrake.CreatureBehaviors
     //      tools or manhunterOnDamageChance, which still answer for hurting
     //      one. A rage already running ends on its own timer; this switch
     //      only stops new ones starting.
-    //  29. directedAssaultBehaviorEnabled — RM_JobGiver_DirectedAssault
-    //      (THEY_MOD_REPLICATION_1). Off: a tagged race stops marching on the
-    //      colony when nothing is in sight — it still fights back at whatever
-    //      it happens to run into, it just never goes looking.
     //  30. seedPassageEnabled / seedPassageGerminationMultiplier —
     //      RM_HediffComp_SeedPassage (GREENTIDE_YEARNING_FRUIT_FILTH_1). Off:
     //      a digestive-accelerant hediff still digests fast and still ends on
@@ -421,7 +417,6 @@ namespace RimMandrake.CreatureBehaviors
         public static bool dungHatchRespectsWildlifeCap = true;
         public static float dungSeedingMultiplier = 1f;
         public static bool parentalEnrageEnabled = true;
-        public static bool directedAssaultBehaviorEnabled = true;
         public static bool seedPassageEnabled = true;
         public static float seedPassageGerminationMultiplier = 1f;
         public static bool brineBatteryDischargeEnabled = true;
@@ -688,7 +683,6 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref dungHatchRespectsWildlifeCap, "dungHatchRespectsWildlifeCap", true);
             Scribe_Values.Look(ref dungSeedingMultiplier, "dungSeedingMultiplier", 1f);
             Scribe_Values.Look(ref parentalEnrageEnabled, "parentalEnrageEnabled", true);
-            Scribe_Values.Look(ref directedAssaultBehaviorEnabled, "directedAssaultBehaviorEnabled", true);
             Scribe_Values.Look(ref seedPassageEnabled, "seedPassageEnabled", true);
             Scribe_Values.Look(ref seedPassageGerminationMultiplier, "seedPassageGerminationMultiplier", 1f);
             Scribe_Values.Look(ref brineBatteryDischargeEnabled, "brineBatteryDischargeEnabled", true);
@@ -997,14 +991,6 @@ namespace RimMandrake.CreatureBehaviors
                   + "adult charge you, with no warning at all. It goes after whoever came close and "
                   + "nobody else, and it calms down again once you back off. Off: their young are "
                   + "not guarded, and you can walk right up to one.");
-                list.GapLine();
-            }
-            if (Group(list, "Directed assault", new[] { "directedAssaultBehaviorEnabled" }, new[] { "DirectedAssault" }))
-            {
-                list.CheckboxLabeled("Directed assault (march on the colony)", ref directedAssaultBehaviorEnabled,
-                    "On: a tagged animal that has nothing to fight marches toward the colony instead of "
-                  + "idling at the map edge. Off: it still fights back at whatever it happens to run into, "
-                  + "it just never goes looking.");
                 list.GapLine();
             }
             if (Group(list, "Seed passage", new[] { "seedPassageEnabled", "seedPassageGerminationMultiplier" }, new[] { "SeedPassage" }))
