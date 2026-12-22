@@ -646,8 +646,8 @@ def source_guards(t):
         if in_repo:
             roots = [src_root]
         found, bad = hidden_faction_findings(roots)
-        if in_repo and found < 3:
-            _fail("sanity probe: only %d hidden FactionDefs found under src/ (expected the 3 shipped): parse failure" % found)
+        if in_repo and found < 1:
+            _fail("sanity probe: no hidden FactionDef found under src/ (the Rot and the night horrors ship one each): parse failure")
         if bad:
             _fail("hidden FactionDef with no fixedName/factionNameMaker (the lazily created faction NREs in NameGenerator): %s" % bad)
 

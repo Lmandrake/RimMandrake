@@ -12,6 +12,10 @@ freeing it would buy a gift and break the town's peace; the clan can also buy yo
 was held off the card (it spends the plot-reserved emergence). The plot-reserved full emergence stays reserved:
 nothing here triggers it.
 
+Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`) and removed: the world's
+tally of captive young and the bolder pools (spec 1 and 2), so live check A3 is void. The tank and the gift for a
+returned young stay.
+
 ## What exists (reuse, do not rebuild)
 
 - `RM_SekkulaathTank` + `RM_CompCapturedSpecimen` (feeds, teaches, produces, escapes; occupant read from

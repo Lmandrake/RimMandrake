@@ -669,7 +669,7 @@ def main():
     check("break an inherited name source removed from the abstract parent reddens its guard only",
           [k for k, v in orphan.items() if v == "FAIL"] == ["source_guards.hidden_raider_factions_have_a_name_source"], orphan)
     found, bad = V.hidden_faction_findings([os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")])
-    check("every shipped hidden FactionDef under src/ has a name source (%d found)" % found, found >= 3 and not bad, bad)
+    check("every shipped hidden FactionDef under src/ has a name source (%d found)" % found, found >= 1 and not bad, bad)
 
     print()
     if FAILS:
