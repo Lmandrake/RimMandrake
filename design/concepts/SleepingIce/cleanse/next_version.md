@@ -1,5 +1,8 @@
 # Next version — default off, admissions preserved
 
+> An entry marked `SWITCHED OFF BY THE USER, 2026-12-22` is out of the mod for good, not a next version: `design/RimMandrake/biome_switch_off_2026-12-22.md`.
+> Of the oolm, the ice that hardens as it is cut is what he switched off.
+
 These are this Designer's version calls under the cleanse brief. They do not revoke the frozen slate, rename species, remove a roster membership or alter an owner ruling. The owner's historical build order remains the future dependency order where applicable: heat core first; thaw/calving, sky, sohl, larder, apex, forms. The ordinary forms hessarund and hoarfrost remain in the proposed first version. Do not start a future system merely because it is listed here. Built extra code and defs remain behind an explicitly labelled default-off Mod Setting; T1/T2 give the state-read acceptance tests.
 
 - **Zhissa electrical defence — built, T1.** The electric melee effect, shock severity/consciousness and heart-attack chain.
@@ -32,7 +35,7 @@ These are this Designer's version calls under the cleanse brief. They do not rev
 - **Saallen — absent, T20.** Heat-blistering catalytic crust adds a local placement preference removable by scraping.
   Why moved: a separate scrape/placement-management mechanic is not necessary to bare warm ice eligibility or readable warnings. Scraping removes only the added weight; it must never ward a still-warm unfloored cell absolutely.
 
-- **Oolm — absent, T21.** Sessile sohl-lineage colonies with individual identity and passive hardening after local mining.
+- **Oolm (SWITCHED OFF BY THE USER, 2026-12-22) — absent, T21.** Sessile sohl-lineage colonies with individual identity and passive hardening after local mining.
   Why moved: colony-linked mining response/reproduction is an independent life mechanic; ordinary stationary mining life is already supplied by the simpler ruled hessarund. No new wall-insulation or research promise. The biological admission stands.
 
 - **Neshkoll — absent, T22.** Frost fans form approximately toward local heat leaks and decay when the source changes.
@@ -47,13 +50,13 @@ These are this Designer's version calls under the cleanse brief. They do not rev
 - **Insect-fall — absent, T25.** Freeze-dried dayside swarm deposition gives food and stirs the warren.
   Why moved: this is a new food-delivery incident; it is neither ordinary farming nor native-frissim harvest. Its future classification is deposition, never a reopening of the interior precipitation ban.
 
-- **Heat-drawn assailants — absent, T26.** Raid and manhunter-pack forms arrive because of heat.
+- **Heat-drawn assailants (SWITCHED OFF BY THE USER, 2026-12-22) — absent, T26.** Raid and manhunter-pack forms arrive because of heat.
   Why moved: separate incident enemies repeat the heat consequence beyond the selected warned-shivven signature. No fauna roster additions or replacement for vanilla raids is needed to pass.
 
-- **Cold Ledger — absent, T27.** The admitted campaign consolation rite associated with preserved dead.
+- **Cold Ledger (SWITCHED OFF BY THE USER, 2026-12-22) — absent, T27.** The admitted campaign consolation rite associated with preserved dead.
   Why moved: a religious/campaign experience has no necessary role in land, life or the breach chain. Keep admission and the already-passed alternatives closed; future host/tablet/perform-anywhere details must be specified before build, without asking the owner to redesign the rite.
 
-- **Drifting Dark — absent, T29.** The crags' tholin cloud can drift over the ice and interfere with sensors.
+- **Drifting Dark (SWITCHED OFF BY THE USER, 2026-12-22) — absent, T29.** The crags' tholin cloud can drift over the ice and interfere with sensors.
   Why moved: a visiting obscuration hazard adds a separate event/response loop; ordinary cold overhead sky does not need it. Do not copy the Abyss's whole ecology or change the animal's thermal-only sensing.
 
 - **Active crevasse/collapse — absent, T30.** Crevasses change and their lips can collapse after frost-sift/rime-fall/grumble warning.

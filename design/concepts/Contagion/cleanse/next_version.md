@@ -1,5 +1,7 @@
 # Next version — disabled by default
 
+> An entry marked `SWITCHED OFF BY THE USER, 2026-12-22` is out of the mod for good, not a next version: `design/RimMandrake/biome_switch_off_2026-12-22.md`.
+
 All entries are Designer dispositions under this cleansing instruction unless an existing owner decision is named. These are not release commitments. Bodies stay rostered; optional behaviour/product does not. Built code/defs remain inert, with producer/acquisition gates and acceptance in tickets.md. Unbuilt extras remain unbuilt.
 
 ### repulsor — next version, off
@@ -18,7 +20,7 @@ Why: Designer call: A travelling forced-weather device adds a second interface; 
 
 Ticket: T2.
 
-### unfinished_mulch — next version, off
+### unfinished_mulch — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Sterile fertilizer item drop from dead Unfinished only. Dissolution/remnant trace is retained separately by unfinished_life and readable_remains.
 
@@ -138,7 +140,7 @@ Why: Designer call: Owner deferred Helix trade; setting the scan flag alone does
 
 Ticket: T16.
 
-### mulched_soil — next version, off
+### mulched_soil — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Sterile mulch item builds fertile soil at three mulch per cell; no raw/sunned states or infection.
 
@@ -186,7 +188,7 @@ Why: Designer call: Harvestable special medicine is a second utility mechanic; S
 
 Ticket: T20.
 
-### seed_fist_harvest — RECOMMEND RETIRE
+### seed_fist_harvest — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Seed-fist item harvest and promised fertilizer action
 
@@ -218,7 +220,7 @@ Why: Designer call: Browser and flying adult/grub bodies remain ordinary life; a
 
 Ticket: T-spec-sparkleech_cycle.
 
-### sloshbelly_water — next version, off
+### sloshbelly_water — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Sloshbelly portable red-water harvest and fill states
 
@@ -250,7 +252,7 @@ Why: Designer call: Ordinary retaliation and pack combat retain the ruled weapon
 
 Ticket: T-spec-fleshsop_coordination.
 
-### red_water_processing — next version, off
+### red_water_processing — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Collected red water sunlight purification and downstream simulation
 
@@ -318,7 +320,7 @@ Why: Designer call: pictured Sapblister and the sky/body/refuge cycle work witho
 
 Ticket: T-spec-sap_medicine. Unbuilt; specification ticket grants no current implementation.
 
-### bodyprint_final_sample — next version, off (feeds Draftprints)
+### bodyprint_final_sample — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: A final sampling interaction on an uneaten Bodyprint supplies a Draftprint.
 
@@ -326,7 +328,7 @@ Why: Its defined consumer belongs to the deferred contract economy; the retained
 
 Activation: absent/unbuilt; keep unbuilt on this pass. Any later implementation belongs behind the next-version Draftprints switch and must not gate the retained readable death sign. Detailed phases, persistence and eater arrival are separately deferred under bodyprints.
 
-### bodyprints — next version, off
+### bodyprints — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Carcass/remnant -> collapsed skin -> anatomical print, ordinary-return-trip persistence, timed visible fade and bespoke physical Bloody Mess arrival/consumption.
 

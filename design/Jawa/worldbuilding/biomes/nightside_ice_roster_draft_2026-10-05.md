@@ -217,6 +217,8 @@ home (the Nightside Ice). All **DRAFT**.
 
 ### 2.2 oolm (`RM_Oolm`): the clonal lobes: DRAFT
 
+> **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`): ice that hardens as you cut it. Do not build it.
+
 - **Kind:** mineable building lobes (rock-like), clonal colony.
 - **Scale:** each lobe 2×2; a colony is 4–15 lobes in a loose cluster along a pan margin, 0–1
   colonies a map.

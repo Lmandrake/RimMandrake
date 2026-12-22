@@ -1,6 +1,10 @@
 <!-- status: pitch — design only, nothing filed, nothing built -->
 # Blue Desert — flora expansion pitch (2026-10-02)
 
+> **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`):
+> the blue-ice cold rack and qeshra roe as feed.
+> Loose blue ice cools a closed room by itself. Read any plan for them on this page as history.
+
 **Item:** `BEDAZZLE_FLORA_EXPANSION_1` (owner, 2026-09-29: *"Need more plant-like members of this
 biome"*). **Second Blue Desert list.** The first is the Carbon Garden
 (`bluedesert_carbon_garden_2026-09-30.md`: milelace, hazebell, longglass — shipped

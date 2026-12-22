@@ -108,7 +108,7 @@ namespace RimMandrake.TheRot
             return SwallowEvent.None;
         }
 
-        /// <summary>Schedules the next knock (900 ticks while there is time, 180 as it runs out) and returns the time-left fraction it used.</summary>
+        /// <summary>Schedules the next knock (180 ticks while there is time, 900 as it runs out: the held one tires) and returns the time-left fraction it used.</summary>
         public static float KnockNext(ref SwallowState s, int now)
         {
             float f = TimeLeftFraction(s);

@@ -1,5 +1,10 @@
 # Warscar — volley turn 3: developing what the owner ruled
 
+> **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`):
+> war dust and its uses, the pool liquids, glower shielding, the old-tongue
+> panels and transcriptions, the Warscar rites, the pilgrim camps and journals, and special habits for each woken deserter.
+> Do not build them from this page.
+
 **Item:** `WARSCAR_BEDAZZLE_SITTING_1` · BENCH design agent · 2026-09-30
 **Reads:** `design/concepts/Warscar/rewrite_choices.md` (old Warscar bedazzle review; deleted 2026-11-28) (turn 1), the three turn-2 ledger notes,
 `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand turn3 development of 2026-09-30; deleted 2026-11-28) (shape), `BAROQUE_BEDAZZLE_PROGRAM_1`.

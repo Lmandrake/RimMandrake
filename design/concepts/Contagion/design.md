@@ -145,8 +145,8 @@ first-version answer of 2026-11-19.)
   usable tissue: a kidney, a liver, a lung, a heart.
 - **The Unfinished.** The goo buds them constantly, each *"half-made its own way"*; most are nuisances, *"some roll
   a monster"*; they live days and die into slime, a stain and nothing more.
-- **The dead leave marks.** A corpse here becomes skin, then a lasting print on the ground, and a Bloody Mess eats
-  the rest. Nothing just disappears.
+- **The dead leave a stain.** Dead goo is slime on the ground, and a Bloody Mess eats what else falls. Nothing just
+  disappears. (Bodies that turn into prints are switched off, see Dropped.)
 - **The Repulsor.** A powered Helix device that punches a hole in the cloud. It warns first that its Burn covers
   the whole map and everyone in the open, then clears the sky, and stops when the power does.
 - **The zhool.** *"A gas-filled, veined bell trailing loose tendrils through the canopy"* whose red haze turns
@@ -248,7 +248,7 @@ scenes are kept because they are the creature, and both are owed.
   anywhere.
 - **Samples and prints** of things nobody has seen, for the Helix, who pay (0.2.0).
 - **Gallium** off the Scorchpod's shell: *"electronics feedstock, Jawa tinkering gold."*
-- **Water** (0.2.0): *"the only unlimited water on the dayside"*, red and lethal until the sun has had it.
+- **Water** (0.2.0): *"the only unlimited water on the dayside"*, red and lethal; the crew has no way to clean it.
 - **Fuel:** emergency-slow only. This is the most biomass on the planet and none of it is fuel except by rendering
   it down the slow way. The only people who might sell any are the Helix curators, in 0.2.0; whether they stock
   fuel is `UNSETTLED`.
@@ -310,7 +310,6 @@ The first read said no source covers this. Two do, and one of them is built.
 | The Repulsor warns that its Burn covers the whole map, clears the sky, and stops without power. | Power it; read the warning; cut the power. | A cleared patch is wrong: the Burn is map-wide. |
 | Each budded Unfinished is half-made its own way and dies into slime. | A Bloody Mess over several buddings. | Two identical in a row is suspect; one that vanishes with no sign fails. |
 | A gestation shows its odds before the sample is spent and, when the wanted part misses, still brings matched tissue. | A run that hits and a run that misses. | A cancelled run does not spend the sample. |
-| A corpse becomes skin, then a lasting print, and a Bloody Mess eats the rest. | A death left alone. | |
 
 Settings: one switch per major feature, defaults as shipped, each switch stops only its own feature (standing rule,
 every mod). The three 0.2.0 features he named ship switched off; today they ship on, and that is owed work.
@@ -326,7 +325,6 @@ every mod). The three 0.2.0 features he named ship switched off; today they ship
 - **Bodies that change and stay changed** (`RM_ContagionTouched`), and a tool that arrests without undoing.
 - **Short-lived random creatures budded by terrain** (`CompSpawnerUnfinished`, `CompRandomizeUnfinished`).
 - **Growing tissue in a host** (the genome loop, Wombpod hosts).
-- **Remains that tell the story** (Bodyprints).
 
 **Merely active here:** fog that ruins aim (the same shape as the Blue Desert's ice fog and any blinding fog); real
 flight for its flyers; creature tracks and ordinary departures (`CreatureBehaviors`); the one sun from geometry,
@@ -364,7 +362,6 @@ it is a second progression a stop can skip.
 see); each line goes back by one move:*
 - The ground Repulsor with its warning. (built)
 - The Unfinished. The genome loop's ordinary batch with odds shown first. (built; the odds display is owed)
-- Bodyprints by phases. (owed, by his card of 2026-10-16)
 *Already here before that answer:*
 - The Coalescence, all of it.
 - The Grown Limbs, all of it: Pillar Arm, Lash, Eyeburst, Caudal Spring, Bellows.
@@ -372,7 +369,7 @@ see); each line goes back by one move:*
 - The Repulsor's ship hardpoint (the curators stock it). (built, untested)
 - The Rawshade: a creature that stands still in a Burn so that small things shelter under it, *"Then the skirt
   comes down."* (designed 2026-11-02)
-- Red water made drinkable by a day in the sun. Red sap as repellent and sealant. (items exist; uses do not)
+- Red sap as repellent and sealant. (items exist; uses do not)
 - The Unblinking: a watcher the goo budded and never finished. (designed 2026-10-08 on his word; unbuilt)
 - The Sunbeam's extra harm to natives, if it is not already wanted in 0.1.0. (built)
 
@@ -386,7 +383,6 @@ see); each line goes back by one move:*
 - The peaks drawn on the world map as the planet's rain makers (his words of 2026-10-24: *"Contagion-stained
   mountains (the only place we use Contagion) is particularly important, and to draw those as wet/water
   generators"*; by card, a look only: *"they weep"*).
-- The three rites (the Sunning, the Unfinished Laid Down, the Kept Mistake); they live in the rites mod.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
 - Silence as the alarm; the god mid-birth (cut at the sitting of 2026-09-27).
@@ -430,7 +426,7 @@ can undo any one by name.
    trade and say nothing (the design's default). *Delegated call.*
 6. **[scope] The Rawshade.** Safe for a Jawa as for anyone, until a Jawa's body size is measured against the 0.7 line
    (`UNMEASURED` today). *Delegated call.*
-7. **[scope] Bodyprints in 0.1.0.** *His ruling:* his card of 2026-10-16: *"Dive and Bodyprints stay in THIS sprint"*.
+7. **[scope] Bodyprints in 0.1.0.** *His ruling:* his card of 2026-10-16: *"Dive and Bodyprints stay in THIS sprint"*; Bodyprints switched off by him on 2026-12-22.
    In 0.1.0; the first-version size question can still move it.
 8. **[locked-tree] The locked sheet and tree describe a colony that settles the valley** *His ruling:* his word of
    2026-11-18, *"Let's rewrite them all and let git be provenance."* The tree is not edited now; a Designer run

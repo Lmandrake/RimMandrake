@@ -1,6 +1,11 @@
 <!-- status: cast bible — commissioned under WARSCAR_BEDAZZLE_SITTING_1 movement 4 -->
 # Warscar — bedazzle cast bible (movement 4: ticket-out and commission)
 
+> **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`):
+> war dust and its uses, the pool liquids, glower shielding, the old-tongue
+> panels and transcriptions, the Warscar rites, the pilgrim camps and journals, and special habits for each woken deserter.
+> Do not build them from this page.
+
 ## 0. Rulings this commission carries
 
 **Item:** `WARSCAR_BEDAZZLE_SITTING_1` · **Program:** BAROQUE_BEDAZZLE_PROGRAM_1 (row 10)

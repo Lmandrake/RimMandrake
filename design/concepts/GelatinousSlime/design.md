@@ -238,7 +238,8 @@ It arrives on time. Nothing here hides the ship.
 - **Nothing here is hostile on purpose.** *"Slimified creatures are never hostile"* is law. The giant feeds; the
   fubbum hunts the herds; a cut giant leaks gelatids. That is all.
 - **The Ascendant Helix** *"come to sell, not to stay"*: they sold the machine and lost interest. Margin-dwellers
-  live on the edges: *"slime-cooks, pit-renderers, machine-pilgrim outfitters."* Both are campaign-layer people.
+  live on the edges: *"pit-renderers, machine-pilgrim outfitters."* (The slime-cooks are switched off, see Dropped.)
+  Both are campaign-layer people.
   Whether any of them cares about the Empire is `UNSETTLED`.
 - **The Wildsteam** will not come near the place, and their routes visibly bend round it.
 - **The body itself** is the nearest thing to an enemy and is not one. *"The fear of more is rumor."*
@@ -407,10 +408,11 @@ move:*
 - The Throat experiment: *"scoop tons of the living genetic database onto the gravship and pour it down the Glowing
   Throat."*
 - The Helix as vendor; the margin-dwellers; the Wildsteam's bend in the road.
-- Joining Water, the rite (a second version by his ruling).
 - Footprints that linger on warm ground. A whole season of the body, the rain and the herds holding together.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`): every slime rite (the Joining Water, the Moving Grave, the
+  Walked-Off Reading, the lacquer rite of debts), and the slime-cooks at the edge.
 - Any mind, intent or communication in the Slime; any content that re-arms it (the piece is his one exception).
 - A new triage interface for rescues (his answer, 2026-11-10).
 - A remote or bench-made gene dose (the sheet's ban).

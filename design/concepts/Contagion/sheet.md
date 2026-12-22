@@ -43,6 +43,7 @@
 - [floor:flight] A live flight test is allowed; stills show airborne state, track and speed, not animation smoothness
 
 ## waived
+- 2026-12-22, by card: he switched off the Bodyprints (leaf bodyprints_phased, no longer owed) and the mulch (unfinished_malformed: an Unfinished dies into slime only); `design/RimMandrake/biome_switch_off_2026-12-22.md`. The signed tree and scenes still name both; their next revision drops them.
 
 ## open
 

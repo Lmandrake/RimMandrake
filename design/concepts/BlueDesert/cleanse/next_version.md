@@ -1,5 +1,8 @@
 # Next version — switched off by default
 
+> An entry marked `SWITCHED OFF BY THE USER, 2026-12-22` is out of the mod for good, not a next version: `design/RimMandrake/biome_switch_off_2026-12-22.md`.
+> Loose blue ice cools a closed room by itself.
+
 These are the Designer's scope decisions. Nothing is deleted or actually retired. Built extras keep their defs/code behind an independent labelled setting; their switch-off and decoupling tests are in tickets.md. Ordinary resident species and plain flora remain. The already owner-cut choir/virr song, rime road and rack drip are not reopened or re-recommended.
 
 ### krissek death action — recommend retirement
@@ -26,13 +29,13 @@ What: Saved per-map counter, stamped mining pawn, every third enabled mined bloc
 
 Why outside land, life or the signature: A global blocks-mined loot roll duplicates wreck salvage and falsely implies careful timing changes safety; ordinary mining needs no roll. See T4.
 
-### cold rack — recommend retirement
+### cold rack — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: No-power enclosed-room cooling, target controls, real refuelable ice and capped heat/ice spending; idle below target or outdoors; master/feature/capacity settings.
 
 Why outside land, life or the signature: Owner's later answer replaces the rack premise with cooling by loose ice; a special fuelled refrigerator duplicates the retained thermal resource. See T5.
 
-### rack readability
+### rack readability — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Deep-blue/clouding/white tint, groan and inspect full-draw hours/working/disabled state. Last printed stage tracks refueling, fixing old stuck-white bug.
 
@@ -74,7 +77,7 @@ What: Guarded local scanner targets: emergence, selected animal races, ice-locke
 
 Why outside land, life or the signature: A bespoke scanner narrative is another interaction and repeats visible discovery/warnings; neither ordinary scanner engine nor the signature needs local prose. See T9.
 
-### roe consumers
+### roe consumers — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: ColdStorage already uses qeshra roe in preserved food recipes; source MayRequire is folded at deployment. This widens produce handling beyond raw native feed.
 

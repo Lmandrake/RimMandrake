@@ -217,9 +217,8 @@ The ice does not take sides, and the Empire is warm.
 - **The shivven,** impartially.
 - **Almost nobody else.** *"The only animals here are migrating to somewhere else — or badly lost."* Ordinary raids
   still come by the storyteller's own rules, and they arrive cold and exposed like everyone else.
-- **Heat-drawn assailants (0.2.0).** The sheet rules that mutated assailant assaults *"reach the plateau only as
-  heat-drawn incidents — a raid form and a wild manhunter-style pack form."* *"What they leave behind is warren
-  food."*
+- **No raider and no pack is drawn by warmth** (switched off by the user on 2026-12-22, `design/RimMandrake/biome_switch_off_2026-12-22.md`): only the hunters under
+  the ice follow heat.
 - **Wampa and tauntaun** are in the campaign's cast here as dying visitors, patch-added in the Utinni layer. His
   visitor law of 2026-09-10, as the roster records it: tauntaun are *"margin herds straying in at LOW commonality,
   radiating heat they cannot afford"*, they feed the tunnelers, and the wampa *"follows the straying herds in"*. A
@@ -417,7 +416,6 @@ see); each line goes back by one move:*
   country."* (art done; unbuilt)
 - Neshkoll, the frost that points at the leak; saallen, the crust that blisters where the ice has gone soft.
   (unbuilt)
-- Heat-drawn assailants, as a raid and as a pack. (unbuilt)
 - The lost soul: a dying traveller on the plateau, with the tunnelers already coming. (unbuilt)
 - The insect-fall: a freeze-dried dayside swarm dropped at the column's foot, food for whoever gets there first.
   (unbuilt)
@@ -426,15 +424,16 @@ see); each line goes back by one move:*
 - The dhorrumak and its nest: *"It came because you were warm for too long."*
 - The larder, and the rescue into a pocket under the ice (his answer of 2026-11-10: *"pocket map style"*, with a
   way home).
-- Oolm, the clonal lobes that harden as they are cut, and their insulating block.
-- The reconnection storm; rime-fall and ablation at the plateau's margins; the Abyss's Dark drifting over;
+- The reconnection storm; rime-fall and ablation at the plateau's margins;
   crevasses that open, close and collapse.
-- The Cold Ledger rite (ruled-kept 2026-10-01; campaign layer).
-- Cold as a resource (superconduction, heat rejection), the electrojet tap, dirty ice melted and filtered.
+- Dirty ice melted and filtered.
 - A lasting refuge at colony scale, which his answer of 2026-11-10 allows as *"exceptional"*.
 - Droid enclaves, bermed structures, the failed Junker expeditions as sites: campaign layer.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`): ice that hardens as it is cut (the oolm lobes); the Abyss's Dark
+  drifting over; the Cold Ledger rite; machines that run on cold (superconductors, heat dumping, the aurora power
+  tap); raiders and packs drawn by warmth.
 - The kesshet and the Keel-Press stay down by his answer of 2026-11-19 on declined ship ideas; he can bring either
   back by name.
 - The Breath-Choir, the Witness Method, the kesshet and the Keel-Press (*"I don't like any of these. We should

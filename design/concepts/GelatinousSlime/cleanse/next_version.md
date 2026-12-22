@@ -1,5 +1,7 @@
 # Next version — switched off
 
+> An entry marked `SWITCHED OFF BY THE USER, 2026-12-22` is out of the mod for good, not a next version: `design/RimMandrake/biome_switch_off_2026-12-22.md`.
+
 Designer dispositions under the cleansing brief. Code, defs and assets stay; built extras default OFF behind labelled settings. Their old owner constraints and unresolved delivery work remain attached. A next-version ON diagnostic is not acceptance of that version. The ordinary first version never needs their products, jobs, letters, incidents or recording. See tickets.md for source callers, decoupling and fresh-state OFF/ON tests.
 
 ### gappo_channels
@@ -162,7 +164,7 @@ Why outside land, life or signature: Existing health labels, real impairments an
 
 Delivery: absent; switch/spec ticket T19.
 
-### joining_water
+### joining_water — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Joining Water rite and former hand-ring interaction
 

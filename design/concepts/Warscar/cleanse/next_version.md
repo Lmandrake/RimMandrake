@@ -1,5 +1,8 @@
 # Next version — switched off
 
+> An entry marked `SWITCHED OFF BY THE USER, 2026-12-22` is out of the mod for good, not a next version: `design/RimMandrake/biome_switch_off_2026-12-22.md`.
+> The pools stay as scenery and danger, the aerosol screen burns chemfuel, and the old-line turret is refitted with plasteel.
+
 These are Designer scope decisions under the cleansing brief, not reversals of earlier semantics or owner retirements. Code and defs stay. Tetchik jar, glower black, Watch and unselected pitches are not revived. The accepted repair/memory/permanent lacquer/broad-screen rulings still apply whenever those systems return. Unknown external source is not claimed built or absent. Bare mark accrual, mood, nightmares and the lasting floor stay in this version as the frozen cursed-land cost, covered by W10 and T05.
 
 ### totchak — Next version, off
@@ -34,7 +37,7 @@ Why: A separate interaction, technology, reward or campaign system; deleting its
 
 Ticket: T02b
 
-### war dust — Next version, off
+### war dust — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Sweep workgiver/job converts film thickness to dust, larger crater yield and direct toxic handling dose; does not treat a dome as protection against touching dust.
 
@@ -42,7 +45,7 @@ Why: A separate interaction, technology, reward or campaign system; deleting its
 
 Ticket: T03
 
-### dust uses — Next version, off
+### dust uses — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Grower haul/dust job cures blight while retaining plant and doses handler; XML tox-gas shell and dye-stretch recipes.
 
@@ -74,7 +77,7 @@ Why: Privileged panel opening adds a bespoke job and cache reward. The retained 
 
 Ticket: T05b
 
-### old tongue — Next version, off
+### old tongue — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Intellectual-gated, once-only analyzable panels, chalk mark, 2/3/3 panel analysis sets and research flags, map-spanning unread-panel tooltip, skips completed sets at placement. Read panels unlock research prerequisites; they do not instantly finish research or advance campaign lore.
 
@@ -82,7 +85,7 @@ Why: A separate interaction, technology, reward or campaign system; deleting its
 
 Ticket: T06
 
-### rest transcriptions — Next version, off
+### rest transcriptions — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Rest panels feed selected research, every-Nth game-wide read reveals a nearby crate/chassis, saved read count, physical transcription after reads; campaign Antiquities supplies artifact treatment.
 
@@ -90,7 +93,7 @@ Why: A separate interaction, technology, reward or campaign system; deleting its
 
 Ticket: T06a
 
-### transcription premium — Next version, off
+### transcription premium — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Data-driven faction buy-premium extension and PlayerSells-only Tradeable postfix, with gift/currency/session guards. Free tier has the hook; named premium buyers come from the campaign patch.
 
@@ -114,7 +117,7 @@ Why: A separate interaction, technology, reward or campaign system; deleting its
 
 Ticket: T07a
 
-### deserter history actions — Next version, off
+### deserter history actions — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Developed history table already names counting aloud/routine benefit, carrier cache, gardener lichen seeding, listener early raid warning and campaign boundary behaviour. Inspected Scarlands code/hediff data establishes only part of that. Full implementation and adoption of every developed action remains unresolved; do not ask whether distinctive actions are wanted as though the table did not exist.
 
@@ -154,7 +157,7 @@ Why: A separate interaction, technology, reward or campaign system; deleting its
 
 Ticket: T08
 
-### pool reagents — Next version, off
+### pool reagents — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Gel refuels screens, etchant is used by cradle and turret cost, medical coagulant is medicine data, bloom liquor is valuable trade data. No special instant blood-stopping routine inferred from herbal-tier medicine.
 
@@ -226,7 +229,7 @@ Why: A separate interaction, technology, reward or campaign system; deleting its
 
 Ticket: T15
 
-### glower shielding — Next version, off
+### glower shielding — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Strongest panel in an indoor room adds toxic environment resistance and scales ordinary toxic damage; wall placement gate, stat-part patch and plate apparel offsets. Own toggles and readable inspect/stat explanation.
 
@@ -282,7 +285,7 @@ Why: A separate interaction, technology, reward or campaign system; deleting its
 
 Ticket: T11
 
-### open boast later — Next version, off
+### open boast later — SWITCHED OFF BY THE USER, 2026-12-22
 
 What: Open Boast rite belongs to the owner-deferred v2 biome rites, not the present release.
 
