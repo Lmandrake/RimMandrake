@@ -68,10 +68,10 @@ DLCS = ("ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.
 # Shipped defaults, read off RM_PyrelandsSettings (RM_PyrelandsMod.cs) and
 # Plan §3.3: all features ON except biomeGenerationEnabled (off, owner card 2026-11-13); the crossBiome* settings are gone
 # (bar mechanics_switch_plain_no_biome, his cards of 2026-11-21: every mechanic runs by its conditions, a plain switch each);
-# ashfallRateMultiplier 1, scorchFruitMapCap 40.
+# ashfallRateMultiplier 1, scorchFruitMapCap 20.
 DEFAULTS = {
     "pyrelandsEnabled": True,
-    "scorchFruitEnabled": True, "scorchFruitChance": 0.05, "scorchFruitMapCap": 40,
+    "scorchFruitEnabled": True, "scorchFruitChance": 0.025, "scorchFruitMapCap": 20,
     "biomeGenerationEnabled": False, "wildPlantAllowlistEnabled": True,
     "plantGrowthStagesEnabled": True, "scorchedRuinsEnabled": True,
     "burnLineEnabled": True, "fireHawkSpreadEnabled": True, "fireHawkSightingLetterEnabled": True,

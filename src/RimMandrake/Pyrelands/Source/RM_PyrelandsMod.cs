@@ -49,9 +49,12 @@ namespace RimMandrake.Pyrelands
 
         public static bool scorchFruitEnabled = true;
         // Per-burned-cell probability (one roll per Fire instance), NOT
-        // per-tick. Owner 2026-09-16: "perhaps one in twenty squares".
-        public static float scorchFruitChance = 0.05f;
-        public static int scorchFruitMapCap = 40;
+        // per-tick. Owner 2026-09-16: "perhaps one in twenty squares"; 2026-12-20, after his walk: "about twice as frequent as
+        // it should be, it's a LOT of food", so one in forty. The cap is halved with it: a wide burn fills the cap at either chance.
+        public const float ScorchFruitChanceDefault = 0.025f;
+        public const int ScorchFruitMapCapDefault = 20;
+        public static float scorchFruitChance = ScorchFruitChanceDefault;
+        public static int scorchFruitMapCap = ScorchFruitMapCapDefault;
 
         // RIMMANDRAKE_TUNE_BLACK_RAIN_DOUSING_VANILLA_RAIN_TOO_WEAK: black rain's own Extinguish per 150 ticks on top of vanilla rain's 10
         // (Patch_FireTick_BlackRainDouses). Vanilla rain alone loses to an ember-grass fire (-0.10 vs +0.132 fireSize per 150 ticks).
@@ -151,8 +154,8 @@ namespace RimMandrake.Pyrelands
             // 2026-09-16): a settings file saved under the old key holds a
             // per-tick number that would read as ~1-in-400 cells; ignoring
             // the old key gives everyone the new 0.05 default instead.
-            Scribe_Values.Look(ref scorchFruitChance, "scorchFruitChancePerCell", 0.05f);
-            Scribe_Values.Look(ref scorchFruitMapCap, "scorchFruitMapCap", 40);
+            Scribe_Values.Look(ref scorchFruitChance, "scorchFruitChancePerCell", ScorchFruitChanceDefault);
+            Scribe_Values.Look(ref scorchFruitMapCap, "scorchFruitMapCap", ScorchFruitMapCapDefault);
             Scribe_Values.Look(ref biomeGenerationEnabled, "biomeGenerationEnabled", false);
             Scribe_Values.Look(ref wildPlantAllowlistEnabled, "wildPlantAllowlistEnabled", true);
             Scribe_Values.Look(ref plantGrowthStagesEnabled, "plantGrowthStagesEnabled", true);
@@ -321,7 +324,7 @@ namespace RimMandrake.Pyrelands
                   + "Off: no scorch-fruit ever appears this way.");
                 using (Dependent(list, "scorchFruitChance", "scorchFruitMapCap"))
                 {
-                    list.Label("Chance per burned cell: 1 in " + (1f / scorchFruitChance).ToString("0") + " (default 1 in 20)");
+                    list.Label("Chance per burned cell: 1 in " + (1f / scorchFruitChance).ToString("0") + " (default 1 in 40)");
                     scorchFruitChance = list.Slider(scorchFruitChance, 0.0125f, 0.15f);
                     list.Label("Per-map cap: " + scorchFruitMapCap + " (stops seeding once a map holds this many)");
                     scorchFruitMapCap = (int)list.Slider(scorchFruitMapCap, 10f, 100f);

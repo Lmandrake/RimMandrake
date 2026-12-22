@@ -118,7 +118,7 @@ Navigate: `--goto N` (station), `--goto F`, `--goto N0`, `--goto R`, `--goto 0`.
 
 **Sign:** LOOK: the same pad, burned during the build. DO: hover a cell: fertility shows +50% burn bonus. DECIDE: ash, ash on the ground, maybe a pod: does it look burned?
 
-**Look for:** The same pad burned for ~1.5 h: soil -> deep ash in one step, ash lying on it, and maybe a scorch-fruit pod (1 in 20 burned cells). Weak spot: leafless (burnt) grass art; a pod that never appears.
+**Look for:** The same pad burned for ~1.5 h: soil -> deep ash in one step, ash lying on it, and maybe a scorch-fruit pod (1 in 40 burned cells). Weak spot: leafless (burnt) grass art; a pod that never appears.
 
 **Poke it:**
 

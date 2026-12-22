@@ -2093,20 +2093,20 @@ def fire_tick_effects(t):
         _note(t, "burn timeline after ash_dusting (tick, pods in rect, pods on map, fires in rect, fires on map)", timeline)
         n = _count(t, "RM_FE_Plant_ScorchFruit", _rs(rect))
         whole = _count(t, "RM_FE_Plant_ScorchFruit")
-        _note(t, "ScorchFruit in the rect / whole map (cap 40)", {"rect": n, "map": whole})
+        _note(t, "ScorchFruit in the rect / whole map (cap 20)", {"rect": n, "map": whole})
         if _live(t):
             if n < 1:
                 _fail("expected >=1 RM_FE_Plant_ScorchFruit in %s after ~11,600 ticks of fire, "
                       "got %d" % (_rs(rect), n))
-            if whole > 40:  # RM_PyrelandsSettings.scorchFruitMapCap shipped default; the cap is per MAP
-                _fail("ScorchFruit count %d on the map exceeds the per-map cap 40" % whole)
+            if whole > 20:  # RM_PyrelandsSettings.scorchFruitMapCap shipped default; the cap is per MAP
+                _fail("ScorchFruit count %d on the map exceeds the per-map cap 20" % whole)
         t.screenshot(rect=rect)
     # hand the next chain an empty fruit budget (the cap is per MAP, shared with scorchfruit_fire_born)
     _clear_scorchfruit(t)
 
 
 def _clear_scorchfruit(t):
-    """ScorchFruit shares ONE per-map cap (scorchFruitMapCap 40) across every chain that burns a pad, so a chain
+    """ScorchFruit shares ONE per-map cap (scorchFruitMapCap 20) across every chain that burns a pad, so a chain
     that leaves its fruit standing starves the next (fire_tick_effects left 35 and scorchfruit_fire_born found 0,
     2026-10-12). Each fire-pad chain therefore starts with the map's fruit budget empty: destroy the plants (only
     the Plant category) around every fire pad, where this suite's own fires -- the only fire-born source on the

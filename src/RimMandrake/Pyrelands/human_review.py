@@ -165,7 +165,7 @@ def station_defs():
         expect_terrain={"RM_FE_Ground_Soil": 50}, burnable=True, **ring)
     add("B", "AFTER THE BURN", "burned during the build, then put out",
         "The same pad burned for ~1.5 h: soil -> deep ash in one step, ash lying on it, and maybe a "
-        "scorch-fruit pod (1 in 20 burned cells). Weak spot: leafless (burnt) grass art; a pod that never appears.",
+        "scorch-fruit pod (1 in 40 burned cells). Weak spot: leafless (burnt) grass art; a pod that never appears.",
         ["Hover a burned cell: fertility shows the fresh-burn bonus (+50%, fading over 6 days).",
          "Unpause at 3x: ember grass regrows within a few days, largely grown back in about a week."],
         "Regrowth over days; any scorch-fruit pod ripens and withers within ~a day.",
@@ -478,7 +478,7 @@ FEATURES = [
     ("plant", "Plant density enforcer (RM_PyrelandsDensityEnforcer.cs)", "Source", "N0",
      "shows only as the natural cover at N0; the matrix's grass_chokes_ground measures it"),
     ("plant", "Scorch-fruit pod: growth, four drawings", "ThingDefs_ScorchFruit/ScorchFruit.xml", "16"),
-    ("plant", "Scorch-fruit is fire-born: seeded on burned cells (1 in 20, map cap 40)", "FireEcologyHook.cs", "8"),
+    ("plant", "Scorch-fruit is fire-born: seeded on burned cells (1 in 40, map cap 20)", "FireEcologyHook.cs", "8"),
     ("plant", "Scorch-fruit harvest yields food; eating feeds", "ScorchFruit.xml", "17"),
     ("plant", "Scorch-fruit spoils: fruit ~4 days, ripe pod withers ~1 day", "ScorchFruit.xml", "16 17"),
     ("plant", "Thornvine made edible for the furnace-beast (RUT_Thornvine_Edible.xml)", "PyrelandsMechanics/Patches",

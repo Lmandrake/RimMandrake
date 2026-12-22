@@ -258,7 +258,7 @@ namespace RimMandrake.Pyrelands
                 // map-wide burn seeded an orchard. Owner, 2026-09-16: "the
                 // fires generate way too many scorch fruits ... perhaps one
                 // in twenty squares" — scorchFruitChance is now that
-                // per-burned-cell probability, default 0.05.
+                // per-burned-cell probability (halved to 0.025 on 2026-12-22, his words after the walk).
                 //
                 // The roll waits for a legal spot (SCORCH_FRUIT_FIX_ROLLS_BEFORE_
                 // THE_ASHES, 2026-10-12): rolled on the fire's first interval, the

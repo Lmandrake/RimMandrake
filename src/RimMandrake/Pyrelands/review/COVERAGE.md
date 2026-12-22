@@ -34,7 +34,7 @@ python.exe src/RimMandrake/Pyrelands/human_review.py --build --load NS_Pyrelands
 | plant | Only RM_FE grasses grow wild (WildPlantAllowlist.cs) | Source/WildPlantAllowlist.cs | N0 | a property of days of wild spawning: N0 shows the result; the matrix's plant_distribution_correct counts it |
 | plant | Plant density enforcer (RM_PyrelandsDensityEnforcer.cs) | Source | N0 | shows only as the natural cover at N0; the matrix's grass_chokes_ground measures it |
 | plant | Scorch-fruit pod: growth, four drawings | ThingDefs_ScorchFruit/ScorchFruit.xml | 16 |  |
-| plant | Scorch-fruit is fire-born: seeded on burned cells (1 in 20, map cap 40) | FireEcologyHook.cs | 8 |  |
+| plant | Scorch-fruit is fire-born: seeded on burned cells (1 in 40, map cap 20) | FireEcologyHook.cs | 8 |  |
 | plant | Scorch-fruit harvest yields food; eating feeds | ScorchFruit.xml | 17 |  |
 | plant | Scorch-fruit spoils: fruit ~4 days, ripe pod withers ~1 day | ScorchFruit.xml | 16 17 |  |
 | plant | Thornvine made edible for the furnace-beast (RUT_Thornvine_Edible.xml) | PyrelandsMechanics/Patches | none | thornvine is another mod's plant and the beast must roam free to eat it; no review map can pen both |
