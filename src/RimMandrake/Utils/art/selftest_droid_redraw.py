@@ -106,6 +106,39 @@ def main() -> int:
         with patch.object(R, "REPO", root), patch.object(R, "TEX", root / R.MOD / "Textures"):
             gone = sorted(p.stem for p in R.unused({"B1/Body/Naked_Male": "colour", "HK/HK_body": "tinted"}))
         check("masks and unnamed heads go, a head that an item shows stays", gone == ["HK_bodymask_south", "Head_south", "Naked_Male_southm"], gone)
+
+    # an install takes only the bytes the verdict judged, mirrors east for a west view, and fills a lone picture from south
+    with tempfile.TemporaryDirectory() as td:
+        from PIL import Image
+        root = Path(td)
+        tex = "Test/Droid"
+        for suf in ("_south", "_east", "_north", "_west", ""):
+            p = root / "tex" / f"{tex}{suf}.png"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"donor")
+        fit = root / "fit"
+        fit.mkdir()
+        for f, left in (("south", 10), ("east", 200), ("north", 50)):
+            im = np.zeros((4, 4, 4), np.uint8)
+            im[:, 0] = (left, 0, 0, 255)
+            Image.fromarray(im).save(fit / f"{f}.png")
+        sp = dict(images=dict(south=str(fit / "south.png")),
+                  pictures={f"{f}.png": R.D.sha(fit / f"{f}.png") for f in R.FACINGS})
+        s = dict(tex=tex)
+        with patch.object(R, "TEX", root / "tex"):
+            plan = dict(R.install_plan(s, sp))
+            want = {f"{tex}_{f}.png" for f in R.FACINGS + ("west",)} | {f"{tex}.png"}
+            east = np.asarray(Image.open(fit / "east.png"))
+            west_ok = (f"{tex}_west.png" in plan
+                       and (np.asarray(Image.open(plan[f"{tex}_west.png"])) == east[:, ::-1]).all())
+            check("install plans every facing, mirrors east into west, and reuses south for the lone picture",
+                  set(plan) == want and plan.get(f"{tex}.png") == fit / "south.png" and west_ok, plan)
+            (fit / "north.png").write_bytes(b"changed")
+            try:
+                R.install_plan(s, sp)
+                check("a droid picture changed after its verdict is refused", False)
+            except ValueError:
+                check("a droid picture changed after its verdict is refused", True)
     print(f"selftest_droid_redraw: {len(FAILS)} failed")
     return 1 if FAILS else 0
 
