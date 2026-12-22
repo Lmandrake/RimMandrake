@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""people_gear_feed.py — the art queue's source of people and gear: every species head, droid, worn garment and
-carried weapon of ours that still shows a donor's picture. The feeder (artpipe/idle_fill.py) runs `feed` on each tick, beside the biome audit.
+"""people_gear_feed.py — the art queue's source of people and gear: every species head, droid, worn garment,
+carried weapon and item of ours that still shows a donor's picture. The feeder (artpipe/idle_fill.py) runs `feed` on each tick, beside the biome audit.
 
 Owed = the installed bytes are a donor's (species_heads_provenance.json, people_gear_provenance.json) AND the queue holds
 no job of the set, of any round and in any state. A set the judge sends back is refiled by its own driver with the judge's
@@ -10,7 +10,7 @@ edits (`file --from-run`), never here.
     python3 src/RimMandrake/Utils/art/people_gear_feed.py feed --cap N [--dry-run]   file up to N drawing jobs (on the
                                                                                     queue's machine)
 `feed` prints one JSON line last: filed, owed (drawings still owed after it), undescribed (people art still on a donor's picture
-that no driver here can draw: heads and weapons without words, and the kinds no driver covers yet, `uncovered`)."""
+that no driver here can draw: heads, weapons and items without words, and the kinds no driver covers yet, `uncovered`)."""
 from __future__ import annotations
 
 import argparse
@@ -28,13 +28,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import carried_gear_redraw as C  # noqa: E402
 import droid_redraw as R  # noqa: E402
+import item_icon_redraw as I  # noqa: E402
 import people_reach  # noqa: E402
 import species_heads_redraw as D  # noqa: E402
 import worn_gear_redraw as W  # noqa: E402
 
 STATES = ("pending", "active", "done", "failed")
-BEASTS = ("SWBestiary", "NunaArtOverride", "AnoobaArtOverride")      # creature mods: the biome audit walks them
-PREFIXES = ("sphead_", "swdroid_", "wgear_", "weap_")      # the job ids of the four drivers
+PREFIXES = ("sphead_", "swdroid_", "wgear_", "weap_", I.PREFIX)      # the job ids of the five drivers
 FILED_RE = re.compile(r"^(\d+) job\(s\) filed\b", re.M)
 
 
@@ -67,14 +67,19 @@ def donor_weapons() -> list[dict]:
     return [s for s in C.owed() if C.text_for(s["key"])]
 
 
+def donor_items() -> list[dict]:
+    return I.by_name([])
+
+
 def uncovered() -> Counter:
     """{texture folder: count} of people-art pictures still a donor's that no driver of this file draws (head attachments,
-    gene icons, implants, furniture): named on every tick, so the feeder never calls them nothing."""
+    gene icons, projectiles, furniture): named on every tick, so the feeder never calls them nothing."""
     covered = {f"{D.MOD}/Textures/{s['tex']}_{f}.png" for s in D.sets() for f in D.FACINGS}
     for s in W.slots():
         covered |= {p.relative_to(D.REPO).as_posix() for p in W.pictures(s).values()}
         covered |= {f"{s['mod']}/Textures/{i}.png" for i in s["icons"]}
     covered |= {C.shipped(s).relative_to(D.REPO).as_posix() for s in C.slots()}
+    covered |= {I.picture(s, t).relative_to(D.REPO).as_posix() for s in I.slots() for t in s["pics"]}
     drawn = R.sets()
     covered |= {p.relative_to(D.REPO).as_posix() for s in drawn for p in R.pictures(s).values()}
     covered |= {p.relative_to(D.REPO).as_posix() for p in R.unused([s["tex"] for s in drawn if s["tex"] in R.TEXT], all_heads=True)}
@@ -82,7 +87,7 @@ def uncovered() -> Counter:
     for r in json.loads(W.PROVENANCE.read_text())["rows"]:
         p = r["ours"]
         mod, _, tex = p.partition("/Textures/")
-        if mod.startswith(C.MODS) and mod.split("/")[-1] not in BEASTS and p not in covered and not any(
+        if mod.startswith(C.MODS) and mod.split("/")[-1] not in I.BEASTS and p not in covered and not any(
                 x in p for x in C.NOT_OURS) and (D.REPO / p).is_file() and D.sha(D.REPO / p) == r["sha"]:
             out[mod.split("/")[-1] + "/" + "/".join(tex.split("/")[:-1][:4])] += 1
     return out
@@ -93,7 +98,7 @@ def undescribed() -> list[str]:
     paths = {h.findtext("defName"): h.findtext("graphicPath") for h in ET.parse(D.HEADS_XML).getroot().findall("HeadTypeDef")}
     heads = [n for n in D.unscoped() if any((p := D.TEX / f"{paths[n]}_{f}.png").is_file() and D.sha(p) in donor
                                             for f in D.FACINGS)]
-    return heads + C.undescribed() + R.undescribed()
+    return heads + C.undescribed() + R.undescribed() + I.undescribed()
 
 
 def is_filed(first_round_base: str, ids: set) -> bool:
@@ -107,6 +112,7 @@ def owed(ids: set) -> list[dict]:
     rows += [R.row_for(s, 1, "", min(30 + i // 4, 90)) for i, s in enumerate(R.owed())]
     rows += [W.row_for(s, 1, "", min(35 + i // 5, 90)) for i, s in enumerate(donor_gear())]
     rows += [C.row_for(s, 1, "", min(40 + i // 6, 90)) for i, s in enumerate(donor_weapons())]
+    rows += [I.row_for(s, 1, "", min(50 + i // 8, 90)) for i, s in enumerate(donor_items())]
     return [r for r in rows if not is_filed(r["id"], ids)]
 
 

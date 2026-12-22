@@ -19,6 +19,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import carried_gear_redraw as C  # noqa: E402
+import item_icon_redraw as I  # noqa: E402
 import people_art_rounds as R  # noqa: E402
 import people_gear_feed as F  # noqa: E402
 import species_heads_redraw as D  # noqa: E402
@@ -46,7 +47,7 @@ def main() -> int:
     gear = W.slots()
     donor_heads, donor_gear, arms = heads[:3], gear[:3], C.slots()
     with (patch.object(F, "donor_heads", lambda: donor_heads), patch.object(F, "donor_gear", lambda: donor_gear),
-          patch.object(F, "donor_weapons", lambda: arms[:2]), patch.object(F.R, "owed", lambda: []), patch.object(F, "undescribed", lambda: [])):
+          patch.object(F, "donor_weapons", lambda: arms[:2]), patch.object(F.R, "owed", lambda: []), patch.object(F, "undescribed", lambda: []), patch.object(F, "donor_items", lambda: [])):
         owed = F.owed(set())
         check("every donor head, worn set and weapon is owed", len(owed) == 8, len(owed))
         check("a tick files whole sets, never more drawings than it has room for",
@@ -76,6 +77,45 @@ def main() -> int:
     other = F.uncovered()
     check("donor people art that no driver draws is counted, so the feeder never calls it nothing", sum(other.values()) > 100
           and any(k.startswith("Droidworks/OuterRim/Building") for k in other) and "Droidworks/OuterRim/Droid/B1/Body" not in other and not any("Bestiary" in k for k in other), other)
+
+    # items: one drawing per item, and the piles are laid from copies of it
+    items = I.slots()
+    named = {s["slot"]: s for s in items}
+    check("every item of ours that the driver owes has words, no beast's and no weapon's picture is among them",
+          len(items) > 150 and not I.undescribed() and not any("Bestiary" in s["mod"] for s in items)
+          and not {(s["mod"], s["tex"]) for s in items} & {(s["mod"], s["tex"]) for s in arms}, (len(items), I.undescribed()))
+    said = {t: k for k, t in I.TEXT.items()}
+    lost = set(said.values()) - {said[I.text_for(s["key"])] for s in items if I.text_for(s["key"])}
+    check("every item text is used by an item: a general text never hides a named one", not lost, lost)
+    with patch.object(F, "donor_items", lambda: items[:3]):
+        fed = [r for r in F.owed(set()) if r["id"].startswith(I.PREFIX)]
+    check("the feed files one drawing for a whole pile", len(fed) == 3 and F.jobs(fed) == 3 and len(items[0]["pics"]) == 3, [r["id"] for r in fed])
+    covered = {k: n for k, n in other.items() if "Consumables" in k or "droidtech" in k or "droidarmor" in k}
+    check("what the item driver draws is no longer called uncovered", not covered, covered)
+    crystal, medpac = named["Lightsaber_crystal_1"], named["Medpacs_medpac"]
+    check("a tinted item is asked for in neutral grey, another in its own colours",
+          "neutral greys" in I.prompt_for(crystal) and "natural colour" not in I.prompt_for(crystal) and "natural colour" in I.prompt_for(medpac))
+    unit = disc(512, 256, 256, 120, 90)
+    whole = [I.pile(unit, n) for n in range(1, 7)]
+    area = [float((p[..., 3] > 0.5).sum()) for p in whole]
+    check("a pile of more units covers more ground and is never cut off", area[0] < area[1] < area[2] and all(
+        p.shape == unit.shape and not p[[0, -1], :, 3].any() and not p[:, [0, -1], 3].any() for p in whole), area)
+    with tempfile.TemporaryDirectory() as td:
+        names = ["south"] + [f"p{i}" for i in range(3)]
+        for n in names:
+            (Path(td) / f"{n}.png").write_bytes(n.encode())
+        sp = dict(images=dict(single=str(Path(td) / "p0.png")), pictures={f"p{i}.png": D.sha(Path(td) / f"p{i}.png") for i in range(3)})
+        now = {t: D.sha(I.picture(medpac, t)) for t in medpac["pics"]}
+        with patch.object(W, "donor_shas", lambda: {now[t] for t in medpac["pics"][1:]}):
+            plan = I.install_plan(medpac, sp)
+        check("each donor picture gets the pile of its count; a picture that is no donor's stays",
+              plan == [(f"{t}.png", Path(td) / f"p{i + 1}.png") for i, t in enumerate(medpac["pics"][1:])], plan)
+        (Path(td) / "p2.png").write_bytes(b"changed")
+        try:
+            I.install_plan(medpac, sp)
+            check("an item picture changed after its verdict is refused", False)
+        except ValueError:
+            check("an item picture changed after its verdict is refused", True)
 
     # the rounds: what is drawn is judged once, what is sent back is refiled once, an accepted set is left alone
     ids = {x: {n: [f"{x}_v{n}"] for n in (1, 2, 3)} for x in "abcdefg"}

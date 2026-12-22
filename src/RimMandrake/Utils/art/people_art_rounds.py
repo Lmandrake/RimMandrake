@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import carried_gear_redraw as C  # noqa: E402
 import droid_redraw as R  # noqa: E402
+import item_icon_redraw as I  # noqa: E402
 import people_gear_feed as F  # noqa: E402
 import species_heads_redraw as D  # noqa: E402
 import worn_gear_redraw as W  # noqa: E402
@@ -42,7 +43,7 @@ LEVEL_FIX = ("Every view shows the same whole head at the same size, its skull e
 GARMENT_FIX = ("Draw one full, continuous empty garment from shoulders to hips with solid fabric covering the whole torso "
                "silhouette, no gaps or missing sections, centred with clear empty canvas around it.")
 RULINGS = D.REPO / "infrastructure/state/art_eval/rulings"      # one file per set whose three rounds were ruled on
-PREFIX = {"heads": "sphead", "droids": "swdroid", "weapons": "weap", "worn": "wgear"}
+PREFIX = {"heads": "sphead", "droids": "swdroid", "weapons": "weap", "worn": "wgear", "items": I.PREFIX[:-1]}
 REFUSAL_FIX = {"heads": LEVEL_FIX, "worn": GARMENT_FIX}
 
 
@@ -83,6 +84,7 @@ KINDS = (              # only sets still on a donor's picture: what is ours alre
     Kind("weapons", "carried_gear_redraw.py", C.owed, lambda s: f"weap_{s['slot']}", lambda s, n: [C.job_base(s, n)], C.data),
     Kind("worn", "worn_gear_redraw.py", W.owed, lambda s: f"wgear_{s['slot']}",
          lambda s, n: [p.stem for p in W.renders(s, n).values()], W.data),
+    Kind("items", "item_icon_redraw.py", F.donor_items, lambda s: I.PREFIX + s["slot"], lambda s, n: [I.job_base(s, n)], I.data),
 )
 
 
@@ -321,9 +323,10 @@ def rule_one(kind: Kind, s: dict, subject: str) -> tuple[int | None, str]:
     sp = D.SPECIES.get(s.get("species"), {})
     canon = R.CANON / sp["canon"] / sp["ref"] if sp.get("ref") else R.canon_picture(s) if kind.name == "droids" else None
     what = {"heads": f"The set is the head of a {s.get('species')}.", "weapons": f"The picture is a weapon: {s.get('label')}.",
+            "items": f"The picture is one item as it lies on the ground: {s.get('label')}.",
             "droids": f"The set is a droid, one whole figure: {s.get('label')}.",
             "worn": f"The set is a piece of worn clothing or armour, empty, as the game lays it over a pawn: {s.get('label')}."}[kind.name]
-    desc = {"heads": lambda: sp.get("text"), "droids": lambda: R.words(s), "weapons": lambda: C.text_for(s["key"]), "worn": lambda: s["desc"]}[kind.name]()
+    desc = {"heads": lambda: sp.get("text"), "droids": lambda: R.words(s), "weapons": lambda: C.text_for(s["key"]), "items": lambda: I.words(s), "worn": lambda: s["desc"]}[kind.name]()
     ask = RULING_ASK.format(what=what, desc=desc, faults="\n".join(faults),
                             canon=" The second image is the canon reference." if canon else "")
     sheet = ruling_sheet(kind, s, rounds, kind.folder() / "rulings" / f"{subject}.png")
@@ -371,7 +374,7 @@ def cmd_rule(a) -> int:
                 vf.parent.mkdir(parents=True, exist_ok=True)
                 vf.write_text(json.dumps(dict(subject=subject, decision=D.RULED_DECISION, artpipe_job=sp["artpipe_job"],
                                               ruling=rf.relative_to(D.REPO).as_posix(), pictures=sp["pictures"]), indent=1) + "\n")
-                bad += not W.install_set(subject, s, sp, vf, {"worn": W, "weapons": C, "droids": R}[kind.name].install_plan, False)
+                bad += not W.install_set(subject, s, sp, vf, {"worn": W, "weapons": C, "droids": R, "items": I}[kind.name].install_plan, False)
         if kind.name in ("heads", "droids") and todo:
             print("  " + tool(kind, "wire").strip().replace("\n", "\n  "))
     return 1 if bad else 0

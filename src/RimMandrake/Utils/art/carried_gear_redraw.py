@@ -283,11 +283,13 @@ def cmd_install(a) -> int:
     return W.install_runs(a.runs, {f"weap_{s['slot']}": s for s in slots()}, data() / "specs", install_plan, a.dry_run)
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+def main(argv=None, m=None) -> int:
+    """The command line of a one-picture driver: this module's, or that of `m`, which has the same cmd_* functions."""
+    m = m or sys.modules[__name__]
+    ap = argparse.ArgumentParser(description=m.__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("list").set_defaults(fn=cmd_list)
-    for name, fn in (("file", cmd_file), ("fetch", cmd_fetch), ("spec", cmd_spec)):
+    sub.add_parser("list").set_defaults(fn=m.cmd_list)
+    for name, fn in (("file", m.cmd_file), ("fetch", m.cmd_fetch), ("spec", m.cmd_spec)):
         p = sub.add_parser(name)
         p.add_argument("--round", type=int, required=True)
         p.add_argument("slots", nargs="*")
@@ -296,8 +298,8 @@ def main(argv=None) -> int:
             p.add_argument("--fix"); p.add_argument("--from-run", help="refile this run's REGENs"); p.add_argument("--dry-run", action="store_true")
             p.add_argument("--cap", type=int, default=None, help="file only the first N")
             p.add_argument("--priority", type=int, default=40, help="lower is drawn sooner")
-    p = sub.add_parser("judge"); p.add_argument("--run-id", required=True); p.add_argument("slots", nargs="+"); p.set_defaults(fn=cmd_judge)
-    p = sub.add_parser("install"); p.add_argument("--dry-run", action="store_true"); p.add_argument("runs", nargs="+"); p.set_defaults(fn=cmd_install)
+    p = sub.add_parser("judge"); p.add_argument("--run-id", required=True); p.add_argument("slots", nargs="+"); p.set_defaults(fn=m.cmd_judge)
+    p = sub.add_parser("install"); p.add_argument("--dry-run", action="store_true"); p.add_argument("runs", nargs="+"); p.set_defaults(fn=m.cmd_install)
     a = ap.parse_args(argv)
     return a.fn(a)
 
