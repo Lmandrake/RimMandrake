@@ -172,7 +172,7 @@ def things(w):
                 b, m = undye(fit(s, 512, w=400, h=400), "head_male" if "Mask" in n else "war", FAM["war"]); save(n, b); m.save(t / f"{n}_m.png", optimize=True)
     if (w / "gen/item_mask2.png").exists():      # the first one did not match the worn mask
         b, m = undye(fit(whole(cells(g("item_mask2"), 1)[0]), 512, w=400, h=400), "head_male", FAM["war"]); save("ItemMaskB", b); m.save(t / "ItemMaskB_m.png", optimize=True)
-    if (t / "Head_MaleA_south.png").exists():
+    if (w / "gen/head_male.png").exists():
         s = cells(clean(Image.open(w / "gen/head_male.png")), 3)[0]; save("Icon", fit(s, 256, w=236, h=240))
     return "things", done
 
