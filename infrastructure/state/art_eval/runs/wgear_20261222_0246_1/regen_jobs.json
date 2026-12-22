@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Headbands_bandana_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Headbands_bandana",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a folded cloth bandana tied round the forehead, its knot and two short tails behind. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. Only the bandana is painted. All the space where the wearer would be is empty transparent background, and the face opening shows clean through; the game draws the wearer underneath.\n\nThe cloth band is one slim, narrow folded strip, and it has the same depth in every view. Its top edge and bottom edge sit at the same heights on the head in the front, side and rear views, so the three views read as one band turned round one head. The front view sets this depth.\n\nFront view, facing the viewer: a slim strip across the forehead, its lower edge just above the brow, with the upper forehead clear above it.\n\nSide view, seen from the side: the same slim strip, as narrow as in the front view, running level from the forehead to the back of the head. Its lower edge sits just above the brow, and the upper forehead is clear above it. The knot and two short tails sit at the back, and they are the only part taller than the strip.\n\nRear view, seen from behind: the same slim strip round the back of the head, with the knot and two short tails.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges where value and colour contrast carry the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0246_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Headbands/bandana"
+ },
+ {
+  "id": "arteval_wgear_Helmets_CombatHelmet_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Helmets_CombatHelmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a studded brimmed combat helmet with a sun peak, side plates and a chin strap, open at the face. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The helmet itself is the whole subject, on an empty transparent background. In the front view, one continuous, thick, fully opaque chin strap in darker grey runs unbroken from the left side plate to the right side plate, in a shallow curve under the chin opening, joined firmly to each plate. At the centre of the strap sits a complete buckle: a solid, filled rectangular metal clasp plate with crisp, fully painted edges, overlapping the strap on both sides. The face opening is a clear transparent window bounded by the brim above, the side plates left and right, and the solid top edge of the chin strap below; the game draws the wearer through this window. The strap and buckle are parts of the helmet, painted as solidly as the dome, and stay whole across the place where the wearer's chin and neck will be. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface neutral, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0246_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Helmets/CombatHelmet"
+ },
+ {
+  "id": "arteval_wgear_Sith_apprentice_hood_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_apprentice_hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a heavy cloth hood with a cloth mask over the nose and mouth, open at the eyes. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The garment alone is painted, on a transparent background, and the game draws the wearer underneath. The eye slit is the single see-through opening in the garment; everywhere else inside its silhouette is solid, fully opaque, continuous cloth. The hood is roomy and generous, slightly larger than the head it wraps, so the cloth encloses the whole head.\n\nFront view, eyes toward the viewer: the eye opening is one smooth horizontal slit, evenly shaped and tall enough for both eyes. Folded brow cloth comes down to the top of the slit and solidly covers the whole forehead. The mask is one whole piece of cloth with a continuous, gently curved top edge just below the eyes, covering the nose, cheeks, mouth and chin.\n\nSide view, facing right: one clean, open, smooth-edged eye slit, with the eye position sitting wholly inside it. The mask below is one unbroken piece of cloth whose top edge passes just under the eye. The brow fold and the front of the mask reach a little forward of where the forehead, nose and chin would be. The side and back of the hood are solid folded cloth from the crown all the way down to the lower hem, including the area behind the jaw.\n\nRear view, seen from behind: the back of the hood, solid heavy folded cloth from crown to hem.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0246_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/apprentice/hood"
+ }
+]

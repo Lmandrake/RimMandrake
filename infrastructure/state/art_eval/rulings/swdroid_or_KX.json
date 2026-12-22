@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_or_KX",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"Its tall, lanky silhouette, small domed head, long arms and matching views read clearly as a KX security droid and improve substantially on the old image.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

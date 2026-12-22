@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_or_GNK",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"It clearly reads as a GNK power droid and substantially improves on the old art, despite the side view retaining some frontal perspective.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

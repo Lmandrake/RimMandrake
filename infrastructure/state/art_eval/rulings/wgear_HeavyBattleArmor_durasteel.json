@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_HeavyBattleArmor_durasteel",
+ "pick": "keep",
+ "ruling": "{\"pick\":\"keep\",\"why\":\"Both rounds show a conspicuous dark neck opening in the rear view where a solid raised metal rim should cover it.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

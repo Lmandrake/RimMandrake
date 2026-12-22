@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_or_KX",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_or_KX_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_or_KX.json",
+ "pictures": {
+  "south.png": "63cee537967a63cd815bd22481f61caa670a9c41714410c4a9000a7c7fd0871e",
+  "east.png": "4777bbede325360670987f23f808ea00b658716d171d151c72f8b09d7a496841",
+  "north.png": "a80ad2a38cc1e0a18ede777d1fa4fe032d7799b8602f3cc3f7b7841433ef6d25"
+ }
+}

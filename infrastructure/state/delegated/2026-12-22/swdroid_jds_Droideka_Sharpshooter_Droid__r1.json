@@ -1,0 +1,80 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 33.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.42363199999999995
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 43.0
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 13.5,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1271168
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_jds_Droideka_Sharpshooter_Droid",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['F_INCONSISTENT', 'CANON_MISS', 'CANON_MISS', 'CANON_MISS']; polish []",
+  "gpt regen: unsettled ['K1', 'K3'], own blocking ['F_INCONSISTENT', 'CANON_MISS']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e09756d8c16a9f2e347104ce3e0468126a62745f613ba9fb3d89858f73b1fd30",
+  "east.png": "31e5e97cfd41a1fd7cea2bbb1a26657972e64059fc3325b1b16eaa4a73ac0711",
+  "north.png": "bbf4873e108e3ea6ca3102c4aa79ee691a6b1a158a5856f1d619b25c2e015728",
+  "assembled_1.png": "b6c0f8e2f15551745d82ea3080f32c11f8b413c0a8ee45c7dba562df770b784d",
+  "canon_pictures.png": "2ee948006a0f731592bc68ed35f4e97455afd902d2c3b1d629ac65e542ec3fa0",
+  "facings.png": "d5ab511cf445a8c327fcdbeca3648935215a18d522953adc04ded55577a50172"
+ },
+ "source_sha256": {
+  "south": "e09756d8c16a9f2e347104ce3e0468126a62745f613ba9fb3d89858f73b1fd30",
+  "east": "31e5e97cfd41a1fd7cea2bbb1a26657972e64059fc3325b1b16eaa4a73ac0711",
+  "north": "bbf4873e108e3ea6ca3102c4aa79ee691a6b1a158a5856f1d619b25c2e015728",
+  "assembled_1": "b6c0f8e2f15551745d82ea3080f32c11f8b413c0a8ee45c7dba562df770b784d",
+  "canon_pictures_wookieepedia_infobox_deployed": "0a7898f6037b1f4cbfa5376a032ce168a42ffb7d45faaeadb1e46448035a293e"
+ }
+}

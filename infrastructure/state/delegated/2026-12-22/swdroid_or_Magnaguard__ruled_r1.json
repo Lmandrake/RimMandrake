@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_or_Magnaguard",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_or_Magnaguard_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_or_Magnaguard.json",
+ "pictures": {
+  "south.png": "b0514badd24113597af7587eea161bf0e8a65458343f038468756d538b915fa2",
+  "east.png": "66e19a998b9c2110ab9ace778cb5e377a031ae9c0eb0760b584d0a849d660e4c",
+  "north.png": "54c8082fc273b78b2e8cc395f746489eb9dd33e655f3e467748a1105d75ec031"
+ }
+}

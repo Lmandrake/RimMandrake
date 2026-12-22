@@ -1,0 +1,72 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 28.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.41270199999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 37.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_jds_LR_57_Combat_Droid",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'STYLE_CARTOON']; polish ['DROID_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "6afba82530d02d50bf427dd62e4ea2481806e9f8f1ae4345d96aa53a35c8306f",
+  "east.png": "ff755bb5a8663c45263fbd4511d0f551a86ff62b89db39400237806ca4d1174a",
+  "north.png": "a43afe6dd7b2288857f7b07c1532ea6227f78530611e2cd82e11c88f9ee889fc",
+  "assembled_1.png": "426b12fe8766b2cc00b5a3d9400f56d2684bba61987c301582640d8e74d93c30",
+  "canon_pictures.png": "b2a86340fc65386d5c84b3aff0ef6c57c4d0e1324b508776eab83904c516256c",
+  "facings.png": "888e371c5b36bfcefaffa02c43143ba278104e3da6c381033989ec296390102a"
+ },
+ "source_sha256": {
+  "south": "6afba82530d02d50bf427dd62e4ea2481806e9f8f1ae4345d96aa53a35c8306f",
+  "east": "ff755bb5a8663c45263fbd4511d0f551a86ff62b89db39400237806ca4d1174a",
+  "north": "a43afe6dd7b2288857f7b07c1532ea6227f78530611e2cd82e11c88f9ee889fc",
+  "assembled_1": "426b12fe8766b2cc00b5a3d9400f56d2684bba61987c301582640d8e74d93c30",
+  "canon_pictures_wookieepedia_lr57_infobox": "0f58c9cc0d5bc10d351c4abc99cbe0ecf3bb1b04dfa0f9dc32c94346e56413de"
+ }
+}

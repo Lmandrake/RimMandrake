@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_or_B1A",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"The swept wings, blue thrusters, tan and orange plating, and spindly body clearly read as a B1-A and improve on the old art despite the exposed head and missing forearm blaster pod.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_or_Magnaguard",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"The domed head, red eyes, grille mouth and tattered cloak clearly read as a MagnaGuard across matching views and improve substantially on the old art despite the missing green chest marking.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

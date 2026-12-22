@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_swdroid_jds_B2_Super_Battle_Droid_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_B2_Super_Battle_Droid",
+  "prompt": "A RimWorld droid sprite of a B2 super battle droid: a hulking upright robot with enormous rounded armoured shoulders about twice as wide as its waist and a smooth broad chest shell. The head is a small smooth silver-grey dome fused into the top of the chest shell, its lower half buried in the armour, with the collar metal closed tightly around it and one narrow vertical plate on its front as its only facial detail. The head is tiny, a low dome about a tenth of the whole height and much narrower than one shoulder. The dome, shoulder yoke and chest read as one continuous armoured mass, with the shoulders rising high on both sides of the dome. Seen from the side, the head is a low rounded bump rising straight out of the high shoulder armour, its front edge carrying the narrow vertical plate. The arms are as thick as tree trunks and end in blunt wrist blasters. Below the chest is a darker ribbed midriff, and below that are sturdy jointed legs, slimmer than the arms. The plating is dull silver-grey, with one red sensor dot on the shoulder. The whole robot alone, from the top of its shoulders and head to its feet, standing still with its arms at its sides and its hands empty. It has a compact, stout RimWorld build with short legs and a few big simple shapes that read at small size; the massive shoulders and chest dominate the silhouette. It is centred, every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_1",
+  "module": "droid",
+  "target_texpath": "JDS/Things/B2_Super_Battle_Droid"
+ },
+ {
+  "id": "arteval_swdroid_jds_BX_Commando_Droids_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_BX_Commando_Droids",
+  "prompt": "A RimWorld droid sprite: a BX commando droid, a slim athletic humanoid robot with a smooth compact rounded head on a short neck, two small round glowing white eyes, a flat armoured chest plate, a ribbed segmented belly and straight legs, in near-black plating, with worn copper-orange bands at the shoulder, elbow and knee joints and one small red dot on the chest. The arms are a defining feature. Below each elbow the forearm is a thin skeletal mechanism: two slender bare metal rods, like pistons, with a narrow open slot between them, the whole forearm about one third as wide as the armoured upper arm. Each forearm narrows to a small wrist pivot and ends in a robotic claw of exactly three long, pointed, jointed metal fingers, spread apart so that all three read as separate sharp prongs. The claws are slightly oversized so they stay clear at small size. Both arms are built this way, whichever side the robot is seen from. The rods and claws are a worn dark gunmetal, a little lighter than the near-black plating, so they stand out clearly. The whole robot alone, from the top of its head to its feet, standing still, its arms hanging down and held slightly out from its hips so that open space shows between each thin forearm and the body, its claws empty. It has the compact proportions of a RimWorld pawn: the head is large, about a quarter of its whole height, the torso is compact, and the legs are short and sturdy, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_1",
+  "module": "droid",
+  "target_texpath": "JDS/Things/BX_Commando_Droids"
+ }
+]

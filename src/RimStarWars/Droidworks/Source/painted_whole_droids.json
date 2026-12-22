@@ -1,5 +1,11 @@
 {
+ "JDS/Things/B2_Super_Battle_Droid": "colour",
+ "JDS/Things/BX_Commando_Droids": "colour",
+ "JDS/Things/DSD1_Dwarf_Spider_Droid": "colour",
+ "JDS/Things/Demolition_Droid": "colour",
  "JDS/Things/Droideka_Droid": "colour",
+ "JDS/Things/IG-100_MagnaGuards": "colour",
+ "JDS/Things/LR-57_Combat_Droid": "colour",
  "KotOR/Droid/AssaultMk1/AssaultMk1": "tinted",
  "KotOR/Droid/AssaultMk4/AssaultMk4": "tinted",
  "KotOR/Droid/DevWD/DevWD_body": "tinted",
@@ -8,7 +14,16 @@
  "KotOR/Droid/KM1MD/KM1MD": "tinted",
  "KotOR/Droid/MPDMk1/MPDMk1": "colour",
  "KotOR/Droid/SentWD/SentWD_body": "colour",
+ "OuterRim/Droid/B1A/Body/Naked_Male": "colour",
+ "OuterRim/Droid/B2/Body/Naked_Male": "colour",
+ "OuterRim/Droid/BX/Body/Naked_Male": "colour",
  "OuterRim/Droid/DUM": "colour",
+ "OuterRim/Droid/Droideka/Droideka": "colour",
+ "OuterRim/Droid/GNK": "colour",
+ "OuterRim/Droid/ImperialLabor/Body/Naked_Male": "colour",
+ "OuterRim/Droid/KX/Body/Naked_Male": "colour",
  "OuterRim/Droid/MSE": "colour",
- "OuterRim/Droid/Protocol/Body/Naked_Male": "tinted"
+ "OuterRim/Droid/Magnaguard/Body/Naked_Male": "colour",
+ "OuterRim/Droid/Protocol/Body/Naked_Male": "tinted",
+ "OuterRim/Droid/SalvageAssist": "tinted"
 }

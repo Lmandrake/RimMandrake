@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_swdroid_or_FX7_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_FX7",
+  "prompt": "A RimWorld droid sprite: an FX-7 medical droid: a legless upright cylinder of a robot standing on a wide flared round base, dense vertical ribs of folded arms round its lower body, banded rings near the top, a small domed sensor cap, and one long jointed instrument arm with a claw reaching out at its side, in steel blue-grey plating with darker ribs. The whole robot alone, from the top of its sensor cap to the bottom of its round base, standing still, the ribbed arms folded flat against the drum, the one instrument arm extended with its claw empty. It has the compact proportions of a RimWorld pawn: a large sensor head, a stout drum body and a broad base, with few big simple shapes that read at small size.\n\nThe instrument arm is one fixed part on one side of the body and turns with the body. Every view shows all of it: shoulder joint, linkage segments and claw, at the same height and length, reaching clearly past the edge of the drum.\n\nFront view, lens toward the viewer: the lens, neck windows and socket panel are centred on the body, and the instrument arm reaches out at the image right.\n\nSide view, the droid facing the right of the image in a true 90-degree profile: the main lens protrudes from the right-hand rim of the sensor collar, the neck windows and socket panel are seen edge-on at the right-hand edge of the body, and smooth side plating and ribs fill the middle of the collar, neck and drum facing the camera. The instrument arm reaches forward, past the right-hand edge of the drum, with its claw in clear view.\n\nRear view, seen from behind: plain back plating, banded rings and ribs, and the whole instrument arm with its linkage and claw reaching out well past the side of the drum at the image left.\n\nIt is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_EAST_NOT_PROFILE, F_INCONSISTENT, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0246_1",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/FX7"
+ },
+ {
+  "id": "arteval_swdroid_or_Magnaguard_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_Magnaguard",
+  "prompt": "A RimWorld droid sprite: an IG-100 MagnaGuard: a tall lean humanoid bodyguard robot with a domed helmet-like head, two large round glowing red eyes, a ribbed vertical grille for a mouth, rounded shoulder pads, a narrow waist with exposed cables, splayed hoof-like feet, and a heavy tattered cloak with a half hood that hangs from its shoulders to its knees, in pale alabaster-grey plates over dark blue-grey joints, a dusty brown-grey cloak with worn green stripes on its shoulders. The cloak hangs open at the front, so the pale chest panel is fully exposed. The upper chest plate carries a small, worn green painted marking, a single solid simple shape in a clear muted green that stands out against the pale metal and reads at small size. Directly below this green marking, in the middle of the chest, sits a small round red light. The whole robot alone, seen from the front with its eyes toward the viewer, from the top of its head to its feet, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: its head is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0246_1",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/Magnaguard/Body/Naked_Male"
+ }
+]

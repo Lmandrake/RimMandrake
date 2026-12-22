@@ -1,0 +1,80 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 35.4,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.43035080000000003
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 47.1
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 18.3,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1367548
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_jds_ST_Super_Tactical_Droid",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['CANON_MISS', 'CANON_MISS', 'CANON_MISS', 'CANON_MISS', 'CANON_MISS']; polish []",
+  "gpt regen: unsettled ['K1', 'K2', 'K3', 'K4'], own blocking ['CANON_MISS', 'CANON_MISS', 'CANON_MISS', 'CANON_MISS']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "0bee7c3a192e475de8a88f9f0875f635fed9394980d0aa14fe46f208f4d5ae94",
+  "east.png": "d1d47ebb6aca72e509d1e5e8a4f01cff0a0e315199963b677c23e0b50768d5f5",
+  "north.png": "e61066083606d7532a4268f00a7890342c450454d8bf93ffb810a52e51082872",
+  "assembled_1.png": "01baf57eaa96a141cfd358120adde7a5f3e36a8c23d0dbc87fe826286df841fc",
+  "canon_pictures.png": "f976aad3c64a9707fc08667cd2f00fc506b2352c31cc1887255b842f7ff8bb8b",
+  "facings.png": "f295a1d1e9b64f80dd9744bfc083b64f40e21b2a218f109f76ee6a44667da5ed"
+ },
+ "source_sha256": {
+  "south": "0bee7c3a192e475de8a88f9f0875f635fed9394980d0aa14fe46f208f4d5ae94",
+  "east": "d1d47ebb6aca72e509d1e5e8a4f01cff0a0e315199963b677c23e0b50768d5f5",
+  "north": "e61066083606d7532a4268f00a7890342c450454d8bf93ffb810a52e51082872",
+  "assembled_1": "01baf57eaa96a141cfd358120adde7a5f3e36a8c23d0dbc87fe826286df841fc",
+  "canon_pictures_wookieepedia_std_kraken": "b132e318ae9627643ed886f896b4a3e4b4257107ea53b7db7381b424ecdf46da"
+ }
+}

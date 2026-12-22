@@ -96,12 +96,19 @@ def main() -> int:
         (q / "failed" / "no.json").write_text("{}")
         (q / "failed" / "no.manifest.json").write_text(json.dumps({"worker_status": "worker_error", "worker_self_report": {
             "note": "Your request was rejected by the safety system."}}))
-        (q / "_requeued_manifests" / "again.manifest.json").write_text("{}")
+        for j in ("again", "no"):       # both had their second try; the refusal is still named
+            (q / "_requeued_manifests" / f"{j}.manifest.json").write_text("{}")
         out = subprocess.run([sys.executable, "-c", R.REQUEUE, td, "cut", "again", "ban", "no", "gone"], capture_output=True, text=True)
         check("a drawing that failed without a picture is asked for once more, never twice, never over a ban or a refusal",
               out.stdout.split() == ["cut", "REFUSED:no"] and [x.name for x in (q / "pending").iterdir()] == ["cut.json"]
               and (q / "_requeued_manifests" / "cut.manifest.json").is_file()
               and (q / "failed" / "again.json").is_file() and (q / "failed" / "ban.json").is_file(), out)
+    # the image service refused a round: the set never waits for it, it goes to a ruling over what is drawn
+    two = {"d": {1: ["d1"], 2: ["d2"], 3: ["d3"]}, "e": {1: ["e1"], 2: ["e2"], 3: ["e3"]}, "f": {1: ["f1"], 2: ["f2"], 3: ["f3"]}}
+    back = {("d", 1): dict(decision="REGEN", at="1", run="r")}
+    got = R.plan(two, back, {"d1", "f1"}, {"d1", "d2", "e1", "f1", "f2"}, denied={"d2", "e1", "f2"})
+    check("a set whose next round the image service refused goes to a ruling", got[2] == ["d", "e"] and not got[1], got)
+    check("and a round that is drawn is judged first", got[0] == [("f", 1)], got)
     got = R.plan(ids, said, drawn, drawn | {"c_v2"})
     check("rounds: judge the new drawings, refile the refused once, list the escalated",
           got[:3] == ([("a", 1), ("e", 2)], [("b", 2, "run1")], ["f", "g"]), got)

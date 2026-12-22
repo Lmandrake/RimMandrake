@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_or_GNK",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_or_GNK_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_or_GNK.json",
+ "pictures": {
+  "south.png": "cb07c4bf8d7a2204cc94562cfff0b6f071ad272a47cd5a9fd3e6e91734bc179e",
+  "east.png": "330afa1dcac3a911e7530a1c05821176ceec5eb102eff5e1fad1b070a5080d8d",
+  "north.png": "ac517763b7e5a2ce23cc9f5a4b109b4b131266330f1c619b48eee8dc7cf07901"
+ }
+}

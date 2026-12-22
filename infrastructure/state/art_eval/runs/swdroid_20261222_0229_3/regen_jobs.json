@@ -1,0 +1,78 @@
+[
+ {
+  "id": "arteval_swdroid_jds_ST_Super_Tactical_Droid_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_ST_Super_Tactical_Droid",
+  "prompt": "A RimWorld droid sprite: a super tactical droid, a tall athletic armoured humanoid robot. Its head is a compact rounded mechanical droid skull, smooth and close-fitting, only slightly wider than its face, sitting low between high shoulder plates. A short brow hood sits close over a tall narrow faceted pale grey faceplate. Three large glowing amber eyes, each in a dark socket, form an upright triangle: two set wide apart and lower on the faceplate, and the third above and midway between them on the brow. It has big domed shoulder joints and a broad flat chest plate. Below the chest plate, a central breastbone of pale grey vertical machined ribs, upright and side by side, runs down to a narrow waist. Its limbs are thin and jointed. Each leg ends in an exposed pale grey ankle joint on a low, flat, wide, splayed metal foot pad, thin as a plate, with broad spread toe segments. It wears blue-grey armour plates over pale grey joints, with a thin worn gold trim.\n\nThe front view shows the faceplate and all three amber eyes toward the viewer. The side view shows a small rounded skull with the short brow just overhanging the upright faceplate, and a low flat foot pad reaching forward from a bare ankle joint. The rear view, seen from behind, shows the smooth rounded back of the skull, the back plates, and the flat foot pads below bare ankle joints.\n\nThe whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: a stout torso, short sturdy legs, and a readable rounded head about a quarter of its whole height, narrow compared with the broad shoulders, in few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_3",
+  "module": "droid",
+  "target_texpath": "JDS/Things/ST_Super_Tactical_Droid"
+ },
+ {
+  "id": "arteval_swdroid_jds_T1_Tactical_Droid_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_T1_Tactical_Droid",
+  "prompt": "A RimWorld droid sprite: a T-series tactical droid, a gaunt boxy humanoid robot in weathered tan-bone and dark blue-grey metal.\n\nHead: a low, flat-topped, angular helmet, wider than it is tall and about half as wide as the shoulders, built from flat facets with crisp corners. A short brim sits tight around a broad goggle-like visor band that fills most of the front of the head, and the brim ends just past the cheeks. Two pale glowing horizontal slit eyes shine from inside the visor. The face plate is weathered tan-bone. A short exposed piston neck joins the head to the body.\n\nTorso: square tan-bone shoulder plates with large round joint hubs, over a short, shallow dark blue-grey chest plate. The whole belly, from the lower edge of that chest plate down to the hip skirt, is one large near-black rectangular grille as wide as the torso, with five bold vertical slats separated by clearly lighter blue-grey edges. This grille is the biggest and most striking shape on the body. The grille block stands proud of the body, so from the side it projects at the front of the belly.\n\nHips and legs: a skirt of weathered tan-bone hip plates hanging entirely below the grille. Short, sturdy legs, narrow at the knee and flaring wide at the shin. Each tan shin plate carries a large, clearly visible patch of blue-grey wear on its lower front, with blue-grey streaks running down the tan paint. The feet are flat and splayed, each with three broad metal toes spread apart.\n\nThe whole robot alone, from the top of its head to its toes, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn, with a stout body and few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, CANON_MISS, CANON_MISS, DESC_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_3",
+  "module": "droid",
+  "target_texpath": "JDS/Things/T1_Tactical_Droid"
+ },
+ {
+  "id": "arteval_swdroid_kotor_GOTO_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_GOTO",
+  "prompt": "A RimWorld droid sprite: the G0-T0 droid: a floating metal sphere as big as a person's torso with a fine ribbed band round its middle, one round glowing red lens in a recessed dish at the front, a thin hooked whip antenna, a small boxy sensor pod on a stalk near the top, and two small folded blaster arms at its sides, in satin black plating with thin dark steel edges. The whole droid alone, from the tip of its antenna to the underside of its sphere, hovering still with its two small blaster arms folded at its sides. The large round sphere is the whole body, with a smooth rounded underside and open transparent space below it, built from a few big simple shapes that read at small size. Placement is the same in every view: the centre of the sphere sits exactly at the horizontal middle of the canvas, halfway between the left and right edges. In the front view, the side view and the rear view the sphere has the same size, sits at the same height and stays on that same centre point, so the droid turns in place around its own vertical axis. The sphere alone sets the centring, and the antenna, sensor pod, lens dish and blaster arms extend outward from it. Every part is inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_3",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/GOTO/GOTO"
+ },
+ {
+  "id": "arteval_swdroid_or_B1A_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_B1A",
+  "prompt": "A RimWorld droid sprite: a B1-A air battle droid, a spindly humanoid robot. The upper body is one wide flared trapezoidal shoulder yoke, by far the broadest and heaviest shape of the whole figure, at least twice as wide as the chest, widening toward its top. The small upright oval head, with a blunt, smooth, rounded face and two dark eye slits, sits sunk deep inside the front opening of the yoke. The top rim of the yoke rises higher than the crown of the head and wraps around its sides like a hood, in front, side and rear views. Two long swept blade-like wings rise from the yoke past its shoulders. Each wing root carries a pair of small round glowing blue-white thruster nozzles set side by side, four nozzles in total, and the rear view shows all four clearly, two on the left and two on the right. Below the yoke are a narrow chest, a thin waist and thin double-jointed legs. The robot's own right forearm carries a chunky tan and rust-orange blaster pod built into the arm, clearly thicker than the other forearm, with a large round glowing blue lens. The pod is on that same arm in every view: on the viewer's left in the front view, on the viewer's right in the rear view, and on the near arm in a side view facing right, where the pod and lens show at full size. The rear view shows the back of the yoke, the wings and the four thrusters, with the head hidden inside the yoke. Tan-beige plating with rust-orange accent panels on the shoulder yoke and on the leading edges of the wings. The whole robot alone, from the top of the yoke to its feet, standing still with its arms at its sides and its hands empty. The figure is built from a few big simple shapes that read at small size: the broad yoke, the wings, the forearm pod and the slender legs, with the legs painted solid enough to stay visible. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges with value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, CANON_MISS, CANON_MISS, DESC_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_3",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/B1A/Body/Naked_Male"
+ }
+]

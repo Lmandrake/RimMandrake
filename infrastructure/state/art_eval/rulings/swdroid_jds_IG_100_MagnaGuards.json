@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_jds_IG_100_MagnaGuards",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"The matching views clearly read as a cloaked MagnaGuard and improve on the old art, while the missing green chest emblem is minor at RimWorld size.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

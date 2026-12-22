@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_swdroid_or_KX_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_KX",
+  "prompt": "A RimWorld droid sprite: an original security droid, a gangly humanoid robot with a broad flat-topped shoulder yoke with squared, bevelled corners over a narrow skeletal torso, and a rounded rectangular lantern-shaped head on a short ribbed neck. Its face is a single narrow horizontal pale visor slit above a smooth solid chin plate. Its arms hang past its knees and end in long thin fingers. Its legs have ringed joints and flat feet. It is built of matte charcoal-black plating with grey scuffs. A thin gold arc runs across the shoulder yoke, and the yoke carries one small round badge: a pale grey-white disc with a single dark keyhole shape in its centre, stencilled in worn paint. From every viewing side the yoke shows that same single round badge, sitting flat on the plate and turning with the body. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: the head is large, about a quarter of its whole height, the body is compact and the legs are short and sturdy, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges with value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0246_5",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/KX/Body/Naked_Male"
+ }
+]

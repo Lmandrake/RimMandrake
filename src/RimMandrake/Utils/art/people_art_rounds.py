@@ -54,12 +54,12 @@ q, ids = sys.argv[1], sys.argv[2:]
 for i in ids:
     f, m, kept = (os.path.join(q, d, i + e) for d, e in (("failed", ".json"), ("failed", ".manifest.json"),
                                                          ("_requeued_manifests", ".manifest.json")))
-    if not (os.path.isfile(f) and os.path.isfile(m)) or os.path.exists(kept):
+    if not (os.path.isfile(f) and os.path.isfile(m)):
         continue
     d = json.load(open(m))
     if "safety system" in str((d.get("worker_self_report") or {}).get("note")):
         print("REFUSED:" + i)
-    elif d.get("worker_status") in ("worker_error", "rate_limited", "worker_reported_fail"):
+    elif not os.path.exists(kept) and d.get("worker_status") in ("worker_error", "rate_limited", "worker_reported_fail"):
         os.rename(m, kept)
         os.rename(f, os.path.join(q, "pending", i + ".json"))
         print(i)
@@ -104,10 +104,12 @@ def verdicts(runs: Path) -> dict:
     return out
 
 
-def plan(subjects: dict, said: dict, drawn: set, filed: set, refused: set = frozenset()) -> tuple[list, list, list, list]:
+def plan(subjects: dict, said: dict, drawn: set, filed: set, refused: set = frozenset(),
+         denied: set = frozenset()) -> tuple[list, list, list, list]:
     """(to judge [(subject, round)], to refile [(subject, next round, run)], escalated [subject], accepted by an earlier run
     and still not installed [(subject, run)]).
-    subjects {subject: {round: [job ids]}}; drawn = job ids whose picture is here; filed = job ids the queue knows."""
+    subjects {subject: {round: [job ids]}}; drawn = job ids whose picture is here; filed = job ids the queue knows;
+    denied = job ids the image service refused: their set is ruled on with what it has."""
     judge, refile, stuck, waiting = [], [], [], []
     for subj, ids in subjects.items():
         done = {n: said[(subj, n)] for n in ids if (subj, n) in said and said[(subj, n)].get("decision") in VERDICTS}
@@ -117,9 +119,11 @@ def plan(subjects: dict, said: dict, drawn: set, filed: set, refused: set = froz
         n = max((n for n, i in ids.items() if all(j in drawn for j in i)), default=0)
         last = max(done, default=0)
         newer_filed = any(j in filed for k in ids if k > n for j in ids[k])
-        if n > last and (subj, n) not in refused and not newer_filed:
+        if n > last and (subj, n) not in refused and (not newer_filed or any(j in denied for i in ids.values() for j in i)):
             judge.append((subj, n))
         elif n > last and (subj, n) in refused and n + 1 not in ids:
+            stuck.append(subj)
+        elif any(j in denied for i in ids.values() for j in i):
             stuck.append(subj)
         elif last and (done[last]["decision"] == "ESCALATE" or last + 1 not in ids):     # the last round is spent
             stuck.append(subj)
@@ -131,12 +135,15 @@ def plan(subjects: dict, said: dict, drawn: set, filed: set, refused: set = froz
 def ready(kind: Kind) -> tuple[list, list, list, list]:
     subjects = {kind.subject(s): {n: kind.ids(s, n) for n in ROUNDS} for s in kind.sets()}
     every = [j for r in subjects.values() for i in r.values() for j in i]
-    states = {}
+    states, denied = {}, set()
     for k in range(0, len(every), 1000):        # the ids travel on one ssh command line
         states.update(D.queue_states(every[k:k + 1000]))
     if lost := [j for j, st in states.items() if st == "failed"]:
         r = D.remote("python3 - " + " ".join([D.REMOTE_QUEUE, *lost]), REQUEUE)
-        print(f"  {kind.name}: {len(lost)} failed drawing(s), asked for again: {r.stdout.split() or r.stderr.strip()[-200:]}")
+        denied = {x[8:] for x in r.stdout.split() if x.startswith("REFUSED:")}
+        again = [x for x in r.stdout.split() if not x.startswith("REFUSED:")]
+        print(f"  {kind.name}: {len(lost)} failed drawing(s); asked for again {again}; refused by the image service "
+              f"{sorted(denied)} {r.stderr.strip()[-200:]}")
     here = {p.stem for p in (kind.folder() / "renders").glob("*.png")}
     for n in ROUNDS:
         if any(states[j] == "done" and j not in here for r in subjects.values() for j in r[n]):
@@ -144,7 +151,7 @@ def ready(kind: Kind) -> tuple[list, list, list, list]:
     here = {p.stem for p in (kind.folder() / "renders").glob("*.png")}
     refused = {(m.group(1), int(m.group(2))) for p in (kind.folder() / "specs").glob("*.refused")
                if (m := re.fullmatch(r"(.+)\.r(\d+)", p.stem))}
-    return plan(subjects, verdicts(D.RUNS), here, {j for j, st in states.items() if st != "absent"}, refused)
+    return plan(subjects, verdicts(D.RUNS), here, {j for j, st in states.items() if st != "absent"}, refused, denied)
 
 
 def _run_tool(kind: Kind, *args) -> tuple[int, str]:

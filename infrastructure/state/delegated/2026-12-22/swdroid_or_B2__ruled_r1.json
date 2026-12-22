@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_or_B2",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_or_B2_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_or_B2.json",
+ "pictures": {
+  "south.png": "2e10258bfe0744059c11af5c848d654c9b33956a6ba8300684aee7604df7e6b6",
+  "east.png": "de82c10c1251e0d4f2677334c431c65d908ae8e9987b884183faa660088a570d",
+  "north.png": "11c82ec63ed979be2e9693b78d486d39bb3cd48f325ebbf089d9fd2261f910d0"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 26.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40597700000000003
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.3
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 14.1,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1278128
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_jds_B2_Super_Battle_Droid",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'CANON_MISS']; polish []",
+  "gpt regen: unsettled ['K1'], own blocking ['CANON_MISS']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "413c60260a4b1a5bd81b55399af4674a0514591bf22d08642b7e53f528ff616e",
+  "east.png": "7df1d31f4f265b60630d33ac8c9f6684083d6b1c10ce8571c728001602c865da",
+  "north.png": "526f339fa6ad54b0f3a7300b658a822b814a671a7901a37740d31577cb024eb6",
+  "assembled_1.png": "668671dbf5dcdb579ee28a2e3ef4c1d45ff0edbae69954eab2efd706c1211c0a",
+  "canon_pictures.png": "6a1f2c78025f1b7f390e0ef229b08d78f79ccc673eeefdc51ad79b1b2c3ac744",
+  "facings.png": "c763d73bba18053f922d799171a4b82de7c970fd1139980bbdfe03bb53d91816"
+ },
+ "source_sha256": {
+  "south": "413c60260a4b1a5bd81b55399af4674a0514591bf22d08642b7e53f528ff616e",
+  "east": "7df1d31f4f265b60630d33ac8c9f6684083d6b1c10ce8571c728001602c865da",
+  "north": "526f339fa6ad54b0f3a7300b658a822b814a671a7901a37740d31577cb024eb6",
+  "assembled_1": "668671dbf5dcdb579ee28a2e3ef4c1d45ff0edbae69954eab2efd706c1211c0a",
+  "canon_pictures_wookieepedia_infobox": "1724f64447a997050863283f6abb5dca5d091a31731c2a32ec00081714dbbfdf"
+ }
+}

@@ -10,33 +10,8 @@
     <gender>None</gender>
   </HeadTypeDef>
   <HeadTypeDef>
-    <defName>RSW_DW_HeadType_OuterRim_BattleDroidAdvanced</defName>
-    <graphicPath>OuterRim/Droid/B1A/Head/Head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_OuterRim_CommandoDroid</defName>
-    <graphicPath>OuterRim/Droid/BX/Head/Head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
     <defName>RSW_DW_HeadType_OuterRim_HKDroid</defName>
     <graphicPath>OuterRim/Droid/HK/Head/Head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_OuterRim_ImperialLaborDroid</defName>
-    <graphicPath>OuterRim/Droid/ImperialLabor/Head/Head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_OuterRim_KXSecurityDroid</defName>
-    <graphicPath>OuterRim/Droid/KX/Head/Head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_OuterRim_MagnaGuardDroid</defName>
-    <graphicPath>OuterRim/Droid/Magnaguard/Head/Head</graphicPath>
     <gender>None</gender>
   </HeadTypeDef>
   <HeadTypeDef>
@@ -117,18 +92,15 @@
     </statBases>
     <alienRace>
       <graphicPaths>
-        <skinShader>CutoutComplex</skinShader>
+        <skinShader>Cutout</skinShader>
         <body>
           <path>OuterRim/Droid/B1A/Body/Naked_Male</path>
         </body>
-        <head>
-          <path>OuterRim/Droid/B1A/Head/Head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_OuterRim_BattleDroidAdvanced</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Male</li>
@@ -140,18 +112,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(146,148,172,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(65,107,127,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>
@@ -171,18 +135,15 @@
     </statBases>
     <alienRace>
       <graphicPaths>
-        <skinShader>CutoutComplex</skinShader>
+        <skinShader>Cutout</skinShader>
         <body>
           <path>OuterRim/Droid/BX/Body/Naked_Male</path>
         </body>
-        <head>
-          <path>OuterRim/Droid/BX/Head/Head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_OuterRim_CommandoDroid</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Male</li>
@@ -194,18 +155,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(99,96,90,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(99,96,90,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>
@@ -286,18 +239,15 @@
     </statBases>
     <alienRace>
       <graphicPaths>
-        <skinShader>CutoutComplex</skinShader>
+        <skinShader>Cutout</skinShader>
         <body>
           <path>OuterRim/Droid/ImperialLabor/Body/Naked_Male</path>
         </body>
-        <head>
-          <path>OuterRim/Droid/ImperialLabor/Head/Head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_OuterRim_ImperialLaborDroid</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Male</li>
@@ -309,18 +259,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(45,45,45,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(173,151,95,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>
@@ -340,18 +282,15 @@
     </statBases>
     <alienRace>
       <graphicPaths>
-        <skinShader>CutoutComplex</skinShader>
+        <skinShader>Cutout</skinShader>
         <body>
           <path>OuterRim/Droid/KX/Body/Naked_Male</path>
         </body>
-        <head>
-          <path>OuterRim/Droid/KX/Head/Head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_OuterRim_KXSecurityDroid</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Male</li>
@@ -363,18 +302,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(20,20,20,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(20,20,20,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>
@@ -390,18 +321,15 @@
     </statBases>
     <alienRace>
       <graphicPaths>
-        <skinShader>CutoutComplex</skinShader>
+        <skinShader>Cutout</skinShader>
         <body>
           <path>OuterRim/Droid/Magnaguard/Body/Naked_Male</path>
         </body>
-        <head>
-          <path>OuterRim/Droid/Magnaguard/Head/Head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_OuterRim_MagnaGuardDroid</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Male</li>
@@ -413,18 +341,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(207,195,214,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(207,195,214,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>
@@ -521,7 +441,7 @@
     </statBases>
     <alienRace>
       <graphicPaths>
-        <skinShader>CutoutComplex</skinShader>
+        <skinShader>Cutout</skinShader>
         <body>
           <path>OuterRim/Droid/B2/Body/Naked_Male</path>
         </body>
@@ -541,18 +461,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(102,112,129,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(102,112,129,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>
@@ -851,18 +763,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(138,74,52,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(138,74,52,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>
@@ -994,18 +898,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(138,136,125,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(138,136,125,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>

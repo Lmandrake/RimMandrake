@@ -1,0 +1,80 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 29.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40924000000000005
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 39.8
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 16.9,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1318308
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_or_FX7",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_INCONSISTENT', 'F_EAST_NOT_PROFILE']; polish []",
+  "gpt regen: unsettled ['K1', 'K2'], own blocking ['F_INCONSISTENT', 'F_EAST_NOT_PROFILE']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5c48fb3c9ebe7fac7d722a347fbe2e7ec4e805f831d0a7902fb801b41c84d34f",
+  "east.png": "9c552441bae8c31acd5d5f91a6b29538d3f3765bb239e225157c2ce26d6f5f8d",
+  "north.png": "226ec4ee39c6d0f44944470ed1dc138b234bd69ce899a03548ebd1ab9b0fc546",
+  "assembled_1.png": "6f579b6620b443bc6e36ee26cf4394b88d67c7190d287737d090c2171b50fb73",
+  "canon_pictures.png": "7f5a6663dc0fa57b7f630d6cee8bc3362d01086add8ed01fb16de3f846b03d86",
+  "facings.png": "669b6ecec2d6277bfb2b1f094dbf88825ddb55dbd98a1ea4a4adabb04b6ce86d"
+ },
+ "source_sha256": {
+  "south": "5c48fb3c9ebe7fac7d722a347fbe2e7ec4e805f831d0a7902fb801b41c84d34f",
+  "east": "9c552441bae8c31acd5d5f91a6b29538d3f3765bb239e225157c2ce26d6f5f8d",
+  "north": "226ec4ee39c6d0f44944470ed1dc138b234bd69ce899a03548ebd1ab9b0fc546",
+  "assembled_1": "6f579b6620b443bc6e36ee26cf4394b88d67c7190d287737d090c2171b50fb73",
+  "canon_pictures_wookieepedia_fx9_series_infobox": "46cb6f97ea434048d9f885486ecce31457c6cab63ca2604fdce6a188cc803007"
+ }
+}

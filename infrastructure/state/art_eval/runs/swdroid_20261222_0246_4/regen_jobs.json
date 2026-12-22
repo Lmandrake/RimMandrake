@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_swdroid_jds_AQ_Battle_Droid_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_AQ_Battle_Droid",
+  "prompt": "A RimWorld droid sprite: an AQ-series aquatic battle droid: a tall lean two-legged robot with a very wide swept shoulder yoke like a manta's fins reaching well past its body on both sides, an angular swept hood over the shoulders, a small angular head recessed between the shoulders with a glowing red visor slit, a narrow tapering segmented torso, thin arms with a small wrist cannon, and long legs with large splayed fin feet, in pale grey-white plating with teal blue-green accent panels and trim, dark gunmetal joints. The yoke and hood are the droid's defining broad shape and keep one fixed physical size from every side. The front view and the rear view share the same silhouette at the same scale: the same very wide yoke span, the two yoke tips reaching equally far out past the arms, the same hood width (a little under three fifths of the yoke span), the same overall height, and legs and feet of the same size. The rear view, seen from behind, shows the back surfaces of the full-width yoke and of the angular swept hood, painted with grey-white plating and teal panels, with the back of the segmented torso below. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and empty hands. It has the compact proportions of a RimWorld pawn: whatever head it has is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0246_4",
+  "module": "droid",
+  "target_texpath": "JDS/Things/AQ_Battle_Droid"
+ },
+ {
+  "id": "arteval_swdroid_jds_Droideka_Sharpshooter_Droid_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_Droideka_Sharpshooter_Droid",
+  "prompt": "A RimWorld droid sprite: a sharpshooter droideka standing deployed: a flat crescent-shaped back shield, a small head that is a horizontal bar with two large glowing red eyes, a segmented spine, a round ball of a lower body, one long thin sniper cannon held forward, and three thin splayed claw-footed legs, in pale green-grey plating with worn yellow trim and dark steel joints. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and nothing in its hands. It has the compact proportions of a RimWorld pawn: whatever head it has is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted transitions inside the shape, soft light from the upper left. Value and colour contrast carry the silhouette. The silhouette ends crisply where the painted metal ends, and every pixel outside it is fully transparent. The highlights on the back shield are matte strokes of pale green-grey paint that sit well inside the shield. In the side view, the shield's upper-left rim is a slightly deeper mid-tone of the plating, sharp and clean against the transparency. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: ALPHA_HALO, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0246_4",
+  "module": "droid",
+  "target_texpath": "JDS/Things/Droideka_Sharpshooter_Droid"
+ }
+]

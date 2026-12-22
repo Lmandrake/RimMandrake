@@ -1,0 +1,65 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39938379999999996
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_jds_BX_Commando_Droids",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "853ded651de027f3448281bc6f9496f3035150727c3a3b33c762b61dcf5a4cc8",
+  "east.png": "e0427717a25086b1d59867199a32424fc92f96ff5604d3f2c2cef63727214486",
+  "north.png": "27ae6cdedb7995812e2118fe741f0d6375ec578856365dc9ca40d6da758442c1",
+  "assembled_1.png": "79b01e8a9de475c65bfbe7bda7a3202ef07dd26df688d43237c62b26ae092e53",
+  "canon_pictures.png": "f979d99c77acde729bffb00ed245d71ea11ee229983be4b2b20f2c8ce39a9fa0",
+  "facings.png": "706a797a192189a60af156d17069a8c54a4105d16521f632c42165c53b77613f"
+ },
+ "source_sha256": {
+  "south": "853ded651de027f3448281bc6f9496f3035150727c3a3b33c762b61dcf5a4cc8",
+  "east": "e0427717a25086b1d59867199a32424fc92f96ff5604d3f2c2cef63727214486",
+  "north": "27ae6cdedb7995812e2118fe741f0d6375ec578856365dc9ca40d6da758442c1",
+  "assembled_1": "79b01e8a9de475c65bfbe7bda7a3202ef07dd26df688d43237c62b26ae092e53",
+  "canon_pictures_wookieepedia_infobox": "a4d0d0af0ba4b99be0889a12c75260bdf6986bdd0f44e82eb7efbf65c1f1669f"
+ }
+}

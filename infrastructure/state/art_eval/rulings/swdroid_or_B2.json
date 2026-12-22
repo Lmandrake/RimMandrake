@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_or_B2",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"The huge rounded shoulders, tiny head, ribbed waist, wrist blasters and red sensor read as a B2 at RimWorld size and improve on the old figure despite the side view\u2019s projecting head.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

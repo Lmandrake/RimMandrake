@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_swdroid_or_B2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_B2",
+  "prompt": "A RimWorld droid sprite: a B2 super battle droid, a hulking upright robot with enormous rounded armoured shoulders about twice as wide as its waist, a smooth broad deep chest shell, arms as thick as tree trunks ending in blunt wrist blasters, a darker ribbed midriff and slimmer jointed legs, in dull blue-grey steel plating, with one red sensor dot on the shoulder.\n\nThe head is one tiny, plain, rounded dome, a single smooth piece of the same blue-grey plating, seated low in a shallow socket in the shoulder yoke. Its lower half is nestled between the two shoulder armours, and only its gently curved crown rises just above them. The dome flows directly into the top of the chest shell.\n\nSeen from the front, the dome is a small smooth half-circle centred between the towering shoulders, above the broad unbroken chest. Seen from the side, the head is a small, low, smooth half-circle peeking above the big near shoulder; its front curves gently down and back into the yoke, well behind the front of the chest shell, and the chest is the foremost point of the upper body. Seen from behind, the same small smooth dome sits sunk between the shoulders.\n\nThe whole robot alone, from the top of its dome to its feet, standing still with its arms at its sides and its hands empty. The compact, stout RimWorld pawn bulk comes from the huge shoulders and deep chest; the head stays tiny, about a quarter of the chest's width and about a tenth of the whole height. The legs are short and sturdy, slimmer than the arms, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_4",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/B2/Body/Naked_Male"
+ }
+]

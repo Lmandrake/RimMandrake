@@ -16,6 +16,8 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import species_heads_redraw as D  # noqa: E402
+sys.path.append(str(HERE.parent / "artpipe"))
+import common as COMMON  # noqa: E402
 
 FAILS = []
 
@@ -485,13 +487,16 @@ def main() -> int:
             (D.RUNS / "rx").mkdir()
             (D.RUNS / "rx" / "decisions.jsonl").write_text(json.dumps(dict(subject="S", regen=dict(request=dict(
                 edits=[dict(change="The eye pods match across all three facings and the three views, from the "
-                                 "notch at the top down the back of the skull.")])))) + "\n")
+                                 "notch at the top down the back of the skull. In all facings and all four facings the wings "
+                                 "are raised overhead, no top-down view.")])))) + "\n")
             fx = D.judge_fix("rx", "S")
         finally:
             D.RUNS = old_runs
         check("judge_fix: no 'three facings' in a one-facing prompt", "three" not in fx.lower() and fx, fx)
         check("judge_fix: 'at the top down the back' is not read as an overhead camera",
               fill_queue_camera(fx) and "the top, down the back" in fx, fx)
+
+        check("judge_fix: no phrase is left that filing refuses", not COMMON.facing_contradictions(fx), COMMON.facing_contradictions(fx))
 
     # --- wire: the def edit on the real defs (text only), and idempotent
     h0, g0 = D.HEADS_XML.read_text(), D.GENES_XML.read_text()

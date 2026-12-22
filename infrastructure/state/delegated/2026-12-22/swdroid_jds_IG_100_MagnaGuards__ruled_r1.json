@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_jds_IG_100_MagnaGuards",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_jds_IG_100_MagnaGuards_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_jds_IG_100_MagnaGuards.json",
+ "pictures": {
+  "south.png": "13bbaf7db7ff200e380164ed5052b11d5c94ec74effa21da0d220354cef7be94",
+  "east.png": "e102bd51e6fe00ec6dd47068e33d6f98f62cdc51ae1fa644ab5539a978519f38",
+  "north.png": "ed013654ba27c3da02435333756c7c802a8b9457cbed8da836b52bdbbbb2ded4"
+ }
+}

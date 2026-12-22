@@ -1,0 +1,12 @@
+{
+ "run_id": "swdroid_20261222_0246_1",
+ "test": false,
+ "started": "2026-12-22T02:47:08-08:00",
+ "subjects": [
+  "swdroid_or_BX",
+  "swdroid_or_Droideka",
+  "swdroid_or_FX7",
+  "swdroid_or_Magnaguard"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v11#0786d1+creature@v6#ad07ca"
+}

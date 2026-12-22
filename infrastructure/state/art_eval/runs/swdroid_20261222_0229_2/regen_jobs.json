@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_swdroid_jds_Droideka_Sharpshooter_Droid_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_Droideka_Sharpshooter_Droid",
+  "prompt": "A RimWorld droid sprite: a sharpshooter droideka standing deployed, in pale green-grey plating with worn yellow trim and dark steel joints. It has a large flat back shield with a crescent-curved yellow rim, a small head that is a horizontal bar with two large glowing red eyes, a segmented spine, a round ball of a lower body, one long thin sniper cannon held forward, and three thin splayed legs. Each of the three legs ends in a dark steel claw foot with a chunky, clearly readable tip that curls sharply inward into a hook, the curved point turned down against the ground, in a compact tripod stance.\n\nThe back shield is one solid object with the same shape, size and yellow rim in every view. In the front view, seen face-on with the eyes toward the viewer, the shield stands directly behind the head and spine, centred on the body, as a tall symmetrical rounded shell; its yellow rim shows evenly on the left, on the right and above the bar head. In the rear view, seen from behind, the shield is centred and symmetrical, covering the back. In the side view, the shield shows its curved crescent profile, rising behind the spine and arching over the head.\n\nThe whole robot alone, from the top of its shield to the tips of its claws, standing still. It has the compact proportions of a RimWorld pawn, with a stout ball body and few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges with value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, CANON_MISS, F_INCONSISTENT, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_2",
+  "module": "droid",
+  "target_texpath": "JDS/Things/Droideka_Sharpshooter_Droid"
+ },
+ {
+  "id": "arteval_swdroid_jds_IG_100_MagnaGuards_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_IG_100_MagnaGuards",
+  "prompt": "A RimWorld droid sprite: an IG-100 MagnaGuard: a tall lean humanoid bodyguard robot with a domed helmet-like head, two large round glowing red eyes, a ribbed vertical grille for a mouth, rounded shoulder pads, a narrow waist with exposed cables, splayed hoof-like feet, and a heavy tattered cloak with a half hood that hangs from its shoulders to its knees, in dark blue-grey plates over a pale alabaster frame, with a dusty pale grey cloak. In the middle of the chest is a small red light. On the front of the upper chest plate, right beside that red light, sits a small painted clan emblem in faded, muted dark green: one simple solid shape, large enough to read at small size, worn and scuffed like the metal under it. The cloak hangs open at the front, so the whole upper chest panel is in clear view, with the dark green emblem and the red light side by side as two separate marks. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: whatever head it has is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_2",
+  "module": "droid",
+  "target_texpath": "JDS/Things/IG-100_MagnaGuards"
+ },
+ {
+  "id": "arteval_swdroid_jds_Pistoeka_Sotage_Droid_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_Pistoeka_Sotage_Droid",
+  "prompt": "A RimWorld droid sprite: a pistoeka sabotage buzz droid, a small insect-like spider robot. Its central body is compact, narrow and upright, a short column of weathered grey metal that is taller than it is deep, topped by a small domed cap with a thin whip antenna. A cluster of glowing red lenses, with one large lens in the middle, sits on the front face of the body. Two half-shells are hinged at one shared point on the upper back of the body and swung up and outward, one to each side, like the open wing cases of a scarab beetle: long curved halves standing on edge in a wide V, with a clear gap between each shell and the body below the hinge. Their dark honeycomb insides are turned inward toward the body, and their outer backs are mottled cream-khaki with dark grey ribs. Six long thin jointed black limbs with silver joints splay out and down from the lower end of the body, ending in a saw disc, a drill and pincers. It is one robot with the same build from every side. Front view: the two shells open symmetrically at left and right, their dark honeycomb insides clearly showing, the red lenses facing the viewer in the middle. Side view, facing right: the upright body with the domed cap on top and the red lenses on its right-hand face; the near shell is raised high on the viewer's side, held up and back so the body stays in clear view; the far shell sits directly behind the near one, mostly hidden, with only a sliver of its rim showing; the limbs splay from the lower end of the body. Rear view, seen from behind: the cream-khaki ribbed backs of the two shells at left and right, the grey back of the body between them, the domed cap and antenna above, the lenses hidden on the far side. The whole robot alone, from the tip of its antenna to the ends of its limbs, standing still on its limbs, with few big clear shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0229_2",
+  "module": "droid",
+  "target_texpath": "JDS/Things/Pistoeka_Sotage_Droid"
+ }
+]
