@@ -2684,8 +2684,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         rbundle = member_bundle.get(iid) if routes is not None else None
         hs0 = (facts.get("systems") or {}).get(iid)
         live_sys = hs0 is not None and hs0 in (facts.get("bundles_live") or {})
-        if routes is not None and not live_sys and not (judge or game or repair or close_fix or take or ctake or solo or offer
-                                                        or str(iid).startswith(CL.MATURATION_BUILD_PREFIX)):
+        if routes is not None and not live_sys and not (judge or game or repair or close_fix or take or ctake or solo
+                                                        or offer):
             # router.binds: the lane grouped ready tickets into bundles first (ready_bundles) and asked the router
             # once per bundle. Every member of a bundle gets that bundle's one route.
             ask_id = rbundle["item"] if rbundle else iid
