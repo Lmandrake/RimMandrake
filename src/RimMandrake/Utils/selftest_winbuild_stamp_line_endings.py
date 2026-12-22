@@ -18,7 +18,7 @@ def t_copy_text_metadata_canonically():
             for suffix,data in (('',binary),('.srchash',stamp)):
                 p=stage/str(relative);p=Path(str(p)+suffix);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data);outputs.append(str(p))
             current=b'NEWER\r\n\x00' if newer else binary if unchanged else b'OLD DLL'
-            current_stamp=newline.join((b'# dll: NEWER',b'def Other.cs',b'')) if newer else stamp if unchanged else b'# dll: OLD\n'
+            current_stamp=newline.join((b'# dll: NEWER',b'def Other.cs',b'')) if newer else stamp if unchanged else b'# dll: OLD'+newline
             target=repo/relative;target.parent.mkdir(parents=True);target.write_bytes(current)
             Path(str(target)+'.srchash').write_bytes(current_stamp)
             original={p:W._sha256(p) for p in outputs} if unchanged else {}
@@ -84,18 +84,38 @@ def t_rebuild_of_the_same_stamp_keeps_destination_line_endings():
         repo.mkdir()
         staged_stamp = stage / 'Example.dll.srchash'
         target_stamp = repo / staged_stamp.name
-        staged_stamp.write_bytes(b'# dll: SAME\r\nabc Program.cs\r\n')
-        for committed in (b'# dll: SAME\r\nabc Program.cs\r\n', b'# dll: SAME\nabc Program.cs\n'):
-            target_stamp.write_bytes(committed)
-            record = {'outputs': []}
-            with patch.object(W, 'ROOT', str(repo)):
-                W._copy_back([str(staged_stamp)], str(stage), record)
-            assert target_stamp.read_bytes() == committed, 'same stamp was rewritten with other line endings'
-            assert record['outputs'] == [staged_stamp.name]
+        variants = (b'# dll: SAME\r\nabc Program.cs\r\n', b'# dll: SAME\nabc Program.cs\n')
+        for staged in variants:
+            staged_stamp.write_bytes(staged)
+            for committed in variants:
+                target_stamp.write_bytes(committed)
+                record = {'outputs': []}
+                with patch.object(W, 'ROOT', str(repo)):
+                    W._copy_back([str(staged_stamp)], str(stage), record)
+                assert target_stamp.read_bytes() == committed, 'same stamp was rewritten with other line endings'
+                assert record['outputs'] == [staged_stamp.name]
+
+
+def t_new_stamp_without_existing_destination_writes_lf():
+    with tempfile.TemporaryDirectory(prefix='winbuild-stamp-new-') as directory:
+        root = Path(directory)
+        stage = root / 'stage'
+        repo = root / 'repo'
+        stage.mkdir()
+        repo.mkdir()
+        staged_stamp = stage / 'Example.dll.srchash'
+        target_stamp = repo / staged_stamp.name
+        staged_stamp.write_bytes(b'# dll: NEW\r\nabc Program.cs\r\n')
+        record = {'outputs': []}
+        with patch.object(W, 'ROOT', str(repo)):
+            W._copy_back([str(staged_stamp)], str(stage), record)
+        assert target_stamp.read_bytes() == b'# dll: NEW\nabc Program.cs\n', 'new stamp was not written with LF'
+        assert record['outputs'] == [staged_stamp.name]
 
 
 def main():
     t_rebuild_of_the_same_stamp_keeps_destination_line_endings()
+    t_new_stamp_without_existing_destination_writes_lf()
     t_copy_text_metadata_canonically()
     t_failed_stamp_write_preserves_destination()
     return 0
