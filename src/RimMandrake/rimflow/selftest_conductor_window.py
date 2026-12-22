@@ -212,20 +212,18 @@ def t_the_hook_reads_an_event_and_never_fails_the_command():
           "the settings register the hook for Bash", cmd)
 
 
-TESTS = (t_the_window_starts_without_the_tools_it_does_not_use,
-         t_only_the_kept_skills_are_listed_and_none_is_switched_off,
-         t_every_skill_a_conductor_page_names_is_kept,
-         t_every_door_to_the_window_passes_the_settings_and_no_other_seat_gets_them,
-         t_a_window_with_no_settings_file_still_starts_and_says_so,
-         t_a_long_result_keeps_its_start_its_end_and_a_path_to_the_whole,
-         t_a_result_is_left_alone_when_a_cut_would_lose_or_gain_nothing,
-         t_the_wake_page_and_his_words_are_never_cut,
-         t_the_hook_reads_an_event_and_never_fails_the_command)
-
-
 def main():
+    tests = (t_the_window_starts_without_the_tools_it_does_not_use,
+             t_only_the_kept_skills_are_listed_and_none_is_switched_off,
+             t_every_skill_a_conductor_page_names_is_kept,
+             t_every_door_to_the_window_passes_the_settings_and_no_other_seat_gets_them,
+             t_a_window_with_no_settings_file_still_starts_and_says_so,
+             t_a_long_result_keeps_its_start_its_end_and_a_path_to_the_whole,
+             t_a_result_is_left_alone_when_a_cut_would_lose_or_gain_nothing,
+             t_the_wake_page_and_his_words_are_never_cut,
+             t_the_hook_reads_an_event_and_never_fails_the_command)
     try:
-        for fn in TESTS:
+        for fn in tests:
             try:
                 fn()
             except Exception as e:  # noqa: BLE001 - a test that raises is a failed promise, named
