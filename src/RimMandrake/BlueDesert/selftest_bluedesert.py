@@ -894,6 +894,11 @@ def proof_judges():
     check("the A4 open word is the one RM_CompHazeBloom writes",
           PC.OPEN_WORD in open(os.path.join(HERE, "Source", "RM_Hazebell.cs"), encoding="utf-8").read())
 
+    # --- loose ice stack absorption preserves partial top-block melt via RM_BlueKernel.MergeMelted
+    loose_src = open(os.path.join(HERE, "Source", "RM_LooseIce.cs"), encoding="utf-8").read()
+    check("RM_CompLooseIce overrides PreAbsorbStack and folds melted via RM_BlueKernel.MergeMelted",
+          "override void PreAbsorbStack(" in loose_src and "RM_BlueKernel.MergeMelted(" in loose_src)
+
 
 def main():
     names = declared()

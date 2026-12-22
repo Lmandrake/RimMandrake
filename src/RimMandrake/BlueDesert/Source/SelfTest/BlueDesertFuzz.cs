@@ -89,8 +89,8 @@ namespace RimMandrake.BlueDesert.SelfTest
 
 
         // ════════════════════════ cold ════════════════════════
-        private static readonly string[] CdNames = { "Tick", "Warm", "Load", "Target", "Factor", "Blackout" };
-        public static long Absorbs, Empties, BlocksGone;
+        private static readonly string[] CdNames = { "Tick", "Warm", "Load", "Target", "Factor", "Blackout", "Merge" };
+        public static long Absorbs, Empties, BlocksGone, Merges;
 
         // vanilla GenTemperature.ControlTemperatureTempChange for a cooler (energyLimit < 0)
         private static float CoolStep(float roomTemp, int cells, float energyLimit, float target)
@@ -121,6 +121,25 @@ namespace RimMandrake.BlueDesert.SelfTest
                     case 3: target = new[] { -20f, -5f, 10f, 21f }[a.a % 4]; break;
                     case 4: factor = new[] { 0.1f, 1f, 3f }[a.a % 3]; break;
                     case 5: power = !power; break;   // the ice draws no power: nothing depends on it
+                    case 6:
+                        {
+                            if (stack <= 0 || stack >= 75) break;
+                            int otherStack = 1 + a.a % 5;
+                            float otherMelted = (a.b % 99) / 100f;
+                            int count = Math.Min(otherStack, 75 - stack);
+                            float iceBefore = (stack - melted) + (otherStack - otherMelted);
+                            int lost = RM_BlueKernel.MergeMelted(stack, ref melted, otherStack, ref otherMelted, count);
+                            Check(lost >= 0 && lost <= stack, $"merge lost {lost} of {stack}" + where);
+                            stack = stack - lost + count;
+                            otherStack -= count;
+                            loaded += count; gone += lost; Merges++;
+                            float iceAfter = (stack - melted) + (otherStack > 0 ? otherStack - otherMelted : 0f);
+                            Check(Near(iceAfter, iceBefore, 1e-4), $"merge ice {iceAfter}, want {iceBefore}" + where);
+                            Check(stack >= 1 && stack <= 75 && melted >= 0f && melted < 1f, $"bad pile after merge: {stack} melted {melted}" + where);
+                            if (otherStack == 0) Check(otherMelted == 0f, "absorbed pile kept melted" + where);
+                            Check(stack + gone == loaded, "blocks appeared or vanished on merge" + where);
+                            break;
+                        }
                     case 0:
                         {
                             float cpb = RM_BlueKernel.ColdPerBlock(cold, factor);
@@ -165,6 +184,15 @@ namespace RimMandrake.BlueDesert.SelfTest
             float m = 0.75f;
             Check(RM_BlueKernel.MeltBlocks(5, ref m, 0.5f) == 1 && Near(m, 0.25f, 1e-5), "the part block carries over");
             Check(RM_BlueKernel.MeltBlocks(1, ref m, 0.75f) == 1 && m == 0f, "the last block goes whole");
+            // stack absorption preserves partial top-block melt
+            float m1 = 0.8f, m2 = 0.8f;
+            Check(RM_BlueKernel.MergeMelted(1, ref m1, 1, ref m2, 1) == 1 && Near(m1, 0.6f, 1e-5) && m2 == 0f, "full merge of two 0.8-melted stacks loses one block and leaves 0.6 melted");
+            m1 = 0f; m2 = 0.9f;
+            Check(RM_BlueKernel.MergeMelted(5, ref m1, 1, ref m2, 1) == 0 && Near(m1, 0.9f, 1e-5) && m2 == 0f, "full merge carries other's melted into fresh stack");
+            m1 = 0.5f; m2 = 0.5f;
+            Check(RM_BlueKernel.MergeMelted(1, ref m1, 1, ref m2, 1) == 1 && m1 == 0f && m2 == 0f, "full merge summing to 1.0 loses one block cleanly");
+            m1 = 0.8f; m2 = 0.8f;
+            Check(RM_BlueKernel.MergeMelted(74, ref m1, 5, ref m2, 1) == 0 && Near(m1, 0.8f, 1e-5) && Near(m2, 0.8f, 1e-5), "partial merge leaves otherMelted on the surviving stack");
             return null;
         }
 
@@ -214,12 +242,12 @@ namespace RimMandrake.BlueDesert.SelfTest
         {
             var r = new Random(seed ^ 0x1f);
             // charge
-            int warm = 0; bool chargeOn = true;
+            int warm = 0;
             int now = r.Next(0, 10000);
             // ablation
             int stage = 0; int silTick = RM_BlueKernel.SilhouetteTick(now, 2f + (float)r.NextDouble(), new[] { 0.1f, 1f, 3f }[r.Next(3)]);
             int expTick = RM_BlueKernel.ExposureTick(silTick, 3f + (float)r.NextDouble(), 1f);
-            int calls = 0, exposes = 0; int prevStage = 0;
+            int calls = 0, exposes = 0;
             // depart
             int departTick = RM_BlueKernel.DepartTick(now, 0.2f, 1f); bool departing = false;
             int step = 0;
@@ -260,9 +288,12 @@ namespace RimMandrake.BlueDesert.SelfTest
                         {
                             bool call, expose;
                             int ns = RM_BlueKernel.AblationStage(stage, now, silTick, expTick, out call, out expose);
-                            Check(ns >= stage && ns <= 2, "stage went backwards or past 2" + where);
+                            int want = stage;
+                            if (want == 0 && now >= silTick) want = 1;
+                            if (want == 1 && now >= expTick) want = 2;
+                            Check(ns == want, $"ablation stage {ns}, want {want}" + where);
                             Check(call == (stage == 0 && now >= silTick), "scavenger call != crossing the silhouette time" + where);
-                            Check(expose == (ns == 2 && stage < 2 && now >= expTick), "exposure verdict" + where);
+                            Check(expose == (stage < 2 && want == 2), "exposure verdict" + where);
                             if (expose) Check(now >= silTick && now >= expTick, "exposed before the silhouette or its own time" + where);
                             if (call) calls++;
                             if (expose) { exposes++; Exposures++; }
@@ -314,9 +345,21 @@ namespace RimMandrake.BlueDesert.SelfTest
             }
             Check(RM_BlueKernel.WeatherCommonality(true, 0.7f) == 0.7f && RM_BlueKernel.WeatherCommonality(false, 0.7f) == 0f, "ruled weathers toggle");
             // timings
-            int now = r.Next(0, 1000000); float days = 2f + (float)r.NextDouble() * 3f; float f = new[] { 0f, 0.1f, 1f, 4f }[r.Next(4)];
+            bool bothCall, bothExpose;
+            Check(RM_BlueKernel.AblationStage(0, 2000, 1000, 2000, out bothCall, out bothExpose) == 2 && bothCall && bothExpose,
+                "ablation must perform both transitions in one tick when now >= exposureTick");
+            int now = r.Next(0, 1000000); float days = 2f + (float)r.NextDouble() * 3f; float f = new[] { 0f, 0.05f, 0.1f, 1f, 4f }[r.Next(5)];
             int dt = RM_BlueKernel.DepartTick(now, days, f);
-            Check(dt >= now + (int)Math.Round(days * 0.1 * 60000) - 1, "stay shorter than the 0.1 factor floor");
+            int wantDt = now + (int)Math.Round(days * Math.Max(0.1f, f) * RM_BlueKernel.TicksPerDay);
+            Check(dt == wantDt, $"depart tick {dt}, want {wantDt}");
+            float h1 = 1f + (float)r.NextDouble() * 4f, h2 = 1f + (float)r.NextDouble() * 4f;
+            float pace = new[] { 0f, 0.05f, 0.1f, 1f, 3f }[r.Next(5)];
+            int st = RM_BlueKernel.SilhouetteTick(now, h1, pace);
+            int wantSt = now + (int)Math.Round(h1 * RM_BlueKernel.TicksPerHour * Math.Max(0.1f, pace));
+            Check(st == wantSt, $"silhouette tick {st}, want {wantSt}");
+            int et = RM_BlueKernel.ExposureTick(st, h2, pace);
+            int wantEt = st + (int)Math.Round(h2 * RM_BlueKernel.TicksPerHour * Math.Max(0.1f, pace));
+            Check(et == wantEt, $"exposure tick {et}, want {wantEt}");
             return null;
         }
 
@@ -411,7 +454,7 @@ namespace RimMandrake.BlueDesert.SelfTest
             int S(int baseSeed) { return oneSeed ?? baseSeed; }
             var fam = new (string name, Func<List<string>> run)[]
             {
-                ("cold", () => Family("cold", N(3000), S(1), s => Drive(s, rr => GenActs(rr, 10, 90, new[] { 60, 12, 12, 6, 4, 2 }, CdNames), RunCold) ?? ColdUnits(s))),
+                ("cold", () => Family("cold", N(3000), S(1), s => Drive(s, rr => GenActs(rr, 10, 90, new[] { 60, 12, 12, 6, 4, 2, 10 }, CdNames), RunCold) ?? ColdUnits(s))),
                 ("thaw", () => Family("thaw", N(3000), S(1), ThawCase)),
                 ("rules", () => Family("rules", N(3000), S(1), s => Drive(s, rr => GenActs(rr, 10, 100, new[] { 15, 20, 20, 8, 12, 10, 10 }, RlNames), RunRules) ?? RulesUnits(s))),
                 ("murrek", () => Family("murrek", N(3000), S(1), MurrekCase)),
@@ -427,10 +470,10 @@ namespace RimMandrake.BlueDesert.SelfTest
             }
             if (only != null && !fam.Any(f => f.name == only)) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return false; }
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
-            Console.WriteLine($"reached: cold absorbs {Absorbs}, bare rooms {Empties}, blocks gone {BlocksGone}; thaw rolls {Rolls}, picks {Picks}; rules detonations {Detonations}, emp kills {EmpKills}, charge booms {ChargeBooms}, departs {Departs}, exposures {Exposures}; murrek plans {Plans}, burrows {Burrows}, spawns {Spawned}");
+            Console.WriteLine($"reached: cold absorbs {Absorbs}, bare rooms {Empties}, blocks gone {BlocksGone}, merges {Merges}; thaw rolls {Rolls}, picks {Picks}; rules detonations {Detonations}, emp kills {EmpKills}, charge booms {ChargeBooms}, departs {Departs}, exposures {Exposures}; murrek plans {Plans}, burrows {Burrows}, spawns {Spawned}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
-                if (Absorbs == 0 || Empties == 0 || BlocksGone == 0 || Rolls == 0 || Picks == 0 || Detonations == 0 || EmpKills == 0 || ChargeBooms == 0 || Departs == 0 || Exposures == 0 || Burrows == 0 || Spawned == 0)
+                if (Absorbs == 0 || Empties == 0 || BlocksGone == 0 || Merges == 0 || Rolls == 0 || Picks == 0 || Detonations == 0 || EmpKills == 0 || ChargeBooms == 0 || Departs == 0 || Exposures == 0 || Burrows == 0 || Spawned == 0)
                 { Console.WriteLine("FAIL a fuzz family never reached one of its key transitions (blind)"); ok = false; }
             }
             Console.WriteLine($"bluedesert fuzz: {Cases} cases, {Steps} steps, {sw.Elapsed.TotalSeconds:F2}s total -> {(ok ? "OK" : "FAILED")}");

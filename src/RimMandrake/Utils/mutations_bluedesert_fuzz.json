@@ -96,6 +96,42 @@
   "new": "if (stage == 1 && now >= silhouetteTick)"
  },
  {
+  "name": "cold: merge drops the absorbed pile's partial melt",
+  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
+  "old": "if (count <= 0 || count < otherStack || otherMelted <= 0f) return 0;",
+  "new": "return 0;"
+ },
+ {
+  "name": "ablation: both steps cannot happen in one tick",
+  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
+  "old": "if (stage == 1 && now >= exposureTick) { stage = 2; expose = true; }",
+  "new": "else if (stage == 1 && now >= exposureTick) { stage = 2; expose = true; }"
+ },
+ {
+  "name": "ablation: exposure delayed past exposureTick",
+  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
+  "old": "if (stage == 1 && now >= exposureTick) { stage = 2; expose = true; }",
+  "new": "if (stage == 1 && now >= exposureTick + 5000) { stage = 2; expose = true; }"
+ },
+ {
+  "name": "road: depart stay clamped to 0.1 floor",
+  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
+  "old": "Math.Max(0.1f, factor)",
+  "new": "0.1f"
+ },
+ {
+  "name": "ablation: silhouette tick ignores pace",
+  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
+  "old": "public static int SilhouetteTick(int now, float hoursRoll, float pace) { return now + (int)Math.Round(hoursRoll * TicksPerHour * Math.Max(0.1f, pace)); }",
+  "new": "public static int SilhouetteTick(int now, float hoursRoll, float pace) { return now + (int)Math.Round(hoursRoll * TicksPerHour); }"
+ },
+ {
+  "name": "ablation: exposure tick ignores pace",
+  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
+  "old": "public static int ExposureTick(int silhouetteTick, float hoursRoll, float pace) { return silhouetteTick + (int)Math.Round(hoursRoll * TicksPerHour * Math.Max(0.1f, pace)); }",
+  "new": "public static int ExposureTick(int silhouetteTick, float hoursRoll, float pace) { return silhouetteTick + (int)Math.Round(hoursRoll * TicksPerHour); }"
+ },
+ {
   "name": "murrek: spacing boundary inclusive",
   "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_MurrekKernel.cs",
   "old": "if (dx * dx + dz * dz < sq) return false;",

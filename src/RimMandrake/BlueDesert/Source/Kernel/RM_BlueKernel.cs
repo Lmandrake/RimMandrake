@@ -60,6 +60,19 @@ namespace RimMandrake.BlueDesert
             return gone;
         }
 
+        // Whole blocks a pile (`stack`, `melted`) loses before absorbing `count` blocks from another pile (`otherStack`, `otherMelted`).
+        // Partial absorption leaves `otherMelted` on the surviving pile; full absorption folds `otherMelted` into `melted` so no ice
+        // regenerates on merge, and returns the whole blocks to subtract from `stack` before TryAbsorbStack adds `count`.
+        public static int MergeMelted(int stack, ref float melted, int otherStack, ref float otherMelted, int count)
+        {
+            if (count <= 0 || count < otherStack || otherMelted <= 0f) return 0;
+            melted += otherMelted;
+            otherMelted = 0f;
+            int gone = Math.Min(Math.Max(0, stack), (int)melted);
+            melted = Math.Max(0f, melted - gone);
+            return gone;
+        }
+
         // ── thaw roll ──
         public static bool ThawCounts(ref int blocksSinceRoll, int blocksPerRoll)
         {

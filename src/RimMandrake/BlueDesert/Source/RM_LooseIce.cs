@@ -58,6 +58,15 @@ namespace RimMandrake.BlueDesert
             else if (gone > 0) parent.stackCount -= gone;
         }
 
+        public override void PreAbsorbStack(Thing otherStack, int count)
+        {
+            base.PreAbsorbStack(otherStack, count);
+            RM_CompLooseIce other = otherStack?.TryGetComp<RM_CompLooseIce>();
+            if (other == null) return;
+            int gone = RM_BlueKernel.MergeMelted(parent.stackCount, ref melted, otherStack.stackCount, ref other.melted, count);
+            if (gone > 0) parent.stackCount -= gone;
+        }
+
         public override void PostExposeData()
         {
             Scribe_Values.Look(ref melted, "melted", 0f);
