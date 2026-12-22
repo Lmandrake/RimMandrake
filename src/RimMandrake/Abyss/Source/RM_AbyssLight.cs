@@ -124,94 +124,6 @@ namespace RimMandrake.Abyss
     }
 
     // ════════════════════════════════════════════════════════════════════
-    // ABYSS_FOLD_LAMP_BUILD_1 -- discovery. "The first time a pawn watches heat open a clear pocket, a letter
-    // fires and unlocks the research." Called from RM_MapComponent_Dark's pawn pass (Abyss, Dark present).
-    // ════════════════════════════════════════════════════════════════════
-    public static class RM_HeatFoldingDiscovery
-    {
-        public const string ObservationProject = "RM_DarkFoldsFromWarmth";
-        private const float HeatRadius = 8f;
-        private const float PocketMaxDarkness = 0.25f;
-        private const float AmbientMinDarkness = 0.6f;
-
-        public static ResearchProjectDef Observation => DefDatabase<ResearchProjectDef>.GetNamedSilentFail(ObservationProject);
-
-        public static bool Discovered
-        {
-            get { ResearchProjectDef p = Observation; return p == null || p.IsFinished; }
-        }
-
-        /// <summary>Darkness the open air would have at the map's outdoor temperature, with no pocket noise.</summary>
-        public static float AmbientDarkness(Map map)
-        {
-            return RM_MapComponent_Dark.DarknessForTemperature(map.mapTemperature.OutdoorTemp);
-        }
-
-        public static void Check(Map map)
-        {
-            if (!RM_AbyssSettings.foldDiscoveryByWatching || Discovered) return;
-            if (AmbientDarkness(map) < AmbientMinDarkness) return;
-            IReadOnlyList<Pawn> pawns = map.mapPawns.FreeColonistsSpawned;
-            for (int i = 0; i < pawns.Count; i++)
-            {
-                Pawn p = pawns[i];
-                if (p.Downed || !p.Awake()) continue;
-                if (RM_MapComponent_Dark.DarknessAt(map, p.Position) > PocketMaxDarkness) continue;
-                Thing heat = VisibleHeat(map, p);
-                if (heat == null) continue;
-                Discover(p, heat);
-                return;
-            }
-        }
-
-        public static Thing VisibleHeat(Map map, Pawn p)
-        {
-            List<Building> bld = map.listerBuildings.allBuildingsColonist;
-            for (int i = 0; i < bld.Count; i++)
-            {
-                Building b = bld[i];
-                if (!b.Position.InHorDistOf(p.Position, HeatRadius)) continue;
-                CompHeatPusher h = b.TryGetComp<CompHeatPusher>();
-                if (h == null || !h.ShouldPushHeatNow) continue;
-                if (!GenSight.LineOfSight(p.Position, b.Position, map, skipFirstCell: true)) continue;
-                return b;
-            }
-            return null;
-        }
-
-        public static void Discover(Pawn p, Thing heat)
-        {
-            ResearchProjectDef obs = Observation;
-            if (obs == null || obs.IsFinished) return;
-            Find.ResearchManager.FinishProject(obs, doCompletionDialog: false, researcher: p, doCompletionLetter: false);
-            ResearchProjectDef next = DefDatabase<ResearchProjectDef>.GetNamedSilentFail("RM_HeatFolding");
-            Find.LetterStack.ReceiveLetter("The Dark folds back from warmth",
-                p.LabelShort + " has been standing in clear air beside " + heat.LabelShort + " while the country all around is blind. "
-                + "The Dark is thinner where it is warm: it folds back from heat like frost from a breath.\n\n"
-                + "Shape the warmth, and you could shape where the air stays clear. "
-                + (next != null ? "The research project '" + next.LabelCap + "' is now open." : ""),
-                LetterDefOf.PositiveEvent, new LookTargets(new List<TargetInfo> { new TargetInfo(p), new TargetInfo(heat) }));
-        }
-    }
-
-    // ════════════════════════════════════════════════════════════════════
-    // foldDiscoveryByWatching OFF: the observation is granted silently on every game start/load, so heat-folding
-    // is an ordinary bench project. (GameComponents are instantiated for every subclass by reflection.)
-    // ════════════════════════════════════════════════════════════════════
-    public class RM_AbyssGameComponent : GameComponent
-    {
-        public RM_AbyssGameComponent(Game game) { }
-
-        public override void FinalizeInit()
-        {
-            if (RM_AbyssSettings.foldDiscoveryByWatching) return;
-            ResearchProjectDef obs = RM_HeatFoldingDiscovery.Observation;
-            if (obs != null && !obs.IsFinished)
-                Find.ResearchManager.FinishProject(obs, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
-        }
-    }
-
-    // ════════════════════════════════════════════════════════════════════
     // Proof hooks for validation.py (static_call): a deterministic STATE read, no screenshots.
     // ════════════════════════════════════════════════════════════════════
     public static class RM_AbyssLightProof
@@ -231,16 +143,6 @@ namespace RimMandrake.Abyss
                 + " near=" + RM_MapComponent_FoldLanes.ClearanceAt(map, l.Position + f * 3).ToString("0.00")
                 + " far=" + RM_MapComponent_FoldLanes.ClearanceAt(map, l.Position + f * 12).ToString("0.00")
                 + " behind=" + RM_MapComponent_FoldLanes.ClearanceAt(map, l.Position - f * 2).ToString("0.00");
-        }
-
-        /// <summary>Observation state and whether a colonist would discover it right now.</summary>
-        public static string ProofDiscovery()
-        {
-            Map map = Find.CurrentMap;
-            if (map == null) return "no map";
-            return "discovered=" + RM_HeatFoldingDiscovery.Discovered
-                + " ambientDark=" + RM_HeatFoldingDiscovery.AmbientDarkness(map).ToString("0.00")
-                + " darkPresent=" + RM_MapComponent_Dark.DarkPresent(map);
         }
 
         /// <summary>Wickwood: overlight radius in force and whether the Abyss still lists it wild.</summary>

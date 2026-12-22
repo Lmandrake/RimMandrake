@@ -390,8 +390,6 @@ It arrives late, and it arrives into the same Dark.
 - **A lamp tree** dug up and carried; **glowberries**, a light in the hand.
 - **Etchcap,** a delicacy and a trade good, slow and scarce.
 - **Animals:** a pack beast, a milker, a sorter that tidies.
-- *Later:* **a rite.** His words of 2026-10-01: *"Just make a discoverable rite here in the deep dark that they can
-  perform later. That's the discoverable tech, or one of them anyway."*
 - *0.2.0:* **a great bone,** the Abyss's recorded gift to the ship (`BIOME_SHIP_CONTRIBUTIONS_1`, an agent's pick):
   set aboard, it is what lets a summ egg bond with the crew.
 - *0.2.0, from Lightfall only:* parts cut from the rescue ship in the chasm wall to restore the crew's own (his
@@ -496,7 +494,7 @@ see); each line goes back by one move:*
 - Living light: vines that turn to light and a picked berry that lights its carrier **(his mark; unbuilt)**.
 *Already here before that answer:*
 - The brood at the bottom of Lightfall: the landscape-sized sleeping mother, the clutch, the bone field, one wake
-  meter fed by greed, the egg, the storms that follow a stolen egg home, the summing that *"never stops growing"*.
+  meter fed by greed, the egg, the summing that *"never stops growing"*.
 - The Ship in the Wall and the fittings it yields; the great bone aboard. The ship takes four kinds of part and
   refuses three, in plain words: *"The ship will not take this. It does not want to be something else."* Where the
   greed line lies may be learned by saving and loading (his words: *"that's pretty normal in these games"*).
@@ -504,19 +502,11 @@ see); each line goes back by one move:*
 - A summ answering a Witchfire storm; summ regeneration and its hurt in daylight.
 - Trade ships unable to find a covered ship.
 - The rough way in: gust shear knocking a ship that arrives without its screen up. (unbuilt)
-- Learning heat-folding by watching warm air, with its letter (he left this open: *"We'll make that determination
-  later."*).
 - The roster's bespoke behaviours not yet built (corpse-stripping, spine spray, hungry digging, and the like);
   glow-globe poison; fungus spores.
 
 **Later**
-- The four darkness rites the deep dark teaches (the Dark Vigil, the Blind Offering, the Snuffing, the Lightless
-  Burial): campaign layer, and deferred with every biome rite by his ruling of 2026-10-23, *"hereby documented and
-  deferred to v2."* The first version of this page had them at 0.2.0. Each is found at a place a hiding crew
-  would pass: an inscription where no light has reached, a sorter's ring of shards, a ring of dead lamps, the rescue ship
-  in Lightfall. A fifth thing waits with them, the Unlit Wedding. The Snuffing's reason is the hide's own: the
-  hungry god is starved by *"staying dark, hidden, and unfought"*.
-- Fugitive holds, seep-works and their explosions, the wind-farm ruins as inhabited sites: campaign layer.
+- Fugitive holds, the wind-farm ruins as inhabited sites: campaign layer.
 - Lightfall as a landmark on the world: authored at the one painting pass.
 - The crags' place names (Gray Crags, Rimewall, Twilight Crags, Sunreach, Nightspill, Coldstone, The Verge): for
   the same painting pass. They exist in no other Abyss file.
@@ -530,6 +520,10 @@ see); each line goes back by one move:*
   clear pocket around nothing, whispers, tales and the dream. Switched off by the user, 2026-12-22 (*"drop visitors keep
   beast"*), and removed from the code; the record is `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Abyss). The sorter, its den,
   cache and rings stay.
+- Switched off by the user, 2026-12-22 (the record is `design/RimMandrake/biome_switch_off_2026-12-22.md`, The Abyss):
+  the five darkness rites (Dark Vigil, Blind Offering, Snuffing, Lightless Burial, Unlit Wedding); the storms and the
+  summ that followed a stolen egg home; the chemistry seeps that explode; gill-ash and the fuel made from it; learning
+  heat-folding by watching warm air (the fold lamp is ordinary research).
 - Anything that reads as a fantasy dragon: no fire breath, no hoard, never the word (his words, 2026-10-01).
 - Geothermal anything; steady wind; water rain; permanent clear weather; clean sensing; sun-fed residents (the
   sheet's bans, all kept).
@@ -542,14 +536,14 @@ see); each line goes back by one move:*
 - Any eclipse: *"There are no eclipses on this planet"* (2026-10-01). The nevarithia's death looses its own knot
   of Dark and nothing in the sky.
 - The natural-placement worker and its biome-rarity slider (his ruling of 2026-08-15 and 2026-08-18: no worldgen, ever; no setting that could roll a second world).
-- **Recommended for dropping, not yet his:** gill-ash as a second fuel line; the unused donor weather copies.
+- **Recommended for dropping, not yet his:** the unused donor weather copies.
 
 ## NEEDS HIM
 
 None open. Every entry is answered (next section).
 
 Not a question: the Abyss has no locked Designer tree. Not asked again: where the greed line lies (his waiver),
-the gust turbines (cut), the rites (deferred by him).
+the gust turbines (cut), the rites (switched off by him, 2026-12-22).
 
 ## Answered on 2026-11-19
 

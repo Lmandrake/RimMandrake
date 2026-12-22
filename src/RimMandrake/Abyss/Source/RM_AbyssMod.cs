@@ -64,9 +64,8 @@ namespace RimMandrake.Abyss
         // ABYSS_LAMP_CROPS_BUILD_1: the wickwood lights crops (overlight) and grows wild in the Abyss. Off = a plain glowing tree, struck from the wild. Restart.
         public static bool lampCropsEnabled = true;
 
-        // ABYSS_FOLD_LAMP_BUILD_1: a lit fold-lamp holds a lane of clear air open; heat-folding is learned by watching. Off = plain heater-lamp / plain bench research.
+        // ABYSS_FOLD_LAMP_BUILD_1: a lit fold-lamp holds a lane of clear air open. Off = plain heater-lamp.
         public static bool foldLaneEnabled = true;
-        public static bool foldDiscoveryByWatching = true;
 
         // ABYSS_SOUNDSCAPE_BUILD_1: silence by default, sound comes in gusts; the Dark muffles those sounds. Soundscape off = the vanilla fog wind (restart).
         public static bool gustSoundscapeEnabled = true;
@@ -75,10 +74,9 @@ namespace RimMandrake.Abyss
         public static bool darkMuffleAllSounds = true;
 
         // ABYSS_LIGHTFALL_BROOD_WRECK_1 (RM_BroodLair.cs, RM_BroodEgg.cs, RM_ShipWreck.cs): the brood lair, the wreck in
-        // its wall, the egg's storms, the bonded beast's bane and hunger, and how deeply she sleeps.
+        // its wall, the bonded beast's bane and hunger, and how deeply she sleeps.
         public static bool broodLairEnabled = true;
         public static bool wreckEnabled = true;
-        public static bool eggStormsEnabled = true;
         public static bool baneEnabled = true;
         public static float beastHunger = 1f;
         public static float broodSleepDepth = 1f;
@@ -89,7 +87,6 @@ namespace RimMandrake.Abyss
             base.ExposeData();
             Scribe_Values.Look(ref broodLairEnabled, "broodLairEnabled", true, true);
             Scribe_Values.Look(ref wreckEnabled, "wreckEnabled", true, true);
-            Scribe_Values.Look(ref eggStormsEnabled, "eggStormsEnabled", true, true);
             Scribe_Values.Look(ref baneEnabled, "baneEnabled", true, true);
             Scribe_Values.Look(ref beastHunger, "beastHunger", 1f, true);
             Scribe_Values.Look(ref broodSleepDepth, "broodSleepDepth", 1f, true);
@@ -116,7 +113,6 @@ namespace RimMandrake.Abyss
             Scribe_Values.Look(ref probesEnabled, "probesEnabled", true, true);
             Scribe_Values.Look(ref lampCropsEnabled, "lampCropsEnabled", true, true);
             Scribe_Values.Look(ref foldLaneEnabled, "foldLaneEnabled", true, true);
-            Scribe_Values.Look(ref foldDiscoveryByWatching, "foldDiscoveryByWatching", true, true);
             Scribe_Values.Look(ref gustSoundscapeEnabled, "gustSoundscapeEnabled", true, true);
             Scribe_Values.Look(ref darkMuffleEnabled, "darkMuffleEnabled", true, true);
             Scribe_Values.Look(ref darkMuffleAllSounds, "darkMuffleAllSounds", true, true);
@@ -169,7 +165,7 @@ namespace RimMandrake.Abyss
         /// should draw. A search matches the section title or any of its setting names. Scope AUDITED per setting against its
         /// read site (2026-10-10): the biome rarity is read by the worldgen biome worker and the sorter-den step by map generation
         /// ([new maps only]); the lair's wreck and sleep depth are fixed when its map is made ([new maps only]); the wickwood
-        /// strike and the heat-folding grant run when defs load / a game loads ([next game start], a label local to this screen);
+        /// strike runs when defs load ([next game start], a label local to this screen);
         /// every other setting is read by a tick, job, comp, weather or hook ([now]).</summary>
         private static bool Group(Listing_Standard list, string title, RimMandrake.Shared.SettingScope scope, string[] names, string tagOverride = null)
         {
@@ -304,13 +300,6 @@ namespace RimMandrake.Abyss
                 list.GapLine();
             }
 
-            if (Group(list, "Heat-folding discovery", RimMandrake.Shared.SettingScope.Now, new[] { "foldDiscoveryByWatching" }, "[next game start]"))
-            {
-                list.CheckboxLabeled("Heat-folding is learned by watching the Dark", ref foldDiscoveryByWatching,
-                    "On: heat-folding opens only after a colonist has stood in a warm clear pocket beside a fire or heater while the Dark lies all around (a letter says so). Off: it is an ordinary research project from the start.");
-                list.GapLine();
-            }
-
             if (Group(list, "Sound", RimMandrake.Shared.SettingScope.Now, new[] { "gustSoundscapeEnabled", "darkMuffleEnabled", "darkMuffleAllSounds" }))
             {
                 list.CheckboxLabeled("Sound comes in gusts", ref gustSoundscapeEnabled,
@@ -342,10 +331,8 @@ namespace RimMandrake.Abyss
                 list.GapLine();
             }
 
-            if (Group(list, "Stolen egg and bonded summ", RimMandrake.Shared.SettingScope.Now, new[] { "eggStormsEnabled", "baneEnabled", "beastHunger" }))
+            if (Group(list, "Bonded summ", RimMandrake.Shared.SettingScope.Now, new[] { "baneEnabled", "beastHunger" }))
             {
-                list.CheckboxLabeled("A stolen egg brings Witchfire storms home", ref eggStormsEnabled,
-                    "On: while a stolen summ egg is kept on your home map, Witchfire storms gather there every several days and a summ comes looking. Off: the egg is quiet. Safe mid-game.");
                 list.CheckboxLabeled("A bonded summ kills what it finds", ref baneEnabled,
                     "On: a summ that imprinted on you hunts wild animals on its own, semi-randomly, and now and then turns on a tame one. Off: it behaves like any tame animal. Safe mid-game.");
                 list.Label("Bonded summ hunger: " + beastHunger.ToString("0.0") + "x");

@@ -63,16 +63,14 @@ def static_check():
 
 
 def gharrek_check():
-    """Offline: gharrek defs, art, gill-ash, comp wiring, roster row, csproj. Returns failures."""
+    """Offline: gharrek defs, art, comp wiring, roster row, csproj. Returns failures."""
     bad = []
     root = _defs("ThingDefs_Races/RM_Gharrek.xml")
     thing = next((d for d in root.iter("ThingDef") if d.findtext("defName") == "RM_Gharrek"), None)
     kind = next((d for d in root.iter("PawnKindDef") if d.findtext("defName") == "RM_Gharrek"), None)
     hed = next((d for d in root.iter("HediffDef") if d.findtext("defName") == "RM_GharrekDormant"), None)
-    ash = next((d for d in _defs("ThingDefs_Items/RM_GillAsh.xml").iter("ThingDef")
-                if d.findtext("defName") == "RM_GillAsh"), None)
-    if None in (thing, kind, hed, ash):
-        return ["missing def: thing=%s kind=%s hediff=%s ash=%s" % (thing is not None, kind is not None, hed is not None, ash is not None)]
+    if None in (thing, kind, hed):
+        return ["missing def: thing=%s kind=%s hediff=%s" % (thing is not None, kind is not None, hed is not None)]
     if kind.findtext("race") != "RM_Gharrek":
         bad.append("PawnKind race != RM_Gharrek")
     if thing.find("statBases/MaxFlightTime") is not None:
@@ -80,9 +78,6 @@ def gharrek_check():
     comp = thing.find("comps/li[@Class='RimMandrake.Abyss.CompProperties_Gharrek']")
     if comp is None or comp.findtext("dormantHediff") != "RM_GharrekDormant":
         bad.append("gust comp missing or not pointed at RM_GharrekDormant")
-    sh = thing.find("comps/li[@Class='CompProperties_Shearable']")
-    if sh is None or sh.findtext("woolDef") != "RM_GillAsh":
-        bad.append("gill-ash shearable comp missing")
     if hed.find("stages/li/capMods/li/setMax") is None:
         bad.append("dormant hediff does not cap movement")
     # roster: shorthand element form, ~0.6, and one home only
@@ -92,13 +87,11 @@ def gharrek_check():
         bad.append("RM_Abyss <wildAnimals> lacks <RM_Gharrek>0.6</RM_Gharrek>")
     if not float(biome.findtext(".//animalDensity")) > 0:
         bad.append("RM_Abyss animalDensity is 0: roster is dead content")
-    # art: 3 facings of the pawn, one single for the item
+    # art: 3 facings of the pawn
     for tex in {l.findtext("bodyGraphicData/texPath") for l in kind.iter("li") if l.find("bodyGraphicData") is not None}:
         for f in ("south", "east", "north"):
             if not os.path.isfile(os.path.join(HERE, "Textures", "%s_%s.png" % (tex, f))):
                 bad.append("missing facing %s_%s.png" % (tex, f))
-    if not os.path.isfile(os.path.join(HERE, "Textures", ash.findtext("graphicData/texPath") + ".png")):
-        bad.append("gill-ash texture missing")
     # C# sources are compiled (EnableDefaultCompileItems false => unlisted file compiles into nothing)
     proj = open(os.path.join(HERE, "Source", "RM_Abyss.csproj")).read()
     for cs in ("RM_GustController.cs", "RM_CompGharrek.cs"):
@@ -286,7 +279,7 @@ def krizzak_check():
 
 
 def etchfall_check():
-    """Offline: tholin, both chemfuel recipes (tholin + gill-ash), erosion comp, slider, csproj."""
+    """Offline: tholin, its chemfuel recipe, erosion comp, slider, csproj."""
     bad = []
     items = _defs("ThingDefs_Items/RM_Tholin.xml")
     tho = next((d for d in items.iter("ThingDef") if d.findtext("defName") == "RM_Tholin"), None)
@@ -295,7 +288,7 @@ def etchfall_check():
     if not os.path.isfile(os.path.join(HERE, "Textures", tho.findtext("graphicData/texPath") + ".png")):
         bad.append("tholin texture missing")
     rec = {r.findtext("defName"): r for r in _defs("RecipeDefs/RM_Recipes_Chemfuel.xml").iter("RecipeDef")}
-    for name, ing in (("RM_Make_ChemfuelFromTholin", "RM_Tholin"), ("RM_Make_ChemfuelFromGillAsh", "RM_GillAsh")):
+    for name, ing in (("RM_Make_ChemfuelFromTholin", "RM_Tholin"),):
         r = rec.get(name)
         if r is None:
             bad.append("recipe missing: " + name)
@@ -486,8 +479,7 @@ def light_check():
     root = _defs("ThingDefs_Buildings/RM_FoldLamp.xml")
     lamp = next((d for d in root.iter("ThingDef") if d.findtext("defName") == "RM_FoldLamp"), None)
     rp = {d.findtext("defName"): d for d in root.iter("ResearchProjectDef")}
-    eth = next((d for d in root.iter("ThingDef") if d.findtext("defName") == "RM_TheDarkItself"), None)
-    if lamp is None or eth is None or "RM_HeatFolding" not in rp or "RM_DarkFoldsFromWarmth" not in rp:
+    if lamp is None or "RM_HeatFolding" not in rp:
         return bad + ["fold-lamp defs missing"]
     for c in ("CompProperties_Refuelable", "CompProperties_Glower", "CompProperties_HeatPusher"):
         if lamp.find("comps/li[@Class='%s']" % c) is None:
@@ -496,25 +488,23 @@ def light_check():
         bad.append("fold-lamp must be rotatable Graphic_Multi (the throat points the facing)")
     if [li.text for li in lamp.findall("researchPrerequisites/li")] != ["RM_HeatFolding"]:
         bad.append("fold-lamp not gated by RM_HeatFolding")
-    if [li.text for li in rp["RM_HeatFolding"].findall("prerequisites/li")] != ["RM_DarkFoldsFromWarmth"]:
-        bad.append("heat-folding not gated by the observation")
-    if rp["RM_DarkFoldsFromWarmth"].findtext("requiredResearchBuilding") != "RM_TheDarkItself" or eth.findtext("category") != "Ethereal":
-        bad.append("observation must require the unbuildable Ethereal RM_TheDarkItself (never a bench)")
+    if rp["RM_HeatFolding"].find("prerequisites") is not None or rp["RM_HeatFolding"].find("requiredResearchBuilding") is not None:
+        bad.append("heat-folding must be an ordinary bench project with no gate")
     tp = lamp.findtext("graphicData/texPath")
     for f in ("south", "east", "north"):
         if not os.path.isfile(os.path.join(HERE, "Textures", "%s_%s.png" % (tp, f))):
             bad.append("fold-lamp art missing: " + f)
     src = os.path.join(HERE, "Source")
     cs = open(os.path.join(src, "RM_AbyssLight.cs")).read()
-    for needle in ("FinishProject", "RM_DarkFoldsFromWarmth", "c.Filled(map)", "Rot4", "overlightRadius = 0f",
-                   "cachedPlantCommonalities", "foldLaneEnabled", "foldDiscoveryByWatching", "lampCropsEnabled", "GenSight.LineOfSight"):
+    for needle in ("c.Filled(map)", "Rot4", "overlightRadius = 0f",
+                   "cachedPlantCommonalities", "foldLaneEnabled", "lampCropsEnabled"):
         if needle not in cs:
             bad.append("light source lacks " + needle)
     dark = open(os.path.join(src, "RM_MapComponentDark.cs")).read()
-    if "RM_MapComponent_FoldLanes.ClearanceAt" not in dark or "RM_HeatFoldingDiscovery.Check" not in dark:
-        bad.append("the Dark does not read the lane / run the discovery")
+    if "RM_MapComponent_FoldLanes.ClearanceAt" not in dark:
+        bad.append("the Dark does not read the lane")
     mod = open(os.path.join(src, "RM_AbyssMod.cs")).read()
-    for needle in ("lampCropsEnabled", "foldLaneEnabled", "foldDiscoveryByWatching"):
+    for needle in ("lampCropsEnabled", "foldLaneEnabled"):
         if mod.count(needle) < 3:
             bad.append("Mod Settings lacks " + needle)
     if 'Compile Include="RM_AbyssLight.cs"' not in open(os.path.join(src, "RM_Abyss.csproj")).read():
@@ -730,7 +720,7 @@ def brood_check():
     if "class RM_BroodLairExtension" not in open(os.path.join(src, "RM_BroodLair.cs")).read():
         bad.append("RM_BroodLairExtension class missing")
     mod = open(os.path.join(src, "RM_AbyssMod.cs")).read()
-    for f in ("broodLairEnabled", "wreckEnabled", "eggStormsEnabled", "baneEnabled", "beastHunger", "broodSleepDepth"):
+    for f in ("broodLairEnabled", "wreckEnabled", "baneEnabled", "beastHunger", "broodSleepDepth"):
         # field, Scribe and an on-screen control, each matched by shape (a bare count passes on a comment)
         field = re.search(r"public static (bool|float) %s\b" % f, mod)
         scribe = "Scribe_Values.Look(ref %s," % f in mod
@@ -763,7 +753,7 @@ try:
     def gharrek_defs_resolve(t):
         """Live: the gharrek defs loaded and the biome rosters it."""
         with t.component("gharrek_defs_loaded", beyond_toggle=True):
-            for d in ("ThingDef/RM_Gharrek", "PawnKindDef/RM_Gharrek", "ThingDef/RM_GillAsh", "HediffDef/RM_GharrekDormant"):
+            for d in ("ThingDef/RM_Gharrek", "PawnKindDef/RM_Gharrek", "HediffDef/RM_GharrekDormant"):
                 r = t.bridge_call("jawa/get_defs", defs=d)
                 if t._guard() and (not r or not r.get("success") or r.get("foundCount") != 1):
                     raise ExpectationFailed("def did not load: %s -> %r" % (d, r))
@@ -787,9 +777,9 @@ try:
                 raise ExpectationFailed("no den placed: %r" % (r,))
     @suite.chain("etchfall_defs_resolve")
     def etchfall_defs_resolve(t):
-        """Live: tholin and both chemfuel recipes loaded."""
+        """Live: tholin and its chemfuel recipe loaded."""
         with t.component("etchfall_defs_loaded", beyond_toggle=True):
-            for d in ("ThingDef/RM_Tholin", "RecipeDef/RM_Make_ChemfuelFromTholin", "RecipeDef/RM_Make_ChemfuelFromGillAsh"):
+            for d in ("ThingDef/RM_Tholin", "RecipeDef/RM_Make_ChemfuelFromTholin"):
                 r = t.bridge_call("jawa/get_defs", defs=d)
                 if t._guard() and (not r or not r.get("success") or r.get("foundCount") != 1):
                     raise ExpectationFailed("def did not load: %s -> %r" % (d, r))
@@ -845,8 +835,7 @@ try:
         """Live: wickwood/fold-lamp/research defs load; state reads of the wickwood setting, and (with a lit fold-lamp on the
         current map) the lane clearance near/far/behind. Expected: overlight=4.5 wildInAbyss=True; near=1.00 far>0 behind=0.00."""
         with t.component("light_defs_loaded", beyond_toggle=True):
-            for d in ("ThingDef/RM_Wickwood", "ThingDef/RM_FoldLamp", "ThingDef/RM_TheDarkItself",
-                      "ResearchProjectDef/RM_HeatFolding", "ResearchProjectDef/RM_DarkFoldsFromWarmth"):
+            for d in ("ThingDef/RM_Wickwood", "ThingDef/RM_FoldLamp", "ResearchProjectDef/RM_HeatFolding"):
                 r = t.bridge_call("jawa/get_defs", defs=d)
                 if t._guard() and (not r or not r.get("success") or r.get("foundCount") != 1):
                     raise ExpectationFailed("def did not load: %s -> %r" % (d, r))

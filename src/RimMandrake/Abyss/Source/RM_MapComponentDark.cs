@@ -75,7 +75,6 @@ namespace RimMandrake.Abyss
         }
 
         /// <summary>0..1 darkness of air at an effective temperature (no lane, no slider).</summary>
-        public static float DarknessForTemperature(float t) { return RM_DarkKernel.DarknessForTemperature(t); }
 
         private static bool Active =>
             RM_AbyssSettings.darkEnabled && RM_AbyssSettings.darkStrength > 0.001f;
@@ -88,12 +87,7 @@ namespace RimMandrake.Abyss
             int now = Find.TickManager.TicksGame;
 
             if (now % 60 == 0) WatchWeather();
-            if (now % PawnInterval == 0)
-            {
-                MurkPass();
-                // ABYSS_FOLD_LAMP_BUILD_1: the first colonist to stand in a warm clear pocket beside a lit heat source.
-                if (Active && DarkPresent(map)) RM_HeatFoldingDiscovery.Check(map);
-            }
+            if (now % PawnInterval == 0) MurkPass();
             if (now % LampInterval == 0) LampPass();
             StormCallTick(now);
         }

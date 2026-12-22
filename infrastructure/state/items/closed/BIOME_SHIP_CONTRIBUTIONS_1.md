@@ -67,7 +67,7 @@ fresh design judge, and carded to the owner for review (`whittle/biome_ship_cont
 | Lantern Deeps | **lanternstone aboard**: floor and wall that glow forever and need no lamp | `RM_LanternstoneFloorConstructed` `RM_BuiltLanternstoneWall` | LanternDeeps mod; *delegated* |
 | Leaning Scrub | **the wind vaporator**: a powered, buildable fog-catch that combs a thin, reliable margin of water out of the passing wind, any number of them | `RM_WindVaporator` | LeaningScrub mod; *delegated* |
 | Long Shade | **the long-shade mast**: a tall black-chitin vane whose lee runs the length of an open deck under a low sun (up to 16 cells), shade a roof cannot give without closing the deck | `RM_LongShadeMast` | *new*, *delegated* (design judge r2: the lure awning only shaded its footprint) |
-| The Miasma | **the decay cell**: power from rot, in a bed of delta loam, silt and salt | `RM_DecayCell` | Miasma mod; *delegated* |
+| The Miasma | **the rotting bed**: a bed of delta loam and silt on the deck that turns a body to clean bones and a skull that names whose it was | `RM_RottingBed` | Miasma mod; *delegated* 2026-12-22, when the user switched the decay cell off (`design/RimMandrake/biome_switch_off_2026-12-22.md`) |
 | Pyrelands | **the furnace-hide heat bank**: furnace-beast hide gives back banked sun, a heater with no fuel and no power | `RM_FurnaceHideBank` | *new*, *delegated* |
 | The Rust Cathedral | **pattern hull**: hull seeded with live pattern metal that mends itself (120 HP a day) | `RM_PatternHull` | *new*, *delegated* |
 | The Sleeping Ice | **tellurox hexplate**: a deck floor of the tellurox's permanent shell plates | `RM_TelluroxHexplate` | *new*, *delegated* |

@@ -4,16 +4,13 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
-using Verse.Sound;
 
 namespace RimMandrake.Abyss
 {
     // ABYSS_LIGHTFALL_BROOD_WRECK_1 — the egg and the bonded beast.
     //
     // The egg (RM_SummEgg): taking it feeds the lair's wake meter once; putting it back near the
-    // sleeper refunds most of that. While it sits on a player HOME map away from the lair, Witchfire
-    // storms keep coming to that map and with each one a summ comes looking (owner's option C: "carrying
-    // the egg brings Witchfire storms home ... one dragon comes looking" - a summ, never a dragon).
+    // sleeper refunds most of that.
     // It hatches a summing. It imprints ONLY if a great bone of its kind stands aboard the player's
     // gravship on that map (owner, typed 2026-10-01); otherwise it hatches wild and the inspect text said why.
 
@@ -23,8 +20,6 @@ namespace RimMandrake.Abyss
         public PawnKindDef hatchKind;
         public ThingDef greatBoneDef;
         public HediffDef bondedHungerHediff;
-        public IntRange stormIntervalDays = new IntRange(5, 9);
-        public int summComesAfterTicks = 6000;
         public float returnRadius = 9f;
 
         public CompProperties_RM_SummEgg() { compClass = typeof(RM_CompSummEgg); }
@@ -35,8 +30,6 @@ namespace RimMandrake.Abyss
         private float progress;          // 0..1
         private bool stolen;
         private int lairMapId = -1;
-        private int nextStormTick = -1;
-        private int summDueTick = -1;
 
         private CompProperties_RM_SummEgg Props => (CompProperties_RM_SummEgg)props;
         private const int Interval = 250;
@@ -88,44 +81,9 @@ namespace RimMandrake.Abyss
                 Messages.Message("The egg is back against her coils. The brood-mother settles.", parent, MessageTypeDefOf.PositiveEvent);
             }
 
-            // storms at home while it is kept there
-            if (stolen && RM_AbyssSettings.eggStormsEnabled && here != null && here != lair && here.IsPlayerHome)
-                StormTick(here);
-
             // hatching
             progress += Interval / (Props.hatchDays * GenDate.TicksPerDay);
             if (progress >= 1f) Hatch();
-        }
-
-        private void StormTick(Map home)
-        {
-            int now = Find.TickManager.TicksGame;
-            if (nextStormTick < 0) nextStormTick = now + Props.stormIntervalDays.RandomInRange * GenDate.TicksPerDay / 3;   // the first comes soon
-            if (now >= nextStormTick)
-            {
-                WeatherDef storm = DefDatabase<WeatherDef>.GetNamedSilentFail(RM_MapComponent_Dark.StormWeather);
-                if (storm != null) home.weatherManager.TransitionTo(storm);
-                SoundDef rumble = DefDatabase<SoundDef>.GetNamedSilentFail("Thunder_OffMap");
-                rumble?.PlayOneShotOnCamera(home);
-                summDueTick = now + Props.summComesAfterTicks;
-                nextStormTick = now + Props.stormIntervalDays.RandomInRange * GenDate.TicksPerDay;
-                Messages.Message("A Witchfire storm is gathering over the colony. The stolen egg is calling, and something is listening.",
-                    new LookTargets(parent), MessageTypeDefOf.ThreatSmall);
-            }
-            if (summDueTick >= 0 && now >= summDueTick)
-            {
-                summDueTick = -1;
-                PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("RM_Summ");
-                if (kind == null) return;
-                if (!CellFinder.TryFindRandomEdgeCellWith(c => c.Standable(home) && !c.Fogged(home), home, CellFinder.EdgeRoadChance_Neutral, out IntVec3 cell)) return;
-                Pawn summ = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, null, PawnGenerationContext.NonPlayer, home.Tile));
-                GenSpawn.Spawn(summ, cell, home);
-                summ.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, "the egg's call", forced: true);
-                Find.LetterStack.ReceiveLetter("A summ has come for the egg",
-                    "The thunder was a summ calling. One has come down out of the storm and is crossing toward the stolen egg. "
-                    + "Defend it, or take the egg back to the lair it came from.",
-                    LetterDefOf.ThreatBig, summ);
-            }
         }
 
         private bool GreatBoneAboard(Map map)
@@ -186,8 +144,6 @@ namespace RimMandrake.Abyss
             Scribe_Values.Look(ref progress, "progress", 0f);
             Scribe_Values.Look(ref stolen, "stolen", false);
             Scribe_Values.Look(ref lairMapId, "lairMapId", -1);
-            Scribe_Values.Look(ref nextStormTick, "nextStormTick", -1);
-            Scribe_Values.Look(ref summDueTick, "summDueTick", -1);
         }
     }
 

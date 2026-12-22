@@ -5,7 +5,7 @@ Same shape as selftest_skeleton_burial.py. Covers the hidden line, the signs in
 order and always before the wake, the greed dial at every roll, decay to half the
 peak, the egg refund, the imprint gate, the ship's accept/refuse and repair spread,
 the bane's victim choice, and a planted-break probe. What it cannot cover (a real
-map, bills at the wreck, a hatch, the storm at home) is live proof.
+map, bills at the wreck, a hatch) is live proof.
 
 dotnet is WINDOWS-NATIVE and cannot take a /mnt/d path, so this script finds
 dotnet.exe and converts the project path to a D-drive-style path first.

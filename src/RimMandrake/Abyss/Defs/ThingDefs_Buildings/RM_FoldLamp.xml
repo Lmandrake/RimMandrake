@@ -1,53 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    ABYSS_FOLD_LAMP_BUILD_1 (owner card, turn 3, Q1). Heat-folding is learned by WATCHING the Dark fold back
-    from warmth, then researched; it gives the fold-lamp.
-
-    RM_DarkFoldsFromWarmth is the observation. Its requiredResearchBuilding is RM_TheDarkItself, an Ethereal
-    def nothing can build, so no bench can ever research it (ResearchProjectDef.CanBeResearchedAt compares
-    bench.def). RM_MapComponent_Dark finishes it with ResearchManager.FinishProject the first time a colonist
-    stands in a warm clear pocket near a lit heat source while the open air around is dark, and sends the
-    letter. Mod Setting foldDiscoveryByWatching off = RM_AbyssGameComponent finishes it silently on load, so
-    heat-folding is an ordinary bench project.
+    ABYSS_FOLD_LAMP_BUILD_1. Heat-folding is an ordinary bench project and gives the fold-lamp (learning it by
+    watching the Dark was switched off by the user: design/RimMandrake/biome_switch_off_2026-12-22.md).
 
     RM_FoldLamp: a fuelled heater-lamp (vanilla CompRefuelable + CompHeatPusherPowered + CompGlower). While
     lit, RM_MapComponent_FoldLanes lays a lane of clear air out of its throat in the facing direction, and
     RM_MapComponent_Dark.DarknessAt reads it. Off the Abyss there is no Dark, so it is a plain heater-lamp.
   -->
-  <ThingDef>
-    <defName>RM_TheDarkItself</defName>
-    <label>the Dark itself (watched, never studied at a bench)</label>
-    <description>Not a building. Some things are learned only by standing in the Dark and watching what warmth does to it.</description>
-    <thingClass>Thing</thingClass>
-    <category>Ethereal</category>
-    <drawerType>None</drawerType>
-    <useHitPoints>false</useHitPoints>
-    <tickerType>Never</tickerType>
-    <destroyable>false</destroyable>
-  </ThingDef>
-
-  <ResearchProjectDef>
-    <defName>RM_DarkFoldsFromWarmth</defName>
-    <label>the Dark folds from warmth</label>
-    <description>An observation, not a study. In the Abyss the Dark is a substance in the air, and it thins where it is warm. Someone has to stand in a clear pocket beside a fire and see it happen before anyone can reason about it.\n\nThis is learned by watching, never at a research bench.</description>
-    <baseCost>1</baseCost>
-    <techLevel>Neolithic</techLevel>
-    <requiredResearchBuilding>RM_TheDarkItself</requiredResearchBuilding>
-    <researchViewX>19.37</researchViewX>
-    <researchViewY>13.61</researchViewY>
-  </ResearchProjectDef>
-
   <ResearchProjectDef>
     <defName>RM_HeatFolding</defName>
     <label>heat-folding</label>
     <description>Warmth pushes the Dark back. Shape the warmth, and you shape where the air stays clear: a firebox with a narrow brass throat throws a lane of warm, clear air ahead of it.\n\nUnlocks the fold-lamp.</description>
     <baseCost>600</baseCost>
     <techLevel>Medieval</techLevel>
-    <prerequisites>
-      <li>RM_DarkFoldsFromWarmth</li>
-    </prerequisites>
-    <researchViewX>20.37</researchViewX>
+    <researchViewX>19.37</researchViewX>
     <researchViewY>13.61</researchViewY>
   </ResearchProjectDef>
 

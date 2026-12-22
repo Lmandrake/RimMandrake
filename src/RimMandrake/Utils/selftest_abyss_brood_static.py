@@ -70,7 +70,7 @@ BREAKS = [
     ("whole haul no longer wakes her", "Source/RM_BroodWakeLogic.cs",
      "public const float EggWeight = 0.35f;", "public const float EggWeight = 0.05f;"),
     ("dragon in a C# string", "Source/RM_BroodEgg.cs",
-     '"A summ has come for the egg"', '"A dragon has come for the egg"'),
+     '"The summing has imprinted"', '"The dragon has imprinted"'),
 ]
 
 

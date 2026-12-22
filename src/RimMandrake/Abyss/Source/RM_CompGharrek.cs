@@ -6,7 +6,7 @@ namespace RimMandrake.Abyss
     // ABYSS_GHARREK_BUILD_1. Dormant in the still, open and feeding at every gust.
     // Dormant = the RM_GharrekDormant hediff (Moving capped to 0). Open = hediff removed and one
     // meal of nutritionPerGust added at the gust's rising edge, so a gharrek only ever fattens in
-    // gusts. Gill-ash is plain CompProperties_Shearable on the def; no extra gating is invented here.
+    // gusts.
     public class CompProperties_Gharrek : CompProperties
     {
         public HediffDef dormantHediff;

@@ -119,7 +119,7 @@
   <ThingDef>
     <defName>RM_SummEgg</defName>
     <label>summ egg</label>
-    <description>A leathery egg the size of a crate, warm, faintly lit storm-violet from inside. Taken from a summ brood-mother's clutch. Kept away from her, it calls Witchfire storms and a summ comes looking. It will hatch a summing. A summing imprints only where a great bone of its kind stands aboard the ship; otherwise it hatches wild.</description>
+    <description>A leathery egg the size of a crate, warm, faintly lit storm-violet from inside. Taken from a summ brood-mother's clutch. It will hatch a summing. A summing imprints only where a great bone of its kind stands aboard the ship; otherwise it hatches wild.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <drawerType>MapMeshOnly</drawerType>
@@ -154,8 +154,6 @@
         <hatchKind>RM_Summing</hatchKind>
         <greatBoneDef>RM_SummGreatBone</greatBoneDef>
         <bondedHungerHediff>RM_SummRuinousHunger</bondedHungerHediff>
-        <stormIntervalDays>5~9</stormIntervalDays>
-        <summComesAfterTicks>6000</summComesAfterTicks>
         <returnRadius>9</returnRadius>
       </li>
     </comps>

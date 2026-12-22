@@ -7,8 +7,6 @@
   Behaviour: dormant (RM_GharrekDormant hediff, Moving capped to 0) in the still; every gust, read
   from RM_MapComponent_GustController, every gharrek on the map opens at once and feeds; then shuts.
   Not a flyer: there is no flight stat here on purpose.
-  Pen product: RM_GillAsh via CompProperties_Shearable. Penned gharreks only feed in gusts, so the
-  interval is long and the real rate is set by how often the map gusts (comp pauses growth in the still).
 -->
 <Defs>
 
@@ -24,7 +22,7 @@
       <Wildness>0.8</Wildness>
       <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
       <FilthRate>0</FilthRate>
-      <!-- SNAKEBODY_DECIDE_NONFISH_HIDES 2026-10-26 (delegated design, judge infrastructure/state/delegated/2026-10-26/SNAKEBODY_DECIDE_NONFISH_HIDES.json): its overlapping slate plates are a shell, so one chitin ladder (canon_materials_design 3.10): brittle chitin at the 0.25-0.9 rung's 25 (15 per adult after body size). The shearable RM_GillAsh stays its pen product. -->
+      <!-- SNAKEBODY_DECIDE_NONFISH_HIDES 2026-10-26 (delegated design, judge infrastructure/state/delegated/2026-10-26/SNAKEBODY_DECIDE_NONFISH_HIDES.json): its overlapping slate plates are a shell, so one chitin ladder (canon_materials_design 3.10): brittle chitin at the 0.25-0.9 rung's 25 (15 per adult after body size). -->
       <LeatherAmount>25</LeatherAmount>
     </statBases>
     <tools>
@@ -68,11 +66,6 @@
       <li Class="RimMandrake.Abyss.CompProperties_Gharrek">
         <dormantHediff>RM_GharrekDormant</dormantHediff>
         <nutritionPerGust>0.12</nutritionPerGust>
-      </li>
-      <li Class="CompProperties_Shearable">
-        <woolDef>RM_GillAsh</woolDef>
-        <woolAmount>6</woolAmount>
-        <shearIntervalDays>6</shearIntervalDays>
       </li>
     </comps>
     <tradeTags>
