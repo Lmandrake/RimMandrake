@@ -282,10 +282,17 @@
     "ref": "run rm-role-designer-1797898271",
     "stage": 3,
     "tokens": 277368
+   },
+   {
+    "at": "2026-12-22T00:17:14Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1797898449",
+    "stage": 4,
+    "tokens": 163668
    }
   ],
   "reserve": 60000,
-  "spent": 8125258
+  "spent": 8288926
  },
  "coverage_releases": [
   {
@@ -638,6 +645,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1797898271: stage 3 done"
+  },
+  {
+   "at": "2026-12-22T00:14:52Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "8125258 of 4000000 spent; run rm-role-designer-1797898449 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-22T00:14:52Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1797898449, stage 4, budget 4000000"
+  },
+  {
+   "at": "2026-12-22T00:17:14Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1797898449: stage 4 done"
+  },
+  {
+   "at": "2026-12-22T00:17:15Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 21 scenarios"
   }
  ],
  "item": "PYRELANDSMECHANICS_DESIGN_FIRST_TOUCH",
@@ -913,12 +944,45 @@
    "run": "rm-role-designer-1797898271",
    "stage": 3,
    "summary": "Reopened only because coverage judge rm-coverage-judge-1797897492 edited scenes.json itself (judge_fixed, all 11 gaps, criteria sound). Tree, sheet, plan and floor are unchanged. Rechecked the judge's scenes: lint (Gate A) PASS on tree 59f7d01a; showcase set accepted (rite_party, his pick, 5 new, overlap 0.00). The two new scenes (sc_rite_timeout_arrival, sc_fruit_defence_visit) cite the existing scene build items TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE and RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON, whose scope is every scenes.json scene. No coverage_fixes.json: judge-fixed gaps are not claimed (designer_lock.md); the next fresh judge checks them as repairs. Stage 4's exam is on the same tree and sheet hashes."
+  },
+  {
+   "at": "2026-12-22T00:17:14Z",
+   "inputs": {
+    "exam": "1ff2f8c565be79c0e702e061f574ecebf0e2185ff32ef07bcd4b86194c2f8387",
+    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
+    "scenes": "6c9a6c8304f3cacbe3bdf4975eef1261ea887370c695fff0c6d4e726c19a039e",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819"
+   },
+   "manifest": {
+    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
+    "designer_exam.md": "9ab40347c469e9254d2319d339cc8b55ca33a7ed72b6ff0abdd3d0f35d911553"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "90594bd7875f78ef7fc47a421916083a09caf939",
+    "floor": "90594bd7875f78ef7fc47a421916083a09caf939",
+    "root": "90594bd7875f78ef7fc47a421916083a09caf939",
+    "scenes": "90594bd7875f78ef7fc47a421916083a09caf939",
+    "sheet": "90594bd7875f78ef7fc47a421916083a09caf939",
+    "tree": "90594bd7875f78ef7fc47a421916083a09caf939"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No question goes to him; the exam only carried its passed answers onto unchanged tree and sheet."
+   },
+   "run": "rm-role-designer-1797898449",
+   "stage": 4,
+   "summary": "Retake after the coverage repair (designer_exam.md step 8). exam_retake.py plan: NONE_TOUCHED (the stage-3 reopen changed only scenes.json, edited by coverage judge rm-coverage-judge-1797897492; tree 59f7d01a and sheet 142ec079 unchanged), so zero scenarios re-run. Carried all 21 answers with exam_retake.py carry --fresh {} (inputs restamped to the current tree and sheet hashes); exam_reads.json re-recorded (21 scenarios over 11 leaves). Exam stands: 21/21 right, accept_where_reject_core 0. No helpers spawned."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
