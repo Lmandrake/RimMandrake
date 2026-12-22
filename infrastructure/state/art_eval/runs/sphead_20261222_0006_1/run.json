@@ -1,0 +1,12 @@
+{
+ "run_id": "sphead_20261222_0006_1",
+ "test": false,
+ "started": "2026-12-22T00:07:33-08:00",
+ "subjects": [
+  "RSW_Pantoran__Male2",
+  "RSW_Pantoran__Male8",
+  "RSW_Mirialan__Female1",
+  "RSW_Mirialan__Male0"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v10#8c87c3+creature@v6#ad07ca"
+}

@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_RSW_Zygerrian__FemaleHead_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Zygerrian__FemaleHead",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. The eyes, lids, nose and mouth are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of detail as the rest of the head.\n\nThe head of a Zygerrian, a lean, sharp-featured feline alien people: an angular face with hollow cheeks and a heavy furrowed brow. A female: finer, narrower features.\n\nNOSE: a cat's nose, short, broad and flat, with a low wide bridge running down from the brow, ending in a small flat triangular nose pad in mid grey with two slanted slit nostrils and a short split running down to the upper lip. In profile the face is flat: the nose is a low blunt shape sitting close to the face, level with the upper lip.\n\nFANGS: two long, thick, pointed upper canine fangs hang from the closed mouth, down over the lower lip and onto the chin, reaching halfway from the mouth to the bottom of the chin. They are large, clear shapes readable at small size, near-white against a mid-grey lower lip with a soft shadow beside each. They are the same length in the front view and the profile view.\n\nEARS: two enormous broad upright cupped ears, each about as tall as the face, with ridged cartilage inside the cup and pale tips in the same light value as the rest of the ear.\n\nHORN SPURS: each ear carries one separate hard horn spur, matte dark grey-black, shaped like a thick curved thorn about a quarter of the ear's height. It grows out of the leading edge of the ear, two thirds of the way up, below the ear's tip, and juts well clear of the ear so that it breaks the outline as its own distinct point against the background. The spurs sit in the same place on each ear in the front, profile and rear views, turning with the head.\n\nSKIN AND FUR: pale bare skin on the face, with short darker fur at the temples and the back of the skull.\n\nVIEWS: the front view shows the face with eyes toward the viewer, both fangs and both spurs. The profile view shows the flat nose, the long fang over the lower lip and the spur jutting from the ear's leading edge. The rear view, seen from behind, shows the furred back of the skull, the backs of the two ears and the two dark spurs.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, DESC_MISS, CANON_MISS, CANON_MISS, DESC_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0021_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Zygerrian/Female_Head"
+ },
+ {
+  "id": "arteval_RSW_Zygerrian__MaleHead_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Zygerrian__MaleHead",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the bare head of a male Zygerrian, a lean feline people. KEY FEATURE, clearly visible at a glance: three short bony chin spurs. They are thick at the base with blunt-pointed tips, dark grey against the pale skin, each about one eighth of the face height, and they project downward from the lower edge of the chin with clear gaps between them: one at the centre of the chin and one on each side of it. In the front view, eyes toward the viewer, they read as three separate points along the bottom of the chin. In the side profile view they break the silhouette as distinct points hanging below the chin, the centre spur foremost and the near-side spur set a little further back along the jaw, with the far-side spur partly showing behind them. The spurs keep the same size and placement in every view that shows the chin.\n\nThe head is complete at its lower edge: a broad male jawline carrying the three chin spurs, and the rounded base of the skull with a soft rounded underside. Around the spurs and below the head is empty transparent background (the game draws the neck, body, hair, hats and clothing).\n\nThe face is angular and near-human, with hollow cheeks, a heavy furrowed brow, a short flat feline nose and long fangs that show at the lips. Two enormous broad upright cupped ears, each about as tall as the face, have ridged cartilage inside the cup and a dark horn spur on the leading edge. Pale bare skin covers the face, with short darker fur at the temples and the back of the skull. A broader male jaw and heavier brow.\n\nPainted in pure neutral greyscale values, light skin as near-white and shading as soft mid greys, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. The eyes, lids, nose, lips and chin spurs are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the handling of the rest of the head.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0021_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Zygerrian/Male_Head"
+ }
+]

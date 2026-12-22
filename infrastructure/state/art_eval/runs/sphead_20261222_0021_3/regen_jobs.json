@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_RSW_Mirialan__Male1_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Mirialan__Male1",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of detail as the rest of the head. The head of a Mirialan: a fully human face with human eyes, nose, ears and mouth, the lips darkened, and a bare scalp (hair is a separate layer). A male: a broader jaw and heavier brow.\n\nFacial tattoos, a defining feature, painted in near-black and made of small crisp geometric diamonds, in three places. First, the forehead: a small cluster of four diamonds set together in a diamond shape at the centre of the forehead, just above the brow. Second, the cheekbones: a row of small diamonds across each cheekbone. Third, the chin: a compact lattice block of small diamonds directly below the lower lip, in three staggered rows set closely tip to tip, forming a solid patterned patch as wide as it is tall, matching the forehead cluster in diamond shape and darkness. Each diamond is large and dark enough to read clearly against the pale skin when the head is shown small.\n\nThe front view shows all three: forehead cluster, both cheekbone rows and chin lattice. The side view shows the same design in profile: the forehead cluster near the front edge of the forehead, the cheekbone row on the visible cheek, and the lattice block on the front of the chin below the lower lip. The rear view, seen from behind, shows a plain smooth bare scalp and the backs of the ears.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0021_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Mirialan/Male_Mirialan1"
+ },
+ {
+  "id": "arteval_RSW_Selkath__Female_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Selkath__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the rest of the head in coarseness. The head of a Selkath: a large smooth-domed manta-like head, wider than tall, sloping forward into a broad blunt snout with nostril pits; small eyes set far back on the sides of the head; a thick fleshy lobe hanging from each corner of the mouth to just below the chin; skin divided into irregular polygonal plates by pale cracks over the cranium and snout, with a paler wrinkled throat. A female: finer, narrower features.\n\nView by view. Front view, eyes toward the viewer: both nostril pits, both eyes and both mouth-corner lobes, arranged symmetrically. East view: a strict, flat side profile facing right, seen exactly from the side at 90 degrees, the whole face turned fully to the right edge of the canvas. In this side profile the viewer sees exactly one nostril pit, one eye and one mouth-corner lobe, all on the near side of the head. The snout is a single clean side silhouette: the dome of the skull slopes forward and down to the blunt snout tip, which is the rightmost point of the head, and the mouth runs back from that tip to the near corner, where the one near lobe hangs. The far nostril pit, far eye and far lobe are fully hidden behind the near side of the head, so the underside of the chin and throat reads as one smooth edge with the single near lobe in front of it. Rear view, seen from behind: the smooth plated dome and back of the skull.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_EAST_NOT_PROFILE, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0021_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/selkath/fishy_female"
+ },
+ {
+  "id": "arteval_RSW_Selkath__Male_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Selkath__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. The eyes, lids, nostrils and lips are painted with the same broad brush size as the skull, as a few simplified shapes each.\n\nThe head of a Selkath: a large smooth-domed manta-like head, wider than tall, sloping forward into a broad blunt snout with two nostril pits; two thick fleshy lobes hanging from the corners of the mouth to just below the chin; skin divided into irregular polygonal plates by pale cracks over the cranium and snout, with a paler wrinkled throat. A male: a broad jaw and a heavy brow.\n\nEYES: small eyes set far back on the outer sides of the skull, like the eyes of a manta ray, looking out sideways to left and right. Over each eye lies a heavy, thick, smooth, level brow ridge that follows the side of the dome. The face between the two eyes is a wide, calm, unbroken slope of dome and snout.\n\nONE SOLID HEAD AT ONE SCALE in every view: the front view and the rear view have exactly the same skull width and the same height, about half the canvas width at the widest point, and the two lobe tips are the same distance apart in both, about half a head-width, hanging close beneath the jaw. The front view sets these measurements and the rear view repeats them.\n\nFront view, facing the viewer: the broad snout and nostril pits in the middle, each eye seen edge-on as a narrow sliver at the far outer edge of the head under its level brow ridge, the gaze pointing outward to the side.\n\nSide view, in profile: the long blunt snout leads, and the small eye sits far back, about two thirds of the way from the snout tip to the back of the skull, behind the corner of the mouth, under the heavy smooth brow ridge.\n\nRear view, seen from behind: the back of the plated dome and the rounded base of the skull, the face and eyes hidden on the far side, the two lobe tips showing just below the lower edge at the same close spacing as in the front view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_SIZE_JUMP, CANON_MISS, F_SIZE_JUMP, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0021_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/selkath/fishy_male"
+ }
+]

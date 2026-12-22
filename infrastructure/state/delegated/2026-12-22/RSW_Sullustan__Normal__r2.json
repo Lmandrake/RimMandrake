@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 30.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.42168320000000004
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 36.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Sullustan__Normal",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'STYLE_OFF']; polish ['HEAD_DRIFT', 'HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "8c87c3d663ac"
+  }
+ },
+ "image_sha256": {
+  "south.png": "203c5a6ce51238b8b29c940800c9db4da4724cb044714b6ba87a9157446a1fe6",
+  "east.png": "f56948c433a2138a77790f47f6fc758b60457597436570722ef7920c882738d0",
+  "north.png": "50b6cc264943e2e4a3438f1187bd8a91e7139fb052e7451fca6708a79edc063c",
+  "scale.png": "6095f6c14922dfc752b6b27997d4a16e5aeb7755ad7cfd605a19ff80b76754d9",
+  "facings.png": "31ff24510bcdb39488a05eed14f6c7dca30c3e5f82cdb19a5de2020d23a2953d"
+ },
+ "source_sha256": {
+  "south": "203c5a6ce51238b8b29c940800c9db4da4724cb044714b6ba87a9157446a1fe6",
+  "east": "f56948c433a2138a77790f47f6fc758b60457597436570722ef7920c882738d0",
+  "north": "50b6cc264943e2e4a3438f1187bd8a91e7139fb052e7451fca6708a79edc063c",
+  "scale": "6095f6c14922dfc752b6b27997d4a16e5aeb7755ad7cfd605a19ff80b76754d9"
+ }
+}

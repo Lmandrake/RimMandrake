@@ -1783,7 +1783,6 @@
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerSullustan</nameMaker>
     <genes>
-      <li>RSW_Eyes_Big</li>
       <li>RSW_BodySizeGene_small</li>
       <li>Mood_Optimist</li>
       <li>KindInstinct</li>
@@ -1794,7 +1793,6 @@
       <li>Skin_Melanin3</li>
       <li>Skin_Melanin2</li>
       <li>Skin_Melanin4</li>
-      <li>Outland_Ears_Large</li>
       <li>DarkVision</li>
       <li>AptitudeTerrible_Melee</li>
       <li>AptitudeStrong_Construction</li>

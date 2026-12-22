@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_RSW_Kaminoan__FemaleNormal_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kaminoan__FemaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish on the skin. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the handling of the rest of the head. The head of a Kaminoan: an oblong hairless head, bulbous behind and tapering down to a narrow rounded chin; enormous almond eyes, upswept at the outer corner; a small keeled nose with two nostrils; a small closed mouth with full lips a little darker than the skin; smooth unbroken skin along the sides of the head; pale, finely wrinkled skin, brightest on the crown. THE EYES are the key feature: each eye is a solid glossy black almond holding one LARGE flat pale grey-white iris disc at its centre. The disc is big and bold, a clean round shape at least half the height of the eye opening and about two fifths of the eye's width, ringed on all sides by black. This large disc is the single light shape in each eye and reads clearly as the iris even when the picture is very small. Every view that shows an eye shows this same large disc. A female: finer, narrower features. The crown is one smooth rounded dome.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0021_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Kaminoan/Female_Normal"
+ },
+ {
+  "id": "arteval_RSW_Abednedo__Normal_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Abednedo__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eye bulges, eyes, snout and tendrils are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of detail as the rest of the head. This is the head of an Abednedo, an alien whose eyes sit far apart on two raised stalk-like mounds at the top of the skull. The skull is a smooth, bald, elongated dome with smooth unbroken sides. THE EYE BULGES are the most prominent feature of the silhouette: in the front view, two distinct, thick, rounded knobs rise up and outward from the upper left and upper right of the crown, clearly separate from the central dome, with a definite notch in the outline where each knob joins it, so the top of the head reads as three rounded shapes: bulge, dome, bulge. Each knob carries one small, round, solid, uniformly dark bead of an eye on its OUTER side, right at the edge of the silhouette. The left eye looks out to the left and the right eye looks out to the right, both turned away from the snout, each seen partly side-on. The front of the face between the bulges and above the snout is one broad, plain, continuous stretch of speckled skin running straight down into the snout. A long downward-tapering snout hangs a little below the jaw line and ends in a blunt fleshy tip; two long thin tendrils hang from the underside of the snout. The skin is mottled with fine darker speckles, with soft wrinkles around the base of each eye bulge and the base of the snout.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0021_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Abednedo/Normal"
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Kaminoan__MaleNormal_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kaminoan__MaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, never finer or smoother than the rest of the head. The head of a Kaminoan: an oblong hairless head, bulbous behind and tapering down to a narrow rounded chin; enormous almond eyes, upswept at the outer corner, glossy black with a large pale disc in each; a small keeled nose with two nostrils; a small closed mouth with full lips a little darker than the skin; no ears; pale, finely wrinkled skin, brightest on the crown. A male: a broader jaw and heavier brow. A low fin crest runs front to back along the crown. At the rear of the crown, two short, low, rounded ridges run fore and aft on each side of the central fin, smaller and lower than the fin. These rear ridges are a signature feature of the Kaminoan skull: each is a raised fold of the skull itself, with a light upper face and a soft mid-grey shadow along its lower side, broad enough to stand out clearly from the fine skin wrinkles at small size. The rear view, seen from behind, shows the central fin with the small ridges side by side flanking it on the upper back of the skull. The side view, in profile, shows the small ridges on the upper rear of the crown, just below and behind the low fore-and-aft fin.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0006_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Kaminoan/Male_Normal"
+ }
+]
