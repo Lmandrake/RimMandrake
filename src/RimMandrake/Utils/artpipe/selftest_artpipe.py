@@ -41,6 +41,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 os.environ["GPT_DOOR_CODEX"] = "/bin/true"   # the ready check only asks that a CLI is named; nothing launches it
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")   # no daemon under test asks the live account plan for Codex's line
 import common  # noqa: E402
 import artpiped  # noqa: E402
 import fill_queue  # noqa: E402 — row_to_jobs() unit tests (ARTPIPE_FACING_COHERENCE_1 §2)
@@ -4001,6 +4002,72 @@ def test_fill_queue_files_any_slot_kept_art_included_and_carries_provenance():
         fill_queue._WORLD = saved
 
 
+def test_no_new_picture_at_the_leave_line():
+    """./acct plan's Codex leave line holds the daemon: at or under it no new codex job is claimed; over it the same
+    job renders. A plan and a meter reading in a temp dir; the live ones are never read."""
+    import copy
+    import account_plan as AP
+    keys = ("RM_ACCOUNT_PLAN_DIR", "RM_ACCOUNT_PLAN_FRAME", "RM_OPS_WATCH_DIR")
+    before = {k: os.environ.get(k) for k in keys}
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            for k, name in zip(keys, ("plan", "frame.json", "ops")):
+                os.environ[k] = str(tmp / name)
+            plan = AP.first_plan()
+            line = next(s["leave"] for s in plan["steps"] if s["use"] == "codex")
+            AP.commit(lambda _old: copy.deepcopy(plan), {"why": "selftest", "create": True}, base=None)
+
+            def plant(left):
+                now = time.time()
+                (tmp / "frame.json").write_text(json.dumps({"now": now, "live": "lukas", "runs": [], "rows": {}, "codex": {
+                    "left": left, "ok": True, "state": "MEASURED", "reset": now + 100 * 3600, "reset_passed": False,
+                    "age_min": 1.0, "last_left": left, "why": "", "burn_h": 0.5}}))
+
+            q = Queue(tmp / "q")
+            make_job(q.pending, "reserve", q.reference)
+            plant(line)
+            proc = q.run({}, "--once", "--workers", "1")
+            ok("leave line: at the line the codex job stays pending, never claimed",
+               (q.pending / "reserve.json").is_file() and not (q.done / "reserve.json").exists()
+               and not (q.failed / "reserve.json").exists(), proc.stdout + proc.stderr)
+            ok("leave line: the daemon says why it holds", "leave line" in proc.stdout, proc.stdout)
+            plant(line + 30)
+            proc = q.run({}, "--once", "--workers", "1")
+            ok("leave line: over the line the same job renders", (q.done / "reserve.json").is_file(),
+               proc.stdout + proc.stderr)
+    finally:
+        for k, v in before.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+
+
+def test_the_line_is_reread_without_a_restart():
+    """A running daemon asks again after LEAVE_LINE_RECHECK_S, so a crossed or lifted line takes effect with no
+    restart; between two asks it does not read the meter again. UNMEASURED follows the gate: the job is sent."""
+    now, asked, said = [1000.0], [], []
+    state = ["OK"]
+
+    def ask():
+        asked.append(1)
+        return {"state": state[0], "why": "codex: test"}
+
+    gate = artpiped.LeaveLine(ask=ask, say=said.append, clock=lambda: now[0])
+    ok("leave line reread: over the line is not held", not gate.held())
+    state[0] = "LINE"
+    ok("leave line reread: inside the interval the meter is not read again", not gate.held() and len(asked) == 1)
+    now[0] += artpiped.LEAVE_LINE_RECHECK_S
+    ok("leave line reread: a crossed line holds with no restart", gate.held() and gate.held() and len(asked) == 2)
+    state[0] = "OK"
+    now[0] += artpiped.LEAVE_LINE_RECHECK_S
+    ok("leave line reread: a lifted line frees the channel", not gate.held())
+    ok("leave line reread: each change is said once", len(said) == 2, said)
+    state[0] = "UNMEASURED"
+    now[0] += artpiped.LEAVE_LINE_RECHECK_S
+    ok("leave line reread: an unread meter holds nothing", not gate.held())
+
+
 def main() -> int:
     # Gate off by default for every in-process test — synthetic fixtures are
     # not art. The legibility test opts back in around its own calls.
@@ -4135,6 +4202,8 @@ def main() -> int:
         test_no_image_failure_is_classified_retryable,
         test_no_image_gets_two_firm_retries_end_to_end,
         test_fill_queue_files_any_slot_kept_art_included_and_carries_provenance,
+        test_no_new_picture_at_the_leave_line,
+        test_the_line_is_reread_without_a_restart,
     ):
         print(f"--- {fn.__name__} ---")
         try:

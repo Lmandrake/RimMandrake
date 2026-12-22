@@ -37,8 +37,15 @@ sign-in folder, and it never reads or writes an `auth.json`.
 - **the-call-is-typed.** The worker's verdict line decides the kind; a hung worker is killed; production names no
   sign-in folder.
 
+- **no-new-picture-at-the-leave-line.** At or under Codex's leave line in `./acct plan` the daemon claims no new codex
+  job; running jobs finish, and the job waits in `pending/`. On the day of Codex's reset the plan lifts the line.
+- **the-line-is-reread-without-a-restart.** A running daemon asks the plan again every `LEAVE_LINE_RECHECK_S`. A meter
+  that cannot be read holds nothing.
+
 ## LIMITS
 
+- `LEAVE_LINE_RECHECK_S` 120 s: how often the plan and the meter are asked. Danger: a job is claimed under the line in
+  that window; five workers claim at most a few pictures in it. One meter read takes about 2 s.
 - `SLOT_WAIT_S` 3600 s: how long a picture waits for one of the door's image slots. Danger: a stuck holder would hold a
   daemon worker for ever. The outer kill is the picture deadline plus this wait plus 30 s.
 

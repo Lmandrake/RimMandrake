@@ -69,6 +69,7 @@ import art_job_name  # noqa: E402
 import common  # noqa: E402
 import console  # noqa: E402 — ARTPIPE_CONSOLE_REDESIGN_1: presentation only, no job logic
 import canon_check  # noqa: E402 — canon ADVISOR (owner 2026-10-15): grade a passed render, attach the verdict, never block
+import codex_advice  # noqa: E402 — Codex's leave line (./acct can-use codex), asked before a picture job is claimed
 import artreg  # noqa: E402 — ART_REGEN_REGISTRY_1: sole writer of registry.jsonl;
                 # imported in-process (not shelled out) so a hot per-job
                 # finalize doesn't pay a subprocess spawn each time.
@@ -108,12 +109,8 @@ WALL_CLOCK_STREAK = 3
 def _baseline_for_mode(mode: str) -> float:
     return EDIT_BASELINE_WALL_CLOCK_S if mode == "edit" else BASELINE_WALL_CLOCK_S
 
-# Owner ruling, 2026-09-23: this is the LAST weekly reset on the current
-# plan — he wants the account spent to the ceiling, not held at a
-# conservative margin. Raised from the original 80/90/97 (and 70/90 for the
-# 5h window); row 1 (a real TooManyRequests) is the actual
-# backstop — these are only how close the daemon gets
-# before the real limit would ever answer.
+# Backstops only: the account plan's leave line (LeaveLine below) holds new claims far earlier, except on the day of
+# Codex's reset. Row 1 (a real TooManyRequests) is the last one.
 WEEKLY_WARN, WEEKLY_REFUSE, WEEKLY_STOP = 95.0, 99.0, 99.8
 FIVE_H_DROP_N1, FIVE_H_SLEEP = 90.0, 98.0
 WEEKLY_WINDOW_MINUTES = 10080
@@ -592,6 +589,35 @@ class Detector:
         if self.refusals:
             n = 1
         return max(1, n)
+
+
+# The quota under Codex's leave line is the owner's reserve: no new codex job is claimed there, and a running one
+# finishes. One meter read takes about 2 s.
+LEAVE_LINE_RECHECK_S = 120.0
+
+
+class LeaveLine:
+    """`./acct can-use codex` for an art job, asked at most every LEAVE_LINE_RECHECK_S. UNMEASURED sends the job, as
+    at every other Codex caller (codex_advice)."""
+
+    def __init__(self, ask=None, say=print, clock=time.monotonic):
+        self.ask = ask or (lambda: codex_advice.advice(kind="art"))
+        self.say = say
+        self.clock = clock
+        self.asked_at = None
+        self.is_held = False
+
+    def held(self) -> bool:
+        now = self.clock()
+        if self.asked_at is None or now - self.asked_at >= LEAVE_LINE_RECHECK_S:
+            self.asked_at = now
+            answer = self.ask()
+            held = answer["state"] in ("LINE", "STOP")
+            if held != self.is_held:
+                self.say(("codex held at its leave line, no new picture job: " if held else
+                          "codex leave line clear, picture jobs resume: ") + answer["why"])
+            self.is_held = held
+        return self.is_held
 
 
 def quota_state(detector: Detector, configured_n: int, *, slowdown: bool = False) -> console.QuotaState:
@@ -3255,6 +3281,7 @@ def main(argv=None) -> int:
     else:
         console_obj.info(f"canon advisor on — {args.canon_model} grades every passed render; advisory only, never blocks")
     detector = Detector()
+    leave_line = LeaveLine(say=console_obj.info)
     stop_event = threading.Event()
     render_stop = threading.Event()
 
@@ -3280,7 +3307,7 @@ def main(argv=None) -> int:
     def _channel_permanently_blocked(ch: str) -> bool:
         if ch == "gemini":
             return gemini_budget.admission_blocked()
-        return (not codex_ok) or detector.admission_blocked()
+        return (not codex_ok) or detector.admission_blocked() or leave_line.held()
 
     last_meter_refresh = 0.0
     last_housekeeping = time.monotonic()
@@ -3302,7 +3329,7 @@ def main(argv=None) -> int:
                             if ch == "gemini":
                                 return gemini_budget.admission_blocked()
                             return ((not codex_ok) or detector.admission_blocked()
-                                    or _in_flight >= _cap)
+                                    or _in_flight >= _cap or leave_line.held())
 
                         job_path = claim_next(args.pending_dir, args.active_dir,
                                               channel_blocked=_claim_blocked,

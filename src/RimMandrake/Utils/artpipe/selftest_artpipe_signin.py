@@ -221,11 +221,20 @@ def t_the_call_is_typed():
         _case(TheCall, n)
 
 
+def t_no_new_picture_at_the_leave_line():
+    _scene("test_no_new_picture_at_the_leave_line")
+
+
+def t_the_line_is_reread_without_a_restart():
+    _scene("test_the_line_is_reread_without_a_restart")
+
+
 def main() -> int:
     tests = [t_a_could_not_start_call_spends_no_attempt, t_a_dead_login_fails_no_job,
              t_a_channel_comes_back_without_a_restart, t_a_home_without_a_signin_is_not_ready, t_n_workers_share_one_home,
              t_a_dead_signin_reads_red, t_a_live_signin_reads_green, t_a_later_answer_clears_it,
-             t_a_log_that_cannot_be_read_is_unmeasured, t_the_call_is_typed]
+             t_a_log_that_cannot_be_read_is_unmeasured, t_the_call_is_typed, t_no_new_picture_at_the_leave_line,
+             t_the_line_is_reread_without_a_restart]
     bad = 0
     for t in tests:
         try:
