@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1797974776.9880576,
+ "last_act_at": 1797976563.553928,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -43,30 +43,6 @@
    "mod": "DirectSun",
    "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
   },
-  "ExplosiveKnockback": {
-   "act": "ct_001171",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "control": true,
-   "date": "2026-12-15",
-   "mod": "ExplosiveKnockback",
-   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
-  "FlowWorks": {
-   "act": "ct_001166",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "control": true,
-   "date": "2026-12-15",
-   "mod": "FlowWorks",
-   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
-  "GimmeSomeSlack": {
-   "act": "ct_001167",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "control": true,
-   "date": "2026-12-15",
-   "mod": "GimmeSomeSlack",
-   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
   "Graffiti": {
    "act": "ct_001248",
    "at_pacific": "2026-12-19 09:38:38 AM PST",
@@ -82,14 +58,6 @@
    "date": "2026-12-19",
    "mod": "Ignition",
    "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  "LeaningScrub": {
-   "act": "ct_001169",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "control": true,
-   "date": "2026-12-15",
-   "mod": "LeaningScrub",
-   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   "MachineLooks": {
    "act": "ct_001173",
@@ -141,10 +109,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1305,
+ "rev": 1309,
  "schema": 1,
- "sent_at": 1797975655.8387778,
- "sent_at_utc": "2026-12-22T21:40:55Z",
+ "sent_at": 1797977456.1113226,
+ "sent_at_utc": "2026-12-22T22:10:56Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1228,39 +1196,6 @@
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
   },
   {
-   "act": "ct_001171",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "date": "2026-12-15",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
-   "scope": "mod:ExplosiveKnockback",
-   "until": 1797976561.2940984,
-   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
-  {
-   "act": "ct_001166",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "date": "2026-12-15",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
-   "scope": "mod:FlowWorks",
-   "until": 1797976561.2940984,
-   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
-  {
-   "act": "ct_001167",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "date": "2026-12-15",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
-   "scope": "mod:GimmeSomeSlack",
-   "until": 1797976561.2940984,
-   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
-  {
    "act": "ct_001248",
    "at_pacific": "2026-12-19 09:38:38 AM PST",
    "date": "2026-12-19",
@@ -1281,17 +1216,6 @@
    "scope": "mod:Ignition",
    "until": 1829203200.0,
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001169",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "date": "2026-12-15",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
-   "scope": "mod:LeaningScrub",
-   "until": 1797976561.2940984,
-   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   {
    "act": "ct_001173",
