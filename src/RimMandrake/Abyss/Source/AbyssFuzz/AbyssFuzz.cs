@@ -795,7 +795,11 @@ namespace RimMandrake.Abyss.Fuzz
                 if (RM_DarkKernel.BiomeScore(false, false, false, 1f, 0f, 100f, 1000f, rg, always) != 0f) bad("flat ground scored");
                 if (RM_DarkKernel.BiomeScore(false, false, true, 1f, 0f, 100f, 1000f, rg, never) != 0f) bad("a failed seeded gate scored");
                 if (RM_DarkKernel.BiomeScore(false, false, true, 1f, 16f, 100f, 1000f, rg, always) != 0f) bad("too warm scored");
+                if (RM_DarkKernel.BiomeScore(false, false, true, 1f, -21f, 100f, 1000f, rg, always) != 0f) bad("too cold scored");
+                if (RM_DarkKernel.BiomeScore(false, false, true, 1f, 0f, -1f, 1000f, rg, always) != 0f) bad("rainfall below min scored");
                 if (RM_DarkKernel.BiomeScore(false, false, true, 1f, 0f, 700f, 1000f, rg, always) != 0f) bad("rainfall at the exclusive max scored");
+                if (RM_DarkKernel.BiomeScore(false, false, true, 1f, 0f, 100f, 299f, rg, always) != 0f) bad("elevation below min scored");
+                if (RM_DarkKernel.BiomeScore(false, false, true, 1f, 0f, 100f, 3501f, rg, always) != 0f) bad("elevation above max scored");
                 if (RM_DarkKernel.BiomeScore(false, false, true, 1f, 15f, 0f, 3500f, rg, always) < 34f) bad("the warm edge of the biome scored under the base score");
                 bool gateSeen = false;
                 RM_DarkKernel.BiomeScore(false, false, true, 8f, 0f, 100f, 1000f, rg, g => { gateSeen = true; return true; });
@@ -852,6 +856,7 @@ namespace RimMandrake.Abyss.Fuzz
                 // PROVISIONAL tuning, pinned so a change is a deliberate edit of kernel and test together
                 if (RM_DarkKernel.PocketAmplitude != 10f || RM_DarkKernel.ClearStart != 8f || RM_DarkKernel.ClearFull != 14f || RM_DarkKernel.LampFloor != 0.3f || RM_DarkKernel.LampSlack != 0.15f) bad("a pinned Dark constant moved");
                 if (!RM_DarkKernel.DarkPresent(RM_DarkKernel.StormWeather) || !RM_DarkKernel.DarkPresent(RM_DarkKernel.DarkWeather) || RM_DarkKernel.DarkPresent(RM_DarkKernel.UnveilWeather) || RM_DarkKernel.DarkPresent(null)) bad("DarkPresent table");
+                if (!RM_DarkKernel.IsUnveiling(RM_DarkKernel.UnveilWeather) || RM_DarkKernel.IsUnveiling(RM_DarkKernel.DarkWeather) || RM_DarkKernel.IsUnveiling(RM_DarkKernel.StormWeather) || RM_DarkKernel.IsUnveiling(null)) bad("IsUnveiling table");
                 if (RM_DarkKernel.DarknessAt(RM_DarkKernel.StormWeather, true, 5f, true, 0.5f, 0f) != 1f) bad("the Witchfire storm is not dark at 5 C");
                 if (RM_DarkKernel.PocketOffset(0f) != -10f || RM_DarkKernel.PocketOffset(0.5f) != 0f || RM_DarkKernel.PocketOffset(1f) != 10f) bad("the pocket offset is not symmetric about noise 0.5 (-10 .. +10)");
                 // the murk step is >= : find a severity/target pair exactly one step apart in float arithmetic

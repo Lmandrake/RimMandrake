@@ -894,4 +894,4 @@ if __name__ == "__main__":
     print("BROOD LAIR static: %s" % ("PASS" if not bl else "FAIL " + "; ".join(bl)))
     nm = names_check()
     print("RENAMED LABELS static: %s" % ("PASS" if not nm else "FAIL " + "; ".join(nm)))
-    sys.exit(1 if (f or g or d or e or k or r or v or pr or lc or ss or bl or nm) else 0)
+    sys.exit(1 if (f or g or d or e or k or fb or r or v or pr or lc or ss or bl or nm) else 0)
