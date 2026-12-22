@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.4,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.404477
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 21.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_LightBattleArmor_powered",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_EAST_NOT_PROFILE', 'STYLE_OFF', 'WEARER_UNCOVERED']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "11dda9ee10626bae371945831e5c78d2e0034660114ec7dd53103ce12e5affc8",
+  "east.png": "d1de32869bf4a2ebbcccd658d280df97e622026279c8856f012110daa5db68c9",
+  "north.png": "cb86880d1bdd80c209f2541511a1305a078cb2fbae6fb52f40415418347e5bb1",
+  "assembled_1.png": "e0620b4f428279a86a37cf1b262abd5f2900a89bfa535e2b57bbfc3016d40752",
+  "facings.png": "38617204b9e3b1419897f55b2dfc4bfeb8a5834e374c0ee8605aae62055b2868"
+ },
+ "source_sha256": {
+  "south": "11dda9ee10626bae371945831e5c78d2e0034660114ec7dd53103ce12e5affc8",
+  "east": "d1de32869bf4a2ebbcccd658d280df97e622026279c8856f012110daa5db68c9",
+  "north": "cb86880d1bdd80c209f2541511a1305a078cb2fbae6fb52f40415418347e5bb1",
+  "assembled_1": "e0620b4f428279a86a37cf1b262abd5f2900a89bfa535e2b57bbfc3016d40752"
+ }
+}

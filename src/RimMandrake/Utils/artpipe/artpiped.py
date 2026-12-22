@@ -974,7 +974,17 @@ class GeminiBudget:
 # rate-limited valve" reskin prompt would trip it). "toomanyrequests" is
 # camelCase and effectively never appears in natural English by accident.
 RATE_LIMIT_MARKERS = ("toomanyrequests", "rate limit exceeded",
-                      "was rate limited", "request was rate limited")
+                      "was rate limited", "request was rate limited",
+                      # the image service's own words (2026-12-22)
+                      "429 too many requests", "rate_limit_exceeded", "rate limit reached for")
+
+# The image service's safety system refused the picture. The refusal stands: no retry, no firmer prompt.
+SAFETY_REFUSAL_MARKER = "rejected by the safety system"
+
+
+def _safety_refused(text: str, prompt: str | None = None) -> bool:
+    hay = (text or "").replace(prompt, "") if prompt else (text or "")
+    return SAFETY_REFUSAL_MARKER in hay.lower()
 
 
 def _looks_rate_limited(text: str, prompt: str | None = None) -> bool:
@@ -2332,6 +2342,7 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
             combined_with_note = combined + " " + attempt_note
             failed = (code != 0) or timed_out
             rate_limited_now = failed and _looks_rate_limited(combined_with_note, prompt)
+            refused_now = failed and _safety_refused(combined_with_note, prompt)
             no_image_now = (failed and not rate_limited_now
                             and _is_no_image_failure(code, timed_out, combined,
                                                      out_png.is_file()))
@@ -2340,7 +2351,7 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
                                 "firm_prompt": firm_prompt_used,
                                 "elapsed_s": round(elapsed, 1)})
             cap = MAX_NO_IMAGE_ATTEMPTS if no_image_now else MAX_CODEX_ATTEMPTS
-            if not failed or rate_limited_now or attempts >= cap:
+            if not failed or rate_limited_now or refused_now or attempts >= cap:
                 break
             # Retryable: a genuine tool error or timeout, NOT a throttle
             # refusal — row 1 spec allows exactly one retry; the no-image
@@ -2417,6 +2428,11 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
                        validator="not_run", detector_row=1,
                        note="TooManyRequests / rate limited — the codex channel "
                             "pauses (row 1)")
+        return result
+
+    if worker_level_failed and _safety_refused(text, prompt):
+        result.update(status="failed", worker_status="worker_reported_fail", validator="not_run",
+                       note="the image service's safety system refused this picture; the refusal stands")
         return result
 
     if code != 0 or timed_out:

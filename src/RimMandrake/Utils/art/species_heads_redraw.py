@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import functools
 import glob
 import hashlib
 import io
@@ -420,6 +421,7 @@ def by_subject(names) -> list[dict]:
     return [known[n] for n in names]
 
 
+@functools.lru_cache(maxsize=1)         # one lookup per run: the feeder asks for the folder 300 times
 def data() -> Path:
     r = subprocess.run([sys.executable, str(Path.home() / "dev/Lodestar/bin/lib/agent_storage.py")],
                        capture_output=True, text=True, timeout=30)   # hang guard: the helper prints one line

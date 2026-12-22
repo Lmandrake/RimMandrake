@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 30.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.41242139999999994
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 24.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CombatSuit_Heavy",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['WEARER_UNCOVERED', 'LUMP']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "907ff3f59b95007fa836409d3133f6556cec3ce7318eb575ac0412daaedb54dc",
+  "east.png": "d01f3fe04217bbcf7ee86b0276f37be18493707887d72663239af62c0d9e7679",
+  "north.png": "19f1cdec42cd1e4734c890768b4d60502ab73dc0330d09926046caf9c12120e6",
+  "assembled_1.png": "d989a58af6c5253e796ad9cdbf18513ec4abd4f31da0cc47b04ce05a4a1c1e73",
+  "facings.png": "afde5c22a5538c2579b6428a69451493cf3c4e5f43425423192a99010d7f0372"
+ },
+ "source_sha256": {
+  "south": "907ff3f59b95007fa836409d3133f6556cec3ce7318eb575ac0412daaedb54dc",
+  "east": "d01f3fe04217bbcf7ee86b0276f37be18493707887d72663239af62c0d9e7679",
+  "north": "19f1cdec42cd1e4734c890768b4d60502ab73dc0330d09926046caf9c12120e6",
+  "assembled_1": "d989a58af6c5253e796ad9cdbf18513ec4abd4f31da0cc47b04ce05a4a1c1e73"
+ }
+}

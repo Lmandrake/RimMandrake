@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.7,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39993080000000003
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 31.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_LightBattleArmor_electromesh",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'DESC_MISS', 'WEARER_UNCOVERED']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "20e710a348a6c32e79bed106635a1b8723b79cfd28e903b231424b75e9749825",
+  "east.png": "e0d1ce8fb792873c091bfdb3ba6173b543782e0994e7a68ea2e38a06aeb606a1",
+  "north.png": "f222e34e2b8a357a92db98847d2e9b8edb212c8541bd7fe3e4e3686d488b2f21",
+  "assembled_1.png": "35bd7759244e68b2325e4292580a525479db90eb15421377fc7faeb416c64ae6",
+  "facings.png": "41db2b4eec620b69d50e8bb3d081275b92dd494d6ef443cb8f3cb2fc25be0a95"
+ },
+ "source_sha256": {
+  "south": "20e710a348a6c32e79bed106635a1b8723b79cfd28e903b231424b75e9749825",
+  "east": "e0d1ce8fb792873c091bfdb3ba6173b543782e0994e7a68ea2e38a06aeb606a1",
+  "north": "f222e34e2b8a357a92db98847d2e9b8edb212c8541bd7fe3e4e3686d488b2f21",
+  "assembled_1": "35bd7759244e68b2325e4292580a525479db90eb15421377fc7faeb416c64ae6"
+ }
+}

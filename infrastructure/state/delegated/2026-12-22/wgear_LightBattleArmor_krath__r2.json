@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4029914
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 22.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_LightBattleArmor_krath",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'STYLE_OFF', 'WEARER_UNCOVERED']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "362eb1d6e95f8054c5efa68b79a7e147c70fc12f22b762e5a0e7f677411d1b2b",
+  "east.png": "3ab0daef21fa5cd77753c2f593bfe58f30ef00a3d6edd40a103b758f6294d31f",
+  "north.png": "f18e706c244fff48b75a8507a41be43570a04b4e91dfd4b57bec7bfbe0f3cbbb",
+  "assembled_1.png": "1a65ff0bfc7042d2ca0f8144b6ed45cddbd848b5bda786ba25ddaac282212679",
+  "facings.png": "c738a43d0e628d276f06b054798098c216c86f5dfa1796bb2d36b4fda4fb703c"
+ },
+ "source_sha256": {
+  "south": "362eb1d6e95f8054c5efa68b79a7e147c70fc12f22b762e5a0e7f677411d1b2b",
+  "east": "3ab0daef21fa5cd77753c2f593bfe58f30ef00a3d6edd40a103b758f6294d31f",
+  "north": "f18e706c244fff48b75a8507a41be43570a04b4e91dfd4b57bec7bfbe0f3cbbb",
+  "assembled_1": "1a65ff0bfc7042d2ca0f8144b6ed45cddbd848b5bda786ba25ddaac282212679"
+ }
+}

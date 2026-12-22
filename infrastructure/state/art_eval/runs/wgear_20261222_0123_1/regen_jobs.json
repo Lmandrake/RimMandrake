@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_MilitarySuit_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_MilitarySuit",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer, on a transparent background: light infantry armour with a plain moulded chest plate, a round neck ring, quilted padding beneath, small shoulder plates and panel seams at the waist. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, upright torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. The sides drop straight and even from the shoulders to the hips. The bottom of the garment is a straight, level waist: a quilted hem band of even thickness running flat and horizontal from hip to hip, at exactly the same height on the left and on the right, with matching gently rounded lower corners and evenly spaced vertical panel seams. The quilted padding lies close and flat around the whole torso and stays neatly within the torso shape. This same level hem and tidy, balanced shape hold in every view: the front view, the rear view seen from behind, and the side view. The front and rear views are mirror-symmetrical from left to right. The head, neck, arms, hands and legs are empty transparent background, because the game draws them. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/MilitarySuit/Apparel"
+ },
+ {
+  "id": "arteval_wgear_MilitarySuit_davik_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_MilitarySuit_davik",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a flexible armour of fine woven metal mesh over a moulded chest, soft scale-like sheen, small shoulder pads. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, broad torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape, mirrored left and right in the front and rear views. The two small shoulder pads match each other. The body of the armour stays full and wide all the way down. It ends in one broad, straight, level hem that runs across both hips at the same height, with two matching rounded hip corners, and the woven mesh hangs flat against the torso right down to that hem. The front view and the rear view share this same wide, even lower edge; the side view shows a torso-shaped profile with a short level hem running from the belly to the small of the back. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/MilitarySuit/davik/Apparel"
+ },
+ {
+  "id": "arteval_wgear_MilitarySuit_militia_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_MilitarySuit_militia",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: militia armour, a simple stamped chest plate with two bolted patches over quilted padding, small shoulder plates, chipped edges. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about three quarters as wide as it is tall, its silhouette one simple smooth closed shape. The chest plate and the quilted padding under it form a single upright, left-right symmetrical torso. The sides run almost straight down from the shoulders to the hips, and the bottom is a straight, level, wide open hem that spans both hips and is nearly as broad as the chest. The chest plate is a plain, squarely set shield shape centred on the torso, its lower edge level, with a band of quilted padding showing evenly below it across the whole width of the waist. The quilting runs in even, upright rows down to the hem. The same waist width and the same level hem carry through every facing: the front view shows the centred chest plate with its two bolted patches over the broad quilted waist; the side view shows an upright torso profile with the chest plate along the front, the quilted backing behind it, and the hem level from front to back; the rear view, seen from behind, shows the broad quilted back with the small shoulder plates, ending in the same straight wide hem at the same height. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/MilitarySuit/militia/Apparel"
+ }
+]

@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Mandalorian_Supercommando_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Mandalorian_Supercommando",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a mercenary warrior's armour with separate hard chest plates with a central diamond, squared shoulder plates, a heavy belt with block pouches, dents and scored paint. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, solid torso shell from the shoulders to the hips, rounded at the shoulders, with a simple, smooth, closed silhouette. In the front and rear views it is about three quarters as wide as it is tall. The person inside is left as transparent background: the game draws head, neck, arms, hands and legs itself. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows.\n\nAn opaque mid-grey undersuit lies beneath the plates and fills the whole torso silhouette, so every area between the plates and the belt is clothed, in every view.\n\nFront view: the chest plates with their central diamond and the squared shoulder plates sit over the undersuit. A heavy, straight, horizontal belt with block pouches spans the full width of the waist from hip to hip and forms the bottom edge of the garment.\n\nSide view: a complete side of the torso as one solid shell. The undersuit runs in one unbroken surface from the squared shoulder plate down the whole back and flank to the belt. The back edge is one smooth, gently convex curve from shoulder to hip. The chest plate sits on the front edge, and the same heavy belt wraps the full depth of the waist.\n\nRear view, seen from behind: a complete solid back, with the squared shoulder plates, the undersuit and back armour, and the same heavy belt across the full width of the waist.\n\nAll three views share one shoulder height and one hip line. The belt has the same height and thickness in each, and its flat lower edge is the lowest point of the garment.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges with value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, WEARER_UNCOVERED, F_INCONSISTENT, F_SIZE_JUMP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/Mandalorian/Supercommando/Apparel"
+ },
+ {
+  "id": "arteval_wgear_HeavyBattleArmor_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_HeavyBattleArmor",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: massive heavy battle armour: a thick faceted chest plate over ribbed padding, big rounded shoulder plates, a pale waist plate and a groin guard, scratched and dented. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, solid torso shell from the shoulders to the hips, rounded at the shoulders, its silhouette one simple smooth closed shape. Seen from the front or from behind, it is about as wide as three quarters of its height. Front, side and rear views are the same suit at the same scale and the same total height: the collar at one shared top line, the waist plate at one shared height, and the lowest plates ending on one shared hip line. Front view: the faceted chest plate, the pale waist plate, and below it a short, broad groin guard that ends on the hip line. Side view, facing screen right: an upright, deep torso shell with a nearly straight back edge running down screen left. The back plate, ribbed padding and waist plate run continuously from collar to hip and fill the full depth of the torso, joining the shoulder assembly to the waist in one unbroken back shell. At screen right the chest plate leads down to the waist plate, and the groin guard shows in profile as a projecting plate hanging from the front of the waist down to the hip line, at the same height as in the front view. A hip plate covers the side and rear down to that same line. Rear view, seen from behind: the back plate and ribbed padding closed across the whole width of the lower back, with the waist plate at the same height and a rear hip plate reaching the same hip line. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hip line. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges with value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT, F_SIZE_JUMP, F_INCONSISTENT, F_INCONSISTENT, F_SIZE_JUMP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/HeavyBattleArmor/Apparel"
+ },
+ {
+  "id": "arteval_wgear_HeavyBattleArmor_durasteel_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_HeavyBattleArmor_durasteel",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: massive heavy battle armour of raw cast metal, realistic, with a riveted chest plate over thick ribbed padding, a full riveted back plate, rounded shoulder plates, a broad waist plate, casting marks and dents. It is shown exactly as the game wears it, a garment that keeps its worn shape: one solid, thick, opaque torso shell running continuously from the shoulders to the hips, rounded at the shoulders, its silhouette one simple smooth closed shape. The sides run straight and full, and the waist and belly section is as broad as the chest, so the armour covers a heavy wearer's whole belly and back. In the front view the shell is compact, about as wide as three quarters of its height, with the chest plate above and the broad waist plate spanning the full width below. In the rear view, seen from behind, a broad riveted back plate covers the back from the shoulders to the waist plate. In the side view in profile, facing right, the armour is a deep, upright, barrel-chested cuirass: the chest plate forms the right side, the same riveted back plate seen edge-on forms the left side as a thick band running unbroken from the shoulder plate down to the waist plate, and ribbed padding and the side of the waist plate fill all the space between them. The back edge in profile is nearly straight and vertical, and the shoulder plate sits over the upper middle of the solid torso. The head, neck, arms, hands and legs are drawn by the game, so those places are transparent background. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges with value contrast carrying the silhouette, soft light from the upper left, transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, WEARER_UNCOVERED, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/HeavyBattleArmor/durasteel/Apparel"
+ }
+]

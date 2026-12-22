@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 34.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4207208
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 15.2,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1304588
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_MilitarySuit_cinnagar",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band REALLY_BAD (model said really_bad); blocking ['WEARER_UNCOVERED', 'DESC_MISS', 'STYLE_OFF', 'X_WRONG']; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "53e20362a6a58981cd0cc79718a280d66cba2faf7a5b5c915a113fdf433bd926",
+  "east.png": "e1f34ee307a610bed92ef76a241399747d3d2f37a8230af8e0aabf1e37296c0f",
+  "north.png": "27b2ee574f7b146286be05cb8428889c5c699da12685c184a043d20b87ae9ce3",
+  "assembled_1.png": "e95e8e9606325faf976d457f73c3fce79ca1aea56251b67fe567519a21292cb0",
+  "facings.png": "1215a2efcceee4213e404b89fd396b535251515a718aaf40e544308a07d5c9a8"
+ },
+ "source_sha256": {
+  "south": "53e20362a6a58981cd0cc79718a280d66cba2faf7a5b5c915a113fdf433bd926",
+  "east": "e1f34ee307a610bed92ef76a241399747d3d2f37a8230af8e0aabf1e37296c0f",
+  "north": "27b2ee574f7b146286be05cb8428889c5c699da12685c184a043d20b87ae9ce3",
+  "assembled_1": "e95e8e9606325faf976d457f73c3fce79ca1aea56251b67fe567519a21292cb0"
+ }
+}

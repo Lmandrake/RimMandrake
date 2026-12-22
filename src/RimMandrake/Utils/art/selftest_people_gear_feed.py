@@ -225,6 +225,13 @@ def main() -> int:
         except ValueError:
             check("a picture changed after its verdict is refused", True)
 
+    # the storage folder is looked up once per run: a lookup starts a program, and the feeder asked 324 times
+    D.data.cache_clear()
+    with patch.object(D.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "/tmp/storage\n", "")) as runner:
+        both = D.data(), D.data()
+    D.data.cache_clear()
+    check("the storage folder is looked up once per run", runner.call_count == 1 and both[0] == both[1], runner.call_count)
+
     # worn_gear_redraw spec: a coverage-gate NOT SENT removes any stale prior-round spec so judge cannot submit it
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)

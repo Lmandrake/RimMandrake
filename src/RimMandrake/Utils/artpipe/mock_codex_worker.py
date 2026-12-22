@@ -370,6 +370,12 @@ def main(argv=None) -> int:
         print(f"OK {out}")
         return 0
 
+    if behavior == "safety_refused":
+        # The real 2026-12-22 refusal: a "fail" manifest whose note quotes the image service, and no image.
+        write_manifest("fail", "Your request was rejected by the safety system. No PNG was produced.")
+        print("ERROR no image produced after 8s (exit 0).", file=sys.stderr)
+        return 1
+
     if behavior == "no_image_prose":
         # The real 2026-10-09 failure: the model answers in text, --output-schema
         # coerces it into a "fail" manifest, codex exits 0 with no image and

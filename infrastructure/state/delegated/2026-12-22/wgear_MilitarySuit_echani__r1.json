@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 32.7,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.42015840000000004
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_MilitarySuit_echani",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said really_bad); blocking ['WEARER_UNCOVERED', 'STYLE_OFF', 'DESC_MISS']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "dc8cf663e0c47432ec33c9f5b39feb98cc6b67d68927f4c2f73e014a3b96e536",
+  "east.png": "b7303d02e4dfa42f6f1b3ce929db1f003612e7990c6f2cc72f2a96fc00a81ae6",
+  "north.png": "5334faf8e10298fdda0b4f75ea9227e12c2f22b193826286a54f9e8d2928696a",
+  "assembled_1.png": "ab2540671d598e7aed44ba3e664ce458d2243ef22237b39358f56a5a1d09215e",
+  "facings.png": "3b18f8f74c3c4f1a1291cab6574df312235609d1c041c0e39158d8b2bc453290"
+ },
+ "source_sha256": {
+  "south": "dc8cf663e0c47432ec33c9f5b39feb98cc6b67d68927f4c2f73e014a3b96e536",
+  "east": "b7303d02e4dfa42f6f1b3ce929db1f003612e7990c6f2cc72f2a96fc00a81ae6",
+  "north": "5334faf8e10298fdda0b4f75ea9227e12c2f22b193826286a54f9e8d2928696a",
+  "assembled_1": "ab2540671d598e7aed44ba3e664ce458d2243ef22237b39358f56a5a1d09215e"
+ }
+}

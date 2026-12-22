@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.404161
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 29.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_MidBattleArmor_powersuit",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c66e1d76eb416ee40d93617bd648f814bfa58684bff0330303ba1c84dd78fcd7",
+  "east.png": "a81da8016119f8e06913cdb25a7b72868e122f93b75a0ff140347942d9dca6ce",
+  "north.png": "57cc5853bbc7511f8e8fed7dc5f7f5ad7064fe7317e77a3118311cf2612cd88c",
+  "assembled_1.png": "641334ef37e5b7e0c17add715fe525299c597e7862cf9a266806948b82856df7",
+  "facings.png": "9a1e2267f875eae82e442847f29d9f4876cfa172e9bf050f9bb9b14803088713"
+ },
+ "source_sha256": {
+  "south": "c66e1d76eb416ee40d93617bd648f814bfa58684bff0330303ba1c84dd78fcd7",
+  "east": "a81da8016119f8e06913cdb25a7b72868e122f93b75a0ff140347942d9dca6ce",
+  "north": "57cc5853bbc7511f8e8fed7dc5f7f5ad7064fe7317e77a3118311cf2612cd88c",
+  "assembled_1": "641334ef37e5b7e0c17add715fe525299c597e7862cf9a266806948b82856df7"
+ }
+}

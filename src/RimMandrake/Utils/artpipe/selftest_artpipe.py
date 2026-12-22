@@ -1437,6 +1437,27 @@ def test_row6_timeout_language_never_reads_as_rate_limited():
            "ERROR codex exec exceeded 150s after 151s and nothing new reached generated_images/"))
     ok("row6: an explicit TooManyRequests string DOES match",
        artpiped._looks_rate_limited("codex: TooManyRequests - rate limited"))
+    # the image service's own words of 2026-12-22: missed, they burned three quick retries instead of a pause
+    for text in ("error=image generation failed: http 429 Too Many Requests: Some(...)",
+                 "Both image generation attempts failed with HTTP 429 rate_limit_exceeded. No PNG was produced.",
+                 "Rate limit reached for gpt-image-2-codex (for limit gpt-image) on tokens per min (TPM)"):
+        ok(f"row6: the image service's 429 words match: {text[:40]}", artpiped._looks_rate_limited(text))
+
+
+def test_a_safety_refusal_is_final():
+    """The image service's safety system said no: one attempt, no firmer prompt, and a status that no requeue takes
+    (requeue_flakes takes worker_error)."""
+    with tempfile.TemporaryDirectory() as td:
+        q = Queue(Path(td))
+        make_job(q.pending, "refusedjob", q.reference)
+        proc = q.run({"refusedjob": "safety_refused"}, "--once", "--workers", "1")
+        man = q.failed / "refusedjob.manifest.json"
+        m = json.loads(man.read_text()) if man.is_file() else {}
+        ok("safety: the refused job is failed after one attempt", m.get("daemon_attempts") == 1,
+           str(m)[:400] or proc.stdout + proc.stderr)
+        ok("safety: its status is one that no requeue takes", m.get("worker_status") == "worker_reported_fail",
+           str(m.get("worker_status")))
+        ok("safety: its note names the refusal", "safety system" in str(m.get("note")), str(m.get("note")))
 
 
 def test_rate_limit_marker_strips_prompt_echo_but_not_real_refusals():
@@ -4339,6 +4360,7 @@ def main() -> int:
         test_detector_selects_meter_by_declared_window_not_position,
         test_queue_order_is_priority_then_ruled_then_age,
         test_no_image_failure_is_classified_retryable,
+        test_a_safety_refusal_is_final,
         test_no_image_gets_two_firm_retries_end_to_end,
         test_fill_queue_files_any_slot_kept_art_included_and_carries_provenance,
         test_no_new_picture_at_the_leave_line,

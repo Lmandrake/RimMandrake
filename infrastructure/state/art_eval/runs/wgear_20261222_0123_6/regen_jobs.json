@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Undersuits_gamorrean_hat_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_gamorrean_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a rough leather cap-hood with a stitched centre ridge and long side flaps, open at the face. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head, sized generously to cover the whole crown, forehead and sides of that head. The picture holds only the cap: the face opening and everything around the cap are clean transparent background, and the game draws the wearer underneath. The cap itself is one complete, thick, fully opaque piece of leather, solid across its whole surface.\n\nFront view, the face opening toward the viewer: one continuous, solid leather brow band runs level and unbroken from the left side flap to the right side flap. The dome above the band is solid leather all the way up to the stitched centre ridge. Below the band is a single smooth, gently arched face opening with a clean edge, framed on both sides by the long flaps.\n\nSide view, in profile with the face opening toward the right: solid, opaque leather covers everything from the crown ridge down to the brow band. The crown and brow band reach well forward to the front curve of the invisible forehead, covering the forehead right up to its foremost point. The leather continues solid all around and beneath the small buckle at the nape. The face opening, below the brow band at the front, is the one opening in the cap.\n\nRear view, seen from behind: a solid, rounded leather back with the stitched centre ridge running down it, the long side flaps hanging at both sides, and the nape buckle.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and seams of the leather, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_6",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Undersuits/gamorrean/hat"
+ }
+]

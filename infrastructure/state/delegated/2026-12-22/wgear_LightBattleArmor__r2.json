@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39720180000000005
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_LightBattleArmor",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'MATERIAL_PAINT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "ff512acc74b17f38c6bcc78ca3204ca3f7cef85d26899cb050f4ff06f18b4e3c",
+  "east.png": "dde97283c7df823219bd2f8dfd7c4ff8ac2faabdc0a0a91420435549fe30fdf4",
+  "north.png": "79dc93dd8464a3b33c5e264fc6742198bc0ca7dc0bdaf334ecc48416cb93fab5",
+  "assembled_1.png": "7eb215fc13476f29ebe9e66bd87d6dc72b68c11fbadb6c19b3190f1567c1f7f7",
+  "facings.png": "da23898b948910d95ce08988cb60520814305b0c42643d80dd62f3a77017c4fe"
+ },
+ "source_sha256": {
+  "south": "ff512acc74b17f38c6bcc78ca3204ca3f7cef85d26899cb050f4ff06f18b4e3c",
+  "east": "dde97283c7df823219bd2f8dfd7c4ff8ac2faabdc0a0a91420435549fe30fdf4",
+  "north": "79dc93dd8464a3b33c5e264fc6742198bc0ca7dc0bdaf334ecc48416cb93fab5",
+  "assembled_1": "7eb215fc13476f29ebe9e66bd87d6dc72b68c11fbadb6c19b3190f1567c1f7f7"
+ }
+}

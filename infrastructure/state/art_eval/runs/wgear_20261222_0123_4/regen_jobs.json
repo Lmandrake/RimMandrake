@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Jedi_cloak_1_hood_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Jedi_cloak_1_hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: the raised hood of a soft heavy wool cloak, open at the face, falling at both sides. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head, on a transparent background. The hood is roomy and generous, with a broad, full, rounded crown that wraps well around the head inside it. In the front view, seen from the front, the crown is a wide semicircular dome with full, rounded upper left and upper right shoulders; the cloth at both upper sides bulges well out beyond the head, nearly as wide as the lower drape, and frames a clean see-through face opening. In the side view, seen in profile, one continuous sheet of solid, fully opaque wool runs from the crown down the back of the head, through the neck folds and into the hem band, and the face opening at the right side of the picture is the single opening. In the rear view, seen from behind, the hood is one solid, unbroken, rounded covering of wool from crown to hem. Every fold, crease and overlap is painted as darker grey shading on solid cloth, and the wool meets the hem band snugly along its whole length. The face opening shows clean through to transparency; the game draws the wearer underneath. Painted in pure neutral greyscale values, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Jedi/cloak_1/hood"
+ },
+ {
+  "id": "arteval_wgear_Undersuits_gamorrean_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_gamorrean",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: crude hide leathers: a thick overlapped leather jerkin, a studded strap slung across the chest, a wide belt, a rough leather apron coming to a point. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, full torso shell from the shoulders to the bottom of the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Below the belt the skirt of the jerkin hangs wide and full to the very bottom of the torso in the front view, rear view and side view alike: the hem is as broad as the chest, and its two lower corners are full, squarish and low, wrapping right around both hips. The lower edge is one deep, continuous band of thick leather that reaches down over the tops of the hips across its whole width. The pointed leather apron is layered over this full skirt and hangs lowest at the front centre. In the side view the hem runs low and level from the belly to the seat. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges where value and colour contrast carry the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_4",
+  "module": "garment",
+  "target_texpath": "SWApparel/Undersuits/gamorrean/Apparel"
+ },
+ {
+  "id": "arteval_wgear_MilitarySuit_cinnagar_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_MilitarySuit_cinnagar",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: ornate infantry armour, a symmetrical cuirass with a chest plate cut with swept dark inlays, a round neck ring, and small shoulder plates over quilted padding. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, broad torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape with full, even sides and a broad flat bottom. The left and right halves mirror each other. The chest plate and back plate run evenly down both sides to a level waist belt that crosses the full width of the hips. Below the belt an even band of quilted padding shows on both sides and ends in one straight, level hem, as wide as the waist, so the belly, lower back and both hips are fully covered. Front view: the inlaid chest plate, centred, above the level belt and quilted band. Rear view, seen from behind: a back plate with a raised central spine ridge and a mirrored pair of swept dark inlays that echo the chest plate, above the same level belt and quilted band. Side view: chest and back plates with a full, broad depth from the shoulders down to the hips, the belt running level around to a quilted band just as deep as the waist, with a wide flat hem. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading, its belt, inlays and fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. The plates are matte, well-used metal with soft mid-grey scuffs, a few small dents and worn edges, large enough to read at small size. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left, transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, DESC_MISS, STYLE_OFF, X_WRONG; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0123_4",
+  "module": "partial",
+  "target_texpath": "SWApparel/MilitarySuit/cinnagar/Apparel"
+ }
+]
