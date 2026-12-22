@@ -442,8 +442,11 @@ def _release_unwanted(gl, got):
     if here:
         r = gl.release(game_names.letter(got["game"]))
         return None if r["ok"] else r["line"]
-    p = subprocess.run([sys.executable, os.path.join(HERE, "game_lock.py"), "release", got["game"]], capture_output=True,
-                       text=True)
+    try:        # far_verb ends its own ssh at FAR_CALL_TIMEOUT_S and says so; twice that only guards a hung child
+        p = subprocess.run([sys.executable, os.path.join(HERE, "game_lock.py"), "release", got["game"]], capture_output=True,
+                           text=True, timeout=2 * FAR_CALL_TIMEOUT_S)
+    except (subprocess.TimeoutExpired, OSError) as e:
+        return "COULD NOT LOOK: %s" % e
     return None if p.returncode == 0 else (p.stdout + p.stderr).strip()
 
 
