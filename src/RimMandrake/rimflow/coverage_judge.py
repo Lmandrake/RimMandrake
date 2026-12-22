@@ -1949,6 +1949,13 @@ def settle_look(lk, rec, msg):
         return
     valid = bool(rec) and rec.get("verdict") in ("covered", "not_covered") and not rec.get("error")
     try:
+        if valid and rec.get("verdict") == "not_covered" and not is_refusal(rec):
+            # no refusal (the judge's own fix, or inputs moved under it): the look is given back, so the fresh look
+            # that checks the fix can run (RIMMANDRAKE_SPARE_JUDGE_FIX_LOOK_FOR_FRESH_REPAIR_CHECK); look_balance's
+            # `used` already counts it as none, and the store's charge must not override that
+            C.give_back(lk["unit"], "verdict not_covered counts as no refusal (stale_inputs %s)" % ", ".join(
+                rec.get("stale_inputs") or []))
+            return
         C.settle(lk["unit"], valid, "verdict %s" % (rec or {}).get("verdict") if valid else
                  "%s" % ((rec or {}).get("error") or msg))
     except C.Unreadable as e:

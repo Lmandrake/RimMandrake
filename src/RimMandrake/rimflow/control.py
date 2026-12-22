@@ -1595,6 +1595,14 @@ def settle(run, valid, why, p=None, now=None):
     return n
 
 
+def give_back(run, why, p=None, now=None):
+    """Release every held reservation of `run` with no charge and no fault: its result is valid but used none of the
+    resource (a coverage look whose verdict counts as no refusal). A settled reservation changes nothing. -> count."""
+    now = time.time() if now is None else now
+    with txn(p) as c:
+        return _release(c, "run=?", (run,), "given back: " + why, now)
+
+
 def faults(mod, since_s=86400, p=None, now=None):
     now = time.time() if now is None else now
     r = _q("SELECT COUNT(DISTINCT run) n FROM faults WHERE mod=? AND at>=?", (key(mod), now - since_s), p, one=True)

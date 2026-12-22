@@ -913,6 +913,19 @@ def t_coverage_look():
     CJ.settle_look(e1, {"verdict": "covered", "error": None}, "ok")
     g = CJ.reserve_look(d, "rm-coverage-judge-g")
     check(not g["ok"], "a look charged on a covered verdict stays spent though no refusal round shows it", g)
+    # RIMMANDRAKE_SPARE_JUDGE_FIX_LOOK_FOR_FRESH_REPAIR_CHECK: a not_covered look that counts as no refusal (the judge's
+    # own fix, or inputs moved under it: is_refusal False) gives its look back, uncharged and unmetered, so the fresh look
+    # that checks the fix can run (PyrelandsMechanics 2026-12-21: charged, 'look 0 left', a Designer run on nothing)
+    C.grant("ModLook", C.LOOK, 1, "test: one more", win=win, owner_said="one more again")
+    h = CJ.reserve_look(d, "rm-coverage-judge-h")
+    faults0 = C.faults("ModLook")
+    CJ.settle_look(h, {"verdict": "not_covered", "error": None, "stale_inputs": ["scenes.json"],
+                       "judge_fixed": {"files": ["scenes.json"]}}, "ok")
+    st_h = C._q("SELECT state FROM reservations WHERE run='rm-coverage-judge-h'", one=True)["state"]
+    check(h["ok"] and st_h == "released" and C.faults("ModLook") == faults0,
+          "a judge's own fix (stale_inputs) releases its look with no charge and no fault", (h, st_h))
+    i = CJ.reserve_look(d, "rm-coverage-judge-i")
+    check(i["ok"], "the fresh look that checks the judge's fix can reserve", i)
 
 
 # ---------------------------------------------------------------- every launch site is routed; a mutant is caught
