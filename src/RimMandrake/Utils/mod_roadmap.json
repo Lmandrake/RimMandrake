@@ -1,0 +1,100 @@
+{
+ "note": "The order we plan to make the mods in. Edit this file by hand, then run: python3 src/RimMandrake/Utils/mod_roadmap.py --push. An entry is [name, one line, state, run or version, folders]. A folder that no entry names shows on the page as not placed yet.",
+ "sections": [
+  {"key": "done", "title": "Done for now", "sub": "Walked and accepted, or finished until a deeper look.", "mods": [
+   ["Shared Work Spots", "Two work benches share one place to stand.", "Finished", "run:SharedWorkSpots", []],
+   ["Explosive Knockback", "Every blast throws the light things near it.", "Accepted; a last tweak is in and can be looked at", "run:ExplosiveKnockback", ["ExplosiveKnockback"]],
+   ["Graffiti", "Colonists, raiders and visitors write on your walls.", "Provisional pass; a deeper look comes later", "0.3.9", ["Graffiti"]]
+  ]},
+  {"key": "now", "title": "In development now", "sub": "Being built, fixed or waiting for a walk.", "mods": [
+   ["Moving Dunes", "Sand, snow and ash that drift, bank and bury.", "Walk ready", "run:MovingDunes", ["MovingDunes"]],
+   ["Wrecked Machines", "Ancient machines lie split open; strip them or mend them.", "Walk ready", "run:WreckedMachines", ["WreckedMachines"]],
+   ["FlowWorks", "Dig, and let water and other liquids flow.", "Fixing after the last walk", "run:FlowWorks", ["FlowWorks"]],
+   ["Pyrelands", "A savanna that burns on a cycle of its own.", "Fixing after the last walk", "run:Pyrelands", ["Pyrelands"]],
+   ["Ignition", "Fire, smoke, wind and air. Built with Pyrelands.", "Fixing: better-looking fire", "run:Pyrelands/Ignition", ["Ignition"]],
+   ["Deep Desert Tribes", "The people who live by the fire. Built with Pyrelands.", "Fixing after the last walk", "run:Pyrelands/PyrelandsMechanics", ["PyrelandsMechanics"]]
+  ]},
+  {"key": "next", "title": "Next up", "sub": "Watchers and the rest of the biomes. The order inside this list is a proposal.", "mods": [
+   ["Watchers", "Little creatures that peek out, watch you, and duck.", "Concept next", "", ["Watchers"]],
+   ["The Stillsand", "Open sand under a fixed sun, crossed by giants.", "First build made; brief being updated", "run:Stillsand", ["Stillsand"]],
+   ["The Lantern Deeps", "Climb down into the dark, where your own lamp calls the hunter.", "Brief being written", "", ["LanternDeeps"]],
+   ["The Fever Wood", "One animal under every pool baits you with its victims' gear.", "Brief being written", "", ["FeverWood"]],
+   ["The Rust Cathedral", "A maze made of loot that listens to how greedy you are.", "Brief being written", "", ["RustCathedral"]],
+   ["The Miasma", "The sea walks in, leaves junk and a crying baby monster, and goes home.", "Brief being written", "", ["Miasma"]],
+   ["The Abyss", "Hide the ship in the dark while the Empire searches above.", "Brief being written", "", ["Abyss"]],
+   ["The Cracked Lands", "You hear the flood coming up the canyon.", "Brief being written", "", ["CrackedLands"]],
+   ["The Webwork", "Cut the silk, then run for the sunlight.", "Brief being written", "", ["Webwork"]],
+   ["The Rot", "A living floor, and a giant that eats scrap and gives it back mended.", "Brief being written", "", ["TheRot"]],
+   ["The Sump", "Endless fuel, if you can mend a dead refinery beside a tar beast.", "Brief being written", "", ["TheSump"]],
+   ["The Sleeping Ice", "Your heater calls the hunters that swim inside the ice.", "Brief being written", "", ["SleepingIce"]],
+   ["The Forge", "Rain turns the lava lake into ground for a few days.", "Brief being written", "", ["TheForge"]],
+   ["The Gelatinous Slime", "The living ground eats whoever touches it.", "Brief being written", "", ["GelatinousSlime"]],
+   ["The Blue Desert", "Every plant and animal is fuel, and your ship is the match.", "Brief being written", "", ["BlueDesert"]],
+   ["The Warscar", "A haunted battlefield whose dead guns follow you and never fire.", "Brief being written", "", ["Scarlands"]],
+   ["The Contagion", "The storm changes your crew for good.", "Brief being written", "", ["Contagion"]],
+   ["The Greentide", "The jungle takes back the ground around your ship.", "Brief being written", "", ["Greentide"]],
+   ["The Four Sea Floors", "The Chill, the Twilight Sea, the Grey Sea and the Scald.", "Brief being written", "", ["TerminalBiomes"]],
+   ["The Cauldron", "Metal trees to cut while the vents fall silent.", "Brief being written", "", ["Cauldron"]],
+   ["The Weeping Stones", "The calm stop, where nobody may strike first at the water.", "Brief being written", "", ["WeepingStones"]],
+   ["The Long Shade", "Shade as money.", "Brief being written", "", ["LongShade"]],
+   ["The Wastes", "Poisoned ground where storms uncover salvage.", "Brief being written", "", ["Wastes"]],
+   ["The Leaning Scrub", "A creeping thorn maze that only small bodies can cross.", "Brief being written", "", ["LeaningScrub"]]
+  ]},
+  {"key": "later", "title": "Later, in rough order", "sub": "A first guess at the order. It will change often.", "groups": [
+   {"title": "1. Started, to be finished", "mods": [
+    ["Gimme Some Slack", "Loose power cords in place of neat conduit.", "Well along", "", ["GimmeSomeSlack"]],
+    ["Direct Sun", "One sun: heat, glare and shade from where it stands.", "Part built", "", []],
+    ["Utility Creatures", "Two working beasts, the digger and the feller.", "Passed the old checks", "", ["UtilityCreatures"]],
+    ["First Landing", "The first hours of the game, start to finish.", "Paused", "", []]
+   ]},
+   {"title": "2. Droids, weapons and the balance of a fight", "mods": [
+    ["Droidworks", "One platform for every droid.", "", "", ["Droidworks"]],
+    ["Balance and Arms", "One set of numbers for weapons, armour, beasts and droids.", "Draft; needs a design talk", "", ["Armoury"]],
+    ["Kinetic Arms", "Ancient weapons that throw people.", "", "", ["KineticArms"]],
+    ["Jawa Ion Weapons", "", "", "", ["JawaIonWeapons"]], ["Restraining Bolts", "", "", "", ["RestrainingBolts"]],
+    ["Droid Repair Jobs", "Locals bring broken droids to your shop.", "", "", ["DroidRepairJobs"]],
+    ["Warcasket", "Heavy survival armour.", "", "", ["Warcasket"]], ["Beskar Armorer", "", "", "", ["BeskarArmorer"]]
+   ]},
+   {"title": "3. Shared parts that the biomes use", "mods": [
+    ["Creature Behaviors", "", "", "", ["CreatureBehaviors"]], ["Environmental Hazards", "", "", "", ["EnvironmentalHazards"]],
+    ["Hostile Flora", "", "", "", ["HostileFlora"]], ["Explosive Plant Growth", "", "", "", ["ExplosiveGrowth"]],
+    ["Wreckage", "", "", "", ["Wreckage"]], ["Minerals", "", "", "", ["Minerals"]], ["Tile Features", "", "", "", ["TileFeatures"]],
+    ["Huge Things", "", "", "", ["HugeThings"]], ["Traces", "", "", "", ["Traces"]], ["Proximity Hatch", "", "", "", ["ProximityHatch"]],
+    ["Sea Shores", "", "", "", ["SeaShores"]], ["Deep Diving", "", "", "", ["DivingInteraction"]], ["Bones", "", "", "", ["Bones"]],
+    ["Pyrinth", "", "", "", ["Pyrinth"]], ["Ship Vermin", "", "", "", ["ShipVermin"]],
+    ["Weather Suite", "", "", "", ["WeatherSuite", "AshkarrWeatherSuite"]], ["Structure Injections", "", "", "", ["StructureInjections", "StructureInjectionsSW", "StructureInjectionsRUT"]],
+    ["Lore Stages", "", "", "", ["LoreStages", "ScarlandsLadder"]]
+   ]},
+   {"title": "4. People, places and trade", "mods": [
+    ["The Bazaar", "Reading the trader is the game.", "", "", ["TheBazaar"]],
+    ["Inhabited", "Settlements where somebody really lives.", "", "", ["Inhabited", "AshkarrInhabited"]],
+    ["Property", "Who owns what, and who saw you take it.", "", "", ["RimProperty"]],
+    ["Aftermath", "", "", "", ["Aftermath", "AftermathRites"]], ["Raid Redesigner", "Old friends come back.", "", "", ["RaidRedesigner"]],
+    ["Colony Visibility", "", "", "", ["Visibility"]], ["Oracle", "", "", "", ["Oracle"]], ["Stranded", "", "", "", ["StrandedQuest"]],
+    ["Star Wars Races", "", "", "", ["StarWarsRaces"]], ["Pawn Flavor", "", "", "", ["PawnFlavor"]], ["Jawa Voice", "", "", "", ["JawaVoice"]], ["Jawa Rules", "", "", "", ["JawaRules"]]
+   ]},
+   {"title": "5. Ship and workshop", "mods": [
+    ["Landing Reveal", "", "", "", ["GravshipLanding"]], ["Acoustic Scanner", "", "", "", ["AcousticScanner"]], ["Keel Hoist", "", "", "", ["KeelHoist"]],
+    ["Ship Shields", "", "", "", ["ShipShields"]], ["Mine Shaft", "", "", "", ["MineShaft"]], ["Deep Drill", "", "", "", ["DeepDrill"]],
+    ["Solar Mirrors", "", "", "", ["SolarMirrors"]], ["Atmospheric Base", "", "", "", ["AtmosphericBase"]], ["Assailant Salvage", "", "", "", ["AssailantSalvage"]],
+    ["Cold Storage", "", "", "", ["ColdStorage"]], ["Cuisine", "", "", "", ["Cuisine"]], ["Bacta", "", "", "", ["Bacta"]], ["Trophy Craft", "", "", "", ["TrophyCraft"]], ["Propane Lake", "", "", "", ["PropaneLakeMechanics"]]
+   ]},
+   {"title": "6. Star Wars creatures and powers", "mods": [
+    ["Bestiary", "", "", "", ["SWBestiary"]], ["Sarlacc", "", "", "", ["Sarlacc"]], ["Shokk", "", "", "", ["Shokk"]],
+    ["Brain Worms", "", "", "", ["BrainWorms"]], ["Gizka Stowaway", "", "", "", ["GizkaStowaway"]], ["Sith Line", "", "", "", ["SithLine"]]
+   ]},
+   {"title": "7. The Utinni campaign", "mods": [
+    ["Empire Pursuit", "", "", "", ["EmpirePursuit"]], ["Ship Memory", "", "", "", ["ShipMemory"]], ["Salvation Rites", "", "", "", ["Rites"]], 
+    ["Scavenger's Atlas", "", "", "", ["Atlas"]], ["Antiquities", "", "", "", ["Antiquities"]], ["The Long Hunger", "", "", "", ["LongHunger"]], ["The Kyber Trade", "", "", "", ["KyberTradePlot"]],
+    ["The Cathedral Pass", "", "", "", ["CathedralPass"]], ["The Reckoning", "", "", "", ["EggReckoning"]], ["Wildsteam Egg Bounty", "", "", "", ["WildsteamEggBounty"]],
+    ["The Unfinished Line", "", "", "", ["UnfinishedLine"]], ["Waste Run", "", "", "", ["WasteRun"]], ["Fungal Soil Trade", "", "", "", ["FungalSoilTrade"]], ["Fall Line Arrivals", "", "", "", ["FallLineArrivals"]],
+    ["Scavenger Events", "", "", "", ["ScavengerEvents"]], ["Doctrine", "", "", "", ["Doctrine"]], ["Research Retag", "", "", "", ["ResearchRetag"]]
+   ]},
+   {"title": "8. Looks and finish", "mods": [
+    ["Luminous Pigment", "", "", "", ["LuminousPigment"]], ["Sacred Marks", "", "", "", ["SacredGraffiti"]], ["Imperial Graffiti", "", "", "", ["GraffitiImperial"]], ["Flame Statues", "", "", "", ["FlameStatues"]], ["Utinni Statues", "", "", "", ["UtinniStatues"]],
+    ["Rust Chrome", "", "", "", ["RustChrome"]], ["Menu Shell", "", "", "", ["MenuShell"]], ["Landmark Art", "", "", "", ["AshkarrLandmarkArt"]], ["Desert Vehicle Reskin", "", "", "", ["DesertVehicleReskin"]]
+   ]}
+  ]}
+ ],
+ "not_scheduled": {"title": "Patches and test tools", "sub": "Kept working, never scheduled as mods of their own.", "folders": ["MandrakePatches", "StarWarsPatches", "UtinniPatches", "KotORBandolierNorthFix", "HugeThingsTestRaces", "ModernFittingsCandidates", "LoadTracer", "NullTexTrace", "RimDefDump", "PlanetPresetPrime", "BirthHatchDemo"]}
+}
