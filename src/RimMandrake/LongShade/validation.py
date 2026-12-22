@@ -81,6 +81,18 @@ def settings_fields():
     return dict((m.group(2), m.group(1)) for m in _FIELD.finditer(re.sub(r"//[^\n]*", "", body)))
 
 
+def _settings_wiring_problems(src, fields):
+    bad = []
+    after_expose = src.split("ExposeData", 1)[1]
+    scribed, ui = after_expose.split("DoWindowContents", 1)
+    for n in fields:
+        if '"%s"' % n not in scribed:
+            bad.append("settings field %s is not Scribed" % n)
+        if not re.search(r"(?:\bref\s+%s\b|\b%s\s*=)" % (n, n), ui):
+            bad.append("settings field %s has no control in DoWindowContents" % n)
+    return bad
+
+
 def static_checks():
     bad = []
     if len(SHIPPED) < 10:
@@ -89,13 +101,7 @@ def static_checks():
     if not fields:
         return ["settings probe found no scalar field (sanity probe failed)"]
     src = open(os.path.join(HERE, "Source", "RM_LongShadeMod.cs"), encoding="utf-8").read()
-    scribed = src.split("ExposeData", 1)[1]
-    ui = scribed.split("DoWindowContents", 1)[1]
-    for n in fields:
-        if '"%s"' % n not in scribed:
-            bad.append("settings field %s is not Scribed" % n)
-        if not re.search(r"\b%s\b" % n, ui):
-            bad.append("settings field %s has no control in DoWindowContents" % n)
+    bad.extend(_settings_wiring_problems(src, fields))
     proj = open(os.path.join(HERE, "Source", "RM_LongShade.csproj"), encoding="utf-8").read()
     for fn in sorted(os.listdir(os.path.join(HERE, "Source"))):
         if fn.endswith(".cs") and 'Compile Include="%s"' % fn not in proj:
@@ -690,6 +696,23 @@ def _build_suite():
             if _live(t):
                 _unmeasured(t, "the vorrel's seasonal growth, eating the fruit/dish and the thought firing need game days "
                                "(jawa/time_set_ticks) and nothing drives a meal of the dish on a pawn")
+
+    @suite.chain("midden_wiring")
+    def midden_wiring(t):
+        with t.component("middens_and_clean_patch_wired", toggle="middenVrekkaBuildEnabled"):
+            _fail_on(midden_problems())
+            _resolve_live(t, ["ThingDef/RM_LongShadeMidden", "ThingDef/RM_LongShadeCleanPatch",
+                              "JobDef/RM_VrekkaTendMidden", "JobDef/RM_SearchMidden",
+                              "WorkGiverDef/RM_SearchMidden", "ThinkTreeDef/RM_VrekkaMiddenInsert"],
+                          "midden defs")
+
+    @suite.chain("shade_extras_wiring")
+    def shade_extras_wiring(t):
+        with t.component("shade_extras_wired", toggle="tollokTicksEnabled"):
+            _fail_on(extras_problems())
+            _resolve_live(t, ["HediffDef/RM_TollokInfestation", "ThingDef/RM_LureAwning",
+                              "IncidentDef/RM_ShadeStampede", "ThingDef/RM_Harrok"],
+                          "shade extras defs")
 
     @suite.chain("roster_wiring")
     def roster_wiring(t):

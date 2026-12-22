@@ -50,12 +50,37 @@ namespace RimMandrake.EnvironmentalHazards
             return c.InBounds(map) && c.Standable(map) && !c.Roofed(map) && c.GetFirstPawn(map) == null && !c.Fogged(map);
         }
 
+        private static bool CapableStudier(Pawn p)
+        {
+            return p != null && !p.Dead && !p.Downed
+                && !p.WorkTagIsDisabled(WorkTags.Intellectual)
+                && p.health.capacities.CapableOf(PawnCapacityDefOf.Moving)
+                && p.GetStatValue(StatDefOf.ResearchSpeed) > 0f;
+        }
+
         private static Pawn Colonist(IntVec3 at, Map map)
         {
-            Pawn p = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+            Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                PawnKindDefOf.Colonist, Faction.OfPlayer,
+                allowDead: false, allowDowned: false,
+                validatorPostGear: CapableStudier));
+            if (!CapableStudier(p))
+            {
+                p?.Destroy(DestroyMode.Vanish);
+                return null;
+            }
             GenSpawn.Spawn(p, at, map);
             spawned.Add(p);
             return p;
+        }
+
+        private static bool ValidWildPlant(Thing t, IntVec3 from, Map map)
+        {
+            if (!(t is Plant p) || !p.Spawned || p.Position.Fogged(map)) return false;
+            RM_CompFoundTechStudy comp = p.TryGetComp<RM_CompFoundTechStudy>();
+            if (comp == null || p.Growth < comp.Props.minGrowth) return false;
+            if (comp.Props.frequencyTicks > 0 && comp.TicksTilNextStudy > 0) return false;
+            return map.reachability.CanReach(from, p, PathEndMode.Touch, TraverseParms.For(TraverseMode.PassDoors));
         }
 
         public static string Stage(string _)
@@ -71,11 +96,12 @@ namespace RimMandrake.EnvironmentalHazards
             IntVec3 s = CellFinder.RandomClosewalkCellNear(centre, map, 8, c => Open(c, map));
             if (!Open(s, map)) return "REFUSED: no open cell near the centre";
 
-            plant = GenClosest.ClosestThing_Global(s, map.listerThings.ThingsOfDef(dewfringe), 40f);
+            plant = GenClosest.ClosestThing_Global(s, map.listerThings.ThingsOfDef(dewfringe), 40f, t => ValidWildPlant(t, s, map));
             bool spawnedPlant = false;
             if (plant == null)
             {
                 IntVec3 pc = CellFinder.RandomClosewalkCellNear(s, map, 6, c => Open(c, map) && c.GetPlant(map) == null && c != s);
+                if (!Open(pc, map) || pc.GetPlant(map) != null || pc == s) return "REFUSED: no open cell for dewfringe";
                 Plant fresh = (Plant)ThingMaker.MakeThing(dewfringe);
                 fresh.Growth = 1f;
                 GenSpawn.Spawn(fresh, pc, map);
@@ -87,6 +113,7 @@ namespace RimMandrake.EnvironmentalHazards
             dew0 = Points("RM_ShadeIdea_DewOff");
 
             Pawn studier = Colonist(s, map);
+            if (studier == null) return "REFUSED: could not generate a capable studier colonist";
             bool wg = false;
             foreach (WorkGiverDef w in DefDatabase<WorkGiverDef>.AllDefsListForReading)
             {

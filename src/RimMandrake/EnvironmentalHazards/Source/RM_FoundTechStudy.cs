@@ -120,13 +120,17 @@ namespace RimMandrake.EnvironmentalHazards
             Refresh();
         }
 
-        private void Refresh()
+        public bool Available => Props.project != null && GateOn && Mature
+            && !(Current.Game != null && Props.project.IsFinished)
+            && !RM_FoundTechKnowledge.IsRevealed(Props.project);
+
+        public void Refresh()
         {
             if (Props.project == null)
             {
                 return;
             }
-            SetStudyEnabled(GateOn && Mature && !RM_FoundTechKnowledge.IsRevealed(Props.project));
+            SetStudyEnabled(Available);
         }
 
         public override void Study(Pawn studier, float studyAmount, float anomalyKnowledgeAmount = 0f)
@@ -134,15 +138,16 @@ namespace RimMandrake.EnvironmentalHazards
             float before = studyPoints;
             base.Study(studier, studyAmount, anomalyKnowledgeAmount);
             float gained = studyPoints - before;
-            if (gained > 0f && GateOn && Props.project != null)
+            if (gained > 0f && GateOn && Props.project != null && !Props.project.IsFinished)
             {
                 RM_FoundTechKnowledge.Get()?.Add(Props.project, gained, studier, Props);
             }
+            Refresh();
         }
 
         public override string CompInspectStringExtra()
         {
-            if (!GateOn || Props.project == null)
+            if (!GateOn || Props.project == null || Props.project.IsFinished)
             {
                 return null;
             }
@@ -239,6 +244,10 @@ namespace RimMandrake.EnvironmentalHazards
 
         public void Add(ResearchProjectDef project, float amount, Pawn studier, CompProperties_FoundTechStudy props)
         {
+            if (project == null || project.IsFinished)
+            {
+                return;
+            }
             RM_FoundTechRecord r = Find(project, true);
             if (r == null || r.revealed)
             {
@@ -377,20 +386,49 @@ namespace RimMandrake.EnvironmentalHazards
     {
         static RM_Patch_FoundTechHidden()
         {
+            Harmony harmony = new Harmony("mandrake.rm.environmentalhazards.foundtech");
             MethodBase target = AccessTools.PropertyGetter(typeof(ResearchProjectDef), nameof(ResearchProjectDef.IsHidden));
             if (target == null)
             {
                 Log.Error("[RM EnvironmentalHazards] found-tech study: ResearchProjectDef.IsHidden getter not found; projects will NOT hide.");
-                return;
             }
-            try
+            else
             {
-                new Harmony("mandrake.rm.environmentalhazards.foundtech").Patch(target,
-                    postfix: new HarmonyMethod(typeof(RM_Patch_FoundTechHidden), nameof(Postfix)));
+                try
+                {
+                    harmony.Patch(target,
+                        postfix: new HarmonyMethod(typeof(RM_Patch_FoundTechHidden), nameof(Postfix)));
+                }
+                catch (Exception e)
+                {
+                    Log.Error("[RM EnvironmentalHazards] found-tech study: patch failed, projects will NOT hide. " + e);
+                }
             }
-            catch (Exception e)
+
+            MethodBase currently = AccessTools.Method(typeof(CompStudiable), nameof(CompStudiable.CurrentlyStudiable));
+            if (currently == null)
             {
-                Log.Error("[RM EnvironmentalHazards] found-tech study: patch failed, projects will NOT hide. " + e);
+                Log.Error("[RM EnvironmentalHazards] found-tech study: CompStudiable.CurrentlyStudiable not found; live gate/reveal sync will lag on non-ticking items.");
+            }
+            else
+            {
+                try
+                {
+                    harmony.Patch(currently,
+                        prefix: new HarmonyMethod(typeof(RM_Patch_FoundTechHidden), nameof(SyncStudyEnabled)));
+                }
+                catch (Exception e)
+                {
+                    Log.Error("[RM EnvironmentalHazards] found-tech study: CurrentlyStudiable sync patch failed. " + e);
+                }
+            }
+        }
+
+        public static void SyncStudyEnabled(CompStudiable __instance)
+        {
+            if (__instance is RM_CompFoundTechStudy found)
+            {
+                found.Refresh();
             }
         }
 

@@ -196,17 +196,18 @@ namespace RimMandrake.LongShade
 
         private void Issue()
         {
-            for (int i = 0; i < runners.Count; i++)
-            {
-                Pawn p = runners[i];
-                if (p == null || !p.Spawned || p.Dead || p.Downed) continue;
-                Job job = JobMaker.MakeJob(JobDefOf.Goto, target);
-                job.locomotionUrgency = LocomotionUrgency.Sprint;
-                job.canBashDoors = true;
-                job.canBashFences = true;
-                job.expiryInterval = 600;
-                p.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
-            }
+            for (int i = 0; i < runners.Count; i++) IssueOne(runners[i]);
+        }
+
+        private void IssueOne(Pawn p)
+        {
+            if (p == null || !p.Spawned || p.Dead || p.Downed) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, target);
+            job.locomotionUrgency = LocomotionUrgency.Sprint;
+            job.canBashDoors = true;
+            job.canBashFences = true;
+            job.expiryInterval = 600;
+            p.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
         }
 
         public override void ExposeData()
@@ -230,7 +231,6 @@ namespace RimMandrake.LongShade
         {
             if (runners.Count == 0 || Find.TickManager.TicksGame % RM_ShadeExtrasTuning.ReissueTicks != 0) return;
             int since = Find.TickManager.TicksGame - startTick;
-            bool reissue = false;
             for (int i = runners.Count - 1; i >= 0; i--)
             {
                 Pawn p = runners[i];
@@ -240,9 +240,13 @@ namespace RimMandrake.LongShade
                     runners.RemoveAt(i);
                     continue;
                 }
-                if (p.CurJob == null || p.CurJob.def != JobDefOf.Goto) reissue = true;
+                if (p.Downed || p.Position == target) continue;
+                JobDef cur = p.CurJob?.def;
+                if ((cur != JobDefOf.Goto || p.CurJob.targetA.Cell != target) && cur != JobDefOf.AttackMelee)
+                {
+                    IssueOne(p);
+                }
             }
-            if (reissue) Issue();
         }
     }
 
