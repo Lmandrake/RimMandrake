@@ -4,13 +4,16 @@
   - a session without the user is left out of the needle;
   - a day with no session reads sessions 0 and carries no mood, never a calm 0;
   - a session with frustration and a win at once is counted as both;
-  - the strip draws every teardown and draws no mood bar on an unrated day; a long unrated run says so in words;
+  - the strip draws one stroke for each conversation at its own two levels, in time order, never a day's average
+    (an average hides the swing, which lives inside single days);
+  - the strip draws every teardown and draws no stroke on an unrated day; a long unrated run says so in words;
     a teardown and a stop are drawn differently.
 Run: python3 chronicle/tools/selftest_film_swing.py   (exit 0 = pass)
 """
 import datetime as dt
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -42,9 +45,14 @@ d6 = day["2026-11-06"]
 assert (d6["sessions"], d6["despair"], d6["joy"], d6["worst"], d6["best"]) == (2, 2.0, 1.0, 3, 2), d6
 s = F.summary(rows, days)
 assert (s["sessions_with_him"], s["sessions_both"], s["days_both"], s["day_pairs_that_change_sign"]) == (3, 1, 1, 1), s
-svg = F.strip({"days": days}, [{"date": "2026-11-06 19:04", "kind": "teardown", "short": "one & two"},
-                               {"date": "2026-11-08 09:00", "kind": "stop", "short": "three"}])
-assert "one &amp; two" in svg and svg.count('opacity=".55"') == 4, svg.count('opacity=".55"')
+talks = F.conversations(rows)
+assert talks[0] == {"began": "2026-11-06 10:00", "despair": 3, "joy": 2}, talks[0]
+svg = F.strip({"days": days, "conversations": talks},
+              [{"date": "2026-11-06 19:04", "kind": "teardown", "short": "one & two"},
+               {"date": "2026-11-08 09:00", "kind": "stop", "short": "three"}])
+strokes = [(float(x), int(j), int(d)) for x, j, d in re.findall(r'<g class="talk" data-x="([\d.]+)" data-joy="(\d)" data-despair="(\d)"', svg)]
+assert [x[1:] for x in strokes] == [(2, 3), (0, 1), (3, 0)], strokes
+assert strokes == sorted(strokes) and strokes[1][0] - strokes[0][0] < F.STEP < strokes[2][0] - strokes[1][0], strokes
 assert "one &amp; two" in svg and ">three<" in svg and svg.count("stroke-dasharray") == 1
 assert F.unrated_runs(days) == [(0, 92), (96, 138)], F.unrated_runs(days)
 assert svg.count("not rated: no needle") == 2

@@ -32,6 +32,7 @@ PACIFIC = ZoneInfo("America/Los_Angeles")
 FIRST, LAST = dt.date(2026, 8, 5), dt.date(2026, 12, 21)
 DESPAIR, JOY, DREAM = "despair_and_frustration", "triumph_and_overcoming", "innovation_and_dreaming"
 SPAN_DAYS = 14
+STEP = 16  # width of one day on the strip
 
 
 def start_of(record):
@@ -71,6 +72,11 @@ def by_day(rows, commits):
     return out
 
 
+def conversations(rows):
+    """What the strip draws: one entry for each conversation with him, in time order."""
+    return [{"began": r["at"].strftime("%Y-%m-%d %H:%M"), "despair": r["d"], "joy": r["j"]} for r in rows]
+
+
 def summary(rows, days):
     rated = [d for d in days if d["sessions"]]
     both = [r for r in rows if r["d"] >= 2 and r["j"] >= 2]
@@ -105,8 +111,8 @@ def unrated_runs(days):
 
 
 def strip(data, tears):
-    """One picture: the needle (joy up, despair down) over 139 days, with a tear at each teardown."""
-    left, step, mid, unit, w, h = 60, 13, 330, 62, 60 + 13 * 139 + 130, 700
+    """One picture over 139 days: a stroke for each conversation (joy up, despair down), and a tear at each teardown."""
+    left, step, mid, unit, w, h = 60, STEP, 330, 62, 60 + STEP * 139 + 130, 700
     x = {d["day"]: left + step * n + step / 2 for n, d in enumerate(data["days"])}
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="Georgia,serif" font-size="13">',
          f'<rect width="{w}" height="{h}" fill="#f3ead7"/>']
@@ -122,18 +128,21 @@ def strip(data, tears):
         if d["commits"]:
             bar = 90 * d["commits"] / top
             s.append(f'<rect x="{cx - 4}" y="{h - 34 - bar:.1f}" width="8" height="{bar:.1f}" fill="#b9a988"/>')
-        if d["sessions"]:
-            s.append(f'<rect x="{cx - 4}" y="{mid - unit * d["joy"]:.1f}" width="8" height="{unit * d["joy"]:.1f}" fill="#1f7f8c" opacity=".55"/>'
-                     f'<rect x="{cx - 4}" y="{mid}" width="8" height="{unit * d["despair"]:.1f}" fill="#b3261e" opacity=".55"/>')
-            if d["best"] == 3:
-                s.append(f'<circle cx="{cx}" cy="{mid - unit * 3}" r="4.5" fill="#1f7f8c"/>')
-            if d["worst"] == 3:
-                s.append(f'<circle cx="{cx}" cy="{mid + unit * 3}" r="4.5" fill="#b3261e"/>')
+    talks = collections.defaultdict(list)
+    for c in data["conversations"]:
+        talks[c["began"][:10]].append(c)
+    for day, those in talks.items():
+        slot = (step - 2) / len(those)
+        for n, c in enumerate(those):
+            cx, wide = x[day] - step / 2 + 1 + slot * (n + .5), min(3, slot * .8)
+            s.append(f'<g class="talk" data-x="{cx:.2f}" data-joy="{c["joy"]}" data-despair="{c["despair"]}" stroke-width="{wide:.2f}">'
+                     f'<path d="M{cx:.2f} {mid} V{mid - unit * c["joy"]}" stroke="#1f7f8c"/>'
+                     f'<path d="M{cx:.2f} {mid} V{mid + unit * c["despair"]}" stroke="#b3261e"/></g>')
     for a, b in unrated_runs(data["days"]):
         s.append(f'<text x="{left + step * (a + b + 1) / 2}" y="{mid - 10}" text-anchor="middle" font-style="italic" '
                  f'fill="#5b4a33">{"not rated: no needle" if b - a > 9 else "not rated"}</text>')
     for n, t in enumerate(tears):
-        cx, y, whole = x[t["date"][:10]], 26 + 17 * (n % 6), t["kind"] == "teardown"
+        cx, y, whole = x[t["date"][:10]], 20 + 15 * (n % 8), t["kind"] == "teardown"
         s.append(f'<path d="M{cx} {y + 4} l3 40 l-6 60 l6 70 l-6 80 l5 90 l-4 100 l4 60" fill="none" stroke="#2b2118" '
                  f'stroke-width="{2.6 if whole else 1.2}"{"" if whole else ' stroke-dasharray="7 5"'}/>'
                  f'<text x="{cx + 5}" y="{y}" fill="#2b2118" font-weight="{"bold" if whole else "normal"}">{escape(t["short"])}</text>')
@@ -153,7 +162,7 @@ def main(argv=None):
         peaks = [{"record": r["record"], "began": r["at"].strftime("%Y-%m-%d %H:%M"), "despair": r["d"], "joy": r["j"]}
                  for r in rows if 3 in (r["d"], r["j"])]
         with open(swing, "w") as f:
-            json.dump({"summary": summary(rows, days), "peaks": peaks, "days": days}, f, indent=1)
+            json.dump({"summary": summary(rows, days), "peaks": peaks, "conversations": conversations(rows), "days": days}, f, indent=1)
             f.write("\n")
     elif act == "strip":
         with open(swing) as f, open(os.path.join(FILM, "teardowns.json")) as g:
