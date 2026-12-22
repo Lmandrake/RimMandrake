@@ -428,8 +428,7 @@
 
   <!-- Bloody Fist (owner's coinage): a clenched knuckle of dark red blooms on a
        spined stalk; its armored seed-fist breaks off, rolls to the burn line and
-       dies there as fertilizer. Harvest yields RM_SeedFistFertilizer, an item,
-       never food. -->
+       dies there. Nothing to harvest. -->
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_BloodyFist</defName>
     <label>bloody fist</label>
@@ -461,11 +460,6 @@
       <neverBlightable>true</neverBlightable>
       <growDays>5</growDays>
       <lifespanDaysPerGrowDays>6</lifespanDaysPerGrowDays>
-      <harvestTag>Standard</harvestTag>
-      <harvestAfterGrowth>0.5</harvestAfterGrowth>
-      <harvestedThingDef>RM_SeedFistFertilizer</harvestedThingDef>
-      <harvestYield>4</harvestYield>
-      <harvestWork>220</harvestWork>
       <visualSizeRange>1.6~2.0</visualSizeRange>
       <maxMeshCount>1</maxMeshCount>
       <wildOrder>2</wildOrder>

@@ -93,8 +93,6 @@ namespace RimMandrake.Contagion
         public static float touchedMutationRate = 1f;
         // Off: neither a Sunbeam hit nor the Sunbeam treatment arrests anything.
         public static bool sunbeamArrestEnabled = true;
-        // Q4 "Plain fertilizer only": Unfinished and Coalescences leave Contagion mulch. Off: they leave none.
-        public static bool mulchDropsEnabled = true;
 
         public override void ExposeData()
         {
@@ -122,7 +120,6 @@ namespace RimMandrake.Contagion
             Scribe_Values.Look(ref touchedExposureFactor, "touchedExposureFactor", 1f, true);
             Scribe_Values.Look(ref touchedMutationRate, "touchedMutationRate", 1f, true);
             Scribe_Values.Look(ref sunbeamArrestEnabled, "sunbeamArrestEnabled", true, true);
-            Scribe_Values.Look(ref mulchDropsEnabled, "mulchDropsEnabled", true, true);
         }
 
         public void DoWindowContents(Rect inRect)
@@ -263,16 +260,6 @@ namespace RimMandrake.Contagion
                     "A Helix sunbeam stops the Contagion in a touched pawn: hold the lens on them (right-click with a "
                     + "colonist carrying one), or hit them with it. What already changed stays, and it gives no "
                     + "protection: the next exposure starts it again. Off: nothing arrests it.");
-                list.GapLine();
-            }
-
-            if (Group(list, "Contagion mulch", RimMandrake.Shared.SettingScope.Now, new[] { "mulchDropsEnabled" }))
-            {
-                list.CheckboxLabeled(
-                    "Unfinished and Coalescences leave mulch",
-                    ref mulchDropsEnabled,
-                    "Dead Unfinished and fallen Coalescences leave Contagion mulch, a fertilizer: spread it on soil "
-                    + "(the mulched soil floor) for the richest growing ground on the planet. Off: they leave none.");
                 list.GapLine();
             }
 

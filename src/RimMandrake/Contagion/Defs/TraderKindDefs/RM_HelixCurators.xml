@@ -10,7 +10,7 @@
   guarded on this def existing. The quest half of Q5 is the Helix draftprint contract's device reward
   (QuestNode_RM_HelixDraftprintContract) plus RM_CloudRepulsor joining the standard reward pool.
 
-  Stock: the two devices (the Repulsor in both its ground and gravship-hardpoint forms), the Helix's own trade goods; it BUYS draftprints and Contagion mulch (they study both).
+  Stock: the two devices (the Repulsor in both its ground and gravship-hardpoint forms), the Helix's own trade goods; it BUYS draftprints (they study them).
   The minifiable Repulsor arrives crated: ThingSetMaker.Generate minifies stock after the generators run.
   Counts and commonality are this build's INVENTED tuning.
 -->
@@ -50,9 +50,6 @@
       </li>
       <li Class="StockGenerator_BuySingleDef">
         <thingDef>RM_Draftprint</thingDef>
-      </li>
-      <li Class="StockGenerator_BuySingleDef">
-        <thingDef>RM_ContagionMulch</thingDef>
       </li>
     </stockGenerators>
   </TraderKindDef>

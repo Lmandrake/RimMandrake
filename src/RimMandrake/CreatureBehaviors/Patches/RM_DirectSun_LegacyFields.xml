@@ -6,7 +6,7 @@
   BiomeDef or ThingDef that names one logs an XML error and the field loads as nothing anyway.
 
   Who still names them: the mods held by the owner (src/RimMandrake/rimflow/mod_owner_hold.json), whose files no
-  run edits while held (Stillsand, Fever Wood, Contagion), and any other mod's copy. A held mod's own next build strips
+  run edits while held (Stillsand, Fever Wood), and any other mod's copy. A held mod's own next build strips
   them from its XML (RIMMANDRAKE_STRIP_HELD_BIOMES_LEGACY_SUN_FIELDS_AT_LIFT); then this file can go.
   Only the fields some def under src/ still names have an operation (a removal that matches nothing is noise for
   validate_patch.py); a held mod that lifts and strips its own file lets its operation go.

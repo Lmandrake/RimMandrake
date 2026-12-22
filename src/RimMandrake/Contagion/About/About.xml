@@ -60,8 +60,7 @@ from a small pool (claw/spike/fang/stump/vestigial wing/useless jaw — some
 armed, some not) onto random un-missing body parts, a rare (12%) "rolled a
 monster" combat buff, and a vanilla severity-per-day hediff randomised to kill
 it within a few in-game days. Death always dissolves the corpse to
-`Filth_Slime` and Contagion mulch (`DeathActionProperties_RM_VanishToMulch`) — no
-corpse persists. Not part of the biome's ambient `wildAnimals` roster (it never
+`Filth_Slime` (vanilla `DeathActionProperties_Vanish`) — no corpse persists. Not part of the biome's ambient `wildAnimals` roster (it never
 breeds; it is budded), so ecosystem accounting is untouched. Gated by its own
 Mod Settings toggle, default on. Placeholder art only (a recolored vanilla
 Warg, this mod's own precedent) — `infrastructure/artpipe/done/` was checked

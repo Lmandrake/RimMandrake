@@ -28,11 +28,9 @@
     SeverityPerDay ticking to a vanilla lethalSeverity kills the pawn within a
     few in-game days, no custom death-timer class needed.
 
-    Goo dissolve: race.deathAction is DeathActionProperties_RM_VanishToMulch,
-    a thin subclass of vanilla's DeathActionProperties_Vanish
+    Goo dissolve: race.deathAction is vanilla's DeathActionProperties_Vanish
     (Verse.DeathActionWorker_Vanish) — destroys the corpse outright and drops
-    Filth_Slime in its place, then leaves a small heap of RM_ContagionMulch
-    (owner Q4, 2026-10-15; Source/RM_ContagionMulch.cs).
+    Filth_Slime in its place: a stain, nothing to gather.
 
     Art: own regenerated renders, Textures/Things/Pawn/Animal/RM_TheUnfinished/ (dessicated still the vanilla Warg
     stand-in). No <color> tint: the old placeholder red-violet multiplied over the new art turned it a flat
@@ -84,12 +82,9 @@
           <minAge>0</minAge>
         </li>
       </lifeStageAges>
-      <!-- Vanilla's vanish (slime, no corpse) plus a small heap of Contagion mulch (owner Q4 2026-10-15) -->
-      <deathAction Class="RimMandrake.Contagion.DeathActionProperties_RM_VanishToMulch">
+      <deathAction Class="DeathActionProperties_Vanish">
         <filth>Filth_Slime</filth>
         <filthCountRange>2~4</filthCountRange>
-        <mulchDef>RM_ContagionMulch</mulchDef>
-        <mulchCountRange>2~4</mulchCountRange>
       </deathAction>
     </race>
     <comps>

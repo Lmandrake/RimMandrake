@@ -245,7 +245,7 @@ sys.modules.update({"quiet_site": _qs, "northstar_driver": _nd, "northstar_drive
 TS.read_registry = lambda path=None: {}
 TS.call_session = lambda call: call
 TS.check_map = lambda call, site: {"verified": True, "problems": []}
-TS.TG.calm_sky = lambda S_, size: {"ok": True}
+TS.TG.calm_sky = lambda S_, size: {"ok": True, "verified": True}
 try:
     for jr, want, why in (([], True, "clean journal"), ([FINALIZE], False, "FinalizeLoading error in the journal"),
                           (["Some unrelated error"], True, "unrelated error")):

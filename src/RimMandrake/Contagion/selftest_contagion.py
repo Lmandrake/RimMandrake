@@ -378,9 +378,9 @@ class Fake(object):
             self.new("Corpse_" + p["kind"], p["x"], p["z"])
         else:
             p["vanished"] = True
-        # DeathActionWorker_RM_VanishToMulch: a dead Unfinished leaves mulch
-        if p["kind"] == V.UNFINISHED and self.on("mulchDropsEnabled") and "mulch_none" not in self.broken:
-            self.new(V.MULCH, p["x"], p["z"])
+        # vanilla DeathActionWorker_Vanish: a dead Unfinished leaves slime
+        if p["kind"] == V.UNFINISHED and "stain_none" not in self.broken:
+            self.new(V.STAIN, p["x"], p["z"])
 
     def collapse(self, c):
         st = self.stage(c)
@@ -788,7 +788,7 @@ class Fake(object):
         if "log_error" in self.broken and contains == "Contagion":
             msgs = [{"text": "RM_Contagion: Could not resolve"}]
         if "xref_error" in self.broken and contains == "cross-reference":
-            msgs = [{"text": "Could not resolve cross-reference to Verse.ThingDef named %s" % V.MULCH}]
+            msgs = [{"text": "Could not resolve cross-reference to Verse.ThingDef named %s" % V.TOUCHED}]
         if "xref_flood" in self.broken and contains == "cross-reference":
             msgs = [{"text": "Could not resolve cross-reference to Verse.ThingDef named OtherMod_%d" % i} for i in range(100)]
         return {"success": True, "totalInBuffer": 100, "messages": msgs}
@@ -901,7 +901,7 @@ BREAKS = {
     "arrest_ignored": ["touched.sunbeam_hit_arrests"],
     "arrest_ignores_toggle": ["touched.sunbeam_hit_arrests"],
     "armored_wanders_off": [],                # SITE: the armored control leaves the open pad -> UNMEASURED (SITE_EXPECT)
-    "mulch_none": ["spawner.unfinished_leaves_mulch"],
+    "stain_none": ["spawner.unfinished_leaves_a_stain"],
     "helix_trader_unwired": ["defs.helix_trader_wired"],
     "tells_unwired": ["defs.visible_tells_wired"],
 }
@@ -930,11 +930,11 @@ SITE_EXPECT = {
     "jump_noop": {"spawner.spawner_off_buds_nothing": "UNMEASURED", "burn_natural.burn_off_never_schedules": "UNMEASURED"},
     "retile_noop": {"site.retile_to_contagion": "UNMEASURED"},
     # review 2026-10-20 (round 3): a fixture that could not be raised makes the rows that stand on it UNMEASURED -- never a vacuous PASS
-    # ("lapsed", "harmless") and never a FAIL ("no mulch", "the forced Burn vanished", "no contact", "not a manhunter")
+    # ("lapsed", "harmless") and never a FAIL ("no stain", "the forced Burn vanished", "no contact", "not a manhunter")
     "burn_repower_fails": {"burn_forced.repulsor_forces_burn": "UNMEASURED", "burn_forced.burn_harmless_at_zero_damage": "UNMEASURED",
                            "burn_forced.burn_off_means_no_harm": "UNMEASURED", "burn_forced.repulsor_off_lapses_burn": "UNMEASURED"},
     "holds_repower_fails": {"repulsor_clear.holds_sky_clear": "UNMEASURED", "repulsor_clear.lapses_without_power": "UNMEASURED"},
-    "kid_vanishes": {"spawner.unfinished_dissolves_on_death": "UNMEASURED", "spawner.unfinished_leaves_mulch": "UNMEASURED"},
+    "kid_vanishes": {"spawner.unfinished_dissolves_on_death": "UNMEASURED", "spawner.unfinished_leaves_a_stain": "UNMEASURED"},
     "mental_unreadable": {"coalescence.coalescence_emits_manhunters_and_grows_on_its_own": "UNMEASURED"},
     "touched_coal_gone": {"touched.touched_contact_doses": "UNMEASURED"},
     "spawn_fails": {"spawner.site_ready_spawner": "UNMEASURED"},

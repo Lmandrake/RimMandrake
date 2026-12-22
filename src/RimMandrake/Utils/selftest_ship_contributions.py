@@ -129,7 +129,6 @@ def main():
         ("a plant", set_defs(real, "The Abyss", ["RM_Wickwood"]), "a plant"),
         ("no such def", set_defs(real, "Webwork", ["RM_NoSuchShipThing"]), "is not a ThingDef/TerrainDef"),
         ("not the biome's own", set_defs(real, "Webwork", ["RM_FoldLamp"]), "own: no named"),
-        ("grow-soil floor", set_defs(real, "The Contagion", ["RM_MulchedSoil"]), "needs affordance GrowSoil"),
         ("missing row", re.sub(r"^\| Webwork \|.*\n", "", real, flags=re.M), "coverage: no row"),
         ("exempt without ruling", set_defs(real, "Webwork", []).replace(
             "| Webwork | **the traction lance**", "| Webwork | EXEMPT for now", 1), "cites no owner ruling"),

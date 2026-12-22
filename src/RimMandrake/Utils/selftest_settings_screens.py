@@ -184,7 +184,6 @@ MODS = {
         "Helix contract pay": "NextPulse",
         "Helix devices": "Now",
         "Contagion-touched": "Now",
-        "Contagion mulch": "Now",
         "The zhool's red haze": "Now",
     }, ()),
     "Cauldron": ("RM_CauldronMod.cs", "RM_Cauldron.csproj", {

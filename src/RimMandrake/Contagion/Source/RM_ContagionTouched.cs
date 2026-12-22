@@ -342,7 +342,6 @@ namespace RimMandrake.Contagion
         public static JobDef RM_SunbeamArrest;
         public static ThingDef RM_Sunbeam;
         public static DamageDef RM_UVBeam;
-        public static ThingDef RM_ContagionMulch;
 
         static RM_ContagionTouchDefOf()
         {

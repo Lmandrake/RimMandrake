@@ -79,7 +79,7 @@ DEFAULTS = {
     "zhoolHazeEnabled": True, "zhoolHazeDensity": 1.0, "zhoolConversionEnabled": True,
     "zhoolConversionRate": 1.0, "zhoolConvertsCrops": False,
     "touchedEnabled": True, "touchedExposureFactor": 1.0, "touchedMutationRate": 1.0,
-    "sunbeamArrestEnabled": True, "mulchDropsEnabled": True,
+    "sunbeamArrestEnabled": True,
 }
 # a value different from the default, for the write+read-back round trip
 ALT = {"biomeRarityFactor": 0.5, "burnFrequency": 2.0, "burnDamageFactor": 0.5, "sunbeamNativeFactor": 3.0,
@@ -92,7 +92,7 @@ PADS = {"repulsor": (-45, -45), "spawner": (45, -45), "burn": (0, -45), "uv": (-
 PAD_SIZE = 30
 SOIL = "Soil"
 REPULSOR, COALESCENCE, SAMPLE = "RM_CloudRepulsor", "RM_Coalescence", "RM_GenomeSample"
-TOUCHED, MULCH = "RM_ContagionTouched", "RM_ContagionMulch"   # owner N4/Q3/Q4, 2026-10-15
+TOUCHED, STAIN = "RM_ContagionTouched", "Filth_Slime"   # owner N4/Q3, 2026-10-15; dead flesh leaves only a stain (2026-12-22)
 HELIX_FACTION, HELIX_TRADER = "RUT_Jawa_AscendantHelix", "RM_Caravan_HelixCurators"   # owner Q5, 2026-10-15
 HOST, UNFINISHED = "RM_BloodyMess", "RM_TheUnfinished"
 BURN_COND, CLEAR_COND = "RM_ContagionBurnCondition", "RM_RepulsorClearSky"
@@ -1151,6 +1151,7 @@ def spawner(t):
                 kid = _STATE.get("kid")
                 if not _alive(_rows(t).get(kid)):
                     _unmeasured(t, "the budded Unfinished is gone before the push: 'dissolved' could not be seen")
+                _STATE["stain0"] = _stain(t)
                 r = t.bridge_call("jawa/pawn_severity_adjust", pawn=kid,
                                   hediff="RM_UnfinishedUnraveling", offset=1.0)
                 _ok(r, "pawn_severity_adjust")
@@ -1161,19 +1162,23 @@ def spawner(t):
                 corpses = _things(t, "Corpse_" + UNFINISHED)
                 if corpses:
                     _fail("a corpse persists (%d): death must dissolve it" % len(corpses))
-                _STATE["dissolved"] = True       # the death the mulch row reads really happened (and was ours)
+                _STATE["dissolved"] = True       # the death the stain row reads really happened (and was ours)
 
-        # Owner Q4 (2026-10-15, plain fertilizer): a dead Unfinished leaves Contagion mulch where it dissolved
-        # (DeathActionWorker_RM_VanishToMulch). Reads the same death the component above caused.
-        with _comp(t, "unfinished_leaves_mulch", toggle="mulchDropsEnabled"):
+        # Dead flesh leaves only a stain: slime where it dissolved (vanilla DeathActionWorker_Vanish), nothing to gather.
+        # Reads the same death the component above caused.
+        with _comp(t, "unfinished_leaves_a_stain"):
             if _live(t):
                 if not _STATE.get("dissolved"):
-                    _unmeasured(t, "no Unfinished was seen to die here (the dissolve row did not complete): no mulch could be owed")
-                heaps = _things(t, MULCH, _STATE["host_rect"])
-                if not heaps:
-                    _fail("no %s near the dissolved Unfinished" % MULCH)
-                _note(t, "mulch heaps", [h.get("stackCount") for h in heaps])
+                    _unmeasured(t, "no Unfinished was seen to die here (the dissolve row did not complete): no stain could be owed")
+                now = _stain(t)
+                if now <= _STATE["stain0"]:
+                    _fail("no new %s near the dissolved Unfinished (%d before, %d after): it vanished with no sign" % (STAIN, _STATE["stain0"], now))
     _stable(t, body)
+
+
+def _stain(t):
+    """Slime on the ground around the budding host, in layers (a second splash on one cell thickens the first)."""
+    return sum(int(w.get("thickness") or w.get("stackCount") or 1) for w in _things(t, STAIN, _STATE["host_rect"]))
 
 
 def _need_host(t):

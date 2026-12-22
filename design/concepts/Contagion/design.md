@@ -144,7 +144,7 @@ first-version answer of 2026-11-19.)
   before committing; come back about four days later for what grew (the host dies making it: one batch each). A batch that misses the wanted part still brings matched,
   usable tissue: a kidney, a liver, a lung, a heart.
 - **The Unfinished.** The goo buds them constantly, each *"half-made its own way"*; most are nuisances, *"some roll
-  a monster"*; they live days and die into slime and mulch.
+  a monster"*; they live days and die into slime, a stain and nothing more.
 - **The dead leave marks.** A corpse here becomes skin, then a lasting print on the ground, and a Bloody Mess eats
   the rest. Nothing just disappears.
 - **The Repulsor.** A powered Helix device that punches a hole in the cloud. It warns first that its Burn covers
@@ -247,7 +247,6 @@ scenes are kept because they are the creature, and both are owed.
 - **Grown organs,** matched or sellable. The crew grew a spare heart in a pod on a mountain; that is a trade good
   anywhere.
 - **Samples and prints** of things nobody has seen, for the Helix, who pay (0.2.0).
-- **Mulch,** plain fertiliser by his card of 2026-10-16: *"the best fertilizer on Ash'karr"* in the sheet's words.
 - **Gallium** off the Scorchpod's shell: *"electronics feedstock, Jawa tinkering gold."*
 - **Water** (0.2.0): *"the only unlimited water on the dayside"*, red and lethal until the sun has had it.
 - **Fuel:** emergency-slow only. This is the most biomass on the planet and none of it is fuel except by rendering
@@ -309,7 +308,7 @@ The first read said no source covers this. Two do, and one of them is built.
 | the player sees | the scene | what rules out a fake |
 |---|---|---|
 | The Repulsor warns that its Burn covers the whole map, clears the sky, and stops without power. | Power it; read the warning; cut the power. | A cleared patch is wrong: the Burn is map-wide. |
-| Each budded Unfinished is half-made its own way and dies into slime and mulch. | A Bloody Mess over several buddings. | Two identical in a row is suspect; one that vanishes with no sign fails. |
+| Each budded Unfinished is half-made its own way and dies into slime. | A Bloody Mess over several buddings. | Two identical in a row is suspect; one that vanishes with no sign fails. |
 | A gestation shows its odds before the sample is spent and, when the wanted part misses, still brings matched tissue. | A run that hits and a run that misses. | A cancelled run does not spend the sample. |
 | A corpse becomes skin, then a lasting print, and a Bloody Mess eats the rest. | A death left alone. | |
 
@@ -356,7 +355,6 @@ it is a second progression a stop can skip.
 - The touched state, the mixed deck, the Sunbeam arrest. (built)
 - Flesh flora; zhool haze; the grotesque cast with each creature's promised trick; the new smaller Zhool'Iza.
   (built; the Zhool'Iza is owed)
-- Mulch as plain fertiliser.
 - The fouled air wearing an unscreened ship, stopped by a particulate-mode shield. (built in the shared frame;
   never proven on this biome)
 - The ogleknot; the blistered bulloo. (built)
@@ -392,7 +390,10 @@ see); each line goes back by one move:*
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
 - Silence as the alarm; the god mid-birth (cut at the sitting of 2026-09-27).
-- Mulch that infects a field unless sunned (his card: plain fertiliser only).
+- **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`): bodyprints (a corpse
+  that becomes a print, and the last sample from one); Contagion mulch, mulched soil and seed-fist fertilizer (dead
+  flesh leaves only a stain); tapping red water from a sloshbelly and cleaning it by sun; the Kept Mistake, the Sunning
+  and the Unfinished Laid Down rites.
 - Any heat or sun particular to this biome (2026-10-19). The Burn's own exact-cell tree test.
 - A touched outcome that is a net gain (the sheet's ban, his ruling).
 - Bars that pin yields, creature numbers or art variant counts (2026-11-16).

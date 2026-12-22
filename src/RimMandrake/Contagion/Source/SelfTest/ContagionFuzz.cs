@@ -553,8 +553,6 @@ namespace RimMandrake.Contagion.SelfTest
             Check(RM_TouchedKernel.Half(true, false, false) == -1 && RM_TouchedKernel.Half(true, false, true) == 0 && RM_TouchedKernel.Half(false, true, false) == 1, "half fallback");
             Check(RM_TouchedKernel.EntryLawful(true, 0, 1) && !RM_TouchedKernel.EntryLawful(true, 1, 1) && RM_TouchedKernel.EntryLawful(false, 1, 1)
                   && !RM_TouchedKernel.EntryLawful(false, 1, 0) && !RM_TouchedKernel.EntryLawful(false, 0, 1) && !RM_TouchedKernel.EntryLawful(true, 0, 0), "never-upgrade law table");
-            Check(RM_CoalescenceKernel.Mulch(10, 10, 2, 5, 1f) == 35 && RM_CoalescenceKernel.Mulch(10, 10, 2, 5, 0f) == 0
-                  && RM_CoalescenceKernel.Mulch(-50, 0, 0, 0, 1f) == 0 && RM_CoalescenceKernel.Mulch(10, 10, 0, 0, 0.5f) == 5, "Coalescence mulch arithmetic");
             // The ruled 50/50 with everything eligible.
             var r = new Random(7); int neg = 0; const int N = 40000;
             for (int i = 0; i < N; i++) if (RM_TouchedKernel.Half(RM_TouchedKernel.AllNegative((float)r.NextDouble(), 0.5f), true, true) == 1) neg++;

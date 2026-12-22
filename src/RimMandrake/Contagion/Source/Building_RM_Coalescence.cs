@@ -13,7 +13,7 @@ namespace RimMandrake.Contagion
     // through 3 staged forms (graphic swaps), continuously emits manhunter
     // Unfinished at everything not absorbed. Cannot leave the storm shadow;
     // ANY Burn kills it (natural or Repulsor-forced) — death collapses it into
-    // a mulch + genome-sample bonanza." (item §2)
+    // a genome-sample bonanza." (item §2)
     //
     // Built as a stationary, faction-less organism-building rather than a
     // pawn: it never moves (so it can never leave the storm shadow it was born
@@ -40,12 +40,6 @@ namespace RimMandrake.Contagion
         public int samplesPerStage = 2;
         public int massPerSample = 4;
         public int samplesMax = 14;
-        // Contagion mulch (owner Q4, 2026-10-15) per death = (base + perStage * stage + mass) x the death's factor:
-        // 1 for a Burn collapse, killedMulchFactor for a kill by damage. Null mulchDef = none.
-        public ThingDef mulchDef;
-        public int mulchBase = 10;
-        public int mulchPerStage = 10;
-        public float killedMulchFactor = 0.5f;
     }
 
     public class Building_RM_Coalescence : Building
@@ -320,9 +314,8 @@ namespace RimMandrake.Contagion
             pawn.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.Manhunter, null, true);
         }
 
-        // Any Burn kills it: it collapses into slime, a spill of genome samples
-        // (sourceless — they gestate unmatched organs) and a heap of Contagion
-        // mulch: the ruled "mulch + genome-sample bonanza".
+        // Any Burn kills it: it collapses into slime and a spill of genome samples
+        // (sourceless — they gestate unmatched organs).
         private void Collapse(RM_CoalescenceExtension ext)
         {
             Map map = Map;
@@ -348,7 +341,12 @@ namespace RimMandrake.Contagion
                     GenPlace.TryPlaceThing(s, center, map, ThingPlaceMode.Near);
                 }
             }
-            RM_ContagionMulchUtility.Drop(ext.mulchDef, RM_CoalescenceKernel.Mulch(ext.mulchBase, ext.mulchPerStage, stage, mass, 1f), center, map);
+            Stain(center, stage, map);
+        }
+
+        // All that dead flesh leaves of itself, whatever killed it.
+        private static void Stain(IntVec3 center, int stage, Map map)
+        {
             foreach (IntVec3 c in GenRadial.RadialCellsAround(center, 2.5f + stage, true))
             {
                 if (c.InBounds(map) && c.Standable(map) && Rand.Chance(0.5f))
@@ -358,20 +356,15 @@ namespace RimMandrake.Contagion
             }
         }
 
-        // Killed by damage instead of a Burn: no samples (the Burn's light is what fixes the tissue), but the dead goo
-        // still leaves a smaller heap of mulch.
+        // Killed by damage instead of a Burn: no samples (the Burn's light is what fixes the tissue), only the stain.
         public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
         {
             Map map = Map;
             IntVec3 at = Position;
             bool killed = mode == DestroyMode.KillFinalize && Spawned;
             int stage = Stage;
-            RM_CoalescenceExtension ext = Ext;
             base.Destroy(mode);
-            if (killed && ext != null)
-            {
-                RM_ContagionMulchUtility.Drop(ext.mulchDef, RM_CoalescenceKernel.Mulch(ext.mulchBase, ext.mulchPerStage, stage, mass, ext.killedMulchFactor), at, map);
-            }
+            if (killed) Stain(at, stage, map);
         }
 
         public override string GetInspectString()

@@ -536,7 +536,7 @@ CLUSTER_OVERRIDES = {
         "RM_VaulmLacquer", "RM_SapResin", "RM_CloakLacquer")},
     **{d: "metals, alloys & synthetics" for d in ("RM_LivePatternMetal", "KOTOR_Plastoid", "RM_ZennaqFilament")},
     **{d: "armour hide/leather/chitin/plate" for d in ("RM_RoyalRind",)},
-    **{d: "soil/fertiliser" for d in ("RM_DeltaLoam", "RUT_FungalSoil", "RM_SeedFistFertilizer")},
+    **{d: "soil/fertiliser" for d in ("RM_DeltaLoam", "RUT_FungalSoil")},
     **{d: "trophy/relic/curio" for d in (
         "RM_FossilImpression", "RM_FossilDeepStratum", "RM_FossilSkeleton", "RM_SaltCameo",
         "RM_SweetlineToken", "RM_SeepStone", "RM_ElderSealedRelic", "RM_FungalMantisClaw",

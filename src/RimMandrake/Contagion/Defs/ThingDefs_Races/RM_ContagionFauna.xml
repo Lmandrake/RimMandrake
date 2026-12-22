@@ -2020,7 +2020,7 @@
   <!-- ======================================================================
        SLOSHBELLY (RM_Sloshbelly) - goo-bud line (CONTAGION_NEW_SPECIES_FLORA_1): dissolves to goo at death, no corpse
        ====================================================================== -->
-  <!-- Red-water yield on puncture/butchery rides WATER_KINDS_TAXONOMY_1 and is NOT authored here; the goo-corpse vanishes, so nothing is butcherable yet. -->
+  <!-- Never tapped for its red water: switched off by the user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md). -->
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Sloshbelly</defName>
     <label>sloshbelly</label>
