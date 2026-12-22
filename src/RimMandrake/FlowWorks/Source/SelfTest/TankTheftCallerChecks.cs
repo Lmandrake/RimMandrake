@@ -48,37 +48,123 @@ namespace RimMandrake.FlowWorks.SelfTest.TheftHarness
             if (signature.StartsWith("Building_LiquidTank src")) a = source.LastIndexOf('{', a);
             int open = source.IndexOf('{', a + (signature.StartsWith("Building_LiquidTank src") ? 0 : signature.Length));
             int depth = 0;
+            bool inStr = false, inChar = false, verbatim = false;
             for (int i = open; i < source.Length && open >= 0; i++)
             {
-                if (source[i] == '{') depth++;
-                else if (source[i] == '}' && --depth == 0) return (a, i+1);
+                char c = source[i];
+                if (inStr)
+                {
+                    if (verbatim) { if (c == '"' && i + 1 < source.Length && source[i + 1] == '"') i++; else if (c == '"') inStr = false; }
+                    else { if (c == '\\') i++; else if (c == '"') inStr = false; }
+                    continue;
+                }
+                if (inChar) { if (c == '\\') i++; else if (c == '\'') inChar = false; continue; }
+                if (c == '@' && i + 1 < source.Length && source[i + 1] == '"') { inStr = verbatim = true; i++; continue; }
+                if (c == '"') { inStr = true; verbatim = false; continue; }
+                if (c == '\'') { inChar = true; continue; }
+                if (c == '{') depth++;
+                else if (c == '}' && --depth == 0) return (a, i + 1);
             }
             throw new Exception("unbalanced caller " + signature);
         }
-        private static List<string> Lint(Dictionary<string,string> files)
+        private static (int start, int end) ActiveScope(string body, int scope)
         {
-            var allowed = new Dictionary<string,List<(int start,int end)>>();
+            var opens = new Stack<int>();
+            int scopeOpen = -1;
+            bool inStr = false, inChar = false, verbatim = false;
+            for (int i = 0; i < body.Length; i++)
+            {
+                char c = body[i];
+                if (inStr)
+                {
+                    if (verbatim) { if (c == '"' && i + 1 < body.Length && body[i + 1] == '"') i++; else if (c == '"') inStr = false; }
+                    else { if (c == '\\') i++; else if (c == '"') inStr = false; }
+                    continue;
+                }
+                if (inChar) { if (c == '\\') i++; else if (c == '\'') inChar = false; continue; }
+                if (c == '@' && i + 1 < body.Length && body[i + 1] == '"') { inStr = verbatim = true; i++; continue; }
+                if (c == '"') { inStr = true; verbatim = false; continue; }
+                if (c == '\'') { inChar = true; continue; }
+                if (i == scope) scopeOpen = opens.Count > 0 ? opens.Peek() : -1;
+                if (c == '{') opens.Push(i);
+                else if (c == '}' && opens.Count > 0 && opens.Pop() == scopeOpen) return (scope, i);
+            }
+            throw new Exception("unbalanced actor scope at " + scope);
+        }
+        private static void AddSpan(Dictionary<string, List<(int start, int end)>> spans, string file, (int start, int end) span)
+        {
+            if (!spans.ContainsKey(file)) spans[file] = new();
+            spans[file].Add(span);
+        }
+        private static bool InSpan((int start, int end) span, int index) => span.start <= index && index < span.end;
+        private static bool InAny(Dictionary<string, List<(int start, int end)>> spans, string file, int index)
+            => spans.TryGetValue(file, out var list) && list.Any(s => InSpan(s, index));
+        private static List<string> Lint(Dictionary<string, string> files)
+        {
+            var actorSpans = new Dictionary<string, List<(int start, int end)>>();
+            var allowed = new Dictionary<string, List<(int start, int end)>>();
             var bad = new List<string>();
+            (int start, int end)? pourActor = null;
             foreach (var e in entries)
             {
                 string s = files[e.file]; var span = Body(s, e.signature);
-                string b = s.Substring(span.start, span.end-span.start);
+                string b = s.Substring(span.start, span.end - span.start);
                 string expected = "using var theftActor = " + (e.file.StartsWith("LiquidTypes/JobDriver") || e.file == "Thirst/RM_ThirstJobs.cs" ? "Machinery." : "") + "RM_LiquidTheft.As(" + e.actor + ");";
                 // Most entries use a full namespace to make their source dependency explicit.
                 string full = "using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(" + e.actor + ");";
                 int scope = Math.Max(b.IndexOf(expected, StringComparison.Ordinal), b.IndexOf(full, StringComparison.Ordinal));
-                if (e.file.EndsWith("FlowWorksWaterBridge.cs")) scope = b.IndexOf("using var theftActor = (IDisposable)enterActor.Invoke(null, new object[] { origin });",StringComparison.Ordinal);
-                var mutation = Regex.Match(b, Mutation);
-                if (scope < 0 || mutation.Success && scope > mutation.Index) bad.Add(e.file + " missing/late actor " + e.signature);
-                if (!allowed.ContainsKey(e.file)) allowed[e.file] = new(); allowed[e.file].Add(span);
+                if (e.file.EndsWith("FlowWorksWaterBridge.cs")) scope = b.IndexOf("using var theftActor = (IDisposable)enterActor.Invoke(null, new object[] { origin });", StringComparison.Ordinal);
+                if (scope < 0)
+                {
+                    bad.Add(e.file + " missing/late actor " + e.signature);
+                    continue;
+                }
+                var rel = ActiveScope(b, scope);
+                var active = (span.start + rel.start, span.start + rel.end);
+                AddSpan(actorSpans, e.file, active);
+                AddSpan(allowed, e.file, active);
+                if (e.file == "LiquidTypes/Building_LiquidPump.cs" && e.signature == "private string TryPour()") pourActor = active;
             }
+            const string pumpFile = "LiquidTypes/Building_LiquidPump.cs";
+            const string netFile = "Machinery/RM_LiquidNet.cs";
+            const string pondSig = "private string PourToPond(";
+            const string outflowSig = "private string PourToOutflow(";
+            const string fillFromSig = "public static System.Func<int, int> FillFrom(";
+            const string creditSig = "public static void Credit(";
+            var pumpPond = Body(files[pumpFile], pondSig);
+            var pumpOutflow = Body(files[pumpFile], outflowSig);
+            var netFillFrom = Body(files[netFile], fillFromSig);
+            var netCredit = Body(files[netFile], creditSig);
             foreach (var e in inherited.Concat(setup))
-            {
-                if (!allowed.ContainsKey(e.file)) allowed[e.file] = new(); allowed[e.file].Add(Body(files[e.file],e.signature));
-            }
+                AddSpan(allowed, e.file, Body(files[e.file], e.signature));
             foreach (var f in files.Where(f => !f.Key.StartsWith("//tags:")))
+            {
                 foreach (Match m in Regex.Matches(f.Value, Mutation))
-                    if (!allowed.TryGetValue(f.Key,out var spans) || !spans.Any(s => s.start <= m.Index && m.Index < s.end)) bad.Add(f.Key + " unscoped mutation " + m.Index);
+                    if (!InAny(allowed, f.Key, m.Index)) bad.Add(f.Key + " unscoped mutation " + m.Index);
+                // Inherited helpers must only be called inside an active actor scope (or another checked inherited helper).
+                foreach (Match m in Regex.Matches(f.Value, @"\b(?:PourToPond|PourToOutflow)\("))
+                {
+                    if (f.Key == pumpFile && (InSpan((pumpPond.start, pumpPond.start + pondSig.Length), m.Index)
+                        || InSpan((pumpOutflow.start, pumpOutflow.start + outflowSig.Length), m.Index))) continue;
+                    if (f.Key != pumpFile || pourActor == null || !InSpan(pourActor.Value, m.Index))
+                        bad.Add(f.Key + " unscoped helper call " + m.Value + " " + m.Index);
+                }
+                foreach (Match m in Regex.Matches(f.Value, @"\bFillFrom\("))
+                {
+                    if (f.Key == netFile && InSpan((netFillFrom.start, netFillFrom.start + fillFromSig.Length), m.Index)) continue;
+                    bool ok = InAny(actorSpans, f.Key, m.Index)
+                        || (f.Key == pumpFile && InSpan(pumpOutflow, m.Index))
+                        || (f.Key == netFile && InSpan(netCredit, m.Index));
+                    if (!ok) bad.Add(f.Key + " unscoped FillFrom call " + m.Index);
+                }
+                foreach (Match m in Regex.Matches(f.Value, f.Key == netFile ? @"(?:\bRM_LiquidNet\.|(?<![.\w]))Credit\(" : @"\bRM_LiquidNet\.Credit\("))
+                {
+                    if (f.Key == netFile && InSpan((netCredit.start, netCredit.start + creditSig.Length), m.Index)) continue;
+                    bool ok = InAny(actorSpans, f.Key, m.Index)
+                        || (f.Key == pumpFile && InSpan(pumpPond, m.Index));
+                    if (!ok) bad.Add(f.Key + " unscoped Credit call " + m.Index);
+                }
+            }
             return bad;
         }
         public static void Run(Action<string,Action> Case)
@@ -97,13 +183,31 @@ namespace RimMandrake.FlowWorks.SelfTest.TheftHarness
                 if (Lint(planted).Count != 3) throw new Exception("caller guard missed new/existing-file/reflection unscoped mutations");
                 planted = new Dictionary<string,string>(files);
                 planted[entries[0].file] = planted[entries[0].file].Replace("using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(this);", "");
-                if (Lint(planted).Count != 2) throw new Exception("caller guard missed removed draw/pour scopes");
-                // Helpers do not escape their caller's lexical actor scope.
-                string pump = files[entries[0].file];
-                var pour = Body(pump, "private string TryPour()");
-                foreach (string helper in new[] { "PourToPond(ex", "PourToOutflow(ex" })
-                    foreach (Match m in Regex.Matches(pump, Regex.Escape(helper)))
-                        if (m.Index < pour.start || m.Index >= pour.end) throw new Exception("unscoped helper call " + helper);
+                var removed = Lint(planted);
+                if (!removed.Any(x => x.Contains("missing/late actor private string TryDraw()"))
+                    || !removed.Any(x => x.Contains("missing/late actor private string TryPour()")))
+                    throw new Exception("caller guard missed removed draw/pour scopes");
+                // Planted negative checks: post-inner-block mutation, unscoped FillFrom/Credit, and unscoped/pre-scope PourTo* calls.
+                planted = new Dictionary<string,string>(files);
+                planted["Sheet/RM_MapComponent_Sheet.cs"] = planted["Sheet/RM_MapComponent_Sheet.cs"].Replace("return totalAdded;", "tank.TryAddLiquid(freshWater, 1); return totalAdded;");
+                if (Lint(planted).Count != 1) throw new Exception("caller guard missed mutation after nested using-var block closed");
+                planted = new Dictionary<string,string>(files);
+                planted["Machinery/CompLiquidConverter.cs"] = planted["Machinery/CompLiquidConverter.cs"].Replace("using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(parent);", "{ using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(parent); }");
+                if (Lint(planted).Count == 0) throw new Exception("caller guard missed mutations after closed inner actor block");
+                planted = new Dictionary<string,string>(files);
+                planted["Machinery/NewMover.cs"] = "void Run() { RM_LiquidNet.FillFrom(tank, water)(10); }";
+                planted["Machinery/RM_LiquidNet.cs"] += " void UnscopedFill() { FillFrom(tank, water)(10); }";
+                planted["Machinery/NewCreditor.cs"] = "void Run() { RM_LiquidNet.Credit(this, tank, water, 10, 250); }";
+                if (Lint(planted).Count != 3) throw new Exception("caller guard missed unscoped FillFrom/Credit helper calls");
+                planted = new Dictionary<string,string>(files);
+                planted[entries[0].file] += " void UnscopedPour() { PourToPond(excavation, tanks, 10); PourToOutflow(otherEx, tanks, 10); }";
+                if (Lint(planted).Count != 2) throw new Exception("caller guard missed unscoped PourToPond/PourToOutflow with non-ex argument");
+                planted = new Dictionary<string,string>(files);
+                var pourSpan = Body(planted[entries[0].file], "private string TryPour()");
+                string pumpSrc = planted[entries[0].file];
+                int pourScopeIdx = pumpSrc.IndexOf("using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(this);", pourSpan.start, StringComparison.Ordinal);
+                planted[entries[0].file] = pumpSrc.Insert(pourScopeIdx, "PourToPond(ex, tanks, 1); ");
+                if (Lint(planted).Count != 1) throw new Exception("caller guard missed pre-scope PourToPond call inside TryPour");
                 string net = files["Machinery/RM_LiquidNet.cs"];
                 if (!net.Contains("FillOne(r, map, liquid, fillFrom)") || !net.Contains("RM_HoseHold.Fill(ref hl, ref held, r.HeldCap, liquid, take,")) throw new Exception("hose fill boundary changed; trace synchronous credits again");
                 string level = files["Machinery/RM_Levelling.cs"];
