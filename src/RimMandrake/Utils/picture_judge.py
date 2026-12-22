@@ -42,6 +42,8 @@ for _p in (str(HERE.parent / "rimflow"), str(HERE)):
     if _p not in sys.path:
         sys.path.append(_p)         # appended: shadows no module of a caller
 
+import fulltext  # noqa: E402
+
 EXIT_NOT_JUDGED = 5
 ROOM_S = 120            # how long one reading of Gemini's room on the agy host serves this process (one reading takes seconds)
 SUFFIXES = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp")
@@ -110,7 +112,7 @@ def _host_room(runner):
         return None, "no agy here and no host that holds it"
     r = runner(_ssh(host, "cd %s && ./acct can-use agy" % shlex.quote(FG.agy_clone())), capture_output=True, text=True,
                timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL)
-    line = ((r.stdout or "").strip().splitlines() or [(r.stderr or "").strip()[-200:]])[-1]
+    line = ((r.stdout or "").strip().splitlines() or [" ".join((r.stderr or "").split())])[-1]
     return (True if line.startswith("yes") else False if line.startswith("NO") else None), line
 
 
@@ -175,7 +177,8 @@ def ask_gemini(prompt, images, *, name, model=None, schema=None, runner=subproce
         r = runner(_ssh(host, script), input=tar.getvalue(), capture_output=True, timeout=time_budget.JUDGE_S)
         result = subprocess.CompletedProcess(r.args, r.returncode, _text(r.stdout), _text(r.stderr))
         if result.returncode == 255:
-            raise RuntimeError("ssh to the agy host %s failed: %s" % (host, result.stderr.strip()[-300:]))
+            raise RuntimeError("ssh to the agy host %s failed: %s"
+                               % (host, fulltext.fit(result.stderr.strip(), 300, tail=True)))
     _session, answer = parse_reply(result, "Gemini (agy)")
     if not answer.strip():
         raise RuntimeError("Gemini (agy) returned an empty answer")
@@ -217,7 +220,7 @@ def ask_claude(prompt, images, *, name, model=None, schema=None, runner=subproce
     if not isinstance(reply, dict) or reply.get("is_error") or r.returncode:
         said = (reply or {}).get("result") if isinstance(reply, dict) else None
         raise RuntimeError("Claude gave no answer (exit %s): %s"
-                           % (r.returncode, str(said or r.stderr or r.stdout or "no output").strip()[-300:]))
+                           % (r.returncode, fulltext.fit(str(said or r.stderr or r.stdout or "no output").strip(), 300, tail=True)))
     text = str(reply.get("result") or "").strip()
     if not text:
         raise RuntimeError("Claude returned an empty answer")
@@ -249,7 +252,7 @@ def ask(prompt, images, *, name="pictures", schema=None, gemini=None, claude=Non
 def _cause(e):
     if isinstance(e, subprocess.TimeoutExpired):
         return "no answer in %s s" % e.timeout         # its str holds the whole command, the prompt included
-    return str(e)[-400:]
+    return fulltext.fit(str(e), 400, tail=True)
 
 
 def main(argv=None):
