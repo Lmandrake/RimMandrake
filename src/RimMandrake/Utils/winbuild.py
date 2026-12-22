@@ -434,6 +434,13 @@ def _copy_back(outs, stage, record, staged_in=None):
             data = source.read()
         if p.endswith(".dll.srchash"):
             data = data.replace(b"\r\n", b"\n")
+            # A rebuild writes the stamp again: where only its line endings differ from the clone's, a write leaves a
+            # diff no run lands (seat clone alarm 2026-12-22).
+            if os.path.exists(dst):
+                with open(dst, "rb") as current:
+                    if current.read().replace(b"\r\n", b"\n") == data:
+                        record["outputs"].append(rel)
+                        continue
         write_atomic(dst, data)
         record["outputs"].append(rel)
 

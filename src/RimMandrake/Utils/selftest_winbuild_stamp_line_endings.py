@@ -73,7 +73,29 @@ def t_failed_stamp_write_preserves_destination():
         assert target_stamp.read_bytes() == original, 'partial copy-back overwrote the previous stamp'
 
 
+def t_rebuild_of_the_same_stamp_keeps_destination_line_endings():
+    # A rebuild that wrote the stamp again is in outputs and not in staged_in. Where only the line endings differ
+    # from the destination, a write leaves a diff no run lands (the seat clone alarm of 2026-12-22).
+    with tempfile.TemporaryDirectory(prefix='winbuild-stamp-rebuilt-') as directory:
+        root = Path(directory)
+        stage = root / 'stage'
+        repo = root / 'repo'
+        stage.mkdir()
+        repo.mkdir()
+        staged_stamp = stage / 'Example.dll.srchash'
+        target_stamp = repo / staged_stamp.name
+        staged_stamp.write_bytes(b'# dll: SAME\r\nabc Program.cs\r\n')
+        for committed in (b'# dll: SAME\r\nabc Program.cs\r\n', b'# dll: SAME\nabc Program.cs\n'):
+            target_stamp.write_bytes(committed)
+            record = {'outputs': []}
+            with patch.object(W, 'ROOT', str(repo)):
+                W._copy_back([str(staged_stamp)], str(stage), record)
+            assert target_stamp.read_bytes() == committed, 'same stamp was rewritten with other line endings'
+            assert record['outputs'] == [staged_stamp.name]
+
+
 def main():
+    t_rebuild_of_the_same_stamp_keeps_destination_line_endings()
     t_copy_text_metadata_canonically()
     t_failed_stamp_write_preserves_destination()
     return 0
