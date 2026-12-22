@@ -80,6 +80,12 @@ def main() -> int:
     said = {("b", 1): row("REGEN"), ("c", 1): row("REGEN"), ("d", 1): row("ACCEPT"), ("e", 1): row("REGEN"),
             ("f", 3): row("ESCALATE"), ("g", 3): row("REGEN")}
     drawn = {"a_v1", "b_v1", "c_v1", "d_v1", "d_v2", "e_v1", "e_v2", "f_v3", "g_v3"}
+    check("a ruling names a drawn round or keeps the old picture; anything else is no ruling",
+          [R.pick_of(x, [1, 3]) for x in ('{"pick": "r3", "why": "x"}', 'So: {"pick": "keep", "why": "x"}', '{"pick": "r2"}',
+                                          "r3 is best", "")] == [3, 0, None, None, None])
+    spent = {("s", 3): dict(decision="REGEN", run="x", at="1")}
+    check("a set sent back after its last round is listed for a ruling, not dropped",
+          R.plan({"s": {1: ["a"], 2: ["b"], 3: ["c"]}}, spent, {"a", "b", "c"}, {"a", "b", "c"})[2] == ["s"])
     with tempfile.TemporaryDirectory() as td:
         q = Path(td)
         for d in ("pending", "failed", "_requeued_manifests"):
@@ -95,7 +101,7 @@ def main() -> int:
               and (q / "failed" / "again.json").is_file() and (q / "failed" / "ban.json").is_file(), out)
     got = R.plan(ids, said, drawn, drawn | {"c_v2"})
     check("rounds: judge the new drawings, refile the refused once, list the escalated",
-          got[:3] == ([("a", 1), ("e", 2)], [("b", 2, "run1")], ["f"]), got)
+          got[:3] == ([("a", 1), ("e", 2)], [("b", 2, "run1")], ["f", "g"]), got)
     check("rounds: a set that an earlier run accepted and nobody installed is installed", got[3] == [("d", "run1")], got)
 
     # rounds: HOLD_ERROR never strands a set; refused rounds do not re-enter judge; worn refusal never sends a head fix;
@@ -131,13 +137,18 @@ def main() -> int:
               patch.object(R, "verdicts", lambda _runs: {}),
               patch.object(R.subprocess, "run", side_effect=fake_subproc)):
             R.cmd_run(argparse.Namespace(sets=4, at_once=1))
-        file_cmd = next((c for c in filed_calls if "file" in c), [])
+        file_cmds = [c for c in filed_calls if "file" in c]
+        file_cmd = file_cmds[0] if file_cmds else []
         fix_text = file_cmd[file_cmd.index("--fix") + 1] if "--fix" in file_cmd else ""
         check("rounds: a refused worn garment is refiled with a garment fix, never a head/skull fix",
-              bool(fix_text) and "head" not in fix_text.lower() and "skull" not in fix_text.lower()
-              and "garment" in fix_text.lower(), (file_cmd, fix_text))
+              len(file_cmds) == 1 and any("cloak" in str(a) for a in file_cmd)
+              and not any("vest" in str(a) for c in file_cmds for a in c)
+              and bool(fix_text) and "head" not in fix_text.lower() and "skull" not in fix_text.lower()
+              and "garment" in fix_text.lower(), (file_cmds, fix_text))
         check("rounds: a round-3 spec refusal is marked so later runs escalate instead of looping",
-              (worn_dir / "specs" / "wgear_vest.r3.refused").is_file(), list((worn_dir / "specs").iterdir()))
+              (worn_dir / "specs" / "wgear_vest.r3.refused").is_file()
+              and not any("vest" in str(a) for c in file_cmds for a in c),
+              (list((worn_dir / "specs").iterdir()), file_cmds))
         fail_out = "wgear_cloak 0 of 15 pictures installed\n0 set(s) installed, 1 not\n"
         with patch.object(R.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, fail_out, "")):
             bad_n = R.install(worn_kind, ["wgear_run1"])
