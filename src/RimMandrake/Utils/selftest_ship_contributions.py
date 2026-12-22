@@ -105,6 +105,20 @@ def unit_checks(sc, data_dir):
             errs.append("RM_LivePatternMetal: deep-drill resource read as unobtainable")
         if not sc.obtainable(ix, "RM_NoSuchMaterial"):
             errs.append("a nonexistent material read as obtainable")
+        orphan = "RM_SyntheticOrphanInstallOnly"
+        ix.defs[("ThingDef", orphan)] = (
+            ET.fromstring("<ThingDef><defName>%s</defName><minifiedDef>MinifiedThing</minifiedDef></ThingDef>" % orphan),
+            "RimMandrake/Test",
+        )
+        try:
+            if not sc.obtainable(ix, orphan):
+                errs.append("an existing install-only def with no source read as obtainable")
+            j = sc.judge(ix, "ThingDef", orphan, sc.substructure_affordances(ix))
+            if j["deck"] or "install-only" not in j["why"]:
+                errs.append("an install-only def with no source passed judge(): %s" % j)
+        finally:
+            ix.defs.pop(("ThingDef", orphan), None)
+            sc._SOURCES.pop(orphan, None)
     return errs
 
 
