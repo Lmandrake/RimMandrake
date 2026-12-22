@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_jds_ST_Super_Tactical_Droid",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_jds_ST_Super_Tactical_Droid_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_jds_ST_Super_Tactical_Droid.json",
+ "pictures": {
+  "south.png": "63eb9f6ad1e319947d0e043a94778bbe8b3aba9637135fdad3998aa8ed7a2c10",
+  "east.png": "e8671da104c2c613c4afe8ce19bd15501c126804fa2c31d80460371d120984ab",
+  "north.png": "1b24583c508de10741006098456c810cedf7151fcb62b0cac465e1d64ed3d7fd"
+ }
+}

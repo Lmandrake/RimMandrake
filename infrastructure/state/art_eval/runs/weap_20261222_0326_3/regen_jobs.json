@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_kotorsonpistol_bothan_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorsonpistol_bothan",
+  "prompt": "A RimWorld weapon sprite: an alien sonic pistol with a slim cranked body and a round dish-shaped sound emitter at the muzzle, finished in grey steel and dark steel blue. The whole weapon alone, seen exactly from its side, with its muzzle pointing to the right edge of the canvas and its grip at the left.\n\nShape, from left to right: a compact hand grip at the lower left, slanting down and back, with a small trigger in front of it. From the top of the grip, a slim, narrow metal tube climbs up and to the right in a short slanted neck, then turns at a clear elbow into a long, thin, level barrel, giving the body a distinct dog-leg bend like a crank handle. Open space shows beneath the raised barrel. At the right end the barrel carries a broad round dish-shaped sound emitter, a shallow bowl opening to the right.\n\nAlignment: the barrel is perfectly horizontal, parallel to the bottom edge of the canvas, on one straight level axis from the elbow to the emitter. The dish stands upright, its rim vertical and its centre at exactly the same height as the barrel's axis.\n\nThe weapon fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified chunky detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEAPON_AIM, DESC_MISS, WEAPON_AIM, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0326_3",
+  "module": "ranged",
+  "target_texpath": "kotorsonpistol_bothan"
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "subject": "wgear_Sith_apprentice",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Sith_apprentice_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Sith_apprentice.json",
+ "pictures": {
+  "Fat_east.png": "2f5e8baaf27807a24adf992bedbdf9ca13c542809a87607bee81f8d8daee370b",
+  "Fat_north.png": "b58856a1016b18699fdb3dcb56cc5e0aa1297f1f4ad712845a0596f5a3a2789c",
+  "Fat_south.png": "a9a7c8878e517099d5e57c2ade30e9fbab2e2eb76146c81d328691181528864d",
+  "Female_east.png": "df0b2778f2be872a743bd8a9f977381f862b3934aaa778634127d9c549078a06",
+  "Female_north.png": "597e664b84b89a5bd9a823d13584034d1a458b3d5993e31787d1de12ad47da06",
+  "Female_south.png": "4ae54124ae44c840288b709d50a82d89994043118ac566dbb6881d5a967166bd",
+  "Hulk_east.png": "2325a935227725c2834e11a5d10330e492b5fdbf71a06b40674dec91921a439d",
+  "Hulk_north.png": "51e0368278b24975644cfa8dd536979c844711d4d01e2b7ae3fc2fd70ced00c2",
+  "Hulk_south.png": "d4f3130dfcef66a3a585f9ac2ae3f20915e4b0dadcb776f41c9fca9d6c33fba8",
+  "Male_east.png": "4089815262a3b54eab89e5b033e33127f17fe9779e939e932bebbde2be1b640a",
+  "Male_north.png": "1bec56adfab0b28ef833aad4df21ac21864e4ddbecee317f95c80767d3ce970d",
+  "Male_south.png": "4b9441a79aa47021a071a34af4f41900a76b9a0a8ba241c085dd1eaabe35c469",
+  "Thin_east.png": "e974483b2ae81a89590d37faaf5b5fa1ab1b58c20999425ef5b828829e7614d3",
+  "Thin_north.png": "e22b2bfb9da8db7b48b9e8610b2a2a7e60737e2ae569f79e32a4988f466dd4fb",
+  "Thin_south.png": "375e7018f80a678e5ddb87a7e01066b9a3de67036c11ca601fdfb72817923967"
+ }
+}

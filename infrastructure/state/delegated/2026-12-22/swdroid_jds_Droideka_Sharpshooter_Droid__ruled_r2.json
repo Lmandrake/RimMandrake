@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_jds_Droideka_Sharpshooter_Droid",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_jds_Droideka_Sharpshooter_Droid_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_jds_Droideka_Sharpshooter_Droid.json",
+ "pictures": {
+  "south.png": "84da23a5581b36d7d71f29916fd3ca24c7129f69f3e9a4c1be8aabcbdac69e42",
+  "east.png": "e33bdd697ad1b3575e204c64d3a92a5492aff910d451ada38c92ce9becab799d",
+  "north.png": "29f276cbc6a82d0c495a687b0aa8fb011a1fe59e861f1a3229d8a96d0b8c2f4e"
+ }
+}

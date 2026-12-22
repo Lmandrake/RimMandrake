@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_kotor_T3",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its broad disc head, blue lens, open chassis and wheeled wedge feet read clearly as a T3 at RimWorld size and improve on the old art despite the missing manipulator and misplaced side-view hub.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_kotor_R8009",
+ "pick": "keep",
+ "ruling": "{\"pick\":\"keep\",\"why\":\"r1 and r3 show a front-facing chassis beneath a sideways lens, r3 also changes barrel shape at the back, and r2 reads as a different drum-bodied droid.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

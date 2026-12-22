@@ -1,0 +1,58 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 14.7,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3519742
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "weap_kotorionpistol_verpine",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "weapon@v1",
+   "sha": "da37e77bced0"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "cb47c040a93351e5f63c9776d223e5291c457b5dff79a08090fe6ac5243c4a9f",
+  "scale.png": "609e30d3fb1e0c7c08946c3b24cb164db334d5ab67b168a9a8759a8f256e8b92"
+ },
+ "source_sha256": {
+  "single": "cb47c040a93351e5f63c9776d223e5291c457b5dff79a08090fe6ac5243c4a9f",
+  "scale": "609e30d3fb1e0c7c08946c3b24cb164db334d5ab67b168a9a8759a8f256e8b92"
+ }
+}

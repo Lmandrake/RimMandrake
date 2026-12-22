@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_HeavyBattleArmor_repcom_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_HeavyBattleArmor_repcom",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: bulky powered commando armour with smooth layered plates, deep angular shoulder plates, a sealed abdomen plate and scuffed paint. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. Front view, seen from the front: layered chest plates and the sealed abdomen plate, and at the neck the dark inside of the collar shows. Rear view, seen from behind: smooth layered back plates and the backs of the deep shoulder plates, topped by a solid, closed back collar. This collar is a low, snug armour band shaped to the base of the wearer's head, its outer rear face one continuous pale plate joined into the upper back plates and filled with solid armour right up to its top edge. That top edge is a single shallow, gently curved near rim, level with the tops of the shoulders, so the wearer's head sits clear directly above it and only the very bottom of the head tucks behind the rim. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0326_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/HeavyBattleArmor/repcom/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Accessories_bandolier_chewbacca_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_bandolier_chewbacca",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: one long broad bandolier of linked metal cartridge boxes running diagonally from the wearer's left shoulder to the wearer's right hip, a leather satchel at its lower end, nothing else. It is shown exactly as the game wears it, an empty piece of gear that keeps its worn shape, curved around an unseen torso. The bandolier sits within a compact torso space from the shoulder line to the hips, rounded at the shoulders, about as wide as three quarters of its height. Everything that is a person is empty transparent background: head, neck, torso, arms, hands and legs are drawn by the game.\n\nThe upper end of the strap rests flat on top of the shoulder, close against the neck, well inside the width of the torso and at or just below the shoulder line. There it bends over the shoulder toward the back: the last cartridge boxes tilt away, foreshortened and narrowing, and finish in a low rounded fold that follows the downward slope of the shoulder, so that it fits slim, broad and heavy bodies alike. Below that fold the strap keeps its full broad width all the way down to the satchel.\n\nFront view, facing the viewer: the strap crosses the chest from the shoulder on the picture's right down to the satchel at the hip on the picture's left. Side view, in profile: the same strap wraps over the shoulder and slants down the body to the satchel at the hip. Rear view, seen from behind: the plain back run of the same linked strap crosses the back from the shoulder on the picture's left down to the satchel at the hip on the picture's right, the backs of the linked boxes lying flat against the body, its top end folding over the shoulder beside the neck just as low and snug as in the front view.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left, transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: FOOTPRINT, F_MISSING, FOOTPRINT, F_MISSING; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0326_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/bandolier_chewbacca/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Mandalorian_NeoCrusader_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Mandalorian_NeoCrusader",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: an assault trooper's armour with a broad smooth chest plate, two large flared shoulder plates that each end in a sharp point, a dark leather belt and a narrow groin plate. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, overall about three quarters as wide as it is tall. Each shoulder plate is a wedge-shaped cap, broad where it meets the collar and narrowing steadily along its whole length to one sharp, clearly pointed tip that juts outward and slightly downward past the side of the torso. The upper and lower edges of each plate converge and meet at that tip, like the head of a broad arrow. The two shoulder tips are the widest points of the garment, large and bold enough to read at small pawn size. The silhouette is one closed shape, smooth along the sides and hips, with the two crisp shoulder points standing out clearly. The front view shows the chest plate with a pointed shoulder tip on each side. The rear view, seen from behind, shows the smooth back of the armour with the same two pointed shoulder tips, one on each side. The side view shows the near shoulder plate ending in the same sharp pointed corner. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment reaches out to the shoulder plate tips and down to the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0326_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/Mandalorian/NeoCrusader/Apparel"
+ }
+]

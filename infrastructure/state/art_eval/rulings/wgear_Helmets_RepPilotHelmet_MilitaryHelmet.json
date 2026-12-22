@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Helmets_RepPilotHelmet_MilitaryHelmet",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"The matching views read clearly as a pilot helmet, with a lowered dark visor, solid cheek guards and a clean silhouette that improves on the old art at RimWorld size.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

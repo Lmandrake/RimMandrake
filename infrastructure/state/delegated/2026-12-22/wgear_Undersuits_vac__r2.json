@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 22.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3961775999999999
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 13.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_vac",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "12fc1bb5cf9168046b95fd08e4607f1b106af457f3900c16c40d6d65d336fb23",
+  "east.png": "349a3d74a4ef9760891dddbcdf8f2572d16b3a8504ca83f21e03540c765810c7",
+  "north.png": "3b507971e029e14b7e62e33344a5a98221fcff9f6db3046b8933cae91adc5987",
+  "assembled_1.png": "5c5e3272d7f195f2289eff8ede52d9a5982e7810ff1126cb71f5062b1ef0f2eb",
+  "facings.png": "bb60dc69561a5c92eefbd9ed914273c1715a842bb1ada7634b3bd303facec807"
+ },
+ "source_sha256": {
+  "south": "12fc1bb5cf9168046b95fd08e4607f1b106af457f3900c16c40d6d65d336fb23",
+  "east": "349a3d74a4ef9760891dddbcdf8f2572d16b3a8504ca83f21e03540c765810c7",
+  "north": "3b507971e029e14b7e62e33344a5a98221fcff9f6db3046b8933cae91adc5987",
+  "assembled_1": "5c5e3272d7f195f2289eff8ede52d9a5982e7810ff1126cb71f5062b1ef0f2eb"
+ }
+}

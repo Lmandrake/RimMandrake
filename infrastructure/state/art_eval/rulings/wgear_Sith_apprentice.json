@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Sith_apprentice",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"The charcoal wrap tunic, pale side panels, and dark collar, shoulder rolls, and belt match across all views and read clearly as simple Sith robes with better depth and cloth definition than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

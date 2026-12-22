@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_jds_Droideka_Sharpshooter_Droid",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"It clearly reads as a deployed sharpshooter droideka at RimWorld size, with matching views and hooked tripod feet, and its minor shield halo is outweighed by the improvement over the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

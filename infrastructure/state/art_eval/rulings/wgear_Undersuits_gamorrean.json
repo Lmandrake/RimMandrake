@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Undersuits_gamorrean",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"Its strap stays on the same shoulder across views, and the belted hide garment reads clearly at RimWorld size despite the ragged apron and shallow side skirt.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

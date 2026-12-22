@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_or_Muckraker",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_or_Muckraker_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_or_Muckraker.json",
+ "pictures": {
+  "south.png": "166a5bfa72ef6005463002d2a511efdec6ad9d9b2f5e643bdd27898fba4f5f60",
+  "east.png": "e921b9fa40ea3c5395a380a72887f09220334a66b99ed4db52546cee2a126371",
+  "north.png": "8f746aa68551656ad48bf6cdce22add63ed4efa947f6e25db79fcf5ede63142b"
+ }
+}

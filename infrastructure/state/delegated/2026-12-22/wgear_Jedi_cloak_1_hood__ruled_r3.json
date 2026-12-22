@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Jedi_cloak_1_hood",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Jedi_cloak_1_hood_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Jedi_cloak_1_hood.json",
+ "pictures": {
+  "east.png": "789428db97db0b9c6159626b51f86bce2e0d2446f7d21fefc07aa05b362a4df5",
+  "north.png": "c3160dbdb84ca4d9f4f169c1ab694206ade1704aab94dfb4688e8cd413a14d0c",
+  "south.png": "bc477f75fc9e8523b55bdaa79b2f579bd7288190ca8e1e2fdbb696fff5c0f3b2"
+ }
+}

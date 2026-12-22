@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_jds_AQ_Battle_Droid",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_jds_AQ_Battle_Droid_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_jds_AQ_Battle_Droid.json",
+ "pictures": {
+  "south.png": "27a117974268a72387e6371ebee34e89cf8434d1622382afbb3cd40b356c66de",
+  "east.png": "ca5bfa6c8fa5303943c95679f06da6fce42740b16432cc7996c3ab0ca40fc48b",
+  "north.png": "c407c5e989f4e370ed0d847c7805d50b3efabc7ec1be796b7627775a67ab7b8d"
+ }
+}

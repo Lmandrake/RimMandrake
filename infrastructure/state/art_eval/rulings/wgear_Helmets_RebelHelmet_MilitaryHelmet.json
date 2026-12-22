@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Helmets_RebelHelmet_MilitaryHelmet",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its matching views, clear eye opening, and solid cheek and mask armour read as a bulky surplus military helmet and improve on the old set at RimWorld size.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

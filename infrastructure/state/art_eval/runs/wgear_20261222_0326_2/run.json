@@ -1,0 +1,12 @@
+{
+ "run_id": "wgear_20261222_0326_2",
+ "test": false,
+ "started": "2026-12-22T03:35:59-08:00",
+ "subjects": [
+  "wgear_Mandalorian_NeoCrusader_hood",
+  "wgear_Accessories_backpacks_Rebel_backpack",
+  "wgear_Accessories_backpacks_Rebel_bedrollbackpack",
+  "wgear_Accessories_backpacks_backpack_big"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v11#0786d1+creature@v6#ad07ca"
+}

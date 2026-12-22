@@ -1,0 +1,78 @@
+[
+ {
+  "id": "arteval_swdroid_jds_AQ_Battle_Droid_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_AQ_Battle_Droid",
+  "prompt": "A RimWorld droid sprite: an AQ-series aquatic battle droid, a lean two-legged robot with a wide swept shoulder yoke like a manta's fins reaching well past its body on both sides. The shoulder yoke is the highest line of the whole robot. A small, low, flat-crowned angular wedge of a head is sunk deep between the two shoulder pods, its top level with the shoulder line, with a glowing red visor slit set down inside the collar, so head and shoulders read as one low, wide unit. It has a narrow tapering segmented torso, thin arms, and legs with large splayed fin feet, in pale grey-white plating with teal blue-green accent panels and trim, and dark gunmetal joints. The two arms differ from each other: the droid's own right forearm ends in one clear short retractable cannon barrel, thick enough to read at small size, and its left forearm ends in a plain dark gunmetal clawed hand. In the front view the cannon is on the viewer's left; in the rear view, seen from behind, it is on the viewer's right; in the side view facing right it is on the near arm. The whole robot alone, from the top of its shoulders to its feet, standing still with its arms at its sides and nothing held. It has the compact proportions of a RimWorld pawn: the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0326_1",
+  "module": "droid",
+  "target_texpath": "JDS/Things/AQ_Battle_Droid"
+ },
+ {
+  "id": "arteval_swdroid_jds_ST_Super_Tactical_Droid_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_ST_Super_Tactical_Droid",
+  "prompt": "A RimWorld droid sprite: a super tactical droid, an athletic armoured humanoid robot with a small rounded head sitting low between high shoulder plates, a brow hood over a narrow faceted face, big domed shoulder joints, a broad chest, a narrow waist and slim jointed limbs, in blue-grey armour plates over pale grey joints, with a thin worn gold trim.\n\nFace: three small round glowing amber lenses in an upward-pointing triangle. One lens sits high in the centre just under the brow hood. Two lenses sit lower down, level with each other, side by side and widely spaced, so the single upper lens is above the gap between them. In a side view the upper lens stays high under the brow and the near lower lens sits below it, toward the cheek.\n\nChest: one broad, flat, smooth blue-grey breastplate, a single solid slab from collar to narrow waist. Down its centre at the breastbone is a narrow pale grey panel filled with three bold upright parallel ribs running from top to bottom.\n\nFeet: each armoured shin narrows to a bare pale grey cylindrical ankle joint, clearly separate from the shin armour. Under each ankle is a thin, flat metal foot pad, low as a plate, splayed into broad separate mechanical toes.\n\nThe whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: the head is large for the body, about a quarter of the whole height, the torso is stout and the legs are short, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0326_1",
+  "module": "droid",
+  "target_texpath": "JDS/Things/ST_Super_Tactical_Droid"
+ },
+ {
+  "id": "arteval_swdroid_jds_T1_Tactical_Droid_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_T1_Tactical_Droid",
+  "prompt": "A RimWorld droid sprite: a T-series tactical droid, a gaunt boxy humanoid robot with a wide flat helmet-like head, two pale glowing horizontal slit eyes behind a visor, a short piston neck, square shoulder plates with round joint hubs, a skirt of hip plates, and legs that flare at the shin. On its front, a tall dark rectangular grille with bold vertical slots covers the whole belly and lower chest. The grille is the largest and most eye-catching feature of the torso, about twice as tall as the chest panel above it. Above the grille sits only a short, narrow blue-grey upper chest panel just below the neck. Colours: the face plate, shoulder plates, hip skirt, thighs and shins are all weathered tan-bone plate; the neck, torso frame, arms, knees and ankles are dark blue-grey. Both legs read clearly as tan. Each flared shin is a mostly tan surface with a few localized blue-grey wear streaks down its front. The legs keep this same tan colouring seen from the front, the side and behind. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and empty hands. It has the compact proportions of a RimWorld pawn: the head is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0326_1",
+  "module": "droid",
+  "target_texpath": "JDS/Things/T1_Tactical_Droid"
+ },
+ {
+  "id": "arteval_swdroid_or_Muckraker_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_Muckraker",
+  "prompt": "A RimWorld droid sprite: a muckraker crab droid, a wide, low, heavy robot built like a giant crab. Four huge, thick, curved armoured legs dominate the silhouette. Each leg is massive, about a third as thick as the body is wide, with big overlapping armour plates. Each leg starts at the side of the body, arches up and outward to a high knee level with the middle of the body or a little above it, then sweeps down to a broad, sturdy foot planted far out on the ground. Slung low in the cradle between these four legs hangs a big round armoured ball of a body, its belly just above the ground, with the leg arches rising alongside it and embracing it on both sides. The ball takes up about half of the total width, and the sweeping legs take up the rest, giving a broad, squat, crouching crab stance that is wider than it is tall. This low stance and these great arched legs show equally in the front view, the side view and the rear view. A small sensor face sits low on the front of the ball, with three small glowing red eyes and two thin feelers, and twin short blasters are mounted under the face. The armour is rust-brown with darker bronze edges, and the joints are grimy steel. The whole droid alone, standing still, from its highest point to the tips of its feet, centred with every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld art: few big simple shapes that read at small size, broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0326_1",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/Muckraker/CrabDroid"
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Helmets_RebelHelmet_MilitaryHelmet",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Helmets_RebelHelmet_MilitaryHelmet_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Helmets_RebelHelmet_MilitaryHelmet.json",
+ "pictures": {
+  "east.png": "c1b39ddeb464f2cd59d896a33cbfb03ab0c84ebf7cff730f96a413994e1af0f7",
+  "north.png": "6b22b4cc8e6a8b7384d4f0190f9a01289ccee2f0e8d3122a808fe5485d6410cd",
+  "south.png": "48dc1871f3a52ee5c04f2c191472e9136d625655c32c421f203310e978a55915"
+ }
+}

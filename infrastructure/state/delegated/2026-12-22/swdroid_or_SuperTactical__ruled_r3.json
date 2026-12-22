@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_or_SuperTactical",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_or_SuperTactical_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_or_SuperTactical.json",
+ "pictures": {
+  "south.png": "9ac5093785b95185059bc4a69ebd66f0e072e06e1abc8d0ddca6ba0a943d36f0",
+  "east.png": "20ff1cf01e74c0b37d434db3216d426bb02d1b0e4caee0956cf6f54817d20166",
+  "north.png": "bc78de5670f36c76cd594bb278ba90763962b7876685b1517efe5f42660daa21"
+ }
+}

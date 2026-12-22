@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Accessories_backpacks_backpack_scorch_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_backpacks_backpack_scorch",
+  "prompt": "A RimWorld worn-apparel texture: a commando's hard backpack with a rigid back plate and two upright cylindrical canisters, carried on the upper back of an invisible torso. It is shown exactly as the game wears it, in its worn shape: the shoulder straps rest on the shoulders, the belt sits at the waist, and the canisters stand behind the back. Placement on the square canvas: the top 45 percent is clear transparent space reserved for the wearer's head and face, and the whole pack and harness sit below it, centred on the torso. The picture holds the pack and its harness alone, and everything else is transparent, because the game draws the wearer. One build in every view: two identical thick canisters bolted side by side, touching at the centre line of the back plate, each with the same diameter, height and mounting height throughout. Rear view, seen from behind: the back plate with both broad canisters fully visible, side by side and touching at its centre. Front view, wearer facing the viewer: the two shoulder straps running down from the shoulders and the belt across the waist, with the pack itself behind the torso, so that only the two canister caps show, close together at the centre, rising just behind the shoulder line. Side view, wearer facing right: the back plate and pack stand on the left, behind the torso, with one full-width canister seen in profile exactly covering its twin, a shoulder strap curving forward over the shoulder and the belt running forward at the waist. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, pure grey on every surface, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges with value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, F_INCONSISTENT, WEARER_UNCOVERED, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0326_3",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Accessories/backpacks/backpack_scorch"
+ }
+]

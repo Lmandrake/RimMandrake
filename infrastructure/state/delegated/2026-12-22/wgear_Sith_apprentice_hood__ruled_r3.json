@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Sith_apprentice_hood",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Sith_apprentice_hood_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Sith_apprentice_hood.json",
+ "pictures": {
+  "east.png": "3744a82ba5229ee94775b73e6c2a1c80afcdaea9cb5752b60c782c65dbfef47c",
+  "north.png": "29c78f68af7dd519170e056a2a498f11d411a1f2f641a5ecfde94b3e3fc2e719",
+  "south.png": "527cde9fc3ebea6452aa4d19b5dcef9107d8b3f0e2b677727cd2bcedf4978bc7"
+ }
+}

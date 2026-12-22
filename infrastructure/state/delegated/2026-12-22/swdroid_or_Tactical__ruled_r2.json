@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_or_Tactical",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_or_Tactical_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_or_Tactical.json",
+ "pictures": {
+  "south.png": "754587eb625f8aaeb230c0297cbf8a5ae6fa6fa13f58991448bd24500f50bdef",
+  "east.png": "19ef110c3ec2d2df6efc0f2f11272042ce1bae18873a175442a90ae972ad5d40",
+  "north.png": "43c6180608d7432b337020247bbce20d73dc4499ba0708b3977e086c8f34c5d9"
+ }
+}

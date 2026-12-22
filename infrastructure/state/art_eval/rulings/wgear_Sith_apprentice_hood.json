@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Sith_apprentice_hood",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"The three views read clearly as one anonymous masked hood, with solid face coverage and a single eye slit, and improve on the old art at RimWorld size.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

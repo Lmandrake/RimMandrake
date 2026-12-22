@@ -14,16 +14,6 @@
     <graphicPath>OuterRim/Droid/HK/Head/Head</graphicPath>
     <gender>None</gender>
   </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_OuterRim_SuperTacticalDroid</defName>
-    <graphicPath>OuterRim/Droid/SuperTactical/Head/Head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_OuterRim_TacticalDroid</defName>
-    <graphicPath>OuterRim/Droid/Tactical/Head/Head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
 
   <AlienRace.ThingDef_AlienRace ParentName="DW_Family_Battle">
     <defName>RSW_DW_Race_OuterRim_BattleDroid</defName>
@@ -490,18 +480,15 @@
     </statBases>
     <alienRace>
       <graphicPaths>
-        <skinShader>CutoutComplex</skinShader>
+        <skinShader>Cutout</skinShader>
         <body>
           <path>OuterRim/Droid/SuperTactical/Body/Naked_Male</path>
         </body>
-        <head>
-          <path>OuterRim/Droid/SuperTactical/Head/Head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_OuterRim_SuperTacticalDroid</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Male</li>
@@ -566,18 +553,15 @@
     </statBases>
     <alienRace>
       <graphicPaths>
-        <skinShader>CutoutComplex</skinShader>
+        <skinShader>Cutout</skinShader>
         <body>
           <path>OuterRim/Droid/Tactical/Body/Naked_Male</path>
         </body>
-        <head>
-          <path>OuterRim/Droid/Tactical/Head/Head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_OuterRim_TacticalDroid</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Male</li>
@@ -713,18 +697,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(138,74,52,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(138,74,52,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>

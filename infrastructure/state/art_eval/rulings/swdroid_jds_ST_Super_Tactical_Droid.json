@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_jds_ST_Super_Tactical_Droid",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Its upright triangular eyes, narrow mechanical face, vertical chest ribs and slim jointed limbs read clearly as a super tactical droid at RimWorld size and improve on the old art despite the segmented feet.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

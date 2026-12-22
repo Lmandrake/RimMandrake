@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 21.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.38815580000000005
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 29.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Helmets_RepComHelmet_HeavyBattleHelmet",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'STYLE_OFF']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "90ae55da1822edfbdff888ae0aff4293fc350ba0296fe603664679e7344ffe5e",
+  "east.png": "ca02186e2ea5e5959b83af1f284ceb5b2b3f037e3bd3c9c44439c4ba50161f9b",
+  "north.png": "071c277afc9163a424b38cbd43c72cb8fbf084ebde8c330bb3a9ac6bd8416954",
+  "assembled_1.png": "84808946a7f61759f518af7a736be827f5d2193e9663a0efcc274720d85407c2",
+  "facings.png": "e3fa8805419a2c9fbfbb8da1d7f2ac7a9b2f9d67d10224c06d5065c53c32bcbd"
+ },
+ "source_sha256": {
+  "south": "90ae55da1822edfbdff888ae0aff4293fc350ba0296fe603664679e7344ffe5e",
+  "east": "ca02186e2ea5e5959b83af1f284ceb5b2b3f037e3bd3c9c44439c4ba50161f9b",
+  "north": "071c277afc9163a424b38cbd43c72cb8fbf084ebde8c330bb3a9ac6bd8416954",
+  "assembled_1": "84808946a7f61759f518af7a736be827f5d2193e9663a0efcc274720d85407c2"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_or_Tactical",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Its wide visor head and bold vertical belly grille give the clearest T-series silhouette at RimWorld size and improve on the old art despite the bulky feet and overly exposed side-view grille.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_kotor_T3",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_kotor_T3_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_kotor_T3.json",
+ "pictures": {
+  "south.png": "8cc3cfcc2b858416c07c2279ff9d0ffa7a0994b4f2daf04fc5aaf28d6ca197b4",
+  "east.png": "b7ddc93f724633723379fd9467404f254456da010b7d6e134b6524a2e25287ac",
+  "north.png": "cd73a4da5081735012d40b260c4ccd3f9a1d68049c12c012a6efccdee0f12452"
+ }
+}

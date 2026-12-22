@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_kotor_KX12",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its slim tapered body, low red lenses, and three distinct sweeping arms best match the canon reference and read more clearly than the old art at RimWorld size.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

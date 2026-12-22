@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_swdroid_or_Tactical_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_Tactical",
+  "prompt": "A RimWorld droid sprite: a T-series tactical droid: a gaunt boxy humanoid robot with a wide flat helmet-like head, two glowing horizontal slit eyes behind a visor, a short piston neck, square shoulder plates with round joint hubs, a dark rectangular belly grille with five bold vertical ribs beneath a distinct upper chest panel, a skirt of hip plates, and thin legs that flare at the shin. The front of the torso reads as two clear zones, stacked. The upper chest is one plain, smooth, darker grey panel. Below it, a large dark rectangle fills the lower chest and belly, down to the hip plates, and holds five thick, pale, upright ribs standing side by side like the bars of a railing, each running straight from the top edge of the rectangle to its bottom edge, evenly spaced with wide dark gaps between them, bold enough to count at small size. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: its head is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate a pure neutral grey, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0326_2",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/Tactical/Body/Naked_Male"
+ }
+]

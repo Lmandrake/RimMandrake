@@ -5,7 +5,7 @@ clothing tags that can put the thing on screen), used to order the work, not a s
 references and the beast art: every head and droid was a flat shape with a thick black outline, the worst class; clothing was outlined and flat; weapons
 were outlined but readable. So heads come first, then droids, then clothing, then weapons; inside a class, the most met first.
 
-State read 2026-12-22 03:04 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
+State read 2026-12-22 03:48 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
 
 ## The ten worst at the start
 
@@ -17,9 +17,9 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | class | sets | ours now | queued | drawn, being judged | sent back, next try owed | keeps the old picture | not queued |
 |---|---|---|---|---|---|---|---|
 | heads | 61 | 61 | 0 | 0 | 0 | 0 | 0 |
-| droids | 47 | 27 | 0 | 12 | 1 | 7 | 0 |
-| worn | 149 | 31 | 116 | 1 | 0 | 1 | 0 |
-| weapons | 170 | 9 | 161 | 0 | 0 | 0 | 0 |
+| droids | 47 | 39 | 0 | 0 | 0 | 8 | 0 |
+| worn | 149 | 47 | 88 | 13 | 0 | 1 | 0 |
+| weapons | 170 | 23 | 134 | 13 | 0 | 0 | 0 |
 
 ## Heads
 
@@ -95,19 +95,19 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 7.0 | KX Security Droid (`or_KX`) | ours |
 | 6.0 | GE3-series protocol droid (`kotor_GE3`) | ours |
 | 6.0 | HK-series protocol droid (`kotor_HK`) | ours |
-| 6.0 | K-X12 utility probe droid (`kotor_KX12`) | round 3 drawn, being judged |
+| 6.0 | K-X12 utility probe droid (`kotor_KX12`) | ours |
 | 6.0 | protocol droid (`or_Protocol`) | ours |
 | 5.0 | Assault Droid Mark I (`kotor_AssaultMk1`) | ours |
 | 5.0 | Devastator-class war droid (`kotor_DevWD`) | ours |
-| 5.0 | T3-series utility droid (`kotor_T3`) | round 3 drawn, being judged |
+| 5.0 | T3-series utility droid (`kotor_T3`) | ours |
 | 4.0 | Imperial Labor Droid (`or_ImperialLabor`) | ours |
 | 4.0 | MSE Repair Droid (`or_MSE`) | ours |
-| 4.0 | R-8009 series utility droid (`kotor_R8009`) | round 3 drawn, being judged |
+| 4.0 | R-8009 series utility droid (`kotor_R8009`) | kept old by ruling |
 | 4.0 | Sentinel-class war droid (`kotor_SentWD`) | ours |
-| 4.0 | Super Tactical Droid (`or_SuperTactical`) | round 3 drawn, being judged |
+| 4.0 | Super Tactical Droid (`or_SuperTactical`) | ours |
 | 3.0 | Assault Droid Mark IV (`kotor_AssaultMk4`) | ours |
 | 2.0 | Municipal Patrol Droid Mark I (`kotor_MPDMk1`) | ours |
-| 1.0 | AQ Battle Droid (`jds_AQ_Battle_Droid`) | round 2 sent back |
+| 1.0 | AQ Battle Droid (`jds_AQ_Battle_Droid`) | ours |
 | 1.0 | Astromech Droid (`or_Astromech`) | kept old: the image service refused to draw it |
 | 1.0 | B1 Battle Droid (`jds_B1_Battle_Droids`) | kept old: the image service refused to draw it |
 | 1.0 | B1 Battle Droid (`or_B1`) | kept old: the image service refused to draw it |
@@ -124,18 +124,18 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 1.0 | Demolition Droid (`jds_Demolition_Droid`) | ours |
 | 1.0 | Destroyer Droid (`or_Droideka`) | ours |
 | 1.0 | Droideka Droid (`jds_Droideka_Droid`) | ours |
-| 1.0 | Droideka Sharpshooter Droid (`jds_Droideka_Sharpshooter_Droid`) | round 3 drawn, being judged |
-| 1.0 | G0-T0 superintelligence droid (`kotor_GOTO`) | round 2 drawn, being judged |
+| 1.0 | Droideka Sharpshooter Droid (`jds_Droideka_Sharpshooter_Droid`) | ours |
+| 1.0 | G0-T0 superintelligence droid (`kotor_GOTO`) | ours |
 | 1.0 | HK-Series Assassin Droid (`or_HK`) | kept old by ruling |
 | 1.0 | IG-100 MagnaGuards (`jds_IG_100_MagnaGuards`) | ours |
 | 1.0 | LR-57_Combat_Droid (`jds_LR_57_Combat_Droid`) | ours |
 | 1.0 | MagnaGuard Droid (`or_Magnaguard`) | ours |
-| 1.0 | Muckraker Crab Droid (`or_Muckraker`) | round 2 drawn, being judged |
-| 1.0 | Pistoeka Sotage Droid (`jds_Pistoeka_Sotage_Droid`) | round 2 drawn, being judged |
-| 1.0 | ST Super Tactical Droid (`jds_ST_Super_Tactical_Droid`) | round 2 drawn, being judged |
-| 1.0 | T-Series Tactical Droid (`or_Tactical`) | round 2 drawn, being judged |
-| 1.0 | T1 Tactical Droid (`jds_T1_Tactical_Droid`) | round 2 drawn, being judged |
-| 1.0 | fx-7 medical droid (`or_FX7`) | round 2 drawn, being judged |
+| 1.0 | Muckraker Crab Droid (`or_Muckraker`) | ours |
+| 1.0 | Pistoeka Sotage Droid (`jds_Pistoeka_Sotage_Droid`) | ours |
+| 1.0 | ST Super Tactical Droid (`jds_ST_Super_Tactical_Droid`) | ours |
+| 1.0 | T-Series Tactical Droid (`or_Tactical`) | ours |
+| 1.0 | T1 Tactical Droid (`jds_T1_Tactical_Droid`) | ours |
+| 1.0 | fx-7 medical droid (`or_FX7`) | ours |
 | 1.0 | gnk power Droid (`or_GNK`) | ours |
 | 1.0 | salvage assist droid (`or_SalvageAssist`) | ours |
 
@@ -152,10 +152,10 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 11.4 | robes, heavy (`Robes_zuckuss`) | ours |
 | 9.7 | Echani Heavy Armor (`HeavyBattleArmor_matrix`) | ours |
 | 9.0 | the magic cloak of body hiding (`Accessories_poncho`) | ours |
-| 9.0 | the magic cloak of head hiding (`Jedi_cloak_1_hood`) | round 3 drawn, being judged |
+| 9.0 | the magic cloak of head hiding (`Jedi_cloak_1_hood`) | ours |
 | 9.0 | vest, scout's (`Accessories_vest_scout`) | ours |
 | 8.9 | Czerka Enforcer Helmet (`Helmets_LightBattleHelmet`) | ours |
-| 7.3 | Gamorrean leathers (`Undersuits_gamorrean`) | round 3 queued |
+| 7.3 | Gamorrean leathers (`Undersuits_gamorrean`) | ours |
 | 5.9 | Cinnagar War Suit (`MilitarySuit_cinnagar`) | ours |
 | 5.9 | military helmet (`Helmets_MilitaryHelmet`) | ours |
 | 5.1 | powered battle armor (`MidBattleArmor_powersuit`) | ours |
@@ -167,33 +167,33 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 3.0 | Krath Heavy Armor (`LightBattleArmor_krath`) | ours |
 | 3.0 | Verpine Fiber Mesh (`MilitarySuit_davik`) | ours |
 | 3.0 | light battle armor (`LightBattleArmor`) | ours |
-| 3.0 | masked military helmet (`Helmets_RebelHelmet_MilitaryHelmet`) | round 3 queued |
+| 3.0 | masked military helmet (`Helmets_RebelHelmet_MilitaryHelmet`) | ours |
 | 3.0 | military suit (`MilitarySuit`) | ours |
 | 3.0 | militia armor (`MilitarySuit_militia`) | ours |
-| 3.0 | pilot helmet (`Helmets_RepPilotHelmet_MilitaryHelmet`) | round 3 queued |
+| 3.0 | pilot helmet (`Helmets_RepPilotHelmet_MilitaryHelmet`) | ours |
 | 3.0 | vintage Republic helmet (`Helmets_TotJMilHelmet_MilitaryHelmet`) | ours |
-| 2.6 | Tantel Helmet (`Helmets_CombatHelmet`) | round 3 queued |
-| 2.6 | bandana (`Headbands_bandana`) | round 3 queued |
+| 2.6 | Tantel Helmet (`Helmets_CombatHelmet`) | ours |
+| 2.6 | bandana (`Headbands_bandana`) | ours |
 | 2.6 | heavy combat suit (`CombatSuit_Heavy`) | ours |
-| 2.5 | hood, masked (`Sith_apprentice_hood`) | round 3 queued |
+| 2.5 | hood, masked (`Sith_apprentice_hood`) | ours |
 | 2.4 | robes, wayfarer's (`Robes_onderon`) | ours |
 | 2.1 | Mandalorian Supercommando Armor (`Mandalorian_Supercommando`) | ours |
 | 1.9 | heavy battle armor (`HeavyBattleArmor`) | ours |
 | 1.6 | Durasteel Heavy Armor (`HeavyBattleArmor_durasteel`) | kept old by ruling |
 | 1.6 | heavy battle helmet (`Helmets_HeavyBattleHelmet`) | ours |
-| 1.5 | Sith Apprentice tunic (`Sith_apprentice`) | round 2 queued |
-| 1.3 | bodysuit, vac-sealed (`Undersuits_vac`) | round 1 queued |
-| 1.2 | Cinnagar Plate Armor (`MidBattleArmor_cinnagar`) | round 1 queued |
-| 1.2 | Mandalorian Recon Armor (`MidBattleArmor_mando`) | round 1 queued |
-| 1.2 | Verpine Zal Alloy Mesh (`MidBattleArmor_verpine`) | round 1 queued |
-| 1.2 | battle armor (`MidBattleArmor`) | round 1 queued |
-| 1.0 | clothing, loose (`Undersuits_smuggler`) | round 1 queued |
-| 0.8 | Republic Commando Powered Armor (`HeavyBattleArmor_repcom`) | round 1 queued |
-| 0.8 | Republic Commando Powered Helmet (`Helmets_RepComHelmet_HeavyBattleHelmet`) | round 1 queued |
+| 1.5 | Sith Apprentice tunic (`Sith_apprentice`) | ours |
+| 1.3 | bodysuit, vac-sealed (`Undersuits_vac`) | ours |
+| 1.2 | Cinnagar Plate Armor (`MidBattleArmor_cinnagar`) | ours |
+| 1.2 | Mandalorian Recon Armor (`MidBattleArmor_mando`) | ours |
+| 1.2 | Verpine Zal Alloy Mesh (`MidBattleArmor_verpine`) | ours |
+| 1.2 | battle armor (`MidBattleArmor`) | ours |
+| 1.0 | clothing, loose (`Undersuits_smuggler`) | ours |
+| 0.8 | Republic Commando Powered Armor (`HeavyBattleArmor_repcom`) | round 2 drawn, being judged |
+| 0.8 | Republic Commando Powered Helmet (`Helmets_RepComHelmet_HeavyBattleHelmet`) | ours |
 | 0.3 | bandolier, double (`Accessories_bandolier_double`) | ours |
-| 0.1 | bandolier, heavy (`Accessories_bandolier_chewbacca`) | round 1 queued |
-| 0.1 | Mandalorian Assault Armor (`Mandalorian_NeoCrusader`) | round 1 queued |
-| 0.1 | Mandalorian Neo-Crusader Hood (`Mandalorian_NeoCrusader_hood`) | round 1 queued |
+| 0.1 | bandolier, heavy (`Accessories_bandolier_chewbacca`) | round 2 drawn, being judged |
+| 0.1 | Mandalorian Assault Armor (`Mandalorian_NeoCrusader`) | round 2 drawn, being judged |
+| 0.1 | Mandalorian Neo-Crusader Hood (`Mandalorian_NeoCrusader_hood`) | ours |
 | 0.0 | Baragwin Shadow Armor (`CombatSuit_Heavy_baragwin`) | round 1 queued |
 | 0.0 | Bastila's Tunic (`CharacterOutfits_Bastila`) | round 1 queued |
 | 0.0 | Beast-Rider Commando Armor (`CombatSuit_camo`) | round 1 queued |
@@ -257,11 +257,11 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | Visas' robes (`CharacterOutfits_Visas`) | round 1 queued |
 | 0.0 | Zabrak Combat Suit (`CombatSuit_light`) | round 1 queued |
 | 0.0 | armored flight vest (`FlightArmor`) | round 1 queued |
-| 0.0 | backpack, commando's (`Accessories_backpacks_backpack_scorch`) | round 1 queued |
-| 0.0 | backpack, field (`Accessories_backpacks_Rebel_backpack`) | round 1 queued |
-| 0.0 | backpack, heavy (`Accessories_backpacks_backpack_big`) | round 1 queued |
-| 0.0 | backpack, light (`Accessories_backpacks_backpack_small`) | round 1 queued |
-| 0.0 | backpack, recon (`Accessories_backpacks_Rebel_bedrollbackpack`) | round 1 queued |
+| 0.0 | backpack, commando's (`Accessories_backpacks_backpack_scorch`) | round 2 queued |
+| 0.0 | backpack, field (`Accessories_backpacks_Rebel_backpack`) | round 2 drawn, being judged |
+| 0.0 | backpack, heavy (`Accessories_backpacks_backpack_big`) | round 2 drawn, being judged |
+| 0.0 | backpack, light (`Accessories_backpacks_backpack_small`) | round 1 drawn, being judged |
+| 0.0 | backpack, recon (`Accessories_backpacks_Rebel_bedrollbackpack`) | round 2 drawn, being judged |
 | 0.0 | clothing, cosmopolitan (`Undersuits_cosmopolitan`) | round 1 queued |
 | 0.0 | clothing, fatigues (`Undersuits_rebel_camo2`) | round 1 queued |
 | 0.0 | clothing, fatigues (`Undersuits_rebel_camo`) | round 1 queued |
@@ -277,16 +277,16 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | flight vest (`FlightVest`) | round 1 queued |
 | 0.0 | headwrap, masked (`headwrap_maskedheadwrap`) | round 1 queued |
 | 0.0 | headwrap, open (`headwrap_openheadwrap`) | round 1 queued |
-| 0.0 | jacket, scoundrel's (`Accessories_jacket_smuggler`) | round 1 queued |
+| 0.0 | jacket, scoundrel's (`Accessories_jacket_smuggler`) | round 1 drawn, being judged |
 | 0.0 | jetpack, heavy (`Jetpacks_jetpack_heavy`) | round 1 queued |
 | 0.0 | masked cap (`Undersuits_onderonhat_hat`) | round 1 queued |
 | 0.0 | overcoat, Exchange agent's (`Robes_trenchcoat`) | round 1 queued |
 | 0.0 | robes, armored (`Robes_gand`) | round 1 queued |
-| 0.0 | suspenders, engineer's (`Accessories_suspenders_engi`) | round 1 queued |
-| 0.0 | suspenders, heavy (`Accessories_suspenders_heavy`) | round 1 queued |
-| 0.0 | suspenders, simple (`Accessories_suspenders_simple`) | round 1 queued |
-| 0.0 | throwing knife bandolier (`Accessories_bandolier_knife`) | round 1 queued |
-| 0.0 | traveler's bag (`Accessories_bandolier_traveler`) | round 1 queued |
+| 0.0 | suspenders, engineer's (`Accessories_suspenders_engi`) | round 1 drawn, being judged |
+| 0.0 | suspenders, heavy (`Accessories_suspenders_heavy`) | round 1 drawn, being judged |
+| 0.0 | suspenders, simple (`Accessories_suspenders_simple`) | round 1 drawn, being judged |
+| 0.0 | throwing knife bandolier (`Accessories_bandolier_knife`) | round 1 drawn, being judged |
+| 0.0 | traveler's bag (`Accessories_bandolier_traveler`) | round 1 drawn, being judged |
 | 0.0 | uniform cap (`GenericMilitaryFatigues_hat`) | round 1 queued |
 | 0.0 | uniform cap (`Sith_uniform_ensign_hat`) | round 1 queued |
 | 0.0 | uniform, fatigues (`GenericMilitaryFatigues`) | round 1 queued |
@@ -306,33 +306,33 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 5.7 | ion carbine (`kotorioncarbine`) | ours |
 | 5.7 | ion rifle (`kotorionrifle`) | ours |
 | 5.3 | stun baton (`stunbaton`) | ours |
-| 5.2 | Kajidic Soldier's Axe (`vibroaxe_hutt`) | round 1 queued |
-| 5.2 | Vibroaxe (`vibroaxe`) | round 1 queued |
-| 4.9 | Onderon Repeating Carbine (`kotorlgtrepeater_onderon`) | round 1 queued |
-| 4.8 | Arkanian Sonic Rifle (`kotorsonrifle_arkanian`) | round 1 queued |
-| 4.6 | Bothan Shrieker (`kotorsonpistol_bothan`) | round 1 queued |
-| 4.6 | sonic pistol (`kotorsonpistol`) | round 1 queued |
-| 4.4 | sonic carbine (`kotorsoncarbine`) | round 1 queued |
-| 4.4 | sonic rifle (`kotorsonrifle`) | round 1 queued |
-| 4.4 | Bothan Droid Disruptor (`kotorionrifle_bothan`) | round 1 queued |
-| 4.4 | Verpine Droid Disintegrator (`kotorionrifle_verpine`) | round 1 queued |
-| 4.4 | Verpine Prototype Ion Blaster (`kotorionpistol_verpine`) | round 1 queued |
-| 4.2 | light repeating blaster (`kotorlgtrepeater`) | round 1 queued |
-| 4.2 | repeating blaster carbine (`kotorlgtrepeater_carbine`) | round 1 queued |
-| 3.6 | Ordo's Repeating Blaster (`kotorhvyrepeater_ordo`) | round 1 queued |
-| 3.5 | Dashade Sonic Disruptor (`kotorsonpistol_dashade`) | round 1 queued |
-| 3.5 | Micro-Pulse Blaster (`kotorpistol_micropulse`) | round 1 queued |
-| 3.5 | Zabrak Tystel Mark III (`kotorhvypistol_zabraktystel`) | round 1 queued |
-| 3.1 | hold out blaster (`kotorholdout`) | round 1 queued |
-| 3.1 | Arkanian Sonic Blaster (`kotorsonpistol_arkanian`) | round 1 queued |
-| 3.1 | Heavy Sonic Blaster (`kotorsonpistol_heavy`) | round 1 queued |
-| 3.0 | Slavemaster Stun Carbine (`kotorcarbine_stun`) | round 1 queued |
-| 3.0 | Zabrak Battle Cannon (`kotorrifle_zabrak`) | round 1 queued |
-| 3.0 | Zabrak Blaster Carbine (`kotorcarbine_zabrak`) | round 1 queued |
-| 3.0 | Zersium Rifle (`kotorrifle_zersium`) | round 1 queued |
-| 3.0 | AQ Battle Blaster (`jdsa_AQ_Battle_Blaster`) | round 1 queued |
+| 5.2 | Kajidic Soldier's Axe (`vibroaxe_hutt`) | ours |
+| 5.2 | Vibroaxe (`vibroaxe`) | ours |
+| 4.9 | Onderon Repeating Carbine (`kotorlgtrepeater_onderon`) | ours |
+| 4.8 | Arkanian Sonic Rifle (`kotorsonrifle_arkanian`) | ours |
+| 4.6 | Bothan Shrieker (`kotorsonpistol_bothan`) | round 3 drawn, being judged |
+| 4.6 | sonic pistol (`kotorsonpistol`) | ours |
+| 4.4 | sonic carbine (`kotorsoncarbine`) | ours |
+| 4.4 | sonic rifle (`kotorsonrifle`) | ours |
+| 4.4 | Bothan Droid Disruptor (`kotorionrifle_bothan`) | ours |
+| 4.4 | Verpine Droid Disintegrator (`kotorionrifle_verpine`) | ours |
+| 4.4 | Verpine Prototype Ion Blaster (`kotorionpistol_verpine`) | ours |
+| 4.2 | light repeating blaster (`kotorlgtrepeater`) | ours |
+| 4.2 | repeating blaster carbine (`kotorlgtrepeater_carbine`) | ours |
+| 3.6 | Ordo's Repeating Blaster (`kotorhvyrepeater_ordo`) | ours |
+| 3.5 | Dashade Sonic Disruptor (`kotorsonpistol_dashade`) | round 1 drawn, being judged |
+| 3.5 | Micro-Pulse Blaster (`kotorpistol_micropulse`) | round 1 drawn, being judged |
+| 3.5 | Zabrak Tystel Mark III (`kotorhvypistol_zabraktystel`) | ours |
+| 3.1 | hold out blaster (`kotorholdout`) | round 1 drawn, being judged |
+| 3.1 | Arkanian Sonic Blaster (`kotorsonpistol_arkanian`) | round 1 drawn, being judged |
+| 3.1 | Heavy Sonic Blaster (`kotorsonpistol_heavy`) | round 1 drawn, being judged |
+| 3.0 | Slavemaster Stun Carbine (`kotorcarbine_stun`) | round 1 drawn, being judged |
+| 3.0 | Zabrak Battle Cannon (`kotorrifle_zabrak`) | round 1 drawn, being judged |
+| 3.0 | Zabrak Blaster Carbine (`kotorcarbine_zabrak`) | round 1 drawn, being judged |
+| 3.0 | Zersium Rifle (`kotorrifle_zersium`) | round 1 drawn, being judged |
+| 3.0 | AQ Battle Blaster (`jdsa_AQ_Battle_Blaster`) | round 1 drawn, being judged |
 | 3.0 | B2 Super Droid Wrist Blaster (`jdsa_B2_Wrist_Blaster`) | round 1 queued |
-| 3.0 | B2-HA Super Droid Wrist Cannon (`jdsa_B2_HA_Wrist_Cannon`) | round 1 queued |
+| 3.0 | B2-HA Super Droid Wrist Cannon (`jdsa_B2_HA_Wrist_Cannon`) | round 1 drawn, being judged |
 | 3.0 | DSD1 Dwarf Spider Blaster (`jdsa_DSD1_Dwarf_Spider_Blaster`) | round 1 queued |
 | 3.0 | Droideka Long Blaster (`jdsa_Droideka_Long_Blaster`) | round 1 queued |
 | 3.0 | Droidekas Blaster (`jdsa_Droidekas_Blaster`) | round 1 queued |
@@ -340,7 +340,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 3.0 | E-5S Sniper Rifle (`jdsa_E_5S_Sniper_Rifle`) | round 1 queued |
 | 3.0 | Electrostaff (`jdsa_Electorstaff`) | round 1 queued |
 | 3.0 | LR-57 Combat Blaster (`jdsa_LR_57_Combat_Blaster`) | round 1 queued |
-| 3.0 | Thermal Detonator (`jdsa_Thermal_Detonator`) | round 1 queued |
+| 3.0 | Thermal Detonator (`jdsa_Thermal_Detonator`) | round 1 drawn, being judged |
 | 2.8 | Arkanian Heavy Pistol (`kotorhvypistol_arkanian`) | round 1 queued |
 | 2.8 | Arkanian Pistol (`kotorpistol_arkanian`) | round 1 queued |
 | 2.8 | heavy blaster (`kotorhvypistol`) | round 1 queued |

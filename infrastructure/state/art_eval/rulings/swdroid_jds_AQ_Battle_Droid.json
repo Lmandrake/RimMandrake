@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_jds_AQ_Battle_Droid",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its wide swept fins, lean frame, red visor, and pale teal plating read clearly as an AQ battle droid at RimWorld size and improve on the old art despite the raised head and subtle wrist cannon.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

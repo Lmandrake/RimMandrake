@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 22.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39615900000000004
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 14.0
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_MidBattleArmor_verpine",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c4ee67795bbe9089b013cb9de683e52336f481519a7f0232e6e03d4fcc8cda62",
+  "east.png": "eacf39d52916cb47690d95e47038e5815be5abd83ac75a0a570487eced6ad2ff",
+  "north.png": "b52cc2de2313e6717052400ebd8b5787d682c930aa8a678816801626cea7adcf",
+  "assembled_1.png": "c484969c7330c349fb8a801e7661d10e0d5bdcb351d2dc41858336242c3ca799",
+  "facings.png": "d10e121a63d36e6d9444ff83b1b7e1ef6414e3f341db3d5da4c3343cf2ce3603"
+ },
+ "source_sha256": {
+  "south": "c4ee67795bbe9089b013cb9de683e52336f481519a7f0232e6e03d4fcc8cda62",
+  "east": "eacf39d52916cb47690d95e47038e5815be5abd83ac75a0a570487eced6ad2ff",
+  "north": "b52cc2de2313e6717052400ebd8b5787d682c930aa8a678816801626cea7adcf",
+  "assembled_1": "c484969c7330c349fb8a801e7661d10e0d5bdcb351d2dc41858336242c3ca799"
+ }
+}

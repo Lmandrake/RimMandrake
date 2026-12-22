@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Helmets_CombatHelmet",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"It reads clearly as a Tantel helmet at RimWorld size, with coherent views, a solid chin strap and buckle, and substantially better rendering than the old art despite minor forehead coverage concerns.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

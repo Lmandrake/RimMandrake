@@ -1,0 +1,23 @@
+{
+ "subject": "wgear_Undersuits_gamorrean",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Undersuits_gamorrean_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Undersuits_gamorrean.json",
+ "pictures": {
+  "Fat_east.png": "46e70c8d12383f3e7235476b048df67815624c87ef36c06d2aaa4fdb2d26264f",
+  "Fat_north.png": "535922d6f3c0b038be03297426e64c1943af57d9bc51043cd372cb538559ed07",
+  "Fat_south.png": "634001f1f97f69d9f1d4c277b320222de21d321ba956a21f6df68854973356a1",
+  "Female_east.png": "5af3176f23c02b09ad0117d8c2503965e1758e0244c4547da1ebde70bb02e0d2",
+  "Female_north.png": "d0d7b95c230a3baf854feb21b6b095b0fb0461dc15df166ece963c1c6163405e",
+  "Female_south.png": "5b9d51a1f08f72b95d44421c589f5f81f913b45799598ea0b0b10885b85897db",
+  "Hulk_east.png": "98f3d93351ba396207d09bab363cf6d45ef29142ef9437aca28d211a4c7be57d",
+  "Hulk_north.png": "597cbb886bcc3025477881e8cc0780c92b87a4e6b0d290eb4ac8886dfd8fd0f0",
+  "Hulk_south.png": "7da4a1ff3b8c7224587532a5fed03374e0e729442a0aed00ee67cd0c4e60a092",
+  "Male_east.png": "329bf7af28f18c7efed2822ec5268af8c8fd807781b434662b3f034f1cb676d8",
+  "Male_north.png": "f20be53658a57d1bdbf3ba9d15b2921013ca473a36db49014e6d4067981ff2d8",
+  "Male_south.png": "668becd306bff5d4fb19eb32915ccb6905b300a200e761330edc8f67b3e45ff8",
+  "Thin_east.png": "c69ab216d53e6c62bc843e0ba858d3b491e54be888b1a14c08fca2cb1f50191c",
+  "Thin_north.png": "35c9088d80c6c2ed32b1e8acf97f3e2fb031ddb7db3b329525110cc313e1169f",
+  "Thin_south.png": "84320d8ef4dc908c85b0678f7b83b49e611f666350cf6cc698aa4f07add54783"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_or_SuperTactical",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its broad chest, ribbed waist, triangular amber eyes and consistent jointed limbs read clearly as a Super Tactical Droid at RimWorld size and improve on the old art despite the high-set head and pointed faceplate.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_or_Muckraker",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"It reads clearly as a four-legged Muckraker with matching views, a proper right-facing profile and recognizable sensors and blasters, improving on the old art despite its oversized body and short legs.\"}",
+ "judge": "gpt_consult.py --kind art"
+}
