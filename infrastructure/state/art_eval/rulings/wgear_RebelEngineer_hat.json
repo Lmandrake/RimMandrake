@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_RebelEngineer_hat",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"The broad cap, goggles, and tied scarf match across all three views and read clearly at RimWorld size, with stronger fabric folds than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

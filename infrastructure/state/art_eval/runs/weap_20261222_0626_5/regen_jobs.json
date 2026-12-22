@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_droidweapon_dartstun_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_droidweapon_dartstun",
+  "prompt": "A RimWorld weapon sprite: a droid's arm-mounted dart launcher, a cranked dark metal tube with a ringed mount at the rear and a square lit dart port at the muzzle, finished in dark gunmetal and grey steel. The launcher lies exactly level: its long axis runs perfectly horizontally, parallel to the top and bottom edges of the canvas, with the ringed mount at the left and the square muzzle block at the right at the same height, and the lit dart port facing straight right. The crank is a short, shallow step in the middle of the tube, joining a horizontal rear section that carries the ringed mount to a horizontal front section that carries the square muzzle block; the two sections run on level, parallel axes. The top and bottom faces of the muzzle block are flat horizontal lines, and the rings of the rear mount stand upright. The whole weapon alone, seen exactly from its side. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0626_5",
+  "module": "ranged",
+  "target_texpath": "Items/droidweapon/droidweapon_dartstun"
+ }
+]

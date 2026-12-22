@@ -1,0 +1,58 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 10.4,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3414476
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "weap_jdsa_Vibroblade",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "weapon@v1",
+   "sha": "da37e77bced0"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "2ee56d16c38766f4acd0bfb61d66f0aab7419b0a32fa8b09a55161f97a0a9cb8",
+  "scale.png": "98ead9d29e765e20ce0e018dc93568f59138b0e8696f0d94484c5ab417e09d7a"
+ },
+ "source_sha256": {
+  "single": "2ee56d16c38766f4acd0bfb61d66f0aab7419b0a32fa8b09a55161f97a0a9cb8",
+  "scale": "98ead9d29e765e20ce0e018dc93568f59138b0e8696f0d94484c5ab417e09d7a"
+ }
+}

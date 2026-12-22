@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Rebel_PaoHat",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"It reads clearly as a padded armorweave cap in all three views, with continuous crown coverage and cleaner, more consistent earflaps than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

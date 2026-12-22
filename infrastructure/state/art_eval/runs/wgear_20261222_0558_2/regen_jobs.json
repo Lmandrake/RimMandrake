@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Sith_marauder_neck_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_marauder_neck",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a polished steel throat guard, a wide V-shaped gorget, as the single item in the picture. It is shown exactly as the game wears it, empty, in its worn shape around the throat of an invisible wearer, beneath the jaw: its middle rim lies at the chin line and its V point rests on the upper chest, leaving the whole face open above it. The background and the space where the wearer would be are fully transparent. The piece is about one and a half times as wide as it is tall. Front view: a deep open U-shaped cradle. Two slim, tapering upright side points stand at the far left and far right and reach the full height of the piece. From their tips the top edge sweeps steeply down and inward to a low, short, level rim in the middle, so the upper two thirds of the centre is clear transparent space. The solid throat plate fills the bottom third of the centre and ends in a broad, blunt V. Side view, facing right: a low slanted wedge of plate. The back edge at the nape, on the left, is tall and upright; the top edge falls steeply and straight from the top of that back edge down to a low front tip under the chin, on the right; the bottom edge curves gently along the shoulder line. Rear view, seen from behind: one closed, solid curved neck band showing its outer face, with a gently arched top rim and a rounded lower edge. A small riveted fitting sits on each side, with a few faint scratches in the polish. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges with value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0558_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/marauder/neck"
+ },
+ {
+  "id": "arteval_wgear_Sith_trooper_Helmet_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_trooper_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a polished, fully enclosed trooper helmet with a tall wide dark visor, swept side plates and a pointed jaw. It is shown exactly as the game wears it, in its worn shape as if on an invisible head, the helmet alone on a transparent background. The helmet is one closed shell: every part inside its silhouette is solid, fully opaque painted armour, from the crown through the visor and cheeks down to the tip of the chin. In the front view, eyes toward the viewer, the visor is a solid dark grey pane, and below it the two pale cheek plates sweep down, join at the centre and continue into one single pointed chin. A thick solid chin plate fills the whole lower front from cheek to cheek, broad where it meets the cheek plates and tapering to one central point, painted pale grey with soft mid-grey shading right to the tip. This complete continuous jaw is large enough to cover the wearer's chin and reads clearly as one point at small size. The front view's chin matches the full pointed chin of the side view. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, WEARER_UNCOVERED, DESC_MISS, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0558_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/trooper/Helmet"
+ }
+]

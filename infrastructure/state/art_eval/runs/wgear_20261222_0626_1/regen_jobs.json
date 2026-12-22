@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Undersuits_cosmopolitan_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_cosmopolitan",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a fine city tunic with a deep pale collar and smooth pleated cloth, a slim belt. It is shown exactly as the game wears it, an empty garment that keeps its worn shape over a stout, heavy-set, wide-hipped wearer: one compact, broad, barrel-shaped torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height or a little wider, its silhouette one simple smooth closed shape. The tunic is cut full and straight. From the chest down to the hem its two sides fall in nearly vertical, gently outward-curving lines, so the garment is as broad at the belt, the upper hips and the hem as it is at the chest. The slim belt lies flat across this full, broad waist, a narrow darker grey band painted on the surface of the cloth, and the cloth above and below it stays just as wide as the belt line. The pleats run as soft shading inside the full shape. Every facing has the same generous fit: the front view and the rear view are broad through the waist and upper hips, and the side view is deep, with a full rounded belly line in front and a full rounded back line behind, running continuously from shoulders to hips. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. From the front and the side the dark inside of the collar shows at the neck; from behind the collar is a closed band that shows only its outer face. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0626_1",
+  "module": "garment",
+  "target_texpath": "SWApparel/Undersuits/cosmopolitan/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Undersuits_czerkaofficer_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_czerkaofficer",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a corporate officer's uniform tunic with rolled black shoulders, a diagonal strap and rank badge, a leather belt. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. From the front and the side the dark inside of the collar shows at the neck; from behind the collar is a closed band that shows only its outer face. One single diagonal strap is fixed to the body and turns with it, passing over the wearer's left shoulder and down to the wearer's right hip, on both the chest and the back. Front view, facing the viewer: the strap starts at the shoulder on the picture's upper right and runs down across the chest to the belt at the picture's lower left. Rear view, seen from behind: the strap starts at the shoulder on the picture's upper left and runs down across the back to the belt at the picture's lower right, the same strap continuing from the front. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0626_1",
+  "module": "garment",
+  "target_texpath": "SWApparel/Undersuits/czerkaofficer/Apparel"
+ }
+]

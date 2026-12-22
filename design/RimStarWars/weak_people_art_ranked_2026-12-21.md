@@ -5,7 +5,7 @@ clothing tags that can put the thing on screen), used to order the work, not a s
 references and the beast art: every head and droid was a flat shape with a thick black outline, the worst class; clothing was outlined and flat; weapons
 were outlined but readable. So heads come first, then droids, then clothing, then weapons; inside a class, the most met first.
 
-State read 2026-12-22 06:01 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
+State read 2026-12-22 07:11 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
 
 ## The ten worst at the start
 
@@ -18,8 +18,8 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 |---|---|---|---|---|---|---|---|
 | heads | 61 | 61 | 0 | 0 | 0 | 0 | 0 |
 | droids | 47 | 39 | 0 | 0 | 0 | 8 | 0 |
-| worn | 149 | 111 | 13 | 22 | 0 | 3 | 0 |
-| weapons | 170 | 98 | 50 | 18 | 2 | 2 | 0 |
+| worn | 149 | 136 | 0 | 10 | 0 | 3 | 0 |
+| weapons | 170 | 159 | 4 | 2 | 1 | 4 | 0 |
 
 ## Heads
 
@@ -199,10 +199,10 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | Beast-Rider Commando Armor (`CombatSuit_camo`) | ours |
 | 0.0 | Cinnagar Weave Armor (`CombatSuit_cinnagar`) | ours |
 | 0.0 | Civic Security Armor (`Republic_trooper_TSF`) | ours |
-| 0.0 | Civic Security Helmet (`Republic_trooper_TSF_Helmet`) | round 2 drawn, being judged |
-| 0.0 | Czerka employee uniform (`Undersuits_czerka`) | round 1 queued |
-| 0.0 | Czerka laborer worksuit (`Undersuits_worker_czerka`) | round 1 queued |
-| 0.0 | Czerka officer uniform (`Undersuits_czerkaofficer`) | round 1 queued |
+| 0.0 | Civic Security Helmet (`Republic_trooper_TSF_Helmet`) | ours |
+| 0.0 | Czerka employee uniform (`Undersuits_czerka`) | ours |
+| 0.0 | Czerka laborer worksuit (`Undersuits_worker_czerka`) | ours |
+| 0.0 | Czerka officer uniform (`Undersuits_czerkaofficer`) | round 2 drawn, being judged |
 | 0.0 | Darth Malak's Armored Cape (`CharacterOutfits_Immortalus_SithLords_Capes_Malak`) | kept old by ruling |
 | 0.0 | Darth Malak's Armored Tunic (`CharacterOutfits_Immortalus_SithLords_Malak`) | ours |
 | 0.0 | Darth Malgus' breath mask (`CharacterOutfits_Immortalus_SithLords_Malgus_Mask`) | ours |
@@ -227,29 +227,29 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | Jedi tunic, traditional (`Jedi_tunic_3`) | ours |
 | 0.0 | Jolee's Tunic (`CharacterOutfits_Jolee`) | ours |
 | 0.0 | Juhani's Tunic (`CharacterOutfits_Juhani`) | ours |
-| 0.0 | Republic Fleet Helmet (`Republic_trooper_Helmet`) | round 2 drawn, being judged |
+| 0.0 | Republic Fleet Helmet (`Republic_trooper_Helmet`) | ours |
 | 0.0 | Republic Mod Armor (`Republic_trooper`) | ours |
 | 0.0 | Republic Officer uniform (`Republic_officer`) | ours |
 | 0.0 | Republic uniform (`Republic_ensign`) | ours |
-| 0.0 | Republic uniform cap (`Republic_officer_hat`) | round 2 drawn, being judged |
+| 0.0 | Republic uniform cap (`Republic_officer_hat`) | ours |
 | 0.0 | Sith Assassin mask (`Sith_assassin_mask`) | ours |
 | 0.0 | Sith Assassin tunic (`Sith_assassin`) | ours |
-| 0.0 | Sith Commando Armor (`Sith_commando_dulled`) | round 1 drawn, being judged |
+| 0.0 | Sith Commando Armor (`Sith_commando_dulled`) | ours |
 | 0.0 | Sith Commando Armor (polished) (`Sith_commando`) | ours |
-| 0.0 | Sith Commando Helmet (`Sith_commando_dulled_Helmet`) | round 1 drawn, being judged |
-| 0.0 | Sith Commando Helmet (polished) (`Sith_commando_Helmet`) | round 2 drawn, being judged |
-| 0.0 | Sith Marauder armor (`Sith_marauder_bandon`) | round 1 drawn, being judged |
-| 0.0 | Sith Marauder armor (polished) (`Sith_marauder`) | round 1 drawn, being judged |
-| 0.0 | Sith Marauder neck guard (polished) (`Sith_marauder_neck`) | round 1 drawn, being judged |
-| 0.0 | Sith Officer cap (`Sith_uniform_hat`) | round 1 drawn, being judged |
-| 0.0 | Sith Officer uniform (`Sith_uniform`) | round 1 drawn, being judged |
-| 0.0 | Sith Trooper Armor (`Sith_trooper_dulled`) | round 1 drawn, being judged |
-| 0.0 | Sith Trooper Armor (polished) (`Sith_trooper`) | round 1 drawn, being judged |
-| 0.0 | Sith Trooper Helmet (`Sith_trooper_dulled_Helmet`) | round 1 drawn, being judged |
-| 0.0 | Sith Trooper Helmet (polished) (`Sith_trooper_Helmet`) | round 1 drawn, being judged |
-| 0.0 | Sith Warrior tunic (`Sith_warrior`) | round 1 drawn, being judged |
-| 0.0 | Sith uniform (`Sith_uniform_ensign`) | round 1 drawn, being judged |
-| 0.0 | Sith warrior mask (`Sith_warrior_mask`) | round 1 drawn, being judged |
+| 0.0 | Sith Commando Helmet (`Sith_commando_dulled_Helmet`) | round 3 drawn, being judged |
+| 0.0 | Sith Commando Helmet (polished) (`Sith_commando_Helmet`) | ours |
+| 0.0 | Sith Marauder armor (`Sith_marauder_bandon`) | ours |
+| 0.0 | Sith Marauder armor (polished) (`Sith_marauder`) | ours |
+| 0.0 | Sith Marauder neck guard (polished) (`Sith_marauder_neck`) | ours |
+| 0.0 | Sith Officer cap (`Sith_uniform_hat`) | round 3 drawn, being judged |
+| 0.0 | Sith Officer uniform (`Sith_uniform`) | ours |
+| 0.0 | Sith Trooper Armor (`Sith_trooper_dulled`) | ours |
+| 0.0 | Sith Trooper Armor (polished) (`Sith_trooper`) | ours |
+| 0.0 | Sith Trooper Helmet (`Sith_trooper_dulled_Helmet`) | ours |
+| 0.0 | Sith Trooper Helmet (polished) (`Sith_trooper_Helmet`) | ours |
+| 0.0 | Sith Warrior tunic (`Sith_warrior`) | ours |
+| 0.0 | Sith uniform (`Sith_uniform_ensign`) | ours |
+| 0.0 | Sith warrior mask (`Sith_warrior_mask`) | ours |
 | 0.0 | Star Forge Cloak (`CharacterOutfits_Immortalus_SithLords_Capes_JediRevan`) | ours |
 | 0.0 | Star Forge Mask (`CharacterOutfits_Immortalus_SithLords_JediRevan_hood`) | ours |
 | 0.0 | Star Forge Robes (`CharacterOutfits_Immortalus_SithLords_JediRevan`) | ours |
@@ -262,25 +262,25 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | backpack, heavy (`pack_backpack_big`) | ours |
 | 0.0 | backpack, light (`pack_backpack_small`) | ours |
 | 0.0 | backpack, recon (`pack_bedrollbackpack`) | ours |
-| 0.0 | clothing, cosmopolitan (`Undersuits_cosmopolitan`) | round 1 queued |
-| 0.0 | clothing, fatigues (`Undersuits_rebel_camo2`) | round 1 queued |
-| 0.0 | clothing, fatigues (`Undersuits_rebel_camo`) | round 1 queued |
-| 0.0 | clothing, light (`Undersuits_light`) | round 1 queued |
-| 0.0 | clothing, plain (`Undersuits_civilian`) | round 1 queued |
-| 0.0 | clothing, plain (`Undersuits_rebel`) | round 1 queued |
-| 0.0 | clothing, trendy (`Undersuits_trendy`) | round 1 queued |
+| 0.0 | clothing, cosmopolitan (`Undersuits_cosmopolitan`) | round 2 drawn, being judged |
+| 0.0 | clothing, fatigues (`Undersuits_rebel_camo2`) | round 2 drawn, being judged |
+| 0.0 | clothing, fatigues (`Undersuits_rebel_camo`) | ours |
+| 0.0 | clothing, light (`Undersuits_light`) | ours |
+| 0.0 | clothing, plain (`Undersuits_civilian`) | ours |
+| 0.0 | clothing, plain (`Undersuits_rebel`) | ours |
+| 0.0 | clothing, trendy (`Undersuits_trendy`) | round 2 drawn, being judged |
 | 0.0 | combat suit (`CombatSuit`) | ours |
 | 0.0 | engineer's cap (`RebelEngineer_hat`) | ours |
-| 0.0 | flak hat (`Rebel_PaoHat`) | round 3 drawn, being judged |
+| 0.0 | flak hat (`Rebel_PaoHat`) | ours |
 | 0.0 | flak hat, goggles (`Rebel_PaoHat_PaoHat_Goggles`) | ours |
-| 0.0 | flight suit compressor (`RebelPilot`) | round 3 drawn, being judged |
+| 0.0 | flight suit compressor (`RebelPilot`) | ours |
 | 0.0 | flight vest (`FlightVest`) | ours |
-| 0.0 | headwrap, masked (`headwrap_maskedheadwrap`) | round 1 queued |
-| 0.0 | headwrap, open (`headwrap_openheadwrap`) | round 1 queued |
+| 0.0 | headwrap, masked (`headwrap_maskedheadwrap`) | round 2 drawn, being judged |
+| 0.0 | headwrap, open (`headwrap_openheadwrap`) | round 1 drawn, being judged |
 | 0.0 | jacket, scoundrel's (`Accessories_jacket_smuggler`) | ours |
 | 0.0 | jetpack, heavy (`pack_jetpack_heavy`) | ours |
-| 0.0 | masked cap (`Undersuits_onderonhat_hat`) | round 1 queued |
-| 0.0 | overcoat, Exchange agent's (`Robes_trenchcoat`) | round 2 drawn, being judged |
+| 0.0 | masked cap (`Undersuits_onderonhat_hat`) | round 2 drawn, being judged |
+| 0.0 | overcoat, Exchange agent's (`Robes_trenchcoat`) | ours |
 | 0.0 | robes, armored (`Robes_gand`) | ours |
 | 0.0 | suspenders, engineer's (`Accessories_suspenders_engi`) | ours |
 | 0.0 | suspenders, heavy (`Accessories_suspenders_heavy`) | ours |
@@ -288,7 +288,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | throwing knife bandolier (`Accessories_bandolier_knife`) | kept old by ruling |
 | 0.0 | traveler's bag (`Accessories_bandolier_traveler`) | ours |
 | 0.0 | uniform cap (`GenericMilitaryFatigues_hat`) | ours |
-| 0.0 | uniform cap (`Sith_uniform_ensign_hat`) | round 1 drawn, being judged |
+| 0.0 | uniform cap (`Sith_uniform_ensign_hat`) | round 3 drawn, being judged |
 | 0.0 | uniform, fatigues (`GenericMilitaryFatigues`) | ours |
 | 0.0 | vest, trendy (`Accessories_vest_mission`) | ours |
 | 0.0 | worker's helmet (`ImperialWorker_helmet`) | ours |
@@ -381,14 +381,14 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 1.7 | Jamoh Hogra's Carbine (`kotorcarbine_hogra`) | ours |
 | 1.7 | Jurgan Kalta's Assault Rifle (`kotorrifle_kalta`) | ours |
 | 1.7 | Jurgan Kalta's Carbine (`kotorcarbine_kalta`) | ours |
-| 1.7 | Arkanian Blaster Rifle (`kotorrifle_arkanian`) | round 3 drawn, being judged |
+| 1.7 | Arkanian Blaster Rifle (`kotorrifle_arkanian`) | ours |
 | 1.7 | Mandalorian Assault Rifle (`kotorrifle_mando`) | ours |
 | 1.6 | Prototype Vibroblade (`vibroblade_prototype`) | ours |
 | 1.6 | Vibroblade (`vibroblade`) | ours |
 | 1.4 | Baragwin Disruptor-X Weapon (`kotordisrifle_baragwin`) | ours |
 | 1.4 | Baragwin Ion-X Weapon (`kotorionrifle_baragwin`) | ours |
 | 1.4 | HK-47's Assassin Rifle (`kotordisrifle_hk47`) | ours |
-| 1.4 | Zaalbar's Bowcaster (`kotorbowcaster_zaalbar`) | round 2 drawn, being judged |
+| 1.4 | Zaalbar's Bowcaster (`kotorbowcaster_zaalbar`) | ours |
 | 1.3 | Plasma Projector (`kotorrifle_plasma`) | ours |
 | 1.3 | Tenloss Disruptor Rifle (`kotordisrifle_tenloss`) | ours |
 | 1.3 | disruptor carbine (`kotordiscarbine`) | kept old by ruling |
@@ -396,77 +396,77 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.8 | Exchange Negotiator (`stunbaton_vulkar`) | ours |
 | 0.8 | Krath Blood Blade (`vibroblade_krath`) | ours |
 | 0.8 | Freedon Nadd's Blaster (`kotorhvypistol_nadd`) | ours |
-| 0.8 | GenoHaradan Blaster (`kotorpistol_genoharadan`) | round 1 drawn, being judged |
-| 0.8 | Mandalorian Blaster (`kotorpistol_mandalorian`) | round 1 drawn, being judged |
+| 0.8 | GenoHaradan Blaster (`kotorpistol_genoharadan`) | ours |
+| 0.8 | Mandalorian Blaster (`kotorpistol_mandalorian`) | ours |
 | 0.8 | Mandalorian Heavy Blaster (`kotorhvypistol_mando`) | ours |
 | 0.8 | Mira's Hold Out Repeater (`kotormicrorepeater_mira`) | ours |
-| 0.8 | Republic Blaster (`kotorpistol_republic`) | round 1 drawn, being judged |
+| 0.8 | Republic Blaster (`kotorpistol_republic`) | ours |
 | 0.8 | mining laser (`kotorionpistol_mining`) | ours |
-| 0.7 | Vibrosword (`vibrosword`) | round 1 drawn, being judged |
-| 0.5 | Baragwin Assault Blade (`vibrosword_baragwin`) | round 1 drawn, being judged |
-| 0.5 | Echani Double-Brand (`vibrodoubleblade_zabrak`) | round 1 drawn, being judged |
-| 0.5 | Echani Foil (`vibrosword_echani`) | round 1 drawn, being judged |
-| 0.5 | Echani Vibroglaive (`vibroglaive_echani`) | round 1 drawn, being judged |
-| 0.5 | Krath War Lance (`vibroglaive_krath`) | round 1 drawn, being judged |
-| 0.5 | Trandoshan Double-Blade (`vibrodoubleblade_trandoshan`) | round 1 drawn, being judged |
-| 0.5 | Vibro Double-Blade (`vibrodoubleblade`) | round 1 drawn, being judged |
-| 0.5 | Vulkar Shock Stick (`shockstaff_vulkar`) | round 1 drawn, being judged |
-| 0.5 | electrostaff (`shockstaff`) | round 1 sent back |
-| 0.4 | Mandalorian Micro-Repeater (`kotormicrorepeater_mando`) | round 1 drawn, being judged |
-| 0.4 | Nagai Sonic Disruptor (`kotorsoncarbine_nagai`) | round 1 drawn, being judged |
-| 0.4 | Nar Shaddaa Grinder (`kotormicrorepeater_narshaddaa`) | round 1 drawn, being judged |
-| 0.4 | Trandoshan Chopper (`kotormicrorepeater_trandoshan`) | round 1 drawn, being judged |
-| 0.0 | Amban Blaster Rifle (`jdsa_Amban_Blaster_Rilfe`) | round 1 queued |
-| 0.0 | Arg'garok (`gamorreanaxe`) | round 1 queued |
-| 0.0 | Bacca's Ceremonial Blade (`vibrosword_bacca`) | round 1 queued |
-| 0.0 | Bothan Chuka (`stunbaton_bothan`) | round 1 queued |
-| 0.0 | Bothan Needler (`kotorholdout_needler`) | round 1 queued |
-| 0.0 | DC-15A Blaster Rifle (`jdsa_DC_15A_Blaster_Rifle`) | round 1 queued |
-| 0.0 | DC-15S Blaster Rifle (`jdsa_DC_15S_Blaster_Rifle`) | round 1 queued |
-| 0.0 | DC-15x Sniper Rifle (`jdsa_DC_15x_Sniper_Rifle`) | round 1 queued |
-| 0.0 | DC-17 Blaster Pistol (`jdsa_DC_17_Blaster_Pistol`) | round 1 queued |
-| 0.0 | DC-17M Blaster Rifle (`jdsa_DC_17M_Blaster`) | round 1 queued |
-| 0.0 | DC-17S Blaster Pistol (`jdsa_DC_17S_Blaster_Pistol`) | round 1 queued |
-| 0.0 | E-5C Blaster Rifle (`jdsa_E_5C_Blaster_Rifle`) | round 1 queued |
-| 0.0 | E-60R Missile Launcher (`jdsa_E_60R_Missile_Launcher`) | round 1 queued |
-| 0.0 | ECD Grenade (`jdsa_ECD_Grenade`) | round 1 queued |
-| 0.0 | EE-3 Carbine Rifle (`jdsa_EE_3_Carbine_Rifle`) | round 1 queued |
-| 0.0 | Echani Vibroblade (`vibroblade_echani`) | round 1 queued |
-| 0.0 | Exchange Poison Blade (`vibrosword_exchange`) | round 1 queued |
-| 0.0 | Gand Shockstaff (`shockstaff_gand`) | round 1 queued |
-| 0.0 | Gand Silencer (`stunbaton_gand`) | round 1 queued |
-| 0.0 | Geonosian Electrostaff (`shockstaff_geonosian`) | round 1 queued |
-| 0.0 | Jawa Ion Striker (`kotorholdout_jawa`) | round 1 queued |
-| 0.0 | Jedi Hunter Electrostaff (`shockstaff_mando`) | round 1 queued |
-| 0.0 | Krath Dire Sword (`vibrosword_krath`) | round 1 queued |
-| 0.0 | Luxa's Modified Disruptor (`kotordispistol_luxa`) | round 1 queued |
-| 0.0 | M-56 Heavy Blaster Cannon (`jdsa_M_56_Heavy_Blaster_Cannon`) | round 1 queued |
-| 0.0 | M60 (`jdsa_eWeb`) | round 1 queued |
-| 0.0 | Mandalorian Ripper (`kotordispistol_ripper`) | round 1 queued |
-| 0.0 | Mercenary Bowcaster (`kotorbowcaster_chuundar`) | round 1 queued |
-| 0.0 | Mission's Vibroblade (`vibroblade_vao`) | round 1 queued |
-| 0.0 | Rakatan Battle Wand (`stunbaton_rakatan`) | round 1 queued |
-| 0.0 | Sanasiki's Blade (`vibroblade_sanasiki`) | round 1 queued |
-| 0.0 | Sith Assassin Pistol (`kotorholdout_sith`) | round 1 queued |
-| 0.0 | Sith Disruptor (`kotordispistol_sith`) | round 1 queued |
-| 0.0 | Sith Executioner Axe (`vibroaxe_sith`) | round 1 queued |
-| 0.0 | Sith Officer Pistol (`kotorholdout_karath`) | round 1 queued |
-| 0.0 | Sith Tremor Sword (`vibrosword_sith`) | round 1 queued |
-| 0.0 | Sith War Sword (`vibrodoubleblade_sith`) | round 1 queued |
-| 0.0 | Systech Static Blaster (`kotorionpistol_static`) | round 1 queued |
-| 0.0 | Tehk'la Blade (`vibroblade_tehkla`) | round 1 queued |
-| 0.0 | Vibroaxe (`jdsa_Vibroaxe`) | round 1 queued |
-| 0.0 | Vibroblade (`jdsa_Vibroblade`) | round 1 queued |
-| 0.0 | Vibrosword (`jdsa_Vibrosword`) | round 1 queued |
-| 0.0 | Westar-33 Blaster Pistol (`jdsa_Westar_33_Blaster_Pistol`) | round 1 queued |
-| 0.0 | Westar-34 Blaster Pistol (`jdsa_Westar_34_Blaster_Pistol`) | round 1 queued |
-| 0.0 | Westar-35 Blaster Pistol (`jdsa_Westar_35_Pistol`) | round 1 queued |
-| 0.0 | Westar-44 Heavy Blaster Pistol (`jdsa_Westar_44_Heavy_Blaster_Pistol`) | round 1 queued |
-| 0.0 | Westar-M5 Blaster Rifle (`jdsa_Westar_M5_Blaster`) | round 1 queued |
-| 0.0 | Yusanis' Brand (`vibrodoubleblade_yusanis`) | round 1 queued |
-| 0.0 | Z6 Rotary Blaster Cannon (`jdsa_Z6_Rotary_Blaster_Cannon`) | round 1 queued |
-| 0.0 | paralysis needler (`droidweapon_dartstun`) | round 1 sent back |
-| 0.0 | toxic needler (`droidweapon_darttox`) | round 1 queued |
+| 0.7 | Vibrosword (`vibrosword`) | ours |
+| 0.5 | Baragwin Assault Blade (`vibrosword_baragwin`) | ours |
+| 0.5 | Echani Double-Brand (`vibrodoubleblade_zabrak`) | ours |
+| 0.5 | Echani Foil (`vibrosword_echani`) | ours |
+| 0.5 | Echani Vibroglaive (`vibroglaive_echani`) | ours |
+| 0.5 | Krath War Lance (`vibroglaive_krath`) | ours |
+| 0.5 | Trandoshan Double-Blade (`vibrodoubleblade_trandoshan`) | ours |
+| 0.5 | Vibro Double-Blade (`vibrodoubleblade`) | ours |
+| 0.5 | Vulkar Shock Stick (`shockstaff_vulkar`) | ours |
+| 0.5 | electrostaff (`shockstaff`) | ours |
+| 0.4 | Mandalorian Micro-Repeater (`kotormicrorepeater_mando`) | ours |
+| 0.4 | Nagai Sonic Disruptor (`kotorsoncarbine_nagai`) | ours |
+| 0.4 | Nar Shaddaa Grinder (`kotormicrorepeater_narshaddaa`) | ours |
+| 0.4 | Trandoshan Chopper (`kotormicrorepeater_trandoshan`) | ours |
+| 0.0 | Amban Blaster Rifle (`jdsa_Amban_Blaster_Rilfe`) | ours |
+| 0.0 | Arg'garok (`gamorreanaxe`) | ours |
+| 0.0 | Bacca's Ceremonial Blade (`vibrosword_bacca`) | ours |
+| 0.0 | Bothan Chuka (`stunbaton_bothan`) | ours |
+| 0.0 | Bothan Needler (`kotorholdout_needler`) | kept old by ruling |
+| 0.0 | DC-15A Blaster Rifle (`jdsa_DC_15A_Blaster_Rifle`) | ours |
+| 0.0 | DC-15S Blaster Rifle (`jdsa_DC_15S_Blaster_Rifle`) | ours |
+| 0.0 | DC-15x Sniper Rifle (`jdsa_DC_15x_Sniper_Rifle`) | ours |
+| 0.0 | DC-17 Blaster Pistol (`jdsa_DC_17_Blaster_Pistol`) | ours |
+| 0.0 | DC-17M Blaster Rifle (`jdsa_DC_17M_Blaster`) | ours |
+| 0.0 | DC-17S Blaster Pistol (`jdsa_DC_17S_Blaster_Pistol`) | round 3 queued |
+| 0.0 | E-5C Blaster Rifle (`jdsa_E_5C_Blaster_Rifle`) | ours |
+| 0.0 | E-60R Missile Launcher (`jdsa_E_60R_Missile_Launcher`) | kept old by ruling |
+| 0.0 | ECD Grenade (`jdsa_ECD_Grenade`) | ours |
+| 0.0 | EE-3 Carbine Rifle (`jdsa_EE_3_Carbine_Rifle`) | round 3 queued |
+| 0.0 | Echani Vibroblade (`vibroblade_echani`) | ours |
+| 0.0 | Exchange Poison Blade (`vibrosword_exchange`) | ours |
+| 0.0 | Gand Shockstaff (`shockstaff_gand`) | round 2 queued |
+| 0.0 | Gand Silencer (`stunbaton_gand`) | ours |
+| 0.0 | Geonosian Electrostaff (`shockstaff_geonosian`) | ours |
+| 0.0 | Jawa Ion Striker (`kotorholdout_jawa`) | ours |
+| 0.0 | Jedi Hunter Electrostaff (`shockstaff_mando`) | ours |
+| 0.0 | Krath Dire Sword (`vibrosword_krath`) | ours |
+| 0.0 | Luxa's Modified Disruptor (`kotordispistol_luxa`) | ours |
+| 0.0 | M-56 Heavy Blaster Cannon (`jdsa_M_56_Heavy_Blaster_Cannon`) | ours |
+| 0.0 | M60 (`jdsa_eWeb`) | ours |
+| 0.0 | Mandalorian Ripper (`kotordispistol_ripper`) | ours |
+| 0.0 | Mercenary Bowcaster (`kotorbowcaster_chuundar`) | round 2 drawn, being judged |
+| 0.0 | Mission's Vibroblade (`vibroblade_vao`) | ours |
+| 0.0 | Rakatan Battle Wand (`stunbaton_rakatan`) | ours |
+| 0.0 | Sanasiki's Blade (`vibroblade_sanasiki`) | ours |
+| 0.0 | Sith Assassin Pistol (`kotorholdout_sith`) | ours |
+| 0.0 | Sith Disruptor (`kotordispistol_sith`) | ours |
+| 0.0 | Sith Executioner Axe (`vibroaxe_sith`) | ours |
+| 0.0 | Sith Officer Pistol (`kotorholdout_karath`) | ours |
+| 0.0 | Sith Tremor Sword (`vibrosword_sith`) | ours |
+| 0.0 | Sith War Sword (`vibrodoubleblade_sith`) | ours |
+| 0.0 | Systech Static Blaster (`kotorionpistol_static`) | ours |
+| 0.0 | Tehk'la Blade (`vibroblade_tehkla`) | ours |
+| 0.0 | Vibroaxe (`jdsa_Vibroaxe`) | ours |
+| 0.0 | Vibroblade (`jdsa_Vibroblade`) | ours |
+| 0.0 | Vibrosword (`jdsa_Vibrosword`) | ours |
+| 0.0 | Westar-33 Blaster Pistol (`jdsa_Westar_33_Blaster_Pistol`) | ours |
+| 0.0 | Westar-34 Blaster Pistol (`jdsa_Westar_34_Blaster_Pistol`) | round 2 drawn, being judged |
+| 0.0 | Westar-35 Blaster Pistol (`jdsa_Westar_35_Pistol`) | ours |
+| 0.0 | Westar-44 Heavy Blaster Pistol (`jdsa_Westar_44_Heavy_Blaster_Pistol`) | ours |
+| 0.0 | Westar-M5 Blaster Rifle (`jdsa_Westar_M5_Blaster`) | ours |
+| 0.0 | Yusanis' Brand (`vibrodoubleblade_yusanis`) | ours |
+| 0.0 | Z6 Rotary Blaster Cannon (`jdsa_Z6_Rotary_Blaster_Cannon`) | ours |
+| 0.0 | paralysis needler (`droidweapon_dartstun`) | round 3 sent back |
+| 0.0 | toxic needler (`droidweapon_darttox`) | round 3 queued |
 
 ## Borrowed people art that no driver draws yet
 

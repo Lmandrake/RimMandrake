@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_weap_jdsa_DC_17S_Blaster_Pistol_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_jdsa_DC_17S_Blaster_Pistol",
+  "prompt": "A RimWorld weapon sprite: a DC-17S clone trooper blaster pistol: a smooth black receiver with a long slim barrel, a low rear sight and a raked grip, finished in dark gunmetal. The whole weapon alone, seen exactly from its side, lying perfectly level and pointing straight to the right. The top line of the receiver is perfectly horizontal, parallel to the top and bottom edges of the canvas. The firing axis is horizontal: the centre of the muzzle sits at exactly the same height as the centre of the rear end of the barrel, so the long slim barrel runs flat from the receiver to the muzzle. The muzzle is at the right and the grip end is at the left, with the raked grip hanging below the rear of the level receiver. The reference image gives the design and colours, and the whole pistol is turned as one piece to sit level. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0700_9",
+  "module": "ranged",
+  "target_texpath": "Things/Weapons/DC-17S_Blaster_Pistol"
+ },
+ {
+  "id": "arteval_weap_jdsa_EE_3_Carbine_Rifle_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_jdsa_EE_3_Carbine_Rifle",
+  "prompt": "A RimWorld weapon sprite: an EE-3 carbine rifle with a short finned barrel, a slim receiver, a large tubular scope mounted above and a curved skeletal shoulder stock, finished in dark gunmetal. The whole weapon alone, drawn as a strict flat side elevation and lying perfectly level, with its muzzle pointing to the right edge of the canvas and its stock end at the left. The barrel, receiver and scope are exactly horizontal, parallel to the top and bottom edges of the canvas. One straight level bore line runs from the rear of the receiver through the finned barrel to the muzzle, so the centre of the muzzle at the right sits at the same height as the centre of the rear of the receiver at the left. The scope tube runs level above this line, at an even height from its eyepiece to its front lens. The curved skeletal stock drops below the level line at the left end. When using the reference image, keep its design and finish, and turn the whole weapon so that its long axis is level. The weapon fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Value and colour contrast carry the silhouette. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0700_9",
+  "module": "ranged",
+  "target_texpath": "Things/Weapons/EE-3_Carbine_Rifle"
+ },
+ {
+  "id": "arteval_weap_droidweapon_dartstun_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_droidweapon_dartstun",
+  "prompt": "A RimWorld weapon sprite: a droid's arm-mounted dart launcher, a cranked dark metal tube with a ringed mount at the rear and a square lit dart port at the muzzle, finished in dark gunmetal and grey steel. The whole weapon alone, in a true flat side view, lying exactly level and aimed straight ahead to the right: the ringed mount is at the left end, the lit dart port is at the right end, and the tube's long axis runs perfectly horizontally, parallel to the bottom edge of the canvas. The centre of the ringed mount and the centre of the dart port sit at the same height, halfway up the canvas. The crank is a short, shallow dropped jog in the middle of the tube, and the rear section and muzzle section are both horizontal and share one centre line. The weapon fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: realistic, broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0700_9",
+  "module": "ranged",
+  "target_texpath": "Items/droidweapon/droidweapon_dartstun"
+ }
+]

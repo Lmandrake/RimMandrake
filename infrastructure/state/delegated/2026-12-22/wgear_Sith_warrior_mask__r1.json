@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 18.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.37833340000000004
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_warrior_mask",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "ac3d5277dff4a98ce2d447ce329e641aebbd03edbfcd8c24f525496309b8681a",
+  "east.png": "56986b3b1b7ffa18b31cd0926312c239919fb37d517ee669d8f7ad7928acda36",
+  "north.png": "0c74da0156c4221bd92f10dbe510f20aa2e8156dd6505f253c6e52016a684a24",
+  "assembled_1.png": "1becc34151c85a258d5eca3b3499917c6975ce16a0147159fb74b70f8a45a094",
+  "facings.png": "f5a05131b936a1b56abf476fba29612be9ab69705e43b62059f56516492e0a0f"
+ },
+ "source_sha256": {
+  "south": "ac3d5277dff4a98ce2d447ce329e641aebbd03edbfcd8c24f525496309b8681a",
+  "east": "56986b3b1b7ffa18b31cd0926312c239919fb37d517ee669d8f7ad7928acda36",
+  "north": "0c74da0156c4221bd92f10dbe510f20aa2e8156dd6505f253c6e52016a684a24",
+  "assembled_1": "1becc34151c85a258d5eca3b3499917c6975ce16a0147159fb74b70f8a45a094"
+ }
+}

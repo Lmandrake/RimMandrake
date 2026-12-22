@@ -1,0 +1,73 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 18.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3616792
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 14.4
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 12.0,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1215888
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "weap_droidweapon_darttox",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said really_bad); blocking ['WEAPON_AIM']; polish ['LEGIB_32']",
+  "gpt regen: unsettled ['K1'], own blocking ['WEAPON_AIM']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "weapon@v1",
+   "sha": "da37e77bced0"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "70d3e0839d2d31ba0473f0dccfb35f8e7d6913dbdd9245385d67df5ea886e3a6",
+  "scale.png": "fb5f34941ba5a5978aa7f20306b90d9be6379435caf6915da2b3aee9c1aa650d"
+ },
+ "source_sha256": {
+  "single": "70d3e0839d2d31ba0473f0dccfb35f8e7d6913dbdd9245385d67df5ea886e3a6",
+  "scale": "fb5f34941ba5a5978aa7f20306b90d9be6379435caf6915da2b3aee9c1aa650d"
+ }
+}

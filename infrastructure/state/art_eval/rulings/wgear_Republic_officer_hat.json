@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Republic_officer_hat",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"It reads clearly as a formal military cap at RimWorld size, with consistent views, a structured crown and a complete front peak that improves on the old picture\u2019s cut-off appearance.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

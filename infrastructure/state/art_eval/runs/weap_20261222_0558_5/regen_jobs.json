@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_weap_droidweapon_dartstun_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_droidweapon_dartstun",
+  "prompt": "A RimWorld weapon sprite: a droid's arm-mounted dart launcher, a cranked dark metal tube with a ringed mount at the rear and a square lit dart port at the muzzle, finished in dark gunmetal and grey steel. The whole weapon alone, seen exactly from its side in a flat profile view. The reference image supplies the design, materials and colours; this render sets the weapon perfectly level and moves the light to the muzzle tip. The weapon's long axis is exactly horizontal: the centre of the rear ring at the left and the centre of the muzzle block at the right sit at the same height, on one horizontal line across the middle of the canvas. The rear tube section and the front tube section both run exactly horizontal. The crank is a short, shallow jog in the middle of the tube that steps down and returns to the same line. The ring, the bands and the end of the muzzle block stand exactly vertical. The muzzle aims straight at the right edge of the canvas. The square lit dart port is the front face of the muzzle block, at the extreme right tip of the whole weapon: seen in profile, it is a bright cyan square-cornered lip projecting from that tip, with the glow running down the front edge where the dart leaves. The side panel of the muzzle block is plain dark gunmetal. The weapon fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: realistic, broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, with value and colour contrast carrying the silhouette, and soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, DESC_MISS, WEAPON_AIM, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0558_5",
+  "module": "ranged",
+  "target_texpath": "Items/droidweapon/droidweapon_dartstun"
+ },
+ {
+  "id": "arteval_weap_kotorrifle_arkanian_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorrifle_arkanian",
+  "prompt": "A RimWorld weapon sprite: a Star Wars blaster rifle of the Old Republic era with a long rectangular receiver, a layered barrel housing with exposed cooling pipes, a short padded stock and a pistol grip, finished in brass yellow and brown orange. The whole weapon alone, shown as a flat, straight-on side elevation like a technical profile view, with the stock at the left and the muzzle pointing to the right edge of the canvas. The rifle lies exactly level at zero degrees: the barrel and receiver share one perfectly horizontal axis from the butt to the muzzle, and the muzzle centre sits at the same height as the rear of the receiver. The top of the receiver, the top of the barrel housing and the cooling pipes run as straight horizontal lines, parallel to the top and bottom edges of the picture. The pistol grip hangs below the receiver. If a reference image is supplied, keep its design and colours and turn the whole rifle so that its barrel is horizontal. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0558_5",
+  "module": "ranged",
+  "target_texpath": "kotorrifle_arkanian"
+ }
+]

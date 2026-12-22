@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3970984
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 21.0
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_commando_dulled",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_EAST_NOT_PROFILE']; polish ['MATERIAL_PAINT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "0f9e1f02e015a3d66d5b3990f01c98da2887e22a5755cb656017d90e95bf5955",
+  "east.png": "30415f7576c4ed36cb3eceb73fe5267877a458082441ec22a6d15aa8342a057f",
+  "north.png": "dd6d41409ab2b891c186600337e89f353d3222b0f08621a62e8cc4904662897d",
+  "assembled_1.png": "d861e07e91c21027b4c07b982218172dbdc320dca897c725f6025a536c68eef7",
+  "facings.png": "8d4092974a2738235b19ded45a6d4bcc8cea5ca90e00e8ade86c93a4bd4f1464"
+ },
+ "source_sha256": {
+  "south": "0f9e1f02e015a3d66d5b3990f01c98da2887e22a5755cb656017d90e95bf5955",
+  "east": "30415f7576c4ed36cb3eceb73fe5267877a458082441ec22a6d15aa8342a057f",
+  "north": "dd6d41409ab2b891c186600337e89f353d3222b0f08621a62e8cc4904662897d",
+  "assembled_1": "d861e07e91c21027b4c07b982218172dbdc320dca897c725f6025a536c68eef7"
+ }
+}

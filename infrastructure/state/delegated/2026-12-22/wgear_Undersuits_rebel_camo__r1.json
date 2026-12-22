@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 21.4,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39450240000000003
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_rebel_camo",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "25df279eaef69f3d2329c49867d454797880c4f0378cd98edc4c73f318a01006",
+  "east.png": "b4663c957744834694d4d54273044815ba84851a4ca405e9a9ab4f2a1d394002",
+  "north.png": "909965ffbbe37fef7557551d87f95883f216d2a793edc0e948e0f4646760e0ec",
+  "assembled_1.png": "dad5467c0ffe3b1814d86cc34e07e60b757f7d71d510118f7a1190c19e7c29fa",
+  "facings.png": "72ab4a51f4ae45cc347cde6ad3a0c4c9a9ddaf91f7c2a5d1222fc73f73a9c004"
+ },
+ "source_sha256": {
+  "south": "25df279eaef69f3d2329c49867d454797880c4f0378cd98edc4c73f318a01006",
+  "east": "b4663c957744834694d4d54273044815ba84851a4ca405e9a9ab4f2a1d394002",
+  "north": "909965ffbbe37fef7557551d87f95883f216d2a793edc0e948e0f4646760e0ec",
+  "assembled_1": "dad5467c0ffe3b1814d86cc34e07e60b757f7d71d510118f7a1190c19e7c29fa"
+ }
+}

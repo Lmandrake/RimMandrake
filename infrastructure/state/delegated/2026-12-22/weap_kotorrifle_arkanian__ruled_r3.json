@@ -1,0 +1,9 @@
+{
+ "subject": "weap_kotorrifle_arkanian",
+ "decision": "RULED",
+ "artpipe_job": "weap_kotorrifle_arkanian_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/weap_kotorrifle_arkanian.json",
+ "pictures": {
+  "single.png": "a54649f47cd70f4a6b4ea592258a7ab7e46a6e6480ed86e4e53939d11a9b541e"
+ }
+}

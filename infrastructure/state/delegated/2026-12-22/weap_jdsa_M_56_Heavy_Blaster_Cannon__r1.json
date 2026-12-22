@@ -1,0 +1,58 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 15.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.35279819999999995
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "weap_jdsa_M_56_Heavy_Blaster_Cannon",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['MATERIAL_PAINT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "weapon@v1",
+   "sha": "da37e77bced0"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "ee86745c2e8d1c20c510e69d59a3ecf83726822c53496067b5f669cb0e70cd82",
+  "scale.png": "e93834e90c321ca3980e4e11c0aa8766cca91605c6847b9cc6e68d1f8ffce8e1"
+ },
+ "source_sha256": {
+  "single": "ee86745c2e8d1c20c510e69d59a3ecf83726822c53496067b5f669cb0e70cd82",
+  "scale": "e93834e90c321ca3980e4e11c0aa8766cca91605c6847b9cc6e68d1f8ffce8e1"
+ }
+}

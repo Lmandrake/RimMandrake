@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39719580000000004
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 35.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Robes_trenchcoat",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d73ad2d42f82032539d0bb266e33c7895c339b630c85f118c3b3e39cf10adeb1",
+  "east.png": "8b7a5002407ecc1d547190f01948860e9a1607dc0e2f379665d4f08486b28ab8",
+  "north.png": "c4b76b312471a5f5f52e7c0ccb6ac3f28432ef89f9325d1d41675878d55cd63f",
+  "assembled_1.png": "3bdaf93859b8b81ed70571760dbb8f873f59905229d2f9c1ad4edd30fd7ac6cf",
+  "facings.png": "75beec9831c24567f04c3bfe8c2358aa4acd7a67aac2faa83f5ba52e9ca3d486"
+ },
+ "source_sha256": {
+  "south": "d73ad2d42f82032539d0bb266e33c7895c339b630c85f118c3b3e39cf10adeb1",
+  "east": "8b7a5002407ecc1d547190f01948860e9a1607dc0e2f379665d4f08486b28ab8",
+  "north": "c4b76b312471a5f5f52e7c0ccb6ac3f28432ef89f9325d1d41675878d55cd63f",
+  "assembled_1": "3bdaf93859b8b81ed70571760dbb8f873f59905229d2f9c1ad4edd30fd7ac6cf"
+ }
+}

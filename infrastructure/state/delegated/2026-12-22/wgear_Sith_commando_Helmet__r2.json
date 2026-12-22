@@ -1,0 +1,78 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 30.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.42948899999999995
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.6
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 13.9,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1268788
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_commando_Helmet",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['WEARER_UNCOVERED', 'DESC_MISS', 'STYLE_OFF']; polish []",
+  "gpt regen: unsettled ['K1', 'K2'], own blocking ['WEARER_UNCOVERED', 'DESC_MISS']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "a2ed3cb81c6d1d56dbeee913f9803610516f4c3be83deb2e0fbc93ebedf576e5",
+  "east.png": "df038298ba3f4533d3aadb6003808f5c02af10bdca01ebe814efb606cefa26e1",
+  "north.png": "83152267b5de43d7b9e1cad9700281c12c5ffedab1d778f63a52fb1dd59c2e45",
+  "assembled_1.png": "97a3abb6c465e96bf0cfef0abf536e83f1e16917b621f47e7c266f59d2c1a329",
+  "facings.png": "4c2481f93d1240f1c17005dc0fc90935914aff3f84a5b2b8089c03f7db5e52ab"
+ },
+ "source_sha256": {
+  "south": "a2ed3cb81c6d1d56dbeee913f9803610516f4c3be83deb2e0fbc93ebedf576e5",
+  "east": "df038298ba3f4533d3aadb6003808f5c02af10bdca01ebe814efb606cefa26e1",
+  "north": "83152267b5de43d7b9e1cad9700281c12c5ffedab1d778f63a52fb1dd59c2e45",
+  "assembled_1": "97a3abb6c465e96bf0cfef0abf536e83f1e16917b621f47e7c266f59d2c1a329"
+ }
+}

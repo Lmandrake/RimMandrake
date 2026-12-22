@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Helmets_LightBattleHelmet",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Helmets_LightBattleHelmet_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Helmets_LightBattleHelmet.json",
+ "pictures": {
+  "east.png": "c59c59a11d2088e92e6178e05f82370c5578dc7e02354d24b30ed3e728c71bad",
+  "north.png": "b865cda2b163aa145a2430930f767fe536d3a12f99e1c8d0ec6d602127240d18",
+  "south.png": "12bb5cb056e7b533418422c62255cbc327ba1fab9c88257e80a3e0f071bcaf45"
+ }
+}

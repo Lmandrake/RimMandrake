@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_RebelEngineer_hat",
+ "decision": "RULED",
+ "artpipe_job": "wgear_RebelEngineer_hat_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_RebelEngineer_hat.json",
+ "pictures": {
+  "east.png": "2e7bbaf77184eea2a6fe1d8394b5b4fdaf09002bdf4e5e8eb9f624026adc4f29",
+  "north.png": "4b7831f3277ce8d9dba96c738a85148f984c30ce6a94dc806c3a459961aa72e1",
+  "south.png": "90864a1d0485b25e0ac09efefcd96d8aae47fd78f7719b536ac9b2f07a727f51"
+ }
+}

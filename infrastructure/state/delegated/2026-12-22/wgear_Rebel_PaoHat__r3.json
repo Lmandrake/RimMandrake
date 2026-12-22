@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.4,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39081960000000004
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Rebel_PaoHat",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "64ebf7176995c3fb935747221f66c80b167aa0e54ced33c700727eab7e6111ee",
+  "east.png": "c3077dac8707ff4b95c445e5d7260b1b044de5eaa6be4dc03bf293ea30ba5767",
+  "north.png": "1964d08ee214663202242aa6dc78134122041951d66b8dc8165321405803bc36",
+  "assembled_1.png": "85286f7075f4db25418b0fc5153a1ff7791a3a7c0476fc65a5bd72216bdce580",
+  "facings.png": "de405ef1a48124c7923a57325ffc2da3f4c3c9873293f6d7bfea5a32330aea54"
+ },
+ "source_sha256": {
+  "south": "64ebf7176995c3fb935747221f66c80b167aa0e54ced33c700727eab7e6111ee",
+  "east": "c3077dac8707ff4b95c445e5d7260b1b044de5eaa6be4dc03bf293ea30ba5767",
+  "north": "1964d08ee214663202242aa6dc78134122041951d66b8dc8165321405803bc36",
+  "assembled_1": "85286f7075f4db25418b0fc5153a1ff7791a3a7c0476fc65a5bd72216bdce580"
+ }
+}

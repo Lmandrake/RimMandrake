@@ -1,0 +1,6 @@
+{
+ "subject": "weap_kotorrifle_arkanian",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its level rectangular receiver, exposed cooling pipes, short padded stock and pistol grip clearly read as an Old Republic blaster rifle, with a stronger silhouette and finish than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Helmets_LightBattleHelmet",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"The matching views read clearly as a sturdy goggled helmet, with cleaner edges and stronger shading than the old set.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_jdsa_DC_15x_Sniper_Rifle_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_jdsa_DC_15x_Sniper_Rifle",
+  "prompt": "A RimWorld weapon sprite: a DC-15x sniper rifle: a very long slim dark barrel, a long scope, a tubular receiver and a skeletal stock, finished in dark gunmetal. The whole weapon alone, shown as a flat side-elevation view, squared to the canvas and perfectly level, with its muzzle pointing to the right edge of the canvas and its stock end at the left. The barrel's centre line is exactly horizontal, parallel to the top and bottom edges of the canvas: the muzzle tip on the right sits at precisely the same height as the point where the barrel leaves the receiver. The receiver and barrel share this one level long axis. The scope sits above them, parallel to the barrel, with its front lens and rear eyepiece at equal height. The grip and skeletal stock extend below this level line. If a reference image is supplied, keep its design and set its barrel and scope exactly horizontal. The rifle fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Value and colour contrast carry the silhouette. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0626_2",
+  "module": "ranged",
+  "target_texpath": "Things/Weapons/DC-15x_Sniper_Rifle"
+ }
+]

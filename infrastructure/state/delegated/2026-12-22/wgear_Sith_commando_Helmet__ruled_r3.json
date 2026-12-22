@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Sith_commando_Helmet",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Sith_commando_Helmet_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Sith_commando_Helmet.json",
+ "pictures": {
+  "east.png": "5df5d49ee9177a8f1720d979afa502cdc4e0f05d73e06d4aa158e2cec35662ea",
+  "north.png": "1155305295677f554debea0b0b1499b0d78d9d4f9843e6d73b0c83b424bceb49",
+  "south.png": "ef7d7b221fa0432b15b215f258c0debb35c5b603859b2d85604813fe25a4ad30"
+ }
+}

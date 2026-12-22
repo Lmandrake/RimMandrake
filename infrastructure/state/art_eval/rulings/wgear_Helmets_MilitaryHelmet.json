@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Helmets_MilitaryHelmet",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"The fuller dome and stronger cheek guards read clearly as a protective military helmet, with consistent views and a more substantial silhouette than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

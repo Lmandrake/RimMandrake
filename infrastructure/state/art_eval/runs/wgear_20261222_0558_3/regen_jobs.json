@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Sith_trooper_dulled_Helmet_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_trooper_dulled_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a worn matte trooper helmet with a tall wide dark visor, swept side plates and a pointed jaw. It is shown exactly as the game wears it, in its worn shape as if on an invisible head, with the helmet alone in the picture. It is a fully closed helmet: the dark visor, the cheek plates and the chin guard form one continuous opaque shell that covers the whole face and chin. The transparent background lies around the outer edge of the helmet.\n\nThe jaw is one heavy, solid, pale plate. In the front view, eyes of the wearer's side toward the viewer, this plate runs unbroken from one cheek plate across the centre to the other, filling all the space below the visor, and comes together in a connected central point. That pointed chin is fully painted and opaque, the lowest part of the helmet, with a crisp lower edge. In the side view, the same jaw plate is seen in profile, solid and substantial, reaching the bottom of the helmet. Front and side views show one and the same jaw: equal thickness, equal height, the same pointed shape. The rear view, seen from behind, shows the back of the helmet shell and the swept side plates.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading, the visor and fittings darker grey, every surface a pure grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, WEARER_UNCOVERED, F_INCONSISTENT, DESC_MISS, WEARER_UNCOVERED, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0558_3",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/trooper/dulled/Helmet"
+ },
+ {
+  "id": "arteval_wgear_Sith_uniform_ensign_hat_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_uniform_ensign_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a stiff military crew cap with a flat crown and a deep turned-up front. The crown is smooth, taut, heavily stiffened cloth that holds its own shape like a pressed uniform cap. Firm upright sides rise straight from the band to a level flat top, which ends in a crisp top edge with sharply turned corners. The crown surface is broad, even and tight, with only one or two shallow creases. The front view, side view and rear view all show this same firm, flat-topped crown, and the deep turned-up front stands stiff and clearly layered against it. Follow the reference image for framing, size on the head and the turned-up front, and paint the crown as described here. The cap is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The picture holds the cap alone: everything around it, including the opening for the face, is clean, empty transparent background, and the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes running smoothly along the flat planes of the cap, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0558_3",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/uniform/ensign/hat"
+ }
+]

@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40193860000000003
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 42.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Republic_officer_hat",
+ "decision": "ESCALATE",
+ "reasons": [
+  "opus band WEAK (model said really_bad); blocking ['DESC_MISS', 'F_INCONSISTENT', 'WEARER_UNCOVERED', 'ALPHA_HALO']; polish []",
+  "gpt regen: unsettled ['K1', 'K2', 'K3', 'K4'], own blocking []",
+  "still failing after 3 regen rounds \u2014 one line to the owner"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "9bade96201793072b6c7fc8f45d300891bd2b75811deac82b167a72823200ce7",
+  "east.png": "f3cc381cba9c14c92d4aed5257f8a50abcf5f0e5acf6eb007c021d3cd5c82db1",
+  "north.png": "2da4618452e25a198890f164c8990b4d5ce5507a9bc378a4b696a15a8594ffcf",
+  "assembled_1.png": "da4f6f6eab460e9fc9d36fd7abb158aaa0608089ad6a25e7ccfd2bbbf679acc8",
+  "facings.png": "2625a632f83ab9fef504e7f2b92c8a54b877d6baf067ccf18e21cf2e6bb44208"
+ },
+ "source_sha256": {
+  "south": "9bade96201793072b6c7fc8f45d300891bd2b75811deac82b167a72823200ce7",
+  "east": "f3cc381cba9c14c92d4aed5257f8a50abcf5f0e5acf6eb007c021d3cd5c82db1",
+  "north": "2da4618452e25a198890f164c8990b4d5ce5507a9bc378a4b696a15a8594ffcf",
+  "assembled_1": "da4f6f6eab460e9fc9d36fd7abb158aaa0608089ad6a25e7ccfd2bbbf679acc8"
+ }
+}

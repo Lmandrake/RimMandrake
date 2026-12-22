@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.7,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3985068
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 37.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_light",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'STYLE_OFF', 'WEARER_UNCOVERED']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "705bbd15a664c26abf554f4e533bb0d8feb16cd95cf573a342ee88e01dae69c1",
+  "east.png": "cdea9db0a08a32eca5be09617e30c1a765b8d9511eebc279eefd5395ff72125d",
+  "north.png": "035bdafa00b13d24ff8455e56d6f96c6146c0fb8d36209ac42d70d14ea5a7f60",
+  "assembled_1.png": "866142ecf4678044ae2295fe7a6fbc03f121f70362e3954a33cefaa56dd5471c",
+  "facings.png": "61cb8cc3b7efa2855b3f518ee29d5bdf973f4363e4f74943c995a9e5116ca2c6"
+ },
+ "source_sha256": {
+  "south": "705bbd15a664c26abf554f4e533bb0d8feb16cd95cf573a342ee88e01dae69c1",
+  "east": "cdea9db0a08a32eca5be09617e30c1a765b8d9511eebc279eefd5395ff72125d",
+  "north": "035bdafa00b13d24ff8455e56d6f96c6146c0fb8d36209ac42d70d14ea5a7f60",
+  "assembled_1": "866142ecf4678044ae2295fe7a6fbc03f121f70362e3954a33cefaa56dd5471c"
+ }
+}

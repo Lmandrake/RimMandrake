@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_droidweapon_darttox_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_droidweapon_darttox",
+  "prompt": "A RimWorld weapon sprite of a toxic needler: a droid's arm-mounted dart launcher made of a cranked dark metal tube with a ringed mount at the rear and a square dart port, lit green, at the muzzle, finished in dark gunmetal and grey steel. The whole weapon alone, in a flat, straight-on side view. The launcher lies exactly horizontal: its long axis runs parallel to the bottom edge of the canvas, and the centre of the rear ring mount and the centre of the muzzle port sit at the same height, halfway up the canvas. The ring mount is at the left end. The barrel is a straight level tube with level top and bottom edges, running from left to right, and the square green lit dart port at its right end faces straight right. The crank in the tube is a short, squared step between level sections. The weapon fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0700_8",
+  "module": "ranged",
+  "target_texpath": "Items/droidweapon/droidweapon_darttox"
+ }
+]

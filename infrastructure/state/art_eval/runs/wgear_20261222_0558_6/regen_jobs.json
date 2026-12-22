@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_RebelPilot_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_RebelPilot",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: a pilot's chest-mounted life-support box with switches and a short ribbed hose, held by dark webbing straps, nothing else. It is shown exactly as the game wears it, empty, hanging in its worn shape as if on an invisible torso from the shoulders to the hips. In the front view, each shoulder strap rises from the chest box as a band of one even width all the way to its top. There it turns over the shoulder in a smooth rounded bend that follows the shoulder contour, curving inward and back, and ends flat and flush along the shoulder line, close beside the neck opening. The strap tops sit low and snug, well within the width of the torso, with the same close fit on broad and heavy builds as on slim ones. Every gap in it is empty transparent background, and so is everything that is a person: the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: FOOTPRINT, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0558_6",
+  "module": "partial",
+  "target_texpath": "SWApparel/RebelPilot/Apparel"
+ }
+]

@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Sith_commando_dulled_Helmet_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_commando_dulled_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a worn matte commando helmet, fully closed, with a dark cross-shaped visor, angular brow and heavy cheek plates. It is shown exactly as the game wears it, as an empty helmet holding its worn shape as if on an invisible head, alone on a transparent background. The whole face area is covered by solid helmet: brow, visor, cheek plates and chin guard join into one continuous opaque shell. In the front view, seen with the visor toward the viewer, the visor is a full dark cross with four clear arms: a wide horizontal slit, a long stem running down between the cheek plates, and a short, clearly visible upper arm notched up into the angular brow above the slit. The visor is dark opaque glass, the darkest value on the helmet. Below the visor stem, the chin guard is one solid, fully opaque block of darker grey plate that fills the whole central chin area between the heavy cheek plates, straight down to the lower rim, matching the solid chin block of the side view. The chin guard ends in one unbroken, crisp, fully opaque lower rim, and the background beyond the helmet silhouette is completely transparent right up to that rim. Painted in neutral greyscale values only: the main material pale and near-white with soft mid-grey shading, its fittings and chin guard darker grey, every surface a pure grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended shading between the planes, a clean solid silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, ALPHA_HALO, DESC_MISS, WEARER_UNCOVERED, ALPHA_HALO, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0626_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/commando/dulled/Helmet"
+ },
+ {
+  "id": "arteval_wgear_Sith_trooper_Helmet_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_trooper_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a polished trooper helmet with a tall wide dark visor, swept side plates and a pointed jaw. It is shown exactly as the game wears it, in its worn shape as if on an invisible head. This is a fully closed helmet, solid and opaque across its whole front: the visor, cheek plates, jaw and chin are joined as one continuous painted shell. Transparent background lies only outside the helmet's outer silhouette, and every part inside that silhouette is fully painted.\n\nFront view, visor toward the viewer: the jaw is complete and narrows to one solid pointed chin guard at bottom centre. The two lower jaw plates meet at the centre line and merge into a single clean central point, a broad-based solid V with crisp, smooth, symmetrical edges, filled with pale plate right down to the tip and shaded like the cheeks, with soft mid-grey modelling under the visor. The chin point is one connected piece with the jaw.\n\nSide view: the same solid pointed chin guard projects from the jaw, matching the front view in shape, height and pale plate shading. Rear view, seen from behind: the smooth back shell of the helmet with the swept side plates.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading, the visor and fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0626_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/trooper/Helmet"
+ },
+ {
+  "id": "arteval_wgear_Sith_trooper_dulled_Helmet_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_trooper_dulled_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a worn matte trooper helmet with a tall wide dark visor, swept side plates and a pointed jaw. It is shown exactly as the game wears it, in its worn shape as if on an invisible head, the helmet alone on a transparent background; the game draws the wearer underneath. This is a fully closed helmet: the dark visor, cheek plates and front jaw plate together form one continuous opaque shell from brow to chin point and from cheek to cheek, and the whole helmet is one single connected shape. Front view, visor toward the viewer: the two cheek plates meet and fuse at the centre into one complete solid chin guard that ends in a single crisp downward point at the bottom centre, matching the jaw of the side view. The centre of the chin guard is solid painted plate all the way from the lower edge of the visor down through the very tip. The jaw point is broad and sturdy at its root, thick pale and mid-grey plate with a short centre ridge running down to the tip, so it reads whole at small size. Side view: a complete, solid jaw carried forward and down to the same point, with the swept side plate above it. Rear view, seen from behind: the closed back of the helmet shell with the swept side plates. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings and visor darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, WEARER_UNCOVERED, DESC_MISS, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0626_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/trooper/dulled/Helmet"
+ }
+]

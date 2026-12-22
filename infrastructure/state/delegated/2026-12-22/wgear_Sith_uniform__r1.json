@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 46.4,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4659136
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 35.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_uniform",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "ab328c47b2c327de853ff0edaf9b5e79557a9058659516e3ece515aae01e35e4",
+  "east.png": "ffd637c9da5f48d195c5291347c41e1840202ff828afd17799a60aca68cc7183",
+  "north.png": "8be53b9192695160410d2fdd462f4229673ea0be7d1b8fb63ec9aeefe83c073f",
+  "assembled_1.png": "e45481bf79858ebc240f2c5ac32fd82c0d3a72f954397930351248664aed78c3",
+  "facings.png": "cf372d6917749cc0ff693be1a433c477b80d75ef858fbc93bd8bd4283697ea15"
+ },
+ "source_sha256": {
+  "south": "ab328c47b2c327de853ff0edaf9b5e79557a9058659516e3ece515aae01e35e4",
+  "east": "ffd637c9da5f48d195c5291347c41e1840202ff828afd17799a60aca68cc7183",
+  "north": "8be53b9192695160410d2fdd462f4229673ea0be7d1b8fb63ec9aeefe83c073f",
+  "assembled_1": "e45481bf79858ebc240f2c5ac32fd82c0d3a72f954397930351248664aed78c3"
+ }
+}

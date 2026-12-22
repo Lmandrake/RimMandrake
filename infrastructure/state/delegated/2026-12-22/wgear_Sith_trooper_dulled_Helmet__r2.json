@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 18.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.374804
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_trooper_dulled_Helmet",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "803a9cd68a2c358518a7fe15edc5d9315fce1248c4283da3eda0efd24c904578",
+  "east.png": "182804f2e1c6633ebc90f29ec4ca23d7f88c7b0b0c47b981826f6be80c5bd1b2",
+  "north.png": "62684ed64f65ac2b8d9c5d196dd3f917714dcb1554cf1070c1886e0ae3e0fccb",
+  "assembled_1.png": "883527066407203d7a5993d2600dfc35104371c93c7140f7c662a98318479907",
+  "facings.png": "f84b41a1c3a9aad10f7c9b0ed83a1619a1274b5bb44ab514b75dd59016b62ead"
+ },
+ "source_sha256": {
+  "south": "803a9cd68a2c358518a7fe15edc5d9315fce1248c4283da3eda0efd24c904578",
+  "east": "182804f2e1c6633ebc90f29ec4ca23d7f88c7b0b0c47b981826f6be80c5bd1b2",
+  "north": "62684ed64f65ac2b8d9c5d196dd3f917714dcb1554cf1070c1886e0ae3e0fccb",
+  "assembled_1": "883527066407203d7a5993d2600dfc35104371c93c7140f7c662a98318479907"
+ }
+}

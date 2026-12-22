@@ -1,6 +1,6 @@
 {
  "subject": "wgear_Jedi_cloak_1_hood",
  "pick": "r3",
- "ruling": "{\"pick\":\"r3\",\"why\":\"Its solid, coherent hood silhouette and broad folds read clearly at RimWorld size, improving on the old art despite some narrowing around the neck.\"}",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"It reads clearly as a matching hood in all three views, with cleaner folds than the old art and no obvious holes or cut edges at RimWorld size.\"}",
  "judge": "gpt_consult.py --kind art"
 }

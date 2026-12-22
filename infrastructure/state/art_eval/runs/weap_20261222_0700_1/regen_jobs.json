@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_jdsa_Westar_34_Blaster_Pistol_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_jdsa_Westar_34_Blaster_Pistol",
+  "prompt": "A RimWorld weapon sprite: a WESTAR-34 Mandalorian blaster pistol: a sleek polished silver pistol with a slender tapering barrel, a smooth curved receiver and a slim dark grip, finished in grey steel and near-white. The whole weapon alone, seen exactly from its side, aimed straight and level toward the right edge of the canvas. The barrel's long centre axis is exactly horizontal, parallel to the bottom edge of the canvas, with the centre of the muzzle at the same height as the centre of the barrel collar where the barrel leaves the receiver. The slender barrel tapers symmetrically about this level centre line, its top and bottom edges narrowing by equal amounts. The muzzle is at the right, and the receiver and grip are at the left, with the grip hanging below the receiver. The pistol fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0700_1",
+  "module": "ranged",
+  "target_texpath": "Things/Weapons/Westar-34_Blaster_Pistol"
+ }
+]

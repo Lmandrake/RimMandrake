@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Sith_commando_Helmet",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its clear cross-shaped visor, sealed chin and matching views preserve the helmet\u2019s identity, while its cleaner, compact silhouette improves readability over the old art at RimWorld size.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

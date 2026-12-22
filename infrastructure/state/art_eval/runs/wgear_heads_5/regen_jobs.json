@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Sith_commando_dulled_Helmet_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_commando_dulled_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a worn matte commando helmet with a dark cross-shaped visor, angular brow and heavy cheek plates. It is shown exactly as the game wears it, in its worn shape as if on an invisible head: the helmet alone, an empty full shell covering the whole head, surrounded by transparent background.\n\nThe visor is the key feature. Seen from the front, it is a bold, complete cross with four distinct arms meeting at a central junction. The left and right arms form a wide horizontal eye slit. A short upper arm rises straight up from the centre of the slit into a deep notch cut in the angular brow. A longer lower arm runs straight down from the centre to the chin block. The upper arm is as wide as the lower arm, and its height above the slit is clearly greater than the thickness of the slit, so it reads plainly at small size. The whole cross is one continuous, opaque, near-black charcoal visor, framed by pale helmet plate: the brow plate sits on both sides of the upper arm, and the heavy cheek plates sit on both sides of the lower arm.\n\nSide views show the same helmet in profile, with the angular brow, the visor wrapping round to the side and the heavy cheek plate. The rear view shows the back of the helmet shell, seen from behind.\n\nPainted in neutral greyscale values only: the main material pale and near-white with soft mid-grey shading, its fittings darker grey and the visor darkest of all, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, light wear on the surface, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_heads_5",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/commando/dulled/Helmet"
+ },
+ {
+  "id": "arteval_wgear_Sith_uniform_ensign_hat_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_uniform_ensign_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a stiff crew cap with a flat crown and a deep turned-up front. The deep turned-up front is the cap's defining feature: a tall, smooth, stiff flap folded up across the forehead side of the cap, its upper edge standing slightly above the flat crown, its two lower corners fastened by two small darker grey buttons, one at each side.\n\nThe same single cap in every view. Front view, seen head-on: the turned-up flap is one smooth stiff panel spanning the whole width of the front. Its top edge rises slightly above the flat crown and reads as its own clear raised silhouette, set off from the crown behind it by a soft value step and shadow. The lower edge of this panel is itself the bottom edge of the cap, so the panel face runs smooth and unbroken from that bottom edge up to its raised top, with one button at each lower corner. Side view, seen in profile: the same deep flap stands raised at the front of the cap, rising slightly above the flat crown, its lower edge forming the bottom edge of the front, with the button at its lower corner. Rear view, seen from behind: the back wall of the cap and the flat crown, with the raised top edge of the front flap just showing beyond the crown.\n\nIt is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The cap alone is painted; the face opening and all the space where the wearer would be are clear transparent background, because the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Value contrast between the flap, the crown and the walls carries the shape.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_heads_5",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/uniform/ensign/hat"
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Sith_commando_dulled_Helmet_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_commando_dulled_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a worn matte commando helmet with a dark cross-shaped visor, angular brow and heavy cheek plates. It is a closed full-face helmet, shown alone exactly as the game wears it, in its worn shape as if on an invisible head, on a transparent background. In the front view the helmet is solid and fully opaque everywhere inside its silhouette, from the crown through the brow, the visor and the cheek plates down to the chin. A thick, solid chin plate fills the whole space between the two lower cheek plate tips and joins both of them, painted with full body from its top edge to the bottom rim, matching the solid chin block seen in the side view. The bottom of the helmet is one clean, continuous, connected rim running from cheek plate to chin plate to cheek plate, and all the space beneath that rim is fully transparent. The side view shows the same solid chin block joined to the cheek plate. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading, the visor and fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, ALPHA_HALO, WEARER_UNCOVERED, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0558_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/commando/dulled/Helmet"
+ }
+]

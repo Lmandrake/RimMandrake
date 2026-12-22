@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Sith_uniform_hat_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_uniform_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a severe officer's cap with a flat crown, a deep front and a small round badge. In both the front view and the rear view, the flat crown is built slightly taller than in the reference: its broad, level top edge sits a few pixels higher, especially at the top centre, so the solid opaque cap fully covers the top of the invisible head with a small, comfortable margin above it. The cap keeps the same width, lower edge, face opening and placement. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. Only the cap itself is painted: the face opening and everywhere the wearer would be are clear transparent background, because the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0558_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/uniform/hat"
+ },
+ {
+  "id": "arteval_wgear_Republic_officer_hat_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Republic_officer_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a military officer's peaked cap, stiff and structured, with a dark peak and a pale flat crown.\n\nShape: the crown is a taut, flat-topped disc with a crisp rim and smooth, tightly stretched cloth, slightly wider than the band, low and firm. Below it a solid dark band circles the head, with a dark strap running along the front of the band just above the peak, held by a small button at each side. The peak is a rigid, glossy-firm dark visor, broad and solid, curving forward and down from the band and joined cleanly to it. The crown, band, strap and peak keep the same height, size, thickness and value in every view. The cap is roomy and sits level, large enough to enclose the whole top and brow of a big round head.\n\nFront view: the flat crown above, the dark band and strap across the middle, and below them the complete dark peak spanning the full width of the brow, with a generous visible depth and one smooth, continuous, clean lower edge.\n\nSide view: the same flat crown, deep at the back; the band reaches well forward and well down at the rear; the same dark peak projects forward from the front of the band. Band and strap run solid, fully opaque and unbroken from the side button to the front, meeting the peak in one solid join.\n\nRear view, seen from behind: the same flat-topped crown with its crisp rim, above one unbroken dark band that closes around the back of the head; the peak is hidden on the far side.\n\nThe cap is shown exactly as the game wears it, in its worn shape as if on an invisible head. Only the cap is painted, fully opaque across every part of it; all around and below it, including the space under the peak, is clear transparent background, and the game draws the wearer underneath.\n\nPainted in neutral greyscale values only, pure grey with zero hue, because the game multiplies the picture by the material's colour: the crown cloth pale and near-white with soft mid-grey shading; the band, strap, button and peak clearly darker grey for strong value contrast. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, F_INCONSISTENT, WEARER_UNCOVERED, DESC_MISS, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0558_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Republic/officer/hat"
+ }
+]

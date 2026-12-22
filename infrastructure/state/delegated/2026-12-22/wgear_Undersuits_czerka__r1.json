@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4023228
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 61.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_czerka",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b2136d5ee52e08c5b309900fdc908f9bba9a1d7e75515c005c065d3e5eb37cfc",
+  "east.png": "f9e3eacbe25d90e623e4269f3a01b81c9b41ef72a58c0b948a78c826d31f2f37",
+  "north.png": "4baa30d94b8e1e4e463e6a8f5e321b3f2ff75b00c861ab158082305eef385383",
+  "assembled_1.png": "f099ba09ac329682b13cd0f201324243bacfcce9bdf4124e2084c4d64eb7c8c3",
+  "facings.png": "2336fc123b402c30f2172b9b99dad4cb4d18af1b0ce9866e9184a645bd5797ed"
+ },
+ "source_sha256": {
+  "south": "b2136d5ee52e08c5b309900fdc908f9bba9a1d7e75515c005c065d3e5eb37cfc",
+  "east": "f9e3eacbe25d90e623e4269f3a01b81c9b41ef72a58c0b948a78c826d31f2f37",
+  "north": "4baa30d94b8e1e4e463e6a8f5e321b3f2ff75b00c861ab158082305eef385383",
+  "assembled_1": "f099ba09ac329682b13cd0f201324243bacfcce9bdf4124e2084c4d64eb7c8c3"
+ }
+}

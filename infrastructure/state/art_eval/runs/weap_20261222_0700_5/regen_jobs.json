@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_shockstaff_gand_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_shockstaff_gand",
+  "prompt": "A RimWorld weapon sprite: an electrostaff: a long slim dark metal staff with a central grip and a magnetic emitter at each end, finished in steel blue and teal. Each emitter is wrapped in crackling electricity drawn as a few thin, distinct, crisp-edged teal lightning arcs. The space between one arc and the next, and between the arcs and the metal, is fully transparent, open clear through to the empty background. The teal glow is a very narrow rim hugging each arc and fading out within a hair's width, so the metal emitter and every separate arc read individually, especially around the upper tip. The whole weapon alone, seen exactly from its side, lying on the diagonal at forty-five degrees, its blade or striking end at the upper right corner and its grip end at the lower left corner. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges on the metal, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0700_5",
+  "module": "melee",
+  "target_texpath": "shockstaff_gand"
+ }
+]

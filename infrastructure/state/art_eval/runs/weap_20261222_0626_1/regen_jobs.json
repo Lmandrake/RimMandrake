@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_droidweapon_darttox_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_droidweapon_darttox",
+  "prompt": "A RimWorld weapon sprite: a droid's arm-mounted dart launcher, made of a cranked dark metal tube with a ringed mount at the rear and a square lit dart port at the muzzle, finished in dark gunmetal and grey steel. The whole weapon alone, in a flat, exact side view, held perfectly level as if resting on a flat shelf and aimed straight ahead to the right. The ring mount is at the left end and the square lit muzzle port is at the right end, facing straight right. The long front barrel is ruler-straight and exactly horizontal, its top and bottom edges running parallel to the top and bottom edges of the canvas. The ring mount, the barrel's rear collar and the muzzle port are all centred at the same height, on one level line across the middle of the canvas. The crank is a short U-shaped jog in the tube just ahead of the ring mount, dipping down and coming back up to that same line. The overall silhouette is a long, low, horizontal shape, much wider than it is tall. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: realistic, broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0626_1",
+  "module": "ranged",
+  "target_texpath": "Items/droidweapon/droidweapon_darttox"
+ }
+]

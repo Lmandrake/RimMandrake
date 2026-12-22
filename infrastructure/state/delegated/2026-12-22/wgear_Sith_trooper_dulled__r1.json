@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40178139999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 23.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_trooper_dulled",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_EAST_NOT_PROFILE', 'WEARER_UNCOVERED', 'STYLE_OFF']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "385693d8cf353023794cc330e9753c16aad713705f6f4e3b73c44bc18eba1bd4",
+  "east.png": "b6abe97dbab61d696dca4bf9561ec246140a969b9b919ec507b187e14b6446a7",
+  "north.png": "f2c5e2dbde052b394bfdc0c63caf5054b2da12fe3effadb43797d9c9fa4de3cc",
+  "assembled_1.png": "df17f796289e387d827411c88096ce0d32599653e16a89b3935a38b6fa443109",
+  "facings.png": "a62cea35cebec5aaee07daa3918728f379b2694ab8454ee6a7d2de35dc27c195"
+ },
+ "source_sha256": {
+  "south": "385693d8cf353023794cc330e9753c16aad713705f6f4e3b73c44bc18eba1bd4",
+  "east": "b6abe97dbab61d696dca4bf9561ec246140a969b9b919ec507b187e14b6446a7",
+  "north": "f2c5e2dbde052b394bfdc0c63caf5054b2da12fe3effadb43797d9c9fa4de3cc",
+  "assembled_1": "df17f796289e387d827411c88096ce0d32599653e16a89b3935a38b6fa443109"
+ }
+}

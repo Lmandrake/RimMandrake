@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_kotorbowcaster_chuundar_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorbowcaster_chuundar",
+  "prompt": "A RimWorld weapon sprite: a Wookiee bowcaster, a crossbow-shaped energy weapon with a carved stock, a heavy forged receiver, two short curved bow limbs at the front with round metal polarizer spheres on their tips and a taut bowstring. The whole weapon is finished in a clear two-tone scheme of grey steel and near-white. The broad side panels of the receiver, about a third of the weapon's visible surface, are pale, matte, near-white worn metal, forming one large solid light shape that stays clear at small carried size. Both round polarizer spheres are pale near-white metal across their whole surface, with soft light-grey shading on their lower sides. The barrel, bow limbs and fittings are medium and dark grey steel, framing the near-white parts with strong value contrast. The carved stock is finished in weathered medium-to-dark grey, its carved grooves clearly shaped, with a pale near-white inlay panel along its side. The whole weapon alone, seen exactly from its side, lying on the diagonal at forty-five degrees, its muzzle at the upper right corner and its grip or stock end at the lower left corner. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Rich but matte paint, with the colour scheme held to grey steel and near-white.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0700_3",
+  "module": "ranged",
+  "target_texpath": "kotorbowcaster_chuundar"
+ }
+]

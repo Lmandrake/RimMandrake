@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 22.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3857662
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 26.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_marauder_neck",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "67415952683a615a2dfaf9758580152545348d333dac3576958a4e7610e48dd1",
+  "east.png": "9a691da013acbd443d796b28737bb1d0db9e8eb69fa5c457708b0aa21b54bb23",
+  "north.png": "b523239d20e1ad5c620813356f628dd1336b172f07382b3cb90d029f67dc6473",
+  "assembled_1.png": "3aac9fe7b63478f38849dc2a174738d22a6267490c86b292919b60f0cb3a5b05",
+  "facings.png": "752a9d01f4139eede4c6828725c0391f8ed2847caff1ac8247066f13cee1f7ae"
+ },
+ "source_sha256": {
+  "south": "67415952683a615a2dfaf9758580152545348d333dac3576958a4e7610e48dd1",
+  "east": "9a691da013acbd443d796b28737bb1d0db9e8eb69fa5c457708b0aa21b54bb23",
+  "north": "b523239d20e1ad5c620813356f628dd1336b172f07382b3cb90d029f67dc6473",
+  "assembled_1": "3aac9fe7b63478f38849dc2a174738d22a6267490c86b292919b60f0cb3a5b05"
+ }
+}

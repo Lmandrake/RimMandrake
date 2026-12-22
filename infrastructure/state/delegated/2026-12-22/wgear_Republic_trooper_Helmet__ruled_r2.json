@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Republic_trooper_Helmet",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Republic_trooper_Helmet_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Republic_trooper_Helmet.json",
+ "pictures": {
+  "east.png": "75e993745bcb60b37e0821ebfd01e8d61bedb2e406a24de9e8846f452b0c832b",
+  "north.png": "b572bcef5b87863b39e081ad13492afcbfa47bc5bb750fe933a0b25148b88c19",
+  "south.png": "7fd0b7c1cd4e253e2f696f46668fd6077b560f46d77b4bd6180de67a59285999"
+ }
+}

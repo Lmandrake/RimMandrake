@@ -3,32 +3,19 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 12.6,
+    "seconds": 15.7,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.34746679999999996
-   }
-  ],
-  "gpt": [
-   {
-    "model_reported": "UNMEASURED",
-    "seconds": 18.8,
-    "error": "defName>\",\n  \"image_seen\": \"<one line: what the attached images show, so a wrong attachment is caught>\",\n  \"concerns\": [{\"id\": \"K1\", \"answer\": \"confirmed|refuted|unclear\", \"evidence\": \"<what in the picture>\"}],\n  \"findings\": [{\"code\": \"<code>\", \"where\": \"<image/facing>\", \"seen\": \"<what>\", \"quote\": \"<rule>\",\n                \"confidence\": 0.0, \"model_severity\": \"blocking|polish\", \"fix\": \"<one positive sentence>\"}],\n  \"verdict\": \"strong_accept|regen|unsure\"\n}\n\n\n\n[consult] VERDICT=ALLOWANCE exit=21\n"
-   },
-   {
-    "model_reported": "UNMEASURED",
-    "seconds": 34.8,
-    "error": "hment is caught>\",\n  \"concerns\": [{\"id\": \"K1\", \"answer\": \"confirmed|refuted|unclear\", \"evidence\": \"<what in the picture>\"}],\n  \"findings\": [{\"code\": \"<code>\", \"where\": \"<image/facing>\", \"seen\": \"<what>\", \"quote\": \"<rule>\",\n                \"confidence\": 0.0, \"model_severity\": \"blocking|polish\", \"fix\": \"<one positive sentence>\"}],\n  \"verdict\": \"strong_accept|regen|unsure\"\n}\n\n\n\n[consult] VERDICT=ALLOWANCE exit=21\n. Return the JSON object exactly as specified.\n\n\n\n[consult] VERDICT=ALLOWANCE exit=21\n"
+    "cost_usd": 0.35490679999999997
    }
   ]
  },
  "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
  "subject": "weap_vibrosword_echani",
- "decision": "HOLD_ERROR",
+ "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish []",
-  "gpt: hment is caught>\",\n  \"concerns\": [{\"id\": \"K1\", \"answer\": \"confirmed|refuted|unclear\", \"evidence\": \"<what in the picture>\"}],\n  \"findings\": [{\"code\": \"<code>\", \"where\": \"<image/facing>\", \"seen\": \"<what>\", \"quote\": \"<rule>\",\n                \"confidence\": 0.0, \"model_severity\": \"blocking|polish\", \"fix\": \"<one positive sentence>\"}],\n  \"verdict\": \"strong_accept|regen|unsure\"\n}\n\n\n\n[consult] VERDICT=ALLOWANCE exit=21\n. Return the JSON object exactly as specified.\n\n\n\n[consult] VERDICT=ALLOWANCE exit=21\n"
+  "opus band GOOD (model said good); blocking []; polish []"
  ],
  "prompt_versions": {
   "preamble": {

@@ -1,0 +1,23 @@
+{
+ "subject": "wgear_RebelPilot",
+ "decision": "RULED",
+ "artpipe_job": "wgear_RebelPilot_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_RebelPilot.json",
+ "pictures": {
+  "Fat_east.png": "eda68fba9d20b4796c5a48ffd77a7a7a419ccfc2bb7f8339cd2512adfd9bfbe4",
+  "Fat_north.png": "0e4dd603d2a2fc6b30939a27e15800abd25ab8e27a3e742f2e282692c99c945f",
+  "Fat_south.png": "c1ba94258a827a41c2395b250ac8d9e7268c05de2b4045fb5e997199929abf52",
+  "Female_east.png": "dc8d3da94add15e8567c7d7af7249da7ae852c6651c5875f308f9b4652f750a6",
+  "Female_north.png": "7a84251157dfcf6dd9f711b6c84828d6828384705bef18f20e7e8560696b8458",
+  "Female_south.png": "d600c67bc8a8f342141391ef5868fd8b1586c0db33cfacb16fe2765ae50a2d93",
+  "Hulk_east.png": "1405af821bf39ad09f1400316ecd1039e92db8a6279baaad1e7c30420be2645d",
+  "Hulk_north.png": "35ac48d339206253bc457d2cd48f68b4139ed4fb6a8669b6abd81b800e6c4e2f",
+  "Hulk_south.png": "0c106e7a893105b1a5e28809cf8f910fce4d74f583fccb7130a1d77952aeec52",
+  "Male_east.png": "67ac94827a5defd5130dc5ffd755e38cd74791865dd24eaede2d96b726b5e0b0",
+  "Male_north.png": "33646f77dcde5e30d94ec80e4e613d3725cce9ba6629e6f0221b0b0bef3d5be2",
+  "Male_south.png": "3d3a20bfcd5e3d844982a1541a0e402fa350f2ed4bae7f3c487341a2c7e73194",
+  "Thin_east.png": "3446628b6124c99548da89e4129c9ba8d74833ba5dc9d6001c2536c2cde82688",
+  "Thin_north.png": "10eeba873b8699b051c394462b09a583638fab81f1ae97136ca5cd8bf47bc2bb",
+  "Thin_south.png": "1027158cac5fdb994e4194842cc56eaf1795b82f31b7a410262fc75295919740"
+ }
+}

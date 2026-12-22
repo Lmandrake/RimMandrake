@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Republic_officer_hat",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Republic_officer_hat_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Republic_officer_hat.json",
+ "pictures": {
+  "east.png": "d160175ebda6e69dc3db0935c7ec71cdf9dd451df3ea9075c6721d2dc077d898",
+  "north.png": "2da4618452e25a198890f164c8990b4d5ce5507a9bc378a4b696a15a8594ffcf",
+  "south.png": "9bade96201793072b6c7fc8f45d300891bd2b75811deac82b167a72823200ce7"
+ }
+}

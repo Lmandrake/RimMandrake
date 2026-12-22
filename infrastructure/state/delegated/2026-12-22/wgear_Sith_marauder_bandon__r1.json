@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 26.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4064452
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 36.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_marauder_bandon",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_EAST_NOT_PROFILE', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "61c81934a8e98e2d16e619b67ed882a0af6aae9ddc4ef83f6ed99cc3d683a9be",
+  "east.png": "179122467a2690e7c714dfd14c6e8e5293848c8651925099852dcb6d23dd2705",
+  "north.png": "862bf240eed34009244426d2d922e165deed97ba8aac3cc5e439901f435d1aa0",
+  "assembled_1.png": "6ca3529e1f1d030161846e8675c1039fe0d1262dc52bb2048f0d72c0475403c8",
+  "facings.png": "29b2686788c811abb6d08609201794af1cef70de062d96025dc00fac25f0f3b0"
+ },
+ "source_sha256": {
+  "south": "61c81934a8e98e2d16e619b67ed882a0af6aae9ddc4ef83f6ed99cc3d683a9be",
+  "east": "179122467a2690e7c714dfd14c6e8e5293848c8651925099852dcb6d23dd2705",
+  "north": "862bf240eed34009244426d2d922e165deed97ba8aac3cc5e439901f435d1aa0",
+  "assembled_1": "6ca3529e1f1d030161846e8675c1039fe0d1262dc52bb2048f0d72c0475403c8"
+ }
+}

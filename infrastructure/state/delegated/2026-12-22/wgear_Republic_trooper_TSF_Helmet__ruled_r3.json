@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Republic_trooper_TSF_Helmet",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Republic_trooper_TSF_Helmet_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Republic_trooper_TSF_Helmet.json",
+ "pictures": {
+  "east.png": "942d227077af5b263fc2d55e33c4bd4f317897470110ff7511602b4a904663a7",
+  "north.png": "bfcab7d711be6c145834fde3d546ff61a3a211929774545d6410b2857237ea39",
+  "south.png": "1b3d1c0e05712d8afedcdb56dde2281b8e427f9b7d57a8ce84afa009f8c98c68"
+ }
+}

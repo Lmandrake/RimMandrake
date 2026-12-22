@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39982900000000005
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 24.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_rebel",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "45ab8997d32fc22ac4c02c8cade370c85f7fb72bdbf755becf861e6b2fc40795",
+  "east.png": "5845d8ec87b4955ac6e35be4af06cc014a486063092a82250f0d4e81a60bd225",
+  "north.png": "ea2abd686b5df2db3e2ab729e122336f5931ded6a6db8f9a6633bc75ff68e815",
+  "assembled_1.png": "48e70292e5d66251bc235f056b418ca856cbe133e36eefebdda5089db635ea0f",
+  "facings.png": "5555c8dc639c76563a221c8d28bc641e01702203ad75e4717feafaf3ee80d84a"
+ },
+ "source_sha256": {
+  "south": "45ab8997d32fc22ac4c02c8cade370c85f7fb72bdbf755becf861e6b2fc40795",
+  "east": "5845d8ec87b4955ac6e35be4af06cc014a486063092a82250f0d4e81a60bd225",
+  "north": "ea2abd686b5df2db3e2ab729e122336f5931ded6a6db8f9a6633bc75ff68e815",
+  "assembled_1": "48e70292e5d66251bc235f056b418ca856cbe133e36eefebdda5089db635ea0f"
+ }
+}

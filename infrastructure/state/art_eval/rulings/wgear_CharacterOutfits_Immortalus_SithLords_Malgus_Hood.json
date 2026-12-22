@@ -1,6 +1,6 @@
 {
  "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood",
  "pick": "r3",
- "ruling": "{\"pick\":\"r3\",\"why\":\"The broad hood and solid cheek-to-cheek rebreather read clearly as Malgus\u2019 masked hood at RimWorld size, with consistent views and stronger detail than the old art.\"}",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"It preserves Malgus\u2019 heavy hood and rebreather silhouette while replacing the old nose cutout with solid steel, leaving only a narrow eye opening that reads clearly at RimWorld size.\"}",
  "judge": "gpt_consult.py --kind art"
 }

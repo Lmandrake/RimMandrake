@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Republic_trooper_TSF_Helmet",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"It preserves the streamlined Republic security silhouette, improves the old helmet\u2019s broken lower corners, and has consistent front, side, and rear views that read clearly at RimWorld size.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

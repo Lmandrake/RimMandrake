@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Rebel_PaoHat_PaoHat_Goggles",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"The fuller padding, cleaner contours, and stronger shading read as a durable armorweave hat with goggles, with consistent views and better clarity than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

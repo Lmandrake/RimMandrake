@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_jdsa_EE_3_Carbine_Rifle_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_jdsa_EE_3_Carbine_Rifle",
+  "prompt": "A RimWorld weapon sprite: an EE-3 carbine rifle with a short finned barrel, a slim receiver, a large tubular scope mounted above and a curved skeletal shoulder stock, finished in dark gunmetal. The whole weapon alone, seen exactly from its side as a flat side elevation, aimed straight at the right edge of the canvas, with the muzzle at the right and the stock end at the left. The weapon is perfectly level. The barrel axis and the scope axis are both exactly horizontal, parallel to each other and to the top and bottom edges of the canvas. The muzzle tip sits at exactly the same height as the rear of the barrel line inside the receiver, and the front lens of the scope sits at exactly the same height as its rear eyepiece. The top of the receiver runs level from left to right, and only the curved stock and the grip drop below that level axis. The weapon fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0626_4",
+  "module": "ranged",
+  "target_texpath": "Things/Weapons/EE-3_Carbine_Rifle"
+ }
+]

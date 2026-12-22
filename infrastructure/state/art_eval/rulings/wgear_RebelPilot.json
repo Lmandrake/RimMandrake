@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_RebelPilot",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"The vented chest pack and hose clearly read as flight-suit life support at pawn size, with consistent harness proportions across views and cleaner, more readable forms than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

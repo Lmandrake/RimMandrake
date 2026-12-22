@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Republic_trooper_Helmet",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"It preserves the bright centre stripe, consistent shell values and matching views while giving the face opening a continuous rim that reads clearly at RimWorld size.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

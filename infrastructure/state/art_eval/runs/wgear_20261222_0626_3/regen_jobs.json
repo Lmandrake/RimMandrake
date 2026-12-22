@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Undersuits_rebel_camo2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_rebel_camo2",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a two-piece field outfit made of a round-necked camouflage field shirt tucked into plain pale trousers, joined at a leather belt. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. The garment reads as three clearly separate horizontal parts. The upper two thirds, down to the waist, is the field shirt: light-to-mid grey cloth mottled all over with small leafy camouflage patches in mid-grey. At the waist a broad leather belt in darker grey, with a small buckle at the front, runs straight across the whole width. The bottom third, below the belt, is the hip section of the trousers: smooth, plain, solid near-white fabric, clearly lighter than the shirt, with soft shading only, a short centre seam running down from the belt in the front and rear views and a short side seam in the side view. The pale trousers against the darker mottled shirt are obvious at a very small size. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. From the front and the side the dark inside of the collar shows at the neck; from behind the collar is a closed band that shows only its outer face. Painted in neutral greyscale values only, pale overall with soft mid-grey shading, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette and the parts, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0626_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/Undersuits/rebel_camo2/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Undersuits_trendy_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_trendy",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a dark fashionable jacket closed with one broad pale diagonal band, a neat belt. The pale band is a single sash that passes over the wearer's right shoulder and runs down to the wearer's left side at the belt, and it stays on that same shoulder as the body turns. Front view, chest toward the viewer: the band starts at the shoulder on the picture's left and runs diagonally down to the belt on the picture's right, a '\\' slant. Rear view, seen from behind: the band starts at the shoulder on the picture's right and runs diagonally down to the belt on the picture's left, a '/' slant. The front and rear views therefore show opposite slants. Side view showing the wearer's right side, chest toward the picture's right: the band crosses over the near shoulder and slopes down toward the chest. The jacket is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. In the front and side views the dark inside of the collar shows at the neck; in the rear view the collar is a closed rim that shows only its outer face. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0626_3",
+  "module": "garment",
+  "target_texpath": "SWApparel/Undersuits/trendy/Apparel"
+ },
+ {
+  "id": "arteval_wgear_headwrap_maskedheadwrap_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_headwrap_maskedheadwrap",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a head wrapping of wound linen cloth that covers the crown, back of the head, cheeks, nose, mouth and chin, and is open at the eyes. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The picture consists of the cloth alone on a transparent background, and the eye opening shows clean, empty transparency through it; the game draws the wearer underneath.\n\nThe eyes of the wearer sit low on this head shape, about two thirds of the way down from the crown to the bottom of the wrap, and the eye opening is placed at exactly that height in both the front view and the side view. The forehead wrapping is therefore deep, reaching from the crown down to just above the eyes.\n\nFront view, eyes toward the viewer: one single wide horizontal eye slit, centred two thirds of the way down, tall enough to show both whole eyes. Unbroken wound linen covers the nose, cheeks, mouth and chin below it.\n\nSide view, facing right: one single short horizontal eye slit at the front edge of the face, centred two thirds of the way down from the crown, at the same height as in the front view. The slit is about a fifth of the head's height tall and reaches back about a quarter of the head's width, so the whole eye sits inside this one opening. It is one continuous, clean-edged gap. Above it, wound linen covers the brow and forehead. Below it, broad bands of linen cover the cheek, nose, mouth and chin as one solid, continuous surface, fully opaque all the way to the front edge. Everywhere else the side view is closed cloth.\n\nRear view, seen from behind: a fully closed, rounded surface of wound linen bands.\n\nPainted in neutral greyscale values only, the linen pale and near-white with soft mid-grey shading, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the diagonal overlapping folds, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0626_3",
+  "module": "headgear",
+  "target_texpath": "SWApparel/headwrap/maskedheadwrap"
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Helmets_MilitaryHelmet",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Helmets_MilitaryHelmet_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Helmets_MilitaryHelmet.json",
+ "pictures": {
+  "east.png": "32eaacfbe6e53238971e7f2c06103be80bfa0b83dab01818aaad8a103f9f25e5",
+  "north.png": "c99756559a07fe036f8360c4ca437d01df609ed56b93e336194bf011ea1185b0",
+  "south.png": "484fca3a625aba265ebe24bd20bad6b38709647a3b1c68ed5d9e084d53d43676"
+ }
+}

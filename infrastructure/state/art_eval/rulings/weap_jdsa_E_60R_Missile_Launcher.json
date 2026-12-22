@@ -1,0 +1,6 @@
+{
+ "subject": "weap_jdsa_E_60R_Missile_Launcher",
+ "pick": "keep",
+ "ruling": "no drawn round passes the size gate",
+ "judge": "gpt_consult.py --kind art"
+}

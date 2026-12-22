@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Rebel_PaoHat",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Rebel_PaoHat_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Rebel_PaoHat.json",
+ "pictures": {
+  "east.png": "c3077dac8707ff4b95c445e5d7260b1b044de5eaa6be4dc03bf293ea30ba5767",
+  "north.png": "4504be798869a9a4ad196aff0e189830c3482bd2b8dc2256c3217bdc1eaa025a",
+  "south.png": "01d553eed73b83a8162f5c54c1cb1cf1c42f5ec2fe677d356fe0bb62031de8be"
+ }
+}

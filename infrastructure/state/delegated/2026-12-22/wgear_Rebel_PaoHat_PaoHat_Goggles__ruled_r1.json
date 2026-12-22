@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Rebel_PaoHat_PaoHat_Goggles",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Rebel_PaoHat_PaoHat_Goggles_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Rebel_PaoHat_PaoHat_Goggles.json",
+ "pictures": {
+  "east.png": "2b02486b68012d42661de867c120da72f1511f06318c96d6b78a144b3557436d",
+  "north.png": "9587393a8c0e2a3bdc55a5e7e409a072dc34ad68bb36d63baa1ba56dfab067f7",
+  "south.png": "3e8e0e73acc6f1cdac970c0989c279f2cbeacf129e07db38e4eb993312d0d6b5"
+ }
+}

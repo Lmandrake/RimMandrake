@@ -4,8 +4,8 @@
  "artpipe_job": "wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood_v3",
  "ruling": "infrastructure/state/art_eval/rulings/wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood.json",
  "pictures": {
-  "east.png": "f7c29ed1777fdcf35c0ee8b7c84530549481b875f89d40038cc140110a0509ee",
-  "north.png": "b634ee823a34ab590eaba25f3cffa17650a76bd778de009dd3cbd1d03838f3a2",
-  "south.png": "8c4d262edb0900447250e1e07d02e6e5130161e0c8d43182101eaed1cdd3c6e7"
+  "east.png": "c996d04396c4a6c08ae5ab0f13304235eeb2a9c36de2420422b6af976f42347e",
+  "north.png": "1fa6956f7e25e57153358e0675e49cd9233f77ec17ba90c3f2110517b26e5ca1",
+  "south.png": "d65e8bde5119d5c7b60089000d8aa987f5ec6d77a6db70064e0f4f60dcb13710"
  }
 }

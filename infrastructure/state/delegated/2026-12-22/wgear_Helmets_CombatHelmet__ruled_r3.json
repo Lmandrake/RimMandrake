@@ -4,8 +4,8 @@
  "artpipe_job": "wgear_Helmets_CombatHelmet_v3",
  "ruling": "infrastructure/state/art_eval/rulings/wgear_Helmets_CombatHelmet.json",
  "pictures": {
-  "east.png": "58c9668714df41e3bef79c9a56563fb561615c23f2db667f64b687b7408edf97",
+  "east.png": "7a4b5474044d1a1f34671c7579c4d630055ff2b9b102bd59f0d7f6379822de1f",
   "north.png": "e4afe3a598ac8036fd6fbde8ff302953cfeb4a5178d9810205ac903e1b3b1e4b",
-  "south.png": "e509d0c1d93de49c5ed08294992ef18674c87b05eafdc6c6cfe1aed6c074523a"
+  "south.png": "021f1fc3e2929ad217e28bb02314d020bcdeae51d80f773ade60c452440a7534"
  }
 }
