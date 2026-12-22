@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1797928527.3621001,
+ "last_act_at": 1797961691.579242,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -141,10 +141,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1282,
+ "rev": 1283,
  "schema": 1,
- "sent_at": 1797928838.140244,
- "sent_at_utc": "2026-12-22T08:40:38Z",
+ "sent_at": 1797962151.5757995,
+ "sent_at_utc": "2026-12-22T17:55:51Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -252,7 +252,7 @@
     "why": "no reason given"
    }
   ],
-  "account_plan.rev": 64,
+  "account_plan.rev": 65,
   "account_plan.steps": [
    {
     "ends": "2026-11-27T16:00:00-08:00",
@@ -268,6 +268,13 @@
     "name": "lukas",
     "use": "lukas",
     "why": "from switching_plan.json (standing)"
+   },
+   {
+    "ends_at_reset_of": "steven",
+    "from": "2026-12-22T09:48:11-08:00",
+    "leave": 100,
+    "name": "steven.T65",
+    "use": "steven"
    },
    {
     "ends_at_reset_of": "steven",
