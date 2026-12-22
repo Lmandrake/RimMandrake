@@ -256,6 +256,12 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   SteveDesktop stayed on the finished account with no run and three games without a driver until a hand switch at
   10:34, which went at once. Red: one switch asked in 10 min. Green: the pass of 10:30 asks again, and once the machine
   is on the account it was switched to, its notice refuses nothing.
+- **a_switch_is_recorded_only_after_its_login_is_read_back.** After the pass's switch of another machine,
+  `account_plan_machines.machine_readback` reads that machine's login and route, and `account_plan.switch_record` writes
+  "switched to X" only when the login read back is X. A switch that moved only the route says "route set to X" and
+  names the login that stays; a read-back that failed says NOT READ BACK; a read-back with neither on X is a failed
+  switch, asked again. Red (2026-12-21, 14:00 PST): the record and `./acct status` said "switched to lukas" for
+  SteveDesktop while its login and both Fleet windows stayed on system at 1% left.
 - **status_on_a_following_machine_says_its_notice.** On a machine that follows another (`follows.json` beside its
   notice), `./acct status` prints the launch gate's answer from that notice as its NOW line; its own decision from its
   own readings follows as a HERE line that says it is not the plan's decision. Red (2026-12-14, 10:35 AM PST):
