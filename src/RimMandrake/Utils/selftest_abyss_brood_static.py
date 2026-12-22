@@ -71,6 +71,9 @@ BREAKS = [
      "public const float EggWeight = 0.35f;", "public const float EggWeight = 0.05f;"),
     ("dragon in a C# string", "Source/RM_BroodEgg.cs",
      '"The summing has imprinted"', '"The dragon has imprinted"'),
+    ("egg pickup gated behind 250-tick interval", "Source/RM_BroodEgg.cs",
+     "            if (!parent.IsHashIntervalTick(Interval))\n            {",
+     "            if (!parent.IsHashIntervalTick(Interval)) return;\n            if (false)\n            {"),
 ]
 
 

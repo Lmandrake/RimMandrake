@@ -136,6 +136,39 @@ namespace RimMandrake.Abyss
         }
     }
 
+    // ── the egg: theft and return ─────────────────────────────────────────────
+    public enum EggTheftEvent { None = 0, Stolen = 1, Returned = 2 }
+
+    public static class BroodEggTheftLogic
+    {
+        /// <summary>Decides egg theft/return on a tick of an egg belonging to a lair.
+        /// Pickup by a player pawn (<paramref name="heldByPlayer"/>) must register on EVERY tick
+        /// (not only on the 250-tick interval), so a short haul on the lair map between interval
+        /// ticks never bypasses theft detection. Off-map travel (<paramref name="away"/>) and
+        /// return-to-coils (<paramref name="returnedNearMother"/>) are evaluated on interval ticks.</summary>
+        public static EggTheftEvent Step(bool isIntervalTick, bool hasLair, bool heldByPlayer, bool away,
+            bool returnedNearMother, ref bool stolen)
+        {
+            if (!stolen && hasLair && heldByPlayer)
+            {
+                stolen = true;
+                return EggTheftEvent.Stolen;
+            }
+            if (!isIntervalTick) return EggTheftEvent.None;
+            if (!stolen && hasLair && away)
+            {
+                stolen = true;
+                return EggTheftEvent.Stolen;
+            }
+            if (stolen && !heldByPlayer && returnedNearMother)
+            {
+                stolen = false;
+                return EggTheftEvent.Returned;
+            }
+            return EggTheftEvent.None;
+        }
+    }
+
     // ── the egg: will it imprint? ─────────────────────────────────────────────
     public enum ImprintResult { Bonded, WildNoBone, WildNotPlayers }
 

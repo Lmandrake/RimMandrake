@@ -34,6 +34,7 @@ namespace RimMandrake.Abyss.BroodSelfTest
             DecayFloor();
             Rearm();
             EggRefund();
+            EggTheft();
             Imprint();
             ShipFit();
             Spread();
@@ -152,6 +153,52 @@ namespace RimMandrake.Abyss.BroodSelfTest
             Check(Near(w.pressure, 0.07f), "returning the egg refunds 80%");
             w.Add(-5f);
             Check(w.pressure == 0f, "pressure never goes negative");
+        }
+
+        private static void EggTheft()
+        {
+            // Short haul on the lair map entirely between two 250-tick interval samples:
+            // picked up on tick 10, carried until tick 160, dropped on gravship on lair map (away=false, nearMother=false).
+            var w = new BroodWakeLogic { threshold = 1f };
+            bool stolen = false;
+            int stolenEvents = 0;
+            for (int tick = 1; tick <= 250; tick++)
+            {
+                bool interval = (tick % 250) == 0;
+                bool held = tick >= 10 && tick < 160;
+                EggTheftEvent ev = BroodEggTheftLogic.Step(interval, true, held, false, false, ref stolen);
+                if (ev == EggTheftEvent.Stolen)
+                {
+                    stolenEvents++;
+                    w.Add(BroodWakeLogic.EggWeight);
+                }
+            }
+            Check(stolen && stolenEvents == 1, "short haul between interval ticks triggers theft exactly once");
+            Check(Near(w.pressure, BroodWakeLogic.EggWeight), "short haul feeds the brood-mother wake meter");
+            Check(BroodImprintLogic.Decide(stolen, true, true) == ImprintResult.Bonded,
+                "egg hauled onto gravship on lair map still counts as player's and bonds with a great bone");
+
+            // Dropping the egg back against her coils refunds 80% on the next interval tick, and a second short pickup steals it again.
+            EggTheftEvent retNonInterval = BroodEggTheftLogic.Step(false, true, false, false, true, ref stolen);
+            Check(retNonInterval == EggTheftEvent.None && stolen, "return is evaluated on interval ticks");
+            EggTheftEvent retHeld = BroodEggTheftLogic.Step(true, true, true, false, true, ref stolen);
+            Check(retHeld == EggTheftEvent.None && stolen, "held egg is never treated as returned");
+            EggTheftEvent ret = BroodEggTheftLogic.Step(true, true, false, false, true, ref stolen);
+            Check(ret == EggTheftEvent.Returned && !stolen, "egg placed back near mother refunds and clears stolen");
+            EggTheftEvent reStolen = BroodEggTheftLogic.Step(false, true, true, false, false, ref stolen);
+            Check(reStolen == EggTheftEvent.Stolen && stolen, "second pickup after return triggers theft immediately");
+
+            // Leaving the lair map without being held by a pawn still registers theft on the interval tick.
+            bool awayStolen = false;
+            Check(BroodEggTheftLogic.Step(true, true, false, true, false, ref awayStolen) == EggTheftEvent.Stolen && awayStolen,
+                "egg taken off lair map registers stolen on interval tick");
+
+            // Egg with no lair (lairMapId < 0) never triggers theft or return.
+            bool noLairStolen = false;
+            Check(BroodEggTheftLogic.Step(false, false, true, false, false, ref noLairStolen) == EggTheftEvent.None && !noLairStolen,
+                "egg without lair never marks stolen on pickup");
+            Check(BroodEggTheftLogic.Step(true, false, true, true, false, ref noLairStolen) == EggTheftEvent.None && !noLairStolen,
+                "egg without lair never marks stolen on interval tick");
         }
 
         private static void Imprint()

@@ -731,6 +731,19 @@ def brood_check():
     for fn in ("RM_BroodWakeLogic.cs", "RM_BroodLair.cs", "RM_BroodEgg.cs", "RM_ShipWreck.cs"):
         if 'Compile Include="%s"' % fn not in proj:
             bad.append("%s not in csproj" % fn)
+    # 10. egg pickup theft must be checked on every tick, not gated behind the 250-tick interval
+    egg_cs = open(os.path.join(src, "RM_BroodEgg.cs")).read()
+    m_tick = re.search(r"class RM_CompSummEgg.*?public override void CompTick\(\)(.*?)private bool GreatBoneAboard", egg_cs, re.S)
+    if m_tick is None:
+        bad.append("could not locate RM_CompSummEgg.CompTick() in RM_BroodEgg.cs")
+    else:
+        tick_body = re.sub(r"//[^\n]*", "", m_tick.group(1))
+        if "BroodEggTheftLogic.Step(" not in tick_body:
+            bad.append("RM_CompSummEgg.CompTick() does not delegate theft/return to BroodEggTheftLogic.Step")
+        m_ret = re.search(r"\breturn\s*;", tick_body)
+        m_held = re.search(r"\bHeldByPlayer\s*\(\s*\)", tick_body)
+        if m_held is None or (m_ret is not None and m_ret.start() < m_held.start()):
+            bad.append("RM_CompSummEgg.CompTick() returns before checking HeldByPlayer() (short hauls bypass egg theft)")
     return bad
 
 

@@ -60,7 +60,16 @@ namespace RimMandrake.Abyss
         public override void CompTick()
         {
             base.CompTick();
-            if (!parent.IsHashIntervalTick(Interval)) return;
+            if (!parent.IsHashIntervalTick(Interval))
+            {
+                if (!stolen && lairMapId >= 0
+                    && BroodEggTheftLogic.Step(false, true, HeldByPlayer(), false, false, ref stolen) == EggTheftEvent.Stolen)
+                {
+                    Map lairNow = LairMap();
+                    (lairNow != null ? RM_MapComponent_BroodWake.For(lairNow) : null)?.Notify(BroodWakeLogic.EggWeight, "an egg was taken");
+                }
+                return;
+            }
 
             Map here = parent.MapHeld;
             Map lair = LairMap();
@@ -68,15 +77,15 @@ namespace RimMandrake.Abyss
 
             // theft and return
             bool away = lair == null || here != lair;
-            if (!stolen && lairMapId >= 0 && (HeldByPlayer() || away))
+            bool nearMother = wake != null && here == lair && parent.Spawned && wake.motherCell.IsValid
+                              && parent.Position.InHorDistOf(wake.motherCell, Props.returnRadius);
+            EggTheftEvent ev = BroodEggTheftLogic.Step(true, lairMapId >= 0, HeldByPlayer(), away, nearMother, ref stolen);
+            if (ev == EggTheftEvent.Stolen)
             {
-                stolen = true;
                 wake?.Notify(BroodWakeLogic.EggWeight, "an egg was taken");
             }
-            else if (stolen && wake != null && here == lair && parent.Spawned && wake.motherCell.IsValid
-                     && parent.Position.InHorDistOf(wake.motherCell, Props.returnRadius))
+            else if (ev == EggTheftEvent.Returned)
             {
-                stolen = false;
                 wake.Notify(-BroodWakeLogic.EggWeight * BroodWakeLogic.EggReturnRefund, "the egg came back");
                 Messages.Message("The egg is back against her coils. The brood-mother settles.", parent, MessageTypeDefOf.PositiveEvent);
             }
