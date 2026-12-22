@@ -1767,9 +1767,9 @@ def glass_chain(t):
                 or "<li>RM_SolarOvenCrest</li>" not in gp:
             _fail("the solar ovens are not added to DoBillsCook: no cook could ever take their bills")
         mod = rd("Source", "RM_GlassChainMod.cs")
-        for need in ("kraytLensEnabled", "glassGogglesEnabled", "get_AvailableNow", "PropertyGetter",
-                     "RSW_GrindKraytLens", "RM_SunGogglesGlass"):
-            if need not in mod and need != "get_AvailableNow":
+        for need in ("kraytLensEnabled", "glassGogglesEnabled", "AvailableNow", "PropertyGetter",
+                     "RSW_GrindKraytLens", "Make_RM_SunGogglesGlass"):
+            if need not in mod:
                 _fail("RM_GlassChainMod.cs does not carry %s" % need)
 
     with _comp(t, "glass_remainder_defs_live"):
@@ -2091,7 +2091,16 @@ def water_chain(t):
             if not still:
                 _unmeasured(t, "the wringing still did not stand after spawn_batch")
             sx, sz = still[0]["x"], still[0]["z"]
+            _settle_shade(t)
             t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d" % (EGG, sx, sz))
+            t.wait_ticks(300)
+            _, lines = _inspect(t, still[0]["id"])
+            txt = " | ".join(str(ln) for ln in lines)
+            if "sun is too low" in txt or "Not working: no sun" in txt:
+                _unmeasured(t, "the site's sun is too low for the wringing still (%s)" % txt[:120])
+            pm = re.search(r"Distilling [^:]+: (\d+)% \(rate x([0-9.]+)", txt)
+            if not pm or int(pm.group(1)) <= 0 or float(pm.group(2)) <= 0.0:
+                _fail("wringing still did not advance distillation progress in open sun over 300 ticks: %s" % txt)
             r = t.bridge_call("jawa/static_call", type=NS + "RM_SolarStillProof", method="ProofStillCycle",
                               args="%d,%d" % (sx, sz))
             res = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
@@ -2106,6 +2115,9 @@ def water_chain(t):
             if made != int(kv.get("litres", "-1")):
                 _fail("one still cycle should leave %s litres beside the still, the map holds %d: %s"
                       % (kv.get("litres"), made, res))
+            eggs_left = _count(t, EGG, "%d,%d,6,6" % (sx - 3, sz - 3))
+            if eggs_left != 0:
+                _fail("one still cycle left %d %s unconsumed in the still: %s" % (eggs_left, EGG, res))
 
 
 # ----------------------------------------------------------------------------- chain: skeletons

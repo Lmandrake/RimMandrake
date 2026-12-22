@@ -35,10 +35,11 @@ namespace RimMandrake.Stillsand
         public static bool glassGogglesEnabled = true;
 
         // Recipes the Mod Settings can hide. Read by the RecipeDef.AvailableNow postfix below.
+        // HatMakeableBase's recipeMaker generates Make_<ThingDef>, so RM_SunGogglesGlass's recipe is Make_RM_SunGogglesGlass.
         public static bool RecipeHidden(string defName)
         {
             if (defName == "RSW_GrindKraytLens") return !kraytLensEnabled;
-            if (defName == "RM_SunGogglesGlass") return !glassGogglesEnabled;
+            if (defName == "Make_RM_SunGogglesGlass" || defName == "RM_SunGogglesGlass") return !glassGogglesEnabled;
             return false;
         }
 

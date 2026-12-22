@@ -51,6 +51,13 @@ def make_ext(brk):
             off = on if "hoard_ungated" in brk else "none"
             return {"success": True, "result": "hoarder=RSW_ScrapNestBird nest=RSW_ScrapNest scrap=ComponentIndustrial "
                                                "on=%s off=%s" % (on, off)}
+        if m == "ProofBrineTank":
+            if "tank_wrong_ticker" in brk:
+                return {"success": True, "result": "ERROR RSW_TaozinBrineTank tickerType is Never, expected Rare"}
+            off_jars = "1" if "tank_off_works" in brk else "0"
+            pale = "False" if "tank_no_pale" in brk else "True"
+            return {"success": True, "result": "accepted=True off_jars=%s off_brine=3 off_pale=False "
+                                               "jars=2 brine=1 pale=%s alternate=0" % (off_jars, pale)}
         raise RuntimeError("mock: unknown method %s" % m)
     return ext
 
@@ -58,6 +65,7 @@ def make_ext(brk):
 def run(brk=()):
     suite = Suite("SWBestiaryBeasts")
     suite.chain("scrap_hoarder_carries_to_its_nest")(V.scrap_hoarder_carries_to_its_nest)
+    suite.chain("taozin_brine_tank_infuses_and_whitens")(V.taozin_brine_tank_infuses_and_whitens)
     game = MockGame()
     game.ext = make_ext(set(brk))
     s = FastSession(transport=MockTransport(game), strict=False)
@@ -74,15 +82,27 @@ def main():
     check("the proof calls the SHIPPED giver (subclass + TryGiveJob), not a copy",
           re.search(r"class HoardProbe : JobGiver_HoardScrap", src) and src.count("TryGiveJob(p)") == 1)
     check("the toggle is restored in a finally", "RSW_BeastMechanicsSettings.scrapHoardingEnabled = was;" in src)
+    check("ProofBrineTank verifies tankDef.tickerType == TickerType.Rare before calling TickRare()",
+          "tankDef.tickerType != TickerType.Rare" in src)
+    tank_xml = open(os.path.join(HERE, "Defs", "TaozinBrineTank", "RSW_TaozinBrineTank.xml"), encoding="utf-8").read()
+    check("RSW_TaozinBrineTank.xml sets <tickerType>Rare</tickerType>",
+          "<tickerType>Rare</tickerType>" in tank_xml)
 
     HOARD = "a_rested_hoarder_takes_scrap_to_its_nest"
+    TANK_OFF = "tank_switch_off_does_nothing"
+    TANK_ON = "tank_fills_jars_and_whitens_grub"
     got = run()
-    check("clean: PASS", got == {HOARD: "PASS"}, got)
+    check("clean: PASS", got == {HOARD: "PASS", TANK_OFF: "PASS", TANK_ON: "PASS"}, got)
     for brk in ("hoard_wrong_nest", "hoard_ungated"):
         got = run((brk,))
-        check("break %-16s reddens %s" % (brk, HOARD), got == {HOARD: "FAIL"}, got)
+        check("break %-18s reddens %s" % (brk, HOARD), got.get(HOARD) == "FAIL" and got.get(TANK_OFF) == "PASS", got)
+    for brk in ("tank_wrong_ticker", "tank_off_works"):
+        got = run((brk,))
+        check("break %-18s reddens %s" % (brk, TANK_OFF), got.get(TANK_OFF) == "FAIL" and got.get(HOARD) == "PASS", got)
+    got = run(("tank_no_pale",))
+    check("break %-18s reddens %s" % ("tank_no_pale", TANK_ON), got.get(TANK_ON) == "FAIL" and got.get(HOARD) == "PASS", got)
     got = run(("stale",))
-    check("break stale DLL (no method) reddens it", got == {HOARD: "FAIL"}, got)
+    check("break stale DLL (no method) reddens both proofs", got.get(HOARD) == "FAIL" and got.get(TANK_OFF) == "FAIL", got)
 
     if FAILS:
         print("\n%d SWBestiary selftest(s) FAILED" % len(FAILS))

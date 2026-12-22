@@ -122,6 +122,10 @@ namespace RimMandrake.StarWars.SWBestiary
             {
                 return "ERROR missing map/RSW_TaozinBrineTank/RSW_TaozinGrub/RM_RawSalt (tank needs mandrake.rsw.cuisine + the common salt)";
             }
+            if (tankDef.tickerType != TickerType.Rare)
+            {
+                return "ERROR RSW_TaozinBrineTank tickerType is " + tankDef.tickerType + ", expected Rare";
+            }
             ThingDef output = tankDef.GetModExtension<RSW_BrineTankExtension>()?.output;
             if (!CellFinder.TryFindRandomCellNear(map.Center, map, 40, c => GenSpawn.CanSpawnAt(tankDef, c, map) && c.Standable(map)
                     && c.GetFirstItem(map) == null && c.GetEdifice(map) == null

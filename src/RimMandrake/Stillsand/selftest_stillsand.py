@@ -226,6 +226,11 @@ class Fake(object):
             if on and due and "no_skeleton" not in b:
                 del self.things[c["id"]]
                 self.new(c["race"] + "Skeleton", c["x"], c["z"])
+        # solar/wringing still rare-tick distillation progress
+        if self.ticks // 250 != (self.ticks - d) // 250 and "still_no_tick" not in b and "still_zero_rate" not in b:
+            for st in self.of("RM_WringingStill"):
+                if any(t["def"] == V.EGG and (t["x"], t["z"]) == (st["x"], st["z"]) for t in self.things.values()):
+                    st["progress"] = min(0.99, st.get("progress", 0.0) + 250.0 / 6000.0)
         # zuurrik poll
         if self.ticks // 600 != (self.ticks - d) // 600:
             self.zuurrik_poll()
@@ -620,7 +625,8 @@ class Fake(object):
             egg = [i for i, t in self.things.items() if t["def"] == V.EGG and (t["x"], t["z"]) == (x, z)]
             if not egg or "still_no_feed" in self.b:
                 return {"success": True, "result": "CYCLE ran=False feed=none still=T0"}
-            del self.things[egg[0]]
+            if "still_keeps_egg" not in self.b:
+                del self.things[egg[0]]
             if "still_dry" not in self.b:
                 self.new("RM_StilledWater", x + 1, z, stackCount=2)
             return {"success": True, "result": "CYCLE ran=True feed=%s units=1 litres=2 water=RM_StilledWater still=T0" % V.EGG}
@@ -898,6 +904,12 @@ class Fake(object):
                 lines = ["Idle."]
             else:
                 lines = ["Sun: 77% (work speed x77%)"]
+        elif t["def"] == "RM_WringingStill":
+            pct = int(round(t.get("progress", 0.0) * 100))
+            if "still_zero_rate" in self.b:
+                lines = ["Sun: 77%", "Distilling unfertilized guzzka egg: %d%% (no sun)" % pct]
+            else:
+                lines = ["Sun: 77%", "Distilling unfertilized guzzka egg: %d%% (rate x0.94)" % pct]
         return {"success": True, "things": [{"id": t["id"], "label": t["def"], "inspect": lines}]}
 
     def t_thing_stats(self, thing=None, stats=None, **k):
@@ -958,6 +970,9 @@ BREAKS = {
     "drift_no_yield": ["glass.drift_clear_drops_glass_sand"],
     "still_no_feed": ["water.wringing_still_makes_water"],
     "still_dry": ["water.wringing_still_makes_water"],
+    "still_no_tick": ["water.wringing_still_makes_water"],
+    "still_zero_rate": ["water.wringing_still_makes_water"],
+    "still_keeps_egg": ["water.wringing_still_makes_water"],
     "regen_keeps_biome": ["site.site_stillsand_map"],
     "no_cave_log": ["site.site_cave_logged", "caves.gen_toggles_off_no_cave_no_skeleton"][:1],
     "skeleton_overcap": ["site.skeleton_gen_within_cap"],
