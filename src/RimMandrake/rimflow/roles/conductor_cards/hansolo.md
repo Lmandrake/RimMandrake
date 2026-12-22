@@ -46,9 +46,8 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 - All runs: `~/hansolo/harness/fleet.py --text`. One run: `~/hansolo/harness/now.py --text <run>`.
 - Start or stop: `fleet.py start|stop <machine> <run>`; here `harness/stop_run.sh runs/<run>` (after the session).
 - Tell a run something: write the user's words, word for word, to `runs/<run>/inbox/<UTC stamp>_<name>.md`.
-  Write it on the machine that `fleet.py --text` names for the run, and start the run again when it is DONE (move `DONE` into
-  `outbox/` first): a note in the other machine's clone, or in a finished run, is read by nobody (FlowWorks, 2026-12-22).
-  Enforcement: none, the inbox is a plain folder that any hand can write.
+  Write it on the run's own machine (`fleet.py --text`). For a DONE run, move `DONE` to `outbox/`
+  and start it. Enforcement: none, any hand can write an inbox.
 - Walk: run `walk.py status <run>`, then `walk.py begin <run> --words "..."`, then
   `walk.py end <run> --verdict "<exact words>" --missed "<what the review missed>"`.
 - A walk made on Guardian: `~/hansolo/harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
@@ -70,8 +69,6 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 
 ## Learned
 
-- Walks, not reviews, are the bottleneck.
-- A game that a review holds shows its scene, not a walk.
 - Read `hansolo_steward.md` before a review or fix pass. To end a run after its phase:
   `fleet.py stop <machine> <run>`.
 - 2026-12-19: `walk.py begin` on a stopped game loads nothing later. Launch with `game_instance.py launch <Game> --wait
