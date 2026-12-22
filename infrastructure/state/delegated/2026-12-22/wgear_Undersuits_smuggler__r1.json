@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4015764
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_smuggler",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "efba2212d8b4e12106d769f0045666d67906d671a190c16c18304e2038b27d06",
+  "east.png": "89af9e358097d2f5ed328918bb4c665d6144909937121657a307fcfdf9d16b89",
+  "north.png": "6c0267a228b084fe4bbba0b74293e16bf485a5c4b2642ef0d5b8d82f2a9fd261",
+  "assembled_1.png": "1b406c1869fe8d63609dc5f700dcd127054f436e8f5b53b3e44b8f1988305f2e",
+  "facings.png": "f94e51a5748ed53d87f4889997867ea3cc3aaaa9de37ad209930c4cd461e6293"
+ },
+ "source_sha256": {
+  "south": "efba2212d8b4e12106d769f0045666d67906d671a190c16c18304e2038b27d06",
+  "east": "89af9e358097d2f5ed328918bb4c665d6144909937121657a307fcfdf9d16b89",
+  "north": "6c0267a228b084fe4bbba0b74293e16bf485a5c4b2642ef0d5b8d82f2a9fd261",
+  "assembled_1": "1b406c1869fe8d63609dc5f700dcd127054f436e8f5b53b3e44b8f1988305f2e"
+ }
+}

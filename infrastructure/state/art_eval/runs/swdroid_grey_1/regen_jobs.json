@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_swdroid_kotor_AssaultMk1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_AssaultMk1",
+  "prompt": "A RimWorld droid sprite: a Mark I assault droid: a tall hunched war robot with a small narrow head with one round glowing lens thrust forward between high shoulders, long heavy arms hanging to its knees that end in blaster barrels, a long tapering armoured body, and strong backward-bent legs. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and nothing in its hands. It has the compact proportions of a RimWorld pawn: whatever head it has is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. The side view is a true flat side profile facing the screen's right, seen exactly from the droid's flank, with head, lens, chest, hips, knees and feet all turned the same way toward the right. In this side view the near shoulder and near arm lie over the middle of the torso and cover much of it, the far arm is mostly hidden behind the body, the far leg sits largely behind the near leg, and the chest plate is seen edge-on as a narrow pointed contour along the right side of the torso. The body is narrow from front to back, the hunched back curves along the left side, and the broad surface facing the viewer is the droid's near flank. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate free of hue, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_EAST_NOT_PROFILE, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_grey_1",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/AssaultMk1/AssaultMk1"
+ },
+ {
+  "id": "arteval_swdroid_kotor_DevWD_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_DevWD",
+  "prompt": "A RimWorld droid sprite: a devastator-class war droid: a heavy broad humanoid robot with a wide low domed helmet of a head, a dark visor band with two small glowing eyes, thick layered chest armour, heavy arms, a dark vented midriff and thick pillar legs with big square feet. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and nothing in its hands. It has the compact proportions of a RimWorld pawn: whatever head it has is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, soft light from the upper left. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate free of hue, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_grey_1",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/DevWD/DevWD_body"
+ }
+]

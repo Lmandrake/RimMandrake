@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4036202
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 43.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_apprentice",
+ "decision": "ESCALATE",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'DESC_MISS', 'LAYER_ORDER']; polish []",
+  "gpt regen: unsettled ['K3'], own blocking ['LAYER_ORDER']",
+  "still failing after 3 regen rounds \u2014 one line to the owner"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "4b9441a79aa47021a071a34af4f41900a76b9a0a8ba241c085dd1eaabe35c469",
+  "east.png": "4089815262a3b54eab89e5b033e33127f17fe9779e939e932bebbde2be1b640a",
+  "north.png": "1bec56adfab0b28ef833aad4df21ac21864e4ddbecee317f95c80767d3ce970d",
+  "assembled_1.png": "6c4084864a855ee9ee490b36e94c90e82fffd797825777d787ade1c2040b8e7f",
+  "facings.png": "150f2ef4ad5157e76f07a62dace95e97c942862a7c99cfbb433992fa1a2acad6"
+ },
+ "source_sha256": {
+  "south": "4b9441a79aa47021a071a34af4f41900a76b9a0a8ba241c085dd1eaabe35c469",
+  "east": "4089815262a3b54eab89e5b033e33127f17fe9779e939e932bebbde2be1b640a",
+  "north": "1bec56adfab0b28ef833aad4df21ac21864e4ddbecee317f95c80767d3ce970d",
+  "assembled_1": "6c4084864a855ee9ee490b36e94c90e82fffd797825777d787ade1c2040b8e7f"
+ }
+}

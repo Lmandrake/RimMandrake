@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Helmets_RebelHelmet_MilitaryHelmet_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Helmets_RebelHelmet_MilitaryHelmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: an infantry helmet with a deep brow, squared cheek pieces, round ear discs and a moulded breath mask over the nose and mouth, open at the eyes. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The single eye opening shows clean transparent background right through, and the game draws the wearer underneath. All the rest of the helmet is solid, fully opaque armour.\n\nEye opening placement: the dome and deep brow fill the upper half of the helmet, and the eye opening sits just below the halfway height, low enough and tall enough to frame both whole eyes in its middle. It is one clean, evenly shaped, crisp-edged slot with a moulded rim all the way round.\n\nFront view, eyes toward the viewer: one wide eye slot centred on both eyes. Its lower rim is a continuous raised edge that runs from one squared cheek plate, curves up over the nose of the breath mask, and carries on to the other cheek plate. The cheek plates and mask below the rim are whole and solid.\n\nSide view, in profile facing right: one eye gap near the front of the helmet, at the same height as in the front view, tall enough to show the whole eye. Its lower rim is one unbroken raised edge, and below it the cheek plate is a single continuous solid piece from the breath mask back to the round ear disc and down to the jaw.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface pure grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the plates, simplified detail that reads at small size, softly blended shading within each plate, clean well-defined edges around the eye opening, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0309_3",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Helmets/RebelHelmet/MilitaryHelmet"
+ },
+ {
+  "id": "arteval_wgear_Helmets_RepPilotHelmet_MilitaryHelmet_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Helmets_RepPilotHelmet_MilitaryHelmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a pilot's flak helmet with a rounded dome, round ear discs, squared cheek pieces and a deep flight visor worn fully lowered over the eyes. The visor is a tall, solid, opaque pane, about a third of the helmet's height, painted a clearly darker mid-grey than the dome with a soft glassy highlight, so it reads at once as eye protection in use. In the front view, eyes-side toward the viewer, the visor spans the whole width between the cheek pieces across the lower half of the helmet: its top edge sits just under the brow rim, its bottom edge reaches the middle of the cheek pieces, and it lies directly over the place where the invisible wearer's eyes are. Beneath the visor, the area for the nose, mouth and chin is open. In the side view the same deep visor wraps from the ear disc forward to the front edge of the helmet at eye height, its lower edge well below the middle of the helmet, covering the eye, with the lower face open beneath it. In the rear view, seen from behind, the back of the dome and the ear discs show. The helmet is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. Everything that is a person is empty transparent background: the opening below the visor shows clean through, with no face, no hair and no neck; the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0309_3",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Helmets/RepPilotHelmet/MilitaryHelmet"
+ }
+]

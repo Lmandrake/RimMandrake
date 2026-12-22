@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_swdroid_jds_ST_Super_Tactical_Droid_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_ST_Super_Tactical_Droid",
+  "prompt": "A RimWorld droid sprite: a super tactical droid: a tall athletic armoured humanoid robot with a small rounded head sitting low between high shoulder plates, a brow hood over a narrow faceted face, three small glowing amber eyes in a triangle, big domed shoulder joints, a broad flat chest plate with a ribbed breastbone, a narrow waist, and long thin jointed limbs, in blue-grey armour plates over pale grey joints, with a thin worn gold trim. Its feet are machine parts: each foot is a flat, hard-edged, splayed metal pad built from one or two broad angular wedge plates, in the same blue-grey armour as the shins, with a straight-cut front edge and a flat sole planted on the ground. Seen from every side, the feet are solid machined armour: from the front, two wide flat wedges spreading outward; from the side, a long low wedge, thickest at the ankle and tapering to a thin straight front edge; each upper surface is a smooth unbroken plate with crisp angular corners. The whole robot alone, from the top of its head to the soles of its foot plates, standing still with its arms at its sides and empty hands. It has the compact proportions of a RimWorld pawn: its head is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0309_1",
+  "module": "droid",
+  "target_texpath": "JDS/Things/ST_Super_Tactical_Droid"
+ },
+ {
+  "id": "arteval_swdroid_jds_T1_Tactical_Droid_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_T1_Tactical_Droid",
+  "prompt": "A RimWorld droid sprite: a T-series tactical droid, a gaunt boxy humanoid robot with a wide flat helmet-like head, two pale glowing horizontal slit eyes behind a visor, a short piston neck, square shoulder plates with round joint hubs, a dark ribbed grille filling its belly, a skirt of hip plates, and thin legs that flare at the shin.\n\nColour layout: the upper chest, from the base of the neck down to the belly grille, is one broad plain panel of weathered dark blue-grey worn metal, a single even field of colour, framed on both sides by the tan-bone shoulder plates. This dark blue-grey upper chest shows the same way in the front view and in the side view. Weathered tan-bone colour belongs to the face plate, the shoulder plates and the hip skirt. The rest of the body is dark blue-grey, joining the chest panel and the belly grille into one dark torso between the tan shoulders and the tan hips.\n\nThe whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: the head is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0309_1",
+  "module": "droid",
+  "target_texpath": "JDS/Things/T1_Tactical_Droid"
+ }
+]

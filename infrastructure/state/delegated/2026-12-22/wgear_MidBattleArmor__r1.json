@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 22.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39595199999999997
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 15.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_MidBattleArmor",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b4500019f8b7cb2638acc7563e3253d193a7666bf649f906251012e046278b6b",
+  "east.png": "334d78116ea2098209125ae332ead4332d2e3feed892b4f16912d8f6b0459093",
+  "north.png": "8fa4f6772559f206bd8d5374499228b88fb1c544beaa1b2c05b7da8bf9333954",
+  "assembled_1.png": "819c748f72b7ee9918095d7de270170782d5e362982827726cfa3779bdab911c",
+  "facings.png": "22d2d254a1f3f2c50b882d58454574d189109a94ba081de32422f471bf071b0a"
+ },
+ "source_sha256": {
+  "south": "b4500019f8b7cb2638acc7563e3253d193a7666bf649f906251012e046278b6b",
+  "east": "334d78116ea2098209125ae332ead4332d2e3feed892b4f16912d8f6b0459093",
+  "north": "8fa4f6772559f206bd8d5374499228b88fb1c544beaa1b2c05b7da8bf9333954",
+  "assembled_1": "819c748f72b7ee9918095d7de270170782d5e362982827726cfa3779bdab911c"
+ }
+}

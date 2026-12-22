@@ -3,17 +3,17 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 27.5,
+    "seconds": 27.8,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.4150676
+    "cost_usd": 0.414886
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 15.7
+    "seconds": 25.8
    }
   ]
  },
@@ -21,7 +21,7 @@
  "subject": "swdroid_kotor_GE3",
  "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['F_INCONSISTENT']; polish ['DROID_DRIFT', 'DROID_DRIFT']",
+  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish ['DROID_DRIFT', 'DROID_DRIFT']",
   "gpt strong_accept: unsettled [], own blocking []"
  ],
  "prompt_versions": {
@@ -55,18 +55,18 @@
   }
  },
  "image_sha256": {
-  "south.png": "fe21763690b549998a18f55deb0e690145117afce73c9fd96695fe2d0902415e",
-  "east.png": "3c3953b066beb480083db6ea0346f311dd45d7f263ca1ffbe5d30eb31e958942",
-  "north.png": "9900e721c5cce59d831958fda2f9e371fa9ae47ac050052d2d490a974e7b6eb0",
-  "assembled_1.png": "49ea79fe07d7a9d5f5102c85606380de9abb5a93d1852f3f58f700f9270f9e6c",
+  "south.png": "da10fe3fdf826f47569bc89183970dd16e3203033272b2ef99ffbebd049617d5",
+  "east.png": "128d21140d82fdfc37d4762451adf8816aa063049bd3d8f6679da371e30246f4",
+  "north.png": "434621357ba2b1c7de0cd5df1527b8220a140a8af8b21da523c7beba16cc6f80",
+  "assembled_1.png": "1a5315342509a3decdf9ec3da0644febeee7ef0a1067e609cc2775239f89c5b8",
   "canon_pictures.png": "27b057df4d9e51c9c7db5ecce9655d75e8ee245bcc0c0e03dfedecd1515ed844",
-  "facings.png": "ab82b1ae443dfe16c7a379cf530fbb31db821d1acbf8b00aadfacb06d07b488b"
+  "facings.png": "af24aa10b1cff289e42a8ecdbf4ba0603ee15bb040b7125f4cf20e176cc8df94"
  },
  "source_sha256": {
-  "south": "fe21763690b549998a18f55deb0e690145117afce73c9fd96695fe2d0902415e",
-  "east": "3c3953b066beb480083db6ea0346f311dd45d7f263ca1ffbe5d30eb31e958942",
-  "north": "9900e721c5cce59d831958fda2f9e371fa9ae47ac050052d2d490a974e7b6eb0",
-  "assembled_1": "49ea79fe07d7a9d5f5102c85606380de9abb5a93d1852f3f58f700f9270f9e6c",
+  "south": "da10fe3fdf826f47569bc89183970dd16e3203033272b2ef99ffbebd049617d5",
+  "east": "128d21140d82fdfc37d4762451adf8816aa063049bd3d8f6679da371e30246f4",
+  "north": "434621357ba2b1c7de0cd5df1527b8220a140a8af8b21da523c7beba16cc6f80",
+  "assembled_1": "1a5315342509a3decdf9ec3da0644febeee7ef0a1067e609cc2775239f89c5b8",
   "canon_pictures_wookieepedia_ge3_infobox": "6be348ddc09248100428425093bdc947ad16fbe8822865c7fe58a63fdd7a156a"
  }
 }

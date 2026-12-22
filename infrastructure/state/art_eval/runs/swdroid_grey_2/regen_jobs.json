@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_swdroid_kotor_KM1MD_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_KM1MD",
+  "prompt": "A RimWorld droid sprite: a mining droid, a low wide crab-like robot on four thick angular jointed legs, with a small flat wedge of a body slung between them, one round glowing lens at the front, and a stubby mining laser mounted under the body. The whole robot alone, from the top of its body to the tips of its four feet, standing still with all four feet planted. It has a low squat silhouette, clearly wider than it is tall: the four short, stout legs bend at angular joints and spread out to the sides of the wedge body, and the body hangs low between them. The round lens is large and bright on the front of the wedge, and the mining laser is a short thick barrel showing clearly beneath it. The robot is built from a few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, soft light from the upper left, with value contrast carrying the silhouette. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate free of hue, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_grey_2",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/KM1MD/KM1MD"
+ }
+]

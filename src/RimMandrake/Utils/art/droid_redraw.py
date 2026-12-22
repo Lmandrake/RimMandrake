@@ -32,6 +32,7 @@ import worn_gear_redraw as W  # noqa: E402
 from droid_text import REFUSED, TEXT  # noqa: E402
 
 REPO, CANVAS, FACINGS = D.REPO, 512, D.FACINGS
+LUMA = (0.299, 0.587, 0.114)
 MOD = "src/RimStarWars/Droidworks"
 TEX = REPO / MOD / "Textures"
 RACES = REPO / MOD / "Defs"
@@ -131,6 +132,11 @@ def words(s: dict) -> str:
 
 
 # ------------------------------------------------------------------------------------------------- size of a picture
+def head_beside(tex: str) -> str:
+    """The head picture that ships beside a body picture; `tex` itself for a droid of one whole picture."""
+    return tex.replace("/Body/Naked_Male", "/Head/Head") if "/Body/" in tex else re.sub(r"_body$", "_head", tex)
+
+
 def donor_alpha(s: dict, f: str):
     """The outline of the shipped droid on the 512 px pawn canvas, its head stacked on its body as the game does."""
     import numpy as np
@@ -140,9 +146,13 @@ def donor_alpha(s: dict, f: str):
         im = Image.open(W.outline_of(TEX / f"{tex}_{f}.png")).convert("RGBA").getchannel("A").resize((CANVAS, CANVAS))
         return np.asarray(im, dtype=np.float32) / 255.0
     body = load(s["tex"])
-    if not s["head"]:
+    name = s["head"]
+    if not name and (was := head_beside(s["tex"])) != s["tex"]:     # wired already: its def names no head, the kept outline has one
+        kept = W.data() / "outline" / (TEX / f"{was}_{f}.png").relative_to(REPO)
+        name = was if kept.is_file() else None
+    if not name:
         return body
-    head = W._shift(load(s["head"])[..., None], HEAD_EAST if f == "east" else 0, -HEAD_UP)[..., 0]
+    head = W._shift(load(name)[..., None], HEAD_EAST if f == "east" else 0, -HEAD_UP)[..., 0]
     return np.maximum(body, head)
 
 
@@ -175,6 +185,24 @@ def fit_set(drawn: dict, donor: dict) -> dict:
         im = Image.new("RGBA", (CANVAS, CANVAS))
         im.paste(c, (x, round(ground) - c.height))
         out[f] = np.asarray(im, dtype=np.float32) / 255.0
+    return out
+
+
+def neutral(views: dict, donor: dict) -> dict:
+    """The views of a droid that the game tints: plating in neutral grey (a warm side view and a cold front would change
+    shade as the droid turns), at one gain for the set that makes it as light as the shipped one. Lights keep their colour."""
+    import numpy as np
+
+    def lit(pics):
+        return float(np.percentile(np.concatenate([(a[..., :3] @ LUMA)[a[..., 3] > 0.8] for a in pics]), 95))
+    gain = min(max(lit(donor.values()) / max(lit(views.values()), 0.01), 1.0), 1.5)
+    out = {}
+    for f, a in views.items():
+        a = a.copy()
+        rgb = a[..., :3]
+        hue = np.clip((rgb.max(-1) - rgb.min(-1) - 0.18) / 0.12, 0, 1)[..., None]      # painted greys stay under 0.12
+        a[..., :3] = np.clip((rgb @ LUMA)[..., None] * gain, 0, 1) * (1 - hue) + rgb * hue
+        out[f] = a
     return out
 
 
@@ -294,8 +322,10 @@ def cmd_spec(a) -> int:
             continue
         out = data() / "fit" / s["slot"] / f"v{a.round}"
         out.mkdir(parents=True, exist_ok=True)
-        files = {}
-        for f, im in fit_set({f: W._rgba(p) for f, p in got.items()}, {f: donor_alpha(s, f) for f in FACINGS}).items():
+        files, drawn = {}, {f: W._rgba(p) for f, p in got.items()}
+        if not painted_colour(s):
+            drawn = neutral(drawn, {f: W._rgba(W.outline_of(TEX / f"{s['tex']}_{f}.png")) for f in FACINGS})
+        for f, im in fit_set(drawn, {f: donor_alpha(s, f) for f in FACINGS}).items():
             files[f] = out / f"{f}.png"
             Image.fromarray((np.clip(im, 0, 1) * 255 + 0.5).astype(np.uint8)).save(files[f])
         subj = f"swdroid_{s['slot']}"
@@ -358,7 +388,7 @@ def unused(table, all_heads: bool = False) -> list[Path]:
         stem, folder = tex.split("/")[-1], (TEX / tex).parent
         out += [p for f in FACINGS + ("west",) for n in (f"{stem}_{f}m", f"{stem}mask_{f}", f"{stem}_mask_{f}")
                 if (p := folder / f"{n}.png").is_file()]
-        head = tex.replace("/Body/Naked_Male", "/Head/Head") if "/Body/" in tex else re.sub(r"_body$", "_head", tex)
+        head = head_beside(tex)
         if head != tex and head not in named:
             hd, hs = (TEX / head).parent, head.split("/")[-1]
             out += [p for p in sorted(hd.glob("*.png")) if re.fullmatch(rf"{hs}(mask)?(_(south|east|north|west)m?)?", p.stem)]

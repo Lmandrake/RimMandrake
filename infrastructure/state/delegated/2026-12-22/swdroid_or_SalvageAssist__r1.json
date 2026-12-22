@@ -3,17 +3,17 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 21.3,
+    "seconds": 20.1,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.3979312
+    "cost_usd": 0.3923144
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 26.9
+    "seconds": 28.0
    }
   ]
  },
@@ -21,7 +21,7 @@
  "subject": "swdroid_or_SalvageAssist",
  "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish ['DROID_DRIFT']; unreadable ['CANON (n/a on an unconditional item)']",
+  "opus band WEAK (model said good); blocking []; polish ['DROID_DRIFT']; unreadable ['CANON (n/a on an unconditional item)']",
   "gpt strong_accept: unsettled [], own blocking []"
  ],
  "prompt_versions": {
@@ -55,16 +55,16 @@
   }
  },
  "image_sha256": {
-  "south.png": "6f4201cb96c54afa33572459eeb8a3c4db4c76ccaac500e1bd7c2014e3b0fc26",
-  "east.png": "8bccc23339b2618b5291f2cf7425369bf481edd7b214eaebd545fdcb5b3b356e",
-  "north.png": "45054de774ecf02ca0b0d90ee63d86f22f545bff1604c3244f4be574cc03bf35",
-  "assembled_1.png": "65eb25210d04ea812478003459c21bb2a6b0ef4e57f6c90c942a39e8ca6d1010",
-  "facings.png": "faec02b9c6e69b29bbefda915647e63e15e8e5a64d941e4187321121acf5c629"
+  "south.png": "a50ba265745ecf168560ffaeb4f5e1787fa3fe60fb2d8ecef72f5755ae13d638",
+  "east.png": "bd9c0ce2787cf9b702de8169f1ae271be18be5ea73fc1672722b4a9e50579ba7",
+  "north.png": "c80ddfd9138c410cd83a0fd17fb5ce5955e260380de3b0f1c2db16336e015fcf",
+  "assembled_1.png": "93a4444ddb5758fbaf4ce1d34d678e3107491f2b1d783a7d55dacad7946833d4",
+  "facings.png": "1911f5b1bad53063894ab2d3a51dbc92af945890f9cb080da2063f2660527a23"
  },
  "source_sha256": {
-  "south": "6f4201cb96c54afa33572459eeb8a3c4db4c76ccaac500e1bd7c2014e3b0fc26",
-  "east": "8bccc23339b2618b5291f2cf7425369bf481edd7b214eaebd545fdcb5b3b356e",
-  "north": "45054de774ecf02ca0b0d90ee63d86f22f545bff1604c3244f4be574cc03bf35",
-  "assembled_1": "65eb25210d04ea812478003459c21bb2a6b0ef4e57f6c90c942a39e8ca6d1010"
+  "south": "a50ba265745ecf168560ffaeb4f5e1787fa3fe60fb2d8ecef72f5755ae13d638",
+  "east": "bd9c0ce2787cf9b702de8169f1ae271be18be5ea73fc1672722b4a9e50579ba7",
+  "north": "c80ddfd9138c410cd83a0fd17fb5ce5955e260380de3b0f1c2db16336e015fcf",
+  "assembled_1": "93a4444ddb5758fbaf4ce1d34d678e3107491f2b1d783a7d55dacad7946833d4"
  }
 }

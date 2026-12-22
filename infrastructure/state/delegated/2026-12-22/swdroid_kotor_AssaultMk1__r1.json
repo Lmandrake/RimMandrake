@@ -3,26 +3,35 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 24.7,
+    "seconds": 24.2,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.39701359999999997
+    "cost_usd": 0.39589680000000005
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 32.6
+    "seconds": 24.4
    }
-  ]
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 14.4,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.12751679999999999
+  }
  },
  "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
  "subject": "swdroid_kotor_AssaultMk1",
- "decision": "ACCEPT",
+ "decision": "REGEN",
  "reasons": [
   "opus band WEAK (model said good); blocking ['F_EAST_NOT_PROFILE']; polish ['DROID_DRIFT']; unreadable ['CANON (n/a on an unconditional item)']",
-  "gpt strong_accept: unsettled [], own blocking []"
+  "gpt regen: unsettled ['K1'], own blocking ['F_EAST_NOT_PROFILE']",
+  "same picture already REGEN in run swdroid_grey_1 as round 1: round not advanced"
  ],
  "prompt_versions": {
   "preamble": {
@@ -55,16 +64,16 @@
   }
  },
  "image_sha256": {
-  "south.png": "8a13fbf33686e4e90f542a8e1e41aa3bf7a3ac28ef25bb58439b0dde4bcd91bf",
-  "east.png": "a7273d8f0bc2ea12a3b1cd74f0e7761c440d48ac42063e7b9a9a13e3844648c0",
-  "north.png": "021aed9a2de5eb1aaa98866742dec12490bd95f4ab9a7f1fa6b68abadd9966e8",
-  "assembled_1.png": "f853032d3e2a951a2ba94c494ede19f3f3843a0467643f551518d91169a3c2de",
-  "facings.png": "a1b0aa3e72a48dcde540781accc8bb5ea7b35723af43f3ace30ef597291eb90a"
+  "south.png": "d03b8e27a8ce37926d5fe9b606fee6466937b616607b43f560a7b4ac32694271",
+  "east.png": "14f8c93b2c989b0d80d50e6e18e19955f01fbad96f89529135f0da51e2cb466a",
+  "north.png": "a287c84a83090022c0038f91badd0e8f0743bd95570a28a7ed5f02888fa44216",
+  "assembled_1.png": "c13296fad726e3bf28c8de7cb6456d891a45da32ec1e65ebf73dc979bc419f60",
+  "facings.png": "b88bd231b57624753dbc68aafdce76e22483d19f3da4ce437b6a4567f83ea048"
  },
  "source_sha256": {
-  "south": "8a13fbf33686e4e90f542a8e1e41aa3bf7a3ac28ef25bb58439b0dde4bcd91bf",
-  "east": "a7273d8f0bc2ea12a3b1cd74f0e7761c440d48ac42063e7b9a9a13e3844648c0",
-  "north": "021aed9a2de5eb1aaa98866742dec12490bd95f4ab9a7f1fa6b68abadd9966e8",
-  "assembled_1": "f853032d3e2a951a2ba94c494ede19f3f3843a0467643f551518d91169a3c2de"
+  "south": "d03b8e27a8ce37926d5fe9b606fee6466937b616607b43f560a7b4ac32694271",
+  "east": "14f8c93b2c989b0d80d50e6e18e19955f01fbad96f89529135f0da51e2cb466a",
+  "north": "a287c84a83090022c0038f91badd0e8f0743bd95570a28a7ed5f02888fa44216",
+  "assembled_1": "c13296fad726e3bf28c8de7cb6456d891a45da32ec1e65ebf73dc979bc419f60"
  }
 }

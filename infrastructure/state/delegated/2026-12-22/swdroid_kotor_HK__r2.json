@@ -3,17 +3,17 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 26.8,
+    "seconds": 23.4,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.420488
+    "cost_usd": 0.4126864
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 19.3
+    "seconds": 13.4
    }
   ]
  },
@@ -21,7 +21,7 @@
  "subject": "swdroid_kotor_HK",
  "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['CANON_MISS']; polish ['DROID_DRIFT', 'DROID_DRIFT']",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['DROID_DRIFT']",
   "gpt strong_accept: unsettled [], own blocking []"
  ],
  "prompt_versions": {
@@ -55,18 +55,18 @@
   }
  },
  "image_sha256": {
-  "south.png": "bad27b03d730816bc6d58e4c7a14e5bbd0467d09e8d6485db08712771fc7d069",
-  "east.png": "e0ee12a82e975655c8f4d667beffd7902cddc1d4cbe6723b2483520a39803a3e",
-  "north.png": "66d630a084191f20d7d534d8c8669a93f9045205071f3152a4e08ee299b67be9",
-  "assembled_1.png": "5be2bb08a361c72e8247d606eb807f4532e40fe6c6526335fd20c2b6fb0cfb83",
+  "south.png": "4eb86e3319fde12dcbe268e1f6ce50d45fc95906a4babbbc3772b8ecce716a73",
+  "east.png": "89a761ee45a306e8c0b3abf9f121e744ceefb20fc103aedc794e1fd786d7d487",
+  "north.png": "868643f657e049a9f930764d877314e7dad526cc22c07cc3d6d72900067455fc",
+  "assembled_1.png": "3fd832342985f84ee760dcab0cbc5ef8fdb8e7048a10d734ae1475a77ba1c826",
   "canon_pictures.png": "8a256f73d58c6558d958c7ad03310cfeae227c1ecaf4bd4b29e94b76725976be",
-  "facings.png": "50667255d4ae3c3a3adf309dbeaa13ec32030d32ad59f2fe32051b67188c7959"
+  "facings.png": "4482296d97623b698c551b00f58a7646012cbeae5226cdf6ed4a707f85701559"
  },
  "source_sha256": {
-  "south": "bad27b03d730816bc6d58e4c7a14e5bbd0467d09e8d6485db08712771fc7d069",
-  "east": "e0ee12a82e975655c8f4d667beffd7902cddc1d4cbe6723b2483520a39803a3e",
-  "north": "66d630a084191f20d7d534d8c8669a93f9045205071f3152a4e08ee299b67be9",
-  "assembled_1": "5be2bb08a361c72e8247d606eb807f4532e40fe6c6526335fd20c2b6fb0cfb83",
+  "south": "4eb86e3319fde12dcbe268e1f6ce50d45fc95906a4babbbc3772b8ecce716a73",
+  "east": "89a761ee45a306e8c0b3abf9f121e744ceefb20fc103aedc794e1fd786d7d487",
+  "north": "868643f657e049a9f930764d877314e7dad526cc22c07cc3d6d72900067455fc",
+  "assembled_1": "3fd832342985f84ee760dcab0cbc5ef8fdb8e7048a10d734ae1475a77ba1c826",
   "canon_pictures_wookieepedia_hk01_prototype": "0397e8dfa9236476fce741aaca3000dc0dd261ad165c11c91f2e9b1fa7afae5f"
  }
 }

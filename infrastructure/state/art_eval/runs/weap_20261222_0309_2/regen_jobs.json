@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_kotorsonpistol_bothan_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorsonpistol_bothan",
+  "prompt": "A RimWorld weapon sprite: a sonic pistol with a slim cranked body that makes one short, sharp step up directly above the grip, then runs perfectly level and straight to a round dish-shaped sound emitter at the muzzle, finished in grey steel and dark steel blue. The barrel's centre line is exactly horizontal, at 0 degrees: the rear of the barrel and the centre of the dish emitter sit at the same height on the canvas. The top edge of the receiver and barrel is a ruler-straight horizontal line, parallel to the bottom edge of the canvas. The whole weapon alone, seen exactly from its side, with the dish emitter at the right end aiming straight toward the right edge of the canvas and the grip at the left, hanging below the level barrel. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0309_2",
+  "module": "ranged",
+  "target_texpath": "kotorsonpistol_bothan"
+ }
+]

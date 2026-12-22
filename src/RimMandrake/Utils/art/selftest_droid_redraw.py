@@ -13,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -67,6 +68,17 @@ def main() -> int:
     got = R.fit_set({"south": block(100, 50, 200, 450), "east": block(100, 100, 200, 300), "north": block(100, 50, 200, 450)}, donor)
     b = {f: R.box(im[..., 3]) for f, im in got.items()}
     check("every view of a droid is equally tall and stands on one line", len({(v[1], v[3]) for v in b.values()}) == 1 and abs(b["south"][3] - 400) <= 1, b)
+    # a droid that the game tints: neutral grey in every view, as light as the shipped one, and its lights still glow
+    warm, cold = block(100, 50, 200, 450), block(100, 50, 200, 450)
+    warm[..., :3], cold[..., :3] = (0.55, 0.50, 0.45), (0.46, 0.50, 0.54)
+    warm[100:120, 140:160, :3] = (1.0, 0.7, 0.1)
+    pale = block(100, 50, 200, 450)
+    pale[..., :3] = 0.7
+    got = R.neutral({"south": warm, "east": cold}, {"south": pale})
+    s_, e_ = got["south"][300, 150, :3], got["east"][300, 150, :3]
+    check("a tinted droid has no hue of its own, in any view", np.ptp(s_) < 0.01 and np.ptp(e_) < 0.01 and abs(s_[0] - e_[0]) < 0.03, (s_, e_))
+    check("it is as light as the shipped one", abs(s_[0] - 0.7) < 0.05, s_)
+    check("and its lights keep their colour", np.ptp(got["south"][110, 150, :3]) > 0.6, got["south"][110, 150])
     wide = R.fit_set({f: block(10, 200, 500, 300) for f in donor}, donor)
     w = {f: R.box(im[..., 3]) for f, im in wide.items()}
     check("a wide droid is drawn smaller, not cut", all(v[2] - v[0] <= R.WIDER * 140 + 2 for v in w.values()), w)
@@ -93,6 +105,17 @@ def main() -> int:
                 li.findtext("name") for li in d.iterfind("alienRace/generalSettings/alienPartGenerator/colorChannels/li")]]
     check("and no shipped droid race lacks one", not bare, bare)
 
+    # a droid that is already wired names no head any more; a second fit must still measure the shipped head and body
+    with tempfile.TemporaryDirectory() as td:
+        tex = "KotOR/Droid/HK/HK_body"
+        for name, pic in ((tex, block(150, 250, 350, 500)), ("KotOR/Droid/HK/HK_head", block(180, 180, 330, 330))):
+            q = Path(td) / "outline" / (R.TEX / f"{name}_south.png").relative_to(R.REPO)
+            q.parent.mkdir(parents=True, exist_ok=True)
+            Image.fromarray((pic * 255).astype(np.uint8)).save(q)
+        with patch.object(R.W, "data", return_value=Path(td)):
+            tall = [R.box(R.donor_alpha(dict(tex=tex, head=h), "south")) for h in ("KotOR/Droid/HK/HK_head", None)]
+        check("a wired droid is measured with the head it was shipped with", tall[0] == tall[1] and tall[0][1] < 100, tall)
+
     # wiring names only droids whose picture is ours, and retires what no def names
     check("a droid on a donor's picture is not wired", not {s["tex"] for s in R.owed()} & set(R.redrawn(json.loads(R.WHOLE.read_text()))))
     with tempfile.TemporaryDirectory() as td:
@@ -109,7 +132,6 @@ def main() -> int:
 
     # an install takes only the bytes the verdict judged, mirrors east for a west view, and fills a lone picture from south
     with tempfile.TemporaryDirectory() as td:
-        from PIL import Image
         root = Path(td)
         tex = "Test/Droid"
         for suf in ("_south", "_east", "_north", "_west", ""):

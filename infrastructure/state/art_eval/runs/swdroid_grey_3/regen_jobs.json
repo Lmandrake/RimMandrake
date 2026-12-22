@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_swdroid_kotor_AssaultMk1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_AssaultMk1",
+  "prompt": "A RimWorld droid sprite: a Mark I assault droid: a tall hunched war robot with a small narrow head with one round glowing lens thrust forward between high shoulders, long heavy arms hanging to its knees that end in blaster barrels, a long tapering armoured body, and strong backward-bent legs. The whole robot alone, from the top of its head to its feet, standing still with its arms hanging straight down and nothing in its hands. It has the compact proportions of a RimWorld pawn: whatever head it has is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. When seen from the side, the whole droid is a strict flat side profile facing the right edge of the picture: head, lens, chest, waist, hips, knees and feet all turned the same way, toward the right. The torso is narrow from this angle, showing its side plating, and the chest wedge is seen edge-on as a slim foreshortened shape jutting to the right, with the hunched back curving on the left. One near shoulder and one near arm lie in front, over the middle of the torso, the arm hanging straight down to the knee with its blaster barrel pointing down. The far shoulder and far arm are lined up directly behind the near side and covered by the body, showing at most a small dark sliver of the far barrel. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, soft light from the upper left, value contrast carrying the silhouette. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate free of hue, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_EAST_NOT_PROFILE, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_grey_3",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/AssaultMk1/AssaultMk1"
+ }
+]

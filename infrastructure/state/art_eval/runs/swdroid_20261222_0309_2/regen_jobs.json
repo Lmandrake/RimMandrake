@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_swdroid_or_Muckraker_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_Muckraker",
+  "prompt": "A RimWorld droid sprite: a muckraker crab droid, a big round armoured ball of a robot slung low between four huge thick curved armoured legs like a crab's, with a small sensor face low on its front, three small glowing red eyes, two thin feelers, and twin short blasters under the face, in rust-brown armour with darker bronze edges and grimy steel joints. Front view, with the sensor face, three eyes and twin blasters toward the viewer. The armoured ball is by far the largest shape and is body and head in one, hung low between the four legs. The legs arch up and out from the sides of the ball and come down to the ground, spreading wider than the ball, two on the left and two on the right, each one distinct. The whole robot alone, from the top of its ball body to the tips of its four feet, standing still with all four feet planted on the ground. It is built from a few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: ; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0309_2",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/Muckraker/CrabDroid"
+ },
+ {
+  "id": "arteval_swdroid_or_Tactical_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_Tactical",
+  "prompt": "A RimWorld droid sprite: a T-series tactical droid, a gaunt boxy humanoid robot with a wide flat helmet-like head, two glowing horizontal slit eyes behind a visor, a short piston neck, square shoulder plates with round joint hubs, a dark ribbed grille filling the front of its belly, a skirt of hip plates, and legs that flare at the shin.\n\nFeet: each leg ends in a low, flat metal foot with three broad toe claws splayed wide apart. The soles are thin and flat on the ground, the separate mechanical toes fan outward from each ankle with clear gaps between them, and they are large simple shapes that read at small size in every view.\n\nThe grille is set into the front surface of the belly and turns with the body. Front view, eyes toward the viewer: the ribbed grille spans the front of the belly between smooth plain flanks. Side view, facing right: the visible side of the torso is a smooth flat metal flank, and the ribbed grille is seen edge-on as a narrow dark ribbed strip along the right-hand front edge of the belly. That front edge is a straight, flush line, and the smooth flank extends behind it toward the back. Rear view, seen from behind: the back of the torso is plain metal plating and the back of the helmet-like head is solid.\n\nThe whole robot alone, from the top of its head to the tips of its toes, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: the head is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background.\n\nA realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate a pure grey, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, CANON_MISS, F_INCONSISTENT, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0309_2",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/Tactical/Body/Naked_Male"
+ },
+ {
+  "id": "arteval_swdroid_kotor_KX12_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_KX12",
+  "prompt": "A RimWorld droid sprite: a K-X12 probe droid: a hovering legless robot with a slim tapered cone of a body, widest at the top and narrowing to a short barrel at the bottom tip, a cluster of small glowing red lenses low on the body, and exactly three long thin jointed arms, spaced around its top rim, that rise from the rim, sweep outward and hang down to pointed graspers. The arm count is three in every view, front, side and rear: three arm roots on the rim, three elbows, three pointed graspers, each arm readable as its own shape. The whole robot alone, from the highest point of its arms down to the bottom tip of its barrel, floating upright with its body ending cleanly at that tip, its graspers empty. It is built from few big simple shapes that read at small size, with a compact overall silhouette. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate free of hue, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0309_2",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/KX12/KX12"
+ }
+]

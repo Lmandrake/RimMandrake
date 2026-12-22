@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_MidBattleArmor_verpine_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_MidBattleArmor_verpine",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: alloy mesh armour with a smooth rounded chest plate, smooth shoulder plates and a dark belt over a very fine insect-like alloy mesh. The mesh is made of tiny, narrow, pointed chitin-like alloy segments, like the jointed plates of an insect's abdomen in miniature, packed tightly in many closely overlapping rows, about twenty segments across the width of the torso, reading as a dense, finely textured weave that contrasts with the broad smooth plates. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, with one simple, smooth, closed silhouette. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are supplied by the game. The garment ends at the shoulder seams and at the hips. Front view, facing the viewer: the rounded chest plate sits over the fine mesh, and the dark inside of the collar shows at the neck. Side view: the shoulder plate and the curve of the chest plate over the same fine mesh, with a low, snug collar. Rear view, seen from behind: the whole back is the fine insect-like mesh between the shoulder plates, with the dark belt below; the back of the collar is one low, solid band of pale alloy, closed and opaque right up to its gently curved top rim, showing only its outer rear surface. This rear collar rim sits low against the nape as a shallow snug curve, and the space above it is empty transparent background for the head. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, detail simplified so it reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left, transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, DESC_MISS, LAYER_ORDER, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0309_2",
+  "module": "garment",
+  "target_texpath": "SWApparel/MidBattleArmor/verpine/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Jedi_cloak_1_hood_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Jedi_cloak_1_hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: the raised hood of a soft heavy wool cloak, open at the face, falling at both sides. It is shown exactly as the game wears it, empty, holding its worn shape as if on an invisible head, on a transparent background; the game draws the wearer underneath. The hood is a generous, roomy piece of thick opaque wool, solid and fully filled everywhere from the crown to the hem. The face opening is its one opening, and that opening shows clean transparent background.\n\nFront view, eyes-toward-the-viewer side of the hood: a wide face opening framed by thick wool, with both sides of the cloth falling broadly to the shoulders.\n\nSide view, seen in profile: the face opening sits at the front edge. One continuous sheet of opaque wool runs from the crown down the back of the head, across the whole lower neck area and into a solid, unbroken hem. The folds there overlap one another closely, shaded with mid-grey paint over solid cloth.\n\nRear view, seen from behind: a broad closed drape of wool falls from the rounded crown to the shoulders. Its left and right sides drop straight or flare gently outward, staying as wide at jaw and neck height as at the widest part of the head, and end in a wide hem resting across the shoulders.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0309_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Jedi/cloak_1/hood"
+ }
+]

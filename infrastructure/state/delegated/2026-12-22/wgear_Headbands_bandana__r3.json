@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 20.4,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.38157240000000003
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 12.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Headbands_bandana",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['FOOTPRINT']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "80a7e78bfa2f5256a29b0534e63c399ce18f22c34f3b53b0ecbd877df08c7fb3",
+  "east.png": "5ba4a9dd4256951366514ad2d38e9b9e124aa7d78da661e8974bc000dc0ceb5f",
+  "north.png": "be5951f708b2733f67e9009ac101eca97e30781aac4c3b1ffbe10b2a267c8d32",
+  "assembled_1.png": "8e6b1e4f78670fec672a085841534dcbd7986561bebceb1b25e08a2ac1b64250",
+  "facings.png": "3f55139f9c069275e6b560983e66cdb13a8c703b616e1dc4794040a642644081"
+ },
+ "source_sha256": {
+  "south": "80a7e78bfa2f5256a29b0534e63c399ce18f22c34f3b53b0ecbd877df08c7fb3",
+  "east": "5ba4a9dd4256951366514ad2d38e9b9e124aa7d78da661e8974bc000dc0ceb5f",
+  "north": "be5951f708b2733f67e9009ac101eca97e30781aac4c3b1ffbe10b2a267c8d32",
+  "assembled_1": "8e6b1e4f78670fec672a085841534dcbd7986561bebceb1b25e08a2ac1b64250"
+ }
+}

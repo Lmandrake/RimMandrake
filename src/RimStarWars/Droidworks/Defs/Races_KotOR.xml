@@ -283,18 +283,10 @@
                 <options>
                   <li>
                     <weight>100</weight>
-                    <only>RGBA(50,50,55,255)</only>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>10</weight>
-                    <only>RGBA(175,175,180,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>

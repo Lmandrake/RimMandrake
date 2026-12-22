@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Undersuits_vac_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_vac",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a vacuum-sealed dark rubberised bodysuit, ribbed at the shoulders, a sealed zip up the middle, flat moulded bands across the waist. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one full, broad torso shell from the shoulders to the hips, rounded at the shoulders, its outline one simple smooth closed shape.\n\nThe cut is a full barrel shape. The waist is at least as wide as the chest and the hips. Each side edge runs as one continuous, nearly straight line from ribs to hips, bowing gently outward on the heaviest body. The waist bands are surface detail only: they are painted flat across the shell, flush with it, and reach all the way to both side edges, so the outline passes them in the same smooth line. The fit is generous at the waist, reaching slightly beyond the wearer's torso on both flanks, so the rubberised shell covers the whole waist of every body type, including the female and the heaviest bodies.\n\nThis full width holds in every view. Front view and rear view, seen from behind: both flanks full and broad from ribs to hips. Side view: the belly edge and the back edge are full and continuous from chest to hips, covering the whole depth of the torso. If a reference picture is supplied, take its materials, details and paint handling from it, and draw the side edges to the full barrel shape described here.\n\nEverything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0309_1",
+  "module": "garment",
+  "target_texpath": "SWApparel/Undersuits/vac/Apparel"
+ },
+ {
+  "id": "arteval_wgear_MidBattleArmor_cinnagar_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_MidBattleArmor_cinnagar",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: ornate plate armour with a chest plate with swept dark inlays, segmented abdomen plates, shoulder plates and a dark belt. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, with a simple smooth closed silhouette. The picture holds the armour alone: the places for the head, neck, arms, hands and legs are empty transparent background, because the game draws the wearer. The garment ends at the shoulder seams and at the hips.\n\nFront view, chest toward the viewer: the collar is open at the neck and shows its dark inside.\n\nRear view, seen from behind: the viewer sees the outer back of the armour. The collar is a solid closed back rim, its pale outer surface filling the whole neck area and joining smoothly into the upper back plate. This rim is low and shallow, wrapping the base of the neck with its top edge almost level with the shoulders, so the whole back of the wearer's head stays in clear view above it. This low rim holds on every body type, including the broad Fat and Hulk bodies.\n\nFemale body fit, in the front, side and rear views: the fitted armour ends in a slightly wider hip band. The waist and hip plates flare a few pixels further out on the left and right, reaching just past the body's hip contour and covering the hips completely with a small overlap of armour.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, WEARER_UNCOVERED, LAYER_ORDER, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0309_1",
+  "module": "garment",
+  "target_texpath": "SWApparel/MidBattleArmor/cinnagar/Apparel"
+ }
+]
