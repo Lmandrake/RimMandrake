@@ -269,14 +269,11 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
     evs = list(DIED)       # filed, a fix closed it, the alarm rang again: the item is open and its guard is owed
     closes, needs, launched = [], [], []
 
-    stale_guard = False
     close_texts = []
 
     def fake_close(iid, text, why, ring_class=None):    # the real gate's half that decides: model's fold of `evs`
         closes.append(ring_class)
         close_texts.append(text)
-        if stale_guard and ring_class is None:
-            return 1, "close refused (a guard): src/selftest_x.py at abcdef3 is not the test shown failing"
         x = item(*evs)
         if ring_class == "true-reading":
             if model.ring_unclear(x):
@@ -392,13 +389,15 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
     closes.clear()
     needs.clear()
     launched.clear()
-    stale_guard = True
+    stale_why = "close refused (a guard): src/selftest_x.py at abcdef3 is not the test shown failing"
     r = tick(st, t0)
     check(r["decision"] == "alarm_clear_wait" and not closes, "the repeat ring sends no plain close (%s)" % r["decision"])
+    st["items"][ID]["close_refused"] = {"fp": ["cmd:x", len(item(*evs).history)], "at": t0, "why": stale_why}
     r = tick(st, t0 + 600)
-    check(r["decision"] == "alarm_clear_wait" and not closes and not needs and not launched,
+    check(r["decision"] == "alarm_clear_wait" and "refused" in r.get("why", "") and not closes and not needs and not launched,
           "a stale guard on a reading-settled alarm waits silently (%s)" % r["decision"])
     evs.append(CLEARED)
+    st["items"][ID]["close_refused"] = {"fp": ["cmd:x", len(item(*evs).history)], "at": t0 + 600, "why": stale_why}
     r = tick(st, t0 + 1200)
     check(r["decision"] == "closed_by_check" and closes == ["true-reading"]
           and CLEARED["text"] in close_texts[-1] and not needs and not launched,
