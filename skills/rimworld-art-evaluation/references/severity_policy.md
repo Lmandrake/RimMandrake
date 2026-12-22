@@ -37,7 +37,7 @@ A new code, or a code moved between columns, is a **criteria change**: add a row
 
 ```json policy
 {
-  "version": "severity@v10",
+  "version": "severity@v11",
   "high_confidence": 0.8,
   "codes": {
     "F_NORTH_FACE":        {"brief": "C1", "default": "blocking", "means": "north shows a face or eyes; north is the rear"},
@@ -101,6 +101,7 @@ A new code, or a code moved between columns, is a **criteria change**: add a row
     "WEARER_UNCOVERED":    {"brief": "C6", "default": "blocking", "templates": ["apparel"], "means": "worn, a garment leaves the torso bare where it should cover it, or headgear hides a face it should show (or shows one it should hide)"},
     "GARMENT_DRIFT":       {"brief": "C2", "default": "polish",   "templates": ["apparel"], "means": "worn clothing: a patch, tear, crease, knot, buckle, small pouch, armhole edge or hem thread differs between facings, too small to see at play size"},
     "HEAD_DRIFT":          {"brief": "C2", "default": "polish",   "templates": ["head"], "means": "a head: the face is painted finer or smoother than the skull, or a wrinkle, spot, tattoo edge or hair strand differs between facings, seen only in the full-size picture and not at play size"},
+    "DROID_DRIFT":         {"brief": "C2", "default": "polish",   "templates": ["droid"], "means": "a droid: a rivet, scuff, cable, panel line, small lamp or finger differs between facings, too small to see at play size"},
     "WEAPON_AIM":          {"brief": "C3", "default": "blocking", "templates": ["weapon"], "means": "a carried weapon is not an exact side view along the line the card states, or its muzzle, blade or striking end is at the wrong end, so it points wrong in the hand"},
     "HEAD_ENVELOPE":       {"brief": "D3", "default": "blocking", "means": "measured by code: the skull or its appendages fall outside the painted-head envelope (head_envelope.json)"},
     "SKIN_NOT_GREY":       {"brief": "B4", "default": "blocking", "means": "a skin-tinted head or attachment carries painted hue: the skin shader multiplies it into every skin tone"},

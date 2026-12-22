@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 28.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.41120360000000006
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 31.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_poncho",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "8c87c3d663ac"
+  }
+ },
+ "image_sha256": {
+  "south.png": "ce1e8d990319f228580b76df228e080e366e7643167b2ed6807139505517915d",
+  "east.png": "1e683541e9cacc19fab89ce838d9c0ebfef44a4c79bcfbd59fee86ef069f1266",
+  "north.png": "b2573bb436dfbad677a0858174c7e60c9a7569ef8892dfbecd64469581cbd444",
+  "assembled_1.png": "64b701f3b853a600e3faf25325d980828e704ca97f58186698ce37fe4920dcbb",
+  "facings.png": "932be395d3e994b1bd44326027afe62786c93bd207c9b45cea0b73106f4c77ad"
+ },
+ "source_sha256": {
+  "south": "ce1e8d990319f228580b76df228e080e366e7643167b2ed6807139505517915d",
+  "east": "1e683541e9cacc19fab89ce838d9c0ebfef44a4c79bcfbd59fee86ef069f1266",
+  "north": "b2573bb436dfbad677a0858174c7e60c9a7569ef8892dfbecd64469581cbd444",
+  "assembled_1": "64b701f3b853a600e3faf25325d980828e704ca97f58186698ce37fe4920dcbb"
+ }
+}

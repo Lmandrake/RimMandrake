@@ -41,7 +41,9 @@ SOLID_MIN = 0.80        # a front view below it shows the wearer through the gar
 HARNESS = ("Accessories/bandolier", "Accessories/suspenders", "RebelPilot", "Immortalus_SithLords/Sion")
 CHROMA_COLOUR = 0.06    # a donor picture above it is painted in colour and drawn untinted
 CANVAS = 512
-EDGE = 3                # px wider on each side than the shipped outline, so no sliver of the wearer shows past a soft edge
+EDGE = 5                # px wider on each side than the shipped outline, so no sliver of the wearer shows past a soft edge
+KINK, BEND = 0.08, 0.14  # parts of an outline's height: a shorter bump is no body shape; the line is smoothed over this much
+STRETCH = 1.25          # no row is stretched more than this times the usual row
 COVER_MIN = 0.85        # below it the wearer's outline shows past the redraw where the shipped picture hid it
 GARMENT_COVERS = 0.90   # the shipped picture hides this much of a bare body: clothing, not plates or straps
 
@@ -194,8 +196,25 @@ def _smooth(v, w):
     return np.convolve(np.pad(v, w // 2, mode="edge"), k, mode="valid")[:len(v)]
 
 
+def _slide(v, w, fn):
+    import numpy as np
+    return fn(np.lib.stride_tricks.sliding_window_view(np.pad(v, w // 2, mode="edge"), w), axis=1)
+
+
+def broad(edge, outward):
+    """The broad line of one side of an outline: a bump or dent shorter than KINK of the height goes, then the line is
+    smoothed over BEND of it. outward: np.min for a left edge, np.max for a right one."""
+    import numpy as np
+    inward = np.max if outward is np.min else np.min
+    k, w = (max(round(len(edge) * part) | 1, 3) for part in (KINK, BEND))
+    for first, then in ((inward, outward), (outward, inward)):
+        edge = _slide(_slide(edge, k, first), k, then)
+    return _smooth(_smooth(edge, w), w)
+
+
 def lay(src, donor_alpha, solid: bool):
-    """`src` (RGBA 0..1) resampled onto the outline of `donor_alpha`: its box, and for a solid garment every row's span."""
+    """`src` (RGBA 0..1) resampled onto the outline of `donor_alpha`: its box, and for a solid garment the body's broad shape.
+    Only the broad lines of the two outlines are matched: followed row by row, the shipped belt and collar pinched ours."""
     import numpy as np
     n_out, m_out = donor_alpha.shape
     st, sb, sl, sr = spans(src[..., 3])
@@ -204,8 +223,14 @@ def lay(src, donor_alpha, solid: bool):
     pre[..., :3] *= pre[..., 3:]
     out = np.zeros((n_out, m_out, 4), np.float32)
     if solid:
-        sl, sr, dl, dr = (_smooth(v, 9) for v in (sl, sr, dl, dr))
-        dl, dr = np.maximum(dl - EDGE, 0), np.minimum(dr + EDGE, m_out - 1)
+        sl, sr = broad(sl, np.min), broad(sr, np.max)
+        dl, dr = broad(dl, np.min) - EDGE, broad(dr, np.max) + EDGE
+        # no row is stretched far past the others: a tattered hem would smear to a spike
+        ours, theirs = np.linspace(0, 1, len(sl)), np.linspace(0, 1, len(dl))
+        have = np.interp(theirs, ours, sr - sl)
+        spare = np.maximum((dr - dl) / (STRETCH * np.median((dr - dl) / np.maximum(have, 1))) - have, 0) / 2
+        spare = np.interp(ours, theirs, spare)
+        sl, sr = sl - spare, sr + spare
     else:
         sl[:], sr[:], dl[:], dr[:] = sl.min(), sr.max(), dl.min(), dr.max()
     xs = np.arange(m_out, dtype=np.float32)
@@ -251,7 +276,8 @@ def without_crumbs(im):
 
 def face_hole(donor_alpha):
     """The see-through opening of headgear in the shipped picture (0..1, soft edge): transparent and enclosed by the
-    outline, or open only downwards. The redraw must be open there or the wearer's face disappears."""
+    outline, or open only downwards (a notch between two horns is open at the top and is no face opening). The redraw must
+    be open there or the wearer's face disappears."""
     import numpy as np
     from PIL import Image, ImageFilter
     t, b, left, right = spans(donor_alpha)
@@ -259,7 +285,8 @@ def face_hole(donor_alpha):
     inside = np.zeros_like(donor_alpha, bool)
     for y in range(t, b + 1):
         inside[y] = (xs > left[y - t]) & (xs < right[y - t])
-    hole = inside & (donor_alpha < 0.12)
+    under = np.maximum.accumulate(donor_alpha > 0.12, axis=0)
+    hole = inside & under & (donor_alpha < 0.12)
     if hole.sum() < 0.01 * inside.sum():
         return np.zeros_like(donor_alpha)
     im = Image.fromarray((hole * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1.5))

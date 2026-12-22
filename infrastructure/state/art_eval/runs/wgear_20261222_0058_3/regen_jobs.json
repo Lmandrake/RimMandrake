@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Helmets_RepPilotHelmet_MilitaryHelmet_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Helmets_RepPilotHelmet_MilitaryHelmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a pilot's flak helmet with a rounded shell, round ear discs, squared cheek pieces and a lowered visor across the eyes. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. Only the helmet is painted; everything around it and the lower face opening are empty transparent background, and the game draws the wearer underneath.\n\nThe visor is worn down in its closed flying position: a deep, solid, opaque band of smoked glass, painted as a darker grey with a pale glint, sitting close to the face. It spans the face opening from just above the middle of the helmet's height to about two thirds of the way down, exactly at the wearer's eye level, with a band of helmet brow above it. The open lower face begins below the visor's bottom edge, between the two cheek pieces.\n\nBoth cheek pieces are complete, solid, fully opaque plates in a firm mid-grey value, each filled with paint right to its boundary and ending in a straight, level, squared lower edge with clean corners.\n\nFront view, facing the viewer: the visor runs straight across from one side of the shell to the other, with a whole cheek plate hanging on each side below it and a round ear disc at each side. Side view: the visor hangs almost vertically from under the brow, close against the face line and level with the ear disc, and the cheek plate below is one unbroken solid shape down to its squared bottom edge. Rear view, seen from behind: the back of the helmet shell, the ear discs at the sides and the complete squared ends of the cheek plates.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft shading inside the forms, crisp clean edges around every part, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO, DESC_MISS, ALPHA_HALO, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_3",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Helmets/RepPilotHelmet/MilitaryHelmet"
+ },
+ {
+  "id": "arteval_wgear_LightBattleArmor_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_LightBattleArmor",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: light battle armour, made of a banded chest guard of vertical metal slats over dark padding, small shoulder plates and a dark belt. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, roomy torso shell from the shoulders to the hips, rounded at the shoulders, its silhouette one simple smooth closed shape. Both flanks are full and generous: each side edge runs in one gently outward-bowed curve from under the shoulder plate, past the waist, down to the hip, with the outermost slats and dark padding reaching right out to that edge. The left side of the picture is as broad and full as the right, in both the front and rear views, and the shell is roomy enough to wrap a heavy, round torso completely. The widest part, at mid-torso, is about four fifths of the garment's height. The hem is a solid band of dark padding that ends cleanly, with both bottom corners neatly rounded and turned inward. Fully clear, empty transparency begins immediately below the hem and beside both bottom corners. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, ALPHA_HALO, WEARER_UNCOVERED, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_3",
+  "module": "garment",
+  "target_texpath": "SWApparel/LightBattleArmor/Apparel"
+ },
+ {
+  "id": "arteval_wgear_LightBattleArmor_TSL_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_LightBattleArmor_TSL",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a corporate enforcer's light armour with a banded chest guard and matching banded back plate over grey padding, squared shoulder plates, and a dark belt with pouches. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. The armour is one consistent object seen from each side, with its pale plates arranged in three horizontal bands at the same three heights in every view. Front view: the pale banded chest guard covers the front of the torso. Rear view, seen from behind: a broad pale banded back plate spans nearly the full width of the back. Side view, facing right: the front chest guard runs down the right side of the torso, and the pale banded back plate wraps round onto the left (rear) side, showing as a broad pale edge down the whole rear contour in the same three bands as the rear view. Between the chest guard and the back plate, grey padding shows as a narrow vertical strip at mid-side, under where the arm hangs. The rear half of the side view is mostly pale plate. The bottom hem ends in a crisp clean edge that turns neatly at both bottom corners, with fully transparent background directly beside and below each corner. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended transitions between the painted planes, a clean alpha edge following the garment's silhouette all the way round, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, ALPHA_HALO, F_INCONSISTENT, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_3",
+  "module": "garment",
+  "target_texpath": "SWApparel/LightBattleArmor/TSL/Apparel"
+ }
+]

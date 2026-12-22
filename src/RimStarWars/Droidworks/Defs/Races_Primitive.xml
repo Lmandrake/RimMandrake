@@ -113,15 +113,10 @@
        `selftest.py` (9/9) was not re-run this session - no threshold in
        validate_sprite.py was touched.
 
-       No new `colorChannels` override: the art is baked-palette (brass/
-       rust-orange painted directly into the PNG, no separate alien-race
-       colour mask), so the DUM-era RGBA(112,68,55,255) multiply tint - which
-       existed only to recolour DUM's own white/grey texture - is dropped
-       entirely rather than left in to double-tint the new pixels. Matches
-       the JDS races' own convention exactly (`Races_JDS.xml`'s 16 races -
-       e.g. RSW_DW_Race_JDSCIS_B1_Battle_Droid - carry no colorChannels
-       override either, same skinShader/headTypes/bodyTypes shape as below),
-       not a novel risk.
+       Its `skin` colour channel is white: the art is painted in its own colours
+       (brass, rust-orange). A race with no skin channel is drawn in a random
+       human skin tone, because HAR starts the channel clear and the pawn's
+       melanin gene fills it.
 
        **Still owed** (this session did not touch the game - it is down
        tonight after two quicktest crashes): "G2 renders in a savegame for
@@ -158,6 +153,19 @@
           <bodyTypes Inherit="False">
             <li>Male</li>
           </bodyTypes>
+          <colorChannels Inherit="False">
+            <li>
+              <name>skin</name>
+              <first Class="ColorGenerator_Options">
+                <options>
+                  <li>
+                    <weight>100</weight>
+                    <only>RGBA(255,255,255,255)</only>
+                  </li>
+                </options>
+              </first>
+            </li>
+          </colorChannels>
         </alienPartGenerator>
       </generalSettings>
     </alienRace>
@@ -208,6 +216,19 @@
           <bodyTypes Inherit="False">
             <li>Male</li>
           </bodyTypes>
+          <colorChannels Inherit="False">
+            <li>
+              <name>skin</name>
+              <first Class="ColorGenerator_Options">
+                <options>
+                  <li>
+                    <weight>100</weight>
+                    <only>RGBA(255,255,255,255)</only>
+                  </li>
+                </options>
+              </first>
+            </li>
+          </colorChannels>
         </alienPartGenerator>
       </generalSettings>
     </alienRace>

@@ -238,6 +238,19 @@
           <bodyTypes Inherit="False">
             <li>Female</li>
           </bodyTypes>
+          <colorChannels Inherit="False">
+            <li>
+              <name>skin</name>
+              <first Class="ColorGenerator_Options">
+                <options>
+                  <li>
+                    <weight>100</weight>
+                    <only>RGBA(255,255,255,255)</only>
+                  </li>
+                </options>
+              </first>
+            </li>
+          </colorChannels>
         </alienPartGenerator>
       </generalSettings>
     </alienRace>
@@ -926,6 +939,19 @@
           <bodyTypes Inherit="False">
             <li>Female</li>
           </bodyTypes>
+          <colorChannels Inherit="False">
+            <li>
+              <name>skin</name>
+              <first Class="ColorGenerator_Options">
+                <options>
+                  <li>
+                    <weight>100</weight>
+                    <only>RGBA(255,255,255,255)</only>
+                  </li>
+                </options>
+              </first>
+            </li>
+          </colorChannels>
         </alienPartGenerator>
       </generalSettings>
     </alienRace>

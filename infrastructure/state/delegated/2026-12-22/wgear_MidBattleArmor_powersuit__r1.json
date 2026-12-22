@@ -1,0 +1,83 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 31.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.41922919999999997
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 9.9,
+    "error": " \"image_seen\": \"<one line: what the attached images show, so a wrong attachment is caught>\",\n  \"concerns\": [{\"id\": \"K1\", \"answer\": \"confirmed|refuted|unclear\", \"evidence\": \"<what in the picture>\"}],\n  \"findings\": [{\"code\": \"<code>\", \"where\": \"<image/facing>\", \"seen\": \"<what>\", \"quote\": \"<rule>\",\n                \"confidence\": 0.0, \"model_severity\": \"blocking|polish\", \"fix\": \"<one positive sentence>\"}],\n  \"verdict\": \"strong_accept|regen|unsure\"\n}\n\n\n\n[consult] VERDICT=NO_ANSWER_UNCLASSIFIED exit=1\n"
+   },
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 46.6
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 14.4,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1275868
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_MidBattleArmor_powersuit",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['LAYER_ORDER', 'STYLE_OFF', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt regen: unsettled ['K1'], own blocking ['LAYER_ORDER']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "8c87c3d663ac"
+  }
+ },
+ "image_sha256": {
+  "south.png": "1713318932a8b8e0b612fc66e60a157fe251fb5df0c9ae29ee4bc8baae3c1f4e",
+  "east.png": "aacdaeda0bc0621358033c72835536622ea1b180feba5a6634e8cfed41debaea",
+  "north.png": "399d38110f9e9136b68963bf5adb40cdd5f83c387ebdb832ad0a6721f45928d2",
+  "assembled_1.png": "607bda2bbdaf5707a970b689a97510e2d6c56faf2ab1bb5d3df7625a73e06f47",
+  "facings.png": "d8de10f8807005f0b8b3b625d8a3c240c04fe790185cbef2da6b58cc64671bf4"
+ },
+ "source_sha256": {
+  "south": "1713318932a8b8e0b612fc66e60a157fe251fb5df0c9ae29ee4bc8baae3c1f4e",
+  "east": "aacdaeda0bc0621358033c72835536622ea1b180feba5a6634e8cfed41debaea",
+  "north": "399d38110f9e9136b68963bf5adb40cdd5f83c387ebdb832ad0a6721f45928d2",
+  "assembled_1": "607bda2bbdaf5707a970b689a97510e2d6c56faf2ab1bb5d3df7625a73e06f47"
+ }
+}

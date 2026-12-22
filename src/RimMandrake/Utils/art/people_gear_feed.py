@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""people_gear_feed.py — the art queue's source of people and gear: every species head, worn garment and carried weapon of
-ours that still shows a donor's picture. The feeder (artpipe/idle_fill.py) runs `feed` on each tick, beside the biome audit.
+"""people_gear_feed.py — the art queue's source of people and gear: every species head, droid, worn garment and
+carried weapon of ours that still shows a donor's picture. The feeder (artpipe/idle_fill.py) runs `feed` on each tick, beside the biome audit.
 
 Owed = the installed bytes are a donor's (species_heads_provenance.json, people_gear_provenance.json) AND the queue holds
 no job of the set, of any round and in any state. A set the judge sends back is refiled by its own driver with the judge's
@@ -27,12 +27,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import carried_gear_redraw as C  # noqa: E402
+import droid_redraw as R  # noqa: E402
 import people_reach  # noqa: E402
 import species_heads_redraw as D  # noqa: E402
 import worn_gear_redraw as W  # noqa: E402
 
 STATES = ("pending", "active", "done", "failed")
 BEASTS = ("SWBestiary", "NunaArtOverride", "AnoobaArtOverride")      # creature mods: the biome audit walks them
+PREFIXES = ("sphead_", "swdroid_", "wgear_", "weap_")      # the job ids of the four drivers
 FILED_RE = re.compile(r"^(\d+) job\(s\) filed\b", re.M)
 
 
@@ -66,13 +68,16 @@ def donor_weapons() -> list[dict]:
 
 
 def uncovered() -> Counter:
-    """{texture folder: count} of people-art pictures still a donor's that no driver of this file draws (droids, head
-    attachments, gene icons, implants, furniture): named on every tick, so the feeder never calls them nothing."""
+    """{texture folder: count} of people-art pictures still a donor's that no driver of this file draws (head attachments,
+    gene icons, implants, furniture): named on every tick, so the feeder never calls them nothing."""
     covered = {f"{D.MOD}/Textures/{s['tex']}_{f}.png" for s in D.sets() for f in D.FACINGS}
     for s in W.slots():
         covered |= {p.relative_to(D.REPO).as_posix() for p in W.pictures(s).values()}
         covered |= {f"{s['mod']}/Textures/{i}.png" for i in s["icons"]}
     covered |= {C.shipped(s).relative_to(D.REPO).as_posix() for s in C.slots()}
+    drawn = R.sets()
+    covered |= {p.relative_to(D.REPO).as_posix() for s in drawn for p in R.pictures(s).values()}
+    covered |= {p.relative_to(D.REPO).as_posix() for p in R.unused([s["tex"] for s in drawn if s["tex"] in R.TEXT], all_heads=True)}
     out = Counter()
     for r in json.loads(W.PROVENANCE.read_text())["rows"]:
         p = r["ours"]
@@ -88,7 +93,7 @@ def undescribed() -> list[str]:
     paths = {h.findtext("defName"): h.findtext("graphicPath") for h in ET.parse(D.HEADS_XML).getroot().findall("HeadTypeDef")}
     heads = [n for n in D.unscoped() if any((p := D.TEX / f"{paths[n]}_{f}.png").is_file() and D.sha(p) in donor
                                             for f in D.FACINGS)]
-    return heads + C.undescribed()
+    return heads + C.undescribed() + R.undescribed()
 
 
 def is_filed(first_round_base: str, ids: set) -> bool:
@@ -99,6 +104,7 @@ def is_filed(first_round_base: str, ids: set) -> bool:
 def owed(ids: set) -> list[dict]:
     """fill_queue rows of every set that is owed and not on the queue, in the order to draw them."""
     rows = [D.row_for(s, 1, None) for s in donor_heads()]
+    rows += [R.row_for(s, 1, "", min(30 + i // 4, 90)) for i, s in enumerate(R.owed())]
     rows += [W.row_for(s, 1, "", min(35 + i // 5, 90)) for i, s in enumerate(donor_gear())]
     rows += [C.row_for(s, 1, "", min(40 + i // 6, 90)) for i, s in enumerate(donor_weapons())]
     return [r for r in rows if not is_filed(r["id"], ids)]
@@ -120,7 +126,7 @@ def within(rows: list[dict], cap: int) -> list[dict]:
 def queue_ids(root: Path) -> set:
     out = set()
     for st in STATES:
-        out |= {n[:-5] for n in os.listdir(root / st) if n.endswith(".json") and n.startswith(("sphead_", "wgear_", "weap_"))}
+        out |= {n[:-5] for n in os.listdir(root / st) if n.endswith(".json") and n.startswith(PREFIXES)}
     return out
 
 

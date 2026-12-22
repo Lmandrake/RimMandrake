@@ -43,7 +43,7 @@ def main() -> int:
     gear = W.slots()
     donor_heads, donor_gear, arms = heads[:3], gear[:3], C.slots()
     with (patch.object(F, "donor_heads", lambda: donor_heads), patch.object(F, "donor_gear", lambda: donor_gear),
-          patch.object(F, "donor_weapons", lambda: arms[:2]), patch.object(F, "undescribed", lambda: [])):
+          patch.object(F, "donor_weapons", lambda: arms[:2]), patch.object(F.R, "owed", lambda: []), patch.object(F, "undescribed", lambda: [])):
         owed = F.owed(set())
         check("every donor head, worn set and weapon is owed", len(owed) == 8, len(owed))
         check("a tick files whole sets, never more drawings than it has room for",
@@ -72,7 +72,7 @@ def main() -> int:
 
     other = F.uncovered()
     check("donor people art that no driver draws is counted, so the feeder never calls it nothing", sum(other.values()) > 100
-          and any(k.startswith("Droidworks/") for k in other) and not any("Bestiary" in k for k in other), other)
+          and any(k.startswith("Droidworks/OuterRim/Building") for k in other) and "Droidworks/OuterRim/Droid/B1/Body" not in other and not any("Bestiary" in k for k in other), other)
 
     # the rounds: what is drawn is judged once, what is sent back is refiled once, an accepted set is left alone
     ids = {x: {n: [f"{x}_v{n}"] for n in (1, 2, 3)} for x in "abcdefg"}
@@ -93,10 +93,13 @@ def main() -> int:
         for j, why in (("cut", "worker_error"), ("again", "worker_error"), ("ban", "banned_output")):
             (q / "failed" / f"{j}.json").write_text("{}")
             (q / "failed" / f"{j}.manifest.json").write_text(json.dumps({"worker_status": why}))
+        (q / "failed" / "no.json").write_text("{}")
+        (q / "failed" / "no.manifest.json").write_text(json.dumps({"worker_status": "worker_error", "worker_self_report": {
+            "note": "Your request was rejected by the safety system."}}))
         (q / "_requeued_manifests" / "again.manifest.json").write_text("{}")
-        out = subprocess.run([sys.executable, "-c", R.REQUEUE, td, "cut", "again", "ban", "gone"], capture_output=True, text=True)
-        check("a drawing that failed without a picture is asked for once more, never twice, never over a ban",
-              out.stdout.split() == ["cut"] and [x.name for x in (q / "pending").iterdir()] == ["cut.json"]
+        out = subprocess.run([sys.executable, "-c", R.REQUEUE, td, "cut", "again", "ban", "no", "gone"], capture_output=True, text=True)
+        check("a drawing that failed without a picture is asked for once more, never twice, never over a ban or a refusal",
+              out.stdout.split() == ["cut", "REFUSED:no"] and [x.name for x in (q / "pending").iterdir()] == ["cut.json"]
               and (q / "_requeued_manifests" / "cut.manifest.json").is_file()
               and (q / "failed" / "again.json").is_file() and (q / "failed" / "ban.json").is_file(), out)
     got = R.plan(ids, said, drawn, drawn | {"c_v2"})
@@ -193,6 +196,16 @@ def main() -> int:
     hood[hole] = 0
     solid = disc(256, 128, 128, 80, 90)
     check("the face opening of the shipped headgear stays open", W.fit_picture(solid, hood, False, True)[140, 128, 3] < 0.01)
+    notched = disc(256, 128, 130, 70, 90)
+    notched[30:80, 118:138, 3] = 0             # a notch in the crown, open at the top: no face shows there
+    check("a notch in the top of the shipped hat is not cut into ours", W.fit_picture(solid, notched, False, True)[60, 128, 3] > 0.9)
+    shell = np.zeros((300, 300, 4), np.float32)
+    shell[50:250, 90:210] = 1
+    kinked = shell.copy()
+    kinked[180:190, 60:240] = 1                 # the shipped belt sticks out where our garment has none
+    left = [int(np.argmax(r > 0.5)) for r in W.lay(shell, kinked[..., 3], True)[60:240, :, 3]]
+    check("a narrow kink of the shipped outline does not bend our garment", max(abs(np.diff(left))) <= 2 and max(left) - min(left) <= 12,
+          (max(abs(np.diff(left))), max(left) - min(left)))
     check("Sith lords are drawn in colour, cloth that the game tints is not",
           W.coloured(next(s for s in gear if "Immortalus" in s["worn"])) and not W.coloured(gear[0]))
 

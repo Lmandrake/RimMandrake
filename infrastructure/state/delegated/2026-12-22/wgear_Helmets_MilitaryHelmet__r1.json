@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40268800000000005
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 14.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Helmets_MilitaryHelmet",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "8c87c3d663ac"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f6dfc9ae419606ba18528494e749a1da4a68be9cbe2e327fab4f1bf9957f8d86",
+  "east.png": "32eaacfbe6e53238971e7f2c06103be80bfa0b83dab01818aaad8a103f9f25e5",
+  "north.png": "c99756559a07fe036f8360c4ca437d01df609ed56b93e336194bf011ea1185b0",
+  "assembled_1.png": "8b38a15eb18f64a19ded354af13f73551b3f2106047bb1cba73d6335bfde57bf",
+  "facings.png": "50eb3baff097f07232b764cbee4cc47e2bfe55423c684b4bb4318df093449bac"
+ },
+ "source_sha256": {
+  "south": "f6dfc9ae419606ba18528494e749a1da4a68be9cbe2e327fab4f1bf9957f8d86",
+  "east": "32eaacfbe6e53238971e7f2c06103be80bfa0b83dab01818aaad8a103f9f25e5",
+  "north": "c99756559a07fe036f8360c4ca437d01df609ed56b93e336194bf011ea1185b0",
+  "assembled_1": "8b38a15eb18f64a19ded354af13f73551b3f2106047bb1cba73d6335bfde57bf"
+ }
+}

@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_MidBattleArmor_powersuit_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_MidBattleArmor_powersuit",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: powered battle armour with a rounded chest plate, exposed hydraulic pistons at the shoulders, segmented abdomen plates, a dark belt and plated skirts. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its outer shape simple, smooth and closed. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. Front view, facing the viewer: the collar's front rim dips low beneath the chin, and the dark inside of the collar shows within it. Rear view, seen from behind: the back of the armour, with a rounded back plate, the shoulder pistons, segmented lower back plates, the dark belt and the plated skirts. At the top of this rear view is a solid, closed back-of-neck plate, slightly raised, one continuous pale painted metal surface running from shoulder to shoulder and filled right up to its top edge. That top edge is a low, shallow curve that meets the nape just below the skull, so the whole head sits clear above and in front of the armour. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_2",
+  "module": "garment",
+  "target_texpath": "SWApparel/MidBattleArmor/powersuit/Apparel"
+ },
+ {
+  "id": "arteval_wgear_LightBattleArmor_powered_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_LightBattleArmor_powered",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: powered light battle armour: a banded chest guard of vertical metal slats over dark padding, a small power pack at each side, shoulder plates, a dark belt. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. In the front view the dark flank padding is full and broad on both sides. On the viewer's left, between the shoulder plate and the hip plate beside the side pack, the padding swells a little further outward in one smooth convex curve, matching the width and fullness of the right flank. The belt's bottom edge is a clean, crisp cut-out in the front and rear views, its two lower corners rounding inward toward the hips and sitting flush within the width of the hip plates. The pixels directly below and beside those corners are fully transparent. The garment is shown alone, floating on a fully transparent background, with all shading held on its own surfaces. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO, WEARER_UNCOVERED, ALPHA_HALO, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_2",
+  "module": "garment",
+  "target_texpath": "SWApparel/LightBattleArmor/powered/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Helmets_RebelHelmet_MilitaryHelmet_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Helmets_RebelHelmet_MilitaryHelmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: an infantry helmet with a deep brow, squared cheek pieces, round ear discs and a moulded breath mask over the nose and mouth, open at the eyes. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The background and the inside of the eye opening are empty transparent space, and the game draws the wearer underneath.\n\nEye opening placement: there is a single eye opening, set low on the helmet, just below the middle of its height. The deep brow plate is broad and solid, covers the whole forehead and reaches down to the upper edge of the opening. The opening is generously tall, about a fifth of the helmet's height, so the wearer's eyes sit fully inside it with a little room above and below. Its rim is crisp, hard-edged and complete all the way round, with a straight, clean lower edge.\n\nBelow the opening, every part of the helmet is solid, fully opaque, continuous material: the squared cheek pieces and the moulded breath mask join the lower rim without a break. The top of the breath mask is a whole, smooth rim that rises over the bridge of the nose, and the mask covers the nose and mouth completely.\n\nFront view, eyes toward the viewer: one wide opening spans both eyes, above an intact mask and intact inner cheek corners. Side view in profile facing right: one clean eye slot near the front edge, at the same height as in the front view, above a solid, unbroken cheek plate and the side of the breath mask, with the round ear disc behind. Rear view, seen from behind: the solid back of the helmet shell and the ear discs.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Helmets/RebelHelmet/MilitaryHelmet"
+ }
+]

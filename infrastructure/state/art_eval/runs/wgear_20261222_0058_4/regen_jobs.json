@@ -1,0 +1,78 @@
+[
+ {
+  "id": "arteval_wgear_LightBattleArmor_electromesh_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_LightBattleArmor_electromesh",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: flexible mesh armour: horizontal conductive metal bands across a dark woven chest, small shoulder plates, a dark belt. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height on an average body and broader on a heavy-set body, its silhouette one simple smooth closed shape. The side walls are generously cut and wrap completely around the wearer's torso: the upper flank below each shoulder plate is broad, solid mesh and banding, and on the heavy-set body in the front view, the side on the left of the picture swells in a full, continuous convex curve from shoulder through waist to hip band, a few pixels wider than the body beneath. In the front view and the rear view alike, the belt is the lowest part of the garment and finishes in two neat rounded ends that sit flush with the side walls of the torso shell. The garment floats alone on fully transparent background, with clear empty pixels to the left and right of both hem corners and all the way below the belt. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO, WEARER_UNCOVERED, ALPHA_HALO, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_4",
+  "module": "garment",
+  "target_texpath": "SWApparel/LightBattleArmor/electromesh/Apparel"
+ },
+ {
+  "id": "arteval_wgear_LightBattleArmor_krath_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_LightBattleArmor_krath",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: lacquered banded-slat battle armour, made of overlapping horizontal slats over very dark padding, with shoulder plates that have raised rims, and a dark belt. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, with a simple, smooth, closed silhouette.\n\nThe banded slats define the armour. The whole torso, chest in the front view and back in the rear view, is built from five broad horizontal lacquered slats stacked from just below the collar down to the belt. Each slat overlaps the one below like a tile, with a lit upper face, a firm lower lip and a clear band of very dark charcoal padding showing in every gap. The slats run the full width of the torso, are evenly spaced, and are bold enough to count at small size. A shoulder plate with a raised rim sits on each shoulder, and a dark belt wraps the waist below the slats, with the hem just beneath it.\n\nThe collar and hem corners are blunt, rounded plate ends tucked flush into the silhouette. One continuous, clean, smooth contour runs from the collar over the shoulders, down both sides and around the hem, and every slat end and the belt ends finish flush inside that contour.\n\nEverything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows.\n\nPainted in neutral greyscale values only: the slats and shoulder plates are pale and near-white with soft mid-grey shading, the belt and fittings are darker grey, and the padding in the gaps is very dark charcoal grey. Every surface is pure neutral grey, because the game multiplies the picture by the material's colour.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes that follow the slats and plates, simplified detail that reads at small size, soft painted edges with value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO, DESC_MISS, ALPHA_HALO, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_4",
+  "module": "garment",
+  "target_texpath": "SWApparel/LightBattleArmor/krath/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Undersuits_gamorrean_hat_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_gamorrean_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a rough leather cap-hood with a stitched centre ridge and long side flaps, open at the face. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The cap-hood is one solid, continuous shell of thick leather, painted fully opaque across the whole crown, brow band, side flaps and nape. Transparency belongs only to the background around the cap-hood and to the face opening, where the game draws the wearer underneath. The cap is roomy and sits snugly over the whole skull, covering the top of the head from the forehead to the nape.\n\nFront view, seen from the front: one continuous, solid leather brow band runs unbroken from the left side flap to the right side flap and joins solidly to the crown above it. The centre seam crosses closed, solid leather. Below the stitched hem of the brow band is a single smooth arched face opening, framed by the two long side flaps.\n\nSide view in profile, facing right: a fully opaque domed leather crown, with the corded centre ridge running unbroken from the nape over the top of the head to the upper edge of the brow band. The crown and brow band reach fully forward to the front edge of the forehead, covering the front and top of the skull. The face opening lies below the brow band, in front of the long side flap. At the nape, the buckle strap lies flat on top of a solid leather panel, with continuous leather above, below and beside the buckle.\n\nRear view, seen from behind: the closed leather back of the cap-hood, solid from the crown to the nape, with the stitched centre ridge and the side flaps.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and seams, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Undersuits/gamorrean/hat"
+ },
+ {
+  "id": "arteval_wgear_Robes_zuckuss_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Robes_zuckuss",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: heavy insulated robes crossed over the chest in thick quilted layers, a broad ribbed waist wrap, long straight skirts, the cloth stiff with dust. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. The chest layers and the whole back panel are thickly quilted: a few broad, plump padded channels separated by clearly visible sewn seams with short stitch marks, each channel shaded so it reads as raised padding at small size. The quilting shows in the front view, the side view and the rear view, and the broad crossed layers and ribbed waist wrap stay the largest, clearest forms. The cloth is well worn: mottled mid-grey dust settled into the quilting seams and fold creases, and scuffed, grimy, darker grey wear along the lower hem, the edges of the crossed layers and the shoulders. In the side view, the front of the garment is one smooth, continuous, gently rounded curve from collar to waist wrap; the crossed cloth folds run continuously across the chest, lie flat against the body, turn softly around it and end inside that curve. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes that follow the folds and padded channels, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left, on a transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: ALPHA_HALO, DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0058_4",
+  "module": "garment",
+  "target_texpath": "SWApparel/Robes/zuckuss/Apparel"
+ }
+]

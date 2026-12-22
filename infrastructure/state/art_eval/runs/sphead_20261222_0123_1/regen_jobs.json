@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Bith__Normal_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Bith__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer, on a transparent background: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside. Below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head, with soft light from the upper left.\n\nA realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, with simplified detail, soft painted edges and an even matte finish. Value and colour contrast carry the silhouette. The eyes, folds and lips are painted as a few simplified shapes each, with the same broad brush size as the skull.\n\nThe head of a Bith, an alien with one huge, hairless, bulbous cranium. The cranium is a single unified dome, a back-weighted bulb that is taller and fuller than the face below it, with one smooth continuous convex curve over the very top. A shallow, softly shaded crease runs down the middle of the crown, lying within the surface of the dome, with a low, gentle swelling on each side that melts into the one rounded mass.\n\nThe cranium flows smoothly down to the upper rim of each eye as one broad, even value plane, with only the faintest soft creasing there, giving a calm, neutral expression. Two very large, round, glossy, lidless black eyes are set low and wide, each with a highlight. The skin between the eyes and at the sides of the head is plain and unbroken apart from the features named here. Two vertical wrinkled fleshy folds run from between the eyes down the middle of the face to a small, thin-lipped, closed mouth; the wrinkling is gathered in these two folds. Pale waxy skin, smooth and matte.\n\nViews: the front view, eyes toward the viewer, shows the tall single dome rising in full, even curves from the cheeks to one rounded crown, the crease shading its upper middle. The side view, facing right, shows the great dome swelling up and far backward behind the small face, with one large eye and the fleshy folds in profile above the small mouth. The rear view, seen from behind, shows the back of the same tall single dome, one smooth rounded crown with the shallow crease fading down its middle, narrowing gently to the rounded base of the skull, with the eyes, folds and mouth hidden on the far side.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0123_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Bith/Normal"
+ }
+]

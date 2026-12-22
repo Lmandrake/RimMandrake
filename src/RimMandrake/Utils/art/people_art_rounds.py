@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """people_art_rounds.py — take the finished drawings of people art through the rest of the way: fetch, fit, judge, install,
-and refile what the judge sends back, for the three drivers whose work people_gear_feed.py queues (species heads, worn
-clothing, carried weapons). One call does all that is ready now; run it again when more is drawn.
+and refile what the judge sends back, for the four drivers whose work people_gear_feed.py queues (species heads, droids,
+worn clothing, carried weapons). One call does all that is ready now; run it again when more is drawn.
 
     python3 src/RimMandrake/Utils/art/people_art_rounds.py plan                 what is drawn and not judged, sent back and
                                                                                 not refiled, accepted and not installed
@@ -29,6 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import carried_gear_redraw as C  # noqa: E402
+import droid_redraw as R  # noqa: E402
 import people_gear_feed as F  # noqa: E402
 import species_heads_redraw as D  # noqa: E402
 import worn_gear_redraw as W  # noqa: E402
@@ -41,11 +42,13 @@ LEVEL_FIX = ("Every view shows the same whole head at the same size, its skull e
 GARMENT_FIX = ("Draw one full, continuous empty garment from shoulders to hips with solid fabric covering the whole torso "
                "silhouette, no gaps or missing sections, centred with clear empty canvas around it.")
 RULINGS = D.REPO / "infrastructure/state/art_eval/rulings"      # one file per set whose three rounds were ruled on
+PREFIX = {"heads": "sphead", "droids": "swdroid", "weapons": "weap", "worn": "wgear"}
 REFUSAL_FIX = {"heads": LEVEL_FIX, "worn": GARMENT_FIX}
 
 
 # Runs on the queue's machine: one more try for a job that ended without a picture (a stopped daemon, a door error), or its
 # set would wait for that one view for ever. _requeued_manifests/ is the record that a job had its second try.
+# A drawing that the image service's safety system refused is never asked for again: it is only named.
 REQUEUE = """import json, os, sys
 q, ids = sys.argv[1], sys.argv[2:]
 for i in ids:
@@ -53,7 +56,10 @@ for i in ids:
                                                          ("_requeued_manifests", ".manifest.json")))
     if not (os.path.isfile(f) and os.path.isfile(m)) or os.path.exists(kept):
         continue
-    if json.load(open(m)).get("worker_status") in ("worker_error", "rate_limited", "worker_reported_fail"):
+    d = json.load(open(m))
+    if "safety system" in str((d.get("worker_self_report") or {}).get("note")):
+        print("REFUSED:" + i)
+    elif d.get("worker_status") in ("worker_error", "rate_limited", "worker_reported_fail"):
         os.rename(m, kept)
         os.rename(f, os.path.join(q, "pending", i + ".json"))
         print(i)
@@ -72,6 +78,8 @@ class Kind:
 KINDS = (              # only sets still on a donor's picture: what is ours already is never touched
     Kind("heads", "species_heads_redraw.py", F.donor_heads, lambda s: s["subject"],
          lambda s, n: list(D.job_ids(s, n).values()), D.data),
+    Kind("droids", "droid_redraw.py", R.owed, lambda s: f"swdroid_{s['slot']}",
+         lambda s, n: [p.stem for p in R.renders(s, n).values()], R.data),
     Kind("weapons", "carried_gear_redraw.py", C.owed, lambda s: f"weap_{s['slot']}", lambda s, n: [C.job_base(s, n)], C.data),
     Kind("worn", "worn_gear_redraw.py", W.owed, lambda s: f"wgear_{s['slot']}",
          lambda s, n: [p.stem for p in W.renders(s, n).values()], W.data),
@@ -82,7 +90,7 @@ def verdicts(runs: Path) -> dict:
     """{(subject, round): the last decision row, with its run}, over every recorded run of these drivers."""
     out = {}
     for p in runs.glob("*/decisions.jsonl"):
-        if not p.parent.name.startswith(("sphead_", "wgear_", "weap_")):
+        if not p.parent.name.startswith(F.PREFIXES):
             continue
         for line in p.read_text().splitlines():
             if not line.strip():
@@ -191,7 +199,7 @@ def cmd_run(a) -> int:
         bad += install(kind, sorted({run for _, run in waiting}))
         good, refused = spec(kind, judge[:max(room, 0)])
         room -= len(good)
-        prefix = {"heads": "sphead", "weapons": "weap", "worn": "wgear"}[kind.name]
+        prefix = PREFIX[kind.name]
         chunks = [good[i:i + PER_RUN] for i in range(0, len(good), PER_RUN)]
         runs = [f"{prefix}_{stamp}_{i + 1}" for i in range(len(chunks))]
         with ThreadPoolExecutor(a.at_once) as pool:
@@ -213,7 +221,7 @@ def cmd_run(a) -> int:
             else:
                 (kind.folder() / "specs").mkdir(parents=True, exist_ok=True)
                 (kind.folder() / "specs" / f"{s}.r{n}.refused").write_text("")
-        if kind.name == "heads" and (waiting or any(r.get("decision") == "ACCEPT" for r in got.values())):
+        if kind.name in ("heads", "droids") and (waiting or any(r.get("decision") == "ACCEPT" for r in got.values())):
             print("  " + tool(kind, "wire").strip().replace("\n", "\n  "))
         tally = {}
         for r in got.values():
@@ -254,6 +262,8 @@ def ruling_sheet(kind: Kind, s: dict, rounds: list, out: Path) -> Path:
     from PIL import Image, ImageDraw
     if kind.name == "heads":
         old = [D.TEX / f"{s['tex']}_{f}.png" for f in D.FACINGS]
+    elif kind.name == "droids":
+        old = [R.pictures(s).get(f) for f in R.FACINGS]
     elif kind.name == "worn":
         pics = W.pictures(s)
         old = [pics.get(("Male" if s["kind"] == "body" else "", f)) for f in W.FACINGS]
@@ -297,10 +307,11 @@ def rule_one(kind: Kind, s: dict, subject: str) -> tuple[int | None, str]:
         found = ((said.get((subject, n)) or {}).get("regen") or {}).get("request", {}).get("edits", [])
         faults.append(f"r{n}: " + ("; ".join(f"{e['finding']}: {e['change']}" for e in found) or "refused by the size gate, not reviewed"))
     sp = D.SPECIES.get(s.get("species"), {})
-    canon = D.REPO / "design/RimStarWars/canon_references" / sp["canon"] / sp["ref"] if sp.get("ref") else None
+    canon = R.CANON / sp["canon"] / sp["ref"] if sp.get("ref") else R.canon_picture(s) if kind.name == "droids" else None
     what = {"heads": f"The set is the head of a {s.get('species')}.", "weapons": f"The picture is a weapon: {s.get('label')}.",
+            "droids": f"The set is a droid, one whole figure: {s.get('label')}.",
             "worn": f"The set is a piece of worn clothing or armour, empty, as the game lays it over a pawn: {s.get('label')}."}[kind.name]
-    desc = {"heads": lambda: sp.get("text"), "weapons": lambda: C.text_for(s["key"]), "worn": lambda: s["desc"]}[kind.name]()
+    desc = {"heads": lambda: sp.get("text"), "droids": lambda: R.words(s), "weapons": lambda: C.text_for(s["key"]), "worn": lambda: s["desc"]}[kind.name]()
     ask = RULING_ASK.format(what=what, desc=desc, faults="\n".join(faults),
                             canon=" The second image is the canon reference." if canon else "")
     sheet = ruling_sheet(kind, s, rounds, kind.folder() / "rulings" / f"{subject}.png")
@@ -348,8 +359,8 @@ def cmd_rule(a) -> int:
                 vf.parent.mkdir(parents=True, exist_ok=True)
                 vf.write_text(json.dumps(dict(subject=subject, decision=D.RULED_DECISION, artpipe_job=sp["artpipe_job"],
                                               ruling=rf.relative_to(D.REPO).as_posix(), pictures=sp["pictures"]), indent=1) + "\n")
-                bad += not W.install_set(subject, s, sp, vf, {"worn": W, "weapons": C}[kind.name].install_plan, False)
-        if kind.name == "heads" and todo:
+                bad += not W.install_set(subject, s, sp, vf, {"worn": W, "weapons": C, "droids": R}[kind.name].install_plan, False)
+        if kind.name in ("heads", "droids") and todo:
             print("  " + tool(kind, "wire").strip().replace("\n", "\n  "))
     return 1 if bad else 0
 

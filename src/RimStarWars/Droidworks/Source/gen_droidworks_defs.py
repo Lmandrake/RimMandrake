@@ -96,6 +96,9 @@ DW_ROOT = os.path.join(_REPO_ROOT, "src", "RimStarWars", "Droidworks")
 EXTRACTION_PATH = os.path.join(DW_ROOT, "Source", "extraction.json")
 TEX_ROOT = os.path.join(DW_ROOT, "Textures")
 DEFS_ROOT = os.path.join(DW_ROOT, "Defs")
+# {body picture: "colour" | "tinted"} of the droids redrawn as one whole figure; written by `droid_redraw.py wire`
+WHOLE_PATH = os.path.join(DW_ROOT, "Source", "painted_whole_droids.json")
+WHITE = ([((255, 255, 255, 255), 100)], None)
 
 NS_PREFIX = {
     "KotORDroids": "KotOR/",
@@ -989,6 +992,16 @@ def build_color_channels(race, mod):
     return None
 
 
+def whole_figure(gfx, colors, whole):
+    """(gfx, colors) as the race def needs them. A redrawn droid is one whole figure on the body picture: no head picture, no
+    colour mask, and no tint when it is painted in its own colours. A race without a colour of its own gets white: HAR
+    would draw it in a random human skin tone (AlienComp.ColorChannels starts "skin" clear, and the melanin gene fills it)."""
+    kind = whole.get(gfx["body_stem"])
+    if kind:
+        gfx = dict(gfx, head_stem=None, shaderType="Cutout")
+    return gfx, (WHITE if kind == "colour" else colors or WHITE)
+
+
 _PARENTNAME_RE = re.compile(r"ParentName=(\w+)")
 
 
@@ -1061,6 +1074,8 @@ def main():
         data = json.load(f)
     races = data["races"]
     kinds = data["kinds"]
+    with open(WHOLE_PATH, "r", encoding="utf-8") as f:
+        whole = json.load(f)
     races_by_orig = {r["defName"]: r for r in races}
     kinds_by_race_orig = {k["defName"]: k for k in kinds}  # JDS: race==defName
 
@@ -1136,7 +1151,7 @@ def main():
             R.note("%s: %s" % (orig, lnote))
 
         gfx = resolve_graphics(race, races_by_orig)
-        colors = build_color_channels(race, mod)
+        gfx, colors = whole_figure(gfx, build_color_channels(race, mod), whole)
 
         # 🔴 FIXED, DROIDWORKS_GENERATOR_NAMING_DRIFT_1 (2026-09-02): these three
         # "DW_..." builds (here, the kind dn below) never carried the RSW_
