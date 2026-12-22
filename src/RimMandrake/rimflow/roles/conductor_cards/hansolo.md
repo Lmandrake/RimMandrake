@@ -1,7 +1,7 @@
 # HanSolo operations (the Conductor's manual)
 
-Read at every wake. Since 2026-12-19 HanSolo builds the mods; the Maturation Pipeline is stopped (`./pipe show`; its
-rules: `design/RimMandrake/maturation_context.md`). Add what each sitting teaches to "Learned" below.
+Read at every wake. HanSolo builds the mods; the Maturation Pipeline is stopped (`./pipe show`). Add what a sitting
+teaches to "Learned" below.
 
 ## What it is
 
@@ -12,7 +12,7 @@ rules: `design/RimMandrake/maturation_context.md`). Add what each sitting teache
 ## Where things are
 
 - Repo: `~/hansolo` on both machines (on Guardian a symlink to `~/rmbig/hansolo-home/hansolo`), origin
-  `Lmandrake/HanSolo` (private). Read its `README.md`, `SETUP.md`, `LESSONS.md` and `harness/RUN_FILES.md`.
+  `Lmandrake/HanSolo` (private). Read its `README.md`, `SETUP.md`, `harness/RUN_FILES.md`.
 - `harness/sync_runs.py` commits and pushes the run folders every 10 min on both machines. Never hand-copy files
   into a clone.
 - A run is `runs/<Topic>-<UTC stamp>/`: `LABEL`, `CLAUDE.md` (the brief), `concept/`, `mod/`, `PROGRESS.md`,
@@ -21,17 +21,19 @@ rules: `design/RimMandrake/maturation_context.md`). Add what each sitting teache
 
 ## The cycle
 
-1. Concept: `concepts/<Mod>/`, made with the user.
+1. Concept: `concepts/<Mod>/`, made with the user; an Opus or Sonnet helper writes its one-page `GUIDE.md`
+   (SETUP §2). Never tell a run to read a design whole.
+   Enforced by: `~/hansolo/harness/guide_page.py`.
 2. Builder run: `harness/new_run.sh <Mod> <Game...>`, then `harness/start_run.sh runs/<run>` (on Archmagi, source
    `harness/archmagi_env.sh` first). The run writes `DONE` and `outbox/walk_request.md`.
 3. Review run: `runs/<Mod>ReviewNNN-<stamp>/`, made by hand, with `KIND` set to `review`. A fresh
    reviewer checks every bar live and writes `outbox/findings.md`.
 4. Fix pass: findings and a fix-pass note go into the builder's `inbox/`. One batch closes
-   EVERY open finding; a review runs only on a closed batch (`hansolo_steward.md`).
+   EVERY open finding before the next review (`hansolo_steward.md`).
    Enforced by: `~/hansolo/harness/fix_batch.py`.
 5. Walk: the user's verdict is the only check that counts.
    A walk shows the mod's intent and bar-level capabilities, one scenario a station; no station confirms a fix or
-   ticket (review does that); decide lines ask intent only (SOLOWALK.md).
+   ticket; decide lines ask intent only (SOLOWALK.md).
    Enforcement: none, intent-level is a reading judgement (the walk's fresh reader).
 6. Close: write `RUN_RESULT.md` and restore the games (SETUP §5).
 
@@ -58,13 +60,13 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 
 ## Games and walks
 
-- Every walk follows `~/hansolo/SOLOWALK.md` (in-game board, numbered station signs, `outbox/walk_plan.json`),
-  fresh-read before he sees it.
+- Every walk follows `~/hansolo/SOLOWALK.md` (board, station signs, `outbox/walk_plan.json`), fresh-read before he
+  sees it.
 - Tools feed and water walk and test crews (`provision.py`); a hunger test opts out. Enforced by:
   `src/RimMandrake/Utils/selftest_provision.py`.
-- The user walks on ArchBig (C:) and ArchSmall (D:) only; Steve1-3 build and review, walks come over by `walk_port.py`.
+- The user walks on ArchBig (C:) and ArchSmall (D:) only; walks come over from Steve1-3 by `walk_port.py`.
 - A review holds its game for hours. Free it through the run's inbox or `stop_run.sh`; never take a live lock.
-- Before he sits down: order walks for the fewest mod-list changes; have the first loaded and in front.
+- Before he sits down: order walks for the fewest mod-list changes; the first is loaded and in front.
 - His feedback on a game goes to the builder's inbox, word for word, with his screenshot.
 
 ## Learned
