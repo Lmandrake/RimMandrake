@@ -1431,11 +1431,15 @@ def t_a_long_tick_does_not_close_a_host_to_a_hand_launch():
     for name in (R.ARCH, R.STEVE):
         check.assertIs(machines[name]["slots_stale"], False, machines[name])
         check.assertEqual(machines[name]["slots_at"], NOW, machines[name])
+    check.assertNotIn("(last tick, stale)", R.render(dict(snapshot(), machines=machines)))
     # A newer ticket date must not make older machine facts fresh.
     dispatch.update(at=NOW, machines_at=old)
     machines, errors, reads = run(fresh)
     check.assertEqual(len(reads), 1, reads)
     check.assertIs(machines[R.ARCH]["slots_stale"], True, machines[R.ARCH])
+    stale_page = R.render(dict(snapshot(), machines=machines))
+    arch_line = next(line for line in stale_page.splitlines() if line.startswith(f"- {R.ARCH} "))
+    check.assertIn("(last tick, stale)", arch_line)
 
 
 t_room_freshness_uses_machine_time = t_a_long_tick_does_not_close_a_host_to_a_hand_launch
@@ -1656,7 +1660,13 @@ def t_reachable_machine_without_load_fails_check():
 def t_collection_reads_only_the_callers_sources():
     import whole_jobs as WJ
     offer = dict(item="T", codex_only=True, needs="offline")
-    with fixture_collection(), contextlib.ExitStack() as stack:
+    live_builder = dict(item="BUILD", unit="u-build", status="running", at=NOW - 60, host=R.ARCH,
+                        env={"RM_CONTROL_STAGE": "offline_build", "RM_CONTROL_MOD": "M"})
+    ended_run = dict(item="OLD", unit="u-old", status="finished", at=NOW - 120, ended=NOW - 30, host=R.ARCH)
+    omitted = ("burn_mode", "allowance", "outside_tickets", "codex_runs", "gemini_runs", "fleet_runs")
+    with fixture_collection() as reads, contextlib.ExitStack() as stack:
+        reads[R, "detached_records"].side_effect = lambda *_a: [dict(live_builder), dict(ended_run)]
+        stack.enter_context(patch.object(R.DH, "unit_reading", return_value="live"))
         calls = {name: stack.enter_context(patch.object(obj, name, return_value=value))
                  for obj, name, value in (
                      (R.AP, "burn_mode", {}), (R, "allowance", []),
@@ -1666,6 +1676,7 @@ def t_collection_reads_only_the_callers_sources():
                  )}
         with patch.object(R, "offer_rows", return_value=[offer]) as offers:
             full = R.collect()
+            check.assertEqual({r["item"] for r in full["runs"]}, {"BUILD", "OLD"})
             expected = R.plan(full)
             for call in calls.values():
                 call.reset_mock()
@@ -1673,22 +1684,31 @@ def t_collection_reads_only_the_callers_sources():
             with contextlib.redirect_stdout(output):
                 check.assertEqual(R.main(["plan"]), 0)
             check.assertEqual(json.loads(output.getvalue())["rows"], expected)
-            for name in ("burn_mode", "allowance", "outside_tickets", "codex_runs", "gemini_runs", "fleet_runs"):
+            for name in omitted:
                 check.assertEqual(calls[name].call_count, 0, name)
+            for scope in ("plan", "start"):
+                scoped = R.collect(scope=scope)
+                check.assertEqual([(r["item"], r["builder"]) for r in scoped["runs"]], [("BUILD", True)], scope)
+            for call in calls.values():
+                call.reset_mock()
             offers.reset_mock()
             start = R.route_start(offer, binds=True, holds={}, stops={}, reservations=[])
             check.assertEqual(start["provider"], expected[0]["provider"])
             offers.assert_not_called()
-            check.assertEqual(calls["fleet_runs"].call_count, 0)
-        with patch.object(R, "account_rows") as accounts:
-            with contextlib.redirect_stdout(io.StringIO()):
-                R.main(["check-loads"])
-            accounts.assert_not_called()
+            for name in omitted:
+                check.assertEqual(calls[name].call_count, 0, name)
+            offers.reset_mock()
+            with patch.object(R, "account_rows") as accounts:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    R.main(["check-loads"])
+                accounts.assert_not_called()
+                offers.assert_not_called()
 
 
 def t_bundles_preserve_mod_room_and_reservations():
+    plain_mod = dict(item="B0", system="mod:M", needs="offline", provider_order="claude")
     base = dict(item="B", system="mod:M", needs="offline", provider_order="claude", mod="M")
-    merged = R.merge_bundle_offer("mod:M", [base])
+    merged = R.merge_bundle_offer("mod:M", [plain_mod, base])
     s = snapshot(offers=[merged])
     for machine in s["machines"].values():
         machine.update(pool_more_mod=0, pool_why_mod="fast disk floor")
@@ -1697,13 +1717,14 @@ def t_bundles_preserve_mod_room_and_reservations():
     for field, value in (("reservation", {"job": "custom", "provider": "codex"}),
                          ("reserved_job", "custom"), ("job_class", "custom"), ("role", "custom")):
         with check.subTest(field=field):
+            plain = dict(item="R0", system="pipeline:p", needs="offline")
             offer = dict(item="R", system="pipeline:p", needs="offline", **{field: value})
-            bundled = R.merge_bundle_offer("pipeline:p", [offer])
+            bundled = R.merge_bundle_offer("pipeline:p", [plain, offer])
             s = snapshot(offers=[bundled])
             s["reservations"] = [dict(job="custom", provider="codex", evidence="fixture")]
             row, = R.plan(s)
             check.assertEqual(row["provider"], "Codex", row)
-    s = snapshot(offers=[R.merge_bundle_offer("mod:M", [base])])
+    s = snapshot(offers=[R.merge_bundle_offer("mod:M", [plain_mod, base])])
     row, = R.plan(s)
     check.assertEqual(row["provider"], "Claude", row)
 
@@ -1742,11 +1763,20 @@ def t_judge_moves_only_for_a_measured_load_line():
 
 def t_plan_history_keeps_needed_rows_and_joins_once():
     midnight = R.day_start(NOW)
-    historical = [dict(at=midnight-1000+n, rows=[dict(item="T", provider="Codex", machine=R.ARCH),
-                                                dict(item="CLOSED", provider="Claude", machine=R.STEVE),
-                                                dict(item="UNOBSERVED", provider="Claude", machine=R.STEVE)])
-                  for n in range(250)]
-    runs = [dict(item="T", at=midnight+1, provider="Codex", machine=R.ARCH),
+    historical = [dict(at=midnight-1000+n, rows=[
+        dict(item="T", provider="Codex" if n == 199 else "Claude", machine=R.ARCH if n == 199 else R.STEVE),
+        dict(item="CLOSED", provider="Claude" if n == 199 else "Codex", machine=R.STEVE if n == 199 else R.ARCH),
+        dict(item="LIVE_PRE", provider="Claude" if n == 199 else "Codex", machine=R.ARCH),
+        dict(item="UNOBSERVED", provider="Claude", machine=R.STEVE),
+    ]) for n in range(200)]
+    historical.extend([
+        dict(at=midnight-790, rows=[dict(item="LIVE_PRE", provider="Codex", machine=R.STEVE),
+                                    dict(item="T", provider="Codex", machine=R.ARCH)]),
+        dict(at=midnight+10, rows=[dict(item="T", provider="Codex", machine=R.ARCH)]),
+        dict(at=midnight+20, rows=[dict(item="T", provider="Codex", machine=R.ARCH)]),
+    ])
+    runs = [dict(item="LIVE_PRE", at=midnight-800, provider="Claude", machine=R.ARCH),
+            dict(item="T", at=midnight+1, provider="Codex", machine=R.ARCH),
             dict(item="CLOSED", at=midnight+2, provider="Claude", machine=R.STEVE)]
     s = dict(snapshot(offers=[dict(item="T", codex_only=True)]), open_items=["T"], runs=runs)
     with tempfile.TemporaryDirectory() as tmp:
@@ -1754,9 +1784,10 @@ def t_plan_history_keeps_needed_rows_and_joins_once():
         path.write_text("".join(json.dumps(line)+"\n" for line in historical))
         R.record_plan(s, path)
         kept = [json.loads(line) for line in path.read_text().splitlines()]
-    check.assertEqual(len(kept), 2)
-    check.assertEqual({r["item"] for r in kept[0]["rows"]}, {"T", "CLOSED"})
+    check.assertEqual([line["at"] for line in kept], [midnight-801, midnight-790, midnight+10, midnight+20, NOW])
+    check.assertEqual({r["item"] for r in kept[0]["rows"]}, {"T", "CLOSED", "LIVE_PRE"})
     check.assertEqual(R.agreement(kept, runs), R.agreement(historical, runs))
+    check.assertEqual(R.agreement(kept, runs)["agree"], 3)
     class CountRows(list):
         visits = 0
         def __iter__(self):
@@ -1823,7 +1854,10 @@ def t_codex_idle_names_reserved_and_ordered_work():
         check.assertEqual(rows[0]["provider"], "Codex")
         check.assertIn("ready Codex work in the shadow plan", R.codex_idle(s, rows))
     check.assertIn("no ready ticket", R.codex_idle(snapshot(), []))
-    check.assertIn("no ready Codex ticket", R.codex_idle(snapshot(offers=[dict(item="CLAUDE", provider_order="claude")]), []))
+    claude_snap = snapshot(offers=[dict(item="CLAUDE", provider_order="claude")])
+    claude_rows = R.plan(claude_snap)
+    check.assertEqual(claude_rows[0]["provider"], "Claude")
+    check.assertIn("no ready Codex ticket", R.codex_idle(claude_snap, claude_rows))
 
 
 def t_check_loads_probes_only_missing_remote_readings():
@@ -1836,11 +1870,18 @@ def t_check_loads_probes_only_missing_remote_readings():
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             check.assertEqual(R.main(["check-loads"]), 0)
             probe.assert_not_called()
-            s["machines"][R.STEVE]["load"] = None
-            check.assertEqual(R.main(["check-loads"]), 1)
-            probe.assert_called_once_with(R.STEVE)
-            probe.return_value = R.PR.could_not_look("fixture offline")
-            check.assertEqual(R.main(["check-loads"]), 0)
+            for field, bad_value in (("load", None), ("load_line", None),
+                                     ("load", float("nan")), ("load_line", float("inf"))):
+                with check.subTest(field=field, bad_value=bad_value):
+                    s["machines"][R.STEVE].update({"load": 1, "load_line": 10, field: bad_value})
+                    probe.reset_mock()
+                    probe.return_value = R.PR.value(True)
+                    check.assertEqual(R.main(["check-loads"]), 1)
+                    probe.assert_called_once_with(R.STEVE)
+                    probe.reset_mock()
+                    probe.return_value = R.PR.could_not_look("fixture offline")
+                    check.assertEqual(R.main(["check-loads"]), 0)
+                    probe.assert_called_once_with(R.STEVE)
 
         # With no live count or gate, snapshot-only reachability would silently skip a host that answers SSH.
         s["machines"][R.STEVE].update(live=None, gate=None, load=None, load_line=None)
@@ -1853,13 +1894,20 @@ def t_check_loads_probes_only_missing_remote_readings():
 
 
 def t_waiting_disk_guard_applies_to_all_providers():
-    for provider in ("codex", "gemini", "claude"):
-        s = snapshot()
-        s["waiting_policy"] = {"enabled": True}
-        for h in s["machines"].values():
-            h.update(load=1, load_line=10, disk_open=False, disk_why="disk floor")
-        row = R._route_offer(dict(item="DISK", provider_order=provider), s, marks=[], reservations=[])
+    for provider, expected in (("codex", "Codex"), ("gemini", "Gemini"), ("claude", "Claude")):
+        open_snap = snapshot()
+        open_snap["waiting_policy"] = {"enabled": True}
+        for h in open_snap["machines"].values():
+            h.update(load=1, load_line=10, disk_open=True)
+        open_row = R._route_offer(dict(item="DISK", provider_order=provider), open_snap, marks=[], reservations=[])
+        check.assertEqual(open_row["provider"], expected, (provider, open_row))
+        closed_snap = copy.deepcopy(open_snap)
+        for h in closed_snap["machines"].values():
+            h.update(disk_open=False, disk_why="disk floor")
+        row = R._route_offer(dict(item="DISK", provider_order=provider), closed_snap, marks=[], reservations=[])
         check.assertIsNone(row["provider"], (provider, row))
+        if provider in ("gemini", "claude"):
+            check.assertIn("disk floor", row["why"], (provider, row))
 
 
 def t_load_only_collection_keeps_published_core_counts():
