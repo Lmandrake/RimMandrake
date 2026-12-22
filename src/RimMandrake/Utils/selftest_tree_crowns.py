@@ -230,9 +230,37 @@ def check_default_crown(root, rows, fails):
         f.startswith("default_crown") for f in fails) else "FAIL default_crown")
 
 
+_CS_TOKEN = re.compile(r'@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/')
+
+
+def _strip_comments_cs(src):
+    """C# with // and /* */ comments removed, keeping string and char literals intact."""
+    return _CS_TOKEN.sub(lambda m: "" if m.group(0).startswith(("//", "/*")) else m.group(0), src)
+
+
+def _do_window_contents(raw):
+    """-> DoWindowContents body with comments stripped (string literals intact), or ''."""
+    masked = _CS_TOKEN.sub(lambda m: " " * len(m.group(0)), raw)
+    m = re.search(r"\bpublic\s+void\s+DoWindowContents\s*\([^;{}]*\)\s*\{", masked)
+    if not m:
+        return ""
+    depth, k = 0, m.end() - 1
+    while k < len(masked):
+        if masked[k] == "{":
+            depth += 1
+        elif masked[k] == "}":
+            depth -= 1
+            if depth == 0:
+                return _strip_comments_cs(raw[m.end() - 1:k + 1])
+        k += 1
+    return ""
+
+
 def check_settings(root, rows, fails):
-    src = _read(root, CB + "/Source/RM_CreatureBehaviorsMod.cs")
-    group = re.search(r'Group\(list, "Direct Sun", new\[\] \{([^}]*)\}', src)
+    raw = _read(root, CB + "/Source/RM_CreatureBehaviorsMod.cs")
+    src = _strip_comments_cs(raw)
+    dw = _do_window_contents(raw)
+    group = re.search(r'Group\(list,\s*"Direct Sun",\s*new\[\]\s*\{([^}]*)\}', dw)
     names = group.group(1) if group else ""
     for name, default in SETTINGS.items():
         typ = "float" if default.endswith("f") else "bool"
@@ -243,6 +271,12 @@ def check_settings(root, rows, fails):
             fails.append("settings: %s is not saved with its default %s" % (name, scribe_default))
         if '"%s"' % name not in names:
             fails.append("settings: %s is not named in the Direct Sun group" % name)
+        if typ == "bool":
+            if not re.search(r"\blist\.CheckboxLabeled\([^;]*\bref\s+%s\b" % name, dw):
+                fails.append("settings: %s has no CheckboxLabeled row in DoWindowContents" % name)
+        else:
+            if not re.search(r"\b%s\s*=\s*[^;]*\blist\.Slider\(\s*%s\b" % (name, name), dw):
+                fails.append("settings: %s has no Slider row in DoWindowContents" % name)
     if re.search(r"canopy\w*biome|biome\w*canopy", src, re.I):
         fails.append("settings: a per-biome canopy switch exists")
     rows.append("PASS settings: the canopy rows match design §4.6" if not any(
@@ -380,6 +414,15 @@ PLANTS = [
      '<match Class="PatchOperationAddModExtension">\n      <xpath>Defs/BiomeDef[defName="RM_Greentide"]'),
     ("settings", CB + "/Source/RM_CreatureBehaviorsMod.cs", "public static bool canopyGroundTint = true;",
      "public static bool canopyGroundTint = false;"),
+    ("settings", CB + "/Source/RM_CreatureBehaviorsMod.cs",
+     'Scribe_Values.Look(ref canopyGroundTint, "canopyGroundTint", true);',
+     '// Scribe_Values.Look(ref canopyGroundTint, "canopyGroundTint", true);'),
+    ("settings", CB + "/Source/RM_CreatureBehaviorsMod.cs",
+     "canopyShadeStrength = list.Slider(canopyShadeStrength, 0f, 1f);",
+     "// canopyShadeStrength = list.Slider(canopyShadeStrength, 0f, 1f);"),
+    ("settings", CB + "/Source/RM_CreatureBehaviorsMod.cs",
+     'list.CheckboxLabeled("  Draw the greatbole\'s crown shadow (experiment)", ref renderedCrownShadows,',
+     'list.CheckboxLabeled("  Draw the greatbole\'s crown shadow (experiment)", ref canopyGroundTint,'),
     ("wiring", CB + "/Source/RM_MapComponent_ShadeGrid.cs", "CastCrownOf(tree, width, height);", "// crowns not cast"),
     ("wiring", CB + "/Source/RM_TreeCrownPatches.cs",
      'Try("tree despawn clears its shade", () => h.Patch(AccessTools.Method(typeof(Plant), nameof(Plant.DeSpawn)),\n'

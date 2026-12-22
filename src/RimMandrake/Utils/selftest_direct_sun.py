@@ -353,21 +353,39 @@ def check_settings(root, rows, fails):
     if not os.path.isfile(p):
         raise CouldNotLook("%s is missing" % p)
     with open(p, encoding="utf-8") as h:
-        s = h.read()
+        raw = h.read()
+    s = _strip_comments_cs(raw)
+    dw_span = _method(_mask_cs(raw), "DoWindowContents")
+    dw = _strip_comments_cs(raw[dw_span[0]:dw_span[1]]) if dw_span else ""
+    group = re.search(r'Group\(list,\s*"Direct Sun",\s*new\[\]\s*\{([^}]*)\}', dw)
+    ds_names = group.group(1) if group else ""
     why = []
     if re.search(r"\bkindFromElevationEnabled\b", s):
         why.append("kindFromElevationEnabled is still a setting")
+    if not re.search(r"public static bool sunHeatEnabled\s*=\s*true\s*;", s) or not re.search(
+            r'Scribe_Values\.Look\(ref sunHeatEnabled, "sunHeatEnabled", true\)', s):
+        why.append("no sunHeatEnabled defaulting on and saved")
+    if '"sunHeatEnabled"' not in ds_names:
+        why.append("sunHeatEnabled is not named in the Direct Sun group")
+    if 'CheckboxLabeled("Direct Sun", ref sunHeatEnabled' not in dw:
+        why.append('the master switch is not labelled "Direct Sun" in DoWindowContents')
     if not re.search(r"public static float directSunZenithC\s*=\s*RM_DirectSun\.ZenithDefaultC\s*;", s):
         why.append("no directSunZenithC defaulting to RM_DirectSun.ZenithDefaultC")
     if not re.search(r'Scribe_Values\.Look\(ref directSunZenithC, "directSunZenithC", RM_DirectSun\.ZenithDefaultC\)', s):
         why.append("directSunZenithC is not saved with its default")
+    if '"directSunZenithC"' not in ds_names:
+        why.append("directSunZenithC is not named in the Direct Sun group")
+    if not re.search(r"\bdirectSunZenithC\s*=\s*[^;]*\blist\.Slider\(\s*directSunZenithC\b", dw):
+        why.append("directSunZenithC has no Slider row in DoWindowContents")
     if not re.search(r"public static bool directSunWeatherDims\s*=\s*true\s*;", s) or not re.search(
             r'Scribe_Values\.Look\(ref directSunWeatherDims, "directSunWeatherDims", true\)', s):
         why.append("no directSunWeatherDims defaulting on and saved")
-    if 'CheckboxLabeled("Direct Sun", ref sunHeatEnabled' not in s:
-        why.append('the master switch is not labelled "Direct Sun"')
+    if '"directSunWeatherDims"' not in ds_names:
+        why.append("directSunWeatherDims is not named in the Direct Sun group")
+    if not re.search(r"\blist\.CheckboxLabeled\([^;]*\bref\s+directSunWeatherDims\b", dw):
+        why.append("directSunWeatherDims has no CheckboxLabeled row in DoWindowContents")
     m = _p(root, "src", "RimMandrake", "CreatureBehaviors", "Source", "RM_SunHeatMath.cs")
-    if not os.path.isfile(m) or not re.search(r"ZenithDefaultC\s*=\s*55f", open(m, encoding="utf-8").read()):
+    if not os.path.isfile(m) or not re.search(r"ZenithDefaultC\s*=\s*55f", _strip_comments_cs(open(m, encoding="utf-8").read())):
         why.append("RM_DirectSun.ZenithDefaultC is not 55")
     held = held_mods(root)
     for mod, (fname, cond) in sorted(SET.items()):
@@ -375,7 +393,7 @@ def check_settings(root, rows, fails):
             rows.append("HELD settings: %s (its air-heat settings are owed at its next build)" % mod)
             continue
         f = _p(root, "src", "RimMandrake", mod, "Source", fname)
-        t = open(f, encoding="utf-8").read() if os.path.isfile(f) else ""
+        t = _strip_comments_cs(open(f, encoding="utf-8").read()) if os.path.isfile(f) else ""
         projs = glob.glob(_p(root, "src", "RimMandrake", mod, "Source", "*.csproj"))
         linked = any("AirHeat\\AirHeatSetting.cs" in open(c, encoding="utf-8").read() for c in projs)
         helper = _p(root, "src", "RimMandrake", "_Shared", "AirHeat", "AirHeatSetting.cs")
@@ -407,6 +425,14 @@ DECOY_HOME = "RM_FalseShade.cs"
 DECOY_SEEKERS = {"RM_JobGiver_WanderInShadeGrid.cs": None,
                  "RM_ShadeHop.cs": ("Lures", "InPerceivedShade", "AddLureCandidates")}
 CASTER_COMPS = ["RM_CompProperties_ShadeGear", "RM_CompProperties_ShadowCaster"]
+
+
+_CS_TOKEN = re.compile(r'@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/')
+
+
+def _strip_comments_cs(src):
+    """C# with // and /* */ comments removed, keeping string and char literals intact."""
+    return _CS_TOKEN.sub(lambda m: "" if m.group(0).startswith(("//", "/*")) else m.group(0), src)
 
 
 def _mask_cs(src):
@@ -672,6 +698,14 @@ def mutate(root, only):
         ("weather", "src/RimMandrake/CreatureBehaviors/Patches/RM_DirectSun_WeatherSun.xml", 'defName="Overcast"', 'defName="OvercastX"'),
         ("settings", "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
          "public static bool directSunWeatherDims = true;", "public static bool directSunWeatherDims = false;"),
+        ("settings", "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+         'Scribe_Values.Look(ref directSunZenithC, "directSunZenithC", RM_DirectSun.ZenithDefaultC);',
+         '// Scribe_Values.Look(ref directSunZenithC, "directSunZenithC", RM_DirectSun.ZenithDefaultC);'),
+        ("settings", "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+         "directSunZenithC = Mathf.Round(list.Slider(directSunZenithC, 0f, 90f));",
+         "// directSunZenithC = Mathf.Round(list.Slider(directSunZenithC, 0f, 90f));"),
+        ("settings", "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+         '"directSunZenithC", "directSunWeatherDims",', '"directSunZenithC",'),
         ("decoy", "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs",
          "if (!RM_CreatureBehaviorsSettings.falseShadeAmbushEnabled && !RM_CreatureBehaviorsSettings.decoyShadeEnabled)",
          "if (true)"),
