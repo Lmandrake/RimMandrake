@@ -162,15 +162,11 @@ namespace RimMandrake.DivingInteraction
 
         // CHILL_AURORA_SURGE_1, 2026-09-28. Aurora surge storms: once
         // CHILL_FLOOR_LIGHT_1's own CurrentAuroraIntensity crosses 0.7, the
-        // Chill seabed enters a surge — the electrojet collector
-        // (RM_ChillAuroraCollector, RM_CompPowerPlantAuroraSurge) draws
-        // real power scaled to intensity, every RM_Iliss glows and the
+        // Chill seabed enters a surge — every RM_Iliss glows, the
         // skyharps shimmer, and any pawn caught unroofed takes periodic
         // ElectricalBurn shock hits (with a chance to stagger). Own toggle
         // per MOD_OPTIONS_RETROFIT_1: off degrades to "no surge ever
-        // fires" — the collector simply never generates (inert decoration,
-        // same as the heated suit charger with its own mechanic off), no
-        // dressing flecks, no shock risk. Never strands anyone: the risk
+        // fires" — no dressing flecks, no shock risk. Never strands anyone: the risk
         // this mechanic ADDS simply stops existing when it is off.
         public static bool chillAuroraSurgeEnabled = true;
         // CHILL_AURORA_UNATTENDED_SOURCE_1: with no surface map loaded above the floor, the aurora reading comes
@@ -419,7 +415,7 @@ namespace RimMandrake.DivingInteraction
                 list.CheckboxLabeled("The Chill: drowned aurora floor light", ref chillDrownedAuroraEnabled,
                     "Shipped default: ON. Applied at startup, so turning it on after a start waits for a restart (turning it off dims the light now). LIGHT ONLY. The seabed's ambient light rises and falls with whichever "
                   + "aurora is active on the surface far above — a slow violet-teal glow that "
-                  + "ripples, never a fixed brightness. Surge storms and the electrojet mast follow the "
+                  + "ripples, never a fixed brightness. Surge storms follow the "
                   + "same aurora whether this is on or off. Off: the seabed loses this light layer "
                   + "(whatever baseline light it would otherwise have is unaffected, never darkened "
                   + "further); Fuselight and Ghostpane's own steady point-glow is unaffected either "
@@ -579,11 +575,9 @@ namespace RimMandrake.DivingInteraction
                 {
                 list.CheckboxLabeled("The Chill: aurora surge storms", ref chillAuroraSurgeEnabled,
                     "Shipped default: ON. When the drowned aurora spikes past a threshold, the seabed "
-                  + "enters a surge: an electrojet mast draws real power scaled to the spike, every Iliss "
-                  + "glows and the skyharps shimmer, and any colonist caught unroofed takes periodic "
+                  + "enters a surge: every Iliss glows and the skyharps shimmer, and any colonist caught unroofed takes periodic "
                   + "electrical shock hits — survivable if they get indoors promptly, genuinely dangerous "
-                  + "if they don't. Off: surges never happen — no power, no dressing, no risk; a built "
-                  + "electrojet mast simply sits idle.");
+                  + "if they don't. Off: surges never happen — no dressing, no risk.");
                 list.CheckboxLabeled("The Chill: aurora when no surface map is loaded", ref chillAuroraUnattendedEnabled,
                     "Shipped default: ON. With no colony map loaded on the surface above (the usual case once the "
                   + "ship lands below), the floor's aurora follows any world-wide aurora, or else its own aurora "

@@ -404,7 +404,7 @@ TOGGLE_GATES = [
     ("chillGardenDefenseEnabled", ["RM_CompTarnnRoused.cs", "RM_MapComponent_ChillGardenDefense.cs"], "chill_garden_defense_gates_fightback"),
     ("chillThermalFootprintsEnabled", ["RM_MapComponent_ChillFootprints.cs"], "chill_footprints_gate_deposits"),
     ("chillDrownedAuroraEnabled", ["Patch_ChillDrownedAurora.cs", "RM_MapComponent_ChillDrownedAurora.cs"], "chill_drowned_aurora_gates_glow"),
-    ("chillAuroraSurgeEnabled", ["RM_MapComponent_ChillAuroraSurge.cs", "RM_CompPowerPlantAuroraSurge.cs"], "chill_aurora_surge_gates_storm"),
+    ("chillAuroraSurgeEnabled", ["RM_MapComponent_ChillAuroraSurge.cs"], "chill_aurora_surge_gates_storm"),
     ("walkerTrampleEnabled", ["RM_MapComponent_ScaldWalkerGrazing.cs"], "scald_walker_trample_gates_damage"),
 ]
 suite.toggles = [f for f, _, _ in TOGGLE_GATES]

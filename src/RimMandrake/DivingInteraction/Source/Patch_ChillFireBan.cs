@@ -386,7 +386,7 @@ namespace RimMandrake.DivingInteraction
     // Same item: a fuelled generator (wood-fired, chemfuel) makes no power while the ban holds.
     // CompPowerPlant.UpdateDesiredPowerOutput reads refuelableComp.HasFuel directly and runs every CompTick. No vanilla
     // subclass overrides it, but modded ones do (VQE's CompPowerPlantGenetron, without a base call), so the postfix goes
-    // on every override too (ChillFireBanTargets). Solar, wind, geothermal, watermill, aurora collector: no CompRefuelable,
+    // on every override too (ChillFireBanTargets). Solar, wind, geothermal, watermill: no CompRefuelable,
     // untouched.
     [HarmonyPatch]
     public static class Patch_CompPowerPlant_UpdateDesiredPowerOutput

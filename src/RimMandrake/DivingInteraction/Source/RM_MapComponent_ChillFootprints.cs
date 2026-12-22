@@ -255,7 +255,7 @@ namespace RimMandrake.DivingInteraction
                 // alone deposited nothing for almost every device. DepositAt
                 // needs Standable, and Standable is false under any building
                 // whose passability is not Standable (heater, lamp, our own
-                // electrojet mast and suit charger are PassThroughOnly). The
+                // suit charger are PassThroughOnly). The
                 // ring is open floor, so the shadow now lands where it is seen.
                 CellRect rect = t.OccupiedRect().ExpandedBy(1);
                 foreach (IntVec3 c in rect)

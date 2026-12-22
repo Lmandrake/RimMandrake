@@ -6,8 +6,7 @@ using Verse;
 namespace RimMandrake.DivingInteraction
 {
     // ════════════════════════════════════════════════════════════════════
-    // CHILL_AURORA_SURGE_1 — aurora surge storms: floor weather you can
-    // harvest.
+    // CHILL_AURORA_SURGE_1 — aurora surge storms: floor weather.
     //
     // Owner, card pick (2026-09-27 sitting): "When the electrojet spikes,
     // the spike reaches the floor as weather: every Iliss lights up, the
@@ -30,7 +29,7 @@ namespace RimMandrake.DivingInteraction
     // better — per RM_MapComponent_ChillDrownedAurora's own header it
     // cannot even be registered on this map without allowUnderground, and
     // even then can only DARKEN a map's SkyTarget, never drive gameplay
-    // state like power output or damage. ⇒ "Surge" is a MAP-STATE bool
+    // state like damage. ⇒ "Surge" is a MAP-STATE bool
     // this component derives by thresholding that same smoothed intensity
     // — the cleanest shape given what CHILL_FLOOR_LIGHT_1 already built.
     //
@@ -43,11 +42,7 @@ namespace RimMandrake.DivingInteraction
     // 0.04/rescan) and unlikely to oscillate on its own.
     //
     // WHAT THIS COMPONENT OWNS:
-    //   1. IsSurgeActive / SurgeStrength — the public hook
-    //      RM_CompPowerPlantAuroraSurge (deliverable 2, its own file)
-    //      reads. SurgeStrength is InverseLerp'd from SurgeStartThreshold,
-    //      so it is 0 right at the threshold and 1 at full aurora
-    //      intensity — no discontinuous jump the instant a surge begins.
+    //   1. IsSurgeActive — true while a surge runs.
     //   3. Shock risk (deliverable 3) — ScanShockRisk(), a slower-cadence
     //      sweep of every unroofed pawn on this map (excluding the two
     //      current-adapted natives, RM_Iliss and RM_Tarnn — this is their
@@ -143,26 +138,6 @@ namespace RimMandrake.DivingInteraction
         /// </summary>
         public bool IsSurgeActive => Active && surgeActive;
 
-        /// <summary>
-        /// RM_CompPowerPlantAuroraSurge's own read: 0 whenever IsSurgeActive
-        /// is false, otherwise how far above the surge threshold the
-        /// surface aurora currently sits, 0 (just crossed) .. 1 (full
-        /// intensity). Never a step at the threshold.
-        /// </summary>
-        public float SurgeStrength
-        {
-            get
-            {
-                if (!IsSurgeActive)
-                {
-                    return 0f;
-                }
-                RM_MapComponent_ChillDrownedAurora aurora = map.GetComponent<RM_MapComponent_ChillDrownedAurora>();
-                float intensity = aurora?.CurrentAuroraIntensity ?? 0f;
-                return Mathf.InverseLerp(SurgeStartThreshold, 1f, intensity);
-            }
-        }
-
         public override void MapComponentTick()
         {
             base.MapComponentTick();
@@ -244,7 +219,7 @@ namespace RimMandrake.DivingInteraction
                 }
                 if (p.Position.Roofed(map))
                 {
-                    continue; // "harvest or hide" — indoors is genuinely safe
+                    continue; // indoors is genuinely safe
                 }
                 if (!Rand.Chance(ShockChancePerCheck))
                 {

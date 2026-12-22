@@ -156,7 +156,7 @@ namespace RimMandrake.DivingInteraction
 
         // DIVING_SETTINGS_CONTRACT_1: sensing is separate from presentation. The intensity is SENSED
         // whenever either consumer is on (the floor light or the surge storms); chillDrownedAuroraEnabled
-        // turns off only the light, never the surges or the collector that ride the same reading.
+        // turns off only the light, never the surges that ride the same reading.
         private static bool SensingWanted => RM_DivingSettings.masterEnabled
             && (RM_DivingSettings.chillDrownedAuroraEnabled || RM_DivingSettings.chillAuroraSurgeEnabled);
 
@@ -306,7 +306,7 @@ namespace RimMandrake.DivingInteraction
         }
 
         // CHILL_AURORA_UNATTENDED_SOURCE_1. With no surface map loaded above (the normal gravship case) the
-        // floor used to read 0 forever, so the light, the surges and the collector never woke.
+        // floor used to read 0 forever, so the light and the surges never woke.
         // PROVISIONAL (auto-decided 2026-10-09, CHILL_AURORA_UNATTENDED_SOURCE_1): first a WORLD-level aurora
         // condition (Find.World.gameConditionManager) if one is active; otherwise an intrinsic floor schedule:
         // each in-game day, seeded by tile and day, has a 35% chance of an aurora night whose strength is a
