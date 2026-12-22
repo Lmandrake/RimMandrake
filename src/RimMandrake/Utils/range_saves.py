@@ -577,6 +577,7 @@ def copy_to(root, mod, who):
     another name already in ArchBig's folder is never overwritten: the copy is named <save>_STANDING."""
     doc = read(root, mod)
     saves_dir, home = archmagi_dirs(mod)
+    import game_names
     done = []
     for row in doc['saves']:
         if row.get('pending'):
@@ -588,7 +589,7 @@ def copy_to(root, mod, who):
                 done.append('%s: SKIPPED, the file at %s does not match its manifest hash' % (row['save'], local))
                 continue
         elif row.get('machine') != 'archmagi':
-            done.append('%s: SKIPPED, made on %s' % (row['save'], row.get('machine')))
+            done.append('%s: SKIPPED, made on %s' % (row['save'], game_names.show_machine(row.get('machine'))))
             continue
         else:       # read the source's hash on Archmagi before anything is placed: a rewritten file is not the save
             src = _src_on_archmagi(row)

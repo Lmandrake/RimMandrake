@@ -260,7 +260,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - **Hard limits at the bridge.** Never force a bridge. The user's OWNER hold stays refused.
 - Never restore the user's mod list. Parse `ModsConfig.xml`; never grep it.
 - Only canonical world saves are protected. A review save stays until its look is done.
-- On SteveDesktop, drive by `ssh "$STEVE_WSL"`. Treat `~/rm/runner` as read-only. Deploy only with `infrastructure/stevedesktop/remote_modcheck.sh --sync --no-run <Mod>`.
+- On Guardian, drive by `ssh "$STEVE_WSL"`. Treat `~/rm/runner` as read-only. Deploy only with `infrastructure/stevedesktop/remote_modcheck.sh --sync --no-run <Mod>`.
 - Treat a running testq job as holding its host's guard.
 - No worldgen of any kind.
 

@@ -113,7 +113,7 @@ def t_unread_inputs_do_not_look_empty_on_the_page():
                 s = R.collect()
                 page = R.render(s)
                 error_source = "Detached records" if source == "Detached projection" else source
-                check.assertIn(f"{error_source} COULD NOT LOOK", page)
+                check.assertIn(f"{error_source.replace(R.STEVE, 'Guardian')} COULD NOT LOOK", page)     # the page reads Guardian
                 check.assertIn("fixture denied", s["errors"][error_source])
                 if source == "Claude meter":
                     check.assertIn("| Gemini agy | COULD NOT LOOK |", page)
@@ -340,7 +340,7 @@ def t_shadow_names_the_gemini_whole_job_destination():
     row, = R.plan(s)
     check.assertIsNone(row["provider"])
     check.assertIn("Archmagi: at the machine's load line", row["why"])
-    check.assertIn("SteveDesktop: Gemini CLI or sign-in marker is missing", row["why"])
+    check.assertIn("Guardian: Gemini CLI or sign-in marker is missing", row["why"])
 
 
 def t_gemini_room_does_not_reopen_steve_claude_route():
@@ -378,7 +378,7 @@ def t_whole_job_screen_shows_queue_start_and_end_evidence():
     page = R.render(s)
     check.assertIn("WAIT · Gemini · queued", page)
     check.assertIn("Archmagi is at its load line", page)
-    check.assertIn("LIVE · Codex on SteveDesktop · running", page)
+    check.assertIn("LIVE · Codex on Guardian · running", page)
     check.assertIn("END · Gemini on Archmagi · ended", page)
     for item, recorded_time in (("WAIT", "Tue 09:29 PST"), ("LIVE", "Tue 09:30 PST"),
                                 ("END", "Tue 09:28 PST")):
@@ -1224,7 +1224,7 @@ def t_a_claude_wait_names_each_machines_cause_not_the_account():
     row, = R.plan(snap)
     check.assertIsNone(row["provider"], row)
     check.assertNotIn("plan account", row["why"], row)
-    check.assertIn("SteveDesktop: no free Claude slots", row["why"], row)
+    check.assertIn("Guardian: no free Claude slots", row["why"], row)
     check.assertIn("Archmagi: 1.30 per CPU", row["why"], row)
     # stays green: an account at its line is still said as the account
     spent = snapshot(offers=[offer])
@@ -1607,7 +1607,7 @@ def t_reachable_machine_without_load_fails_check():
     broken["machines"][R.STEVE].update(live=2, gate=True, load=None, load_line=None, load_open=None)
     broken["errors"][f"{R.STEVE} load"] = "COULD NOT LOOK: the dispatcher publishes no remote load"
     bad = R.machine_load_check(broken)
-    check.assertTrue(bad and any(R.STEVE in line and "load" in line and "load_line" in line for line in bad), bad)
+    check.assertTrue(bad and any("Guardian" in line and "load" in line and "load_line" in line for line in bad), bad)
 
     # Red: reachable Archmagi with missing load_line.
     broken_arch = snapshot()
@@ -1619,7 +1619,7 @@ def t_reachable_machine_without_load_fails_check():
     quiet_steve = snapshot()
     quiet_steve["machines"][R.STEVE].update(live=None, gate=None, load=None, load_line=None)
     bad_explicit = R.machine_load_check(quiet_steve, reachable={R.ARCH: True, R.STEVE: True})
-    check.assertTrue(bad_explicit and any(R.STEVE in line for line in bad_explicit), bad_explicit)
+    check.assertTrue(bad_explicit and any("Guardian" in line for line in bad_explicit), bad_explicit)
 
     # Stays green: all reachable machines carry numeric load and load_line (including over load line).
     healthy = snapshot()
@@ -1635,7 +1635,7 @@ def t_reachable_machine_without_load_fails_check():
                 nonfinite["machines"][R.STEVE][field] = value
                 bad = R.machine_load_check(nonfinite)
                 check.assertEqual(len(bad), 1, bad)
-                check.assertIn(f"{R.STEVE}: reachable machine has no {field} reading", bad[0])
+                check.assertIn(f"Guardian: reachable machine has no {field} reading", bad[0])
 
     # Stays green: genuinely unreachable SteveDesktop with null load/load_line does not false-alarm.
     unreachable = snapshot()
@@ -1847,7 +1847,7 @@ def t_check_loads_probes_only_missing_remote_readings():
         with contextlib.redirect_stderr(io.StringIO()) as errors:
             check.assertEqual(R.main(["check-loads"]), 1)
         probe.assert_called_once_with(R.STEVE)
-        check.assertIn(f"{R.STEVE}: reachable machine has no load, load_line reading", errors.getvalue())
+        check.assertIn(f"Guardian: reachable machine has no load, load_line reading", errors.getvalue())
 
 
 def t_waiting_disk_guard_applies_to_all_providers():

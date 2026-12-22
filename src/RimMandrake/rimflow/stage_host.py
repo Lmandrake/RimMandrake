@@ -65,7 +65,7 @@ def place(lane_cfg, mod, load, cores, hosts, placed=None, not_for=None):
     no = LD.switch_refuses(host, {"mod": mod})
     if no:
         return None, "Archmagi keeps it (%s): %s" % (owhy, no)
-    return host, "%s; %s has room" % (owhy, host)
+    return host, "%s; %s has room" % (owhy, LD._shown(host))
 
 
 def where(cfg, mod, game=None, session=None, pilot=False, live=False, fx=None):
@@ -116,9 +116,10 @@ def main(argv=None):
         print(__doc__)
         return 2
     mod = a[1] if len(a) > 1 else "-"
+    import list_dispatch as LD
     import maturation_dispatch as MD
     host, why = where(MD.load_cfg(), mod)
-    print("%s: %s" % (host or "Archmagi", why))
+    print("%s: %s" % (LD._shown(host or "Archmagi"), why))
     return 0
 
 

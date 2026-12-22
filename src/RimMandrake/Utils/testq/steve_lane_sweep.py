@@ -199,7 +199,7 @@ class World:
     # ---- the stand-ins
     def remote(self, args, stdin=None, timeout=None, host=T.STEVE):     # T.remote's signature; a fake game never hangs
         if not self.ssh_up():
-            raise T.SshDown("sweep: ssh to SteveDesktop timed out")
+            raise T.SshDown("sweep: ssh to Guardian timed out")
         return self.games[host].call(args, stdin)
 
     def systemctl(self, argv, **_kw):
@@ -737,7 +737,7 @@ def main(argv=None):
         bad += bool(outs[name]["violations"])
         lines.append(line(name, outs[name]))
     gc = outs["gate"]
-    lines.append("%-8s account gate: a run that only waits on SteveDesktop's account at its end | refused for %s min "
+    lines.append("%-8s account gate: a run that only waits on Guardian's account at its end | refused for %s min "
                  "at most, limit %s min, %s gate reads | %s" % (
                      "VIOLATES" if gc.get("violations") or gc.get("error") else "ok", gc.get("refused_max_min"),
                      gc.get("limit_min"), gc.get("gate_reads"), gc.get("error") or gc.get("switches")))

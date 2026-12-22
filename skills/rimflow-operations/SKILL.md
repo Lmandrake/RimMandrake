@@ -185,7 +185,7 @@ More traps for this section: [references/traps.md](references/traps.md) § 5. St
   every no-LLM lane and the watchdogs until 09:41. `account-plan` is deliberately outside that glob.
 - Policy throttles test spend, not a hand: `design/RimMandrake/testing_policy_2026-10-28.md`. Its tunables are in
   `src/RimMandrake/rimflow/testing_policy.json`, and `testing_policy.py` reads them. In that policy:
-  - mutation runs (`run_mutation.py`, mutmut on SteveDesktop; the gate is enforced in code): testing_policy_2026-10-28.md §2.6;
+  - mutation runs (`run_mutation.py`, mutmut on Guardian; the gate is enforced in code): testing_policy_2026-10-28.md §2.6;
   - the nightly sweep: §2.3;
   - testq lanes and filler hours: §2.7;
   - which test for which code: §4;

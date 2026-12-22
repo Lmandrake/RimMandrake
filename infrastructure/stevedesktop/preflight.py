@@ -266,7 +266,7 @@ def check_audio_driver(read=read_driver):
     v = driver_verdict(start, state)
     if v in ("OFF", "ABSENT"):
         return None, None
-    return ("%s (ASUS Sonic Studio audio driver) is %s (Start=%s, state %s): SteveDesktop's register fault returns with it. "
+    return ("%s (ASUS Sonic Studio audio driver) is %s (Start=%s, state %s): Guardian's register fault returns with it. "
             "Turn it off: reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\%s /v Start /t REG_DWORD /d 4 /f, then reboot"
             % (AUDIO_DRIVER, "LOADED" if v == "LOADED" else "re-enabled", start, state, AUDIO_DRIVER)), None
 
@@ -464,7 +464,7 @@ def check(job, runner, clone=None, config=None, backups=None, env=None, audio_re
                 if r[1]:
                     res["skipped"].append("display_sleep: " + r[1])
         else:
-            res["skipped"].append("display_sleep: not SteveDesktop (%s)" % host)
+            res["skipped"].append("display_sleep: not Guardian (%s)" % host)
     return res
 
 

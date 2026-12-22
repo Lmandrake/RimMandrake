@@ -1132,21 +1132,21 @@ def steve_seat_probe(cfg, runners_out=None):
     if runners_out is not None and "runners-start" in lines:
         i0 = lines.index("runners-start") + 1
         if "runners-end" not in lines[i0:]:
-            runners_out["runners_err"] = "runners.json framing cut short on SteveDesktop"
+            runners_out["runners_err"] = "runners.json framing cut short on Guardian"
         else:
             i1 = lines.index("runners-end", i0)
             raw = "\n".join(lines[i0:i1]).strip()
             if not raw:
-                runners_out["runners_err"] = "runners.json absent on SteveDesktop"
+                runners_out["runners_err"] = "runners.json absent on Guardian"
             else:
                 try:
                     doc = json.loads(raw)
                     if isinstance(doc, dict):
                         runners_out["runners"] = doc
                     else:
-                        runners_out["runners_err"] = "runners.json on SteveDesktop is not an object"
+                        runners_out["runners_err"] = "runners.json on Guardian is not an object"
                 except ValueError as e:
-                    runners_out["runners_err"] = "runners.json on SteveDesktop unreadable: %s" % e
+                    runners_out["runners_err"] = "runners.json on Guardian unreadable: %s" % e
     return True, int(lines[0]), {x[3:] for x in lines if x.startswith("up ")}
 
 
@@ -1160,7 +1160,7 @@ def c_steve_runner_sync(now, rules, ctx, runners=None, runners_err=None):
             return {STEVE_RUNNER_SYNC_KEY: U(runners_err, unit)}
         return {}
     if not isinstance(runners, dict) or not runners:
-        return {STEVE_RUNNER_SYNC_KEY: U("runners.json on SteveDesktop has no runner entries", unit)}
+        return {STEVE_RUNNER_SYNC_KEY: U("runners.json on Guardian has no runner entries", unit)}
     bad = []
     for clone, rec in sorted(runners.items()):
         if isinstance(rec, dict) and rec.get("ok") is False:
@@ -1352,7 +1352,7 @@ def c_steve_takeable(now, rules, ctx):
             start = fin
     v = round(max(0.0, now - start) / 60.0, 1)
     run = [j for state, host, j in jobs if state == "running" and host in lane_hosts]
-    said = "SteveDesktop %s for %.0f min, %s; %s lane checks waiting (%s)" % (
+    said = "Guardian %s for %.0f min, %s; %s lane checks waiting (%s)" % (
         "on filler %s (%s)" % (run[0].get("id"), run[0].get("mod")) if run else "idle", v, steward,
         sum(counts.values()), ", ".join("%s %d" % (m, n) for m, n in sorted(counts.items())))
     x = dict(state="waiting", waiting=counts, steward=steward, running=run[0].get("id") if run else None,
@@ -2493,13 +2493,13 @@ def load_hosts():
         return out + [("lanehosts", "the hosts of list_dispatch.json (%s)" % e, None)]
     try:
         import run_host
-        doors, names = run_host.HOSTS, run_host.NAMES
+        doors, show = run_host.HOSTS, run_host.show
     except Exception:  # noqa: BLE001 - no door module: the hosts read blind below, never silently skipped
-        doors, names = {}, {}
+        doors, show = {}, str
     for name in sorted(cfg.get("hosts") or {}):
         k = re.sub(r"[^a-z0-9]+", "", name.lower())
         if k and k != re.sub(r"[^a-z0-9]+", "", me):
-            out.append((k, names.get(name.lower(), name), doors.get(name.lower())))
+            out.append((k, show(name), doors.get(name.lower())))
     return out
 
 
@@ -3150,8 +3150,10 @@ def timer_cost_point():
                 unread.append("no timer cost SSH door for " + name)
     if not read or (unread and not rows):
         return U("; ".join(unread))
+    import game_names as GN
     why = "; ".join("%s/%s: %s; inspect timer_cost.py report, then timer_cost.py acknowledge %s on %s" %
-                    (r["host"], r["unit"], json.dumps(r["over"], sort_keys=True), r["unit"], r["host"]) for r in rows)
+                    (GN.show_machine(r["host"]), r["unit"], json.dumps(r["over"], sort_keys=True), r["unit"],
+                     GN.show_machine(r["host"])) for r in rows)
     return M(len(rows), "timer jobs over their stated cost line", jobs=rows, unread=unread,
              units=[r["host"] + "/" + r["unit"] for r in rows],
              why=why + ("; NOT READ: " + "; ".join(unread) if unread else ""))
@@ -3343,7 +3345,7 @@ def steve_incident_unclaimed(world, model, now, rules, fault_since=None):
         if began is None or began > now + 300:
             unread.append("%s: incident has no readable first-rung time" % source)
             continue
-        name = item or "SteveDesktop " + inc.get("state", source)
+        name = item or "Guardian " + inc.get("state", source)
         ages.append(max(0.0, lt.unclaimed_s({name: {"open": {"began": began}}}, name, now) / 60.0))
         names.append(name)
     for it in world.items.values():

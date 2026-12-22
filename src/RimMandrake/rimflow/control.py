@@ -1809,7 +1809,7 @@ def mark_route_down(machine, harness, account, cause, *, reason_kind="missing_pr
             before = dict(prev) if prev else None
             after = {"state": "down", "cause": cause, "reason_kind": reason_kind, "probe": probe_text}
             act = _act(c, "route_down", scope, before, after,
-                       "route down (%s/%s/%s): %s" % (machine, h, account, cause), now=now)
+                       "route down (%s/%s/%s): %s" % (_machine(machine), h, account, cause), now=now)
             c.execute(
                 "INSERT OR REPLACE INTO route_marks "
                 "(machine, harness, account, state, cause, reason_kind, probe, marked_at, last_failure_at, "
@@ -1825,7 +1825,7 @@ def mark_route_down(machine, harness, account, cause, *, reason_kind="missing_pr
 
     alarm_row = None
     if not already_down:
-        alarm_why = "Route down (%s/%s/%s): %s (probe: %s)" % (machine, h, account, cause, probe_text)
+        alarm_why = "Route down (%s/%s/%s): %s (probe: %s)" % (_machine(machine), h, account, cause, probe_text)
         alarm_row = _ring_alarm(subject, alarm_why, now=now, family="route_down",
                                 detail={"machine": machine, "harness": h, "account": account,
                                         "reason_kind": reason_kind, "cause": cause, "probe": probe_text},
@@ -1891,7 +1891,7 @@ def clear_route_down(machine, harness, account, why="probe passed", *, p=None, n
             return {"cleared": False, "alarm_closed": False, "alarm_subject": subject}
         scope = "route:%s:%s:%s" % (machine, h, account)
         act = _act(c, "route_up", scope, dict(prev), {"state": "up", "cleared_why": why},
-                   "route cleared (%s/%s/%s): %s" % (machine, h, account, why), now=now)
+                   "route cleared (%s/%s/%s): %s" % (_machine(machine), h, account, why), now=now)
         act_id = act["id"]
         c.execute(
             "UPDATE route_marks SET state='up', cleared_at=?, cleared_why=?, last_probe_at=?, "
@@ -2030,7 +2030,7 @@ def mark_run_unknown(unit, item, machine, why, *, p=None, now=None, alarm_fn=Non
     if already_open:
         return {"enabled": True, "alarm_rung": False, "alarm_subject": subject}
     msg = "Run %s (%s on %s) has no sign of life (unknown; claim kept, not killed): %s" % (
-        unit, item, machine or "local", why)
+        unit, item, _machine(machine) or "local", why)
     alarm_row = _ring_alarm(subject, msg, now=now, family="unknown_run",
                             detail={"unit": unit, "item": item, "machine": machine, "why": str(why)},
                             alarm_fn=alarm_fn)
@@ -2044,24 +2044,32 @@ def clear_run_unknown(unit, why="run confirmed", *, now=None, clear_fn=None):
     return _clear_alarm(subject, why, now=now, by="confirm", clear_fn=clear_fn)
 
 
+def _machine(m):
+    """-> the name of a machine that a person reads (Guardian), of its stored name."""
+    import game_names
+    return game_names.show_machine(m)
+
+
 def cmd_routes(o):
+    import game_names                   # a machine is stored as SteveDesktop; people read and type Guardian
+    o.machine = game_names.machine_id(o.machine)
     if o.op == "probe":
         res = probe_marked_routes()
         if not res:
             return ["routes: no marked-down routes to probe"]
-        return ["route %s/%s/%s: %s (%s)" % (r["machine"], r["harness"], r["account"], r["action"],
+        return ["route %s/%s/%s: %s (%s)" % (_machine(r["machine"]), r["harness"], r["account"], r["action"],
                                              r.get("detail") or "next in %ss" % r.get("next_in_s")) for r in res]
     if o.op == "clear":
         if not (o.machine and o.harness and o.account and o.why):
             raise Refused("routes clear needs <machine> <harness> <account> --why <reason>")
         r = clear_route_down(o.machine, o.harness, o.account, why=o.why, by="manual")
-        return ["route %s/%s/%s: %s" % (o.machine, o.harness, o.account,
+        return ["route %s/%s/%s: %s" % (_machine(o.machine), o.harness, o.account,
                                         "cleared (%s)" % r["act"] if r["cleared"] else "was not marked down")]
     marks = route_marks(only_down=not o.all)
     if not marks:
         return ["routes: none marked down"]
     return ["%s/%s/%s %s: %s (failures=%d, since %s)" % (
-        m["machine"], m["harness"], m["account"], m["state"], m["cause"],
+        _machine(m["machine"]), m["harness"], m["account"], m["state"], m["cause"],
         int(m.get("failures") or 0), pac(m["marked_at"])) for m in marks]
 
 
@@ -4468,7 +4476,7 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     try:
         for rm in route_marks(p=p, only_down=True):
             out.append("route down: %s/%s/%s: %s (since %s; probe: %s)" % (
-                rm["machine"], rm["harness"], rm["account"], rm["cause"], pac(rm["marked_at"]), rm["probe"]))
+                _machine(rm["machine"]), rm["harness"], rm["account"], rm["cause"], pac(rm["marked_at"]), rm["probe"]))
     except Exception as e:  # noqa: BLE001
         out.append("routes down: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e))
     out += flags
@@ -4904,7 +4912,7 @@ def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False, 
     rec = DH.read_record(t, root, create=False)
     if not (isinstance(rec, dict) and run_host.door(rec.get("host"))):
         return None
-    host = rec["host"]
+    host, shown = rec["host"], run_host.show(rec["host"])
     if t.startswith("rm-attempt-") and rec.get("pending_receipt"):
         # the marker of a launch cut off here while its ssh ran: the host knows the unit by the attempt key, never by this
         # marker's name (2026-12-09: the host was sent the marker's name, found nothing, and this machine printed `done`)
@@ -4912,10 +4920,10 @@ def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False, 
         if known.kind == "could_not_look":
             return FAILED, ["unit:%s stop on %s: COULD NOT LOOK (%s): the unit of attempt %s is not known, so nothing is "
                             "known stopped; pipe stop %s again when the host answers" % (
-                                t, host, " ".join(str(known.cause).split())[:200], rec.get("attempt"), t)]  # cut-ok: terminal display
+                                t, shown, " ".join(str(known.cause).split())[:200], rec.get("attempt"), t)]  # cut-ok: terminal display
         if known.kind == "empty":
             return OK, ["unit:%s stop on %s: WAS NOT RUNNING (looked: the host holds no run of attempt %s; a launch still "
-                        "in flight there would record one, so stop again if it appears)" % (t, host, rec.get("attempt"))]
+                        "in flight there would record one, so stop again if it appears)" % (t, shown, rec.get("attempt"))]
         rec = dict(rec, unit=known.value["unit"])
     argv = run_host.stop_argv(rec, mode, why, end=end, idem=idem, options=options)
     try:
@@ -4927,14 +4935,14 @@ def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False, 
     if rc is None or rc == SSH_UNREACHED:
         cause = " ".join(said.split())[:200] or ("rc %s" % rc)  # cut-ok: terminal display
         return FAILED, ["unit:%s stop on %s: COULD NOT LOOK (%s): %s is not known stopped; pipe stop %s again when the "
-                        "host answers" % (t, host, cause, rec["unit"], t), tail]
+                        "host answers" % (t, shown, cause, rec["unit"], t), tail]
     if rc != 0:
-        return FAILED, ["unit:%s stop on %s: NOT DONE (rc %s)" % (t, host, rc), tail]
+        return FAILED, ["unit:%s stop on %s: NOT DONE (rc %s)" % (t, shown, rc), tail]
     if mode == "kill" and "nothing was running" in said and "dead in" not in said and "killed" not in said:
         # the host looked and found nothing in the unit: that is "was not running", never "stopped"
         return OK, ["unit:%s stop on %s: WAS NOT RUNNING (the host looked at %s: nothing was running in it)" % (
-            t, host, rec["unit"]), tail]
-    return OK, ["unit:%s stop on %s: done" % (t, host), tail]
+            t, shown, rec["unit"]), tail]
+    return OK, ["unit:%s stop on %s: done" % (t, shown), tail]
 
 
 HOST_RUNNER = None      # a test's stand-in for subprocess.run of the host stops; a test process with none sends none
@@ -4962,7 +4970,7 @@ def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None, o
     me = run_host._norm(socket.gethostname())
     ok, lines = True, []
     for key in sorted(run_host.STOP_HOSTS):
-        name = run_host.NAMES.get(key, key)
+        name = run_host.show(key)
         if key == me:
             continue
         argv = run_host.scope_stop_argv(key, target, mode, why, end=end, idem=idem, options=options)

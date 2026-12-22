@@ -117,7 +117,7 @@ everywhere:
 | `rimworld-xenotypes` | Authoring, moving, spawning and debugging RimWorld xenotypes and the genes that give them a face |
 | `telemetry` | Query recorded history before re-measuring anything about the game, a live test, the bridge, host memory, disks or the art… |
 | `using-rimflow` | Use before ANY rimflow / src/RimMandrake/rimflow/cli.py call — file, claim, start, close, drop, supersede, note, next, seat… |
-| `using-stevedesktop` | Use before ANY act on SteveDesktop (the second machine; games Steve1, Steve2 and Steve3) that is not a plain test-lane submit… |
+| `using-stevedesktop` | Use before ANY act on Guardian (the second machine; games Steve1, Steve2 and Steve3) that is not a plain test-lane submit… |
 <!-- doc_roster:END -->
 
 ## Not registered (read by path)

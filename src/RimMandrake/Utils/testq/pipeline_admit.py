@@ -35,7 +35,7 @@ BAR_STAGES = ("6",)                                            # a test-table en
 KINDS = ("chains", "rows", "proofs")
 OPS_REQUESTERS = ("Operations.canary", "BENCH.steward-wake")   # brake_release.BY; steward.py's repair wake
 CLAUSE = "owner_hold"
-CRITERION = ("a mod on the owner's hold (rimflow/mod_owner_hold.json) is not tested on SteveDesktop until he or the "
+CRITERION = ("a mod on the owner's hold (rimflow/mod_owner_hold.json) is not tested on Guardian until he or the "
              "Conductor lifts it (owner 2026-11-16, 2026-11-19)")
 
 
@@ -160,7 +160,7 @@ def switch_refusal(job):
     why = switch_text_for(job.get("mod"))
     if not why:
         return None
-    r = _refuse(job.get("mod"), "test job of a mod that is not live, on SteveDesktop: " + why,
+    r = _refuse(job.get("mod"), "test job of a mod that is not live, on Guardian: " + why,
                 "the switch is lifted or %s is live in the pipeline" % job.get("mod"),
                 "submit it to the Archmagi lane (--lane archmagi), or as pipeline proof lines (--proofs)", "held")
     r["clause"] = "host_work_switch"

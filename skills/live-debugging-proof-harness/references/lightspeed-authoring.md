@@ -113,7 +113,7 @@ airborne state, track and speed, not animation smoothness. Read `Pawn_FlightTrac
 
 ## 6. Prefer the minimal list
 
-Declare the smallest tier that holds the mod (`live-tier: <tier>`, run on SteveDesktop
+Declare the smallest tier that holds the mod (`live-tier: <tier>`, run on Guardian
 through testq). Fall back to `live-mods:` only when no tier fits. The reason: an
 exact-tier job is what Lightspeed can batch, a 13-mod list loads in 22 s, and the
 the user's full list takes ~25 min (`rimworld-load-round`). The proof must not swap the
@@ -139,4 +139,4 @@ done). The function pauses, draws each pawn at its real cell, and spends no tick
 Missing live-mods names are mostly invisible after the fact: 7 of 20 hand-repaired items (folded biome proofs, HEAVY_TEXTURES, HORRORS) never showed a mod-absence row, because envcause routes them `proof_or_site` ('MISSING', 'proof crashed', 'modcheck wrote no results'), and `mods_of(sha)` derives nothing for proof-only builds or folded sources. Derive the needs statically from the proof before the slot (script path plus folded map, fixture save header, `--mod` args, types and defNames), not from the build diff or failure text.
 
 ## Live proofs that gate on an exact tier
-**A live proof that gates on an EXACT modset tier (`trial_site.py` gate, `test_site_tier_gate`) must carry a `live-tier: <tier>` line in its `live_proofs` file.** Without it the round runs it on whatever list is up, reads WRONG GAME UNMEASURED, and the supervisor routes it as an unfixable `proof_or_site` env cause. Exact tiers run on SteveDesktop via testq.
+**A live proof that gates on an EXACT modset tier (`trial_site.py` gate, `test_site_tier_gate`) must carry a `live-tier: <tier>` line in its `live_proofs` file.** Without it the round runs it on whatever list is up, reads WRONG GAME UNMEASURED, and the supervisor routes it as an unfixable `proof_or_site` env cause. Exact tiers run on Guardian via testq.

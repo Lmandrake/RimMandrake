@@ -850,24 +850,24 @@ def check_provider_hosts(cfg, mod, provider, fx=None):
         if host == WJ.STEVE:
             sw = sw_fn(host)
             if sw:
-                reasons.append("%s: %s" % (host, sw))
+                reasons.append("%s: %s" % (_GN.show_machine(host), sw))
                 continue
             if isinstance(not_for, dict) and not_for.get(host):
-                reasons.append("%s: %s" % (host, not_for[host]))
+                reasons.append("%s: %s" % (_GN.show_machine(host), not_for[host]))
                 continue
         try:
             reading = room_fn(host, provider)
         except Exception as exc:  # noqa: BLE001 - unreadable host is not confirmed missing sign-in
             any_signin = True
-            reasons.append("%s: COULD NOT LOOK (%s)" % (host, exc))
+            reasons.append("%s: COULD NOT LOOK (%s)" % (_GN.show_machine(host), exc))
             continue
         if _is_missing_provider(reading):
-            reasons.append("%s: %s" % (host, reading.get("why") or "missing sign-in"))
+            reasons.append("%s: %s" % (_GN.show_machine(host), reading.get("why") or "missing sign-in"))
             continue
         any_signin = True
         why = reading.get("why") if isinstance(reading, dict) else None
         if why:
-            reasons.append("%s: %s" % (host, why))
+            reasons.append("%s: %s" % (_GN.show_machine(host), why))
     return any_signin, "; ".join(reasons)
 
 
@@ -1493,7 +1493,7 @@ def full_list_only(f):
     return [k for k in checks if k in full] if checks and set(checks) <= set(full) else []
 
 
-STEVE_GAMES = "SteveDesktop (Steve1, Steve2)"
+STEVE_GAMES = "Guardian (Steve1, Steve2)"
 
 
 def host_games(cfg):
@@ -1528,7 +1528,7 @@ def host_switch_refusal(game):
     name = run_host.NAMES.get(far[0], far[0])
     if HWS.switched(name):
         return ("the host work switch puts %s on pipeline work only, so no mod's visit driver goes there "
-                "(python3 src/RimMandrake/rimflow/host_work_switch.py show)" % name)
+                "(python3 src/RimMandrake/rimflow/host_work_switch.py show)" % run_host.show(name))
     import machine_closed as MC
     return MC.closed_texts().get(name)
 
@@ -3052,7 +3052,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                 continue
             if wl:
                 put("live", "%s (%s whole job on %s) is live on it (refused bars %s when first seen)" % (
-                    live[0], wl.get("provider") or prov, wl.get("host") or "Archmagi", s["watch"]["refused"]))
+                    live[0], wl.get("provider") or prov, _GN.show_machine(wl.get("host") or "Archmagi"), s["watch"]["refused"]))
             else:
                 put("live", "%s is live on it (refused bars %s when first seen)" % (", ".join(live), s["watch"]["refused"]))
             continue
@@ -5033,7 +5033,7 @@ def walk_look_remote_start(mod, game, seat="BENCH", runner=subprocess.run):
     got, text = _remote_json(game, "python3 src/RimMandrake/rimflow/maturation_dispatch.py walk-look-start %s --game %s "
                              "--seat %s" % (shlex.quote(mod), shlex.quote(_GN.show(game)), shlex.quote(seat)), runner,
                              sync=True)
-    host = run_host.NAMES.get(_GN.elsewhere(game)[0], "its machine")
+    host = run_host.show(_GN.elsewhere(game)[0])
     if not got:
         return 1, "%s: the walk-look start there printed no result: %s" % (host, text), None
     rc, unit = int(got.get("rc") or 0), got.get("unit")
@@ -6918,7 +6918,7 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         row["carry_on"] = {"unit": last["unit"], "item": last.get("item"), "visit": n, "record": ex.get("record"),
                            "host": hk["host"]}
         put("carry_on", "the automatic in-game visit %s (%s) was killed on %s (%s): the tick carries it on through its "
-            "carry step there (stop_resume resumes it with its session and bundle)" % (n, last["unit"], hk["host"],
+            "carry step there (stop_resume resumes it with its session and bundle)" % (n, last["unit"], _GN.show_machine(hk["host"]),
                                                                                         hk["result"]))
         return True
     if mine and not retry:
@@ -8876,7 +8876,7 @@ def carry_argv(unit, host):
         return [sys.executable, me, "carry", "--unit", unit, "--json"]
     door = RH.door(host)
     if not door:
-        raise ValueError("no ssh door to %s" % host)
+        raise ValueError("no ssh door to %s" % _GN.show_machine(host))
     return RH._ssh(door, RH.in_bench("python3 %s carry --unit %s --json" % (
         "src/RimMandrake/rimflow/left_open_continue.py", shlex.quote(unit))))
 
@@ -8897,7 +8897,7 @@ def carry_step(unit, host, runner=subprocess.run):
     if not isinstance(ans, dict) or ans.get("act") not in CARRY_ACTS:
         tail = " ".join(((r.stderr or "") + " " + (r.stdout or "")).split())[-300:]  # cut-ok: a reason line; the run keeps its own log
         return {"act": "unread", "why": "the carry step of %s on %s exited %s with no answer: %s" % (
-            unit, host or "this machine", r.returncode, tail or "no output")}
+            unit, _GN.show_machine(host or "this machine"), r.returncode, tail or "no output")}
     return ans
 
 
@@ -9501,7 +9501,7 @@ def placed_kw(cfg, mod, kw, row, fx, do_launch, game=None):
         # it drives a game of another machine (host_games): it starts on that machine, whose bridge it takes
         import run_host
         row["host_why"] = "it drives %s, a game of %s" % (_GN.show(game or kw.get("game")),
-                                                          run_host.NAMES.get(far[0], far[0]))
+                                                          run_host.show(far[0]))
         if _takes(do_launch, "host"):
             row["host"] = far[0]
             kw = dict(kw, host=far[0])
@@ -9524,7 +9524,7 @@ def placed_kw(cfg, mod, kw, row, fx, do_launch, game=None):
         # the router's route binds the machine with its account (one-decider step 3): Stage 3 started on Archmagi with
         # SteveDesktop's account and was refused (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE)
         host = None if same_machine(None, route["machine"]) else route["machine"]
-        why = "the router's route for this version names %s" % route["machine"]
+        why = "the router's route for this version names %s" % _GN.show_machine(route["machine"])
     else:
         host, why = SH.where(cfg, mod, game=game or kw.get("game"), session=session, live=bool(kw.get("share")), fx=fx)
     row["host_why"] = why
@@ -9980,7 +9980,7 @@ def status_lines(rd, now, unit_state=None):
             dead = ["%s %s" % (u, st) for u, st in ((u, unit_state(u)) for u in units if u not in far)
                     if st in DH.DEAD_STATES]
             if far:
-                txt = "%s [on %s: not read from here]" % (txt, ", ".join(sorted(set(far.values()))))
+                txt = "%s [on %s: not read from here]" % (txt, ", ".join(sorted(set(map(_GN.show_machine, far.values())))))
             if dead:
                 txt = "%s [DEAD: %s; the next tick re-decides]" % (txt, ", ".join(dead))
         out.append("%-20s %-7s %-13s %s (%s min)" % (mod, r.get("klass"), r["decision"], txt, r.get("for_min", "?")))

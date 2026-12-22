@@ -116,7 +116,7 @@ def decide(inp, state, now):
                 and not inp.get("useful_lane_s"):
             off("the ready queue drained")
         elif rule == "S2" and not inp.get("force") and inp.get("steve_unavailable_s") is None:
-            off("SteveDesktop healthy again")
+            off("Guardian healthy again")
         elif rule == "FORCE" and not inp.get("force"):
             off("force withdrawn")
     if not st["on"]:
@@ -147,11 +147,11 @@ def on_reason(inp, st, now, latch):
     un = inp.get("steve_unavailable_s")
     if un is not None:
         if un <= UNAVAILABLE_S:
-            s2_no = "S2: SteveDesktop unavailable %d s, needs > %d s" % (un, UNAVAILABLE_S)
+            s2_no = "S2: Guardian unavailable %d s, needs > %d s" % (un, UNAVAILABLE_S)
         elif not inp.get("fix_ready"):
-            s2_no = "S2: SteveDesktop unavailable %d min but no fix-purpose job is ready" % (un // 60)
+            s2_no = "S2: Guardian unavailable %d min but no fix-purpose job is ready" % (un // 60)
         else:
-            return "S2", "SteveDesktop unavailable %d min, %d fix job(s) ready" % (un // 60, inp["fix_ready"])
+            return "S2", "Guardian unavailable %d min, %d fix job(s) ready" % (un // 60, inp["fix_ready"])
     # S2 not met: S1 still applies (a queue backed up behind a short outage is saturation too)
     rule, why = s1_reason(inp, st, now)
     return (rule, why) if rule else (None, "%s; %s" % (s2_no, why) if s2_no else why)
@@ -160,13 +160,13 @@ def on_reason(inp, st, now, latch):
 def s1_reason(inp, st, now):
     pressure = s1_pressure(inp)
     if not pressure:
-        return None, "S1: SteveDesktop is not saturated with useful work"
+        return None, "S1: Guardian is not saturated with useful work"
     held = now - (st.get("s1_since") or now)
     if held < SUSTAIN_S:
         return None, "S1: %s, held %d min of 60" % (pressure, held // 60)
     share = inp.get("steve_invalid_share")
     if share is not None and share >= INVALID_SHARE_MAX:
-        return None, "S1: SteveDesktop INVALID share %.0f%% over 6 h (needs < 20%%)" % (share * 100)
+        return None, "S1: Guardian INVALID share %.0f%% over 6 h (needs < 20%%)" % (share * 100)
     return "S1", "%s for %d min; Steve INVALID %s" % (pressure, held // 60,
                                                    "n/a" if share is None else "%.0f%%" % (share * 100))
 

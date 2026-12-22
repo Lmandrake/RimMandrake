@@ -210,7 +210,7 @@ def run(machine, room, store, argv, prompt, *, kind="", runner=subprocess.run, p
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--machine", required=True)
+    ap.add_argument("--machine", required=True, type=MR.canonical_machine)
     ap.add_argument("--room", required=True)
     ap.add_argument("--store", required=True)
     ap.add_argument("--kind", default="")

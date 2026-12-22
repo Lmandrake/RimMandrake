@@ -78,7 +78,7 @@ READY = ("launch", "would_launch", "judge", "shape", "slots_full", "machine_load
          "account_hold")      # nothing holds it but room, a bundle to join or an account: list_dispatch.READY_ROWS' kind
 WORK_GROUPS = (
     ("ready", "ready to start now",
-     "nothing holds it but room: a free run slot on Archmagi or SteveDesktop, a bundle to join, or an account"),
+     "nothing holds it but room: a free run slot on Archmagi or Guardian, a bundle to join, or an account"),
     ("running", "taken by a run, a bundle or a holder", "someone is on it, so it starts no new run"),
     ("closing", "closing by its check", "its outcome check holds; the tick closes it"),
     ("game_pause", "held by the owner's game work pause", "the game work pause holds it"),
@@ -218,7 +218,7 @@ def steve_ready_line(wg, lane_rows):
         why[w] = why.get(w, 0) + 1
     rest = "; it cannot take %s" % "; ".join("%d: %s" % (n, w) for w, n in sorted(why.items(), key=lambda kv: (-kv[1], kv[0]))) \
         if why else ""
-    return "ready work: %d ready to start now%s; SteveDesktop can take %d of them%s" % (
+    return "ready work: %d ready to start now%s; Guardian can take %d of them%s" % (
         len(mine), " (and %d more ready that the page counts as mod work)" % len(mods) if mods else "", takes, rest)
 
 
@@ -472,7 +472,7 @@ def read_stores(lf, mods):
             s["steve"] = json.load(f)["view"]
     except Exception as e:      # noqa: BLE001  SteveDesktop's block reads could not look, never idle
         s["steve"] = None
-        s["causes"]["SteveDesktop's reading (%s)" % STEVE_READING] = "%s: %s" % (e.__class__.__name__, e)
+        s["causes"]["Guardian's reading (%s)" % STEVE_READING] = "%s: %s" % (e.__class__.__name__, e)
     try:
         s["feed_off"] = feed_off()
     except Exception as e:      # noqa: BLE001
@@ -687,7 +687,7 @@ def machines(s, now, ready_line=None):
     v, sd = s.get("steve"), []
     vat = v.get("written_at") if isinstance(v, dict) else None
     if not isinstance(v, dict) or not isinstance(vat, (int, float)):
-        cnl = next((c for k, c in (s.get("causes") or {}).items() if k.startswith("SteveDesktop")), "no reading")
+        cnl = next((c for k, c in (s.get("causes") or {}).items() if k.startswith("Guardian")), "no reading")
         fresh, why = False, "its reading could not be read (%s)" % cnl
     elif now - vat > STEVE_OLD_S:
         fresh, why = False, "its reading is %d min old" % ((now - vat) // 60)
@@ -742,7 +742,7 @@ def machines(s, now, ready_line=None):
         why = (s.get("whole_errors") or {}).get(host)
         if why:
             lines.append(f"Whole jobs: could not look ({why})")
-    return [{"name": "Archmagi", "lines": a}, {"name": "SteveDesktop", "lines": sd}]
+    return [{"name": "Archmagi", "lines": a}, {"name": "Guardian", "lines": sd}]
 
 
 def machines_html(ms):
@@ -1169,7 +1169,7 @@ def blocks(sec):
                         else "%s: %s" % (x["what"], x["why"]))
                 or ["none (looked: owner_queue.is_his%s, and the notes for READY TO SHOW, keeper save, pick image)"
                     % ("" if sec.get("his_read") else " could not be read")]))
-    out.append(("Machines (the Workshop runs on each, its room, and SteveDesktop's games and test lane)",
+    out.append(("Machines (the Workshop runs on each, its room, and Guardian's games and test lane)",
                 ["**%s**: %s" % (m["name"], "; ".join(m["lines"])) for m in sec.get("machines") or []]))
     out.append(("What this section cannot see", sec["cannot"]))
     return out

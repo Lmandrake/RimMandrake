@@ -215,7 +215,7 @@ def lane_finding(job, res):
     if filed(name, run):
         return name
     rc, out = rimflow("finding", "--from", run, "--name", name, "--type", "UNTRIAGED", "--severity", "high",
-                      "--why", "SteveDesktop lane paused: %s (testq %s: %s); it admits nothing until "
+                      "--why", "Guardian lane paused: %s (testq %s: %s); it admits nothing until "
                       "`testq.py resume --reason`" % (T.PAUSE_ON[key], att, (res.get("note") or "")[:160]))
     return name if rc == 0 else "lane finding not recorded: %s: %s" % (name, out[-160:])
 
@@ -279,7 +279,7 @@ def env_window(rec):
     res = (rec or {}).get("result") or {}
     host = res.get("host", T.STEVE)
     if not T.on_steve(host):            # Steve1 and Steve2 share the machine and its fault windows
-        return None, "host %s: SteveDesktop's fault windows do not apply" % host
+        return None, "host %s: Guardian's fault windows do not apply" % host
     windows, state = FM.load()
     span = FM.job_span(rec)
     if span is None:
@@ -511,7 +511,7 @@ def ingest_proofs(job, res):
     verify on that item and no finding. (Its old reader was retired 2026-11-18 and the verdict went nowhere.)"""
     item, att, res = job["item"], res["attempt"], dict(res, counts=S.count_verdicts(res.get("rows") or []))
     if res["outcome"] != "DONE":
-        needle = "testq %s on SteveDesktop:" % att
+        needle = "testq %s on Guardian:" % att
         ok = note_once(item, needle, "%s %s/%s, no verdict recorded%s (%s)" % (
             needle, res["outcome"], res.get("cause"), in_window(res), (res.get("note") or "")[:160]))
         return {"note": True} if ok else {"error": "note refused on %s" % item}
@@ -584,12 +584,12 @@ def ledger_one(rec):
     failed = []
     if lane:
         for it in items:
-            needle = "testq %s paused the SteveDesktop lane" % att
+            needle = "testq %s paused the Guardian lane" % att
             if not note_once(it, needle, "%s; finding %s" % (needle, lane)):
                 failed.append(it)
     if res["outcome"] != "DONE":
         for it in items:
-            needle = "testq %s on SteveDesktop:" % att
+            needle = "testq %s on Guardian:" % att
             if not note_once(it, needle, "%s %s/%s, no verdict recorded%s (%s)"
                              % (needle, res["outcome"], res.get("cause"), in_window(res), (res.get("note") or "")[:160])):
                 failed.append(it)
@@ -636,7 +636,7 @@ def ingest_done(job, res, item, host=None):
         named.setdefault(it, []).append(n)
     out, errs = {}, []
     for it in held_on:                          # nothing measured for this item: never a partial
-        needle = "testq %s on SteveDesktop:" % att
+        needle = "testq %s on Guardian:" % att
         if note_once(it, needle, "%s harness fault, no verdict recorded (%s)"
                      % (needle, "; ".join(sorted(set(causes.values())))[:160])):
             out[it] = {"result": "harness", "note": True}
@@ -687,7 +687,7 @@ def ingest_group(job, res, item, gres, att, names=None):
             continue
         rc, out = rimflow("finding", "--from", run, "--name", name, "--type", "UNTRIAGED", "--severity", "medium",
                           "--why", "%s/%s FAIL on %s%s: %s" % (row.get("chain"), row["row"],
-                                                             {"stevedesktop": "SteveDesktop", "stevedesktop.b":
+                                                             {"stevedesktop": "Guardian", "stevedesktop.b":
                                                               "Steve2", "stevedesktop.c": "Steve3"}.get(host, host), in_window(gres),
                                                              (row.get("detail") or "")[:160]))
         if rc != 0:     # retried: the run is reused, findings already filed are found in the shard
@@ -779,7 +779,7 @@ def withdraw(names=None, terminal=("done", "dropped", "superseded")):
         base = re.match(r"%sCAUSE_[0-9A-F]+" % REPAIR_PREFIX, n)
         base = base.group(0) if base else n
         reason = ("withdrawn by testq ingest (TESTQ_QUARANTINE_BUILD_WITHDRAW_UNSUPPORTED): every sighting it rested on "
-                  "ran inside a SteveDesktop fault window, so no evidence of a harness defect remains: %s. Evidence kept: "
+                  "ran inside a Guardian fault window, so no evidence of a harness defect remains: %s. Evidence kept: "
                   "`python3 src/RimMandrake/Utils/testq/testq.py show <attempt's job>` and fault_windows.json. Reopen "
                   "signature: cause %s; a sighting outside a fault window files the next generation of %s."
                   % (", ".join("%s in %s" % (a, s["invalid"][a]) for a in sorted(s["sightings"])), base, base))

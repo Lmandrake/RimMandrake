@@ -49,7 +49,7 @@ case "${1:-}" in
         powershell.exe -NoProfile -Command "Start-Process -WindowStyle Minimized -FilePath python.exe -ArgumentList '\"$SERVE_WIN\\serve_bootstrap.py\" --dir \"$SERVE_WIN\" --port $PORT --minutes 240'"
         sleep 3
         curl -s -m 5 -o /dev/null -w "serving: http://192.168.86.221:$PORT/b http=%{http_code}\n" "http://192.168.86.221:$PORT/b"
-        echo "He types on SteveDesktop:  irm http://192.168.86.221:$PORT/b | iex"
+        echo "He types on Guardian:  irm http://192.168.86.221:$PORT/b | iex"
         echo "Reports: $SERVE/reports/latest.json"
         ;;
     *) echo "usage: $0 [--test|--stop|--stage]"; exit 2 ;;

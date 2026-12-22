@@ -32,6 +32,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import detached_helper as DH  # noqa: E402
+import game_names as GN  # noqa: E402
 import modledger  # noqa: E402
 import spend_talk  # noqa: E402
 
@@ -63,7 +64,7 @@ def decide(f, beat_s=BEAT_S, silence_s=SILENCE_S):
         return {"act": act, "why": why}
     st = f.get("unit_state")
     if st == "remote":
-        return out("blind", "could not look: it runs on %s, not on this machine" % f.get("host"))
+        return out("blind", "could not look: it runs on %s, not on this machine" % GN.show_machine(f.get("host")))
     if st == "inactive":
         return out("lapse", "gone: its unit is not running")
     if st != "active":
@@ -579,11 +580,11 @@ def relay_host_ends(runner=subprocess.run, me=None, dry=False):
             try:
                 out.append(run_host.relay_ends(host, runner=runner)[1])
             except Exception as e:  # noqa: BLE001
-                out.append("relay ends: %s FAILED: %s: %s" % (host, type(e).__name__, e))
+                out.append("relay ends: %s FAILED: %s: %s" % (GN.show_machine(host), type(e).__name__, e))
         try:
             out.append(relay_host_lanes(host, runner=runner, dry=dry))
         except Exception as e:  # noqa: BLE001
-            out.append("relay lanes: %s: could not relay: %s: %s" % (run_host.NAMES.get(host, host), type(e).__name__, e))
+            out.append("relay lanes: %s: could not relay: %s: %s" % (GN.show_machine(host), type(e).__name__, e))
     return "\n".join(out)
 
 
@@ -871,7 +872,7 @@ def read_freeze_owners(root=None, me=None):
         import socket
         host = (me or os.environ.get("RM_HOST") or socket.gethostname()).strip().lower()
         if host in run_host.HOSTS:
-            return {}, ["freeze records are held on Archmagi (not %s)" % run_host.NAMES.get(host, host)]
+            return {}, ["freeze records are held on Archmagi (not %s)" % GN.show_machine(host)]
     base = root if root is not None else DH.state_dir()
     owners, errors = {}, []
 
@@ -1257,7 +1258,7 @@ def with_lane_notes(text, now=None, root=None):
             else:
                 rel, rwhy = _try(read_relayed, unit, root)
                 if _fresh(rel, now) and _fresh(rel, now, "relayed_at"):
-                    note = "[on %s, relayed %s ago: %s]" % (rel.get("host"), _ago(now - rel["relayed_at"]),
+                    note = "[on %s, relayed %s ago: %s]" % (GN.show_machine(rel.get("host")), _ago(now - rel["relayed_at"]),
                                                            _lane_note(rel, now))
                 else:
                     seen = []
@@ -1266,11 +1267,11 @@ def with_lane_notes(text, now=None, root=None):
                     seen.append("no lane look of it on this machine in the last hour")
                     for h in relay_hosts(root):
                         if not _fresh(h, now):
-                            seen.append("%s: no relay in the last hour" % h.get("host"))
+                            seen.append("%s: no relay in the last hour" % GN.show_machine(h.get("host")))
                         elif h.get("ok"):
-                            seen.append("%s: none among its relayed jobs" % h.get("host"))
+                            seen.append("%s: none among its relayed jobs" % GN.show_machine(h.get("host")))
                         else:
-                            seen.append("%s: could not relay (%s)" % (h.get("host"), h.get("why")))
+                            seen.append("%s: could not relay (%s)" % (GN.show_machine(h.get("host")), h.get("why")))
                     note = "[could not look: %s]" % "; ".join(seen)
             out = out.replace(unit, "%s %s" % (unit, note), 1)
         return out
@@ -1340,7 +1341,7 @@ def host_lane_looks(host, runner=subprocess.run):
     import run_host
     target = run_host.door(host)
     if not target:
-        raise CouldNotLook("no ssh door to host %r (run_host.HOSTS)" % host)
+        raise CouldNotLook("no ssh door to host %r (run_host.HOSTS)" % GN.show_machine(host))
     argv = run_host._ssh(target, "cd %s && python3 src/RimMandrake/rimflow/run_alive.py lanes" % run_host.BENCH)
     try:
         r = runner(argv, capture_output=True, text=True, timeout=CMD_S, stdin=subprocess.DEVNULL)
@@ -1367,7 +1368,8 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
     import run_host
     now = now or time.time()
     name = run_host.NAMES.get(host.strip().lower(), host)
-    head = "relay lanes: %s:" % name
+    shown = GN.show_machine(name)
+    head = "relay lanes: %s:" % shown
     hp = _host_path(name, root)
     if not dry:
         os.makedirs(os.path.dirname(hp), exist_ok=True)
@@ -1403,11 +1405,11 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
             rec["unowned_freeze"] = unowned
             rec["why"] = why
             if unowned and not told_frozen:
-                text = "%s (relayed from %s; lane job, clone %s): %s" % (unit, name, look.get("clone") or "?", why)
+                text = "%s (relayed from %s; lane job, clone %s): %s" % (unit, shown, look.get("clone") or "?", why)
                 if dry:
                     said.append("  %s: would write one NEEDS CONDUCTOR line" % unit)
                 else:
-                    how = _tell_lane(text, now, log, FROZEN, unit, "run_alive lane look of %s, relayed from %s" % (unit, name))
+                    how = _tell_lane(text, now, log, FROZEN, unit, "run_alive lane look of %s, relayed from %s" % (unit, shown))
                     if how.startswith("written"):
                         rec["told_frozen"] = {"at": now, "how": how}
                         wrote += 1
@@ -1415,11 +1417,11 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
                         rec["relay_failed"] = how
                         said.append("  %s: could not relay its NEEDS CONDUCTOR line: %s" % (unit, how))
         elif look.get("reading") == NO_SIGN and not told:
-            text = "%s (relayed from %s; lane job, clone %s): %s" % (unit, name, look.get("clone") or "?", look.get("why"))
+            text = "%s (relayed from %s; lane job, clone %s): %s" % (unit, shown, look.get("clone") or "?", look.get("why"))
             if dry:
                 said.append("  %s: would write one NEEDS CONDUCTOR line" % unit)
             else:
-                how = _tell_lane(text, now, log, NO_SIGN, unit, "run_alive lane look of %s, relayed from %s" % (unit, name))
+                how = _tell_lane(text, now, log, NO_SIGN, unit, "run_alive lane look of %s, relayed from %s" % (unit, shown))
                 if how.startswith("written"):
                     rec["told"] = {"at": now, "how": how}
                     wrote += 1

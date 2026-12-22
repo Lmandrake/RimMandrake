@@ -6,7 +6,7 @@
       "senders": ["conductor", "operations"],
       "window_h": 24,
       "template": "Hardware failure: {reading}",
-      "means": "a machine in the estate is failing or about to lose data: a fatal disk or PCIe error, SteveDesktop in a long fault, a disk about to fill",
+      "means": "a machine in the estate is failing or about to lose data: a fatal disk or PCIe error, Guardian in a long fault, a disk about to fill",
       "added": {"by": "CONDUCTOR", "on": "2026-11-19", "per": "owner 2026-11-19 ~7:00 PM PST: 'only for CRITICAL needs like hardware failure'"}
     },
     "ACCOUNT_SWITCH_FAILURE": {

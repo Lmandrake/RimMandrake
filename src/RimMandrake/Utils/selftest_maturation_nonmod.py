@@ -564,22 +564,22 @@ def t_each_machine_shows_its_runs_room_games_and_lane():
     don't see SteveDesktop on MATURATION_NOW.md. It used to be shown there I believe... the Workshop Pipeline"."""
     x = sec(machine_stores())
     ms = {m["name"]: m for m in x.get("machines") or []}
-    assert set(ms) == {"Archmagi", "SteveDesktop"}, "no block per machine: %s" % list(ms)
+    assert set(ms) == {"Archmagi", "Guardian"}, "no block per machine: %s" % list(ms)
     page = N.panel(x)
     detail = "\n".join(N.markdown(x))
     for t in (page, detail):
-        for w in ("Archmagi", "SteveDesktop", "Steve1", "Steve2", "test lane", "RIMMANDRAKE_STEVE_THING",
+        for w in ("Archmagi", "Guardian", "Steve1", "Steve2", "test lane", "RIMMANDRAKE_STEVE_THING",
                   "RIMMANDRAKE_LANE_READY", "fill.stop"):
             assert w in t, "%s is not in the machine block" % w
         assert "$" not in t.split("Workshop Pipeline: all work")[-1] and "token" not in " ".join(
-            ms["SteveDesktop"]["lines"] + ms["Archmagi"]["lines"]).lower(), "a spend or token figure in the block"
-    a, sd = " ".join(ms["Archmagi"]["lines"]), " ".join(ms["SteveDesktop"]["lines"])
+            ms["Guardian"]["lines"] + ms["Archmagi"]["lines"]).lower(), "a spend or token figure in the block"
+    a, sd = " ".join(ms["Archmagi"]["lines"]), " ".join(ms["Guardian"]["lines"])
     assert "1 of 2" in a and "1 of 6" in sd and "70" in sd, (a, sd)
     assert "-return" not in sd, "a bookkeeping unit is not a run"
     assert "FLOWWORKS_PUMP" not in a and "WB-mod-" not in a, "a mod's bundle run is not a Workshop run: %s" % a
     (md, pg), _ = built(page_dict(machine_stores()))
     for t in (md, pg):
-        assert "SteveDesktop" in t and "Steve2" in t, "the machine block is not on MATURATION_NOW"
+        assert "Guardian" in t and "Steve2" in t, "the machine block is not on MATURATION_NOW"
         hit = [w for w in LOG_WORDS if w in t]
         assert not hit, "log lines on the summary page: %s" % hit
 
@@ -588,7 +588,7 @@ def t_an_unreadable_machine_reads_could_not_look():
     for what, s in (("no SteveDesktop reading", machine_stores(steve=None, causes={"SteveDesktop's reading": "gone"})),
                     ("an old SteveDesktop reading", machine_stores(steve=steve_view(at=NOW - 4000))),
                     ("no room reading", machine_stores(lane={"at": NOW - 120, "items": {}}))):
-        m = {b["name"]: b for b in sec(s)["machines"]}["SteveDesktop"]
+        m = {b["name"]: b for b in sec(s)["machines"]}["Guardian"]
         blind = [x.lower() for x in m["lines"] if "could not look" in x]
         want = 1 if what == "no room reading" else 3      # the room line, or the three lines its reading feeds
         assert len(blind) >= want, "%s: %s" % (what, m["lines"])
@@ -857,15 +857,15 @@ def t_the_steve_line_says_ready_and_takes():
     with none, that none is ready and the largest group that holds tickets. Red on the code before (no such line)."""
     need()
     def line(s):
-        sd = {m["name"]: m for m in sec(s)["machines"]}["SteveDesktop"]["lines"]
+        sd = {m["name"]: m for m in sec(s)["machines"]}["Guardian"]["lines"]
         hit = [x for x in sd if x.startswith("ready work:")]
-        assert len(hit) == 1, "no single ready line in SteveDesktop's block: %s" % sd
+        assert len(hit) == 1, "no single ready line in Guardian's block: %s" % sd
         return hit[0]
     s = group_stores()
     s.update({k: v for k, v in machine_stores().items() if k in ("steve", "feed_off")})
     s["lane"]["machines"] = machine_stores()["lane"]["machines"]
     ln = line(s)
-    assert "3 ready to start now" in ln and "SteveDesktop can take 1" in ln, ln
+    assert "3 ready to start now" in ln and "Guardian can take 1" in ln, ln
     assert "no mod work" in ln and "UNMEASURED" in ln, "the reasons for the rest are not named: %s" % ln
     assert "1 more ready" in ln and "mod work" in ln, "the lane's ready mod tickets are not said apart: %s" % ln
     s = group_stores(ready=False)

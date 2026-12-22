@@ -389,7 +389,7 @@ arithmetic.** The table shows one way that a `current` verdict of `refresh.py` f
 More traps for this section: [references/traps.md](references/traps.md) § 7b. 🔴 Is this artifact CURRENT? Never answer from a timestamp.
 ## 8. After deploying
 
-**Telemetry first.** Before you measure a deploy again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+**Telemetry first.** Before you measure a deploy again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on Guardian):
 `src/RimMandrake/Utils/telemetry/telemetry events --kind deploy --since 24h` (each deploy: its mods, its sha and its time).
 
 - **Restart RimWorld.** The game parses defs once, at startup. A reloaded save does not pick up new XML.

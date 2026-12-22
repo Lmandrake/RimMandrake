@@ -404,7 +404,7 @@ def check_fresh(*, path=None, now=None, max_age_s=STALE_COPY_S):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Push or inspect the Archmagi -> SteveDesktop control store snapshot.")
+    ap = argparse.ArgumentParser(description="Push or inspect the Archmagi -> Guardian control store snapshot.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p_push = sub.add_parser("push")
     p_push.add_argument("--host", default=REMOTE_HOST)

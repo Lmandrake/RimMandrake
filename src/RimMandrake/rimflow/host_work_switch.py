@@ -54,7 +54,9 @@ else:
 PATH = os.path.join(HERE, "host_work_switch.json")
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 CONDUCTOR_ACT = "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS"
-HOSTS = {"stevedesktop": "SteveDesktop", "archmagi": "Archmagi"}
+import game_names as GN
+HOSTS = {k: names[1] for k, names in GN.MACHINE_NAMES.items()}      # key -> the stored name
+SHOW = {k: names[0] for k, names in GN.MACHINE_NAMES.items()}       # key -> the name a person reads
 LIFT = 'python3 src/RimMandrake/rimflow/host_work_switch.py lift %s --said "<his words>"'
 MODE = "pipeline"      # the one mode: Claude work is pipeline improvements only; test jobs of live mods still run
 UNREADABLE = "could not look: the host work switch cannot be read"     # the text of an unreadable file, matched by readers
@@ -65,7 +67,7 @@ class Unreadable(Exception):
 
 
 def host_key(name):
-    k = str(name or "").strip().lower()
+    k = GN.machine_key(name) or str(name or "").strip().lower()
     for prefix in ("stevedesktop", "archmagi"):
         if k.startswith(prefix):     # stevedesktop.b, Steve2's lock key, is the same machine
             return prefix
@@ -73,12 +75,12 @@ def host_key(name):
         return "stevedesktop"
     if k in ("archbig", "archsmall"):
         return "archmagi"
-    raise ValueError("unknown machine %r (known: %s)" % (name, ", ".join(sorted(HOSTS.values()))))
+    raise ValueError("unknown machine %r (known: %s)" % (name, ", ".join(sorted(SHOW.values()))))
 
 
 def known(name):
     """-> True when NAME is a machine (or one of its games) that this file can switch."""
-    k = str(name or "").strip().lower()
+    k = GN.machine_key(name) or str(name or "").strip().lower()
     return k.startswith(("stevedesktop", "archmagi")) or k in ("steve1", "steve2", "steve3", "steve", "archbig", "archsmall")
 
 
@@ -131,7 +133,7 @@ def switched(host, path=None):
     by = ("his words, %s: \"%s\"" % (row.get("date"), row.get("said")) if row.get("said") else
           "the Conductor's act, %s: %s" % (row.get("date"), row.get("why")))
     return ("%s: Claude work is pipeline improvements only, and its games run test jobs of live mods (%s); lift: %s"
-            % (HOSTS[k], by, LIFT % HOSTS[k]))
+            % (SHOW[k], by, LIFT % SHOW[k]))
 
 
 def _authority(said, per_ruling, why, env=None):
@@ -199,7 +201,7 @@ def lift(host, said=None, per_ruling=None, why=None, path=None, env=None, today=
         doc = _doc(exp)
         gone = [r for r in doc.get("switches", []) if host_key(r["host"]) == k]
         if not gone:
-            raise KeyError("%s is not switched" % HOSTS[k])
+            raise KeyError("%s is not switched" % SHOW[k])
         doc["switches"] = [r for r in doc["switches"] if host_key(r["host"]) != k]
         done = dict(gone[0], lifted=today or datetime.date.today().isoformat())
         done.update({"lifted_said": said.strip()} if his else {"lifted_by": "CONDUCTOR", "lifted_why": why.strip()})
@@ -210,7 +212,7 @@ def lift(host, said=None, per_ruling=None, why=None, path=None, env=None, today=
     cur = list(S.setting("host_work_switch.switches"))
     gone = [r for r in cur if host_key(r["host"]) == k]
     if not gone:
-        raise KeyError("%s is not switched" % HOSTS[k])
+        raise KeyError("%s is not switched" % SHOW[k])
     nxt = [r for r in cur if host_key(r["host"]) != k]
     done = dict(gone[0], lifted=today or datetime.date.today().isoformat())
     done.update({"lifted_said": said.strip()} if his else {"lifted_by": "CONDUCTOR", "lifted_why": why.strip()})
@@ -264,7 +266,7 @@ def main(argv=None):
     except (ValueError, KeyError, C.Refused) as e:
         print("REFUSED: %s" % (e.args[0] if e.args else e))
         return 1
-    print("%s %s: %s" % ("SWITCHED" if o.verb == "set" else "LIFTED", row["host"], json.dumps(row, ensure_ascii=False)))
+    print("%s %s: %s" % ("SWITCHED" if o.verb == "set" else "LIFTED", GN.show_machine(row["host"]), json.dumps(row, ensure_ascii=False)))
     if not _explicit_path():
         print("written to control store (binds at once)")
         return 0

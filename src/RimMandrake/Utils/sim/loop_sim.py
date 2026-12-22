@@ -84,7 +84,7 @@ RALPH_PRIORS = {
     "r_proc_keep": (0.2, 0.7, "share of process-class tickets that still exist when there is no factory to maintain"),
     "r_ledger_commits": (0.0, 1.0, "bookkeeping commits per close (the plan update usually rides in the work commit)"),
     "r_bg_mult": (0.4, 1.0, "share of v2's background ITE (art-eval headless, hooks, timers) still running"),
-    "b_test_min": (10, 45, "SteveDesktop wall minutes per live test job, including the load (lane B, AB_test)"),
+    "b_test_min": (10, 45, "Guardian wall minutes per live test job, including the load (lane B, AB_test)"),
     "b_test_ite": (100e3, 600e3, "ITE per live test job (lane B)"),
     "b_p_test": (0.5, 0.95, "share of product items that need a live test (a fixed item property)"),
     "b_s_mult": (0.8, 1.3, "B's sensitivity against the calibrated rig sensitivity s_rig"),

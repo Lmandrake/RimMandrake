@@ -159,7 +159,7 @@ def probe(mod, mod_dir, minimal=None, preview=None, closure=None):
             miss.append(p)
     if miss:
         return dict(rec, state="steve_missing", deps_missing=miss,
-                    why="dependencies (About.xml or the composed closure) not on SteveDesktop's MINIMAL list: %s" % ", ".join(miss))
+                    why="dependencies (About.xml or the composed closure) not on Guardian's MINIMAL list: %s" % ", ".join(miss))
     return dict(rec, state="selectable")
 
 

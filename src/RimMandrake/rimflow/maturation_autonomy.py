@@ -3909,27 +3909,27 @@ def live_fixer_elsewhere(cfg, mod, item, row, fx, do_launch, model, env):
         switched = {g: w for g, w in ((g, MD.host_switch_refusal(g)) for g in MD.host_games(cfg)) if w}
         games = [g for g in MD.host_games(cfg) if g not in switched]
         game, whys = (MD.pick_game(dict(cfg, game_instances=games), fx.get("bridge"), purpose, only=switched)
-                      if games else (None, ["no SteveDesktop game is named in host_games"] if not switched else
+                      if games else (None, ["no Guardian game is named in host_games"] if not switched else
                                      ["%s: %s" % (GN.show(g), w) for g, w in switched.items()]))
         if not game:
-            return None, "Archmagi keeps it (%s); no SteveDesktop game is free: %s" % (cause, "; ".join(whys))
+            return None, "Archmagi keeps it (%s); no Guardian game is free: %s" % (cause, "; ".join(whys))
         far = GN.elsewhere(game)
         steve = route(item, model, dict(env, RM_GAME_INSTANCE=far[1]), far[0])
         if not isinstance(steve, dict):
-            return None, "Archmagi keeps it (%s); no router reading for SteveDesktop" % cause
+            return None, "Archmagi keeps it (%s); no router reading for Guardian" % cause
         if not steve.get("ok"):
-            return None, "Archmagi keeps it (%s); SteveDesktop refused it: %s" % (cause, str(steve.get("why")))
+            return None, "Archmagi keeps it (%s); Guardian refused it: %s" % (cause, str(steve.get("why")))
     except Exception as e:      # noqa: BLE001  could not look: the fixer starts where it did, and the row says why
         return None, "Archmagi keeps it: the placement reading failed (%s: %s)" % (type(e).__name__, e)
     return ({"host": far[0], "game": game, "letter": far[1]},
-            "Archmagi cannot take it (%s); %s is free on SteveDesktop" % (cause, GN.show(game)))
+            "Archmagi cannot take it (%s); %s is free on Guardian" % (cause, GN.show(game)))
 
 
 def steve_fixer_brief(brief, mod, item, game):
     """-> the live fixer's brief with the section that names its SteveDesktop game and the repair its run makes first."""
     far = M._far_game(game)
     return (brief.rstrip("\n") + "\n\n" + M.game_brief(game) + "\n" +
-            "This run starts on SteveDesktop, not Archmagi: %s is a game of this machine. A C# build here is `python3 "
+            "This run starts on Guardian, not Archmagi: %s is a game of this machine. A C# build here is `python3 "
             "src/RimMandrake/Utils/winbuild.py <Mod>` (the net472 mods build here; there is no .NET 10 SDK, so the "
             "companion DLL comes from the lane's staged copy), and VFE Factory and def dump captures are not here.\n"
             "- **Before your first live act**, run `python3 src/RimMandrake/rimflow/maturation.py game-repair %s --game %s "

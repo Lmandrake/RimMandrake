@@ -149,7 +149,7 @@ def t_claim_any_reaches_a_game_of_the_other_machine():
     holders = [hold(near, "a"), hold(near, "b")]
     h = sleeper()
     r = near.gl("claim", "--any", "--for", "far test", pid=h.pid)
-    check(r.returncode == 0 and "Steve1" in r.stdout and "stevedesktop" in r.stdout.lower(),
+    check(r.returncode == 0 and "Steve1" in r.stdout and "Guardian" in r.stdout,
           "both of this machine's games held: claim --any takes Steve1 and names its machine", r.stdout + r.stderr)
     lock = far.lock()
     check(lock and lock["identity"]["pid"] == h.pid and lock["purpose"] == "far test",
@@ -362,7 +362,7 @@ def t_wait_takes_a_game_of_the_other_machine_when_this_machines_are_held():
     check(p.poll() is None, "all five games held: the wait goes on")
     kill(far_holder[1])
     rc, out, err = finish(p, 30)
-    check(rc == 0 and "Steve2" in out and "stevedesktop" in out.lower(), "the wait takes Steve2 when it frees and says "
+    check(rc == 0 and "Steve2" in out and "Guardian" in out, "the wait takes Steve2 when it frees and says "
           "which machine", (rc, out, err))
     lock = far.lock(far.b)
     check(lock and lock["identity"]["pid"] == w.pid, "the far lock names the caller", lock)
@@ -382,10 +382,11 @@ def t_wait_ends_at_once_when_it_can_look_at_nothing():
           "no game can be looked at: exit 2 by name at once, never a wait", (r.returncode, r.stdout, r.stderr))
 
 
-def t_wait_refuses_a_flyers_flight_at_once():
+def t_wait_takes_a_flyers_flight_like_any_work():
+    """The user lifted the human-only live flight test on 2026-12-19 (c4e05c5be3): an agent claims a game for it."""
     bx, _far = world()
     r = bx.gl("wait", "--any", "--machine", "archmagi", "--for", "watch the hawk fly", "--poll", "1", timeout=30)
-    check(r.returncode == 3 and "HIS HOLD" in r.stdout + r.stderr, "a flight purpose: exit 3 at once, not a wait",
+    check(r.returncode == 0 and "CLAIMED" in r.stdout, "a flight purpose claims a free game like any other work",
           (r.returncode, r.stdout, r.stderr))
 
 
@@ -434,7 +435,7 @@ def main():
     t_a_waiter_that_is_stopped_leaves_no_ticket()
     t_wait_takes_a_game_of_the_other_machine_when_this_machines_are_held()
     t_wait_ends_at_once_when_it_can_look_at_nothing()
-    t_wait_refuses_a_flyers_flight_at_once()
+    t_wait_takes_a_flyers_flight_like_any_work()
     t_take_back_passes_the_queue()
     t_the_ticket_names_who_waits()
     for p in SG.SLEEPERS + WAITERS:

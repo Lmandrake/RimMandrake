@@ -45,6 +45,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(HERE, "..", "Utils")
 sys.path.insert(0, UTILS)
 sys.path.insert(0, HERE)
+import game_names  # noqa: E402
 
 MACHINE_RM_ROOT = "/home/mandrake/rm"
 GATES = (".treecheck-slots", ".check-slots")     # publish.TREECHECK_GATE, publish.CHECK_GATE
@@ -611,11 +612,11 @@ class Ticker:
         with open(os.path.join(self.home, "outcomes.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, sort_keys=True) + "\n")
         try:
-            write_line("%s: %s" % (self.host, text), self.now, self.log_path)
+            write_line("%s: %s" % (game_names.show_machine(self.host), text), self.now, self.log_path)
         except OSError as e:
             print("the Conductor log could not be written: %s" % e, file=sys.stderr)
         self.state["said"][key] = {"at": self.now, "last": self.now}
-        self.lines.append("%s %s: %s" % (kind, self.host, text))
+        self.lines.append("%s %s: %s" % (kind, game_names.show_machine(self.host), text))
         print("%s: %s" % (kind, text))
 
     def known_again(self, key, text):
@@ -865,7 +866,7 @@ class Ticker:
                 reading.setdefault("relayed", {})[name] = res
                 if res == "unknown":
                     readings["remote"][name] = {"status": "UNKNOWN", "act": "marked-unknown",
-                                                "outcome": "%s cannot be read or is stale; reads UNKNOWN, never free" % name}
+                                                "outcome": "%s cannot be read or is stale; reads UNKNOWN, never free" % game_names.show_machine(name)}
                 elif res == "no Conductor log here":
                     readings["remote"][name] = {"status": "ok", "act": "none", "outcome": res}
                 else:
@@ -885,9 +886,9 @@ class Ticker:
             return "no Conductor log here"
         text, why = self.ssh(target, "tail -n %d ~/rm/%s/outcomes.jsonl 2>/dev/null; echo; echo READING; "
                                      "cat ~/rm/%s/reading.json 2>/dev/null; exit 0" % (TAIL, HOME, HOME))
-        key = "unknown:host:%s" % name
+        key, shown = "unknown:host:%s" % name, game_names.show_machine(name)
         if text is None:
-            self.outcome("unknown", key, "%s cannot be read (%s): its publish line reads unknown, not free" % (name, why))
+            self.outcome("unknown", key, "%s cannot be read (%s): its publish line reads unknown, not free" % (shown, why))
             return "unknown"
         lines, _, rtext = text.partition("\nREADING\n")
         try:
@@ -903,10 +904,10 @@ class Ticker:
         reading_unknown = age is None or age > 10 * 60
         if reading_unknown:
             self.outcome("unknown", stale, "%s's publish watchdog has no reading %s: its line reads unknown, not free"
-                         % (name, "since %s" % at if at else "at all"))
+                         % (shown, "since %s" % at if at else "at all"))
         else:
-            self.known_again(stale, "%s's publish watchdog reads again" % name)
-        self.known_again(key, "%s can be read again" % name)
+            self.known_again(stale, "%s's publish watchdog reads again" % shown)
+        self.known_again(key, "%s can be read again" % shown)
         last = self.state["relayed"].get(name, "")
         newest = last
         n = 0

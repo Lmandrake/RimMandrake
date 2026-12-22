@@ -586,7 +586,7 @@ OUTSIDE_RX = re.compile(
     r"(?:files?|game|bridge)|paused|cancel+ed|wait(?:s|ing)? (?:for|until|on)|until \d|account|quota|"
     r"leave line|no (?:free )?(?:game|lane)|no lane|lane is|is busy|another (?:live )?run|other mod|"
     r"(?:after|when) \S+ (?:lands|ends|is landed)|not (?:yet )?landed by|n[o']t a helper's|none a helper's|no tool|"
-    r"no access|independent|blind|dated wait|SteveDesktop lane|for the SSD)", re.I)
+    r"no access|independent|blind|dated wait|(?:Guardian|SteveDesktop) lane|for the SSD)", re.I)
 # The work's own test is still red.
 RED_RX = re.compile(r"\b(?:FAIL(?:S|ED)?|still red|stays red|not met|not reproduced|did not hold|could not (?:fix|find)|"
                     r"cause (?:is )?unknown|no fix (?:found|worked)|stuck)\b", re.I)

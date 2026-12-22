@@ -181,7 +181,7 @@ A promise is a line that says what must stay alive. These closes need a promise 
 
 - `close` and `implemented` take `--live` alike. A refusal changes nothing.
 - The list_effect tick closes an item filed with `--effect` as soon as its check holds, with no live line. Your own close is then refused. For a timer or a hook, put the promise in `src/RimMandrake/rimflow/live_baseline.txt`.
-- On SteveDesktop, a `--live` line on an Archmagi unit needs `host=archmagi`. Without it, close reads not-found.
+- On Guardian, a `--live` line on an Archmagi unit needs `host=archmagi`. Without it, close reads not-found.
 - `rm-deadman.timer` (no AI, every 15 min, from the dispatch clone) rechecks every promise on the ledger and in
   `src/RimMandrake/rimflow/live_baseline.txt`.
 - A dead promise reopens the SAME item through the `live` verb. Only the seat RUNNER may use that verb. Recovery puts
@@ -341,7 +341,7 @@ There are several games. Each game has its own lock, and one holder at a time:
 |---|---|---|
 | ArchBig | Steam's install on Archmagi, with the full list | `archmagi` (the default) |
 | ArchSmall | its own install on Archmagi | `archmagi.b` |
-| Steve1, Steve2, Steve3 | the games on SteveDesktop | `stevedesktop`, `stevedesktop.b`, `stevedesktop.c` |
+| Steve1, Steve2, Steve3 | the games on Guardian | `stevedesktop`, `stevedesktop.b`, `stevedesktop.c` |
 
 - Every `bridge` verb takes `--host <lock>`, a game name or a lock key, except `give` (ArchBig only).
   `RM_GAME_INSTANCE=b` with no `--host` means the ArchSmall of this machine.
@@ -352,7 +352,7 @@ There are several games. Each game has its own lock, and one holder at a time:
   Nothing decides from that history.
 - `take --for "<what for>"` says what you drive the game for. `release` the moment you stop.
 - A holder is a process. When the process ends, the game is free at once. A live holder holds. `--force` cuts a live
-  holder, and is recorded. (A SteveDesktop game that you take from another machine is different: run `take` again within
+  holder, and is recorded. (A Guardian game that you take from another machine is different: run `take` again within
   45 min to keep it.)
 - 🔴 **The user's OWNER hold is the exception:** 20 minutes after the user's last interaction, or when the user deliberately releases it.
   - No take, `--force` or release by a seat works until 20 min after the user's last deliberate interaction.

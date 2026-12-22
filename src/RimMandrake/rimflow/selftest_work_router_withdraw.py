@@ -79,7 +79,7 @@ def t_send_refuses_pinned_host_missing_provider_cli_or_signin():
             brief = "## Files owned by this job\n\n- `src/RimMandrake/rimflow/work_router.py`\n"
             reply = CL.send(ITEM, brief=brief, provider="gemini", host=WR.STEVE, cfg=cfg, fx=fx, now=NOW, routed=True)
             assert reply["decision"] == "refused", reply
-            assert WR.STEVE in reply["why"] and "Gemini CLI or sign-in marker is missing" in reply["why"], reply
+            assert "Guardian" in reply["why"] and "Gemini CLI or sign-in marker is missing" in reply["why"], reply
             assert "Retry without --host" in reply["why"] and WR.ARCH in reply["why"], reply
             assert not files_called, files_called
             assert room_calls == [(WR.STEVE, "gemini")], room_calls

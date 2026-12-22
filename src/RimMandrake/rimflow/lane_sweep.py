@@ -97,7 +97,7 @@ REGIMES_SPEC = {
     "wait": {"tickets": [(P("WAI_A"), {})], "acts": {P("WAI_A"): (["wait"], "close")}},
 }
 REGIMES = list(REGIMES_SPEC)
-LEFT_OUT = ("ssh hosts (SteveDesktop): a launch there is an ssh call, the world",
+LEFT_OUT = ("ssh hosts (Guardian): a launch there is an ssh call, the world",
             "old tickets due for testless intake, and tickets routed to a judge or a game",
             "mod work (mod_work rows): the maturation lane's, another sweep's",
             "a block with no predecessor (owner, judge, live, external): its ender is a person, out of the lane",

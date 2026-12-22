@@ -25,7 +25,7 @@ This page covers only these parts of the files named; the rest of each file has 
 ## DOES NOT SURVIVE (not promised)
 
 - **a-game-past-the-named-ones-on-a-machine.** A letter that `game_names.GAMES` does not name on its machine (past `b`
-  on Archmagi, past `c` on SteveDesktop, where Steve3 is `c`) has no name from the owner. It reads as its bridge key
+  on Archmagi, past `c` on Guardian, where Steve3 is `c`) has no name from the owner. It reads as its bridge key
   (`archmagi.c`), never as another game's name.
 - **a-raw-reader-of-rm-game-instance.** `RM_GAME_INSTANCE` stays a letter. A shell that sets it to a name by hand is
   not read by `host_guard`, `model` or `game_paths`; `game_instance.py env <name>` exports the letter.
@@ -36,7 +36,7 @@ This page covers only these parts of the files named; the rest of each file has 
 
 - **every-reader-prints-the-games-name-never-a-bare-letter.** `game_lock` lines and refusals, `game_instance status`
   and the run brief, `./pipe show`'s game lines, a game switch's description, the tick's reasons per game and
-  `rimflow bridge who --host` name each game ArchBig, ArchSmall (Steve1, Steve2 on SteveDesktop), and none of them
+  `rimflow bridge who --host` name each game ArchBig, ArchSmall (Steve1, Steve2 on Guardian), and none of them
   prints `game a`, `game b` or `game:a`.
 - **every-input-takes-a-name-in-any-case-and-the-old-keys-and-both-reach-one-lock.** `game_lock.check_game`,
   `game_instance.check_name`, `control.scope_of("game:...")` and `model.bridge_host_key` take each name in any letter
@@ -49,5 +49,10 @@ This page covers only these parts of the files named; the rest of each file has 
   machine's game as (machine, letter), and `game_names.game_id` keeps it by its bridge key (`stevedesktop.b` for Steve2
   on Archmagi), while this machine's game stays its letter; a letter is always this machine's. A reader that keeps
   games of two machines (the tick's visit drivers, `maturation_dispatch.host_games`) never mistakes Steve2 for ArchSmall.
+- **a-machine-is-shown-as-guardian-and-taken-by-its-new-and-old-name.** `game_names.MACHINE_NAMES` is the one map of the
+  machine names. `show_machine` gives the name a person reads (Guardian). `machine_id` and `machine_key` take Guardian,
+  SteveDesktop and `stevedesktop` in any letter case, and give the stored name (`SteveDesktop`) and the key; other text
+  comes back unchanged. `detached_helper.py launch --host Guardian` starts at the same ssh door as `--host SteveDesktop`
+  (`selftest_detached_helper.py`, `t_launch_host_guardian_is_that_machine`).
 
 Later lists beside this page: `polish.md` (none yet) and `next_version.md` (none yet).

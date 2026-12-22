@@ -43,7 +43,7 @@ three times; the sections below say how.
 
 The evidence behind every number below is in `references/history.md`.
 
-**Telemetry first.** Before you measure a pass, a fault or the game again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+**Telemetry first.** Before you measure a pass, a fault or the game again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on Guardian):
 
 - where the bridge time of a pass went: `src/RimMandrake/Utils/telemetry/telemetry bridge --since 3h --game <Game>`;
 - who was downed or hurt, at which tick: `src/RimMandrake/Utils/telemetry/telemetry events --kind vitals_trigger --since 3h --game <Game>`;

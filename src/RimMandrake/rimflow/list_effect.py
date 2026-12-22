@@ -579,8 +579,9 @@ def live_runs_on(iid, records=None, lane_status=None):
         return []
     if alive is True and rec.get("unit"):
         return [rec["unit"]]
+    import game_names
     raise RuntimeError("Workshop cannot confirm unit state for %s on %s" %
-                       (rec.get("unit") or rec.get("attempt"), rec.get("host") or "this host"))
+                       (rec.get("unit") or rec.get("attempt"), game_names.show_machine(rec.get("host") or "this host")))
 
 
 def live_bundle_of(iid):

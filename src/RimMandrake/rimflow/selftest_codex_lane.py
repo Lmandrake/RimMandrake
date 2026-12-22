@@ -1011,7 +1011,7 @@ def t_codex_send_goes_to_stevedesktop_over_load():
     fx["codex_remote_launch"] = lambda name, packet: remote.append((name, packet)) or (0, "ok", "remote-unit")
     fx["codex_remote_read"] = lambda *a: None
     reading = LD.tick(c, True, fx=fx, now=NOW)
-    assert "SteveDesktop" in reading["items"]["A"]["why"], reading["items"]["A"]
+    assert "Guardian" in reading["items"]["A"]["why"], reading["items"]["A"]
     assert len(remote) == 1 and remote[0][1]["whole"] and not fxo.codex and not fxo.claude, remote
     another = LD.tick(c, True, fx=fx, now=NOW + 1)
     assert another["items"]["A"]["decision"] == "codex_live" and len(remote) == 1, another["items"]["A"]

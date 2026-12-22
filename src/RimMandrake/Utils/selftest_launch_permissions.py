@@ -266,7 +266,7 @@ def t_installed_and_running():
 
     rows = LP.live(probe=dead)
     check("a machine that does not answer is COULD NOT LOOK by name, and the Macs read NOT CHECKED",
-          ("SteveDesktop", LP.BLIND) in [(r[0], r[2]) for r in rows] and LP.code([r[2] for r in rows]) == 3
+          ("Guardian", LP.BLIND) in [(r[0], r[2]) for r in rows] and LP.code([r[2] for r in rows]) == 3
           and sum(r[2] == "NOT CHECKED" and r[0].startswith("Mac") for r in rows) == 2, rows)
     with tempfile.TemporaryDirectory() as d:
         # the tree's own rows are not this case's: a second scan of the whole tree took 6 s (item

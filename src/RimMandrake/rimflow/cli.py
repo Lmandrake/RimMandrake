@@ -5924,7 +5924,8 @@ def build_parser():
 
     s = add("pilot", "the Test Pilot rule: list what it routes, or print the spawn ticket for one item", cmd_pilot)
     s.add_argument("id", nargs="?")
-    s.add_argument("--host", choices=("auto",) + testpilot_route.HOSTS, default="auto")
+    s.add_argument("--host", type=lambda t: game_lock.game_names.machine_key(t) or t, choices=("auto",) + testpilot_route.HOSTS,
+                   default="auto", help="Archmagi or Guardian (key stevedesktop); auto: the first free one")
 
     s = add("preflight", "report ticket filing facts with --trigger create, or read the recorded timings", cmd_preflight)
     s.add_argument("id", nargs="?")

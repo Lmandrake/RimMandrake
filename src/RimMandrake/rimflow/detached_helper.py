@@ -94,6 +94,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import game_names  # noqa: E402
 import own_cgroup  # noqa: E402  a clone checkout outside the calling unit's memory limit
 import run_tmp  # noqa: E402  (its own TMPDIR: TMP_SCRATCH_ENFORCE_MUTANTS_CLEAN_UP)
 import principal  # noqa: E402  a gate of form never refuses the owner or the Conductor window (principal.form)
@@ -161,7 +162,7 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
   lines named below (claim, note, wait, finish, close, publish) stand filled in at the end of this brief.
 - Land pipeline code once in a run, at the end of the work: each publish of pipeline code can wait for a tree-check slot.
   A note (`--publish`) takes no tree-check slot, so land notes between. A publish of text only also takes none, except
-  on a machine that sets PUBLISH_TEXT_IN_SLOT (SteveDesktop): there a text publish that selects any pipeline test
+  on a machine that sets PUBLISH_TEXT_IN_SLOT (Guardian): there a text publish that selects any pipeline test
   waits for the slot like code, so land such text with your code.
 - Pass `--publish` on every rimflow write (claim, note, wait, close, file): the write lands exactly the files it wrote,
   OWNER.jsonl included when the event is the owner's, and prints `PUBLISHED <sha>`. Exit 4 means written but not
@@ -572,7 +573,7 @@ def remote_live_status(rec, runner=subprocess.run, root=None, now=None):
                 rec.update(tokens=host_rec["tokens"], token_unit=host_rec["token_unit"])
             if _num(host_rec.get("cost_usd")):
                 rec.update(cost_usd=host_rec["cost_usd"],
-                           cost_how="host %s: %s" % (rec.get("host"), host_rec.get("cost_how") or "cost_usd"))
+                           cost_how="host %s: %s" % (game_names.show_machine(rec.get("host")), host_rec.get("cost_how") or "cost_usd"))
         try:
             write_record(rec, root)
         except OSError:
@@ -681,7 +682,7 @@ def item_holders(item, remote_only=False, exclude=(), runner=subprocess.run, now
         if remote_only and not rec.get("host"):
             continue
         if live_status(rec, runner=runner, now=now, root=root) in ("launching", "running"):
-            out.append((rec["unit"], rec.get("host") or "this machine"))
+            out.append((rec["unit"], game_names.show_machine(rec.get("host")) or "this machine"))
     return out
 
 
@@ -4499,7 +4500,7 @@ def status(show_all=False, runner=subprocess.run):
             continue
         st = rec.get("status")
         if rec.get("host"):
-            live = "on " + rec["host"]
+            live = "on " + game_names.show_machine(rec["host"])
             if st in ("launching", "running") or remote_end_pending(rec):
                 st = remote_live_status(rec, runner)
                 if st == UNIT_COULD_NOT_LOOK:
@@ -4534,15 +4535,16 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None, origin=
     if bad_env:
         print("REFUSED: --env takes RM_ variables only, not %s" % ", ".join(bad_env))
         return 2
+    shown = game_names.show_machine(args.host)
     if getattr(args, "resume", None):
         print("REFUSED: --resume %s cannot run with --host %s (the session transcript is on this machine; "
               "omit --host to resume here, or omit --resume to start fresh on %s)"
-              % (args.resume, args.host, args.host))
+              % (args.resume, shown, shown))
         return 2
     if getattr(args, "clone", None):
         print("REFUSED: --clone %s cannot run with --host %s (a host run uses its own clone on %s; "
               "omit --host to use this clone here, or publish and omit --clone)"
-              % (args.clone, args.host, args.host))
+              % (args.clone, shown, shown))
         return 2
     if getattr(args, "budget_usd", None) is None:
         print("REFUSED: a spend cap is required: --budget-usd <USD> sized to this job, or --budget-usd 0 for "
@@ -4631,7 +4633,7 @@ def _launch_on_host(args, brief, env, runner, reader, extra=None):
             host_status = recovered.value.get("status")
             if host_status in run_host.FAILED_LAUNCH:
                 pending_path.unlink(missing_ok=True)
-                print("%s on %s: %s" % (host_status.upper(), args.host, recovered.value.get("why") or out))
+                print("%s on %s: %s" % (host_status.upper(), game_names.show_machine(args.host), recovered.value.get("why") or out))
                 return run_host.FAILED_LAUNCH[host_status]
             unit, account = recovered.value["unit"], recovered.value.get("account")
             out += "\nRecovered host receipt for " + attempt
@@ -4642,7 +4644,7 @@ def _launch_on_host(args, brief, env, runner, reader, extra=None):
             # reply (255) is not this: its host may still be writing the record.
             write_record(dict(marker, status="launch_failed", pending_receipt=True,
                               why="the host's launcher exited 1 and recorded no run for attempt %s: %s" % (attempt, out)))
-            print("LAUNCH_FAILED on %s: %s" % (args.host, out))
+            print("LAUNCH_FAILED on %s: %s" % (game_names.show_machine(args.host), out))
             return run_host.FAILED_LAUNCH["launch_failed"]
     if unit:
         rec = run_host.record(args.host, args.item, unit, args.model, args.budget_usd, seat=args.seat.upper(),
@@ -4656,7 +4658,7 @@ def _launch_on_host(args, brief, env, runner, reader, extra=None):
                     **({"direct": args.direct.strip()} if getattr(args, "direct", None) else {}))
         _journal_detached_start(jrec, unit, rec.get("at") or time.time(), machine=args.host)
         pending_path.unlink(missing_ok=True)
-        print("DETACHED %s\nREMOTE on %s, record %s\n%s" % (unit, args.host, record_path(unit), out))
+        print("DETACHED %s\nREMOTE on %s, record %s\n%s" % (unit, game_names.show_machine(args.host), record_path(unit), out))
         return 0
     print("COULD NOT LOOK: awaiting host launch receipt for %s\n%s" % (attempt, out))
     return 5
@@ -5276,7 +5278,7 @@ def _main(argv=None):
     a.add_argument("--continue-on-cap", type=int, default=0, metavar="N",
                    help="a stop by the spend watchdog is carried on by itself up to N times (left_open_continue.py); "
                         "default 0: a cap stop ends the work")
-    a.add_argument("--host", metavar="NAME", help="start the run on this host (SteveDesktop) as a systemd user unit in its "
+    a.add_argument("--host", metavar="NAME", type=game_names.machine_id, help="start the run on this host (Guardian) as a systemd user unit in its "
                                                    "own clone under ~/rm/list/; default: this machine (run_host.py)")
     a.add_argument("--by-program", metavar="NAME",
                    help="a program wrote the brief (work_bundle, maturation, list_dispatch, ...): its prose faults are "

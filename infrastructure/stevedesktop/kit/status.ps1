@@ -1,6 +1,6 @@
 # SteveDesktop status: one screen. Run from the desktop shortcut or `pwsh C:\SteveDesktop\status.ps1`.
 $ErrorActionPreference='SilentlyContinue'
-"== SteveDesktop status $(Get-Date -f 'yyyy-MM-dd HH:mm') =="
+"== Guardian status $(Get-Date -f 'yyyy-MM-dd HH:mm') =="
 $b=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime; "uptime: {0}  (boot {1:yyyy-MM-dd HH:mm})" -f ((Get-Date)-$b).ToString('d\.hh\:mm'),$b
 Get-PSDrive -PSProvider FileSystem | ? Used | % { "disk {0}: {1:N0} GB free of {2:N0}" -f $_.Name,($_.Free/1GB),(($_.Free+$_.Used)/1GB) }
 "IPv4: " + ((Get-NetIPAddress -AddressFamily IPv4 | ? { $_.IPAddress -notmatch '^(127|169)' }).IPAddress -join ', ')

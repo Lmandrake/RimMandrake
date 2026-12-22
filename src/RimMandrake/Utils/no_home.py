@@ -40,7 +40,7 @@ TTL_S = 300
 # dense, readable page, 2026-11-23). Evidence: 48 typed messages read NO HOME in 3 days on 2026-11-23.
 NAMES_SHOWN = 5
 CLOSED = ("done", "dropped", "superseded")
-ELSEWHERE = "words typed on SteveDesktop, the Desktop, the Laptop or another window"
+ELSEWHERE = "words typed on Guardian, the Desktop, the Laptop or another window"
 
 
 def count(sources):

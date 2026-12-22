@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+import game_names  # noqa: E402
 import item_identity  # noqa: E402
 from list_pipeline import epoch  # noqa: E402  a time from a number or an ISO text; None when it has none
 from list_shape import own_by_kind  # noqa: E402  the one rule of a ticket that is its holder's own by what it is
@@ -632,8 +633,8 @@ TITLE = "Tickets by hour, last five days"
 
 def whole_job_lines(d):
     rows = sorted(d.get("whole_live") or [], key=lambda r: (r["host"], r["provider"], r["item"]))
-    lines = [f"Work in hand · {r['provider']} on {r['host']} · {r['item']}" for r in rows]
-    lines.extend(f"Whole jobs on {host} · COULD NOT LOOK ({why})"
+    lines = [f"Work in hand · {r['provider']} on {game_names.show_machine(r['host'])} · {r['item']}" for r in rows]
+    lines.extend(f"Whole jobs on {game_names.show_machine(host)} · COULD NOT LOOK ({why})"
                  for host, why in sorted((d.get("whole_errors") or {}).items()))
     return lines
 

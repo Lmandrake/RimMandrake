@@ -77,7 +77,7 @@ READERS = {
     "pipe_off": {"what": "`pipe off` and the pipeline pause (the control store's switches)",
                  "readers": ("control.admit", "control.blocked", "control.blocking", "control.switches",
                              "pipeline_control.off", "pipeline_pause.state")},
-    "host_switch": {"what": "the SteveDesktop work switch (host_work_switch.json)",
+    "host_switch": {"what": "the Guardian work switch (host_work_switch.json)",
                     "readers": ("host_work_switch.switched",)},
     "load_line": {"what": "the load line (list_dispatch.json load_line and machine_load_per_core)",
                   "readers": ("machine_line.loadavg", "machine_line.read_local", "machine_line.over_line")},
@@ -93,7 +93,7 @@ READERS = {
 _CARRIED = ("it carries on a run that another starter or a person started (a ticket-lane run's next act is the lane's own: "
             "next_act_owner), and the account plan's carried rule calls that the run finishing, not new work; the start "
             "that began the run read this decision, and a live run is not stopped by it")
-_ARCHMAGI = "it launches on Archmagi only (no --host), so SteveDesktop's switch has nothing to hold"
+_ARCHMAGI = "it launches on Archmagi only (no --host), so Guardian's switch has nothing to hold"
 _NO_MODEL = "its job makes no model call (a token-free test), so no account is spent"
 _TEST_BRAKES = ("its job runs on the test lane's games, under the test lane's own machine brakes (fault_monitor, "
                 "brake_release); the load line gates agent runs on Archmagi")
@@ -107,7 +107,7 @@ STARTERS = {
     "ticket_lane": {
         "file": "rimflow/list_dispatch.py", "path": ["tick"],
         "what": "the Workshop Pipeline's tick (rm-list-dispatch.timer): Shape and Work runs, work bundles, onboarding, "
-                "the Codex lane, SteveDesktop's lane runs",
+                "the Codex lane, Guardian's lane runs",
         "reads": {"owner_hold": "mod_owner_hold.load", "game_pause": "list_dispatch._game_pause_setting",
                   "review_pause": "list_dispatch._pause_setting", "raid_pause": "raid_pause.paused",
                   "pipe_off": "control.blocked", "host_switch": "host_work_switch.switched",

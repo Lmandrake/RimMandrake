@@ -282,10 +282,10 @@ def t_stale_lane_does_not_supply_asset_counts():
 
     src = replay_445(lane=lane, assets=assets)
     fresh = IA.findings(src, NOW)
-    assert any("SteveDesktop lane room: 0 of 2" in f["line"] for f in fresh["findings"]), fresh
+    assert any("Guardian lane room: 0 of 2" in f["line"] for f in fresh["findings"]), fresh
     stale = IA.findings(dict(src, lane=dict(lane, at=NOW - 4 * 3600)), NOW)
     assert stale["findings"] and any(name == "lane" for name, _ in stale["blind"]), stale
-    assert all("SteveDesktop lane room: 0 of 2" not in f["line"] for f in stale["findings"]), stale["findings"][0]["line"]
+    assert all("Guardian lane room: 0 of 2" not in f["line"] for f in stale["findings"]), stale["findings"][0]["line"]
 
 
 def t_four_answers_stay_apart():

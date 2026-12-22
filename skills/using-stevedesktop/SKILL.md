@@ -1,16 +1,19 @@
 ---
 name: using-stevedesktop
-description: "Use before ANY act on SteveDesktop (the second machine; games Steve1, Steve2 and Steve3) that is not a plain test-lane submit: before you move, grow, shrink, mount, delete, relocate or 'free room for' anything there (a clone, the pool, store.git, a check tree, rm.vhdx, a folder on C: or D:), before you answer a disk, room, pool or 'SHORT' alarm of SteveDesktop (rm-pool-room, rm-ssd-check, LIVE_RESTORE_RM_POOL_ROOM), before you run a command there over ssh, and whenever a plan says 'put it on D:, it has 9 TB free'. Covers the two disks and why D: is forbidden for work, the owner's order that was broken once and undone, where room is found instead, what is Steve's and never ours to delete, and the ssh doors."
+description: "Use before ANY act on Guardian (the second machine; games Steve1, Steve2 and Steve3) that is not a plain test-lane submit: before you move, grow, shrink, mount, delete, relocate or 'free room for' anything there (a clone, the pool, store.git, a check tree, rm.vhdx, a folder on C: or D:), before you answer a disk, room, pool or 'SHORT' alarm of Guardian (rm-pool-room, rm-ssd-check, LIVE_RESTORE_RM_POOL_ROOM), before you run a command there over ssh, and whenever a plan says 'put it on D:, it has 9 TB free'. Covers the two disks and why D: is forbidden for work, the owner's order that was broken once and undone, where room is found instead, what is Steve's and never ours to delete, and the ssh doors."
 ---
 
-# Using SteveDesktop
+# Using Guardian
+
+The machine Guardian had the old name SteveDesktop. The key `stevedesktop`, the ssh names, the folder `C:\SteveDesktop`
+and the name of this skill keep the old name.
 
 The full reference is `infrastructure/stevedesktop/RUNBOOK.md`. Read its section "~/rm and ~/rmbig live on their own disks on the NVMe"
 before any act on a disk there. This skill holds the laws that an agent breaks when it has not read that section.
 
-## Do not reconfigure SteveDesktop's disks
+## Do not reconfigure Guardian's disks
 
-Do not move, grow, shrink, split, re-mount or re-place any disk, folder tree or `.vhdx` file of SteveDesktop, and do
+Do not move, grow, shrink, split, re-mount or re-place any disk, folder tree or `.vhdx` file of Guardian, and do
 not "free room" by moving work to `D:`. The layout was studied once, picked by the user, and built on 2026-12-12 and
 2026-12-13. Read `design/specs/2026-12-12-machine-disk-layout/study.md` first. That study is a committed, protected
 page: write no second study. A shortage of room goes to the Conductor with a measurement (§A shortage of room is
@@ -18,7 +21,7 @@ solved on the work disk). The configuration as built: `design/specs/2026-12-12-m
 
 ## The law of the two disks
 
-SteveDesktop has one fast disk and one slow disk.
+Guardian has one fast disk and one slow disk.
 
 | disk | what it is | room | what lives there |
 |---|---|---|---|
@@ -83,7 +86,7 @@ compress. Ours on `C:` is only `C:\WSL\rmssd\` and `C:\SteveDesktop\`. The check
 
 ## Live tests and offline tests run here differ from Archmagi
 
-- SteveDesktop's WSL .NET SDK (`~/.dotnet/dotnet`, present from 2026-12-14) has no libicu and dies before any build
+- Guardian's WSL .NET SDK (`~/.dotnet/dotnet`, present from 2026-12-14) has no libicu and dies before any build
   (FailFast in GlobalizationMode). A selftest that runs it must set `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`, or its
   red is the machine, not the code (`selftest_world_tile_import.py`). Before the SDK was there, selftests that compile
   shipped C# through WSL dotnet (`selftest_route_permission_runtime`, `selftest_scrub_ecology_kernel`,

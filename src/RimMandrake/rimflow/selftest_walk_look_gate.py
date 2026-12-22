@@ -287,7 +287,7 @@ def t_a_walk_look_may_take_a_stevedesktop_game():
     cmd = " ".join(ran.calls[0]) if ran.calls else ""
     check("a-walk-look-may-take-a-stevedesktop-game: its unit starts on SteveDesktop over its door, in the seat clone "
           "after ./sync", rc == 0 and unit == "rm-walk-look-walkgate-9" and "mandrake@stevedesktop-wsl" in cmd
-          and "./sync" in cmd and "walk-look-start WalkGate --game Steve2 --seat BENCH" in cmd and "SteveDesktop" in text,
+          and "./sync" in cmd and "walk-look-start WalkGate --game Steve2 --seat BENCH" in cmd and "Guardian" in text,
           (rc, text, unit, cmd))
     rc, text, unit = MD.walk_look_unit(MOD, "stevedesktop.b", "BENCH", runner=Ran("COULD NOT LAUNCH: the host's seat "
                                                                                     "clone could not sync\n", rc=75))

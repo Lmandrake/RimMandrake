@@ -611,7 +611,7 @@ def t_a_waiting_live_fixer_says_why_it_was_not_placed():
     held = {"a": FREE, "b": FREE, "stevedesktop": HELD, "stevedesktop.b": HELD}
     got, row = live_fixer(ARCH_CLOSED, held, STEVE_OK, refused=CLOSED)
     return (row.get("decision") == "launch_wait" and CLOSED in str(row.get("why"))
-            and "no SteveDesktop game is free" in str(row.get("why"))), (row.get("decision"), row.get("why"))
+            and "no Guardian game is free" in str(row.get("why"))), (row.get("decision"), row.get("why"))
 
 
 def t_a_test_pilot_sitting_stays_on_archmagi():

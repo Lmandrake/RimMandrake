@@ -36,6 +36,8 @@ from zoneinfo import ZoneInfo
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import account_end as AE  # noqa: E402  the account-end numbers have one definition
+sys.path.insert(1, str(HERE.parent / "rimflow"))
+import game_names as GN  # noqa: E402  the one map of machine names
 
 OK, NO, COULD_NOT_LOOK, REFUSED, FAILED, NONE = 0, 1, 2, 3, 4, 5
 TZ = ZoneInfo("America/Los_Angeles")
@@ -2665,11 +2667,11 @@ def machine_lines(plan, now) -> list:
     for name in plan.get("machines") or {}:
         n = read_json(plan_dir() / ("machine.%s.json" % name))
         if not isinstance(n, dict) or stamp(n.get("at")) is None:
-            out.append("MACHINE %s: UNMEASURED: no notice has reached it yet" % name)
+            out.append("MACHINE %s: UNMEASURED: no notice has reached it yet" % GN.show_machine(name))
             continue
         age = (now - stamp(n["at"])) / 60
         out.append("MACHINE %s: on %s; %s (the last notice reached it %s min ago%s)%s" % (
-            name, n.get("account") or "an account that could not be read",
+            GN.show_machine(name), n.get("account") or "an account that could not be read",
             n.get("message") or "nothing is refused", g(age),
             "" if age * 60 <= NOTICE_FRESH_S else ": it now refuses new runs, could not look",
             "; the pass there: %s" % n["step"] if n.get("step") else "; its last switch: %s at %s" % (
@@ -2970,7 +2972,8 @@ def end_lines(plan, f, d) -> list:
         n = read_json(plan_dir() / ("machine.%s.json" % name))
         if isinstance(n, dict) and n.get("account") == live:
             out.append("      %s is on %s too: it gets no new run at the same line; the pass switches it when it lists no "
-                       "live run (by hand: ssh -t %s claude-account-switch %s <account>)" % (name, live, m["ssh"], name))
+                       "live run (by hand: ssh -t %s claude-account-switch %s <account>)" % (
+                           GN.show_machine(name), live, m["ssh"], name))
     out.append("      by hand: ./acct switch %s --now · ./acct hold --for 2h · ./acct line %s <percent> --until-reset · "
                "./acct --help" % (nxt or "<account>", live))
     return out
@@ -3053,7 +3056,7 @@ def plan_text(plan, f=None) -> str:
             "%s until %s (%s)" % (h.get("id") or h.get("account") or h.get("to"), pacific(stamp(h["ends"])),
                                   h.get("why") or "no reason given") for h in live)))
     out.append("MACHINES that get this plan's decision for the account they are on: %s" % (", ".join(
-        "%s (ssh %s)" % (m, c["ssh"]) for m, c in (plan.get("machines") or {}).items()) or "none but this one"))
+        "%s (ssh %s)" % (GN.show_machine(m), c["ssh"]) for m, c in (plan.get("machines") or {}).items()) or "none but this one"))
     if f is not None:
         out += schedule_lines(plan, f)
     out.append("NUMBERS: " + json.dumps(plan["numbers"], sort_keys=True))
@@ -3311,11 +3314,11 @@ def change_of(a, now):
                     raise Refused("a machine needs its ssh name; repair: ./acct machine add %s --ssh <name>" % a.name)
                 ms[a.name] = {"ssh": a.ssh}
             elif a.name not in ms:
-                raise LookupError("NONE: no machine is named %s (%s)" % (a.name, ", ".join(ms) or "the plan lists none"))
+                raise LookupError("NONE: no machine is named %s (%s)" % (GN.show_machine(a.name), ", ".join(map(GN.show_machine, ms)) or "the plan lists none"))
             else:
                 del ms[a.name]
             return p
-        return fn, "machine %s %s" % (a.act, a.name)
+        return fn, "machine %s %s" % (a.act, GN.show_machine(a.name))
     if c in ("release", "unpin"):
         kind = "holds" if c == "release" else "pins"
 
@@ -3770,7 +3773,7 @@ def parser():
     p.add_argument("--kind", default="meter", choices=("meter",))
     p = sub.add_parser("machine", parents=[who], help="a machine that gets this plan's decision for its account")
     p.add_argument("act", choices=("add", "rm"))
-    p.add_argument("name")
+    p.add_argument("name", type=GN.machine_id)
     p.add_argument("--ssh", default=None)
     p = sub.add_parser("tick")
     p.add_argument("--dry-run", action="store_true")

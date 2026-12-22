@@ -27,6 +27,10 @@ GAMES = (
     ("Steve3", "stevedesktop.c", "stevedesktop", "c"),   # SteveDesktop's third game (instances/c/game)
 )
 MACHINES = ("archmagi", "stevedesktop")
+# Machine key -> (the name a person reads, the name that records, settings and switches store). The user named the
+# machines (2026-12-22; ~/dev/Lodestar/machines.md §Fleet names). The stored name of Guardian is its old name,
+# SteveDesktop: programs compare it. Print show_machine(...); read an input with machine_id(...) or machine_key(...).
+MACHINE_NAMES = {"archmagi": ("Archmagi", "Archmagi"), "stevedesktop": ("Guardian", "SteveDesktop")}
 DEFAULT_MACHINE = "archmagi"            # absent means Archmagi, as model.DEFAULT_BRIDGE_HOST
 
 
@@ -44,6 +48,25 @@ def letters_on(mach):
     return tuple(l for _n, _k, m, l in GAMES if m == mach)
 
 
+def machine_key(text):
+    """-> the key of a machine ('stevedesktop') for its name, its old name or its key in any letter case, else None."""
+    t = str(text or "").strip().lower()
+    return next((k for k, names in MACHINE_NAMES.items() if t == k or t in (n.lower() for n in names)), None)
+
+
+def machine_id(text):
+    """-> the stored name of a machine ('Guardian', 'stevedesktop' -> 'SteveDesktop'); any other text unchanged, so the
+    tool that asked refuses it by name. The argparse type of an option that takes a machine."""
+    k = machine_key(text)
+    return MACHINE_NAMES[k][1] if k else text
+
+
+def show_machine(text):
+    """-> the name a person reads ('SteveDesktop', 'stevedesktop' -> 'Guardian'); any other text unchanged."""
+    k = machine_key(text)
+    return MACHINE_NAMES[k][0] if k else text
+
+
 def known():
     return ", ".join(n for n, _k, _m, _l in GAMES)
 
@@ -51,16 +74,16 @@ def known():
 def machine(m=None):
     """-> the machine a letter belongs to: `m`, else RM_HOST, else this host's name; a host that is not a game machine
     (a Mac, a test box) is Archmagi, the default host, as everywhere else in rimflow."""
-    m = str(m or os.environ.get("RM_HOST") or socket.gethostname()).strip().lower()
-    return m if m in MACHINES else DEFAULT_MACHINE
+    return machine_key(m or os.environ.get("RM_HOST") or socket.gethostname()) or DEFAULT_MACHINE
 
 
 def _norm_key(text):
     k = str(text).strip().lower()
     mach, dot, inst = k.partition(".")
+    mach = machine_key(mach) or mach
     if mach in MACHINES and dot and inst == "a":
         return mach                    # machine.a is the machine's first game, the same lock as no suffix
-    return k
+    return mach + dot + inst
 
 
 def name_key(text):
@@ -112,7 +135,7 @@ def letter(text, mach=None):
     m, _dot, inst = k.partition(".")
     if m != here:
         raise GameNameError("%s is a game on %s, not on this machine (%s, whose games are %s)" % (
-            show_key(k), m, here, ", ".join(show(x, here) for x in letters_on(here))))
+            show_key(k), show_machine(m), show_machine(here), ", ".join(show(x, here) for x in letters_on(here))))
     return inst or "a"
 
 

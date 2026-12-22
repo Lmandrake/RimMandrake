@@ -9,7 +9,7 @@ A cold load of the user's full list costs about 15 to 25 minutes as measured (§
 until the integration phase (`design/RimMandrake/standing_rulings.md` §Mod development runs on small lists).
 So never spend a load on one question. Never spend a load to learn a thing that you can read off disk.
 
-**Telemetry first.** Before you measure a load again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+**Telemetry first.** Before you measure a load again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on Guardian):
 `src/RimMandrake/Utils/telemetry/telemetry events --kind game_loaded --since 24h --game <Game>` (which save loaded, when, with how many maps),
 `src/RimMandrake/Utils/telemetry/telemetry events --kind deploy --since 24h` (which mods were deployed, at which sha) and `src/RimMandrake/Utils/telemetry/telemetry bridge --since 24h --game
 <Game>` (the time of `rimworld/load_game_ready`). Telemetry records no launch-to-ready time of a cold load.

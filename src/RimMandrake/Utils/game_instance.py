@@ -601,7 +601,7 @@ def session_refusal(name, info=None):
     return ("%s cannot launch from %s: a game started here breaks SteamAPI and hides its command line from "
             "desktop Session-1 callers, blinding game_instance and testq.\n"
             "  what passes: connect through a non-elevated Session-1 desktop WSL shell "
-            "(for SteveDesktop: `ssh mandrake@stevedesktop-wsl`, never Windows OpenSSH `ssh stevedesktop wsl.exe`)"
+            "(for Guardian: `ssh mandrake@stevedesktop-wsl`, never Windows OpenSSH `ssh stevedesktop wsl.exe`)"
             % (_n(name), " with ".join(bad)))
 
 

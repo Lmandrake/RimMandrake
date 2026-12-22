@@ -11,7 +11,7 @@ rules: `design/RimMandrake/maturation_context.md`). Add what each sitting teache
 
 ## Where things are
 
-- Repo: `~/hansolo` on both machines (on SteveDesktop a symlink to `~/rmbig/hansolo-home/hansolo`), origin
+- Repo: `~/hansolo` on both machines (on Guardian a symlink to `~/rmbig/hansolo-home/hansolo`), origin
   `Lmandrake/HanSolo` (private). Read its `README.md`, `SETUP.md`, `LESSONS.md` and `harness/RUN_FILES.md`.
 - `harness/sync_runs.py` commits and pushes the run folders every 10 min on both machines. Never hand-copy files
   into a clone.
@@ -48,7 +48,7 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 - Tell a run something: write the user's words, word for word, to `runs/<run>/inbox/<UTC stamp>_<name>.md`.
 - Walk: run `walk.py status <run>`, then `walk.py begin <run> --words "..."`, then
   `walk.py end <run> --verdict "<exact words>" --missed "<what the review missed>"`.
-- A walk made on SteveDesktop: `~/hansolo/harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
+- A walk made on Guardian: `~/hansolo/harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
   game; for a manual restore, use `walk_port.py status` and `restore <game>`.
 - Locks: `game_lock.py query all` (bench).
 - Six lean guards (his card, 2026-12-21), `~/hansolo/harness/lean.py --help`. A run's `outbox/PARKED.md` means: no more
@@ -73,4 +73,4 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
   `fleet.py stop <machine> <run>`.
 - 2026-12-19: `walk.py begin` on a stopped game loads nothing later. Launch with `game_instance.py launch <Game> --wait
   --despite-hold ".." --front ".."`, then load the save by `walk.bridge(...)` (`rimworld/load_game_ready`).
-- SteveDesktop's meters: `readings_from` in `~/.claude-accounts/account_usage.json`.
+- Guardian's meters: `readings_from` in `~/.claude-accounts/account_usage.json`.

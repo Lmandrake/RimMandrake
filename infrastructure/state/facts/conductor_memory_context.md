@@ -18,7 +18,7 @@ old session instructions and the Conductor's former interpretations.
 | Technology | 2026-09-30: "I like powerful tech. Don't be afraid of making good ideas broadly useful and powerful (like the aerosol shield). There are many other ways to normalize it." |
 | Visual reference | 2026-12-15: "Providing you with a realistic image and my expected physics did really well. ... Let's capture that in our workflows. You may ask for this in the future on hard asks. Well done." This is permission, not a required question before every visual task. |
 | Sitting clock | 2026-11-08: "Please stop unpausing" during the Pyrelands sitting. |
-| Machine name | 2026-11-07: "please call it SteveDesktop, not Steve, it's confusing". |
+| Machine name | 2026-12-22: "Please refer to SteveDesktop as Guardian from now on. We have named all the computers." (Before, 2026-11-07: "please call it SteveDesktop, not Steve, it's confusing".) |
 | Load | 2026-12-10: "Please quote Load in terms of Load/CPU, so that 1.0 is meaningful without memorizing the number of CPU's each machine has." |
 
 ## Page palette

@@ -1331,7 +1331,8 @@ def main():
         # the unit texts live in Utils/systemd/ since 76bd31f806 (testq.UNITS is gone: one home for every unit text)
         udir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "systemd")
         t_the_steward_outwaits_a_watcher_pass(W, base + 40800, udir)
-        UNITS = {n: open(os.path.join(udir, n)).read() for n in os.listdir(udir) if n.startswith("testq-")}
+        UNITS = {n: open(os.path.join(udir, n)).read() for n in os.listdir(udir)
+                 if n.startswith("testq-") and os.path.isfile(os.path.join(udir, n))}     # testq-.service.d is a folder of drop-ins
         units = UNITS.get("testq-tick.service", "")
         order = [units.find(x) for x in ("testq.py tick", "testq.py fill", "testq.py steward", "ingest.py")]
         check(all(o > 0 for o in order) and order == sorted(order), "tick service: tick, fill, steward, ingest")

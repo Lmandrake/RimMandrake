@@ -1983,7 +1983,8 @@ def trend(lf, mods, now, live, lane_rows=None, whole_reading=None):
                 whole, errors = whole_jobs.fleet_runs(since=now - (MT.HOURS + 1) * 3600)
             except (OSError, ValueError) as exc:
                 errors = {"fleet": str(exc)}
-        lf["errors"].extend(f"whole jobs on {host}: COULD NOT LOOK ({why})" for host, why in errors.items())
+        import game_names
+        lf["errors"].extend(f"whole jobs on {game_names.show_machine(host)}: COULD NOT LOOK ({why})" for host, why in errors.items())
     run_mods, lane = MNM.run_mods_of(recs), MNM.lane_items_of(recs, mods)
     cause = "live reads off (--no-live)" if not live else next(
         (e for e in lf.get("errors") or [] if e.startswith("ledger")), "the ledger was not read")

@@ -267,7 +267,7 @@ def t_closing_and_lifting_are_one_line_commands():
         rc, out = run("close", STEVE, "--reason", REASON, "--ends-when", ENDS, "--said", HIS)
         assert rc == 0 and "CLOSED" in out and len(out.strip().splitlines()) <= 2, (rc, out)
         rc, out = run("show")
-        assert rc == 0 and STEVE in out and REASON in out and ENDS in out and HIS in out and "open SteveDesktop" in out, out
+        assert rc == 0 and "Guardian" in out and REASON in out and ENDS in out and HIS in out and "open Guardian" in out, out
         rc, out = run("close", "Archmagi", "--reason", REASON, "--ends-when", ENDS, "--said", HIS)
         assert rc == 1 and "REFUSED" in out, "only SteveDesktop closes: " + out
         rc, out = run("open", STEVE)
@@ -327,7 +327,7 @@ def t_a_closed_machine_shows_in_pipe_show():
         _close()
         got = lines()
         assert len(got) == 1, got
-        for word in (STEVE, REASON, ENDS, HIS, "open SteveDesktop"):
+        for word in ("Guardian", REASON, ENDS, HIS, "open Guardian"):
             assert word in got[0], (word, got[0])
         _open()
         assert lines() == [], lines()
@@ -409,7 +409,7 @@ def t_the_closure_has_one_door():
         assert _slots() == 4, "the lift puts the slot count back: %s" % _slots()
         _slots(0)                      # the machine is open and the count stands at 0: a closure nobody sees
         got = [x for x in C.show() if MC.SLOTS in x]
-        assert len(got) == 1 and "0" in got[0] and STEVE in got[0] and "pipe set" in got[0] and "6" in got[0], got
+        assert len(got) == 1 and "0" in got[0] and "Guardian" in got[0] and "pipe set" in got[0] and "6" in got[0], got
         assert not [x for x in got if MC.CLOSED_MARK in x], "it is not worded as the user's closure: %s" % got
         # The 2026-12-12 case: slots were ALREADY 0 before close -> slots_before is not saved, and open restores 6.
         row0 = _close()

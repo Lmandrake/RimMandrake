@@ -898,7 +898,7 @@ def _query_main(args):
         rs = query_all()
         here = game_names.machine()
         far = [k for _n, k, m, _l in game_names.GAMES if m != here]
-        how = ("through the SteveDesktop test lane (infrastructure/stevedesktop/RUNBOOK.md)" if here == "archmagi"
+        how = ("through the Guardian test lane (infrastructure/stevedesktop/RUNBOOK.md)" if here == "archmagi"
                else "on Archmagi (ssh mandrake@archmagi-wsl)")
         if as_json:
             print(json.dumps({"games": rs, "remote": {h: how for h in far}}, default=str))
@@ -940,12 +940,12 @@ def far_verb(a):
     try:
         p = subprocess.run(W._far_cmd(mach, tail), capture_output=True, text=True, timeout=W.FAR_CALL_TIMEOUT_S)
     except (subprocess.TimeoutExpired, OSError) as e:
-        sys.stderr.write("%s (on %s): COULD NOT LOOK: %s\n" % (a.game, mach, e))
+        sys.stderr.write("%s (on %s): COULD NOT LOOK: %s\n" % (a.game, game_names.show_machine(mach), e))
         return EX_BLIND
     sys.stdout.write(p.stdout)
     sys.stderr.write(p.stderr)
     if p.returncode == 255 or (p.returncode and not p.stdout.strip()):
-        sys.stderr.write("%s (on %s): COULD NOT LOOK: ssh exit %s\n" % (a.game, mach, p.returncode))
+        sys.stderr.write("%s (on %s): COULD NOT LOOK: ssh exit %s\n" % (a.game, game_names.show_machine(mach), p.returncode))
         return EX_BLIND
     return p.returncode
 
@@ -990,7 +990,8 @@ def main(argv=None):
             s.add_argument("--any", action="store_true", help="the first free game of the five that can run the list")
             s.add_argument("--list", dest="list_kind", choices=("full", "tier"), default="tier",
                            help="the caller's mod list: full is ArchBig only; tier (default) any game, ArchBig last")
-            s.add_argument("--machine", choices=game_names.MACHINES, default=None, help="only this machine's games")
+            s.add_argument("--machine", type=lambda t: game_names.machine_key(t) or t, choices=game_names.MACHINES, default=None,
+                           help="only this machine's games: Archmagi or Guardian (key stevedesktop)")
         if name in ("claim", "release"):
             s.add_argument("--identity-json", dest="identity_json", default=None, help=argparse.SUPPRESS)
         if name == "wait":

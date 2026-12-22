@@ -1,13 +1,17 @@
-# SteveDesktop bring-up runbook (2026-10-25)
+# Guardian bring-up runbook (2026-10-25)
 
-**Goal:** by Monday morning SteveDesktop (Windows 10, Home or Pro) runs on its own for a week.
+**Its name:** the machine is Guardian; its old name was SteveDesktop. The old name stays in what programs and people
+type or open: the key `stevedesktop`, the ssh names, the folder `C:\SteveDesktop`, the shortcuts and the window titles.
+Every tool takes `Guardian` or the old name in any letter case.
+
+**Goal:** by Monday morning Guardian (Windows 10, Home or Pro) runs on its own for a week.
 It must come back after reboots, Windows Update and power cuts, stay reachable and controllable
 from Archmagi (192.168.86.221), and keep itself up to date (git pull, apt, winget, Claude Code).
 
 **Plan this serves:** `design/RimMandrake/stevedesktop_bringup_plan_2026-10-24.md` (Phase 1 plus
-the unattended part of Phase 2). Since 2026-11-24 (owner's order) SteveDesktop also works open non-mod list tickets:
-the working route is SteveDesktop's own `detached_helper.py` in `~/rm/bench` (`ssh stevedesktop-wsl`, with `~/.local/bin` on
-PATH). From Archmagi, `detached_helper.py launch --host SteveDesktop --item <ID> --brief-file <f> --model <m> --budget-usd <n>`
+the unattended part of Phase 2). Since 2026-11-24 (owner's order) Guardian also works open non-mod list tickets:
+the working route is Guardian's own `detached_helper.py` in `~/rm/bench` (`ssh stevedesktop-wsl`, with `~/.local/bin` on
+PATH). From Archmagi, `detached_helper.py launch --host Guardian --item <ID> --brief-file <f> --model <m> --budget-usd <n>`
 drives that same route (`run_host.py`): it copies the brief to `~/rm/list_briefs/`, runs the host's own launch, and keeps a record
 on Archmagi that names host, unit and item. `./pipe stop <unit>` on Archmagi runs the host's own `./pipe stop`. `list_dispatch.py`
 places lane runs there when its own slots are full (`hosts` in `list_dispatch.json`: max_live 6, and only while the live account
@@ -18,26 +22,26 @@ See the runs: `ssh stevedesktop-wsl 'cd ~/rm/bench; python3 src/RimMandrake/rimf
 The hourly clock `rm-clone-return` (`clone_return/`, installed by its `install.sh`) gives back the pool clone of a run
 whose return step or finish step never ran, as Archmagi's copy does there.
 
-**Its games:** SteveDesktop runs three games, **Steve1** (lock key `stevedesktop`), **Steve2** (lock key
+**Its games:** Guardian runs three games, **Steve1** (lock key `stevedesktop`), **Steve2** (lock key
 `stevedesktop.b`) and **Steve3** (lock key `stevedesktop.c`, since 2026-12-13). Name them so in every line you write;
-the machine is still SteveDesktop. Every tool takes the names in any letter case (`--host Steve2`), and the old keys
-still work. On SteveDesktop itself, the letter `a` is Steve1, `b` is Steve2 and `c` is Steve3. The map: `src/RimMandrake/rimflow/game_names.py`.
+the machine is Guardian. Every tool takes the names in any letter case (`--host Steve2`), and the old keys
+still work. On Guardian itself, the letter `a` is Steve1, `b` is Steve2 and `c` is Steve3. The map: `src/RimMandrake/rimflow/game_names.py`.
 
 **Files here:**
 
 | File | Runs on | What it does |
 |---|---|---|
-| `bootstrap.ps1` | SteveDesktop, once, elevated | Everything on Windows that can be scripted. Logs `C:\SteveDesktop\bootstrap.log`, state `C:\SteveDesktop\status.json` |
-| `bootstrap_wsl.sh` | SteveDesktop WSL, as root (called by bootstrap.ps1) | apt, git, gh, node, Claude Code, keys, runner clone, systemd, Tailscale, self-upgrade timer |
+| `bootstrap.ps1` | Guardian, once, elevated | Everything on Windows that can be scripted. Logs `C:\SteveDesktop\bootstrap.log`, state `C:\SteveDesktop\status.json` |
+| `bootstrap_wsl.sh` | Guardian WSL, as root (called by bootstrap.ps1) | apt, git, gh, node, Claude Code, keys, runner clone, systemd, Tailscale, self-upgrade timer |
 | `serve_bootstrap.sh` / `serve_bootstrap.py` | Archmagi | Serves the bootstrap on the LAN, and receives its reports into `D:\ClaudeWork\stevedesktop\serve\reports\` |
 | `verify_from_archmagi.sh` | Archmagi WSL | One line per door and health check |
 
-Legend: **YOU** = the owner at SteveDesktop's keyboard. **AGENT** = an agent on Archmagi, remotely.
+Legend: **YOU** = the owner at Guardian's keyboard. **AGENT** = an agent on Archmagi, remotely.
 Times are hands-on minutes; waits are listed separately.
 
 ---
 
-## How the script gets onto SteveDesktop (ranked)
+## How the script gets onto Guardian (ranked)
 
 1. **Archmagi serves it over HTTP on the LAN (chosen).** One typed line, no media. MEASURED
    2026-10-25 on Archmagi: Windows python serves `/b`, `/archmagi.pub` and `POST /report` on
@@ -46,11 +50,11 @@ Times are hands-on minutes; waits are listed separately.
    A request from another LAN machine is UNMEASURED until step 1. It needs Archmagi awake with
    the server running (AGENT step A0).
 2. **USB stick.** AGENT runs `serve_bootstrap.sh --stage` and copies `D:\ClaudeWork\stevedesktop\serve`
-   to a stick. On SteveDesktop: Win+R, then
+   to a stick. On Guardian: Win+R, then
    `powershell -ep bypass -f E:\serve\bootstrap.ps1` (use the stick's drive letter). The
    script stages from the stick rather than the network. Its reports then do not reach Archmagi, so
    read the IP off the screen.
-3. **Google Drive for desktop**, if SteveDesktop has it: the same as USB from `G:\My Drive\...`.
+3. **Google Drive for desktop**, if Guardian has it: the same as USB from `G:\My Drive\...`.
    UNMEASURED whether it is installed there.
 4. GitHub raw: no. The repo is private and that would need a token on the machine.
 
@@ -91,7 +95,7 @@ after 4 hours (`--stop` ends it sooner). Keep Archmagi awake until step 6 is don
 
 ---
 
-## YOU: at SteveDesktop (12 steps, about 45 min hands-on, about 90 min elapsed)
+## YOU: at Guardian (12 steps, about 45 min hands-on, about 90 min elapsed)
 
 Log in to Windows with the account you normally use there. It must be an administrator.
 
@@ -118,7 +122,7 @@ shows (the one in the green box) → **Save**.
 Checked 2026-10-25: no agent route exists. The router is a Nest Wifi Pro: its local API is a single
 read-only endpoint, there are no Wi-Fi settings on home.google.com, there is no HA write integration and no
 emulator. Details are in Custos `docs/INTEGRATIONS.md`, "Router: DHCP reservations cannot be automated".
-SteveDesktop is wired: Ethernet 3, MAC `D4:5D:64:B5:8D:D1`, reserved at **192.168.86.62** (owner, 2026-11-03).
+Guardian is wired: Ethernet 3, MAC `D4:5D:64:B5:8D:D1`, reserved at **192.168.86.62** (owner, 2026-11-03).
 
 ### Step 3: Tailscale on Windows (2 min)
 When phase B reaches Tailscale, a browser tab opens at `login.tailscale.com`. If none opens,
@@ -148,7 +152,7 @@ Save and exit (usually **F10**). Log in to Windows.
 If no yellow reboot box appears (WSL was already switched on), the window goes straight on to
 step 6: do this BIOS part during the step 11 reboot instead.
 **You should see** a blue admin window open by itself: the bootstrap resuming.
-(SteveDesktop on Wi-Fi rather than a cable: Wake-on-LAN will not work. The green box says
+(Guardian on Wi-Fi rather than a cable: Wake-on-LAN will not work. The green box says
 `wired: False`. AC power restore still works.)
 
 ### Step 6: let it finish WSL; log in the WSL Tailscale node (2 min, 10-25 min wait)
@@ -173,7 +177,7 @@ pre-filled → type the Windows password → **Enable**.
 Why: after an update reboot, Windows must log in by itself, or Steam and WSL never start.
 
 ### Step 8: Chrome Remote Desktop (3 min)
-In a browser on SteveDesktop open https://remotedesktop.google.com/access, sign in with Google.
+In a browser on Guardian open https://remotedesktop.google.com/access, sign in with Google.
 Under **Set up remote access**, click **Turn on** (the host is already installed). Name it
 `SteveDesktop`, choose a PIN of 6 digits or more, and click **Start**. Keep the PIN yourself: agents
 never need it.
@@ -184,14 +188,14 @@ same address before you leave.
 Start menu → **Ubuntu** → type `claude` → pick **Claude account with subscription** → copy
 the URL it prints into the browser → **Authorize** → paste the code back → type `/exit`.
 **You should see** the Claude prompt with your account name before you exit.
-⚠ Do this in **one** window only, and before anything else uses Claude on SteveDesktop. Never
+⚠ Do this in **one** window only, and before anything else uses Claude on Guardian. Never
 `/login` in one window while other windows hold Remote Control (the claude-remote-control skill:
 every machine-wide Remote Control drop on record was a `/login` in some window). This login is on
-SteveDesktop's own credentials and does not touch Archmagi's windows. Do **not** turn on Remote
-Control on SteveDesktop.
+Guardian's own credentials and does not touch Archmagi's windows. Do **not** turn on Remote
+Control on Guardian.
 
 ### Step 10: Steam (3 min)
-Open Steam. If asked, sign in with the SteveDesktop account and tick **Remember me**.
+Open Steam. If asked, sign in with the Guardian account and tick **Remember me**.
 1. **Steam → Settings → Interface → Run Steam when my computer starts**: on.
 2. Library → RimWorld → **DLC**: Royalty, Ideology, Biotech, Anomaly and Odyssey all show **Installed**.
    Tell the agent which are missing. The every-DLC rule needs all five.
@@ -234,8 +238,8 @@ The agent then gets PASS on every door.
   gh repo deploy-key add /tmp/steve_wsl.pub --repo Lmandrake/RimMandrake --title stevedesktop-wsl-runner --allow-write
   ssh stevedesktop-lan "wsl -d Ubuntu -u root -- bash /mnt/c/SteveDesktop/bootstrap_wsl.sh clone"
   ```
-  A deploy key reaches one repo only, and no GitHub password is typed on SteveDesktop. `--allow-write` is
-  there because the RUNNER publishes results. `gh auth login` on SteveDesktop is not needed for Phase 1.
+  A deploy key reaches one repo only, and no GitHub password is typed on Guardian. `--allow-write` is
+  there because the RUNNER publishes results. `gh auth login` on Guardian is not needed for Phase 1.
 - **A4, after step 12.** `verify_from_archmagi.sh`: all PASS, with WARN only for self-upgrade stamps
   that have not run yet. Then trigger one self-upgrade to prove it:
   `ssh stevedesktop "wsl -d Ubuntu -u root -- systemctl start runner-selfupgrade.service"` and
@@ -246,7 +250,7 @@ The agent then gets PASS on every door.
 - **A6, switching Claude accounts** (owner rulings 2026-10-25: whole machine, close every Claude window,
   relaunch the Fleet). Built in `claude-remote-control` (`accounts/`, `scripts/claude_account*.py`);
   design and owner steps: `D:\Luke\dev\claude-remote-control\docs\2026-10-25-account-switching-design.md`
-  sections 15-19. SteveDesktop was migrated off the old `~/.claude-active` / `CLAUDE_CONFIG_DIR` layout:
+  sections 15-19. Guardian was migrated off the old `~/.claude-active` / `CLAUDE_CONFIG_DIR` layout:
   the live login is `~/.claude` + `~/.claude.json` (lukas), dormant logins sit in `~/.claude-accounts/<acct>/`.
   - **See:** `ssh stevedesktop-wsl claude-account status`, or `http://stevedesktop-wsl:8765/` on the tailnet.
   - **Switch:** `ssh -t stevedesktop-wsl claude-account-switch stevedesktop <lukas|steven|system>` (asks for the
@@ -256,7 +260,7 @@ The agent then gets PASS on every door.
     `claude-account code <acct> --op <id>` (code at a hidden prompt, never in argv).
   - **Fleet** (delegated call): `C:\SteveDesktop\claude_fleet.ps1` opens "Claude Server (SteveDesktop)"
     (`claude remote-control`) and "Claude Runner (SteveDesktop)" in `~/rm/runner`. This supersedes step 9's
-    "do not turn on Remote Control" now that the owner wants SteveDesktop controllable from his phone.
+    "do not turn on Remote Control" now that the owner wants Guardian controllable from his phone.
   - **Fleet after a reboot:** the logon task `\Claude Fleet` runs it with `-Logon` (log `C:\SteveDesktop\fleet.log`).
     **After a WSL-only stop** (`wsl --export`, `--terminate`, `--shutdown`) no logon fires: `\Steve Seats Watch` (every 5 min,
     log `C:\SteveDesktop\seats_watch.log`, actions only) starts `\WSL Keepalive`, then `\Claude Fleet`. It stands aside for
@@ -283,7 +287,7 @@ Everything free, nothing signed in. Files: `kit/wt_settings.json` (Terminal sett
 | Item | How | Notes |
 |---|---|---|
 | Windows Terminal 1.25 | `winget install -e --id Microsoft.WindowsTerminal` | Win10 19045 supports it. Settings from `kit/wt_settings.json` (old file kept as `settings.json.bak-kit`): Cascadia Code 11, 32000 lines scrollback, copy-on-select, Ctrl+Shift+C/V. Win10 has no OS-level "default terminal" switch, so the desktop shortcuts are the way in |
-| Terminal profiles | in `settings.json` | **Ubuntu (mandrake)** is the default, then Ubuntu (sjlewis), PowerShell 7, Windows PowerShell, cmd, **SSH Archmagi (WSL)** (`ssh mandrake@archmagi-wsl`, tested from SteveDesktop, Tailscale SSH, no password), SSH SteveDesktop WSL |
+| Terminal profiles | in `settings.json` | **Ubuntu (mandrake)** is the default, then Ubuntu (sjlewis), PowerShell 7, Windows PowerShell, cmd, **SSH Archmagi (WSL)** (`ssh mandrake@archmagi-wsl`, tested from Guardian, Tailscale SSH, no password), SSH SteveDesktop WSL |
 | PowerShell 7.6 | `winget install -e --id Microsoft.PowerShell` | |
 | VS Code + extensions | `winget install -e --id Microsoft.VisualStudioCode`; `code --install-extension` ms-vscode-remote.remote-wsl, remote-ssh, ms-vscode.powershell | per-user (sjlewis); no Settings Sync sign-in |
 | GitHub CLI (Windows) | `winget install -e --id GitHub.cli` | not logged in |
@@ -309,20 +313,20 @@ packages (VS Code, gh, Sysinternals) install fine straight over SSH. `winget sou
 **Push access (owner card 2026-10-25: "Push to RimMandrake only"):** the runner's `origin` pushurl is the ssh alias `github-rimmandrake-write` (`~/.ssh/deploy_rimmandrake_write`, passphrase-less, write deploy key on RimMandrake only; the fetch key stays read-only); identity is the public-repo noreply. `verify_from_archmagi.sh` check `push_dryrun`.
 
 ---
-- **Identify SteveDesktop by MAC or a bootstrap report, never by NetBIOS name.** It once answered NetBIOS as `SLEWI147465` before its computer name read `STEVEDESKTOP`. It is 192.168.86.62 (wired, MAC D4:5D:64:B5:8D:D1, step 2); the ssh hosts `stevedesktop` (Windows) and `stevedesktop-wsl` are the one home of its address; Tailscale `stevedesktop` 100.118.241.96, `stevedesktop-wsl` 100.115.10.14.
-- **SSH to SteveDesktop lands in cmd.exe/PowerShell, not bash.** cmd mangles quotes, `$`, `|` and `;` in an inline `powershell -Command`: send scripts as `-EncodedCommand` (UTF-16LE base64), as `sps.sh` does; over cmd's 8191-char line cap it dies with exit 2 and empty output, which is why `sps.sh` scps long scripts and runs `-File`. A bash snippet in `wsl.exe -- bash -c "..."` inside a PowerShell double-quoted string loses every `$var`: send it base64 and `base64 -d | bash`. Processes started from OpenSSH run in session 0 with no desktop (a Unity game started there never shows). `ssh stevedesktop true` exits nonzero when the machine is up (it lands in PowerShell), so a wait loop on it never fires: use `ssh stevedesktop hostname`. One GitHub deploy key per repo: give each clone its own key via `core.sshCommand -i ... -o IdentitiesOnly=yes`, keeping the canonical origin URL.
-- **Scripting Windows on SteveDesktop over ssh has three more traps.** `scp` can hang past 120 s and a PowerShell `-Command` reading `$input` from ssh stdin writes nothing: put a script there with `ssh 'powershell -EncodedCommand <b64>'` doing `[IO.File]::WriteAllBytes` from base64, and run long jobs as a SYSTEM scheduled task (`Start-Process` from ssh dies with the session). `Get-ChildItem -Recurse` under `C:\Users` loops through `Application Data` junctions: walk with .NET and skip `ReparsePoint`. In PowerShell 5, `ConvertFrom-Json` on a file holding an array, piped to `ForEach-Object`, hands over the whole array as one object: use `-Raw` and `foreach($x in @($a))`. `Get-WinEvent -FilterHashtable` reads a UTC DateTime's digits as local time, so on a west-of-Greenwich machine a recent UTC StartTime asks for the future and returns 'no events' with no error: pass local time and print a probe count beside any empty event section.
-- **SteveDesktop gets no Lodestar, Dispatch or MandrakeWorkflows update by itself:** it has no sweep. Each of those clones has `origin` on its `-dev` repo (`git@github.com:Lmandrake/<repo>-dev.git`, the remote in Lodestar `sync/registry.md`), and its read-only deploy key reads that repo. The repos with the bare names are one-commit public release exports. They hold no GPT door (`providers/chatgpt/bin/gpt_door.py`), and a clone that tracks one cannot fast-forward. To deliver a rule change, run `git -C ~/dev/<repo> pull --ff-only` on SteveDesktop.
+- **Identify Guardian by MAC or a bootstrap report, never by NetBIOS name.** It once answered NetBIOS as `SLEWI147465` before its computer name read `STEVEDESKTOP`. It is 192.168.86.62 (wired, MAC D4:5D:64:B5:8D:D1, step 2); the ssh hosts `stevedesktop` (Windows) and `stevedesktop-wsl` are the one home of its address; Tailscale `stevedesktop` 100.118.241.96, `stevedesktop-wsl` 100.115.10.14.
+- **SSH to Guardian lands in cmd.exe/PowerShell, not bash.** cmd mangles quotes, `$`, `|` and `;` in an inline `powershell -Command`: send scripts as `-EncodedCommand` (UTF-16LE base64), as `sps.sh` does; over cmd's 8191-char line cap it dies with exit 2 and empty output, which is why `sps.sh` scps long scripts and runs `-File`. A bash snippet in `wsl.exe -- bash -c "..."` inside a PowerShell double-quoted string loses every `$var`: send it base64 and `base64 -d | bash`. Processes started from OpenSSH run in session 0 with no desktop (a Unity game started there never shows). `ssh stevedesktop true` exits nonzero when the machine is up (it lands in PowerShell), so a wait loop on it never fires: use `ssh stevedesktop hostname`. One GitHub deploy key per repo: give each clone its own key via `core.sshCommand -i ... -o IdentitiesOnly=yes`, keeping the canonical origin URL.
+- **Scripting Windows on Guardian over ssh has three more traps.** `scp` can hang past 120 s and a PowerShell `-Command` reading `$input` from ssh stdin writes nothing: put a script there with `ssh 'powershell -EncodedCommand <b64>'` doing `[IO.File]::WriteAllBytes` from base64, and run long jobs as a SYSTEM scheduled task (`Start-Process` from ssh dies with the session). `Get-ChildItem -Recurse` under `C:\Users` loops through `Application Data` junctions: walk with .NET and skip `ReparsePoint`. In PowerShell 5, `ConvertFrom-Json` on a file holding an array, piped to `ForEach-Object`, hands over the whole array as one object: use `-Raw` and `foreach($x in @($a))`. `Get-WinEvent -FilterHashtable` reads a UTC DateTime's digits as local time, so on a west-of-Greenwich machine a recent UTC StartTime asks for the future and returns 'no events' with no error: pass local time and print a probe count beside any empty event section.
+- **Guardian gets no Lodestar, Dispatch or MandrakeWorkflows update by itself:** it has no sweep. Each of those clones has `origin` on its `-dev` repo (`git@github.com:Lmandrake/<repo>-dev.git`, the remote in Lodestar `sync/registry.md`), and its read-only deploy key reads that repo. The repos with the bare names are one-commit public release exports. They hold no GPT door (`providers/chatgpt/bin/gpt_door.py`), and a clone that tracks one cannot fast-forward. To deliver a rule change, run `git -C ~/dev/<repo> pull --ff-only` on Guardian.
 
-## What work SteveDesktop takes: the host work switch
+## What work Guardian takes: the host work switch
 
-- One switch can say that SteveDesktop's Claude work is pipeline improvements only: `src/RimMandrake/rimflow/host_work_switch.json`.
-  With no switch set, SteveDesktop takes the same work as Archmagi, as far as its hardware and config allow. While
+- One switch can say that Guardian's Claude work is pipeline improvements only: `src/RimMandrake/rimflow/host_work_switch.json`.
+  With no switch set, Guardian takes the same work as Archmagi, as far as its hardware and config allow. While
   the switch is set, a scripted in-game test job (no model call) of a live mod still runs on Steve1 and Steve2 (owner, by card 2026-11-25
   11:02 PM PST: "(1) as well as pipeline updates/upgrades.").
   - Show it with `python3 src/RimMandrake/rimflow/host_work_switch.py show`.
-  - Set it with `... set SteveDesktop --said "<his words>" --publish`.
-  - Lift it with `... lift SteveDesktop --said "<his words>" --publish`. The Conductor window can also lift it, with
+  - Set it with `... set Guardian --said "<his words>" --publish`.
+  - Lift it with `... lift Guardian --said "<his words>" --publish`. The Conductor window can also lift it, with
     `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "..."`.
 - A live mod is a mod that `./pipe show` reads ON and that is in the pipeline's advancing list, and not on the owner's hold.
   `pipeline_admit.live_mod` is the one reader.
@@ -413,12 +417,12 @@ setup steps (prepare, clone, `.on`). After a third-party mod update run `game_in
 Switch lists with `modlist_swap.py --minimal|--restore --apply` on the runner (game down).
 The runner is not a seat, so record the printed `rimflow verify` line from a seat clone.
 - **WSL interop reached over Tailscale SSH starts Windows processes in session 1, the logged-in desktop,** so the game is launched from there (`rw_game.sh`). That SSH session has no Windows dirs on PATH: call `powershell.exe`/`taskkill.exe` by full `/mnt/c` path or source `testcentre_env.sh`.
-- **Recovering a dead test colony means re-queuing its work in the same step.** After all pawns die, a SteveDesktop lane sat unnoticed for hours and its four FlowWorks tests were not re-run for 10-15 h. A canary RED 'no live colonist' means the long-running colony died on a still-Playing map and `runner.py` will not start a new quicktest: run `rw_game.sh down` on the runner first, then `testq.py resume`; resuming without stopping the game reloads the same dead colony and re-pauses.
-- **A composed ModsConfig may name only mods whose folder is on THAT host.** RimWorld drops a folderless id silently and the runner's exact load check then calls the run `stale_load` (`compose_test_list` once added `ray1203.simplecamerasetting` unconditionally and SteveDesktop lacked it). Probe the host (`zoom_guard.zoom_installed`) before naming a donor.
+- **Recovering a dead test colony means re-queuing its work in the same step.** After all pawns die, a Guardian lane sat unnoticed for hours and its four FlowWorks tests were not re-run for 10-15 h. A canary RED 'no live colonist' means the long-running colony died on a still-Playing map and `runner.py` will not start a new quicktest: run `rw_game.sh down` on the runner first, then `testq.py resume`; resuming without stopping the game reloads the same dead colony and re-pauses.
+- **A composed ModsConfig may name only mods whose folder is on THAT host.** RimWorld drops a folderless id silently and the runner's exact load check then calls the run `stale_load` (`compose_test_list` once added `ray1203.simplecamerasetting` unconditionally and Guardian lacked it). Probe the host (`zoom_guard.zoom_installed`) before naming a donor.
 - **A deploy closure that adds a tier member must also add that member's own hard `modDependencies`.** RimWorld still loads a mod whose dependency folder is absent, so defs referencing the missing mod's types fail to load and the launch gate refuses every job on the kept game (UtinniPatches without WeatherSuite).
-- **SteveDesktop holds only 100 mods, 56 of them on the 316-mod full list,** so an exact-tier job there can never approach the full list: a tier that resolves on Archmagi at 61 mods resolves there at 23 with 33 missing. Read `resolve_tier` on Steve before planning a tier bisect.
-- **A test-site save missing on a machine makes `rimworld/load_game` do nothing and `proof_all` poll its 420 s budget with no error.** The testq tick copies every save that `test_site_saves.json` registers to SteveDesktop when the registry changes (`testq.site_stage_step`, reading `D:\ClaudeWork\rimmandrake\testq\site_saves_stage.json`; by hand: `sync_test_mods.py --sites --apply`). A site save that is not registered is not copied.
-- **On a two-RimWorld machine, `-screen-fullscreen 0` does not hold unless the instance's `Prefs.xml` has `screenWidth` and `screenHeight`** (B ran fullscreen at 3840x1600 without them). PowerShell `Set-Content` wrote no file in that instance folder and raised no error: use `[IO.File]::WriteAllText` and confirm the file exists. A working bridge is no proof of Steam on SteveDesktop, since the bridge has a local copy in Mods: count SteamWorkshop sources from `rimworld/list_mods`.
+- **Guardian holds only 100 mods, 56 of them on the 316-mod full list,** so an exact-tier job there can never approach the full list: a tier that resolves on Archmagi at 61 mods resolves there at 23 with 33 missing. Read `resolve_tier` on Steve before planning a tier bisect.
+- **A test-site save missing on a machine makes `rimworld/load_game` do nothing and `proof_all` poll its 420 s budget with no error.** The testq tick copies every save that `test_site_saves.json` registers to Guardian when the registry changes (`testq.site_stage_step`, reading `D:\ClaudeWork\rimmandrake\testq\site_saves_stage.json`; by hand: `sync_test_mods.py --sites --apply`). A site save that is not registered is not copied.
+- **On a two-RimWorld machine, `-screen-fullscreen 0` does not hold unless the instance's `Prefs.xml` has `screenWidth` and `screenHeight`** (B ran fullscreen at 3840x1600 without them). PowerShell `Set-Content` wrote no file in that instance folder and raised no error: use `[IO.File]::WriteAllText` and confirm the file exists. A working bridge is no proof of Steam on Guardian, since the bridge has a local copy in Mods: count SteamWorkshop sources from `rimworld/list_mods`.
 
 ## Full-automation audit (2026-10-25)
 
@@ -445,7 +449,7 @@ or token expiry (Steam UI plus the account's phone); anything before Windows sta
 BitLocker recovery, disk check), because every door runs inside Windows; the browser half of a
 Claude `/login` (phone). An RDP connection would take the console session that the game needs;
 `tscon <id> /dest:console` should hand it back (not measured), so use CRD, not RDP.
-- **Read 'UNREACHABLE' or 'no route' on SteveDesktop by pinging the Windows node `stevedesktop` first.** Windows up with WSL down means WSL stopped (`wsl --export`/`--terminate`/`--shutdown` take down the distro and the lane's ssh door, `100.115.10.14`, the WSL Tailscale node; the Keepalive sleep dies with it): `\Steve Seats Watch` returns keepalive, door and both seats within about 6 min, or `Start-ScheduledTask 'WSL Keepalive'` does it at once. An offline Steve is not evidence of drive failure either: it may be a deliberate reboot, so read the Windows event log (1074, 41, 6008) and the controller's journal before theorising.
+- **Read 'UNREACHABLE' or 'no route' on Guardian by pinging the Windows node `stevedesktop` first.** Windows up with WSL down means WSL stopped (`wsl --export`/`--terminate`/`--shutdown` take down the distro and the lane's ssh door, `100.115.10.14`, the WSL Tailscale node; the Keepalive sleep dies with it): `\Steve Seats Watch` returns keepalive, door and both seats within about 6 min, or `Start-ScheduledTask 'WSL Keepalive'` does it at once. An offline Steve is not evidence of drive failure either: it may be a deliberate reboot, so read the Windows event log (1074, 41, 6008) and the controller's journal before theorising.
 
 ## Claude support kit (WSL, 2026-10-25)
 
@@ -459,7 +463,7 @@ Claude `/login` (phone). An RDP connection would take the console session that t
   `claudeconf.py skills --apply` links the skills whose repos are present.
 - Git identity: `sh ~/dev/Machinist/tools/install-git-identity.sh`.
 - Claude logins belong to the claude-remote-control account switcher; never edit them by hand.
-- **A full WSL disk on SteveDesktop (ENOSPC on the volume holding `/tmp/claude-1001`) silently stops every Claude Bash call and subagent there; nothing runs, not even `df`.** When agents on that machine seem dead, check `df -h / /tmp` first.
+- **A full WSL disk on Guardian (ENOSPC on the volume holding `/tmp/claude-1001`) silently stops every Claude Bash call and subagent there; nothing runs, not even `df`.** When agents on that machine seem dead, check `df -h / /tmp` first.
 - **A live process is not a live seat.** Steve's Server ran alive at a `[y/N]` trust prompt, unconnected, and `pgrep` also matched a leftover tmux client: test the seat's own screen (`tmux capture-pane`). `testq pause` must run where the queue lives (Archmagi); run on Steve it paused a phantom queue and reported success.
 
 ## Mutation testing (agents, 2026-10-28; owner: "Authorized get those new tests running now at the same time.")
@@ -479,7 +483,7 @@ Archmagi copies them back with
 ## Before you leave Monday: checklist
 
 - [ ] Step 1: green SSH READY box seen; the agent confirmed `lan_ssh PASS`
-- [x] Step 2: DHCP reservation saved for SteveDesktop's wired MAC `D4:5D:64:B5:8D:D1` → 192.168.86.62 (owner, phone app, 2026-11-03; agents cannot read it back)
+- [x] Step 2: DHCP reservation saved for Guardian's wired MAC `D4:5D:64:B5:8D:D1` → 192.168.86.62 (owner, phone app, 2026-11-03; agents cannot read it back)
 - [ ] Step 3/6: Tailscale connected, both `stevedesktop` and `stevedesktop-wsl`
 - [ ] Step 4: key expiry disabled on **both** nodes; SSH rule is `accept`
 - [ ] Step 5: BIOS AC-restore = Power On, WoL on, ErP off
@@ -513,7 +517,7 @@ Archmagi copies them back with
 
 ## ~/rm and ~/rmbig live on their own disks on the NVMe (2026-11-25; ~/rmbig 2026-12-12)
 
-**Do not reconfigure SteveDesktop's disks again** (the user's order of 2026-12-12). Read
+**Do not reconfigure Guardian's disks again** (the user's order of 2026-12-12). Read
 `design/specs/2026-12-12-machine-disk-layout/study.md` first; the simple note of what is where is
 `design/specs/2026-12-12-machine-disk-layout/steve_desktop_new_configuration_note.md`.
 
@@ -594,8 +598,8 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   run. Archmagi's `rm-deadman.timer` checks that reading with a three-hour freshness limit.
 - **The last-verified pointer:** `rm-verified-pointer.timer` (systemd --user, five minutes after the last run ends)
   runs `pointer_pull.py run --from archmagi-wsl --runner ~/rm/dispatch`. It copies the one tip check's pointer files
-  from Archmagi's `~/rm/tip-check/` into SteveDesktop's (never `runners.json`), then syncs the marked runner clone
-  `~/rm/dispatch` to the pointer's code (`verified_pointer.py sync`). SteveDesktop has no tip check of its own. The
+  from Archmagi's `~/rm/tip-check/` into Guardian's (never `runners.json`), then syncs the marked runner clone
+  `~/rm/dispatch` to the pointer's code (`verified_pointer.py sync`). Guardian has no tip check of its own. The
   door's 120 s budget is on here only while the copy and the sync are both under an hour old:
   `python3 src/RimMandrake/Utils/test_budget.py show` then reads `budget now: ON`. Otherwise the door runs its full
   checks. Readings: `~/rm/tip-check/pulled.json` (the last good copy), `~/rm/tip-check/runners.json` (the last sync).
@@ -622,8 +626,8 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   ASUS Sonic Studio). Its registry `Start` is 4 (Disabled); the original was 3 (Manual). Nothing was uninstalled. No audio default was
   changed. With the driver off, the only working audio endpoint is "Realtek Digital Output" (S/PDIF), so analog speakers and the
   microphone may be silent.
-- **Why:** SteveDesktop's register fault (the upper halves of the AVX registers are lost, `infrastructure/state/facts/steve_fault_diagnosis.md`)
-  needs this driver. The owner said on 2026-11-21 that SteveDesktop is otherwise unused, so its sound is unused.
+- **Why:** Guardian's register fault (the upper halves of the AVX registers are lost, `infrastructure/state/facts/steve_fault_diagnosis.md`)
+  needs this driver. The owner said on 2026-11-21 that Guardian is otherwise unused, so its sound is unused.
 - **How a silent return is seen:** Windows Update or ASUS Armoury Crate may put the driver back. The lane's preflight
   (`preflight.py`, check `audio_driver`) refuses every job while the driver is loaded or re-enabled, and the refusal names the cure. The
   fault monitor (`rm-steve-fault.timer`, every 2 min) writes `D:\ClaudeWork\rimmandrake\testq\steve_audio_driver.json` (OFF, LOADED,
@@ -649,7 +653,7 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
 
 ## Open questions only you can answer
 
-- Is SteveDesktop wired or on Wi-Fi? (Wake-on-LAN needs a cable.) The green box will say.
+- Is Guardian wired or on Wi-Fi? (Wake-on-LAN needs a cable.) The green box will say.
 - Is it on Windows 10 22H2 (build 19045)? The report shows it. If it is older, Windows Update must
   bring it to 22H2 before WSL can install, which adds about an hour.
 - Does its Steam account own all five DLCs? (Step 10.)

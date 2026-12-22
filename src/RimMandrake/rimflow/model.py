@@ -1378,10 +1378,11 @@ def bridge_host_key(host):
         import game_names
     k = game_names.name_key(k) or k     # not a name: the old key, read by the one rule below
     machine, dot, inst = k.partition(".")
+    machine = game_names.machine_key(machine) or machine        # Guardian is the machine whose key is stevedesktop
     if machine not in BRIDGE_HOSTS or (dot and not re.fullmatch("[a-z]", inst)):
         raise SchemaError("unknown bridge host %r (games: ArchBig, ArchSmall, Steve1, Steve2; the old keys %s, each "
                           "optionally .<instance letter>, still work)" % (host, ", ".join(BRIDGE_HOSTS)))
-    return machine if inst == "a" else k        # .a is today's game, so the same lock as no suffix
+    return machine if inst == "a" else machine + dot + inst        # .a is today's game, so the same lock as no suffix
 
 
 def split_bridge_host(hk):

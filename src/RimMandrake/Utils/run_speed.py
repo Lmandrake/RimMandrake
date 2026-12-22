@@ -34,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "rimflow")]
 import door_timing as DT      # noqa: E402
+import game_names as GN       # noqa: E402
 import two_readings as TR     # noqa: E402
 import work_disk as WD        # noqa: E402
 
@@ -342,7 +343,7 @@ def report(rows):
 def format_report(rep):
     lines = []
     for host, kinds in rep.items():
-        lines.append("host %s" % host)
+        lines.append("host %s" % GN.show_machine(host))
         for kind in KINDS:
             lines.append("  kind %s" % kind)
             for m in MEASURES:
@@ -429,7 +430,7 @@ def tell_owed(row, rep, now=None, log_path=None, runner=subprocess.run):
         if key not in told:
             pending[key] = (
                 "%s on %s (%s volume): its %s took %.1f s, more than %.1f s (%.1f times the trial page's worst for a %s)."
-                % (row["unit"], row.get("host", "a machine with no host"), row.get("disk"), step, v, limit, SLOW_FACTOR, row["kind"]))
+                % (row["unit"], GN.show_machine(row.get("host", "a machine with no host")), row.get("disk"), step, v, limit, SLOW_FACTOR, row["kind"]))
     todo = list(pending.items())
     for host, kind, m, name, ratio in failing(rep):
         key = "fail|%s|%s|%s|%s" % (host, kind, m, name)
@@ -437,7 +438,7 @@ def tell_owed(row, rep, now=None, log_path=None, runner=subprocess.run):
             c = rep[host][kind][m][name]
             sa, sb = name.split(" vs ")[0], name.split(" vs ")[1].split(",")[0]
             todo.append((key, "%s reads FAIL on %s, %s, for %s runs: ratio %s (%s median %s s of %d runs, %s median %s s of %d runs)."
-                         % (m, host, name, kind, ratio, sa, c["a"]["median"], c["a"]["n"], sb, c["b"]["median"], c["b"]["n"])))
+                         % (m, GN.show_machine(host), name, kind, ratio, sa, c["a"]["median"], c["a"]["n"], sb, c["b"]["median"], c["b"]["n"])))
     for key in [k for k in told if k.startswith("fail|")]:     # a disk step that no longer reads FAIL may be told again
         _f, host, kind, m, name = key.split("|", 4)
         if rep.get(host, {}).get(kind, {}).get(m, {}).get(name, {}).get("verdict") != TR.FAIL:
@@ -474,7 +475,7 @@ def run_end_step(rec, now=None, runner=subprocess.run):
         wrote = write_row(row)
         said = tell_owed(row, report(read_rows()), now, runner=runner)
         return "run speed row %s: %s on %s/%s (%s), clone_s %s%s" % (
-            "written" if wrote else "already written", row["kind"], row["host"], row["volume"], row["medium"], row["clone_s"],
+            "written" if wrote else "already written", row["kind"], GN.show_machine(row["host"]), row["volume"], row["medium"], row["clone_s"],
             ("; " + "; ".join(said)) if said else "")
     except Exception as e:  # noqa: BLE001
         return "run speed row NOT WRITTEN: %s: %s" % (type(e).__name__, e)

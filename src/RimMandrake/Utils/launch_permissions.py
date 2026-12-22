@@ -26,6 +26,7 @@ import warnings
 _RIMFLOW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow")
 if _RIMFLOW not in sys.path:
     sys.path.append(_RIMFLOW)
+import game_names  # noqa: E402
 from settings_source import settings_path  # noqa: E402
 from job_title import faults as title_faults  # noqa: E402
 
@@ -836,10 +837,10 @@ def live(hosts=(("Archmagi", None), ("SteveDesktop", STEVE)), probe=run_probe):
     rows = []
     for host, ssh in hosts:
         try:
-            rows += judge_host(host, probe(host, ssh))
+            rows += judge_host(game_names.show_machine(host), probe(host, ssh))
         except (OSError, ValueError, KeyError, IndexError, subprocess.SubprocessError) as e:
-            rows.append((host, "the whole machine", BLIND, "%s: %s" % (type(e).__name__, str(e))))
-    rows.append(("Archmagi, SteveDesktop", "claude.exe on the Windows side", "NOT CHECKED", "the probe reads WSL processes only"))
+            rows.append((game_names.show_machine(host), "the whole machine", BLIND, "%s: %s" % (type(e).__name__, str(e))))
+    rows.append(("Archmagi, Guardian", "claude.exe on the Windows side", "NOT CHECKED", "the probe reads WSL processes only"))
     for mac in ("Mac Desktop (mt-515497)", "Mac Laptop (mt-400028)"):
         rows.append((mac, "the whole machine", "NOT CHECKED", "no route from Archmagi; Lodestar's shell/claude.zsh adds the flag there"))
     return rows

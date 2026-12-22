@@ -49,6 +49,7 @@ for _p in (str(HERE), str(REPO / "src" / "RimMandrake" / "Utils")):
         sys.path.insert(0, _p)
 
 import fulltext  # noqa: E402
+import game_names  # noqa: E402
 import time_budget  # noqa: E402
 
 HARNESSES = ("claude", "codex", "agy")
@@ -519,7 +520,7 @@ def mark_route_down(harness, host, cause, detail, route_path=None, state_dir=Non
     if alarm_ok:
         import refusal_contract as RC
         subject = "stop_hold_canary:%s:%s" % (host, harness)
-        why = "Stop hold start canary failed on %s (%s): %s: %s" % (host, harness, cause, detail)
+        why = "Stop hold start canary failed on %s (%s): %s: %s" % (game_names.show_machine(host), harness, cause, detail)
         alarm_row = RC.alarm(subject, why, now=now, family=ALARM_FAMILY,
                              detail={"host": host, "harness": harness, "cause": cause})
     return {"key": key, "route_written": route_ok, "alarm": alarm_row}
@@ -548,7 +549,7 @@ def clear_route_down(harness, host, route_path=None, state_dir=None, now=None):
     if alarm_ok and was_down:
         import refusal_contract as RC
         subject = "stop_hold_canary:%s:%s" % (host, harness)
-        RC.clear(subject, "Stop hold start canary passed on %s (%s)" % (host, harness), now=now, by="stop_hold")
+        RC.clear(subject, "Stop hold start canary passed on %s (%s)" % (game_names.show_machine(host), harness), now=now, by="stop_hold")
     return was_down
 
 
@@ -721,7 +722,7 @@ def main(argv=None):
         ap = argparse.ArgumentParser(description="Run the Stop hold start canary for one harness.")
         ap.add_argument("--harness", required=True, choices=HARNESSES)
         ap.add_argument("--clone", required=True)
-        ap.add_argument("--host")
+        ap.add_argument("--host", type=game_names.machine_id)
         ap.add_argument("--timeout", type=float, default=CANARY_TIMEOUT_S)
         args = ap.parse_args(raw_argv[1:])
         res = start_canary(args.harness, args.clone, host=args.host, timeout_s=args.timeout)

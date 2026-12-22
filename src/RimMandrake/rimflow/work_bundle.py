@@ -36,6 +36,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+from game_names import show_machine as _shown  # noqa: E402  the machine name a person reads
 
 ITEM = "RIMMANDRAKE_BATCH_ONE_MODS_OPEN_WORK_INTO_ONE_RUN_PIPELINE_SPLITS_PER_TICKET"
 UNIT = "rm-work-bundle"
@@ -1062,7 +1063,7 @@ def switch_refusal(host, system):
         return None
     import host_work_switch as HWS
     sw = HWS.switched(host)
-    return ("REFUSED: a mod bundle (%s) on %s: %s" % (system, host, sw)) if sw else None
+    return ("REFUSED: a mod bundle (%s) on %s: %s" % (system, _shown(host), sw)) if sw else None
 
 
 def launch_remote(host, system, members, why, pipeline, now=None, runner=subprocess.run, launched_by=None,
@@ -1108,7 +1109,7 @@ def launch_remote(host, system, members, why, pipeline, now=None, runner=subproc
         r = runner(remote_argv(host, members, why, onboard), capture_output=True, text=True, timeout=TB.LAUNCH_S,
                    stdin=subprocess.DEVNULL)
     except BaseException as e:      # noqa: BLE001 - a raise leaves no `launching` placeholder: that state holds the system
-        out = "the ssh launch on %s raised %s: %s" % (host, type(e).__name__, _one(e, 400))
+        out = "the ssh launch on %s raised %s: %s" % (_shown(host), type(e).__name__, _one(e, 400))
         let_go("launch_failed", launch_out=out)
         if not isinstance(e, Exception):
             raise
@@ -1121,9 +1122,9 @@ def launch_remote(host, system, members, why, pipeline, now=None, runner=subproc
         if said:
             dec = ("bundle_live" if "already has a live bundle" in said[0] else
                    "no_bundle" if said[0].startswith("NO BUNDLE:") else "host_refused")
-            let_go("ended", ended_why="on %s: %s" % (host, _one(said[0], 400)), left_out=left, ended_at=now)
-            return 3, {"launch_out": "on %s: %s" % (host, _one(said[0], 400)), "decision": dec, "left_out": left}
-        txt = "on %s, rc %s: %s" % (host, r.returncode, _one(out, 600) or "no output")
+            let_go("ended", ended_why="on %s: %s" % (_shown(host), _one(said[0], 400)), left_out=left, ended_at=now)
+            return 3, {"launch_out": "on %s: %s" % (_shown(host), _one(said[0], 400)), "decision": dec, "left_out": left}
+        txt = "on %s, rc %s: %s" % (_shown(host), r.returncode, _one(out, 600) or "no output")
         let_go("launch_failed", launch_out=txt, left_out=left)
         return 1, {"launch_out": txt, "left_out": left}
     bid, unit, took = m.group(1), m.group(3), m.group(4)
@@ -1209,7 +1210,7 @@ def refresh_remote(bundles, now, read=read_remote, events=None):
             new = dict(b, host_unread=why)
             if now - last > REMOTE_QUIET_S:
                 new.update(state="ended", ended_at=now, ended_why="quiet: %s could not be read (%s), and no ledger event cited %s for "
-                                                    "%d h" % (b["host"], why, b["id"], REMOTE_QUIET_S // 3600))
+                                                    "%d h" % (_shown(b["host"]), why, b["id"], REMOTE_QUIET_S // 3600))
         cmp = lambda x: {k: v for k, v in x.items() if k not in ("host_read_at",)}  # noqa: E731
         if cmp(new) != cmp(b):
             lk = _lock()
@@ -2402,7 +2403,7 @@ def system_words(system):
     if kind == "item":
         return "one ticket and its follow-ups"
     if kind == "machine" and name:
-        return "the %s machine" % name
+        return "the %s machine" % _shown(name)
     if kind == "game" and name:
         return "the %s work in the live game" % name.replace("_", " ").replace("-", " ")
     return "an unnamed system"
@@ -2437,9 +2438,9 @@ def page_rows(now, bundles=None, unit_live=None, reader=None):
         plain = STATE_WORDS.get(st, str(st).replace("_", " "))
         units = b.get("units") or []
         if b.get("host"):
-            st = "%s on %s%s" % (st, b["host"], (" (the host could not be read: %s)" % _one(b["host_unread"], 160))
+            st = "%s on %s%s" % (st, _shown(b["host"]), (" (the host could not be read: %s)" % _one(b["host_unread"], 160))
                                  if b.get("host_unread") else "")
-            plain = "%s on %s%s" % (plain, b["host"], ", which could not be read" if b.get("host_unread") else "")
+            plain = "%s on %s%s" % (plain, _shown(b["host"]), ", which could not be read" if b.get("host_unread") else "")
         elif st in LIVE_STATES and units and not unit_live(units[-1]["unit"]) and st != "restarting":
             st = "%s, dead, no finish (unit %s is gone and its end was never recorded; `work_bundle` cannot restart it)" % (
                 st, units[-1]["unit"])

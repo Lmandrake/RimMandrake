@@ -171,7 +171,7 @@ def stage(want):
         return "sync_test_mods.companion refused: " + out.getvalue().strip()[-300:]
     got = probe()
     if not got or got.get("inbox") != want:
-        return "pushed, but SteveDesktop's inbox does not read back %s: %s" % (want[:12], got)
+        return "pushed, but Guardian's inbox does not read back %s: %s" % (want[:12], got)
     return None
 
 
@@ -191,7 +191,7 @@ def decide(now, recheck=False):
         return dict(rec, inbox=want, state="staged", how="unchanged", staged_at=prev.get("staged_at"))
     got = probe()
     if got is None:
-        return dict(rec, state="unread", reason="could not read SteveDesktop over ssh")
+        return dict(rec, state="unread", reason="could not read Guardian over ssh")
     rec.update(got)
     if got.get("inbox") == want:
         return dict(rec, state="staged", how="present", staged_at=S.utcnow())
@@ -276,7 +276,7 @@ def unready_at(sha, read=None):
     got = (read or probe)() if want else None
     if not got or want in got.values():
         return None
-    return "companion for %s not on SteveDesktop: its sources hash %s, inbox %s, game %s" % (
+    return "companion for %s not on Guardian: its sources hash %s, inbox %s, game %s" % (
         sha, want[:12], got["inbox"][:12], got["game"][:12])
 
 

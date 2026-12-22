@@ -28,7 +28,7 @@ For other kinds of work, read `skills/BY_WORK.md`.
 - **You analyse.** Never gather again what the watch already holds.
 - Every run, read `D:\ClaudeWork\rimmandrake\ops_watch\digest.md` first. The digest is one screen: headline, open alarms, open flags, and per KPI now / mark / Δ24h / Δ7d.
 - Open a series file only to answer a question that the digest raises.
-- **Steve-lane unsticking is yours, and its first move has no AI.** The Steve lane is the test queue (`testq`) on SteveDesktop. The filler feeds jobs to the Steve lane. A filler brake stops the filler after failed jobs.
+- **Steve-lane unsticking is yours, and its first move has no AI.** The Steve lane is the test queue (`testq`) on Guardian. The filler feeds jobs to the Steve lane. A filler brake stops the filler after failed jobs.
 - Every filing pass of `ops_watch` runs `src/RimMandrake/Utils/testq/brake_release.py`. If every job of a filler brake has a recorded non-fault cause, `brake_release.py` gives that brake one canary job.
 - The result of `brake_release.py` is in `D:\ClaudeWork\rimmandrake\testq\brake_release.json`. Its state is `none`, `wait`, `released`, `refused` or `escalate`.
 - A deliberate cancel never counts toward the brake. The recorded causes are a cancel, and a window in `testq\lane_windows.jsonl` that a killed job overlaps. A window is a resumed `testq.py pause --hours`, a `testq.py maintenance --since --until` for a maintenance reboot or a known crash, or an ssh outage.

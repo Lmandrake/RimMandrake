@@ -16,7 +16,7 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
   fixer." Enforced by: `~/hansolo/harness/fix_batch.py` (`gate` in `solo_loop.sh` and `window_loop.sh` moves a DONE
   on an open batch aside; `check-review` in `start_run.sh` and `check` in the review scripts refuse a review of an
   open batch).
-- Account: pick whichever account wastes no tokens before its reset; one account on SteveDesktop and one on
+- Account: pick whichever account wastes no tokens before its reset; one account on Guardian and one on
   Archmagi, or the same on both, as is easiest. `run.env HANSOLO_CLAUDE_CONFIG_DIR` sets it. Model per run is a
   free choice too (the scripts' Opus review and Fable builder are what was done, not a rule).
 

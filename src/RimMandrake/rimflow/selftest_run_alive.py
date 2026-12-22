@@ -306,7 +306,7 @@ def _a_run_on_another_host_is_not_gone():
                      ("no claude here", Systemd(procs=()))):
         got = look(rec, sd, now=NOW + 5000)
         check("a SteveDesktop run, %s: blind, names its host and where to read it, nothing lapsed or appended" % name,
-              got["act"] == "blind" and "gone" not in got["why"] and "SteveDesktop" in got["why"] and
+              got["act"] == "blind" and "gone" not in got["why"] and "Guardian" in got["why"] and
               "detached_helper.py status" in got["why"] and len(renewals(c)) == 1 and
               got["renewal"] == first["renewal"] and got["line"] == first["line"], got)
         check("a SteveDesktop run, %s: no local systemd or process probe" % name,
@@ -583,7 +583,7 @@ def t_the_beat_relays_host_ends():
     check("a non-dry beat calls run_host.relay_ends for another host and carries its line",
           seen == ["stevedesktop"] and "relay ends: stevedesktop: 1 new" in ok_text, (seen, ok_text))
     check("--dry skips run_host.relay_ends", not dry_seen and "relay ends:" not in dry_text, (dry_seen, dry_text))
-    check("a host that raises is said", "stevedesktop FAILED: OSError: boom" in text, text)
+    check("a host that raises is said", "Guardian FAILED: OSError: boom" in text, text)
 
 
 # ---- the lane look (RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD) -----------------------------------------------
@@ -838,7 +838,7 @@ def t_the_tick_line_shows_the_lane_reading():
                         runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "{}\n", ""))
     enote = RA.with_lane_notes(text, now=HAND_FIND, root=eroot)
     check("a missing job with a healthy host relay names that host",
-          enote.startswith(text + " [could not look:") and "SteveDesktop: none among its relayed jobs" in enote, enote)
+          enote.startswith(text + " [could not look:") and "Guardian: none among its relayed jobs" in enote, enote)
     check("a line with no lane unit is unchanged", RA.with_lane_notes("waiting on rm-detached-x", now=HAND_FIND, root=root)
           == "waiting on rm-detached-x")
     import maturation_autonomy as MA
@@ -898,7 +898,7 @@ def t_a_lane_hang_on_another_host_is_relayed_once():
     check("the hang makes exactly one NEEDS CONDUCTOR line on the machine with the Conductor log", len(told) == 1,
           lane_lines(log))
     check("the line is marked relayed from SteveDesktop and names the job, NO SIGN OF WORK and its evidence",
-          told and "relayed from SteveDesktop" in told[0] and LANE in told[0] and "NO SIGN OF WORK" in told[0]
+          told and "relayed from Guardian" in told[0] and LANE in told[0] and "NO SIGN OF WORK" in told[0]
           and "Windows pid 8064" in told[0], told)
     check("the beat's output says the line was written", "1 new NEEDS CONDUCTOR line" in text, text)
     check("the door is the host's ssh door, in its seat clone",
@@ -909,7 +909,7 @@ def t_a_lane_hang_on_another_host_is_relayed_once():
     check("later beats write no second line for the same job", len(told) == 1, lane_lines(log))
     note = RA.with_lane_notes("waiting on %s" % LANE, now=HAND_FIND + 600, root=here)
     check("the tick here carries the relayed reading, with its host and relay age",
-          "[on SteveDesktop, relayed " in note and " ago: " in note and "NO SIGN OF WORK" in note
+          "[on Guardian, relayed " in note and " ago: " in note and "NO SIGN OF WORK" in note
           and "Windows pid 8064" in note, note)
     keep = RA.read_lane(LANE, host)
     RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 900, runner=Ssh(host, HAND_FIND + 900), log=log, root=here)
@@ -947,7 +947,7 @@ def t_a_relay_failure_reads_could_not_relay():
     check("and writes no line", not lane_lines(log), lane_lines(log))
     note = RA.with_lane_notes("waiting on %s" % LANE, now=HAND_FIND, root=here)
     check("the tick then says it could not look, and names SteveDesktop", "[could not look:" in note and
-          "SteveDesktop" in note and "could not relay" in note, note)
+          "Guardian" in note and "could not relay" in note, note)
     badlog = os.path.join(here, "no_such_dir", "c.md")
     text = RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 300, runner=Ssh(host, HAND_FIND + 300), log=badlog,
                                root=here)
@@ -1099,7 +1099,7 @@ def t_a_frozen_lane_job_reads_frozen():
     #    (a) SteveDesktop has no authoritative freeze records; Archmagi's codex_lane.line_frozen owns it -> no alarm on either host
     sd_owners, sd_errs = RA.read_freeze_owners(root=None, me="stevedesktop")
     check("on SteveDesktop, read_freeze_owners reports that freeze records live on Archmagi",
-          sd_owners == {} and any("Archmagi" in e and "SteveDesktop" in e for e in sd_errs), (sd_owners, sd_errs))
+          sd_owners == {} and any("Archmagi" in e and "Guardian" in e for e in sd_errs), (sd_owners, sd_errs))
     rhost, rhere = lane_root("frozen_relay_host"), lane_root("frozen_relay_here")
     rhost_log = os.path.join(rhost, "conductor.md")
     rlane = Lane(freezer="frozen", freeze_owners=lambda: ({}, ["freeze records are held on Archmagi (not SteveDesktop)"]))
@@ -1117,7 +1117,7 @@ def t_a_frozen_lane_job_reads_frozen():
     check("relayed frozen unit owned by Archmagi's codex_lane.line_frozen reads FROZEN with owner and writes no NEEDS CONDUCTOR",
           rrel and rrel["reading"] == RA.FROZEN and "codex_lane.line_frozen" in rrel["why"]
           and not lane_lines(rhere_log) and "0 new NEEDS CONDUCTOR" in rtext
-          and "[on SteveDesktop, relayed " in rtick and "FROZEN:" in rtick and "codex_lane.line_frozen" in rtick,
+          and "[on Guardian, relayed " in rtick and "FROZEN:" in rtick and "codex_lane.line_frozen" in rtick,
           (rrel and rrel.get("why"), lane_lines(rhere_log), rtick))
 
     #    (b) Relayed frozen unit with NO freeze record on Archmagi -> Archmagi writes ONE NEEDS CONDUCTOR line, once
@@ -1127,7 +1127,7 @@ def t_a_frozen_lane_job_reads_frozen():
     RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 300, runner=Ssh(rhost, HAND_FIND + 300), log=ruhere_log, root=ruhere)
     rulines = [ln for ln in lane_lines(ruhere_log) if "NEEDS CONDUCTOR" in ln]
     check("relayed unowned frozen unit writes one NEEDS CONDUCTOR line on Archmagi once",
-          len(rulines) == 1 and "relayed from SteveDesktop" in rulines[0]
+          len(rulines) == 1 and "relayed from Guardian" in rulines[0]
           and "frozen, no freeze record names it" in rulines[0] and "NO SIGN OF WORK" not in rulines[0], rulines)
     rlane.freezer = "running"
     RA.lane_beat(now=HAND_FIND + 600, root=rhost, fx=rlane.fx(rhost_log))
@@ -1139,7 +1139,7 @@ def t_a_frozen_lane_job_reads_frozen():
     RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 1200, runner=Ssh(rhost, HAND_FIND + 1200), log=ruhere_log, root=ruhere)
     rulines2 = [ln for ln in lane_lines(ruhere_log) if "NEEDS CONDUCTOR" in ln]
     check("a second relayed unowned freeze stretch after thaw writes a second NEEDS CONDUCTOR line once",
-          len(rulines2) == 2 and "relayed from SteveDesktop" in rulines2[1]
+          len(rulines2) == 2 and "relayed from Guardian" in rulines2[1]
           and "frozen, no freeze record names it" in rulines2[1] and "NO SIGN OF WORK" not in rulines2[1], rulines2)
     rlane.freezer = "running"
     rthaw = HAND_FIND + 1500
@@ -1151,7 +1151,7 @@ def t_a_frozen_lane_job_reads_frozen():
     rulines3 = [ln for ln in lane_lines(ruhere_log) if "NEEDS CONDUCTOR" in ln]
     check("after thawing from a relayed unowned freeze, a relayed NO SIGN OF WORK hang still writes its own NEEDS CONDUCTOR line",
           rhang_got["reading"] == RA.NO_SIGN and len(rulines3) == 3
-          and "relayed from SteveDesktop" in rulines3[2] and "NO SIGN OF WORK" in rulines3[2],
+          and "relayed from Guardian" in rulines3[2] and "NO SIGN OF WORK" in rulines3[2],
           (rhang_got.get("reading"), rulines3))
 
 

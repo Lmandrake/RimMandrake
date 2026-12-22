@@ -100,7 +100,7 @@ def r_steve(root, now):
     _fresh(d.get("at"), now, "fault_state.json")
     if ph == "PASSIVE":     # fault_monitor.step returns at once while it is passive: STUCK cannot be reached
         raise CannotLook("the fault monitor is PASSIVE (advisory), so it never sets STUCK")
-    return (FIRES if ph == "STUCK" else CLEAR), "steve.fault_stuck", "SteveDesktop fault phase = %s" % ph
+    return (FIRES if ph == "STUCK" else CLEAR), "steve.fault_stuck", "Guardian fault phase = %s" % ph
 
 
 def r_switch_failed(root, now):
@@ -145,7 +145,7 @@ def r_fleet_stop(root, now):
 # name -> (class, reader, why)
 TRIGGERS = {
     "whea_severe": ("HARDWARE_FAILURE", r_whea, "a fatal hardware error is data at risk now"),
-    "steve_stuck": ("HARDWARE_FAILURE", r_steve, "a reboot no longer clears the SteveDesktop fault"),
+    "steve_stuck": ("HARDWARE_FAILURE", r_steve, "a reboot no longer clears the Guardian fault"),
     "disk_root": ("HARDWARE_FAILURE", r_disk("root"), "a write fails soon on a disk this full"),
     "disk_c": ("HARDWARE_FAILURE", r_disk("c"), "a write fails soon on a disk this full"),
     "disk_d": ("HARDWARE_FAILURE", r_disk("d"), "a write fails soon on a disk this full"),

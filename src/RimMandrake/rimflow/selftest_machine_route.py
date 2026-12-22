@@ -35,7 +35,7 @@ class Fake:
 
 def t_a_steve_run_is_told_the_route_to_archmagi():
     t = MR.machine_text("SteveDesktop")
-    assert "SteveDesktop" in t and "ssh mandrake@archmagi-wsl '<command>'" in t, t
+    assert "Guardian" in t and "ssh mandrake@archmagi-wsl '<command>'" in t, t
     assert "wsl.exe" not in t, "the Windows side of Archmagi refuses SteveDesktop's key"
     assert "not a reason to stop" in t and "use the route" in t, t
     assert not SPEND_RX.search(t), t

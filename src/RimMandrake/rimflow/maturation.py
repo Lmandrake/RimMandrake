@@ -2886,7 +2886,7 @@ def share_lines(mod, n, checks, game, beside):
 FREE_GAME_RULE = (
     "- **A fix that needs the live game takes it when it is free** (owner, 2026-11-20): there are several games, each "
     "with its own bridge holder: ArchBig (Steam's install on Archmagi), ArchSmall (its own install on "
-    "Archmagi), and Steve1 and Steve2 on SteveDesktop. Take any game whose bridge is free, ours, or stale by the "
+    "Archmagi), and Steve1 and Steve2 on Guardian. Take any game whose bridge is free, ours, or stale by the "
     "45-minute rule, with `python3 "
     "src/RimMandrake/rimflow/cli.py bridge take --idle-ok --for \"<what>\" --seat BENCH` and `./game --idle-ok --why "
     "\"<what>\" up`; for ArchSmall run `eval \"$(python3 src/RimMandrake/Utils/game_instance.py env ArchSmall)\"` first (a bare `RM_GAME_INSTANCE=b` does not reach a `python.exe` tool, which then drives ArchBig; deploy with `--instance ArchSmall`) and start it if "
@@ -2922,7 +2922,7 @@ LIVE_IN_RUN_RULE = (
     "run, and `python3 src/RimMandrake/rimflow/live_plan.py check %(mod)s` reads OK; (4) the live pass, only when `python3 "
     "src/RimMandrake/rimflow/report_cards.py live-gate %(mod)s` reads OPEN (the Offline build and Blind challenge cards "
     "complete and the plan landed; `maturation.py live-row` refuses a row before that).\n"
-    "- **The pass.** Read `python3 src/RimMandrake/rimflow/game_lock.py query all` (ArchBig, ArchSmall) and the SteveDesktop "
+    "- **The pass.** Read `python3 src/RimMandrake/rimflow/game_lock.py query all` (ArchBig, ArchSmall) and the Guardian "
     "test lane (Steve1, Steve2: `infrastructure/stevedesktop/RUNBOOK.md`). When any game is free, take it at once (the "
     "free game rule below), deploy every repo mod of its small list once (`python3 src/RimMandrake/Utils/small_list.py "
     "show %(mod)s` prints the tier and its mods; " + LIST_DEPLOY % {"mod": "%(mod)s"} + "), and run every scenario of "
@@ -4277,12 +4277,14 @@ def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=sub
                 "machine that launched you, so it is not resumed. The ledger packet is your memory.\n\n" % (
                     mod, unresumed)) + text
     if far and f.get("stage") == "in_game":
-        if host and host.strip().lower() != far[0]:
+        import game_names as GN
+        if host and (GN.machine_key(host) or host) != far[0]:
             return 2, "REFUSED: an in-game visit on %s starts on its machine %s, never on %s" % (
-                _gn(game), far[0], host), None
+                _gn(game), GN.show_machine(far[0]), GN.show_machine(host)), None
         host = far[0]
     elif host and f.get("stage") == "in_game":
-        return 2, "REFUSED: an in-game visit drives a game of this machine; it never starts on %s" % host, None
+        import game_names as GN
+        return 2, "REFUSED: an in-game visit drives a game of this machine; it never starts on %s" % GN.show_machine(host), None
     path = os.path.join(brief_dir(), "%s-%d.md" % (mod, int(now_ts())))
     place, kept = None, []
     if host:
@@ -4300,8 +4302,9 @@ def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=sub
     text, sealed = seal_steward(text, path, expect=f.get("stage") == "blind_challenge", place=place)
     if text is None:
         return 2, sealed, None
+    import game_names
     kept = ("stage_host: the run starts on this machine: its sealed section could not be written on %s (%s)\n" % (
-        host, kept[0])) if kept else ""
+        game_names.show_machine(host), kept[0])) if kept else ""
     host = None if kept else host
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
@@ -8061,7 +8064,7 @@ def ingame_debts(root, mod, tt=None):
 UNRUN_FILE = INGAME_DIR + "/unrun.jsonl"
 
 
-STEVE_NOT_READ = "Steve1, Steve2: through the SteveDesktop test lane, not read from here"
+STEVE_NOT_READ = "Steve1, Steve2: through the Guardian test lane, not read from here"
 
 
 def games_now():
@@ -9023,7 +9026,7 @@ def steve_mod_off():
     RIMMANDRAKE_SEND_PIPELINE_TICKETS_TO_STEVEDESKTOP_FIRST_IT_SAT_IDLE."""
     import host_work_switch as HWS
     if HWS.switched("SteveDesktop"):
-        return ("the host work switch puts SteveDesktop on pipeline work only, so testq refuses a mod's checks job "
+        return ("the host work switch puts Guardian on pipeline work only, so testq refuses a mod's checks job "
                 "(python3 src/RimMandrake/rimflow/host_work_switch.py show)")
     stop = os.path.join(os.environ.get("TESTQ_QUEUE", "/mnt/d/ClaudeWork/rimmandrake/testq"), "fill.stop")
     if os.path.exists(stop):
@@ -9069,14 +9072,14 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
          "advance it yourself." % (ver, mod, n), "",
          "## Where it runs", "",
          "The spec (§4 Stage 6, \"Which game runs what\"; his card of 2026-11-14, 18a): either game may give a bar's "
-         "scripted verdict; exploring and screenshots run on the game you drive. SteveDesktop's queue runs what a stage-6 entry's "
+         "scripted verdict; exploring and screenshots run on the game you drive. Guardian's queue runs what a stage-6 entry's "
          "`testq` block names (modcheck chains, or the check's own script: `testq.py submit --checks`), unless the host "
-         "work switch puts SteveDesktop on pipeline work only or testq's fill.stop stops the feed "
+         "work switch puts Guardian on pipeline work only or testq's fill.stop stops the feed "
          "(`src/RimMandrake/Utils/testq/pipeline_admit.py` also refuses a mod on his hold): %s." % (
-             "%d of %d of this mod's checks carry one (%s), but SteveDesktop takes none of them now: %s; run them all "
+             "%d of %d of this mod's checks carry one (%s), but Guardian takes none of them now: %s; run them all "
              "here" % (len(f.get("testq") or []), len(checks), ", ".join(f["testq"]), off)
              if f.get("testq") and off else
-             "%d of %d of this mod's checks carry one (%s); queue those with `testq.py submit` if SteveDesktop is "
+             "%d of %d of this mod's checks carry one (%s); queue those with `testq.py submit` if Guardian is "
              "free, and run the rest here" % (len(f.get("testq") or []), len(checks), ", ".join(f["testq"]))
              if f.get("testq") else "none of this mod's %d checks carries one, so this visit runs them all on your "
              "game, through its bridge" % len(checks)), "",

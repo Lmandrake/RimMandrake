@@ -12,6 +12,7 @@ import time
 from unittest.mock import patch
 
 import codex_lane as CL
+import game_names
 import handoff_record as HR
 import list_dispatch as LD
 import maturation_now as MN
@@ -69,7 +70,7 @@ def t_whole_send_uses_measured_room_and_ticket_order():
         reply = CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True)
         assert reply["decision"] == "queued" and reply["host"] == WR.STEVE, reply
         assert "confirms pickup" in reply["why"], reply
-        assert "SteveDesktop has room" in reply["why"], reply
+        assert "Guardian has room" in reply["why"], reply
         [(host, packet)] = calls
         assert host == WR.STEVE and packet["direct"] and packet["effect"] == item["effect"]
 
@@ -240,7 +241,7 @@ def t_whole_jobs_appear_in_work_in_hand():
         graph = MT.block(d)
         assert f"Codex on Archmagi · {ITEM}" in graph
         assert f"Gemini on Archmagi · {ITEM}_TWO" in graph
-        assert "SteveDesktop" in graph and "SSH unreadable" in graph
+        assert "Guardian" in graph and "SSH unreadable" in graph
         cards = MNM.machines_html(MNM.machines(d, now))
         assert f"Codex whole job · {ITEM}" in cards and f"Gemini whole job · {ITEM}_TWO" in cards
 
@@ -362,7 +363,7 @@ def t_routed_ends_wake_the_conductor_once():
                     r"^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z — NEEDS CONDUCTOR", row)
                     and "restart:BENCH" not in row]
                 assert len(wake) == 1, (host, state, wake)
-                assert all(word in wake[0] for word in (ITEM, host, state, location, unit)), wake
+                assert all(word in wake[0] for word in (ITEM, game_names.show_machine(host), state, location, unit)), wake
 
 
 def t_routed_end_retries_an_unwritable_log():
@@ -1284,7 +1285,7 @@ def t_an_unread_remote_end_never_uses_a_local_result():
                 ended = WJ.record_end(ITEM, rec, {}, {}, NOW, path=root / "conductor.log")
             text = (root / "conductor.log").read_text()
             assert "WRONG HOST RESULT" not in text and "RESULT FORM: NOT READ" in text, text
-            assert "SteveDesktop" in text and str(failure) in text, text
+            assert "Guardian" in text and str(failure) in text, text
             assert ended["handoff"]["result_fields"]["STATUS"] == "COULD NOT LOOK", ended
 
 

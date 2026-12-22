@@ -43,7 +43,7 @@
 
 ## Job kind: marked tickets
 
-- Take only tickets the Conductor marked for the Work Desktop Gemini worker (`rimflow provider <ID> --to gemini`). From Work Desktop you cannot see the Archmagi control store, the user's pauses, or live jobs on Archmagi and SteveDesktop.
+- Take only tickets the Conductor marked for the Work Desktop Gemini worker (`rimflow provider <ID> --to gemini`). From Work Desktop you cannot see the Archmagi control store, the user's pauses, or live jobs on Archmagi and Guardian.
 - Worker plan: `design/specs/2026-12-01-work-desktop-gemini-worker/plan.md`. Boundary page: `design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md`.
 - Take as input only open ledger tickets with `provider == "gemini"`, `needs == "offline"`, an outcome check (`effect`), and no active claim in `infrastructure/state/gemini_worker/claims.jsonl`. Inspect them with `python3 src/RimMandrake/rimflow/gemini_worker.py select`.
 - Land the `take` line in `infrastructure/state/gemini_worker/claims.jsonl` before you start work. On a push race, sync, reread `claims.jsonl`, and take the next eligible ticket.

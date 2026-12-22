@@ -48,7 +48,7 @@ The evidence behind these lines, and the old lines that are no longer true, are 
 - An extractor that reads only bundles still leaves every vanilla item blank. The blank looks like a bug in your
   resolver (the code that turns a texPath into a file). The actual cause is a missing source.
 - ⛔ **The game's art (`Assets.zip`, `resources.assets` on 1.6) exists only where the game is installed: the Windows
-  machines, Archmagi and SteveDesktop.**
+  machines, Archmagi and Guardian.**
   The Laptop has no RimWorld install. So **any question of the form "what does vanilla do?" cannot be answered from
   there**. Do not answer such a question from a mod instead.
 - **Say which you measured.** Donor art (the art of the mods that our content came from) is a legitimate corpus. Donor

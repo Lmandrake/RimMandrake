@@ -230,7 +230,7 @@ def t_status_reads_a_remote_run_from_its_host():
     finally:
         DH.all_records = keep
     line = out.splitlines()[0]
-    assert "DEAD" not in line and "running" in line and "SteveDesktop" in line, line
+    assert "DEAD" not in line and "running" in line and "Guardian" in line, line
     assert "COULD NOT LOOK" in unknown and "running" not in unknown, unknown
 
 
@@ -379,7 +379,7 @@ def t_host_ends_reach_the_conductor_log():
         assert sum("rm-new" in ln for ln in lines) == 1, lines
         assert sum("rm-seen" in ln for ln in lines) == 1, "a unit with a line gets no second one: %r" % lines
         old = [ln for ln in lines if "DETACHED RUN ENDED: rm-old on " in ln][0]
-        for want in ("IT_OLD", "SteveDesktop", "success", "1,234", "did the old thing", "rimflow show IT_OLD"):
+        for want in ("IT_OLD", "Guardian", "success", "1,234", "did the old thing", "rimflow show IT_OLD"):
             assert want in old, (want, old)
         assert "the host's own words" in [ln for ln in lines if "rm-new" in ln][0]
         assert ".local/bin" in host.calls[0][-1] and R.HOSTS["stevedesktop"] in host.calls[0]
@@ -436,7 +436,7 @@ def t_host_end_wakes_the_conductor_here_once():
         assert "rm-stale" in logged, "an end too old to wake still gets its log line"
         rec = json.load(open(os.path.join(pend, "rm-a.json")))
         shown = RW.render([rec], state_block="")
-        assert whole in shown and "SteveDesktop" in shown and "close IT_A" in shown, shown[:600]
+        assert whole in shown and "Guardian" in shown and "close IT_A" in shown, shown[:600]
         assert "COULD NOT LOOK" not in shown, shown[:600]
         os.remove(os.path.join(pend, "rm-a.json"))      # the window took it
         rc, text = R.relay_ends("SteveDesktop", now=now, runner=host, log_path=log, waker=waker)
@@ -447,7 +447,7 @@ def t_host_end_wakes_the_conductor_here_once():
         rc, text = R.relay_ends("SteveDesktop", now=now, runner=blind, log_path=log, waker=waker)
         assert rc == 0 and os.listdir(pend) == ["rm-b.json"], (text, os.listdir(pend))
         shown = RW.render([json.load(open(os.path.join(pend, "rm-b.json")))], state_block="")
-        assert "COULD NOT LOOK" in shown and "SteveDesktop:/h/rm-a.out.json" in shown, shown[:600]
+        assert "COULD NOT LOOK" in shown and "Guardian:/h/rm-a.out.json" in shown, shown[:600]
 
 
 def _one_run_world(recs):
@@ -526,7 +526,7 @@ def t_one_item_one_live_run_across_machines():
             rc, text = DH.launch("BENCH", item, "brief", "opus", None, 100, now=now, runner=run, known={item}, clone=clone)
         except Started:
             rc, text = 0, "the second run started"
-        assert rc == 2 and DH.ONE_RUN in text and there["unit"] in text and "SteveDesktop" in text, (rc, text)
+        assert rc == 2 and DH.ONE_RUN in text and there["unit"] in text and "Guardian" in text, (rc, text)
         try:    # (c) another item: nothing holds it, and the launch reaches its record
             rc, text = DH.launch("BENCH", "SOME_OTHER_ITEM", "brief", "opus", None, 100, now=now, runner=run,
                                  known={"SOME_OTHER_ITEM"}, clone=clone)
@@ -575,17 +575,17 @@ def t_a_scope_stop_reaches_each_host_run(_hostname):
         assert ran and R.HOSTS["stevedesktop"] in ran[0], "no host stop was sent: %r" % (lines,)
         assert "./pipe stop item:X --kill" in cmd and "RM_STOP_HERE=1" in cmd and "his order" in cmd, cmd
         text = "\n".join(lines)
-        assert "SteveDesktop" in text and U in text, "the run that the host stop reached is not named: %s" % text
+        assert "Guardian" in text and U in text, "the run that the host stop reached is not named: %s" % text
         assert code == control.OK, (code, text)
         del ran[:]
         control.HOST_RUNNER = host_down
         code, lines = control.cmd_stop(o("item:X"))
         text = "\n".join(lines)
-        assert "SteveDesktop" in text and "COULD NOT LOOK" in text and code != control.OK, (code, text)
+        assert "Guardian" in text and "COULD NOT LOOK" in text and code != control.OK, (code, text)
         del ran[:]
         control.HOST_RUNNER = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "", "")
         code, lines = control.cmd_stop(o("item:SILENT"))
-        assert code != control.OK and "SteveDesktop: COULD NOT LOOK" in "\n".join(lines), lines
+        assert code != control.OK and "Guardian: COULD NOT LOOK" in "\n".join(lines), lines
         control.HOST_RUNNER = lambda argv, **kw: subprocess.CompletedProcess(argv, 1, "SURVIVED: pids [1]", "")
         code, lines = control.cmd_stop(o("item:FAIL"))
         text = "\n".join(lines)
@@ -596,7 +596,7 @@ def t_a_scope_stop_reaches_each_host_run(_hostname):
         del ran[:]
         control.HOST_RUNNER = host_ok
         code, lines = control.cmd_stop(o("item:RETRY", idem="retry-stop"))
-        assert code == control.OK and ran and "SteveDesktop" in "\n".join(lines), lines
+        assert code == control.OK and ran and "Guardian" in "\n".join(lines), lines
         assert "--idem=retry-stop" in ran[0][-1] and "--kill" in ran[0][-1] and "--end" not in ran[0][-1], ran
         del ran[:]
         control.switch("item:RETRY", False, "the owner lifted the stop")
@@ -831,7 +831,7 @@ def t_a_refused_remote_launch_leaves_the_item_free():
             rc = DH.launch_on_host(args, "fixture brief", {"RM_ATTEMPT_ID": "refused"}, host, lambda *a: GOOD)
 
         shown = DH.status(show_all=True, runner=host)
-        assert "running on SteveDesktop" not in " ".join(shown.split()), shown
+        assert "running on Guardian" not in " ".join(shown.split()), shown
         assert not DH.item_holders(item, runner=host), "a refused launch still holds the item"
         assert rc == 2 and refusal in out.getvalue(), (rc, out.getvalue())
 

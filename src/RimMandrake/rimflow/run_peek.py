@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import game_names  # noqa: E402
 
 ITEM = "RIMMANDRAKE_PEEK_AT_LIVE_MOD_RUNS_HE_SAID_IT_IS_THE_CONDUCTORS_JOB"
 LINE = "RIMMANDRAKE_LONG_ON_ONE_CHECK_PAUSES_THE_RUN_AT_AN"     # the per_ruling of the pause's control acts
@@ -259,7 +260,7 @@ def peek_run(rec, now, projects=None, repo=REPO, mod=None):
     row = {"unit": rec.get("unit"), "mod": mod or RA.mod_of(rec), "item": rec.get("item"), "at": rec.get("at")}
     door = run_host.door(rec.get("host"))
     if door and run_host._norm(rec.get("host")) != socket.gethostname().strip().lower():
-        row["blind"] = "could not look: it runs on %s; its transcript is there" % rec.get("host")
+        row["blind"] = "could not look: it runs on %s; its transcript is there" % game_names.show_machine(rec.get("host"))
         return row
     try:
         ids = check_ids(rec.get("clone"), row["mod"], repo)
@@ -420,7 +421,7 @@ def pause(row, check, secs, now, p=None, done=None):
 
 def pause_text(pz):
     alarm = "%s:%s" % (pz["unit"], pz["check"])
-    where = " on %s" % pz["host"] if pz.get("host") else ""
+    where = " on %s" % game_names.show_machine(pz["host"]) if pz.get("host") else ""
     if pz.get("state") == "paused":
         return ("PAUSED: the run has a stop order at an easy spot (act %s) and %s; no launcher starts this work again "
                 "until you decide%s: `%s`" % (pz.get("stop_act"), "its item %s is held (act %s)" % (

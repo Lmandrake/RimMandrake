@@ -286,7 +286,7 @@ def steve_day(src, ledger, d0, d1, now):
     if src.get("why"):
         out = _unmeasured_machine(src["why"])
     elif not src.get("commissioned") or src["commissioned"] >= min(d1, now):
-        out = _unmeasured_machine("SteveDesktop not commissioned yet in this window (no testq job before it)")
+        out = _unmeasured_machine("Guardian not commissioned yet in this window (no testq job before it)")
     else:
         out = None
     if out is not None:

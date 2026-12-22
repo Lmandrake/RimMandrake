@@ -69,7 +69,7 @@ python3 src/RimMandrake/rimflow/game_lock.py release ArchBig
   lock is `archmagi`, the default.
 - **ArchSmall** is its own install on Archmagi (`D:\ClaudeWork\rimmandrake\instances\b\game`). Its bridge port is 5175.
   Its lock is `archmagi.b`.
-- **Steve1**, **Steve2** and **Steve3** are the SteveDesktop games. Those three games take work through `infrastructure/stevedesktop/RUNBOOK.md`.
+- **Steve1**, **Steve2** and **Steve3** are the Guardian games. Those three games take work through `infrastructure/stevedesktop/RUNBOOK.md`.
 - To drive ArchSmall, first run `eval "$(python3 src/RimMandrake/Utils/game_instance.py env ArchSmall)"`. The bridge
   client, `game_paths` and the driver lock all follow that command. Name ArchSmall in the claim too
   (`game_lock.py claim ArchSmall`, or `--host ArchSmall` for `rimflow bridge`).
@@ -483,7 +483,7 @@ Two standing rules, both learned painfully:
 
 ## 8. Speed
 
-**Telemetry first.** Before you measure the bridge again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+**Telemetry first.** Before you measure the bridge again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on Guardian):
 `src/RimMandrake/Utils/telemetry/telemetry bridge --since 1h --game <Game>` (calls by tool, p50/p99/max, failures).
 
 **Cost tracks CALL COUNT, not cell count.** That one sentence is the whole

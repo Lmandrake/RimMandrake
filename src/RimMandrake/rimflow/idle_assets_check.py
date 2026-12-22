@@ -298,7 +298,7 @@ def findings(src, now):
     if lane is not None:
         machine = (lane.get("machines") or {}).get("SteveDesktop")
         if machine:
-            asset_lines.append("SteveDesktop lane room: %s of %s lane slots live" % (
+            asset_lines.append("Guardian lane room: %s of %s lane slots live" % (
                 machine.get("live"), machine.get("max_live")))
     idle = "; ".join(asset_lines) or "none read as idle"
 

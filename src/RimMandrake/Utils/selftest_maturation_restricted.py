@@ -175,7 +175,7 @@ def t_a_planted_restriction_of_each_source_is_one_line():
             % (len(sec["lines"]), len(R.SOURCES)))
         for needle in ("Every pipeline run is switched off", "Mod Beta is held by the owner", "Game ArchBig is under his OWNER hold",
                        "Code review tickets do not start", "The ticket lane (the Workshop Pipeline) is switched off",
-                       "Archmagi starts no lane run", "SteveDesktop takes pipeline work only", "The whole fleet is stopped",
+                       "Archmagi starts no lane run", "Guardian takes pipeline work only", "The whole fleet is stopped",
                        "Raid tests do not start", "1 timer stopped: rm-ops-watch.timer",
                        "The Dispatcher starts no scheduled Conductor run", "The Dispatcher stops everything",
                        "Stages 4 and 5 (the blind challenge) launch nothing", "(2 BLOCKS tickets)"):

@@ -25,11 +25,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import game_names as GN
 import host_work_switch as HWS
 
 NAME = "machine_closed.machines"
 STEP = "machine-closed"
-MACHINE = "SteveDesktop"
+MACHINE = "SteveDesktop"                # the stored name (a row's `machine`)
+SHOWN = GN.show_machine(MACHINE)        # the name a line prints
 # The words that make a refusal read as a wait (maturation_autonomy.WAIT_REFUSAL carries the same words).
 CLOSED_MARK = "is closed to new launches by"
 LIFT = "python3 src/RimMandrake/rimflow/machine_closed.py open %s --said \"<his words>\""
@@ -37,7 +39,7 @@ LIFT = "python3 src/RimMandrake/rimflow/machine_closed.py open %s --said \"<his 
 
 def text(row):
     """-> the one wording of a closed machine: the machine, who said it, why, when it ends and the lift. A wait."""
-    m = row["machine"]
+    m = GN.show_machine(row["machine"])
     if row.get("said"):
         who = "the user (%s: \"%s\")" % (row.get("date"), row["said"])
     else:
@@ -49,7 +51,7 @@ def text(row):
 
 def _unreadable_text(cause):
     return ("%s %s the hold (COULD NOT LOOK: %s): a hold that cannot be read is read as closed; repair the control store"
-            % (MACHINE, CLOSED_MARK, " ".join(str(cause).split())[:300]))  # cut-ok: a wait line; the cause is in the store's own error
+            % (SHOWN, CLOSED_MARK, " ".join(str(cause).split())[:300]))  # cut-ok: a wait line; the cause is in the store's own error
 
 
 def rows(p=None):
@@ -98,7 +100,7 @@ def slots_line(p=None):
     if slots(p) != 0:
         return None
     return ("%s takes no new Claude run: %s is 0 while the machine is not closed (a closure by hand that the lift did "
-            "not undo); put it back: ./pipe set %s %d --why \"...\"" % (MACHINE, SLOTS, SLOTS, SLOTS_USUAL))
+            "not undo); put it back: ./pipe set %s %d --why \"...\"" % (SHOWN, SLOTS, SLOTS, SLOTS_USUAL))
 
 
 def show_lines(p=None):
@@ -128,7 +130,7 @@ def _current(p):
 
 def _machine(name):
     if HWS.host_key(name) != "stevedesktop":
-        raise ValueError("only %s can be closed (the Workshop lane starts its Archmagi tickets without the router)" % MACHINE)
+        raise ValueError("only %s can be closed (the Workshop lane starts its Archmagi tickets without the router)" % SHOWN)
     return MACHINE
 
 
@@ -157,7 +159,7 @@ def lift(machine, said=None, per_ruling=None, why=None, p=None, env=None):
     cur = _current(p)
     gone = [r for r in cur if r["machine"] == m]
     if not gone:
-        raise KeyError("%s is not closed" % m)
+        raise KeyError("%s is not closed" % GN.show_machine(m))
     _set([r for r in cur if r["machine"] != m], said, why or "", p,
          "machine_closed open %s: %s" % (m, (said or "").strip()))
     if slots(p) == 0:               # the second switch of the same closure: the lift opens it too
@@ -204,7 +206,7 @@ def main(argv=None):
     except (ValueError, KeyError, C.Refused) as e:
         print("REFUSED: %s" % (e.args[0] if e.args else e))
         return 1
-    print("%s %s" % ("CLOSED" if o.verb == "close" else "OPENED", row["machine"]))
+    print("%s %s" % ("CLOSED" if o.verb == "close" else "OPENED", GN.show_machine(row["machine"])))
     print("written to the control store (binds at once)")
     return 0
 

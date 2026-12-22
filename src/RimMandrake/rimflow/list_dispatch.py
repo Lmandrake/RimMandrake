@@ -118,6 +118,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 import failure_class as FC  # noqa: E402
 from enomem_read import read_json  # noqa: E402
 from form_fault import FORM_HEAD  # noqa: E402
+from game_names import show_machine as _shown  # noqa: E402
 import new_machinery_review as NMR  # noqa: E402
 from kind_bundles import ledger_stamp  # noqa: E402
 import start_check as SC  # noqa: E402
@@ -482,13 +483,13 @@ def switch_refuses(host, it):
         return None
     mw = it.get("mod_work") or {}
     if mw.get("unreadable"):
-        return "%s: its mod could not be read (%s), and %s" % (host, mw["unreadable"], sw)
+        return "%s: its mod could not be read (%s), and %s" % (_shown(host), mw["unreadable"], sw)
     if mw.get("mod") or it.get("mod"):
-        return "%s takes no mod work (%s): %s" % (host, mw.get("mod") or it.get("mod"), sw)
+        return "%s takes no mod work (%s): %s" % (_shown(host), mw.get("mod") or it.get("mod"), sw)
     if str(it.get("home") or "").startswith("game:"):    # a game home's tickets build or fix mods, not the pipeline
-        return "%s takes no game work (%s): %s" % (host, it["home"], sw)
+        return "%s takes no game work (%s): %s" % (_shown(host), it["home"], sw)
     if mw.get("names"):     # a mod's files beside a design doc: may build that mod (measured 2026-11-27, crown shadows)
-        return "%s takes no ticket that names a mod's files (%s): %s" % (host, ", ".join(mw["names"]), sw)
+        return "%s takes no ticket that names a mod's files (%s): %s" % (_shown(host), ", ".join(mw["names"]), sw)
     return None
 
 
@@ -507,19 +508,19 @@ def host_room(cfg, hosts, new=0):
         floor = hc.get("min_left_pct")  # old caller fixtures and explicit earlier configurations
         placed = new.get(name, 0) if isinstance(new, dict) else int(new or 0)
         if f.get("live") is None:
-            whys.append("%s: its live lane runs could not be read" % name)
+            whys.append("%s: its live lane runs could not be read" % _shown(name))
         elif f["live"] + placed >= most:
-            whys.append("%s: %d live and %d placed this tick, its max_live is %d" % (name, f["live"], placed, most))
+            whys.append("%s: %d live and %d placed this tick, its max_live is %d" % (_shown(name), f["live"], placed, most))
         elif f.get("left") is None:
-            whys.append("%s: what is left on its account could not be read (%s)" % (name, f.get("left_why") or "no reading"))
+            whys.append("%s: what is left on its account could not be read (%s)" % (_shown(name), f.get("left_why") or "no reading"))
         elif floor is not None and float(f["left"]) <= float(floor):
-            whys.append("%s: its account has %g%% of the week left, the line is %g%%" % (name, f["left"], floor))
+            whys.append("%s: its account has %g%% of the week left, the line is %g%%" % (_shown(name), f["left"], floor))
         elif "gate" in f and f["gate"] is not True:
             whys.append("%s: its own account gate %s (%s)" % (
-                name, "refuses a new run" if f["gate"] is False else "could not be read", f.get("gate_why") or "no line"))
+                _shown(name), "refuses a new run" if f["gate"] is False else "could not be read", f.get("gate_why") or "no line"))
         elif isinstance(f.get("pool_more"), int) and placed >= f["pool_more"]:
             whys.append("%s: its disk holds %d more helper clone(s) and %d were placed this tick (%s)"
-                        % (name, f["pool_more"], placed, f.get("pool_why") or "its clone room"))
+                        % (_shown(name), f["pool_more"], placed, f.get("pool_why") or "its clone room"))
         else:
             return name, None
     return None, "; ".join(whys) or "no host is configured"
@@ -598,22 +599,22 @@ def pool_room(host, runner=subprocess.run):
     import time_budget
     target = run_host.door(host)
     if not target:
-        return PR.could_not_look("no ssh door to %s" % host)
+        return PR.could_not_look("no ssh door to %s" % _shown(host))
     try:
         r = runner(run_host._ssh(target, "cd %s/src/RimMandrake/Utils && python3 -" % run_host.BENCH), input=ROOM_PROBE,
                    capture_output=True, text=True, timeout=time_budget.CALL_S)
         if r.returncode:
-            return PR.could_not_look("reading the clone room on %s exited %s" % (host, r.returncode))
+            return PR.could_not_look("reading the clone room on %s exited %s" % (_shown(host), r.returncode))
         rec = json.loads(r.stdout)
     except Exception as e:  # noqa: BLE001
-        return PR.could_not_look("the clone room on %s: %s: %s" % (host, type(e).__name__, e))
+        return PR.could_not_look("the clone room on %s: %s: %s" % (_shown(host), type(e).__name__, e))
     timer = rec.get("timer") if isinstance(rec.get("timer"), dict) else {}
     if "refusal" in rec:
         size = timer.get("new_clone_gb")
 
         def room(key):
             if rec.get("refusal" + key):
-                return 0, "%s, read now: %s" % (host, rec["refusal" + key])
+                return 0, "%s, read now: %s" % (_shown(host), rec["refusal" + key])
             margin = rec.get("margin_bytes" + key)
             ok = isinstance(size, (int, float)) and size > 0 and isinstance(margin, (int, float)) and margin >= 0
             return (1 + int(margin // (size * 1e9)) if ok else 1), None
@@ -627,7 +628,7 @@ def pool_room(host, runner=subprocess.run):
         return PR.value({"more": more, "why": "rm-pool-room.timer's count (the fresh reading failed: %s)"
                                               % (rec.get("fresh_error") or "no reading")})
     return PR.could_not_look("the clone room on %s: %s; pool_room.json: %s" % (
-        host, rec.get("fresh_error") or "no fresh reading", rec.get("timer_error") or timer.get("verdict")))
+        _shown(host), rec.get("fresh_error") or "no fresh reading", rec.get("timer_error") or timer.get("verdict")))
 
 
 def host_load(host, runner=subprocess.run):
@@ -640,19 +641,19 @@ def host_load(host, runner=subprocess.run):
 
     target = run_host.door(host)
     if not target:
-        return PR.could_not_look("no ssh door to %s" % host)
+        return PR.could_not_look("no ssh door to %s" % _shown(host))
     try:
         r = runner(run_host._ssh(target, machine_line.REMOTE_CMD), stdin=subprocess.DEVNULL,
                    capture_output=True, text=True, timeout=time_budget.CALL_S)
     except (OSError, subprocess.SubprocessError) as e:
-        return PR.could_not_look("reading machine load on %s: %s: %s" % (host, type(e).__name__, e))
+        return PR.could_not_look("reading machine load on %s: %s: %s" % (_shown(host), type(e).__name__, e))
     if r.returncode:
         detail = ((r.stderr or "") + (r.stdout or "")).strip()
         return PR.could_not_look("reading machine load on %s exited %s%s" % (
-            host, r.returncode, (": " + detail) if detail else ""))
+            _shown(host), r.returncode, (": " + detail) if detail else ""))
     measured = machine_line.parse(r.stdout)
     if "could_not_look" in measured:
-        return PR.could_not_look("machine load on %s: %s" % (host, measured["could_not_look"]))
+        return PR.could_not_look("machine load on %s: %s" % (_shown(host), measured["could_not_look"]))
     return PR.value({"load": max(measured["load1"], measured["load5"]), "cores": measured["cores"]})
 
 
@@ -1617,7 +1618,7 @@ def _routed_bundle_brief(bundle, items, route):
     members = bundle["members"]
     sys_name = bundle.get("system") or "work bundle"
     lines = ["Work bundle for %s (%d members), routed to %s on %s." % (
-        sys_name, len(members), route.get("provider"), route.get("machine") or "Archmagi")]
+        sys_name, len(members), route.get("provider"), _shown(route.get("machine") or "Archmagi"))]
     lines.append("Work every member in this bundle and close each one whose outcome check holds:")
     for m in members:
         it = (items or {}).get(m) or {}
@@ -1661,7 +1662,7 @@ def router_check(routes, iid):
             return "router_waits", "the router's plan named an unknown model or effort: %s" % err
     if r["provider"] == "Claude":
         return None, "the router's plan: Claude: %s" % r["why"]
-    return "router_send", "the router's plan: %s on %s: %s" % (r["provider"], r.get("machine") or "Archmagi", r["why"])
+    return "router_send", "the router's plan: %s on %s: %s" % (r["provider"], _shown(r.get("machine") or "Archmagi"), r["why"])
 
 
 def lane_hold(iid, it, takes=None):
@@ -1744,7 +1745,7 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
             continue
         full = gemini_slots_full(cst, route.get("machine"), fx) if provider == "gemini" else None
         if full:
-            row.update(decision="router_waits", why="%s; %s on %s" % (row["why"], full, route.get("machine") or "Archmagi"))
+            row.update(decision="router_waits", why="%s; %s on %s" % (row["why"], full, _shown(route.get("machine") or "Archmagi")))
             bundle_wait_rows(row, rows)
             continue
         b = row.get("bundle")
@@ -3034,7 +3035,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["why"] = "%s; past the chain stop (depth %s) by the clear of %s: %s" % (
                 row.get("why", ""), it.get("depth"), pac(grant.get("at")), _one(grant.get("why"), 160))
         if host:
-            row["why"] = "%s; on %s: the host goes first and has room" % (row.get("why", ""), host)
+            row["why"] = "%s; on %s: the host goes first and has room" % (row.get("why", ""), _shown(host))
         elif hwhy:
             row["why"] = "%s; on Archmagi: %s" % (row.get("why", ""), hwhy)
         if ocnl:
@@ -3206,7 +3207,7 @@ def onboard_step(cfg, rows, launches, ob, live, room, router_routes=None):
                 continue
             lead = {"item": mem[0], "decision": "launch", "kind": "work", "model": bmodel, "cap": cap, "run_n": 1,
                     "bundle": dict({"system": s, "members": mem}, **({"host": host} if host else {})),
-                    "why": "Work bundle of %s: %d old ticket(s); on %s" % (s, len(mem), host or "Archmagi")}
+                    "why": "Work bundle of %s: %d old ticket(s); on %s" % (s, len(mem), _shown(host or "Archmagi"))}
             if host:
                 lead["host"] = host
             rows.append(lead)
@@ -3215,7 +3216,7 @@ def onboard_step(cfg, rows, launches, ob, live, room, router_routes=None):
                         "host": lead["bundle"].get("host")})
     left = {s: dict(h["left_out"]) for s, h in homes.items() if h.get("left_out")}
     head = "; ".join("%s (%d member(s), led by %s%s)" % (x["system"], len(x["members"]), x["lead"],
-                                                       ", on %s" % x["host"] if x["host"] else "") for x in started)
+                                                       ", on %s" % _shown(x["host"]) if x["host"] else "") for x in started)
     nots = "; ".join("%s: %s" % kv for kv in list(no.items())[:6])
     rows.append({"item": "-onboard", "decision": "onboard",
                  "why": "Work bundles taking old tickets: %s | not started: %d home(s)%s" % (
@@ -5058,7 +5059,7 @@ def lane_cause_brief_text(iid, it, row):
 
 Title: {title}
 
-This ticket names the cause of a SteveDesktop test-lane stop that has now come back. The steward blocks the ticket while the
+This ticket names the cause of a Guardian test-lane stop that has now come back. The steward blocks the ticket while the
 lane is healthy and lifts the block when the cause returns, so no run looked for the cause between incidents. The ticket
 lane offers this one run now, between incidents, while the lane is healthy. The ticket has no outcome check.
 
@@ -6101,7 +6102,7 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
         if r is not row and r["item"] in (rec.get("left_out") or {}):
             if b.get("host"):
                 r.update(decision="host_left_out", why="the sort on %s left it out of the bundle: %s" % (
-                    b["host"], rec["left_out"][r["item"]]))
+                    _shown(b["host"]), rec["left_out"][r["item"]]))
             else:       # work_bundle.run_holds: a live run of its own (a hand launch) took it first
                 r.update(decision="live", why="left out of the bundle: %s" % rec["left_out"][r["item"]])
     if rc == 3:         # the host launched nothing and said why (its own live bundle, its sort closed all, a refusal)
@@ -6133,7 +6134,7 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
         gone = (rec.get("left_out") or {}).get(row["item"]) if not b.get("host") else None
         row.update(decision="launched", unit=unit, model=model, bundle_id=rec["id"],
                    why="work bundle %s of %s: %d member(s), %s%s%s" % (
-                       rec["id"], b["system"], len(rec["members"]), model, " on %s" % b["host"] if b.get("host") else "",
+                       rec["id"], b["system"], len(rec["members"]), model, " on %s" % _shown(b["host"]) if b.get("host") else "",
                        "; led by %s, as this row's own ticket was left out: %s" % (rec.get("lead"), gone) if gone else ""))
     else:
         row.update(decision="launch_failed", why=_one(rec.get("launch_out"), 300))

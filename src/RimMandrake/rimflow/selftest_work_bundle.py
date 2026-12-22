@@ -1328,7 +1328,7 @@ def t_a_bundle_on_another_host_launches_there():
     # the page: a live remote bundle is never read "dead, no finish" by a local unit check
     W.store_write(dict(rec, id=bid + "p", state="live"))
     pg = W.page_rows(NOW, bundles={bid + "p": W.store_read(bid + "p")}, unit_live=lambda u: False)
-    chk(lambda: "dead" not in pg["rows"][0]["state"] and "SteveDesktop" in pg["rows"][0]["state"],
+    chk(lambda: "dead" not in pg["rows"][0]["state"] and "Guardian" in pg["rows"][0]["state"],
         "page: a live remote bundle reads live on its host (%s)" % pg["rows"])
     # a host refusal (a live bundle of the system there) leaves no marker and no spent attempt
     st2 = {"items": {}}
@@ -1788,7 +1788,7 @@ def t_the_page_shows_each_onboarding_run():
         "page: an onboarding run's line names its home, its member count and each outcome so far (%s)" % md)
     chk(lambda: "1 onboarding" in md, "page: the count line counts the onboarding runs that ended (%s)" % md)
     # a machine: or a game: home (both are onboard classes) is named too, never "an unnamed system"
-    for home, words in (("machine:SteveDesktop", "SteveDesktop"), ("game:research-tree", "research tree")):
+    for home, words in (("machine:SteveDesktop", "Guardian"), ("game:research-tree", "research tree")):
         r = W.new_record(home, ["M1"], "why", "workshop", NOW, onboard=True)
         r.update(onboard=True, state="live", units=[{"unit": "u-m", "at": NOW, "kind": "launch"}])
         md2 = "\n".join(W.page_md(W.page_rows(NOW + 60, bundles={r["id"]: r}, unit_live=lambda u: True)))

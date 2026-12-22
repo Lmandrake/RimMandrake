@@ -88,7 +88,7 @@ KINDS = {
     },
     "northstar_bars": {
         "lane": "testq",
-        "what": "write north-star bars for the ~80 DRAFT mods and run them as SteveDesktop chains",
+        "what": "write north-star bars for the ~80 DRAFT mods and run them as Guardian chains",
         "eff": {"csharp": (0.05, 0.20), "xml": (0.05, 0.20)},
         "author": (300, 900), "cpu": (600, 1800), "wall_per_commit_s": (0, 0),
     },

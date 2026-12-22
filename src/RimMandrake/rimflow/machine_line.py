@@ -468,7 +468,8 @@ def hand_hold(reading, cfg=None, host="this machine"):
         return None, "NOTE: the hand launch's load hold did not look (%s); the launch goes on" % why
     if max(reading["load1"], reading["load5"]) < line:
         return None, None
+    import game_names
     return ("HELD: the load on %s (%s) is at or over its line of %g (%g per core, list_dispatch.json "
             "machine_load_per_core), and a hand launch waits while it is. "
             "Launch it later, start it on a machine under its line (--host NAME), or, if it must start now, name why: "
-            "%s \"<why it cannot wait>\"" % (host, _loads(reading), line, per, FLAG)), None
+            "%s \"<why it cannot wait>\"" % (game_names.show_machine(host), _loads(reading), line, per, FLAG)), None

@@ -836,7 +836,7 @@ def check(_a=None, now=None):
             bad.append("register probe blind: " + rl[0].split(": ", 1)[1])
     ad = T.read_json(T.q("steve_audio_driver.json")) or {"verdict": "UNMEASURED", "why": "no steve_audio_driver.json yet"}
     if ad.get("verdict") in ("LOADED", "ENABLED"):
-        bad.append("%s is %s on SteveDesktop (Start=%s, state %s): the register fault returns with it; turn it off: "
+        bad.append("%s is %s on Guardian (Start=%s, state %s): the register fault returns with it; turn it off: "
                    "reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\%s /v Start /t REG_DWORD /d 4 /f, then reboot"
                    % (AUDIO_DRIVER, ad["verdict"], ad.get("start"), ad.get("state"), AUDIO_DRIVER))
     nleft = 0

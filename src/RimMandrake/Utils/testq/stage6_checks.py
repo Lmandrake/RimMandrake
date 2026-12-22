@@ -132,7 +132,7 @@ def _gss_proof(tid, spec):
         return "its verdict joins the proof's rows with another script's (%s): no one run decides it" % ", ".join(rows)
     rows = _gss_other_rows(tid, r"O\d") if tid.startswith("sc_") else []
     if rows:
-        return "its verdict reads offline gate rows (%s), and the gate's C# selftest takes over 15 min on SteveDesktop" % (
+        return "its verdict reads offline gate rows (%s), and the gate's C# selftest takes over 15 min on Guardian" % (
             ", ".join(rows))
     return {"key": "gss_proof:" + tier, "read": "gss_proof", "tier": tier, "build": "release",
             "steps": ["python.exe -u %snorthstar/proof_all.py --live --no-shots --skip-offline --out {wout}" % GSS,
@@ -252,7 +252,7 @@ def not_the_lanes(spec, paused=None, mod=None, tid=None, root=REPO):
     if BM.is_full(spec):
         return "kind %s: his full list, on ArchBig" % kind
     if kind != "live_minimal":
-        return "kind %s: SteveDesktop runs the minimal tier" % kind
+        return "kind %s: Guardian runs the minimal tier" % kind
     if RP.stages(spec) and (RP.paused() if paused is None else paused):
         return RP.WORD
     if re.search(r"\ba game on Archmagi\b", _cmd(spec)):

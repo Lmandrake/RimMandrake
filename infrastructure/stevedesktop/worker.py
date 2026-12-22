@@ -1072,7 +1072,7 @@ PROOFS_DIR = os.path.join("infrastructure", "state", "live_proofs")
 # swap then refused it as "neither tier nor before-copy" until a hand restore. It runs only with the clone on main (before
 # the pin, after the unpin), because a job's source_sha may predate the flag. Tests override it with TESTQ_CMD_RESETREPAIR.
 RESET_REPAIR = ("python3 src/RimMandrake/Utils/modset_builder.py --repair-reset --not-my-bridge "
-                "'testq on SteveDesktop: the runner owns this machine list'")
+                "'testq on Guardian: the runner owns this machine list'")
 RESET_REPAIR_LOG = "modsconfig_repair.log"
 # A stage-6 checks job (selector.checks): each check's own script, run and read by stage6_checks.py at source_sha. A test
 # overrides both with TESTQ_CMD_CHECKS / TESTQ_CMD_PROOFBUILD (the arguments are appended).
@@ -1899,7 +1899,7 @@ class Attempt:
             return True
         self.say("tier %s: the running load is not it (%s): whole-list swap" % (tier, (r.get("why") or "")[:160]))
         swap = real_list_cmd("TESTQ_CMD_TIERSWAP", TIER_SWAP % shlex.quote(
-            "testq %s on SteveDesktop: the worker holds this machine's game guard" % self.aid))
+            "testq %s on Guardian: the worker holds this machine's game guard" % self.aid))
         if swap is None:    # before the game down: a test's worker that may not swap leaves the game as it found it
             return self.fail("INVALID", "LOAD",
                              "a test's worker never swaps this machine's real list: set TESTQ_CMD_TIERSWAP")

@@ -203,8 +203,8 @@ def t_an_unknown_name_is_refused_by_name_never_a_default_game():
         e = raises(_model().bridge_host_key, bad.split(":")[-1])
         check(e is not None and bad.split(":")[-1] in e, "--host refuses %r by name" % bad, e)
     e = raises(GL.check_game, "Steve1")
-    check(e is not None and "Steve1" in e and "SteveDesktop".lower() in e.lower(),
-          "on Archmagi Steve1 is refused as SteveDesktop's game, never mapped to ArchBig", e)
+    check(e is not None and "Steve1" in e and "Guardian" in e,
+          "on Archmagi Steve1 is refused as Guardian's game, never mapped to ArchBig", e)
 
 
 def t_another_machines_game_is_its_key_never_a_letter_here():
@@ -236,6 +236,43 @@ def t_a_refusal_names_every_game_of_this_machine():
     check(e is not None and "ArchBig, ArchSmall)" in e, "on Archmagi a refusal of Steve3 names ArchBig and ArchSmall", e)
 
 
+def t_a_machine_is_shown_as_guardian_and_taken_by_its_new_and_old_name():
+    """The user's order of 2026-12-22: SteveDesktop is called Guardian wherever a person reads it; every input takes
+    both names in any letter case; the stored name and the keys stay."""
+    import host_work_switch as HWS
+    import live_line as LL
+    import machine_closed as MC
+    import machine_route as MR
+    import run_host as RH
+    for f in ("Guardian", "guardian", "GUARDIAN", "SteveDesktop", "stevedesktop", " Guardian "):
+        check(GN.machine_key(f) == "stevedesktop", "machine_key takes %r" % f, GN.machine_key(f))
+        check(GN.machine_id(f) == "SteveDesktop", "machine_id stores %r as SteveDesktop" % f, GN.machine_id(f))
+        check(GN.show_machine(f) == "Guardian", "show_machine reads %r as Guardian" % f, GN.show_machine(f))
+        check(RH.door(f) == "mandrake@stevedesktop-wsl", "run_host's door takes %r" % f, RH.door(f))
+        check(HWS.known(f) and HWS.host_key(f) == "stevedesktop", "the host work switch takes %r" % f, f)
+        check(MR.canonical_machine(f) == "SteveDesktop", "a router pin takes %r" % f, MR.canonical_machine(f))
+        check(MC._machine(f) == "SteveDesktop", "machine_closed takes %r" % f, f)
+        check(_model().bridge_host_key(f.strip()) == "stevedesktop", "--host takes %r" % f, f)
+    line = "unit=x.timer max_age=6h host=Guardian"
+    got = raises(LL.parse, line) or LL.parse(line).get("host")
+    check(got == "stevedesktop", "a live line takes host=Guardian", got)
+    check(_model().bridge_host_key("Guardian.b") == "stevedesktop.b" and GN.key("guardian.B") == "stevedesktop.b",
+          "Guardian.b is Steve2's key", raises(GN.key, "guardian.B"))
+    for f, want in (("Archmagi", "Archmagi"), ("archmagi", "Archmagi"), ("Work Desktop", "Work Desktop"),
+                    ("nowhere", "nowhere"), (None, None)):
+        check(GN.show_machine(f) == want, "show_machine(%r) is %r" % (f, want), GN.show_machine(f))
+    check(GN.machine_key("nowhere") is None and GN.machine_id("nowhere") == "nowhere",
+          "an unknown machine stays itself, so the tool's own refusal names it", GN.machine_id("nowhere"))
+    row = {"machine": "SteveDesktop", "said": "x", "date": "2026-12-12", "reason": "r", "ends_when": "e"}
+    check("Guardian is closed to new launches by" in MC.text(row) and "SteveDesktop" not in MC.text(row),
+          "a closed machine's line says Guardian", MC.text(row))
+    with host("stevedesktop"):
+        t = raises(GN.letter, "ArchBig")
+        check("is a game on Archmagi" in t and "(Guardian," in t, "a refusal names the machines as people read them", t)
+    with host("Guardian"):
+        check(GN.machine() == "stevedesktop", "RM_HOST=Guardian is that machine", GN.machine())
+
+
 def run_all(tests):
     del FAILS[:]
     for t in tests:
@@ -252,7 +289,8 @@ def main():
              t_every_input_takes_a_name_in_any_case_and_the_old_keys_and_both_reach_one_lock,
              t_an_unknown_name_is_refused_by_name_never_a_default_game,
              t_another_machines_game_is_its_key_never_a_letter_here,
-             t_a_refusal_names_every_game_of_this_machine)
+             t_a_refusal_names_every_game_of_this_machine,
+             t_a_machine_is_shown_as_guardian_and_taken_by_its_new_and_old_name)
     real = run_all(tests)
     print("real map: %d FAIL" % len(real))
     good = GN.GAMES

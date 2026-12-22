@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--since", default="2026-11-12T14:00:00Z")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
-    lines = ["# SteveDesktop testq results (refreshed from testq files, no model)", "",
+    lines = ["# Guardian testq results (refreshed from testq files, no model)", "",
              "| job | item | selector | state | verdict | fault window | evidence |", "|---|---|---|---|---|---|---|"]
     n = 0
     for state in ("running", "pending", "done", "quarantined", "cancelled"):

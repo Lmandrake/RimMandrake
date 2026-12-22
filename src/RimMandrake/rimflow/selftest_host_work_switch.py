@@ -62,7 +62,7 @@ def t_switch():
     check(raises(lambda: H.set_switch("SteveDesktop"), ValueError), "set without authority is refused")
     H.set_switch("SteveDesktop", said=SAID, today="2026-11-24")
     sw = H.switched("Steve2")
-    check(bool(sw) and SAID in sw and "lift SteveDesktop" in sw,
+    check(bool(sw) and SAID in sw and "lift Guardian" in sw,
           "set with his words: Steve1/Steve2 read it, with his words and the lift command (%s)" % sw)
     check(H.switched("ArchBig") is None, "the other machine is not switched")
     check(raises(lambda: H.lift("SteveDesktop", per_ruling=H.CONDUCTOR_ACT, why="x", env=NOT_CONDUCTOR), ValueError),
@@ -174,7 +174,7 @@ def t_status_page_shows_it():
     with open(SW, "w") as f:
         json.dump({"switches": [{"host": "SteveDesktop", "mode": "pipeline", "date": "2026-11-24", "said": SAID}]}, f)
     line = M.switch_line()
-    check("SteveDesktop: Claude work is pipeline improvements only" in line and "lift SteveDesktop" in line,
+    check("Guardian: Claude work is pipeline improvements only" in line and "lift Guardian" in line,
           "the status page names the switch and its lift: %s" % line)
     with open(SW, "w") as f:
         json.dump({"switches": []}, f)

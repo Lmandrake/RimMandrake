@@ -89,7 +89,7 @@ def main(argv=None):
     p_run.add_argument("--drivers", choices=("on", "off"), default=None,
                        help="'on': before the chains, run the suite's external live drivers (suite.live_drivers, e.g. "
                             "FlowWorks northstar/thirst_live.py) whose chains are selected, so their rows are measured at "
-                            "this mod hash; the SteveDesktop worker passes it (sets MODCHECK_RUN_DRIVERS, modcheck/drivers.py)")
+                            "this mod hash; the Guardian worker passes it (sets MODCHECK_RUN_DRIVERS, modcheck/drivers.py)")
     p_run.add_argument("--purpose", choices=("fix", "guard", "sweep", "sensitivity", "flake", "commission"),
                        default=None,
                        help="why this run happens (plan 2026-10-25 section 3): fix/guard let the known-good gate skip a "

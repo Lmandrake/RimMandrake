@@ -4216,6 +4216,7 @@ def _compact_owed(seat):
 def _live_jobs():
     import socket
     import detached_helper
+    import game_names
     argv = ["systemctl", "--user", "list-units", "--type=service", "--state=activating,running",
             "--no-legend", "--no-pager", "rm-detached-*", "rm-role-*", "rm-codex-job-*", "rm-gemini-job-*"]
     local = socket.gethostname().lower()
@@ -4232,7 +4233,7 @@ def _live_jobs():
                                     # budget: evidence=measured on SteveDesktop and Archmagi, 2026-12-01
                                     timeout=60)
         except (OSError, subprocess.SubprocessError):
-            lines.append("%s: live jobs could not be read" % host)
+            lines.append("%s: live jobs could not be read" % game_names.show_machine(host))
             continue
         for line in result.stdout.splitlines():
             fields = line.split()
@@ -4244,7 +4245,7 @@ def _live_jobs():
             except Exception:  # the unit is live even if its ticket record could not be read
                 rec = None
             rec = rec if isinstance(rec, dict) else {}
-            lines.append("%s %s%s" % (host, unit, " " + rec["item"] if rec.get("item") else ""))
+            lines.append("%s %s%s" % (game_names.show_machine(host), unit, " " + rec["item"] if rec.get("item") else ""))
     return lines
 
 

@@ -18,12 +18,17 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+if __package__:
+    from . import game_names
+else:
+    import game_names
 
 LOCAL_NAMES = ("archmagi", "local", "")
 # lower-case name -> ssh target. The bare alias `stevedesktop` lands in Windows PowerShell; WSL is this door.
 HOSTS = {"stevedesktop": "mandrake@stevedesktop-wsl"}
 STOP_HOSTS = {**HOSTS, "archmagi": "archmagi-wsl"}
-NAMES = {"stevedesktop": "SteveDesktop", "archmagi": "Archmagi"}               # the machine's name, as a line names it
+NAMES = {k: names[1] for k, names in game_names.MACHINE_NAMES.items()}   # the stored name (a record's `host`, a setting's row)
+show = game_names.show_machine                     # the name a line prints
 PUSH_ALIAS = "github-rimmandrake-write"            # the host's ssh alias of the write key (its push route)
 LOGIN = "export PATH=$HOME/.local/bin:$PATH; "     # claude and claude-account are on PATH only in a login shell
 BENCH = "~/rm/bench"                               # the host's own seat clone: its launcher makes the run's clone
@@ -38,7 +43,7 @@ FAILED_LAUNCH = {"refused": 2, "launch_failed": 1}
 
 
 def _norm(host):
-    return (host or "").strip().lower()
+    return game_names.machine_key(host) or (host or "").strip().lower()
 
 
 def door(host):
@@ -80,7 +85,7 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
     if h in LOCAL_NAMES:
         return {"verdict": "LOCAL", "why": "this machine", "argv": []}
     if h not in HOSTS:
-        return {"verdict": "REFUSED", "why": "unknown host %r (known: archmagi, %s)" % (host, ", ".join(HOSTS)), "argv": []}
+        return {"verdict": "REFUSED", "why": "unknown host %r (known: Archmagi, %s)" % (host, ", ".join(map(show, HOSTS))), "argv": []}
     if budget is None:
         return {"verdict": "REFUSED", "why": "a spend cap is required: --budget-usd <USD>, or 0 for none", "argv": []}
     facts = facts or {}
@@ -88,14 +93,14 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
     if unread:
         return {"verdict": "COULD NOT LOOK", "why": "could not read: " + ", ".join(unread), "argv": []}
     if facts["reachable"] is False:
-        return {"verdict": "COULD NOT LOOK", "why": "%s is not reachable" % host, "argv": []}
+        return {"verdict": "COULD NOT LOOK", "why": "%s is not reachable" % show(host), "argv": []}
     if facts["account"] != facts["picked_account"]:
         return {"verdict": "REFUSED", "why": "login %s is not the pick %s" % (facts["account"], facts["picked_account"]),
                 "argv": []}
     if not facts["push"]:
-        return {"verdict": "REFUSED", "why": "no push route (%s) on %s" % (PUSH_ALIAS, host), "argv": []}
+        return {"verdict": "REFUSED", "why": "no push route (%s) on %s" % (PUSH_ALIAS, show(host)), "argv": []}
     if not facts["launcher"]:
-        return {"verdict": "REFUSED", "why": "%s has no %s/%s" % (host, BENCH, LAUNCHER), "argv": []}
+        return {"verdict": "REFUSED", "why": "%s has no %s/%s" % (show(host), BENCH, LAUNCHER), "argv": []}
     if _lane_clone(facts["clone"]):
         return {"verdict": "REFUSED", "why": "clone %s is the test lane's own" % facts["clone"], "argv": []}
     q = shlex.quote
@@ -124,7 +129,7 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
     caller = "RM_ROLE_UNIT=%s " % q(role_unit) if (role_unit or "").strip() else ""
     cmd = "mkdir -p %s && cat > %s && %s" % (BRIEFS, brief, in_bench(caller + " ".join(
         w if w.startswith("~/") else q(w) for w in launch)))
-    return {"verdict": "REMOTE", "why": "launch on %s in %s" % (host, facts["clone"]), "argv": _ssh(HOSTS[h], cmd),
+    return {"verdict": "REMOTE", "why": "launch on %s in %s" % (show(host), facts["clone"]), "argv": _ssh(HOSTS[h], cmd),
             "stdin_path": brief_path}
 
 
@@ -133,16 +138,16 @@ def put_file(host, name, text, runner=subprocess.run):
     -> (the file's absolute path on the host, None) or (None, why it could not be written)."""
     target = door(host)
     if not target:
-        return None, "no ssh door to %s" % host
+        return None, "no ssh door to %s" % show(host)
     name = re.sub(r"[^A-Za-z0-9_.-]", "-", name)
     cmd = "mkdir -p %s && cat > %s/%s && echo \"%s/%s\"" % (BRIEFS, BRIEFS, name, BRIEFS.replace("~", "$HOME", 1), name)
     try:
         r = runner(_ssh(target, cmd), input=text, capture_output=True, text=True, timeout=120)  # budget: class=ssh (hang guard)
     except (OSError, subprocess.SubprocessError) as e:
-        return None, "writing %s on %s: %s: %s" % (name, host, type(e).__name__, e)
+        return None, "writing %s on %s: %s: %s" % (name, show(host), type(e).__name__, e)
     path = (r.stdout or "").strip().splitlines()[-1:] if r.returncode == 0 else []
     if not path or not path[0].startswith("/"):
-        return None, "writing %s on %s exited %s: %s" % (name, host, r.returncode, ((r.stderr or "") + (r.stdout or "")).strip())
+        return None, "writing %s on %s exited %s: %s" % (name, show(host), r.returncode, ((r.stderr or "") + (r.stdout or "")).strip())
     return path[0], None
 
 
@@ -276,7 +281,7 @@ def host_gate(host, runner=subprocess.run):
     2026-11-26 6:50 PM PST)."""
     target = door(host)
     if not target:
-        return None, "no ssh door to %s" % host
+        return None, "no ssh door to %s" % show(host)
     try:     # timeout: a hang guard (a hung ssh holds the tick with no end); longest 0.52 s, measured 2026-11-26
         r = runner(_ssh(target, "cd %s && ./acct can-use" % BENCH), capture_output=True, text=True, timeout=60,
                    stdin=subprocess.DEVNULL)
@@ -287,7 +292,7 @@ def host_gate(host, runner=subprocess.run):
         return True, line
     if r.returncode == 1:
         return False, line
-    return None, "`./acct can-use` on %s exited %s: %s" % (host, r.returncode, line)
+    return None, "`./acct can-use` on %s exited %s: %s" % (show(host), r.returncode, line)
 
 
 # budget: danger=a Conductor log that is trimmed or rotated would have every old host run announced again as new, since
@@ -403,7 +408,7 @@ def relay_wakes(host, ends, runner=subprocess.run, waker=None):
     out = []
     for x in ends:
         u = x["unit"]
-        where = "%s:%s" % (host, x.get("out") or "UNMEASURED (no result path in the host record)")
+        where = "%s:%s" % (show(host), x.get("out") or "UNMEASURED (no result path in the host record)")
         rep = (got or {}).get(u)
         if not isinstance(rep, dict) or rep.get("status") not in ("value", "empty", "failed", "could_not_look"):
             rep = {"status": "could_not_look", "text": "",
@@ -422,8 +427,9 @@ def end_line(host, x):
     """The Conductor log text for a host run's end: the host's own line text (its finish keeps it in conductor_text),
     else one made from its record, in the shape detached_helper.finish writes."""
     if x.get("conductor_text"):
-        return "%s [on %s]" % (x["conductor_text"], host)
+        return "%s [on %s]" % (x["conductor_text"], show(host))
     import fulltext
+    host = show(host)
     tok = x.get("tokens")
     took = int(x["ended"] - x["at"]) if isinstance(x.get("at"), (int, float)) else "UNMEASURED"
     owed = (" OWED: %s." % x["owed_close"]) if x.get("owed_close") else ""
@@ -481,7 +487,7 @@ def copy_end_record(host, x, text, now):
         rec, what = HR.shadow_write(raw, now=when, once_per_run=True)
         if rec and not rec.get("settled"):
             HR.settle(rec["key"], "Conductor", "copy of %s's record %s of this run end: its receiver %s acts there"
-                      % (host, h.get("key") or "-", h.get("to") or "-"))
+                      % (show(host), h.get("key") or "-", h.get("to") or "-"))
         return rec
     except Exception:  # noqa: BLE001 - the relayed line is the delivery
         return None
@@ -498,7 +504,7 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None)
     now = time.time() if now is None else now
     if not door(host):
         return 2, "relay ends: unknown host %r" % host
-    host = NAMES.get(_norm(host), host)     # its name in every line, whatever case the caller used
+    host = show(host)     # its name in every line, whatever name the caller used
     path = log_path or D.conductor_log_path()
     seen = set()
     try:

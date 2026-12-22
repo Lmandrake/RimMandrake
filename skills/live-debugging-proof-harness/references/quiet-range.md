@@ -56,7 +56,7 @@ game in the gap between two calls. The script, in this order:
 5. `python3 src/RimMandrake/Utils/game_instance.py launch <Game> --wait`.
 6. `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game> [--scene <scenario>]`.
 
-A Steve1, Steve2 or Steve3 game is driven on SteveDesktop only: from Archmagi the scene library refuses it
+A Steve1, Steve2 or Steve3 game is driven on Guardian only: from Archmagi the scene library refuses it
 `GAME_HELD`. Run the sequence there (`ssh mandrake@stevedesktop-wsl`), in a run clone that you make under
 `~/rm/runs/clones` (`infrastructure/stevedesktop/RUNBOOK.md`), never in `~/rm/runner` or `~/rm/runner_b`. Publish
 the `range_rehearsal.json` that a production rehearsal writes from that clone.
@@ -111,7 +111,7 @@ Since a44ed666ff (2026-12-14) the diagnostic run builds, stages and saves only t
 `--scene` staged every scene and skipped only the other reads, so it cost 35 to 70 minutes on LeaningScrub instead of a
 few. Measured 2026-12-14 on Steve2: UtilityCreatures `--scene command_yard` took 986 s in all, 815 s of it the scene
 (14 bars read, four null runs clean). The diagnostic run writes a separate map save and `diagnostic.json` in
-`scratch/scene_ranges/MOD/` under the game machine's data root (`rmpaths`; on SteveDesktop
+`scratch/scene_ranges/MOD/` under the game machine's data root (`rmpaths`; on Guardian
 `/mnt/d/RimTest/data/scratch/scene_ranges/MOD/`), not in the repository.
 `rehearsal.json` and the production save are preserved. A successful diagnostic
 records PARTIAL and does not satisfy saved-range acceptance. Then run the default
@@ -145,7 +145,7 @@ the Rest trend before you theorise about jobs.
 
 **When a rehearsal stops SITE, read the first fault.** Its cleanup (the calm profile's release, the session close) can
 raise a second error that hides the first. Read the record's `why` and the null readings' interferers in the `out` file that
-`waitalive.py run` writes for the job (`<waitalive data folder>/<unit>/<job>/out`; on SteveDesktop the folder is
+`waitalive.py run` writes for the job (`<waitalive data folder>/<unit>/<job>/out`; on Guardian the folder is
 `/mnt/d/RimTest/data/waitalive`), not the last traceback line.
 
 Rehearsal defaults to Normal. Only `rehearse` accepts alternate clocks through

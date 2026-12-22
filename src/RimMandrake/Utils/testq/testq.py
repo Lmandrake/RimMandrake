@@ -113,6 +113,8 @@ import lane_stop as LS  # noqa: E402
 if os.path.dirname(os.path.dirname(HERE)) not in sys.path:
     sys.path.append(os.path.dirname(os.path.dirname(HERE)))      # src/RimMandrake, for contracts (stdlib-only modules)
 from contracts import compat as CC  # noqa: E402
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(HERE)), "rimflow"))
+import game_names  # noqa: E402  the one map of game and machine names
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 LIVE_QHOME = "/mnt/d/ClaudeWork/rimmandrake/testq"
@@ -164,6 +166,11 @@ EXTRA_GAMES = {
 }
 EXTRA_GAMES[STEVE3]["prefix"] = os.environ.get("TESTQ_STEVE3_PREFIX") or _prefix("c", EXTRA_GAMES[STEVE3]["home"], STEVE3)
 STEVE_HOSTS = (STEVE,) + tuple(EXTRA_GAMES)
+
+
+def lane_key(text):
+    """-> the lane key of a typed `--lane`: a machine by any of its names (Guardian -> stevedesktop), else as typed."""
+    return game_names.machine_key(text) or text
 
 
 def on_steve(host):
@@ -1675,7 +1682,7 @@ def cmd_archmagi_report(a):
     print("archmagi trial, %g d: %d verified items (%.2f/day), load %.1f h, %.0f interactive min displaced -> net %s "
           "items/day; switch %s%s" % (
               r["window_days"], r["verified_items"], r["verified_items_per_day"], r["load_h"],
-              r["displaced_interactive_min"], "UNMEASURED (no SteveDesktop rate to price the charges)" if net is None
+              r["displaced_interactive_min"], "UNMEASURED (no Guardian rate to price the charges)" if net is None
               else "%.2f" % net, "ON " + str(r["switch"]["rule"]) if r["switch"]["on"] else "off",
               "" if r["switch"]["on"] else " (%s)" % r["switch"]["closed_why"]))
     return 0
@@ -3087,7 +3094,7 @@ def main(argv=None):
     s.add_argument("--not-before")
     s.add_argument("--supersedes")
     s.add_argument("--owner-gate")
-    s.add_argument("--lane", choices=S.LANES)
+    s.add_argument("--lane", type=lane_key, choices=S.LANES)
     s.add_argument("--gate", choices=S.GATES, help="modcheck run --gate (default: modcheck's own)")
     s.add_argument("--deploy", action="append")
     s.add_argument("--timeout", type=int)
@@ -3119,7 +3126,7 @@ def main(argv=None):
                    help="also stop the job when the tick sent it after you saw it pending")
     s = sub.add_parser("resume")
     s.add_argument("--reason", required=True)
-    s.add_argument("--lane", choices=STEVE_HOSTS + (ARCHMAGI,), default=STEVE)
+    s.add_argument("--lane", type=lane_key, choices=STEVE_HOSTS + (ARCHMAGI,), default=STEVE)
     s = sub.add_parser("sweep")
     s.add_argument("mod")
     s.add_argument("--by", default="BENCH", help="the requesting seat (default BENCH; FOUNDRY owns FlowWorks since the v3 cutover)")
@@ -3139,7 +3146,7 @@ def main(argv=None):
     s.add_argument("--reason", required=True)
     s.add_argument("--hours", type=float, help="the pause ends this many hours from now (default %d)" % LS.DEFAULT_PAUSE_H)
     s.add_argument("--until-unit", help="the pause ends when this systemd --user unit is over")
-    s = sub.add_parser("maintenance", help="record a maintenance reboot or a known hardware outage of SteveDesktop")
+    s = sub.add_parser("maintenance", help="record a maintenance reboot or a known hardware outage of Guardian")
     s.add_argument("--reason", required=True)
     s.add_argument("--since", required=True, help="ISO UTC start")
     s.add_argument("--until", help="ISO UTC end, default now")

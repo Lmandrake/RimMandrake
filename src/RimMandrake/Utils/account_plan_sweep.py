@@ -1587,7 +1587,7 @@ def regime_line(reg):
         return "codex %s%s" % (json.dumps(reg["codex"], sort_keys=True), "; t0 shift %s s" % reg["t0_shift_s"]
                                if reg.get("t0_shift_s") else "")
     s = reg["start"]
-    return ("live %s; left %s; resets in %s h; burn %s; runs %s; SteveDesktop %s%s%s%s%s" % (
+    return ("live %s; left %s; resets in %s h; burn %s; runs %s; Guardian %s%s%s%s%s" % (
         s["live"], {a: s["left"][a] for a in ACCTS}, {a: s["reset_h"][a] for a in ACCTS}, reg["burn"], reg["runs"],
         reg.get("steve"), "; laptop %s" % reg["laptop"] if reg.get("laptop") else "",
         "; meter %s" % reg["meter"] if reg.get("meter") != {"every_min": 5} else "",

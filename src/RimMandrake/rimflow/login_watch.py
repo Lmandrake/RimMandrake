@@ -54,6 +54,7 @@ import tempfile
 import zoneinfo
 
 import account_pick as AP
+import game_names
 import seat_restart as SR
 import session_match as SM
 
@@ -353,7 +354,7 @@ def remote_reader():
 
 def host_login_deadlines(host, run=None, *, on_unmeasured=None):
     """The remote vault's deadlines, or None with a cause sent to on_unmeasured."""
-    if host.lower() == "stevedesktop":
+    if game_names.machine_key(host) == "stevedesktop":
         target = os.environ.get("STEVE_WSL", "mandrake@stevedesktop-wsl")
         argv = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", target,
                 shlex.join(["python3", "-c", remote_reader(), "~/.claude-accounts"])]
@@ -394,8 +395,8 @@ def _deadline_step(cfg, st, lo, now, act):
     if local == "Archmagi" and lo.get("host_deadlines"):
         def unmeasured(why):
             act(do="alarm", kind="login:deadline:blind:SteveDesktop", note=True, conductor_log=False,
-                why="SteveDesktop login deadlines are UNMEASURED (%s)" % why,
-                raise_first="SteveDesktop login deadline check is blind.")
+                why="Guardian login deadlines are UNMEASURED (%s)" % why,
+                raise_first="Guardian login deadline check is blind.")
         r = lo["host_deadlines"]("SteveDesktop", on_unmeasured=unmeasured)
         if r is not None:
             _deadline_alarms(cfg, st, r, now, act, "SteveDesktop", remote=True)
@@ -425,12 +426,12 @@ def _deadline_alarms(cfg, st, r, now, act, host, remote=False):
             why="the login vault %s cannot be listed: a login near its deadline would go unwarned" % cfg["vault_root"],
             raise_first="Login deadline check is blind.")
         return
-    live = r.get("_live")
+    live, shown = r.get("_live"), game_names.show_machine(host)     # `host` stays in each alarm kind: a key
     for a in sorted(k for k in r if not k.startswith("_")):
         dl, why = r[a]["deadline"], r[a]["why"]
         if dl is None:
             key = "%s:%s" % (host, a) if remote else a
-            who = "%s on %s" % (a, host) if remote else a
+            who = "%s on %s" % (a, shown) if remote else a
             act(do="alarm", kind="login:deadline:unmeasured:%s" % key, note=True, conductor_log=False,
                 why="%s's login deadline is UNMEASURED: %s" % (who, why),
                 raise_first="Login deadline of %s unknown." % who)
@@ -439,16 +440,16 @@ def _deadline_alarms(cfg, st, r, now, act, host, remote=False):
         if left > cfg["deadline_warn_s"]:
             continue
         is_live = a == live
-        how = ("`claude-account enroll %s` on %s (http://stevedesktop-wsl:8765/)" % (a, host) if remote
+        how = ("`claude-account enroll %s` on %s (http://stevedesktop-wsl:8765/)" % (a, shown) if remote
                else "`claude auth login` from a plain terminal, not /login in a window" if is_live
                else "`claude-account enroll %s` from a plain terminal (the account's owner signs in)" % a)
         when = ("EXPIRED %s" % _local(dl)) if left <= 0 else ("dies %s, in %.1f h" % (_local(dl), left / 3600.0))
         act(do="alarm", kind="login:deadline:%s:%s:%d" % (host, a, _deadline_anchor(st, host, a, dl)), note=True, conductor_log=True,
             why="%s login %s on %s %s. A refresh cannot move this deadline (the CLI keeps the earlier one); only a new"
-                " sign-in does.%s" % ("the live" if is_live else "vault", a, host, when,
+                " sign-in does.%s" % ("the live" if is_live else "vault", a, shown, when,
                               " Every window and run on it stops then." if is_live and left > 0 else
                               " A switch to it is refused." if not is_live else ""),
-            raise_first="LOGIN %s on %s %s. Renew: %s." % (a, host, when, how))
+            raise_first="LOGIN %s on %s %s. Renew: %s." % (a, shown, when, how))
 
 
 def step(sch, st, obs, now, act, iso):

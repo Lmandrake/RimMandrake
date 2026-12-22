@@ -64,7 +64,7 @@ def t_a_follower_waits_for_its_companion(e):
     sha_next = e.commit(e.tool, "class G {}\n")
     j = e.pending(e.sha1, "BENCH")
     e.T.admit({})
-    check(not e.started and e.T.where(j["id"]) == "pending" and "not on SteveDesktop" in str(e.T.read_json(e.T.q(e.T.ADMISSION_WAITS))),
+    check(not e.started and e.T.where(j["id"]) == "pending" and "not on Guardian" in str(e.T.read_json(e.T.q(e.T.ADMISSION_WAITS))),
           "a follower waits while origin/main's companion is not staged")
     rec = e.C.run_pass()
     e.T.admit({})
@@ -423,7 +423,7 @@ def main():
         check(starts == ["JB"] and T.where(ids["JA"]) == "pending" and T.where(ids["JB"]) == "running",
               "a helper job at origin/main's unstaged companion stays pending and the next job, staged, is admitted: %s"
               % starts)
-        check(ids["JA"] in waits and "companion for %s not on SteveDesktop" % sha1 in waits[ids["JA"]]["reason"],
+        check(ids["JA"] in waits and "companion for %s not on Guardian" % sha1 in waits[ids["JA"]]["reason"],
               "the wait and its reason are recorded: %s" % waits)
         check(count("sshlog") - ssh_before == 1, "one SteveDesktop probe per admission pass, not one per job: %d"
               % (count("sshlog") - ssh_before))

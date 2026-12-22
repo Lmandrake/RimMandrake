@@ -354,6 +354,7 @@ def read_lane_settings(ctx):
 def read_load(ctx):
     """The machine load line of the lane (machine_load_per_core, load_line from the control store) against the load now."""
     import control as C
+    import game_names
     import list_dispatch as LD
     explicit = ctx.get("lane_json")
     if explicit:
@@ -372,7 +373,7 @@ def read_load(ctx):
             ncpu = os.cpu_count()
     except OSError as e:
         raise CouldNotLook("the load average: %s" % e)
-    hi, host = max(l1, l5), ctx.get("host") or socket.gethostname()
+    hi, host = max(l1, l5), game_names.show_machine(ctx.get("host") or socket.gethostname())
     per, ln = raw.get("machine_load_per_core"), raw.get("load_line")
     if isinstance(per, (int, float)) and ncpu and hi >= per * ncpu:
         return [{"reach": MACHINE, "what": "%s starts no lane run: its load is over the machine line" % host,
@@ -394,9 +395,9 @@ def read_host_switch(ctx):
         rows = H.load(ctx.get("host_switch_file"))
     except H.Unreadable as e:
         raise CouldNotLook(str(e))
-    return [{"reach": MACHINE, "what": "%s takes pipeline work only: no mod work" % H.HOSTS.get(k, k),
+    return [{"reach": MACHINE, "what": "%s takes pipeline work only: no mod work" % H.SHOW.get(k, k),
              "since": r.get("date"), "until": UNTIL_LIFT, "said": r.get("said"), "why": r.get("why"),
-             "lift": H.LIFT % H.HOSTS.get(k, k)} for k, r in sorted(rows.items())]
+             "lift": H.LIFT % H.SHOW.get(k, k)} for k, r in sorted(rows.items())]
 
 
 def read_accounts(ctx):

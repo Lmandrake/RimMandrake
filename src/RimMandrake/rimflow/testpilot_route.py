@@ -40,6 +40,7 @@ import sys
 if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import failure_class as FC  # noqa: E402
+import game_names  # noqa: E402
 
 STREAK = 3
 OPEN_STATES = ("proposed", "ready", "doing", "built", "validated")      # model.OPEN_STATES (selftest pins them equal)
@@ -240,7 +241,7 @@ def read_statuses(host_guard):
 
 
 HOST_NOTES = {
-    "stevedesktop": "Every live call runs on SteveDesktop: ssh \"$STEVE_WSL\" 'cd ~/rm/runner && ...'. That clone is "
+    "stevedesktop": "Every live call runs on Guardian: ssh \"$STEVE_WSL\" 'cd ~/rm/runner && ...'. That clone is "
                     "read-only to you; code and deploys go by remote_modcheck.sh --sync --no-run from your own clone. "
                     "A running testq job holds the guard: a refused take means pick the other host, never --force.",
     "archmagi": "Archmagi: never restore the owner's mod list (leave ModsConfig.xml on the tier that serves your "
@@ -277,10 +278,10 @@ def brief(verdict, host, detached=False, agent=False):
              "Item %s. Routed by the Test Pilot rule: %s." % (i, verdict["why"])]
     if host is None:
         lines += ["Host: the first free one of %s (`python3 src/RimMandrake/rimflow/cli.py pilot %s` names it). Take: "
-                  "rimflow bridge take --host <host> --for \"test pilot %s\"" % (", ".join(HOSTS), i, i)]
-        lines += ["On %s: %s" % (h, HOST_NOTES[h]) for h in HOSTS]
+                  "rimflow bridge take --host <host> --for \"test pilot %s\"" % (", ".join(map(game_names.show_machine, HOSTS)), i, i)]
+        lines += ["On %s: %s" % (game_names.show_machine(h), HOST_NOTES[h]) for h in HOSTS]
     else:
-        lines += ["Host: %s. Take: rimflow bridge take --host %s --for \"test pilot %s\"" % (host, host, i),
+        lines += ["Host: %s. Take: rimflow bridge take --host %s --for \"test pilot %s\"" % (game_names.show_machine(host), host, i),
                   HOST_NOTES["stevedesktop" if host == "stevedesktop" else "archmagi"]]
     # LIVE_FAILURES_EXPLAIN_MORE_THAN_A_LABEL (owner 2026-11-04): "Make sure the Test Pilot's job is to EXPLAIN the
     # failure, not just try to execute a test. ... Then there needs to be follow-up work to address them."

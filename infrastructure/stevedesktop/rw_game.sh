@@ -219,7 +219,7 @@ init() {
   "profile": "test",
   "expiresUtc": "$exp",
   "campaignSaves": "",
-  "why": "SteveDesktop test centre: the game and every save in $esc are the runner's (rw_game.sh init)"
+  "why": "Guardian test centre: the game and every save in $esc are the runner's (rw_game.sh init)"
 }
 EOF
     echo "companion profile: test until $exp"

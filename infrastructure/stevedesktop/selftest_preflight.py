@@ -351,7 +351,7 @@ check(any(s.startswith("display_sleep: cannot read") for s in res["skipped"]),
 res = P.check(nojob, RUNNER, clone=noclone, env={}, audio_read=lambda: (4, "STOPPED"),
               game_dir=rb_fresh, hostname="Archmagi")
 check(not [x for x in res["refused"] if x[0] == "display_sleep"]
-      and any(s.startswith("display_sleep: not SteveDesktop") for s in res["skipped"]),
+      and any(s.startswith("display_sleep: not Guardian") for s in res["skipped"]),
       "check(): non-SteveDesktop host skips display_sleep so Archmagi desk policy never blocks worker selftests")
 res = P.check(nojob, RUNNER, clone=noclone, env={"TESTQ_PREFLIGHT_DISPLAY_SLEEP": "1"},
               audio_read=lambda: (4, "STOPPED"), game_dir=rb_fresh, display_read=lambda: 1800, hostname="Archmagi")

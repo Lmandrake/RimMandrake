@@ -461,7 +461,7 @@ HOLD_PLANS = {   # a run store tooling hold -> (who it waits on, what is planned
     "proof_weak": ("the Conductor", "its proof kept reading weak; the Conductor rewrites the proof so a blind checker "
                                     "can rerun it, or drops the item"),
     "strikes": ("the Conductor", "workers failed it several times running; the Conductor re-scopes or drops it"),
-    "game": ("a free game", "it runs on the first free game (game a or game b on Archmagi, or a SteveDesktop game); each game takes one test at a time"),
+    "game": ("a free game", "it runs on the first free game (game a or game b on Archmagi, or a Guardian game); each game takes one test at a time"),
 }
 
 
@@ -525,7 +525,7 @@ def stuck_of(it, rs, evs=None, known=None, asks=None, owner_wait=None):
             return {"waits": "another item", "plan": "starts again by itself once '%s' is done"
                     % display_title(known[on].title or on)}
         if kind == "live":
-            return {"waits": "a free game", "plan": "it runs on the first free game (game a or game b on Archmagi, or a SteveDesktop game); each game takes one test at a time"}
+            return {"waits": "a free game", "plan": "it runs on the first free game (game a or game b on Archmagi, or a Guardian game); each game takes one test at a time"}
         if kind == "judge":
             return {"waits": "a judge agent", "plan": "a fresh agent that did not make it rules on it, then work resumes"}
         if kind == "time":
@@ -542,7 +542,7 @@ def stuck_of(it, rs, evs=None, known=None, asks=None, owner_wait=None):
     if getattr(it, "held", False):
         return {"waits": "a fix", "plan": "a blind check failed it; the next worker fixes what failed and it is checked again"}
     if status == "game":
-        return {"waits": "a free game", "plan": "it runs on the first free game (game a or game b on Archmagi, or a SteveDesktop game); each game takes one test at a time"}
+        return {"waits": "a free game", "plan": "it runs on the first free game (game a or game b on Archmagi, or a Guardian game); each game takes one test at a time"}
     if status == "retired":
         return {"waits": "the Conductor", "plan": "its runs stopped trying; the Conductor rewrites or drops it"}
     if status == "blocked":

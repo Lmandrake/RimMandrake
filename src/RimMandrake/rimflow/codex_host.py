@@ -46,23 +46,23 @@ def place(cfg, hosts, item, local, placed=None):
     for host in sorted(cfg.get("hosts") or {}):
         reading = ((hosts or {}).get(host) or {}).get("codex") or {}
         if not reading.get("tools") or not reading.get("pool"):
-            whys.append("%s: no Codex tools or pool reading" % host)
+            whys.append("%s: no Codex tools or pool reading" % run_host.show(host))
             continue
         refused = LD.switch_refuses(host, item)
         if refused:
-            whys.append("%s: %s" % (host, refused))
+            whys.append("%s: %s" % (run_host.show(host), refused))
             continue
         over, why, unread = LD.machine_load(cfg, reading.get("load"), reading.get("cores"))
         room = None if (over or unread) else room_of(cfg, reading.get("load"), reading.get("cores"), placed.get(host))
         if room is None or room <= 0:
-            whys.append("%s: %s" % (host, why or unread or "no room left under its line after %d placed this tick"
+            whys.append("%s: %s" % (run_host.show(host), why or unread or "no room left under its line after %d placed this tick"
                                     % int(placed.get(host) or 0)))
             continue
         if best_room is None or room > best_room:
             best, best_room = host, room
     if best is not None and (local_over or best_room > arch_room):
         return best, "%s has more Codex room (%.1f under its line, %d placed this tick) than Archmagi (%s)" % (
-            best, best_room, int(placed.get(best) or 0),
+            run_host.show(best), best_room, int(placed.get(best) or 0),
             "over its line" if local_over else "%.1f under its line" % arch_room)
     if local_over:
         return None, "no supported Codex host has measured machine room: " + ("; ".join(whys) or "no host")
@@ -78,7 +78,7 @@ def request(host, command, attempt=None, packet=None, runner=subprocess.run):
     """One SSH request. Missing or unreadable output leaves the remote state unknown."""
     target = run_host.door(host)
     if not target:
-        return None, "no host door for %s" % host
+        return None, "no host door for %s" % run_host.show(host)
     if attempt is not None and not valid_attempt(attempt):
         raise ValueError("invalid attempt ID")
     words = ["python3", TOOL, command]

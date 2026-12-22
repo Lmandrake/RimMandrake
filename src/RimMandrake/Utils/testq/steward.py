@@ -349,7 +349,7 @@ def _lane_state(now, mods, prev, held):
                         S.parse_ts(pz["since"]) + MANUAL_PAUSE_S if pz.get("since") else None)
             except (TypeError, ValueError):     # a torn pause covers nothing: the outage is a fault
                 held = None
-        return _st("UNREACHABLE", "ssh to SteveDesktop down since %s: %s%s" % (
+        return _st("UNREACHABLE", "ssh to Guardian down since %s: %s%s" % (
             ss["down_since"], (ss.get("last_error") or "")[:120],
             "; inside the pause until %s" % iso(held) if held and held > now else ""),
             held if held and held > now else 0)
@@ -849,7 +849,7 @@ def wake_brief(inc, ls, clone, unseen=None):
   Do not claim it and do not `rimflow file` it: a second filing of that id is refused at replay. A stuck publish is
   part of the fault, so look at that clone first. Once it has published, `git pull --ff-only` here and claim it.""" \
             % (inc.get("item"), T.REPO, unseen[:300])
-    return """You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person. The
+    return """You are a BENCH session started by the Guardian lane steward (testq steward.py), not by a person. The
 owner allowed this by card on 2026-10-26: one capped session when a lane alert is unanswered for 30 min.
 
 The lane has been in a fault for %d min with no seat on it.
@@ -861,7 +861,7 @@ Read, in this order, and nothing large into context:
   %s            the steward's current state and incident
   %s           one line per state change and escalation
   %s                the dispatcher's log (tail it)
-  %s   how SteveDesktop is reached and brought back
+  %s   how Guardian is reached and brought back
 
 Your job: diagnose why the lane is not RUNNING and restore it with the existing tools (`testq.py resume --reason`
 once a pause's cause is dealt with, the RUNBOOK's restart paths). Do not live-test anything, do not deploy, do not
@@ -1187,14 +1187,14 @@ def _escalate(inc, ls, now, last_item, src):
                     inc["error"] = out[-200:]
                     return None
                 publish_bench()
-            rc, out = rimflow("note", last_item, "--text", "%s: SteveDesktop lane %s again since %s, %d min unowned"
+            rc, out = rimflow("note", last_item, "--text", "%s: Guardian lane %s again since %s, %d min unowned"
                               % (src, what, inc["since"], u // 60))
             item = last_item
         elif nobody_for(ALARM_SEAT, "offline"):     # T2: never an item nobody picks up; the error is on the incident
             rc, out = 1, "no receiver: " + nobody_for(ALARM_SEAT, "offline")
         else:
             rc, out = rimflow("spawn", "--from", STEWARD_ITEM, "--for", ALARM_SEAT, "--needs", "offline", "--name", item,
-                              "--title", ("SteveDesktop lane %s, unowned %d min: %s" % (
+                              "--title", ("Guardian lane %s, unowned %d min: %s" % (
                                   inc["state"], u // 60, inc.get("cause_text") or ls["reason"]))[:160])
         if rc != 0:
             inc["error"] = out[-200:]
@@ -1217,7 +1217,7 @@ def _escalate(inc, ls, now, last_item, src):
         if inc.get("told"):                         # a reissued item: Operations already holds this incident's rung
             inc.update(level=3, error=None)
             return inc["item"]
-        why = ("%sSteveDesktop lane %s %d min, no seat on %s: %s"
+        why = ("%sGuardian lane %s %d min, no seat on %s: %s"
                % ("IN PERSON: " if inc["state"] == "UNREACHABLE" else "", inc["state"], u // 60, inc["item"],
                   ls["reason"]))
         try:
@@ -1265,7 +1265,7 @@ def _steward_pass(now, mods):
         pj = (proof.get("job") or {}).get("id") or "?"
         failreport(True)
         if inc.get("item"):
-            rimflow("note", inc["item"], "--text", "steward: SteveDesktop lane proven again: job %s DONE with its "
+            rimflow("note", inc["item"], "--text", "steward: Guardian lane proven again: job %s DONE with its "
                     "canary on at %s, after %s since %s (%d min unowned, %d min impact)"
                     % (pj, proof.get("finished") or (proof.get("result") or {}).get("finished"), inc["state"],
                        inc["since"], inc["unowned_s"] // 60, inc["impact_s"] // 60))
@@ -1273,7 +1273,7 @@ def _steward_pass(now, mods):
         to_retire += [i for i in (inc.get("item"), inc.get("owner_item")) if i and i not in to_retire]
         inc = None
     if inc is None and (ls["settled"] or proof):
-        to_retire = retire(to_retire, "steward: SteveDesktop lane %s again (%s)" % (ls["state"], ls["reason"][:120]),
+        to_retire = retire(to_retire, "steward: Guardian lane %s again (%s)" % (ls["state"], ls["reason"][:120]),
                            now)
     elif inc and ls["state"] == "RUNNING":
         # RUNNING is not recovery (STEWARD_FIX_ENDS_ON_GREEN_NOT_RUNNING). The clock keeps running and the ladder climbs;

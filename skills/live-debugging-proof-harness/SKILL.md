@@ -40,7 +40,7 @@ behaviour, a fixed cast, held hazards, the cheap offline checks first, one-pass 
 60 rehearsals on one game with no counted row, and 64 of its 66 root faults were not in the mod. Evidence of this skill:
 `references/history.md`.
 
-**Telemetry first.** Before you measure a run, a row's timing or the bridge again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+**Telemetry first.** Before you measure a run, a row's timing or the bridge again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on Guardian):
 `src/RimMandrake/Utils/telemetry/telemetry runs --mod <Mod> --last 5` (recorded proof runs), `src/RimMandrake/Utils/telemetry/telemetry bridge --since 1h --game <Game>` (calls by tool,
 p50/p99, failures) and `src/RimMandrake/Utils/telemetry/telemetry at "<HH:MM>" --span 2m --game <Game>` (tick time and events around a moment).
 
@@ -482,7 +482,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Befor
 
 ## Write it so Lightspeed can run it
 
-Lightspeed is the testq lane that runs proofs with no LLM (SteveDesktop). 93% of test units qualify, but only if the
+Lightspeed is the testq lane that runs proofs with no LLM (Guardian). 93% of test units qualify, but only if the
 proof is written for Lightspeed:
 
 - Exit 0/1/2 means PASS/FAIL/UNMEASURED.

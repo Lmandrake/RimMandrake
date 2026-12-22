@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for _p in (HERE, os.path.dirname(HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+import game_names  # noqa: E402
 import run_end_wake as W  # noqa: E402
 
 SEAT = "BENCH"
@@ -55,7 +56,7 @@ def live_runs(records=None, status=None, now=None):
         st = status(rec)
         word = ("DEAD (finish never ran: python3 src/RimMandrake/rimflow/detached_helper.py finish --unit %s)"
                 % rec["unit"] if st == "dead" else st)
-        where = " on %s" % rec["host"] if rec.get("host") else ""
+        where = " on %s" % game_names.show_machine(rec["host"]) if rec.get("host") else ""
         out.append("%s  item %s  %s  %s%s  %s" % (rec["unit"], rec.get("item"), rec.get("model"), word, where,
                                                   _age(now - (rec.get("at") or now))))
     return out

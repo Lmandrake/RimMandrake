@@ -38,6 +38,7 @@ import re
 import subprocess
 import time
 from datetime import datetime
+import game_names
 
 AGE_RX = re.compile(r"^(\d+)([smhd])$")
 AGE_S = {"s": 1, "m": 60, "h": 3600, "d": 86400}
@@ -76,12 +77,13 @@ def parse(line):
         raise ValueError("empty value: %r" % line)
     host = fields.pop("host", None)
     if host is not None:
-        if host.lower() not in HOSTS:
-            raise ValueError("unknown host=%s (known: %s)" % (host, ", ".join(sorted(HOSTS))))
+        key = game_names.machine_key(host) or host.lower()
+        if key not in HOSTS:
+            raise ValueError("unknown host=%s (known: %s)" % (host, ", ".join(map(game_names.show_machine, sorted(HOSTS)))))
         if "unit" not in fields:
             raise ValueError("host= goes only on a unit line: %r" % line)
         p = parse(" ".join("%s=%s" % kv for kv in fields.items()))
-        p["host"] = host.lower()
+        p["host"] = key
         return p
     if set(fields) == {"hook"}:
         return {"kind": "hook", "hook": fields["hook"]}
@@ -329,7 +331,7 @@ def check(line, settings=None, now=None, not_before=0, runner=subprocess.run, st
         except OSError as e:
             return "reading %s is absent%s" % (p["reading"], " (%s)" % e if remote else "")
         if mt is None:
-            return "reading %s is absent on %s" % (p["reading"], host)
+            return "reading %s is absent on %s" % (p["reading"], game_names.show_machine(host))
         name = "reading %s" % p["reading"]
     else:
         mt = _timer_last(unit, runner)

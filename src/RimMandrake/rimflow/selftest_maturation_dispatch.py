@@ -901,7 +901,7 @@ def clone_status_main():
                if ln.startswith("Ignition")]
     finally:
         DH.read_record = was
-    ok(far and "DEAD" not in far[0] and "on SteveDesktop" in far[0],
+    ok(far and "DEAD" not in far[0] and "on Guardian" in far[0],
        "a wait on a run on another host is never marked DEAD from here, and names the host (%s)" % far)
     states["rm-maturation-dispatch.timer"] = "active"
     lines = MD.status_lines(dict(rd, at=CLOCK - 30), CLOCK, unit_state=lambda u: states.get(u, "unknown"))

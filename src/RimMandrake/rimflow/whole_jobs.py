@@ -25,7 +25,7 @@ import machine_line as ML
 import probe_result as PR
 import run_host
 
-ARCH, STEVE = "Archmagi", "SteveDesktop"
+ARCH, STEVE = "Archmagi", "SteveDesktop"      # the stored names; run_host.show(...) is the name a person reads
 ROOTS = {ARCH: "~/rm/dispatch", STEVE: run_host.BENCH}
 TOOL = "src/RimMandrake/rimflow/whole_jobs.py"
 LEGACY = Path("/mnt/d/ClaudeWork/rimmandrake/scratch/codex_jobs")
@@ -43,7 +43,7 @@ END_HANDOFFS = {
 def local_host():
     host = run_host.NAMES.get(socket.gethostname().lower())
     if not host:
-        raise ValueError("whole jobs use Archmagi or SteveDesktop")
+        raise ValueError("whole jobs use Archmagi or Guardian")
     return host
 
 
@@ -62,10 +62,10 @@ def request(host, command, packet=None):
     timeout = LD.LAUNCH_TIMEOUT_S if command in ("send", "withdraw") else SSH_READ_S
     answer = subprocess.run(run_host._ssh(target, cmd), **options, capture_output=True, text=True, timeout=timeout)
     if answer.returncode:
-        raise ValueError(answer.stderr.strip() or answer.stdout.strip() or f"{host} returned {answer.returncode}")
+        raise ValueError(answer.stderr.strip() or answer.stdout.strip() or f"{run_host.show(host)} returned {answer.returncode}")
     result = json.loads(answer.stdout.splitlines()[-1]) if answer.stdout.strip() else None
     if not isinstance(result, dict):
-        raise ValueError(f"{host} returned no {command} receipt")
+        raise ValueError(f"{run_host.show(host)} returned no {command} receipt")
     return result
 
 
@@ -124,10 +124,10 @@ def missing_provider_refusal(host, provider, reading, *, needs="offline"):
     else:
         alternatives = [h for h in (ARCH, STEVE) if h != host]
     if alternatives:
-        path = f"Retry without --host, or pass --host {' or '.join(alternatives)}."
+        path = f"Retry without --host, or pass --host {' or '.join(map(run_host.show, alternatives))}."
     else:
-        path = f"Install or sign in to {provider} on {host}, then retry."
-    return f"No job started. {host}: {why}. {path}"
+        path = f"Install or sign in to {provider} on {run_host.show(host)}, then retry."
+    return f"No job started. {run_host.show(host)}: {why}. {path}"
 
 
 def local_room(provider):
@@ -214,13 +214,13 @@ def place(cfg, item, provider, preferred=None, room=read_room, *, model=None, bu
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 why = f"COULD NOT LOOK: {exc}"
         if why:
-            reasons.append(f"{host}: {why}")
+            reasons.append(f"{run_host.show(host)}: {why}")
         else:
             candidates.append((reading["load"] / reading["cores"], host, reading))
     if not candidates:
         return None, "; ".join(reasons)
     _, host, reading = min(candidates)
-    return host, f"{host} has room ({ML.per_cpu_text(reading['load'], reading['cores'])})"
+    return host, f"{run_host.show(host)} has room ({ML.per_cpu_text(reading['load'], reading['cores'])})"
 
 
 MOD_OFFLINE_NEEDS = ("offline", "deploy", "harvest", "owner")
@@ -447,7 +447,7 @@ def fetch_showing(host, source, target):
         reply = subprocess.run(run_host._ssh(door, cmd), stdin=subprocess.DEVNULL, stdout=out,
                                stderr=subprocess.PIPE, timeout=SSH_READ_S)
     if reply.returncode:
-        raise OSError(reply.stderr.decode(errors="replace").strip() or f"could not copy {host}: {source}")
+        raise OSError(reply.stderr.decode(errors="replace").strip() or f"could not copy {run_host.show(host)}: {source}")
 
 
 def return_showings(artifacts, root=None, transfer=fetch_showing):
@@ -552,7 +552,7 @@ def result_reading(host, result_path=None, job_dir=None):
         return local_result_reading(result_path, job_dir)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         return {"fields": JR.read_text(None), "text": "",
-                "form": f"RESULT FORM: NOT READ: {host}: {JR.plain_cause(str(exc))}"}
+                "form": f"RESULT FORM: NOT READ: {run_host.show(host)}: {JR.plain_cause(str(exc))}"}
 
 
 def record_end(iid, rec, result, end, now, path=None, check=None):
@@ -612,8 +612,8 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
                "result_form": result_form}
     template_status = " ".join(str(result_fields.get("STATUS", JR.COULD_NOT_LOOK)).split())
     summary = " ".join(str(result_fields.get("SUMMARY", JR.COULD_NOT_LOOK)).split())
-    text = (f"NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
-            f"Result on {host}: {LD._one(location, 300)}.{copy_note} {result_form}. "
+    text = (f"NEEDS CONDUCTOR {tag} {iid} on {run_host.show(host)}: {status}. "
+            f"Result on {run_host.show(host)}: {LD._one(location, 300)}.{copy_note} {result_form}. "
             f"STATUS: {template_status}; SUMMARY: {summary}")
     job_rec = rec if isinstance(rec, dict) else {}
     ticket_state_for_journal = None

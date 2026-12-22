@@ -17,7 +17,7 @@ file was condensed for the two-window fleet of that time (BENCH · FOUNDRY). FOU
 2. 🔴 **One bridge driver per game.** There are several live games:
    - ArchBig: Steam's install on Archmagi. Lock `archmagi`. The user looks at staged work on ArchBig or ArchSmall.
    - ArchSmall: its own install on Archmagi. Lock `archmagi.b`.
-   - Steve1 and Steve2, the SteveDesktop games. Locks `stevedesktop` and `stevedesktop.b`.
+   - Steve1 and Steve2, the Guardian games. Locks `stevedesktop` and `stevedesktop.b`.
 
    Each game has one bridge holder at a time. Two holders may drive two games at the same time.
    - Take and free a game with `rimflow bridge take` / `release`. For a game other than ArchBig, add

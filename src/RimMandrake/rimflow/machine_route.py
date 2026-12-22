@@ -11,6 +11,8 @@ import os
 import re
 import subprocess
 
+import game_names as GN
+
 ARCH, STEVE = "Archmagi", "SteveDesktop"
 OPEN, REFUSED, UNREACHABLE, COULD_NOT_LOOK = "route open", "route refused", "machine not reachable", "could not look"
 ANSWERS = (OPEN, REFUSED, UNREACHABLE, COULD_NOT_LOOK)
@@ -33,7 +35,7 @@ _UNREACHABLE_RX = re.compile(r"timed out|no route to host|connection refused|cou
 
 def canonical_machine(name):
     """-> the router's name for a machine pin in any letter case (`archmagi`, `local`, `StevedeSktop`); any other name unchanged."""
-    return PINS.get(str(name or "").strip().lower(), name)
+    return PINS.get(GN.machine_key(name) or str(name or "").strip().lower(), name)
 
 
 def other(machine):
@@ -48,9 +50,10 @@ def this_machine():
 def machine_text(machine):
     """-> the lines a run on `machine` is given: where it is, the route to the other machine, and that it never stops for it."""
     o = other(machine)
+    o_name = GN.show_machine(o)
     acts = "a file on its drives, a systemd unit, a game, a log" if o == ARCH else "its game, its files, its logs"
     return ("- This run is on %s. For an act that needs %s (%s), use the route:\n  `%s`\n"
-            "  A job that needs the other machine is not a reason to stop; use the route.\n" % (machine, o, acts, ROUTE_TO[o]))
+            "  A job that needs the other machine is not a reason to stop; use the route.\n" % (GN.show_machine(machine), o_name, acts, ROUTE_TO[o]))
 
 
 def check_route(machine, runner=subprocess.run):
@@ -85,9 +88,9 @@ def launch_text(machine, runner=subprocess.run, now=0.0, log_path=None, tell=Non
     text, answer, printed, logged = machine_text(machine), None, None, None
     if machine == STEVE:
         answer, detail = check_route(machine, runner)
-        printed = "route to %s from %s: %s%s" % (other(machine), machine, answer, "" if answer == OPEN else " (%s)" % detail)
+        printed = "route to %s from %s: %s%s" % (GN.show_machine(other(machine)), GN.show_machine(machine), answer, "" if answer == OPEN else " (%s)" % detail)
         if answer != OPEN:
-            line = "the route to %s is closed now: %s" % (other(machine), answer)
+            line = "the route to %s is closed now: %s" % (GN.show_machine(other(machine)), answer)
             text += "- %s.\n" % line
             try:
                 import detached_helper as DH
@@ -95,7 +98,7 @@ def launch_text(machine, runner=subprocess.run, now=0.0, log_path=None, tell=Non
                 if not os.path.isdir(os.path.dirname(os.path.abspath(path))):
                     logged = "kept in the run record: no Conductor log on this host"
                 else:
-                    (tell or _tell)("%s (%s run, %s)" % (line, machine, detail), now, path)
+                    (tell or _tell)("%s (%s run, %s)" % (line, GN.show_machine(machine), detail), now, path)
                     logged = "written to " + path
             except Exception as e:  # noqa: BLE001 - a log that cannot be written never refuses the launch
                 logged = "COULD NOT WRITE the Conductor log line (%s: %s)" % (type(e).__name__, e)

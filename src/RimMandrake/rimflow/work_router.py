@@ -23,6 +23,7 @@ import augur_snapshot as AS
 import codex_lane as CL
 import detached_helper as DH
 import fresh_reader as FR
+import game_names
 import list_dispatch as LD
 import list_home as LH
 import list_pipeline as LP
@@ -38,7 +39,8 @@ import waiting_starts as WS
 
 CNL = "COULD NOT LOOK"
 UNMEASURED = "UNMEASURED"
-ARCH, STEVE = "Archmagi", "SteveDesktop"
+ARCH, STEVE = "Archmagi", "SteveDesktop"      # the stored names; _shown(...) is the name a person reads
+_shown = game_names.show_machine
 ACTIVE = ("launching", "running")
 SCREEN_ROWS = 3
 # budget: danger=starting long Claude work inside the hour before a planned Claude account switch loses the run when the switch stops live Claude processes; evidence=2026-12-02 switches at 12:05 PM and 12:11 PM stopped 5 and 6 Claude processes while 5 Codex and Gemini jobs ran through both; ends no work: prefers Gemini or Codex inside this lead window and falls back to Claude when neither has room
@@ -646,7 +648,7 @@ def machine_load_check(snapshot, *, reachable=None):
     for name in (ARCH, STEVE):
         if name not in machines:
             if name == ARCH or (reachable is not None and reachable.get(name)):
-                failures.append(f"{name}: machine row is missing from router snapshot")
+                failures.append(f"{_shown(name)}: machine row is missing from router snapshot")
             continue
         host = machines[name] or {}
         if not _machine_reachable(name, host, reachable=reachable):
@@ -654,7 +656,7 @@ def machine_load_check(snapshot, *, reachable=None):
         missing = [k for k in ("load", "load_line") if not number(host.get(k))]
         if missing:
             cause = errors.get(f"{name} load") or host.get("load_why") or "no cause recorded"
-            failures.append(f"{name}: reachable machine has no {', '.join(missing)} reading ({cause})")
+            failures.append(f"{_shown(name)}: reachable machine has no {', '.join(missing)} reading ({cause})")
     return failures
 
 
@@ -663,18 +665,18 @@ def _probe_remote_reachable(host, runner=subprocess.run):
     import run_host
     target = run_host.door(host)
     if not target:
-        return PR.could_not_look(f"no ssh door for {host}")
+        return PR.could_not_look(f"no ssh door for {_shown(host)}")
     try:
         r = runner(run_host._ssh(target, "echo up"), stdin=subprocess.DEVNULL,
                    capture_output=True, text=True,
                    # budget: danger=a hung ssh to the other machine holds the router's reachability probe; evidence=none of a hang; longest=0.4s (3 runs of ssh echo up, SteveDesktop to Archmagi, 2026-12-10: 0.31 to 0.33 s)
                    timeout=15)
     except (OSError, subprocess.SubprocessError) as exc:
-        return PR.could_not_look(f"ssh {host}: {type(exc).__name__}: {exc}")
+        return PR.could_not_look(f"ssh {_shown(host)}: {type(exc).__name__}: {exc}")
     if r.returncode == 0 and (r.stdout or "").strip() == "up":
         return PR.value(True)
     detail = ((r.stderr or "") + (r.stdout or "")).strip()
-    return PR.could_not_look(f"ssh {host} exited {r.returncode}{': ' + detail if detail else ''}")
+    return PR.could_not_look(f"ssh {_shown(host)} exited {r.returncode}{': ' + detail if detail else ''}")
 
 
 def workshop_host(provider, cfg, facts, offer, placed=None, exclude=None):
@@ -1306,52 +1308,52 @@ CLAUDE_WAIT_DEFAULT = "wait for a Claude host with room on its plan account"
 
 def _load_wait_text(name, host):
     """-> the wait text of a machine over its load line (the one wording `_claude_wait_reason` and the judge move read)."""
-    return f"{name}: {host.get('load_why') or 'machine over its load line'}"
+    return f"{_shown(name)}: {host.get('load_why') or 'machine over its load line'}"
 
 
 def _claude_wait_reason(name, host, quota, offer, cmark, builder_units=()):
     """-> why Claude host `name` cannot take `offer` now, naming the account or load line, else None when open."""
     if host.get("claude_pause"):
-        return f"{name}: {host['claude_pause']}"
+        return f"{_shown(name)}: {host['claude_pause']}"
     if cmark:
-        return f"{name}: {cmark['cause']}"
+        return f"{_shown(name)}: {cmark['cause']}"
     account = host.get("live_account")
     acct_label = f"account {account}" if account else "its live Claude account"
     if offer.get("host_no", {}).get(name):
-        return f"{name}: {offer['host_no'][name]}"
+        return f"{_shown(name)}: {offer['host_no'][name]}"
     if host.get("disk_open") is False:
-        return f"{name}: {host.get('disk_why') or 'disk floor'}"
+        return f"{_shown(name)}: {host.get('disk_why') or 'disk floor'}"
     if host.get("load_open") is False:
         return _load_wait_text(name, host)
     if host.get("load_open") is not True:
-        return f"{name}: machine load reading is unreadable"
+        return f"{_shown(name)}: machine load reading is unreadable"
     closed = (quota.get("session") or {}).get("closed_until")
     if closed is not None:
-        return f"{name}: {AP.short_window_reason(account or 'Claude', closed)}"
+        return f"{_shown(name)}: {AP.short_window_reason(account or 'Claude', closed)}"
     if number(quota.get("left")) and number(quota.get("line")) and quota["left"] <= quota["line"]:
-        return f"{name}: {acct_label} is at its line ({quota['left']:g}% left <= {quota['line']:g}% line)"
+        return f"{_shown(name)}: {acct_label} is at its line ({quota['left']:g}% left <= {quota['line']:g}% line)"
     if host.get("gate") is None:    # not read: never worded as a line that was not reached
         gwhy = host.get("gate_why") or "no current plan decision"
         if CNL.lower() not in str(gwhy).lower():
             gwhy = f"{CNL}: {gwhy}"
-        return f"{name}: {acct_label} gate not read ({gwhy})"
+        return f"{_shown(name)}: {acct_label} gate not read ({gwhy})"
     if host.get("gate") is not True:
         gwhy = host.get("gate_why") or "the plan refused it, with no reason given"
-        return f"{name}: {gwhy}" if (account and account in str(gwhy)) else f"{name}: {acct_label} gate closed ({gwhy})"
+        return f"{_shown(name)}: {gwhy}" if (account and account in str(gwhy)) else f"{_shown(name)}: {acct_label} gate closed ({gwhy})"
     if host.get("slots_stale"):
-        return f"{name}: Claude slot reading is stale"
+        return f"{_shown(name)}: Claude slot reading is stale"
     if builder_units and not number(host.get("free_slots")):
-        return f"{name}: Claude slot reading is unreadable"
+        return f"{_shown(name)}: Claude slot reading is unreadable"
     if builder_units and (host.get("account_stale") or quota.get("stale")):
-        return f"{name}: {acct_label} reading is stale"
+        return f"{_shown(name)}: {acct_label} reading is stale"
     if offer.get("mod") and host.get("pool_more_mod") == 0:     # a mod run's clone goes to the fast disk
-        return f"{name}: {host.get('pool_why_mod') or 'disk floor: no room for a mod run clone'}"
+        return f"{_shown(name)}: {host.get('pool_why_mod') or 'disk floor: no room for a mod run clone'}"
     if not builder_units and (host.get("free_slots") or 0) <= 0:
         if host.get("pool_wait"):
-            return f"{name}: {host['pool_wait']}"
-        return f"{name}: no free Claude slots"
+            return f"{_shown(name)}: {host['pool_wait']}"
+        return f"{_shown(name)}: no free Claude slots"
     if not (number(quota.get("left")) and number(quota.get("line"))):
-        return f"{name}: {acct_label} allowance or line is unreadable"
+        return f"{_shown(name)}: {acct_label} allowance or line is unreadable"
     return None
 
 
@@ -1394,7 +1396,7 @@ def router_binds_on(fx=None):
         import control_snapshot as CS
         away = CS.is_stevedesktop() and not C.test_process()
     if away:
-        return False, "this machine is SteveDesktop: the router's inputs are on Archmagi, which decides"
+        return False, "this machine is Guardian: the router's inputs are on Archmagi, which decides"
     return LD.router_binds_on(fx)
 
 
@@ -1651,7 +1653,7 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                 if w is None:
                     route.update(machine=name, provider="Claude", account=account,
                                  model=p["model"], effort=p["effort"], climb_route=p["key"])
-                    why = f"climb named {p['key']}; {name} has a free Claude slot and account {account} has room"
+                    why = f"climb named {p['key']}; {_shown(name)} has a free Claude slot and account {account} has room"
                     if builders:
                         why = f"climb named {p['key']}; look rides on live builder {', '.join(builders)} slot; account {account} has room"
                     break
@@ -1675,7 +1677,7 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
             if block is None:
                 route.update(machine=codex_host, provider="Codex", account="codex",
                              model=p["model"], effort=p["effort"], climb_route=p["key"])
-                why = f"climb named {p['key']}; Codex has room on {codex_host}"
+                why = f"climb named {p['key']}; Codex has room on {_shown(codex_host)}"
             else:
                 why = f"climb route {p['key']} is closed: wait for {block} (account codex)"
         else:
@@ -1691,7 +1693,7 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                 route_acct = host.get("gemini_account") or agy_pool
                 gmark = _route_mark_for(marks, name, "Gemini", route_acct)
                 if gmark:
-                    gemini_waits.append(f"{name}: {gmark['cause']}")
+                    gemini_waits.append(f"{_shown(name)}: {gmark['cause']}")
                     continue
                 reason = pool_closed or offer.get("host_no", {}).get(name) or host.get("gemini_why")
                 if not reason and name == WORK_DESKTOP:
@@ -1703,9 +1705,9 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                 if not reason and host.get("gemini_account"):
                     route.update(machine=name, provider="Gemini", account=host["gemini_account"],
                                  model=p["model"], effort=p["effort"], climb_route=p["key"])
-                    why = f"climb named {p['key']}; Gemini has room on {name}"
+                    why = f"climb named {p['key']}; Gemini has room on {_shown(name)}"
                     break
-                gemini_waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
+                gemini_waits.append(f"{_shown(name)}: {reason or 'Gemini sign-in evidence is missing'}")
             if route["provider"] is None:
                 why = f"climb route {p['key']} is closed: " + ("; ".join(gemini_waits) or f"account {agy_pool} closed")
     elif offer_model and not agy_claude and not EF.is_known_model(offer_model):
@@ -1780,12 +1782,12 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
             cand_machines = ((effective_machine_pin, machines[effective_machine_pin]),) if effective_machine_pin else machines.items()
             for name, host in cand_machines:
                 if needs == "bridge" and name != ARCH:
-                    waits.append(f"{name}: bridge work on an agy claude- model runs on Archmagi only")
+                    waits.append(f"{_shown(name)}: bridge work on an agy claude- model runs on Archmagi only")
                     continue
                 route_acct = agy_pool if agy_claude else (host.get("gemini_account") or POOL)
                 gmark = _route_mark_for(marks, name, "Gemini", route_acct)
                 if gmark:
-                    waits.append(f"{name}: {gmark['cause']}")
+                    waits.append(f"{_shown(name)}: {gmark['cause']}")
                     continue
                 reason = pool_closed or offer.get("host_no", {}).get(name) or host.get("gemini_why")
                 if not reason and name == WORK_DESKTOP:
@@ -1798,16 +1800,16 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                                  account=agy_pool if agy_claude else host["gemini_account"],
                                  model=gm_model, effort=gm_effort)
                     if keep_model:
-                        placed_why = f"kept stated model {gm_model}; {name} has Gemini room"
+                        placed_why = f"kept stated model {gm_model}; {_shown(name)} has Gemini room"
                     elif res_prov == "gemini":
-                        placed_why = f"reserved to Gemini ({res_text}); {name} has Gemini room"
+                        placed_why = f"reserved to Gemini ({res_text}); {_shown(name)} has Gemini room"
                     elif ordered == "gemini":
                         placed_why = "ordered to Gemini and this machine has room"
                     elif reason_mode == "read_only_gemini_first":
                         placed_why = f"read-only work with {CL.GEMINI_FIRST} on and Gemini open"
                     elif reason_mode == "near_claude_switch":
                         placed_why = (f"planned Claude switch ({switch_note}); "
-                                      f"long offline work starts on Gemini ({name}) so it survives the switch")
+                                      f"long offline work starts on Gemini ({_shown(name)}) so it survives the switch")
                     elif offer.get("read_only"):
                         placed_why = "read-only work and this machine has Gemini sign-in evidence"
                     elif offer.get("has_check") is False:
@@ -1815,7 +1817,7 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                     else:
                         placed_why = "unordered Sonnet-class offline work and this machine has Gemini room"
                     return placed_why, gm_model, gm_effort, gm_err, g_tried, waits
-                waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
+                waits.append(f"{_shown(name)}: {reason or 'Gemini sign-in evidence is missing'}")
             return None, gm_model, gm_effort, gm_err, g_tried, waits
 
         gemini_placed_early = False
@@ -1845,9 +1847,9 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
             else:
                 route.update(machine=codex_host, provider="Codex", account="codex", model=cx_model, effort=cx_effort)
                 if keep_model:
-                    why = f"kept stated model {cx_model}; Codex has room on {codex_host}"
+                    why = f"kept stated model {cx_model}; Codex has room on {_shown(codex_host)}"
                 elif res_prov == "codex":
-                    why = f"reserved to Codex ({res_text}); Codex has room on {codex_host}"
+                    why = f"reserved to Codex ({res_text}); Codex has room on {_shown(codex_host)}"
                 elif codex_only:
                     why = "ordered to Codex"
                 else:
@@ -1857,7 +1859,7 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                 why = (f"reserved to Codex ({res_text}); route {EF.route_key('codex', cx_model, cx_effort)} is already in routes_tried ({', '.join(cs['tried_list'])})"
                        if codex_tried else f"reserved to Codex ({res_text}); wait for {block}")
             elif keep_model:
-                why = f"stated model {offer_model} requires Codex on {codex_host}; wait for {block}"
+                why = f"stated model {offer_model} requires Codex on {_shown(codex_host)}; wait for {block}"
             else:
                 why = (f"route {EF.route_key('codex', cx_model, cx_effort)} is already in routes_tried ({', '.join(cs['tried_list'])})"
                        if codex_tried else f"ordered to Codex; wait for {block}")
@@ -1887,7 +1889,7 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                 elif block is None and not cx_err:
                     route.update(machine=codex_host, provider="Codex", account="codex", model=cx_model, effort=cx_effort)
                     why = (f"planned Claude switch ({_switch_label(near_switch, snapshot.get('at'))}); "
-                           f"long offline work starts on Codex ({codex_host}) so it survives the switch")
+                           f"long offline work starts on Codex ({_shown(codex_host)}) so it survives the switch")
             if route["provider"] is None:
                 destinations = claude_destinations
                 cl_model, cl_effort, cl_err = _resolve_offer_route_model("claude", offer)
@@ -1929,12 +1931,12 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                         moved_from = judge_prefer
                         if host.get("load_open") is not True:      # a look is never moved onto a load it could not read
                             claude_detail_waits.append(_load_wait_text(name, host) if host.get("load_open") is False
-                                                       else f"{name}: machine load reading is unreadable")
+                                                       else f"{_shown(name)}: machine load reading is unreadable")
                             continue
                     account = host.get("live_account")
                     cmark = _route_mark_for(marks, name, "Claude", account)
                     if cmark:
-                        claude_mark_waits.append(f"{name}: {cmark['cause']}")
+                        claude_mark_waits.append(f"{_shown(name)}: {cmark['cause']}")
                         continue
                     quota = accounts.get(account) or {}
                     builders = _look_builder_units(offer, snapshot, name)
@@ -1942,18 +1944,18 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                     if cwait is None:
                         route.update(machine=name, provider="Claude", account=account, model=cl_model, effort=cl_effort)
                         if keep_model:
-                            why = f"kept stated model {cl_model}; {name} has a free Claude slot and account {account} has room"
+                            why = f"kept stated model {cl_model}; {_shown(name)} has a free Claude slot and account {account} has room"
                         elif res_prov == "claude":
-                            why = f"reserved to Claude ({res_text}); {name} has Claude room"
+                            why = f"reserved to Claude ({res_text}); {_shown(name)} has Claude room"
                         else:
                             why = "the host has a free Claude slot and its live plan account has room"
                         if builders:
                             why = f"look rides on live builder {', '.join(builders)} slot under the machine load line; account {account} has room"
                         if moved_from:
-                            why = f"{claude_detail_waits[0]}; the look runs on {name}: {why}"
+                            why = f"{claude_detail_waits[0]}; the look runs on {_shown(name)}: {why}"
                         break
                     claude_detail_waits.append(cwait)
-                pause_waits = [f"{n}: {(machines.get(n) or {})['claude_pause']}" for n in destinations
+                pause_waits = [f"{_shown(n)}: {(machines.get(n) or {})['claude_pause']}" for n in destinations
                                if (machines.get(n) or {}).get("claude_pause")]
                 if route["provider"] is None and pause_waits and len(pause_waits) == len(destinations) and eff_ordered != "gemini":
                     why = "; ".join(pause_waits)     # the lane's pause decides before the account plan does
@@ -1981,7 +1983,7 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
         route.update(machine=None, provider=None, account=None, model=None, effort=None)
         route.pop("climb_route", None)
     if route.get("provider") and route.get("machine") in passed_load:
-        why = f"{why}; --despite-load passed {route['machine']}'s load line: {offer['despite_load']}"
+        why = f"{why}; --despite-load passed {_shown(route['machine'])}'s load line: {offer['despite_load']}"
     if route.get("provider") is None and closed:      # a wait that skipped a closed machine says so
         why = "; ".join([str(why)] + [t for t in closed.values() if t not in str(why)])
     if order_left and route.get("provider"):
@@ -2422,9 +2424,9 @@ def gemini_runs(now):
         ended = at.replace(tzinfo=AP.TZ).timestamp()
         if not finished_today(ended, now):
             continue
-        machine = re.search(r"^- machine:\s*(Archmagi|SteveDesktop|Work Desktop)\b", entry, re.M | re.I)
+        machine = re.search(r"^- machine:\s*(Archmagi|SteveDesktop|Guardian|Work Desktop)\b", entry, re.M | re.I)
         rows.append(dict(item=heading.split()[1], at=None, ended=ended, status="reported",
-                         provider="Gemini", machine=machine[1] if machine else None, account=None,
+                         provider="Gemini", machine=game_names.machine_id(machine[1]) if machine else None, account=None,
                          why=None, weighted_tokens=None, spend_basis=UNMEASURED))
     return rows
 
@@ -2451,7 +2453,7 @@ def whole_job_rows(state, records):
         elif unit and unit["ended"] is not None:
             status, since = "ended", unit["ended"]
         elif rec["state"] == "sent" and machine:
-            why = f"pickup on {machine} is unconfirmed. {why or ''}"
+            why = f"pickup on {_shown(machine)} is unconfirmed. {why or ''}"
         rows[iid] = dict(item=iid, provider=request["provider"].capitalize(), machine=machine,
                          status=status, since=since, why=why, outside_paths=artifacts)
     historical = [dict(item=row["item"], provider=row["provider"], machine=row["host"],
@@ -2696,11 +2698,11 @@ def machine_line(name, host):
     if name == WORK_DESKTOP:
         wait = host.get("gemini_why")
         if wait:
-            return f"{name} · Gemini whole jobs wait · {compact(wait)}"
-        return f"{name} · Gemini whole-job worker has room · load {host['load']:g} MEASURED"
+            return f"{_shown(name)} · Gemini whole jobs wait · {compact(wait)}"
+        return f"{_shown(name)} · Gemini whole-job worker has room · load {host['load']:g} MEASURED"
     account, load, slots = host["live_account"], host.get("load"), host["free_slots"]
     login = account + (" (stale notice)" if host.get("account_stale") else "") if account else CNL
-    return (f"{name} · {login} · load {f'{load:.1f}' if number(load) else CNL} · "
+    return (f"{_shown(name)} · {login} · load {f'{load:.1f}' if number(load) else CNL} · "
             f"{str(slots) + ' free Claude slots' if slots is not None else CNL}"
             + (" (last tick, stale)" if host.get("slots_stale") and slots is not None else ""))
 
@@ -2766,7 +2768,7 @@ def render(snapshot, *, shadow=None):
     if snapshot.get("whole_jobs"):
         out += ["", "**Whole jobs**"]
         for job in snapshot["whole_jobs"]:
-            destination = job["provider"] + (f" on {job['machine']}" if job["machine"] else "")
+            destination = job["provider"] + (f" on {_shown(job['machine'])}" if job["machine"] else "")
             since = pac(job["since"], "%a %H:%M %Z")
             reading = f" · since {since} (MEASURED)" if since != UNMEASURED else f" · since {UNMEASURED}"
             why = f" · {compact(job['why'], 240)}" if job.get("why") else ""
@@ -2797,7 +2799,7 @@ def render(snapshot, *, shadow=None):
             label = f"{len(group)} {state.replace('_', ' ')}{until}"
             out.append(f"- {label} · e.g. {compact(wait['why'], 85) or UNMEASURED}")
     if errors:
-        out += ["", "**Read gaps** · " + " · ".join(f"{name} {compact(why, 100)}"
+        out += ["", "**Read gaps** · " + " · ".join(f"{name.replace(STEVE, _shown(STEVE))} {compact(why, 100)}"
                                                     for name, why in sorted(errors.items()))]
     detail = []
     if len(runs) > len(shown_runs):
@@ -3017,7 +3019,8 @@ def main(argv=None):
                            "carry who ordered it and why into the job control spec for its fresh reader and judges. "
                            "Standing holds and OWNER holds still bind.")
     send.add_argument("--dry-run", action="store_true", help="read the ticket gates without starting or queuing work")
-    send.add_argument("--host", choices=(ARCH, STEVE, WORK_DESKTOP))
+    send.add_argument("--host", type=game_names.machine_id, choices=(ARCH, STEVE, WORK_DESKTOP),
+                      help="Archmagi, Guardian (SteveDesktop, its old name, still works) or Work Desktop")
     send.add_argument("--sandbox", choices=CL.SANDBOXES)
     send.add_argument(
         "--model",
@@ -3083,7 +3086,7 @@ def main(argv=None):
             for line in failures:
                 print(line, file=sys.stderr)
             return 1
-        parts = [f"{n} load={h.get('load')} line={h.get('load_line')}"
+        parts = [f"{_shown(n)} load={h.get('load')} line={h.get('load_line')}"
                  for n, h in (snapshot.get("machines") or {}).items()
                  if n in (ARCH, STEVE) and _machine_reachable(n, h or {}, reachable=reach)]
         print("OK: " + ", ".join(parts))

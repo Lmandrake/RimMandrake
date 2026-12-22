@@ -165,7 +165,7 @@ def cmd_derive(a):
     for k, c in p["got"].items():
         print("  %-28s %s" % (k, c if isinstance(c, str) else json.dumps(c, sort_keys=True) if c else "-  " + p["why"][k]))
     n = sum(1 for c in p["got"].values() if c)
-    print("%s: %d of %d stage-6 checks have a route to SteveDesktop%s" % (
+    print("%s: %d of %d stage-6 checks have a route to Guardian%s" % (
         a.mod, n, len(p["got"]), "" if p["standing"][0] else "; NOT past blind: " + p["standing"][1]))
     return 0
 

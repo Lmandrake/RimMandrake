@@ -257,7 +257,7 @@ def t_each_vault_host_warns_of_its_own_deadlines():
         alarms = {x["kind"]: x for x in kinds(a)}
         steven = alarms.get("login:deadline:SteveDesktop:steven:%d" % dl, {})
         check("each-vault-host-warns-of-its-own-deadlines: Dispatcher warns for SteveDesktop's expired steven login",
-              "EXPIRED" in steven.get("raise_first", "") and "SteveDesktop" in steven["raise_first"]
+              "EXPIRED" in steven.get("raise_first", "") and "Guardian" in steven["raise_first"]
               and "claude-account enroll steven" in steven["raise_first"], repr(list(alarms)))
         check("each-vault-host-warns-of-its-own-deadlines: local warning, zero deadline and near deadline are distinct",
               set(alarms) == {"login:deadline:Archmagi:steven:%d" % dl, "login:deadline:SteveDesktop:steven:%d" % dl,
@@ -279,7 +279,7 @@ def t_an_unreadable_host_names_its_cause():
             got = alarms[0]["why"] if len(alarms) == 1 else ""
             check("an-unreadable-host-names-its-cause: %s" % (cause or "empty is quiet"),
                   h is None and (not alarms if cause is None else
-                                 "SteveDesktop" in got and "UNMEASURED" in got and cause in got), repr(a))
+                                 "Guardian" in got and "UNMEASURED" in got and cause in got), repr(a))
 
 
 def main():

@@ -38,6 +38,7 @@ for _p in (HERE, UTILS):
         sys.path.insert(0, _p)
 
 import control_settings as CS  # noqa: E402
+import game_names  # noqa: E402
 
 ITEM = "RIMMANDRAKE_BUILD_CODEX_LANE_WHEN_CLAUDE_ROOM_IS_SHORT"
 FAMILY = "codex_lane"
@@ -674,7 +675,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
                 landers_placed[host] = landers_placed.get(host, 0) + 1
                 out["landing_hosts"][iid] = host
                 out["land"].append(iid)
-                row(iid, "codex_land", "Codex's patch gets one Sonnet lander on %s" % host)
+                row(iid, "codex_land", "Codex's patch gets one Sonnet lander on %s" % game_names.show_machine(host))
             elif over:
                 row(iid, "codex_built", "Codex's result passes its check; the lander waits: %s" % (host_why or owhy))
             elif account[0]:
@@ -879,12 +880,12 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
         if repair:
             out["check_first"].add(iid)
             row(iid, "codex_send", "Codex takes the whole item to write its check first"
-                + (" on %s: %s" % (host, placement) if host else ""))
+                + (" on %s: %s" % (game_names.show_machine(host), placement) if host else ""))
             continue
         row(iid, "codex_send", "Codex has room (%s); Claude room: %s: Codex %s; %s"
             % (_one(share_r[1], 100), _one(room_r[1], 100),
                "builds it" if kind == "build" else "reviews its files by roles/code_review.md",
-               ("on %s: %s" % (host, placement) if host else "its check decides")
+               ("on %s: %s" % (game_names.show_machine(host), placement) if host else "its check decides")
                if kind == "build" else "one Sonnet judge records the read"))
     for r_ in out["rows"]:      # an easy ticket that Gemini could not take says why on the row of its route
         if r_["item"] in out["gemini_passed"]:
@@ -969,7 +970,7 @@ def sync_host_results(cst, reader=None, now=None):
                          why="its job folder never reached origin/main: the Work Desktop worker never saw the send")
         rec["remote_alive"] = None if reply is None else reply.get("alive")
         if rec.get("direct") and rec["remote_alive"] is None:
-            rec["admission_why"] = (reply or {}).get("why") or f"COULD NOT LOOK: {rec['host']} has no attempt reply"
+            rec["admission_why"] = (reply or {}).get("why") or f"COULD NOT LOOK: {game_names.show_machine(rec['host'])} has no attempt reply"
         else:
             rec.pop("admission_why", None)
         rec["remote_missing"] = bool(reply and reply.get("missing"))
@@ -1545,7 +1546,7 @@ def retire_closed_unpicked(cst, iid, now, fx=None):
         return False
     request = rec.get("request") or {}
     paths = list(request.get("paths") or [])
-    why = (f"the ticket is {state} in the ledger and {rec['host']} has no receipt for attempt "
+    why = (f"the ticket is {state} in the ledger and {game_names.show_machine(rec['host'])} has no receipt for attempt "
            f"{rec.get('attempt') or '-'}: the worker never picked the job up, so no run is lost")
     # the alarm and the files first: a failure there leaves the record for the next tick
     C.clear_run_unknown(rec.get("unit") or rec.get("attempt") or iid, why=why, now=now,
@@ -1896,7 +1897,7 @@ def codex_units(machine):
         cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", MR.PROBE_TARGET[machine], shlex.join(cmd)]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=SYSTEMCTL_TIMEOUT_S, stdin=subprocess.DEVNULL)
     if r.returncode:
-        raise RuntimeError("the Codex units of %s could not be read: %s" % (machine, _one(r.stderr or r.stdout, 200)))
+        raise RuntimeError("the Codex units of %s could not be read: %s" % (game_names.show_machine(machine), _one(r.stderr or r.stdout, 200)))
     return parse_units(r.stdout, local)
 
 
@@ -1923,7 +1924,7 @@ def hold_at_line(cst, share_r, now, fx, persist=None):
                 units = lister(machine)
             except Exception as e:  # noqa: BLE001 - a machine that cannot be read is said; the other is still held
                 rows.append({"item": "-codex-line", "decision": "line_freeze_blind",
-                             "why": "COULD NOT LOOK at the Codex units of %s: %s" % (machine, _one(e, 200))})
+                             "why": "COULD NOT LOOK at the Codex units of %s: %s" % (game_names.show_machine(machine), _one(e, 200))})
                 continue
             for unit, state in sorted(units.items()):
                 if state != "running" or unit in held:
@@ -1940,7 +1941,7 @@ def hold_at_line(cst, share_r, now, fx, persist=None):
                     held.pop(unit, None)
                 persist()
                 rows.append({"item": unit, "decision": "line_freeze" if ok else "line_freeze_failed",
-                             "why": "%s on %s: %s" % ("frozen" if ok else "NOT frozen (%s)" % _one(why, 120), machine,
+                             "why": "%s on %s: %s" % ("frozen" if ok else "NOT frozen (%s)" % _one(why, 120), game_names.show_machine(machine),
                                                       _one(share_r[1], 200))})
         return rows
     for unit, rec in sorted(held.items()):
@@ -1953,7 +1954,7 @@ def hold_at_line(cst, share_r, now, fx, persist=None):
             persist()
         rows.append({"item": unit, "decision": "line_thaw" if ok else "line_thaw_gone" if WS.unit_gone(why)
                      else "line_thaw_failed", "why": "%s on %s: %s" % ("thawed" if ok else _one(why, 120),
-                                                                      rec.get("machine"), _one(share_r[1], 200))})
+                                                                      game_names.show_machine(rec.get("machine")), _one(share_r[1], 200))})
     return rows
 
 
@@ -2658,7 +2659,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
         if routed:
             from whole_jobs import ARCH, STEVE, fleet_runs, missing_provider_refusal, owned_paths, read_room
             if host not in (None, ARCH, STEVE) and (provider != "gemini" or host != GL.WORK_DESKTOP):
-                return refuse("choose Archmagi or SteveDesktop, or Work Desktop for Gemini")
+                return refuse("choose Archmagi or Guardian, or Work Desktop for Gemini")
             records, _ = (fx.get("whole_records") or fleet_runs)()
             if any(r["item"] == iid and r["status"] == "running" for r in records):
                 return refuse("another whole job is running this ticket")
@@ -2792,7 +2793,7 @@ def withdraw(iid, why="", *, dry_run=False, fx=None, now=None):
             if state == "sent":
                 host = rec.get("host") or ARCH
                 ref = rec.get("attempt") or rec.get("unit") or "unknown attempt"
-                return refuse(f"cannot withdraw: item is in state 'sent' ({ref} on {host}), not queued")
+                return refuse(f"cannot withdraw: item is in state 'sent' ({ref} on {game_names.show_machine(host)}), not queued")
             return refuse(f"cannot withdraw: item is in state '{state}', not queued")
         request = rec.get("request")
         if not (rec.get("direct") and isinstance(request, dict)):

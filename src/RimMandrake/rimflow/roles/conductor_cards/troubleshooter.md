@@ -183,7 +183,7 @@ or left open.
 
 ## Each machine has its own controls and records
 
-Archmagi and SteveDesktop each hold a control store. A switch or a stop order written on one machine does not reach a
+Archmagi and Guardian each hold a control store. A switch or a stop order written on one machine does not reach a
 run on the other. Write the order on the machine where the run lives, and read back that the run saw it. A worker's
 result file and a fresh read's seal are on the machine where the run was; read them there.
 

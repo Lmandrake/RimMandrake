@@ -8,7 +8,7 @@ description: Testing anything in RimWorld without spending a cold load — start
 A **quicktest** is a throwaway dev colony that the bridge starts. Old evidence and struck lines:
 [references/history.md](references/history.md).
 
-**Telemetry first.** Before you measure a game, its exceptions or the bridge again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+**Telemetry first.** Before you measure a game, its exceptions or the bridge again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on Guardian):
 `src/RimMandrake/Utils/telemetry/telemetry games` (which game is up, and the age of its newest row), `src/RimMandrake/Utils/telemetry/telemetry exc --since 1h --game <Game>` (exception
 signatures; UNMEASURED unless the test tier is armed) and `src/RimMandrake/Utils/telemetry/telemetry bridge --since 1h --game <Game>`.
 
@@ -116,7 +116,7 @@ Either failure costs the load.
 🔴 **The route DISCARDS the current map without further warning.** `rimworld/go_to_main_menu` drops the game, and
 anything that another seat left on the old map is gone. **Before you
 call `go_to_main_menu` or `start_debug_game_ready`, read the driver lock:**
-`python3 src/RimMandrake/rimflow/game_lock.py query` (ArchBig and ArchSmall on Archmagi; Steve1, Steve2 and Steve3 on SteveDesktop). Do
+`python3 src/RimMandrake/rimflow/game_lock.py query` (ArchBig and ArchSmall on Archmagi; Steve1, Steve2 and Steve3 on Guardian). Do
 not call them while another process drives that game.
 
 The result is an ordinary map: spawn, build, paint terrain, set the time, take a screenshot.

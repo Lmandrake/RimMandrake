@@ -556,7 +556,7 @@ def ticket_switch(item, mod=None, mods=None, check_item=False):
         stage = record.get("stage") if isinstance(record, dict) else None
     hold = pipe_off(mod, stage, item=item if check_item else None)
     if _is_blind(hold):     # could not look is a wait, never "no switch"; one fixed line, so one note per item
-        return ("Launch waits: the switches could not be read (the control store, or on SteveDesktop Archmagi's copy); "
+        return ("Launch waits: the switches could not be read (the control store, or on Guardian Archmagi's copy); "
                 "it starts when they can be read (`./pipe why %s` names the cause)." % (mod or item))
     if not hold:
         return None

@@ -45,8 +45,8 @@ functionality as needed by debugging."*
 
 **Query history before re-measuring live.** A bridge call to read a number that telemetry already holds is waste.
 
-**How to run it.** From any clone, on Archmagi or SteveDesktop, run `src/RimMandrake/Utils/telemetry/telemetry <verb>`
-(on SteveDesktop it asks Archmagi's store over ssh, in about 2 s). The bare word `telemetry` works only where
+**How to run it.** From any clone, on Archmagi or Guardian, run `src/RimMandrake/Utils/telemetry/telemetry <verb>`
+(on Guardian it asks Archmagi's store over ssh, in about 2 s). The bare word `telemetry` works only where
 `~/.local/bin` is on PATH (Archmagi's interactive shells). The skills that measure the game, a live test, the bridge, a
 load, a deploy or the art pipeline each carry a **Telemetry first** line with the verb for their question.
 
@@ -81,7 +81,7 @@ These questions came up in `design/RimMandrake/mod_testing_lessons.md` and
   session close writes nothing.
 - **The launch-to-ready time of a cold load.** A `game_loaded` event names the save, the tick and the map count, not
   the time the load took.
-- **SteveDesktop's disks.** `telemetry disk` and `rm_wsl_disk_*` read Archmagi's volumes and Archmagi's WSL only.
+- **Guardian's disks.** `telemetry disk` and `rm_wsl_disk_*` read Archmagi's volumes and Archmagi's WSL only.
 
 A collector for one of these is added by §Adding a series or source, when a debugging need asks for it.
 
@@ -108,7 +108,7 @@ producers                                  Windows, E:\telemetry  (survives wsl 
   Without `--game`, all games answer, each line labelled. `telemetry games` says which are up and how old each reading is.
 - The exit codes differ: 2 no such game, 3 could not look at it (with the cause; rows held from before are shown with
   their age), 4 it has written no row yet, 0 a reading. A game that is down is a reading: it says `down` and the age.
-- On a machine without the store (SteveDesktop), the same `telemetry` command asks Archmagi's store over ssh.
+- On a machine without the store (Guardian), the same `telemetry` command asks Archmagi's store over ssh.
 - Rows from before 2026-11-23 have no game. Game series without a label are ArchBig's. Bridge calls without one are
   either Archmagi game's.
 - `rm_proc_*` and `rm_game_process_up` count any RimWorld process on Archmagi.

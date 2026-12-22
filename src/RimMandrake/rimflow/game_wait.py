@@ -212,7 +212,7 @@ def far_claims(machine, games, purpose, seat, ident, with_owner=None, despite=No
     try:
         p = subprocess.run(_far_cmd(machine, tail), capture_output=True, text=True, timeout=FAR_CALL_TIMEOUT_S)
     except subprocess.TimeoutExpired:
-        cause = "ssh to %s gave no answer in %d s" % (machine, FAR_CALL_TIMEOUT_S)
+        cause = "ssh to %s gave no answer in %d s" % (game_names.show_machine(machine), FAR_CALL_TIMEOUT_S)
         return [dict(game=g, ok=False, code=2, line="%s: COULD NOT LOOK: %s" % (g, cause)) for g in games]
     except OSError as e:
         return [dict(game=g, ok=False, code=2, line="%s: COULD NOT LOOK: %s" % (g, e)) for g in games]
@@ -268,7 +268,7 @@ def attempt(rows, purpose, seat, despite=None, with_owner=None, tid=None, far=Tr
                     a["line"] = ("%s (on %s): %s; the lock lives there on your identity and lives on its heartbeat (45 min): "
                                  "refresh it with `python3 src/RimMandrake/rimflow/game_lock.py claim %s --for \"...\"`, "
                                  "release it with `python3 src/RimMandrake/rimflow/game_lock.py release %s` (both from here)"
-                                 % (a["game"], machine, a.get("line", "CLAIMED"), a["game"], a["game"]))
+                                 % (a["game"], game_names.show_machine(machine), a.get("line", "CLAIMED"), a["game"], a["game"]))
                     return a, tried
     return None, tried
 

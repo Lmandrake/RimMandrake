@@ -385,7 +385,7 @@ def live_measures(src, ledger, now, harness_mods=None):
     """G1-G8 from testq records as they stood at `now`."""
     out = {}
     if src.get("why") or not src.get("commissioned") or src["commissioned"] >= now:
-        why = src.get("why") or "SteveDesktop not commissioned yet (no testq job before this time)"
+        why = src.get("why") or "Guardian not commissioned yet (no testq job before this time)"
         return {k: U(why) for k in ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8")}
     asof = max([a["finished"] for a in src["attempts"] if a["finished"]] or [src["commissioned"]])
     atts = [a for a in src["attempts"] if a.get("lane") in STEVE_LANES and a["finished"] and a["finished"] <= now]
@@ -507,7 +507,7 @@ STREAMS = (   # key, title, lead measure, how the lead reads, good band (lo, hi)
     ("design", "Design + you", "D1", "waits over 3 d", (0, 0)),
     ("dev", "Development", "V0", "built, not verified", None),
     ("offline", "Offline validation", "O1", "nightly FAIL + CRASH", (0, 0)),
-    ("live", "Live validation (SteveDesktop)", "G2", "% busy, 2 h", (70, 100)),
+    ("live", "Live validation (Guardian)", "G2", "% busy, 2 h", (70, 100)),
     ("walk", "Your live walk", "W1", "walks owed", None),
 )
 
@@ -549,8 +549,8 @@ def needs_and_badges(ms, rem, inp, steve, now):
     # no "Steward escalation" remote signal: the steward's T+120 rung tells Operations, never him
     # (STEWARD_RUNG_FIX_ASKS_THE_WRONG_GROWNUP); an unreachable host is the in-person row below
     if steve.get("state") == "DOWN" and steve.get("down_min", 0) >= 30:
-        person.append({"signal": "Machine unreachable", "text": f"SteveDesktop not answering ssh for {steve['down_min']} min",
-                       "rule": "SteveDesktop or Archmagi not answering for 30 min"})
+        person.append({"signal": "Machine unreachable", "text": f"Guardian not answering ssh for {steve['down_min']} min",
+                       "rule": "Guardian or Archmagi not answering for 30 min"})
     hands = [r for r in inp if r["class"] == "hands"]
     if hands:
         person.append({"signal": "A login or a physical action", "text": f"{len(hands)} hands-on job"

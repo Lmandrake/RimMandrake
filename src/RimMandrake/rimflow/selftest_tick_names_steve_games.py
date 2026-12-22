@@ -31,7 +31,7 @@ import maturation as M  # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
 
 FAILS = []
-STEVE = "SteveDesktop (Steve1, Steve2)"
+STEVE = "Guardian (Steve1, Steve2)"
 MUTANTS = {     # name -> (the real steve_takes -> the planted one)
     # the old line: no clause about SteveDesktop at all
     "no_clause": lambda real: (lambda f, mod: ""),
@@ -205,7 +205,7 @@ def t_the_brief_says_why_the_feed_sends_nothing():
         os.environ.pop("RM_HOST_SWITCH_FILE", None)
     return ("queue those with `testq.py submit`" in free and "queue those with `testq.py submit`" not in off
             and stop in off and "takes any mod's token-free checks" not in off
-            and "the host work switch puts SteveDesktop on pipeline work only, so testq refuses" in switched
+            and "the host work switch puts Guardian on pipeline work only, so testq refuses" in switched
             and "queue those with `testq.py submit`" not in switched and "run them all here" in switched)
 
 

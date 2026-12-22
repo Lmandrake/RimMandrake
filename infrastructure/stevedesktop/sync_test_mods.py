@@ -240,7 +240,7 @@ def site_saves(apply, registry=REGISTRY, saves=None, extra=()):
         return 1
     there = remote_saves()
     if not there:
-        print("UNMEASURED site saves: SteveDesktop's Saves folder unread (RM_GAME_USERDATA from %s on %s)"
+        print("UNMEASURED site saves: Guardian's Saves folder unread (RM_GAME_USERDATA from %s on %s)"
               % (ENV_SH, TARGET))
         return 1
     bad = 0
@@ -342,7 +342,7 @@ def def_settings(apply, extra=()):
     import hashlib
     there = remote_saves()
     if not there:
-        print("UNMEASURED def settings: SteveDesktop's Saves folder unread (RM_GAME_USERDATA from %s on %s)"
+        print("UNMEASURED def settings: Guardian's Saves folder unread (RM_GAME_USERDATA from %s on %s)"
               % (ENV_SH, TARGET))
         return 2
     targets = [os.path.dirname(x.rstrip("/")) + "/Config" for x in [there] + [x for x in extra if x and x != there]]
@@ -387,10 +387,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--apply", action="store_true", help="copy (default: plan only)")
     ap.add_argument("--sites", action="store_true", help="only the registered test-site saves (test_site_saves.json)")
-    ap.add_argument("--also-saves", action="append", default=[], help="another Saves folder on SteveDesktop (WSL form) "
+    ap.add_argument("--also-saves", action="append", default=[], help="another Saves folder on Guardian (WSL form) "
                                                                       "that gets the same site saves (Steve2's)")
     ap.add_argument("--only", action="append", default=[], metavar="PACKAGEID", help="only these mods; no companion")
-    ap.add_argument("--also-mods", action="append", default=[], help="another Mods folder on SteveDesktop (WSL form) that "
+    ap.add_argument("--also-mods", action="append", default=[], help="another Mods folder on Guardian (WSL form) that "
                                                                      "gets the same mods (Steve2's)")
     ap.add_argument("--def-settings", action="store_true", help="only ArchBig's def-shaping mod settings (Cherry Picker), "
                                                                 "into the Config beside each Saves folder; exit 0 every "

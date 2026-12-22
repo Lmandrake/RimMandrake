@@ -608,10 +608,10 @@ def t_a_ready_ticket_goes_to_a_host_with_room_first():
     rows, l, _ = run({k: it() for k in "ABCDE"}, cfg=hcfg, hosts=room)
     chk(lambda: l == ["A", "B", "C", "D"] and rows["A"].get("host") == "SteveDesktop"
         and rows["B"].get("host") == "SteveDesktop" and not rows["C"].get("host") and not rows["D"].get("host")
-        and rows["E"]["decision"] == "slots_full" and "SteveDesktop" in rows["E"]["why"],
+        and rows["E"]["decision"] == "slots_full" and "Guardian" in rows["E"]["why"],
         "two on the host first, then two own slots, then full, and the row names the host (%s, %s)"
         % (l, [rows[k].get("host") for k in "ABCD"]))
-    chk(lambda: "SteveDesktop" in rows["A"]["why"], "the host row says where it runs")
+    chk(lambda: "Guardian" in rows["A"]["why"], "the host row says where it runs")
     r, l, _ = run({"A": it()}, cfg=hcfg, hosts=room)
     chk(lambda: r["A"].get("host") == "SteveDesktop" and l == ["A"],
         "one ready ticket with Archmagi's own slots free still goes to the host (%s)" % r["A"].get("host"))
@@ -3698,7 +3698,7 @@ def t_the_claude_pause_holds_starts_on_both_hosts():
             reading = ld.tick(dict(cfg, claude_pause=dict(pause, on=True)), False, fx=fx, now=NOW)
             on = reading["items"]
             chk(lambda: off["CLAUDE"]["decision"] == "would_launch"
-                and (host == "Archmagi" or host in off["CLAUDE"]["why"]),
+                and (host == "Archmagi" or "Guardian" in off["CLAUDE"]["why"]),
                 "%s has room and plans a Claude start with the hold off" % host)
             chk(lambda: on["CLAUDE"]["decision"] == "off" and pause["reason"] in on["CLAUDE"]["why"],
                 "%s plans no Claude start with the hold on (got %s)" % (host, on["CLAUDE"]["decision"]))

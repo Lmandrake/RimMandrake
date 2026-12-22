@@ -2120,6 +2120,41 @@ def t_remote_host_launch_refuses_local_only_or_invalid_flags():
             os.environ["RM_DETACHED_POOL"] = real_pool
 
 
+def t_launch_host_guardian_is_that_machine():
+    """`launch --host Guardian` (any letter case) and `--host SteveDesktop` reach one machine: one ssh door, one stored
+    name; the words printed say Guardian. RIMMANDRAKE_SHOW_THE_MACHINE_NAME_GUARDIAN_IN_PLACE_OF, 2026-12-22."""
+    import contextlib
+    import io
+    import run_host
+    real = DH.launch_on_host, DH.PARK_READER, DH.router_claim_refusal
+    env_before, got = dict(os.environ), []
+    facts = {"reachable": True, "claude": True, "account": "a", "picked_account": "a", "push": True, "launcher": True,
+             "clone": "~/rm/runs/clones/SOME_ITEM_TO_BUILD.det", "free_gb": 50}
+
+    def spy(args, *a, **k):
+        got.append(args.host)
+        return 0
+
+    DH.launch_on_host, DH.PARK_READER, DH.router_claim_refusal = spy, (lambda: {}), (lambda *a, **k: None)
+    os.environ["RM_DISPATCHER_STATE"] = tempfile.mkdtemp(prefix="host_name_", dir=TMP)
+    os.environ["RM_DETACHED_POOL"] = tempfile.mkdtemp(prefix="host_name_pool_", dir=TMP)
+    try:
+        for name in ("Guardian", "guardian", "SteveDesktop"):
+            del got[:]
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                rc = DH.main(["launch", "--seat", "BENCH", "--item", "SOME_ITEM_TO_BUILD", "--brief", "b",
+                              "--host", name, "--budget-usd", "5"])
+            check(rc == 0 and got == ["SteveDesktop"], "host-name: --host %s is stored as SteveDesktop (rc %s, %s, %r)"
+                  % (name, rc, got, out.getvalue()[:200]))
+            pl = run_host.plan(name, "SOME_ITEM_TO_BUILD", "/tmp/b.md", facts, budget=5)
+            check(pl["verdict"] == "REMOTE" and run_host.HOSTS["stevedesktop"] in pl["argv"] and "Guardian" in pl["why"],
+                  "host-name: %s starts through that machine's door and is called Guardian (%s)" % (name, pl["why"]))
+    finally:
+        DH.launch_on_host, DH.PARK_READER, DH.router_claim_refusal = real
+        os.environ.clear()
+        os.environ.update(env_before)
+
+
 def t_an_offline_run_at_the_in_game_stage_names_no_game():
     """RIMMANDRAKE_FIX_OFFLINE_STEWARD_REFUSED_BY_GAME_A_WALK_HOLD (2026-11-21, 12:27 PM to 1:18 PM PST: eight launches of
     Pyrelands' offline steward run were refused by his walk hold on game a). Game a is stamped on an in-game run only:
@@ -3191,6 +3226,7 @@ def main():
     t_a_resume_with_a_cap_takes_the_stated_cap()
     t_a_resume_whose_earlier_cap_cannot_be_read_is_refused()
     t_remote_host_launch_refuses_local_only_or_invalid_flags()
+    t_launch_host_guardian_is_that_machine()
     t_an_offline_run_at_the_in_game_stage_names_no_game()
     t_a_kept_clone_is_returned_by_the_launch()
     t_a_return_that_keeps_again_is_refused_with_its_reason()
