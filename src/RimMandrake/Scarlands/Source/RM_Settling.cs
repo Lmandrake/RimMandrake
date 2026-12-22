@@ -30,9 +30,7 @@ namespace RimMandrake.Scarlands
     {
         public static GameConditionDef RM_Settling;
         public static ThingDef RM_Filth_SettledFilm;
-        public static ThingDef RM_WarDust;
         public static ThingDef RM_BuriedOrdnance;
-        public static JobDef RM_SweepWarDust;
         public static JobDef RM_DefuseOrdnance;
         public static JobDef RM_TriggerOrdnance;
         static RM_SettlingDefOf() { DefOfHelper.EnsureInitializedInCtor(typeof(RM_SettlingDefOf)); }
@@ -635,55 +633,6 @@ namespace RimMandrake.Scarlands
                 shoot.expiryInterval = 1200;
                 shoot.playerForced = job.playerForced;
                 pawn.jobs.jobQueue.EnqueueFirst(shoot);
-            };
-            fin.defaultCompleteMode = ToilCompleteMode.Instant;
-            yield return fin;
-        }
-    }
-
-    // ════════════════════════════════════════════════════════════════════
-    // War dust: a sweep job on film cells yields RM_WarDust (more in crater bowls).
-    // ════════════════════════════════════════════════════════════════════
-    public class WorkGiver_SweepWarDust : WorkGiver_Scanner
-    {
-        public override ThingRequest PotentialWorkThingRequest { get { return ThingRequest.ForDef(RM_SettlingDefOf.RM_Filth_SettledFilm); } }
-        public override PathEndMode PathEndMode { get { return PathEndMode.Touch; } }
-        public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) { return JobOnThing(pawn, t, forced) != null; }
-        public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
-        {
-            if (!RM_WarscarSettings.warDustEnabled || !(t is Filth) || t.IsForbidden(pawn) || !pawn.CanReserve(t, 1, -1, null, forced)) return null;
-            return JobMaker.MakeJob(RM_SettlingDefOf.RM_SweepWarDust, t);
-        }
-    }
-
-    public class JobDriver_SweepWarDust : JobDriver
-    {
-        public override bool TryMakePreToilReservations(bool errorOnFailed)
-        {
-            return pawn.Reserve(job.GetTarget(TargetIndex.A), job, 1, -1, null, errorOnFailed);
-        }
-
-        protected override IEnumerable<Toil> MakeNewToils()
-        {
-            this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-            this.FailOn(() => !RM_WarscarSettings.warDustEnabled);
-            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-            yield return Toils_General.Wait(80).FailOnDestroyedNullOrForbidden(TargetIndex.A).WithProgressBarToilDelay(TargetIndex.A);
-            Toil fin = new Toil();
-            fin.initAction = delegate
-            {
-                Filth film = job.GetTarget(TargetIndex.A).Thing as Filth;
-                if (film == null || !film.Spawned) return;
-                Map map = film.Map;
-                IntVec3 at = film.Position;
-                MapComponent_Settling comp = MapComponent_Settling.For(map);
-                bool bowl = comp != null && comp.IsCraterCell(at);
-                int n = film.thickness * (bowl ? 3 : 1);
-                film.Destroy();
-                Thing dust = ThingMaker.MakeThing(RM_SettlingDefOf.RM_WarDust);
-                dust.stackCount = n;
-                GenPlace.TryPlaceThing(dust, at, map, ThingPlaceMode.Near);
-                HealthUtility.AdjustSeverity(pawn, HediffDefOf.ToxicBuildup, 0.01f * n);
             };
             fin.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return fin;

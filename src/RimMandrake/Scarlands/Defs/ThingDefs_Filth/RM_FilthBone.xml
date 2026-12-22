@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What a reaction pool leaves of a corpse after a day (MapComponent_ReactionPools). -->
+<Defs>
+  <ThingDef ParentName="BaseFilth">
+    <defName>RM_FilthBone</defName>
+    <label>bone filth</label>
+    <statBases><Beauty>-10</Beauty><Cleanliness>-10</Cleanliness></statBases>
+    <graphicData>
+      <texPath>Things/Filth/Ash</texPath>
+      <color>(222, 214, 190, 235)</color>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <filth>
+      <ignoreFilthMultiplierStat>true</ignoreFilthMultiplierStat>
+      <disappearsInDays>30~40</disappearsInDays>
+      <cleaningWorkToReduceThickness>70</cleaningWorkToReduceThickness>
+      <canFilthAttach>true</canFilthAttach>
+    </filth>
+  </ThingDef>
+</Defs>

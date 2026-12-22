@@ -47,12 +47,11 @@ def settings_fields():
 
 DEFAULTS = settings_fields()
 CHOIR_DEFS = ["SoundDef/RM_GeigerTick", "SoundDef/RM_WindOnMetal", "SoundDef/RM_ProjectorHum", "SoundDef/RM_PoolBoil"]
-SETTLING_DEFS = ["GameConditionDef/RM_Settling", "ThingDef/RM_Filth_SettledFilm", "ThingDef/RM_WarDust",
-                 "ThingDef/RM_BuriedOrdnance", "JobDef/RM_SweepWarDust", "JobDef/RM_DefuseOrdnance",
-                 "JobDef/RM_TriggerOrdnance", "JobDef/RM_DustBlight", "RecipeDef/RM_StretchDyeWithWarDust"]
-PANELS = {"Hospice": 2, "Projector": 3, "Pool": 3}
+SETTLING_DEFS = ["GameConditionDef/RM_Settling", "ThingDef/RM_Filth_SettledFilm",
+                 "ThingDef/RM_BuriedOrdnance", "JobDef/RM_DefuseOrdnance", "JobDef/RM_TriggerOrdnance"]
 BROKEN = ["AncientAutocannonTurret", "AncientUraniumSlugTurret", "RUT_BustedShieldedTurret"]
 SNAP_DEFS = ["HediffDef/RM_ChatrakIncubation", "PawnKindDef/RM_Chatrak"]
+SWITCHED_OFF = re.compile(r"RM_(WarDust|DielectricGel|Etchant|MedicalCoagulant|BloomLiquor|ReactionTap|GlowerShieldPanel|GlowerPlate|InscribedPanel|OldTongue)")
 MARK_DEFS = ["HediffDef/RM_WarscarMark", "ThoughtDef/RM_WarscarMarkThought"]
 NEW_DEFS = ["ThingDef/RM_OldLineTurret", "ThingDef/RM_OldLineTurret_Gun", "ThingDef/RM_OldLineTurret_Bullet"]
 
@@ -74,15 +73,10 @@ RELOAD_STEPS = [
      "rule": "ring cond and evaluated equal after the reload, and the map's total ComponentIndustrial stack count "
              "(jawa/list_things) unchanged: parts are neither lost nor duplicated"},
     {"key": "cradle_mid_wake", "tool": "jawa/inspect_string", "thing": "RM_HospiceCradle",
-     "members": (), "src": "Source/RM_Hospice.cs", "state_fields": ("stage", "partIn", "etchantIn", "ticksLeft", "graceTicks"),
+     "members": (), "src": "Source/RM_Hospice.cs", "state_fields": ("stage", "partIn", "limbPlateIn", "ticksLeft", "graceTicks"),
      "mid": ("stage", None),
      "arrange": "a hospice cradle past diagnosis and before waking (stage 2-4, partIn True)",
      "rule": "inspect text (carries the stage label and time left) equal after the reload"},
-    {"key": "pool_mid_phase", "tool": "jawa/inspect_string", "thing": "RM_ReactionPool",
-     "members": (), "src": "Source/RM_ReactionPools.cs", "state_fields": ("offsetTicks", "frozenTicks", "holdStart", "holdUntil"),
-     "mid": ("holdStart", None),
-     "arrange": "a reaction pool on a phase boundary or held by a catalyst (holdUntil in the future)",
-     "rule": "inspect text (phase and time left) equal after the reload"},
     {"key": "chotrix_mid_drag", "tool": "jawa/comp_read", "thing": "RM_Chotrix", "comp": "Chotrix",
      "members": ("revealUntil", "fleeUntil", "lastStrike"), "src": "Source/RM_Chotrix.cs", "mid": ("lastStrike", None),
      "arrange": "a chotrix that has just bitten and is dragging its victim",
@@ -95,8 +89,8 @@ def reload_step_problems():
     """Every member a reload step reads exists as a field in the C# that owns the state."""
     bad = []
     here = os.path.dirname(os.path.abspath(__file__))
-    if len(RELOAD_STEPS) != 5:
-        bad.append("expected five reload steps, found %d" % len(RELOAD_STEPS))
+    if len(RELOAD_STEPS) != 4:
+        bad.append("expected four reload steps, found %d" % len(RELOAD_STEPS))
     for s in RELOAD_STEPS:
         path = os.path.join(here, s["src"])
         if not os.path.isfile(path):
@@ -169,65 +163,6 @@ def static_checks():
         ET.parse(os.path.join(HERE, "Defs", *f.split("/")))
     if "RM_TotchakInWall" not in open(os.path.join(HERE, "Defs", "BiomeDefs", "RM_Warscar.xml"), encoding="utf-8").read():
         bad.append("biome does not run the RM_TotchakInWall genstep")
-    # WARSCAR_OLD_TONGUE_1
-    if 'Compile Include="RM_OldTongue.cs"' not in csproj:
-        bad.append("RM_OldTongue.cs missing from RM_Warscar.csproj")
-    ot = re.sub(r"//[^\n]*", "", open(os.path.join(HERE, "Source", "RM_OldTongue.cs"), encoding="utf-8").read())
-    for needle in ("oldTongueSkillGate", "SkillDefOf.Intellectual", "level < gate".replace("level", "Level"), "read = true"):
-        if needle not in ot:
-            bad.append("RM_OldTongue.cs lacks %s" % needle)
-    tdefs = ET.parse(os.path.join(HERE, "Defs", "ThingDefs_Buildings", "RM_InscribedPanels.xml")).getroot()
-    rdefs = ET.parse(os.path.join(HERE, "Defs", "ResearchProjectDefs", "RM_OldTongue.xml")).getroot()
-    ids = set()
-    for k, n in PANELS.items():
-        t = [e for e in tdefs if e.findtext("defName") == "RM_InscribedPanel_" + k]
-        r = [e for e in rdefs if e.findtext("defName") == "RM_OldTongue_" + k]
-        if not t or not r:
-            bad.append("panel or project def missing for %s" % k)
-            continue
-        c = t[0].find("comps/li")
-        aid = c.findtext("analysisID")
-        if aid in ids:
-            bad.append("duplicate analysisID %s" % aid)
-        ids.add(aid)
-        if c.findtext("analysisRequiredRange") != "%d~%d" % (n, n):
-            bad.append("%s set size is not %d" % (k, n))
-        if c.findtext("canStudyInPlace") != "true":
-            bad.append("%s panel is not studiable in place" % k)
-        if r[0].findtext("requiredAnalyzed/li") != "RM_InscribedPanel_" + k:
-            bad.append("project %s does not require its panel def" % k)
-        for tex in (c.findtext("chalkTexPath"), t[0].findtext("graphicData/texPath")):
-            if not os.path.exists(os.path.join(HERE, "Textures", *tex.split("/")) + ".png"):
-                bad.append("texture %s missing" % tex)
-    # Rest panels and transcriptions (2026-10-11 pass). Their textures are queued art, so not checked here.
-    rest = [e for e in tdefs if e.findtext("defName") == "RM_InscribedPanel_Rest"]
-    if not rest:
-        bad.append("RM_InscribedPanel_Rest missing")
-    else:
-        rc = rest[0].find("comps/li")
-        if rc.findtext("restPanel") != "true":
-            bad.append("rest panel does not set restPanel")
-        if rc.findtext("analysisID") in ids:
-            bad.append("rest panel shares an analysisID with a set")
-        if any(rest[0].findtext("defName") in (e.findtext("requiredAnalyzed/li") or "") for e in rdefs):
-            bad.append("a project requires the rest panel (it must belong to no set)")
-    for needle in ("ReadRestPanel", "AddProgress", "oldTongueFindEvery", "DropTranscription", "RM_OldTongueGame",
-                   "ResearchProjectDef.GetTip", "TradeAction.PlayerSells", "RM_FactionBuyPremium"):
-        if needle not in ot:
-            bad.append("RM_OldTongue.cs lacks %s" % needle)
-    tr = ET.parse(os.path.join(HERE, "Defs", "ThingDefs_Items", "RM_OldTongueTranscription.xml")).getroot()
-    if not [e for e in tr if e.findtext("defName") == "RM_OldTongueTranscription"]:
-        bad.append("RM_OldTongueTranscription def missing")
-    utp = os.path.join(HERE, "..", "..", "RimUtinni", "Antiquities", "Patches", "RUT_OldTongueTranscription.xml")
-    if os.path.exists(utp):
-        ut = open(utp, encoding="utf-8").read()
-        for needle in ("CompProperties_Antiquity", "RimMandrake.Scarlands.RM_FactionBuyPremium",
-                       "RUT_Jawa_AscendantHelix", "RUT_Jawa_DeepwaterCompact"):
-            if needle not in ut:
-                bad.append("Utinni transcription patch lacks %s" % needle)
-    if "RM_InscribedPanels" not in open(os.path.join(HERE, "Defs", "BiomeDefs", "RM_Warscar.xml"), encoding="utf-8").read():
-        bad.append("biome does not run the RM_InscribedPanels genstep")
-    ET.parse(os.path.join(HERE, "Defs", "GenStepDefs", "RM_InscribedPanels.xml"))
     p = ET.parse(os.path.join(HERE, "Patches", "Patches_BrokenTurretAim.xml")).getroot()
     txt = open(os.path.join(HERE, "Patches", "Patches_BrokenTurretAim.xml"), encoding="utf-8").read()
     for b in BROKEN:
@@ -278,8 +213,11 @@ def static_checks():
         ET.parse(os.path.join(D, *f.split("/")))
     bld = ET.parse(os.path.join(D, "ThingDefs_Buildings", "RM_Hospice.xml")).getroot()
     cradle = [e for e in bld if e.findtext("defName") == "RM_HospiceCradle"][0]
-    if cradle.findtext("researchPrerequisites/li") != "RM_OldTongue_Hospice":
-        bad.append("cradle is not gated by the hospice protocols research (HospiceUnlocked)")
+    if cradle.findtext("researchPrerequisites/li") != "RM_HospiceProtocols":
+        bad.append("cradle is not gated by the hospice protocols research")
+    prot = ET.parse(os.path.join(D, "ResearchProjectDefs", "RM_HospiceProtocols.xml")).getroot().find("ResearchProjectDef")
+    if prot is None or prot.findtext("defName") != "RM_HospiceProtocols" or prot.find("requiredAnalyzed") is not None:
+        bad.append("RM_HospiceProtocols must be ordinary research (nothing to analyse first)")
     intact = [e for e in bld if e.findtext("defName") == "RM_KneelingChassis_Intact"][0]
     if intact.findtext("minifiedDef") != "MinifiedThing" or intact.find("designationCategory") is not None or intact.find("costList") is not None:
         bad.append("intact chassis must be minifiable and never fabricable")
@@ -291,7 +229,7 @@ def static_checks():
         if not os.path.exists(os.path.join(HERE, "Textures", "Things", *tex.split("/")) + ".png"):
             bad.append("hospice texture %s missing" % tex)
     hs = re.sub(r"//[^\n]*", "", open(os.path.join(HERE, "Source", "RM_Hospice.cs"), encoding="utf-8").read())
-    for needle in ("HospiceUnlocked", "hospiceFailureChance", "hospiceLashOut", "hospiceWalkInEnabled", "Reveal(0)", "Reveal(1)", "Reveal(2)",
+    for needle in ("RM_HospiceProtocols.IsFinished", "LimbPlate", "hospiceFailureChance", "hospiceLashOut", "hospiceWalkInEnabled", "Reveal(0)", "Reveal(1)", "Reveal(2)",
                    "It looked at the Cathedral first.", "RM_FailedChassis", "MakeMinified", "stage++"):
         if needle not in hs:
             bad.append("RM_Hospice.cs lacks %s" % needle)
@@ -338,20 +276,10 @@ def static_checks():
     # WARSCAR_RAINBOW_POOLS_1 (static: files, wiring and names; behaviour is the live chain below)
     if 'Compile Include="RM_ReactionPools.cs"' not in open(os.path.join(HERE, "Source", "RM_Warscar.csproj"), encoding="utf-8").read():
         bad.append("RM_ReactionPools.cs missing from RM_Warscar.csproj")
-    for f in ("ThingDefs_Buildings/RM_ReactionPools.xml", "ThingDefs_Items/RM_PoolReagents.xml", "GenStepDefs/RM_ReactionPools.xml",
-              "JobDefs/RM_ReactionPoolJobs.xml", "DamageDefs/RM_BloomAcid.xml"):
+    for f in ("ThingDefs_Buildings/RM_ReactionPools.xml", "ThingDefs_Filth/RM_FilthBone.xml", "GenStepDefs/RM_ReactionPools.xml"):
         ET.parse(os.path.join(D, *f.split("/")))
-    reag = ET.parse(os.path.join(D, "ThingDefs_Items", "RM_PoolReagents.xml")).getroot()
-    names = [e.findtext("defName") for e in reag]
-    for need in ("RM_DielectricGel", "RM_Etchant", "RM_MedicalCoagulant", "RM_BloomLiquor", "RM_FilthBone"):
-        if need not in names:
-            bad.append("reagent def %s missing" % need)
     pc = re.sub(r"//[^\n]*", "", open(os.path.join(HERE, "Source", "RM_ReactionPools.cs"), encoding="utf-8").read())
-    for r in ("RM_DielectricGel", "RM_Etchant", "RM_MedicalCoagulant", "RM_BloomLiquor"):
-        if '"%s"' % r not in pc:
-            bad.append("phase table does not name %s" % r)
-    for needle in ("PoolPhaseReaderUnlocked", "bloomDanger", "catalystEnabled", "poolsPerMap", "poolCycleHours", "poolsEnabled",
-                   "ExtendHold", "GameComponent_PoolJournal", "FilthMaker.TryMakeFilth", "IconPaths", "ToxicBuildup"):
+    for needle in ("poolsPerMap", "poolCycleHours", "poolsEnabled", "FilthMaker.TryMakeFilth", "IconPaths"):
         if needle not in pc:
             bad.append("RM_ReactionPools.cs lacks %s" % needle)
     if len(re.findall(r"IconPaths\s*=\s*\{(.*?)\};", pc, flags=re.S)[0].split(",")) != 4:
@@ -359,17 +287,21 @@ def static_checks():
     for ph in ("Amber", "Violet", "Green", "Bloom"):
         if not os.path.exists(os.path.join(HERE, "Textures", "Things", "Effect", "RM_PoolPhaseIcon_%s.png" % ph)):
             bad.append("phase icon %s missing" % ph)
-    for tex in ("Building/RM_ReactionTap", "Item/RM_DielectricGel", "Item/RM_Etchant", "Item/RM_MedicalCoagulant", "Item/RM_BloomLiquor"):
-        if not os.path.exists(os.path.join(HERE, "Textures", "Things", *tex.split("/")) + ".png"):
-            bad.append("pool texture %s missing" % tex)
     if "RM_ReactionPools" not in open(os.path.join(D, "BiomeDefs", "RM_Warscar.xml"), encoding="utf-8").read():
         bad.append("biome does not run the RM_ReactionPools genstep")
-    tap = [e for e in ET.parse(os.path.join(D, "ThingDefs_Buildings", "RM_ReactionPools.xml")).getroot() if e.findtext("defName") == "RM_ReactionTap"][0]
-    if tap.findtext("comps/li/fuelFilter/thingDefs/li") != "RM_GlowerCrust":
-        bad.append("tap hopper does not take glower crust")
     turret = open(os.path.join(D, "ThingDefs_Buildings", "RM_OldLineTurret.xml"), encoding="utf-8").read()
-    if "<RM_Etchant>10</RM_Etchant>" not in turret or "<ComponentSpacer>3</ComponentSpacer>" not in turret:
-        bad.append("old-line turret refit does not cost 10 etchant + 3 ComponentSpacer")
+    if "<Plasteel>20</Plasteel>" not in turret or "<ComponentSpacer>3</ComponentSpacer>" not in turret:
+        bad.append("old-line turret refit does not cost 20 Plasteel + 3 ComponentSpacer")
+    screen = [e for e in ET.parse(os.path.join(D, "ThingDefs_Buildings", "RM_AerosolScreen.xml")).getroot() if e.findtext("defName") == "RM_AerosolScreen"][0]
+    if [li.text for li in screen.findall("comps/li/fuelFilter/thingDefs/li")] != ["Chemfuel"]:
+        bad.append("aerosol screen does not burn chemfuel")
+    # the user's switch-offs of 2026-12-22: no def or class of these may come back by a merge
+    for dp, _dirs, files in os.walk(HERE):
+        for fn in files:
+            if fn.endswith((".xml", ".cs")):
+                hit = SWITCHED_OFF.search(re.sub(r"<!--.*?-->|<texPath>[^<]*</texPath>", "", open(os.path.join(dp, fn), encoding="utf-8").read(), flags=re.S))
+                if hit:
+                    bad.append("%s names %s, switched off by the user (design/RimMandrake/biome_switch_off_2026-12-22.md)" % (fn, hit.group(0)))
     fw = os.path.join(HERE, "..", "FlowWorks")
     reg = open(os.path.join(fw, "Defs", "LiquidTypes", "LiquidDefs", "RM_LiquidDefRegistry.xml"), encoding="utf-8").read()
     gen = open(os.path.join(fw, "Tools", "generate_liquid_suite.py"), encoding="utf-8").read()
@@ -621,10 +553,9 @@ def bileworm_gas_problems():
 def _build_suite():
     from modcheck import Suite, ExpectationFailed, RowDone
     suite = Suite("Warscar")
-    suite.toggles = ["poolsEnabled", "catalystEnabled", "oldTongueEnabled", "turretTrackingEnabled", "turretRefitEnabled",
+    suite.toggles = ["poolsEnabled", "turretTrackingEnabled", "turretRefitEnabled",
                      "totchakEnabled", "totchakEatsPlayerWalls", "hospiceEnabled", "chotrixEnabled", "lacquerCloakEnabled",
-                     "enableWreckLichenSeeder", "settlingEnabled", "liftFrontEnabled", "warDustEnabled",
-                     "warDustBlightCureEnabled", "choirEnabled", "choirWindEnabled", "markEnabled", "markFloorEnabled",
+                     "enableWreckLichenSeeder", "settlingEnabled", "liftFrontEnabled", "choirEnabled", "choirWindEnabled", "markEnabled", "markFloorEnabled",
                      "markTradeBonusesEnabled", "snapEnabled", "loosenedPanelsEnabled"]
 
     def _unmeasured(t, why):
@@ -730,7 +661,7 @@ def _build_suite():
             if not isinstance(r, dict) or r.get("success") is False:
                 raise ExpectationFailed("could not read the refit target def: %r" % r)
             # deep=True expands each row to {thingDef: <defName>, count: N}. Real shape is THREE rows
-            # (Steel + ComponentSpacer 3 + RM_Etchant 10); assert the named rows, not a row count.
+            # (Steel + ComponentSpacer 3 + Plasteel 20); assert the named rows, not a row count.
             rows = [d for d in (r.get("defs") or []) if d.get("defName") == "RM_OldLineTurret"]
             cl = ((rows[0].get("fields") or {}).get("costList") if rows else None)
             if not isinstance(cl, list):
@@ -741,8 +672,8 @@ def _build_suite():
             got = {}
             for x in cl:
                 got[str(x.get("thingDef"))] = x.get("count")
-            if got.get("RM_Etchant") != 10 or got.get("ComponentSpacer") != 3:
-                raise ExpectationFailed("refit target costList lacks ComponentSpacer 3 + RM_Etchant 10 "
+            if got.get("Plasteel") != 20 or got.get("ComponentSpacer") != 3:
+                raise ExpectationFailed("refit target costList lacks ComponentSpacer 3 + Plasteel 20 "
                                         "(stale deploy?): %r" % (got,))
             # Gizmo presence has no bridge reader; the toggle is read back so a dead setting still fails.
             _set(t, "turretRefitEnabled", False)
@@ -769,26 +700,6 @@ def _build_suite():
             _unmeasured(t, "dormant placement, wake radius, ruin-before-player wall order "
                                     "and lie-down need a live Warscar map")
 
-    @suite.chain("old_tongue")
-    def old_tongue(t):
-        with t.component("old_tongue_defs_resolve", toggle="oldTongueEnabled"):
-            r = t.bridge_call("jawa/get_defs", defs="ThingDef/RM_InscribedPanel_Hospice", fields="defName", limit=2)
-            if t.session is None:
-                raise RowDone
-            if not isinstance(r, dict) or r.get("success") is False or r.get("notFound"):
-                raise ExpectationFailed("panel def did not resolve live: %r" % r)
-        with t.component("skill_gate_and_set_unlock", beyond_toggle=True):
-            if t.session is None:
-                raise RowDone
-            _unmeasured(t, "Intellectual-8 refusal, set-size unlock and chalk-mark swap need "
-                                    "a live Warscar map with pawns of differing skill")
-        with t.component("rest_panel_points_and_find", beyond_toggle=True):
-            if t.session is None:
-                return
-            _unmeasured(t, "rest-panel research points, the every-Nth crate/chassis find, the transcription drop, "
-                                    "the unread-panel research tooltip and the Helix/Deepwater sell premium need a live "
-                                    "Warscar map, a research project and a faction trader")
-
     @suite.chain("hospice")
     def hospice(t):
         with t.component("hospice_defs_resolve", toggle="hospiceEnabled"):
@@ -807,18 +718,17 @@ def _build_suite():
     @suite.chain("rainbow_pools")
     def rainbow_pools(t):
         with t.component("pool_defs_resolve", toggle="poolsEnabled"):
-            for d in ("ThingDef/RM_ReactionPool", "ThingDef/RM_ReactionTap", "ThingDef/RM_Etchant", "ThingDef/RM_DielectricGel",
-                      "ThingDef/RM_MedicalCoagulant", "ThingDef/RM_BloomLiquor", "DamageDef/RM_BloomAcid"):
+            for d in ("ThingDef/RM_ReactionPool", "ThingDef/RM_FilthBone"):
                 r = t.bridge_call("jawa/get_defs", defs=d, fields="defName", limit=2)
                 if t.session is None:
                     raise RowDone
                 if not isinstance(r, dict) or r.get("success") is False or r.get("notFound"):
                     raise ExpectationFailed("%s did not resolve live: %r" % (d, r))
-        with t.component("pool_phase_cycle_draw_and_catalyst", toggle="catalystEnabled"):
+        with t.component("pool_phase_cycle_and_corpse", toggle="poolsEnabled"):
             if t.session is None:
                 return
-            _unmeasured(t, "1-3 pools on a quicktest Warscar map, per-phase reagent, bloom burn, "
-                                    "phase hold + doubled yield with crust, and the registry row resolving "
+            _unmeasured(t, "1-3 pools on a quicktest Warscar map, the four phases turning, a corpse in a pool "
+                                    "gone to bone filth after a day, and the registry row resolving "
                                     "(RM_Liquid_ReactionLiquor) need a live map with FlowWorks loaded")
 
     @suite.chain("chotrix")
@@ -886,15 +796,6 @@ def _build_suite():
                 raise RowDone
             _unmeasured(t, "the lift front crossing the map downwind and clearing film and tracks behind it needs a live "
                            "Settling plus the track grid (CreatureBehaviors); state read of the grid is owed to a live round")
-        with t.component("war_dust_sweep", toggle="warDustEnabled"):
-            if t.session is None:
-                raise RowDone
-            _unmeasured(t, "a sweep job on a film cell yielding RM_WarDust (more in crater bowls) needs a live film cell and a pawn")
-        with t.component("war_dust_cures_blight", toggle="warDustBlightCureEnabled"):
-            if t.session is None:
-                raise RowDone
-            _unmeasured(t, "a grower carrying one RM_WarDust to a blighted crop (dev Blight incident on a sown zone) and the "
-                           "Blight thing being gone with the plant alive needs a live map and a pawn")
         with t.component("buried_ordnance_revealed_and_defusable", beyond_toggle=True):
             if t.session is None:
                 return

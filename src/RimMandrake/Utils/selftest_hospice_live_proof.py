@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
 import proof_lint  # noqa: E402
 
 SERVITOR_PASS = ("PASS haul offered; Unit 4410 (RM_DH_Litany) woke as RM_AncientServitor, colony mech, no mechanitor, "
-                 "2 modification hediffs present, lights dark->lit, etchant absent")
+                 "2 modification hediffs present, lights dark->lit, plasteel fed")
 DROID_PASS = SERVITOR_PASS.replace("RM_AncientServitor", "RSW_DW_OuterRim_ImperialLaborDroid")
 UNCHECKED_PASS = SERVITOR_PASS.replace("haul offered", "haul UNCHECKED (no colonist to haul)")
 REAL_FAIL = "FAIL woken RSW_DW_OuterRim_ImperialLaborDroid Unit 6175: not a colony mech; cannot haul"

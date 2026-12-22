@@ -139,7 +139,7 @@ namespace RimMandrake.Scarlands
             return j != null && c.Accepts(j.targetB.Thing) ? null : "FAIL WorkGiver_HospiceHaul offers " + hauler.LabelShort + " no haul of " + want.LabelShort;
         }
 
-        // A2: an intact chassis hauled to a cradle passes the five stages with their inputs (components, etchant, a core)
+        // A2: an intact chassis hauled to a cradle passes the five stages with their inputs (components, plasteel, a core)
         // and wakes as a colony mech that needs no mechanitor and keeps the history's modifications and name.
         public static string Revival(Map map)
         {
@@ -158,8 +158,7 @@ namespace RimMandrake.Scarlands
             if ((err = Feed(c, ThingMaker.MakeThing(ThingDefOf.ComponentIndustrial), "a component")) != null) return err;
             c.DebugCompleteStage(false);                                    // lights
             bool lightsLit = c.LightsOn && c.GetComp<CompGlower>() != null && c.GetComp<CompGlower>().Glows;
-            ThingDef etchant = Building_HospiceCradle.EtchantDef;
-            if (etchant != null && (err = Feed(c, ThingMaker.MakeThing(etchant), "etchant")) != null) return err;
+            if ((err = Feed(c, ThingMaker.MakeThing(Building_HospiceCradle.LimbPlate), "plasteel")) != null) return err;
             c.DebugCompleteStage(false);                                    // limbs
             if ((err = Feed(c, ThingMaker.MakeThing(RM_HospiceDefOf.RM_ChassisCore), "a chassis core")) != null) return err;
             c.DebugCompleteStage(false);                                    // voice
@@ -181,7 +180,7 @@ namespace RimMandrake.Scarlands
             if (!lightsLit) bad.Add("lights dark after the lights stage");
             if (bad.Count > 0) return "FAIL woken " + p.kindDef.defName + " " + unit + ": " + string.Join("; ", bad);
             return "PASS " + haul + "; " + unit + " (" + hist.defName + ") woke as " + p.kindDef.defName + ", colony mech, no mechanitor, "
-                + (hist.modifications == null ? 0 : hist.modifications.Count) + " modification hediffs present, lights dark->lit, etchant " + (etchant != null ? "fed" : "absent");
+                + (hist.modifications == null ? 0 : hist.modifications.Count) + " modification hediffs present, lights dark->lit, plasteel fed";
         }
 
         // A3: a forced failure leaves RM_FailedChassis carrying the machine's name.

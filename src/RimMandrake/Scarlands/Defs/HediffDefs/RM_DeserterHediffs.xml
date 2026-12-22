@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- WARSCAR_HOSPICE_DESERTERS_1: the seven kept modifications. Effects are minimal where the mechanic is unbuilt (counter mood buff, carrier sealed box, gardener lichen seeding, listener raid warning: NOT built; see Transient/work_HOSPICE_20261003.md). -->
+<!-- WARSCAR_HOSPICE_DESERTERS_1: the seven kept modifications. What a woken deserter would DO (counter mood, sealed box, lichen seeding, raid warning) was switched off by the user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md): do not build it. -->
 <Defs>
   <HediffDef>
     <defName>RM_Dsr_GougedPort</defName>

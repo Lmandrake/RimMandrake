@@ -34,20 +34,6 @@ namespace RimMandrake.Scarlands
         public static float totchakBiteScale = 1f;          // wall-eating damage scale
         public static float totchakGrazeDays = 8f;          // awake days before it lies down again
 
-        // WARSCAR_OLD_TONGUE_1 toggles.
-        public static bool oldTongueEnabled = true;          // inscribed panels generate on new maps
-        public static float oldTonguePanelsPerMap = 3f;      // panels placed per map (a quota, filled from wall-side cells)
-        // PROVISIONAL (auto-decided 2026-10-09, WARSCAR_TUNING_SEMANTICS_1): relabelled, behaviour unchanged. This is
-        // rolled per shuffled wall-side CELL until the quota fills, so it only thins panels on maps with few such
-        // cells; it is not a per-attempt chance (making it one would cut the panels research sets rely on).
-        public static float oldTongueRevealChance = 0.8f;
-        public static int oldTongueSkillGate = 8;            // Intellectual needed to transcribe (0 = none)
-        public static float oldTongueRestPanelsPerMap = 2f;  // set-less "rest" panels per map (0 = none)
-        public static float oldTongueRestPoints = 150f;      // PROVISIONAL: research points a rest panel gives the current project
-        public static int oldTongueFindEvery = 3;            // every Nth rest panel read reveals a crate or chassis (0 = never)
-        public static bool oldTongueTranscriptions = true;   // each read leaves a transcription item
-        public static bool oldTongueTradePremium = true;     // listed factions pay a premium for transcriptions (factor is in the def)
-
         // WARSCAR_HOSPICE_DESERTERS_1 toggles.
         public static bool hospiceEnabled = true;            // rings, cradle jobs and walk-ins
         public static int hospiceIntactPerMap = 2;           // max intact chassis rolled per map (0-3)
@@ -60,11 +46,9 @@ namespace RimMandrake.Scarlands
         public static float hospiceStudyResearch = 400f;     // research points from studying a failed chassis
 
         // WARSCAR_RAINBOW_POOLS_1 toggles.
-        public static bool poolsEnabled = true;              // pools generate on new maps; taps work
+        public static bool poolsEnabled = true;              // pools generate on new maps and cycle
         public static float poolsPerMap = 3f;                // up to this many pools (1-3), new maps
         public static float poolCycleHours = 24f;            // one full four-phase cycle
-        public static float bloomDanger = 1f;                // scales the burn and toxic buildup of drawing the bloom
-        public static bool catalystEnabled = true;           // glower crust holds a phase
 
         // WARSCAR_CHOTRIX_BUILD_1 toggles.
         public static bool chotrixEnabled = true;            // chotrix spawns on new maps and hunts
@@ -99,8 +83,6 @@ namespace RimMandrake.Scarlands
         public static float settlingEndHours = 1f;           // hours of strong wind before it ends
         public static float settlingToxicStrength = 1f;      // scales the airborne toxic buildup (0 = harmless)
         public static bool liftFrontEnabled = true;          // the visible front with brief toxic exposure
-        public static bool warDustEnabled = true;            // film can be swept up for war dust
-        public static bool warDustBlightCureEnabled = true;  // growers dust blighted plants with war dust (insecticide)
         public static float ordnancePerMap = 3f;             // buried shells per new map (0-8)
         // ORDNANCE_TRIGGER_REAL_SHOT_1 PROVISIONAL (auto-decided 2026-10-09): "set off from range" fires the
         // shooter's real weapon at the shell from 9+ cells (ammo, accuracy, range and min-range all apply).
@@ -135,7 +117,6 @@ namespace RimMandrake.Scarlands
         public static bool calibrationEnabled = true;        // calibrated screens scrub tox gas and slowly un-pollute ground
         public static int hummingRingsPerMap = 2;            // projector rings per new map (0-3); the first is always live
         public static bool ringSalvageEnabled = true;        // evaluated rings can be uninstalled, repaired or stripped
-        public static bool glowerShieldingEnabled = true;    // glower shield panels and plates shield against toxins
         public static float projectorCoreChance = 0.3f;      // chance a stripped dead ring yields a projector core
         public static bool shipWakesLine = true;             // a landed gravship's engine within 40 cells wakes dead rings
 
@@ -213,15 +194,6 @@ namespace RimMandrake.Scarlands
             Scribe_Values.Look(ref totchakWakeRadius, "totchakWakeRadius", 12f);
             Scribe_Values.Look(ref totchakBiteScale, "totchakBiteScale", 1f);
             Scribe_Values.Look(ref totchakGrazeDays, "totchakGrazeDays", 8f);
-            Scribe_Values.Look(ref oldTongueEnabled, "oldTongueEnabled", true);
-            Scribe_Values.Look(ref oldTonguePanelsPerMap, "oldTonguePanelsPerMap", 3f);
-            Scribe_Values.Look(ref oldTongueRevealChance, "oldTongueRevealChance", 0.8f);
-            Scribe_Values.Look(ref oldTongueSkillGate, "oldTongueSkillGate", 8);
-            Scribe_Values.Look(ref oldTongueRestPanelsPerMap, "oldTongueRestPanelsPerMap", 2f);
-            Scribe_Values.Look(ref oldTongueRestPoints, "oldTongueRestPoints", 150f);
-            Scribe_Values.Look(ref oldTongueFindEvery, "oldTongueFindEvery", 3);
-            Scribe_Values.Look(ref oldTongueTranscriptions, "oldTongueTranscriptions", true);
-            Scribe_Values.Look(ref oldTongueTradePremium, "oldTongueTradePremium", true);
             Scribe_Values.Look(ref hospiceEnabled, "hospiceEnabled", true);
             Scribe_Values.Look(ref hospiceIntactPerMap, "hospiceIntactPerMap", 2);
             Scribe_Values.Look(ref hospiceStageDays, "hospiceStageDays", 1.5f);
@@ -234,8 +206,6 @@ namespace RimMandrake.Scarlands
             Scribe_Values.Look(ref poolsEnabled, "poolsEnabled", true);
             Scribe_Values.Look(ref poolsPerMap, "poolsPerMap", 3f);
             Scribe_Values.Look(ref poolCycleHours, "poolCycleHours", 24f);
-            Scribe_Values.Look(ref bloomDanger, "bloomDanger", 1f);
-            Scribe_Values.Look(ref catalystEnabled, "catalystEnabled", true);
             Scribe_Values.Look(ref chotrixEnabled, "chotrixEnabled", true);
             Scribe_Values.Look(ref chotrixHuntRevalidate, "chotrixHuntRevalidate", true);
             Scribe_Values.Look(ref chotrixPerMap, "chotrixPerMap", 2f);
@@ -262,8 +232,6 @@ namespace RimMandrake.Scarlands
             Scribe_Values.Look(ref settlingEndHours, "settlingEndHours", 1f);
             Scribe_Values.Look(ref settlingToxicStrength, "settlingToxicStrength", 1f);
             Scribe_Values.Look(ref liftFrontEnabled, "liftFrontEnabled", true);
-            Scribe_Values.Look(ref warDustEnabled, "warDustEnabled", true);
-            Scribe_Values.Look(ref warDustBlightCureEnabled, "warDustBlightCureEnabled", true);
             Scribe_Values.Look(ref ordnancePerMap, "ordnancePerMap", 3f);
             Scribe_Values.Look(ref ordnanceRealShot, "ordnanceRealShot", true);
             Scribe_Values.Look(ref choirEnabled, "choirEnabled", true);
@@ -284,7 +252,6 @@ namespace RimMandrake.Scarlands
             Scribe_Values.Look(ref aerosolScreenEnabled, "aerosolScreenEnabled", true);
             Scribe_Values.Look(ref aerosolScreenRadiusFactor, "aerosolScreenRadiusFactor", 1f);
             Scribe_Values.Look(ref calibrationEnabled, "calibrationEnabled", true);
-            Scribe_Values.Look(ref glowerShieldingEnabled, "glowerShieldingEnabled", true);
             Scribe_Values.Look(ref hummingRingsPerMap, "hummingRingsPerMap", 2);
             Scribe_Values.Look(ref shipWakesLine, "shipWakesLine", true);
             Scribe_Values.Look(ref ringSalvageEnabled, "ringSalvageEnabled", true);
@@ -410,37 +377,6 @@ namespace RimMandrake.Scarlands
                 list.GapLine();
             }
 
-            // All three are read in GenStep_OldTongue.Generate.
-            if (Group(list, "Inscribed panels: placement (old tongue)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "oldTongueEnabled", "oldTonguePanelsPerMap", "oldTongueRevealChance", "oldTongueRestPanelsPerMap" }))
-            {
-                list.CheckboxLabeled("Inscribed panels (old tongue)", ref oldTongueEnabled,
-                    "Panels of an old script stand against ruin walls; reading a full set unlocks research. Affects new maps.");
-                list.Label("Panels per map: " + oldTonguePanelsPerMap.ToString("0"));
-                oldTonguePanelsPerMap = list.Slider(oldTonguePanelsPerMap, 1f, 8f);
-                list.Label("Panel chance per wall-side spot: " + oldTongueRevealChance.ToString("0%")
-                    + " (the per-map count above still fills wherever a ruin has enough wall; this only matters on small ruins)");
-                oldTongueRevealChance = list.Slider(oldTongueRevealChance, 0.1f, 1f);
-                list.Label("Rest panels per map (not part of a set; reading one feeds research): " + oldTongueRestPanelsPerMap.ToString("0"));
-                oldTongueRestPanelsPerMap = list.Slider(oldTongueRestPanelsPerMap, 0f, 6f);
-                list.GapLine();
-            }
-
-            // Read in the panel's CanInteract each time someone tries to read it.
-            if (Group(list, "Inscribed panels: reading", RimMandrake.Shared.SettingScope.Now, new[] { "oldTongueSkillGate", "oldTongueRestPoints", "oldTongueFindEvery", "oldTongueTranscriptions", "oldTongueTradePremium" }))
-            {
-                list.Label("Intellectual needed to read a panel: " + oldTongueSkillGate + (oldTongueSkillGate == 0 ? " (no gate)" : ""));
-                oldTongueSkillGate = Mathf.RoundToInt(list.Slider(oldTongueSkillGate, 0f, 20f));
-                list.Label("Research from a rest panel: " + oldTongueRestPoints.ToString("0") + " points to the current project (provisional)");
-                oldTongueRestPoints = Mathf.Round(list.Slider(oldTongueRestPoints, 0f, 1000f) / 10f) * 10f;
-                list.Label("A rest panel names a buried crate or chassis: every " + (oldTongueFindEvery == 0 ? "never" : oldTongueFindEvery + (oldTongueFindEvery == 1 ? "" : " reads")));
-                oldTongueFindEvery = Mathf.RoundToInt(list.Slider(oldTongueFindEvery, 0f, 10f));
-                list.CheckboxLabeled("Each reading leaves a transcription item", ref oldTongueTranscriptions,
-                    "A copy of the panel lands at the reader's feet. With the campaign layer it is an antiquity for the Reading Station.");
-                list.CheckboxLabeled("Some traders pay a premium for transcriptions", ref oldTongueTradePremium,
-                    "Factions named on the transcription item (by the campaign layer) pay more for it. Off: ordinary price everywhere.");
-                list.GapLine();
-            }
-
             if (Group(list, "Hospice (kneeling chassis and cradle)", RimMandrake.Shared.SettingScope.Now, new[] { "hospiceEnabled", "hospiceStageDays", "hospiceFailureChance", "hospiceLashOut", "hospiceWalkInEnabled", "hospiceWalkInFrequency", "hospicePursuerChance", "hospiceStudyResearch" }))
             {
                 list.CheckboxLabeled("Hospice (kneeling chassis and cradle)", ref hospiceEnabled,
@@ -469,20 +405,16 @@ namespace RimMandrake.Scarlands
                 list.GapLine();
             }
 
-            if (Group(list, "Rainbow pools", RimMandrake.Shared.SettingScope.Now, new[] { "poolsEnabled", "poolCycleHours", "bloomDanger", "catalystEnabled" }))
+            if (Group(list, "Rainbow pools", RimMandrake.Shared.SettingScope.Now, new[] { "poolsEnabled", "poolCycleHours" }))
             {
                 bool flowWorksLoaded = ModLister.GetActiveModWithIdentifier("mandrake.rm.flowworks", true) != null;
                 list.Label("Partner mod FlowWorks (pool terrain): " + (flowWorksLoaded ? "loaded" : "NOT loaded -- no pools will be placed"));
                 bool trackGridLoaded = GenTypes.GetTypeInAnyAssembly("RimMandrake.CreatureBehaviors.RM_MapComponent_TrackGrid") != null;
                 list.Label("Partner mod CreatureBehaviors (footprint track grid): " + (trackGridLoaded ? "loaded" : "NOT loaded -- the Settling leaves no footprints"));
                 list.CheckboxLabeled("Rainbow pools", ref poolsEnabled,
-                    "Reaction-liquor pools cycle through four phases a day; a tap at the rim draws each phase's reagent. Off: pools stop cycling and taps stop now, and none are placed on new maps. Needs FlowWorks.");
+                    "Reaction-liquor pools cycle through four phases a day: pretty to look at, and the liquor burns whoever wades in it. Off: a body in a pool no longer dissolves, and none are placed on new maps. Needs FlowWorks.");
                 list.Label("Cycle length: " + poolCycleHours.ToString("0") + " hours (four phases)");
                 poolCycleHours = list.Slider(poolCycleHours, 4f, 96f);
-                list.Label("Bloom danger: x" + bloomDanger.ToString("0.00") + (bloomDanger <= 0f ? " (drawing the bloom is harmless)" : ""));
-                bloomDanger = list.Slider(bloomDanger, 0f, 3f);
-                list.CheckboxLabeled("Glower crust catalyst", ref catalystEnabled,
-                    "Glower crust loaded into a tap holds the pool's phase (6 hours per crust) and doubles each draw.");
                 list.GapLine();
             }
 
@@ -549,12 +481,8 @@ namespace RimMandrake.Scarlands
                 list.GapLine();
             }
 
-            if (Group(list, "War dust and buried shells", RimMandrake.Shared.SettingScope.Now, new[] { "warDustEnabled", "warDustBlightCureEnabled", "ordnanceRealShot" }))
+            if (Group(list, "Buried shells", RimMandrake.Shared.SettingScope.Now, new[] { "ordnanceRealShot" }))
             {
-                list.CheckboxLabeled("War dust", ref warDustEnabled,
-                    "Colonists may sweep the film into war dust (thickest in crater bowls), a toxic powder for tox shells, an insecticide and a dye filler.");
-                list.CheckboxLabeled("War dust cures blight", ref warDustBlightCureEnabled,
-                    "Growers carry one war dust to each blighted plant and dust it: the blight dies and the plant lives. Off: blight is cut as in vanilla.");
                 list.CheckboxLabeled("Shells are set off by a real shot", ref ordnanceRealShot,
                     "On: \"Set off from range\" sends a colonist whose weapon can reach a safe 9+ cells to really shoot the shell "
                   + "(it can miss, spends a shot, and a shotgun cannot reach). Off: any ranged weapon works and the shell simply "
@@ -647,7 +575,7 @@ namespace RimMandrake.Scarlands
                 list.GapLine();
             }
 
-            if (Group(list, "Aerosol screens", RimMandrake.Shared.SettingScope.Now, new[] { "aerosolScreenEnabled", "aerosolScreenRadiusFactor", "calibrationEnabled", "glowerShieldingEnabled" }))
+            if (Group(list, "Aerosol screens", RimMandrake.Shared.SettingScope.Now, new[] { "aerosolScreenEnabled", "aerosolScreenRadiusFactor", "calibrationEnabled" }))
             {
                 list.CheckboxLabeled("Aerosol screens", ref aerosolScreenEnabled,
                     "Inside a working aerosol screen's dome there is no airborne toxic buildup (toxic fallout, toxic rain, the Settling "
@@ -661,9 +589,6 @@ namespace RimMandrake.Scarlands
                         "A calibrated aerosol screen slowly clears toxic gas and, more slowly, ground pollution inside its dome. "
                       + "Off: calibrated screens only block, like the plain ones.");
                 }
-                list.CheckboxLabeled("Glower shielding", ref glowerShieldingEnabled,
-                    "Glower shield panels give pawns in their room toxic environment resistance and halve room toxic damage; "
-                  + "glower plates add resistance to the wearer. Off: panels do nothing; plates are ordinary apparel and keep their resistance.");
                 list.GapLine();
             }
 
@@ -723,7 +648,7 @@ namespace RimMandrake.Scarlands
             if (Group(list, "Cross-biome opt-in", RimMandrake.Shared.SettingScope.Now, new[] { "crossBiomeEnabled", "crossBiomeEverywhere", "crossBiomeBiomeList", "crossBiomeCoverage" }))
             {
                 list.Label("Runs the Warscar's map mechanics on a NON-Warscar map: wreck-lichen beside ruins and wreck, "
-                           + "and the settling dust after a calm. Rings, panels and the cast stay Warscar-only.");
+                           + "and the settling dust after a calm. Rings and the cast stay Warscar-only.");
                 list.Label("RM_Scarlands_CrossBiomeUnsupported".Translate());
                 list.CheckboxLabeled("Enable outside the Warscar", ref crossBiomeEnabled, "Master switch for the section below.\n\n" + "RM_Scarlands_CrossBiomeUnsupported".Translate());
                 if (crossBiomeEnabled)
@@ -755,7 +680,7 @@ namespace RimMandrake.Scarlands
         }
     }
 
-    // Static Thing registries (CompChotrix.All, CompTotchak.All, CompInscribedPanel.All) are pruned only on PostDeSpawn,
+    // Static Thing registries (CompChotrix.All, CompTotchak.All) are pruned only on PostDeSpawn,
     // and a discarded game's Things never despawn. Thing.Map is Find.Maps[index], so a stale entry would alias onto the
     // new game's map at the same index. The engine constructs every GameComponent for each new or loaded Game, before
     // any map's Things spawn, so clearing here gives each game a clean registry.
@@ -765,7 +690,6 @@ namespace RimMandrake.Scarlands
         {
             CompChotrix.All.Clear();
             CompTotchak.All.Clear();
-            CompInscribedPanel.All.Clear();
         }
     }
 

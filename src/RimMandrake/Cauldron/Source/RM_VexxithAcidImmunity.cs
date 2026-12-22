@@ -14,8 +14,8 @@ namespace RimMandrake.Cauldron
     // per-ThingDef, so it cannot say "anything MADE OF vexxith". Hence a prefix on
     // Thing.TakeDamage keyed on two marker extensions, both data:
     //   * RM_AcidDamageExtension on a DamageDef says "this damage is acid".
-    //     Patches/RM_Cauldron_AcidDamage.xml puts it on vanilla AcidBurn and, when
-    //     present, Warscar's RM_BloomAcid. Another mod's acid joins by the same patch.
+    //     Patches/RM_Cauldron_AcidDamage.xml puts it on vanilla AcidBurn.
+    //     Another mod's acid joins by the same patch.
     //   * RM_AcidImmuneExtension on a ThingDef says "this is acid-proof". On a STUFF
     //     def (RM_Vexxith) it covers everything made of it; on a plain ThingDef it
     //     covers that def alone.

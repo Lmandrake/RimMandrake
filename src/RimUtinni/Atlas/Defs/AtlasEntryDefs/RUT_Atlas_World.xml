@@ -50,32 +50,6 @@
     <rewardCount>2</rewardCount>
   </RimMandrake.Utinni.Atlas.AtlasEntryDef>
 
-  <!-- RUT_ScarlandsLadder: RM_LoreStageTableDef, mandrake.rut.scarlandsladder,
-       ladderId "Scarlands", stages 1..5; stage 5 is "the pilgrims" (design §4
-       worked example 16). Read only; the Atlas never advances the ladder. -->
-  <RimMandrake.Utinni.Atlas.AtlasEntryDef>
-    <defName>RUT_Atlas_PilgrimsEnd</defName>
-    <label>the pilgrims' end</label>
-    <description>The camps along the Ashfall Road all end facing the same direction, and nobody who made one walked back out. The clan has read the Scarlands to their last line.</description>
-    <riddle>Every footprint on the road points one way. Every footprint is old. None of them come home.</riddle>
-    <hint>Someone walked into the Scarlands to die on purpose. Learn the whole story the scarred land tells.</hint>
-    <loreVoice>a pilgrim's graffito, copied by a scavenger</loreVoice>
-    <lore>Scratched inside a dead projector ring, in a script no living trader reads: a line of marks, and a single arrow, and nothing after it. The clan copied it onto a hull plate and keeps it in the hold. Nobody can say why the plate feels warmer than the others.</lore>
-    <category>Places</category>
-    <completion>Performed</completion>
-    <order>30</order>
-    <subjectPackageId>mandrake.rut.scarlandsladder</subjectPackageId>
-    <triggers>
-      <li Class="RimMandrake.Utinni.Atlas.AtlasTrigger_LoreStage">
-        <ladder>Scarlands</ladder>
-        <minStage>5</minStage>
-        <requiresPackageId>mandrake.rut.scarlandsladder</requiresPackageId>
-      </li>
-    </triggers>
-    <rewardThing>Silver</rewardThing>
-    <rewardCount>60</rewardCount>
-  </RimMandrake.Utinni.Atlas.AtlasEntryDef>
-
   <!-- RM_WS_TerminatorFront: GameConditionDef, mandrake.rm.weathersuite, "The
        standing weather-wall where the dayside furnace meets the nightside cold." -->
   <RimMandrake.Utinni.Atlas.AtlasEntryDef>

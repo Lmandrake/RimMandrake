@@ -41,7 +41,7 @@ namespace RimMandrake.Utinni.Antiquities
             // Fix: only the FIRST toil (walking to a still-on-the-map antiquity)
             // needs that check; chain it there instead of driver-wide.
             this.FailOnDespawnedNullOrForbidden(TargetIndex.B);
-            this.FailOn(() => AntiquityUtility.CurrentStage() == null && !AntiquityUtility.HasCatalogueListener(Antiquity));
+            this.FailOn(() => AntiquityUtility.CurrentStage() == null);
 
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch)
                 .FailOnDespawnedNullOrForbidden(TargetIndex.A);
@@ -98,26 +98,13 @@ namespace RimMandrake.Utinni.Antiquities
                 return;
             }
             ResearchProjectDef stage = AntiquityUtility.CurrentStage();
-            bool listened = AntiquityUtility.HasCatalogueListener(Antiquity);
-            if (stage == null && !listened)
+            if (stage == null)
             {
                 return;
             }
             comp.catalogued = true;
             pawn.skills?.Learn(SkillDefOf.Intellectual, 40f);
             pawn.skills?.Learn(SkillDefOf.Artistic, 40f);
-
-            // WARSCAR_PILGRIM_JOURNAL_ANTIQUITY_1: the piece's own listeners hear
-            // the catalogue (the pilgrim's journal moves the Scarlands ladder and
-            // sends its own letter). Past VOICE that is all a read does.
-            foreach (ThingComp c in ((ThingWithComps)Antiquity).AllComps)
-            {
-                (c as IAntiquityCatalogueListener)?.Notify_Catalogued(pawn);
-            }
-            if (stage == null)
-            {
-                return;
-            }
 
             AntiquityStageExtension ext = stage.GetModExtension<AntiquityStageExtension>();
             int required = (ext != null && ext.artifactsRequired > 0) ? ext.artifactsRequired : 1;

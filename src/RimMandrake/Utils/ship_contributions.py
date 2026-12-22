@@ -381,7 +381,7 @@ def _material_sources(item):
     """Files in shipped mods that hand the player `item`: an XML element naming it in a hand-out context
     (SOURCE_FIELDS, SOURCE_DICTS, or a thing field under a trader/quest/thing-set/genstep/leavings owner; a patch
     counts when the xpath it adds into is such a context), or a C# file that names it AND spawns things
-    (SPAWN_CS; file-level, because spawns go through name tables, e.g. RM_ReactionPools.Reagents). About.xml, Languages, Textures, SelfTest and Program.cs are never sources."""
+    (SPAWN_CS; file-level, because spawns go through name tables, e.g. RM_SandSieve). About.xml, Languages, Textures, SelfTest and Program.cs are never sources."""
     _load_scope()
     hits = []
     for p, raw, root in _XML:

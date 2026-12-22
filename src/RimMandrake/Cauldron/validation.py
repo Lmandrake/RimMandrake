@@ -785,8 +785,6 @@ def load_chain(t):
             bad.append("%s stuffCategories must not inherit DoorBase's Metallic/Woody/Stony" % VDOOR)
         if not re.search(r'DamageDef\[defName="%s"\]' % ACID, patch) or NS + "RM_AcidDamageExtension" not in patch:
             bad.append("Patches/RM_Cauldron_AcidDamage.xml does not mark %s as acid" % ACID)
-        if "PatchOperationConditional" not in patch or 'DamageDef[defName="RM_BloomAcid"]' not in patch:
-            bad.append("Patches/RM_Cauldron_AcidDamage.xml does not mark Warscar's RM_BloomAcid (guarded) as acid")
         if bad:
             _fail("; ".join(bad))
 

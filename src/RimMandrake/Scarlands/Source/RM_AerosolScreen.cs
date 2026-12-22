@@ -21,7 +21,7 @@ namespace RimMandrake.Scarlands
     //    weather, plus the Settling and its lift front), fallout cell effects, and the Settling film
     //    (checked inline in RM_GameCondition_Settling.DoCellSteadyEffects).
     //  * A CompRefuelable on the parent, when present and empty, halves the radius (spec 4: the
-    //    dielectric-gel feed). With no refuelable comp the full radius applies.
+    //    chemfuel feed). With no refuelable comp the full radius applies.
     // ════════════════════════════════════════════════════════════════════
 
     // Marker on a BiomeDef: the biome's hazard is ours (Settling, ash fall) and should read polluted
@@ -219,7 +219,7 @@ namespace RimMandrake.Scarlands
             string state = IsScreenLive ? "screening" : "idle";
             string s = "Aerosol screen: " + state + ", radius " + Radius.ToString("0.0");
             CompRefuelable fuel = Refuelable;
-            if (fuel != null && !fuel.HasFuel) s += " (half radius: no gel)";
+            if (fuel != null && !fuel.HasFuel) s += " (half radius: no fuel)";
             return s;
         }
     }

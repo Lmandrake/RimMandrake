@@ -1,34 +1,26 @@
 using System.Collections.Generic;
-using System.Text;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using Verse.AI;
 
 namespace RimMandrake.Scarlands
 {
-    // WARSCAR_RAINBOW_POOLS_1. A reaction-liquor pool cycles through four phases over a day; each phase is a reagent a
-    // tap at the rim can draw. The phase shows as a tint on every pool cell AND a per-phase icon (colour-blind safe).
-    // Glower crust loaded into the tap's hopper holds the current phase and doubles the draw. The terrain is FlowWorks'
-    // RM_ReactionLiquorShallow/Deep (registry row RM_Liquid_ReactionLiquor); with FlowWorks absent no pool is placed.
+    // WARSCAR_RAINBOW_POOLS_1. A reaction-liquor pool cycles through four phases over a day: scenery and danger, nothing
+    // is drawn from it. The phase shows as a tint on every pool cell AND a per-phase icon (colour-blind safe). The
+    // terrain is FlowWorks' RM_ReactionLiquorShallow/Deep (registry row RM_Liquid_ReactionLiquor), which burns whoever
+    // wades in it; with FlowWorks absent no pool is placed. A corpse lying in a pool dissolves to bone filth.
 
     [DefOf]
     public static class RM_PoolDefOf
     {
         public static ThingDef RM_ReactionPool;
-        public static ThingDef RM_ReactionTap;
         public static ThingDef RM_FilthBone;
-        public static JobDef RM_DrawReagent;
-        public static DamageDef RM_BloomAcid;
         static RM_PoolDefOf() { DefOfHelper.EnsureInitializedInCtor(typeof(RM_PoolDefOf)); }
     }
 
     public static class PoolPhase
     {
         public const int Count = 4;
-        public const int Bloom = 3;
-        public static readonly string[] Names = { "amber", "violet", "pale green", "bloom" };
-        public static readonly string[] Reagents = { "RM_DielectricGel", "RM_Etchant", "RM_MedicalCoagulant", "RM_BloomLiquor" };
         public static readonly string[] IconPaths =
         {
             "Things/Effect/RM_PoolPhaseIcon_Amber", "Things/Effect/RM_PoolPhaseIcon_Violet",
@@ -39,44 +31,17 @@ namespace RimMandrake.Scarlands
             new Color(0.95f, 0.65f, 0.15f, 0.38f), new Color(0.55f, 0.25f, 0.85f, 0.38f),
             new Color(0.55f, 0.95f, 0.6f, 0.38f), new Color(1f, 0.4f, 0.75f, 0.38f)
         };
-        public const int DrawBaseYield = 6;
-        public const int BloomBaseYield = 3;
-        public const int HoldTicksPerCrust = 15000;   // 6 h
         public const int DissolveTicks = 60000;       // a day
 
-        public static ThingDef ReagentDef(int phase) { return DefDatabase<ThingDef>.GetNamedSilentFail(Reagents[phase]); }
         public static int CycleTicks { get { return Mathf.Max(1000, Mathf.RoundToInt(RM_WarscarSettings.poolCycleHours * 2500f)); } }
         public static int QuarterTicks { get { return Mathf.Max(250, CycleTicks / Count); } }
         public static bool IsPoolTerrain(TerrainDef t) { return t != null && t.defName.StartsWith("RM_ReactionLiquor"); }
     }
 
-    // Records which phases the colony has drawn. Until drawn, a phase reads "unknown colour".
-    public class GameComponent_PoolJournal : GameComponent
-    {
-        private List<int> known = new List<int>();
-
-        public GameComponent_PoolJournal(Game game) { }
-
-        public static GameComponent_PoolJournal Instance { get { return Current.Game == null ? null : Current.Game.GetComponent<GameComponent_PoolJournal>(); } }
-
-        public bool Knows(int phase) { return known.Contains(phase); }
-        public void Record(int phase) { if (!known.Contains(phase)) known.Add(phase); }
-        public int KnownCount { get { return known.Count; } }
-
-        public override void ExposeData()
-        {
-            Scribe_Collections.Look(ref known, "known", LookMode.Value);
-            if (known == null) known = new List<int>();
-        }
-    }
-
-    // One per pool: its phase clock, catalyst hold, and the drawing of tint and icon.
+    // One per pool: its phase clock and the drawing of tint and icon.
     public class Thing_ReactionPool : ThingWithComps
     {
         public int offsetTicks;
-        private int frozenTicks;   // total time the cycle has spent held
-        private int holdStart = -1;
-        private int holdUntil = -1;
         private List<IntVec3> cells = new List<IntVec3>();
         private static readonly Dictionary<int, Material> tintMats = new Dictionary<int, Material>();
         private static readonly Dictionary<int, Material> iconMats = new Dictionary<int, Material>();
@@ -87,9 +52,6 @@ namespace RimMandrake.Scarlands
         {
             base.ExposeData();
             Scribe_Values.Look(ref offsetTicks, "offsetTicks", 0);
-            Scribe_Values.Look(ref frozenTicks, "frozenTicks", 0);
-            Scribe_Values.Look(ref holdStart, "holdStart", -1);
-            Scribe_Values.Look(ref holdUntil, "holdUntil", -1);
         }
 
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
@@ -110,41 +72,11 @@ namespace RimMandrake.Scarlands
             if (comp != null) comp.Unregister(this);
         }
 
-        public bool Held { get { return holdUntil > Find.TickManager.TicksGame; } }
-        public int HoldRemaining { get { return Held ? holdUntil - Find.TickManager.TicksGame : 0; } }
-
-        private int Effective(int now)
-        {
-            if (holdUntil > now) return holdStart - frozenTicks;
-            if (holdUntil >= 0) { frozenTicks += holdUntil - holdStart; holdUntil = -1; holdStart = -1; }
-            return now - frozenTicks;
-        }
-
         public int Phase()
         {
             int q = PoolPhase.QuarterTicks;
-            int v = (Effective(Find.TickManager.TicksGame) + offsetTicks) / q;
+            int v = (Find.TickManager.TicksGame + offsetTicks) / q;
             return ((v % PoolPhase.Count) + PoolPhase.Count) % PoolPhase.Count;
-        }
-
-        public void ExtendHold(int ticks)
-        {
-            int now = Find.TickManager.TicksGame;
-            if (holdUntil <= now)
-            {
-                Effective(now);   // settle any lapsed hold
-                holdStart = now;
-                holdUntil = now + ticks;
-            }
-            else holdUntil += ticks;
-            holdUntil = Mathf.Min(holdUntil, now + 60000);
-        }
-
-        public bool NearRim(IntVec3 c, float within)
-        {
-            for (int i = 0; i < cells.Count; i++)
-                if (cells[i].DistanceTo(c) <= within) return true;
-            return false;
         }
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
@@ -188,22 +120,6 @@ namespace RimMandrake.Scarlands
         public List<Thing_ReactionPool> Pools { get { return pools; } }
         public void Register(Thing_ReactionPool p) { if (!pools.Contains(p)) pools.Add(p); }
         public void Unregister(Thing_ReactionPool p) { pools.Remove(p); }
-
-        public Thing_ReactionPool NearestPool(IntVec3 c, float within)
-        {
-            Thing_ReactionPool best = null;
-            float bd = within + 0.01f;
-            for (int i = 0; i < pools.Count; i++)
-            {
-                Thing_ReactionPool p = pools[i];
-                for (int k = 0; k < p.Cells.Count; k++)
-                {
-                    float d = p.Cells[k].DistanceTo(c);
-                    if (d < bd) { bd = d; best = p; }
-                }
-            }
-            return best;
-        }
 
         public override void ExposeData()
         {
@@ -308,200 +224,6 @@ namespace RimMandrake.Scarlands
                 GenSpawn.Spawn(pool, c, map);
                 centres.Add(c);
             }
-        }
-    }
-
-    public class PlaceWorker_NearReactionPool : PlaceWorker
-    {
-        public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)
-        {
-            MapComponent_ReactionPools comp = map.GetComponent<MapComponent_ReactionPools>();
-            if (comp == null || comp.NearestPool(loc, 2.5f) == null) return "Must stand at the rim of a reaction-liquor pool.";
-            if (PoolPhase.IsPoolTerrain(loc.GetTerrain(map))) return "Stand on the rim, not in the liquor.";
-            return true;
-        }
-    }
-
-    // The tap at the rim: draws the reagent of the pool's current phase; its hopper takes glower crust.
-    public class Building_ReactionTap : Building
-    {
-        public bool drawWanted;
-        public bool catalystActive;
-        public bool skipBloom = true;
-        public int lastDrawTick = -99999;
-        public const int MinGapTicks = 1500;
-
-        public CompRefuelable Hopper { get { return GetComp<CompRefuelable>(); } }
-
-        public override void ExposeData()
-        {
-            base.ExposeData();
-            Scribe_Values.Look(ref drawWanted, "drawWanted", false);
-            Scribe_Values.Look(ref catalystActive, "catalystActive", false);
-            Scribe_Values.Look(ref skipBloom, "skipBloom", true);
-            Scribe_Values.Look(ref lastDrawTick, "lastDrawTick", -99999);
-        }
-
-        public Thing_ReactionPool Pool
-        {
-            get
-            {
-                if (!Spawned) return null;
-                MapComponent_ReactionPools comp = Map.GetComponent<MapComponent_ReactionPools>();
-                return comp == null ? null : comp.NearestPool(Position, 3.5f);
-            }
-        }
-
-        public bool Held { get { Thing_ReactionPool p = Pool; return p != null && p.Held; } }
-
-        public bool CanDrawNow()
-        {
-            if (!RM_WarscarSettings.poolsEnabled || !Spawned) return false;
-            Thing_ReactionPool p = Pool;
-            if (p == null) return false;
-            if (Find.TickManager.TicksGame - lastDrawTick < MinGapTicks) return false;
-            int phase = p.Phase();
-            if (PoolPhase.ReagentDef(phase) == null) return false;
-            if (phase == PoolPhase.Bloom && skipBloom && RM_OldTongue.PoolPhaseReaderUnlocked) return false;
-            return true;
-        }
-
-        public override void TickRare()
-        {
-            base.TickRare();
-            if (!RM_WarscarSettings.poolsEnabled || !RM_WarscarSettings.catalystEnabled || !catalystActive) return;
-            Thing_ReactionPool p = Pool;
-            CompRefuelable h = Hopper;
-            if (p == null || h == null) return;
-            if ((!p.Held || p.HoldRemaining < 500) && h.Fuel >= 1f)
-            {
-                h.ConsumeFuel(1f);
-                p.ExtendHold(PoolPhase.HoldTicksPerCrust);
-            }
-        }
-
-        public override IEnumerable<Gizmo> GetGizmos()
-        {
-            foreach (Gizmo g in base.GetGizmos()) yield return g;
-            yield return new Command_Toggle
-            {
-                defaultLabel = "Draw reagent",
-                defaultDesc = "Colonists draw the reagent of the pool's current phase, one draw at a time. Drawing the bloom burns the drawer.",
-                icon = TexCommand.Attack,
-                isActive = () => drawWanted,
-                toggleAction = delegate { drawWanted = !drawWanted; }
-            };
-            if (RM_WarscarSettings.catalystEnabled)
-            {
-                yield return new Command_Toggle
-                {
-                    defaultLabel = "Hold phase",
-                    defaultDesc = "Burn one glower crust per 6 hours to hold the pool's current phase and double each draw. Turn on when the phase you want is showing.",
-                    icon = TexCommand.Attack,
-                    isActive = () => catalystActive,
-                    toggleAction = delegate { catalystActive = !catalystActive; }
-                };
-            }
-            if (RM_OldTongue.PoolPhaseReaderUnlocked)
-            {
-                yield return new Command_Toggle
-                {
-                    defaultLabel = "Skip bloom",
-                    defaultDesc = "Do not draw while the pool is in its bloom phase.",
-                    icon = TexCommand.Attack,
-                    isActive = () => skipBloom,
-                    toggleAction = delegate { skipBloom = !skipBloom; }
-                };
-            }
-        }
-
-        public override string GetInspectString()
-        {
-            StringBuilder sb = new StringBuilder(base.GetInspectString());
-            Thing_ReactionPool p = Pool;
-            if (sb.Length > 0) sb.AppendLine();
-            if (p == null) { sb.Append("No pool in reach."); return sb.ToString(); }
-            int phase = p.Phase();
-            GameComponent_PoolJournal j = GameComponent_PoolJournal.Instance;
-            if (RM_OldTongue.PoolPhaseReaderUnlocked || (j != null && j.Knows(phase)))
-            {
-                ThingDef r = PoolPhase.ReagentDef(phase);
-                sb.Append("Phase: " + PoolPhase.Names[phase] + (r != null ? " (" + r.label + ")" : ""));
-            }
-            else sb.Append("Phase: unknown colour");
-            if (p.Held) sb.Append(" held " + p.HoldRemaining.ToStringTicksToPeriod());
-            return sb.ToString();
-        }
-    }
-
-    public class WorkGiver_DrawReagent : WorkGiver_Scanner
-    {
-        public override ThingRequest PotentialWorkThingRequest { get { return ThingRequest.ForDef(RM_PoolDefOf.RM_ReactionTap); } }
-        public override PathEndMode PathEndMode { get { return PathEndMode.Touch; } }
-
-        public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) { return JobOnThing(pawn, t, forced) != null; }
-
-        public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
-        {
-            Building_ReactionTap tap = t as Building_ReactionTap;
-            if (tap == null || !tap.drawWanted || !tap.CanDrawNow() || t.IsForbidden(pawn) || !pawn.CanReserve(tap, 1, -1, null, forced)) return null;
-            return JobMaker.MakeJob(RM_PoolDefOf.RM_DrawReagent, tap);
-        }
-    }
-
-    public class JobDriver_DrawReagent : JobDriver
-    {
-        private Building_ReactionTap Tap { get { return (Building_ReactionTap)job.GetTarget(TargetIndex.A).Thing; } }
-
-        public override bool TryMakePreToilReservations(bool errorOnFailed)
-        {
-            return pawn.Reserve(job.GetTarget(TargetIndex.A), job, 1, -1, null, errorOnFailed);
-        }
-
-        protected override IEnumerable<Toil> MakeNewToils()
-        {
-            this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-            this.FailOn(() => !Tap.drawWanted);   // order cancelled mid-job
-            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-            yield return Toils_General.Wait(240).FailOnDestroyedNullOrForbidden(TargetIndex.A).WithProgressBarToilDelay(TargetIndex.A);
-            Toil fin = new Toil();
-            fin.initAction = delegate
-            {
-                Building_ReactionTap tap = Tap;
-                Thing_ReactionPool pool = tap.Pool;
-                // Re-run the selection checks at completion: the phase may have turned to a skipped bloom during the walk.
-                if (pool == null || !tap.drawWanted || !tap.CanDrawNow()) return;
-                int phase = pool.Phase();
-                ThingDef def = PoolPhase.ReagentDef(phase);
-                if (def == null) return;
-                int n = (phase == PoolPhase.Bloom ? PoolPhase.BloomBaseYield : PoolPhase.DrawBaseYield) * (pool.Held ? 2 : 1);
-                Thing product = ThingMaker.MakeThing(def);
-                product.stackCount = Mathf.Min(n, def.stackLimit);
-                GenPlace.TryPlaceThing(product, pawn.Position, pawn.Map, ThingPlaceMode.Near);
-                tap.lastDrawTick = Find.TickManager.TicksGame;
-                GameComponent_PoolJournal j = GameComponent_PoolJournal.Instance;
-                if (j != null && !j.Knows(phase))
-                {
-                    j.Record(phase);
-                    Messages.Message("Journal: the " + PoolPhase.Names[phase] + " phase gives " + def.label + ".", pawn, MessageTypeDefOf.NeutralEvent, false);
-                }
-                if (phase == PoolPhase.Bloom) BurnDrawer(pawn);
-            };
-            fin.defaultCompleteMode = ToilCompleteMode.Instant;
-            yield return fin;
-        }
-
-        public static void BurnDrawer(Pawn pawn)
-        {
-            float danger = RM_WarscarSettings.bloomDanger;
-            if (danger <= 0f || pawn.health == null) return;
-            BodyPartRecord part = null;
-            List<BodyPartRecord> hands = new List<BodyPartRecord>();
-            foreach (BodyPartRecord p in pawn.health.hediffSet.GetNotMissingParts())
-                if (p.def == BodyPartDefOf.Hand) hands.Add(p);
-            if (hands.Count > 0) part = hands.RandomElement();
-            pawn.TakeDamage(new DamageInfo(RM_PoolDefOf.RM_BloomAcid, 6f * danger, 0f, -1f, null, part));
-            HealthUtility.AdjustSeverity(pawn, HediffDefOf.ToxicBuildup, 0.1f * danger);
         }
     }
 }

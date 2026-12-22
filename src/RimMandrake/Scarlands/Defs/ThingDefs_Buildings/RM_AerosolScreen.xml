@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- WARSCAR_AEROSOL_SCREEN_1 part 5: the player-built aerosol screen and its core.
-     Comp: RM_CompAerosolScreen (Scarlands/Source/RM_AerosolScreen.cs). Burns dielectric gel; half radius without it.
+     Comp: RM_CompAerosolScreen (Scarlands/Source/RM_AerosolScreen.cs). Burns chemfuel; half radius without it.
      Gravship-placeable: an ordinary building, nothing excludes it from a ship area.
-     Research gate, rings and ring salvage are built (RM_WarscarProjectors.xml, RM_WarscarRings.cs, RM_WarscarSalvage.cs). Not yet: calibration (part 3), glower shielding (part 9).
+     Research gate, rings and ring salvage are built (RM_WarscarProjectors.xml, RM_WarscarRings.cs, RM_WarscarSalvage.cs). Not yet: calibration (part 3).
      ART: the screen has its own texture, Things/Building/Security/RM_AerosolScreen (256 px, installed 2026-11-12,
      judged KEEP, whittle/biome_ship_contributions_1/evidence/art2/verdict_r1.md). ART OWED: the core still borrows RM_Etchant. -->
 <Defs>
@@ -19,7 +19,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_AerosolScreen</defName>
     <label>aerosol screen</label>
-    <description>A projector that holds a dome of still, clean air over everything inside it. Blocks toxic fallout, toxic weather and settling film. It does nothing against bullets, heat or cold. Burns dielectric gel; without it the dome shrinks to half.</description>
+    <description>A projector that holds a dome of still, clean air over everything inside it. Blocks toxic fallout, toxic weather and settling film. It does nothing against bullets, heat or cold. Burns chemfuel; without it the dome shrinks to half.</description>
     <thingClass>Building</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
@@ -51,9 +51,9 @@
       <li Class="CompProperties_Flickable"/>
       <li Class="CompProperties_Breakdownable"/>
       <li Class="CompProperties_Refuelable">
-        <fuelConsumptionRate>0.33</fuelConsumptionRate>
-        <fuelCapacity>10</fuelCapacity>
-        <fuelFilter><thingDefs><li>RM_DielectricGel</li></thingDefs></fuelFilter>
+        <fuelConsumptionRate>2</fuelConsumptionRate>
+        <fuelCapacity>60</fuelCapacity>
+        <fuelFilter><thingDefs><li>Chemfuel</li></thingDefs></fuelFilter>
         <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
         <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
       </li>

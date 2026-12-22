@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- WARSCAR_SETTLING_WEATHER_1: sweeping war dust, defusing and shooting revealed ordnance. -->
-  <JobDef>
-    <defName>RM_SweepWarDust</defName>
-    <driverClass>RimMandrake.Scarlands.JobDriver_SweepWarDust</driverClass>
-    <reportString>sweeping up war dust.</reportString>
-  </JobDef>
+  <!-- WARSCAR_SETTLING_WEATHER_1: defusing and shooting revealed ordnance. -->
   <JobDef>
     <defName>RM_DefuseOrdnance</defName>
     <driverClass>RimMandrake.Scarlands.JobDriver_DefuseOrdnance</driverClass>
@@ -18,34 +13,6 @@
     <reportString>setting off TargetA from range.</reportString>
   </JobDef>
 
-  <JobDef>
-    <defName>RM_DustBlight</defName>
-    <driverClass>RimMandrake.Scarlands.JobDriver_DustBlight</driverClass>
-    <reportString>dusting TargetA with war dust.</reportString>
-  </JobDef>
-
-  <WorkGiverDef>
-    <defName>RM_DustBlight</defName>
-    <label>dust blight with war dust</label>
-    <giverClass>RimMandrake.Scarlands.WorkGiver_DustBlight</giverClass>
-    <workType>Growing</workType>
-    <priorityInType>60</priorityInType>
-    <verb>dust</verb>
-    <gerund>dusting</gerund>
-    <scanThings>true</scanThings>
-    <requiredCapacities><li>Manipulation</li></requiredCapacities>
-  </WorkGiverDef>
-  <WorkGiverDef>
-    <defName>RM_SweepWarDust</defName>
-    <label>sweep war dust</label>
-    <giverClass>RimMandrake.Scarlands.WorkGiver_SweepWarDust</giverClass>
-    <workType>Cleaning</workType>
-    <priorityInType>5</priorityInType>
-    <verb>sweep</verb>
-    <gerund>sweeping</gerund>
-    <scanThings>true</scanThings>
-    <prioritizeSustains>false</prioritizeSustains>
-  </WorkGiverDef>
   <WorkGiverDef>
     <defName>RM_DefuseOrdnance</defName>
     <label>defuse ordnance</label>

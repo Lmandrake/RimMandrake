@@ -338,9 +338,7 @@ four currencies, and leaves early by its own choice.
   counter, the carrier with a sealed box it never opened, the quiet one, the gardener, the defector, the
   listener). The carrier's three lines: *"Keep it safe."* ... *"Keep it safe from them."* ... *"From us. They said
   from us."* A failed repair leaves the same machine, by name, dead: never a blank chunk.
-- *0.2.0:* **bloom liquor,** the reagent of the pools' most beautiful phase, *"a high-value trade good"* that burns
-  whoever draws it.
-- *0.2.0:* cloak lacquer; reagents from the pools; what the wall panels say, to those who can read them.
+- *0.2.0:* cloak lacquer.
 
 ## The promises of 0.1.0, and the scene that would show each one broken
 
@@ -441,33 +439,34 @@ see); each line goes back by one move:*
 - Mynocks aboard. (built in the shared vermin mod; the animals arrive by the campaign's roster today, which is a
   wiring question for the free tier and not a design one)
 *Already here before that answer:*
-- Ring evaluation and salvage; the buildable aerosol screen aboard; glower shield panels and plate. (built in
-  part)
+- Ring evaluation and salvage; the buildable aerosol screen aboard, burning chemfuel. (built in part)
 - The hospice: kneeling rings, intact deserters with histories, the cradle, the five stages of waking, failure
   that leaves a recognisable wreck; a deserter that walks in on its own, sometimes with a pursuer behind it, and
   if turned away *"kneels at the map edge and stops"*. (built; second reader: four live checks passed on
   2026-11-06, bounded: rings and saved histories, a cradle run with its stages completed by a test hook, and a
-  walk-in by ordinary movement. The histories' distinctive behaviours after waking are only partly built.)
+  walk-in by ordinary movement. The histories stay as written lives; habits for each after waking are switched off, see Dropped.)
 - The totchak. (built offline)
 - The lacquer cloak. (built)
 - Turret refit. (built)
-- The reaction pools: four phases, reagents, *"the prettiest phase is the deadliest"*. (built offline)
-- The old tongue: panels a clever crew member can read, unlocking steps in the chains above. (built offline)
-- War dust swept from the film. (built)
+- The reaction pools: four phases, as scenery and danger; nothing is drawn from them. (built offline)
 - The mark's trade (small skill bonuses) and the loosened panels that open only to the deeply marked. (built; live
   pass)
 - The bileworm's rot and stench. (built) The ship's acoustic scanner readings here. (built)
 
 **Later (a crew that stays, a colony, or the campaign layer)**
-- The pilgrim camps and their journals; the five rungs of truth; the old tongue's translators; the bastion that
+- The five rungs of truth (the text is in the ladder mod; nothing in play moves it yet); the bastion that
   could not fall; the droid hospice as a place with rumours beyond it: campaign.
 - The Sentinels' attachment to this biome, their patrol lines and grave-wards: campaign.
-- The three rites found here (the Open Boast, the Deserter's Welcome, the Vindication Walk): all rites are tabled.
 - The stripped fleet as its own set of wrecks. Mynocks as pets.
 - The screen's calibrated upgrade that scrubs gas and cleans ground.
-- Transcriptions sold at a premium to scholars.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`): sweeping war dust
+  and all its uses; the four pool liquids (dielectric gel, etchant, medical coagulant, bloom liquor) with the tap that
+  drew them; glower shield panels and plate; the old-tongue wall panels and their transcriptions; the Deserter's
+  Welcome, the Open Boast and the Vindication Walk; the pilgrim camps and journals; special habits for each woken
+  deserter. The screen burns chemfuel, the refitted turret takes plasteel, the cradle's limbs take plasteel, and the
+  hospice protocols are ordinary research.
 - Any fertile cell, any green plant, snow weathers, intact treasure in the open (sheet bans).
 - Sentinels that raid or pursue (sheet ban; local reprisal only).
 - Glower-black uses (fuel, pigment, the war-black hull) and the Watch ritual (out by card, 2026-09-30). The hull

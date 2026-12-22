@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Ordinary research: gates the hospice cradle and the study of a failed chassis; lowers cradle failures. -->
+  <ResearchProjectDef>
+    <defName>RM_HospiceProtocols</defName>
+    <label>hospice protocols</label>
+    <description>How to wake a machine of the old line without breaking it: the cradle, fewer failures on it, and what was done to the machine read at diagnosis.</description>
+    <baseCost>400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+</Defs>

@@ -51,7 +51,6 @@
     <Compile Include="RM_ChatrakSnap.cs" />
     <Compile Include="RM_CompTurretAim.cs" />
     <Compile Include="RM_Totchak.cs" />
-    <Compile Include="RM_OldTongue.cs" />
     <Compile Include="RM_Hospice.cs" />
     <Compile Include="RM_HospiceProof.cs" />
     <Compile Include="RM_ReactionPools.cs" />
@@ -61,12 +60,10 @@
     <Compile Include="MapComponent_WreckLichen.cs" />
     <Compile Include="RM_Settling.cs" />
     <Compile Include="RM_GeigerChoir.cs" />
-    <Compile Include="RM_WarDustUses.cs" />
     <Compile Include="RM_LoosenedPanel.cs" />
     <Compile Include="RM_AerosolScreen.cs" />
     <Compile Include="RM_WarscarRings.cs" />
     <Compile Include="RM_WarscarSalvage.cs" />
-    <Compile Include="RM_GlowerShield.cs" />
     <Compile Include="Kernel\RM_AerosolKernel.cs" />
     <Compile Include="Kernel\RM_RingKernel.cs" />
     <Compile Include="Kernel\RM_SettlingKernel.cs" />

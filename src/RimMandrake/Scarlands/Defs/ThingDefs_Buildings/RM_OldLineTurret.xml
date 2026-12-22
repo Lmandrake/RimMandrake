@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- WARSCAR_TURRETS_TRACK_1. The refit result of a broken ancient turret: slow, long-ranged, heavy,
      player-owned, powered. Shape re-authored from RUT_AncientShieldedTurret (AssailantSalvage), on RM.
-     Cost is steel, three advanced components and etchant (drawn from a reaction pool, WARSCAR_RAINBOW_POOLS_1). The long WorkToBuild is the "slower" half of that fallback.
+     Cost is steel, plasteel and three advanced components; the long WorkToBuild is part of the price.
      Art: RM_OldLineTurret_Base / _Top (artpipe). -->
 <Defs>
   <ThingDef ParentName="BuildingBase">
@@ -50,7 +50,7 @@
     <costList>
       <Steel>200</Steel>
       <ComponentSpacer>3</ComponentSpacer>
-      <RM_Etchant>10</RM_Etchant>
+      <Plasteel>20</Plasteel>
     </costList>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <researchPrerequisites><li>PrecisionRifling</li></researchPrerequisites>

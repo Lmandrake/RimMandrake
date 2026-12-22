@@ -45,9 +45,6 @@
               <color>(1, 0.85, 0.4)</color>
               <thingDefs>
                 <li>RM_LoosenedPanel</li>
-                <li>RM_InscribedPanel_Hospice</li>
-                <li>RM_InscribedPanel_Projector</li>
-                <li>RM_InscribedPanel_Pool</li>
               </thingDefs>
             </li>
             <li>

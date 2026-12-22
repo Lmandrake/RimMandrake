@@ -512,7 +512,7 @@ CLUSTER_OVERRIDES = {
     **{d: "chemical reagent/salt/venom/pigment" for d in (
         "RM_ContaminantBezoar", "RUT_MetalSaltBezoar", "RM_VitrifiedBezoar", "RM_BrinePlate",
         "RM_RawVenom", "RM_SaltPink", "RM_SaltViolet", "RM_SaltAmber", "RM_SaltWhite",
-        "RM_Tholin", "RM_StrongTarSolvent", "RM_WeakTarSolvent", "RM_WarDust", "RM_Attar",
+        "RM_Tholin", "RM_StrongTarSolvent", "RM_WeakTarSolvent", "RM_Attar",
         "RM_RadioactiveSuppressant", "RM_VauliskLureOrgan", "RM_RawSlime", "RM_DeltaSilt")},
     **{d: "food-only" for d in (
         "RM_DrommathSap", "RM_DrommathBurstSap", "RM_ThornbugNectar", "RM_SekkulaathCream", "RM_QeshraRoe",

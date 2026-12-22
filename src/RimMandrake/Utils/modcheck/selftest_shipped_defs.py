@@ -42,7 +42,7 @@ WIRED = [
     ("RimUtinni/Rites", ("RUT_Rites", "RUT_Rites_GodsSpeakBack"), 6),
     ("RimMandrake/SacredGraffiti", ("RM_Ishko_RitualOutcome_PlaceSacredMark", "RM_ViewedSacredMark_Ishko"), 5),
     ("RimUtinni/UtinniStatues", ("RUT_StatueGrand_Shkaar",), 4),
-    ("RimUtinni/ScarlandsLadder", ("RUT_PilgrimCamps", "RUT_ScarlandsLadder", "RUT_PilgrimJournal"), 3),
+    ("RimUtinni/ScarlandsLadder", ("RUT_ScarlandsLadder",), 1),
     ("RimMandrake/Scarlands", ("RM_Warscar", "RM_OldLineTurret", "RM_Chatrak"), 90),
     ("RimStarWars/StarWarsRaces", ("RSW_RimMandrakeJawa", "RSW_MandrakeJawa", "Head_Bone"), 500),
     ("RimUtinni/ResearchRetag", ("RR_LateralThinking", "GravForge"), 40),

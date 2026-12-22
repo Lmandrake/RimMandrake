@@ -87,8 +87,8 @@ def unit_checks(sc, data_dir):
     # second review: a C# lookup table that spawns nothing is not a source; a name-table spawner is
     if any("MetalNonFlammable" in h for h in sc.material_sources("RM_Vexxith")):
         errs.append("RM_Vexxith: the flammability table counted as a source")
-    if not any("RM_ReactionPools" in h for h in sc.material_sources("RM_DielectricGel")):
-        errs.append("RM_DielectricGel: the reaction tap (name-table spawn) was not seen")
+    if not any("RM_SandSieve" in h for h in sc.material_sources("RM_GlassPearl")):
+        errs.append("RM_GlassPearl: the sand sieve (name spawned from C#) was not seen")
     if any("RM_HullBolt" in h for h in sc.material_sources("RM_LivePatternMetal")):
         errs.append("RM_LivePatternMetal: the cathedral's witness list counted as a source")
     if any("affordances" in h or "RM_LanternstoneTerrain" in h for h in sc.material_sources("RM_Lanternstone")):

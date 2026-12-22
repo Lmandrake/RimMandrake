@@ -5,8 +5,8 @@
 2. GenStep_KneelingRings, ported line for line: over a sweep of map sizes, centres and seeds, the intact count is
    0..min(setting, slots) (default 2: the spec's 0-2), every placed chassis is inside the map, and every non-intact
    chassis faces the ring centre (Rot4.FromAngleFlat of the centre direction is within 45 degrees of it).
-3. Cradle timing: five stages at hospiceStageDays, the etchant-less limbs stage 1.5x after its grace, matches the
-   C# constants read from the source (EtchantGraceTicks, the 1.5f factor, the 250-tick rare step).
+3. Cradle timing: five stages at hospiceStageDays, the plasteel-less limbs stage 1.5x after its grace, matches the
+   C# constants read from the source (LimbGraceTicks, the 1.5f factor, the 250-tick rare step).
 A port is only as good as its match to the source: check 4 reads the C# and fails if the constants it copies moved.
 """
 import math
@@ -32,8 +32,8 @@ def check(cond, msg):
 # 4 (first): the constants the port copies are still the source's.
 for needle in ("int[] radii = { 6, 10, 14 };", "Mathf.RoundToInt(radii[r] * 1.5f)", "Rand.Range(-8f, 8f)", "Rand.Chance(0.2f)",
                "Rand.RangeInclusive(0, Mathf.Clamp(RM_WarscarSettings.hospiceIntactPerMap, 0, 3))",
-               "public const int EtchantGraceTicks = 15000;", "public const int Rare = 250;",
-               "(stage == 3 && !etchantIn) ? 1.5f : 1f", "StageDays * 60000f * f"):
+               "public const int LimbGraceTicks = 15000;", "public const int Rare = 250;",
+               "(stage == 3 && !limbPlateIn) ? 1.5f : 1f", "StageDays * 60000f * f"):
     check(needle in SRC, "RM_Hospice.cs moved a constant the offline port copies: %s" % needle)
 
 # 1
@@ -104,11 +104,11 @@ total_with = 5 * stage
 total_without = 4 * stage + grace + int(round(days * 60000 * 1.5))
 check(validation.DEFAULTS["hospiceIntactPerMap"] == 2, "default intact per map is not 2")
 check(total_with == int(round(7.5 * 60000)) if days == 1.5 else total_with > 0, "five stages at %.1f d = %d ticks" % (days, total_with))
-check(total_without > total_with, "the etchant-less path is not slower")
+check(total_without > total_with, "the plasteel-less path is not slower")
 for k in ("hospicePursuerChance", "hospiceStudyResearch"):
     check(k in validation.DEFAULTS, "Mod Setting %s missing" % k)
 
-print("hospice offline: %d ring maps swept; five stages %.1f d with etchant, %.2f d without" % (n, total_with / 60000.0, total_without / 60000.0))
+print("hospice offline: %d ring maps swept; five stages %.1f d with plasteel, %.2f d without" % (n, total_with / 60000.0, total_without / 60000.0))
 if fails:
     for f in fails[:20]:
         print("FAIL " + f)

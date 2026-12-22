@@ -11,7 +11,7 @@
     <workAmount>2400</workAmount>
     <workSkill>Intellectual</workSkill>
     <workSpeedStat>ResearchSpeed</workSpeedStat>
-    <researchPrerequisite>RM_OldTongue_Hospice</researchPrerequisite>
+    <researchPrerequisite>RM_HospiceProtocols</researchPrerequisite>
     <recipeUsers><li>TableMachining</li></recipeUsers>
     <ingredients>
       <li>

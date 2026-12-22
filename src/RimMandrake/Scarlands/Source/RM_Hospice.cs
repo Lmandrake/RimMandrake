@@ -35,6 +35,7 @@ namespace RimMandrake.Scarlands
         public static PawnKindDef RM_AncientServitor;
         public static JobDef RM_HospiceHaul;
         public static LetterDef RM_DeserterWalkInLetter;
+        public static ResearchProjectDef RM_HospiceProtocols;
         static RM_HospiceDefOf() { DefOfHelper.EnsureInitializedInCtor(typeof(RM_HospiceDefOf)); }
     }
 
@@ -220,20 +221,20 @@ namespace RimMandrake.Scarlands
     public class Building_HospiceCradle : Building
     {
         public const int Rare = 250;
-        public const int EtchantGraceTicks = 15000;
+        public const int LimbGraceTicks = 15000;
         private static readonly string[] StageLabels = { "empty", "diagnosis", "lights", "twitching limbs", "voice fragments", "waking" };
 
         private int stage;
         private RM_DeserterHistoryDef history;
         private string unitName;
         private bool partIn;
-        private bool etchantIn;
+        private bool limbPlateIn;
         private int ticksLeft = -1;
         private int graceTicks;
         private int revealed;
         private bool oddities;
 
-        public static ThingDef EtchantDef { get { return DefDatabase<ThingDef>.GetNamedSilentFail("RM_Etchant"); } }
+        public static ThingDef LimbPlate { get { return ThingDefOf.Plasteel; } }
         public int Stage { get { return stage; } }
         public string UnitName { get { return unitName; } }
         public bool LightsOn { get { return stage >= 2 && RM_WarscarSettings.hospiceEnabled; } }
@@ -250,7 +251,7 @@ namespace RimMandrake.Scarlands
             if (stage == 0) return;
             if (forceFail && stage >= 2 && stage <= 4) { Fail(); return; }
             if (stage == 2 || stage == 4) partIn = true;
-            if (stage == 3 && EtchantDef != null) etchantIn = true;
+            if (stage == 3) limbPlateIn = true;
             debugNoFail = true;
             try { Complete(); } finally { debugNoFail = false; }
         }
@@ -264,7 +265,7 @@ namespace RimMandrake.Scarlands
             Scribe_Defs.Look(ref history, "history");
             Scribe_Values.Look(ref unitName, "unitName");
             Scribe_Values.Look(ref partIn, "partIn", false);
-            Scribe_Values.Look(ref etchantIn, "etchantIn", false);
+            Scribe_Values.Look(ref limbPlateIn, "limbPlateIn", false);
             Scribe_Values.Look(ref ticksLeft, "ticksLeft", -1);
             Scribe_Values.Look(ref graceTicks, "graceTicks", 0);
             Scribe_Values.Look(ref revealed, "revealed", 0);
@@ -283,8 +284,8 @@ namespace RimMandrake.Scarlands
             {
                 case 2: return partIn ? null : ThingDefOf.ComponentIndustrial;
                 case 3:
-                    if (etchantIn || EtchantDef == null || graceTicks >= EtchantGraceTicks) return null;
-                    return EtchantDef;
+                    if (limbPlateIn || graceTicks >= LimbGraceTicks) return null;
+                    return LimbPlate;
                 case 4: return partIn ? null : RM_HospiceDefOf.RM_ChassisCore;
             }
             return null;
@@ -309,11 +310,11 @@ namespace RimMandrake.Scarlands
                 MinifiedThing m = (MinifiedThing)t;
                 CompDeserterHistory c = m.InnerThing.TryGetComp<CompDeserterHistory>();
                 if (c != null) { c.Roll(); history = c.history; unitName = c.unitName; }
-                stage = 1; ticksLeft = -1; revealed = 0; oddities = false; graceTicks = 0; partIn = false; etchantIn = false;
+                stage = 1; ticksLeft = -1; revealed = 0; oddities = false; graceTicks = 0; partIn = false; limbPlateIn = false;
                 RefreshLights();
                 return;
             }
-            if (stage == 3) etchantIn = true; else partIn = true;
+            if (stage == 3) limbPlateIn = true; else partIn = true;
         }
 
         public override void TickRare()
@@ -324,13 +325,13 @@ namespace RimMandrake.Scarlands
             {
                 bool ready = true;
                 if (stage == 2 || stage == 4) ready = partIn;
-                else if (stage == 3 && !etchantIn && EtchantDef != null)
+                else if (stage == 3 && !limbPlateIn)
                 {
                     graceTicks += Rare;
-                    ready = graceTicks >= EtchantGraceTicks;
+                    ready = graceTicks >= LimbGraceTicks;
                 }
                 if (!ready) return;
-                float f = (stage == 3 && !etchantIn) ? 1.5f : 1f;   // no etchant: slower
+                float f = (stage == 3 && !limbPlateIn) ? 1.5f : 1f;   // no plasteel: slower
                 ticksLeft = Mathf.Max(Rare, Mathf.RoundToInt(StageDays * 60000f * f));
                 return;
             }
@@ -343,14 +344,14 @@ namespace RimMandrake.Scarlands
             if (stage >= 2 && stage <= 4)
             {
                 float chance = RM_WarscarSettings.hospiceFailureChance;
-                if (RM_OldTongue.HospiceUnlocked) chance -= 0.04f;
-                if (stage == 3 && !etchantIn) chance += 0.15f;
+                if (RM_HospiceDefOf.RM_HospiceProtocols.IsFinished) chance -= 0.04f;
+                if (stage == 3 && !limbPlateIn) chance += 0.15f;
                 if (!debugNoFail && Rand.Chance(Mathf.Clamp01(chance))) { Fail(); return; }
             }
             switch (stage)
             {
                 case 1:
-                    oddities = RM_OldTongue.HospiceUnlocked && history != null;   // a history def removed since saving loads null
+                    oddities = RM_HospiceDefOf.RM_HospiceProtocols.IsFinished && history != null;   // a history def removed since saving loads null
                     Find.LetterStack.ReceiveLetter(unitName + ": diagnosis",
                         oddities ? history.oddityText + "\n\n" + history.damageText
                                  : "The chassis is open on the cradle. The protocols for reading it are not yours yet; what was done to it will show when it wakes.",
@@ -362,7 +363,7 @@ namespace RimMandrake.Scarlands
                 case 5: Wake(); return;
             }
             stage++;
-            partIn = false; etchantIn = false; ticksLeft = -1; graceTicks = 0;
+            partIn = false; limbPlateIn = false; ticksLeft = -1; graceTicks = 0;
             RefreshLights();
         }
 
@@ -442,7 +443,7 @@ namespace RimMandrake.Scarlands
 
         private void Reset()
         {
-            stage = 0; history = null; unitName = null; partIn = false; etchantIn = false; ticksLeft = -1; graceTicks = 0; revealed = 0; oddities = false;
+            stage = 0; history = null; unitName = null; partIn = false; limbPlateIn = false; ticksLeft = -1; graceTicks = 0; revealed = 0; oddities = false;
             RefreshLights();
         }
 
@@ -457,8 +458,7 @@ namespace RimMandrake.Scarlands
             else
             {
                 ThingDef w = WantedPart();
-                if (w != null) sb.AppendLine("Needs: " + w.label + (stage == 3 ? " (or proceeds slower and riskier in " + (EtchantGraceTicks - graceTicks).ToStringTicksToPeriod() + ")" : ""));
-                else if (stage == 3 && EtchantDef == null) sb.AppendLine("No etchant exists yet: this stage is slower and riskier.");
+                if (w != null) sb.AppendLine("Needs: " + w.label + (stage == 3 ? " (or proceeds slower and riskier in " + (LimbGraceTicks - graceTicks).ToStringTicksToPeriod() + ")" : ""));
             }
             if (oddities && history != null) sb.AppendLine(history.oddityText);
             for (int i = 0; history != null && history.memories != null && i < revealed && i < history.memories.Count; i++) sb.AppendLine(MemoryLine(i));

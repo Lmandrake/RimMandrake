@@ -44,7 +44,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_HospiceCradle</defName>
     <label>hospice cradle</label>
-    <description>A cradle for repairing a deserter over days, in five stages: diagnosis, lights, twitching limbs, voice fragments, waking. Haulers bring the chassis and each stage's parts (components for the lights, etchant for the limbs, a chassis core for the voice). A failed repair leaves a wreck that keeps the machine's name.</description>
+    <description>A cradle for repairing a deserter over days, in five stages: diagnosis, lights, twitching limbs, voice fragments, waking. Haulers bring the chassis and each stage's parts (components for the lights, plasteel for the limbs, a chassis core for the voice). A failed repair leaves a wreck that keeps the machine's name.</description>
     <thingClass>RimMandrake.Scarlands.Building_HospiceCradle</thingClass>
     <graphicData><texPath>Things/Building/RM_HospiceCradle</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
     <altitudeLayer>Building</altitudeLayer>
@@ -56,7 +56,7 @@
     <interactionCellOffset>(0,0,1)</interactionCellOffset>
     <tickerType>Rare</tickerType>
     <designationCategory>Misc</designationCategory>
-    <researchPrerequisites><li>RM_OldTongue_Hospice</li></researchPrerequisites>
+    <researchPrerequisites><li>RM_HospiceProtocols</li></researchPrerequisites>
     <costList><Steel>80</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
     <statBases><MaxHitPoints>200</MaxHitPoints><WorkToBuild>3000</WorkToBuild><Flammability>0.4</Flammability><Mass>40</Mass></statBases>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>

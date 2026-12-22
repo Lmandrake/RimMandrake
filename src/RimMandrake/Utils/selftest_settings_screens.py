@@ -325,8 +325,6 @@ MODS = {
         "Broken turrets": "Now",
         "Old-line turret tuning": "NextGameStart",
         "Totchak (wall colossus)": "Now",
-        "Inscribed panels: placement (old tongue)": "NewMapsOnly",
-        "Inscribed panels: reading": "Now",
         "Hospice (kneeling chassis and cradle)": "Now",
         "Hospice: chassis placement": "NewMapsOnly",
         "Rainbow pools": "Now",
@@ -335,7 +333,7 @@ MODS = {
         "Chotrix: placement": "NewMapsOnly",
         "Lacquered cloaks": "Now",
         "The Settling (calm-triggered war fallout)": "Now",
-        "War dust and buried shells": "Now",
+        "Buried shells": "Now",
         "Buried shells: placement": "NewMapsOnly",
         "Geiger choir (Warscar soundscape)": "Now",
         "The Warscar mark": "Now",
@@ -468,10 +466,6 @@ MODS = {
         "The Tribes answer the burn": "NextPulse",
         "The Deep Tribes' fire rite": "NextPulse",
         "What the rite carries off": "Now",
-    }, ()),
-    "ScarlandsLadder": ("ScarlandsLadderSettings.cs", "RimMandrake.Utinni.ScarlandsLadder.csproj", {
-        "Pilgrim camps (WORLDGEN-AFFECTING)": "NewMapsOnly",
-        "Reading the journals": "Now",
     }, ()),
     "DivingInteraction": ("RM_DivingSettings.cs", "RM_DivingInteraction.csproj", {
         "Master switch and access": "Now",

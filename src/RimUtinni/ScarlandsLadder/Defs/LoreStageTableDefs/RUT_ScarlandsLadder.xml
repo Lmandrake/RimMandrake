@@ -32,9 +32,9 @@
     That constraint binds the real text; the placeholders below name the RUNG,
     not the truth, precisely so nobody mistakes a fixture for authored prose.
 
-    THE GATE: reading a RUT_PilgrimJournal (camps on the deleted Scarlands twin maps, this
-    mod's GenStep_RUT_PilgrimCamps) calls AdvanceStage("Scarlands") once per
-    journal; the dev-mode "Lore stages" menu still moves it too.
+    THE GATE: none in play. The pilgrim camps and journals that moved the ladder were
+    switched off by the user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md);
+    a campaign gate calls AdvanceStage("Scarlands"). The dev-mode "Lore stages" menu moves it.
   -->
 
   <RimMandrake.LoreStages.RM_LoreStageTableDef>

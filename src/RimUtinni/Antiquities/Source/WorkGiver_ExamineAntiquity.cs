@@ -18,16 +18,14 @@ namespace RimMandrake.Utinni.Antiquities
             {
                 return true;
             }
-            // Once VOICE is finished an urn has nothing left to teach; JobOnThing
-            // refuses those per thing, so a piece with a catalogue listener (the
-            // pilgrim's journal, WARSCAR_PILGRIM_JOURNAL_ANTIQUITY_1) can still be read.
-            return false;
+            // Once VOICE is finished an antiquity has nothing left to teach.
+            return AntiquityUtility.CurrentStage() == null;
         }
 
         public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
         {
             // An antiquity is any thing carrying CompAntiquity -- the comp is the
-            // family, so a new item (journal, testament) needs no list edit here.
+            // family, so a new item (a testament) needs no list edit here.
             CompAntiquity comp = t.TryGetComp<CompAntiquity>();
             if (comp == null || comp.catalogued)
             {
@@ -37,11 +35,6 @@ namespace RimMandrake.Utinni.Antiquities
             {
                 return null;
             }
-            if (AntiquityUtility.CurrentStage() == null && !AntiquityUtility.HasCatalogueListener(t))
-            {
-                return null;
-            }
-
             Thing station = GenClosest.ClosestThingReachable(
                 pawn.Position,
                 pawn.Map,
