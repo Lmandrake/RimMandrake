@@ -1,0 +1,6 @@
+{
+ "subject": "weap_kotorsonpistol_arkanian",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its slim cranked body and distinct dish emitter clearly read as a sonic pistol at RimWorld size, improving on the old art despite the level barrel.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

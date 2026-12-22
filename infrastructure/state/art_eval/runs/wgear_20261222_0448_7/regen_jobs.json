@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Capes_Malak_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Capes_Malak",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a short dark plum cape slung over one shoulder. It is a single loose length of heavy draped cloth, shown exactly as the game wears it, an empty garment that keeps its worn shape. The silhouette is strongly asymmetrical and reads at once as a cape: the cloth is bunched high and thick on the wearer's right shoulder, held there by a small dull dark-metal clasp, then falls loose in deep hanging folds down that side and across the back to a short free hem at the hips. A long free edge of the cloth runs diagonally from the covered shoulder toward the opposite hip. The wearer's left shoulder, left upper chest and left side are open, empty transparent background, so the clothing beneath shows there in the game. The cape is broad and generous, covering about two thirds of the torso area, within a compact space from the shoulders to the hips. Front view, facing the viewer: the cape hangs from the shoulder on the image's left and sweeps diagonally down across the chest, with the upper corner on the image's right left open. Rear view, seen from behind: the cape hangs from the shoulder on the image's right and spreads in loose folds over most of the back, its diagonal free edge leaving the shoulder on the image's left uncovered. Side view, facing right: the cape wraps the near shoulder and falls down the back half of the torso, swelling slightly out behind, with its free front edge slanting from the shoulder down toward the back hip and the front of the chest open. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. Painted in full natural colour, dark plum, rich but matte, coarse woven cloth with visible weave texture, scuffs and wear, a slightly ragged worn hem and a few crisp fold edges. A hand-painted realistic oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, STYLE_OFF, X_WRONG; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_7",
+  "module": "partial",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Capes/Malak/apparel"
+ }
+]

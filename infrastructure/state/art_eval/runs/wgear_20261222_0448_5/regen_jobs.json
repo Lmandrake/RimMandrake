@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Sion_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Sion",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a single dark leather pauldron on one shoulder and a separate black leather waist guard with small red marks, with empty transparent background between the two pieces. It is shown exactly as the game wears it, empty garment pieces that keep their worn shape, sized for a torso from the shoulders to the hips, the whole arrangement about as wide as three quarters of its height. The waist guard is centred on the vertical midline of the picture, which is the midline of the wearer's body. Its left and right ends sit at equal distances from that midline and wrap both hips evenly, a mirror-balanced band in the front view and in the rear view. The waist guard is the widest piece and fits snugly to the hips. The pauldron rests on one shoulder, set inward so that its outer edge stays within the width of the waist guard below. In the front view a small dark clasp sits exactly on the centre line of the waist guard. In the rear view, seen from behind, a short vertical stitched seam sits exactly on that centre line. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment starts at the shoulder and ends at the hips. Painted in full natural colour, rich but matte. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carry the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_5",
+  "module": "partial",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Sion/apparel"
+ },
+ {
+  "id": "arteval_wgear_Accessories_bandolier_knife_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_bandolier_knife",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: a throwing knife bandolier made of exactly three things, a diagonal leather shoulder strap, a wide leather belt and three sheathed throwing knives. It is shown exactly as the game wears it, keeping its worn shape around an invisible wearer. The open space above the belt on both sides of the strap, the neck area and every gap between and around the straps and knives are fully transparent, so the wearer's body and clothing drawn by the game show through. The belt is a broad, heavy leather band, about twice as wide as the shoulder strap and about one fifth of the height of the whole piece, running the full width of the hips. The shoulder strap is a sturdy band that runs from the top of one shoulder diagonally across the torso and joins the belt at the opposite hip. Together the strap and belt span the full height from shoulder to hips and the full width of the torso. Front view, facing the viewer: the strap runs from the shoulder at the upper right of the picture down to the belt at the lower left, with the three sheathed throwing knives set in a neat row along the strap, their grips standing clear and easy to read. Side view: the wide belt crosses the hips and the strap rises diagonally from it to the top of the shoulder, the knife sheaths seen in profile. Rear view, seen from behind: only the plain back of the strap, passing over the shoulder at the upper left and crossing the back down to the wide belt at the lower right, with the whole area where the back of the wearer's head sits left fully transparent. Painted in neutral greyscale values only, the leather pale and near-white with soft mid-grey shading, the buckles, knife grips and fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. Transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the leather, simplified chunky detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, LAYER_ORDER, X_WRONG; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_5",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/bandolier_knife/Apparel"
+ }
+]

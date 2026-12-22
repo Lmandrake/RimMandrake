@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Sion",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"Its substantial waist guard and layered shoulder cap read clearly as Sion\u2019s partial armor and improve on the old art, despite the oversized side-view pauldron.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

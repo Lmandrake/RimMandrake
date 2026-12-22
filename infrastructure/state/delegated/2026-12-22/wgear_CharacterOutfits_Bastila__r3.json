@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3980662
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 30.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Bastila",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_EAST_NOT_PROFILE', 'LAYER_ORDER', 'WEARER_UNCOVERED']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "649a34b7a2ec5da6bf82bfff3a5c6e103ae896fe579915b383b1ff575c85a072",
+  "east.png": "a33a72d7a21f543d6cc56e39370e262580b6c7ff3ada794b815ccd55051db88a",
+  "north.png": "2330bd5db929815310d9f0e7cc7258c52aa1e5d640650466e96c25bb586c7098",
+  "assembled_1.png": "b4ae0e91da338afb61819d03bf26227819cafe87c6b8910f5728701179de3fbb",
+  "facings.png": "14d77187396c6f5146c76362e4ab1c9b415d0b816db4dad9771f5d59a4f9017a"
+ },
+ "source_sha256": {
+  "south": "649a34b7a2ec5da6bf82bfff3a5c6e103ae896fe579915b383b1ff575c85a072",
+  "east": "a33a72d7a21f543d6cc56e39370e262580b6c7ff3ada794b815ccd55051db88a",
+  "north": "2330bd5db929815310d9f0e7cc7258c52aa1e5d640650466e96c25bb586c7098",
+  "assembled_1": "b4ae0e91da338afb61819d03bf26227819cafe87c6b8910f5728701179de3fbb"
+ }
+}

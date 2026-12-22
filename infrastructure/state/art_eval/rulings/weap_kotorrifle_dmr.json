@@ -1,0 +1,6 @@
+{
+ "subject": "weap_kotorrifle_dmr",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"It clearly reads as an Old Republic blaster rifle, with a padded stock, pistol grip and exposed cooling pipes, and improves on the old picture without a noticeable aiming fault.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

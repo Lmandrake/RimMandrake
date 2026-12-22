@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_weap_kotorrifle_kalta_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorrifle_kalta",
+  "prompt": "A RimWorld weapon sprite: a Star Wars blaster rifle of the Old Republic era with a long rectangular receiver, a layered barrel housing with exposed cooling pipes, a short padded stock and a pistol grip, finished in steel blue and dark steel blue. The whole weapon alone, in a flat, straight-on side view, with the muzzle pointing to the right edge of the canvas and the stock at the left. The rifle lies exactly level, perfectly horizontal along its whole length: the top of the receiver and the tops of the barrel plates form straight horizontal lines, parallel to the bottom edge of the canvas, at a steady height from the rear of the receiver to the muzzle. The barrel centerline is a horizontal line running through the receiver and out to the muzzle, so the muzzle tip sits at exactly the same height as the rear end of the barrel line and the gun aims straight to the right. The cooling pipes run horizontally alongside the barrel. The pistol grip and padded stock extend below this level line. The weapon fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0512_5",
+  "module": "ranged",
+  "target_texpath": "kotorrifle_kalta"
+ },
+ {
+  "id": "arteval_weap_kotorrifle_arkanian_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorrifle_arkanian",
+  "prompt": "A RimWorld weapon sprite: a Star Wars blaster rifle of the Old Republic era: a long rectangular receiver, layered barrel housing with exposed cooling pipes, a short padded stock and a pistol grip, finished in brass yellow and brown orange. The whole weapon alone, seen exactly from its side. The rifle lies exactly level: its barrel axis is a perfectly horizontal line, parallel to the top and bottom edges of the canvas, with the muzzle pointing straight at the right edge and the stock end at the left. The centre of the muzzle sits at exactly the same height as the rear end of the barrel where it meets the receiver. The long top edge of the receiver, the barrel housing and the cooling pipes all run straight and horizontal from left to right, while the pistol grip and padded stock hang below that level line. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0512_5",
+  "module": "ranged",
+  "target_texpath": "kotorrifle_arkanian"
+ }
+]

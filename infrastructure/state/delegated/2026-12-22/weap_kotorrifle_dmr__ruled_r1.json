@@ -1,0 +1,9 @@
+{
+ "subject": "weap_kotorrifle_dmr",
+ "decision": "RULED",
+ "artpipe_job": "weap_kotorrifle_dmr_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/weap_kotorrifle_dmr.json",
+ "pictures": {
+  "single.png": "8f50953f4e08f800a8c0876cc044fc31913d6e77a6202a477e4ce55b58acf487"
+ }
+}

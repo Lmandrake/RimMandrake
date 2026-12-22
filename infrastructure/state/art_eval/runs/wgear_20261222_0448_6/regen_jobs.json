@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Accessories_bandolier_traveler_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_bandolier_traveler",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: one thin leather strap from the shoulder to the hip with a small soft satchel at its end, and that is the whole item. It is shown exactly as the game wears it, an empty accessory that keeps its worn curve, lying flat and close against an unseen torso. The wearer's body is drawn by the game, so everything around and between the strap and the satchel is empty transparent background. The top of the strap lies flat over the crest of the shoulder and finishes there in a blunt, square, full-width end, flush with the top of the shoulder, so it reads as carrying on down the far side of the body. The strap keeps one even width from that top end down to the satchel, and the satchel rests snugly against the hip. The set has three views of the same item at the same scale, with the same strap width and satchel size. Front view: the strap crosses the chest diagonally from one shoulder to the opposite hip, where the satchel hangs. Side view: the strap and satchel follow the curve of the torso, staying between the chest and the back, below the neck. Rear view, seen from behind: a fully painted, clearly visible strap crosses the whole back diagonally from the shoulder to the same small satchel at the hip, turned with the wearer, with the satchel on the opposite side of the picture from where it sits in the front view. In every view the whole item sits within the width and height of the torso. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds of the leather, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: FOOTPRINT, F_MISSING, F_MISSING; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_6",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/bandolier_traveler/Apparel"
+ }
+]

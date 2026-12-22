@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_pack_bedrollbackpack_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_bedrollbackpack",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a square canvas field pack with a rolled blanket on top and a radio and aerial clipped to its side. It is the bare pack by itself, one compact closed solid shape with a smooth unbroken silhouette, positioned as it sits on the back of an invisible wearer. Front view, the wearer facing the viewer: only the plain, flat, smooth inner face of the pack shows, a shade darker than the rest. Rear view, the wearer seen from behind: the outer face of the pack with all its detail. Side view, the wearer facing right: the pack is a slim upright profile placed wholly in the left half of the canvas, behind the wearer's back. Its flat inner face forms a straight upright right edge just left of the canvas centre line, and the body of the pack extends from that edge toward the left. In this side view the rolled blanket, the radio with its aerial and the outer pouch are gathered toward the left, outer part of the pack and bulge well out to the left, clearly visible beyond the wearer's rear silhouette. The blanket roll lies across the top with its rounded spiral end facing the viewer. The right half of the side view is empty transparent background, reserved for the wearer's chest and face. All surroundings are empty transparent background. Painted in pure neutral greyscale values, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_5",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/backpacks/Rebel/bedrollbackpack"
+ },
+ {
+  "id": "arteval_wgear_pack_backpack_small_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_backpack_small",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a small plain canvas backpack. It is the bag body alone, one compact closed shape with a smooth clean silhouette, positioned as it sits on the back of an invisible wearer. Front view, the wearer's eyes toward the viewer: only the plain flat inner side of the pack shows, one smooth darker panel. Rear view, the wearer seen from behind: the outer side of the pack shows with all its detail. Side view, the wearer facing the screen's right, so the wearer's back is toward the screen's left: a slim upright profile of the pack placed in the left half of the canvas, centred about one third of the way in from the left edge. Its flat inner side is at the right, ending a little left of the canvas centre, ready to rest against the wearer's back. Its outer volume bulges toward the screen's left, with the top flap folding over that bulge and one darker buckle on it, clearly readable behind the wearer's torso. In this side view the right half of the canvas is empty transparent background. Everything around the pack in every view is empty transparent background. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and panels, simplified detail that reads at small size, soft painted edges with value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_5",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/backpacks/backpack_small"
+ },
+ {
+  "id": "arteval_wgear_CharacterOutfits_Visas_hood_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Visas_hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a seer's soft veil-hood with an embroidered border that falls low over the eyes and hangs to the shoulders. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The picture holds only the hood: the opening for the face, below the embroidered band, is clear transparent background, and the game draws the wearer underneath. The hood is roomy and full, sitting generously around the outside of the invisible head. In the side view, seen in profile facing right, the front of the hood swells forward in a full, rounded, softly padded curve over the whole forehead, reaching well ahead of the invisible brow. Solid pale cloth fills the entire front of the head from the crown down to the embroidered band. The front edge descends from the crown in one convex sweep to a deep overhanging peak at the band, and this peak is the furthest-forward point of the hood. The face opening begins entirely beneath the band, and the veil continues from there back and down to the shoulders. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_5",
+  "module": "headgear",
+  "target_texpath": "SWApparel/CharacterOutfits/Visas/hood"
+ }
+]

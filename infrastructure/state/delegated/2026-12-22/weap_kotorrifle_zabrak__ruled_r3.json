@@ -1,0 +1,9 @@
+{
+ "subject": "weap_kotorrifle_zabrak",
+ "decision": "RULED",
+ "artpipe_job": "weap_kotorrifle_zabrak_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/weap_kotorrifle_zabrak.json",
+ "pictures": {
+  "single.png": "3b8a803393cdc366c218d3f3555b7b820043812dd6398302eaedda61ea34d839"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4049822
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 12.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CombatSuit_Heavy_eriadu",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "64f7a1a4572b33e8a381a23b5d9f6acc06698eb12d14589efe6a368b209b9eb4",
+  "east.png": "ec844ae9c4ae9638a6f46b51d802c5c1d78b0761a076ec006a2606fd65fdfc21",
+  "north.png": "042ce501026677699e80e3515d176d98d78e878328c71b993afd3df74bef7305",
+  "assembled_1.png": "593fef25207e081010795d6ab068e9fedbccb38db2cd3d051f43b6304f243e84",
+  "facings.png": "f0634fa9018671229ab86f8e60c21d25ea79b27dcfbdd11605d7546ae4fc4772"
+ },
+ "source_sha256": {
+  "south": "64f7a1a4572b33e8a381a23b5d9f6acc06698eb12d14589efe6a368b209b9eb4",
+  "east": "ec844ae9c4ae9638a6f46b51d802c5c1d78b0761a076ec006a2606fd65fdfc21",
+  "north": "042ce501026677699e80e3515d176d98d78e878328c71b993afd3df74bef7305",
+  "assembled_1": "593fef25207e081010795d6ab068e9fedbccb38db2cd3d051f43b6304f243e84"
+ }
+}

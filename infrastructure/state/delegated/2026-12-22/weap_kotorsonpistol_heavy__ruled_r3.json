@@ -1,0 +1,9 @@
+{
+ "subject": "weap_kotorsonpistol_heavy",
+ "decision": "RULED",
+ "artpipe_job": "weap_kotorsonpistol_heavy_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/weap_kotorsonpistol_heavy.json",
+ "pictures": {
+  "single.png": "a1fd307790b0abe5f6b2047edc93404dc91de119287d234e2ee6b500b32bb6db"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 29.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4300314
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 27.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Rebel_PaoHat_PaoHat_Goggles",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['F_NORTH_FACE']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b53a29ed57c3dea8f0854124b37dd67e40841bff3f632c3a9976b803eab3042a",
+  "east.png": "2b02486b68012d42661de867c120da72f1511f06318c96d6b78a144b3557436d",
+  "north.png": "6625214c55a4736bd8e6682f65fce51e384beb3a778cbaf9f5d8ef8a2eb7fae4",
+  "assembled_1.png": "ad19782aa90d4c8f684d9231340309b01491005b147883e5bc5cc736b597bc0c",
+  "facings.png": "1f1e65a235dab816f95cfb211fa8c5db61e7d5152714c665238bab0e4f44b7dc"
+ },
+ "source_sha256": {
+  "south": "b53a29ed57c3dea8f0854124b37dd67e40841bff3f632c3a9976b803eab3042a",
+  "east": "2b02486b68012d42661de867c120da72f1511f06318c96d6b78a144b3557436d",
+  "north": "6625214c55a4736bd8e6682f65fce51e384beb3a778cbaf9f5d8ef8a2eb7fae4",
+  "assembled_1": "ad19782aa90d4c8f684d9231340309b01491005b147883e5bc5cc736b597bc0c"
+ }
+}

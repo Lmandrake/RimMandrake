@@ -1,0 +1,6 @@
+{
+ "subject": "weap_kotorrifle_zabrak",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its clear rectangular receiver, exposed cooling pipes, short padded stock and distinct pistol grip read as an Old Republic blaster at RimWorld size and improve on the old image despite minor alignment faults.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

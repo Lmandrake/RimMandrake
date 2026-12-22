@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4011066
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 34.0
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_suspenders_simple",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['FOOTPRINT', 'FOOTPRINT', 'STYLE_OFF']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "ff649bb1e396eeedf36ebf8cdde1a782cafe4134aea5f8f79ede3946acb68d23",
+  "east.png": "a4b33a4c456c101b516076460ba8ef727a39e7f08bc61f30555c8544b277afd5",
+  "north.png": "a4b5e787a64227af4e4de671a5e3e7eff2169f43f592c00d4f51f999b7cfc4bd",
+  "assembled_1.png": "0875160f353a6d2bec47fba53d6021ae96baf323237335c4eb3e65ac01245c8e",
+  "facings.png": "ab6f7d880877e34173d60f752ceb80edb10b8aeabd3e5553cd212aa055cc8273"
+ },
+ "source_sha256": {
+  "south": "ff649bb1e396eeedf36ebf8cdde1a782cafe4134aea5f8f79ede3946acb68d23",
+  "east": "a4b33a4c456c101b516076460ba8ef727a39e7f08bc61f30555c8544b277afd5",
+  "north": "a4b5e787a64227af4e4de671a5e3e7eff2169f43f592c00d4f51f999b7cfc4bd",
+  "assembled_1": "0875160f353a6d2bec47fba53d6021ae96baf323237335c4eb3e65ac01245c8e"
+ }
+}

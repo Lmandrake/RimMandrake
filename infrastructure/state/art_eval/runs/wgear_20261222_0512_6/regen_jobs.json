@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_pack_jetpack_heavy_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_jetpack_heavy",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a heavy, battle-used metal jetpack with two broad fuel tanks joined by a tapered housing and four small exhaust nozzles below, badly scorched by its own exhaust. It is the pack alone, one compact closed shape with a smooth, clean contour, positioned as it sits on the back of an invisible wearer.\n\nFront view, seen from the wearer's front: the plain, smooth, flat inner side of the pack, darker than the outer side, with the four nozzles below.\n\nRear view, seen from behind: the outer side with both tanks, the tapered housing, the nozzles and all their detail.\n\nSide view: a slim, compact upright profile, narrow from front to back. The rounded pale side of one fuel tank and the tapered housing fill the profile right up to its right edge. The inner face is seen exactly edge-on, so the right side of the pack is a single straight, smooth edge, flush with the tank and housing and in the same pale metal value, resting flat against the wearer's back.\n\nScorching and wear, clearly visible in every view and readable at small size: large, ragged, uneven patches of matte near-black soot spread from the nozzle rims and climb in irregular streaks over the pale lower housing and the bottoms of the tanks. Mottled mid-grey heat staining rings the soot. The tanks carry chunky pale-edged scuffs and a few small shaded dents. The upper tanks stay mostly pale, so the blackened lower third stands out strongly against them.\n\nEverything around the pack is empty transparent background. Painted in neutral greyscale values only: the main metal pale and near-white with soft mid-grey shading, its fittings darker grey, and the soot near-black, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: LAYER_ORDER, DESC_MISS, LAYER_ORDER, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_6",
+  "module": "partial",
+  "target_texpath": "SWApparel/Jetpacks/jetpack_heavy"
+ },
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a deep black cloth hood, open round the eyes, over a dark steel rebreather mask with two small red lights. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head, on a transparent background; the game draws the wearer underneath. The hood's crown is broad, full and round, generously wide at both upper corners, sitting a little larger than the head so that black cloth covers the whole top of the head and its edge in the front, side and rear views. Seen from the front, the eye opening is a narrow horizontal slit and is the only see-through part of the face area. From the lower edge of that slit down to the chin, the rebreather is one solid, continuous, fully opaque plate of dark steel, covering the nose bridge, both cheeks, both sides of the mouth grille and the jaw, with the grille and seams painted on the surface of the metal. Seen from the side, the steel of the rebreather is equally solid from the eye opening to the chin. Seen from behind, the view shows the back of the black hood, full and unbroken over the whole head. Painted in full natural colour, rich but matte. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_6",
+  "module": "headgear",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Malgus/Hood/MalgusHM"
+ }
+]

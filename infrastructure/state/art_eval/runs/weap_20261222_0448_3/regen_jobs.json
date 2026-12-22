@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_weap_kotorsonpistol_heavy_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorsonpistol_heavy",
+  "prompt": "A RimWorld weapon sprite: a heavy sonic pistol, held perfectly level and seen exactly from its side, finished in grey steel and dark steel blue. The barrel is one long, straight, slim body whose centre line is exactly horizontal, running level from the rear of the pistol to the centre of a round dish-shaped sound emitter at the muzzle. The dish emitter is at the right, seen in side profile as a shallow bowl opening to the right, its rim standing perfectly vertical. The grip is at the left: it hangs downward below the rear of the body, joined to it by a short cranked step, so the grip is the lowest part of the weapon. The whole pistol is laid out like a flat side-profile drawing resting on a level shelf: the top edge of the barrel runs parallel to the top of the canvas, the muzzle and the rear of the body sit at the same height, and the dish aims straight to the right at a target level with it. The whole weapon alone fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges with value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0448_3",
+  "module": "ranged",
+  "target_texpath": "kotorsonpistol_heavy"
+ },
+ {
+  "id": "arteval_weap_kotorrifle_zabrak_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorrifle_zabrak",
+  "prompt": "A RimWorld weapon sprite: a Star Wars blaster rifle of the Old Republic era, with a long rectangular receiver, a layered barrel housing with exposed cooling pipes, a short padded stock and a pistol grip, finished in brass yellow. The whole weapon alone, seen exactly from its side, with the muzzle pointing to the right edge of the canvas and the stock at the left. The rifle lies exactly level, its long axis perfectly horizontal and parallel to the bottom edge of the canvas: the centre of the butt pad at the far left, the middle of the receiver, the barrel and the centre of the muzzle at the far right all sit at the same height, on one straight horizontal line across the middle of the canvas. The stock is a straight in-line stock that continues directly back from the receiver at barrel height. The top edges of the receiver and barrel housing run flat and horizontal from left to right, and only the pistol grip reaches downward. The rifle fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0448_3",
+  "module": "ranged",
+  "target_texpath": "kotorrifle_zabrak"
+ }
+]

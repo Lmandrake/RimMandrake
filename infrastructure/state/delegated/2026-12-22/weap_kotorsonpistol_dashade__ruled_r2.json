@@ -1,0 +1,9 @@
+{
+ "subject": "weap_kotorsonpistol_dashade",
+ "decision": "RULED",
+ "artpipe_job": "weap_kotorsonpistol_dashade_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/weap_kotorsonpistol_dashade.json",
+ "pictures": {
+  "single.png": "5426d12e507eb4637504cb9df957ddc0632b1fcf30b7154b69c46b36cbae8223"
+ }
+}

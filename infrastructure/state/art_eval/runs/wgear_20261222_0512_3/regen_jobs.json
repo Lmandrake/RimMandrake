@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Jedi_tunic_1_new_alt_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Jedi_tunic_1_new_alt",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: light monastic tunic of linen, crossed over the chest in broad overlapping panels, a leather belt, pointed front tabards. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. From the front and the side the dark inside of the collar shows at the neck; from behind the collar is a closed band that shows only its outer face.\n\nIn the side view, seen in profile, the tunic has a full base layer that ends in one straight, level, horizontal hem at the very bottom of the torso. This hem sits at the same height from the back edge all the way to the front edge and spans the whole width of the garment. The lower front of the tunic is full, generous cloth: its lower front corner is squarely filled, reaching as low as the back hem and as far forward as the belly, with enough fullness to wrap slender, heavy and very broad bodies completely. The pointed tabard flaps lie on top of this full base layer as a second layer of cloth, their points resting against fabric.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_3",
+  "module": "garment",
+  "target_texpath": "SWApparel/Jedi/tunic_1_new/alt/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Jedi_tunic_2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Jedi_tunic_2",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a formal monastic tunic of fine linen with crossed panels, stitched borders, a leather belt and two long square-ended tabards. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. The two tabards are the most prominent feature of the garment. They are broad, flat, separate strips of cloth lying on top of the crossed tunic panels, each about a quarter of the torso's width, with stitched borders. In the front view each tabard starts at the top of a shoulder, runs straight down the chest beside the collar, passes under the leather belt and hangs onto the skirt, ending in a crisp square end. In the rear view, seen from behind, the same two tabards run from the shoulders down the back, under the belt and onto the rear of the skirt, with the same square ends. In the side view the tabard passes over the top of the shoulder and under the belt, and its front and back hanging panels show as distinct flat layers over the tunic skirt. The square ends of the tabards stop a little above the tunic's split square hem, so the tunic skirt shows below them and between them. The crossed tunic panels remain visible on the chest between and beside the tabards. From the front and the side the dark inside of the collar shows at the neck; from behind the collar is a closed band that shows only its outer face. Painted in neutral greyscale values only: the tunic cloth pale and near-white with soft mid-grey shading, the tabards a light-to-middle grey clearly one step darker than the tunic so they read at a glance, their stitched borders and the leather belt darker grey, with a soft painted shadow where each tabard lies over the tunic. Every surface is free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic, on a transparent background: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the shapes, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_3",
+  "module": "garment",
+  "target_texpath": "SWApparel/Jedi/tunic_2/Apparel"
+ }
+]

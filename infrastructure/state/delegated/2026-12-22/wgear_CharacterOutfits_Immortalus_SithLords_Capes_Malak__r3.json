@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 32.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4213994
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 18.7,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1328028
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Capes_Malak",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band REALLY_BAD (model said really_bad); blocking ['DESC_MISS', 'STYLE_OFF', 'X_WRONG']; polish ['LEGIB_32', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "1150b8427132ca94fd1bfb57f07fbaf278a9dfc4ab9d13fee7bbb1e953ffae2b",
+  "east.png": "60f21535b42f712d9d9a2c7fc48ff0de5a8784fd6ed9bd917684664d4cfc25ae",
+  "north.png": "db7f0ad345bb2dd9d194278caa79ea633dfef594afcec5526de57a581abfe742",
+  "assembled_1.png": "f79d95ce35027b0e1a939913bb4803dafda831792f39c1ef4156b42e7d8397d4",
+  "facings.png": "a8df2e21375773dccd943d5c1d20e400d5b8fe58c6b2c10647dbac13f6afa7e6"
+ },
+ "source_sha256": {
+  "south": "1150b8427132ca94fd1bfb57f07fbaf278a9dfc4ab9d13fee7bbb1e953ffae2b",
+  "east": "60f21535b42f712d9d9a2c7fc48ff0de5a8784fd6ed9bd917684664d4cfc25ae",
+  "north": "db7f0ad345bb2dd9d194278caa79ea633dfef594afcec5526de57a581abfe742",
+  "assembled_1": "f79d95ce35027b0e1a939913bb4803dafda831792f39c1ef4156b42e7d8397d4"
+ }
+}

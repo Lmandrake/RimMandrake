@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4153108
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 11.6,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1213468
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band REALLY_BAD (model said really_bad); blocking ['WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5d69893befe901fca0ee7ee3f0a971e975792c759ca1bf44a01241ba8d8beab0",
+  "east.png": "a4100c13dec29c57a1511782de499768ce933fb710763f6ee1c434617daff1ca",
+  "north.png": "b97e008d224361acd92a8175ab95cd7ed44d4f01de21334981cf1f3461475c24",
+  "assembled_1.png": "04e44e046d39ab3325f0287ec7b1d37f19eed7f3774196d59a4d0c115ece7bb9",
+  "facings.png": "7ac3bac6411171dbd393e4ca003cb8fb0b514fccf747a9bd29584cb81223f41c"
+ },
+ "source_sha256": {
+  "south": "5d69893befe901fca0ee7ee3f0a971e975792c759ca1bf44a01241ba8d8beab0",
+  "east": "a4100c13dec29c57a1511782de499768ce933fb710763f6ee1c434617daff1ca",
+  "north": "b97e008d224361acd92a8175ab95cd7ed44d4f01de21334981cf1f3461475c24",
+  "assembled_1": "04e44e046d39ab3325f0287ec7b1d37f19eed7f3774196d59a4d0c115ece7bb9"
+ }
+}

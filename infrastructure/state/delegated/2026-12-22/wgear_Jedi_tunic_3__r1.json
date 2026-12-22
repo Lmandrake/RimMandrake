@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40820120000000004
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 11.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Jedi_tunic_3",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "3ab85d77f7760dda75fac88fbdd7549a382711c6310af83defcf1636e3a71bdb",
+  "east.png": "d1337fd293bd1dc140b4ccb6d8dfa01c5145ee4ae882b48421d0239e759c92d2",
+  "north.png": "ad2b142abd329c300fe8eed1962faee26b960fc9c55c684b36ad09ec6c29426e",
+  "assembled_1.png": "1e1983ab41fb4ef66f47979db22474328c22e7518035a2cf91422a258013a812",
+  "facings.png": "cd32bfeae1e56fde372a1486db5ff0e5b3cd9159283f398169dfc2bd5be3206b"
+ },
+ "source_sha256": {
+  "south": "3ab85d77f7760dda75fac88fbdd7549a382711c6310af83defcf1636e3a71bdb",
+  "east": "d1337fd293bd1dc140b4ccb6d8dfa01c5145ee4ae882b48421d0239e759c92d2",
+  "north": "ad2b142abd329c300fe8eed1962faee26b960fc9c55c684b36ad09ec6c29426e",
+  "assembled_1": "1e1983ab41fb4ef66f47979db22474328c22e7518035a2cf91422a258013a812"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4264527999999999
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Malak",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "60fe6c855bda50d13369539eff6276f137f59329c4e6d18d9f0134dead3318e5",
+  "east.png": "fc8cb6a246469a21ea952944a42ed07de7d2bdd2818753f53a8cf1e97f329c0a",
+  "north.png": "8553bf7071b307dc43a8b06f9afdbdeb62c7a30d0cadf6d08fd202d8fe9b5032",
+  "assembled_1.png": "02ac742196c380442d956d5c024718439eab274d1334f1046765ab798aae17d9",
+  "facings.png": "f8d1e9523b2b8810c3f883685505991daa641843d5b666360f5d8999bd7ff875"
+ },
+ "source_sha256": {
+  "south": "60fe6c855bda50d13369539eff6276f137f59329c4e6d18d9f0134dead3318e5",
+  "east": "fc8cb6a246469a21ea952944a42ed07de7d2bdd2818753f53a8cf1e97f329c0a",
+  "north": "8553bf7071b307dc43a8b06f9afdbdeb62c7a30d0cadf6d08fd202d8fe9b5032",
+  "assembled_1": "02ac742196c380442d956d5c024718439eab274d1334f1046765ab798aae17d9"
+ }
+}

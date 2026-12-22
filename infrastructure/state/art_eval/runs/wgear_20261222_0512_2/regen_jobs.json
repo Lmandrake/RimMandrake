@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_GenericMilitaryFatigues_hat_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_GenericMilitaryFatigues_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a soft military field cap with a flat crown and a short peak. It is shown exactly as the game wears it, in its worn shape, filled out as if on an invisible head. The picture holds the cap alone on a transparent background, and the area below the peak and band is clear and transparent, because the game draws the wearer underneath. The cap sits deep and generous on the head, covering the whole top of the skull. In the side view (profile facing right), the front of the crown and band reaches far forward and down to the brow, wrapping the whole rounded forehead of the invisible head. The front wall of the crown stands full and near upright at the frontmost edge of the forehead. The short peak starts at the base of that front wall, at the front edge of the head, and juts forward beyond it. Crown, band and peak join as one continuous solid shape, filled with cloth all the way through the front corner. The front view shows the cap from the front, with the peak toward the viewer. The rear view shows the back of the crown and band, seen from behind. The cap is made of matte, dry, worn cotton twill with a faint weave, light scuffing and slight fraying along the seams and the peak edge. Light falls on it as low, broad, subdued value shifts, and the folds are shallow, crisp and cloth-like. Painted in neutral greyscale values only, the main cloth pale and near-white with soft mid-grey shading and its fittings darker grey, every surface purely neutral, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and seams, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, STYLE_OFF, WEARER_UNCOVERED, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/GenericMilitaryFatigues/hat"
+ },
+ {
+  "id": "arteval_wgear_ImperialWorker_helmet_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_ImperialWorker_helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a labourer's sealed helmet with a brow lamp, dark goggle lenses and a filter mask over the mouth. The helmet is one closed, sealed shell, like a full industrial hazard helmet: dome, side walls, face section and back form a single continuous solid piece running from the crown down to the jaw and the nape. The goggle lenses and the filter mask are set flush into the shell, and solid material fills everything between the brim, the lenses, the mask, the jaw and the neck. It is shown exactly as the game wears it, in its worn shape as if on an invisible head, large and full enough to enclose the whole head. The picture holds the helmet alone on a transparent background.\n\nFront view, facing the viewer: the brow lamp at the top centre, two dark goggle lenses over the eye positions, the filter mask over the mouth, and closed side walls and chin section around them.\n\nSide view, facing the screen's right: an exact ninety-degree side profile. The dome, goggle housing and filter mask reach forward to the foremost right edge of the head, the dark goggle lens sits over the eye position, and solid shell encloses the whole front of the head from brow to chin and the whole side down to the jaw. The lamp glass and the filter face are seen edge-on as thin side silhouettes pointing to the right.\n\nRear view, seen from behind: the back of the helmet only, with its rounded dome, brim edge, one buckled strap and a smooth plain neck guard. The neck guard is a solid surface joined to the dome, filling the full width of the head from the brim down to the nape, with the strap lying flat on top of it. The lamp, lenses and filter mask are all on the far side, hidden from this angle.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges where value contrast carries the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, LAYER_ORDER, DESC_MISS, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/ImperialWorker/helmet"
+ }
+]

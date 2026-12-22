@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_CombatSuit_light_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CombatSuit_light",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a slim quilted combat suit, a padded armoured vest with a round neck, thin chest plates and stitched channels. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, with one simple smooth closed silhouette. The head, neck, arms, hands and legs are drawn by the game, so those places are empty transparent background. The vest is sleeveless and ends at the shoulder seams and at the hips, with its two armholes at the far left and far right sides, at the shoulder edges. Front view: a single round collar sits at the very top edge of the garment, a small shallow neckline showing the dark inside of the collar. Directly below that collar the chest is one continuous, fully closed surface of quilted padding all the way down to the hips. Thin riveted armour plates lie across the middle of the chest, meeting near the centre line, layered over continuous stitched quilting channels that run under and between them. The middle of the chest is the most solid, most armoured part of the vest, painted in pale and mid-grey values. Side view: a closed quilted and plated front edge, with the same single collar at the top and the same chest plates seen in profile. Rear view, seen from behind: a closed quilted back, with the collar as a closed band showing only its outer face. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_4",
+  "module": "partial",
+  "target_texpath": "SWApparel/CombatSuit/light/Apparel"
+ },
+ {
+  "id": "arteval_wgear_pack_jetpack_heavy_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_jetpack_heavy",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a heavy metal jetpack: two broad fuel tanks joined by a tapered housing, four small exhaust nozzles below, scorched. It is the pack alone, one compact closed shape, a bare hard shell with clean sides, placed as it sits on the back of an invisible wearer.\n\nSeen from the wearer's front, the picture shows the plain flat inner side of the pack, a smooth darker panel, centred. Seen from behind, it shows the outer side with all its detail, centred.\n\nSide view: the invisible wearer faces the right edge of the picture, and the whole pack is mounted on the wearer's back, so it sits entirely in the left part of the picture. The pack's right edge is about two fifths of the way across the picture, its bulk extends leftward from there, and the right half of the picture is empty transparent background, the space where the wearer's chest and face are. The profile is upright and shows the full depth of one broad fuel tank, whole from dome to base, with two exhaust nozzles below it pointing down. A thin flat mounting plate forms the straight vertical right edge of the pack, flush against the wearer's back, its top lower than the dome of the tank. Tank, housing and nozzles all project leftward, rearward from that plate.\n\nEverything around the pack is empty transparent background. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_4",
+  "module": "partial",
+  "target_texpath": "SWApparel/Jetpacks/jetpack_heavy"
+ },
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a deep black cloth hood, open round the eyes, over a dark steel rebreather mask with two small red lights. It is shown exactly as the game wears it, empty of any wearer, in its worn shape as if on an invisible head; the game draws the wearer underneath. In the front view, seen head-on, the rebreather is one continuous, fully opaque piece of dark steel running from cheek to cheek and joined to the hood on both sides. Solid metal plate covers the nose bridge, and solid metal fills both sides of the central grille, so that the grille is set firmly into the cheek plates as part of one rigid mask. The single see-through opening is a narrow band at the eyes, above the top edge of the mask, and it shows clean through to the transparent background. Everything from the nose bridge down to the bottom of the mask is solid, crisply painted steel and black cloth. In the side view, the steel mask is equally solid from the nose bridge back to where it meets the hood. The rear view, seen from behind, is the unbroken black cloth back of the hood. The background around the hood is transparent. Painted in full natural colour, rich but matte, with the dark steel a clearly lighter value than the black cloth so the mask reads at small size. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges where value and colour contrast carry the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Malgus/Hood/MalgusHM"
+ }
+]

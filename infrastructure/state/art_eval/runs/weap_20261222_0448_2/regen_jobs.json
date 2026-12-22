@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_weap_kotorrifle_dmr_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorrifle_dmr",
+  "prompt": "A RimWorld weapon sprite: a Star Wars blaster rifle of the Old Republic era with a long rectangular receiver, a layered barrel housing with exposed cooling pipes, a scope on top, a short padded stock and a pistol grip, finished in steel blue and dark steel blue. The rifle lies exactly level. The barrel axis is one flat horizontal line running straight from left to right, parallel to the bottom edge of the picture, with the muzzle tip at exactly the same height as the rear of the receiver. The fore-end plates, cooling pipes, scope and top of the receiver all run horizontally along that same direction. Use the reference image for the design and colours of the rifle, and turn the whole rifle clockwise about 5 degrees from its pose there so that it sits perfectly level. The whole weapon alone, seen exactly from its side, with its muzzle pointing to the right edge of the canvas, its stock at the left and its pistol grip hanging below the receiver. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0448_2",
+  "module": "ranged",
+  "target_texpath": "kotorrifle_dmr"
+ },
+ {
+  "id": "arteval_weap_kotorsonpistol_dashade_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorsonpistol_dashade",
+  "prompt": "A RimWorld weapon sprite: a sonic pistol with a slim cranked body and a round dish-shaped sound emitter at the muzzle, finished in grey steel and dark steel blue. The whole weapon alone, seen exactly from its side. The pistol lies perfectly level, as if aimed straight ahead to the right: the barrel and receiver form one straight, exactly horizontal line across the picture, parallel to the top and bottom edges of the canvas. The dish emitter is at the right end, at the same height as the rear of the receiver. The crank is a short step at the rear, where the grip drops down from the level receiver and hangs below it at the left. The dish is a machined steel sound emitter: a stepped collar joins it to the barrel, raised concentric rings band the back of the shallow dish up to a thick bevelled rim, and a small central emitter node on a short stem projects just past the rim, clearly visible from the side. The rings and collar are bold, with alternating light grey steel and dark steel blue, so they read at small size. The weapon fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEAPON_AIM, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0448_2",
+  "module": "ranged",
+  "target_texpath": "kotorsonpistol_dashade"
+ },
+ {
+  "id": "arteval_weap_kotorsonpistol_arkanian_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorsonpistol_arkanian",
+  "prompt": "A RimWorld weapon sprite: a sonic pistol held perfectly level, aimed straight at the right edge of the canvas. The barrel and sound-emission axis run exactly horizontal, parallel to the bottom edge of the canvas. The slim cranked body makes one short step up just above the grip, then runs straight, flat and level to a round dish-shaped sound emitter at the muzzle. The centre of the rear of the barrel and the centre of the dish sit at the same height. The dish is seen in side profile at the right end, its rim standing perfectly vertical and its mouth facing straight right. The grip hangs downward below the body at the left end. Finished in grey steel and dark rust red. Where a reference image is given, it supplies the design and colours, and the whole weapon is turned so that its barrel lies horizontal. The whole weapon alone, seen exactly from its side, filling most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0448_2",
+  "module": "ranged",
+  "target_texpath": "kotorsonpistol_arkanian"
+ }
+]

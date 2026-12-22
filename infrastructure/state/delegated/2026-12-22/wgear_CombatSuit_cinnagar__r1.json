@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4035214
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 18.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CombatSuit_cinnagar",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "28d04f7020dfd1fb1a18fb6046a8fe3eb8b1c605a23d26124a3c0df206e7fee7",
+  "east.png": "61aab0d7f87ab43539c3d69957716111d882205760edc958b39586be07ad4599",
+  "north.png": "658939bc0e8acd2cf6e79163ead26c66019305ef1eaf7be5bda2e5e4ab993451",
+  "assembled_1.png": "b9d36ad95920c380a90355ebaa354d197a4afc78b6aa9230fab0c48dbadc8b35",
+  "facings.png": "075582f38b50285e2e0902005919ee0194f6a0f46070737ee38f7750514274f0"
+ },
+ "source_sha256": {
+  "south": "28d04f7020dfd1fb1a18fb6046a8fe3eb8b1c605a23d26124a3c0df206e7fee7",
+  "east": "61aab0d7f87ab43539c3d69957716111d882205760edc958b39586be07ad4599",
+  "north": "658939bc0e8acd2cf6e79163ead26c66019305ef1eaf7be5bda2e5e4ab993451",
+  "assembled_1": "b9d36ad95920c380a90355ebaa354d197a4afc78b6aa9230fab0c48dbadc8b35"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Accessories_bandolier_traveler",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"The small soft pouch reads clearly at RimWorld size, with consistent front, side and rear views and a cleaner silhouette than the old art despite the curled strap tips.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

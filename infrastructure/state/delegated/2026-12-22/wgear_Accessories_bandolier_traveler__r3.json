@@ -1,0 +1,76 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 30.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40704479999999993
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 33.7
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 15.3,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1299208
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_bandolier_traveler",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['FOOTPRINT', 'F_MISSING', 'STYLE_OFF']; polish ['GARMENT_DRIFT']; unreadable ['NORTH_REAR (n/a on an unconditional item)']",
+  "gpt regen: unsettled ['K1', 'K2', 'K4'], own blocking ['F_MISSING']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d0fb7b1578d5ac156083b3d9d011b3ead830745fc711a5e1b919803a3f9e8cb4",
+  "east.png": "c2876773f2ea8caf7728c1c26da758b2364c7bbd91a72efcaa1580a496cd11f1",
+  "assembled_1.png": "c2bcc4558d5e3281e8771c3a2d712321719b4e78a73ab400c60e1ea831e84267",
+  "facings.png": "4a5bda849f4ada24a73924655357b19d2d7f3903d566d5aeb50780bdd2815bb5"
+ },
+ "source_sha256": {
+  "south": "d0fb7b1578d5ac156083b3d9d011b3ead830745fc711a5e1b919803a3f9e8cb4",
+  "east": "c2876773f2ea8caf7728c1c26da758b2364c7bbd91a72efcaa1580a496cd11f1",
+  "assembled_1": "c2bcc4558d5e3281e8771c3a2d712321719b4e78a73ab400c60e1ea831e84267"
+ }
+}

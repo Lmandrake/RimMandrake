@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Visas_hood_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Visas_hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a seer's soft veil-hood with a wide embroidered border that falls low over the eyes and hangs to the shoulders. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The cloth alone is painted; the space where the wearer goes is clear transparent background, and the game draws the wearer underneath.\n\nShape of the crown: broad, full, rounded and generously draped, clearly wider and taller than the head inside it. It wraps the whole head in every view, with cloth extending past the head on both sides and behind it.\n\nFront view, facing the viewer: solid opaque cloth covers everything from the top of the crown down to just below the eye line, about two thirds of the way down the head. The wide embroidered border forms the lower edge of this veil and runs straight across at that low height, so the eyes are fully veiled. Below the border is a short, low opening for the nose, mouth and chin. The side drapes fall from the crown to the shoulders on both sides. Between them, the space from the lower edge of the border down past the hem is one clear, completely transparent area.\n\nSide view: the front of the hood reaches forward and dips over the eye, its embroidered edge ending just below the eye line, with the nose, mouth and chin area clear below it. The full rounded crown covers the whole back of the head with room to spare, and the drape falls to the shoulder.\n\nRear view, seen from behind: one full, broad, continuous fall of cloth, wider than the head on both sides, covering the whole back of the head and hanging to the shoulders, with the embroidered border along its hem.\n\nThe silhouette edge is crisp and clean all the way round and down both sides, ending sharply against the transparent background. Painted in neutral greyscale values only: the cloth pale and near-white with soft mid-grey shading, the embroidery a clearly darker grey so the low border reads at small size, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, WEARER_UNCOVERED, FOOTPRINT, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/CharacterOutfits/Visas/hood"
+ },
+ {
+  "id": "arteval_wgear_CombatSuit_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CombatSuit",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a quilted combat suit, a padded armoured vest with a round neck, two chest plates and stitched quilting channels. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips.\n\nFront view, seen from the front: a closed, solid, continuous quilted chest runs from the collar all the way down to the hips. A single round neck opening sits at the very top, showing the dark inside of the collar, and this is the one dark hollow on the front. The two armholes sit at the far left and far right outer edges of the shoulders. Two large raised armour plates cover the front of the chest: the upper plate lies across the breast, its top edge meeting the base of the collar, and the second plate sits just beneath it, both high on the torso. Below the plates, stitched quilted channels cover the stomach down to the hips.\n\nSide view, seen in profile: the armhole faces the viewer at the side of the shoulder, the dark inside of the collar shows at the neck, and the two plates stand on the front of the torso at the same heights as in the front view, the upper one at chest height directly below the collar.\n\nRear view, seen from behind: a solid quilted back, the collar a closed band showing only its outer face, and the armholes at the left and right outer edges of the shoulders, matching the front view.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, DESC_MISS, F_INCONSISTENT, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_2",
+  "module": "partial",
+  "target_texpath": "SWApparel/CombatSuit/Apparel"
+ }
+]

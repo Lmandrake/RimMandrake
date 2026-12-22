@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4090026
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 32.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Juhani",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'WEARER_UNCOVERED', 'STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "945b685e074bd0122e1e4392b0b9b5946d01f9879182e8c12482c1e3af650ccc",
+  "east.png": "ae07e7d5b59df0d1de7cc6db532c0bd646a1ad5dbb9151a2c836193daa92d342",
+  "north.png": "e28367e95b993416b76d0d66a044557deedb8d730a8d848f80eea1164eb59d38",
+  "assembled_1.png": "a47efd92842461a3ebe8daff5fc03f19310dea788e3405a68d5a1f9f0b4bdc41",
+  "facings.png": "4037efe7d30db66440facb59b8c4207de65349c7680ea7b1874f3126dc2f1421"
+ },
+ "source_sha256": {
+  "south": "945b685e074bd0122e1e4392b0b9b5946d01f9879182e8c12482c1e3af650ccc",
+  "east": "ae07e7d5b59df0d1de7cc6db532c0bd646a1ad5dbb9151a2c836193daa92d342",
+  "north": "e28367e95b993416b76d0d66a044557deedb8d730a8d848f80eea1164eb59d38",
+  "assembled_1": "a47efd92842461a3ebe8daff5fc03f19310dea788e3405a68d5a1f9f0b4bdc41"
+ }
+}

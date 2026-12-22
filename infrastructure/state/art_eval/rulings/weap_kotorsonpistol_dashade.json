@@ -1,0 +1,6 @@
+{
+ "subject": "weap_kotorsonpistol_dashade",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Its level body, distinct grip and broad dish emitter read clearly as a sonic pistol at RimWorld size, with stronger detail and finish than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

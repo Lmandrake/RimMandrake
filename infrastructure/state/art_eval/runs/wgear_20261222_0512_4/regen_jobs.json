@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Rebel_PaoHat_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Rebel_PaoHat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a padded quilted flak cap with long cloth side flaps, open at the face. It is shown exactly as the game wears it, empty, in its worn shape as if on a large invisible head. The cap is roomy and deep, with a full rounded dome that encloses the whole crown and forehead, finished at the front with a short padded brim. In the side view, seen in profile and facing right, the cap sits well forward on the head: the front of the dome bulges generously forward and high above the brim, enclosing the entire scalp and forehead, and the brim juts forward past the front of the face. In that side view the face opening starts below the brim, and the long side flap hangs down over the ear toward the jaw. The face opening is clean, empty transparent background, and so is everything around the cap; the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Rebel/PaoHat/PaoHat"
+ },
+ {
+  "id": "arteval_wgear_RebelEngineer_hat_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_RebelEngineer_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a rugged peaked cap with goggles pushed up on it and a scarf hanging round the jaw, open at the face. The cap has a broad, full, rounded crown, slightly wider than the wearer's head. In the front view, eyes of the wearer toward the viewer, the crown is exactly as wide as it is in the rear view, seen from behind. It covers the whole top of the head and reaches out past both sides of the skull down to temple level, with generous slouched fabric filling out the upper left and upper right of the crown. The peak and the pushed-up goggles sit on the front of this wide crown. The item is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The picture holds only the cap, goggles and scarf; the face opening and all the space around the item are clear transparent background, ready for the game to draw the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/RebelEngineer/hat"
+ },
+ {
+  "id": "arteval_wgear_RebelPilot_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_RebelPilot",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: a pilot's chest-mounted life-support box with switches and a short ribbed hose, held by dark webbing straps, nothing else. It is shown exactly as the game wears it, empty, hanging in its worn shape as if on an invisible torso from the shoulders to the hips. Every gap in it is empty transparent background, and so is everything that is a person: the game draws the wearer underneath.\n\nThe harness is one garment of one fixed height, equally tall in every view. In the front, side and rear views alike, the shoulder straps start at the same shoulder level, and the waist belt wraps the lower torso just above the hips at the same level. The front view and side view show this full shoulder-to-hip length. The rear view, seen from behind, shows the back of the harness at that same full height: long back straps run from the shoulders all the way down the whole back to the waist belt, which sits low, level with the front belt. The bottom edge of the rear belt lines up with the bottom edge of the front belt.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, F_SIZE_JUMP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_4",
+  "module": "partial",
+  "target_texpath": "SWApparel/RebelPilot/Apparel"
+ }
+]

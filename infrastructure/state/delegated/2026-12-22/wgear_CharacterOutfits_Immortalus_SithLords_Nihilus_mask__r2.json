@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 26.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39718439999999994
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 21.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Nihilus_mask",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['LUMP', 'F_SIZE_JUMP']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "57880cee3bc18713a4fca59d1267935537b2ede69f89d6713ff98218aa276b66",
+  "east.png": "cffbdccdc4fa544fb6acf15d7b97d7fb502c971aba647614fb00c485d682a9a7",
+  "north.png": "e5778852746c5d8a5b34a561bce8d0c79a870aab36d8c4d0049d96b9aa7107ce",
+  "assembled_1.png": "4b93a7fc0d95f093a57d6fc68d6ee054429aa7f4abc529f1875cade6fce77dc7",
+  "facings.png": "378b4c24ec703b578a45b77b5ce6cc3e8d359e74546a9b9afd7976d4098006aa"
+ },
+ "source_sha256": {
+  "south": "57880cee3bc18713a4fca59d1267935537b2ede69f89d6713ff98218aa276b66",
+  "east": "cffbdccdc4fa544fb6acf15d7b97d7fb502c971aba647614fb00c485d682a9a7",
+  "north": "e5778852746c5d8a5b34a561bce8d0c79a870aab36d8c4d0049d96b9aa7107ce",
+  "assembled_1": "4b93a7fc0d95f093a57d6fc68d6ee054429aa7f4abc529f1875cade6fce77dc7"
+ }
+}

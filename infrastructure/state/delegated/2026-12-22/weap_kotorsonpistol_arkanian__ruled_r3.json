@@ -1,0 +1,9 @@
+{
+ "subject": "weap_kotorsonpistol_arkanian",
+ "decision": "RULED",
+ "artpipe_job": "weap_kotorsonpistol_arkanian_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/weap_kotorsonpistol_arkanian.json",
+ "pictures": {
+  "single.png": "02279eef53a6a24399edc5d066abd6f5f9c4814a5a7ccddf6db3498b0fd8a819"
+ }
+}

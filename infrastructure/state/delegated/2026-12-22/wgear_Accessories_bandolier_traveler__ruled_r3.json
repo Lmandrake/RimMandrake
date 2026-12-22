@@ -1,0 +1,18 @@
+{
+ "subject": "wgear_Accessories_bandolier_traveler",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Accessories_bandolier_traveler_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Accessories_bandolier_traveler.json",
+ "pictures": {
+  "Fat_east.png": "87b083ca59632261a6d53af5a2558fed76b95ad2dc8fdd0438803e5e3b27dc9a",
+  "Fat_south.png": "7fc6622bac125aabbb612f7cd2f94e018715198c0b35ec1d5e9c40764dfdd61b",
+  "Female_east.png": "a9cc07571be0a55a9816e4d791dcb3086b25d6e1982e1e19c473562558364926",
+  "Female_south.png": "78f210cc7f63529edd2b079da614e8927cd107ff5e8ef5759bff18a09aec7fa9",
+  "Hulk_east.png": "61cae05d0c783027047ea4a791a64270ddac2d0ef29982b289b9f68ef3085124",
+  "Hulk_south.png": "4fa84ad2e3a4eb640f98ad9042528182bf6f7b82aba065736c1cf4bf55c17fec",
+  "Male_east.png": "c2876773f2ea8caf7728c1c26da758b2364c7bbd91a72efcaa1580a496cd11f1",
+  "Male_south.png": "d0fb7b1578d5ac156083b3d9d011b3ead830745fc711a5e1b919803a3f9e8cb4",
+  "Thin_east.png": "a413e15447b09bd7b78d59d041e5859511228af840e8885f3704d277bb176d10",
+  "Thin_south.png": "6c3295f1e6037f8a60f49bb18c245aedc1d7477a5e91449ffaa88997b5589771"
+ }
+}

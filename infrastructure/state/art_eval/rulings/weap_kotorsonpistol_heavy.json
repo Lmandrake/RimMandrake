@@ -1,0 +1,6 @@
+{
+ "subject": "weap_kotorsonpistol_heavy",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its slim, level body, dropped grip, and upright dish emitter clearly read as a sonic pistol at RimWorld size, with a stronger silhouette and finish than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

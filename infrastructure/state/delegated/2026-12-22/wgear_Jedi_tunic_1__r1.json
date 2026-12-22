@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4035084
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Jedi_tunic_1",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "2aa91bf9cc097d19f350ceb9f51935d77a2d4ee249d10c9975d8c90f649e93aa",
+  "east.png": "0c65e43ac6c8d2dd5c66a20dadfbe889d3f541eb6e0576933e2193a8807f6c4d",
+  "north.png": "fe69bff926095f7766a75d612d8c92435b716f5d0a03e817f4151a33b6e60a96",
+  "assembled_1.png": "7bc35603508ef4f1b8133e068770cbfc5626ace6aa630b0263ae9a00de9a07ef",
+  "facings.png": "30ebbccd9ed3b4aa03d97aac2a84feaa9197927ec2b70511d2ff19373ef8cec7"
+ },
+ "source_sha256": {
+  "south": "2aa91bf9cc097d19f350ceb9f51935d77a2d4ee249d10c9975d8c90f649e93aa",
+  "east": "0c65e43ac6c8d2dd5c66a20dadfbe889d3f541eb6e0576933e2193a8807f6c4d",
+  "north": "fe69bff926095f7766a75d612d8c92435b716f5d0a03e817f4151a33b6e60a96",
+  "assembled_1": "7bc35603508ef4f1b8133e068770cbfc5626ace6aa630b0263ae9a00de9a07ef"
+ }
+}

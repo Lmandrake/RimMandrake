@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Accessories_bandolier_knife",
+ "pick": "keep",
+ "ruling": "{\"pick\":\"keep\",\"why\":\"r1 and r3 paint in the wearer\u2019s torso, while r2 places the knives on the rear strap as well as the front and curls the strap beyond the shoulder.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

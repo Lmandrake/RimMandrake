@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_CombatSuit_electromesh_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CombatSuit_electromesh",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a combat vest made of woven conductive metal mesh, with a round neck, two dark ribbed grilles on the chest and stitched conductive channels. The mesh weave is the main feature of the garment and is clearly visible at a glance. Every panel between the seams, front, side and back, is a thin, flat, flexible metallic mesh: pale wire strands crossing diagonally over and under each other in a regular criss-cross lattice, with small mid-grey diamond-shaped gaps backed by solid cloth, so the vest stays fully opaque. The diamond weave is bold and evenly spaced, about ten diamonds across the chest, with clear value contrast between the pale strands and the grey gaps, so it stays legible when the picture is small. Narrow stitched channels, slightly darker than the mesh and marked with short stitch ticks, run along the collar, shoulder, side and hem seams and frame the panels. The two dark ribbed grilles sit side by side on the chest, set into the mesh; the rear view, seen from behind, shows the back of the vest in the same mesh weave with its stitched channels. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, with a simple smooth closed silhouette. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. From the front and the side the dark inside of the collar shows at the neck; from behind the collar is a closed band that shows only its outer face. Painted in neutral greyscale values only, the mesh pale and near-white with mid-grey gaps and soft shading, the grilles and fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: matte painted values, visible brushwork that builds the crossing strands of the weave, broad soft shading laid over the mesh to give the torso its rounded form, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/CombatSuit/electromesh/Apparel"
+ }
+]

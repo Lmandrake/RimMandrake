@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Capes_Malak",
+ "pick": "keep",
+ "ruling": "{\"pick\":\"keep\",\"why\":\"Every round reads as a closed, high-collared torso covering rather than Malak\u2019s asymmetrical one-shoulder cape with an open opposite side and a free diagonal edge.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

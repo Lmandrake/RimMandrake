@@ -1,0 +1,23 @@
+{
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Sion",
+ "decision": "RULED",
+ "artpipe_job": "wgear_CharacterOutfits_Immortalus_SithLords_Sion_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_CharacterOutfits_Immortalus_SithLords_Sion.json",
+ "pictures": {
+  "Fat_east.png": "bbbb8ce69e85e65b99340395b4d81a1954c7fb468d362dc56029d0360d589f28",
+  "Fat_north.png": "a94e023e66323a5aaf6a103f1668548499bc2b77db91f0a9310145eea3129773",
+  "Fat_south.png": "4b2c4d848d62a5f14568fff9ab5c1e6d8fa54cdb34d3c0b273858ae72fb9239a",
+  "Female_east.png": "1a7021b7dfd82fab5938dfefc542e551b5d04737d695569e9a2c4961c49e1921",
+  "Female_north.png": "7048c74ee7b52244b3935a62675f95ed2e2f46ea0e183726e663d72fbf9f1b8f",
+  "Female_south.png": "30620ba3669b8ec8f7dd58233c539d3a24a7f287fed165a3873801f6bd949a6a",
+  "Hulk_east.png": "469e915c5229fa26813c3faca064dc6d3666ee56f284a315b2f5a6f5461dd840",
+  "Hulk_north.png": "f7e5c288f2f4ec49f0d492a09c9b2a2a7da2cc6f1061c54a35c8bac2f158716a",
+  "Hulk_south.png": "fc4e3efd5425b6b3c2e277bec35db69de834c0b75cc1029c06238671e128204b",
+  "Male_east.png": "742d5baf8854f0a548406ac4b35b6630fbd363530d3e1424db42dd5473b087af",
+  "Male_north.png": "45e582c1f5b7870b1133c9c1a189391e32b714c2c546433b18992502091b3615",
+  "Male_south.png": "839f38ef214a3a30419af9fc8ac3aaeca2331c1b4ca07b9ee2aff61bc0b5ac57",
+  "Thin_east.png": "2f20fa5bdae753652f789b987cdbc619a338a8475e93b04c496b44c87ede91b3",
+  "Thin_north.png": "5db426c9ffca9821b5f9e0b2afbbe9329b0cb14cb559de14484790bdc52e5871",
+  "Thin_south.png": "8ef88a1cf79bfad1c1c0e9a7dc61c862a7a52e577379b8186b5f6febdad535ad"
+ }
+}

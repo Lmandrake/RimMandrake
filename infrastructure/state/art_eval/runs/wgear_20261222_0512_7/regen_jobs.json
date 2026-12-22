@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Sion_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Sion",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a single dark leather pauldron on one shoulder and a separate black leather waist guard with small red marks. It is shown exactly as the game wears it, empty armour that keeps its worn shape on an unseen torso. It is two separate pieces, with open transparent background between the pauldron above and the waist guard at the hips. Head, neck, torso skin, arms, hands and legs are drawn by the game, so those areas are transparent.\n\nPauldron: a bold, substantial layered shoulder cap of overlapping dark leather plates, about two fifths of the full width of the garment, curving over the top and outer edge of one shoulder. It sits far out from the neck and slightly low on the shoulder, so its whole shape shows clear beside the space where the head goes, on slim and broad bodies alike. Its inner edge stays well to the side of the neck, and its outer edge follows the rounded line of the shoulder. It is the same large piece in every view, with the same height and bulk.\n\nWaist guard: a black leather band with small red marks, wrapping the hips. In the front and rear views it is centred exactly on the vertical midline of the body, its left and right halves equally wide, both hips covered by the same amount, its two side edges ending at the sides of the torso at hip height.\n\nFront view, seen from the front: the pauldron is on the shoulder at the screen left, fully visible; the waist guard is centred below.\n\nRear view, seen from behind: the back face of the same pauldron is on the shoulder at the screen right, as wide and as tall as in the front view, seated over the top of the shoulder; the back of the waist guard is centred below.\n\nSide view, facing screen right: the same pauldron caps the near shoulder, and the waist guard wraps the hips from back to front.\n\nPainted in full natural colour, rich but matte. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, F_SIZE_JUMP, LAYER_ORDER, WEARER_UNCOVERED, F_SIZE_JUMP, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0512_7",
+  "module": "partial",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Sion/apparel"
+ }
+]

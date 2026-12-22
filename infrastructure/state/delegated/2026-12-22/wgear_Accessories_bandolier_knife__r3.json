@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 26.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.407665
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 18.3,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1327328
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_bandolier_knife",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band REALLY_BAD (model said really_bad); blocking ['DESC_MISS', 'LAYER_ORDER', 'X_WRONG']; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "9cca2b034d9eb8e096b619fb3531ce0154de431302b3643cb12f64c854675248",
+  "east.png": "9f4be43d8b924375a6fc482ec1246c1a94e316fa3f9445daece889aad210d3ef",
+  "north.png": "0cd90d878cd7aba213ee4a89ebf7f2995d10da24be032d8fdb18d64c1e2144b1",
+  "assembled_1.png": "b8060ea9955db2637a4f9a9a41c6ecd849ec71c8c7c1b6679c8f2ef96dc3102f",
+  "facings.png": "fce460bc681f3e66fe411521c79d0c2d26606a49be7413175b81e6e07fc170d9"
+ },
+ "source_sha256": {
+  "south": "9cca2b034d9eb8e096b619fb3531ce0154de431302b3643cb12f64c854675248",
+  "east": "9f4be43d8b924375a6fc482ec1246c1a94e316fa3f9445daece889aad210d3ef",
+  "north": "0cd90d878cd7aba213ee4a89ebf7f2995d10da24be032d8fdb18d64c1e2144b1",
+  "assembled_1": "b8060ea9955db2637a4f9a9a41c6ecd849ec71c8c7c1b6679c8f2ef96dc3102f"
+ }
+}

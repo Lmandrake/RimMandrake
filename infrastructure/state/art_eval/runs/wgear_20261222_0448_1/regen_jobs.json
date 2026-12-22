@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_pack_bedrollbackpack_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_bedrollbackpack",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a square canvas field pack with a rolled blanket on top and a radio and aerial clipped to its side. It is the pack alone, one compact closed shape with smooth edges, positioned as it sits on the back of an invisible wearer.\n\nFront view, the wearer facing the viewer: only the plain, flat inner side of the pack shows, darker and smooth, centred on the canvas.\n\nRear view, the wearer seen from behind: the outer side of the pack with all its detail, centred on the canvas.\n\nSide view, the wearer facing right: the pack is in slim upright profile and sits entirely in the left half of the canvas, spanning from about one sixth to two fifths of the canvas width. Its flat, straight inner side forms its right edge, where it meets the wearer's back. The pack body with its outer pocket, the rolled blanket on top and the clipped radio with its aerial all project leftward, behind the wearer's back, each large and readable as its own shape. The centre and the whole right half of this side-view canvas are empty transparent background, reserved for the wearer's body.\n\nEverything around the pack is empty transparent background. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/backpacks/Rebel/bedrollbackpack"
+ },
+ {
+  "id": "arteval_wgear_pack_backpack_small_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_backpack_small",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a small plain canvas backpack. It is the pack body alone, one compact closed shape with smooth clean sides, placed as it sits on the back of an invisible wearer. Front view, the wearer's eyes toward the viewer: the plain flat inner panel of the pack, one smooth darker surface. Rear view, seen from behind: the pack's outer face with its top flap and all its detail, centred on the wearer's back. Side view, the wearer facing the right of the picture: the pack rides on the wearer's back, so the whole pack is placed well to the left of the picture's centre. Its straight flat inner panel stands upright on the right side of the pack, against the line of the spine, about two fifths of the way in from the picture's left edge. From that attachment edge the body of the pack extends leftward, a full, deep profile with a rounded bulging outer face and a clear overhanging top flap on its left side, wide enough to stand out plainly behind the wearer's back. The wearer's chest and belly side, to the right of the attachment edge, is empty transparent space. Everything around the pack is empty transparent background. Painted in neutral greyscale values only, the canvas pale and near-white with soft mid-grey shading and its fittings darker grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified realistic detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0448_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/backpacks/backpack_small"
+ }
+]
