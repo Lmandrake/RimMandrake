@@ -430,6 +430,25 @@ def t_pick_of_a_mod_the_filler_did_not_walk_this_tick(W, T, reset, now):
         reset()
 
 
+def t_an_already_imported_testq_stops_the_run_before_it_deletes():
+    """A harness that imports steward (so testq) first leaves QHOME on the queue of ITS environment, not the temp one:
+    reset() then deletes that queue's records. 2026-12-22: it deleted every done record of the live queue."""
+    if os.environ.get("RM_STEWARD_SELFTEST_CHILD"):
+        return
+    with tempfile.TemporaryDirectory(prefix="rf_decoy_") as decoy:
+        kept = os.path.join(decoy, "done", "J20260101T000000Z-aaaaaa.json")
+        os.makedirs(os.path.dirname(kept))
+        with open(kept, "w") as f:
+            f.write("{}")
+        code = ("import sys; sys.path.insert(0, %r); import testq, selftest_testq_steward as ST; sys.exit(ST.main())"
+                % HERE)
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=600,
+                           env=dict(os.environ, TESTQ_QUEUE=decoy, RM_STEWARD_SELFTEST_CHILD="1"))
+        check(os.path.exists(kept) and r.returncode != 0 and "not the temp one" in r.stderr,
+              "testq imported first: the run stops and the other queue keeps its record (rc %s, kept %s)"
+              % (r.returncode, os.path.exists(kept)))
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="rf_steward_")
     try:
@@ -457,11 +476,13 @@ def main():
         sys.path.insert(0, HERE)
         import schema as S
         import testq as T
+        if T.QHOME != queue:        # everything below writes and deletes in T.QHOME: stop, never a recorded FAIL
+            raise SystemExit("selftest stopped: testq was imported first and its queue %s is not the temp one" % T.QHOME)
         import steward as W
+        t_an_already_imported_testq_stops_the_run_before_it_deletes()
         t_tick_unit_absent(W)
         W.tick_timer_state = lambda: "active"      # the real one asks this machine's systemd
         W.tick_run_start = lambda: W.NOT_RUNNING   # the real one asks this machine's systemd: a live tick would excuse a stale case
-        check(T.QHOME == queue, "the queue is the temp one")
 
         def cli(*a, seat="BENCH"):
             r = subprocess.run([sys.executable, CLI] + list(a) + ["--seat", seat], capture_output=True, text=True,
