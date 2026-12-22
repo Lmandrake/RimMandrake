@@ -5,7 +5,7 @@ clothing tags that can put the thing on screen), used to order the work, not a s
 references and the beast art: every head and droid was a flat shape with a thick black outline, the worst class; clothing was outlined and flat; weapons
 were outlined but readable. So heads come first, then droids, then clothing, then weapons, then item icons; inside a class, the most met first.
 
-State read 2026-12-22 08:45 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
+State read 2026-12-22 09:05 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
 
 ## The ten worst at the start
 
@@ -18,9 +18,9 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 |---|---|---|---|---|---|---|---|
 | heads | 61 | 61 | 0 | 0 | 0 | 0 | 0 |
 | droids | 47 | 39 | 0 | 0 | 0 | 8 | 0 |
-| worn | 149 | 146 | 0 | 0 | 0 | 3 | 0 |
+| worn | 151 | 146 | 2 | 0 | 0 | 3 | 0 |
 | weapons | 170 | 166 | 0 | 0 | 0 | 4 | 0 |
-| items | 223 | 213 | 0 | 7 | 1 | 2 | 0 |
+| items | 221 | 219 | 0 | 0 | 0 | 2 | 0 |
 
 ## Heads
 
@@ -177,6 +177,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 2.6 | bandana (`Headbands_bandana`) | ours |
 | 2.6 | heavy combat suit (`CombatSuit_Heavy`) | ours |
 | 2.5 | hood, masked (`Sith_apprentice_hood`) | ours |
+| 2.4 | jetpack, light (`pack_jetpack_light`) | round 1 queued |
 | 2.4 | robes, wayfarer's (`Robes_onderon`) | ours |
 | 2.1 | Mandalorian Supercommando Armor (`Mandalorian_Supercommando`) | ours |
 | 1.9 | heavy battle armor (`HeavyBattleArmor`) | ours |
@@ -280,6 +281,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | headwrap, open (`headwrap_openheadwrap`) | ours |
 | 0.0 | jacket, scoundrel's (`Accessories_jacket_smuggler`) | ours |
 | 0.0 | jetpack, heavy (`pack_jetpack_heavy`) | ours |
+| 0.0 | jetpack, launcher (`pack_jetpack_mid`) | round 1 queued |
 | 0.0 | masked cap (`Undersuits_onderonhat_hat`) | ours |
 | 0.0 | overcoat, Exchange agent's (`Robes_trenchcoat`) | ours |
 | 0.0 | robes, armored (`Robes_gand`) | ours |
@@ -501,8 +503,8 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | Class III droid Diatium armor (`droidarmor_droidarmor_heavy_diatium`) | ours |
 | 0.0 | Class III droid armor (`droidarmor_droidarmor_heavy_stuffable`) | ours |
 | 0.0 | Class III droid composite heavy plating (`droidarmor_droidarmor_heavy_composite`) | ours |
-| 0.0 | Class III droid environmental plating (`droidarmor_droidarmor_heavy_env`) | round 2 drawn, being judged |
-| 0.0 | Class III droid impact armor (`droidarmor_droidarmor_heavy_impact`) | round 2 drawn, being judged |
+| 0.0 | Class III droid environmental plating (`droidarmor_droidarmor_heavy_env`) | ours |
+| 0.0 | Class III droid impact armor (`droidarmor_droidarmor_heavy_impact`) | ours |
 | 0.0 | Cortosis (`raw_resources_plasteel_blank`) | ours |
 | 0.0 | Crystal, Adegan (`Lightsaber_crystal_8`) | ours |
 | 0.0 | Crystal, Blue (`Lightsaber_crystal_1`) | ours |
@@ -588,13 +590,13 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | droid assassination module (`droidtech_droidsensor_hk`) | ours |
 | 0.0 | droid battle upgrade (`droidtech_droidsensor_J`) | ours |
 | 0.0 | droid computer probe (`droidtech_droidsoftware_E`) | ours |
-| 0.0 | droid databank (`Items_DroidMemoryModule`) | round 1 drawn, being judged |
+| 0.0 | droid databank (`Items_DroidMemoryModule`) | ours |
 | 0.0 | droid durability upgrade (`droidtech_droidhardware_B`) | ours |
 | 0.0 | droid fighting upgrade (`droidtech_droidsensor_E`) | ours |
-| 0.0 | droid frame (`DroidParts_DroidParts_c`) | round 1 drawn, being judged |
-| 0.0 | droid leg actuator (`Items_DroidBodyPart_Standard`) | round 1 drawn, being judged |
+| 0.0 | droid frame (`DroidParts_DroidParts_c`) | ours |
+| 0.0 | droid leg actuator (`Items_DroidBodyPart_Standard`) | ours |
 | 0.0 | droid lockout bypass (`droidtech_droidsoftware_B`) | ours |
-| 0.0 | droid machine interface (`droidtech_droidsoftware_A`) | round 1 sent back |
+| 0.0 | droid machine interface (`droidtech_droidsoftware_A`) | ours |
 | 0.0 | droid manipulator arm (`Items_DroidBodyPart_Advanced`) | ours |
 | 0.0 | droid memory upgrade (`droidtech_droidsensor_K`) | ours |
 | 0.0 | droid micro-optics (`droidtech_droidsensor_H`) | ours |
@@ -604,7 +606,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | droid omniscience unit (`droidtech_droidsensor_goto`) | ours |
 | 0.0 | droid parabolic guides (`droidtech_droidhardware_A`) | ours |
 | 0.0 | droid perception sensors (`droidtech_droidsensor_I`) | ours |
-| 0.0 | droid power cell (`DroidParts_DroidParts_b`) | round 1 drawn, being judged |
+| 0.0 | droid power cell (`DroidParts_DroidParts_b`) | ours |
 | 0.0 | droid processor (`Items_DroidBrain`) | ours |
 | 0.0 | droid reference database (`droidtech_droidsensor_L`) | ours |
 | 0.0 | droid remote interface (`droidtech_droidhardware_I`) | ours |
@@ -639,8 +641,6 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | interface visor (`Headbands_interfacevisorItem`) | ours |
 | 0.0 | ion grenade belt (`GrenadeBelts_grenadebelt_ion`) | ours |
 | 0.0 | ion missile (`Rockets_rocket_ion`) | kept old by ruling |
-| 0.0 | jetpack, launcher (`Jetpacks_jetpack_mid`) | ours |
-| 0.0 | jetpack, light (`Jetpacks_jetpack_light`) | ours |
 | 0.0 | labour droid head (`UI_Icon_KM1HMD`) | ours |
 | 0.0 | light-scan goggles (`Headbands_lightscangogglesItem`) | ours |
 | 0.0 | lightsaber emitter matrix (`Items_lightsaberpart_emitter`) | ours |
@@ -655,7 +655,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | neural band (`Headbands_neuralbandItem`) | ours |
 | 0.0 | numbness system (`Bionics_ImplantSystem_J`) | ours |
 | 0.0 | perception D-Package (`Bionics_ImplantDPackage_E`) | ours |
-| 0.0 | personality matrix (`Items_DroidVoiceModule`) | round 1 drawn, being judged |
+| 0.0 | personality matrix (`Items_DroidVoiceModule`) | ours |
 | 0.0 | pheromone package (`Bionics_ImplantPackage_D`) | ours |
 | 0.0 | physical boost D-Package (`Bionics_ImplantDPackage_J`) | ours |
 | 0.0 | physical boost device (`Bionics_ImplantImplant_I`) | ours |
@@ -735,7 +735,6 @@ Icons, implants, furniture and effects; the feeder names them on every tick (`un
 | 4 | `Armoury/Buildings/Workbench` |
 | 4 | `Armoury/Buildings/gonk` |
 | 4 | `Armoury/ResourceSys_Rhydonium/Fuel_Refinery` |
-| 4 | `Armoury/SWApparel/Jetpacks` |
 | 4 | `Armoury/recreation/instruments` |
 | 4 | `StarWarsRaces/Things/Pawn/Humanlike/Eyes` |
 | 3 | `Armoury/Buildings/shipchunk_blank` |
