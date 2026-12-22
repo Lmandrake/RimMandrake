@@ -79,6 +79,8 @@ namespace RimMandrake.TheRot
 
         private Pawn Self => parent as Pawn;
 
+        public static bool Enabled => RM_TheRotSettings.theRotEnabled && RM_TheRotSettings.navigatorCore;
+
         public static int PingIntervalTicks => RM_TheRotKernel.PingIntervalTicks(RM_TheRotSettings.navigatorPingHours);
 
         public override void CompTick()
@@ -86,7 +88,7 @@ namespace RimMandrake.TheRot
             base.CompTick();
             Pawn p = Self;
             if (p == null || !p.Spawned || p.Dead || !parent.IsHashIntervalTick(250)) return;
-            if (!RM_TheRotSettings.theRotEnabled || !RM_TheRotSettings.navigatorCore) return;
+            if (!Enabled) return;
             // ROTCORE_RECLAIM_FIX_FINDERS_KEEPERS: the first tick, then hourly for a non-carrier (RM_TheRotKernel.ClaimCheckDue, offline-fuzzed)
             if (RM_TheRotKernel.ClaimCheckDue(claimChecked, carrier, parent.IsHashIntervalTick(RM_TheRotKernel.ClaimRecheckTicks)))
             {
@@ -193,7 +195,7 @@ namespace RimMandrake.TheRot
         public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
         {
             base.PostPostApplyDamage(dinfo, totalDamageDealt);
-            if (!carrier || !RM_TheRotSettings.navigatorCore) return;
+            if (!carrier || !Enabled) return;
             if (!FromShipWeapon(dinfo, parent.MapHeld)) return;
             integrity = RM_TheRotKernel.IntegrityAfterHit(integrity, totalDamageDealt, RM_TheRotSettings.navigatorShipDamageFactor);
             RM_WorldComponent_SwallowedCore w = RM_WorldComponent_SwallowedCore.Get;
@@ -203,7 +205,7 @@ namespace RimMandrake.TheRot
         public override void Notify_Killed(Map prevMap, DamageInfo? dinfo = null)
         {
             base.Notify_Killed(prevMap, dinfo);
-            if (!carrier || prevMap == null) return;
+            if (!carrier || prevMap == null || !Enabled) return;
             RM_WorldComponent_SwallowedCore w = RM_WorldComponent_SwallowedCore.Get;
             // ROTCORE_RECLAIM_FIX_FINDERS_KEEPERS: a released carrier back in the world dies before its next tick demotes it: no second core
             if (w != null && !RM_TheRotKernel.StillCarrier(w.carrierId, parent.ThingID))
@@ -213,6 +215,10 @@ namespace RimMandrake.TheRot
             }
             if (w != null) w.spent = true;
             carrier = false;
+            if (dinfo.HasValue && FromShipWeapon(dinfo.Value, prevMap))
+            {
+                integrity = RM_TheRotKernel.IntegrityAfterHit(integrity, dinfo.Value.Amount, RM_TheRotSettings.navigatorShipDamageFactor);
+            }
             Thing drop = MakeDrop(integrity);
             if (drop != null)
             {
@@ -238,7 +244,7 @@ namespace RimMandrake.TheRot
 
         public override string CompInspectStringExtra()
         {
-            if (!carrier) return null;
+            if (!carrier || !Enabled) return null;
             return "Something inside pings like a drive coil (core integrity " + Mathf.RoundToInt(integrity) + "%). The ping falters when the ship's guns hit it.";
         }
 
@@ -266,7 +272,7 @@ namespace RimMandrake.TheRot
     {
         public float integrity = 100f;
 
-        public float RangeFactor => RM_TheRotKernel.RangeFactor(RM_TheRotSettings.navigatorCore, RM_TheRotSettings.navigatorRangeBonus, integrity);
+        public float RangeFactor => RM_TheRotKernel.RangeFactor(RM_CompSwallowedCore.Enabled, RM_TheRotSettings.navigatorRangeBonus, integrity);
 
         public override string CompInspectStringExtra()
         {

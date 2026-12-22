@@ -568,6 +568,18 @@ _CORE_WIRING = (
     (r"if \(w != null && !RM_TheRotKernel\.StillCarrier\(w\.carrierId, parent\.ThingID\)\)\s*\{\s*carrier = false;\s*return;\s*\}\s*if \(w != null\) w\.spent = true;",
      "a released carrier that dies drops no second core"),
     (r"if \(wc != null && !RM_TheRotKernel\.StillCarrier\(wc\.carrierId, p\.ThingID\)\)", "a released carrier that reappears stops pinging"),
+    (r"public static bool Enabled => RM_TheRotSettings\.theRotEnabled && RM_TheRotSettings\.navigatorCore;",
+     "shared Enabled gate requires both theRotEnabled master switch and navigatorCore"),
+    (r"public override void PostPostApplyDamage\([\s\S]{0,160}if \(!carrier \|\| !Enabled\) return;",
+     "PostPostApplyDamage checks theRotEnabled && navigatorCore"),
+    (r"public override void Notify_Killed\([\s\S]{0,140}if \(!carrier \|\| prevMap == null \|\| !Enabled\) return;",
+     "Notify_Killed checks theRotEnabled && navigatorCore before spending or dropping"),
+    (r"if \(dinfo\.HasValue && FromShipWeapon\(dinfo\.Value, prevMap\)\)\s*\{\s*integrity = RM_TheRotKernel\.IntegrityAfterHit\(integrity, dinfo\.Value\.Amount, RM_TheRotSettings\.navigatorShipDamageFactor\);\s*\}\s*Thing drop = MakeDrop\(integrity\);",
+     "Notify_Killed applies lethal ship-weapon damage before MakeDrop"),
+    (r"public override string CompInspectStringExtra\(\)\s*\{\s*if \(!carrier \|\| !Enabled\) return null;",
+     "CompInspectStringExtra checks theRotEnabled && navigatorCore"),
+    (r"RangeFactor => RM_TheRotKernel\.RangeFactor\(RM_CompSwallowedCore\.Enabled, RM_TheRotSettings\.navigatorRangeBonus, integrity\);",
+     "installed drive core RangeFactor checks theRotEnabled && navigatorCore"),
 )
 
 
@@ -661,6 +673,12 @@ def planted_core_reclaim():
     out.append(("core 2nd drop", bool(core_reclaim_checks(re.sub(
         r"if \(w != null && !RM_TheRotKernel\.StillCarrier\(w\.carrierId, parent\.ThingID\)\)\s*\{\s*carrier = false;\s*return;\s*\}\s*", "", cs, count=1), fz))))
     out.append(("core old invariant", bool(core_reclaim_checks(cs, fz + "\n// Check(false, \"the carrier id changed after it was set\");"))))
+    out.append(("core master off", bool(core_reclaim_checks(cs.replace(
+        "RM_TheRotKernel.RangeFactor(RM_CompSwallowedCore.Enabled,", "RM_TheRotKernel.RangeFactor(RM_TheRotSettings.navigatorCore,", 1), fz))))
+    out.append(("core drop off", bool(core_reclaim_checks(cs.replace(
+        "if (!carrier || prevMap == null || !Enabled) return;", "if (!carrier || prevMap == null) return;", 1), fz))))
+    out.append(("core lethal miss", bool(core_reclaim_checks(re.sub(
+        r"if \(dinfo\.HasValue && FromShipWeapon\(dinfo\.Value, prevMap\)\)\s*\{\s*integrity = RM_TheRotKernel\.IntegrityAfterHit\(integrity, dinfo\.Value\.Amount, RM_TheRotSettings\.navigatorShipDamageFactor\);\s*\}\s*", "", cs, count=1), fz))))
     return out
 
 

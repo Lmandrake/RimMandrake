@@ -199,7 +199,7 @@ namespace RimMandrake.TheRot.Fuzz
                             int before = w.now;
                             float kf = RM_TheRotKernel.KnockNext(ref w.s, w.now);
                             int gap = w.s.nextKnockTick - before;
-                            Check(Math.Abs(gap - (900.0 - 720.0 * Math.Min(1.0, Math.Max(0.0, kf)))) <= 1.0, "knock gap " + gap + " for fraction " + kf + " (900 at full time, 180 at none)");
+                            Check(Math.Abs(gap - (900.0 - 720.0 * Math.Min(1.0, Math.Max(0.0, kf)))) <= 1.0, "knock gap " + gap + " for fraction " + kf + " (180 at full time, 900 at none)");
                             Check(gap >= 180 && gap <= 900, "knock gap " + gap + " outside 180..900");
                             float vol = RM_TheRotKernel.KnockVolume(kf, w.loud);
                             Check(vol >= 0.25f * w.loud - Eps && vol <= w.loud + Eps, "knock volume " + vol + " outside [0.25, 1] x loudness " + w.loud);
@@ -549,6 +549,18 @@ namespace RimMandrake.TheRot.Fuzz
                 if (Math.Abs(RM_TheRotKernel.KnockVolume(0f, 1f) - 0.25f) > 1e-6f || Math.Abs(RM_TheRotKernel.KnockVolume(1f, 1f) - 1f) > 1e-6f || Math.Abs(RM_TheRotKernel.KnockVolume(0.5f, 2f) - 1.25f) > 1e-6f) bad("knock volume table (quiet at the end, scaled by loudness)");
                 // tile 0 is a real campaign tile: a hwelgrue on any other tile must not claim the core
                 if (RM_TheRotKernel.Claim(true, false, false, null, "me", false, 0, 1) != RM_TheRotKernel.ClaimResult.No || RM_TheRotKernel.Claim(true, false, false, null, "me", false, 0, 0) != RM_TheRotKernel.ClaimResult.New || RM_TheRotKernel.Claim(true, false, false, null, "me", false, -1, 9) != RM_TheRotKernel.ClaimResult.New) bad("campaign tile gate (0 is a valid tile, -1 means none set)");
+                // ReleaseStale guards (spent, empty id, self) and ClaimIntegrity clamping (NaN, <0, >100)
+                if (RM_TheRotKernel.ReleaseStale(true, "H1", "H2", false) != "H1") bad("ReleaseStale cleared a spent carrier");
+                if (RM_TheRotKernel.ReleaseStale(false, null, "H2", false) != null || RM_TheRotKernel.ReleaseStale(false, "", "H2", false) != "") bad("ReleaseStale altered an empty carrier id");
+                if (RM_TheRotKernel.ReleaseStale(false, "H1", "H1", false) != "H1") bad("ReleaseStale released the caller's own carrier id");
+                if (RM_TheRotKernel.ReleaseStale(false, "H1", "H2", false) != null) bad("ReleaseStale kept a missing carrier");
+                if (RM_TheRotKernel.ClaimIntegrity(float.NaN) != 100f || RM_TheRotKernel.ClaimIntegrity(-5f) != 0f || RM_TheRotKernel.ClaimIntegrity(150f) != 100f || RM_TheRotKernel.ClaimIntegrity(42.5f) != 42.5f) bad("ClaimIntegrity must default NaN to 100 and clamp to 0..100");
+                // KnockNext endpoints: faster early (180 at full time), slower late (900 at none)
+                var kFull = new RM_TheRotKernel.SwallowState { ticksToDigest = 1000, ticksInside = 0 };
+                var kNone = new RM_TheRotKernel.SwallowState { ticksToDigest = 1000, ticksInside = 1000 };
+                RM_TheRotKernel.KnockNext(ref kFull, 1000);
+                RM_TheRotKernel.KnockNext(ref kNone, 1000);
+                if (kFull.nextKnockTick != 1180 || kNone.nextKnockTick != 1900) bad("KnockNext must schedule +180 at full time and +900 at none");
                 var edge = new RM_TheRotKernel.BiomeRanges { tempMin = -40f, tempMax = 15f, rainMin = 0f, rainMax = 1600f, elevMin = 0f, elevMax = 1200f, baseScore = 30f, degreeWeight = 1.2f, rainfallDivisor = 0f };
                 if (!(RM_TheRotKernel.BiomeScore(false, false, false, 15f, 100f, 100f, edge) >= 30f) || !(RM_TheRotKernel.BiomeScore(false, false, false, -40f, 100f, 100f, edge) >= 30f)) bad("temperature range edges are inclusive");
                 if (!(RM_TheRotKernel.BiomeScore(false, false, false, 0f, 100f, 100f, edge) < 1e6f) || float.IsNaN(RM_TheRotKernel.BiomeScore(false, false, false, 0f, 100f, 100f, edge))) bad("a zero rainfall divisor must not blow the score up");
