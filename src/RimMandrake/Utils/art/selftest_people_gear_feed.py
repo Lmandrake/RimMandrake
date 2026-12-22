@@ -90,6 +90,18 @@ def main() -> int:
     with patch.object(F, "donor_items", lambda: items[:3]):
         fed = [r for r in F.owed(set()) if r["id"].startswith(I.PREFIX)]
     check("the feed files one drawing for a whole pile", len(fed) == 3 and F.jobs(fed) == 3 and len(items[0]["pics"]) == 3, [r["id"] for r in fed])
+    with tempfile.TemporaryDirectory() as td:
+        q = Path(td)
+        for st in F.STATES:
+            (q / st).mkdir()
+        (q / "pending" / f"{I.job_base(items[0], 1)}.json").write_text("{}")
+        (q / "done" / f"{I.job_base(items[1], 2)}.json").write_text("{}")
+        (q / "failed" / f"{I.job_base(items[2], 1)}.manifest.json").write_text("{}")
+        qids = F.queue_ids(q)
+        with patch.object(F, "donor_items", lambda: items[:3]):
+            left = [r["id"] for r in F.owed(qids) if r["id"].startswith(I.PREFIX)]
+        check("queue_ids reads queued item jobs across queue states and omits them from owed",
+              {I.job_base(items[0], 1), I.job_base(items[1], 2)} <= qids and left == [I.job_base(items[2], 1)], (qids, left))
     covered = {k: n for k, n in other.items() if "Consumables" in k or "droidtech" in k or "droidarmor" in k}
     check("what the item driver draws is no longer called uncovered", not covered, covered)
     crystal, medpac = named["Lightsaber_crystal_1"], named["Medpacs_medpac"]
@@ -100,6 +112,37 @@ def main() -> int:
     area = [float((p[..., 3] > 0.5).sum()) for p in whole]
     check("a pile of more units covers more ground and is never cut off", area[0] < area[1] < area[2] and all(
         p.shape == unit.shape and not p[[0, -1], :, 3].any() and not p[:, [0, -1], 3].any() for p in whole), area)
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        for d in ("renders", "fit", "specs"):
+            (root / d).mkdir()
+        col = disc(512, 256, 256, 120, 90)
+        col[..., :3] = (0.9, 0.25, 0.3)
+        im_u8 = (col * 255 + 0.5).astype(np.uint8)
+        for s in (crystal, medpac):
+            Image.fromarray(im_u8).save(root / "renders" / f"{I.job_base(s, 1)}.png")
+        with (patch.object(I, "data", return_value=root),
+              patch.object(W, "vanilla", lambda _rel, size=512: np.zeros((size, size, 4), np.float32)),
+              contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO())):
+            spec_rc = I.main(["spec", "--round", "1", crystal["slot"], medpac["slot"]])
+        c_sp = json.loads((root / "specs" / f"{I.PREFIX}{crystal['slot']}.spec.json").read_text())
+        m_sp = json.loads((root / "specs" / f"{I.PREFIX}{medpac['slot']}.spec.json").read_text())
+        c_px = np.asarray(Image.open(c_sp["images"]["single"]).convert("RGBA"))
+        c_vis = c_px[c_px[..., 3] > 128, :3]
+        c_grey = len(c_vis) > 0 and int(np.abs(c_vis[:, 0].astype(int) - c_vis[:, 1].astype(int)).max()) <= 1
+        m_dir = Path(m_sp["images"]["single"]).parent
+        now = {t: D.sha(I.picture(medpac, t)) for t in medpac["pics"]}
+        with patch.object(W, "donor_shas", lambda: set(now.values())):
+            m_plan = I.install_plan(medpac, m_sp)
+        check("item spec fits tinted single and multi-pile items, writes scale sheets, and round-trips install_plan",
+              spec_rc == 0 and c_sp["template"] == "item" and c_sp["module"] == "single" and c_sp["tinted"] is True
+              and set(c_sp["images"]) == {"single", "scale"} and all(Path(p).is_file() for p in c_sp["images"].values())
+              and set(c_sp["pictures"]) == {"p0.png"} and c_grey
+              and m_sp["template"] == "item" and m_sp["module"] == "pile" and m_sp["tinted"] is False
+              and set(m_sp["images"]) == {"single", "scale"} and all(Path(p).is_file() for p in m_sp["images"].values())
+              and set(m_sp["pictures"]) == {f"p{i}.png" for i in range(len(medpac["pics"]))}
+              and m_plan == [(f"{t}.png", m_dir / f"p{i}.png") for i, t in enumerate(medpac["pics"])],
+              (spec_rc, c_sp, m_sp, c_grey, m_plan))
     with tempfile.TemporaryDirectory() as td:
         names = ["south"] + [f"p{i}" for i in range(3)]
         for n in names:
