@@ -135,14 +135,21 @@ def t_each_game_is_judged_by_the_copies_it_deploys_from(e):
         check(not sent2 and e.T.where(j["id"]) == "cancelled" and "left origin/main" in str(rec.get("reason")),
               "on Steve2, a build tied job whose companion is only on Steve1's game is cancelled unspent: %s %s"
               % (sent2, rec.get("reason")))
+        with open(e.game_dll, "wb") as f:
+            f.write(kept)
         os.makedirs(os.path.dirname(e.game2_dll), exist_ok=True)
-        e.CI.write_fixture(e.game2_dll, e.C.wanted(e.sha1))    # on Steve2's own game: it can pass deploy there
+        e.CI.write_fixture(e.game2_dll, e.C.wanted(e.sha1))    # on Steve2's own game only: Steve2 can use it, Steve1 cannot
         j = _tied(e, e.sha1, {"selector": {"proofs": ["A1"]}})
         e.T.admit({}, host=e.T.STEVE2)
         check(sent2 == [(e.T.STEVE2, j["id"])] and e.ran_at(j["id"]) == e.sha1,
               "on Steve2, a build tied job whose companion is on Steve2's own game runs at its own sha: %s" % sent2)
-        with open(e.game_dll, "wb") as f:
-            f.write(kept)
+        sent2.clear()
+        j = _tied(e, e.sha1, {"selector": {"proofs": ["A1"]}})
+        e.T.admit({})
+        rec = e.T.read_json(e.T.q("cancelled", j["id"] + ".json")) or {}
+        check(not sent2 and e.T.where(j["id"]) == "cancelled" and "left origin/main" in str(rec.get("reason")),
+              "on Steve1, a build tied job whose companion is only on Steve2's game is cancelled unspent: %s %s"
+              % (sent2, rec.get("reason")))
         os.remove(e.game2_dll)
         e.CI.write_fixture(e.inbox, e.C.wanted(e.sha1))
         sent2.clear()

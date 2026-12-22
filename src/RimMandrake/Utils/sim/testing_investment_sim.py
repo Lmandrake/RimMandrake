@@ -124,7 +124,7 @@ def measured(census):
     kx = L["kind_x_channel"]
     days = census.get("days", 30)
     scale = 30.0 / days
-    cells = {}
+    cells = {a: {} for a in AREAS}
     for key, n in kx.items():
         kind, ch = key.split("|")
         cells.setdefault(kind, {}).setdefault(ch, 0)

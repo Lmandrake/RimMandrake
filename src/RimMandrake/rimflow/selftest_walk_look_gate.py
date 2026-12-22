@@ -1347,9 +1347,10 @@ def t_a_dead_walk_look_units_dirty_clone_is_swept():
     fresh one, a clone with other dirt, and a clone with an unlanded commit alone."""
     d = tempfile.mkdtemp(prefix="walk_look_sweep_", dir=TMP)
     clones = os.path.join(d, "clones")
-    rel = "design/concepts/%s/version/scene_runs.jsonl" % MOD
 
-    def make(name, extra_dirt=None, unlanded=False):
+    def make(mod, extra_dirt=None, unlanded=False):
+        name = "RIMMANDRAKE_LOOK_AT_WALK_OF_%s.det" % mod.upper()
+        rel = "design/concepts/%s/version/scene_runs.jsonl" % mod
         origin = os.path.join(d, name + ".origin.git")
         repo = os.path.join(clones, name)
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True, timeout=120)
@@ -1367,22 +1368,22 @@ def t_a_dead_walk_look_units_dirty_clone_is_swept():
         put(repo, rel, '{"row": 1}\n{"row": 2}\n')
         if extra_dirt:
             put(repo, extra_dirt, "mine\n")
-        return repo
+        return repo, rel
 
-    stale = make("RIMMANDRAKE_LOOK_AT_WALK_OF_%s.det" % MOD.upper())
-    other = make("RIMMANDRAKE_LOOK_AT_WALK_OF_OTHER.det", extra_dirt="other.txt")
-    ahead = make("RIMMANDRAKE_LOOK_AT_WALK_OF_AHEAD.det", unlanded=True)
-    young_name = "RIMMANDRAKE_LOOK_AT_WALK_OF_YOUNG.det"
-    young = make(young_name)
+    stale, _ = make(MOD)
+    other, _ = make("Other", extra_dirt="other.txt")
+    ahead, _ = make("Ahead", unlanded=True)
+    young, young_rel = make("Young")
     now = time.time() + 7200
     real = lambda argv, cwd=None, **kw: subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=120)  # noqa: E731
     # the young clone's dirt is two hours old only under `now`; give it dirt from "now" by moving the clock back for it
     young_t = time.time()
-    os.utime(os.path.join(young, rel), (young_t + 7000, young_t + 7000))
+    os.utime(os.path.join(young, young_rel), (young_t + 7000, young_t + 7000))
     said = MD.sweep_stranded_walk_look_clones([clones], 3600, runner=real, now=lambda: now)
     check("the dead unit's stale clone is cleaned", git(stale, "status", "--porcelain", "-uall").strip() == "" and len(said) == 1,
           "status %r said %r" % (git(stale, "status", "--porcelain", "-uall"), said))
-    check("a clone with other dirt is left", "M other.txt" in git(other, "status", "--porcelain", "-uall"))
+    other_st = git(other, "status", "--porcelain", "-uall")
+    check("a clone with other dirt is left", "M other.txt" in other_st and "scene_runs" in other_st, other_st)
     check("a clone with an unlanded commit is left", "scene_runs" in git(ahead, "status", "--porcelain", "-uall"))
     check("a clone touched inside the grace is left", "scene_runs" in git(young, "status", "--porcelain", "-uall"))
 

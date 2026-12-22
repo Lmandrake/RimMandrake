@@ -61,6 +61,16 @@ check("mod_unspecified split csharp:xml by their ratio",
       # csharp 60 known + 6*60/72 = 5 from mod_unspecified; then unknown 9 * 65/117 = 5 -> 70
       abs(M["csharp"]["defects"] - 70) < 1e-6,
       M["csharp"]["defects"])
+# sparse kind_x_channel: redistributing unknown or mod_unspecified must not KeyError on absent areas
+for label, kx, want in (
+    ("unknown with absent areas", {"machinery|review": 5, "unknown|review": 1}, {"machinery": 6.0, "csharp": 0.0}),
+    ("mod_unspecified with absent xml", {"csharp|review": 5, "mod_unspecified|live": 2}, {"csharp": 7.0, "xml": 0.0}),
+    ("mod_unspecified with absent csharp", {"xml|review": 5, "mod_unspecified|live": 2}, {"xml": 7.0, "csharp": 0.0}),
+):
+    sparse = {"days": 30, "git": {"commits_touching": {}}, "ledger": {"items_filed": 10, "kind_x_channel": kx}}
+    ms = S.measured(sparse)
+    check(label, all(abs(ms[k]["defects"] - v) < 1e-6 for k, v in want.items()),
+          {k: ms[k]["defects"] for k in want})
 
 # 3 wiring
 for k, spec in S.KINDS.items():
