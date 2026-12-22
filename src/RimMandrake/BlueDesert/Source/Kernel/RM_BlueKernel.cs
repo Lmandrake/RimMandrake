@@ -29,18 +29,11 @@ namespace RimMandrake.BlueDesert
             return -1;
         }
 
-        // ── cold sink ──
+        // ── loose ice ──
         public static float ColdPerBlock(float coldPerBlock, float capacityFactor) { return Math.Max(1f, coldPerBlock * capacityFactor); }
 
-        public static int ClarityStage(bool hasFuelComp, float fuelPercent)
-        {
-            if (!hasFuelComp) return 2;
-            if (fuelPercent > 0.5f) return 0;
-            return fuelPercent > 0.1f ? 1 : 2;
-        }
-
-        // The rack absorbs the heat the room would shed, but never more than the ice left holds. tempChange is the room's
-        // (<= 0) cooling step; returns the possibly scaled step, the ice blocks used and whether the rack worked at all.
+        // The ice absorbs the heat the room would shed, but never more than the ice left holds. tempChange is the room's
+        // (<= 0) cooling step; returns the possibly scaled step, the ice blocks used and whether the ice worked at all.
         public static bool Absorb(float tempChange, int cellCount, float fuel, float coldPerBlock, out float scaledChange, out float blocks)
         {
             scaledChange = 0f; blocks = 0f;
@@ -55,6 +48,16 @@ namespace RimMandrake.BlueDesert
             }
             blocks = absorbed / coldPerBlock;
             return true;
+        }
+
+        // Whole blocks a pile loses when `blocks` more melt; the part-melted top block carries over in `melted` (0..1).
+        public static int MeltBlocks(int stack, ref float melted, float blocks)
+        {
+            melted += Math.Max(0f, blocks);
+            int gone = (int)(melted + 1e-4f);
+            if (gone >= stack) { melted = 0f; return stack; }
+            melted = Math.Max(0f, melted - gone);
+            return gone;
         }
 
         // ── thaw roll ──

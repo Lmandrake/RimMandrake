@@ -24,54 +24,6 @@
     </match>
   </Operation>
 
-  <!-- Bestiary roe (coodler roe and kin) pickles as roe. -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>Defs/ThingDef[defName="RSW_EggRoeUnfertilized"]</xpath>
-    <match Class="PatchOperationConditional">
-      <xpath>Defs/RecipeDef[defName="RSW_PickleRoe"]</xpath>
-      <match Class="PatchOperationSequence">
-        <operations>
-          <li Class="PatchOperationAdd">
-            <xpath>Defs/RecipeDef[defName="RSW_PickleRoe"]/ingredients/li[1]/filter/thingDefs</xpath>
-            <value>
-              <li>RSW_EggRoeUnfertilized</li>
-            </value>
-          </li>
-          <li Class="PatchOperationAdd">
-            <xpath>Defs/RecipeDef[defName="RSW_PickleRoe"]/fixedIngredientFilter/thingDefs</xpath>
-            <value>
-              <li>RSW_EggRoeUnfertilized</li>
-            </value>
-          </li>
-        </operations>
-      </match>
-    </match>
-  </Operation>
-
-  <!-- ...and frost-cures as roe (COLD_STORAGE_CUISINE_BUILD_PRESERVE_DISHES). -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>Defs/ThingDef[defName="RSW_EggRoeUnfertilized"]</xpath>
-    <match Class="PatchOperationConditional">
-      <xpath>Defs/RecipeDef[defName="RSW_WrapFrostCureRoe"]</xpath>
-      <match Class="PatchOperationSequence">
-        <operations>
-          <li Class="PatchOperationAdd">
-            <xpath>Defs/RecipeDef[defName="RSW_WrapFrostCureRoe"]/ingredients/li[1]/filter/thingDefs</xpath>
-            <value>
-              <li>RSW_EggRoeUnfertilized</li>
-            </value>
-          </li>
-          <li Class="PatchOperationAdd">
-            <xpath>Defs/RecipeDef[defName="RSW_WrapFrostCureRoe"]/fixedIngredientFilter/thingDefs</xpath>
-            <value>
-              <li>RSW_EggRoeUnfertilized</li>
-            </value>
-          </li>
-        </operations>
-      </match>
-    </match>
-  </Operation>
-
   <!-- The shipped Grey-salt rations are salt-crusted food: tag them so recipes can require the method (§4.4, §5). -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/RimMandrake.StarWars.ColdStorage.ColdStorageMethodDef[defName="RSW_ColdMethod_SaltCrust"]</xpath>

@@ -59,9 +59,9 @@ namespace RimMandrake.BlueDesert
         // BLUEDESERT_MECHANICS_BUILD_1 §6 (RM_MurrekDrift.cs).
         public static bool murrekReseedEnabled = true;
 
-        // BLUEDESERT_GPT_ENRICHMENT_1 §1 (RM_ColdSink.cs).
-        public static bool coldSinkEnabled = true;
-        public static float coldSinkCapacityFactor = 1f;
+        // RM_LooseIce.cs: blue ice lying in a closed room keeps the room cold as it melts.
+        public static bool looseIceEnabled = true;
+        public static float looseIceCapacityFactor = 1f;
 
         // BLUEDESERT_GPT_ENRICHMENT_1 §2 (RM_AblationSalvage.cs).
         public static bool ablationSalvageEnabled = true;
@@ -95,8 +95,8 @@ namespace RimMandrake.BlueDesert
             Scribe_Values.Look(ref thawRollEnabled, "thawRollEnabled", true);
             Scribe_Values.Look(ref crackCueEnabled, "crackCueEnabled", true);
             Scribe_Values.Look(ref murrekReseedEnabled, "murrekReseedEnabled", true);
-            Scribe_Values.Look(ref coldSinkEnabled, "coldSinkEnabled", true);
-            Scribe_Values.Look(ref coldSinkCapacityFactor, "coldSinkCapacityFactor", 1f);
+            Scribe_Values.Look(ref looseIceEnabled, "looseIceEnabled", true);
+            Scribe_Values.Look(ref looseIceCapacityFactor, "looseIceCapacityFactor", 1f);
             Scribe_Values.Look(ref ablationSalvageEnabled, "ablationSalvageEnabled", true);
             Scribe_Values.Look(ref ablationPaceFactor, "ablationPaceFactor", 1f);
             Scribe_Values.Look(ref vhaulkDepartsEnabled, "vhaulkDepartsEnabled", true);
@@ -222,14 +222,13 @@ namespace RimMandrake.BlueDesert
                 list.GapLine();
             }
 
-            if (Group(list, "Blue-ice cold rack", RimMandrake.Shared.SettingScope.Now, new[] { "coldSinkEnabled", "coldSinkCapacityFactor" }))
+            if (Group(list, "Loose blue ice", RimMandrake.Shared.SettingScope.Now, new[] { "looseIceEnabled", "looseIceCapacityFactor" }))
             {
-                list.CheckboxLabeled("Blue-ice cold rack", ref coldSinkEnabled,
-                    "A rack loaded with blue ice keeps an enclosed room at its setting by melting the ice, "
-                  + "with no power. Off: the rack holds its "
-                  + "ice and does nothing.");
-                list.Label("Cold held per block of blue ice: x" + coldSinkCapacityFactor.ToString("0.00"));
-                coldSinkCapacityFactor = list.Slider(coldSinkCapacityFactor, 0.25f, 4f);
+                list.CheckboxLabeled("Loose blue ice keeps a closed room cold", ref looseIceEnabled,
+                    "Blue ice lying in a closed room soaks up its heat down to -5 C and slowly melts away, "
+                  + "with no power. Off: the ice cools nothing and never melts.");
+                list.Label("Cold held per block of blue ice: x" + looseIceCapacityFactor.ToString("0.00"));
+                looseIceCapacityFactor = list.Slider(looseIceCapacityFactor, 0.25f, 4f);
                 list.GapLine();
             }
 

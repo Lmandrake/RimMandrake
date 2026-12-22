@@ -4,19 +4,18 @@
 subject: src/RimMandrake/BlueDesert  (packageId `mandrake.rm.bluedesert`)
 deps: `mandrake.rm.environmentalhazards`, `brrainz.harmony`; ships composed inside the Baroque Biomes mod (Biomes.compose.json, wave 2)
 list: baroque_wave0
-status-hint: a hydrocarbon-ice plateau biome kit — ten fuel-charge natives (dorrak, krissek, vekkit, zhaaz, vrisk, dovvik, utikka, vhaulk, murrek, ossivel), four transparent fractal flora, cold wax, blue ice and its thaw roll, the blue-ice cold rack, the Haze/ice-sand-drift/ice-fog weathers, the vhaulk's gated cistern and walk-off, the staged ablation salvage and the murrek re-seed; script = `src/RimMandrake/BlueDesert/validation.py`, plan = `northstar_plan.py`, selftest = `selftest_bluedesert.py`
+status-hint: a hydrocarbon-ice plateau biome kit — ten fuel-charge natives (dorrak, krissek, vekkit, zhaaz, vrisk, dovvik, utikka, vhaulk, murrek, ossivel), four transparent fractal flora, cold wax, blue ice, its thaw roll and the cold it gives a closed room, the Haze/ice-sand-drift/ice-fog weathers, the vhaulk's gated cistern and walk-off, the staged ablation salvage and the murrek re-seed; script = `src/RimMandrake/BlueDesert/validation.py`, plan = `northstar_plan.py`, selftest = `selftest_bluedesert.py`
 
 ## must be true
-Every line ends in `→ chain.component` (a suite component that reads the state back) or `→ UNCOVERED: why`. Sources: the mod's About.xml description, `RM_BlueDesertMod.cs` (the 18 settings), the mechanic `.cs` headers (`BlueDesertLife.cs`, `RM_VhaulkDetonation.cs`, `RM_BlueIceThaw.cs`, `RM_ColdSink.cs`, `RM_AblationSalvage.cs`, `RM_VhaulkRoad.cs`, `RM_MurrekDrift.cs`, `RM_BlueDesertWeatherTable.cs`), `BLUEDESERT_MECHANICS_BUILD_1`, `BLUEDESERT_GPT_ENRICHMENT_1`, `LOAD_ERRORS_FAUNA_FLORA_1` (044381748).
+Every line ends in `→ chain.component` (a suite component that reads the state back) or `→ UNCOVERED: why`. Sources: the mod's About.xml description, `RM_BlueDesertMod.cs` (the 18 settings), the mechanic `.cs` headers (`BlueDesertLife.cs`, `RM_VhaulkDetonation.cs`, `RM_BlueIceThaw.cs`, `RM_LooseIce.cs`, `RM_AblationSalvage.cs`, `RM_VhaulkRoad.cs`, `RM_MurrekDrift.cs`, `RM_BlueDesertWeatherTable.cs`), `BLUEDESERT_MECHANICS_BUILD_1`, `BLUEDESERT_GPT_ENRICHMENT_1`, `LOAD_ERRORS_FAUNA_FLORA_1` (044381748).
 
 Load and wiring
-- Every def this mod ships (the biome, ten races and kinds, eight flora, the charge hediffs, the Haze carrier and film, three weathers, blue ice and its mineable, cold wax, the rack, the meltwater can, the melt recipe, three salvage incidents, sounds, the halo effecter, the burrow job) resolves in the live game; none is silently discarded for a missing comp or extension type. → defs.defs_resolve
+- Every def this mod ships (the biome, ten races and kinds, eight flora, the charge hediffs, the Haze carrier and film, three weathers, blue ice and its mineable, cold wax, the meltwater can, the melt recipe, three salvage incidents, sounds, the halo effecter, the burrow job) resolves in the live game; none is silently discarded for a missing comp or extension type. → defs.defs_resolve
 - `RM_BlueDesert` runs Clear plus the three ruled weathers (Haze, ice-sand drift, ice fog) and carries no commonality for fog, rain, thunder or snow. → defs.biome_weather_table
 - `RM_BlueDesert` carries the Haze carrier condition in `biomeMapConditions` (the film reaches a real Blue Desert map). → defs.biome_carrier_condition
 - `RM_BlueDesert` has `animalDensity` and `plantDensity` above 0 and all ten natives and four flora read `spawning` in the resolved biome roster. → defs.biome_roster_and_density
-- The blue-ice mineable carries the thaw comp, cold wax the ruined-detonator comp, the rack the cold-sink comp, and all eight flora the plant-charge comp. → defs.charge_comps_wired
-- The rack carries no power comp (it works in a blackout). → defs.rack_needs_no_power
-- The four expansion flora (qeshra, kethevar, lisqueth, vashpuk) are never sowable, carry the plant-charge comp, stay at 40 HP or less and sit in the wild roster; qeshra roe carries the three cold-wax comps and char-lace carries none. → defs.flora_expansion_shape
+- The blue-ice mineable carries the thaw comp, cold wax the ruined-detonator comp, blue ice the loose-ice comp, and all eight flora the plant-charge comp. → defs.charge_comps_wired
+- The four expansion flora (qeshra, kethevar, lisqueth, vashpuk) are never sowable, carry the plant-charge comp, stay at 40 HP or less and sit in the wild roster; char-lace carries no cold-wax comp. → defs.flora_expansion_shape
 - The Carbon Garden three (milelace, hazebell, longglass) are never sowable, carry the plant-charge comp, yield only cold wax, stay at 40 HP or less, have their textures and sit in the wild roster; the hazebell carries its bloom class and open texture, and `carbonGardenEnabled` off removes all three from the roster. → defs.carbon_garden_shape
 - The three salvage incidents are restricted to `RM_BlueDesert` (`allowedBiomes`) and the ice-sand drift weather carries the murrek re-seed extension. → defs.ablation_and_murrek_wired
 - All 22 Mod Settings fields exist and read their shipped defaults; a nonexistent field fails loudly. → settings.defaults
@@ -45,13 +44,12 @@ The flora
 - A native (dorrak) that eats the same flora does not. → butane.native_grazer_exempt
 - With `butaneGutEnabled` off the muffalo takes none. → butane.butane_toggle_off_clean
 
-Cold wax and the cold rack
+Cold wax and loose blue ice
 - Cold wax ruined by a warm room starts its own wick and is gone. → cold_wax.wax_ruined_wicks_and_goes
 - With `coldWaxWarmReactiveEnabled` off the ruined wax just stays, ruined. → cold_wax.wax_toggle_off_ruined_but_inert
-- A rack loaded with blue ice pulls a warm sealed room well below an identical room holding an empty rack. → cold_rack.rack_cools_loaded_room_only
-- It spends its ice doing so, the cold held scales with `coldSinkCapacityFactor` (x0.25 spends four times as fast, so the spend fits in the run). → cold_rack.rack_spends_ice
-- With `coldSinkEnabled` off the same warm room is left alone and the ice is not spent. → cold_rack.rack_toggle_off_leaves_room_alone
-- The ice clouds from deep blue to white as the cold runs out, and the rack groans. → UNCOVERED: a tint and sounds (visual/audio; the "Ice:" inspect stage needs a run that spends 50% of 30 blocks, which the budget does not afford)
+- A pile of blue ice lying in a warm sealed room pulls it well below an identical bare room, with no power. → loose_ice.ice_cools_its_room_only
+- The pile melts as it cools, the cold held scales with `looseIceCapacityFactor` (x0.25 melts four times as fast, so whole blocks go inside the run). → loose_ice.ice_melts_as_it_cools
+- With `looseIceEnabled` off the same warm room is left alone and the pile stays whole. → loose_ice.ice_toggle_off_leaves_room_alone
 - The `RM_MeltBlueIce` recipe melts 5 blue ice into 3 cans at a campfire or stove. → UNCOVERED: driving a bill needs a fuelled stove and a cook (the recipe is checked only to resolve, defs.defs_resolve); follow-up BLUE_DESERT_MELT_BILL_1
 
 Blue-ice quarrying

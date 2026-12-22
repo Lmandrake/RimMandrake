@@ -17,19 +17,17 @@
   and reading as worthless. FOUNDRY tunes in playtest per the bible's own
   "numbers are design choices" note.
 
-  🔴 STUB HOOKUP POINT for BLUEDESERT_MECHANICS_BUILD_1 §7 (the Cold Hold):
-  "blue-ice blocks as the ship's water stock" — this item is the row that
-  ship-contribution wires to; nothing here needs to change for that, the
-  item just needs to exist, which it now does.
+  The cold hold: piles of this item lying in a closed room keep the room cold
+  and melt as they do (Source/RM_LooseIce.cs). No rack, no power.
 -->
 <Defs>
 
   <ThingDef ParentName="ResourceBase">
     <defName>RM_BlueIce</defName>
     <label>blue ice</label>
-    <description>A cut block of the oldest ice on the plateau, quarried clean: deep glacial blue shot through with fine white crack-veils, clear enough at the thinnest edge to see a hand through. Distilled-grade water, frozen -- and worth quarrying for exactly that, in a desert with no water anywhere else.</description>
+    <description>A cut block of the oldest ice on the plateau, quarried clean: deep glacial blue shot through with fine white crack-veils, clear enough at the thinnest edge to see a hand through. Distilled-grade water, frozen -- and worth quarrying for exactly that, in a desert with no water anywhere else. Piled in a closed room, it keeps the room cold with no power until it has melted away.</description>
     <possessionCount>10</possessionCount>
-    <tickerType>Never</tickerType>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>Things/Item/Resource/RM_BlueIce/RM_BlueIce</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -47,6 +45,9 @@
     <thingCategories>
       <li>ResourcesRaw</li>
     </thingCategories>
+    <comps>
+      <li Class="RimMandrake.BlueDesert.CompProperties_LooseIce" />
+    </comps>
   </ThingDef>
 
 </Defs>

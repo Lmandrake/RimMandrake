@@ -352,11 +352,6 @@
       <neverBlightable>true</neverBlightable>
       <growDays>12</growDays>
       <lifespanDaysPerGrowDays>8</lifespanDaysPerGrowDays>
-      <harvestTag>Standard</harvestTag>
-      <harvestedThingDef>RM_QeshraRoe</harvestedThingDef>
-      <harvestYield>3</harvestYield>
-      <harvestWork>100</harvestWork>
-      <harvestMinGrowth>0.65</harvestMinGrowth>
       <visualSizeRange>0.45~0.7</visualSizeRange>
       <maxMeshCount>1</maxMeshCount>
       <wildOrder>2</wildOrder>

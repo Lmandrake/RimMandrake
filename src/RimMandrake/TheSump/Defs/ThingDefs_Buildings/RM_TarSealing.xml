@@ -392,9 +392,6 @@
     <ingredients>
       <li>
         <filter>
-          <thingDefs>
-            <li MayRequire="mandrake.rm.bluedesert">RM_QeshraRoe</li>
-          </thingDefs>
           <categories>
             <li MayRequire="Ludeon.RimWorld.Odyssey">Fish</li>
           </categories>
@@ -415,7 +412,6 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li MayRequire="mandrake.rm.bluedesert">RM_QeshraRoe</li>
         <li>RM_Bitumen</li>
       </thingDefs>
       <categories>

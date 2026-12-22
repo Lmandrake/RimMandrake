@@ -2,8 +2,7 @@
 <!--
   RM_BlueIceMeltwaterCan.xml           BLUEDESERT_GPT_ENRICHMENT_1 §1
 
-  What the blue-ice heat sink (RM_ColdSinkRack) drips into, and what the melt
-  recipe (RecipeDefs/RM_BlueIceRecipes.xml) makes directly. Water, not a
+  What the melt recipe (RecipeDefs/RM_BlueIceRecipes.xml) makes. Water, not a
   hydrocarbon product, so hard ban 3 (warm-detonation) does not apply, same
   as RM_BlueIce itself. Distilled grade: water_taxonomy.csv row blue_ice.
 

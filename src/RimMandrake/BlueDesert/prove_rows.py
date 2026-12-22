@@ -2,7 +2,7 @@
 is FAIL, 2 when any is missing or UNMEASURED. Used by BLUEDESERT_GPT_ENRICHMENT_1's live proofs A2 and A5, whose
 driver run selects one chain with --chains (the other chains read 'chain not run', so the run's own exit is not
 the clause's verdict).
-    python3 src/RimMandrake/BlueDesert/prove_rows.py <results.json> cold_rack.rack_cools_loaded_room_only ...
+    python3 src/RimMandrake/BlueDesert/prove_rows.py <results.json> loose_ice.ice_cools_its_room_only ...
 
 A row the file lacks says MISSING, and the LAST line then says why, because the live tier keys its cause on that line
 (relentless_live.exit_reason/cause): bare MISSING rows made a driver that refused on a half-loaded game and one that

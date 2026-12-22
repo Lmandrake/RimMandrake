@@ -405,7 +405,7 @@
       <li>
         <filter>
           <thingDefs>
-            <li MayRequire="mandrake.rm.bluedesert">RM_QeshraRoe</li>
+            <li MayRequire="mandrake.rsw.swbestiary">RSW_EggRoeUnfertilized</li>
           </thingDefs>
         </filter>
         <count>0.5</count>
@@ -424,7 +424,7 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li MayRequire="mandrake.rm.bluedesert">RM_QeshraRoe</li>
+        <li MayRequire="mandrake.rsw.swbestiary">RSW_EggRoeUnfertilized</li>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
         <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>

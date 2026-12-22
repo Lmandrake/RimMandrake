@@ -202,19 +202,22 @@ class FakeGame(MockGame):
         else:
             th["warm"] = 0
 
-    def rare_tick(self, rack):
+    def rare_tick(self, ice):
         b = self.bugs
-        room = self.room_at(rack["x"], rack["z"])
-        on = (self.on("coldSinkEnabled") and self.on("masterEnabled")) or "rack_ignores_toggle" in b
-        if not (on and room and rack["fuel"] > 0 and room["temp"] > -5.0):
+        room = self.room_at(ice["x"], ice["z"])
+        on = (self.on("looseIceEnabled") and self.on("masterEnabled")) or "ice_ignores_toggle" in b
+        if not (on and room and room["temp"] > -5.0):
             return
-        cap = max(0.01, self.num("coldSinkCapacityFactor"))
-        if "rack_never_cools" not in b:
+        cap = max(0.01, self.num("looseIceCapacityFactor"))
+        if "ice_never_cools" not in b:
             room["temp"] -= 2.0
-        if "rack_no_ice_use" not in b:
-            blocks = 50.0 / (500.0 * cap)
-            rack["fuel"] = max(0.0, rack["fuel"] - blocks)
-            rack["melted"] += blocks
+        if "ice_never_melts" not in b:
+            ice["melted"] = ice.get("melted", 0.0) + 50.0 / (500.0 * cap)
+            gone = int(ice["melted"])
+            ice["melted"] -= gone
+            ice["stack"] -= gone
+            if ice["stack"] <= 0:
+                del self.things[ice["id"]]
 
     def mine_one(self, q):
         if not q["mine"]:
@@ -284,9 +287,9 @@ class FakeGame(MockGame):
                     th["wick"] -= dt
                     if th["wick"] <= 0:
                         del self.things[th["id"]]
-            elif th["d"] == "RM_ColdSinkRack":
+            elif th["d"] == "RM_BlueIce":
                 th["acc"] += dt
-                while th["acc"] >= 250:
+                while th["acc"] >= 250 and th["id"] in self.things:
                     th["acc"] -= 250
                     self.rare_tick(th)
         for r in self.rooms:
@@ -387,10 +390,8 @@ class FakeGame(MockGame):
         elif nm == "RM_ColdWax":
             comps = ["Verse.CompExplosive", "RimWorld.CompTemperatureRuinable",
                      "RimMandrake.BlueDesert.RM_CompRuinedDetonator"]
-        elif nm == "RM_ColdSinkRack":
-            comps = ["RimWorld.CompRefuelable", "RimWorld.CompTempControl", "RimMandrake.BlueDesert.RM_CompColdSink"]
-            if "rack_powered" in self.bugs:
-                comps.append("RimWorld.CompPowerTrader")
+        elif nm == "RM_BlueIce":
+            comps = ["Verse.ThingComp"] if "ice_no_comp" in self.bugs else ["RimMandrake.BlueDesert.RM_CompLooseIce"]
         elif nm in VM.FLORA and not (nm == "RM_Glassfern" and "plant_no_comp" in self.bugs):
             comps = ["RimMandrake.BlueDesert.CompPlantCharge"]
         else:
@@ -467,8 +468,7 @@ class FakeGame(MockGame):
         for op in str(p["ops"]).split(";"):
             d, rest = op.split(":")
             a = [int(v) for v in rest.split(",")]
-            kw = {"fuel": 0.0, "melted": 0.0} if d == "RM_ColdSinkRack" else {}
-            self.new_thing(d, a[0], a[1], a[2] if len(a) > 2 else 1, **kw)
+            self.new_thing(d, a[0], a[1], a[2] if len(a) > 2 else 1)
         return {"success": True}
 
     def t_jawa_set_plants(self, p):
@@ -525,9 +525,6 @@ class FakeGame(MockGame):
         lines = []
         if th and th["d"] == "RM_ColdWax":
             lines = ["Ruined by temperature"] if th.get("ruined") else ["Ruining: %d%%" % (th.get("ruin", 0) * 100)]
-        elif th and th["d"] == "RM_ColdSinkRack":
-            held = th["fuel"] * self.num("coldSinkCapacityFactor")
-            lines = ["Blue ice: %.1f / 30" % th["fuel"], "Ice: deep blue", "Cold held: %.2f h at full draw" % held]
         elif th and th["d"] in VM.FLORA:
             lines = ["Growth: %d%%" % round(th["growth"] * 100)]
         return {"success": True, "things": [{"id": p["thingIds"], "label": th["d"] if th else None, "inspect": lines}]}
@@ -605,12 +602,7 @@ class FakeGame(MockGame):
         if q is None:
             return {"success": False, "accepted": False}
         job = p.get("jobDef")
-        if job == "Refuel":
-            rack, ice = self.things.get(p.get("targetAId")), self.things.get(p.get("targetBId"))
-            if rack and ice:
-                rack["fuel"] = min(30.0, float(ice["stack"]))
-                del self.things[ice["id"]]
-        elif job == "Mine":
+        if job == "Mine":
             q["mine"].append(p["targetAId"])
         elif job == "Goto":
             q["goto"] = (p["targetAX"], p["targetAZ"])
@@ -724,7 +716,7 @@ MUTANTS = {
     "roster_hole": "defs/biome_roster_and_density",
     "density_zero": "defs/biome_roster_and_density",
     "plant_no_comp": "defs/charge_comps_wired",
-    "rack_powered": "defs/rack_needs_no_power",
+    "ice_no_comp": "defs/charge_comps_wired",
     "incident_ungated": "defs/ablation_and_murrek_wired",
     "no_murrek_ext": "defs/ablation_and_murrek_wired",
     "setting_default_wrong": "settings/defaults",
@@ -746,9 +738,9 @@ MUTANTS = {
     "butane_ignores_toggle": "butane/butane_toggle_off_clean",
     "wax_never_wicks": "cold_wax/wax_ruined_wicks_and_goes",
     "wax_ignores_toggle": "cold_wax/wax_toggle_off_ruined_but_inert",
-    "rack_never_cools": "cold_rack/rack_cools_loaded_room_only",
-    "rack_no_ice_use": "cold_rack/rack_spends_ice",
-    "rack_ignores_toggle": "cold_rack/rack_toggle_off_leaves_room_alone",
+    "ice_never_cools": "loose_ice/ice_cools_its_room_only",
+    "ice_never_melts": "loose_ice/ice_melts_as_it_cools",
+    "ice_ignores_toggle": "loose_ice/ice_toggle_off_leaves_room_alone",
     "thaw_ignores_toggle": "thaw/thaw_toggle_off_mines_cleanly",
     "thaw_no_yield": "thaw/thaw_toggle_off_mines_cleanly",
     "thaw_never": "thaw/thaw_roll_finds_debris",
@@ -779,7 +771,7 @@ MUTANTS = {
 UNMEASURED_CASES = {
     "dialog_unreachable": {"weather_apply/ruled_weathers_toggle_applies": "UNMEASURED"},
     "no_ordered_job": {"butane/foreign_grazer_takes_butane_gut": "UNMEASURED",
-                       "cold_rack/rack_site_ready": "UNMEASURED", "thaw/thaw_toggle_off_mines_cleanly": "UNMEASURED"},
+                       "thaw/thaw_toggle_off_mines_cleanly": "UNMEASURED"},
 }
 
 

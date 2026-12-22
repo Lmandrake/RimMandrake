@@ -44,7 +44,7 @@ MODS = {
         "Blue Desert weathers": "NextPulse",
         "Haze and blue-ice thaw": "Now",
         "Murrek burial": "NextPulse",
-        "Blue-ice cold rack": "Now",
+        "Loose blue ice": "Now",
         "The ablation line": "NextPulse",
     }, ()),
     "CrackedLands": ("RM_CrackedLandsMod.cs", "RM_CrackedLands.csproj", {

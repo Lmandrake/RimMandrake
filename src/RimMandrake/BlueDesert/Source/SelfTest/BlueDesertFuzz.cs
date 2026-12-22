@@ -1,5 +1,5 @@
 // Approach B for BlueDesert: seeded fuzz over the Verse-free kernels the mod calls (../Kernel/*.cs):
-//   cold     the blue-ice heat sink: heat/ice conservation against the vanilla cooler step, melt drips, clarity stages (RM_BlueKernel)
+//   cold     loose blue ice: heat/ice conservation against the vanilla cooler step, whole blocks lost, the part block carried over (RM_BlueKernel)
 //   thaw     the thaw-roll counter, the weighted pick shared with the ablation corpses
 //   rules    vhaulk detonation gate, EMP trap, plant charge, road/departure, ablation timeline, ossivel choir, virr song
 //   murrek   the reseed plan after an ice-sand drift: burrows, spacing, the spawn cap (RM_MurrekKernel)
@@ -90,7 +90,7 @@ namespace RimMandrake.BlueDesert.SelfTest
 
         // ════════════════════════ cold ════════════════════════
         private static readonly string[] CdNames = { "Tick", "Warm", "Load", "Target", "Factor", "Blackout" };
-        public static long Absorbs, Empties, StageChanges;
+        public static long Absorbs, Empties, BlocksGone;
 
         // vanilla GenTemperature.ControlTemperatureTempChange for a cooler (energyLimit < 0)
         private static float CoolStep(float roomTemp, int cells, float energyLimit, float target)
@@ -105,10 +105,9 @@ namespace RimMandrake.BlueDesert.SelfTest
         {
             var r = new Random(seed ^ 0xc01d);
             int cells = new[] { 1, 6, 30, 120 }[r.Next(4)];
-            float T = 25f, target = -5f, fuel = 0f, maxFuel = 20f;
+            float T = 25f, target = -5f, melted = 0f; int stack = 0, loaded = 0, gone = 0;
             float cold = new[] { 500f, 60f, 5000f }[r.Next(3)], factor = 1f, perSec = -12f;
             double heatRemoved = 0, blocksUsed = 0;
-            int lastStage = RM_BlueKernel.ClarityStage(true, fuel / maxFuel);
             bool power = true;
             int step = 0;
             foreach (var a in acts)
@@ -118,39 +117,38 @@ namespace RimMandrake.BlueDesert.SelfTest
                 switch (a.kind)
                 {
                     case 1: T += (a.a % 30) * (cells > 30 ? 0.2f : 1f); break;
-                    case 2: fuel = Math.Min(maxFuel, fuel + (a.a % 8)); break;
+                    case 2: { int add = Math.Min(75 - stack, a.a % 8); stack += add; loaded += add; break; }
                     case 3: target = new[] { -20f, -5f, 10f, 21f }[a.a % 4]; break;
                     case 4: factor = new[] { 0.1f, 1f, 3f }[a.a % 3]; break;
-                    case 5: power = !power; break;   // the rack draws no power: nothing depends on it
+                    case 5: power = !power; break;   // the ice draws no power: nothing depends on it
                     case 0:
                         {
                             float cpb = RM_BlueKernel.ColdPerBlock(cold, factor);
                             Check(cpb >= 1f, "cold per block under 1" + where);
-                            if (fuel <= 0f) { Empties++; break; }
+                            if (stack <= 0) { Empties++; break; }
+                            float fuel = stack - melted;
                             float step0 = CoolStep(T, cells, perSec * 4.1666665f, target);
                             float scaled, blocks;
                             float fuelBefore = fuel, tBefore = T;
                             bool worked = RM_BlueKernel.Absorb(step0, cells, fuel, cpb, out scaled, out blocks);
                             Check(worked == (step0 < 0f && Math.Abs(step0) >= 1e-6f), "Absorb verdict != 'the room is above target'" + where);
-                            if (!worked) { Check(scaled == 0f && blocks == 0f, "a rack that did nothing reported work" + where); break; }
+                            if (!worked) { Check(scaled == 0f && blocks == 0f, "ice that did nothing reported work" + where); break; }
                             Absorbs++;
                             Check(scaled <= 0f && scaled >= step0 - 1e-6f, "the scaled cooling step is warmer than 0 or colder than asked" + where);
                             Check(blocks >= 0f && blocks <= fuelBefore + 1e-4f, $"used {blocks} blocks of {fuelBefore}" + where);
                             // heat conservation: what the room lost is what the ice absorbed
                             Check(Near(-scaled * cells, blocks * cpb, 1e-2 + 1e-4 * blocks * cpb), $"room lost {-scaled * cells} heat, ice absorbed {blocks * cpb}" + where);
-                            T += scaled; fuel -= blocks;
+                            T += scaled;
+                            int lost = RM_BlueKernel.MeltBlocks(stack, ref melted, blocks);
+                            stack -= lost; gone += lost; BlocksGone += lost;
                             heatRemoved += -scaled * cells; blocksUsed += blocks * cpb;
-                            Check(T >= target - 1e-3f || tBefore < target, "the rack cooled the room past its target" + where);
-                            Check(fuel >= -1e-4f, "negative ice" + where);
-                            if (fuel < 0f) fuel = 0f;
+                            Check(T >= target - 1e-3f || tBefore < target, "the ice cooled the room past its target" + where);
+                            Check(stack >= 0 && melted >= 0f && melted < 1f && (stack > 0 || melted == 0f), $"pile {stack} with {melted} of a block melted" + where);
+                            Check(stack + gone == loaded, "blocks appeared or vanished" + where);
+                            Check(Near(stack - melted, fuelBefore - blocks, 2e-3), $"ice left {stack - melted}, want {fuelBefore - blocks}" + where);
                             break;
                         }
                 }
-                int stage = RM_BlueKernel.ClarityStage(true, fuel / maxFuel);
-                if (stage != lastStage) StageChanges++;
-                lastStage = stage;
-                float pct = fuel / maxFuel;
-                Check(stage == (pct > 0.5f ? 0 : pct > 0.1f ? 1 : 2), $"clarity {stage} at {pct}" + where);
                 Check(Near(heatRemoved, blocksUsed, 1e-2 + 1e-4 * blocksUsed), "total heat removed != total ice absorbed" + where);
             }
             return null;
@@ -158,13 +156,15 @@ namespace RimMandrake.BlueDesert.SelfTest
 
         private static string ColdUnits(int seed)
         {
-            Check(RM_BlueKernel.ClarityStage(false, 1f) == 2 && RM_BlueKernel.ClarityStage(true, 0.5f) == 1 && RM_BlueKernel.ClarityStage(true, 0.5001f) == 0 && RM_BlueKernel.ClarityStage(true, 0.1f) == 2 && RM_BlueKernel.ClarityStage(true, 0.1001f) == 1, "clarity boundaries");
             Check(RM_BlueKernel.ColdPerBlock(500f, 0f) == 1f && RM_BlueKernel.ColdPerBlock(500f, 2f) == 1000f, "cold per block");
             float s, b;
             Check(!RM_BlueKernel.Absorb(0f, 10, 5f, 500f, out s, out b) && !RM_BlueKernel.Absorb(3f, 10, 5f, 500f, out s, out b), "a warming step must never consume ice (ConsumeFuel would ADD fuel for a negative count)");
             // exactly enough ice: the whole store goes, no more
             Check(RM_BlueKernel.Absorb(-2f, 10, 1f, 20f, out s, out b) && Near(b, 1f, 1e-5) && Near(s, -2f, 1e-5), "exactly enough ice");
             Check(RM_BlueKernel.Absorb(-2f, 10, 0.5f, 20f, out s, out b) && Near(b, 0.5f, 1e-5) && Near(s, -1f, 1e-5), "half the ice cools half as far");
+            float m = 0.75f;
+            Check(RM_BlueKernel.MeltBlocks(5, ref m, 0.5f) == 1 && Near(m, 0.25f, 1e-5), "the part block carries over");
+            Check(RM_BlueKernel.MeltBlocks(1, ref m, 0.75f) == 1 && m == 0f, "the last block goes whole");
             return null;
         }
 
@@ -427,10 +427,10 @@ namespace RimMandrake.BlueDesert.SelfTest
             }
             if (only != null && !fam.Any(f => f.name == only)) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return false; }
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
-            Console.WriteLine($"reached: cold absorbs {Absorbs}, empty racks {Empties}, clarity changes {StageChanges}; thaw rolls {Rolls}, picks {Picks}; rules detonations {Detonations}, emp kills {EmpKills}, charge booms {ChargeBooms}, departs {Departs}, exposures {Exposures}; murrek plans {Plans}, burrows {Burrows}, spawns {Spawned}");
+            Console.WriteLine($"reached: cold absorbs {Absorbs}, bare rooms {Empties}, blocks gone {BlocksGone}; thaw rolls {Rolls}, picks {Picks}; rules detonations {Detonations}, emp kills {EmpKills}, charge booms {ChargeBooms}, departs {Departs}, exposures {Exposures}; murrek plans {Plans}, burrows {Burrows}, spawns {Spawned}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
-                if (Absorbs == 0 || Empties == 0 || StageChanges == 0 || Rolls == 0 || Picks == 0 || Detonations == 0 || EmpKills == 0 || ChargeBooms == 0 || Departs == 0 || Exposures == 0 || Burrows == 0 || Spawned == 0)
+                if (Absorbs == 0 || Empties == 0 || BlocksGone == 0 || Rolls == 0 || Picks == 0 || Detonations == 0 || EmpKills == 0 || ChargeBooms == 0 || Departs == 0 || Exposures == 0 || Burrows == 0 || Spawned == 0)
                 { Console.WriteLine("FAIL a fuzz family never reached one of its key transitions (blind)"); ok = false; }
             }
             Console.WriteLine($"bluedesert fuzz: {Cases} cases, {Steps} steps, {sw.Elapsed.TotalSeconds:F2}s total -> {(ok ? "OK" : "FAILED")}");

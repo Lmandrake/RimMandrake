@@ -515,7 +515,7 @@ CLUSTER_OVERRIDES = {
         "RM_Tholin", "RM_StrongTarSolvent", "RM_WeakTarSolvent", "RM_Attar",
         "RM_RadioactiveSuppressant", "RM_VauliskLureOrgan", "RM_RawSlime", "RM_DeltaSilt")},
     **{d: "food-only" for d in (
-        "RM_DrommathSap", "RM_DrommathBurstSap", "RM_ThornbugNectar", "RM_SekkulaathCream", "RM_QeshraRoe",
+        "RM_DrommathSap", "RM_DrommathBurstSap", "RM_ThornbugNectar", "RM_SekkulaathCream",
         "RM_SeveredTentacleFlesh", "RM_OllathrixEgg", "RM_VisslerArm", "RSW_AcklayClaw", "RM_TumbelGourd")},
     **{d: "drug/medicine base" for d in (
         "RM_SlimeAntidote", "RM_StellockLace", "RM_Symbiont_Nightwake", "RM_LiveIngredient_AgelessCap",

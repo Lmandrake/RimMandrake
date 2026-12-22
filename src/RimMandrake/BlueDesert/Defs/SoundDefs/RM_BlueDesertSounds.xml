@@ -37,30 +37,4 @@
     </subSounds>
   </SoundDef>
 
-  <!-- BLUEDESERT_GPT_ENRICHMENT_1. Same vanilla-reuse law as RM_PhaseCrack:
-       every clip folder below is RimSage-verified (2026-09-30) against Core
-       or Anomaly SoundDefs; pitch/volume are this build's INVENTED retint.
-       Anomaly clips are safe to name: every DLC is a shipping prerequisite
-       (owner, 2026-09-26). Bespoke clips are owed audio, not here. -->
-
-  <!-- §1 the cold rack settling as its blocks melt (Anomaly's undercave
-       collapse rumble, pitched up and small). -->
-  <SoundDef>
-    <defName>RM_ColdSinkGroan</defName>
-    <context>MapOnly</context>
-    <maxSimultaneous>1</maxSimultaneous>
-    <subSounds>
-      <li>
-        <grains>
-          <li Class="AudioGrain_Folder">
-            <clipFolderPath>Ambience/Undercave/Collapsing/Rumble</clipFolderPath>
-          </li>
-        </grains>
-        <volumeRange>14~20</volumeRange>
-        <distRange>6~22</distRange>
-        <pitchRange>1.3~1.6</pitchRange>
-      </li>
-    </subSounds>
-  </SoundDef>
-
 </Defs>

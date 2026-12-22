@@ -315,8 +315,7 @@ def cold_aging_dish_checks(ET, re):
     real temperature; the Cuisine dishes ride Cold Storage classes and parents, so each is MayRequire'd on it; a
     bestiary meat is MayRequire'd on the bestiary (a missing def would be a red cross-reference error); every Cuisine
     gate names a real public static bool and settingInverted is a real field of the gate extension; the fresh pie is
-    the inverted twin of the preserved one; RM_QeshraRoe is MayRequire'd on its source id mandrake.rm.bluedesert (repo
-    convention: deploy rewrites folded ids to mandrake.rm.biomes in the deployed copy only)."""
+    the inverted twin of the preserved one."""
     fails = []
     cuisine = os.path.join(ROOT, "src", "RimStarWars", "Cuisine")
     dishes = os.path.join(cuisine, "Defs", "RSW_PreservedDishes.xml")
@@ -354,8 +353,6 @@ def cold_aging_dish_checks(ET, re):
                     inverted += 1
                     if li.findtext("settingInverted") != "true" or not li.findtext("settingField"):
                         fails.append("%s: %s settingInverted without a settingField, or not 'true'" % (fname, name))
-                if (li.text or "").strip() == "RM_QeshraRoe" and li.get("MayRequire") != "mandrake.rm.bluedesert":
-                    fails.append("%s: %s RM_QeshraRoe MayRequire %r, want mandrake.rm.bluedesert" % (fname, name, li.get("MayRequire")))
                 if (li.text or "").strip() in ("Meat_RSW_Mynock", "RSW_Nerf_Meat", "RSW_EggRoeUnfertilized"):
                     bestiary += 1
                     if li.get("MayRequire") != "mandrake.rsw.swbestiary":

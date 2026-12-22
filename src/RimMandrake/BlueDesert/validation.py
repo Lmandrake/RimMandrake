@@ -74,8 +74,8 @@ DEFAULTS = {
     "coldWaxWarmReactiveEnabled": True, "butaneGutEnabled": True, "burnerHaloEnabled": True,
     "warmDetonationThresholdC": 5.0, "vhaulkHeatGateEnabled": True, "vhaulkEmpTrapEnabled": True,
     "ruledWeathersEnabled": True, "hazeExposureEnabled": True, "thawRollEnabled": True,
-    "crackCueEnabled": True, "murrekReseedEnabled": True, "coldSinkEnabled": True,
-    "coldSinkCapacityFactor": 1.0, "ablationSalvageEnabled": True, "ablationPaceFactor": 1.0,
+    "crackCueEnabled": True, "murrekReseedEnabled": True, "looseIceEnabled": True,
+    "looseIceCapacityFactor": 1.0, "ablationSalvageEnabled": True, "ablationPaceFactor": 1.0,
     "vhaulkDepartsEnabled": True,
     "vhaulkStayDaysFactor": 1.0,
     "carbonGardenEnabled": True, "hazebellBloomEnabled": True, "hazebellOpenHours": 24.0,
@@ -84,7 +84,7 @@ suite.toggles = sorted(DEFAULTS)
 
 # Pad centres, as offsets from the map centre (the driver's anchor). Each chain clears its own pad first.
 PADS = {"spawn": (0, 0), "fauna": (-50, -50), "flora": (-50, 0), "flora2": (-50, 50), "hump": (0, -50),
-        "krissek": (0, 50), "vhaulk": (50, 0), "haze": (50, -50), "wax": (50, 50), "rack": (-25, -25),
+        "krissek": (0, 50), "vhaulk": (50, 0), "haze": (50, -50), "wax": (50, 50), "ice": (-25, -25),
         "thaw": (-25, 25), "road": (25, -25), "butane": (25, 25)}
 PAD_SIZE = 24
 ICE = "Ice"
@@ -570,10 +570,7 @@ def defs_chain(t):
             bad.append("lisqueth has no glower")
         if "harvestAfterGrowth" not in txt:
             bad.append("vashpuk does not regrow")
-        roe = re.search(r"<defName>RM_QeshraRoe</defName>(.*?)</ThingDef>", itxt, flags=re.S)
         lace = re.search(r"<defName>RM_CharLace</defName>(.*?)</ThingDef>", itxt, flags=re.S)
-        if not roe or not all(c in roe.group(1) for c in ("CompProperties_Explosive", "CompProperties_TemperatureRuinable", "RM_CompRuinedDetonator")):
-            bad.append("RM_QeshraRoe lacks the three cold-wax comps")
         if not lace or "CompProperties_Explosive" in lace.group(1):
             bad.append("RM_CharLace missing or carries CompExplosive")
         if bad:
@@ -676,7 +673,7 @@ def defs_chain(t):
         if _live(t):
             bad = []
             want = {"RM_BlueIceMineable": "BlueIceThaw", "RM_ColdWax": "RuinedDetonator",
-                    "RM_ColdSinkRack": "ColdSink"}
+                    "RM_BlueIce": "LooseIce"}
             for d in sorted(want) + FLORA:
                 r = t.bridge_call("jawa/get_def", defName=d, defType="ThingDef")
                 _ok(r, "get_def(%s)" % d)
@@ -701,17 +698,6 @@ def defs_chain(t):
                     bad.append("%s has no %s comp: %s" % (d, need, names))
             if bad:
                 _fail("; ".join(bad))
-
-    with _comp(t, "rack_needs_no_power"):
-        if _live(t):
-            r = t.bridge_call("jawa/get_def", defName="RM_ColdSinkRack", defType="ThingDef")
-            _ok(r, "get_def(RM_ColdSinkRack)")
-            names = _comp_names(r)
-            if not names:
-                _unmeasured(t, "get_def(RM_ColdSinkRack) returned no readable comps list: %r" % (r,))
-            powered = [n for n in names if "Power" in str(n)]
-            if powered:
-                _fail("the blue-ice rack carries a power comp (it must work in a blackout): %s" % powered)
 
     with _comp(t, "ablation_and_murrek_wired"):
         if _live(t):
@@ -1325,103 +1311,65 @@ def cold_wax(t):
     _stable(t, body, fire=True)
 
 
-# --------------------------------------------------------------------------- chain: cold rack
+# --------------------------------------------------------------------------- chain: loose ice
 
-_COLD_HELD = re.compile(r"cold held:\s*([\d.,]+)\s*h", re.I)
-
-
-def _cold_held(t, rack_id):
-    _, lines = _inspect(t, rack_id)
-    m = _COLD_HELD.search(" ".join(str(l) for l in lines))
-    if not m:
-        _unmeasured(t, "rack inspect text has no 'Cold held: N h' line: %r" % (lines,))
-    return float(m.group(1).replace(",", "."))
-
-
-@suite.chain("cold_rack")
-def cold_rack(t):
-    """The blue-ice rack, no power: loaded with ice it pulls a warm sealed room down while an empty rack in
-    an identical room does not; the ice is spent; with coldSinkEnabled off the same warm room is left alone.
-    The capacity slider is set to its minimum (x0.25) so the spend shows in the run. (The meltwater drip into
-    cans was trimmed 2026-10-23, fluff review.)"""
-    _prep(t, "rack")
+@suite.chain("loose_ice")
+def loose_ice(t):
+    """Blue ice lying loose, no rack and no power: a pile pulls a warm sealed room down while an identical empty room
+    stays warm; the pile shrinks; with looseIceEnabled off the same warm room is left alone and the pile stays whole.
+    The capacity slider is set to its minimum (x0.25) so whole blocks go inside the run."""
+    _prep(t, "ice")
     x, z = t.anchor
     a_rect, b_rect = (x - 11, z - 3, 7, 7), (x + 4, z - 3, 7, 7)
     ca, cb = (x - 8, z), (x + 7, z)
-    ids = {}
+    left = {}
+
+    def warm():
+        for c in (ca, cb):
+            t.bridge_call("jawa/room_heat", x=c[0], z=c[1], mode="set", value=28.0)
 
     def body():
-        with _comp(t, "rack_site_ready", poison=True):
+        with _comp(t, "ice_site_ready", poison=True):
             if _live(t):
-                _set(t, "coldSinkCapacityFactor", 0.25)
+                _set(t, "looseIceCapacityFactor", 0.25)
                 for r in (a_rect, b_rect):
                     _ok(t.bridge_call("jawa/make_empty_room", rect=_rs(r), stuffDef="Steel"), "make_empty_room")
-                t.bridge_call("jawa/spawn_batch", ops="RM_ColdSinkRack:%d,%d;RM_ColdSinkRack:%d,%d" % (ca + cb))
-                t.bridge_call("jawa/spawn_batch", ops="RM_BlueIce:%d,%d,30" % (ca[0] - 1, ca[1] + 1))
-                racks = sorted(_things(t, "RM_ColdSinkRack", _rs(_rect(t))), key=lambda w: (w.get("position") or {}).get("x", 0))
-                ice = _things(t, "RM_BlueIce", _rs(a_rect))
-                if len(racks) != 2 or not ice:
-                    _unmeasured(t, "fixture missing: %d racks, %d ice stacks" % (len(racks), len(ice)))
-                ids["a"], ids["b"], ids["ice"] = racks[0]["id"], racks[1]["id"], ice[0]["id"]
-                for rid in (ids["a"], ids["b"]):     # a bare spawn_batch building may carry no faction; Refuel wants ours
-                    _note(t, "set_thing_props faction", t.bridge_call("jawa/set_thing_props", thing=rid,
-                                                                      faction="PlayerColony"))
-                ids["col"] = _spawn(t, "Colonist", ca[0] + 1, ca[1] + 2, faction="player")
-                row = _rows(t).get(ids["col"]) or {}
-                if not (a_rect[0] < (row.get("x") or -1) < a_rect[0] + 6 and a_rect[1] < (row.get("z") or -1) < a_rect[1] + 6):
-                    _unmeasured(t, "the colonist was scattered out of room A: %r" % ((row.get("x"), row.get("z")),))
-                r = t.bridge_call("jawa/ordered_job", pawnId=ids["col"], jobDef="Refuel", targetAId=ids["a"],
-                                  targetBId=ids["ice"], count=30, waitTicks=60, timeoutSeconds=25)
-                if not (isinstance(r, dict) and r.get("accepted")):
-                    _unmeasured(t, "the Refuel order was not accepted: %r" % (r,))
-                t.wait_ticks(900)
-                ids["held0"] = _cold_held(t, ids["a"])
-                if ids["held0"] <= 0:
-                    _unmeasured(t, "rack A holds no cold after the refuel job (held %r)" % ids["held0"])
-                # LIVE gen 11 2026-11-03: with the hauler left in room A (door traffic) and only what it carried, A ran
-                # just 2.0 C under B; a rack filled to capacity in a shut room ran 9.8 C under B by 1500 ticks. The haul
-                # is proved above; the colonist now leaves the map and the rack is topped up (CompRefuelable.Refuel).
-                t.bridge_call("jawa/pawn_force_incapacitate", pawn=ids["col"], action="vanish")
-                t.bridge_call("jawa/thing_refuel", thingId=ids["a"], amount=30)
-                ids["held0"] = _cold_held(t, ids["a"])
-                for c in (ca, cb):
-                    t.bridge_call("jawa/room_heat", x=c[0], z=c[1], mode="set", value=28.0)
-        with _comp(t, "rack_cools_loaded_room_only", toggle="coldSinkCapacityFactor"):
+                t.bridge_call("jawa/spawn_batch", ops="RM_BlueIce:%d,%d,30" % ca)
+                left["start"] = _stack_total(t, "RM_BlueIce", _rs(a_rect))
+                if left["start"] != 30 or _stack_total(t, "RM_BlueIce", _rs(b_rect)):
+                    _unmeasured(t, "fixture: room A holds %d blocks (want 30) or room B is not bare" % left["start"])
+                warm()
+        with _comp(t, "ice_cools_its_room_only", toggle="looseIceCapacityFactor"):
             if _live(t):
                 t.wait_ticks(1500)
                 ta, tb = _cell_temp(t, ca[0], ca[1]), _cell_temp(t, cb[0], cb[1])
-                _note(t, "room temperatures after 1500 ticks (A loaded, B empty)", [ta, tb])
+                _note(t, "room temperatures after 1500 ticks (A with ice, B bare)", [ta, tb])
                 if tb - ta < 3.0:
-                    _fail("the loaded room is only %.1f C cooler than the empty control (A %.1f, B %.1f): the "
-                          "rack does not cool the room" % (tb - ta, ta, tb))
-        with _comp(t, "rack_spends_ice"):
+                    _fail("the room with ice is only %.1f C cooler than the bare one (A %.1f, B %.1f): loose ice does "
+                          "not cool the room" % (tb - ta, ta, tb))
+        with _comp(t, "ice_melts_as_it_cools"):
             if _live(t):
                 t.wait_ticks(2100)
-                held = _cold_held(t, ids["a"])
-                _note(t, "after 3600 ticks", {"held_h": held, "held0_h": ids["held0"]})
-                if held >= ids["held0"] - 0.01:
-                    _fail("rack A's cold store did not run down (%.2f h -> %.2f h): no ice is spent" %
-                          (ids["held0"], held))
-                ids["held1"] = held
-        with _comp(t, "rack_toggle_off_leaves_room_alone", toggle="coldSinkEnabled"):
+                left["on"] = _stack_total(t, "RM_BlueIce", _rs(a_rect))
+                _note(t, "blocks after 3600 ticks", left)
+                if left["on"] >= left["start"]:
+                    _fail("the pile did not shrink (%d -> %d blocks): the cold is free" % (left["start"], left["on"]))
+        with _comp(t, "ice_toggle_off_leaves_room_alone", toggle="looseIceEnabled"):
             if _live(t):
-                with _setting(t, "coldSinkEnabled", False):
-                    for c in (ca, cb):
-                        t.bridge_call("jawa/room_heat", x=c[0], z=c[1], mode="set", value=28.0)
+                with _setting(t, "looseIceEnabled", False):
+                    warm()
                     t.wait_ticks(1500)
                     ta, tb = _cell_temp(t, ca[0], ca[1]), _cell_temp(t, cb[0], cb[1])
-                    held = _cold_held(t, ids["a"])
-                _note(t, "coldSinkEnabled OFF: temperatures and cold held", [ta, tb, held])
+                    left["off"] = _stack_total(t, "RM_BlueIce", _rs(a_rect))
+                _note(t, "looseIceEnabled OFF: temperatures and blocks", [ta, tb, left["off"]])
                 if abs(ta - tb) > 3.0:
-                    _fail("coldSinkEnabled OFF but room A still differs from the empty control by %.1f C" %
-                          abs(ta - tb))
-                if held < ids["held1"] - 0.01:
-                    _fail("coldSinkEnabled OFF but the rack's ice kept being spent (%.2f h -> %.2f h)" %
-                          (ids["held1"], held))
+                    _fail("looseIceEnabled OFF but room A still differs from the bare one by %.1f C" % abs(ta - tb))
+                if left["off"] < left["on"]:
+                    _fail("looseIceEnabled OFF but the ice kept melting (%d -> %d blocks)" % (left["on"], left["off"]))
     try:
         _stable(t, body)
     finally:
-        _restore(t, "coldSinkCapacityFactor")
+        _restore(t, "looseIceCapacityFactor")
 
 
 # --------------------------------------------------------------------------- chain: thaw (quarry)

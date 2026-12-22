@@ -267,7 +267,7 @@ It arrives late if the crew has kept dark, and soon if it has not.
 - **Wax as cargo,** to sell on the dayside, for as long as the hold stays cold. *"The phase-line physics travels
   with you."*
 - **A cold-blooded pet,** if the crew tames a dovvik or a choir of ossivel, and can keep a room below freezing for
-  it for the rest of its life, with qeshra roe in the cold hold to feed it. The source's warning: *"A tamed dorrak
+  it for the rest of its life. Nothing aboard feeds a native (qeshra roe as feed is switched off), so its stay is short. The source's warning: *"A tamed dorrak
   is a walking bomb in a barn, and a krissek pet is a torch in the kitchen."*
 
 ## What the place does to the ship
@@ -345,7 +345,8 @@ turning the vhaulk's heat gate off makes every death a detonation, and that is a
 - **Things that go off when warmed, and carry that with them** (`RM_CompPlantCharge`, the per-species charge
   hediffs, `RM_ColdWax` with its ruin-then-wick, all in `BlueDesertLife.cs`). The propane lakes' ascendant Burner
   shares the krissek's death class.
-- **Cold kept by stored ice** (loose-ice passive cooling; unbuilt, the built cold rack is its predecessor). Any
+- **Cold kept by stored ice** (loose-ice passive cooling, `RM_LooseIce.cs`: each pile of blue ice in a closed room soaks up heat down to -5 °C and
+  melts as it does). Any
   cold cargo on the ship would use it.
 - **Sand that buries** (Odyssey's sand grid under `RM_IceSandDrift`; the Moving Dunes and every sand biome share
   the grid). Here it is against the ship.
@@ -387,7 +388,7 @@ everything into a bomb."* *Runner-up:* the ablation line giving something up (st
 *Moved here from 0.1.0 by his first-version answer of 2026-11-19 (one signature a stop is sure to
 see); each line goes back by one move:*
 - The butane gut for foreign eaters. (built)
-- The cold hold on loose ice. (owed)
+- The cold hold on loose ice. (built; no live reading yet)
 *Already here before that answer:*
 - *Not chosen as a richer source (his fuel answer of 2026-11-19); kept as text, his to bring back by name:* the Blue
   Desert as a fuel stop. *"A chemfuel windfall that explodes if you warm it."* An amber vashpuk bladder regrows
@@ -424,6 +425,8 @@ see); each line goes back by one move:*
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
 - The cold-cutting technique and any heat model on mining pace (his answer, 2026-11-10: *"it's just ice"*).
+- **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the blue-ice cold rack; the
+  Charged Reed and the Returned rites; qeshra roe as animal feed (the plant stays, with nothing to harvest).
 - The cold rack, its tint and groan (superseded by his loose-ice answer); the meltwater drip (cut 2026-10-23).
 - The soundscape: the ossivel choir's silence alarm and the virr's rising pitch (cut 2026-10-23, *"pure audio at
   361 lines"*). The animals and the reed stay.

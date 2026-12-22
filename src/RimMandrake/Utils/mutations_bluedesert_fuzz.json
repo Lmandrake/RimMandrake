@@ -1,6 +1,6 @@
 [
  {
-  "name": "cold: the rack absorbs more heat than the ice holds",
+  "name": "cold: the pile absorbs more heat than its ice holds",
   "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
   "old": "if (absorbed > available)",
   "new": "if (false)"
@@ -12,16 +12,16 @@
   "new": "return Math.Max(0f, coldPerBlock * capacityFactor);"
  },
  {
-  "name": "cold: clarity boundary at 50% off by one",
+  "name": "cold: a melted block never leaves the pile",
   "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
-  "old": "if (fuelPercent > 0.5f) return 0;",
-  "new": "if (fuelPercent >= 0.5f) return 0;"
+  "old": "melted = Math.Max(0f, melted - gone);\n            return gone;",
+  "new": "melted = Math.Max(0f, melted - gone);\n            return 0;"
  },
  {
-  "name": "cold: every drip doubled",
+  "name": "cold: the part-melted block is forgotten",
   "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
-  "old": "drips++;",
-  "new": "drips += 2;"
+  "old": "melted = Math.Max(0f, melted - gone);",
+  "new": "melted = 0f;"
  },
  {
   "name": "cold: a warming step consumes ice",
@@ -90,40 +90,10 @@
   "new": "if (departing && !jobExitsMap) return 0;"
  },
  {
-  "name": "road: laid over existing temporary terrain",
-  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
-  "old": "return inBounds && !hasTempTerrain &&",
-  "new": "return inBounds &&"
- },
- {
   "name": "ablation: exposed on the silhouette time",
   "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
   "old": "if (stage == 1 && now >= exposureTick)",
   "new": "if (stage == 1 && now >= silhouetteTick)"
- },
- {
-  "name": "choir: the silence hold is halved",
-  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
-  "old": "if (intruder) r.SilencedUntil = now + holdTicks;",
-  "new": "if (intruder) r.SilencedUntil = now + holdTicks / 2;"
- },
- {
-  "name": "choir: intruder radius squared twice",
-  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
-  "old": "dx * dx + dz * dz <= silenceRadius * silenceRadius) { intruder",
-  "new": "dx * dx + dz * dz <= silenceRadius) { intruder"
- },
- {
-  "name": "virr: the last virr in range wins, not the nearest",
-  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
-  "old": "if (d <= bestDist) { bestDist = d; best = i; }",
-  "new": "if (d <= bestDist) { best = i; }"
- },
- {
-  "name": "virr: pitch unclamped",
-  "file": "src/RimMandrake/BlueDesert/Source/Kernel/RM_BlueKernel.cs",
-  "old": "float t = growth < 0f ? 0f : (growth > 1f ? 1f : growth);",
-  "new": "float t = growth;"
  },
  {
   "name": "murrek: spacing boundary inclusive",
