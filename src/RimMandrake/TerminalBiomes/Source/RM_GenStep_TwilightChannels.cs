@@ -167,41 +167,16 @@ namespace RimMandrake.TerminalBiomes
                 RM_FlowDir dir = DirectionBetween(centre, i + 1 < path.Count ? path[i + 1] : centre);
                 IntVec3 perp = PerpendicularOffset(dir);
 
-                for (int w = -(MarginHalfWidth + BandHalfWidth); w <= MarginHalfWidth + BandHalfWidth; w++)
+                StampWidth(map, current, centre, dir, perp, hatches, bed, bankSilt);
+                // Diagonal steps with a diagonal perpendicular keep (x+z) parity constant, leaving a checkerboard of
+                // unauthored cells between adjacent steps; also stamp the orthogonal bridge cell to fill both parities.
+                IntVec3 step = RM_MapComponent_ChannelCurrent.Offset(dir);
+                if (step.x != 0 && step.z != 0)
                 {
-                    IntVec3 c = centre + perp * w;
-                    if (!c.InBounds(map) || NearHatch(c, hatches))
+                    IntVec3 bridge = new IntVec3(centre.x + step.x, 0, centre.z);
+                    if (bridge.InBounds(map) && !NearHatch(bridge, hatches))
                     {
-                        continue;
-                    }
-
-                    if (System.Math.Abs(w) <= CentreHalfWidth)
-                    {
-                        current.SetFlow(c, dir, RM_ChannelLane.Centre);
-                        PaintIfPresent(map, c, bed);
-                    }
-                    else if (System.Math.Abs(w) <= MarginHalfWidth)
-                    {
-                        current.SetFlow(c, dir, RM_ChannelLane.Margin);
-                        PaintIfPresent(map, c, bed);
-                    }
-                    else
-                    {
-                        int band = System.Math.Abs(w) - MarginHalfWidth;
-                        // "toward the channel", not downstream (the component's
-                        // own contract, RM_MapComponent_ChannelCurrent.SetBankBand):
-                        // a bank cell sits perp*w off the centreline, so the
-                        // direction that reduces |w| back toward 0 is -perp
-                        // when w>0 and +perp when w<0.
-                        IntVec3 towardChannelOffset = w > 0 ? new IntVec3(-perp.x, 0, -perp.z) : perp;
-                        RM_FlowDir towardChannel = DirectionFromOffset(towardChannelOffset);
-                        current.SetBankBand(c, towardChannel, band);
-                        // Where braids cross, SetBankBand leaves an earlier channel's cell as channel; paint silt
-                        // only on a real bank cell, or the crossing showed bank silt over live current.
-                        if (current.LaneAt(c) == RM_ChannelLane.None)
-                        {
-                            PaintIfPresent(map, c, bankSilt);
-                        }
+                        StampWidth(map, current, bridge, dir, perp, hatches, bed, bankSilt);
                     }
                 }
 
@@ -212,6 +187,48 @@ namespace RimMandrake.TerminalBiomes
                 {
                     cellsSinceStake = 0;
                     PlaceStakePair(map, centre, perp, stake);
+                }
+            }
+        }
+
+        private static void StampWidth(Map map, RM_MapComponent_ChannelCurrent current, IntVec3 origin, RM_FlowDir dir,
+            IntVec3 perp, List<IntVec3> hatches, TerrainDef bed, TerrainDef bankSilt)
+        {
+            for (int w = -(MarginHalfWidth + BandHalfWidth); w <= MarginHalfWidth + BandHalfWidth; w++)
+            {
+                IntVec3 c = origin + perp * w;
+                if (!c.InBounds(map) || NearHatch(c, hatches))
+                {
+                    continue;
+                }
+
+                if (System.Math.Abs(w) <= CentreHalfWidth)
+                {
+                    current.SetFlow(c, dir, RM_ChannelLane.Centre);
+                    PaintIfPresent(map, c, bed);
+                }
+                else if (System.Math.Abs(w) <= MarginHalfWidth)
+                {
+                    current.SetFlow(c, dir, RM_ChannelLane.Margin);
+                    PaintIfPresent(map, c, bed);
+                }
+                else
+                {
+                    int band = System.Math.Abs(w) - MarginHalfWidth;
+                    // "toward the channel", not downstream (the component's
+                    // own contract, RM_MapComponent_ChannelCurrent.SetBankBand):
+                    // a bank cell sits perp*w off the centreline, so the
+                    // direction that reduces |w| back toward 0 is -perp
+                    // when w>0 and +perp when w<0.
+                    IntVec3 towardChannelOffset = w > 0 ? new IntVec3(-perp.x, 0, -perp.z) : perp;
+                    RM_FlowDir towardChannel = DirectionFromOffset(towardChannelOffset);
+                    current.SetBankBand(c, towardChannel, band);
+                    // Where braids cross, SetBankBand leaves an earlier channel's cell as channel; paint silt
+                    // only on a real bank cell, or the crossing showed bank silt over live current.
+                    if (current.LaneAt(c) == RM_ChannelLane.None)
+                    {
+                        PaintIfPresent(map, c, bankSilt);
+                    }
                 }
             }
         }

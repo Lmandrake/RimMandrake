@@ -378,7 +378,11 @@ namespace RimMandrake.TerminalBiomes
         // mechanism that dims the wells while it runs.
         public void SetLidDarkDimming(bool dark)
         {
-            if (!IsActiveHere())
+            if (dark && !IsActiveHere())
+            {
+                return;
+            }
+            if (!dark && !lidDark)
             {
                 return;
             }

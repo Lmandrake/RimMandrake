@@ -315,10 +315,11 @@ namespace RimMandrake.TerminalBiomes
         /// <summary>SETTINGS_KIT_BUILD_GREY_SWITCHES_AT_LAST (RIMMANDRAKE_GREY_TWO_LEGACY_MASTERS_THE_KIT_NAMES_EVERY_ROW, 2026-11-26):
         /// the master switches, read from the Active properties above (each mechanic reads its Active property, never the raw
         /// field): "Mod enabled" over the four biome switches, each biome switch over its kit, each kit switch over its numbers.
-        /// The giant's burn hours sit under the Grey Sea, not the giant, because the watcher reads them too (half the hours).
-        /// Independent (their read sites consult no other switch): cages passable beneath (a def write at startup and window
-        /// close), the deepfire light-seekers (read inside a seek job that its own seeker's switch already gates) and the
-        /// hazard-clock inspect lines. The cross-biome block is read by nothing; its master greys it all the same.</summary>
+        /// The giant's burn hours and lamp-radius threshold sit under the Grey Sea, not the giant, because the watcher reads
+        /// both too (half the hours; IsWorklightClass). Deepfire light-seeking sits under greyLampDrawnEnabled because
+        /// RM_JobGiver_SeekGlow gates on GreyLampDrawnActive. Independent (their read sites consult no other switch): cages
+        /// passable beneath (a def write at startup and window close) and the hazard-clock inspect lines. The cross-biome block
+        /// is read by nothing; its master greys it all the same.</summary>
         internal static readonly RimMandrake.Shared.SettingDependencies Masters = new RimMandrake.Shared.SettingDependencies()
             .Declare("masterEnabled", "scaldEnabled", "chillEnabled", "twilightSeaEnabled", "greySeaEnabled")
             .Declare("scaldEnabled", "scaldS1SteamSkyEnabled", "scaldS2SteamCatchEnabled", "scaldS4VentFieldsEnabled", "scaldS5SailWalkerEnabled",
@@ -336,12 +337,12 @@ namespace RimMandrake.TerminalBiomes
             .Declare("channelCurrentEnabled", "channelCurrentStrength", "channelCurrentExactPace", "channelFirstEntryWarning", "channelSinkOutcome",
                      "undersurgeFrequency")
             .Declare("greySeaEnabled", "greyHullCrustEnabled", "greyLampDrawnEnabled", "greyLampWatcherEnabled", "greyLampGiantEnabled",
-                     "greyLampGiantBurnHours", "greyCrownRetractionEnabled")
+                     "greyLampGiantBurnHours", "greyLampGiantMinRadius", "greyCrownRetractionEnabled")
             .Declare("greyHullCrustEnabled", "greyHullCrustRate", "greyHullCrustSaltSnowMultiplier", "greyHullCrustBerthMultiplier", "greyTearFreeEnabled")
             .Declare("greyTearFreeEnabled", "greyTearFreeDamage")
-            .Declare("greyLampGiantEnabled", "greyLampGiantMinRadius")
+            .Declare("greyLampDrawnEnabled", "seekGlowDrawnToDeepfire")
             .Declare("crossBiomeEnabled", "crossBiomeEverywhere", "crossBiomeBiomeList", "crossBiomeCoverage")
-            .Independent("twilightCagesPassableBeneath", "seekGlowDrawnToDeepfire", "hazardClockInspectEnabled")
+            .Independent("twilightCagesPassableBeneath", "hazardClockInspectEnabled")
             .Name("masterEnabled", "Mod enabled").Name("scaldEnabled", "The Scald").Name("chillEnabled", "The Chill")
             .Name("twilightSeaEnabled", "The Twilight Sea").Name("greySeaEnabled", "The Grey Sea")
             .Name("scaldS1SteamSkyEnabled", "S1 — standing steam sky").Name("airHeatEnabled", "Hot air")
@@ -349,7 +350,7 @@ namespace RimMandrake.TerminalBiomes
             .Name("twilightPaneStrikeEnabled", "Pane strikes").Name("twilightDeckAccumulationEnabled", "Deck accumulation")
             .Name("twilightWellDriftEnabled", "Skylight drift").Name("channelCurrentEnabled", "Channel current")
             .Name("greyHullCrustEnabled", "Hull crystallisation").Name("greyTearFreeEnabled", "Tear-free launch")
-            .Name("greyLampGiantEnabled", "The giant breaks bright lamps").Name("crossBiomeEnabled", "Enable outside the Scald biome");
+            .Name("greyLampDrawnEnabled", "Small things drawn to the light").Name("crossBiomeEnabled", "Enable outside the Scald biome");
 
         private static object GetField(string n) => typeof(RM_TerminalBiomesSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
         private static void SetField(string n, object v) => typeof(RM_TerminalBiomesSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.SetValue(null, v);
@@ -418,8 +419,8 @@ namespace RimMandrake.TerminalBiomes
                 list.CheckboxLabeled("Mod enabled", ref masterEnabled,
                     "Off: this mod's defs still load (nothing on a saved game silently "
                   + "disappears), but every toggle below is treated as off regardless of "
-                  + "its own state, and greys out with its value kept (three stay live on their own: cages passable "
-                  + "beneath, light-seekers drawn to deepfire, and the hazard clocks). Takes effect on what is on the map now; the map-generation scatters "
+                  + "its own state, and greys out with its value kept (two stay live on their own: cages passable "
+                  + "beneath and the hazard clocks). Takes effect on what is on the map now; the map-generation scatters "
                   + "(vaulisk lure, Scald wreck sponge and sail set-pieces, floor flora) simply skip on maps made afterwards.");
                 list.Label("BIOMES (each independently toggleable, owner ruling §7 Q1)");
                 using (Dependent(list, "scaldEnabled", "chillEnabled", "twilightSeaEnabled", "greySeaEnabled"))
@@ -695,9 +696,12 @@ namespace RimMandrake.TerminalBiomes
                     list.CheckboxLabeled("Small things drawn to the light", ref greyLampDrawnEnabled,
                         "Litter-pickers, salt crabs and the pink immu come and linger in a lit area. "
                       + "Harmless; the busiest ground on the map is around your lamps.");
-                list.CheckboxLabeled("Light-seekers are drawn to deepfire", ref seekGlowDrawnToDeepfire,
-                    "Creatures that seek out light also come to deepfire light (painted floors, glowing pawns, the glow tank), "
-                  + "whoever it belongs to. They linger at it. Needs Luminous Pigment. Safe mid-game.");
+                using (Dependent(list, "seekGlowDrawnToDeepfire"))
+                {
+                    list.CheckboxLabeled("Light-seekers are drawn to deepfire", ref seekGlowDrawnToDeepfire,
+                        "Creatures that seek out light also come to deepfire light (painted floors, glowing pawns, the glow tank), "
+                      + "whoever it belongs to. They linger at it. Needs Luminous Pigment. Safe mid-game.");
+                }
                 using (Dependent(list, "greyLampWatcherEnabled"))
                     list.CheckboxLabeled("The watcher and the scrape-sign", ref greyLampWatcherEnabled,
                         "Halfway to the giant's hours, a fessk comes to the edge of a bright lamp's light and "
@@ -716,15 +720,12 @@ namespace RimMandrake.TerminalBiomes
                       + "lamp — never the ship, never your people — then leaves. Torches and braziers never "
                       + "count, a lamp it cannot reach is never answered, and switching the lamp off at any "
                       + "point resets it completely.");
-                    // the burn hours stay live with the giant off: the watcher comes at half of them
+                    // both the burn hours and radius threshold stay live with the giant off: the watcher reads them too
                     list.Label("  Hours of steady burn before it comes (the watcher at half): " + greyLampGiantBurnHours.ToString("0.0"));
                     greyLampGiantBurnHours = list.Slider(greyLampGiantBurnHours, 2f, 24f);
-                    using (Dependent(list, "greyLampGiantMinRadius"))
-                    {
-                        list.Label("  Brightest-lamp threshold (glow radius; standing lamp 12, sun lamp 14, floodlight 24): "
-                            + greyLampGiantMinRadius.ToString("0.0"));
-                        greyLampGiantMinRadius = list.Slider(greyLampGiantMinRadius, 9f, 24f);
-                    }
+                    list.Label("  Brightest-lamp threshold (glow radius; standing lamp 12, sun lamp 14, floodlight 24): "
+                        + greyLampGiantMinRadius.ToString("0.0"));
+                    greyLampGiantMinRadius = list.Slider(greyLampGiantMinRadius, 9f, 24f);
                 }
                 using (Dependent(list, "greyCrownRetractionEnabled"))
                     list.CheckboxLabeled("Brine crowns pull in during salt snow", ref greyCrownRetractionEnabled,

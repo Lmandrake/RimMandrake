@@ -286,10 +286,10 @@ namespace RimMandrake.TerminalBiomes
             return false;
         }
 
-        /// <summary>Drop retry state of lamps the burn book has forgotten (dark, broken, gone).</summary>
+        /// <summary>Drop per-lamp state of lamps the burn book has forgotten (dark, broken, gone).</summary>
         private void PruneAnswerState()
         {
-            if (dispatched.Count == 0 && retryAfter.Count == 0)
+            if (dispatched.Count == 0 && retryAfter.Count == 0 && warnedWatch.Count == 0)
             {
                 return;
             }
@@ -301,6 +301,7 @@ namespace RimMandrake.TerminalBiomes
             {
                 if (!lamps.Lit.ContainsKey(k)) retryAfter.Remove(k);
             }
+            warnedWatch.RemoveWhere(k => !lamps.Lit.ContainsKey(k));
         }
 
         private Pawn WalkIn(string kindName)
