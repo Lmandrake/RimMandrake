@@ -1,0 +1,1 @@
+detached_helper launch --resume makes a fresh pool clone after the ended run's clone was returned, so the resumed session's untracked work (Transient/*.decisions.json) is only in the orphan bundle's real_untracked.tar; untar it into the new clone at once (seen 2026-12-21 on RIMMANDRAKE_PREPARE_THE_BIOME_CONVERGENCE_DESIGN_TALKS_WITH)
