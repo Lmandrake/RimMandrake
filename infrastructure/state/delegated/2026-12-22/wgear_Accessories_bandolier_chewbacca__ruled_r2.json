@@ -1,0 +1,18 @@
+{
+ "subject": "wgear_Accessories_bandolier_chewbacca",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Accessories_bandolier_chewbacca_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Accessories_bandolier_chewbacca.json",
+ "pictures": {
+  "Fat_east.png": "8110843ddc266866be9fbc4f16c3f2e867d6373e035696a9d5945b0a25cb599b",
+  "Fat_south.png": "1421c1306ca86e9def7640ff6690bf6db24af8d9d2e52ea671bb31e07a86ffe1",
+  "Female_east.png": "8467b784ff192404670faad8b437c299c45e9f64746f583a3a2b76d51cde77fc",
+  "Female_south.png": "2eb9b627963aaec934821a0a0e28afed4fd907b73f6481147f9b273192780890",
+  "Hulk_east.png": "5a1a10aca53086125ded4dd51f9cabd45e1a56b935fbe7c62ad960beb5bdc8dd",
+  "Hulk_south.png": "d5226be674b9db40321f6fe8989d4455483e6a5d68794a32c07f43fb98c31d66",
+  "Male_east.png": "0a75a4f36b7c6169665ffb30323bdd1b906175408bb4661f82f651a33f3e968e",
+  "Male_south.png": "4df97cb400007dbe8bfa84b44344c9f343de221bdfc431c80e8a83a15ac517d9",
+  "Thin_east.png": "a53a0bb28468bbc2743bd6b0d6d3371c69d7be68ffd772ea31a30ba6cb081184",
+  "Thin_south.png": "724532753aa21d19a7cee683eba4459f7ea1c8078f763b4482d28d1d6460e05c"
+ }
+}

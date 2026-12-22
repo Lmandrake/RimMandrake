@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 22.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3985238
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 13.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Nihilus",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_EAST_NOT_PROFILE']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c8058aef54f31cc0873251001583b6ed1522088f275bf44bc619494cd8fa7ff1",
+  "east.png": "b962ac27d6cc0ba5b20419eb7f9700e74adab73e27d371ed05cf8de1d16a025a",
+  "north.png": "a6209790d625b27173c6cf8cc77d734b5a1b118d8490ec34533b54e447430680",
+  "assembled_1.png": "49e77bb17f25cf67679a75d8ee4b3bd1bacb1ec1be94ec98a344d2cd12ceece6",
+  "facings.png": "0c0af06960bf1a85f0b53db2bfe5e035ae11155acceae4bb76b3d370598500b7"
+ },
+ "source_sha256": {
+  "south": "c8058aef54f31cc0873251001583b6ed1522088f275bf44bc619494cd8fa7ff1",
+  "east": "b962ac27d6cc0ba5b20419eb7f9700e74adab73e27d371ed05cf8de1d16a025a",
+  "north": "a6209790d625b27173c6cf8cc77d734b5a1b118d8490ec34533b54e447430680",
+  "assembled_1": "49e77bb17f25cf67679a75d8ee4b3bd1bacb1ec1be94ec98a344d2cd12ceece6"
+ }
+}

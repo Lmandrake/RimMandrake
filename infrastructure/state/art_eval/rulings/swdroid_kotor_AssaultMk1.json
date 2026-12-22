@@ -1,0 +1,6 @@
+{
+ "subject": "swdroid_kotor_AssaultMk1",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"It clearly reads as a hunched assault droid with a forward single lens, knee-length blaster arms and backward-bent legs, while its cleaner side profile improves on the old sheet despite the shorter torso.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

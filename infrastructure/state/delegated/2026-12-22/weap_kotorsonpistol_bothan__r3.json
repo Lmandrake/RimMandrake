@@ -1,0 +1,58 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 14.4,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.35141279999999997
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "weap_kotorsonpistol_bothan",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['MATERIAL_PAINT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "weapon@v1",
+   "sha": "da37e77bced0"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "802abf6ea1543fc8a55cc03b82437b8e46ac98a0414db04ac78153747cffaf33",
+  "scale.png": "d858c6d912bf855b9d8dbe85e2878bec021442dd02766a372084fc10e2ea8025"
+ },
+ "source_sha256": {
+  "single": "802abf6ea1543fc8a55cc03b82437b8e46ac98a0414db04ac78153747cffaf33",
+  "scale": "d858c6d912bf855b9d8dbe85e2878bec021442dd02766a372084fc10e2ea8025"
+ }
+}

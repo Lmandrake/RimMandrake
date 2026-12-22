@@ -1,0 +1,12 @@
+{
+ "run_id": "weap_20261222_0354_3",
+ "test": false,
+ "started": "2026-12-22T03:55:19-08:00",
+ "subjects": [
+  "weap_kotorrifle_zersium",
+  "weap_jdsa_Thermal_Detonator",
+  "weap_jdsa_AQ_Battle_Blaster",
+  "weap_jdsa_B2_HA_Wrist_Cannon"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v11#0786d1+creature@v6#ad07ca"
+}

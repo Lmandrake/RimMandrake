@@ -1,0 +1,78 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 34.7,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4187988
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 39.2
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 22.6,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1403428
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_backpacks_backpack_scorch",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['WEARER_UNCOVERED', 'F_INCONSISTENT', 'STYLE_OFF']; polish ['GARMENT_DRIFT']; unreadable ['FACE_OPEN']",
+  "gpt regen: unsettled ['K1', 'K2', 'K3'], own blocking ['WEARER_UNCOVERED', 'F_INCONSISTENT', 'STYLE_OFF']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "524eefc705a6f642746494a81d9be31d9e77089b1b249cb4a4c8601fbf96dca5",
+  "east.png": "5b77fd9741f393bb0d192b93fc369ccf8fb0772ad1d41a331671dc63f35dede1",
+  "north.png": "7f919286a4010cd03a2e6bb81d6d553fe8ee221ec4c2eb44147c68372c143ec5",
+  "assembled_1.png": "de68f987b30ab48cf605801b5f93f3c1a6e1ed95f24ce121690354b3c92e3c4f",
+  "facings.png": "5b4f097e66dab15db3714402224518eec1b82b39d3bca9e2bc1c24b98022cc1b"
+ },
+ "source_sha256": {
+  "south": "524eefc705a6f642746494a81d9be31d9e77089b1b249cb4a4c8601fbf96dca5",
+  "east": "5b77fd9741f393bb0d192b93fc369ccf8fb0772ad1d41a331671dc63f35dede1",
+  "north": "7f919286a4010cd03a2e6bb81d6d553fe8ee221ec4c2eb44147c68372c143ec5",
+  "assembled_1": "de68f987b30ab48cf605801b5f93f3c1a6e1ed95f24ce121690354b3c92e3c4f"
+ }
+}

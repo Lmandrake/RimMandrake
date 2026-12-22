@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Accessories_backpacks_Rebel_backpack",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"It reads clearly as a simple field backpack, with consistent views, recognizable shoulder straps and a cleaner silhouette than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

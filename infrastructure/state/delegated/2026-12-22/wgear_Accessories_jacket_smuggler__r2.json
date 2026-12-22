@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3998526
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_jacket_smuggler",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['MATERIAL_PAINT', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f57aa6e56b2247c3e29a11f3b98d6a8b2d27b21dc72794d097ac922becc87bf9",
+  "east.png": "a39017088ff679d922a2f55395362ef65060c84369208c8bf8777bdf7db6ef89",
+  "north.png": "521fc397ff95020bff7e45d0a9df40917a14fd387cfe3a041cfff810edf94d11",
+  "assembled_1.png": "c0923d085f1c63b810fe1e665d8897291d7f77e0a82533673ffd0e414881bdcf",
+  "facings.png": "57137f36df5fd1fc9805c71a066444f4a33f4c3f9dc06ecf8e189d74b0162caa"
+ },
+ "source_sha256": {
+  "south": "f57aa6e56b2247c3e29a11f3b98d6a8b2d27b21dc72794d097ac922becc87bf9",
+  "east": "a39017088ff679d922a2f55395362ef65060c84369208c8bf8777bdf7db6ef89",
+  "north": "521fc397ff95020bff7e45d0a9df40917a14fd387cfe3a041cfff810edf94d11",
+  "assembled_1": "c0923d085f1c63b810fe1e665d8897291d7f77e0a82533673ffd0e414881bdcf"
+ }
+}

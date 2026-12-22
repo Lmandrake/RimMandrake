@@ -1,0 +1,78 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 37.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4581563999999999
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 42.1
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 11.6,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1216388
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Nihilus_mask",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['WEARER_UNCOVERED', 'DESC_MISS', 'FOOTPRINT', 'F_SIZE_JUMP']; polish ['GARMENT_DRIFT']",
+  "gpt regen: unsettled ['K1'], own blocking ['WEARER_UNCOVERED']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "adb8a32c4827bf088837fcb7f6e9b420d2c06b093fa45199f94435bc1be46018",
+  "east.png": "7c03ee8a49310e704db6a97ce96b9096a9160d084a4846cd0a5503720c51d264",
+  "north.png": "c9143ebde7061b2960fa80cf83a77a15df2a2539cf316ce7339ced63e11f3931",
+  "assembled_1.png": "d5673ee1fcd9772461e4b118995201d81b586ae7d0baf902b50887a6e8a94b48",
+  "facings.png": "51446358dd9535a1b6ec3c53e4cbf5a522e279912108712044b2e8a57ccaabf0"
+ },
+ "source_sha256": {
+  "south": "adb8a32c4827bf088837fcb7f6e9b420d2c06b093fa45199f94435bc1be46018",
+  "east": "7c03ee8a49310e704db6a97ce96b9096a9160d084a4846cd0a5503720c51d264",
+  "north": "c9143ebde7061b2960fa80cf83a77a15df2a2539cf316ce7339ced63e11f3931",
+  "assembled_1": "d5673ee1fcd9772461e4b118995201d81b586ae7d0baf902b50887a6e8a94b48"
+ }
+}

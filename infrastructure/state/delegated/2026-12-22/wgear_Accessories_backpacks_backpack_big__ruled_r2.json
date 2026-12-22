@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Accessories_backpacks_backpack_big",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Accessories_backpacks_backpack_big_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Accessories_backpacks_backpack_big.json",
+ "pictures": {
+  "east.png": "2bb6fc5594a15dc8c003cec23b5a96f50d19eccb904ab6d660d9ed179d0396f8",
+  "north.png": "8dd7e1fa99be035c39a731b103aef1471697a8445f772d5e7c81d79d4c29403c",
+  "south.png": "367ad3410ae490f8976e86828b095720d5888a91c42d11e3ead2803cb6709558"
+ }
+}

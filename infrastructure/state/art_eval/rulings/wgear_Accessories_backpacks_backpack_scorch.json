@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Accessories_backpacks_backpack_scorch",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Its coherent twin-canister pack and clear harness read well at RimWorld size, with stronger volume and detail than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

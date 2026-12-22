@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3988554
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 19.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Capes_Revan",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e1b81558ea88f218d755b418ec7b87e57957e3d200828fa26324a0d5ae4eb4f7",
+  "east.png": "3a1f8905c1597719898cf3087d9ee6652bfddd062923d71f2e5027536aff942e",
+  "north.png": "00fb276b3579fd5b2471188dcf43f2607c9814fe1abd613b6fa47c11e1ab79ed",
+  "assembled_1.png": "dd61d2e80284d850f4c784d1af72fcde810fa2628fce31107a12cf3c7bb4b716",
+  "facings.png": "be02a36085c52659e9e769b55926950b3d88cd4a674235233633ecbaabf450bb"
+ },
+ "source_sha256": {
+  "south": "e1b81558ea88f218d755b418ec7b87e57957e3d200828fa26324a0d5ae4eb4f7",
+  "east": "3a1f8905c1597719898cf3087d9ee6652bfddd062923d71f2e5027536aff942e",
+  "north": "00fb276b3579fd5b2471188dcf43f2607c9814fe1abd613b6fa47c11e1ab79ed",
+  "assembled_1": "dd61d2e80284d850f4c784d1af72fcde810fa2628fce31107a12cf3c7bb4b716"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "subject": "swdroid_kotor_AssaultMk1",
+ "decision": "RULED",
+ "artpipe_job": "swdroid_kotor_AssaultMk1_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/swdroid_kotor_AssaultMk1.json",
+ "pictures": {
+  "south.png": "782d3f7b5d51177fb9e8a88803d4405bc8d6ef3c25999d8ee07cdb2745556e8a",
+  "east.png": "02b4b07049c190599a451a964480a568a0406fbb7e021f64820c76c2feb60540",
+  "north.png": "3f2a112bbe0f41698be96795857c03764e7437408dd22882a7b247a01c6f62d5"
+ }
+}

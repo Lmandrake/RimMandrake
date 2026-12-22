@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_swdroid_kotor_AssaultMk1_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_AssaultMk1",
+  "prompt": "A RimWorld droid sprite: a Mark I assault droid, a tall hunched war robot. The whole robot alone, from the top of its head to its feet, standing still with its arms hanging at its sides. Its head is small and narrow, about an eighth of its whole height, with one round glowing lens, and is thrust forward and carried low between high, broad shoulders. Its long heavy arms reach down to its knees, and each arm ends in a thick blaster barrel that takes the place of a hand, pointing down. Its armoured body is long and tapers toward the hips. Its strong legs bend backward at a clear joint and stand firmly on broad feet. Each part is one big, chunky, simple shape that reads at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate free of hue, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: ; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_mk1_2",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/AssaultMk1/AssaultMk1"
+ }
+]

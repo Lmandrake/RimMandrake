@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Accessories_backpacks_backpack_scorch",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Accessories_backpacks_backpack_scorch_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Accessories_backpacks_backpack_scorch.json",
+ "pictures": {
+  "east.png": "1349fe4a56b5b26fd52defd6a67e15d65ec0efec4ae294959f4c35951cf7d38f",
+  "north.png": "de2b4a5c46c5f13e3511ef3fbb586817100b5cb7052615b1b1017a6b6b1b875b",
+  "south.png": "35cdc6ee5c8c266dbdd22c645c33ccef13553b753366d7a2047d08c0bb745e4b"
+ }
+}

@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Accessories_suspenders_engi_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_suspenders_engi",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: a pair of broad leather suspenders with small tool pouches, a chest strap and a leather belt, nothing else. It is shown exactly as the game wears it, empty, hanging in its worn shape around an invisible but solid torso, from the shoulders to the hips. Each view shows only the parts of the garment on the side of the torso facing the viewer, and the torso hides the rest. The front view, chest toward the viewer, shows the two broad suspender straps running down from the shoulders to the belt, joined by the chest strap, with the small tool pouches. The rear view, seen from behind, shows exactly two broad straps, each running diagonally from one shoulder to the opposite hip side of the belt, crossing once in the middle of the back to form a single large X above the leather belt. In the rear view, the areas to the left and right of the X, from the shoulders down to the belt, are fully empty transparent background, so the wearer's back shows there; the wearer's solid torso hides everything worn on the chest. Every gap in the garment is empty transparent background, and so is everything that is a person: the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0354_2",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/suspenders_engi/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Accessories_suspenders_simple_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_suspenders_simple",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: a pair of broad leather suspenders joined to a leather belt, and that is the whole garment. It is shown exactly as the game wears it, empty, holding its worn shape as if on an invisible torso from the shoulders to the hips. Every gap in it is empty transparent background, and so is the whole space of the wearer: the game draws the wearer underneath. The straps stay broad and lie close against the torso. Front view: the two straps sit well inward on the chest, falling from the inner part of the shoulders to the belt, so they rest on a slim torso as well as a broad one. Side view: the straps hug the body, and the rear strap lies flat and close along the line of the back, following one smooth, gentle contour from shoulder to belt. Rear view, seen from behind: the two straps cross in an X on the back and run from the belt up to the crest of the shoulders, where each strap finishes in a short, blunt, full-width end lying flush on the shoulder top as it folds over to the front; the whole rear picture is the crossed back straps and the belt. The straps and belt are flat, stiff, thick, matte leather with a dry surface, fine leather grain, worn edges and light scuffs. Painted in neutral greyscale values only, the leather pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with short, dry, visible brushstrokes running along the length of each strap and around the belt, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, FOOTPRINT, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0354_2",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/suspenders_simple/Apparel"
+ }
+]

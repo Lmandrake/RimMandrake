@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40189559999999996
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Revan",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b48c439df4eec74a543fcce920fdec0d20982e9c287b9af0e8690dce0ad5656b",
+  "east.png": "d361bc59856bb3dba2f5ed00c46dbd536050238ca27e441b2757bc56f93dd051",
+  "north.png": "2a03ac16754cf7a78aae368e1bac324e2ef395698cf185ce323be97a6d250b66",
+  "assembled_1.png": "e3c4e382577580a2227eabeeb2049ad156fc2d79fb6ad20a73c17b92a48b35f9",
+  "facings.png": "8e88ece65b66f50651311a15d9d11fc9f3883fa198e12d2412006c9555126901"
+ },
+ "source_sha256": {
+  "south": "b48c439df4eec74a543fcce920fdec0d20982e9c287b9af0e8690dce0ad5656b",
+  "east": "d361bc59856bb3dba2f5ed00c46dbd536050238ca27e441b2757bc56f93dd051",
+  "north": "2a03ac16754cf7a78aae368e1bac324e2ef395698cf185ce323be97a6d250b66",
+  "assembled_1": "e3c4e382577580a2227eabeeb2049ad156fc2d79fb6ad20a73c17b92a48b35f9"
+ }
+}

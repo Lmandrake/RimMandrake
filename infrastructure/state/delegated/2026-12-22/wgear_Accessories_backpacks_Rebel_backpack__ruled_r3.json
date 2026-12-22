@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Accessories_backpacks_Rebel_backpack",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Accessories_backpacks_Rebel_backpack_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Accessories_backpacks_Rebel_backpack.json",
+ "pictures": {
+  "east.png": "316f9277e75dd7c243529911dfc6d742f42e2198d13475ec38e325e9e9e5cf5d",
+  "north.png": "21e92f87dd2182842194e8d8b6297a847fa1ea002124455e198286d1858447d5",
+  "south.png": "e9a7e3c90c7a303325cb6929009589eaeacb6e3b2eae67fa74b0dc59ba50998e"
+ }
+}

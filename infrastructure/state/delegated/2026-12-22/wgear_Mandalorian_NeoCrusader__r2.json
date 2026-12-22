@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 22.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3964674
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Mandalorian_NeoCrusader",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'MATERIAL_PAINT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "10bd32e47c00a0fc97ffb9864511e8ebdbff6399933c6a11b21c1ce402b9d57f",
+  "east.png": "d6eb688d1416f2eeca72bb9f941c640b486d5e7c3684712904b4928827da7fc3",
+  "north.png": "e7046e8fecf6e28621bf07f43e0d52598dde3caf9a633794fb9652dfb93010ec",
+  "assembled_1.png": "bf721aa98c0255ebb1eecdc33459ca55709677033d137e3c1127ae3a72117839",
+  "facings.png": "20a5c18bd1c2765ed0570a1297078c7d030838ee976e991acc4a9e1ea19fa5ee"
+ },
+ "source_sha256": {
+  "south": "10bd32e47c00a0fc97ffb9864511e8ebdbff6399933c6a11b21c1ce402b9d57f",
+  "east": "d6eb688d1416f2eeca72bb9f941c640b486d5e7c3684712904b4928827da7fc3",
+  "north": "e7046e8fecf6e28621bf07f43e0d52598dde3caf9a633794fb9652dfb93010ec",
+  "assembled_1": "bf721aa98c0255ebb1eecdc33459ca55709677033d137e3c1127ae3a72117839"
+ }
+}

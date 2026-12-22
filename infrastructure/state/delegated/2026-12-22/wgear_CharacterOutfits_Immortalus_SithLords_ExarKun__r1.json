@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 21.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.396873
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_ExarKun",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "38d3068c994c7c7ae95d5237cd9cd1a920959688898c549ddf838e335f98d8d2",
+  "east.png": "f8f6691b36ef92d2e83f36f5bdb44ee958280f63d5f9efd15f166eee3743a77a",
+  "north.png": "557ad93033379a1c7dc21ffe9ec61cd23834b34354b9d7400490866fcd5f1fc0",
+  "assembled_1.png": "6911d0ea44c62156f04e4c4c67b24d45bc3c5697ec6e675550589c14e273fe72",
+  "facings.png": "dbc88def541f7ad2b05ac9168a5ff87b59b694854bf535239ee8b4c40db96e84"
+ },
+ "source_sha256": {
+  "south": "38d3068c994c7c7ae95d5237cd9cd1a920959688898c549ddf838e335f98d8d2",
+  "east": "f8f6691b36ef92d2e83f36f5bdb44ee958280f63d5f9efd15f166eee3743a77a",
+  "north": "557ad93033379a1c7dc21ffe9ec61cd23834b34354b9d7400490866fcd5f1fc0",
+  "assembled_1": "6911d0ea44c62156f04e4c4c67b24d45bc3c5697ec6e675550589c14e273fe72"
+ }
+}

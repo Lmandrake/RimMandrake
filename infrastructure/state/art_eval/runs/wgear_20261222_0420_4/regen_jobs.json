@@ -1,0 +1,78 @@
+[
+ {
+  "id": "arteval_wgear_Accessories_suspenders_simple_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_suspenders_simple",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: a pair of broad leather suspenders joined to a leather belt, nothing else. It is shown exactly as the game wears it, empty, holding its worn shape as if fitted snugly on an invisible torso from the shoulders to the hips. The belt is a curved leather band wrapped closely around the waist of that torso. The belt's total width equals the width of the waist, and its left and right edges sit exactly on the waist contour, inside the line of the torso's sides. At each side the belt turns back around the body: the band bends away from the viewer, foreshortens, darkens in shade and finishes in a smooth rounded turn that follows the curve of the waist. The middle of the belt dips gently lower than its two sides, like a ring seen from slightly above. In the front view the curved belt closes at a buckle in its centre. In the rear view, seen from behind, the same curved band hugs the small of the back and turns forward around both sides of the waist. The broad suspender straps run from the shoulders down the torso and join the belt well inside its side turns. Every gap in the garment is empty transparent background, and so is everything that is a person: the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and curves, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: FOOTPRINT, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_4",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/suspenders_simple/Apparel"
+ },
+ {
+  "id": "arteval_wgear_CharacterOutfits_Bastila_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Bastila",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a close-fitting pale tunic with darker side panels, a heavy sculpted belt and long narrow cloth tails. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to just below the hips, rounded at the shoulders, about as wide as three quarters of its height, its outline one simple smooth closed shape. The hem is long and generous: a deep, continuous band of solid cloth that reaches past the bottom of the wearer's torso on every body type, from the slimmest to the bulkiest, hanging lowest in a gentle downward curve. The lower part of the tunic stays full and broad right down to generously rounded lower corners. In the side view, seen in profile, the front lower edge drops as low as the rest of the hem and wraps fully under the belly. The long narrow cloth tails lie flat over this solid lower cloth. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment begins at the shoulder seams and finishes at its low hem. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_4",
+  "module": "garment",
+  "target_texpath": "SWApparel/CharacterOutfits/Bastila/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Accessories_bandolier_chewbacca_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_bandolier_chewbacca",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: one long broad bandolier of linked metal cartridge boxes running diagonally from the wearer's left shoulder to the right hip, with a leather satchel at its lower end. The bandolier and satchel are the whole picture. It is shown exactly as the game wears it, an empty piece of gear that keeps its worn shape around an unseen torso, spanning from shoulder height down to the hips. The wearer's head, neck, arms, hands, torso and legs are drawn by the game, so those areas are empty transparent background.\n\nShoulder fit: the upper end of the strap lies flat and snug on the left shoulder, bends over the crest of the shoulder toward the back and finishes flush with the shoulder line. Its highest point sits at shoulder height, so it stays seated on broad and heavy bodies.\n\nFront view, facing the viewer: the strap starts on the shoulder at the upper right of the picture and runs down to the satchel on the hip at the lower left, its row of cartridge boxes facing the viewer.\n\nSide view, the wearer facing right: the same strap seen edge-on and foreshortened, coming down from the shoulder line to the satchel on the near hip. The opening inside the loop is clear, fully transparent background.\n\nRear view, seen from behind: the same bandolier turned onto the wearer's back, a broad plain stitched leather back strap crossing from the left shoulder at the upper left of the picture down to the satchel on the right hip at the lower right.\n\nClean cut-out in every view: fully transparent pixels begin right at the edges of the strap, boxes and satchel, both around them and between them, including the whole area behind the upper part of the loop.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges where value contrast carries the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: ALPHA_HALO, F_MISSING, FOOTPRINT, ALPHA_HALO, F_MISSING, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_4",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/bandolier_chewbacca/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Accessories_backpacks_Rebel_backpack_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_backpacks_Rebel_backpack",
+  "prompt": "A RimWorld worn-backpack texture: a square canvas field pack with a radio and a short aerial clipped to its side, carried on the upper back at torso height by two padded shoulder straps.\n\nPlacement on the canvas: the picture is centred on the head of an invisible wearer. The top 60 percent of the canvas is empty transparent background, reserved for that head. All of the equipment (pack, straps, radio, aerial) sits in the bottom 40 percent of the canvas, horizontally arranged to fit the wearer's torso. The highest point of any strap or of the aerial tip stays below the wearer's chin line.\n\nViews: front view, wearer toward the viewer: the two padded straps come over the shoulders and run down the chest, and the side edges of the pack and the radio show just past the sides of the torso, behind it. Side view, wearer turned to the right: the pack rests flat against the back, on the left side of the torso, below the head; one strap loops around the shoulder, well below the chin; the radio and aerial are clipped to the visible side of the pack. Rear view, seen from behind: the full square back of the pack sits centred on the upper back, below the head, with the straps rising only to the tops of the shoulders and the radio clipped to one side.\n\nThe equipment is shown in its worn shape, as if on an invisible body, and it is the only thing painted; everything else is clean transparent background. Painted in neutral greyscale values only: the main material pale and near-white with soft mid-grey shading, its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and seams, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Accessories/backpacks/Rebel/backpack"
+ }
+]

@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Revan_hood_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Revan_hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a black cloth hood over a dark steel mask with a red T-shaped visor stripe. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The hood and mask are the only painted things; everything around them, and any opening for the face, is clean transparent background, ready for the game to draw the wearer underneath.\n\nHood shape: a broad, round, full dome of a crown with generously filled upper left and upper right shoulders, roomy enough to extend well beyond the head underneath and cover it completely. The front view hood is as wide and as round at the top as the rear view hood.\n\nFront view, mask toward the viewer: the broad rounded hood frames the dark steel mask, and the whole red T sits centred and clear.\n\nSide view facing right: a pure, true side profile seen at exactly ninety degrees. The near cheek plate fills the side of the mask. The front edge of the mask is one clean profile line of steel, with the far cheek plate entirely hidden behind the near one. The vertical red stripe is foreshortened to a thin line running along the leading right edge, and the near arm of the red T runs back from that edge at eye level.\n\nRear view, seen from behind: the back of the black hood with its broad rounded crown, plain folded cloth covering the whole head.\n\nPainted in full natural colour, rich but matte. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, F_EAST_NOT_PROFILE, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Revan/hood"
+ },
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Sion_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Sion",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a single dark leather pauldron on one shoulder and a separate black leather waist guard with small red marks, with empty transparent background between them. It is shown exactly as the game wears it, an empty garment that keeps its worn shape, laid out on an upright torso whose midline is the vertical centre line of the canvas. The waist guard is centred squarely on that midline at hip height. It is a level, left-right symmetrical band that spans the full width of the hips, its left and right ends reaching equally far from the centre line, so that it wraps both hips evenly on every body type, slim, broad or heavy. In the front view, a small central clasp sits exactly on the midline. In the rear view, seen from behind, a central seam sits exactly on the midline and the band covers both hips equally. The single pauldron rests out on the wearer's right shoulder: on the left side of the image in the front view, eyes toward the viewer, and on the right side of the image in the rear view. In side views the waist guard sits directly over the hips, in line with the middle of the torso. The torso above the waist guard is bare, shown as empty transparent background. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. Painted in full natural colour, rich but matte, with value and colour contrast carrying the silhouette against the ground. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_2",
+  "module": "partial",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Sion/apparel"
+ },
+ {
+  "id": "arteval_wgear_Accessories_backpacks_backpack_small_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_backpacks_backpack_small",
+  "prompt": "A RimWorld worn-apparel texture: a small plain canvas backpack, worn on the torso of an invisible adult pawn. Only the backpack and its straps are painted; everything else is transparent background, and the game draws the wearer underneath. The item sits at upper-torso height, in the lower-middle part of the canvas where the wearer's shoulders, chest and upper back are. The area above the shoulders, where the head and neck go, is completely clear. Front view, wearer facing the viewer: two shoulder straps start at the tops of the shoulders, below the neck, and run down the chest, while the bag sits behind the torso with only narrow edges of it showing at the sides. Side view, wearer facing right: the compact bag rests against the upper back on the left, its top below the neck, and one strap curves over the shoulder and down the front of the chest. Rear view, seen from behind: the whole bag is centred on the upper back between the shoulder blades, its closing flap below the neck, with both straps rising from it over the shoulders. The pack is small but chunky and the straps are broad, so the item reads clearly on the body at small size. Painted in neutral greyscale values only: pale near-white canvas with soft mid-grey shading and darker grey buckles and fittings, pure neutral grey throughout, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic, with broad matte painted value planes, soft visible brushstrokes that follow the folds of the canvas, and simplified detail. Soft painted edges; value contrast carries the silhouette. Soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Accessories/backpacks/backpack_small"
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Accessories_poncho_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_poncho",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a plain woven poncho draped over the shoulders, coarse cloth in soft folds, its lower edge uneven. It is shown exactly as the game wears it, an empty garment that keeps its worn shape. It is a loose, roomy poncho made of one broad piece of cloth that hangs free from gently sloping shoulders. In every view its sides fall in a nearly straight line that widens slightly all the way down to the uneven hem, forming a simple soft bell or trapezoid shape, with the hem as its widest part. The middle of the garment is as full and wide as the cloth above it or wider. Long, soft, near-vertical folds run from the shoulders down to the hem and give the cloth its weight and shape. The garment spans from the shoulders to the hips and is about three quarters as wide as it is tall, one compact closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the cloth pale and near-white with soft mid-grey shading in the folds, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value contrast carries the silhouette, soft light from the upper left, transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_sith_4",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/poncho/Apparel"
+ }
+]

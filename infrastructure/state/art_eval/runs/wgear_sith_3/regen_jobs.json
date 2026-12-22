@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_JediRevan_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_JediRevan",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: layered brown leather over pale grey robes, a steel collar, a dark belt. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, broad, barrel-shaped torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. The garment's sides run straight and full from the ribs down to the belt and on to the hips. The waist just above the belt is as wide as the chest, with the leather and robes hanging loose and roomy there, generously covering a heavy wearer. In the front, side and rear views alike, the flanks just above the belt are filled out to the garment's full width. The dark belt lies flat over the thick layers and spans that full width, level with the line of the sides. In the side view the back and belly edges stay full and gently rounded from the ribs to the belt. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in full natural colour, rich but matte. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_sith_3",
+  "module": "garment",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/JediRevan/apparel"
+ }
+]

@@ -1,0 +1,6 @@
+{
+ "subject": "weap_kotorionpistol_aratech",
+ "pick": "keep",
+ "ruling": "no drawn round passes the size gate",
+ "judge": "gpt_consult.py --kind art"
+}

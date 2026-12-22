@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Accessories_backpacks_Rebel_bedrollbackpack_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_backpacks_Rebel_bedrollbackpack",
+  "prompt": "A RimWorld worn-apparel texture of a backpack carried on the torso: a square canvas field pack with a rolled blanket strapped on top and a radio and aerial clipped to its side. It is shown exactly as the game wears it, in its worn shape, as if on an invisible human body. Only the pack, blanket roll, radio, aerial and shoulder straps are painted; the wearer's head, face and body are empty transparent background, and the game draws the wearer underneath.\n\nPlacement: this is a backpack at back height. The upper half of the picture is open transparent space where the wearer's head goes. The pack, blanket roll and straps sit in the lower half of the picture. The top of the blanket roll is at shoulder height, below the chin. The shoulder straps start at the tops of the shoulders and run down the chest. The pack body lies flat against the back, below the neck. The whole face and head area stays clear and open.\n\nFront view, wearer facing the viewer: two straps run from the shoulders straight down the chest, spaced wide at shoulder width. The pack is behind the body, so its sides and the radio show past the torso. The blanket roll is one continuous cylinder spanning shoulder to shoulder, passing behind the neck. A shallow notch in its top edge fits under the chin and neck, and the lower half of the roll runs unbroken from one end to the other.\n\nRear view, seen from behind: the full square pack rests on the upper and middle back, the whole blanket roll lies across its top just below the base of the head, and the back of the head is entirely open space above it.\n\nSide view, wearer facing picture-right: the pack and the end of the blanket roll stand out behind the back on the picture-left side of the torso, below the neck. One strap goes over the near shoulder and down the front of the chest. The face and head are fully open above.\n\nThe radio is clipped to one side of the pack, and its short thin aerial rises just past the shoulder, well out to the side of the head space.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds of the canvas and blanket, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_5",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Accessories/backpacks/Rebel/bedrollbackpack"
+ },
+ {
+  "id": "arteval_wgear_Accessories_backpacks_backpack_big_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_backpacks_backpack_big",
+  "prompt": "A RimWorld worn-apparel texture of a backpack: a large, broad, rounded hard-shelled field pack with a thin radio aerial and a rolled bedroll strapped below the shell. It is shown exactly as the game wears it, in its worn shape, fitted to an invisible torso. Only the pack, its straps, its aerial and its bedroll are painted; everything else is transparent background, and the game draws the wearer separately.\n\nPlacement in the canvas: the pack sits low. The top of the shell and the tops of the shoulder straps are at shoulder height, just below the middle of the canvas. The upper half of the canvas is clear transparent space where the wearer's head stands, well above the straps, crossed only by the thin aerial rising off to one side. The shell rests on the upper back, the straps pass over the shoulders and under the arms, and the bedroll sits lowest, near the hips. All three views use this same height.\n\nFront view, wearer facing the viewer: the pack is behind the torso. Two shoulder straps run from shoulder height down the chest and under the arms, the rounded edges of the shell show at both sides of the body, and the ends of the bedroll show low near the hips.\n\nSide view, wearer facing right: the rounded shell stands out to the left, resting against the upper back below the head. One strap curves over the shoulder and under the arm, and the bedroll is seen end-on below the shell, near the hip.\n\nRear view, seen from behind: the whole broad shell faces the viewer, centred on the upper back in the lower half of the canvas, with the bedroll strapped across beneath it near the hips and the aerial rising from one upper corner.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: FOOTPRINT, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_5",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Accessories/backpacks/backpack_big"
+ },
+ {
+  "id": "arteval_wgear_Accessories_backpacks_backpack_scorch_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_backpacks_backpack_scorch",
+  "prompt": "A RimWorld worn-apparel texture: a commando's hard backpack with a rigid back plate and two upright cylindrical canisters, worn on the torso. It is shown exactly as the game wears it, in its worn shape around an invisible torso. The shoulder straps pass over the shoulders, the chest strap crosses the upper chest, the waist belt wraps around the hips, and the pack rides on the upper and middle back. The top of the straps and canisters sits at shoulder height. The whole area above the shoulders, where the wearer's head goes, is empty transparent background, and everything that is the wearer's body is empty transparent background too; the game draws the wearer. The two canisters stand upright side by side, touching each other at the centre of the back plate, with the same spacing and height in every view. Rear view, seen from behind: the back plate with both canisters fully visible, together in its centre, between the two straps. Front view: the shoulder straps, chest strap and hip belt lie across the torso, and the canisters sit behind the wearer, showing only their paired cap tops close together at the centre of the shoulder line and any outer edges that reach past the body. Side view: one shoulder strap arches over the shoulder, the belt sits at the hip, and the plate and canisters project from the back, below head height. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface pure grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with visible brushstrokes that follow the folds and plates, uneven hand-laid tone, scuffs and scratches across the canisters and back plate, chipped and rubbed edges on the metal, frayed and creased webbing. Buckles, pads and canisters are flat, simple painted shapes with shallow bevels. Field-used equipment, realistic, with simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left, on a transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, F_INCONSISTENT, STYLE_OFF, WEARER_UNCOVERED, F_INCONSISTENT, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_5",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Accessories/backpacks/backpack_scorch"
+ }
+]

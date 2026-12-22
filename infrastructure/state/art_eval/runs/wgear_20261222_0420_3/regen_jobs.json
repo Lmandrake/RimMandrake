@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Accessories_bandolier_knife_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_bandolier_knife",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a leather bandolier from the shoulder to a wide belt with three sheathed throwing knives, nothing else. It is shown exactly as the game wears it, an empty garment that keeps its worn shape, fitted tightly to one compact torso from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height. The broad strap and the wide belt lie entirely within the smooth outline of that torso and hug its contour. The top of the strap ends in a short flat tab on the shoulder line close beside the neck, pressed flat against the shoulder and lying wholly inside the torso's outline. The whole upper strap follows the curve of the chest and shoulder in one smooth taut line, hugging the body right to its end; seen from the side, its end rests flat on top of the shoulder. The belt is cinched snugly to the waist, exactly as wide as the waist and narrower than the shoulders, standing out only by the thickness of the leather. Each of the belt's two ends turns back round the side of the body and finishes flush with the torso outline. The buckle is low and flat, set in from the edge of the body; seen from the side, it sits flush against the belly. The three sheathed knives lie flat against the leather, inside the torso's outline. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment stays between the shoulder line and the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: FOOTPRINT, FOOTPRINT, FOOTPRINT, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/bandolier_knife/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Accessories_bandolier_traveler_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_bandolier_traveler",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: one thin leather strap from the shoulder to the hip with a small soft satchel at its end, nothing else. It is shown exactly as the game wears it, an empty item that keeps its worn shape, wrapped around an invisible torso that is rounded at the shoulders and about three quarters as wide as it is tall from shoulders to hips. Everything that is a person is empty transparent background: head, neck, torso, arms, hands and legs are drawn by the game.\n\nThe top of the strap bends in one soft, broad leather curve that rests snugly on the shoulder. Its top end lies flat along the slope of the shoulder and finishes exactly at the edge of the torso silhouette, as if it carries on over the shoulder to the other side of the body. It hugs the shoulder line closely on every body shape, slim or wide. The strap then runs smooth and gently taut across the body to the satchel, which sits close against the hip.\n\nViews of the same item, matching in strap width, satchel shape and greys. Front view: the strap runs diagonally from the shoulder at screen right down to the satchel at the hip at screen left. Side view, in profile: the strap runs from the top of the shoulder down to the satchel resting at the hip. Rear view, seen from behind: the same thin strap crosses the back diagonally from the shoulder at screen left down to the same small soft satchel at the hip at screen right, drawn complete and clearly visible, showing the plain back of the strap and satchel.\n\nPainted in neutral greyscale values only, the leather pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes that follow the folds of the leather, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left, transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_MISSING, FOOTPRINT, F_MISSING, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/bandolier_traveler/Apparel"
+ }
+]

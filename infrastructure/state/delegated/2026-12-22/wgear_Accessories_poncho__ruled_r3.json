@@ -1,0 +1,23 @@
+{
+ "subject": "wgear_Accessories_poncho",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Accessories_poncho_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Accessories_poncho.json",
+ "pictures": {
+  "Fat_east.png": "596d802afa3f07c2ccd1dd7ab4fd89466f341954fe3494cb4bfd86ef128d5bc4",
+  "Fat_north.png": "19a1506cf41bd81f27c52f051695476411d543801ee46731b3eea8aaf965c054",
+  "Fat_south.png": "f21c34c5a5980d8d5634b45f5a805ceca501c394a586b18fdf2590d22e0f159d",
+  "Female_east.png": "3d3171463a4bfdec1345ac833606dc15d7d2e4556a1f99f25197bedd686e8863",
+  "Female_north.png": "fbced5a4d98ae2484ac638a546553b7b13a954bc7fb87800790d87fa4099a4c2",
+  "Female_south.png": "15fcc70e61e08b170d93b97ee736c0a70ceb7b017be9ea2930034c36ec41110b",
+  "Hulk_east.png": "de2341a79f6225254cf863c2cceea9791a33c0b718bfea483dc2a2d2887e633e",
+  "Hulk_north.png": "05b1e659bab7d15c092157edfb4bfb9a73262e6604d45242452de018773e336c",
+  "Hulk_south.png": "ef31733d14d0fb16d9949b8e80c7a3e7c22115d2e461be6158a96d92fa88f5d7",
+  "Male_east.png": "87c246fb44214b9219f0756076ce7ecacb9661152a4f5e7fea10f92586d00085",
+  "Male_north.png": "5558a946f3e5d31e987d3ad6acdf98fba8b4edc47a7ccd46b3284aee8a61e2ba",
+  "Male_south.png": "e550848c29283c63615fa7ff7d2ca07717747a70f11ae34558e7ec3017d622fa",
+  "Thin_east.png": "d3f503aacd42d58929c42fd09471d00fee335d8b7f2cf37380dbfb902a242ad9",
+  "Thin_north.png": "ed8daa5343661fbb640e3c55f7c8033e6518919355dbae635065a5ce3816647e",
+  "Thin_south.png": "aa4e3d7731af413bee89f81884b485d5b6263a640ea0a1647e8534d5448fa5cd"
+ }
+}

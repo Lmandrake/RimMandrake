@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Accessories_backpacks_backpack_big",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"It reads clearly as a simple heavy backpack, with an open front, matching shell and bedroll across views, and consistent aerial placement.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

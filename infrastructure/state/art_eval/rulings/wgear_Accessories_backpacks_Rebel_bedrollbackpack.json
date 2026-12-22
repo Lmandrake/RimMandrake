@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Accessories_backpacks_Rebel_bedrollbackpack",
+ "pick": "keep",
+ "ruling": "{\"pick\":\"keep\",\"why\":\"r1 shows the outer pocket facing forward, r2 shows bedroll spirals in the wrong view, and r3 visibly cuts the continuous bedroll into two disconnected stubs.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

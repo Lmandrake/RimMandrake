@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 21.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39316300000000004
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Capes_Nihilus",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "8cb8322cdbe1f737092447c14284467184aaa489f81753a5ab591c76c929952c",
+  "east.png": "a56ec0b745ddbaf82b832732a684adb607637ad58f9f4c5e40253aa0d1d68756",
+  "north.png": "84acfa024ca6672ec821c34fbc5ddee778075bd1670c38ccfe3961863cdf9e94",
+  "assembled_1.png": "b2e0e58f78b89c6e670e7a001add3695efbc16d464b1952f1629844ecd0808cc",
+  "facings.png": "a2ed2227ccf5c4c2245ab34509edd0bf5aaa1be122201c99469f1ef03c26a80e"
+ },
+ "source_sha256": {
+  "south": "8cb8322cdbe1f737092447c14284467184aaa489f81753a5ab591c76c929952c",
+  "east": "a56ec0b745ddbaf82b832732a684adb607637ad58f9f4c5e40253aa0d1d68756",
+  "north": "84acfa024ca6672ec821c34fbc5ddee778075bd1670c38ccfe3961863cdf9e94",
+  "assembled_1": "b2e0e58f78b89c6e670e7a001add3695efbc16d464b1952f1629844ecd0808cc"
+ }
+}

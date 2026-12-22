@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39324899999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 44.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Mask",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'F_SIZE_JUMP']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "ef91ee4f906ae516dc3491cdfcecf5c2ee10656d5672082252869aa3ca19bc6a",
+  "east.png": "c8c192eb9b0ca34b6d61184ae5a9d93f27c947def995ca78b5c7bae63bc4e661",
+  "north.png": "e26c4ab904ddb3d82ce9cdc255b9ec07099f514ed91355a29b0beaa9bf0acbe4",
+  "assembled_1.png": "019212c8da0016a5279f743d05522b0c3578d13463abfb7622ebbccd1f141b33",
+  "facings.png": "78ecb0ff4cb2863cdbca7990a9c92c5f53913a131f992db436d304fdbb15da5f"
+ },
+ "source_sha256": {
+  "south": "ef91ee4f906ae516dc3491cdfcecf5c2ee10656d5672082252869aa3ca19bc6a",
+  "east": "c8c192eb9b0ca34b6d61184ae5a9d93f27c947def995ca78b5c7bae63bc4e661",
+  "north": "e26c4ab904ddb3d82ce9cdc255b9ec07099f514ed91355a29b0beaa9bf0acbe4",
+  "assembled_1": "019212c8da0016a5279f743d05522b0c3578d13463abfb7622ebbccd1f141b33"
+ }
+}

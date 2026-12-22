@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Accessories_poncho",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its consistent, loose silhouette and continuous broad hem read clearly as a body-hiding poncho at RimWorld size, improving on the old set despite the diagonal folds.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

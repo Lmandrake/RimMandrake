@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Nihilus_mask_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Nihilus_mask",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a black hood round a bone-white skull-like mask with black eye sockets and thin dark red streaks. It is shown exactly as the game wears it, in its full worn shape as if fitted on an invisible head. The headgear alone is painted, surrounded by empty transparent background. The mask is one continuous, fully opaque face plate filling the hood's face opening. Both eye sockets are deep hollows painted in opaque, solid near-black, each one a complete dark surface from rim to rim and part of the mask itself. In the front view the two sockets are equally solid and black, matching the solid black eye socket in the side view. The bone-white mask stands out sharply in value against the black sockets and black hood. Painted in full natural colour, rich but matte. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0420_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Nihilus/mask"
+ }
+]

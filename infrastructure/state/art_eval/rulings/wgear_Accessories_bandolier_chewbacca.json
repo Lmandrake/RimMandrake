@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Accessories_bandolier_chewbacca",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Its broad ammunition strap and matching satchel read clearly as a heavy bandolier across all three views, improving on the old art despite the oversized shoulder loop.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4010132
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 13.0
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_suspenders_engi",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "cab6f719e45eab61d0877a10b6646ac781c54d22d05a1f74b7e6ee2365f557a5",
+  "east.png": "650c09a4a3e2b6e7298a22f10b0683dfd3c480e37f9278d6619da4183eec40db",
+  "north.png": "4d1fe741a960f83b43cf4cc95f6924638e517a1a21a27f21837041ab176468c1",
+  "assembled_1.png": "65b452a50f3872c92c431b7fb7f621e0bba25c3c4f1f092984c54683ef76adcb",
+  "facings.png": "274d7959125eb13a3b6f4960c0a75157850b8bfe6bf758208fab4396248031bd"
+ },
+ "source_sha256": {
+  "south": "cab6f719e45eab61d0877a10b6646ac781c54d22d05a1f74b7e6ee2365f557a5",
+  "east": "650c09a4a3e2b6e7298a22f10b0683dfd3c480e37f9278d6619da4183eec40db",
+  "north": "4d1fe741a960f83b43cf4cc95f6924638e517a1a21a27f21837041ab176468c1",
+  "assembled_1": "65b452a50f3872c92c431b7fb7f621e0bba25c3c4f1f092984c54683ef76adcb"
+ }
+}

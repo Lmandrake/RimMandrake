@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_weap_kotorsonpistol_dashade_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorsonpistol_dashade",
+  "prompt": "A RimWorld weapon sprite: a sonic pistol with a slim, straight body and barrel lying exactly horizontal, and a round dish-shaped sound emitter at the muzzle. The pistol has a cranked shape formed by its grip, which bends down from the rear of the body and hangs below it at the left end. From the top of the grip, the body and barrel run dead straight and level to the emitter dish at the right. The barrel, its top edge and a blue inlay along its side run perfectly parallel to the bottom edge of the canvas. The centre of the emitter dish sits at exactly the same height as the centre of the rear of the body, so the pistol aims straight ahead to the right. Finished in grey steel and dark steel blue. The whole weapon alone, seen exactly from its side, with its muzzle pointing to the right edge of the canvas and its grip at the left. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0420_5",
+  "module": "ranged",
+  "target_texpath": "kotorsonpistol_dashade"
+ },
+ {
+  "id": "arteval_weap_kotorsonpistol_arkanian_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorsonpistol_arkanian",
+  "prompt": "A RimWorld weapon sprite: a sonic pistol with a slim cranked body rising from the grip to a round dish-shaped sound emitter at the muzzle, finished in grey steel and dark rust red. The whole weapon alone, seen exactly from its side, with the muzzle pointing to the right edge of the canvas and the grip at the left. The pistol lies exactly level, aimed straight at the horizon: one straight horizontal axis runs from the back of the upper body through the barrel to the centre of the round emitter. The barrel's top and bottom edges are horizontal, parallel to the top and bottom of the canvas, and the emitter end sits at the same height as the rear of the barrel. The dish rim stands perfectly vertical at the far right end, facing straight right. The cranked shape comes from the grip and rear body stepping down below the level barrel. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges with value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0420_5",
+  "module": "ranged",
+  "target_texpath": "kotorsonpistol_arkanian"
+ }
+]

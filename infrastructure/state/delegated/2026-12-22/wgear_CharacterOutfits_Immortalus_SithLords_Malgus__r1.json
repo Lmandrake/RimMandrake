@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40134220000000004
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Malgus",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5a54fbe84aedd76aa354be88dd9251187f401ac4f68e667fe3b0e64f2f3c94ef",
+  "east.png": "4a05c9cc116c1da660cb2d518d994bcda1fc641d471c7d66477468b4d7ca7260",
+  "north.png": "de3449e5d283d1ce53a70f253de05acb7cf98b64273288743422b0d494c6142f",
+  "assembled_1.png": "13a828b36c378a8ffca0919f859b4fa687224fc508964a9704fc12aa69d6f648",
+  "facings.png": "223c3c428dd03e6e7c49869dedad359aa1a0bdae0884f37a6a809f16b9485a0c"
+ },
+ "source_sha256": {
+  "south": "5a54fbe84aedd76aa354be88dd9251187f401ac4f68e667fe3b0e64f2f3c94ef",
+  "east": "4a05c9cc116c1da660cb2d518d994bcda1fc641d471c7d66477468b4d7ca7260",
+  "north": "de3449e5d283d1ce53a70f253de05acb7cf98b64273288743422b0d494c6142f",
+  "assembled_1": "13a828b36c378a8ffca0919f859b4fa687224fc508964a9704fc12aa69d6f648"
+ }
+}

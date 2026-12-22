@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Bastila_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Bastila",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a fitted pale tunic with broad darker side panels, a heavy sculpted belt and long narrow cloth tails. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, full-bodied torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its outline one simple smooth closed shape. The tunic's flanks run straight and full from the armpits down into the belt and on to the hips, so the waist just above the belt is as wide as the chest, on the front view, the rear view and the side view alike. The side view is deep and full through the belly and lower back right down to the belt. The darker side panels are broad and continue at full width down to the top edge of the belt, filling both lower corners of the torso with solid cloth. The heavy belt spans that same full width from edge to edge. The snug, tailored look comes from the painted seams, panel shapes and folds inside the silhouette. The long narrow cloth tails hang from the belt, lying flat within the shape of the garment. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0354_3",
+  "module": "garment",
+  "target_texpath": "SWApparel/CharacterOutfits/Bastila/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Accessories_bandolier_chewbacca_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_bandolier_chewbacca",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: one long broad bandolier of linked metal cartridge boxes running from the wearer's left shoulder to the right hip, with a leather satchel at its lower end as the only other element. It is shown exactly as the game wears it, an empty garment that keeps its worn shape, fitted closely to a torso and held entirely within the area from the shoulder line to the hips. The strap is broad and the cartridge boxes are chunky, so the bandolier reads boldly at small size. The top of the strap is seated low and snug on the left shoulder and continues over it to the back, fitting within the shoulder line on broad and slim bodies alike.\n\nFront view, seen from the front: the upper end of the bandolier lies flat on the left shoulder and finishes level with the shoulder line, tucked in beside the neck, its solid outer face toward the viewer. The band crosses the chest diagonally to the satchel at the right hip.\n\nSide view, facing right: a narrow, flat loop, close to the body. The front run of cartridge boxes rests against the chest line all the way from shoulder to hip, a gently curved, nearly straight line that hugs the chest contour.\n\nRear view, seen from behind: the same band lies flat across the back, running diagonally from the left shoulder to the right hip, seated within the shoulder line.\n\nEverything that is a person is empty transparent background: head, neck, torso, arms, hands and legs are drawn by the game. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: FOOTPRINT, FOOTPRINT, FOOTPRINT, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0354_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/bandolier_chewbacca/Apparel"
+ }
+]
