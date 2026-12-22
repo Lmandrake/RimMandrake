@@ -256,7 +256,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Send only surviving items to the user, mark items an agent cannot judge as such, and include one line stating what was caught. If the user's first comment catches something an agent could have seen, the material was not ready.
 - No agent composes a review-sheet page by hand, yet an agent still reads every generated page.
 - Scope: every artifact, sheet, save, image, card, or report presented to the user.
-- Enforced by: `src/RimMandrake/Utils/art/prereview.py` (`serve_gated.py`, `review_queue.py` and `sheet_to_artifact.py` run it and refuse any sheet without a complete `<stem>.prereview.json`).
+- Enforced by: `src/RimMandrake/Utils/art/prereview.py` (`src/RimMandrake/Utils/art/serve_gated.py`, `src/RimMandrake/Utils/art/review_queue.py` and `src/RimMandrake/Utils/art/sheet_to_artifact.py` run it and refuse any sheet without a complete `<stem>.prereview.json`).
 - Root line: `CLAUDE.md` §Nothing reaches the user unread.
 
 ## Options he must LOOK at ship as a savegame
