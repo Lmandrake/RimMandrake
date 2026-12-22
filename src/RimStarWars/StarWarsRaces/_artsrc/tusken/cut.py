@@ -5,7 +5,7 @@
 
 Every body and head lands on the vanilla pawn canvas (512 px = 1.5 cells) over the vanilla body it must hide (ref: van/, exported
 from the game). Cloth is divided by its own light colour, so the def's dye paints it back; the mask (red) holds the cloth only."""
-import sys
+import argparse
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -178,7 +178,9 @@ def things(w):
 
 
 if __name__ == "__main__":
-    w = Path(sys.argv[1]); only = sys.argv[3] if len(sys.argv) > 3 else None
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("work", type=Path); ap.add_argument("--only", help="one pawn sheet, by its name in gen/")
+    a = ap.parse_args(); w, only = a.work, a.only
     jobs = sorted(p.stem for p in (w / "gen").glob("*.png") if p.stem.split("_")[0] in ("head", "body", "war", "robe", "shroud") and (not only or p.stem == only))
     with ProcessPoolExecutor(8) as ex:
         fs = [ex.submit(pawn, w, j) for j in jobs] + ([] if only else [ex.submit(things, w)])

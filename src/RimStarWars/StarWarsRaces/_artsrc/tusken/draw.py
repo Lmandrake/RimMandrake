@@ -6,7 +6,7 @@
 
 The work dir holds ref/ (made by --refs) and gen/ (the raw sheets). cut.py makes the game textures from gen/.
 Look: film canon (design/RimStarWars/canon_references/tusken_raider), painted like our beasts, no drawn outline."""
-import concurrent.futures as cf, os, subprocess, sys
+import argparse, concurrent.futures as cf, os, subprocess, sys
 from pathlib import Path
 from PIL import Image
 
@@ -143,8 +143,11 @@ def draw(w, job, tries=3):
 
 
 if __name__ == "__main__":
-    w = Path(sys.argv[1]); a = sys.argv[2:]
-    if a == ["--list"]: print(*JOBS, *W); sys.exit()
-    if a == ["--refs"]: refs(w); sys.exit()
+    ap = argparse.ArgumentParser(description="Draw the Tusken sheets that cut.py cuts; a sheet that exists is kept.")
+    ap.add_argument("work", type=Path); ap.add_argument("jobs", nargs="*", metavar="job", help="see --list")
+    ap.add_argument("--list", action="store_true", help="print the job names"); ap.add_argument("--refs", action="store_true", help="make the reference pictures in <work>/ref")
+    a = ap.parse_args()
+    if a.list: print(*JOBS, *W); sys.exit()
+    if a.refs: refs(a.work); sys.exit()
     with cf.ThreadPoolExecutor(6) as ex:
-        for j, s in ex.map(lambda j: draw(w, j), a): print(j, s, flush=True)
+        for j, s in ex.map(lambda j: draw(a.work, j), a.jobs): print(j, s, flush=True)

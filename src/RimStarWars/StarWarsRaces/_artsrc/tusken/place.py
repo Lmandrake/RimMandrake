@@ -4,7 +4,7 @@
 stage: into Races and Armoury Textures of this clone directly (for a live look); install: the committed picture is put back
 first, then the same files go in through the art ledger, so it records what each one replaced; cast: the copies that the Deep
 Desert Tribes mod carries."""
-import shutil, subprocess, sys
+import argparse, shutil, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[5]; V = ("south", "east", "north"); B = ("Male", "Female", "Thin", "Fat", "Hulk")
 LOOK = ["Head_MaleA", "Head_MaleB", "Head_Female", "Head_Child", "Body_Child", "Body_Baby"] + ["Wraps_" + b for b in B] + ["Shroud_" + b for b in B[1:]]
@@ -50,10 +50,12 @@ def install(m, tex, mod, why):
 
 
 if __name__ == "__main__":
-    tex = Path(sys.argv[1]) / "tex"; act = sys.argv[2]
-    if act == "cast":
-        copy(CAST, tex, Path(sys.argv[3]) / "Textures")
-    elif act == "stage":
-        copy(RACES, tex, ROOT / "src/RimStarWars/StarWarsRaces/Textures"); copy(ARMOURY, tex, ROOT / "src/RimStarWars/Armoury/Textures")
-    elif act == "install":
-        install(RACES, tex, "StarWarsRaces", "delegated: art " + sys.argv[3]); install(ARMOURY, tex, "Armoury", "delegated: art " + sys.argv[3])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("work", type=Path); ap.add_argument("act", choices=("stage", "install", "cast")); ap.add_argument("target", nargs="?", help="the verdict file, or the CastTusken dir")
+    a = ap.parse_args(); tex = a.work / "tex"
+    if a.act != "stage" and not a.target: ap.error(f"{a.act} needs its target")
+    if a.act == "cast":
+        copy(CAST, tex, Path(a.target) / "Textures")
+    for m, mod in ((RACES, "StarWarsRaces"), (ARMOURY, "Armoury")):
+        if a.act == "stage": copy(m, tex, ROOT / "src/RimStarWars" / mod / "Textures")
+        elif a.act == "install": install(m, tex, mod, "delegated: art " + a.target)
