@@ -1,0 +1,300 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3",
+ "subject": "Ignition fire kinds r1",
+ "verdicts": [
+  {
+   "picture": "frames/oil (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Dark red to deep orange, rolling billows with sooty black caps, painted, with soft torn edges. Heavier and darker than ember, and the soot tells the two apart. The four frames keep one root and one brightness.",
+   "weak": [
+    "FireC is a low, wide dome: about 90-110 px lower than the other three and about 55 px wider, with black bands across it. It looks like a loaf, and the fire squats for a beat.",
+    "The sooty tips disappear on tar and on night soil, so there the fire is only its red body.",
+    "The dimmest of the new sets at 8 px on tar and night soil, though still visible."
+   ]
+  },
+  {
+   "picture": "frames/gas (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "A clean blue jet with a pale core and a sharp point, no smoke. The only single narrow spike among the nine, so shape alone tells it apart.",
+   "weak": [
+    "FireC is a fat teardrop, the least narrow of the four.",
+    "FireD's body is about a third thinner than the others (115 px against 163-177 px at mid height) and it leans left where FireB leans right, so the jet pulses.",
+    "The smallest area of the new sets; a very small one is the thinnest mark, faintest in FireD, though still visible on all grounds.",
+    "Very symmetrical, with a dark navy edge on light ground; it verges on a solid cone."
+   ]
+  },
+  {
+   "picture": "frames/electrical (set)",
+   "facing": "none",
+   "verdict": "REDO",
+   "notes": "The content is right: white-blue arcs, sparks, a little dirty orange flame at the base, and it is told apart from all other kinds. The rendering and FireD are not.",
+   "violated": "WO.style; WO.one_flame",
+   "quote": "painted, soft torn edges, no thick outline | same root place, width, brightness and kind of shape",
+   "seen": "All four frames: each arc is a smooth white tube of nearly even width inside an even, solid blue band, with round white dots for sparks. It looks like a neon sign beside the painted flames; on sand and ice the blue band is a thick outline. FireD: one tall mast with a closed loop that reads as a glowing letter b, 369 px wide, where A, B and C are three-armed fans 460-483 px wide.",
+   "redo_brief": "Redraw the four electrical frames and rebuild both strips. Keep the white-blue colour, the wide fan of arcs and the small dirty orange flame at the base. Paint each arc as a broken, tapering bolt with ragged edges and uneven brightness, thick near the root and thread-thin at the tip. Let the blue glow fade straight into nothing, with no even solid blue band beside the white. Make the sparks short torn streaks, not round dots. Close no loop in any frame. Make FireD a wide fan like A, B and C, with the same root and about the same width (460-480 px of 512).",
+   "failing_frames": [
+    "FireA",
+    "FireB",
+    "FireC",
+    "FireD (worst; also breaks one_flame)",
+    "FireAnimated",
+    "FireSpew_A"
+   ],
+   "weak": [
+    "At play zoom the fan of arcs looks a little like a blue plant.",
+    "Preserve: the orange foot, which also separates it from gas at small size, and the strong contrast on dark ground."
+   ]
+  },
+  {
+   "picture": "frames/strange (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Acid green, uneven, spitting globs, painted with a soft edge. The brightest of the new sets when very small, and the ragged crown with loose drops is a shape no other kind has.",
+   "weak": [
+    "The flying globs are glossy teardrops with a rim and a highlight, the most cartoon-like part of the set.",
+    "The globs' tails point up and away from the fire, so they look as if they fall back into it and not as if they are spat out.",
+    "The mass sits to the left with a steep left wall, so a patch of these fires looks like a row of wedges.",
+    "The big glob in FireC jumps in and out at a frame swap."
+   ]
+  },
+  {
+   "picture": "frames/exotic (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Violet to white, smooth, eerie, and unlike any natural flame: a twisted closed shape no other kind has. The steadiest of the five from frame to frame.",
+   "weak": [
+    "It is a double helix in a purple capsule: at play zoom it looks like a lantern or a DNA strand, and at 8-12 px a plain purple oval, more an object than a fire.",
+    "The holes between the strands are filled with a nearly even purple.",
+    "It stands on a point, so it seems to hover over what it burns; small ragged dark stubs show at that point on light ground."
+   ]
+  }
+ ],
+ "set_verdicts": {
+  "oil": "KEEP",
+  "gas": "KEEP",
+  "electrical": "REDO",
+  "strange": "KEEP",
+  "exotic": "KEEP"
+ },
+ "distinctness": "The nine kinds are told apart at play zoom. The weakest point is the orange family among the chosen sets: at 8-12 px brushfire, blaze and tongues are nearly the same small orange mark, and tongues is the faintest on sand. Among the new sets the closest pair is gas and electrical, which share blue and differ by shape (one spike against a fan with an orange foot).",
+ "not_seen": "No picture from the running game and no motion: the flicker was judged from the frames and six stills of flicker.gif. The strips' additive look was simulated on a flat dark ground. Very small fires were judged from enlarged crops of the play-zoom rows of the comparison picture and from my own reductions to 8 and 12 px.",
+ "proposals": [
+  "Oil: raise FireC's crown to nearer the height of the other three.",
+  "Gas: give FireC a narrower body and FireD a slightly wider one.",
+  "Strange: turn the glob tails back towards the fire and break up their glossy rim.",
+  "Exotic: widen the foot a little so the flame sits on what it burns."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REDRAW_FIRE_LESS_CARTOONISH_IN_IGNITION",
+  "family": "art_judge_brief",
+  "sha": "8aa9df3a59ebee31e54400579d8442dcbf7331bdf3f7f7b8d00a132eb7293a1a",
+  "passed": [
+   {
+    "clause": "WO.oil",
+    "evidence": [
+     "frames/oil/FireA.png",
+     "frames/oil/FireB.png",
+     "frames/oil/FireC.png",
+     "frames/oil/FireD.png",
+     "frames/oil/FireAnimated.png",
+     "frames/oil/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.gas",
+    "evidence": [
+     "frames/gas/FireA.png",
+     "frames/gas/FireB.png",
+     "frames/gas/FireC.png",
+     "frames/gas/FireD.png",
+     "frames/gas/FireAnimated.png",
+     "frames/gas/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.electrical",
+    "evidence": [
+     "frames/electrical/FireA.png",
+     "frames/electrical/FireB.png",
+     "frames/electrical/FireC.png",
+     "frames/electrical/FireD.png",
+     "frames/electrical/FireAnimated.png",
+     "frames/electrical/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.strange",
+    "evidence": [
+     "frames/strange/FireA.png",
+     "frames/strange/FireB.png",
+     "frames/strange/FireC.png",
+     "frames/strange/FireD.png",
+     "frames/strange/FireAnimated.png",
+     "frames/strange/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.exotic",
+    "evidence": [
+     "frames/exotic/FireA.png",
+     "frames/exotic/FireB.png",
+     "frames/exotic/FireC.png",
+     "frames/exotic/FireD.png",
+     "frames/exotic/FireAnimated.png",
+     "frames/exotic/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.apart",
+    "evidence": [
+     "nine_kinds_of_fire.png"
+    ]
+   },
+   {
+    "clause": "WO.small",
+    "evidence": [
+     "nine_kinds_of_fire.png"
+    ]
+   },
+   {
+    "clause": "WO.alpha",
+    "evidence": [
+     "frames/oil/FireA.png",
+     "frames/oil/FireB.png",
+     "frames/oil/FireC.png",
+     "frames/oil/FireD.png",
+     "frames/oil/FireAnimated.png",
+     "frames/oil/FireSpew_A.png",
+     "frames/gas/FireA.png",
+     "frames/gas/FireB.png",
+     "frames/gas/FireC.png",
+     "frames/gas/FireD.png",
+     "frames/gas/FireAnimated.png",
+     "frames/gas/FireSpew_A.png",
+     "frames/electrical/FireA.png",
+     "frames/electrical/FireB.png",
+     "frames/electrical/FireC.png",
+     "frames/electrical/FireD.png",
+     "frames/electrical/FireAnimated.png",
+     "frames/electrical/FireSpew_A.png",
+     "frames/strange/FireA.png",
+     "frames/strange/FireB.png",
+     "frames/strange/FireC.png",
+     "frames/strange/FireD.png",
+     "frames/strange/FireAnimated.png",
+     "frames/strange/FireSpew_A.png",
+     "frames/exotic/FireA.png",
+     "frames/exotic/FireB.png",
+     "frames/exotic/FireC.png",
+     "frames/exotic/FireD.png",
+     "frames/exotic/FireAnimated.png",
+     "frames/exotic/FireSpew_A.png",
+     "src/strips.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "WO.style",
+    "criterion_hash": "b8ae177964f1eb42",
+    "evidence": [
+     "frames/electrical/FireA.png",
+     "frames/electrical/FireB.png",
+     "frames/electrical/FireC.png",
+     "frames/electrical/FireD.png",
+     "frames/electrical/FireAnimated.png",
+     "frames/electrical/FireSpew_A.png",
+     "nine_kinds_of_fire.png",
+     "src/new_frames.png"
+    ],
+    "observed": "Set electrical only. In all four frames and both strips the arcs are smooth white tubes of nearly even width inside an even, solid blue band, with round white dots for sparks. Beside the painted flames this looks like a neon sign or cartoon lightning, and on sand and ice the blue band is a thick outline. The other four new sets are painted with torn, soft edges and meet this clause.",
+    "would_pass": "Every electrical arc tapers and breaks up with ragged edges and uneven brightness, the blue glow fades to nothing without an even band beside the white, and sparks are short streaks.",
+    "smallest_fix": {
+     "what": "Redraw the four electrical frames and rebuild both strips. Keep the white-blue colour, the wide fan of arcs and the small dirty orange flame at the base. Paint each arc as a broken, tapering bolt with ragged edges and uneven brightness, thick near the root and thread-thin at the tip. Let the blue glow fade straight into nothing, with no even solid blue band beside the white. Make the sparks short torn streaks, not round dots. Close no loop in any frame. Make FireD a wide fan like A, B and C, with the same root and about the same width (460-480 px of 512).",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The owner chose the four painted sets because the game's own fire looked cartoonish, so a neon-like set beside them brings that fault back.",
+    "new_since": "first"
+   },
+   {
+    "clause": "WO.one_flame",
+    "criterion_hash": "c02903a7ef494b95",
+    "evidence": [
+     "frames/electrical/FireA.png",
+     "frames/electrical/FireB.png",
+     "frames/electrical/FireC.png",
+     "frames/electrical/FireD.png",
+     "frames/electrical/FireAnimated.png",
+     "flicker.gif",
+     "src/new_frames.png"
+    ],
+    "observed": "Set electrical only. FireA, FireB and FireC are wide three-armed fans, 460 to 483 px across. FireD is a single tall mast with one big closed loop, 369 px across, that reads as a glowing letter b. When D comes up the fire turns into a different object. The other four new sets keep one root, brightness and kind of shape.",
+    "would_pass": "FireD is a wide fan of several arcs from the same root as FireA, FireB and FireC, about 460 to 480 px across, with no closed loop.",
+    "smallest_fix": {
+     "what": "Redraw FireD as a wide fan of three or more broken arcs on the same root as A, B and C, about 460 to 480 px wide, with no closed loop; then rebuild FireAnimated.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The game swaps the frames four times a second, so one frame of another shape is seen as a jump and not as a flicker.",
+    "new_since": "first"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "frames/oil/FireA.png",
+    "frames/oil/FireB.png",
+    "frames/oil/FireC.png",
+    "frames/oil/FireD.png",
+    "frames/oil/FireAnimated.png",
+    "frames/oil/FireSpew_A.png",
+    "frames/gas/FireA.png",
+    "frames/gas/FireB.png",
+    "frames/gas/FireC.png",
+    "frames/gas/FireD.png",
+    "frames/gas/FireAnimated.png",
+    "frames/gas/FireSpew_A.png",
+    "frames/electrical/FireA.png",
+    "frames/electrical/FireB.png",
+    "frames/electrical/FireC.png",
+    "frames/electrical/FireD.png",
+    "frames/electrical/FireAnimated.png",
+    "frames/electrical/FireSpew_A.png",
+    "frames/strange/FireA.png",
+    "frames/strange/FireB.png",
+    "frames/strange/FireC.png",
+    "frames/strange/FireD.png",
+    "frames/strange/FireAnimated.png",
+    "frames/strange/FireSpew_A.png",
+    "frames/exotic/FireA.png",
+    "frames/exotic/FireB.png",
+    "frames/exotic/FireC.png",
+    "frames/exotic/FireD.png",
+    "frames/exotic/FireAnimated.png",
+    "frames/exotic/FireSpew_A.png",
+    "nine_kinds_of_fire.png",
+    "flicker.gif",
+    "src/new_frames.png",
+    "src/strips.png"
+   ],
+   "criteria": {
+    "WO.style": "the five new sets match the four chosen sets (`brushfire`, `blaze`, `tongues`, `ember`) in style: painted, soft torn edges, no thick outline, no flat colour bands. The owner found RimWorld's own fire too cartoonish.",
+    "WO.oil": "burning crude oil and tar. Dark red to deep orange, heavy, slow, rolling, sooty black tips.",
+    "WO.gas": "burning propane and similar gas. A clean blue jet with a pale core, narrow and sharp, no smoke.",
+    "WO.electrical": "burning droids, batteries, machines. White-blue sparks and arcs with a little dirty orange flame at the base.",
+    "WO.strange": "volatile alien fuel, plasma, explosive fungus. Acid green, uneven, spitting.",
+    "WO.exotic": "burning ultra-advanced alien technology. Violet to white, eerie, smooth, unlike any natural flame.",
+    "WO.one_flame": "the game swaps frames A, B, C, D in a jumbled order, 4 times a second. The four must read as one flickering fire: same root place, width, brightness and kind of shape.",
+    "WO.apart": "the nine kinds are told apart by shape as well as by colour, on dark and light ground, at play zoom.",
+    "WO.small": "a very small fire (8 to 12 screen pixels) is still easy to notice, on dark and light ground.",
+    "WO.alpha": "real alpha, no box, no cut edge. `FireSpew_A.png` is five 256 px cells whose tips point right; `FireAnimated.png` is four 256 px cells."
+   },
+   "root": "/mnt/d/ClaudeWork/art/ignition-fire-kinds-2026-12-22/"
+  }
+ }
+}

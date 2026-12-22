@@ -1,0 +1,222 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3",
+ "subject": "Ignition fire kinds r2 (check of the electrical repair)",
+ "repairs": {
+  "electrical WO.style": "MET. The arcs are now ragged bolts that are thick at the root, uneven in brightness, and end in thread-thin forks. The blue glow has torn, flame-like edges and fades out on dark and on light ground; the even band beside the white is gone. The orange sparks are short streaks. In the nine-kind sheet the set sits with the painted flames and no longer looks like a neon sign.",
+  "electrical WO.one_flame": "MET. FireD is now a five-armed fan like A, B and C, with no closed loop. Widths are 463, 444, 472 and 443 px (alpha over 40 of 255), the foot is centred within 12 px in all four, and the base line is within 1 px."
+ },
+ "verdicts": [
+  {
+   "picture": "frames/electrical (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Both r1 refusals are met, and the redraw broke nothing it was checked for. White-blue arcs and sparks over a small orange flame (WO.electrical). A wide forked fan with an orange foot against gas's single solid spike, told apart on all five grounds at play zoom, still at 8 and 12 px (WO.apart). The 8 and 12 px marks are easy to see on every ground (WO.small). Real alpha, zero alpha on every frame and strip-cell border, four and five 256 px cells, spew tips point right (WO.alpha).",
+   "weak": [
+    "FireC is the biggest and brightest frame: its outer arms stand almost as high as the middle one, and its total light is about 30% above FireD's, so the fire swells a little when C comes up.",
+    "On sand and ice the white cores fade at play zoom and the fan becomes a soft blue shape that looks a little like a plant or coral. At 8 to 12 px on those grounds it is among the paler marks, though still clear.",
+    "The arms of B, C and D curve in smooth S-bends, more like tendrils than jagged lightning; A is the most natural.",
+    "The orange is a clean bright orange, not very dirty, and the smallest blue sparks are still tiny ovals with a dark rim on light ground.",
+    "A faint blue glow lies under the foot and shows on light ground."
+   ]
+  }
+ ],
+ "set_verdicts": {
+  "oil": "KEEP",
+  "gas": "KEEP",
+  "electrical": "KEEP",
+  "strange": "KEEP",
+  "exotic": "KEEP"
+ },
+ "not_seen": "Only the electrical set was judged again. The other four sets keep their r1 KEEP: their files are dated before the r1 verdict, and their r1 weak points stand. No picture from the running game and no motion: the flicker was judged from the four frames and from the first eight stills of flicker.gif. Very small fires were judged from the play-zoom rows enlarged with nearest-neighbour.",
+ "proposals": [
+  "Electrical: lower FireC's two outer arms a little and dim it slightly, so its size and light match A, B and D."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REDRAW_FIRE_LESS_CARTOONISH_IN_IGNITION",
+  "family": "art_judge_brief",
+  "sha": "8e79e99b1a3f627f22315639b182fc346889e262e2968c0494e3fb38e26ef5b4",
+  "passed": [
+   {
+    "clause": "WO.style",
+    "evidence": [
+     "frames/electrical/FireA.png",
+     "frames/electrical/FireB.png",
+     "frames/electrical/FireC.png",
+     "frames/electrical/FireD.png",
+     "frames/electrical/FireAnimated.png",
+     "frames/electrical/FireSpew_A.png",
+     "nine_kinds_of_fire.png",
+     "src/new_frames.png"
+    ]
+   },
+   {
+    "clause": "WO.oil",
+    "evidence": [
+     "frames/oil/FireA.png",
+     "frames/oil/FireB.png",
+     "frames/oil/FireC.png",
+     "frames/oil/FireD.png",
+     "frames/oil/FireAnimated.png",
+     "frames/oil/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.gas",
+    "evidence": [
+     "frames/gas/FireA.png",
+     "frames/gas/FireB.png",
+     "frames/gas/FireC.png",
+     "frames/gas/FireD.png",
+     "frames/gas/FireAnimated.png",
+     "frames/gas/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.electrical",
+    "evidence": [
+     "frames/electrical/FireA.png",
+     "frames/electrical/FireB.png",
+     "frames/electrical/FireC.png",
+     "frames/electrical/FireD.png",
+     "frames/electrical/FireAnimated.png",
+     "frames/electrical/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.strange",
+    "evidence": [
+     "frames/strange/FireA.png",
+     "frames/strange/FireB.png",
+     "frames/strange/FireC.png",
+     "frames/strange/FireD.png",
+     "frames/strange/FireAnimated.png",
+     "frames/strange/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.exotic",
+    "evidence": [
+     "frames/exotic/FireA.png",
+     "frames/exotic/FireB.png",
+     "frames/exotic/FireC.png",
+     "frames/exotic/FireD.png",
+     "frames/exotic/FireAnimated.png",
+     "frames/exotic/FireSpew_A.png"
+    ]
+   },
+   {
+    "clause": "WO.one_flame",
+    "evidence": [
+     "frames/electrical/FireA.png",
+     "frames/electrical/FireB.png",
+     "frames/electrical/FireC.png",
+     "frames/electrical/FireD.png",
+     "frames/electrical/FireAnimated.png",
+     "flicker.gif",
+     "src/new_frames.png"
+    ]
+   },
+   {
+    "clause": "WO.apart",
+    "evidence": [
+     "nine_kinds_of_fire.png"
+    ]
+   },
+   {
+    "clause": "WO.small",
+    "evidence": [
+     "nine_kinds_of_fire.png"
+    ]
+   },
+   {
+    "clause": "WO.alpha",
+    "evidence": [
+     "frames/oil/FireA.png",
+     "frames/oil/FireB.png",
+     "frames/oil/FireC.png",
+     "frames/oil/FireD.png",
+     "frames/oil/FireAnimated.png",
+     "frames/oil/FireSpew_A.png",
+     "frames/gas/FireA.png",
+     "frames/gas/FireB.png",
+     "frames/gas/FireC.png",
+     "frames/gas/FireD.png",
+     "frames/gas/FireAnimated.png",
+     "frames/gas/FireSpew_A.png",
+     "frames/electrical/FireA.png",
+     "frames/electrical/FireB.png",
+     "frames/electrical/FireC.png",
+     "frames/electrical/FireD.png",
+     "frames/electrical/FireAnimated.png",
+     "frames/electrical/FireSpew_A.png",
+     "frames/strange/FireA.png",
+     "frames/strange/FireB.png",
+     "frames/strange/FireC.png",
+     "frames/strange/FireD.png",
+     "frames/strange/FireAnimated.png",
+     "frames/strange/FireSpew_A.png",
+     "frames/exotic/FireA.png",
+     "frames/exotic/FireB.png",
+     "frames/exotic/FireC.png",
+     "frames/exotic/FireD.png",
+     "frames/exotic/FireAnimated.png",
+     "frames/exotic/FireSpew_A.png",
+     "src/strips.png"
+    ]
+   }
+  ],
+  "refusals": [],
+  "given": {
+   "inputs": [
+    "frames/oil/FireA.png",
+    "frames/oil/FireB.png",
+    "frames/oil/FireC.png",
+    "frames/oil/FireD.png",
+    "frames/oil/FireAnimated.png",
+    "frames/oil/FireSpew_A.png",
+    "frames/gas/FireA.png",
+    "frames/gas/FireB.png",
+    "frames/gas/FireC.png",
+    "frames/gas/FireD.png",
+    "frames/gas/FireAnimated.png",
+    "frames/gas/FireSpew_A.png",
+    "frames/electrical/FireA.png",
+    "frames/electrical/FireB.png",
+    "frames/electrical/FireC.png",
+    "frames/electrical/FireD.png",
+    "frames/electrical/FireAnimated.png",
+    "frames/electrical/FireSpew_A.png",
+    "frames/strange/FireA.png",
+    "frames/strange/FireB.png",
+    "frames/strange/FireC.png",
+    "frames/strange/FireD.png",
+    "frames/strange/FireAnimated.png",
+    "frames/strange/FireSpew_A.png",
+    "frames/exotic/FireA.png",
+    "frames/exotic/FireB.png",
+    "frames/exotic/FireC.png",
+    "frames/exotic/FireD.png",
+    "frames/exotic/FireAnimated.png",
+    "frames/exotic/FireSpew_A.png",
+    "nine_kinds_of_fire.png",
+    "flicker.gif",
+    "src/new_frames.png",
+    "src/strips.png"
+   ],
+   "criteria": {
+    "WO.style": "the five new sets match the four chosen sets (`brushfire`, `blaze`, `tongues`, `ember`) in style: painted, soft torn edges, no thick outline, no flat colour bands. The owner found RimWorld's own fire too cartoonish.",
+    "WO.oil": "burning crude oil and tar. Dark red to deep orange, heavy, slow, rolling, sooty black tips.",
+    "WO.gas": "burning propane and similar gas. A clean blue jet with a pale core, narrow and sharp, no smoke.",
+    "WO.electrical": "burning droids, batteries, machines. White-blue sparks and arcs with a little dirty orange flame at the base.",
+    "WO.strange": "volatile alien fuel, plasma, explosive fungus. Acid green, uneven, spitting.",
+    "WO.exotic": "burning ultra-advanced alien technology. Violet to white, eerie, smooth, unlike any natural flame.",
+    "WO.one_flame": "the game swaps frames A, B, C, D in a jumbled order, 4 times a second. The four must read as one flickering fire: same root place, width, brightness and kind of shape.",
+    "WO.apart": "the nine kinds are told apart by shape as well as by colour, on dark and light ground, at play zoom.",
+    "WO.small": "a very small fire (8 to 12 screen pixels) is still easy to notice, on dark and light ground.",
+    "WO.alpha": "real alpha, no box, no cut edge. `FireSpew_A.png` is five 256 px cells whose tips point right; `FireAnimated.png` is four 256 px cells."
+   },
+   "root": "/mnt/d/ClaudeWork/art/ignition-fire-kinds-2026-12-22/"
+  }
+ }
+}
