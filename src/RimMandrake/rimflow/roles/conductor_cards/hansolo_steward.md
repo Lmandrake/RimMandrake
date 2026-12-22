@@ -25,7 +25,7 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
 - New review (`gr_rev038.sh`, `sws_rev038.sh`, `fw_rev37.sh`): copy the builder's `mod/` and `concept/` into
   `runs/<Mod>ReviewNNN-<stamp>/`, and add these files:
   - `BUILDER_BAR_STATUS.md`, `PREVIOUS_FINDINGS_<n>.md` and `BUILDER_DONE.md`;
-  - `CLAUDE.md` (the review brief), `GAMES.md` (two games, or `only: <why>` on the line), and `run.env` with the chosen account;
+  - `KIND` (the word `review`), `CLAUDE.md` (the review brief; findings go to `outbox/findings.md`), `GAMES.md` (two games, or `only: <why>` on the line), and `run.env` with the chosen account;
   - `concept/BUILDER_RUN` (the builder run's folder name), which `start_run.sh` needs to check the batch closed.
   The brief asks the reviewer to give every finding its own `## <ID>.` heading, earlier findings that still hold
   included: the builder closes each finding by its heading. Then run `land_fix.py --check-run`. Pipe the script into `bash -s` on the run's machine, then run
