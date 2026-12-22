@@ -42,6 +42,7 @@ HARNESS = ("Accessories/bandolier", "Accessories/suspenders", "RebelPilot", "Imm
 CHROMA_COLOUR = 0.06    # a donor picture above it is painted in colour and drawn untinted
 CANVAS = 512
 SLIVER = 0.07           # head bare beside headgear in a gap thinner than this part of the canvas is a fit fault, wider a face opening
+EYES = {"south": ((0.441, 0.549), (0.557, 0.549)), "east": ((0.611, 0.549),)}     # where the eyes are on a vanilla head's canvas
 GROW = 0.16             # the most that headgear is scaled up to cover it
 EDGE = 5                # px wider on each side than the shipped outline, so no sliver of the wearer shows past a soft edge
 KINK, BEND = 0.08, 0.14  # parts of an outline's height: a shorter bump is no body shape; the line is smoothed over this much
@@ -343,21 +344,30 @@ def without_crumbs(im):
     return im
 
 
-def face_hole(donor_alpha):
-    """The see-through opening of headgear in the shipped picture (0..1, soft edge): transparent and enclosed by the
-    outline, or open only downwards (a notch between two horns is open at the top and is no face opening). The redraw must
-    be open there or the wearer's face disappears."""
+def face_hole(donor_alpha, ours, facing: str):
+    """The see-through opening of headgear in the shipped picture (0..1, soft edge) where the wearer's eyes look out of it
+    and `ours` would hide them. The rest of the shipped picture's gaps (a chin notch, a bare nape) are its own cut and
+    no hole in ours: cut into a closed helmet they showed as bites with skin in them."""
     import numpy as np
-    from PIL import Image, ImageFilter
+    from PIL import Image, ImageDraw, ImageFilter
+    n, none = len(donor_alpha), np.zeros_like(donor_alpha)
+    eyes = [(round(x * n), round(y * n)) for x, y in EYES.get(facing, ())]
+    eyes = [(x, y) for x, y in eyes if ours[y, x] > 0.5]
+    if not eyes:
+        return none
     t, b, left, right = spans(donor_alpha)
     xs = np.arange(donor_alpha.shape[1])
     inside = np.zeros_like(donor_alpha, bool)
     for y in range(t, b + 1):
         inside[y] = (xs > left[y - t]) & (xs < right[y - t])
     under = np.maximum.accumulate(donor_alpha > 0.12, axis=0)
-    hole = inside & under & (donor_alpha < 0.12)
-    if hole.sum() < 0.01 * inside.sum():
-        return np.zeros_like(donor_alpha)
+    im = Image.fromarray(((inside & under & (donor_alpha < 0.12)) * 100).astype("uint8")).copy()     # a copy: PIL floods no read-only picture
+    for x, y in eyes:
+        if im.getpixel((x, y)) == 100:
+            ImageDraw.floodfill(im, (x, y), 255)
+    hole = np.asarray(im) == 255
+    if not hole.any():
+        return none
     im = Image.fromarray((hole * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1.5))
     return np.asarray(im, dtype=np.float32) / 255.0
 
@@ -373,36 +383,30 @@ def over_body(garment, body):
     return out
 
 
-def fit_picture(src, donor, solid: bool, head: bool, level: bool = False, body=None):
-    """body: the bare wearer's alpha, for a closed garment."""
+def fit_picture(src, donor, solid: bool, head: str, level: bool = False, body=None):
+    """head: the facing for headgear, "" for anything else. body: the bare wearer's alpha, for a closed garment."""
     out = lay(src, donor[..., 3] if body is None else over_body(donor[..., 3], body), solid, level)
     if head:
-        out[..., 3] *= 1 - face_hole(donor[..., 3])
+        out[..., 3] *= 1 - face_hole(donor[..., 3], out[..., 3], head)
     return out
 
 
 def _beyond(mask):
-    """The pixels outside a picture's outline, row by row: an opening inside the outline is not outside."""
+    """The pixels left of, right of or above a picture's outline: an opening inside the outline is not outside."""
     import numpy as np
-    return ~(np.maximum.accumulate(mask, 1) & np.maximum.accumulate(mask[:, ::-1], 1)[:, ::-1])
+    return ~(np.maximum.accumulate(mask, 1) & np.maximum.accumulate(mask[:, ::-1], 1)[:, ::-1] & np.maximum.accumulate(mask, 0))
 
 
 def head_to_cover(ours, need):
     """The pixels of the head (`need`: head that the shipped picture covers) that ours must cover: what it covers already,
-    and the slivers beside its edge: runs of rows where the gap stays thinner than SLIVER. A run that gets wider is a face
+    and the slivers beside and above its edge: runs of rows (or columns) where the gap stays thinner than SLIVER. A run that gets wider is a face
     opening, drawn on purpose."""
     import numpy as np
     out = need & ~_beyond(ours)
-    most, rows = round(SLIVER * len(ours)), np.flatnonzero(ours.any(1))
-    if not len(rows):
-        return out
-    above = np.flatnonzero(need[:rows[0]].any(1))
-    if len(above) and rows[0] - above[0] <= most // 2:
-        out[:rows[0]] |= need[:rows[0]]
-    for flip in (False, True):          # the left side, then the right one
-        o, h, res = (m[:, ::-1] if flip else m for m in (ours, need, out))
-        both = o.any(1) & h.any(1)
-        gap = np.where(both, o.argmax(1) - h.argmax(1), 0)
+    most = round(SLIVER * len(ours))
+    for turn in (lambda m: m, lambda m: m[:, ::-1], lambda m: m.T):         # the left side, the right side, the top
+        o, h, res = turn(ours), turn(need), turn(out)
+        gap = np.where(o.any(1) & h.any(1), o.argmax(1) - h.argmax(1), 0)
         edges = np.flatnonzero(np.diff(np.pad(gap > 0, 1).astype(np.int8))).reshape(-1, 2)
         for a, b in edges:
             if gap[a:b].max() <= most:
@@ -571,7 +575,7 @@ def fit_slot(s: dict, rnd: int) -> dict:
     for (b, f), p in pictures(s).items():
         donor = donors[(b, f)] = squared(_rgba(outline_of(p)))
         body = vanilla(f"Bodies/Naked_{b}_{f}.png", donor.shape[0])[..., 3] if closed and b else None
-        done[(b, f)] = fit_picture(src[f], donor, solid, on_head(s), f != "east", body)
+        done[(b, f)] = fit_picture(src[f], donor, solid, f if on_head(s) else "", f != "east", body)
     if on_head(s):
         done = {("", f): im for f, im in onto_head({f: im for (_, f), im in done.items()}, {f: x for (_, f), x in donors.items()}, {
             f: vanilla(f"Heads/Male/Male_Average_Normal_{f}.png", x.shape[0])[..., 3] for (_, f), x in donors.items()}).items()}

@@ -215,10 +215,17 @@ def main() -> int:
     hole = disc(256, 128, 140, 35, 45)[..., 3] > 0
     hood[hole] = 0
     solid = disc(256, 128, 128, 80, 90)
-    check("the face opening of the shipped headgear stays open", W.fit_picture(solid, hood, False, True)[140, 128, 3] < 0.01)
+    check("the face opening of the shipped headgear stays open", W.fit_picture(solid, hood, False, "south")[140, 128, 3] < 0.01)
     notched = disc(256, 128, 130, 70, 90)
     notched[30:80, 118:138, 3] = 0             # a notch in the crown, open at the top: no face shows there
-    check("a notch in the top of the shipped hat is not cut into ours", W.fit_picture(solid, notched, False, True)[60, 128, 3] > 0.9)
+    check("a notch in the top of the shipped hat is not cut into ours", W.fit_picture(solid, notched, False, "south")[60, 128, 3] > 0.9)
+    chin = solid.copy()
+    chin[190:, 108:148, 3] = 0                 # the shipped helmet is notched at the chin and closed over the eyes
+    check("the shipped chin notch is not cut into our closed helmet", W.fit_picture(solid, chin, False, "south")[200, 128, 3] > 0.9)
+    check("no face opening is cut into the back of a head", W.fit_picture(solid, hood, False, "north")[140, 128, 3] > 0.9)
+    own = solid.copy()
+    own[disc(256, 128, 142, 30, 20)[..., 3] > 0] = 0
+    check("headgear that shows the eyes through its own opening gets no second cut", W.fit_picture(own, hood, False, "south")[178, 128, 3] > 0.9)
     shell = np.zeros((300, 300, 4), np.float32)
     shell[50:250, 90:210] = 1
     kinked = shell.copy()
@@ -232,12 +239,12 @@ def main() -> int:
     hilt = shell.copy()
     hilt[250:262, 195:215] = hilt[262:290, 205:225] = 1        # a hilt that hangs from one side of the shipped jacket
     for y, name in ((True, "front"), (False, "side")):
-        got = W.fit_picture(shell, hilt, True, False, level=y)
+        got = W.fit_picture(shell, hilt, True, "", level=y)
         check(f"a hilt that hangs from the shipped jacket does not draw ours into a tail ({name} view)",
               np.ptp(middles(got)) <= 12 and W.spans(got[..., 3])[1] <= 255, (np.ptp(middles(got)), W.spans(got[..., 3])[1]))
     bent = np.zeros((300, 300, 4), np.float32)
     bent[50:120, 90:210] = bent[120:220, 160:210] = bent[220:250, 60:210] = 1      # a plate, a strap at its back, a loose belt
-    got = W.fit_picture(shell, bent, True, False)
+    got = W.fit_picture(shell, bent, True, "")
     wide = np.subtract(*W.spans(got[..., 3])[:1:-1])
     mid = middles(got)
     off = float(np.abs(mid - np.polyval(np.polyfit(np.arange(len(mid)), mid, 1), np.arange(len(mid)))).max())
@@ -246,7 +253,7 @@ def main() -> int:
     wearer = disc(300, 150, 170, 70, 90)
     plates = np.zeros((300, 300, 4), np.float32)
     plates[90:160, 80:220] = 1                  # the shipped plates stop at the ribs
-    got = W.fit_picture(shell, plates, True, False, True, wearer[..., 3])
+    got = W.fit_picture(shell, plates, True, "", True, wearer[..., 3])
     below = np.zeros_like(wearer)
     below[90:] = wearer[90:]
     check("a closed garment covers its wearer from the collar down", W.coverage(got, below) > 0.99, W.coverage(got, below))
@@ -289,6 +296,10 @@ def main() -> int:
     check("a helmet a little too narrow or too far back is made to cover the head", bare(oval(90, 104)) > 2000 and all(bare(x) < 120 for x in fitted.values()), {f: bare(x) for f, x in fitted.items()})
     snug = {"south": oval(108, 108)}
     check("headgear that covers the head stays as it is", (W.onto_head(snug, {"south": donor}, {"south": skull})["south"] == snug["south"]).all())
+    cap = oval(112, 112)
+    cap[:168, 226:286] = 0                     # a crown that dips in the middle: the skull looked out of it
+    fitted = W.onto_head({"south": cap}, {"south": donor}, {"south": skull})["south"]
+    check("the skull does not show above a dipping crown", bare(fitted) < 0.2 * bare(cap), (bare(cap), bare(fitted)))
     openface = oval(110, 110)
     openface[:, 250:] = 0
     check("an open face is no sliver: a hood is not pushed over it", (W.onto_head({"east": openface}, {"east": donor}, {"east": skull})["east"] == openface).all())
