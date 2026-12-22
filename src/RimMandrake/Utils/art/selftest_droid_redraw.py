@@ -96,7 +96,8 @@ def main() -> int:
     g, c = G.whole_figure(dict(gfx), tan, {gfx["body_stem"]: "colour"})
     check("a droid painted in colour loses its head picture, its mask and its tint", g["head_stem"] is None and g["shaderType"] == "Cutout" and c == G.WHITE)
     g, c = G.whole_figure(dict(gfx), tan, {gfx["body_stem"]: "tinted"})
-    check("a grey one keeps its tint", g["head_stem"] is None and c == tan)
+    check("a grey one loses its head picture and its mask, and keeps its tint",
+          g["head_stem"] is None and g["shaderType"] == "Cutout" and c == tan)
     g, c = G.whole_figure(dict(gfx), tan, {})
     check("one still on the donor's picture is untouched", g == gfx and c == tan)
     check("a droid without a colour of its own is white, never a human skin tone", G.whole_figure(dict(gfx), None, {})[1] == G.WHITE)
@@ -155,6 +156,11 @@ def main() -> int:
                        and (np.asarray(Image.open(plan[f"{tex}_west.png"])) == east[:, ::-1]).all())
             check("install plans every facing, mirrors east into west, and reuses south for the lone picture",
                   set(plan) == want and plan.get(f"{tex}.png") == fit / "south.png" and west_ok, plan)
+            for suf in ("_west", ""):
+                (root / "tex" / f"{tex}{suf}.png").unlink()
+            plan3 = dict(R.install_plan(s, sp))
+            check("a three-facing droid installs only south, east and north",
+                  set(plan3) == {f"{tex}_{f}.png" for f in R.FACINGS}, plan3)
             (fit / "north.png").write_bytes(b"changed")
             try:
                 R.install_plan(s, sp)
