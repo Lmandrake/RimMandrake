@@ -19,9 +19,6 @@ namespace RimMandrake.CrackedLands
     //     rock's smoothed floor and an RM_MercyLedge on each. RM_MercyLedge
     //     carries RM_RefugeLedgeExtension, so RM_MapComponent_LedgeRefuge
     //     treats every ledge cell as refuge and the flood never takes one.
-    //   * One RM_MercyCarving (worn figures + an inscription) is cut into the
-    //     pocket's back or side wall. A humanlike pawn that comes within
-    //     sight of it gains RM_ReadMercyCarving once, ever, per carving.
     //   * One RM_ChimeLineAnchor is set in a side wall of each ledge, and as
     //     many again on other high faces across the map. They carry
     //     RM_ChimeAnchorExtension, so the flood's staged chimes toll from
@@ -50,7 +47,6 @@ namespace RimMandrake.CrackedLands
         {
             public int ledges;
             public int ledgeCells;
-            public int carvings;
             public int anchors;
         }
 
@@ -231,38 +227,19 @@ namespace RimMandrake.CrackedLands
             res.ledges++;
             res.ledgeCells += carved.Count;
 
-            // Carving in the back wall, else a side wall; an anchor in the
-            // next free wall cell.
+            // An anchor in the back wall, else a side wall.
             IntVec3[] walls =
             {
                 mouth + into + into, mouth + into + side + side, mouth + into - side - side,
                 mouth + side + side, mouth - side - side,
             };
-            bool carvingPlaced = false;
-            bool anchorPlaced = false;
-            for (int i = 0; i < walls.Length && !(carvingPlaced && anchorPlaced); i++)
+            for (int i = 0; i < walls.Length && RM_CrackedLandsDefOf.RM_ChimeLineAnchor != null; i++)
             {
-                IntVec3 w = walls[i];
-                if (!IsCarvableRock(w, map))
+                if (Replace(map, walls[i], RM_CrackedLandsDefOf.RM_ChimeLineAnchor))
                 {
-                    continue;
-                }
-                if (!carvingPlaced && RM_CrackedLandsDefOf.RM_MercyCarving != null)
-                {
-                    carvingPlaced = Replace(map, w, RM_CrackedLandsDefOf.RM_MercyCarving);
-                    if (carvingPlaced)
-                    {
-                        res.carvings++;
-                    }
-                }
-                else if (!anchorPlaced && RM_CrackedLandsDefOf.RM_ChimeLineAnchor != null)
-                {
-                    anchorPlaced = Replace(map, w, RM_CrackedLandsDefOf.RM_ChimeLineAnchor);
-                    if (anchorPlaced)
-                    {
-                        anchors.Add(w);
-                        res.anchors++;
-                    }
+                    anchors.Add(walls[i]);
+                    res.anchors++;
+                    break;
                 }
             }
             return true;
@@ -298,98 +275,6 @@ namespace RimMandrake.CrackedLands
                 return;
             }
             RM_MercyLedges.Generate(map, MapGenerator.Elevation);
-        }
-    }
-
-    // ── the carving ──
-
-    public class CompProperties_RM_MercyCarving : CompProperties
-    {
-        public ThoughtDef thought;
-        // PROVISIONAL: a pawn within 2.9 cells (adjacent or one cell off)
-        // with line of sight to the carving has read it.
-        public float readRadius = 2.9f;
-        // PLACEHOLDER lines until the owner writes the inscriptions
-        // (drafts with him, see the item). Set in XML.
-        public List<string> inscriptions = new List<string>();
-
-        public CompProperties_RM_MercyCarving()
-        {
-            compClass = typeof(CompRM_MercyCarving);
-        }
-    }
-
-    public class CompRM_MercyCarving : ThingComp
-    {
-        private int inscriptionIndex = -1;
-        private List<int> readers = new List<int>();
-
-        public CompProperties_RM_MercyCarving Props => (CompProperties_RM_MercyCarving)props;
-
-        public int ReaderCount => readers.Count;
-
-        public string Inscription
-        {
-            get
-            {
-                if (Props.inscriptions.NullOrEmpty())
-                {
-                    return null;
-                }
-                if (inscriptionIndex < 0 || inscriptionIndex >= Props.inscriptions.Count)
-                {
-                    inscriptionIndex = Rand.Range(0, Props.inscriptions.Count);
-                }
-                return Props.inscriptions[inscriptionIndex];
-            }
-        }
-
-        public override void CompTickRare()
-        {
-            base.CompTickRare();
-            if (!RM_CrackedLandsSettings.carvingMemoryEnabled || Props.thought == null || !parent.Spawned)
-            {
-                return;
-            }
-            Map map = parent.Map;
-            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
-            for (int i = 0; i < pawns.Count; i++)
-            {
-                Pawn p = pawns[i];
-                if (!p.RaceProps.Humanlike || p.Dead || p.Downed || !p.Awake() || p.needs?.mood == null)
-                {
-                    continue;
-                }
-                if (!p.Position.InHorDistOf(parent.Position, Props.readRadius) || readers.Contains(p.thingIDNumber))
-                {
-                    continue;
-                }
-                if (!GenSight.LineOfSightToThing(p.Position, parent, map))
-                {
-                    continue;
-                }
-                readers.Add(p.thingIDNumber);
-                p.needs.mood.thoughts.memories.TryGainMemory(Props.thought);
-            }
-        }
-
-        public override string CompInspectStringExtra()
-        {
-            string line = Inscription;
-            string s = line != null ? "Inscription: " + line : null;
-            string r = "Read by " + readers.Count + (readers.Count == 1 ? " person" : " people");
-            return s != null ? s + "\n" + r : r;
-        }
-
-        public override void PostExposeData()
-        {
-            base.PostExposeData();
-            Scribe_Values.Look(ref inscriptionIndex, "inscriptionIndex", -1);
-            Scribe_Collections.Look(ref readers, "readers", LookMode.Value);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && readers == null)
-            {
-                readers = new List<int>();
-            }
         }
     }
 }

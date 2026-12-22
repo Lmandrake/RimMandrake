@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using HarmonyLib;
+using RimMandrake.ExplosiveGrowth;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -20,7 +21,9 @@ namespace RimMandrake.CrackedLands
     //   wall   RM_TalusClasp  pale clasps that root only touching natural wall rock (RM_WallRootedExtension), seeded
     //                         beside fossil seams at map generation. Ruled 2026-10-09 by card: prying opens fossil
     //                         seams (natural walls only) with a letter each time, mining beside a clasp yields more,
-    //                         and cutting one sometimes turns up a fossil from the seam it was prying.
+    //                         and cutting one sometimes turns up a fossil from the seam it was prying. Water drives it through Explosive
+    //                         Plant Growth (the user, 2026-12-22: "explosive growth to help mining in shorter times
+    //                         when exposed to water"): the top of its charge is a pry.
     //
     // Every law is enforced in TWO places: PlantUtility.CanEverPlantAt (wild spawning, sowing, any GenSpawn route that
     // asks) and RM_Plant_FloraLaw.CurrentDyingDamagePerTick (a plant whose cell stops obeying dies back, like any
@@ -193,9 +196,18 @@ namespace RimMandrake.CrackedLands
         }
     }
 
-    /// <summary>The talus clasp: pries its wall into a fresh fossil seam now and then; a cut one may turn up a fossil.</summary>
-    public class RM_Plant_TalusClasp : RM_Plant_FloraLaw
+    /// <summary>The talus clasp: pries its wall into a fresh fossil seam now and then, and at the top of every watered charge;
+    /// a cut one may turn up a fossil.</summary>
+    public class RM_Plant_TalusClasp : RM_Plant_FloraLaw, IRM_OwnGrowthTop
     {
+        /// <summary>Explosive Plant Growth calls this when a watered, grown clasp's charge is full. False (prying switched off,
+        /// or no plain rock left to grip) lets the engine's ordinary top run: the clasp dies and sows itself along the wall.</summary>
+        public bool GrowthTop()
+        {
+            return RM_CrackedLandsSettings.claspPryEnabled
+                && (Map.GetComponent<RM_MapComponent_ThreeHeightFlora>()?.TryPry(this, true).IsValid ?? false);
+        }
+
         public override void TickLong()
         {
             base.TickLong();
@@ -319,12 +331,13 @@ namespace RimMandrake.CrackedLands
             return n;
         }
 
-        /// <summary>A clasp pries one natural wall cell it grips into a fresh fossil seam; a letter says so. FORCE skips
-        /// the map-wide gap (the debug action). Returns the cell cut, or Invalid.</summary>
+        /// <summary>A clasp pries one natural wall cell it grips into a fresh fossil seam. FORCE skips the map-wide gap (a
+        /// watered clasp, the debug action). A letter says so, at most one per gap: a flood waters many clasps at once. Returns the cell cut, or Invalid.</summary>
         public IntVec3 TryPry(Plant clasp, bool force)
         {
             int now = Find.TickManager.TicksGame;
-            if (!force && !RM_FloraLawKernel.PryAllowedNow(lastPryTick, now, (int)(RM_CrackedLandsSettings.claspPryGapDays * GenDate.TicksPerDay)))
+            bool gapOver = RM_FloraLawKernel.PryAllowedNow(lastPryTick, now, (int)(RM_CrackedLandsSettings.claspPryGapDays * GenDate.TicksPerDay));
+            if (!force && !gapOver)
             {
                 return IntVec3.Invalid;
             }
@@ -347,8 +360,13 @@ namespace RimMandrake.CrackedLands
             {
                 return IntVec3.Invalid;
             }
-            lastPryTick = now;
             pries++;
+            for (int i = 0; i < 4; i++) FleckMaker.ThrowDustPuff(cell, map, 1.2f);
+            if (!gapOver)
+            {
+                return cell;
+            }
+            lastPryTick = now;
             Find.LetterStack.ReceiveLetter("Crack pried open",
                 "A talus clasp's roots have pried a crack in the canyon wall wide open. The split face shows fossil-bearing "
                 + "strata: mine it for the fossils inside. Rock mined beside a clasp yields more, the cracks already started for you.",

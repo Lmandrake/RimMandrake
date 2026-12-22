@@ -4,10 +4,10 @@ deps: `brrainz.harmony`, `mandrake.rm.flowworks` (modDependencies); the soak goe
 list: a tier carrying FlowWorks + CrackedLands + ExplosiveGrowth, all five DLCs, plain open biome map (the suite arms `featureInOtherBiomes` itself)
 status-hint: FLOOD_CANYON_BIOME_1 / CRACKEDLANDS_MECHANICS_BUILD_1 — a canyon biome whose map floods on a clock: herald beats, chimes, a wall of water that soaks the ground, recedes to soil, leaves a feast and salvage and re-cuts fossil seams. Script: `src/RimMandrake/CrackedLands/validation.py` (plan `northstar_plan.py`), first script FLOODED_CANYON_FIRST_SCRIPT_1. Live so far: claim_stakes, flood_wreck, claim_crew (2026-10-31).
 
-Sources: `About/About.xml`, `Source/RM_CrackedLandsMod.cs` (25 settings), `RM_MapComponent_CanyonFlood.cs`, `RM_MapComponent_RecedeAftermath.cs`, `RM_FossilStrata.cs`, `Source/Debug/RM_CrackedLandsDebugActions.cs` (the state surface), `Defs/`.
+Sources: `About/About.xml`, `Source/RM_CrackedLandsMod.cs` (44 settings), `RM_MapComponent_CanyonFlood.cs`, `RM_MapComponent_RecedeAftermath.cs`, `RM_FossilStrata.cs`, `Source/Debug/RM_CrackedLandsDebugActions.cs` (the state surface), `Defs/`.
 
 ## must be true
-- Every def the mod ships (biome, game condition, weather, sounds, creatures, hediff, fossil seams, wax suit, plant, genstep) resolves in the running game; a nonexistent control reads absent so the probe can say no. → defs_resolve.shipped_defs_resolve, defs_resolve.control_absent_def_reads_absent
+- Every def the mod ships (biome, game condition, weather, sounds, creatures, hediff, fossil seams, plant, genstep) resolves in the running game; a nonexistent control reads absent so the probe can say no. → defs_resolve.shipped_defs_resolve, defs_resolve.control_absent_def_reads_absent
 - Every Mod Settings field the C# declares round-trips (write alt, read back, write default, read back). → flip_biomeRarityFactor.biomeRarityFactor_round_trips (and one `flip_<field>` chain per declared field, generated from the settings class)
 - A run leaves every setting at its shipped default. → settings_restored.all_settings_at_shipped_defaults
 - Off a canyon biome and with `featureInOtherBiomes` off, the flood cycle is inert. → feature_gate_off.cycle_inert_on_plain_map
@@ -24,6 +24,7 @@ Sources: `About/About.xml`, `Source/RM_CrackedLandsMod.cs` (25 settings), `RM_Ma
 - The recede re-cuts fresh fossil seams along the wetted wall; `floodRecutSeamsEnabled` off cuts none. → recede_seams.recede_recuts_seams_only_when_enabled
 - Qirra mats open only on cells a recent recede wetted (within the soak window), never elsewhere, by any spawn route. → three_height_flora.qirra_only_on_recently_wetted
 - Talus clasps only ever stand touching natural wall rock. → three_height_flora.talus_clasps_only_touch_natural_walls
+- Water on a grown talus clasp drives it to its growth top, which pries its wall into a fossil seam at once. → three_height_flora.watered_talus_clasp_pries_its_wall
 - A grown talus clasp pries an adjacent natural wall into a fossil seam with a letter; mining beside one yields more; cutting one sometimes gives a fossil; the Veqma lives only where daylight glow <= its limit. → UNCOVERED: pry is an MTB roll (debug action "Pry a crack…" forces it); the laws' arithmetic is swept offline by selftest_crackedlands_fuzz family `flora`
 - A pawn caught in the wall takes one light non-fatal hit; `floodDamageEnabled` off spares it. → UNCOVERED: the footprint is a map-wide BFS from a random seed, so a pawn cannot be placed under it; needs a seed control (named item to file: FLOODED_CANYON_PROBE_SEED_1); chain flood_damage_light_and_nonfatal records UNMEASURED
 - A dug FlowWorks channel, pit or superdeep cell inside the footprint is filled by the flood, not erased, and is emptied again at recede. → UNCOVERED: needs FlowWorks excavation plus an F-level read and a seeded footprint (CANYON_FLOOD_ERASES_CANALS_1 is the engine side); chain excavated_cells_survive records UNMEASURED

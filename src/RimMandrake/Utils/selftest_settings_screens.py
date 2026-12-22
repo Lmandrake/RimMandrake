@@ -61,7 +61,7 @@ MODS = {
         "The veqma's shade": "Now",
         "Talus clasp seeding (WORLDGEN-AFFECTING)": "NewMapsOnly",
         "Talus clasps at work": "Now",
-        "Refuge ledges and carvings": "Now",
+        "Refuge ledges": "Now",
         "Cliff ledges (WORLDGEN-AFFECTING)": "NewMapsOnly",
         "Map controls (placed in development mode)": "Now",   # FLOOD_SOAK_MARKERS_BUILD_AIMED_AT_CANALS: read per tick/press
     }, ()),

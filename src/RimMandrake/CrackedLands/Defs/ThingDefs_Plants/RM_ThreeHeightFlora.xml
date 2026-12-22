@@ -5,6 +5,7 @@
   Neither is in the player's Plants menu (no sowTags); the laws hold for any spawn route anyway (CanEverPlantAt).
   Rulings 2026-10-09 (decision taken by question card): qirra mats yield dye; a talus clasp's pry opens fossil seams
   in natural walls with a letter, mining beside a clasp yields more, and cutting one sometimes turns up a fossil.
+  The user, 2026-12-22: water gives the clasp explosive growth, so it opens rock in hours (RM_Plant_TalusClasp.GrowthTop).
   Art: artpipe jobs RM_QirraMat / RM_TalusClasp (infrastructure/artpipe/art_lists/crackedlands_three_height_flora_2026-11-03.csv).
 -->
 <Defs>
@@ -52,7 +53,7 @@
     <defName>RM_TalusClasp</defName>
     <thingClass>RimMandrake.CrackedLands.RM_Plant_TalusClasp</thingClass>
     <label>talus clasp</label>
-    <description>A pale knot of chalk-white woody roots that grows only against bare canyon rock, its fingers wedged into the crevices. Over seasons the roots pry the crack wider until a face of the wall splits open, often on fossil-bearing strata. Rock mined beside a grown clasp comes away easier and richer, and cutting one now and then shakes loose a fossil from the crack it was working.</description>
+    <description>A pale knot of chalk-white woody roots that grows only against bare canyon rock, its fingers wedged into the crevices. Dry, the roots take seasons to pry the crack wider. Give them water and they swell while you watch, and within hours a face of the wall splits open on fossil-bearing strata. Rock mined beside a grown clasp comes away easier and richer, and cutting one now and then shakes loose a fossil from the crack it was working.</description>
     <graphicData>
       <texPath>Things/Plant/RM_TalusClasp</texPath>
       <graphicClass>Graphic_Single</graphicClass>

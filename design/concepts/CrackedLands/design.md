@@ -156,14 +156,14 @@ refuge ledges and a way up to them; and, if a flood was recent, things half-buri
   line of salvage lies where the water left it, and half-buried hulls and speeders that were not there before.
 - **The pan gets up.** The muttavaq, a giant that has slept for years under a pan the crew took for ground, wakes
   when the water reaches it, wades the wet floor feeding, and at the dry digs in wherever it stands and seals,
-  *"somewhere new."* It is *"neutral but unstoppable. It never hunts, never raids"*, and it *"also never stops:
-  walls, crops, buildings and pawns on its feeding line are things it walks through."* A ship is a building. It is
+  *"somewhere new."* It is *"neutral but unstoppable. It never hunts, never raids."* It is
   the same animal the whole time and can be inspected as one, and the flood does not hurt it.
 - **The fliers come to feed** and leave again. They really fly. Nothing nests here.
 - **Red mats on the wet clay.** Qirra opens only on ground the flood has just wetted and dies back as it dries;
-  it gives a little dye. Pale talus clasps root on the walls beside fossil rock.
-- **The ledges speak.** Each refuge pocket has a carving, and the old lines call the flood *"the mercy that kills,
-  then feeds."* (The carvings are built; their words are placeholders still owed to him.) Visitors and trained
+  it gives a little dye. Pale talus clasps root on the walls beside fossil rock, and a clasp that water touches
+  swells at once and pries the wall open: *"The talus plant should have explosive growth to help mining in shorter
+  times when exposed to water"* (his word, 2026-12-22).
+- **The ledges fill first.** The old lines call the flood *"the mercy that kills, then feeds."* Visitors and trained
   animals run for the ledges by themselves when the warning starts. The crew has to be told.
 - **The dry.** Within days the mud stiffens, the carpet dies in *"drying windrows"* at the flood line, the
   fertility ends, and it is a quiet canyon again.
@@ -237,10 +237,8 @@ hates it... patrols through the best ambush terrain on the planet, where the loc
 - **The ambushers** of the shade line; the uttaqar under the walls, if provoked: every wound it survives closes
   as stone, so a fight that does not kill it leaves it harder to kill. *"Old uttaqar are effectively walking
   petroglyphs, seamed with ossified wound-stone in layers a Farmer can read like tree rings."*
-- **On the road, in the sheet's words:** the Hutt toll that knows *"precisely where that line sits and stand[s] on
-  the correct side of it, smiling"*; the tribes, who never touch a cistern because *"settled water is legal water,
-  and they are the law's zealots"*; and the Geonosian column *"crossing the open flats in full sun, off-road,
-  unbothered"*, *"the sight that empties a toll post."*
+- **On the road, in the sheet's words:** the tribes, whose law is that *"settled water is legal water, and they are
+  the law's zealots"*; and the Geonosian column *"crossing the open flats in full sun, off-road, unbothered"*.
 
 ## What forces the crew out; what lets them stay
 
@@ -274,9 +272,8 @@ hates it... patrols through the best ambush terrain on the planet, where the loc
 - **The ship's ears.** The acoustic scanner every ship now carries was first pitched here, as "the Belly
   Sounder"; he picked it on 2026-09-30 and it became a part for every biome. Its reading here: hidden water,
   fossil strata, sealed pans.
-- **The Swale and the survey (0.2.0):** a seep-canal technique *"shaped for transient gravship players: the
-  technique travels with the ship"*, and a survey of newly found hidden water, *"an exceptionally valuable thing
-  to sell."*
+- **The Swale (0.2.0):** a seep-canal technique *"shaped for transient gravship players: the technique travels with
+  the ship"*.
 - **Fuel:** emergency-slow only from the land itself. But this is the place to *buy* it: the roads run through
   here and the caravans sell. That is campaign-layer traffic, not this biome's own content, and none of it is
   built into the biome.
@@ -303,9 +300,6 @@ hates it... patrols through the best ambush terrain on the planet, where the loc
   handle wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely."* A ship on a bench
   is in the open for every storm; a ship in the cut is out of the sand and in the river's road. (The free biome's
   own weather table has no sandstorm; the campaign's does.)
-- **The giant walks through it.** A muttavaq's feeding line goes through *"walls, crops, buildings and pawns."*
-  Nothing built makes it damage a structure yet (its trail is unbuilt), so this is the sheet's promise, 0.2.0 with
-  the trail.
 - **A ship-mounted chime was rejected by him** (2026-09-28: chimes work *"by being strung on lines up the canyons,
   not magic"*), and so was the wax tank. The ship hears the canyon's chimes like everyone else.
 
@@ -379,22 +373,18 @@ runner-up), later.
 **0.2.0, the stop with company**
 - Rival salvage crews staking claims on the same mud, with their shop. (built in part)
 - Fossil seams the flood re-cuts, and what comes out of them; the fossil case on the bulkhead. (built)
-- The crack-wax suit, for working flooded ground. (built; its protection is missing)
-- Hidden water: the veqma's blush, the survey to sell or dig, the cistern; the Swale learned here and carried
-  with the ship. (the Swale is built; the rest is not)
-- The uttaqar's wounds turning to stone, and its disguise as rock. The muttavaq dredging a trail through the
-  floor. (built in part)
+- The veqma's blush; the Swale learned here and carried with the ship. (built)
+- A talus clasp that water touches grows to its top at once and pries its wall open. (built, 2026-12-22)
+- The uttaqar's wounds turning to stone, and its disguise as rock. (built in part)
 - The Farmers' invitation as the campaign's story around the first stop's flood. (designed; campaign layer; the
   flood itself is in 0.1.0, `Answered on 2026-11-19` 4)
-- The ledge carvings and their one-time thought. (built; their words are placeholders owed to him)
 - The ship's acoustic sounder readings here. (built)
 
 **Later (a crew that stays, a colony, or the campaign)**
 - Farming the mud in any depth (his word: not in Utinni).
-- The bloom market; the Hutt toll gate; Moisture Farmer homesteads, roads and who is on them.
-- Deep-stratum unique fossils; prying talus; the zennaq's filament and the luqqim's light.
+- Moisture Farmer homesteads, roads and who is on them.
+- The zennaq's filament and the luqqim's light.
 - Special passages of giants.
-- The two rites (the Chime Vigil, the Mud Claim); they live in the rites mod.
 - A whole canyon season holding together.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
@@ -406,11 +396,16 @@ runner-up), later.
 - The vanilla zoo and flora; rain in the canyons; flier nests.
 - The planet-placement worker and its biome-rarity slider (worldgen is out in every version).
 - Three GPT extensions he did not pick on 2026-09-30: the one-stay water survey, *"fossils remember the map"* and
-  *"muttavaq never disappears"*. The ruled versions of those three stand; only the extensions are out.
+  *"muttavaq never disappears"*. The ruled versions of the last two stand; the survey itself went on 2026-12-22.
+- Switched off by the user, 2026-12-22 (the record is `design/RimMandrake/biome_switch_off_2026-12-22.md`, The Cracked
+  Lands): the muttavaq damming the water and walking through walls, crops and buildings (the animal stays); the
+  crack-wax suit; the ledge carvings and their thought (the ledges stay); the hidden-water survey and the cistern
+  (the Swale stays); named one-off fossils (every fossil is plain cargo); prices that shift after a bloom; the Hutt
+  toll gate; the two rites (the Chime Vigil, the Mud Claim).
 - The wood yield of the harrovaq (removed in the build); the lightning the zennaq was to draw.
 - **Recommended for dropping, not yet his:** metal and stone harvested from lithops. (The first read also listed
-  the ledge carvings and the fossil case here. The second reader moved both to 0.2.0: the carvings are a pick of
-  his from the GPT card of 2026-09-30, and the case is the biome's part on the ship list.)
+  the fossil case here. The second reader moved it to 0.2.0: it is the biome's part on the ship list, and he kept it
+  again on 2026-12-22.)
 
 ## NEEDS HIM
 
@@ -430,8 +425,7 @@ can undo any one by name.
 3. **[other] Do the Farmers and the road shelter a hunted ship or sell it?** Not decided in the biome. The campaign
    layer decides (the design's default). *Delegated call.*
 5. **[scope] The fossil case.** Kept, at 0.2.0 with the fossils (the design's default). *Delegated call.*
-6. **[other] The words on the ledges.** An agent drafts the lines and a judge picks them (a taste call). The one
-   sourced line, *"the mercy that kills, then feeds."*, stays. *Delegated call.*
+6. **[other] The words on the ledges.** Not needed: he switched the ledge carvings off on 2026-12-22.
 
 **Answered by his five cards of 2026-11-19** (item
 `RIMMANDRAKE_ENACT_FIVE_BIOME_ANSWERS_INTO_26_DESIGNS`; each card and his pick, word for word:

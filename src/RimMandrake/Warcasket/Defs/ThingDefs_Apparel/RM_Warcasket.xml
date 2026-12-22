@@ -59,7 +59,7 @@
   below is the REAL generated icon for each def, copied into this mod's
   own Textures/ - not a placeholder. wornGraphicPath still reuses
   vanilla's real shipped Vacsuit paperdoll (same legitimate move
-  RUT_SealedSuit/RM_ChillHeatedSuit/RM_CrackWaxSuit already make in this
+  RUT_SealedSuit/RM_ChillHeatedSuit already make in this
   codebase): the generated art is a single flat icon render, not a
   4-facing rigged paperdoll, so it serves the inventory/ground icon while
   the paperdoll still needs a real donor.

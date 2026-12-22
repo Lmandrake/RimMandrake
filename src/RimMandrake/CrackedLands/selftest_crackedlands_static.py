@@ -194,5 +194,13 @@ with tempfile.TemporaryDirectory() as _td:
         "<texPath>Things/Plant/RM_TalusClasp</texPath>", "<texPath>Things/Plant/RM_TalusClaspX</texPath>"))
     check("break: talus texPath to nothing -> red",
           any("RM_TalusClasp: texPath" in f for f in _flora_art_findings(flora_xml=_x)))
+# The user, 2026-12-22: water gives the talus plant explosive growth.
+_eg = open(os.path.join(HERE, "..", "ExplosiveGrowth", "Source", "RM_TopResolver.cs"), encoding="utf-8").read()
+_fl = open(os.path.join(HERE, "Source", "RM_ThreeHeightFlora.cs"), encoding="utf-8").read()
+check("watered clasp: the engine asks the plant and the plant pries", V._watered_clasp_findings() == [])
+check("break: the engine never asks -> red",
+      V._watered_clasp_findings(resolver=_eg.replace("is IRM_OwnGrowthTop", "is Plant")) != [])
+check("break: the clasp keeps the dry gap -> red",
+      V._watered_clasp_findings(flora=_fl.replace("TryPry(this, true)", "TryPry(this, false)")) != [])
 print("%d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)

@@ -65,6 +65,7 @@ P_CLAIM_SLAG = "Actions\\Order one slag claim hauled (current map)"
 P_FLORA = "Actions\\Report three-height flora (current map)"
 P_FLORA_TRY = "Actions\\Try qirra and talus clasps on 600 random cells (current map)"
 P_FLORA_PRY = "Actions\\Pry a crack with the first grown talus clasp (current map)"
+P_FLORA_WATER = "Actions\\Water the first grown talus clasp to its top (current map)"
 CREW_POLLS = 40         # polls of 500 ticks: time to walk in from any edge and dig a piece out
 STEAL_POLLS = 46        # polls of 500 ticks: past RM_ClaimKernel.StealCapTicks (20000), when a hostile crew must run
 STAKE_PASS_TICKS = 300  # past the map component's 250-tick pass, where a dead stake would come down
@@ -840,6 +841,15 @@ if Suite is not None:
                     _unmeasured(t, "SITE: no clasp could be placed; the map has no open cell touching natural rock")
                 if f3.get("claspPlacedOffWall", 0):
                     _fail("the production placement route put talus clasps off the wall: %r" % f3)
+        with _comp(t, "watered_talus_clasp_pries_its_wall", toggle="claspPryEnabled"):
+            f4 = _flora(t, P_FLORA_WATER)
+            if _live(t):
+                if "priesAfter" not in f4:
+                    _unmeasured(t, "SITE: no talus clasp touches plain natural rock (%r)" % f4)
+                if not f4.get("cycles") or not f4.get("soaked"):
+                    _unmeasured(t, "SITE: Explosive Plant Growth does not run or soak on this map (%r)" % f4)
+                if f4["priesAfter"] != f4["priesBefore"] + 1 or not f4.get("claspStands"):
+                    _fail("a watered clasp at full charge must pry one wall and stand: %r" % f4)
 
     # ----------------------------------------------------------------------- 3b. Ledges of Mercy
 
@@ -998,6 +1008,23 @@ def _tarruq_call_findings(race_xml=None, vanilla_dir=VANILLA_SOUNDDEF_DIR):
 
 
 
+def _watered_clasp_findings(resolver=None, flora=None):
+    """The user, 2026-12-22: the talus plant gets explosive growth from water. The shared engine must ask a plant that owns
+    its top before it runs its own outcome, and the clasp's own top must be a forced pry behind claspPryEnabled."""
+    src = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
+    resolver = resolver or src("..", "ExplosiveGrowth", "Source", "RM_TopResolver.cs")
+    flora = flora or src("Source", "RM_ThreeHeightFlora.cs")
+    bad = []
+    fire = resolver.split("public static void Fire(")[1].split("ResolveOutcome(")[0] if "public static void Fire(" in resolver else ""
+    if "is IRM_OwnGrowthTop" not in fire or ".GrowthTop()" not in fire or "RM_WetSources.Consume" not in fire:
+        bad.append("watered clasp: RM_TopResolver.Fire does not ask IRM_OwnGrowthTop first and use the water")
+    top = flora.split("public bool GrowthTop()")[1].split("public override")[0] if "public bool GrowthTop()" in flora else ""
+    if "RM_Plant_TalusClasp : RM_Plant_FloraLaw, IRM_OwnGrowthTop" not in flora or "TryPry(this, true)" not in top \
+            or "claspPryEnabled" not in top:
+        bad.append("watered clasp: RM_Plant_TalusClasp's own top is not a forced pry behind claspPryEnabled")
+    return bad
+
+
 def _ledge_refuge_findings():
     """CRACKEDLANDS_LEDGES_OF_MERCY_1 wiring, read from the source: the flood excludes refuge cells, sweeps
     on the warning, and chimes ask for anchors; the refuge gates on its setting. Control: a known hook
@@ -1100,13 +1127,14 @@ def static_checks():
             bad.append("DefOf field %s names no shipped def" % n)
     dbg = open(os.path.join(HERE, "Source", "Debug", "RM_CrackedLandsDebugActions.cs"), encoding="utf-8").read()
     for p in (P_ARM, P_START, P_REPORT, P_RECEDE, P_AFTER, P_SEAMS, P_REFUGE, P_MARK_REFUGE, P_CLEAR_REFUGE, P_TEACH, P_CREW_FORCE, P_CREW_REPORT,
-              P_CREW_COLLAPSE, P_FLORA, P_FLORA_TRY, P_FLORA_PRY):
+              P_CREW_COLLAPSE, P_FLORA, P_FLORA_TRY, P_FLORA_PRY, P_FLORA_WATER):
         if p.split("\\")[1] not in dbg:
             bad.append("debug action label for path %r not in RM_CrackedLandsDebugActions.cs" % p)
     bad.extend(_flora_shape_findings())
     bad.extend(_claim_crew_findings())
     bad.extend(_tarruq_call_findings())
     bad.extend(_ledge_refuge_findings())
+    bad.extend(_watered_clasp_findings())
     bad.extend(_map_control_findings())
     mc = open(os.path.join(HERE, "Source", "MapControls", "RM_BiomeMapControls.cs"), encoding="utf-8").read()
     for p in (P_TRIGGER_PLACE, P_SOAK_PLACE, P_MC_REPORT):

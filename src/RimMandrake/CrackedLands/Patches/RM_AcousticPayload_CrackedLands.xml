@@ -8,10 +8,8 @@
   while mandrake.rm.acousticscanner (its assembly) is active. Every def is a defName
   STRING resolved at pulse time, so nothing here is a hard cross-reference.
 
-  Hidden water: the per-cell hidden-water score owed by CRACKEDLANDS_MECHANICS_BUILD_1
-  §2 does not exist yet, so the sounder hears (a) water terrain the player has not yet
-  uncovered and (b) the veqma, whose taproot "finds the hidden water". When that score
-  lands, a C# RM_AcousticTarget subclass can read it and replace (b).
+  Hidden water: the sounder hears (a) water terrain the player has not yet uncovered and
+  (b) the veqma, whose taproot goes down for it.
   The Utinni twin the deleted CrackedLands twin carried the same payload from
   src/RimUtinni/UtinniPatches/Patches/AcousticPayload_CrackedLands.xml.
 -->

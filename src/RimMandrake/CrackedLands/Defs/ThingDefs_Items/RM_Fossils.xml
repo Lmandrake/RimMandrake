@@ -17,16 +17,9 @@
   Greatbole-Heartwood pattern (RUT_GreatboleHeartwood /
   RM_FeverTrunkHeartwood: ParentName="RockBase", one mineableThing each).
 
-  DEEP-STRATUM UNIQUE: shipped this pass as a single high-value rare
-  mineable-drop ThingDef (RM_FossilDeepStratum), stackLimit 1, no
-  bespoke "named, one-off" quest-item behavior (no QualityCategory-driven
-  naming, no per-instance unique identity). The bible's own quest-grade
-  framing ("each one a named, one-off piece") is quest-DESIGN work — a
-  QuestScriptDef/reward pass, not raw def authoring — and is explicitly
-  not invented here. Flagged as owed, not built: a future quest pass may
-  want a MinifiedThing-with-CompArt naming treatment, or several distinct
-  RM_FossilDeepStratum_* defs each carrying its own lore description; both
-  are quest-item shape decisions, not this pass's to make.
+  DEEP STRATUM: a single high-value rare mineable drop (RM_FossilDeepStratum),
+  stackLimit 1, plain cargo. Named, one-off fossils were switched off by the
+  user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md).
 
   The flood re-cut mechanic (GenStep placing these seams in canyon-wall
   generation; post-flood re-cutting fresh seams along the soaked-cell

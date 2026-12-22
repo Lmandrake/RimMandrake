@@ -23,9 +23,7 @@
   on a mineable rock. The Greatbole-Heartwood pattern itself is single-
   output-per-rock-def for exactly this reason, so it argues FOR three
   defs, not against them. Building a weighted-random yield would need new
-  C# (a custom mineableThing resolver), which this pass was told not to
-  invent for the sibling wax-suit mechanism and is declined here for the
-  same reason.
+  C# (a custom mineableThing resolver), which is declined here.
 
   The GenStep that actually SEEDS these into canyon-wall generation, and
   the post-flood "fresh seams roll along the wetted wall line" re-cut, are

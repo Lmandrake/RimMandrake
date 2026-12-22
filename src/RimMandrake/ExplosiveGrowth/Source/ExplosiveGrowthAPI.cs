@@ -4,6 +4,15 @@ using Verse;
 
 namespace RimMandrake.ExplosiveGrowth
 {
+    /// <summary>A plant whose class owns the top of its charge (the Cracked Lands' talus clasp pries rock open). The engine
+    /// still decides when it is wet, how fast it grows and when the charge is full; then GrowthTop acts instead of the
+    /// engine's own outcome. True = it acted, the plant stands and the water on its cell is used. False = it had nothing to
+    /// do, and the engine's ordinary outcome follows.</summary>
+    public interface IRM_OwnGrowthTop
+    {
+        bool GrowthTop();
+    }
+
     /// <summary>
     /// The public surface other mods call. Baroque Biomes' own members
     /// (CrackedLands's flood, the Environmental Hazards kit's M2 blower and

@@ -1,4 +1,6 @@
+using System.Linq;
 using LudeonTK;
+using RimMandrake.ExplosiveGrowth;
 using RimWorld;
 using Verse;
 
@@ -181,7 +183,7 @@ namespace RimMandrake.CrackedLands
         }
 
         // Runs the worldgen ledge carver on the CURRENT map (any biome), so a
-        // quicktest map gets real ledges, carvings and anchors without a new
+        // quicktest map gets real ledges and anchors without a new
         // world. Ignores the worldgen setting; prints what it cut and the
         // refuge state after.
         [DebugAction(CAT, "Carve mercy ledges now (current map)",
@@ -193,7 +195,7 @@ namespace RimMandrake.CrackedLands
             if (comp == null) { Log.Error("[RMCrackedLandsDebug] no RM_MapComponent_LedgeRefuge on this map."); return; }
             RM_MercyLedges.Result r = RM_MercyLedges.Generate(map, null);
             Log.Message("[RMCrackedLandsDebug] carved ledges=" + r.ledges + " ledgeCells=" + r.ledgeCells
-                + " carvings=" + r.carvings + " anchorsPlaced=" + r.anchors + " " + comp.DebugStateReport());
+                + " anchorsPlaced=" + r.anchors + " " + comp.DebugStateReport());
         }
 
         // Test surface until a ledge def exists: nine standable dry cells
@@ -318,6 +320,34 @@ namespace RimMandrake.CrackedLands
                 }
             }
             Log.Message("[RMCrackedLandsDebug] pried: none (no clasp touches non-resource natural rock) flora: " + comp.DebugReport());
+        }
+
+        // The whole watered route: soak the first grown clasp's cell, fill its charge, and let Explosive Plant Growth's own
+        // sweep fire the top. Prints pries before and after, and whether the clasp still stands.
+        [DebugAction(CAT, "Water the first grown talus clasp to its top (current map)",
+            allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void WaterClaspNow()
+        {
+            Map map = Find.CurrentMap;
+            RM_MapComponent_ThreeHeightFlora comp = map?.GetComponent<RM_MapComponent_ThreeHeightFlora>();
+            RM_MapComponent_ExplosiveGrowth eg = RM_MapComponent_ExplosiveGrowth.For(map);
+            if (comp == null || eg == null) { Log.Error("[RMCrackedLandsDebug] no flora or Explosive Growth component on this map."); return; }
+            foreach (Thing t in map.listerThings.ThingsOfDef(RM_ThreeHeightFloraDefOf.RM_TalusClasp).ToList())
+            {
+                Plant p = (Plant)t;
+                if (!GenAdj.CardinalDirections.Any(d => RM_FossilStrata.IsNaturalWallRock(p.Position + d, map))) continue;
+                p.Growth = 1f;
+                bool soaked = ExplosiveGrowthAPI.Soak(map, p.Position, 0);
+                bool cycles = eg.CyclesHere(p, RM_ExplosiveGrowthRegistry.For(p.def));
+                int before = comp.pries;
+                eg.DebugSetCharge(p, 1f);
+                eg.DebugRunFullPass();
+                Log.Message("[RMCrackedLandsDebug] watered: soaked=" + (soaked ? 1 : 0) + " cycles=" + (cycles ? 1 : 0)
+                    + " priesBefore=" + before + " priesAfter=" + comp.pries + " claspStands=" + (p.Spawned ? 1 : 0)
+                    + " flora: " + comp.DebugReport());
+                return;
+            }
+            Log.Message("[RMCrackedLandsDebug] watered: none (no clasp touches non-resource natural rock) flora: " + comp.DebugReport());
         }
     }
 }

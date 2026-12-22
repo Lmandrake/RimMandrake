@@ -26,15 +26,8 @@
   already make for "a little herbal/raw plantmatter" wild finds), harvestYield
   kept low.
 
-  🔴 OWED TO CRACKEDLANDS_MECHANICS_BUILD_1, NOT THIS ITEM: the bible's real
-  mechanism — "graphic tint (or small variant set) keyed to the survey
-  component's hidden-water proximity score for its cell — the same score the
-  dowsing ladder reads, so the plant IS the UI." That is a per-cell runtime tint
-  read off a survey map component; nothing here wires it. This ThingDef ships a
-  single PLAIN STATIC graphic (Graphic_Random, no dynamic color/tint keying) so
-  it is a normal, inert wild plant until that mechanism exists — the blush
-  gradient is not faked here with a fixed color, since a permanently-blushed
-  veqma would read as a false "water here" signal.
+  A single plain static graphic. The tint keyed to a hidden-water survey is not
+  coming: the survey was switched off by the user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md).
 
   ART: landed from the cracked_lands_bedazzle_cast.csv commission (artpipe
   job RM_Veqma, validated) at Textures/Things/Plant/RM_Veqma/.
@@ -45,7 +38,7 @@
     <defName>RM_Veqma</defName>
     <thingClass>RimMandrake.CrackedLands.RM_Plant_FloraLaw</thingClass>
     <label>veqma</label>
-    <description>A wiry, near-leafless plant of the shade line — mostly taproot, the visible growth a sparse fan of tough grey-green whip-stems rising from one deep crown. Its root finds the hidden water, and its stem tips blush green in proportion to how near the water table sits: dull grey where it lies deep, brightening cell by cell toward the seep, vivid over a find. A stand of veqma is a contour map. Reading one is the first thing a Farmer teaches a child.</description>
+    <description>A wiry, near-leafless plant of the shade line — mostly taproot, the visible growth a sparse fan of tough grey-green whip-stems rising from one deep crown. Its root goes down for water no other plant here can reach.</description>
     <graphicData>
       <!-- Real art (artpipe RM_Veqma, validated): one static graphic, no
       dynamic tint; see header. -->

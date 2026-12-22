@@ -83,6 +83,13 @@ namespace RimMandrake.ExplosiveGrowth
         public static void Fire(Plant plant, RM_PlantProfile prof, RM_MapComponent_ExplosiveGrowth comp)
         {
             if (plant == null || !plant.Spawned || prof == null || comp == null) return;
+            if (plant is IRM_OwnGrowthTop own && own.GrowthTop())
+            {
+                LastOutcome = RM_Outcome.OwnTop;
+                if (ExplosiveGrowthSettings.waterUseEnabled && plant.Spawned)
+                    RM_WetSources.Consume(comp, plant.Position, prof.liquids, Find.TickManager.TicksGame);
+                return;
+            }
             // A tree never runs the maturity cycle (tree_burst_design §2); a forced top (debug action, API) is its burst.
             if (prof.isTree)
             {

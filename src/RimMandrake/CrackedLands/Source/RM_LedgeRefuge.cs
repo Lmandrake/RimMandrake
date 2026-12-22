@@ -26,8 +26,7 @@ namespace RimMandrake.CrackedLands
     //   * Chime-line anchors (RM_ChimeAnchorExtension): RingChime tolls from
     //     the anchor nearest each staged position instead of the position.
     //
-    // The ledge def, its GenStep, the carving and its one-shot memory live
-    // in RM_MercyLedges.cs and Defs/ThingDefs_Buildings/RM_MercyLedges.xml.
+    // The ledge def and its GenStep live in RM_MercyLedges.cs and Defs/ThingDefs_Buildings/RM_MercyLedges.xml.
     // ════════════════════════════════════════════════════════════════════
 
     // Marker: this thing is a refuge ledge. Its standable occupied cells are
@@ -307,32 +306,11 @@ namespace RimMandrake.CrackedLands
             return string.Format(
                 "refuge: enabled={0} anchorsEnabled={1} ledgeDefs={2} anchorDefs={3} anchors={4} refugeCells={5} "
                 + "debugCells={6} seekers={7} onLedge={8} enRoute={9} sentTotal={10} heldTotal={11} "
-                + "lastSweepTick={12} lastSeekers={13} lastOnLedge={14} lastNoReach={15} nowTick={16} "
-                + "carvings={17} carvingReaders={18}",
+                + "lastSweepTick={12} lastSeekers={13} lastOnLedge={14} lastNoReach={15} nowTick={16}",
                 RM_CrackedLandsSettings.ledgeRefugeEnabled, RM_CrackedLandsSettings.chimeAnchorsEnabled,
                 LedgeDefs.Count, AnchorDefs.Count, AnchorCount(), refugeCells.Count, debugCells.Count,
                 seekers, onLedge, enRoute, sentTotal, heldTotal, lastSweepTick, lastSeekers, lastOnLedge,
-                lastNoReach, Find.TickManager.TicksGame, CarvingCount(out int readers), readers);
-        }
-
-        private int CarvingCount(out int readers)
-        {
-            readers = 0;
-            ThingDef def = RM_CrackedLandsDefOf.RM_MercyCarving;
-            if (def == null)
-            {
-                return 0;
-            }
-            List<Thing> things = map.listerThings.ThingsOfDef(def);
-            for (int i = 0; i < things.Count; i++)
-            {
-                CompRM_MercyCarving c = things[i].TryGetComp<CompRM_MercyCarving>();
-                if (c != null)
-                {
-                    readers += c.ReaderCount;
-                }
-            }
-            return things.Count;
+                lastNoReach, Find.TickManager.TicksGame);
         }
 
         public override void FinalizeInit()

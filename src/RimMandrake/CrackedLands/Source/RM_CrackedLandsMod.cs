@@ -124,18 +124,16 @@ namespace RimMandrake.CrackedLands
         // each staged position. Off (or no anchors on the map) = positions.
         public static bool chimeAnchorsEnabled = true;
         // Ledges cut into the cliff faces at map generation (with their
-        // carving and chime-line anchors). Off = no ledges on new maps.
+        // chime-line anchors). Off = no ledges on new maps.
         public static bool mercyLedgesEnabled = true;
-        // Reading a ledge carving gives a one-shot mood memory, once per
-        // person per carving. Off = carvings are inspect text only.
-        public static bool carvingMemoryEnabled = true;
         // FLOOD_SOAK_MARKERS_BUILD_AIMED_AT_CANALS: the two dev-placed map controls (Source/MapControls/). Off: every
         // placed flood trigger / soak zone stays on the map as an inert marker; switching back on resumes them.
         public static bool floodTriggersEnabled = true;
         public static bool soakZonesEnabled = true;
         // CRACKEDLANDS_THREE_HEIGHT_FLORA_1 (RM_ThreeHeightFlora.cs). Qirra mats: a recede wakes them on the open ground it
         // wetted (share of the good cells, capped). Talus clasps: seeded beside fossil seams at map generation; they pry
-        // natural wall cells into fresh fossil seams (a letter each time, at most one per map per gap) and add a mining
+        // natural wall cells into fresh fossil seams (on their own: a letter each time, at most one per map per gap; watered:
+        // Explosive Plant Growth swells a grown clasp and its top is a pry, with no gap) and add a mining
         // bonus beside them. The Veqma shade law is its glow limit (RM_Veqma.xml); off = the limit is not enforced.
         public static bool qirraWakeEnabled = true;
         public static float qirraWakeShare = 0.3f;
@@ -184,7 +182,6 @@ namespace RimMandrake.CrackedLands
             Scribe_Values.Look(ref ledgeRefugeEnabled, "ledgeRefugeEnabled", true, true);
             Scribe_Values.Look(ref chimeAnchorsEnabled, "chimeAnchorsEnabled", true, true);
             Scribe_Values.Look(ref mercyLedgesEnabled, "mercyLedgesEnabled", true, true);
-            Scribe_Values.Look(ref carvingMemoryEnabled, "carvingMemoryEnabled", true, true);
             Scribe_Values.Look(ref floodTriggersEnabled, "floodTriggersEnabled", true, true);
             Scribe_Values.Look(ref soakZonesEnabled, "soakZonesEnabled", true, true);
             Scribe_Values.Look(ref qirraWakeEnabled, "qirraWakeEnabled", true, true);
@@ -374,17 +371,18 @@ namespace RimMandrake.CrackedLands
             {
                 list.CheckboxLabeled("Clasps pry cracks wider", ref claspPryEnabled,
                     "A grown clasp now and then pries the natural wall it grips into a fresh fossil seam, and you "
-                    + "get a letter. Off: clasps never change the rock.");
+                    + "get a letter. Water makes a clasp grow explosively: on wet ground it is grown within days, then swells "
+                    + "and pries a wall open within hours, once for each watering. Off: clasps never change the rock.");
                 list.Label("Days between pries, per clasp (mean): " + claspPryMtbDays.ToString("0"));
                 claspPryMtbDays = list.Slider(claspPryMtbDays, 5f, 200f);
-                list.Label("Fewest days between two cracks on one map: " + claspPryGapDays.ToString("0.0"));
+                list.Label("Fewest days between two cracks on one map, for dry clasps: " + claspPryGapDays.ToString("0.0"));
                 claspPryGapDays = list.Slider(claspPryGapDays, 0f, 30f);
                 list.Label("Extra yield mining rock beside a clasp: " + claspMiningBonus.ToStringPercent());
                 claspMiningBonus = list.Slider(claspMiningBonus, 0f, 2f);
                 list.GapLine();
             }
 
-            if (Group(list, "Refuge ledges and carvings", RimMandrake.Shared.SettingScope.Now, new[] { "ledgeRefugeEnabled", "chimeAnchorsEnabled", "carvingMemoryEnabled" }))
+            if (Group(list, "Refuge ledges", RimMandrake.Shared.SettingScope.Now, new[] { "ledgeRefugeEnabled", "chimeAnchorsEnabled" }))
             {
                 list.CheckboxLabeled("Visitors and trained animals climb to the refuge ledges", ref ledgeRefugeEnabled,
                     "From the first sign of a flood until the water recedes, neutral visitors and your "
@@ -396,9 +394,6 @@ namespace RimMandrake.CrackedLands
                     "Where the canyon has chime-line anchors, each staged chime tolls from the anchor nearest "
                     + "its point on the line toward the water. Off, or with no anchors, the chime tolls "
                     + "from the point itself.");
-                list.CheckboxLabeled("Reading a ledge carving lifts the mood", ref carvingMemoryEnabled,
-                    "A person who comes within a couple of cells of a ledge carving and can see it reads it once "
-                    + "and gains a small mood memory. PROVISIONAL numbers: +4 mood for 2 days.");
                 list.GapLine();
             }
 
@@ -406,7 +401,7 @@ namespace RimMandrake.CrackedLands
             {
                 list.CheckboxLabeled("Ledges cut into the cliff faces (worldgen)", ref mercyLedgesEnabled,
                     "Newly generated canyon maps get a few refuge ledges carved into high rock faces, each "
-                    + "with a carving and a chime-line anchor, plus more anchors along the walls. Also on other "
+                    + "with a chime-line anchor, plus more anchors along the walls. Also on other "
                     + "biomes when the flood runs there. Affects maps generated afterwards, never an existing one. "
                     + "PROVISIONAL numbers: about 3 ledges on a 250x250 map (2 to 6), at least 30 cells apart.");
                 list.GapLine();
