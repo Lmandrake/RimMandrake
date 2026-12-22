@@ -1,0 +1,2 @@
+A commit that deletes a mod's last file in a Defs folder must run that mod's own offline suite before it lands: the suite can list the folder by name. Commit 45f8bfa8ce removed src/RimMandrake/TheForge/Defs/ResearchProjectDefs with the garden study, and src/RimMandrake/TheForge/selftest_theforge.py then failed with 'missing Defs/ResearchProjectDefs' rows until 806dc3f8b6 took the folder out of the _BY_DIR list in TheForge/validation.py. No landing check ran that suite.
+item: RIMMANDRAKE_WRITE_BIOME_RUN_BRIEFS_FROM_HIS_CARDS_SECOND_GROUP
