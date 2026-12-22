@@ -401,7 +401,7 @@ def main() -> int:
 
     # a pack ships as one picture for all bodies, as headgear does, but it is worn on the back
     packs = [x for x in gear if "backpack" in x["worn"] or "Jetpacks" in x["worn"]]
-    check("a backpack is described, previewed and judged as a pack, never as headgear", len(packs) == 6 and all(
+    check("a backpack is described, previewed and judged as a pack, never as headgear", len(packs) == 8 and all(
         x["slot"].startswith("pack_") and "headgear" not in W.prompt_for(x) and "no straps" in W.prompt_for(x)
         and W.module_of(x) == "partial" for x in packs), [(x["slot"], W.module_of(x)) for x in packs])
 

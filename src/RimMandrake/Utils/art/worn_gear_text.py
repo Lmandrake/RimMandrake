@@ -101,6 +101,8 @@ TEXT = {
     "Accessories/backpacks/backpack_big": "a large rounded hard-shelled field pack with a radio aerial and a bedroll strapped below",
     "Accessories/backpacks/Rebel/backpack": "a square canvas field pack with a radio and aerial clipped to its side",
     "Accessories/backpacks/Rebel/bedrollbackpack": "a square canvas field pack with a rolled blanket on top and a radio and aerial clipped to its side",
+    "Jetpacks/jetpack_light": "a light compact metal jetpack: two short round-topped fuel tanks side by side, joined by a narrow housing, one small exhaust nozzle under each tank, scuffed",
+    "Jetpacks/jetpack_mid": "a metal launcher jetpack: one pointed finned missile standing upright in the middle above a square housing, a slim fuel tank at each side, one splayed exhaust nozzle under each tank, scuffed",
     "Jetpacks/jetpack_heavy": "a heavy metal jetpack: two broad fuel tanks joined by a tapered housing, four small exhaust nozzles below, scorched",
     # --- headgear
     "Robes/jawa/hood": "a deep pointed hood of coarse homespun wool with a thick rolled edge round a wide open oval for the face, gathered under the chin",

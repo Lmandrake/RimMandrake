@@ -118,8 +118,6 @@ TEXT = {
     "regalvisorItem": "two slender ornate brass face ornaments, a matching pair shaped like long leaves",
     "stabilizermaskItem": "a grey armoured rebreather mask with two dark eye lenses, cheek filters and dull red trim",
     "verpineheadbandItem": "a black curved ocular band with a glowing red scanning lens along its front",
-    "Jetpacks/jetpack_light": "a compact twin-tank Mandalorian jetpack in pale neutral greys, two smooth slim fuel tanks joined by a narrow plate, seen from behind, upright",
-    "Jetpacks/jetpack_mid": "a Mandalorian jetpack in pale neutral greys with one tall missile standing in its middle, two side thrusters and two splayed nozzles below, seen from behind, upright",
     # --- droid parts
     "droidarmor_heavy": PLATES + "a thick slab-sided chest shell with a small open service panel and two heavy shoulder plates folded beside it",
     "droidarmor_light": PLATES + "two thin hinged plates joined by a flexible strip, each with a few shallow panel lines",
