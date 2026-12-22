@@ -176,7 +176,7 @@ def t_the_wait_says_why_the_feed_sends_nothing():
     try:
         d2, why2 = why_of(tick())
     finally:
-        os.environ.pop("RM_HOST_SWITCH_FILE", None)
+        os.environ["RM_HOST_SWITCH_FILE"] = W["no_sw"]
     ok_switch = (STEVE in why2 and "the visit feed sends the lane" not in why2 and "pipeline work only" in why2
                  and "takes none" in why2)
     return ok_stop and ok_switch
@@ -202,7 +202,7 @@ def t_the_brief_says_why_the_feed_sends_nothing():
     try:
         switched = M.ingame_brief_text(W["root"], "Pyrelands")[0]
     finally:
-        os.environ.pop("RM_HOST_SWITCH_FILE", None)
+        os.environ["RM_HOST_SWITCH_FILE"] = W["no_sw"]
     return ("queue those with `testq.py submit`" in free and "queue those with `testq.py submit`" not in off
             and stop in off and "takes any mod's token-free checks" not in off
             and "the host work switch puts Guardian on pipeline work only, so testq refuses" in switched
@@ -229,14 +229,18 @@ def setup():
     sd = os.path.join(root, "state")
     tq = os.path.join(root, "testq")
     os.makedirs(tq)
+    no_sw = os.path.join(root, "no_host_switch.json")
+    with open(no_sw, "w", encoding="utf-8") as f:
+        json.dump({"switches": [], "lifted": []}, f)
     os.environ.update(MATURATION_DETACHED_HELPER=fake, FAKE_DH_LOG=log, MATURATION_CLOCK=str(SM.INGAME_CLOCK),
                       MATURATION_BRIEF_DIR=os.path.join(root, "briefs"), RM_MATURATION_DISPATCH_DIR=sd,
                       MATURATION_BRIDGE_IDLE=idle, FAKE_IDLE="NOT", FAKE_IDLE_LOG=ilog, TESTQ_QUEUE=tq,
+                      RM_HOST_SWITCH_FILE=no_sw,
                       **{M.COMPANION_ENV: os.path.join(root, "no_companion_here.dll")})
     os.environ.pop("FAKE_DH_FAIL", None)
     os.environ["RM_HOST"] = "archmagi"      # the Dispatch tick runs on Archmagi: Steve1 and Steve2 are another machine's
     MD.DH.read_record = lambda unit, root=None: None
-    W.update(root=root, log=log, sd=sd, held={}, tq=tq,
+    W.update(root=root, log=log, sd=sd, held={}, tq=tq, no_sw=no_sw,
              two=dict(SD.load_cfg(), advancing=["Pyrelands"], ingame_enabled=True, max_live=5, game_instances=["a", "b"]),
              fx={"autonomy": False, "convergence": SD.no_convergence, "account": lambda: (True, "test account KEEP"),
                  "known": lambda: set(), "bridge": bridge, "file": lambda item, title, why, **kw: (True, "filed"),

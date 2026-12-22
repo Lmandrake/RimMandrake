@@ -103,6 +103,8 @@ def t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run(W):
     check(word(one) == "blocked", "one ended incident stays blocked by the steward")
     check(word(two + incident(3, 2000, over=False)) == "live" and word(one + incident(2, 1000, over=False)) == "live",
           "a live incident stays with the steward, however many incidents ended before")
+    check(word(incident(1, 0, over=False)) == "live" and word(two + incident(1, 2000, over=False)) == "live",
+          "an unclosed spawn (first ticket or a copy's spawn) is a live incident, never offered")
     check(word(two, [ended2[-1]["at"] + 30]) == "spent", "the one Work run spends the offer for the same two incidents")
     check(word(three, [ended2[-1]["at"] + 30]) == "offer", "a third ended incident makes one more offer")
     check(word(two[:2] + [dict(two[2], ts="no")] + two[3:]) == "could_not_look" and word(None) == "could_not_look",
@@ -114,14 +116,18 @@ def t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run(W):
 def t_cause_identity(W, step, now):
     real_state = W.lane_state
     try:
-        prior = W.T.read_json(W.path("steward.json"))["incident"]
+        prev_rec = W.T.read_json(W.path("steward.json"))
+        prior, prev_t = prev_rec["incident"], prev_rec["epoch"]
         for state, reason in (("BRAKED", "filler brake on NewTestMod: canary failed"),
                               ("PAUSED", "filler brake on NewTestMod: canary failed")):
             W.lane_state = lambda *a: W._st(state, reason, 0, at_once=True)
             inc = step(now)["incident"]
-            check(inc["item"] and inc["item"] != prior["item"] and inc["unowned_s"] >= prior["unowned_s"],
-                  "another %s fault gets a distinct ticket without resetting the ladder" % state)
-            prior, now = inc, now + 60
+            delta = int(now - prev_t)
+            check(inc["item"] and inc["item"] != prior["item"] and prior["unowned_s"] > 0
+                  and inc["unowned_s"] >= prior["unowned_s"] + delta - 1,
+                  "another %s fault gets a distinct ticket without resetting the ladder (prior %s + %ds -> %s)"
+                  % (state, prior["unowned_s"], delta, inc["unowned_s"]))
+            prior, prev_t, now = inc, now, now + 60
     finally:
         W.lane_state = real_state
 
@@ -140,18 +146,33 @@ def t_one_lane_cause_seen_twice_gets_one_cause_id_and_a_work_run(W, T, step, fin
     facts = "filler held: host facts hold: %s: could not look: the host facts are -2 min old"
     check(LT.cause_key("IDLE_EMPTY", facts % "Pyrelands") == LT.cause_key("IDLE_EMPTY", facts % "TerminalBiomes"),
           "one host-facts hold of two mods is one cause key")
+    param_a = "filler brake on Pyrelands: J20261129T075426Z-92b2e6 failed at 2026-11-29T07:54:26Z after 12 min"
+    param_b = "filler brake on TerminalBiomes: J20261201T140211Z-ab12cd failed at 2026-12-01T14:02:11 after 47 min"
+    check(LT.cause_key("BRAKED", param_a) == LT.cause_key("BRAKED", param_b),
+          "job ids, ISO times, numbers and mod names are dropped from cause_key: %s %s"
+          % (LT.cause_key("BRAKED", param_a), LT.cause_key("BRAKED", param_b)))
     check(len({LT.cause_key("IDLE_EMPTY", a), LT.cause_key("IDLE_EMPTY", facts % "Pyrelands"),
                LT.cause_key("BRAKED", a)}) == 3, "another cause or another state is still another key (cause-identity)")
     real_plan, real_state = T.fill_plan, W.lane_state
     try:
         keys = []
-        for mod, chains in (("Mock", ["toggle_river_steam"]), ("Mock2", ["proofs", "ground_deep_ash"])):
+        for mod, chains, seen_doc in (
+            ("Mock", ["toggle_river_steam"], None),
+            ("Mock2", ["proofs", "ground_deep_ash"], None),
+            ("Mock3", ["deep_heat"], {"Mock3": {"verdict": "exhausted", "epoch": now - 60, "at": W.iso(now - 60)}}),
+        ):
             reset()
+            if seen_doc is not None:
+                W.S.dump(seen_doc, T.q("fill_seen.json"))
+            elif os.path.exists(T.q("fill_seen.json")):
+                os.remove(T.q("fill_seen.json"))
             T.fill_plan = lambda *x, _c=chains, **k: {"verdict": "pick", "pick": list(_c), "text": "would queue"}
             ls = W.lane_state(now, [mod])
-            keys.append((ls["reason"], LT.cause_key(ls["state"], getattr(W, "cause_of", lambda x: x["reason"])(ls))))
-        check(keys[0][1] == keys[1][1] and keys[0][0] != keys[1][0],
-              "two picks of other mods and chains that the filler did not queue are one cause: %s" % keys)
+            keys.append((ls["reason"], LT.cause_key(ls["state"], getattr(W, "cause_of", lambda x: x["reason"])(ls)), ls["fault_at"]))
+        if os.path.exists(T.q("fill_seen.json")):
+            os.remove(T.q("fill_seen.json"))
+        check(keys[0][1] == keys[1][1] == keys[2][1] and keys[0][0] != keys[1][0] and keys[0][2] == 0 and keys[2][2] > now,
+              "unqueued picks and an unseen pick of other mods and chains share one cause key: %s" % keys)
         T.fill_plan = real_plan
         reset()
         W.lane_state = lambda *x: W._st("IDLE_EMPTY", a, 0, at_once=True)

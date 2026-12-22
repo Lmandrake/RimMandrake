@@ -17,13 +17,14 @@ def verdict(res):
         return "-"
     rows = [r.get("verdict") for r in res.get("rows") or []]
     c = res.get("counts") or {}
-    if res.get("outcome") not in (None, "DONE") or not rows and not c:
+    c_any = any(c.values())
+    if res.get("outcome") not in (None, "DONE") or not rows and not c_any:
         return "UNMEASURED (%s %s)" % (res.get("outcome"), res.get("cause") or "")
     if "FAIL" in rows or c.get("FAIL"):
         return "FAIL"
     if "UNMEASURED" in rows or c.get("UNMEASURED"):
         return "UNMEASURED"
-    return "PASS" if (rows or c) else "UNMEASURED"
+    return "PASS" if (rows or c_any) else "UNMEASURED"
 
 
 def main():
@@ -50,7 +51,9 @@ def main():
                 ev = "; ".join(arts[:3]) or ("/mnt/d/RimTest/testq/attempts/%s" % res.get("attempt"))
                 bad = [r for r in res.get("rows") or [] if r.get("verdict") in ("FAIL", "UNMEASURED")]
                 if bad:
-                    ev += " | " + "; ".join("%s/%s: %s" % (r.get("chain"), r.get("row"), str(r.get("detail"))[:90]) for r in bad[:3])
+                    ev += " -- " + "; ".join(
+                        "%s/%s: %s" % (r.get("chain"), r.get("row"), " ".join(str(r.get("detail")).split()).replace("|", "/")[:90])
+                        for r in bad[:3])
             sel = job.get("selector") or {}
             s = ",".join("%s=%s" % (k, v if not isinstance(v, list) else "+".join(map(str, v))) for k, v in sel.items())
             fw = d.get("fault_window") or {}
@@ -58,8 +61,9 @@ def main():
             lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (job.get("id"), job.get("item") or job.get("mod"), s[:60], state,
                                                               verdict(res) if state in ("done", "quarantined") else "-", fwc, ev))
             n += 1
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    open(a.out, "w").write("\n".join(lines) + "\n")
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    with open(a.out, "w") as out_f:
+        out_f.write("\n".join(lines) + "\n")
     print("%d jobs -> %s" % (n, a.out))
 
 

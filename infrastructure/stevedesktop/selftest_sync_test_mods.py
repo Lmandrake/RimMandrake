@@ -246,6 +246,50 @@ try:
     check("def_source_digest of an unread source is None, not a digest", S.def_source_digest() is None,
           S.def_source_digest())
 
+    # Running on SteveDesktop (on_target() == True, DEF_CONFIG_SRC unset): even when Steve1's local Config already holds
+    # an older copy of Cherry Picker settings, def_source() must fetch ArchBig's copy over ssh, never compare Steve1 to
+    # its own stale file.
+    local_steve1_cfg = os.path.join(tmp, "steve1_local_cfg")
+    os.makedirs(local_steve1_cfg)
+    stale_bytes = b"<SettingsBlock>stale_steve1</SettingsBlock>"
+    fresh_bytes = b"<SettingsBlock>fresh_archbig</SettingsBlock>"
+    with open(os.path.join(local_steve1_cfg, cp), "wb") as f:
+        f.write(stale_bytes)
+    stale_sha = hashlib.sha256(stale_bytes).hexdigest()
+    fresh_sha = hashlib.sha256(fresh_bytes).hexdigest()
+    real_on_target, real_fetch, real_a_cfg = S.on_target, S._fetch_archbig, GI.a_config_dir
+    fetched = []
+    try:
+        S.DEF_CONFIG_SRC = None
+        S.on_target = lambda: True
+        GI.a_config_dir = lambda: local_steve1_cfg
+        S._fetch_archbig = lambda w: (fetched.append(w), fresh_bytes)[1]
+        src_rows = S.def_source()
+        check("on_target: def_source fetches ArchBig over ssh even when Steve1 already holds a local copy",
+              len(fetched) == 1 and src_rows == [(cp, fresh_bytes, "%s:%s" % (S.ARCHMAGI, fetched[0]))],
+              (fetched, src_rows))
+        there = {"/steve1/Config/" + cp: stale_sha, "/steve2/Config/" + cp: stale_sha}
+        S.remote_sha = lambda p: there.get(p, "")
+        pushed_data = []
+        S.push_bytes = lambda data, d, n: (pushed_data.append((n, d, data)),
+                                           there.__setitem__(d + "/" + n, hashlib.sha256(data).hexdigest()))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc_plan = S.def_settings(False, extra=["/steve2/Saves"])
+        check("on_target: stale Steve1/Steve2 vs updated ArchBig exits 1 (differs), never 0 (same)",
+              rc_plan == 1 and pushed_data == [], (rc_plan, out.getvalue()))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc_apply = S.def_settings(True, extra=["/steve2/Saves"])
+        check("on_target: --apply pushes ArchBig's fresh bytes to both Steve1 and Steve2 -> exit 0",
+              rc_apply == 0 and sorted((n, d) for n, d, _ in pushed_data) == [(cp, "/steve1/Config"), (cp, "/steve2/Config")]
+              and all(data == fresh_bytes for _, _, data in pushed_data)
+              and there["/steve1/Config/" + cp] == fresh_sha and there["/steve2/Config/" + cp] == fresh_sha,
+              (rc_apply, pushed_data, there))
+    finally:
+        S.on_target, S._fetch_archbig, GI.a_config_dir = real_on_target, real_fetch, real_a_cfg
+        S.DEF_CONFIG_SRC = src_cfg
+
     # site-saves-ship-when-the-registry-changes / steve-games-load-archbigs-def-set: the tick tries a failed --sites
     # copy again only on a nonzero exit, so --sites exits with the worse of the site-save copy and the def-settings copy
     real_site, real_def = S.site_saves, S.def_settings

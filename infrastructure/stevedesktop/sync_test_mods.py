@@ -292,16 +292,17 @@ def def_source():
     ArchSmall and the Steve games get the same files): ArchBig's own copy, read here on Archmagi, or over ssh from
     SteveDesktop. None: could not read it."""
     import game_instance as GI
-    src = DEF_CONFIG_SRC or GI.a_config_dir()
+    src = None if (not DEF_CONFIG_SRC and on_target()) else (DEF_CONFIG_SRC or GI.a_config_dir())
     out = []
     for n in GI.DEF_SHAPING_SETTINGS:
+        if src is None:
+            w = "%s/Config/%s" % (gp._DEF_LOW_WSL, n)
+            out.append((n, _fetch_archbig(w), "%s:%s" % (ARCHMAGI, w)))
+            continue
         p = os.path.join(src, n)
         if os.path.isfile(p):
             with open(p, "rb") as f:
                 out.append((n, f.read(), p))
-        elif not DEF_CONFIG_SRC and on_target():
-            w = "%s/Config/%s" % (gp._DEF_LOW_WSL, n)
-            out.append((n, _fetch_archbig(w), "%s:%s" % (ARCHMAGI, w)))
         else:
             out.append((n, None, p))
     return out
