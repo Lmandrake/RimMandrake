@@ -5,11 +5,11 @@ Written after a context compaction of the detached run in clone
 
 ## State
 
-- `RIMMANDRAKE_PILE_PYRELANDS_ASH_LIKE_MOVINGDUNES_SAND` — mod work landed in HanSolo (`Lmandrake/HanSolo` main,
-  commit `08dcd422`: Ignition 0.1.6 and Pyrelands 1.0.6 in run `runs/Pyrelands-20261218T222406Z`, MovingDunes
-  0.2.7 in run `runs/MovingDunes-20261219T094706Z`); NEXT: fresh read of the changed files (an rm-builder
-  subagent, because `fresh_reader.py` reads only RimMandrake shas), then `cli.py direct close ... --seat BENCH --publish`
-  and `Transient/RESULT.md`.
+- `RIMMANDRAKE_PILE_PYRELANDS_ASH_LIKE_MOVINGDUNES_SAND` — CLOSED (ledger a414576b). HanSolo `08dcd422` (Ignition 0.1.6,
+  Pyrelands 1.0.6, MovingDunes 0.2.7), `203a68de` (Ignition 0.1.7: three defects of the fresh read fixed), `dc18964f`
+  (fresh read record, `runs/Pyrelands-20261218T222406Z/inbox/20261222T020500Z_fresh_read_ash_piling.md`). NEXT: the user
+  plays one natural Cinderfall into black rain; with 0.1.7 a 5-hour held Cinderfall left open ground about 2.1 deep, so
+  Cinderfall ash 2 may be too much (Pyrelands Mod Settings lowers it).
 - Live proof on Steve2 (SteveDesktop instance b): captures in `D:\ClaudeWork\art\pyrelands-ash-piling-2026-12-21\`
   (best: `H_next_day_fires_out.png`, `J_depth_map_next_day.png`, before: `A_before_cinderfall.png`; numbers in
   `readings.txt`). Steve2 restored to its earlier mod list and released (FREE). Save `PYRE_ASH_after` stays in
