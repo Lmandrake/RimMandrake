@@ -209,6 +209,23 @@ def t_one_lane_cause_seen_twice_gets_one_cause_id_and_a_work_run(W, T, step, fin
         finished("DONE", None, now + 200 + W.L1_S + 6)
         W.lane_state = lambda *x: W._st("EXHAUSTED", "nothing to fill", settled=True)
         step(now + 200 + W.L1_S + 7)
+        # the pass itself files a pick under cause_of: two picks of other chains, through the real lane_state, one ticket
+        W.lane_state = real_state
+        picked, spawns = [], []
+        for chains, t0 in ((["toggle_river_steam"], now + 1000), (["proofs", "ground_deep_ash"], now + 2000)):
+            reset()
+            if os.path.exists(T.q("fill_seen.json")):
+                os.remove(T.q("fill_seen.json"))
+            T.fill_plan = lambda *x, _c=chains, **k: {"verdict": "pick", "pick": list(_c), "text": "would queue"}
+            step(t0)
+            picked.append((step(t0 + W.L1_S + 5)["incident"] or {}).get("item"))
+            spawns.append(len(events("spawn")))
+            finished("DONE", None, t0 + W.L1_S + 6)
+            W.lane_state = lambda *x: W._st("EXHAUSTED", "nothing to fill", settled=True)
+            step(t0 + W.L1_S + 7)
+            W.lane_state = real_state
+        check(picked[0] and picked[1] == picked[0] and spawns[1] == spawns[0],
+              "the pass files two picks of other chains on one ticket: %s spawns %s" % (picked, spawns))
     finally:
         T.fill_plan, W.lane_state = real_plan, real_state
         reset()
