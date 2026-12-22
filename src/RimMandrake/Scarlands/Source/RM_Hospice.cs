@@ -174,7 +174,6 @@ namespace RimMandrake.Scarlands
 
         private void KneelRefused(Pawn p, Map map)
         {
-            walking = false;
             IntVec3 at = p.Position;
             CompDeserterHistory h = p.TryGetComp<CompDeserterHistory>();
             string unit = h != null && !h.unitName.NullOrEmpty() ? h.unitName : "The machine";
@@ -182,6 +181,7 @@ namespace RimMandrake.Scarlands
             IntVec3 cell;
             if (!CellFinder.TryFindRandomCellNear(at, map, 4, c => c.Standable(map) && c.GetEdifice(map) == null && (c == at || c.GetFirstPawn(map) == null) && c.GetFirstItem(map) == null, out cell))
                 return;   // nowhere to kneel yet; it tries again on its next check
+            walking = false;
             p.Destroy();
             Thing posed = GenSpawn.Spawn(ThingMaker.MakeThing(RM_HospiceDefOf.RM_KneelingChassis_Posed), cell, map, rot);
             Messages.Message(unit + " stopped at the edge of the map, knelt with its hands open, and did not move again.", posed, MessageTypeDefOf.NeutralEvent);
@@ -189,7 +189,6 @@ namespace RimMandrake.Scarlands
 
         private void Kneel(Pawn p, IntVec3 at, Map map)
         {
-            walking = false;
             CompDeserterHistory h = p.TryGetComp<CompDeserterHistory>();
             Thing chassis = ThingMaker.MakeThing(RM_HospiceDefOf.RM_KneelingChassis_Intact);
             CompDeserterHistory c = chassis.TryGetComp<CompDeserterHistory>();
@@ -198,6 +197,7 @@ namespace RimMandrake.Scarlands
             Thing min = MinifyUtility.MakeMinified(chassis);
             // Place the chassis first; the walker is consumed only once its replacement exists.
             if (!GenPlace.TryPlaceThing(min, at, map, ThingPlaceMode.Near)) { min.Destroy(); return; }
+            walking = false;
             p.Destroy();
             Find.LetterStack.ReceiveLetter("A deserter knelt", unit + " reached the cradle, stopped, and knelt. Haul it in to begin the repair.",
                 LetterDefOf.NeutralEvent, min);
@@ -647,11 +647,22 @@ namespace RimMandrake.Scarlands
                 DiaOption refuse = new DiaOption("Refuse it");
                 refuse.action = delegate { if (w != null) w.Refuse(); Find.LetterStack.RemoveLetter(this); };
                 refuse.resolveTree = true;
-                if (w == null || !w.walking || w.refused) { take.Disable("it is no longer walking in"); refuse.Disable("it is no longer walking in"); }
+                bool expired = w == null || !w.walking || w.refused;
+                if (expired) { take.Disable("it is no longer walking in"); refuse.Disable("it is no longer walking in"); }
                 yield return take;
                 yield return refuse;
                 if (lookTargets.IsValid()) yield return Option_JumpToLocation;
-                yield return Option_Postpone;
+                if (expired)
+                {
+                    DiaOption close = new DiaOption("Close".Translate());
+                    close.action = delegate { Find.LetterStack.RemoveLetter(this); };
+                    close.resolveTree = true;
+                    yield return close;
+                }
+                else
+                {
+                    yield return Option_Postpone;
+                }
             }
         }
 

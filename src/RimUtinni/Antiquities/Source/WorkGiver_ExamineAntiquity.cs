@@ -31,7 +31,8 @@ namespace RimMandrake.Utinni.Antiquities
             {
                 return null;
             }
-            if (t.IsForbidden(pawn) || !pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None))
+            Danger maxDanger = forced ? Danger.Deadly : pawn.NormalMaxDanger();
+            if (t.IsForbidden(pawn) || !pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, maxDanger, 1, -1, null, forced))
             {
                 return null;
             }
@@ -40,8 +41,8 @@ namespace RimMandrake.Utinni.Antiquities
                 pawn.Map,
                 ThingRequest.ForDef(ThingDefOf_Antiquities.RUT_AntiquityReadingStation),
                 PathEndMode.InteractionCell,
-                TraverseParms.For(pawn),
-                validator: s => !s.IsForbidden(pawn) && pawn.CanReserve(s));
+                TraverseParms.For(pawn, maxDanger),
+                validator: s => !s.IsForbidden(pawn) && pawn.CanReserve(s, 1, -1, null, forced));
             if (station == null)
             {
                 return null;

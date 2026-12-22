@@ -108,6 +108,87 @@ check(total_without > total_with, "the plasteel-less path is not slower")
 for k in ("hospicePursuerChance", "hospiceStudyResearch"):
     check(k in validation.DEFAULTS, "Mod Setting %s missing" % k)
 
+
+# 5: CompDeserterWalker retry & ChoiceLetter_DeserterWalkIn dismissibility regressions
+def _strip_cs_comments(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def _extract_brace_block(text, header_pattern):
+    m = re.search(header_pattern, text)
+    if not m:
+        return None
+    brace = text.find("{", m.end() - 1)
+    if brace < 0:
+        return None
+    depth = 0
+    for idx in range(brace, len(text)):
+        ch = text[idx]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[brace + 1:idx]
+    return None
+
+
+def check_hospice_walker_and_letter(source_text):
+    clean = _strip_cs_comments(source_text)
+    errs = []
+
+    for method, guard_call in (
+        ("KneelRefused", "TryFindRandomCellNear"),
+        ("Kneel", "TryPlaceThing"),
+    ):
+        body = _extract_brace_block(clean, r"\bprivate\s+void\s+" + method + r"\s*\([^)]*\)\s*\{")
+        if body is None:
+            errs.append("CompDeserterWalker.%s not found" % method)
+            continue
+        m_guard = re.search(r"if\s*\([^;]*\b" + guard_call + r"\b.*?\breturn\s*;", body, re.S)
+        m_walk = re.search(r"\bwalking\s*=\s*false\s*;", body)
+        m_destroy = re.search(r"\bp\.Destroy\s*\(\s*\)\s*;", body)
+        if not m_guard:
+            errs.append("%s lacks early return on %s failure" % (method, guard_call))
+        if not m_walk:
+            errs.append("%s never clears walking = false" % method)
+        if not m_destroy:
+            errs.append("%s never destroys walker pawn" % method)
+        if m_guard and m_walk and m_walk.start() < m_guard.end():
+            errs.append("%s clears walking = false before %s failure return (walker never retries)" % (method, guard_call))
+        if m_walk and m_destroy and m_walk.start() > m_destroy.start():
+            errs.append("%s clears walking = false after p.Destroy()" % method)
+
+    letter_cls = _extract_brace_block(clean, r"\bclass\s+ChoiceLetter_DeserterWalkIn\b[^{]*\{")
+    if letter_cls is None:
+        errs.append("ChoiceLetter_DeserterWalkIn not found")
+    else:
+        choices_body = _extract_brace_block(letter_cls, r"\bChoices\s*\{")
+        getter_body = _extract_brace_block(choices_body or "", r"\bget\s*\{") if choices_body else None
+        if getter_body is None:
+            errs.append("ChoiceLetter_DeserterWalkIn.Choices getter not found")
+        else:
+            # Strip the ArchivedOnly early return so we inspect only the live letter stack path.
+            live = re.sub(r"if\s*\(\s*ArchivedOnly\s*\)\s*\{[^}]*\}", "", getter_body)
+            # Remove take/refuse action definitions so we check for a separate enabled dismiss path when expired.
+            after_disable = live.split("Disable(")[-1] if "Disable(" in live else ""
+            has_expired_dismiss = bool(
+                re.search(r"\bFind\.LetterStack\.RemoveLetter\s*\(\s*this\s*\)", after_disable)
+                or re.search(r"\byield\s+return\s+Option_Close\s*;", after_disable)
+            )
+            unconditional_postpone = bool(re.search(r"\n\s*yield\s+return\s+Option_Postpone\s*;\s*$", live))
+            if not has_expired_dismiss or unconditional_postpone:
+                errs.append(
+                    "ChoiceLetter_DeserterWalkIn.Choices offers no enabled dismiss option that removes the "
+                    "letter when the deserter is no longer walking (letter sticks on LetterStack)"
+                )
+    return errs
+
+
+for err in check_hospice_walker_and_letter(SRC):
+    check(False, err)
+
 print("hospice offline: %d ring maps swept; five stages %.1f d with plasteel, %.2f d without" % (n, total_with / 60000.0, total_without / 60000.0))
 if fails:
     for f in fails[:20]:
