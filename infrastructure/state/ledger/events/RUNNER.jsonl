@@ -17685,3 +17685,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","text":"ops_watch: cleared at 2026-12-22T21:57:15Z (disk.seat_dirt now 0)","ts":"2026-12-22T21:57:24Z","tsn":1797976644307284234}
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"broken","detail":"Ops alarm MATURATION_HAND_ACT: maturation.hand_acts_overdue = 1 acts (MEASURED), line > 0","ts":"2026-12-22T22:48:36Z","tsn":1797979716692513907}
 {"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-22T22:48:45Z","tsn":1797979725503068606}
+{"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-22T23:03:36Z","tsn":1797980616448374729}
