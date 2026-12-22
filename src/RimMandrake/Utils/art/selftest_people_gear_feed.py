@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Selftest of people_gear_feed.py and worn_gear_redraw.py: which donor heads and worn sets are owed, their order, the
+"""Selftest of people_gear_feed.py, worn_gear_redraw.py and carried_gear_redraw.py: which donor art is owed, their order, the
 rows, and the fit of one drawing to a body outline. Offline, no queue, no model. Exit 0 all pass, 1 a failure."""
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import carried_gear_redraw as C  # noqa: E402
+import people_art_rounds as R  # noqa: E402
 import people_gear_feed as F  # noqa: E402
 import species_heads_redraw as D  # noqa: E402
 import worn_gear_redraw as W  # noqa: E402
@@ -36,15 +38,18 @@ def disc(n, cx, cy, rx, ry, v=0.7):
 def main() -> int:
     heads = [s for s in D.sets() if s["module"] == "head"]
     gear = W.slots()
-    donor_heads, donor_gear = heads[:3], gear[:3]
+    donor_heads, donor_gear, arms = heads[:3], gear[:3], C.slots()
     with (patch.object(F, "donor_heads", lambda: donor_heads), patch.object(F, "donor_gear", lambda: donor_gear),
-          patch.object(F, "undescribed", lambda: [])):
+          patch.object(F, "donor_weapons", lambda: arms[:2]), patch.object(F, "undescribed", lambda: [])):
         owed = F.owed(set())
-        check("every donor head and worn set is owed", len(owed) == 6, len(owed))
+        check("every donor head, worn set and weapon is owed", len(owed) == 8, len(owed))
+        check("a tick files whole sets, never more drawings than it has room for",
+              [F.jobs(F.within(owed, n)) for n in (0, 2, 3, 8, 19, 20, 99)] == [0, 0, 3, 6, 19, 20, 20],
+              [F.jobs(F.within(owed, n)) for n in (0, 2, 3, 8, 19, 20, 99)])
         first = donor_gear[0]
         filed = {f"{W.job_base(first, 4)}_south", f"{D.job_base(donor_heads[0], 1)}_east"}
         ids = [r["id"] for r in F.owed(filed)]
-        check("a set with a job of any round is not filed again (the judge refiles its own)", len(ids) == 4
+        check("a set with a job of any round is not filed again (the judge refiles its own)", len(ids) == 6
               and not any(i.startswith((f"wgear_{first['slot']}_v", D.job_base(donor_heads[0], 1))) for i in ids), ids)
     longer = [s for s in gear if any(o["slot"].startswith(s["slot"] + "_") for o in gear)]
     check("a slot name that starts another's is not taken for it", all(
@@ -61,6 +66,41 @@ def main() -> int:
           not [r["id"] for r in rows if "usken" in r["install_to"] or "DesertWraps" in r["install_to"]])
     check("priority falls with reach", [r["priority"] for r in rows if r["id"].startswith("wgear_")]
           == sorted(r["priority"] for r in rows if r["id"].startswith("wgear_")))
+
+    other = F.uncovered()
+    check("donor people art that no driver draws is counted, so the feeder never calls it nothing", sum(other.values()) > 100
+          and any(k.startswith("Droidworks/") for k in other) and not any("Bestiary" in k for k in other), other)
+
+    # the rounds: what is drawn is judged once, what is sent back is refiled once, an accepted set is left alone
+    ids = {x: {n: [f"{x}_v{n}"] for n in (1, 2, 3)} for x in "abcdefg"}
+    row = lambda d, run="run1": dict(decision=d, run=run, at="t")  # noqa: E731
+    said = {("b", 1): row("REGEN"), ("c", 1): row("REGEN"), ("d", 1): row("ACCEPT"), ("e", 1): row("REGEN"),
+            ("f", 3): row("ESCALATE"), ("g", 3): row("REGEN")}
+    drawn = {"a_v1", "b_v1", "c_v1", "d_v1", "d_v2", "e_v1", "e_v2", "f_v3", "g_v3"}
+    got = R.plan(ids, said, drawn, drawn | {"c_v2"})
+    check("rounds: judge the new drawings, refile the refused once, list the escalated",
+          got[:3] == ([("a", 1), ("e", 2)], [("b", 2, "run1")], ["f"]), got)
+    check("rounds: a set that an earlier run accepted and nobody installed is installed", got[3] == [("d", "run1")], got)
+
+    # a weapon: scaled into the shipped box at the shipped angle
+    def bar(n, deg, length, width):
+        y, x = np.mgrid[0:n, 0:n] - n / 2
+        t = np.radians(deg)
+        u, v = x * np.cos(t) - y * np.sin(t), x * np.sin(t) + y * np.cos(t)
+        im = np.full((n, n, 4), 0.5, np.float32)
+        im[..., 3] = (abs(u) < length / 2) & (abs(v) < width / 2)
+        return im
+    want = bar(256, 45, 200, 16)
+    got = C.fit_picture(bar(512, 33, 300, 24), want)
+    check("a long weapon drawn a little off its line is turned onto the shipped one", abs(C.axis(got[..., 3])[0] - 45) < 1.5,
+          C.axis(got[..., 3]))
+    b0, b1 = np.array(C.box(want[..., 3])) * 2, np.array(C.box(got[..., 3]))
+    check("and fills the shipped box", abs(b0 - b1).max() <= 12, (b0, b1))
+    check("a level weapon lies level and a slanted one slants", {s["slot"]: C.slanted(s) for s in arms if s["slot"] in
+          ("kotorbowcaster", "kotorpistol", "vibroblade", "vibrosword")} == dict(kotorbowcaster=True, kotorpistol=False,
+                                                                                vibroblade=False, vibrosword=True))
+    check("no Tusken weapon is ours to draw", not [s["slot"] for s in arms if "usken" in s["tex"] or s["slot"] == "Stick"])
+    check("every weapon has words", not C.undescribed(), C.undescribed())
 
     # the fit: any drawing takes the outline of the shipped picture, row by row
     donor = disc(256, 128, 150, 40, 80)

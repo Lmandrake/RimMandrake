@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""people_gear_feed.py — the art queue's source of people and gear: every species head and every worn garment of ours that
-still shows a donor's picture. The feeder (artpipe/idle_fill.py) runs `feed` on each tick, beside the biome audit.
+"""people_gear_feed.py — the art queue's source of people and gear: every species head, worn garment and carried weapon of
+ours that still shows a donor's picture. The feeder (artpipe/idle_fill.py) runs `feed` on each tick, beside the biome audit.
 
 Owed = the installed bytes are a donor's (species_heads_provenance.json, people_gear_provenance.json) AND the queue holds
 no job of the set, of any round and in any state. A set the judge sends back is refiled by its own driver with the judge's
@@ -9,8 +9,8 @@ edits (`file --from-run`), never here.
     python3 src/RimMandrake/Utils/art/people_gear_feed.py list                      what is owed, most-met first
     python3 src/RimMandrake/Utils/art/people_gear_feed.py feed --cap N [--dry-run]   file up to N drawing jobs (on the
                                                                                     queue's machine)
-`feed` prints one JSON line last: filed, owed (sets still owed after it), undescribed (donor heads that xenotypes draw and
-no driver describes: a species needs its words in species_heads_redraw.SPECIES before it can be drawn)."""
+`feed` prints one JSON line last: filed, owed (drawings still owed after it), undescribed (people art still on a donor's picture
+that no driver here can draw: heads and weapons without words, and the kinds no driver covers yet, `uncovered`)."""
 from __future__ import annotations
 
 import argparse
@@ -26,12 +26,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import carried_gear_redraw as C  # noqa: E402
 import people_reach  # noqa: E402
 import species_heads_redraw as D  # noqa: E402
 import worn_gear_redraw as W  # noqa: E402
 
 STATES = ("pending", "active", "done", "failed")
-JOBS_PER_SET = len(D.FACINGS)
+BEASTS = ("SWBestiary", "NunaArtOverride", "AnoobaArtOverride")      # creature mods: the biome audit walks them
 FILED_RE = re.compile(r"^(\d+) job\(s\) filed\b", re.M)
 
 
@@ -60,11 +61,34 @@ def donor_gear() -> list[dict]:
     return W.owed()
 
 
+def donor_weapons() -> list[dict]:
+    return [s for s in C.owed() if C.text_for(s["key"])]
+
+
+def uncovered() -> Counter:
+    """{texture folder: count} of people-art pictures still a donor's that no driver of this file draws (droids, head
+    attachments, gene icons, implants, furniture): named on every tick, so the feeder never calls them nothing."""
+    covered = {f"{D.MOD}/Textures/{s['tex']}_{f}.png" for s in D.sets() for f in D.FACINGS}
+    for s in W.slots():
+        covered |= {p.relative_to(D.REPO).as_posix() for p in W.pictures(s).values()}
+        covered |= {f"{s['mod']}/Textures/{i}.png" for i in s["icons"]}
+    covered |= {C.shipped(s).relative_to(D.REPO).as_posix() for s in C.slots()}
+    out = Counter()
+    for r in json.loads(W.PROVENANCE.read_text())["rows"]:
+        p = r["ours"]
+        mod, _, tex = p.partition("/Textures/")
+        if mod.startswith(C.MODS) and mod.split("/")[-1] not in BEASTS and p not in covered and not any(
+                x in p for x in C.NOT_OURS) and (D.REPO / p).is_file() and D.sha(D.REPO / p) == r["sha"]:
+            out[mod.split("/")[-1] + "/" + "/".join(tex.split("/")[:-1][:4])] += 1
+    return out
+
+
 def undescribed() -> list[str]:
     donor = D.donor_shas()
     paths = {h.findtext("defName"): h.findtext("graphicPath") for h in ET.parse(D.HEADS_XML).getroot().findall("HeadTypeDef")}
-    return [n for n in D.unscoped() if any((p := D.TEX / f"{paths[n]}_{f}.png").is_file() and D.sha(p) in donor
-                                           for f in D.FACINGS)]
+    heads = [n for n in D.unscoped() if any((p := D.TEX / f"{paths[n]}_{f}.png").is_file() and D.sha(p) in donor
+                                            for f in D.FACINGS)]
+    return heads + C.undescribed()
 
 
 def is_filed(first_round_base: str, ids: set) -> bool:
@@ -76,20 +100,35 @@ def owed(ids: set) -> list[dict]:
     """fill_queue rows of every set that is owed and not on the queue, in the order to draw them."""
     rows = [D.row_for(s, 1, None) for s in donor_heads()]
     rows += [W.row_for(s, 1, "", min(35 + i // 5, 90)) for i, s in enumerate(donor_gear())]
+    rows += [C.row_for(s, 1, "", min(40 + i // 6, 90)) for i, s in enumerate(donor_weapons())]
     return [r for r in rows if not is_filed(r["id"], ids)]
+
+
+def jobs(rows: list[dict]) -> int:
+    """Drawings the rows ask for: one per facing, one for a picture without facings."""
+    return sum(max(len(r["facings"]), 1) for r in rows)
+
+
+def within(rows: list[dict], cap: int) -> list[dict]:
+    """The first rows that together ask for at most `cap` drawings."""
+    n = 0
+    while n < len(rows) and jobs(rows[:n + 1]) <= cap:
+        n += 1
+    return rows[:n]
 
 
 def queue_ids(root: Path) -> set:
     out = set()
     for st in STATES:
-        out |= {n[:-5] for n in os.listdir(root / st) if n.endswith(".json") and n.startswith(("sphead_", "wgear_"))}
+        out |= {n[:-5] for n in os.listdir(root / st) if n.endswith(".json") and n.startswith(("sphead_", "wgear_", "weap_"))}
     return out
 
 
 def feed(root: Path, cap: int, dry: bool) -> dict:
     rows = owed(queue_ids(root))
-    now = rows[:max(cap, 0) // JOBS_PER_SET]
-    res = dict(filed=0, owed=len(rows), undescribed=len(undescribed()), rc=0)
+    now, other = within(rows, cap), uncovered()
+    res = dict(filed=0, owed=jobs(rows), undescribed=len(undescribed()) + sum(other.values()), rc=0,
+               uncovered=dict(other.most_common(12)))
     if now:
         with tempfile.NamedTemporaryFile("w", suffix=".json", prefix="people_gear_", delete=False) as fh:
             json.dump(now, fh)
@@ -102,7 +141,7 @@ def feed(root: Path, cap: int, dry: bool) -> dict:
         print((r.stdout + r.stderr).strip()[-3000:])
         m = FILED_RE.search(r.stdout)
         res.update(rc=r.returncode, filed=int(m.group(1)) if m and not dry else 0)
-        res["owed"] -= res["filed"] // JOBS_PER_SET
+        res["owed"] -= res["filed"]
     return res
 
 
@@ -118,7 +157,9 @@ def main(argv=None) -> int:
         rows = owed(set())
         for r in rows:
             print(r["priority"], r["id"], r["target_def"])
-        print(f"{len(rows)} sets still show a donor's picture; undescribed heads: {undescribed()}")
+        print(f"{len(rows)} sets still show a donor's picture ({jobs(rows)} drawings); without words: {undescribed()}")
+        for k, n in uncovered().most_common():
+            print(f"  no driver yet: {n:4} {k}")
         return 0
     sys.path.insert(0, str(HERE.parent / "artpipe"))
     import state_dir

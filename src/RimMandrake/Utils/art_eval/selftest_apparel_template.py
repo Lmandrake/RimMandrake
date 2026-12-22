@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Selftest: the art-eval pipeline can judge worn clothing, armour and headgear (template `apparel`): the template parses,
-every code it speaks is in the severity policy, the checklist differs by module, and a card without the worn panel is
-held. Exit 0 all pass, 1 any fail."""
+"""Selftest: the art-eval pipeline can judge worn clothing, armour and headgear (template `apparel`) and carried weapons
+(template `weapon`): the template parses, every code it speaks is in the severity policy, the checklist differs by
+module, and a card without the panel that shows it on a person is held. Exit 0 all pass, 1 any fail."""
 from __future__ import annotations
 
 import sys
@@ -34,6 +34,19 @@ def main() -> int:
     check("a card with every panel proceeds", P.pre_route({"module": "garment", "panels": full}, tpl, None) is None)
     bare = {k: 1 for k in full if k != "assembled"}
     check("a card without the worn panel is held", P.pre_route({"module": "garment", "panels": bare}, tpl, None) == "HOLD_INPUT")
+    check("weapon is a template", "weapon" in P.TEMPLATES)
+    wpn = P.load_template("weapon")
+    check("every weapon code is in the severity policy", all(c["code"] in pol["codes"] for c in wpn["checklist"]),
+          [c["code"] for c in wpn["checklist"] if c["code"] not in pol["codes"]])
+    check("a weapon that points wrong in the hand blocks", pol["codes"]["WEAPON_AIM"]["default"] == "blocking")
+    check("a weapon with both pictures proceeds", P.pre_route({"module": "ranged", "panels": {"single": 1, "scale": 1}}, wpn, None) is None)
+    check("a weapon without its held picture is held", P.pre_route({"module": "ranged", "panels": {"single": 1}}, wpn, None) == "HOLD_INPUT")
+    import runner as RN
+    new = {"WEARER_PAINTED", "WEARER_UNCOVERED", "GARMENT_DRIFT", "HEAD_DRIFT", "WEAPON_AIM"}
+    seen = {t: {c for c in new if f"`{c}`" in RN.codes_table(pol, P.load_template(t)["checklist"], t)} for t in P.TEMPLATES}
+    check("a creature reviewer never reads a head, clothing or weapon code; each of those reviewers reads its own",
+          seen == dict(creature=set(), plant=set(), machine=set(), head={"HEAD_DRIFT"}, weapon={"WEARER_PAINTED", "WEAPON_AIM"},
+                       apparel={"WEARER_PAINTED", "WEARER_UNCOVERED", "GARMENT_DRIFT"}), seen)
     print(f"selftest_apparel_template: {len(FAILS)} failed")
     return 1 if FAILS else 0
 

@@ -55,6 +55,8 @@ def run_checks(td: Path):
     import runner as RN
 
     pol = P.load_policy()
+    check("a face finer than its skull never blocks, a photo or 3D look does", pol["codes"]["HEAD_DRIFT"]["default"] == "polish"
+          and pol["codes"]["STYLE_OFF"]["default"] == "blocking")
     # --- the template exists, parses, and speaks only codes the policy knows
     check("head is a template", "head" in P.TEMPLATES, P.TEMPLATES)
     tpl = P.load_template("head")

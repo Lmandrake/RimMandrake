@@ -18,6 +18,7 @@ Rules of the table:
 - `polish_when` lists card facts that demote a blocking code for that subject only. Each demotion is the
   the user's observed tolerance, cited. A matching `polish_unless` fact keeps the code blocking.
 - **gross** codes (`X_*`) are blocking and also make the Opus band `really_bad` at any confidence.
+- `templates` lists the templates whose reviewers see a code; a code without it is shown to every reviewer.
 - `X_INPUT` is not a severity: an incomplete card never reaches a model (decision `HOLD_INPUT`).
 
 - `polish_when_kept_facing_shares` demotes one finding, not the code: on a card with `kept_facings` (the user-kept
@@ -36,7 +37,7 @@ A new code, or a code moved between columns, is a **criteria change**: add a row
 
 ```json policy
 {
-  "version": "severity@v9",
+  "version": "severity@v10",
   "high_confidence": 0.8,
   "codes": {
     "F_NORTH_FACE":        {"brief": "C1", "default": "blocking", "means": "north shows a face or eyes; north is the rear"},
@@ -96,9 +97,11 @@ A new code, or a code moved between columns, is a **criteria change**: add a row
     "F_EAST_NOT_PROFILE":  {"brief": "C1", "default": "blocking", "means": "a head's east is not a true side profile looking to the screen's right (three-quarter view, or looking left)"},
     "HEAD_BAKED_EXTRAS":   {"brief": "A2", "default": "blocking", "means": "a head texture has a human hairstyle, beard, headgear, clothing or body painted on (the game draws those on top)"},
     "ATTACH_MISFIT":       {"brief": "C6", "default": "blocking", "means": "a head attachment (montrals, lekku, horns) does not grow from the skull where canon puts it, floats, or cuts through the face"},
-    "WEARER_PAINTED":      {"brief": "A2", "default": "blocking", "means": "a worn garment has skin, a face, hair, limbs or a mannequin painted in it (the game draws the wearer)"},
-    "WEARER_UNCOVERED":    {"brief": "C6", "default": "blocking", "means": "worn, a garment leaves the torso bare where it should cover it, or headgear hides a face it should show (or shows one it should hide)"},
-    "GARMENT_DRIFT":       {"brief": "C2", "default": "polish",   "means": "worn clothing: a patch, tear, crease, knot, buckle, small pouch, armhole edge or hem thread differs between facings, too small to see at play size"},
+    "WEARER_PAINTED":      {"brief": "A2", "default": "blocking", "templates": ["apparel", "weapon"], "means": "a worn garment has skin, a face, hair, limbs or a mannequin painted in it (the game draws the wearer)"},
+    "WEARER_UNCOVERED":    {"brief": "C6", "default": "blocking", "templates": ["apparel"], "means": "worn, a garment leaves the torso bare where it should cover it, or headgear hides a face it should show (or shows one it should hide)"},
+    "GARMENT_DRIFT":       {"brief": "C2", "default": "polish",   "templates": ["apparel"], "means": "worn clothing: a patch, tear, crease, knot, buckle, small pouch, armhole edge or hem thread differs between facings, too small to see at play size"},
+    "HEAD_DRIFT":          {"brief": "C2", "default": "polish",   "templates": ["head"], "means": "a head: the face is painted finer or smoother than the skull, or a wrinkle, spot, tattoo edge or hair strand differs between facings, seen only in the full-size picture and not at play size"},
+    "WEAPON_AIM":          {"brief": "C3", "default": "blocking", "templates": ["weapon"], "means": "a carried weapon is not an exact side view along the line the card states, or its muzzle, blade or striking end is at the wrong end, so it points wrong in the hand"},
     "HEAD_ENVELOPE":       {"brief": "D3", "default": "blocking", "means": "measured by code: the skull or its appendages fall outside the painted-head envelope (head_envelope.json)"},
     "SKIN_NOT_GREY":       {"brief": "B4", "default": "blocking", "means": "a skin-tinted head or attachment carries painted hue: the skin shader multiplies it into every skin tone"},
     "MATERIAL_PAINT":      {"brief": "B4", "default": "polish",   "means": "colour reads as a coat of paint, not the material"},

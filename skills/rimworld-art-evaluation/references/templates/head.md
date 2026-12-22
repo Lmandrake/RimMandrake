@@ -29,6 +29,15 @@ A card reaches you only when both passed or could not be measured; the card prin
 - **siblings.png** (when given) — the user-kept other heads of the species (the other sex, the variants): the style
   and size target.
 
+## How strict to be
+
+A head is drawn 60 to 90 pixels tall, tinted, usually under hair or a hat. The harm this review guards is a player who
+notices that the head is wrong. Report a blocking code for what a player would notice at that size, or for a species
+feature that is missing or wrong at any size. `STYLE_OFF` is for a picture a player would take for a photo or a 3D
+render. Eyes, lips or a snout painted finer or smoother than the skull, and a wrinkle, spot, tattoo edge or hair strand
+that differs between two views, are `HEAD_DRIFT`. `F_INCONSISTENT` is for two views a player would take for two
+different heads: another count of horns, eyes or tusks, another skull shape, a marking on one view only.
+
 ## How to look
 
 1. **Facings.** South = the face toward the camera. North = the back of the head: **no face, no eyes, no mouth**.
@@ -60,7 +69,7 @@ A card reaches you only when both passed or could not be measured; the card prin
 ```json template
 {
   "template": "head",
-  "version": "head@v1",
+  "version": "head@v2",
   "modules": ["head", "attachment"],
   "required_panels": {
     "head":       ["south", "east", "north", "facings", "scale"],

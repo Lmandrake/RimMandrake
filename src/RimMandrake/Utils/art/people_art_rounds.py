@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""people_art_rounds.py — take the finished drawings of people art through the rest of the way: fetch, fit, judge, install,
+and refile what the judge sends back, for the three drivers whose work people_gear_feed.py queues (species heads, worn
+clothing, carried weapons). One call does all that is ready now; run it again when more is drawn.
+
+    python3 src/RimMandrake/Utils/art/people_art_rounds.py plan                 what is drawn and not judged, sent back and
+                                                                                not refiled, accepted and not installed
+    python3 src/RimMandrake/Utils/art/people_art_rounds.py run [--sets N] [--at-once N]     do it (default 48 sets, 4 judge
+                                                                                runs side by side)
+
+Run it in a clone that will land the result: installs and verdicts are files to commit. It keeps no state of its own: the
+drawings, the judge's decision logs and the art queue say what is next. The judge is not the drawer (art_eval: an Opus
+review, then a GPT second look), and a set at the round limit is the judge's ESCALATE, which this command only lists."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import carried_gear_redraw as C  # noqa: E402
+import people_gear_feed as F  # noqa: E402
+import species_heads_redraw as D  # noqa: E402
+import worn_gear_redraw as W  # noqa: E402
+
+ROUNDS = (1, 2, 3)
+PER_RUN = 4             # sets of one judge process: a stopped run loses at most the one it was on
+LEVEL_FIX = ("Every view shows the same whole head at the same size, its skull equally tall in the front, side and back view, "
+             "centred, with clear empty canvas on every side.")
+
+
+class Kind:
+    def __init__(self, name, tool, sets, subject, ids, folder):
+        self.name, self.tool, self.sets, self.subject, self.ids, self.folder = name, HERE / tool, sets, subject, ids, folder
+
+    def arg(self, subject: str) -> str:
+        """What the driver calls the set: a head by its subject, gear by its slot."""
+        return subject if self.name == "heads" else subject.split("_", 1)[1]
+
+
+KINDS = (              # only sets still on a donor's picture: what is ours already is never touched
+    Kind("heads", "species_heads_redraw.py", F.donor_heads, lambda s: s["subject"],
+         lambda s, n: list(D.job_ids(s, n).values()), D.data),
+    Kind("weapons", "carried_gear_redraw.py", C.owed, lambda s: f"weap_{s['slot']}", lambda s, n: [C.job_base(s, n)], C.data),
+    Kind("worn", "worn_gear_redraw.py", W.owed, lambda s: f"wgear_{s['slot']}",
+         lambda s, n: [p.stem for p in W.renders(s, n).values()], W.data),
+)
+
+
+def verdicts(runs: Path) -> dict:
+    """{(subject, round): the last decision row, with its run}, over every recorded run of these drivers."""
+    out = {}
+    for p in runs.glob("*/decisions.jsonl"):
+        if not p.parent.name.startswith(("sphead_", "wgear_", "weap_")):
+            continue
+        for line in p.read_text().splitlines():
+            r = json.loads(line)
+            m = re.match(r"r(\d+)", r.get("candidate") or "")
+            if m and ((k := (r["subject"], int(m.group(1)))) not in out or out[k]["at"] <= r["at"]):
+                out[k] = dict(r, run=p.parent.name)
+    return out
+
+
+def plan(subjects: dict, said: dict, drawn: set, filed: set) -> tuple[list, list, list, list]:
+    """(to judge [(subject, round)], to refile [(subject, next round, run)], escalated [subject], accepted by an earlier run
+    and still not installed [(subject, run)]).
+    subjects {subject: {round: [job ids]}}; drawn = job ids whose picture is here; filed = job ids the queue knows."""
+    judge, refile, stuck, waiting = [], [], [], []
+    for subj, ids in subjects.items():
+        done = {n: said[(subj, n)] for n in ids if (subj, n) in said}
+        if yes := [r for r in done.values() if r["decision"] == "ACCEPT"]:
+            waiting.append((subj, yes[-1]["run"]))
+            continue
+        n = max((n for n, i in ids.items() if all(j in drawn for j in i)), default=0)
+        last = max(done, default=0)
+        if n > last:
+            judge.append((subj, n))
+        elif last and done[last]["decision"] == "ESCALATE":
+            stuck.append(subj)
+        elif last and done[last]["decision"] == "REGEN" and last + 1 in ids and not any(j in filed for j in ids[last + 1]):
+            refile.append((subj, last + 1, done[last]["run"]))
+    return judge, refile, stuck, waiting
+
+
+def ready(kind: Kind) -> tuple[list, list, list, list]:
+    subjects = {kind.subject(s): {n: kind.ids(s, n) for n in ROUNDS} for s in kind.sets()}
+    every = [j for r in subjects.values() for i in r.values() for j in i]
+    states = {}
+    for k in range(0, len(every), 1000):        # the ids travel on one ssh command line
+        states.update(D.queue_states(every[k:k + 1000]))
+    here = {p.stem for p in (kind.folder() / "renders").glob("*.png")}
+    for n in ROUNDS:
+        if any(states[j] == "done" and j not in here for r in subjects.values() for j in r[n]):
+            tool(kind, "fetch", "--round", n)
+    here = {p.stem for p in (kind.folder() / "renders").glob("*.png")}
+    return plan(subjects, verdicts(D.RUNS), here, {j for j, st in states.items() if st != "absent"})
+
+
+def tool(kind: Kind, *args) -> str:
+    r = subprocess.run([sys.executable, str(kind.tool), *map(str, args)], capture_output=True, text=True,
+                       timeout=6 * 3600)        # hang guard: the longest call judges four sets, 1-3 min each
+    if r.returncode not in (0, 1):
+        print(f"  {kind.name} {args[0]} rc {r.returncode}: {(r.stderr or r.stdout).strip()[-300:]}")
+    return r.stdout + r.stderr
+
+
+def spec(kind: Kind, todo: list) -> tuple[list, list]:
+    """Fit the sets; (subjects with a fresh spec, subjects whose fit the code gate refused)."""
+    good, refused = [], []
+    for n in sorted({n for _, n in todo}):
+        mine = [s for s, k in todo if k == n]
+        tool(kind, "spec", "--round", n, *[kind.arg(s) for s in mine])
+        for s in mine:
+            p = kind.folder() / "specs" / f"{s}.spec.json"
+            fresh = p.is_file() and json.loads(p.read_text())["candidate"] == f"r{n}"
+            (good if fresh else refused).append((s, n))
+    return good, refused
+
+
+def install(kind: Kind, runs: list) -> int:
+    """Install the ACCEPTs of the runs; the number of pictures that did not go in (each is printed)."""
+    bad = 0
+    for run in runs:
+        out = tool(kind, "install", *(("--run-id", run) if kind.name == "heads" else (run,)))
+        for line in out.splitlines():
+            if "NOT INSTALLED" in line or re.search(r"\brc [1-9]", line):
+                print("  " + line[:300])
+                bad += 1
+    return bad
+
+
+def cmd_run(a) -> int:
+    room, stamp, bad = a.sets, time.strftime("%Y%m%d_%H%M"), 0
+    for kind in KINDS:
+        judge, refile, stuck, waiting = ready(kind)
+        bad += install(kind, sorted({run for _, run in waiting}))
+        good, refused = spec(kind, judge[:max(room, 0)])
+        room -= len(good)
+        prefix = {"heads": "sphead", "weapons": "weap", "worn": "wgear"}[kind.name]
+        chunks = [good[i:i + PER_RUN] for i in range(0, len(good), PER_RUN)]
+        runs = [f"{prefix}_{stamp}_{i + 1}" for i in range(len(chunks))]
+        with ThreadPoolExecutor(a.at_once) as pool:
+            list(pool.map(lambda x: tool(kind, "judge", "--run-id", x[0], *[kind.arg(s) for s, _ in x[1]]), zip(runs, chunks)))
+        said = verdicts(D.RUNS)
+        got = {(s, n): said.get((s, n), {}) for s, n in good}
+        bad += install(kind, [run for run in runs if any(r.get("run") == run and r["decision"] == "ACCEPT" for r in got.values())])
+        refile += [(s, n + 1, r["run"]) for (s, n), r in got.items() if r.get("decision") == "REGEN" and n + 1 in ROUNDS]
+        for n, run in sorted({(n, run) for _, n, run in refile}):
+            tool(kind, "file", "--round", n, "--from-run", run, *[kind.arg(s) for s, k, u in refile if (k, u) == (n, run)])
+        for s, n in refused:
+            if n + 1 in ROUNDS:
+                tool(kind, "file", "--round", n + 1, "--fix", LEVEL_FIX, kind.arg(s))
+        if kind.name == "heads" and (waiting or any(r.get("decision") == "ACCEPT" for r in got.values())):
+            print("  " + tool(kind, "wire").strip().replace("\n", "\n  "))
+        tally = {}
+        for r in got.values():
+            tally[r.get("decision", "UNMEASURED")] = tally.get(r.get("decision", "UNMEASURED"), 0) + 1
+        print(f"{kind.name}: judged {len(good)} {tally}; fit refused {[s for s, _ in refused]}; refiled {len(refile)}; "
+              f"still to judge {len(judge) - len(good) - len(refused)}; escalated {stuck}", flush=True)
+    return 1 if bad else 0
+
+
+def cmd_plan(a) -> int:
+    for kind in KINDS:
+        judge, refile, stuck, waiting = ready(kind)
+        print(f"{kind.name}: to judge {judge}\n  to refile {refile}\n  escalated {stuck}\n  accepted, not installed {waiting}")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("plan").set_defaults(fn=cmd_plan)
+    p = sub.add_parser("run")
+    p.add_argument("--sets", type=int, default=48)
+    p.add_argument("--at-once", type=int, default=4)
+    p.set_defaults(fn=cmd_run)
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

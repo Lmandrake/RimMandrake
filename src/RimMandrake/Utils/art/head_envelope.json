@@ -29,7 +29,7 @@
   "_doc_people": "PROPOSED (BENCH 2026-12-21, RIMMANDRAKE_FEED_ART_QUEUE_WITH_WEAK_PEOPLE_AND_GEAR): the canon shape of these species breaks a general limit when its skull is sized and seated like a vanilla head: a crest or cone (Rakatan, Cerean, Muun), a head broader than tall (Hutt, Abednedo, Geonosian), eyes or tentacles that make the profile long (MonCalamari, Quarren). Each value is the redraw's measured extent plus about 8 percent, so a render that grows past its species' own shape is still refused.",
   "Abednedo": {"height_ratio_min": 0.72, "appendage_below_chin_max": 0.34, "north_width_tol": 0.3, "east_width_vs_south_max": 1.38},
   "Cerean": {"width_ratio_min": 0.57},
-  "Geonosian": {"height_ratio_min": 0.72},
+  "Geonosian": {"height_ratio_min": 0.72, "width_ratio_min": 0.64, "east_width_vs_south_max": 1.35},
   "Hutt": {"height_ratio_min": 0.71},
   "MonCalamari": {"north_width_tol": 0.25, "east_width_vs_south_max": 1.52},
   "Muun": {"width_ratio_min": 0.48, "east_width_vs_south_max": 1.55},
@@ -37,7 +37,7 @@
   "Ithorian": {"north_width_tol": 0.35, "east_width_vs_south_max": 1.66},
   "Taung": {"facing_height_tol": 0.13},
   "Quarren": {"height_ratio_min": 0.72, "facing_height_tol": 0.17},
-  "Rakatan": {"height_ratio_min": 0.77, "top_overhang_max": 0.49, "facing_height_tol": 0.27},
+  "Rakatan": {"height_ratio_min": 0.77, "top_overhang_max": 0.49, "facing_height_tol": 0.27, "north_width_tol": 0.25, "east_width_vs_south_max": 1.8},
   "Lasat": {
    "width_ratio_max": 1.65,
    "top_overhang_max": 0.4

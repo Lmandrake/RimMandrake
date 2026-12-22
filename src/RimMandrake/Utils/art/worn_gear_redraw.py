@@ -310,29 +310,39 @@ def cmd_list(a) -> int:
     return 0
 
 
+def last_decisions(run: str) -> dict:
+    """{subject: its last decision row} of an art-eval run."""
+    out = {}
+    for line in (D.RUNS / run / "decisions.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        out[r["subject"]] = r
+    return out
+
+
+def send_rows(rows: list, name: str, dry: bool) -> int:
+    """File `rows` on the art queue on Archmagi (fill_queue there refuses duplicates)."""
+    r = D.remote(f"mkdir -p {D.REMOTE_ROWS} && cat > {D.REMOTE_ROWS}/{name}", json.dumps(rows))
+    if r.returncode:
+        print("COULD NOT SEND rows to Archmagi:", r.stderr.strip()[-300:])
+        return 2
+    r = D.remote(f"cd {D.REMOTE_CLONE} && python3 src/RimMandrake/Utils/artpipe/fill_queue.py --input "
+                 f"{D.REMOTE_ROWS}/{name}" + (" --dry-run" if dry else ""))
+    print((r.stdout + r.stderr).strip()[-4000:])
+    return r.returncode
+
+
 def cmd_file(a) -> int:
     """File drawing jobs; with --from-run, one per REGEN of that art-eval run, carrying the judge's own edits."""
     if a.from_run:
-        last = {}
-        for line in (D.RUNS / a.from_run / "decisions.jsonl").read_text().splitlines():
-            r = json.loads(line)
-            last[r["subject"]] = r["decision"]
-        a.slots = a.slots or [k.removeprefix("wgear_") for k, v in last.items() if v == "REGEN"]
+        a.slots = a.slots or [k.removeprefix("wgear_") for k, r in last_decisions(a.from_run).items()
+                              if r["decision"] == "REGEN"]
         if not a.slots:
             print("no REGEN in", a.from_run)
             return 0
     # five sets share a step, so the queue draws what players meet most first
     fix = lambda s: a.fix or (D.judge_fix(a.from_run, f"wgear_{s['slot']}") if a.from_run else "")  # noqa: E731
     rows = [row_for(s, a.round, fix(s), min(a.priority + i // 5, 90)) for i, s in enumerate(by_name(a.slots)[:a.cap])]
-    name = f"worn_v{a.round}_{len(rows)}.json"
-    r = D.remote(f"mkdir -p {D.REMOTE_ROWS} && cat > {D.REMOTE_ROWS}/{name}", json.dumps(rows))
-    if r.returncode:
-        print("COULD NOT SEND rows to Archmagi:", r.stderr.strip()[-300:])
-        return 2
-    r = D.remote(f"cd {D.REMOTE_CLONE} && python3 src/RimMandrake/Utils/artpipe/fill_queue.py --input "
-                 f"{D.REMOTE_ROWS}/{name}" + (" --dry-run" if a.dry_run else ""))
-    print((r.stdout + r.stderr).strip()[-4000:])
-    return r.returncode
+    return send_rows(rows, f"worn_v{a.round}_{len(rows)}.json", a.dry_run)
 
 
 def data() -> Path:
@@ -345,10 +355,9 @@ def renders(s: dict, rnd: int) -> dict:
     return {f: data() / "renders" / f"{job_base(s, rnd)}_{f}.png" for f in FACINGS}
 
 
-def cmd_fetch(a) -> int:
-    out = data() / "renders"
-    out.mkdir(exist_ok=True)
-    want = [p.stem for s in by_name(a.slots) for p in renders(s, a.round).values()]
+def fetch_renders(want: list, out: Path) -> int:
+    """Copy the finished drawings of the job ids `want` from the queue on Archmagi to `out`."""
+    out.mkdir(parents=True, exist_ok=True)
     st = D.queue_states(want)
     get = [i for i in want if st[i] == "done" and not (out / f"{i}.png").is_file()]
     for k in range(0, len(get), 40):
@@ -364,6 +373,10 @@ def cmd_fetch(a) -> int:
         states[st[i]] = states.get(st[i], 0) + 1
     print(f"fetched {len(get)}; {sum((out / f'{i}.png').is_file() for i in want)} of {len(want)} here; queue {states}")
     return 0
+
+
+def cmd_fetch(a) -> int:
+    return fetch_renders([p.stem for s in by_name(a.slots) for p in renders(s, a.round).values()], data() / "renders")
 
 
 def fit_slot(s: dict, rnd: int) -> dict:
@@ -560,31 +573,27 @@ def install_plan(s: dict, sp: dict) -> list[tuple]:
     return plan
 
 
-def cmd_install(a) -> int:
-    """Install every ACCEPT of the runs through art.py's own install, one process for all (its index loads once)."""
+def install_runs(runs: list, known: dict, specs: Path, plan_of, dry: bool) -> int:
+    """Install every ACCEPT of the runs through art.py's own install, one process for all (its index loads once).
+    known {subject: slot}; plan_of(slot, spec) names the files, and raises when one is not the judged one."""
     sys.path.insert(0, str(HERE.parent))
     import art
-    known = {f"wgear_{s['slot']}": s for s in slots()}
     bad = done = 0
-    for run in a.runs:
-        last = {}
-        for line in (D.RUNS / run / "decisions.jsonl").read_text().splitlines():
-            r = json.loads(line)
-            last[r["subject"]] = r
-        for subj, r in sorted(last.items()):
+    for run in runs:
+        for subj, r in sorted(last_decisions(run).items()):
             if r["decision"] != "ACCEPT" or subj not in known:
                 continue
             s = known[subj]
             vf = sorted(D.DELEGATED.glob(f"*/{subj}__{r['candidate']}.json"))
-            sp = json.loads((data() / "specs" / f"{subj}.spec.json").read_text())
+            sp = json.loads((specs / f"{subj}.spec.json").read_text())
             judged = r.get("source_sha256") or {}
             if not vf or sp["candidate"] != r["candidate"] or any(
-                    judged.get(f) != D.sha(p) for f, p in sp["images"].items() if f in FACINGS):
+                    judged.get(f) != D.sha(p) for f, p in sp["images"].items() if f in FACINGS + ("single",)):
                 print(subj, "NOT INSTALLED: no verdict file, or the pictures are not the ones judged")
                 bad += 1
                 continue
             try:
-                plan = install_plan(s, sp)
+                plan = plan_of(s, sp)
             except ValueError as e:
                 print(subj, "NOT INSTALLED:", e)
                 bad += 1
@@ -597,7 +606,7 @@ def cmd_install(a) -> int:
                 stage.write_bytes(f.read_bytes())
                 with contextlib.redirect_stdout(io.StringIO()) as said:
                     rcs.append(art.main(["install", s["mod"].split("/")[-1], rel, "--file", str(stage), "--why", why]
-                                        + (["--dry-run"] if a.dry_run else [])))
+                                        + (["--dry-run"] if dry else [])))
                 stage.unlink()
                 if rcs[-1]:
                     print("  " + said.getvalue().strip()[-300:])
@@ -606,6 +615,10 @@ def cmd_install(a) -> int:
             done += not any(rcs)
     print(f"{done} set(s) installed, {bad} not")
     return 1 if bad else 0
+
+
+def cmd_install(a) -> int:
+    return install_runs(a.runs, {f"wgear_{s['slot']}": s for s in slots()}, data() / "specs", install_plan, a.dry_run)
 
 
 def main(argv=None) -> int:

@@ -16,15 +16,15 @@ One tick:
   2. the owed list = the newest <state>/_idle_fill/<stamp>/jobs.json. None, or older than --max-age-h -> rebuild it:
      biome_census.py -> texture_regen_audit.py -> donor_regen_jobs.py build (~11 min, reads the game folder; only
      ever when the queue is idle). A failed rebuild falls back to the previous list; with none -> BUILD_FAILED.
-  3. people_gear_feed.py feed: the species heads and worn clothing that still show a donor's picture. The biome audit
-     never walks them, so the queue once stood empty for a day on NOTHING_OWED while 208 such sets were owed.
+  3. people_gear_feed.py feed: the species heads, worn clothing and weapons that still show a donor's picture. The biome
+     audit never walks them, so the queue once stood empty for a day on NOTHING_OWED while 380 such sets were owed.
   4. `donor_regen_jobs.py submit --jobs <list> --cap <cap>`. Already-filed ids, the 429 back-off and the failed-pool
      requeue are submit's.
   5. <state>/status/idle_fill.json records depth, action (BUSY / FED / NOTHING_OWED / OWED_UNDESCRIBED / BUILD_FAILED /
      LOCKED), the counts filed and the list used, so a briefing can tell "nothing owed" from "owed but nobody fed it".
      Other actions: BACKOFF_429 (submit saw 429s), SUBMIT_FAILED, and a failed rebuild is not retried for
-     BUILD_BACKOFF_H hours. NOTHING_OWED means both sources are empty; OWED_UNDESCRIBED means only heads are left that
-     no driver has words for.
+     BUILD_BACKOFF_H hours. NOTHING_OWED means both sources are empty; OWED_UNDESCRIBED means what is left is people
+     art that no driver can draw yet (the record's people.uncovered names it by folder).
 
 Run by the user timer rm-artpipe-idle-fill.timer (src/RimMandrake/Utils/systemd/). It never judges art and never
 installs it: Opus/GPT judging (art_eval) and installs stay where they were.

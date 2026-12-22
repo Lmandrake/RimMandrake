@@ -482,16 +482,48 @@ def main() -> int:
 
     # --- wire: the def edit on the real defs (text only), and idempotent
     h0, g0 = D.HEADS_XML.read_text(), D.GENES_XML.read_text()
-    h1, g1, _n = D.wire_defs(h0, g0)
+    ours = {x["target_def"] for x in s if x["species"] in ("Togruta", "Dathomirian") and x["module"] == "head"}
+    h1, g1, _n = D.wire_defs(h0, g0, ours)
     tb = __import__("re").search(r'<HeadTypeDef Name="RimMandrake_TogrutaHeadBase".*?</HeadTypeDef>', h1, 16).group(0)
     check("wire: Togruta base loses its skin-shader override", "useSkinShader>false" not in tb and "CutoutComplex" not in tb, tb)
     mg = __import__("re").search(r"<defName>RSW_TogrutaMontrals</defName>.*?</GeneDef>", g1, 16).group(0)
     check("wire: montrals skin-coloured with the skin shader", "<colorType>Skin</colorType>" in mg
           and "<useSkinShader>true</useSkinShader>" in mg and "CutoutComplex" not in mg, mg)
-    h2, g2, n2 = D.wire_defs(h1, g1)
+    h2, g2, n2 = D.wire_defs(h1, g1, ours)
     check("wire is idempotent", (h2, g2) == (h1, g1) and all("already" in x for x in n2), n2)
     other = lambda t: __import__("re").sub(r'<HeadTypeDef Name="RimMandrake_(Togruta|Dathomirian)HeadBase".*?</HeadTypeDef>', "", t, flags=16)
     check("wire touches no other head def", other(h1) == other(h0))
+
+    # --- wire: a part the redrawn head paints is no longer drawn by a gene as well
+    xt = (D.XENOTYPES / "RimMandrakeXenotypes.xml").read_text()
+    fake = "".join(f"  <XenotypeDef>\n    <defName>{x}</defName>\n    <genes>\n      <li>Keep_Me</li>\n" + "".join(
+        f"      <li>{g}</li>\n" for g in gs) + "    </genes>\n  </XenotypeDef>\n"
+        for sp in D.PAINTED_PARTS.values() for x, gs in sp.items())
+    w1, wn = D.wire_parts(fake, {"Taung"})
+    tau = lambda t: t.split("<defName>RSW_RimMandrakeTaung")[1].split("</XenotypeDef>")[0]
+    check("wire: a redrawn species loses the genes that draw what its head paints", "RSW_" not in tau(w1)
+          and "Keep_Me" in tau(w1) and len(wn) == 5, tau(w1))
+    check("wire: a species that waits for a head keeps its parts", w1.split("<defName>RSW_RimMandrakeTaung")[0]
+          == fake.split("<defName>RSW_RimMandrakeTaung")[0] and "chinspines" in w1)
+    check("wire: painted parts are dropped once", D.wire_parts(w1, {"Taung"}) == (w1, []))
+    check("wire: every PAINTED_PARTS xenotype is in the shipped file, under a species we draw",
+          all(f"<defName>{x}</defName>" in xt for v in D.PAINTED_PARTS.values() for x in v)
+          and set(D.PAINTED_PARTS) <= set(D.SPECIES))
+    dn = {x["species"] for x in s if x["module"] == "head"}
+    check("the Zygerrian has a head of its own, not the Cathar's", "Zygerrian" in dn and "RSW_CatharHead" not in
+          xt.split("<defName>RSW_RimMandrakeZygerrian")[1].split("</XenotypeDef>")[0])
+
+    # --- a fit that misses only because one view came out smaller is levelled, not redrawn
+    short = "east skull height vs south: 0.837 (limit 0.900)"
+    wide = "east side skull wider than front: 1.248 (limit 1.200)"
+    check("a side view a little short is scaled level", D.refit_args([short], []) == ["--facing-scale", "east=1.108"],
+          D.refit_args([short], []))
+    check("a wide profile is squeezed after the views are level", D.refit_args([short, wide], []) == ["--facing-scale", "east=1.108"]
+          and D.refit_args([wide], ["--facing-scale", "east=1.108"])[-2:] == ["--squeeze-x", "east=0.952"])
+    check("a view far too small, a second miss after its scale, and any other miss go back to the painter",
+          D.refit_args(["east skull height vs south: 0.600 (limit 0.900)"], []) is None
+          and D.refit_args([short], ["--facing-scale", "east=1.108"]) is None
+          and D.refit_args([short, "south touches canvas edge: 0.001 (limit 0.010)"], []) is None and D.refit_args([], []) is None)
 
     print(f"selftest_species_heads_redraw: {len(FAILS)} failed")
     return 1 if FAILS else 0

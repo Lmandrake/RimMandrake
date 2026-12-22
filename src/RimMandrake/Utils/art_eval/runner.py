@@ -153,9 +153,11 @@ def call_gpt(prompt: str, images: list, workdir: Path, timeout: int = 900,
 
 
 # ------------------------------------------------------------------ prompt assembly
-def codes_table(policy: dict, items: list) -> str:
+def codes_table(policy: dict, items: list, template: str) -> str:
+    """The reason codes a reviewer may use. A code with `templates` is shown to those templates only: a new head or weapon
+    code in the creature prompt moved a creature regression row from ACCEPT to REGEN."""
     used = {i["code"] for i in items} | {c for c in policy["codes"] if c.startswith("X_")}
-    rest = sorted(set(policy["codes"]) - used - {"X_INPUT"})
+    rest = sorted(c for c, v in policy["codes"].items() if c not in used | {"X_INPUT"} and template in v.get("templates", [template]))
     lines = ["| code | means |", "|---|---|"]
     lines += [f"| `{c}` | {policy['codes'][c]['means']} |" for c in sorted(used - {"X_INPUT"}) + rest]
     return "\n".join(lines)
@@ -219,7 +221,7 @@ def opus_prompt(card: dict, tpl: dict, items: list, policy: dict, card_dir: Path
     return "\n\n".join([
         (PROMPTS / "preamble.md").read_text(),
         "# Class module\n\n" + tpl["module_text"],
-        "# Reason codes (use only these)\n\n" + codes_table(policy, items),
+        "# Reason codes (use only these)\n\n" + codes_table(policy, items, tpl["template"]),
         "# The card\n\n" + (card_dir / "card.md").read_text(),
         "# Checklist — answer EVERY id\n\n" + "\n".join(f"- `{i['id']}` — {i['q']} (fails as `{i['code']}`)" for i in items),
         "# Images — Read every one\n\n" + "\n".join(f"- {card_dir / f}" for f in imgs),
@@ -230,7 +232,7 @@ def gpt_prompt(card: dict, tpl: dict, items: list, policy: dict, card_dir: Path,
     return "\n\n".join([
         (PROMPTS / "preamble.md").read_text(),
         "# Class module\n\n" + tpl["module_text"],
-        "# Reason codes (use only these)\n\n" + codes_table(policy, items),
+        "# Reason codes (use only these)\n\n" + codes_table(policy, items, tpl["template"]),
         "# The card\n\n" + (card_dir / "card.md").read_text(),
         "# Attached images, in order\n\n" + "\n".join(f"{n}. {Path(f).name}" for n, f in enumerate(attached, 1)),
         "# Concerns from the first reviewer\n\n" + "\n".join(

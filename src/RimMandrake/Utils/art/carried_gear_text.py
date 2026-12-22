@@ -1,0 +1,88 @@
+"""What each carried weapon IS, in words an image model can paint (carried_gear_redraw.py). Key: the start of the picture's
+file name; the longest key that fits wins, so a family of variants shares one shape and a named variant can have its own.
+The finish of each variant is measured from its shipped picture, not written here. Tusken weapons have their own line."""
+
+TEXT = {
+    # --- blasters of the Old Republic era
+    "kotorpistol": "a Star Wars blaster pistol of the Old Republic era: a compact boxy receiver with a short scope on top, a slotted barrel with a small muzzle ring, a raked grip and a trigger guard",
+    "kotorhvypistol": "a heavy Star Wars blaster pistol: a long slab-sided receiver with cooling slots, a thick short barrel, a stepped sight rail and a broad raked grip",
+    "kotorholdout": "a tiny Star Wars hold-out blaster: a stubby rounded receiver, a short thin barrel and a small grip that fits in a palm",
+    "kotorholdout_jawa": "a small Jawa ion pistol cobbled from salvage: a stubby receiver with a fat square ion emitter on its muzzle, exposed wiring and a small worn grip",
+    "kotorholdout_needler": "a tiny needle-dart pistol: a stubby rounded receiver, a very thin needle barrel and a small grip",
+    "kotorcarbine": "a Star Wars blaster carbine: a short boxy receiver with a top rail, a long ribbed barrel shroud, a pistol grip and a straight forward grip",
+    "kotorrifle": "a Star Wars blaster rifle of the Old Republic era: a long rectangular receiver, layered barrel housing with exposed cooling pipes, a short padded stock and a pistol grip",
+    "kotorrifle_plasma": "a plasma projector rifle: a long rectangular receiver with glowing magnetic coils along the barrel housing, a short stock and a pistol grip",
+    "kotorlgtrepeater": "a light repeating blaster rifle: a long flat receiver, a thick smooth barrel shroud, a short stock and a pistol grip",
+    "kotorlgtrepeater_carbine": "a short repeating blaster carbine: a flat receiver, a thick stubby barrel shroud, a skeletal stock and a pistol grip",
+    "kotorhvyrepeater": "a heavy repeating blaster cannon: a cluster of thick parallel barrels held by square collars, a blocky receiver with an exposed feed mechanism and a rear carrying grip",
+    "kotorhvyrepeater_massdriver": "a brutal mass-driver cannon: thick parallel accelerator rails held by square collars, a blocky receiver and a rear carrying grip",
+    "kotormicrorepeater": "a compact micro-repeating blaster: a wedge-shaped receiver with a sloped cooling top, a short barrel, a wrapped pistol grip",
+    "kotorionpistol": "an ion blaster pistol: a boxy receiver with a scope rail, a long square dark emitter on the muzzle, a ribbed raked grip",
+    "kotorionpistol_mining": "a hand-held mining laser: a boxy scuffed tool body with a scope rail, a long square dark emitter, a ribbed raked grip",
+    "kotorionrifle": "an ion rifle: a long tapering receiver, a large square slotted emitter head on the muzzle, a solid wooden-looking stock, a magazine and a pistol grip",
+    "kotorioncarbine": "a short ion carbine: a compact receiver, a square slotted emitter head on the muzzle, a short stock, a magazine and a pistol grip",
+    "kotorsonpistol": "a sonic pistol: a slim cranked body rising from the grip to a round dish-shaped sound emitter at the muzzle",
+    "kotorsonrifle": "a sonic rifle: a long tube body with a kinked neck that rises to a flared bell-shaped sound emitter, a straight stock and a hanging grip",
+    "kotorsoncarbine": "a short sonic carbine: a compact tube body with a kinked neck that rises to a flared bell-shaped sound emitter, a short stock and a hanging grip",
+    "kotordispistol": "a disruptor pistol: a chunky receiver with a scope rail, a thick ringed emitter barrel, a small magazine and a raked grip",
+    "kotordisrifle": "a disruptor rifle: a broad smooth armoured housing with a toothed cooling ridge along the top, a short thick barrel, a stubby stock and a grip",
+    "kotordiscarbine": "a short disruptor carbine: a broad smooth armoured housing with a toothed cooling ridge along the top, a short barrel and a grip",
+    "kotorslugrifle": "a long-barrelled slug-throwing rifle: an old-fashioned worn wooden stock, a plain steel receiver and a long barrel with a pierced muzzle sleeve",
+    "kotorslugrifle_verpine": "a sleek magnetic shatter rifle: an angular dark composite stock, a smooth receiver and a long slim barrel with a pierced muzzle sleeve",
+    "kotorslugrifle_kaleesh": "a Kaleesh warrior's slug rifle: a cloth-wrapped wooden stock with bone charms, a steel receiver, a long barrel and a curved bayonet under the muzzle",
+    "kotorrocketrifle": "a shoulder-fired rocket rifle: a fat launch tube with a square slotted muzzle, a box scope, a skeletal stock and two grips",
+    "kotorbowcaster": "a Wookiee bowcaster: a crossbow-shaped energy weapon with a carved stock, a heavy forged receiver, two short curved bow limbs at the front with round metal polarizer spheres on their tips and a taut bowstring",
+    "eWeb": "an E-Web heavy repeating blaster cannon seen without its tripod: a long ribbed barrel with cooling fins, a bulky receiver and twin spade grips at the rear",
+    # --- melee
+    "vibroaxe": "a vibroaxe: a long ringed metal haft with a heavy counterweight and a single curved ultrasonic axe blade with a hooked back spike",
+    "gamorreanaxe": "a Gamorrean arg'garok: a brutal crude battle axe with a huge heavy half-moon iron blade, nicked edge, a back spike and a thick leather-wrapped haft",
+    "vibroblade": "a vibroblade: a short single-edged fighting sword with a straight polished blade, a powered collar at the guard and a wrapped grip",
+    "vibrosword": "a vibrosword: a long single-edged sword with a gently curved polished blade, a powered housing along its back, a short cross guard and a wrapped grip",
+    "vibrodoubleblade": "a vibro double-blade: a two-ended sword, a central wrapped grip with a small guard on each side and a slim curved polished blade at both ends",
+    "vibroglaive": "a vibroglaive: a long dark pole with a heavy counterweight and a long broad single-edged polished blade joined by a powered collar",
+    "stunbaton": "a stun baton: a short round metal handle with a ribbed grip and a straight prod sheathed in crackling electricity",
+    "stunbaton_rakatan": "an ancient Rakatan battle wand: a short carved metal handle and a straight rod sheathed in crackling golden energy",
+    "shockstaff": "an electrostaff: a long slim dark metal staff with a central grip and a magnetic emitter at each end sheathed in crackling electricity",
+    "Electorstaff": "an electrostaff: a long slim dark phrik-metal staff with a central grip and a glowing violet electromagnetic emitter at each end",
+    # --- blasters of the Clone Wars and Imperial eras
+    "SE-14_Light": "an SE-14 light blaster pistol: a compact black receiver with a short stubby barrel, a slim scope on top and an angled grip",
+    "E-5_": "an E-5 battle droid blaster rifle: a thick black tubular receiver with a stubby barrel, a scope rail, a folding stock stub and a boxy pistol grip",
+    "E-5S": "an E-5s sniper rifle: a slim long black barrel with a red-lit muzzle, a long scope, a skeletal stock and a pistol grip",
+    "E-5C": "an E-5C heavy blaster rifle: a black tubular receiver with a drum power cell, a perforated barrel jacket, a brown shoulder stock and a pistol grip",
+    "E-60R": "an E-60R missile launcher: a fat dark launch tube with ribbed bands, two hazard stripes, a side sight box, a shoulder rest and a grip",
+    "EE-3": "an EE-3 carbine rifle: a short finned barrel, a slim receiver, a large tubular scope mounted above and a curved skeletal shoulder stock",
+    "DC-17_": "a DC-17 clone trooper hand blaster: a compact smooth black receiver, a short round barrel and a slightly raked grip",
+    "DC-17S": "a DC-17S clone trooper blaster pistol: a smooth black receiver with a long slim barrel, a low rear sight and a raked grip",
+    "DC-17M": "a DC-17m clone commando blaster rifle: a bulky angular black and grey receiver, an open skeletal frame, a short barrel and a fat ammunition block",
+    "DC-15S": "a DC-15S clone trooper blaster carbine: a smooth black tubular receiver, a short barrel, a folding stock and a pistol grip",
+    "DC-15A": "a DC-15A clone trooper blaster rifle: a very long slim black barrel, a tubular receiver with a side power cell, a solid shoulder stock and a pistol grip",
+    "DC-15x": "a DC-15x sniper rifle: a very long slim dark barrel, a long scope, a tubular receiver and a skeletal stock",
+    "Z6": "a Z-6 rotary blaster cannon: six dark spinning barrels in round collars, a bulky round power drum, a rear handle and a top carrying grip",
+    "Westar-33": "a WESTAR-33 blaster pistol: a slim dark pistol with a long thin barrel, a small scope on top and a raked grip",
+    "Westar-34": "a WESTAR-34 Mandalorian blaster pistol: a sleek polished silver pistol with a slender tapering barrel, a smooth curved receiver and a slim dark grip",
+    "Westar-35": "a WESTAR-35 Mandalorian blaster pistol: a flat angular grey pistol with a squared barrel housing and a raked grip",
+    "Westar-44": "a WESTAR-44 heavy blaster pistol: a polished steel pistol with an exposed barrel, a small scope and a dark curved grip",
+    "Westar-M5": "a WESTAR-M5 blaster rifle: a bulky dark angular rifle with a large scope, a round power cell on its side, a short thick barrel and an enclosed stock",
+    "M-56": "an M-56 heavy blaster cannon: a long dark rotary-barrel cannon with a box receiver, a top carrying handle and an underslung grip",
+    "Amban": "an Amban phase-pulse blaster rifle: a long slender rifle with an old wooden stock, a slim steel barrel and a two-pronged electrified fork at the muzzle",
+    "Vibroblade": "a vibroblade combat knife: a broad short single-edged dark steel knife with a sharpened bright edge and a ribbed handle",
+    "Vibrosword": "a military vibrosword: a long straight dark steel single-edged blade with a bright sharpened edge and a plain ribbed handle",
+    "Vibroaxe": "a military vibroaxe: a slim dark metal haft with a ringed grip and a small hooked crescent blade with a bright edge",
+    # --- droid arms and grenades
+    "B2_Wrist": "a super battle droid's wrist blaster module: a rounded dark metal forearm plate with twin short blaster barrels set along its top",
+    "B2_HA": "a heavy super battle droid's arm cannon: a big rounded dark metal forearm ending in one wide perforated cannon barrel",
+    "Droidekas_Blaster": "a droideka's twin blaster arm: two short thick parallel blaster barrels joined by a layered metal mount",
+    "Droideka_Long": "a droideka's long blaster arm: one long slim barrel with a layered metal mount at its rear",
+    "AQ_Battle": "an aqua droid's arm blaster: a slim dark metal tube with a bulbous middle housing and a small round muzzle",
+    "DSD1": "a dwarf spider droid's nose cannon: a slim long barrel with a flared rear housing",
+    "LR-57": "a combat droid's arm blaster: a rust-brown metal block with two slim parallel barrels",
+    "Thermal_Detonator": "a bandolier of three thermal detonators: round silver metal spheres with a banded thumb switch and small red and yellow lights, hung on one short dark strap",
+    "ECD_Grenade": "a bandolier of three electro-charge droid-popper grenades: round brass metal spheres with banded rims and small yellow lights, hung on one short dark strap",
+    "droidweapon_dart": "a droid's arm-mounted dart launcher: a cranked dark metal tube with a ringed mount at the rear and a square lit dart port at the muzzle",
+}
+
+
+def text_for(name: str) -> str | None:
+    """The words of the longest key that starts `name` (the picture's file name)."""
+    keys = [k for k in TEXT if name.startswith(k)]
+    return TEXT[max(keys, key=len)] if keys else None

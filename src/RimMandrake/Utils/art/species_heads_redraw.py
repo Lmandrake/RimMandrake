@@ -186,6 +186,12 @@ SPECIES = {
         "The head of a Cathar, a lion-like people: short dense fur with visible direction, a true feline muzzle with a "
         "dark nose pad, whisker pads and the tips of fangs, eyes with round pupils under a shelf brow, and tufted, "
         "pointed, backswept ears on the upper sides of the head.")),
+    "Zygerrian": dict(canon="zygerrian", ref="wookieepedia_zygerrian_slaver_painting.jpg", text=(
+        "The head of a Zygerrian, a lean feline people unlike the lion-like Cathar: an angular, near-human face with "
+        "hollow cheeks, a heavy furrowed brow, a short flat feline nose and long fangs that show at the lips; two "
+        "enormous broad upright cupped ears, each about as tall as the face, with ridged cartilage inside the cup and a "
+        "dark horn spur on the leading edge; pale bare skin on the face with short darker fur at the temples and the "
+        "back of the skull.")),
     "Taung": dict(folder="taung", canon="taung", ref="wookieepedia_martial_arts_master.jpg", text=(
         "The head of a Taung: a broad, angular, plated skull with heavy bony ridges over the brow and crown sweeping "
         "back into pointed flanges at the temples; a wedge-shaped face narrowing to a pointed, downturned, beak-like "
@@ -253,6 +259,8 @@ VARIANT = {
     "Cathar": {"Male_Head": "A heavy, darker mane worn as thick ropes frames the face and falls to the jaw line.",
                "Female_Head": "A flatter, more human face with a short muzzle and no mane; the scalp fur is short (hair is "
                               "a separate layer)."},
+    "Zygerrian": {"Male_Head": "Three short bony spurs hang from the chin.",
+                  "Female_Head": "The chin and cheeks are smooth, without spurs."},
     "Kaminoan": {"MaleNormal": "A low fin crest runs front to back along the crown.",
                  "FemaleNormal": "The crown is smooth, without a crest."},
     "Mirialan": {"0": "A lattice of small diamonds on the chin below the lower lip, and one diamond on the forehead.",
@@ -308,6 +316,20 @@ FRESH_ATTACHMENT = {
     "east": ("Togruta montrals and lekku seen in right-facing side profile, drawn alone as a RimWorld head attachment: "
              "the montral sweeping up and back from the top of the skull, and the lekku hanging down behind the jaw. "
              + _MONTRAL_PAINT),
+}
+# Genes that draw a part the redrawn head paints itself. cmd_wire takes them off the xenotype once every head of the
+# species is redrawn: before that the donor head still needs them, after it the part shows twice.
+# A gene that draws a part the new heads leave out (Dathomirian horns, Gungan ears, Togruta montrals) is not listed.
+PAINTED_PARTS = {
+    "Bothan": {"RSW_RimMandrakeBothan": ("Outland_ElvenEars",)},
+    "Cathar": {"RSW_RimMandrakeCathar": ("Ears_Pointed",)},
+    "Selkath": {"RSW_RimMandrakeSelkath": ("RSW_Beard_fishmouth",)},
+    "Sith": {"RSW_RimMandrakeSithKissai": ("RSW_Beard_chintendril",),
+             "RSW_RimMandrakeSithMassassi": ("Outland_FaceTendrils",)},
+    "Sullustan": {"RSW_RimMandrakeSullustan": ("RSW_Eyes_Big", "Outland_Ears_Large")},
+    "Taung": {"RSW_RimMandrakeTaung": ("RSW_FacialRidges_bumpy", "RSW_Brow_pointy", "RSW_Headbone_taung",
+                                       "RSW_Ears_smallwebbed", "RSW_Eyes_BigYellow")},
+    "Zygerrian": {"RSW_RimMandrakeZygerrian": ("RSW_Ears_BigCat", "RSW_Beard_chinspines")},
 }
 GENDER_TEXT = {"Male": "A male: a broader jaw and heavier brow.", "Female": "A female: finer, narrower features.",
                "None": ""}
@@ -755,6 +777,7 @@ def cmd_fetch(a) -> int:
 
 # ---------------------------------------------------------------------------------------------------------- spec
 SKIN_WHITE = 245        # the 97th percentile of the vanilla Core heads and bodies (MEASURED 2026-12-21)
+SCALE_FACING = 1.2      # a side or back view may be scaled this much to stand level with the front
 HAZE = 10               # alpha at or below it is what background removal left behind, invisible in play
 
 
@@ -889,6 +912,31 @@ def register(im, box, tip: int | None = None, crown: int | None = None):
     return canon
 
 
+def refit_args(viol: list[str], given: list[str]) -> list[str] | None:
+    """The arguments that answer the fit's violations, or None when it has none it can answer: each view is its own
+    drawing, so a side or back skull a little smaller or bigger than the front is scaled level (up to SCALE_FACING), and a
+    profile a little wider than the front is squeezed (down to fit_head_canvas.SQUEEZE_MIN). Beyond that: repaint."""
+    out, answered = list(given), False
+    for v in viol:
+        if m := re.fullmatch(r"(east|north) skull height vs south: ([\d.]+) \(limit ([\d.]+)\)", v):
+            f, got, lim = m.group(1), float(m.group(2)), float(m.group(3))
+            k = round(lim / got * (1.03 if got < 1 else 0.97), 3)     # past the limit: the skull is measured again after
+            if f"{f}=" in " ".join(given) or not 1 / SCALE_FACING <= k <= SCALE_FACING:
+                return None
+            out += ["--facing-scale", f"{f}={k}"]
+            answered = True
+        elif m := re.fullmatch(r"east side skull wider than front: ([\d.]+) \(limit ([\d.]+)\)", v):
+            k = round(float(m.group(2)) * 0.99 / float(m.group(1)), 3)
+            if "--squeeze-x" in given or k < 0.93:
+                return None
+            if not any("skull height" in x for x in viol):      # level first: the scale changes this width
+                out += ["--squeeze-x", f"east={k}"]
+                answered = True
+        elif not re.match(r"north (skull width vs south|too narrow)|(east|north) skull too short", v):       # these follow the scale; any other cannot
+            return None
+    return out if answered else None
+
+
 def fit_set(s: dict, files: dict, out: Path) -> dict:
     """The fitted (or, for an attachment, the canvas-checked) facings."""
     from PIL import Image
@@ -907,13 +955,14 @@ def fit_set(s: dict, files: dict, out: Path) -> dict:
     cmd = [sys.executable, str(HERE / "fit_head_canvas.py"), "fit", "--stem", stem, "--species", s["species"], "--out", str(out),
            str(files["south"]), str(files["east"]), str(files["north"])]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)   # hang guard: a fit is ~2 s
-    viol = re.findall(r"^\s*! (.+)$", r.stdout, re.M)
-    m = re.fullmatch(r"east side skull wider than front: ([\d.]+) \(limit ([\d.]+)\)", viol[0]) if len(viol) == 1 else None
-    if m:       # the one fit the tool offers for a profile a little wider than the front: a horizontal squeeze
-        k = round(float(m.group(2)) * 0.99 / float(m.group(1)), 3)
-        if k >= 0.93:                                      # fit_head_canvas.SQUEEZE_MIN: below it, repaint
-            r = subprocess.run(cmd + ["--squeeze-x", f"east={k}"], capture_output=True, text=True, timeout=300)
-            print(f"  fit {stem}: east squeezed x{k}")
+    given = []
+    for _ in range(3):          # a facing scaled level can need the squeeze after it
+        more = refit_args(re.findall(r"^\s*! (.+)$", r.stdout, re.M), given)
+        if more is None:
+            break
+        given = more
+        r = subprocess.run(cmd + given, capture_output=True, text=True, timeout=300)
+        print(f"  fit {stem}: again with {' '.join(given)}")
     print(f"  fit {stem}: rc {r.returncode} " + " | ".join(r.stdout.strip().splitlines()[-4:]))
     res = {f: str(out / f"{stem}_{f}.png") for f in FACINGS}
     if not all(Path(p).is_file() for p in res.values()):
@@ -1216,10 +1265,35 @@ def wire_defs(heads: str, genes: str, redrawn: set | None = None) -> tuple[str, 
     return heads, genes, notes
 
 
+def redrawn_species() -> set:
+    """Species whose every head set is redrawn."""
+    mine = {s["subject"] for s in redrawn_sets()}
+    heads = [s for s in sets() if s["module"] == "head"]
+    return {s["species"] for s in heads} - {s["species"] for s in heads if s["subject"] not in mine}
+
+
+def wire_parts(xenotypes: str, species: set) -> tuple[str, list]:
+    """(xenotypes, notes): the xenotype file's text without the genes that redraw a part which the redrawn heads of
+    `species` paint (PAINTED_PARTS). Idempotent. Raises when a xenotype is not in the text."""
+    notes = []
+    for sp in sorted(species & set(PAINTED_PARTS)):
+        for xeno, genes in PAINTED_PARTS[sp].items():
+            m = re.search(rf"<XenotypeDef>(?:(?!</XenotypeDef>).)*?<defName>{xeno}</defName>.*?</XenotypeDef>", xenotypes, re.S)
+            if m is None:
+                raise SystemExit(f"xenotype {xeno} not found: nothing wired")
+            new = re.sub(r"\n[ \t]*<li>(" + "|".join(genes) + r")</li>",
+                         lambda g: notes.append(f"{xeno}: {g.group(1)} dropped, the head paints it") or "", m.group(0))
+            xenotypes = xenotypes[:m.start()] + new + xenotypes[m.end():]
+    return xenotypes, notes
+
+
 def cmd_wire(a) -> int:
     """Draw every redrawn head and the montrals with the skin shader and retire their colour masks.
     Independent of the redraws: donor and redrawn pictures are both greyscale, and the masks serve only CutoutComplex."""
     heads, genes, notes = wire_defs(HEADS_XML.read_text(), GENES_XML.read_text())
+    xeno_xml = XENOTYPES / "RimMandrakeXenotypes.xml"
+    xenos, dropped = wire_parts(xeno_xml.read_text(), redrawn_species())
+    notes += dropped
     print("\n".join(n for n in notes if "already" not in n) or "every redrawn head already draws with the skin shader")
     masks = [p for s in redrawn_sets()
              for f in FACINGS if (p := TEX / f"{s['tex']}_{f}m.png").is_file()]
@@ -1228,6 +1302,7 @@ def cmd_wire(a) -> int:
         return 0
     HEADS_XML.write_text(heads)
     GENES_XML.write_text(genes)
+    xeno_xml.write_text(xenos)
     sys.path.insert(0, str(HERE))
     import artledger as L
     for p in masks:          # through the art ledger: archived in the store, then removed, with a `live` sha-None event

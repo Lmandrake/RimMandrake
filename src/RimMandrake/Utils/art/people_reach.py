@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""people_reach.py — how often a player meets each people and each piece of clothing of ours, read from the defs.
+"""people_reach.py — how often a player meets each people and each piece of clothing and weapon of ours, read from the defs.
 Used only to ORDER art work (worst and most-met first), never as a spawn-rate claim: a xenotype's reach is the sum of its
 weights over every xenotypeChances block of ours (a weight >= 1 counts 1), an apparel's reach is 1 per pawn kind that
 requires it plus 3 shared over the pool of each kind whose tags admit it, three times as much for a kind that a faction of
 ours fields.
 
-    python3 src/RimMandrake/Utils/art/people_reach.py xenotypes | apparel     the ranked list
+    python3 src/RimMandrake/Utils/art/people_reach.py xenotypes | apparel | weapons     the ranked list
 """
 from __future__ import annotations
 
@@ -95,14 +95,35 @@ def xenotypes(D: Defs | None = None) -> Counter:
     return out
 
 
+def fielded_kinds(D: Defs, kinds: dict) -> set:
+    return {t.tag for f in D.of_type("FactionDef").values() for e in D.chain(f)
+            for g in e.findall("pawnGroupMakers") for t in g.iter() if t.tag in kinds}
+
+
+def weapons(D: Defs | None = None) -> Counter:
+    """Every weapon def (its own weaponTags, or a weapon or gun parent), at 3 shared over the pool of each kind."""
+    D = D or defs()
+    kinds = D.of_type("PawnKindDef")
+    tags = {}
+    for n, d in D.of_type("ThingDef").items():
+        t = set(D.items(d, "weaponTags"))
+        if t or any(w in (e.get("ParentName") or "") for e in D.chain(d) for w in ("Weapon", "Gun")):
+            tags[n] = t
+    fielded, out = fielded_kinds(D, kinds), Counter({n: 0 for n in tags})
+    for k, d in kinds.items():
+        want = set(D.items(d, "weaponTags"))
+        pool = [n for n, t in tags.items() if t & want]
+        for n in pool:
+            out[n] += 3 * (3 if k in fielded else 1) / len(pool)
+    return out
+
+
 def apparel(D: Defs | None = None) -> Counter:
     D = D or defs()
     kinds = D.of_type("PawnKindDef")
     worn = {n: set(D.items(d, "apparel/tags")) for n, d in D.of_type("ThingDef").items()
             if D.first(d, "apparel") is not None}
-    fielded = {t.tag for f in D.of_type("FactionDef").values() for e in D.chain(f)
-               for g in e.findall("pawnGroupMakers") for t in g.iter() if t.tag in kinds}
-    out = Counter({n: 0 for n in worn})
+    fielded, out = fielded_kinds(D, kinds), Counter({n: 0 for n in worn})
     for k, d in kinds.items():
         w = 3 if k in fielded else 1
         for a in D.items(d, "apparelRequired"):
@@ -116,7 +137,7 @@ def apparel(D: Defs | None = None) -> Counter:
 
 
 if __name__ == "__main__":
-    fn = {"xenotypes": xenotypes, "apparel": apparel}.get(sys.argv[1] if len(sys.argv) == 2 else "")
+    fn = {"xenotypes": xenotypes, "apparel": apparel, "weapons": weapons}.get(sys.argv[1] if len(sys.argv) == 2 else "")
     if not fn:
         sys.exit(__doc__)
     for name, w in fn().most_common():

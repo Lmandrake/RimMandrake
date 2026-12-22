@@ -1072,7 +1072,7 @@ def run_checks():
     for mod in ("walker", "swimmer"):
         items_c = P.checklist_for(tpl_c, mod, P.card_facts({"invented": True, "module": mod}))
         import runner as RN_c
-        table = RN_c.codes_table(pol, items_c)
+        table = RN_c.codes_table(pol, items_c, "creature")
         for code in ("F_SOUTH_NOT_FRONT", "F_TOPDOWN"):
             row = next((ln for ln in table.splitlines() if f"`{code}`" in ln), "")
             check(f"{mod}: the {code} row allows a diagonal of a long body", "long low walker" in row and "diagonal" in row, row)
