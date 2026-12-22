@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_pack_backpack_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_backpack",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a square canvas field pack with a radio and aerial clipped to its side. It is the pack body alone, one compact closed shape with every flap, buckle and fitting lying snug against the canvas, positioned as it sits on the back of an invisible wearer.\n\nFront view, the wearer facing the viewer: only the plain, flat, darker inner side of the pack shows, a smooth unbroken canvas panel, centred.\n\nRear view, the wearer seen from behind: the outer side of the pack with all its detail, centred.\n\nSide view, the wearer facing the right edge of the picture: the pack rides behind the wearer's back, placed well to the left of the picture's centre. Its flat inner face is a straight upright edge on the pack's right, about two-fifths of the way across the picture from the left edge. The whole depth of the pack reaches leftward from that edge to about one-tenth of the way across. The pack is deep and full in profile, with a rounded flap bulge swelling out to the left. A chunky darker-grey radio box is clipped to the exposed side face, in the left half of the pack. A sturdy aerial, thick enough to read at small size, rises from the upper left corner of the pack, angled up and to the left. The middle and right of the picture are empty transparent space, reserved for the wearer's body and head.\n\nEverything around the pack is empty transparent background. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_packs_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/backpacks/Rebel/backpack"
+ },
+ {
+  "id": "arteval_wgear_pack_backpack_big_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_backpack_big",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a large rounded hard-shelled field pack with a radio aerial and a bedroll strapped below. The picture shows the pack alone, one compact closed shape with smooth unbroken edges, placed as it sits on the back of an invisible wearer. Front view, the wearer facing the viewer: the plain flat inner side of the pack, darker and smooth, with the radio aerial standing at the upper right corner of the pack. Rear view, the wearer seen from behind: the outer side of the pack with all its detail, the bedroll below, and the radio aerial standing at the upper left corner of the pack. Side view, the wearer facing the right of the picture: the slim upright profile of the pack, placed well to the left of the canvas middle. The flat dark inner contact panel forms the right edge of the pack, at about two fifths of the canvas width from the left. The domed hard shell and the bedroll bulge from that panel toward the left side of the canvas, and the aerial rises from the top of the pack. The aerial belongs to one physical corner of the pack, the corner above the wearer's left shoulder, in every view. Everything around the pack is empty transparent background. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, F_INCONSISTENT, LAYER_ORDER, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_packs_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/backpacks/backpack_big"
+ },
+ {
+  "id": "arteval_wgear_pack_backpack_scorch_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_backpack_scorch",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a commando's hard backpack with two upright cylindrical canisters. It is the pack alone, one compact closed shape with a clean continuous contour, placed as it sits on the back of an invisible wearer.\n\nFront view, the wearer facing the viewer: the plain, flat, smooth, darker inner side of the pack.\n\nRear view, seen from behind: the outer side of the pack with all its detail, the hard shell and both upright canisters.\n\nSide view, the wearer facing right: a slim upright profile placed well to the left on the canvas. The flat mounting plate forms a straight vertical right edge about two fifths of the way across from the left, where it meets the wearer's back. From that plate the deep hard shell projects leftward to about one tenth of the way from the left edge. The near upright canister stands full height on the outer left side of the shell, large, clearly rounded, with a bright lit face and a darker grey seam and fittings that set it apart from the shell. The right three fifths of the side view is empty transparent space, reserved for the wearer's torso.\n\nEverything around the pack is empty transparent background. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_packs_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/backpacks/backpack_scorch"
+ }
+]

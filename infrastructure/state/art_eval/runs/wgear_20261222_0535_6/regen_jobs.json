@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Visas_hood_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Visas_hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a seer's soft veil-hood with an embroidered border that falls low over the eyes and hangs to the shoulders. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The hood alone is painted; the space around it and the small face opening are fully transparent background, and the game draws the wearer underneath. The defining shape is a deep, drooping seer's veil: the soft front of the cloth sags heavily from the crown and hangs down to the level of the bridge of the wearer's nose, covering the whole brow and eye area with opaque cloth. The embroidered border is the lowest edge of this front fall, a gently sagging, near-level band. The face opening begins below that border, short and low, sized for only the nose, mouth and chin. Front view: the veil's bordered edge crosses the middle of the face area, well down the hood, with soft cloth framing the small opening on both sides and draping to the shoulders. Side view, facing right: the front of the veil falls forward and downward over the eye area in relaxed hanging folds, its bordered edge at the same low height as in the front view, and the cloth drapes down the back and sides to the shoulders. Rear view, seen from behind: a full, roomy hood of continuous cloth, a little wider than the head at head height, with generous cloth extending past the head on both left and right, falling in soft folds to the shoulders. Painted in neutral greyscale values only: the main cloth pale and near-white with soft mid-grey shading, the embroidered border and fittings darker grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges with value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, DESC_MISS, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0535_6",
+  "module": "headgear",
+  "target_texpath": "SWApparel/CharacterOutfits/Visas/hood"
+ }
+]

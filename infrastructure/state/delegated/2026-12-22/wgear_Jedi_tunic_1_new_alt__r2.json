@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.402702
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Jedi_tunic_1_new_alt",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e4c6ebc9009743f2218fffe50d9141df5e0c452cebb90b18a516c5efa8076691",
+  "east.png": "4a73b9479847b628bfccdfa8751c6bde854114d6de51632a9e9d9864c158a7ec",
+  "north.png": "c3e4de19e7271c3a9dc6125705eb0a6606085a704464a6b9369045a56df84a9f",
+  "assembled_1.png": "f6985c07404007947d571fdfdd1b46857f341b1e981b882d8976aa70b0acc0df",
+  "facings.png": "d60aa50e2720a9f7e6035b8caae0505d740f3620444c377a7b0880c22b6b3f70"
+ },
+ "source_sha256": {
+  "south": "e4c6ebc9009743f2218fffe50d9141df5e0c452cebb90b18a516c5efa8076691",
+  "east": "4a73b9479847b628bfccdfa8751c6bde854114d6de51632a9e9d9864c158a7ec",
+  "north": "c3e4de19e7271c3a9dc6125705eb0a6606085a704464a6b9369045a56df84a9f",
+  "assembled_1": "f6985c07404007947d571fdfdd1b46857f341b1e981b882d8976aa70b0acc0df"
+ }
+}

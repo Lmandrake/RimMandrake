@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4079054
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 28.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Republic_trooper",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "2ca342c66c8989d53d8b2c16eed03b7f1887b76e3e00efa4b73ea0b9f592c2f0",
+  "east.png": "a0db9641623d9e05f3742260845ffcc55af11d47bd28d40e7fa4e8c3b336b4b4",
+  "north.png": "85e875cde6fab1aedd594ad5fddd7f1a6c95e7d7b99ea60f23c422f0d0bc4e09",
+  "assembled_1.png": "d4dbd6d7ab00e724a88846fb20705f46358c0d9d9249b11cab59cb600965e9d9",
+  "facings.png": "976fccf51b9e12e65feef34283c3c36320118556057406e194ec4388411a4874"
+ },
+ "source_sha256": {
+  "south": "2ca342c66c8989d53d8b2c16eed03b7f1887b76e3e00efa4b73ea0b9f592c2f0",
+  "east": "a0db9641623d9e05f3742260845ffcc55af11d47bd28d40e7fa4e8c3b336b4b4",
+  "north": "85e875cde6fab1aedd594ad5fddd7f1a6c95e7d7b99ea60f23c422f0d0bc4e09",
+  "assembled_1": "d4dbd6d7ab00e724a88846fb20705f46358c0d9d9249b11cab59cb600965e9d9"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 21.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3934162
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Republic_ensign",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "309c9b20066720fee8fa413e12233328a7272861db5075cd24b8cc158d87c59d",
+  "east.png": "7ea2ee5394a3b23df2f2feb58a8cdb63f1ee612f22ed9cdfee5b31977ff53bba",
+  "north.png": "def435a2fbdfa882147ea94806182f7b8c7cb3d77025029669532e9c59c91f42",
+  "assembled_1.png": "7f04c4e04802eabeb21e3f0d2cc2cd371948de756cb8b01cc41fa5c1eb3d3603",
+  "facings.png": "eb169895ab74019a6806f89d1a0168ceaca3ff36fc9ef51db31d6caf89f8f4db"
+ },
+ "source_sha256": {
+  "south": "309c9b20066720fee8fa413e12233328a7272861db5075cd24b8cc158d87c59d",
+  "east": "7ea2ee5394a3b23df2f2feb58a8cdb63f1ee612f22ed9cdfee5b31977ff53bba",
+  "north": "def435a2fbdfa882147ea94806182f7b8c7cb3d77025029669532e9c59c91f42",
+  "assembled_1": "7f04c4e04802eabeb21e3f0d2cc2cd371948de756cb8b01cc41fa5c1eb3d3603"
+ }
+}

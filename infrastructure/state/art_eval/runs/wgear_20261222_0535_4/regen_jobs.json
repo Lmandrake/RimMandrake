@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Sith_commando_Helmet_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_commando_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a polished commando helmet with a dark cross-shaped visor, angular brow and heavy cheek plates. It is a fully enclosed helmet, shown exactly as the game wears it, in its worn shape as if on an invisible head, drawn as the helmet alone. Armour and visor form one continuous opaque surface from crown to chin. In the front view, eyes toward the viewer, a solid, fully opaque mid-grey chin guard fills the whole space between the two heavy cheek plates, directly beneath the vertical bar of the cross-shaped visor. The chin guard is joined to both cheek plates, and its solid lower edge runs unbroken from one cheek plate to the other. It matches the solid grey chin block seen in the side view. The transparent background lies around the outside of the helmet. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0535_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/commando/Helmet"
+ },
+ {
+  "id": "arteval_wgear_GenericMilitaryFatigues_hat_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_GenericMilitaryFatigues_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a soft field cap with a flat crown and a short peak. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. Only the cap itself is painted; the face opening and everything around the cap are clear transparent background, because the game draws the wearer underneath. The cap is roomy and fits generously over the whole top of the head. In the side view, facing right, the crown is deep from front to back: its front wall stands fully forward, at or just ahead of the front edge of the wearer's forehead, and rises almost upright from the root of the peak to the flat top. The front top corner of the crown is full and softly squared, so solid cap fabric covers the whole forehead from the peak up to the top of the head. The short peak juts forward from the foot of that front wall, and the space below the peak is clear, leaving the wearer's face visible. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0535_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/GenericMilitaryFatigues/hat"
+ },
+ {
+  "id": "arteval_wgear_ImperialWorker_helmet_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_ImperialWorker_helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a labourer's fully sealed helmet with a brow lamp, dark goggle lenses and a filter mask over the mouth. It is shown exactly as the game wears it, in its worn shape as if on an invisible head, with the helmet alone on a transparent background. The helmet is a closed, opaque shell: dome, brim, goggles and filter mask join edge to edge and fill the whole head and face area with solid painted material. In the side view, seen in profile and facing right, the dome is tall, full and roomy, with a high smooth curve behind the lamp bracket. The front of the dome above the brim swells well forward to the right behind the lamp, wrapping the full curve of the forehead. Below the brim, a deep goggle lens and its frame bulge forward to the right, nearly as far as the front of the filter mask. The brim, lens surround and mask shell form one continuous, solid front from the forehead down to the bottom of the filter, enclosing the entire face profile. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading, its fittings and goggle lenses darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0535_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/ImperialWorker/helmet"
+ }
+]

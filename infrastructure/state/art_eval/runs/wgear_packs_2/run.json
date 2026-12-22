@@ -1,0 +1,14 @@
+{
+ "run_id": "wgear_packs_2",
+ "test": false,
+ "started": "2026-12-22T05:40:22-08:00",
+ "subjects": [
+  "wgear_pack_backpack",
+  "wgear_pack_backpack_big",
+  "wgear_pack_backpack_scorch",
+  "wgear_pack_backpack_small",
+  "wgear_pack_bedrollbackpack",
+  "wgear_pack_jetpack_heavy"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v11#0786d1+creature@v6#ad07ca"
+}

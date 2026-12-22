@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_kotorbowcaster_zaalbar_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_kotorbowcaster_zaalbar",
+  "prompt": "A RimWorld weapon sprite: a Wookiee bowcaster, a crossbow-shaped energy weapon with a carved stock, a heavy forged receiver, two short curved bow limbs at the front with round metal polarizer spheres on their tips, and a taut bowstring. Its signature finish is pale steel blue and near-white. The receiver, both bow limbs and both polarizer spheres are coated in a clearly pale steel blue, a light icy powder blue like a winter sky, with broad near-white panels on the top of the receiver, along the upper faces of the limbs and on the lit side of each sphere. These two light colours cover most of the metal, and the blue tint is obvious at a glance. The carved stock and grip keep the shape and colour they have in the reference image, setting off the pale metal. The whole weapon alone, seen exactly from its side, lying on the diagonal at forty-five degrees, its muzzle at the upper right corner and its grip or stock end at the lower left corner. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, a light, bright enamel-like metal finish with darker blue wear kept to the recesses, seams and undersides, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. High-value, clearly blue-tinted colour on the metal, matte, staying pale and bright at small size.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0535_1",
+  "module": "ranged",
+  "target_texpath": "kotorbowcaster_zaalbar"
+ }
+]

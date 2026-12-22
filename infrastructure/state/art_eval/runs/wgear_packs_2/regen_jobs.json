@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_pack_backpack_small_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_pack_backpack_small",
+  "prompt": "A RimWorld worn-gear texture for the game's utility layer: a small plain canvas backpack with two plain canvas shoulder straps, shaped as it sits on the back of an invisible wearer. The pack body is one compact closed shape with a flap. The two straps are sturdy, broad enough to read at small size, and painted a mid-grey that stands out against the pale canvas; each one is joined to the top of the pack and to a lower corner, showing how the pack hangs from the shoulders. Seen from the wearer's front: the darker, smooth, flat inner back panel of the pack, with the two shoulder straps rising from its top, passing over the shoulders and running down the front to its lower corners, two clear vertical bands, one on the left and one on the right. Seen from behind: the outer side of the pack with its flap and all its detail, the tops of the two straps showing at its upper edge. Seen from the side: the slim upright profile of the pack with the flat inner side at the right, a thin strap edge running down that right side, and the strap curving forward from the top of the pack, around the invisible shoulder, and back to the bottom of the pack. The wearer's place, including the space inside the strap loops, is empty transparent background, as is everything around the pack. Painted entirely in neutral greyscale values, the canvas pale and near-white with soft mid-grey shading and the fittings darker grey, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_packs_2",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/backpacks/backpack_small"
+ }
+]

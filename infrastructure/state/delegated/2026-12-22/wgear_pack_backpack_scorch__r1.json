@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 28.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3989898
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 24.9
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_pack_backpack_scorch",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "0370d791c6b62f7eff07aea1bb15fd7520de02f16f78c6b1b5bc815d60433754",
+  "east.png": "da52c0a1d1f75760027197d2d113fcfa1c47b3b783c0bca54a3c11fbb725d12c",
+  "north.png": "aa3ac3c8b4a1a0b15b070b6baf878f44d77b8143810afedf4e2ebb3b83d46d02",
+  "assembled_1.png": "b0755eb9777d6d29bee58ad5340375bae9454d98751dc414adcc1089633cd997",
+  "facings.png": "9f0356247fcd1b289691cd4d87ff329f426293f7c6e8efd345a387b5860ef180"
+ },
+ "source_sha256": {
+  "south": "0370d791c6b62f7eff07aea1bb15fd7520de02f16f78c6b1b5bc815d60433754",
+  "east": "da52c0a1d1f75760027197d2d113fcfa1c47b3b783c0bca54a3c11fbb725d12c",
+  "north": "aa3ac3c8b4a1a0b15b070b6baf878f44d77b8143810afedf4e2ebb3b83d46d02",
+  "assembled_1": "b0755eb9777d6d29bee58ad5340375bae9454d98751dc414adcc1089633cd997"
+ }
+}

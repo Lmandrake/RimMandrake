@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Robes_trenchcoat_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Robes_trenchcoat",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a long heavy overcoat with a wide turned-down collar, belted at the waist, two broad pale stripes across the chest, a deep front split. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. From the front and the side the dark inside of the collar shows at the neck; from behind, seen from the rear, the collar is a closed band that shows only its outer face.\n\nPainted in neutral greyscale values only, every surface free of hue, because the game multiplies the picture by the material's colour. The values are clearly separated. The coat cloth is a medium grey with soft darker shading in its folds. The two chest stripes are near-white, much lighter than the surrounding cloth and clearly the lightest thing on the whole garment, like bands of pale undyed fabric sewn onto a darker coat. The stripes wrap around the sides and continue across the upper back, keeping the same very light value in the front view, the side view and the rear view, with only gentle shading where they cross a fold. The belt and fittings are a darker grey than the cloth. The strong light stripes against the medium cloth read at a glance at small size.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges where value and colour contrast carry the silhouette, soft light from the upper left, on a transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0535_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/Robes/trenchcoat/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Sith_assassin_mask_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_assassin_mask",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: an assassin's full mask with two round lenses, a ribbed mouth filter and a dark hood cap. It is shown exactly as the game wears it, in its worn shape as if on an invisible head, the mask and hood alone on an empty transparent background. The mask is one closed, opaque shell that covers the whole head from the top of the crown down to the chin, with solid glass in both lenses and continuous material between the hood, forehead plate, lenses, cheeks and filter. It is sized generously, to fit over a large, broad, round head with a little to spare on every side of the crown and face. Front view, lenses toward the viewer: the hood cap has a broad, high, rounded dome. Its sides swell out fully above the lenses, so the upper temples are filled and the hood is at least as wide there as the mask is at cheek level. Side view in profile, facing right: the mask wraps forward over the whole face. The forehead plate, the lens, the filter and the hood brim reach the foremost edge of the head, and the front contour runs as one full, unbroken curve from crown to forehead, lens, filter and chin, bulging slightly ahead of where the forehead and nose would be. The hood cap fills the rounded top and back of the head. Rear view, seen from behind: the broad, rounded back of the same hood, as wide and as tall as in the front view. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading, its fittings and hood darker grey, every surface pure neutral grey, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0535_3",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/assassin/mask"
+ }
+]

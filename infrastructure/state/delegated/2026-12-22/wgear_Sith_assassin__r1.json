@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4033008
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 29.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_assassin",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'STYLE_OFF', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "9db697e2323ca873b16662ed544acbbcc8e52adeff02229696b4380388c388aa",
+  "east.png": "b280b0a27ba2f9e8c85cfb371217c37dbca01605c5d00075ef718a31d0f7bb3b",
+  "north.png": "ff0f55f9b44c28d5a48678469510f18c094dc7b8df13de444737f8752f87b45c",
+  "assembled_1.png": "982505b902504878bff1c2150484cb69e8adf887e8fdf04fbb4c4cd52deba57a",
+  "facings.png": "eeddfac5084b204bdf89dec2ff7915751ec7e4bf3c2f0bd6fb6cbfba62f3a967"
+ },
+ "source_sha256": {
+  "south": "9db697e2323ca873b16662ed544acbbcc8e52adeff02229696b4380388c388aa",
+  "east": "b280b0a27ba2f9e8c85cfb371217c37dbca01605c5d00075ef718a31d0f7bb3b",
+  "north": "ff0f55f9b44c28d5a48678469510f18c094dc7b8df13de444737f8752f87b45c",
+  "assembled_1": "982505b902504878bff1c2150484cb69e8adf887e8fdf04fbb4c4cd52deba57a"
+ }
+}

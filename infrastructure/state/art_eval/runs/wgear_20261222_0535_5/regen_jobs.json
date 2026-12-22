@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Rebel_PaoHat_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Rebel_PaoHat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a padded quilted flak cap with a deep full crown, a short brim and long cloth side flaps, open at the face. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The cap is roomy and pulled well down and forward, so the crown encloses the whole upper head from the forehead to the back of the skull. In the side view, seen in profile facing right, the deep padded crown reaches far forward, past where the wearer's forehead is, and fills the entire front upper curve of the head in solid quilted cloth. The front of the crown comes down to meet the top of the brim in one continuous join, and the short brim juts forward to the right, well clear of the face. The long side flap hangs behind the face. The face opening lies wholly below the brim and is clear empty transparent background, as is everything else around the cap; the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0535_5",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Rebel/PaoHat/PaoHat"
+ },
+ {
+  "id": "arteval_wgear_RebelPilot_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_RebelPilot",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: a pilot's chest-mounted life-support box with switches and a short ribbed hose, held by dark webbing straps, nothing else. It is shown exactly as the game wears it, empty, hanging in its worn shape as if on an invisible torso from the shoulders to the hips. The harness spans the full length of the torso in every view: its vertical straps start at the shoulders and end at a waist belt low on the torso, just above the hips. The waist belt sits at one shared height in the front view, the side view and the rear view, level from view to view. In the rear view, seen from behind, the long vertical back straps run all the way down from the shoulders across the mid-back and lower back to that low waist belt and join it firmly, so the rear harness stands as tall as the front and side harness. Every gap in it is empty transparent background, and so is everything that is a person: the game draws the wearer underneath. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0535_5",
+  "module": "partial",
+  "target_texpath": "SWApparel/RebelPilot/Apparel"
+ }
+]

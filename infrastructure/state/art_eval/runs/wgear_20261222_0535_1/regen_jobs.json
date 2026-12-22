@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Republic_officer_hat_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Republic_officer_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a stiff officer's cap with a pale flat crown, a dark band with a strap, and a large solid dark peak. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The picture holds the cap alone: the space where the wearer's face, hair and neck would be is fully transparent background, and the game draws the wearer underneath.\n\nThe front, side and rear views show one and the same cap, with the same crown, band, strap and peak at the same height and size.\n\nFront view, facing the viewer: the pale flat crown sits above the dark band and strap. A complete, solid, fully opaque dark peak is attached to the lower edge of the band, spans the full width of the front and curves forward and down, forming a deep crescent thick enough to read clearly at small size.\n\nSide view, facing right: the large dark peak projects forward to the right. The dark band and strap form one continuous, fully opaque surface running unbroken to the front edge, where they join solidly to the root of the peak. The rear half of the crown rises high and full and reaches well down the back, enclosing the whole top and upper back of the invisible head.\n\nRear view, seen from behind: the pale crown and the dark band, solid and continuous, with the peak hidden behind the cap.\n\nEach view is one solid connected shape, opaque throughout, with a clean, crisp, even lower edge and fully transparent space all around it.\n\nPainted in neutral greyscale values only: the crown pale and near-white with soft mid-grey shading, the band, strap, fittings and peak darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and panels, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, F_INCONSISTENT, WEARER_UNCOVERED, ALPHA_HALO, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0535_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Republic/officer/hat"
+ }
+]

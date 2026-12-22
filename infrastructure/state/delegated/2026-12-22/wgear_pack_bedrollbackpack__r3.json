@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3982742
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 15.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_pack_bedrollbackpack",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b718edc65b6d5948b5852dea4a2c3cff6072b603329fe2a783c7cffabb1b1b37",
+  "east.png": "83687c1efe253b7ae1e768d8a549f15dafa651d154c05beb5173bb623b8f02cc",
+  "north.png": "4658a4b76eb2f15a4f141fc31cbbc8ce9768cd4a56ccb92ecb43cc7307074976",
+  "assembled_1.png": "e3b3f344387968d50130cf5e25af2d56ac09142dcf76a036b8ac9f269d27c27e",
+  "facings.png": "708c202c86388482041e3a4ba124a426a3cf6adb9417600004321c9af4ccf366"
+ },
+ "source_sha256": {
+  "south": "b718edc65b6d5948b5852dea4a2c3cff6072b603329fe2a783c7cffabb1b1b37",
+  "east": "83687c1efe253b7ae1e768d8a549f15dafa651d154c05beb5173bb623b8f02cc",
+  "north": "4658a4b76eb2f15a4f141fc31cbbc8ce9768cd4a56ccb92ecb43cc7307074976",
+  "assembled_1": "e3b3f344387968d50130cf5e25af2d56ac09142dcf76a036b8ac9f269d27c27e"
+ }
+}
