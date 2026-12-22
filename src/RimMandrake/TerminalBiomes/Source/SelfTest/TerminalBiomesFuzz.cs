@@ -1,6 +1,5 @@
 // Approach B for TerminalBiomes: seeded fuzz over the Verse-free kernels the mod calls (../Kernel/*.cs):
 //   wells    RM_WellKernel: the drifting light-well book (lifecycle, delayed re-opening, gardener, lid-dark)
-//   sphere   RM_SunSphereKernel: the culture clock and its starvation grace
 //   channel  RM_ChannelKernel: flow / lane / band grids, cadence, the drift step, the surge grab, the occupant book
 //   crust    RM_CrustKernel: the hull-crust clock, doors, rime and crust, chip rewind
 //   lamp     RM_LampWatchKernel: the grey lamp watch's burn clock and per-lamp latches
@@ -242,74 +241,11 @@ namespace RimMandrake.TerminalBiomes.SelfTest
 
         private static List<string> WellProps(int n, int baseSeed) { return Family("wells-props", n, baseSeed, RunWellProps); }
 
-        // ════════════════════════ sphere ════════════════════════
-        public static long SphereMature, SphereHusked, SphereSeeded, SphereConsumed;
-
-        private static string RunSphere(int seed)
-        {
-            var r = new Random(seed);
-            var stage = RM_SunSphereStage.Husk; int culture = 0, starved = 0;
-            int grace = new[] { 0, 60000, 120000, 300000 }[r.Next(4)];
-            bool seed1 = r.Next(2) == 0;
-            // independent model
-            int mCulture = 0, mStarved = 0, mStage = 0; // 0 husk 1 seeded 2 culturing 3 mature
-            float prevFactor = 0f; RM_SunSphereStage prevStage = stage;
-            bool phaseFed = true; int phaseLeft = 0;
-            for (int step = 0; step < 14000; step++)
-            {
-                Steps++;
-                bool seedNow = r.Next(8) == 0 ? !seed1 : seed1; seed1 = seedNow;
-                if (phaseLeft <= 0) { phaseFed = r.Next(10) < 6; phaseLeft = 1 + r.Next(r.Next(3) == 0 ? 7000 : 1500); }
-                phaseLeft--;
-                bool fed = phaseFed || step < 20;
-                bool consumed = RM_SunSphereKernel.Step(ref stage, ref culture, ref starved, seed1 && r.Next(1) == 0 || seed1, fed, grace, 60);
-                // model
-                bool mConsumed = false;
-                if (mStage == 0) { if (seed1) { mStage = 1; mCulture = 0; mStarved = 0; mConsumed = true; } }
-                else if (fed)
-                {
-                    mStarved = 0; mCulture += 60;
-                    if (mStage == 1 && mCulture > 0) mStage = 2;
-                    if (mCulture >= 360000) { mCulture = 360000; mStage = 3; }
-                }
-                else
-                {
-                    mStarved += 60;
-                    if (grace > 0 && mStarved >= grace) { mStage = 0; mCulture = 0; mStarved = 0; }
-                }
-                Check(consumed == mConsumed, $"seed consumed={consumed} want {mConsumed} at step {step}");
-                if (consumed) SphereConsumed++;
-                Check((int)stage == mStage && culture == mCulture && starved == mStarved, $"sphere state {stage}/{culture}/{starved} want {mStage}/{mCulture}/{mStarved} at step {step}");
-                Check(culture >= 0 && culture <= RM_SunSphereKernel.CultureTicksToMature, "culture out of range");
-                if (stage == RM_SunSphereStage.Mature) { Check(culture == RM_SunSphereKernel.CultureTicksToMature, "mature before the culture finished"); SphereMature++; }
-                if (stage == RM_SunSphereStage.Husk) { Check(culture == 0 && starved == 0, "a husk keeps culture or hunger"); if (prevStage != RM_SunSphereStage.Husk) SphereHusked++; }
-                if (stage == RM_SunSphereStage.Seeded) SphereSeeded++;
-                float f = RM_SunSphereKernel.Factor(stage, culture);
-                Check(RM_SunSphereKernel.Radius(f) >= 0.05f && f >= 0f && f <= 1f, "factor range");
-                switch (stage)
-                {
-                    case RM_SunSphereStage.Husk: Check(f == 0f, "husk glows"); break;
-                    case RM_SunSphereStage.Seeded: Check(f == 0.1f, "seeded factor"); break;
-                    case RM_SunSphereStage.Culturing: Check(f >= 0.15f - 1e-5f && f <= 0.7f + 1e-5f, "culturing factor range"); break;
-                    default: Check(f == 1f, "mature factor"); break;
-                }
-                if (stage == prevStage && stage == RM_SunSphereStage.Culturing) Check(f >= prevFactor - 1e-5f, "culturing glow fell while culturing");
-                prevFactor = f; prevStage = stage;
-            }
-            // a fed seeded sphere matures in exactly 6000 steps
-            var st = RM_SunSphereStage.Seeded; int c2 = 0, s2 = 0; int n = 0;
-            while (st != RM_SunSphereStage.Mature && n < 10000) { RM_SunSphereKernel.Step(ref st, ref c2, ref s2, false, true, 60000, 60); n++; }
-            Check(n == 6000, $"a fed sphere matured in {n} steps, expected 6000");
-            return null;
-        }
-
-        private static List<string> Sphere(int n, int baseSeed) { return Family("sphere", n, baseSeed, RunSphere); }
-
         // ════════════════════════ channel ════════════════════════
         private static readonly string[] ChannelNames = { "Time", "Surge", "Item", "Pawn", "Grab" };
-        public static long ChanSteps, ChanSinks, ChanStops, ChanGrabs, ChanSurgeSteps, ChanHarness;
+        public static long ChanSteps, ChanSinks, ChanStops, ChanGrabs, ChanSurgeSteps;
 
-        private sealed class Occ { public int x, z; public bool pawn, harness; public int id; }
+        private sealed class Occ { public int x, z; public bool pawn; public int id; }
 
         private static List<Act> GenChannel(Random r)
         {
@@ -350,7 +286,7 @@ namespace RimMandrake.TerminalBiomes.SelfTest
             float strength = new[] { 0.25f, 1f, 2f, 0.01f }[r.Next(4)];
             var book = new ChannelBook<Occ>(); var occs = new List<Occ>(); int now = 100; int nextId = 1;
             string where = "";
-            Action<Occ> reg = o => book.Register(o, now, RM_ChannelKernel.CadenceFor(f.LaneAt(o.x, o.z), f.Surge, o.harness, o.pawn, strength));
+            Action<Occ> reg = o => book.Register(o, now, RM_ChannelKernel.CadenceFor(f.LaneAt(o.x, o.z), f.Surge, o.pawn, strength));
             try
             {
                 // band clamp and field basics
@@ -412,9 +348,9 @@ namespace RimMandrake.TerminalBiomes.SelfTest
                         case 2:
                         case 3:
                             {
-                                var o = new Occ { id = nextId++, x = a.a % W, z = a.b % H, pawn = a.kind == 3, harness = a.kind == 3 && a.a % 4 == 0 };
+                                var o = new Occ { id = nextId++, x = a.a % W, z = a.b % H, pawn = a.kind == 3 };
                                 if (blocked[o.z * W + o.x]) break;
-                                occs.Add(o); if (o.harness) ChanHarness++;
+                                occs.Add(o);
                                 // the scan: a thing on a current cell is registered once
                                 if (f.HasCurrent(o.x, o.z)) { Check(!book.Contains(o), "registered twice"); reg(o); }
                                 break;
@@ -447,18 +383,18 @@ namespace RimMandrake.TerminalBiomes.SelfTest
             for (int d = 1; d <= 8; d++) { Check(RM_ChannelKernel.Offset(d, out int dx, out int dz) && dx == Dx[d] && dz == Dz[d], "Offset " + d); seen.Add((dx, dz)); }
             Check(seen.Count == 8 && !RM_ChannelKernel.Offset(0, out int _, out int _) && !RM_ChannelKernel.Offset(9, out int _, out int _) && !RM_ChannelKernel.Offset(255, out int _, out int _), "Offset set");
             // cadence table
-            Check(RM_ChannelKernel.CadenceFor(2, false, false, true, 1f) == 45 && RM_ChannelKernel.CadenceFor(1, false, false, true, 1f) == 90 && RM_ChannelKernel.CadenceFor(0, false, false, true, 1f) == 90, "base cadence");
-            Check(RM_ChannelKernel.CadenceFor(2, true, false, true, 1f) == 22 && RM_ChannelKernel.CadenceFor(1, true, false, true, 1f) == 22 && RM_ChannelKernel.CadenceFor(1, true, true, true, 1f) == 90 && RM_ChannelKernel.CadenceFor(2, false, true, true, 1f) == 90, "surge doubles centre, promotes margin, harness caps");
-            Check(RM_ChannelKernel.CadenceFor(2, false, false, false, 1f) == 90 && RM_ChannelKernel.CadenceFor(1, false, false, false, 1f) == 180, "items drift at half the pawn rate");
+            Check(RM_ChannelKernel.CadenceFor(2, false, true, 1f) == 45 && RM_ChannelKernel.CadenceFor(1, false, true, 1f) == 90 && RM_ChannelKernel.CadenceFor(0, false, true, 1f) == 90, "base cadence");
+            Check(RM_ChannelKernel.CadenceFor(2, true, true, 1f) == 22 && RM_ChannelKernel.CadenceFor(1, true, true, 1f) == 22, "surge doubles centre, promotes margin");
+            Check(RM_ChannelKernel.CadenceFor(2, false, false, 1f) == 90 && RM_ChannelKernel.CadenceFor(1, false, false, 1f) == 180, "items drift at half the pawn rate");
             for (int k = 0; k < 20; k++)
             {
-                int lane = r.Next(3); bool surge = r.Next(2) == 0, har = r.Next(2) == 0, pawn = r.Next(2) == 0; float s1 = 0.05f + (float)r.NextDouble() * 3f, s2 = s1 + 0.5f;
-                int c1 = RM_ChannelKernel.CadenceFor(lane, surge, har, pawn, s1), c2 = RM_ChannelKernel.CadenceFor(lane, surge, har, pawn, s2);
+                int lane = r.Next(3); bool surge = r.Next(2) == 0, pawn = r.Next(2) == 0; float s1 = 0.05f + (float)r.NextDouble() * 3f, s2 = s1 + 0.5f;
+                int c1 = RM_ChannelKernel.CadenceFor(lane, surge, pawn, s1), c2 = RM_ChannelKernel.CadenceFor(lane, surge, pawn, s2);
                 Check(c1 >= 1 && c2 >= 1 && c2 <= c1, "a stronger current was slower or the cadence hit 0");
-                Check(RM_ChannelKernel.CadenceFor(lane, surge, har, false, s1) >= RM_ChannelKernel.CadenceFor(lane, surge, har, true, s1), "an item drifted faster than a pawn");
+                Check(RM_ChannelKernel.CadenceFor(lane, surge, false, s1) >= RM_ChannelKernel.CadenceFor(lane, surge, true, s1), "an item drifted faster than a pawn");
             }
-            Check(RM_ChannelKernel.CadenceFor(2, false, false, true, 2f) == 22 && RM_ChannelKernel.CadenceFor(1, false, false, true, 4f) == 22 && RM_ChannelKernel.CadenceFor(2, false, false, true, 6f) == 8, "CHANNEL_CADENCE_ROUNDING_DRIFT_1: exact .5 quotients round half-to-even as Mathf.RoundToInt did (22.5 -> 22, 22.5 -> 22, 7.5 -> 8)");
-            Check(RM_ChannelKernel.CadenceFor(2, false, false, true, 0f) == 900 && RM_ChannelKernel.CadenceFor(2, false, false, true, -3f) == 900, "strength is floored at 0.05");
+            Check(RM_ChannelKernel.CadenceFor(2, false, true, 2f) == 22 && RM_ChannelKernel.CadenceFor(1, false, true, 4f) == 22 && RM_ChannelKernel.CadenceFor(2, false, true, 6f) == 8, "CHANNEL_CADENCE_ROUNDING_DRIFT_1: exact .5 quotients round half-to-even as Mathf.RoundToInt did (22.5 -> 22, 22.5 -> 22, 7.5 -> 8)");
+            Check(RM_ChannelKernel.CadenceFor(2, false, true, 0f) == 900 && RM_ChannelKernel.CadenceFor(2, false, true, -3f) == 900, "strength is floored at 0.05");
             // adopt a wrong-size grid
             var f = new ChannelField(5, 4);
             f.Adopt(new byte[3], new byte[20], null);
@@ -735,7 +671,6 @@ namespace RimMandrake.TerminalBiomes.SelfTest
             var fam = new (string name, Func<List<string>> run)[]
             {
                 ("wells", () => { var f = Wells(N(3000), S(1)); f.AddRange(WellProps(N(300), S(1))); return f; }),
-                ("sphere", () => Sphere(N(150), S(1))),
                 ("channel", () => { var f = Channel(N(3000), S(1)); f.AddRange(ChannelProps(N(500), S(1))); return f; }),
                 ("crust", () => Crust(N(3000), S(1))),
                 ("lamp", () => Lamp(N(3000), S(1))),
@@ -753,13 +688,13 @@ namespace RimMandrake.TerminalBiomes.SelfTest
             }
             if (only != null && !fam.Any(f => f.name == only)) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return false; }
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
-            Console.WriteLine($"reached: wells closed {WellsClosed}, warnings {WellWarnings}, gardener closes {GardenerCloses} / advances {GardenerAdvances}, pending waited for a site {PendingWaited}, waning visuals {WaningVisuals}; sphere mature {SphereMature}, husked {SphereHusked}, seeded {SphereSeeded}, seeds consumed {SphereConsumed}");
-            Console.WriteLine($"reached: channel steps {ChanSteps} ({ChanSurgeSteps} in surge), sinks {ChanSinks}, stops {ChanStops}, grabs {ChanGrabs}, harness pawns {ChanHarness}; crust doors {CrustDoors}, rimes {CrustRimes}, patches {CrustPatches}, rewinds {CrustRewinds} ({CrustFloors} at the floor)");
+            Console.WriteLine($"reached: wells closed {WellsClosed}, warnings {WellWarnings}, gardener closes {GardenerCloses} / advances {GardenerAdvances}, pending waited for a site {PendingWaited}, waning visuals {WaningVisuals}");
+            Console.WriteLine($"reached: channel steps {ChanSteps} ({ChanSurgeSteps} in surge), sinks {ChanSinks}, stops {ChanStops}, grabs {ChanGrabs}; crust doors {CrustDoors}, rimes {CrustRimes}, patches {CrustPatches}, rewinds {CrustRewinds} ({CrustFloors} at the floor)");
             Console.WriteLine($"reached: lamp watches {LampWatches}, scrapes {LampScrapes}, answers {LampAnswers}, resets {LampResets}; misc wax fires {WaxFires} / waits {WaxWaits}, veil sheds {VeilSheds} / decks {VeilDecks}, scars due {ScarsDue}; shell opens {ShellOpens} / closes {ShellCloses}, hydrocarbon meals refused {HcRefused} / allowed {HcAllowed}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
-                if (WellsClosed == 0 || WellWarnings == 0 || GardenerCloses == 0 || GardenerAdvances == 0 || PendingWaited == 0 || WaningVisuals == 0 || SphereMature == 0 || SphereHusked == 0 || SphereSeeded == 0 || SphereConsumed == 0
-                    || ChanSteps == 0 || ChanSurgeSteps == 0 || ChanSinks == 0 || ChanStops == 0 || ChanGrabs == 0 || ChanHarness == 0 || CrustDoors == 0 || CrustRimes == 0 || CrustPatches == 0 || CrustRewinds == 0 || CrustFloors == 0
+                if (WellsClosed == 0 || WellWarnings == 0 || GardenerCloses == 0 || GardenerAdvances == 0 || PendingWaited == 0 || WaningVisuals == 0
+                    || ChanSteps == 0 || ChanSurgeSteps == 0 || ChanSinks == 0 || ChanStops == 0 || ChanGrabs == 0 || CrustDoors == 0 || CrustRimes == 0 || CrustPatches == 0 || CrustRewinds == 0 || CrustFloors == 0
                     || LampWatches == 0 || LampScrapes == 0 || LampAnswers == 0 || LampResets == 0 || WaxFires == 0 || WaxWaits == 0 || VeilSheds == 0 || VeilDecks == 0 || ScarsDue == 0
                     || ShellOpens == 0 || ShellCloses == 0 || HcRefused == 0 || HcAllowed == 0)
                 { Console.WriteLine("FAIL a fuzz family never reached one of its key transitions (blind)"); ok = false; }

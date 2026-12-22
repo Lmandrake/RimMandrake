@@ -1,5 +1,5 @@
 // TerminalBiomes offline fuzz entry. Knobs (forwarded by selftest_terminalbiomes_fuzz.py): --fuzz-scale F (multiplies every case
-// count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (wells|sphere|channel|crust|lamp|misc).
+// count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (wells|channel|crust|lamp|misc).
 using System;
 
 namespace RimMandrake.TerminalBiomes.SelfTest

@@ -15,7 +15,7 @@ namespace RimMandrake.TerminalBiomes
     // the LAMP — never the ship, never the pawns (ruled 2026-09-26).
     //
     // Layer 1 (nissik, sallik, immu drawn in) rides the shared light-brain:
-    // RM_SeekGlowExtension mode "drawn" -> RM_BaskInGlow. Layers 2-3 are
+    // RM_SeekGlowExtension -> RM_BaskInGlow. Layers 2-3 are
     // deterministic, so this component drives them per lamp:
     //   each worklight-class lamp (powered, glow radius >= setting) carries a
     //   continuous-burn clock; dark = clock gone (dowsing resets).

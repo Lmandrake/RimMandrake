@@ -15,7 +15,7 @@
 
   PLACEHOLDER ART: reuses this mod's own RM_EeshCatch icon texPath (a small
   resource-item silhouette already shipped and confirmed physically present
-  in this mod's Textures tree), tinted gold — no suulk/vaulisk-family art
+  in this mod's Textures tree), tinted gold — no vaulisk-family art
   exists in artpipe done/_artsrc (checked this pass). BENCH should file a
   real regen once a review sheet exists.
   ============================================================================

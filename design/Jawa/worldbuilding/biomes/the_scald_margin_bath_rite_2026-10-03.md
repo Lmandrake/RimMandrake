@@ -1,5 +1,7 @@
 # The Margin Bath: a found rite for the Scald (SCALD_BATHING_RITE_1, 2026-10-03)
 
+> **OFF:** this rite was switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). People can still bathe. Do not build it.
+
 > **v2 (owner, 2026-10-23):** every rite of the Nine that a Baroque biome teaches, and the machinery that finds and
 > learns them, is deferred to v2 and is NOT part of the current Baroque Biomes. The record, with what was built and
 > removed, is `design/RimMandrake/v2_nine_rituals.md`. Read this file as v2 design; do not build from it in v1.

@@ -15,13 +15,12 @@ Live: modcheck/northstar_driver on a tier carrying the composed biomes mod (or T
 Diving Interaction + Environmental Hazards, its dependencies), all five DLCs, plain open map.
 
 WHAT IT PROVES, by state read: every shipped def resolves (control reads absent); every Mod Settings field
-round-trips (38, generated from the settings class; the two enum fields degrade to UNMEASURED if the setter
+round-trips (generated from the settings class; the two enum fields degrade to UNMEASURED if the setter
 cannot take an enum name); every biome terrain paints and reads back (a vanilla control proves the read);
-the cryoponics vat's own class is wired (inspect line, with a vanilla grower as the absent control); a killed
-wax-procession colony spoils into hydrocarbon flesh; each rostered biome has a live animal density above zero.
+a killed wax-procession colony spoils into hydrocarbon flesh; each rostered biome has a live animal density above zero.
 Offline-fact chains (cold-tolerant natives, roster, catch, saal name, wax def) run as components too.
-NOT PROVEN HERE (UNMEASURED, named): every Scald/Twilight/Chill mechanic that needs its own map, weather or
-a powered grid (the list is the chains at the bottom), and the toggle-off arm of any of them.
+NOT PROVEN HERE (UNMEASURED, named): every Scald/Twilight/Chill mechanic that needs its own map or
+weather (the list is the chains at the bottom), and the toggle-off arm of any of them.
 """
 import contextlib
 import json
@@ -781,7 +780,7 @@ def settings_checks():
     bad = []
     sd, enums = settings_defaults()
     if len(sd) < 30:
-        bad.append("sanity probe: only %d settings fields parsed from RM_TerminalBiomesMod.cs (expected 38; regex broke)" % len(sd))
+        bad.append("sanity probe: only %d settings fields parsed from RM_TerminalBiomesMod.cs (expected 30 or more; regex broke)" % len(sd))
     mod = open(MOD_CS, encoding="utf-8").read()
     window = mod.split("DoWindowContents")[1]
     for f, (ty, d) in sd.items():
@@ -1125,39 +1124,7 @@ if Suite is not None:
                 if wrong:
                     _fail("terrains painted but read back differently (a defect in the terrain def, or the tool converts it): %s" % wrong)
 
-    # ----------------------------------------------------------------------- 5. cryoponics vat
-
-    @suite.chain("cryoponics_vat")
-    def cryoponics_vat(t):
-        """The vat's own class is live: its inspect string names the cryogenic bath, a vanilla grower's does not."""
-        P = {}
-        with _comp(t, "site_ready_vat_and_control_grower", beyond_toggle=True):
-            if _live(t):
-                t.clear_area(size=16)
-                x, z = t.anchor
-                t.bridge_call("jawa/spawn_batch", ops="RM_ChillCryoponicsVat:%d,%d;HydroponicsBasin:%d,%d" % (x, z, x + 5, z))
-                for key, name, cx in (("vat", "RM_ChillCryoponicsVat", x), ("ctl", "HydroponicsBasin", x + 5)):
-                    rows = _things(t, name, "%d,%d,4,4" % (cx - 1, z - 1))
-                    if not rows:
-                        _unmeasured(t, "SITE: %s did not spawn at %d,%d" % (name, cx, z))
-                    P[key] = rows[0]["id"]
-        with _comp(t, "vat_reports_a_cryogenic_bath_line", toggle="chillCryoponicsEnabled"):
-            if _live(t):
-                def line(tid):
-                    r = _ok(t.bridge_call("jawa/inspect_string", thingIds=tid), "inspect_string")
-                    row = next((x for x in (r.get("things") or []) if x.get("id") == tid), None)
-                    if row is None or row.get("error"):
-                        _unmeasured(t, "inspect_string unreadable for %s: %r" % (tid, row))
-                    return " ".join(str(x) for x in (row.get("inspect") or []))
-                if "Cryogenic bath" in line(P["ctl"]):
-                    _fail("the vanilla control grower reports a cryogenic bath: the read cannot tell the vat apart")
-                if "Cryogenic bath" not in line(P["vat"]):
-                    _fail("the cryoponics vat has no 'Cryogenic bath' line: its thingClass RM_Building_CryoGrower is not live")
-        with _comp(t, "powered_bath_runs_and_toggle_off_goes_offline", toggle="chillCryoponicsEnabled"):
-            _unmeasured(t, "the 'running' state needs the vat on a powered grid and plants sown in it; no bridge tool wires a power net, "
-                           "so only the class wiring above is provable on a bland map")
-
-    # ----------------------------------------------------------------------- 6. wax procession colony
+    # ----------------------------------------------------------------------- 5. wax procession colony
 
     @suite.chain("wax_procession")
     def wax_procession(t):
@@ -1192,7 +1159,7 @@ if Suite is not None:
             _unmeasured(t, "the countdown is 90000 ticks of walking (ticksBetweenSheets) before the first sheet at a pause; a wait of "
                            "that length is not a bland-map check, and no tool seeds the comp's countdown")
 
-    # ----------------------------------------------------------------------- 7. honest UNMEASURED
+    # ----------------------------------------------------------------------- 6. honest UNMEASURED
 
     def _um(chain, comp, why, toggle=None):
         def fn(t):
@@ -1213,13 +1180,12 @@ if Suite is not None:
     # mapgen.scald_field_on_shallows_only, toggled by that mod's wreckFields/disabledFields.
     _um("scald_steam_exposure", "steam_carrier_inflicts_scald_exposure", "RM_ScaldSteamCarrier and the RM_ScaldExposure hediff need the SURFACE "
         "RM_TheScald map under steam and an unprotected pawn; no way to start the condition on a bland map", "scaldS7SteamExposureEnabled")
-    _um("twilight_suulk", "suulk_arrival_and_vaulisk_lure", "RM_SuulkArrival and the Vaulisk lure are Twilight-sea incidents and a GenStep; need the "
-        "sea-floor map", "suulkEnabled")
+    _um("twilight_vaulisk", "vaulisk_lure_placed", "the Vaulisk lure is placed by a Twilight-sea GenStep; needs the sea-floor map", "vauliskEnabled")
     _um("twilight_channel_current", "current_carries_pawns_and_sink_outcome_applies", "RM_MapComponent_ChannelCurrent exists only on a generated "
         "Twilight map with channels; the sink outcome and undersurge frequency are read from a running current", "channelCurrentEnabled")
     _um("twilight_pane_strike", "veil_pane_falls_and_deck_accumulates", "RM_VeilFallPaneStrike and RM_VeilPane deck accumulation need a Twilight map "
         "with panes and the gravship launch gate", "twilightPaneStrikeEnabled")
-    _um("twilight_well_drift", "well_ledger_drifts_and_sun_sphere_cultures", "RM_MapComponent_WellLedger and RM_Building_SunSphere stages run over "
+    _um("twilight_well_drift", "well_ledger_drifts", "RM_MapComponent_WellLedger stages run over "
         "days on a Twilight map", "twilightWellDriftEnabled")
     _um("twilight_cages_passable", "cage_passability_follows_the_setting", "RM_TwilightPassabilityApplier writes ThingDef.passability only from the "
         "settings WINDOW frame, which a bridge setter never triggers", "twilightCagesPassableBeneath")

@@ -92,12 +92,12 @@ namespace RimMandrake.TerminalBiomes
             }
         }
 
-        // Ticks between steps: centre 45, margin 90 (a surge turns margin into centre and doubles the centre rate; a float
-        // harness caps a wearer at the margin pace); items drift at half the pawn rate; the strength setting divides it.
-        public static int CadenceFor(int lane, bool surge, bool harnessCapped, bool isPawn, float strength)
+        // Ticks between steps: centre 45, margin 90 (a surge turns margin into centre and doubles the centre rate);
+        // items drift at half the pawn rate; the strength setting divides it.
+        public static int CadenceFor(int lane, bool surge, bool isPawn, float strength)
         {
-            bool centre = lane == 2 && !harnessCapped;
-            if (surge && lane == 1 && !harnessCapped) centre = true;
+            bool centre = lane == 2;
+            if (surge && lane == 1) centre = true;
             int cadence = centre ? CentreCadenceTicks : MarginCadenceTicks;
             if (surge && centre) cadence = Math.Max(1, cadence / 2);
             if (!isPawn) cadence *= 2;

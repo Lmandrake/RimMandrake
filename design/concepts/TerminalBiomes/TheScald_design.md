@@ -476,8 +476,8 @@ clear of the boiling pools, and the rescue clock is the burn's as well as the si
 
 **Later (a crew that stays, a colony, or a second version by his own ruling)**
 - The Royal Rind coat (waits on the Greentide's fruit) and vacuum suits as dive gear.
-- The margin bath as a rite (his ruling of 2026-10-23 puts every taught rite in a second version); the two-faith
-  shore, the witness trail, catch-rights politics.
+- (The margin bath as a rite was switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`);
+  people can still bathe.) The two-faith shore, the witness trail, catch-rights politics.
 - The boiling-lift; the steam-catch on a pipe network.
 - Deepfire's whole craft chain beyond carrying the mat to a press.
 - Forty colonists on a floor.

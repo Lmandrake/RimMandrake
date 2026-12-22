@@ -72,39 +72,9 @@
   "new": "randBelow(RM_WellKernel.TicksPerDay / 2)"
  },
  {
-  "name": "the sphere never reaches mature",
-  "file": "src/RimMandrake/TerminalBiomes/Source/Kernel/RM_SunSphereKernel.cs",
-  "old": "if (cultureTicks >= CultureTicksToMature)",
-  "new": "if (cultureTicks > CultureTicksToMature)"
- },
- {
-  "name": "feeding does not reset hunger",
-  "file": "src/RimMandrake/TerminalBiomes/Source/Kernel/RM_SunSphereKernel.cs",
-  "old": "                starvedTicks = 0;\n                cultureTicks += delta;",
-  "new": "                cultureTicks += delta;"
- },
- {
-  "name": "grace boundary is exclusive",
-  "file": "src/RimMandrake/TerminalBiomes/Source/Kernel/RM_SunSphereKernel.cs",
-  "old": "if (graceTicks > 0 && starvedTicks >= graceTicks)",
-  "new": "if (graceTicks > 0 && starvedTicks > graceTicks)"
- },
- {
-  "name": "the seed is never consumed",
-  "file": "src/RimMandrake/TerminalBiomes/Source/Kernel/RM_SunSphereKernel.cs",
-  "old": "                starvedTicks = 0;\n                return true;",
-  "new": "                starvedTicks = 0;\n                return false;"
- },
- {
-  "name": "a float harness does not cap the centre lane",
-  "file": "src/RimMandrake/TerminalBiomes/Source/Kernel/RM_ChannelKernel.cs",
-  "old": "bool centre = lane == 2 && !harnessCapped;",
-  "new": "bool centre = lane == 2;"
- },
- {
   "name": "a surge does not promote the margin",
   "file": "src/RimMandrake/TerminalBiomes/Source/Kernel/RM_ChannelKernel.cs",
-  "old": "if (surge && lane == 1 && !harnessCapped) centre = true;\n",
+  "old": "if (surge && lane == 1) centre = true;\n",
   "new": ""
  },
  {
@@ -206,7 +176,7 @@
  {
   "name": "a wax carrier drops sheets while walking",
   "file": "src/RimMandrake/TerminalBiomes/Source/Kernel/RM_TerminalMiscKernel.cs",
-  "old": "            if (moving) return false;\n            ticksLeft = period;",
+  "old": "            if (moving) { ticksLeft = 0; return false; }   // overdue: hold at zero; a negative value means \"uninitialised\" above\n            ticksLeft = period;",
   "new": "            ticksLeft = period;"
  },
  {

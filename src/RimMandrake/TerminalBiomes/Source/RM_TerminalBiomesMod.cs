@@ -14,7 +14,7 @@ namespace RimMandrake.TerminalBiomes
     // MOD_OPTIONS_RETROFIT_1 — Mod Settings for Terminal Biomes.
     //
     // Harmony: every [HarmonyPatch] class in this assembly (the grav-engine launch gate, the grey hull crust, the
-    // Chill growers, the vaulisk lure, the hazard-clock inspect lines, the scatter cluster-centre guard) is applied
+    // vaulisk lure, the hazard-clock inspect lines, the scatter cluster-centre guard) is applied
     // through PatchApplier from this mod's constructor below.
     //
     // TERMINALBIOMES_RM_MOD_BUILD_1 §11 step 1: five toggles (master + one
@@ -73,16 +73,9 @@ namespace RimMandrake.TerminalBiomes
         public static bool twilightSeaEnabled = true;
         public static bool greySeaEnabled = true;
 
-        // ── The Chill's growers (CHILL_CRYOPONICS_GROWER_1 / CHILL_FLOOR_GROWING_BED_1)
-        // Off: the cryoponics vat is an ordinary bed (no cryogenic bath, so the
-        // bed plants only grow where the ambient already permits); the floor bed
-        // refuses NEW placement (anything already built stays and keeps working).
-        public static bool chillCryoponicsEnabled = true;
-        public static bool chillFloorBedEnabled = true;
+        // ── The Chill ─────────────────────────────────────────────────
         public static bool chillWaxProcessionEnabled = true;
         public static bool ChillWaxProcessionActive => masterEnabled && chillEnabled && chillWaxProcessionEnabled;
-        public static bool ChillCryoponicsActive => masterEnabled && chillEnabled && chillCryoponicsEnabled;
-        public static bool ChillFloorBedActive => masterEnabled && chillEnabled && chillFloorBedEnabled;
 
         // ── Scald mechanic sub-toggles (kit spec S1/S2/S4/S5/S7; S3 unbuilt; S6 is Wreckage's) ─
         public static bool scaldS1SteamSkyEnabled = true;
@@ -114,15 +107,12 @@ namespace RimMandrake.TerminalBiomes
         public static bool ScaldS1bVentFlashActive => ScaldS1SteamSkyActive && scaldS1bVentFlashEnabled;
 
         // ── Twilight Sea danger pass (TWILIGHT_DANGER_LIGHTWEB_1) ───────
-        public static bool suulkEnabled = true;
-        public static float suulkFrequencyMultiplier = 1f;
         public static bool vauliskEnabled = true;
         // VAULISK_LURE_REVEAL_TRIGGER_1: proximity checked every second and any job aimed at the lure reveals it.
         // PROVISIONAL (auto-decided 2026-10-09). Off: only the old slow (2000-tick) proximity check.
         public static bool vauliskQuickReveal = true;
 
         private static bool TwilightSeaActive => masterEnabled && twilightSeaEnabled;
-        public static bool SuulkActive => TwilightSeaActive && suulkEnabled;
         public static bool VauliskActive => TwilightSeaActive && vauliskEnabled;
 
         // ── Twilight Sea kit (TWILIGHT_PANE_STRIKE_1, D1+D8: "floor and
@@ -184,15 +174,13 @@ namespace RimMandrake.TerminalBiomes
         public static float crossBiomeCoverage = 1f;
 
         // ── TWILIGHT_LIGHT_ECONOMY_1: the Twilight Sea's light layer ─────
-        // (well-ledger drift, mobile constellation, sun-sphere, tenancy).
+        // (well-ledger drift, mobile constellation).
         // Mod Settings owed list per that item's §7. (twilightChainAvailability, inert since the Compact's
         // tether-chain stock was retired, was deleted 2026-10-23, fluff review.) twilightDriftCadence:
         // 0 = frozen (sandbox), 1 = week (shipped), 2 = slow.
         public static bool twilightWellDriftEnabled = true;
         public static int twilightDriftCadence = 1;
-        public static bool twilightSuulkPressureScalingEnabled = true;
         public static bool twilightCagesPassableBeneath = true;
-        public static float twilightSunSphereGraceDays = 3f;
 
         // TWILIGHTSEA_FLORA_PASS_1: Route B placement (tithemoss/tollhorn/gleamfloss/farwick) and the light comps (gloamurn, murkspindle).
         public static bool twilightFloraDressingEnabled = true;
@@ -200,10 +188,6 @@ namespace RimMandrake.TerminalBiomes
         public static bool TwilightFloraDressingActive => masterEnabled && twilightSeaEnabled && twilightFloraDressingEnabled;
         public static bool TwilightFloraLightCompsActive => masterEnabled && twilightSeaEnabled && twilightFloraLightCompsEnabled;
         public static bool TwilightWellDriftActive => masterEnabled && twilightSeaEnabled && twilightWellDriftEnabled;
-        // No dedicated toggle of its own (it's a buildable, not a spawned
-        // mechanism) — but the mod's own master/biome switches must still
-        // degrade it like everything else in this layer (RM_Building_SunSphere).
-        public static bool SunSphereActive => masterEnabled && twilightSeaEnabled;
 
         // ── GREYSEA_HULL_CRUST_BUILD_1: the Grey files a parked ship (Q10/Q11) ─
         // Rate scales the whole ladder; the two multipliers are the ruled
@@ -255,8 +239,6 @@ namespace RimMandrake.TerminalBiomes
             Scribe_Values.Look(ref airHeatC, "airHeatC", 15f);
             Scribe_Values.Look(ref scaldEnabled, "scaldEnabled", true);
             Scribe_Values.Look(ref chillEnabled, "chillEnabled", true);
-            Scribe_Values.Look(ref chillCryoponicsEnabled, "chillCryoponicsEnabled", true);
-            Scribe_Values.Look(ref chillFloorBedEnabled, "chillFloorBedEnabled", true);
             Scribe_Values.Look(ref chillWaxProcessionEnabled, "chillWaxProcessionEnabled", true);
             Scribe_Values.Look(ref twilightSeaEnabled, "twilightSeaEnabled", true);
             Scribe_Values.Look(ref greySeaEnabled, "greySeaEnabled", true);
@@ -267,8 +249,6 @@ namespace RimMandrake.TerminalBiomes
             Scribe_Values.Look(ref scaldS7SteamExposureEnabled, "scaldS7SteamExposureEnabled", true);
             Scribe_Values.Look(ref scaldS1bVentFlashEnabled, "scaldS1bVentFlashEnabled", true);
             Scribe_Values.Look(ref scaldThurlspongeWrecksEnabled, "scaldThurlspongeWrecksEnabled", true);
-            Scribe_Values.Look(ref suulkEnabled, "suulkEnabled", true);
-            Scribe_Values.Look(ref suulkFrequencyMultiplier, "suulkFrequencyMultiplier", 1f);
             Scribe_Values.Look(ref vauliskEnabled, "vauliskEnabled", true);
             Scribe_Values.Look(ref vauliskQuickReveal, "vauliskQuickReveal", true);
             Scribe_Values.Look(ref twilightPaneStrikeEnabled, "twilightPaneStrikeEnabled", true);
@@ -287,9 +267,7 @@ namespace RimMandrake.TerminalBiomes
             Scribe_Values.Look(ref crossBiomeCoverage, "crossBiomeCoverage", 1f);
             Scribe_Values.Look(ref twilightWellDriftEnabled, "twilightWellDriftEnabled", true);
             Scribe_Values.Look(ref twilightDriftCadence, "twilightDriftCadence", 1);
-            Scribe_Values.Look(ref twilightSuulkPressureScalingEnabled, "twilightSuulkPressureScalingEnabled", true);
             Scribe_Values.Look(ref twilightCagesPassableBeneath, "twilightCagesPassableBeneath", true);
-            Scribe_Values.Look(ref twilightSunSphereGraceDays, "twilightSunSphereGraceDays", 3f);
             Scribe_Values.Look(ref twilightFloraDressingEnabled, "twilightFloraDressingEnabled", true);
             Scribe_Values.Look(ref twilightFloraLightCompsEnabled, "twilightFloraLightCompsEnabled", true);
             Scribe_Values.Look(ref greyHullCrustEnabled, "greyHullCrustEnabled", true);
@@ -347,11 +325,10 @@ namespace RimMandrake.TerminalBiomes
                      "scaldS7SteamExposureEnabled", "scaldThurlspongeWrecksEnabled", "airHeatEnabled")
             .Declare("scaldS1SteamSkyEnabled", "scaldS1bVentFlashEnabled")
             .Declare("airHeatEnabled", "airHeatC")
-            .Declare("chillEnabled", "chillCryoponicsEnabled", "chillFloorBedEnabled", "chillWaxProcessionEnabled")
-            .Declare("twilightSeaEnabled", "suulkEnabled", "vauliskEnabled", "twilightPaneStrikeEnabled", "twilightDeckAccumulationEnabled",
-                     "twilightWellDriftEnabled", "twilightSunSphereGraceDays", "twilightFloraDressingEnabled", "twilightFloraLightCompsEnabled",
+            .Declare("chillEnabled", "chillWaxProcessionEnabled")
+            .Declare("twilightSeaEnabled", "vauliskEnabled", "twilightPaneStrikeEnabled", "twilightDeckAccumulationEnabled",
+                     "twilightWellDriftEnabled", "twilightFloraDressingEnabled", "twilightFloraLightCompsEnabled",
                      "channelCurrentEnabled")
-            .Declare("suulkEnabled", "suulkFrequencyMultiplier", "twilightSuulkPressureScalingEnabled")
             .Declare("vauliskEnabled", "vauliskQuickReveal")
             .Declare("twilightPaneStrikeEnabled", "twilightPaneStrikeFrequency")
             .Declare("twilightDeckAccumulationEnabled", "twilightDeckAccumulationRate")
@@ -368,7 +345,7 @@ namespace RimMandrake.TerminalBiomes
             .Name("masterEnabled", "Mod enabled").Name("scaldEnabled", "The Scald").Name("chillEnabled", "The Chill")
             .Name("twilightSeaEnabled", "The Twilight Sea").Name("greySeaEnabled", "The Grey Sea")
             .Name("scaldS1SteamSkyEnabled", "S1 — standing steam sky").Name("airHeatEnabled", "Hot air")
-            .Name("suulkEnabled", "The suulk — lamp-grazer").Name("vauliskEnabled", "The vaulisk — counterfeit lure")
+            .Name("vauliskEnabled", "The vaulisk — counterfeit lure")
             .Name("twilightPaneStrikeEnabled", "Pane strikes").Name("twilightDeckAccumulationEnabled", "Deck accumulation")
             .Name("twilightWellDriftEnabled", "Skylight drift").Name("channelCurrentEnabled", "Channel current")
             .Name("greyHullCrustEnabled", "Hull crystallisation").Name("greyTearFreeEnabled", "Tear-free launch")
@@ -452,10 +429,10 @@ namespace RimMandrake.TerminalBiomes
                       + "condenser, vent fields, drifting wrecks) and margin fishing table. Off switches the whole Scald kit off.");
                     list.CheckboxLabeled("The Chill", ref chillEnabled,
                         "A black mirror of liquid fuel ringed by a frozen crust, with its own "
-                      + "catch table. Off switches off the Chill's growers and wax procession.");
+                      + "catch table. Off switches off the wax procession.");
                     list.CheckboxLabeled("The Twilight Sea", ref twilightSeaEnabled,
                         "A hypersaline terminal sea, moldy shore to shore, with its own fishing "
-                      + "table. Off switches off the suulk, vaulisk, pane strikes, light economy, flora and channel current.");
+                      + "table. Off switches off the vaulisk, pane strikes, light economy, flora and channel current.");
                     list.CheckboxLabeled("The Grey Sea", ref greySeaEnabled,
                         "A hypersaline terminal sea, salt-encrusted and shrinking, with its own "
                       + "fishing table. Off switches off the hull crust and the lamp response.");
@@ -510,41 +487,13 @@ namespace RimMandrake.TerminalBiomes
                 list.GapLine();
             }
 
-            if (Group(list, "The Chill's growers and wax procession", RimMandrake.Shared.SettingScope.Now, new[] { "chillCryoponicsEnabled", "chillFloorBedEnabled", "chillWaxProcessionEnabled" }))
+            if (Group(list, "The Chill's wax procession", RimMandrake.Shared.SettingScope.Now, new[] { "chillWaxProcessionEnabled" }))
             {
-                using (Dependent(list, "chillCryoponicsEnabled", "chillFloorBedEnabled", "chillWaxProcessionEnabled"))
+                using (Dependent(list, "chillWaxProcessionEnabled"))
                 {
-                    list.CheckboxLabeled("Chill cryoponics vat", ref chillCryoponicsEnabled,
-                        "The sealed, powered vat that grows the Chill's six deep-bed plants anywhere, "
-                      + "carrying its own cryogenic bath. Off: the vat gives no cold bath, so the bed "
-                      + "plants only grow where the surroundings already allow it.");
-                    list.CheckboxLabeled("Chill floor growing bed", ref chillFloorBedEnabled,
-                        "The plain growing bed that can only be built on the Chill's seabed. Off: no "
-                      + "new beds can be placed; existing ones keep working.");
                     list.CheckboxLabeled("Chill wax procession", ref chillWaxProcessionEnabled,
                         "The floor's giant: slow wax colonies that pause to shed dead filter sheets for "
                       + "the crew to haul back. Off: colonies still walk the floor but shed no new sheets.");
-                }
-                list.GapLine();
-            }
-
-            if (Group(list, "The suulk (TWILIGHT_DANGER_LIGHTWEB_1)", RimMandrake.Shared.SettingScope.NextPulse, new[] { "suulkEnabled", "suulkFrequencyMultiplier", "twilightSuulkPressureScalingEnabled" }))
-            {
-                using (Dependent(list, "suulkEnabled", "suulkFrequencyMultiplier", "twilightSuulkPressureScalingEnabled"))
-                {
-                    list.CheckboxLabeled("The suulk — lamp-grazer", ref suulkEnabled,
-                        "A soft, slow drifter that arrives on a several-day cadence and feeds on the "
-                      + "brightest player-owned light, dimming and eventually destroying it. Nearly "
-                      + "harmless to pawns; the danger is to the light economy, not to life.");
-                    using (Dependent(list, "suulkFrequencyMultiplier", "twilightSuulkPressureScalingEnabled"))
-                    {
-                        list.Label("  Arrival frequency: " + suulkFrequencyMultiplier.ToString("0.0") + "x");
-                        suulkFrequencyMultiplier = list.Slider(suulkFrequencyMultiplier, 0.1f, 3f);
-                    list.CheckboxLabeled("Suulk pressure scales with constellation size", ref twilightSuulkPressureScalingEnabled,
-                        "On: each LIT lamp or cage the colony owns makes a suulk arrival more likely, up to "
-                      + "certain at four. Off: the chance stays at the one-lamp level however many you carry "
-                      + "(none at all still draws none).");
-                    }
                 }
                 list.GapLine();
             }
@@ -609,7 +558,7 @@ namespace RimMandrake.TerminalBiomes
                 list.GapLine();
             }
 
-            if (Group(list, "The Twilight Sea's light economy", RimMandrake.Shared.SettingScope.Now, new[] { "twilightWellDriftEnabled", "twilightDriftCadence", "twilightWellAvoidsCurrent", "twilightCagesPassableBeneath", "twilightSunSphereGraceDays" }))
+            if (Group(list, "The Twilight Sea's light economy", RimMandrake.Shared.SettingScope.Now, new[] { "twilightWellDriftEnabled", "twilightDriftCadence", "twilightWellAvoidsCurrent", "twilightCagesPassableBeneath" }))
             {
                 using (Dependent(list, "twilightWellDriftEnabled", "twilightDriftCadence", "twilightWellAvoidsCurrent"))
                 {
@@ -630,11 +579,6 @@ namespace RimMandrake.TerminalBiomes
                     "The floating farm doesn't use up surface space because it floats above you. "
                   + "Off: a cage occupies its cells like a normal building. Applies at once, including to cages "
                   + "already built (their cells are re-read into the path grid).");
-                using (Dependent(list, "twilightSunSphereGraceDays"))
-                {
-                    list.Label("Sun-sphere grace period before it dims to a husk: " + twilightSunSphereGraceDays.ToString("0.#") + " days");
-                    twilightSunSphereGraceDays = list.Slider(twilightSunSphereGraceDays, 0.5f, 10f);
-                }
                 list.GapLine();
             }
 
@@ -753,7 +697,7 @@ namespace RimMandrake.TerminalBiomes
                       + "Harmless; the busiest ground on the map is around your lamps.");
                 list.CheckboxLabeled("Light-seekers are drawn to deepfire", ref seekGlowDrawnToDeepfire,
                     "Creatures that seek out light also come to deepfire light (painted floors, glowing pawns, the glow tank), "
-                  + "whoever it belongs to. They linger at it and never eat it. Needs Luminous Pigment. Safe mid-game.");
+                  + "whoever it belongs to. They linger at it. Needs Luminous Pigment. Safe mid-game.");
                 using (Dependent(list, "greyLampWatcherEnabled"))
                     list.CheckboxLabeled("The watcher and the scrape-sign", ref greyLampWatcherEnabled,
                         "Halfway to the giant's hours, a fessk comes to the edge of a bright lamp's light and "

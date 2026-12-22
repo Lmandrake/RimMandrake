@@ -18,23 +18,4 @@ namespace RimMandrake.TerminalBiomes
             DefOfHelper.EnsureInitializedInCtor(typeof(RM_TerminalBiomesDefOf));
         }
     }
-
-    // Split from RM_TerminalBiomesDefOf so a ThingDef-only consumer (the
-    // harness's static helper, called from a hot cadence path) resolves a
-    // smaller DefOf. Both are initialized the same way; the split is
-    // organizational only.
-    [DefOf]
-    public static class RM_ThingDefOf
-    {
-        public static ThingDef RM_FloatHarness;
-        public static ThingDef RM_CargoFloat;
-        public static ThingDef RM_BankStake;
-        public static ThingDef RM_BankWeir;
-        public static ThingDef RM_SiltTrap;
-
-        static RM_ThingDefOf()
-        {
-            DefOfHelper.EnsureInitializedInCtor(typeof(RM_ThingDefOf));
-        }
-    }
 }

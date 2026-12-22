@@ -25,7 +25,6 @@ SPECS = [
     ("RM_Sekkulaath_Bloom", "building", 512, "RM_FeverWood", 15, "geometric placeholder, allowlist OWED"),
     ("RM_SekkulaathTank", "building", 512, "RM_FeverWood", 15, "geometric placeholder, allowlist OWED"),
     ("RM_ElderSealedRelic", "item", 128, "RM_GreySea", 15, "geometric placeholder"),
-    ("RM_CargoFloat", "item", 256, "RM_GreySea", 15, "geometric placeholder"),
     ("RM_RawSalt", "item", 128, "RM_GreySea", 15, "geometric placeholder"),
     ("RM_GlowTank", "building", 512, "RM_TwilightSea", 15, "geometric placeholder; RM_ConstellationCageCube shares the texPath"),
     ("RM_WeakTarSolvent", "item", 128, "RM_TheSump", 15, "geometric placeholder"),

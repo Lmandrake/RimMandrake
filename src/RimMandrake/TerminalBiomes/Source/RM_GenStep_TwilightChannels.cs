@@ -11,8 +11,7 @@ namespace RimMandrake.TerminalBiomes
     // RM_ChannelBed/RM_BankSilt where those terrain defs exist (content
     // drop §8.2's own job — GetNamedSilentFail throughout, same posture as
     // GenStep_GreySeaFloorDressing in mandrake.rm.divinginteraction), and
-    // places the stake-line (this item's own RM_BankStake) plus one
-    // pre-existing Compact weir at the first eddy.
+    // places the stake-line (this item's own RM_BankStake).
     //
     // ALGORITHM, and what is a build-time simplification rather than a
     // ruling (the spec specifies the SHAPE — braided channels, a sink at
@@ -28,8 +27,7 @@ namespace RimMandrake.TerminalBiomes
     //      true gradient walk) and lay CENTRE/MARGIN/band width around it.
     //   4. Stake every ~8 cells along the outer band edge.
     //   5. 2-4 eddies: evenly spaced points along the combined path,
-    //      widened to MARGIN in a small radius; the Compact's own weir
-    //      stands at the very first one.
+    //      widened to MARGIN in a small radius.
     //   6. Register the sink cells with the component and paint the basin
     //      if RM_ChannelBed exists.
     // Keeps clear of any already-placed RM_SeaDiveHatch footprint (content
@@ -238,7 +236,6 @@ namespace RimMandrake.TerminalBiomes
                 return;
             }
             int eddyCount = Rand.RangeInclusive(2, 4);
-            ThingDef weirDef = Named<ThingDef>("RM_BankWeir");
 
             for (int i = 0; i < eddyCount; i++)
             {
@@ -250,52 +247,7 @@ namespace RimMandrake.TerminalBiomes
                         current.SetFlow(c, current.FlowAt(c), RM_ChannelLane.Margin); // "where the carry releases"
                     }
                 }
-
-                // The Compact's own pre-existing weir stands at the first
-                // eddy only (§4 tier note) — Inhabited dressing, never
-                // breaches.
-                if (i == 0 && weirDef != null)
-                {
-                    // The weir is 1x2 since it moved to FlowWorks (Rivers): find a cell AND a
-                    // rotation whose whole footprint is free, so the spawn wipes nothing.
-                    IntVec3 weirCell = FindWeirSpot(map, centre, weirDef, out Rot4 weirRot);
-                    if (weirCell.IsValid)
-                    {
-                        Thing weir = GenSpawn.Spawn(weirDef, weirCell, map, weirRot);
-                        if (weir is RimMandrake.FlowWorks.Rivers.RM_Building_BankWeir bw)
-                        {
-                            bw.neverBreaches = true;
-                        }
-                    }
-                }
             }
-        }
-
-        private static IntVec3 FindWeirSpot(Map map, IntVec3 centre, ThingDef def, out Rot4 rot)
-        {
-            foreach (IntVec3 c in GenRadial.RadialCellsAround(centre, 3f, useCenter: true))
-            {
-                for (int r = 0; r < 4; r++)
-                {
-                    Rot4 tryRot = new Rot4(r);
-                    bool ok = true;
-                    foreach (IntVec3 o in GenAdj.OccupiedRect(c, tryRot, def.Size))
-                    {
-                        if (!o.InBounds(map) || !o.Standable(map) || o.GetEdifice(map) != null)
-                        {
-                            ok = false;
-                            break;
-                        }
-                    }
-                    if (ok)
-                    {
-                        rot = tryRot;
-                        return c;
-                    }
-                }
-            }
-            rot = Rot4.North;
-            return IntVec3.Invalid;
         }
 
         private void RegisterSink(Map map, RM_MapComponent_ChannelCurrent current, IntVec3 sink)

@@ -2,7 +2,7 @@
 <!--
   RM_TwilightLightEconomy.xml            TerminalBiomes · TWILIGHT_LIGHT_ECONOMY_1
 
-  Translate keys for RM_MapComponent_WellLedger and RM_Building_SunSphere.
+  Translate keys for RM_MapComponent_WellLedger.
   TWILIGHT_TENANCY_PAPER_REMOVAL_1 (owner, 2026-09-27) retired
   RM_Comp_SkylightRight, RM_Comp_WellChart, RM_Comp_ClaimBuoy and the
   chart-forecast/poaching-standing keys that went with them.
@@ -11,10 +11,5 @@
 
   <RM_TwilightWellClosingLabel>Skylight closing</RM_TwilightWellClosingLabel>
   <RM_TwilightWellClosingText>The well overhead is healing shut — the rim has thickened and dulled, and the light is going out of it. Whatever you've placed under it will sit in the dark once it closes.</RM_TwilightWellClosingText>
-
-  <RM_SunSphere_Husk>Husk — needs a fresh wild seed (a pallu or a lamp bladder).</RM_SunSphere_Husk>
-  <RM_SunSphere_Seeded>Seeded — dark, just beginning to culture.</RM_SunSphere_Seeded>
-  <RM_SunSphere_Culturing>Culturing — dim, growing brighter.</RM_SunSphere_Culturing>
-  <RM_SunSphere_Mature>Mature — a small sun of its own.</RM_SunSphere_Mature>
 
 </LanguageData>

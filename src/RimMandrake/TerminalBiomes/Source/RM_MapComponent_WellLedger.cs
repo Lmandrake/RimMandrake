@@ -388,32 +388,5 @@ namespace RimMandrake.TerminalBiomes
                 ApplyVisualState(w);
             }
         }
-
-        // §2.2-2: "the suulk incident's frequency reads the count of
-        // player-owned mobile glowers" — the suulk incident worker itself
-        // is TWILIGHT_DANGER_LIGHTWEB_1's scope; this is the one query it
-        // calls once it exists.
-        public int PlayerMobileGlowerCount()
-        {
-            int count = 0;
-            List<Thing> things = map.listerThings.AllThings;
-            for (int i = 0; i < things.Count; i++)
-            {
-                Thing t = things[i];
-                if (t.Faction == Faction.OfPlayer && t.TryGetComp<RM_Comp_GlowerMobile>() != null)
-                {
-                    count++;
-                }
-                else if (t.Faction == Faction.OfPlayer && t.def.defName == "RM_ConstellationCageSphere")
-                {
-                    count++;
-                }
-                else if (t.Faction == Faction.OfPlayer && (t.def.defName == "RM_NoothelmLampClipped" || t.def.defName == "RM_HoolimbreLampClipped"))
-                {
-                    count++;
-                }
-            }
-            return count;
-        }
     }
 }

@@ -4,125 +4,14 @@
   RM_TwilightSeaDangers.xml              TerminalBiomes · TWILIGHT_DANGER_LIGHTWEB_1
   ============================================================================
   design/Jawa/worldbuilding/biomes/the_twilight_deep_danger_pass_2026-09-27.md
-  §D2 (the suulk) and §D4 (the vaulisk) — RULED, all seven cards answered.
-  Both invented names (`RM_` tier per Q11a), collision-checked against
-  src/ and design/ at the sitting (2026-09-27, spec §1).
+  §D4 (the vaulisk) — RULED. An invented name (`RM_` tier per Q11a),
+  collision-checked against src/ and design/ at the sitting (2026-09-27, spec §1).
 
-  Art: artpipe RM_Suulk_v2 / RM_Vaulisk_v2 renders, collected 2026-10-07
+  Art: artpipe RM_Vaulisk_v2 renders, collected 2026-10-07
   (not yet on an owner review sheet).
   ============================================================================
 -->
 <Defs>
-
-  <!-- ======================================================================
-       THE SUULK — the lamp-grazer (design §D2). Soft, slow, night-coloured;
-       nearly harmless to pawns; dims and destroys the brightest light it
-       can reach (RM_SeekGlowExtension + RM_JobGiver_SeekGlow/
-       RM_JobDriver_FeedOnGlow, TerminalBiomes/Source/).
-       ====================================================================== -->
-  <ThingDef ParentName="AnimalThingBase">
-    <defName>RM_Suulk</defName>
-    <label>suulk</label>
-    <description>A drifting fold of dark tissue, soft-bodied and nearly weightless in the water, almost invisible until a beam catches it and it goes briefly, quietly lovely. It feeds on luminous symbionts wherever it finds them — hoolimbre bladders, waelune, and, since the Compact and now the ship arrived, whatever cultivated light a hand has planted. Wild, the sea shrugs off what it takes; the colonies it grazes are older than its appetite. It wants nothing to do with anything that walks. It wants the light.</description>
-    <statBases>
-      <!-- RACES_AUDIT_INHERITED_40_NO_LEATHERDEF 2026-10-26: inherited vanilla LeatherAmount 40 with no leatherDef, so it butchered to nothing (Pawn.ButcherProducts reads only race.leatherDef). Body size 1.1. Not a fish: a drifting fold of soft tissue, jelly-like, no hide; LeatherAmount 0. -->
-      <LeatherAmount>0</LeatherAmount>
-      <MoveSpeed>1.6</MoveSpeed>
-      <MarketValue>40</MarketValue>
-      <ComfyTemperatureMin>-10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>50</ComfyTemperatureMax>
-      <Wildness>0.6</Wildness>
-    </statBases>
-    <tools>
-      <!-- "A shove, a slime" (design §D2b) — nearly harmless to pawns on
-           purpose; this is not the biome's predator. -->
-      <li>
-        <label>shove</label>
-        <capacities>
-          <li>Blunt</li>
-        </capacities>
-        <power>3</power>
-        <cooldownTime>2.5</cooldownTime>
-        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
-      </li>
-    </tools>
-    <race>
-      <body>Snake</body>
-      <baseBodySize>1.1</baseBodySize>
-      <baseHealthScale>1.1</baseHealthScale>
-      <baseHungerRate>0.3</baseHungerRate>
-      <foodType>OmnivoreAnimal</foodType>
-      <predator>false</predator>
-      <trainability>None</trainability>
-      <manhunterOnDamageChance>0.05</manhunterOnDamageChance>
-      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
-      <lifeExpectancy>25</lifeExpectancy>
-      <waterSeeker>true</waterSeeker>
-      <waterCellCost>1</waterCellCost>
-      <lifeStageAges>
-        <li>
-          <def>AnimalBaby</def>
-          <minAge>0</minAge>
-        </li>
-        <li>
-          <def>AnimalJuvenile</def>
-          <minAge>0.2</minAge>
-        </li>
-        <li>
-          <def>AnimalAdult</def>
-          <minAge>0.4</minAge>
-        </li>
-      </lifeStageAges>
-    </race>
-    <tradeTags>
-      <li>AnimalUncommon</li>
-    </tradeTags>
-    <modExtensions>
-      <li Class="RimMandrake.TerminalBiomes.RM_SeekGlowExtension">
-        <seekChancePerCheck>0.06</seekChancePerCheck>
-        <minGlowRadiusToTarget>1.5</minGlowRadiusToTarget>
-        <ticksBetweenFeeds>180</ticksBetweenFeeds>
-        <glowRadiusLossPerFeed>0.15</glowRadiusLossPerFeed>
-        <destroyBelowRadius>0.3</destroyBelowRadius>
-      </li>
-    </modExtensions>
-  </ThingDef>
-
-  <PawnKindDef ParentName="AnimalKindBase">
-    <defName>RM_Suulk</defName>
-    <label>suulk</label>
-    <race>RM_Suulk</race>
-    <combatPower>25</combatPower>
-    <wildGroupSize>1~2</wildGroupSize>
-    <ecoSystemWeight>0.1</ecoSystemWeight>
-    <!-- Art: artpipe RM_Suulk_v2 (east/south/north), collected 2026-10-07. -->
-    <lifeStages>
-      <li>
-        <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Suulk/RM_Suulk</texPath>
-          <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>0.9</drawSize>
-          <shadowData><volume>(0.55, 0.35, 0.174)</volume><offset>(0, 0, -0.131)</offset></shadowData>
-        </bodyGraphicData>
-      </li>
-      <li>
-        <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Suulk/RM_Suulk</texPath>
-          <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.15</drawSize>
-          <shadowData><volume>(0.703, 0.35, 0.222)</volume><offset>(0, 0, -0.167)</offset></shadowData>
-        </bodyGraphicData>
-      </li>
-      <li>
-        <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Suulk/RM_Suulk</texPath>
-          <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.4</drawSize>
-          <shadowData><volume>(0.856, 0.35, 0.271)</volume><offset>(0, 0, -0.203)</offset></shadowData>
-        </bodyGraphicData>
-      </li>
-    </lifeStages>
-  </PawnKindDef>
 
   <!-- ======================================================================
        THE VAULISK — counterfeit gold (design §D4). Spawns disguised as a

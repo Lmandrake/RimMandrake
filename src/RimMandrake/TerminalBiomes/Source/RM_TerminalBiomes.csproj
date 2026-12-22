@@ -11,7 +11,7 @@
     Output lands in ../Assemblies/, which is where RimWorld looks.
 
     This assembly references 0Harmony.dll for its [HarmonyPatch] classes (the
-    grav-engine launch gate, grey hull crust, Chill growers, vaulisk lure,
+    grav-engine launch gate, grey hull crust, vaulisk lure,
     hazard-clock inspect lines, scatter cluster-centre guard), all applied
     through PatchApplier from RM_TerminalBiomesMod. The kit classes the Scald's content names
     (RM_GenStep_PlacedSetPieces, CompProperties_ResourceCondenser,
@@ -62,21 +62,14 @@
     <Compile Include="..\..\_Shared\AirHeat\AirHeatSetting.cs" Link="Shared\AirHeatSetting.cs" />
     <Compile Include="RM_TerminalBiomesMod.cs" />
     <Compile Include="RM_TerminalBiomesScaldKit.cs" />
-    <!-- CHILL_CRYOPONICS_GROWER_1 / CHILL_FLOOR_GROWING_BED_1 -->
-    <Compile Include="RM_Building_CryoGrower.cs" />
-    <Compile Include="RM_PlaceWorker_ChillFloorOnly.cs" />
-    <Compile Include="RM_Patch_ChillGrowers.cs" />
     <Compile Include="RM_HydrocarbonLife.cs" />
     <!-- TWILIGHT_DANGER_LIGHTWEB_1 -->
-    <Compile Include="RM_TerminalBiomesJobDefOf.cs" />
     <Compile Include="RM_SeekGlowExtension.cs" />
     <Compile Include="RM_JobGiver_SeekGlow.cs" />
-    <Compile Include="RM_JobDriver_FeedOnGlow.cs" />
     <Compile Include="RM_Comp_VaeuliskLure.cs" />
     <Compile Include="RM_Comp_DropLureOrganOnDeath.cs" />
     <Compile Include="RM_Comp_WaxProcession.cs" />
     <Compile Include="RM_GenStep_ScatterVauliskLure.cs" />
-    <Compile Include="RM_IncidentWorker_SuulkArrival.cs" />
     <!-- TWILIGHT_PANE_STRIKE_1 -->
     <Compile Include="RM_VeilFallDefOf.cs" />
     <Compile Include="RM_IncidentWorker_PaneStrike.cs" />
@@ -90,14 +83,11 @@
     <Compile Include="RM_ScaldThurlspongeWrecks.cs" />
     <Compile Include="RM_CompGlowerMobile.cs" />
     <Compile Include="RM_CompCageCropSnapshot.cs" />
-    <Compile Include="RM_Building_SunSphere.cs" />
     <!-- TWILIGHT_CHANNEL_CURRENT_1 -->
     <Compile Include="RM_MapComponent_ChannelCurrent.cs" />
     <Compile Include="RM_TerminalBiomesDefOf.cs" />
     <Compile Include="RM_HediffComp_Sunk.cs" />
     <Compile Include="RM_GameCondition_Undersurge.cs" />
-    <Compile Include="RM_Apparel_FloatHarness.cs" />
-    <Compile Include="RM_Thing_CargoFloat.cs" />
     <Compile Include="RM_GenStep_TwilightChannels.cs" />
     <!-- GREYSEA_HULL_CRUST_BUILD_1 -->
     <Compile Include="RM_GreyHullCrust.cs" />
@@ -108,7 +98,6 @@
     <Compile Include="RM_WeatherPlantGraphic.cs" />
     <!-- Verse-free kernels (also compiled by SelfTest/RimMandrakeTerminalBiomes.SelfTest.csproj). -->
     <Compile Include="Kernel\RM_WellKernel.cs" />
-    <Compile Include="Kernel\RM_SunSphereKernel.cs" />
     <Compile Include="Kernel\RM_ChannelKernel.cs" />
     <Compile Include="Kernel\RM_CrustKernel.cs" />
     <Compile Include="Kernel\RM_LampWatchKernel.cs" />
@@ -117,7 +106,6 @@
     <!-- LIGHT_LEDGER_ONE_1: the shared light ledger, compiled into this assembly (design/RimMandrake/light_ledger_design.md) -->
     <Compile Include="..\..\_Shared\LightLedger\LightLedger.cs" Link="Shared\LightLedger.cs" />
     <Compile Include="..\..\_Shared\LightLedger\LightLedgerKernel.cs" Link="Shared\LightLedgerKernel.cs" />
-    <Compile Include="RM_MapComponent_GlowGraze.cs" />
   </ItemGroup>
 
   <ItemGroup>

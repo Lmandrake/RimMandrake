@@ -296,7 +296,7 @@ Sitting Q4 (b), 2026-10-02 (decision taken by question card): a bathing rite for
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Margin Bath | Ta'Baa (Oomo is at the cap) | consolation | three or more unarmored participants in the Scald's cool margin cove; arrivals by recent launch raise the outcome | the Scald, a pilgrim's bathing-stone at the cove edge | PITCHED (god choice owner's to rule); build waits on the margin cove and the found-rite machinery; item `SCALD_BATHING_RITE_1` | `design/Jawa/worldbuilding/biomes/the_scald_margin_bath_rite_2026-10-03.md` |
+| The Margin Bath | Ta'Baa (Oomo is at the cap) | consolation | three or more unarmored participants in the Scald's cool margin cove; arrivals by recent launch raise the outcome | the Scald, a pilgrim's bathing-stone at the cove edge | OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`); item `SCALD_BATHING_RITE_1` | `design/Jawa/worldbuilding/biomes/the_scald_margin_bath_rite_2026-10-03.md` |
 
 **Count (by hand from the tables above, not an instrument): 111 rows.** The three Wasteland rows of B7, switched
 off on 2026-12-22, are not counted; rites of other biomes that the same record switches off still are. B1 5 + B2 5 + B3 23 +

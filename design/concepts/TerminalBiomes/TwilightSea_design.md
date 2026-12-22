@@ -220,8 +220,7 @@ the hideously slow route of rendering biomass into chemfuel. Uselessly slow, onl
   It is rare on this floor. That is a source line for a little fuel, not for a rich source, and the Twilight is
   written as the slow route.
 - *Buying it.* Nobody on the floor is known to sell fuel. The Compact are *"keepers and neighbours, never landlords
-  and never sellers"* of light by his ruling of 2026-09-27; a holding trades ordinary goods at one resident
-  (`Answered on 2026-11-19` 3). On the beach side the campaign has a junker caravan that stocks chemfuel (measured in
+  and never sellers"* of light by his ruling of 2026-09-27, and since 2026-12-22 they have no holding on this floor. On the beach side the campaign has a junker caravan that stocks chemfuel (measured in
   `src/RimUtinni/UtinniPatches/`, marked provisional there), and the crew has something no market has seen to pay
   with: light that is alive. Very Jawa: sell the glowing weed before it rots.
 - *The contrast is the point.* The fuel sea is the Chill. This one feeds the crew and does not fill the tanks.
@@ -339,8 +338,7 @@ wait at the beach (`Answered on 2026-11-19` 1). What the place does to anyone wh
 - *0.2.0:* **living cuttings.** His words: *"underwater plants have the unusual property of staying alive after you
   'pick' them, so you can then decorate with a living plant easily."* A hold strung with glowing vine a thousand
   cells from any water is *"proof you went down and came back with something that is still breathing."* Also the
-  gems from the gardener's rain, the liar's lure, green pigment, a tame ribbon of light, and whatever a holding
-  gave in trade.
+  gems from the gardener's rain, the liar's lure, green pigment, a tame ribbon of light.
 - **Not salvage.** That is the joke of the stop.
 
 ## The beach
@@ -475,14 +473,11 @@ see); each line goes back by one move:*
 *Already here before that answer:*
 - The gardener's five beats: the booming, the dark, the panic, the rain of flakes, parasites and glowing shells, and
   the hour of overdrive; the seam of gleanings along its track. (unbuilt)
-- The grazer of lamps and the junk-lamp decoy; the liar and its trophy; lid-dark. (built; lid-dark unknown)
+- The liar and its trophy; lid-dark. (built; lid-dark unknown)
 - The big ones: the gripping terror taking hold of a hull (proposal); the campaign's famous sea monsters.
   (campaign layer; cast `UNSETTLED`)
-- The Compact's holdings: three bank holdings, the blessed cast of seven, their tended weir, their junk-lamp stake,
-  cages and a cultured sun seen working. (campaign layer; the cast is drafted and blessed; the houses are unbuilt)
 - Living cuttings as the take-home; a kept rolling lamp; a tame ribbon of light. (unbuilt)
 - The other nine seaweeds and the six small things that cling to them; the stinging veil. (unbuilt)
-- The float harness and the one-way ride to a weir. (harness built; it needs a weir downstream)
 - The gardener come down to graze, and the lane it leaves. (unbuilt)
 - Pane and cargo delivered by the river to a bank. (drift built)
 - On the beach: a stranded giant, a half-drowned war ruin, the shore's own few animals, bait. (unbuilt)
@@ -490,16 +485,18 @@ see); each line goes back by one move:*
 
 **Later (a crew that stays, or a colony)**
 - The bank works: weir, silt-trap, stake line and their breach. *"a colony that builds them has chosen to LIVE
-  here."* Cargo floats.
+  here."*
 - The chained fields: cages and clipped lamps walked from well to well, his *"movable chained floating fields"*;
-  the cultured sun-sphere, *"other lights you can grow slowly yourself"*; kelp farming on bank silt.
+  kelp farming on bank silt.
 - A lamp kept alive in a tank at home, and pigment from it.
 - The harsher sink settings (scarred; lost, which must still leave a readable sign).
 - Studying the gardener; the slow ruin if the last gardener dies.
-- A full Compact town under the sea (his plan of record for a second version); their ledgers and soundings.
 - Blade-sheet from the beach's century-old plants. Forty colonists on a floor.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- The suulk (the grazer of lamps) and its junk-lamp decoy; the float harness and the ride to a weir, and cargo
+  floats (the river still pushes people and loose things); the cultured sun-sphere and its research; the Compact's
+  town under the sea and its holdings, with their cast, weir and stake lamp. All switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 - Selling or leasing light in any form: skylight rights, tenancy, claim buoys, charts as items, poaching standing,
   techprints from the Compact. His typed ruling, 2026-09-27: *"The Compact does NOT sell light, that's not a
   mechanic we accepted. Remove."* The code was removed that week. The cleanse of 2026-11-17 still lists these as
@@ -556,6 +553,7 @@ can undo any one by name.
    level of cover. **This changes the design's default.** Was: *One step*.
 3. **Does a Compact holding trade with a visiting crew at all, and does anyone on this sea sell fuel?** Ordinary goods
    at one resident, no fuel on the floor, fuel from caravans on the beach (the design's default). *Delegated call.*
+   Moot since 2026-12-22: the holdings are switched off.
 4. **May the gripping terror take hold of the ship (0.2.0)?** Yes, at 0.2.0, as a rare event: a sign comes first, the
    ship is never destroyed, the grip can be broken, and a launch stays possible. *Delegated call.*
 

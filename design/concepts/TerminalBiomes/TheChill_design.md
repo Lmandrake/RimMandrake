@@ -230,9 +230,8 @@ mirror beginning to turn toward the noise.
   brings up *"a sac of pooled fuel, frozen round the line."*
 - **Pumping, at the beach.** The pipes are the fuel story (below, under fuel). The lake creature is the price.
 - *0.2.0:* **the sky reaches the floor.** On a reconnection night *"every Iliss lights up, the Skyharps sing loud,
-  and arcs walk across the conductive frost."* A collector mast turns the surge into power, *"free watts against
-  the brutal cooling load"*; suited crew caught outside take shocks. *"The storm is harvest or hide, never
-  neutral."*
+  and arcs walk across the conductive frost."* Suited crew caught outside take shocks. (The collector mast that
+  turned the surge into power was switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).)
 
 ## The ship while it sits here
 
@@ -263,8 +262,7 @@ system is designed here.
   black body radiation, holding severe cold at bay. But slowly decreases the temperature within the ship... still
   better than the extreme cold of the night-side atmosphere."* It is built as one mode of the one shield
   generator (the glow is not drawn yet). It is an answer with a bill: the ship still cools, only slower. The rest
-  of the answer is power, closed doors, cold outer compartments and one warm room; and, from 0.2.0, the aurora
-  collector.
+  of the answer is power, closed doors, cold outer compartments and one warm room.
 - *What no shield does.* *"Slow pressing things move through all shields... This is why nothing 'holds out
   water,' it just doesn't work that way."* The fuel is against the plate whatever field is up. The field holds
   the cold off; it does not hold the sea off.
@@ -348,9 +346,8 @@ the beach.
 14. **Pull the line and leave** (beach). *On screen:* a line comes up with something hand-long, black and
     thrashing on it. The description: *"Scrapers who have fished up a zhiil pull the line and leave, because the
     parent is a thing that attacks pipe on sight and has a fairly clear idea of where its young went."*
-15. *(0.2.0)* **Harvest or hide.** *On screen:* the whole floor lighting up, every wire eel aglow, the harps
-    singing, arcs crossing the frost, and the crew split between the ones running for the ramp and the ones
-    running for the collector.
+15. *(0.2.0)* **Hide.** *On screen:* the whole floor lighting up, every wire eel aglow, the harps
+    singing, arcs crossing the frost, and the crew running for the ramp.
 
 ## When the Empire arrives
 
@@ -407,7 +404,6 @@ not light it either. It belongs to the campaign layer.
 - A fire room.
 - A light hand in the garden. By his answers, stopping is always allowed and always works.
 - The sea itself over the ship: the top level of cover from orbit.
-- *0.2.0:* a collector mast on a surge night.
 
 ## What the crew takes away
 
@@ -417,8 +413,8 @@ not light it either. It belongs to the campaign layer.
   from the file's pauses."*
 - **Cut wax,** the sea's only timber, which is supple below and sets hard in air *"holding whatever curve it
   drowned in."*
-- **Lamp jelly and oddu shells:** the jelly pried out of the oddu, and the violet crown scraped off a tarspool, ruled
-  the same stuff as the rime nodule's; it renders to fuel. The oddu's empty valves are kept and traded.
+- **Lamp jelly and oddu shells:** the jelly pried out of the oddu; it renders to fuel. (The tarspool gives fuel
+  and nothing else: its crown as a drug was switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).) The oddu's empty valves are kept and traded.
 - **One flawless spar,** and in its smoke-grey heart *"the planet's prettiest treasure"*, at a price the
   description states plainly: the garden it came from was centuries old. (The treasure is still a campaign-tier
   item hung on a free-tier plant; the cleanse ticketed that and the ticket stands.)
@@ -539,7 +535,7 @@ see); each line goes back by one move:*
 - The wax procession and its sheets. (built; moved in)
 - The fuselight's real explosion. (built; moved in)
 *Already here before that answer:*
-- Aurora surge storms and the collector mast. (built)
+- Aurora surge storms. (built)
 - The raid in the gas; gas vents on the beach. (built, campaign layer)
 - The polar Burner at its one place. (creature built; place unpicked)
 - The lake creature at the scale its sheet promises, and a sea giant big enough for the titan passage. (open
@@ -549,10 +545,11 @@ see); each line goes back by one move:*
 - The crust-sitter that flinches from warmth, from the watchers pitch. (a pitch; admitted or cut at the sitting)
 
 **Later (a crew that stays, or a colony)**
-- Growing the floor's plants: the enclosed cryoponics vat and the floor-only bed. (built)
-- The floor's industry: hydrocarbon flesh to fuel (*"very late game"*), tarspool fractions, the powered stonewater
+- The floor's industry: hydrocarbon flesh to fuel (*"very late game"*), tarspool rendered to fuel, the powered stonewater
   extractor. (built)
-- The electrojet tap, the cold-native leather, the wire-loop ruins of earlier taps. (land; unbuilt)
+- The cold-native leather. (land; unbuilt)
+- **Dropped:** the cryoponics vat and the floor bed; surge power, the collector mast, the electrojet tap and the
+  wire-loop ruins of earlier taps; the tarspool drug. All switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 - The ending: the war lab, the six routes to its door, the crater that changes the map, the garrison, the
   specimens. (campaign layer; parts built)
 - A Deepwater claim on the floor's ice; shafts and caissons on the beach. (campaign layer)

@@ -9,9 +9,8 @@ namespace RimMandrake.TerminalBiomes
     // TWILIGHT_CHANNEL_CURRENT_1. The one net-new C# system the ruled spec
     // names (design/Jawa/worldbuilding/biomes/the_twilight_deep_river_pass_
     // 2026-09-27.md §1.3, §6: "Net-new C# systems: ONE"). Everything else in
-    // this item — the undersurge, the sink, the weir/silt/stake works, the
-    // cargo float, the harness — is a branch, comp or parameter riding on
-    // this one component.
+    // this item — the undersurge, the sink, the weir/silt/stake works —
+    // is a branch, comp or parameter riding on this one component.
     //
     // STORAGE. Two map-sized byte[] grids authored ONCE by
     // RM_GenStep_TwilightChannels at map-gen time and never recomputed live
@@ -475,8 +474,7 @@ namespace RimMandrake.TerminalBiomes
 
         private int CadenceFor(Thing t, IntVec3 cell)
         {
-            bool harnessCapped = t is Pawn hp && RM_Apparel_FloatHarness.IsWorn(hp);
-            return RM_ChannelKernel.CadenceFor((int)LaneAt(cell), SurgeActive, harnessCapped, t is Pawn, RM_TerminalBiomesSettings.channelCurrentStrength);
+            return RM_ChannelKernel.CadenceFor((int)LaneAt(cell), SurgeActive, t is Pawn, RM_TerminalBiomesSettings.channelCurrentStrength);
         }
 
 
@@ -522,9 +520,7 @@ namespace RimMandrake.TerminalBiomes
             return false;
         }
 
-        // Public: RM_Thing_CargoFloat reads this directly to know when it
-        // has been caught and should unload its contents in place.
-        public bool IsArrestedCell(IntVec3 c)
+        private bool IsArrestedCell(IntVec3 c)
         {
             if (!c.InBounds(map))
             {
@@ -533,9 +529,7 @@ namespace RimMandrake.TerminalBiomes
             return RimMandrake.FlowWorks.Rivers.RM_CompRiverArrester.CellArrested(map, c);
         }
 
-        // Public for the same reason IsArrestedCell is: RM_Thing_CargoFloat
-        // needs to notice unassisted sink arrival too.
-        public bool IsSinkCell(IntVec3 c)
+        private bool IsSinkCell(IntVec3 c)
         {
             if (sinkCells == null)
             {
@@ -588,8 +582,7 @@ namespace RimMandrake.TerminalBiomes
             }
 
             // Items: "the basin is also the map's lost-property office" —
-            // they simply accumulate. A float in the sink is protected
-            // unspoiled (§5 rung 2) because nothing here ever destroys or
+            // they simply accumulate: nothing here ever destroys or
             // scavenges anything sitting in the basin.
             if (dropCell.IsValid)
             {

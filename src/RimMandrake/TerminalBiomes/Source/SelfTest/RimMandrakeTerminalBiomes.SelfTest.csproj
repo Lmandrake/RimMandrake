@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <Compile Include="..\Kernel\RM_WellKernel.cs" />
-    <Compile Include="..\Kernel\RM_SunSphereKernel.cs" />
     <Compile Include="..\Kernel\RM_ChannelKernel.cs" />
     <Compile Include="..\Kernel\RM_CrustKernel.cs" />
     <Compile Include="..\Kernel\RM_LampWatchKernel.cs" />

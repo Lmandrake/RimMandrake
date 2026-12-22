@@ -199,8 +199,6 @@
       <wildTerrainTags>
         <li>RM_TheChillBed</li>
       </wildTerrainTags>
-      <!-- CHILL_CRYOPONICS_GROWER_1 / CHILL_FLOOR_GROWING_BED_1: deep-bed plants can be sown in the two Chill growers. -->
-      <sowTags><li>RM_ChillBed</li></sowTags>
       <minGrowthTemperature>-273</minGrowthTemperature>
       <maxGrowthTemperature>-20</maxGrowthTemperature>
       <!-- "No sun has ever reached this floor and none ever will" (doc,
@@ -232,13 +230,9 @@
 
   <!-- 4. RM_Tarspool — living chromatogram, deep floor. Fractionation: it
        resolves the snowfall rather than eating it, and wears the analysis.
-       Single harvestedThingDef is the whole harvested stalk (RM_TarspoolStalk,
-       an intermediate) — the crown-scrape euphoric (ruling 8, same raw
-       material as the rime-nodule euphoric) and the base tars (hydrocarbon
-       flesh) are BOTH products of one "resolve the stalk" bench recipe
-       (RM_TheChillFuelChain.xml), matching the doc's "one plant, two
-       fractions" language without inventing a second harvestedThingDef
-       field the engine doesn't support. -->
+       Its harvest is the whole stalk (RM_TarspoolStalk), which the refinery
+       renders into hydrocarbon flesh (RM_TheChillFuelChain.xml): the plant
+       gives fuel and nothing else (owner, 2026-12-22). -->
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_Tarspool</defName>
     <label>tarspool</label>
@@ -260,8 +254,6 @@
       <wildTerrainTags>
         <li>RM_TheChillBed</li>
       </wildTerrainTags>
-      <!-- CHILL_CRYOPONICS_GROWER_1 / CHILL_FLOOR_GROWING_BED_1: deep-bed plants can be sown in the two Chill growers. -->
-      <sowTags><li>RM_ChillBed</li></sowTags>
       <minGrowthTemperature>-273</minGrowthTemperature>
       <maxGrowthTemperature>-20</maxGrowthTemperature>
       <!-- "No sun has ever reached this floor and none ever will" (doc,
@@ -316,8 +308,6 @@
       <wildTerrainTags>
         <li>RM_TheChillBed</li>
       </wildTerrainTags>
-      <!-- CHILL_CRYOPONICS_GROWER_1 / CHILL_FLOOR_GROWING_BED_1: deep-bed plants can be sown in the two Chill growers. -->
-      <sowTags><li>RM_ChillBed</li></sowTags>
       <minGrowthTemperature>-273</minGrowthTemperature>
       <maxGrowthTemperature>-20</maxGrowthTemperature>
       <!-- "No sun has ever reached this floor and none ever will" (doc,
@@ -435,8 +425,6 @@
       <wildTerrainTags>
         <li>RM_TheChillBed</li>
       </wildTerrainTags>
-      <!-- CHILL_CRYOPONICS_GROWER_1 / CHILL_FLOOR_GROWING_BED_1: deep-bed plants can be sown in the two Chill growers. -->
-      <sowTags><li>RM_ChillBed</li></sowTags>
       <minGrowthTemperature>-273</minGrowthTemperature>
       <maxGrowthTemperature>-20</maxGrowthTemperature>
       <!-- "No sun has ever reached this floor and none ever will" (doc,
@@ -561,8 +549,6 @@
       <wildTerrainTags>
         <li>RM_TheChillBed</li>
       </wildTerrainTags>
-      <!-- CHILL_CRYOPONICS_GROWER_1 / CHILL_FLOOR_GROWING_BED_1: deep-bed plants can be sown in the two Chill growers. -->
-      <sowTags><li>RM_ChillBed</li></sowTags>
       <minGrowthTemperature>-70</minGrowthTemperature>
       <maxGrowthTemperature>-20</maxGrowthTemperature>
       <!-- "No sun has ever reached this floor and none ever will" (doc,
@@ -615,8 +601,6 @@
         <li>RM_TheChillBed</li>
         <li>RM_TheChillShelf</li>
       </wildTerrainTags>
-      <!-- CHILL_CRYOPONICS_GROWER_1 / CHILL_FLOOR_GROWING_BED_1: deep-bed plants can be sown in the two Chill growers. -->
-      <sowTags><li>RM_ChillBed</li></sowTags>
       <minGrowthTemperature>-273</minGrowthTemperature>
       <maxGrowthTemperature>-20</maxGrowthTemperature>
       <!-- "No sun has ever reached this floor and none ever will" (doc,

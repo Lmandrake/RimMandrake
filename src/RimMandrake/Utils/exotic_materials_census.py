@@ -543,7 +543,7 @@ CLUSTER_OVERRIDES = {
         "RSW_FungalMantisClaw", "RM_GreatboleGrubSpines", "RM_CrestPlate",
         "RM_WatcherRemains_Piinnok", "RM_WombpodSac", "RM_TarRuinedGoods", "RM_GreatboleSeed")},
     **{d: O for d in (
-        "RM_CapturedTetchik", "RM_Shell_Thump", "RSW_Shell_BrainWormEgg", "RSW_Skewer", "RM_CargoFloat",
+        "RM_CapturedTetchik", "RM_Shell_Thump", "RSW_Shell_BrainWormEgg", "RSW_Skewer",
         "RM_TetherChain", "RM_SandSieve", "RUT_SealedWaterJar", "RM_BlueIceMeltwaterCan", "RM_BrimlockWater",
         "RM_CondenserWater", "KotOR_water", "RM_DrainedFluids", "RUT_FallWreck_Tank", "RUT_FallWreck_Cargo",
         "RUT_FallWreck_Hull", "RSW_DW_DroidHead", "RSW_BactaPatch", "RSW_BactaSpray",

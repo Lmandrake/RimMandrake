@@ -1,5 +1,7 @@
 # The Twilight Deep — bottom cast, draft sheet (2026-10-29)
 
+> **OFF:** the Compact's town and holdings on the Twilight floor, and so this cast, were switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). Do not build them.
+
 > **BLESSED by the owner, by card, 2026-10-31:** *"Twilight → Bless it with recommended answers"*
 > (ledger, OWNER note on `TWILIGHT_BOTTOM_CAST_1`). It was written on 2026-10-29 as a draft
 > for him to tune or bless.

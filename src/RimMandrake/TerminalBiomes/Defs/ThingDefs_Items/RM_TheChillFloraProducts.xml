@@ -7,27 +7,9 @@
   ruled fuel-chain items. Recipes that convert between these live in
   RM_TheChillFuelChain.xml (same pass).
 
-  🔴 RM_RimeNoduleEuphoric — NOT an existing def. `grep`-ed the whole repo
-  (src/, design/) before writing this: "rime nodule"/"rime-nodule euphoric"
-  appears only as PROSE in the_propane_lakes.md §0/§4/§7 (the frozen
-  definition sheet describing donor crystal flora that was never built) and
-  as a flavour reference inside RUT_Oddu's/RM_Oddu's own descriptions ("kin
-  to the rime nodule") — no ThingDef of that name, or any drug ThingDef
-  answering to it, exists anywhere under src/. Ruling 8 ("Tarspool crown
-  scrape = the SAME raw material as the rime-nodule euphoric... find whatever
-  item already exists") therefore has no existing target to point at. This
-  file BUILDS that shared item (RM_RimeNoduleEuphoric) so Tarspool's crown
-  fraction and any future shore rime-nodule content are the same ThingDef by
-  construction, satisfying the ruling's substance — assumption recorded per
-  FOUNDRY's "specs state outcomes" rule, flagged for whoever next touches the
-  shore crystal-flora content (donor crystal horn/crystal flower/frost leaf +
-  rime nodule are still entirely unbuilt).
-
   Owner, 2026-12-05: "hydrocarbon-based life is inedible to us, it would be
-  like drinking propane." So RM_RimeNoduleEuphoric is no longer a drug and
-  RM_PitchpearlBeads no longer food: neither carries an ingestible block. The
-  euphoric keeps its defName (the fuel chain and ruling 8 name it) and is now
-  lamp jelly. validation.hydrocarbon_life_checks holds every item here.
+  like drinking propane." So RM_PitchpearlBeads is not food: it carries no
+  ingestible block. validation.hydrocarbon_life_checks holds every item here.
 
   RM_HydrocarbonFlesh carries NO <ingestible> block at all — INDUSTRIAL ONLY,
   ruling 2, "not food for pawn or animal, a refinery input, full stop." No
@@ -127,15 +109,13 @@
     </thingCategories>
   </ThingDef>
 
-  <!-- Tarspool's primary harvest — the whole banded stalk, unresolved. A
-       single bench recipe ("resolve the tarspool stalk",
-       RM_TheChillFuelChain.xml) splits it into its two ruled fractions: the
-       crown (RM_RimeNoduleEuphoric, ruling 8) and the base tars
-       (RM_HydrocarbonFlesh, fuel-chain section). Not itself consumable. -->
+  <!-- Tarspool's harvest: the whole banded stalk, rendered into hydrocarbon
+       flesh by one bench recipe (RM_TheChillFuelChain.xml). Not itself
+       consumable. -->
   <ThingDef ParentName="ResourceBase">
     <defName>RM_TarspoolStalk</defName>
     <label>tarspool stalk</label>
-    <description>A whole tarspool, cut and unresolved: black base, amber middle, violet crown, still banded in the order the sky laid it down. Wicking floss holds the fractions apart until something takes it apart on purpose.</description>
+    <description>A whole tarspool, cut and unresolved: black base, amber middle, violet crown, still banded in the order the sky laid it down. Good for one thing, which is rendering into fuel.</description>
     <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>Things/Item/RM_TheChill/RM_TarspoolStalk</texPath>
@@ -160,49 +140,6 @@
         <rotDestroys>true</rotDestroys>
       </li>
     </comps>
-  </ThingDef>
-
-  <!-- The shared jelly — Tarspool's crown scrape AND (per ruling 8) the
-       shore's own future rime-nodule content, the SAME ThingDef. See this
-       file's header for why it had to be built rather than found. The defName
-       keeps "Euphoric" from before the owner's 2026-12-05 ruling; it is not
-       a drug and not food. -->
-  <ThingDef ParentName="ResourceBase">
-    <defName>RM_RimeNoduleEuphoric</defName>
-    <label>rime-nodule jelly</label>
-    <description>A bead of clear jelly drawn out of the fuel itself — propane extracted from its surroundings and left to set. Cold enough to burn the skin coming up. Nobody puts it in their mouth: to a human body it is the lake itself, and swallowing it would be like drinking propane. In a lamp bowl it burns slow and clean, and one bead lights a room through the nightside's long evening. Tarspool crowns yield the same jelly the shore's own rime nodules do; nobody scraping a tarspool crown or cracking a nodule thinks of themselves as doing something different.</description>
-    <tradeability>Sellable</tradeability>
-    <socialPropernessMatters>true</socialPropernessMatters>
-    <tickerType>Rare</tickerType>
-    <!-- Placeholder art: reuses this mod's own Tarspool plant sprite
-         (thematically the item's own crown scrape) — own-mod texPath, see
-         RM_SlackwaxTimber's comment above for why. -->
-    <graphicData>
-      <texPath>Things/Item/RM_TheChill/RM_RimeNoduleEuphoric</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-    </graphicData>
-    <statBases>
-      <MaxHitPoints>40</MaxHitPoints>
-      <Mass>0.05</Mass>
-      <Flammability>0.5</Flammability>
-      <MarketValue>10</MarketValue>
-      <DeteriorationRate>3</DeteriorationRate>
-    </statBases>
-    <techLevel>Neolithic</techLevel>
-    <thingCategories>
-      <li>ResourcesRaw</li>
-    </thingCategories>
-    <alwaysHaulable>true</alwaysHaulable>
-    <stackLimit>75</stackLimit>
-    <comps>
-      <li Class="CompProperties_Rottable">
-        <daysToRotStart>10</daysToRotStart>
-        <rotDestroys>true</rotDestroys>
-      </li>
-    </comps>
-    <modExtensions>
-      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
-    </modExtensions>
   </ThingDef>
 
   <!-- Pitchpearl's primary harvest — rendered to hydrocarbon flesh at the

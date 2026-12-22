@@ -25,7 +25,7 @@
   - Pitchpearl: RM_PitchpearlBeads (primary; not food, owner 2026-12-05) ->
       RM_Make_HydrocarbonFleshFromChillFlora -> RM_HydrocarbonFlesh
   - Tarspool: RM_TarspoolStalk -> RM_Resolve_TarspoolStalk ->
-      RM_RimeNoduleEuphoric (ruling 8) + RM_HydrocarbonFlesh
+      RM_HydrocarbonFlesh, fuel only (owner, 2026-12-22)
   - All hydrocarbon flesh -> RM_Make_ChemfuelFromHydrocarbonFlesh ->
       Chemfuel. THIS is the gate ruling 2 means.
 
@@ -90,20 +90,16 @@
     </products>
   </RecipeDef>
 
-  <!-- Tarspool's stalk, resolved into its two ruled fractions in one bench
-       action ("scraping the crown... the heavy black tars at the base",
-       doc's own two-part harvest description) — one RecipeDef, two
-       <products>, rather than inventing a second harvestedThingDef field
-       the engine does not have. -->
+  <!-- Tarspool's stalk, rendered down to fuel flesh. -->
   <RecipeDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RM_Resolve_TarspoolStalk</defName>
-    <label>resolve a tarspool stalk</label>
-    <description>Take a whole tarspool apart along its own bands: scrape the violet crown for its lamp jelly, render the black base tars down to hydrocarbon flesh. The amber middle goes to neither and is simply lost.</description>
-    <jobString>Resolving a tarspool stalk.</jobString>
+    <label>render a tarspool stalk</label>
+    <description>Render a whole tarspool down, black base tars first, into hydrocarbon flesh. The lighter bands boil off and are simply lost.</description>
+    <jobString>Rendering a tarspool stalk.</jobString>
     <workAmount>400</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cremate</effectWorking>
-    <soundWorking>Recipe_Drug</soundWorking>
+    <soundWorking>Recipe_Cremate</soundWorking>
     <recipeUsers>
       <li>BiofuelRefinery</li>
     </recipeUsers>
@@ -123,7 +119,6 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <RM_RimeNoduleEuphoric>1</RM_RimeNoduleEuphoric>
       <RM_HydrocarbonFlesh>1</RM_HydrocarbonFlesh>
     </products>
   </RecipeDef>
