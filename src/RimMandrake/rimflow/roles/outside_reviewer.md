@@ -67,6 +67,7 @@
   - Land with `./publish`.
   - Update `infrastructure/agents/gemini_worker/STATUS.md` only on a pass that changed something.
 - Close nothing. The Archmagi timer closes the ticket once the outcome check holds.
+- Enforced by: `src/RimMandrake/rimflow/gemini_worker.py` (the Work Desktop loop runs it: the ticket selection, the claims and the hand-back refusals)
 
 ## The loop: one ticket at a time
 

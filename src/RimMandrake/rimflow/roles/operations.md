@@ -36,6 +36,7 @@ For other kinds of work, read `skills/BY_WORK.md`.
 - **Live promises.** A live promise is the `--live` line of a closed operational item. The line names what must stay alive. `rm-deadman.timer` makes the sweep every 15 min, with no AI. `live_sweep.json` beside the digest holds the last sweep.
 - A dead promise reopens its own item. For a promise with no item, the fixed id is `LIVE_RESTORE_<NAME>`. A repeat outage counts on that item.
 - At two outages, `rimflow show` prints NEEDS FOLD. Then build the fold yourself, in this run: the check, hook, rule or live line that stops a third outage. File it only with the test-2 evidence (`CLAUDE.md` §Touching code has a cost). Raise it ahead of new work (`rimflow raise`). The rule is in skill `using-rimflow`, "Done means running".
+- Enforced by: `src/RimMandrake/Utils/ops_watch.py` (`rm-metronome.timer` runs it: the measuring, flags and alarm items; no program checks the analysis that is yours)
 
 ## When you run
 
