@@ -154,19 +154,34 @@ class WSGame(MockGame):
 
     # ------------------------------------------------------------------- settings / UI
     def t_jawa_mod_settings_field(self, p):
-        if p.get("field") in V.SLIDERS or p.get("field") in V.EH_SLIDERS:
+        field = p.get("field")
+        if field in V.SLIDERS or field in V.EH_SLIDERS:
             if not hasattr(self, "sliders"):
                 self.sliders = {k: v[0] for k, v in list(V.SLIDERS.items()) + list(V.EH_SLIDERS.items())}
+                if "wrong_net_slider_default" in self.brk:
+                    self.sliders["netThrowRange"] = 0
+                if "wrong_net_max_throws_default" in self.brk:
+                    self.sliders["netMaxThrows"] = 0
             if p.get("action") == "set":
-                self.sliders[p["field"]] = float(p.get("value"))
-            return {"success": True, "value": str(self.sliders[p["field"]])}
-        if p.get("field") == V.EH_TOGGLE:
+                spec = V.SLIDERS.get(field) or V.EH_SLIDERS.get(field)
+                self.sliders[field] = int(p.get("value")) if isinstance(spec[0], int) else float(p.get("value"))
+            return {"success": True, "value": str(self.sliders[field])}
+        if field in ("condenserEnabled", "condenserQuestsEnabled"):
+            if not hasattr(self, "condenser_toggles"):
+                self.condenser_toggles = {
+                    "condenserEnabled": "condenser_toggle_off_default" not in self.brk,
+                    "condenserQuestsEnabled": "condenser_quests_toggle_off_default" not in self.brk,
+                }
+            if p.get("action") == "set":
+                self.condenser_toggles[field] = str(p.get("value")) == "True"
+            return {"success": True, "value": str(self.condenser_toggles[field])}
+        if field == V.EH_TOGGLE:
             if not hasattr(self, "eh_toggle"):
                 self.eh_toggle = True
             if p.get("action") == "set":
                 self.eh_toggle = str(p.get("value")) == "True"
             return {"success": True, "value": str(self.eh_toggle)}
-        if p.get("field") != V.TOGGLE:
+        if field != V.TOGGLE:
             return MockGame.handle(self, "jawa/mod_settings_field", p)
         if p.get("action") == "set":
             self.toggle = str(p.get("value")) == "True"
@@ -250,6 +265,11 @@ class WSGame(MockGame):
         r = MockGame.handle(self, "jawa/list_things", p)
         for row in r["things"]:
             d = row["def"]
+            if d.endswith("Meat") and "unreadable_meat_stack" in self.brk:
+                continue
+            if d.endswith("Meat") and "bad_meat_yield" in self.brk:
+                row["stackCount"] = 1
+                continue
             row["stackCount"] = 20 if d == "RM_VhorrinMeat" else (3 if d.endswith("Meat") else 1)
         return r
 
@@ -387,10 +407,19 @@ def main():
     check("flora products derived", [p for p, _ in V.FLORA_PRODUCTS] == ["RM_Bladderquill", "RM_Steamfrond", "RM_Dewgourd"],
           V.FLORA_PRODUCTS)
     check("stocked catch kinds derived", len(V.CATCH_KINDS) == 7, V.CATCH_KINDS)   # 7 with RM_MurrinCatch (2026-10-03)
-    check("settings field named in the C# source",
-          "stockedPoolsEnabled" in open(os.path.join(HERE, "Source", "RM_WeepingStonesSettings.cs"), encoding="utf-8").read())
+    import re as _re
+    settings_src = open(os.path.join(HERE, "Source", "RM_WeepingStonesSettings.cs"), encoding="utf-8").read()
+    settings_fields = _re.findall(r"public\s+static\s+(?:bool|float|int)\s+(\w+)\s*=", settings_src)
+    check("settings field named in the C# source", "stockedPoolsEnabled" in settings_fields)
     decl = V.suite.components_declared()
-    check("the Mod Settings toggle floor is met", V.TOGGLE in set(c["toggle"] for c in decl if c["toggle"]))
+    declared_toggles = set(c["toggle"] for c in decl if c["toggle"])
+    check("the Mod Settings toggle floor is met", V.TOGGLE in declared_toggles)
+    check("every RM_WeepingStonesSettings field is in suite.toggles",
+          set(settings_fields) <= set(V.suite.toggles),
+          "missing from suite.toggles: %s" % sorted(set(settings_fields) - set(V.suite.toggles)))
+    check("every RM_WeepingStonesSettings field is covered by a declared component",
+          set(settings_fields) <= declared_toggles,
+          "uncovered settings: %s" % sorted(set(settings_fields) - declared_toggles))
 
     import northstar_plan as PLAN
     check("northstar_plan.MOCK_LIVE_ONLY is exactly validation.LIVE_ONLY_UNMEASURED",
@@ -425,8 +454,18 @@ def main():
         ("stock_in_dry", {"job_stock_outside_pen.stock_outside_pen_releases_nothing"}),
         ("feed_noop", {"job_feed.feed_consumes_food_at_the_pen"}),
         ("harvest_noop", {"job_harvest.harvest_yields_species_meat", "job_cull.cull_yields_enormous_harvest"}),
+        ("bad_meat_yield", {"job_harvest.harvest_yields_species_meat", "job_cull.cull_yields_enormous_harvest"}),
+        ("wrong_net_slider_default", {"settings_sliders.netThrowRange_slider_roundtrip"}),
+        ("wrong_net_max_throws_default", {"settings_sliders.netMaxThrows_slider_roundtrip"}),
+        ("condenser_toggle_off_default", {"walking_condenser.condenserEnabled_toggle_default_and_roundtrip"}),
+        ("condenser_quests_toggle_off_default", {"walking_condenser.condenserQuestsEnabled_toggle_default_and_roundtrip"}),
         ("flora_noop", {"flora_%s.harvest_yields_%s" % (p, q) for p, q in V.FLORA_PRODUCTS}),
     ]
+    ums = run(("unreadable_meat_stack",))
+    for comp in ("job_harvest.harvest_yields_species_meat", "job_cull.cull_yields_enormous_harvest"):
+        got = ums.get(comp)
+        check("break unreadable_meat_stack: %s goes UNMEASURED, not PASS" % comp,
+              got is not None and got[0] == "UNMEASURED", "got %s" % (got,))
     um = run(("toggle_ignored",)).get("settings_and_designator.designator_hidden_when_off")
     check("break toggle_ignored goes UNMEASURED, not PASS", um is not None and um[0] == "UNMEASURED", "got %s" % (um,))
     gone = run(("handler_vanishes",))

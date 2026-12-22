@@ -50,9 +50,17 @@ import xml.etree.ElementTree as ET
 from modcheck import Suite, ExpectationFailed
 
 suite = Suite("WeepingStones")
-suite.toggles = ["oasisNativeFloraEnabled", "stockedPoolsEnabled", "vhorrinOddsMultiplier", "condenserSeasonDays", "waterTruceSuppressionEnabled", "dewsilkEnabled"]
-SLIDERS = {"vhorrinOddsMultiplier": (1.0, 0.0, 3.0),
-           "condenserSeasonDays": (15.0, 3.0, 30.0)}   # WEEPINGSTONES_WALKING_CONDENSER_1
+suite.toggles = [
+    "oasisNativeFloraEnabled", "stockedPoolsEnabled", "vhorrinOddsMultiplier",
+    "netThrowRange", "netMaxThrows", "condenserEnabled", "condenserSeasonDays",
+    "condenserQuestsEnabled", "waterTruceSuppressionEnabled", "dewsilkEnabled",
+]
+SLIDERS = {
+    "vhorrinOddsMultiplier": (1.0, 0.0, 3.0),
+    "netThrowRange": (6, 3, 12),              # WEEPINGSTONES_NET_TARGET_FLEES_1 (int)
+    "netMaxThrows": (4, 1, 8),                # WEEPINGSTONES_NET_TARGET_FLEES_1 (int)
+    "condenserSeasonDays": (15.0, 3.0, 30.0), # WEEPINGSTONES_WALKING_CONDENSER_1
+}
 
 SETTINGS = "RimMandrake.WeepingStones.RM_WeepingStonesSettings"
 EH_SETTINGS = "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings"
@@ -977,7 +985,8 @@ def _condenser_source_problems():
 @suite.chain("walking_condenser")
 def walking_condenser(t):
     """The walking condenser's defs are wired the way the C# expects (comp classes, minifiable plant, not a
-    wildAnimals row). The pool/truce/choices are live mechanics, owed a quicktest (criteria on the item)."""
+    wildAnimals row), and its two switches ship on and round-trip. The pool/truce/choices are live mechanics,
+    owed a quicktest (criteria on the item)."""
     with _comp(t, "condenser_defs_wired", independent=True):
         if _live(t):
             _need_parse(t)
@@ -987,6 +996,26 @@ def walking_condenser(t):
         rows, missing = _get_defs(t, ["ThingDef/RM_GorraskCondenser", "ThingDef/RM_AncientCondenserPlant"])
         if _live(t) and missing:
             _fail("walking-condenser defs not loaded: %s" % missing)
+
+    for field in ("condenserEnabled", "condenserQuestsEnabled"):
+        with _comp(t, "%s_toggle_default_and_roundtrip" % field, independent=True, toggle=field):
+            try:
+                r = t.bridge_call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field)
+                if _live(t):
+                    _ok(r, "mod_settings_field(get)")
+                    if str(r.get("value")) != "True":
+                        _fail("%s reads %r; the shipped default is true" % (field, r.get("value")))
+                w = t.bridge_call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value="False")
+                if _live(t):
+                    _ok(w, "mod_settings_field(set)")
+                back = t.bridge_call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field)
+                if _live(t):
+                    _ok(back, "mod_settings_field(get)")
+                    if str(back.get("value")) != "False":
+                        _fail("%s wrote False but reads back %r" % (field, back.get("value")))
+            finally:
+                if t.session is not None:
+                    t.session.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value="True")
 
 
 # components that are UNMEASURED by design on a healthy run (a live mechanic this suite cannot drive)
@@ -1613,9 +1642,12 @@ def job_harvest(t):
                 meat = _things(t, "RM_SkarrinMeat", _pad_rect(t))
                 if n != 0 or not meat:
                     _fail("after HARVEST: %d skarrin left (want 0), %d meat stacks (want >=1)" % (n, len(meat)))
-                total = sum(_stack(m) or 0 for m in meat)
-                _note(t, "harvest meat stacks", [_stack(m) for m in meat])
-                if all(_stack(m) is not None for m in meat) and not 2 <= total <= 4:
+                stacks = [_stack(m) for m in meat]
+                _note(t, "harvest meat stacks", stacks)
+                if any(s is None for s in stacks):
+                    _unmeasured(t, "jawa/list_things rows lack a stack-size key, so harvest yield cannot be checked: %r" % (meat[:3],))
+                total = sum(stacks)
+                if not 2 <= total <= 4:
                     _fail("harvest yield %d outside 2-4 (RM_JobDriver_HarvestPoolPen)" % total)
     finally:
         _teardown(t)
@@ -1644,9 +1676,12 @@ def job_cull(t):
                 meat = _things(t, "RM_VhorrinMeat", _pad_rect(t))
                 if n != 0 or not meat:
                     _fail("after CULL: %d vhorrin left (want 0), %d meat stacks (want >=1)" % (n, len(meat)))
-                total = sum(_stack(m) or 0 for m in meat)
-                _note(t, "cull meat stacks", [_stack(m) for m in meat])
-                if all(_stack(m) is not None for m in meat) and not 18 <= total <= 24:
+                stacks = [_stack(m) for m in meat]
+                _note(t, "cull meat stacks", stacks)
+                if any(s is None for s in stacks):
+                    _unmeasured(t, "jawa/list_things rows lack a stack-size key, so cull yield cannot be checked: %r" % (meat[:3],))
+                total = sum(stacks)
+                if not 18 <= total <= 24:
                     _fail("cull yield %d outside 18-24 (RM_JobDriver_CullVhorrin)" % total)
     finally:
         _teardown(t)
