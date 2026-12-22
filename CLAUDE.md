@@ -127,7 +127,7 @@ These rules apply in every session, whatever the work.
 ### Nothing reaches the user unread
 
 - Review every sheet, capture, walkthrough, or report with a fresh Opus judge before showing it to the user, fixing or dropping broken items first.
-- For a big sheet, one that would take the user more than a few minutes to complete, use `gpt_consult.py`.
+- For a big sheet, one that would take the user more than a few minutes to complete, use `picture_judge.py`.
 - Full text: `design/RimMandrake/standing_rulings.md` §Nothing reaches the owner unread.
 
 ### An operational item is done only when it is running
@@ -172,6 +172,7 @@ python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod <name>   dry run; --ap
 python3 src/RimMandrake/Utils/winbuild.py <Mod|csproj>           C# build, staged on D:\ClaudeWork\rimmandrake\build
 ./mirror sync | status                              D:\…\RimMandrake as a writer-free origin/main export
 python3 src/RimMandrake/Utils/gpt_consult.py "q" -f <file>...  ask GPT via the one Codex door (Dispatch); files inlined
+python3 src/RimMandrake/Utils/picture_judge.py "q" -i <png>...  judge pictures: Gemini, then Claude; Codex only draws
 ./pipe show|why|log|off|on|stop|void|grant ...     command the pipeline in one line (control.py; standing_rulings.md §One control store and pipe)
 ./sound help                                        the sound roster: every needed SoundDef, its candidate samples, the
                                                     locked official one, publish into the mods (design/specs/2026-12-19-sound-roster/)

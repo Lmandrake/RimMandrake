@@ -14,8 +14,9 @@ their living animal, every decision logged with prompt versions, model ids and i
 Reviewers: Opus = `claude -p` (Read tool only, cwd = the card directory), model from ART_EVAL_OPUS_MODEL, else
 ANTHROPIC_DEFAULT_OPUS_MODEL, else the CLI alias `opus` (resolved by the CLI from the same environment; nothing
 here names an account). The model id actually used is read back from the CLI's `modelUsage` and logged.
-GPT = src/RimMandrake/Utils/gpt_consult.py with the images attached (its default model, CODEX_CONSULT_MODEL
-overrides; the model is read back from its own log line). Regen prompt edits: `claude -p` on the sonnet rung.
+The second look, named GPT in his words and `gpt` in every record and file name, is asked of picture_judge.py since
+2026-12-22 (Gemini while it has room, else Claude): Codex, which was GPT's door here, only draws (his order
+S20261222T175228Z-733c). The record's `provider` and `model_reported` name who answered. Regen prompt edits: `claude -p` on the sonnet rung.
 
 Outputs: cards + raw replies under the agent storage root (art_eval/runs/<run-id>/); the decision log, summary and
 regen jobs under infrastructure/state/art_eval/runs/<run-id>/ (committed). The decision log's `reviewer_raw`
@@ -47,6 +48,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.append(str(HERE.parent))      # picture_judge.py, appended: shadows nothing
 import cards as C  # noqa: E402
 import policy as P  # noqa: E402
 
@@ -55,7 +57,6 @@ CLAUDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 ROOT = P.ROOT
 STATE = ROOT / "infrastructure/state/art_eval"
 PROMPTS = P.REFS / "prompts"
-GPT_CONSULT = ROOT / "src/RimMandrake/Utils/gpt_consult.py"
 
 
 def storage_root() -> Path:
@@ -119,37 +120,23 @@ def call_claude(prompt: str, cwd: Path, rung: str = "opus", timeout: int = 420, 
     return env.get("result") or "", meta
 
 
-# The pipeline rule that makes the second look a REQUIRED review round: on a Codex HOLD it still runs (owner routing
-# ruling 2026-10-28: reviews stay on Codex and are paced); on EXHAUSTED gpt_consult refuses it (exit 5) and the record
-# goes HOLD_ERROR. Experiments (race.py's GPT first pass and replays) pass no rule, so a HOLD refuses them.
-SECOND_LOOK_RULE = "art-eval pipeline: a WEAK Opus pass goes to the GPT targeted second look (owner 2026-10-23)"
-
-
-def call_gpt(prompt: str, images: list, workdir: Path, timeout: int = 900,
-             required: str | None = None) -> tuple[str, dict]:
-    pf = workdir / "gpt_prompt.md"
-    pf.write_text(prompt)
+def call_judge(prompt: str, images: list, workdir: Path) -> tuple[str, dict]:
+    """The second reviewer: one question with the pictures to picture_judge.py (Gemini while it has room, else Claude; never
+    Codex, his order of 2026-12-22, S20261222T175228Z-733c). A judge that did not run is an error meta, which
+    ask_validated makes HOLD_ERROR: never an accept."""
+    import picture_judge as PJ
+    (workdir / "gpt_prompt.md").write_text(prompt)
     out = workdir / "gpt_answer.md"
     out.unlink(missing_ok=True)   # a reply left by an earlier attempt must never be read as this one's
-    cmd = [sys.executable, str(GPT_CONSULT), "--prompt-file", str(pf), "--out", str(out), "--timeout", str(timeout),
-           "--kind", "art"]       # a look at a picture is art work: a Codex stop that spares art only lets it through
-    if required:
-        cmd += ["--required", required]
-    for im in images:
-        cmd += ["-i", str(im)]
     t0 = time.time()
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 60, cwd=str(ROOT))
-    except subprocess.TimeoutExpired:
-        return "", {"error": "gpt_consult timed out"}
-    m = re.search(r"model (\S+), job", r.stderr or "")
-    meta = {"model_reported": m.group(1) if m else "UNMEASURED", "seconds": round(time.time() - t0, 1)}
-    if r.returncode or not out.is_file():
-        meta["error"] = (r.stderr or "")[-500:]
-        if r.returncode == 4:   # codex_advice.EXIT_LINE: Codex is at its leave line; refused before Codex ran
-            meta["codex_refused"] = "LINE"
-        return "", meta
-    return out.read_text(), meta
+        text = PJ.ask(prompt, images, name=f"second look {workdir.parent.name}")
+    except (PJ.NotJudged, ValueError, OSError) as e:
+        return "", {"error": f"no second judge ran: {e}"[:900], "model_reported": "UNMEASURED",
+                    "seconds": round(time.time() - t0, 1)}
+    out.write_text(text)
+    return str(text), {"model_reported": text.model, "provider": text.provider, "seconds": round(time.time() - t0, 1),
+                       **({"passed_over": text.passed_over} if text.passed_over else {})}
 
 
 # ------------------------------------------------------------------ prompt assembly
@@ -173,7 +160,7 @@ def image_list(card: dict) -> list:
     return out
 
 
-GPT_MAX_IMAGES = 8   # attachments one GPT second look takes; honoured by tiling sets, never by dropping images
+GPT_MAX_IMAGES = 8   # attachments one second look takes; honoured by tiling sets, never by dropping images
 
 
 class ImageCapError(RuntimeError):
@@ -268,7 +255,7 @@ class Reviewers:
         return call_claude(prompt, card_dir, "opus")
 
     def gpt(self, prompt, images, work):
-        return call_gpt(prompt, images, work, required=SECOND_LOOK_RULE)
+        return call_judge(prompt, images, work)
 
     def regen(self, prompt, work):
         return call_claude(prompt, work, "sonnet", timeout=300, tools="")

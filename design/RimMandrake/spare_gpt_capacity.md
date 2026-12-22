@@ -102,7 +102,8 @@ flags and URL it cites have not been checked.
    - **Cost:** 40–110k per failure family.
    - **Guard:** A mock-only success being reported as a running operational fix.
 
-8. **Perform independent art pre-review and measured geometric checks.**
+8. **Perform independent art pre-review and measured geometric checks.** Not a Codex job: Codex only draws. The pictures
+   go to `src/RimMandrake/Utils/picture_judge.py` (Gemini, then Claude).
    - **Run:** Search `artpipe_state.py find` and `.decisions.json` first. Give a fresh reviewer the actual images, `art_judge_brief.md`, canon constraints, true-scale views and facings.
    - **Accept:** Per-artifact `KEEP`/`REDO`/`UNSURE` receipts and valid prereview metadata. Geometric corrections additionally require measured before/after improvement, independent judgment, archived bytes and ledger installation.
    - **Cost:** 15–60k per bounded batch; calibrate image-heavy jobs separately.

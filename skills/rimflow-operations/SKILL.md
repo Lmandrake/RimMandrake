@@ -57,7 +57,7 @@ the names in force. Those two are enough to run an account end.** This section s
 | one line for the next pass | `./acct next` |
 | the week ahead: each switch, each reset, the points a reset erases | `./acct forecast` |
 | may a new run start here now | `./acct can-use` (exit 0 yes, 1 no, 2 could not look) |
-| may a Codex job be sent | `./acct can-use codex` |
+| may a Codex job be sent | `./acct can-use codex`; a job that draws a picture: `./acct can-use codex --kind art` |
 | the rules themselves | `./acct plan` |
 | stop every automatic act for a time | `./acct hold --for 2h` (`./acct release`) |
 | go to an account | `./acct switch <account>` (`--now`: at the next pass) |
@@ -85,7 +85,7 @@ What reads the plan:
   Its log is `~/.local/state/rimmandrake/account_plan/log.jsonl`; `journalctl --user -u account-plan.service` has each pass.
 - **Every launcher** of a detached run (`detached_helper.drain_refusal`). A refusal starts `refused: ACCOUNT GATE`. The
   pipeline reads it as a wait, not a fault, and launches the same thing again after the switch.
-- **Codex's door** (`codex_advice.gate`, which `gpt_consult.py` passes). At Codex's line every job is refused, exit 4.
+- **Codex's door** (`codex_advice.gate`, which `gpt_consult.py` passes). At Codex's line every job is refused, exit 4. Under an art-only stop a question is refused too, `--kind art` included: it makes no picture (judging goes to `src/RimMandrake/Utils/picture_judge.py`).
 - **The helper allocator** (`slot_allocator.py`): Burn Mode (`./acct burn-mode`), the pool and its Codex advice line.
 - **Another machine on the same account** (`./acct plan` lists the machines). Each timed pass writes that machine
   its notice. That machine starts no new run at the line. That machine also starts no new run when its last notice is

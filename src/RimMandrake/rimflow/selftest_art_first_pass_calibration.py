@@ -162,12 +162,12 @@ def t_no_second_reviewer():
 
     def boom(*a, **k):
         raise AssertionError("called")
-    saved = (F.R.call_gpt, F.R.file_regen_jobs, F.R.run)
-    F.R.call_gpt = F.R.file_regen_jobs = F.R.run = boom
+    saved = (F.R.call_judge, F.R.file_regen_jobs, F.R.run)
+    F.R.call_judge = F.R.file_regen_jobs = F.R.run = boom
     try:
         rc, x = ran(weak([]))
     finally:
-        F.R.call_gpt, F.R.file_regen_jobs, F.R.run = saved
+        F.R.call_judge, F.R.file_regen_jobs, F.R.run = saved
     check("no-second-reviewer: a WEAK band asks nobody else and files nothing", rc == 0 and len(x) == len(pl), x)
 
 

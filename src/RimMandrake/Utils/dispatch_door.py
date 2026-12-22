@@ -1,6 +1,6 @@
 """dispatch_door.py: load Dispatch's Codex door (`providers/chatgpt/bin/`), the one way this repo starts Codex.
 
-`load()` is the question door (gpt_door.py: gpt_consult.py, canon_check.py), `load("door_agent")` runs an agent in a
+`load()` is the question door (gpt_door.py: gpt_consult.py), `load("door_agent")` runs an agent in a
 folder (agent_runner.py), `load("door_image")` and `load("image_guard")` make and check a picture (the image command
 line codex_image.py in MandrakeWorkflows uses them too). One sign-in folder serves all three.
 `$RM_DISPATCH_ROOT` overrides where Dispatch lives (default `~/dev/Dispatch`). A missing Dispatch fails by name.

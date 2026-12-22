@@ -7,10 +7,13 @@ The stop is one control-store row (`pipe off all --provider codex --except-kind 
 launcher read it as follows, and this test turns RED when a non-art Codex job starts under the stop and stays GREEN for an
 art job:
   row      `pipe off ... --except-kind art` writes the kind list; `--except-kind` with no `--provider` is refused
-  reader   codex_art_only.refusal: art goes, design/pipeline/other (and a job that names no kind) are refused
+  reader   codex_art_only.refusal: a job that makes or changes a picture goes; design/pipeline/other, a job that names no
+           kind, and every question (door `ask`), kind art included, are refused (his order of 2026-12-22,
+           S20261222T175228Z-733c: "PleasE ONLY use Codex for art, ok?")
+  judging  a title or id that asks for a judgement makes no picture: refused at the launch and no graphics in the lane
   launch   control.blocked: a Codex launch of work "art" passes the stop; any other Codex launch is refused; Claude and
            Gemini launches are never held by it
-  door     codex_advice.advice/gate (gpt_consult, fresh reads, the lane, canon_check), account_plan.meter_answer (`./acct
+  door     codex_advice.advice/gate (gpt_consult, fresh reads, the lane), account_plan.meter_answer (`./acct
            can-use codex`, the fresh reader's and ./tweak's route choice), agent_runner.stop_gate (role workers)
   routes   the router leaves a Codex order and picks another provider for a non-art offer; launch_providers.resolve falls
            from codex to claude; the Codex lane's per-ticket read is art for graphics and other for the rest
@@ -64,7 +67,7 @@ import account_plan as AP  # noqa: E402
 import launch_providers as LP  # noqa: E402
 import work_router as WR  # noqa: E402
 import codex_lane as CL  # noqa: E402
-import canon_check as CC  # noqa: E402
+import gpt_consult as GC  # noqa: E402
 
 FAILS = []
 
@@ -105,18 +108,37 @@ def run():
           "test stop expires ~7d from now (not a hardcoded calendar date)", row)
 
     # reader
-    check(CAO.refusal("art") is None, "art Codex job: GO")
+    check(CAO.refusal("art", door="image") is None, "a drawing job: GO")
+    check(CAO.refusal(None, door="image") is None, "a drawing job that names no kind: GO (the picture door decides)")
+    check(CAO.refusal("art", door="agent") is None, "an agent's art job: GO")
+    said = CAO.refusal("art", door="ask")
+    check(bool(said) and "picture_judge.py" in said, "a question of kind art (a judging question): REFUSED, naming the judge", said)
+    check(bool(CAO.refusal("art")), "a job of kind art that names no door is read as a question: REFUSED")
     for k in ("design", "pipeline", "other"):
-        check(bool(CAO.refusal(k)), "%s Codex job: REFUSED" % k, CAO.refusal(k))
+        for d in ("ask", "agent"):
+            check(bool(CAO.refusal(k, door=d)), "%s Codex job through %s: REFUSED" % (k, d), CAO.refusal(k, door=d))
     check(bool(CAO.refusal()), "a Codex job that names no kind is held as other")
     check(bool(CAO.refusal("code-review")), "an unknown kind word is held as other")
     os.environ["RM_CODEX_KIND"] = "art"
-    check(CAO.refusal() is None, "$RM_CODEX_KIND=art names the job's kind")
+    check(CAO.refusal(door="agent") is None, "$RM_CODEX_KIND=art names the agent job's kind")
+    check(bool(CAO.refusal()), "$RM_CODEX_KIND=art does not make a question art")
     os.environ.pop("RM_CODEX_KIND")
+
+    # judging
+    for t in ("Judge the sprites of the tank", "RIMMANDRAKE_GRADE_CANON_RENDERS_OF_FLYERS", "Rank the three redraws",
+              "caption every picture of the sheet", "Review the art of the droids", "Check the sprites for halo"):
+        check(CAO.judging(t), "judging: %r asks for a judgement" % t)
+    for t in ("Redraw the sprites of the tank", "RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON", "Judge and redraw the bantha",
+              "Draw the graded tank", "", None, "RIMMANDRAKE_REVIEW_THEN_REPAINT_THE_HOSE"):
+        check(not CAO.judging(t), "judging: %r is no pure judgement" % t)
 
     # launch
     b = C.blocked(spec("l1", family="codex_lane", provider="codex", work="art"))
     check(b is None, "launch: a Codex art run passes the stop", b)
+    b = C.blocked(spec("l1j", family="codex_lane", provider="codex", work="art", item="RIMMANDRAKE_JUDGE_RENDERS_OF_FLYERS"))
+    check(bool(b), "launch: a Codex run named art whose item judges is refused", b)
+    b = C.blocked(spec("l1d", family="codex_lane", provider="codex", work="art", item="RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON"))
+    check(b is None, "launch: a Codex run named art whose item draws passes", b)
     for w in ("design", "pipeline", None):
         b = C.blocked(spec("l2", family="codex_lane", provider="codex", **({"work": w} if w else {})))
         check(bool(b), "launch: a Codex run of work %r is refused" % w, b)
@@ -125,19 +147,28 @@ def run():
     check(bool(C.blocked(spec("l5", family="detached", model="gpt-6.1-sol"))), "launch: a run on a GPT model is Codex and held")
 
     # the door
-    check(CA.advice(kind="art")["state"] != "STOP", "codex_advice.advice(kind=art) is no STOP", CA.advice(kind="art"))
+    drawing = CA.advice(kind="art", door="image")
+    check(drawing["state"] != "STOP", "codex_advice.advice(kind=art, door=image) is no STOP", drawing)
+    check(CA.advice(kind="art", door="agent")["state"] != "STOP", "codex_advice.advice(kind=art, door=agent) is no STOP")
+    check(CA.advice(kind="art")["state"] == "STOP", "codex_advice.advice(kind=art) of a question is STOP", CA.advice(kind="art"))
     check(CA.advice(kind="other")["state"] == "STOP", "codex_advice.advice(kind=other) is STOP", CA.advice(kind="other"))
     check(CA.advice()["state"] == "STOP", "codex_advice.advice() with no kind is STOP")
     check(CA.gate("selftest", kind="other") == CA.EXIT_LINE, "codex_advice.gate refuses a non-art job with exit 4")
     check(CA.gate("selftest", "a required rule", kind="other") == CA.EXIT_LINE, "a call marked --required is refused too")
-    check(CA.gate("selftest", kind="art") == 0, "codex_advice.gate lets an art job go", CA.gate("selftest", kind="art"))
+    check(CA.gate("selftest", kind="art") == CA.EXIT_LINE, "codex_advice.gate refuses a question of kind art")
+    check(CA.gate("selftest", kind="art", door="image") == 0, "codex_advice.gate lets a drawing job go")
+    check(consult_refused("--kind", "art"), "gpt_consult --kind art sends nothing (the art_eval second look's old call)")
+    check(consult_refused(), "gpt_consult with no kind sends nothing")
+    import artpiped
+    check(not artpiped.LeaveLine(say=lambda *_: None).held(), "the art daemon still claims picture jobs")
     rc, line = AP.meter_answer("codex", kind="other")
     check(rc == AP.NO and "held for art" in line, "./acct can-use codex answers NO for a non-art job", (rc, line))
+    rc, line = AP.meter_answer("codex", kind="art", door="image")
+    check("held for" not in line, "./acct can-use codex --kind art (a drawing job) is not the stop's NO", (rc, line))
     rc, line = AP.meter_answer("codex", kind="art")
-    check("held for" not in line, "./acct can-use codex --kind art is not the stop's NO", (rc, line))
+    check(rc == AP.NO and "held for art" in line, "the plan's answer for a question of kind art is NO", (rc, line))
     check(not AR_held("art"), "agent_runner.stop_gate lets an art job through")
     check(AR_held("other"), "agent_runner.stop_gate holds a non-art role worker")
-    check(canon_vision_passes(), "canon_check.codex_vision passes the art-only stop with kind=art")
 
     # routes
     stop = CAO.stop_row()
@@ -153,6 +184,12 @@ def run():
           LP.resolve("maturation.stage3_build", cfg))
     check(CL.item_kind({"home": "game:art-sprites"}) == "art" and CL.item_kind({"title": "fix a parser"}) == "other",
           "codex lane: a graphics ticket is art, any other ticket is other")
+    for t in ({"home": "game:art-sprites", "title": "Judge the sprites of the tank"},
+              {"group": "art", "item": "RIMMANDRAKE_GRADE_RENDERS_OF_THE_TANK"},
+              {"title": "Repair the grader", "effect": "cmd:python3 src/RimMandrake/Utils/artpipe/selftest_canon_check.py"}):
+        check(CL.item_kind(t) == "other", "codex lane: %r makes no picture" % (t.get("title") or t.get("item")))
+    check(CL.item_kind({"title": "x", "effect": "cmd:python3 check.py src/RimMandrake/Tank/Textures/tank.png"}) == "art",
+          "codex lane: a ticket whose check reads a texture is art")
     ok, why = CL.share({"state": "STOP", "why": "held"})
     check(not ok and "held" in why, "codex lane: share() reads STOP as no room", (ok, why))
 
@@ -187,20 +224,15 @@ def AR_held(kind):
     return False
 
 
-def canon_vision_passes():
-    stub_door = types.SimpleNamespace(ask=lambda *a, **kw: types.SimpleNamespace(answered=True, text="ok"))
-    stub_mod = types.SimpleNamespace(load=lambda: stub_door)
-    prev = sys.modules.get("dispatch_door")
-    sys.modules["dispatch_door"] = stub_mod
+def consult_refused(*argv):
+    """gpt_consult is refused before its door is asked: a stub door that would answer is never reached."""
+    asked = []
+    real, GC.door = GC.door, types.SimpleNamespace(resolve_side=lambda *_: "linux", ask=lambda *a, **k: asked.append(a))
     try:
-        return CC.codex_vision("grade", []) == "ok"
-    except CC.CanonCheckError:
-        return False
+        rc = GC.main(["Which of these two pictures is better?", *argv])
     finally:
-        if prev is None:
-            sys.modules.pop("dispatch_door", None)
-        else:
-            sys.modules["dispatch_door"] = prev
+        GC.door = real
+    return rc == CA.EXIT_LINE and not asked
 
 
 # ---- the mutants: one decision each, in a shadow copy of its file; this test run against it must go RED
@@ -211,13 +243,20 @@ MUTANTS = [
     ("the reader refuses art too", P_RF + "codex_art_only.py",
      'if row is None or k in row["except_kind"]:', 'if row is None or k not in row["except_kind"]:'),
     ("the launcher passes every kind", P_RF + "control.py",
-     "return isinstance(kinds, list) and spec_kind(spec) in kinds", "return True"),
+     "return isinstance(kinds, list) and kind in kinds", "return True"),
     ("the launcher refuses art", P_RF + "control.py",
      "and (provider != run_provider(spec) or except_kind_passes(r, spec)))", "and (provider != run_provider(spec)))"),
     ("the gate lets a non-art job go", P_UT + "codex_advice.py", 'if adv["state"] == "STOP":', 'if False:'),
-    ("canon_check omits kind=art", P_UT + "artpipe/canon_check.py",
-     'codex_advice.gate("canon_check", kind="art")', 'codex_advice.gate("canon_check")'),
-    ("can-use codex reads no stop", P_UT + "account_plan.py", "    held = codex_stop_answer(a, kind)\n    if held:",
+    ("a question of kind art is art", P_RF + "codex_art_only.py",
+     'if k not in C.JOB_KINDS or (k == "art" and door == "ask"):', "if k not in C.JOB_KINDS:"),
+    ("the picture door makes no picture", P_RF + "codex_art_only.py", 'if door == "image":', "if False:"),
+    ("nothing is judging", P_RF + "codex_art_only.py", "return bool(_JUDGING_RX.match(words)) and", "return False and"),
+    ("the launcher passes a judging item named art", P_RF + "control.py",
+     'if codex_art_only.judging((spec or {}).get("item")):', "if False:"),
+    ("the consult calls itself a drawing", P_UT + "gpt_consult.py",
+     'codex_advice.gate("gpt_consult", a.required, kind=a.kind)',
+     'codex_advice.gate("gpt_consult", a.required, kind=a.kind, door="image")'),
+    ("can-use codex reads no stop", P_UT + "account_plan.py", "    held = codex_stop_answer(a, kind, door) if stop else None\n    if held:",
      "    held = None\n    if held:"),
     ("the role worker gate reads no stop", P_UT + "agent_runner.py", "    if why:\n        raise Held(why)", "    if False:\n        raise Held(why)"),
     ("resolve keeps codex", P_RF + "launch_providers.py", 'if codex_art_only.refusal("other"):', "if False:"),
@@ -262,7 +301,10 @@ def main():
     run()
     if a.run:
         return 1 if FAILS else 0
-    FAILS.extend(mutants())
+    bad = mutants()
+    for b in bad:
+        print("FAIL " + b)
+    FAILS.extend(bad)
     print("\n%d fault(s)" % len(FAILS) if FAILS else "\nall ok: a non-art Codex job is refused under the stop; an art job goes")
     return 1 if FAILS else 0
 

@@ -35,7 +35,7 @@ The spec minus images, plus `panels {name: file}`, `image_sha256 {file: sha}` (t
 `overall good|weak|really_bad`, `needs_call_why`, `proposals`. Validated by `policy.validate_opus`; one re-ask,
 then HOLD_ERROR.
 
-## GPT reply — `rm-art-eval/gpt@v1`
+## Second-look reply (Gemini, then Claude; the schema name stays) — `rm-art-eval/gpt@v1`
 
 `image_seen`, `concerns [{id K1.., answer confirmed|refuted|unclear, evidence}]`, `findings [...]`,
 `verdict strong_accept|regen|unsure`. Validated by `policy.validate_gpt`.

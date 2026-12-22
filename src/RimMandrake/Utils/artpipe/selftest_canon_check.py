@@ -218,7 +218,7 @@ def test_v2_mode():
 def _ctx(vision, tmp: Path):
     slots = queue.Queue()
     slots.put(0)
-    return SimpleNamespace(canon_vision=vision, canon_model="mock", slots=slots,
+    return SimpleNamespace(canon_vision=vision, slots=slots,
                            codex_home=tmp / "home")
 
 

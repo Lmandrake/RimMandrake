@@ -250,7 +250,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 ## Nothing reaches the owner unread
 
-- Before presenting any material for the user to judge—review sheet, art set, phone image, walkthrough map or save, rule list, report, or card material—the presenter inspects every item an agent can judge, either directly or via a naive judge (a fresh-context Opus that did not make the item; for a large sheet, use `src/RimMandrake/Utils/gpt_consult.py`).
+- Before presenting any material for the user to judge—review sheet, art set, phone image, walkthrough map or save, rule list, report, or card material—the presenter inspects every item an agent can judge, either directly or via a naive judge (a fresh-context Opus that did not make the item; for a large sheet of pictures, use `src/RimMandrake/Utils/picture_judge.py`, which asks Gemini, then Claude, never Codex).
 - Fix or drop every obviously broken item: does not render, does not connect, is unrecognizable, contradicts itself or its spec, or repeats a settled ruling.
 - For a walkthrough, capture zoomed views of every station, connection, and path and inspect each capture for mod faults.
 - Send only surviving items to the user, mark items an agent cannot judge as such, and include one line stating what was caught. If the user's first comment catches something an agent could have seen, the material was not ready.
@@ -534,6 +534,8 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 ## Codex leave line
 
 - Stop sending new Codex jobs at Codex's leave line in `./acct plan` (queried via `./acct can-use codex`); the reserve above that line belongs to the user.
+- While a stop that lets only `art` through stands on Codex (`./pipe show`), Codex takes only a job that makes or changes a picture. A question that judges, grades, ranks or captions a picture makes no picture and is refused, whatever kind its caller names; the door the job uses decides. Enforced by: `src/RimMandrake/rimflow/codex_art_only.py`.
+- With or without that stop, the pipeline's picture judges go to Gemini, then Claude (`src/RimMandrake/Utils/picture_judge.py`; page `design/specs/2026-12-22-picture-judge/boundary.md`). A judge that did not run is recorded as not run, never as a pass. Enforced by: `src/RimMandrake/Utils/selftest_picture_judge.py`.
 
 ### On the day of an account's reset, that account drains
 

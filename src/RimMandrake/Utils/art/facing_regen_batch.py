@@ -228,14 +228,15 @@ def run_one(key: str, row: dict) -> None:
             canon[jid] = {"status": r.get("status"), "verdict": c.get("verdict") or c.get("status"),
                           "score": c.get("score"), "flags": (c.get("flags") or [])[:4], "note": r.get("note", "")}
     bad = {j: v for j, v in canon.items() if v["verdict"] == "FAIL"}
-    err = {j: v for j, v in canon.items() if v["status"] == "error"}
+    # a grade is a status of these two only: a judge that did not run, a missing job file or render is no pass
+    err = {j: v for j, v in canon.items() if v["status"] not in ("checked", "already")}
     cands = {f: str(out / "candidates" / Path(row["files"][f]).name) for f in facings}
     if bad:
         update(key, status="needs_eyes", why="canon Must-show FAIL: " + "; ".join(
             f"{j.rsplit('_', 1)[1]}: {x['line'][:80]}" for j, v in bad.items() for x in v["flags"][:2]),
                lint=lint, canon=canon, cands=cands, seconds=round(time.time() - t0), work=str(out))
     elif err:
-        update(key, status="needs_eyes", why="canon grader did not run: " + "; ".join(v["note"][:120] for v in err.values()),
+        update(key, status="needs_eyes", why="canon grader did not run: " + "; ".join((v["note"] or str(v["status"]))[:120] for v in err.values()),
                lint=lint, canon=canon, cands=cands, seconds=round(time.time() - t0), work=str(out))
     else:
         update(key, status="ready", lint=lint, canon=canon, cands=cands, jobs=jids, seconds=round(time.time() - t0),

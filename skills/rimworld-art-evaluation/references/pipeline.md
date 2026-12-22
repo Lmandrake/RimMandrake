@@ -30,7 +30,10 @@ as **the user's rule + guard**, with the evidence that made the guard necessary 
   unclear with evidence, plus its own findings and a verdict.
 - **Why:** a blind re-review throws away what Opus saw; the pilot showed GPT perceives less (missed "too camel",
   catch/species mismatch) so it should settle named questions, not search from scratch.
-- **Code:** `policy.concerns_from`, `prompts/gpt_targeted_second_look.md`.
+- **Who answers now:** `src/RimMandrake/Utils/picture_judge.py` (Gemini, then Claude). Codex draws pictures and judges none;
+  "GPT" in this file, in the prompt's file name and in the record key `gpt` means this second look. No judge ran: the
+  subject is HOLD_ERROR, never accepted.
+- **Code:** `policy.concerns_from`, `prompts/gpt_targeted_second_look.md`, `runner.call_judge`.
 
 ## 3. "If GPT says strong accept, accept" + strong means every concern refuted with evidence
 
@@ -68,8 +71,8 @@ Regen prompt edits can re-insert 'keyline/outline' wording copied from the refer
 
 ## 6. The generator never judges itself
 
-- **Guard:** renders come from GPT image (codex imagegen); the first and deciding look is always Opus. GPT is a
-  second opinion only on WEAK subjects, never the sole judge of its own family's output.
+- **Guard:** renders come from GPT image (codex imagegen); the first and deciding look is always Opus. The
+  second opinion on a WEAK subject is Gemini's, then Claude's, so no GPT model judges GPT's own drawing.
 A head-to-head Opus judge (live art vs its regen candidates, blind or incumbent-framed) does NOT track the user's keeps on the 2026-10-24 escalation sheets: blind kept 4/17 with 0-1/10 wrong keeps and run-to-run membership changes; incumbent-framed kept 8/17 with 4/10 wrong (base rate). It rewards redraws that illustrate the description literally, like DEPARTURE_MISSING. Evidence: `infrastructure/state/art_eval/live_h2h_replays/`, tool `src/RimMandrake/Utils/art_eval/live_h2h.py`.
 
 ## 7. Shadow mode — the user's quick sheet AFTER the run
@@ -123,7 +126,7 @@ Departures briefs must state anatomy only. Scene departures ('shown with the pro
 
 Each `decisions.jsonl` record carries: prompt versions (tag + sha of preamble, first pass, GPT, regen, departures,
 the template, the severity policy), the model ids **read back** from `claude -p` `modelUsage` and from
-`gpt_consult.py`'s own log line (nothing names an account or a model id in code: Opus/Sonnet resolve through
+`picture_judge.py`'s answer, with its provider (nothing names an account or a model id in code: Opus/Sonnet resolve through
 `ART_EVAL_<RUNG>_MODEL` / `ANTHROPIC_DEFAULT_<RUNG>_MODEL` or the CLI alias), card and source-image sha256s, the
 gates, both raw replies, and the reasons. Raw replies are also kept in the card directory under the agent storage
 root.

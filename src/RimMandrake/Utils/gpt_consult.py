@@ -28,7 +28,8 @@ outcome intentionally different than no failure somehow... we must not suffer su
 the GPT door's (Dispatch providers/chatgpt/bin/gpt_door.py EXIT):
 
     0   an answer arrived and is non-empty
-    4   Codex is at or under its leave line in the account plan (./acct can-use codex): no job was sent
+    4   Codex is at or under its leave line in the account plan (./acct can-use codex), or a Temporary Stop holds it for
+        art (a question about a picture is not art: picture_judge.py asks Gemini, then Claude): no job was sent
     20  AUTH: no usable login (no CODEX_HOME, 401/invalid_grant)  -> the agent renews it: gpt_door.py renew
     21  ALLOWANCE: usage limit, 429, quota                                 -> wait for the reset
     22  TRANSPORT: the route is broken (no interpreter, bad flag, 400 model_not_found, container down)
@@ -150,8 +151,9 @@ def main(argv=None):
     ap.add_argument("--required", help="the rule that requires this review round: recorded with a refusal. It does "
                                        "not pass Codex's leave line; ./acct line codex changes that line")
     ap.add_argument("--kind", choices=("art", "design", "pipeline", "other"),
-                    help="the kind of job (default $RM_CODEX_KIND, else other): while Codex is held for art generation "
-                         "only (pipe off all --provider codex --except-kind art), only --kind art is sent")
+                    help="the kind of job (default $RM_CODEX_KIND, else other). This door only answers in text, so while "
+                         "Codex is held for art (pipe off all --provider codex --except-kind art) it sends nothing, "
+                         "--kind art included: a question about pictures goes to picture_judge.py")
     a = ap.parse_args(argv)
     side = door.resolve_side(a.codex or os.environ.get("RM_CODEX_SIDE") or None)
     if a.round is not None and not ROUND_RE.match(a.round):

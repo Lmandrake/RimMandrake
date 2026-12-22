@@ -601,7 +601,7 @@ class LeaveLine:
     at every other Codex caller (codex_advice)."""
 
     def __init__(self, ask=None, say=print, clock=time.monotonic):
-        self.ask = ask or (lambda: codex_advice.advice(kind="art"))
+        self.ask = ask or (lambda: codex_advice.advice(kind="art", door="image"))
         self.say = say
         self.clock = clock
         self.asked_at = None
@@ -1460,11 +1460,10 @@ class RunCtx:
                  artsrc_dir, active_dir, codex_home, workers_count,
                  timeout_generate, timeout_edit, reasoning_effort, verbose, slots,
                  gemini_worker_script, gemini_timeout, throughput_log=None,
-                 done_dir=None, failed_dir=None, canon_vision=None, canon_model=None):
+                 done_dir=None, failed_dir=None, canon_vision=None):
         self.worker_script = worker_script
-        # canon ADVISOR: callable(prompt, images, home=...) -> str, or None = advisor off.
+        # canon ADVISOR: callable(prompt, images, schema=, name=) -> str, or None = advisor off.
         self.canon_vision = canon_vision
-        self.canon_model = canon_model or canon_check.DEFAULT_MODEL
         self.validator_script = validator_script
         self.manifest_schema = manifest_schema
         self.artsrc_dir = artsrc_dir
@@ -2555,15 +2554,13 @@ def process_gemini_job(job: dict, job_id: str, reference, out_png: Path, ctx: Ru
 
 
 def _canon_grade(spec: dict, out_png: Path, ctx: RunCtx) -> dict:
-    """One vision grade through the door. A grader outage returns status=error; the caller keeps the render (never
-    lost to a grader being down) and canon_check.py can grade it later."""
-    slot = ctx.slots.get()
+    """One grade by the picture judge (picture_judge.py: Gemini, then Claude; it takes no Codex slot). A judge that did
+    not run returns status=error; the caller keeps the render (never lost to a grader being down) and canon_check.py can
+    grade it later."""
     try:
-        return canon_check.grade(out_png, spec, vision=ctx.canon_vision, model=ctx.canon_model, home=ctx.codex_home)
+        return canon_check.grade(out_png, spec, vision=ctx.canon_vision)
     except Exception as exc:  # noqa: BLE001
         return {"status": "error", "note": f"{type(exc).__name__}: {exc}"[:400]}
-    finally:
-        ctx.slots.put(slot)
 
 
 def canon_gate(job: dict, job_id: str, result: dict, out_png: Path, ctx: RunCtx) -> dict:
@@ -2884,8 +2881,8 @@ def _canon_vision_for(args):
     if mock:
         return _mock_canon_vision(Path(mock))
     if Path(args.worker_script).resolve() != Path(common.DEFAULT_WORKER_SCRIPT).resolve():
-        return None  # a mock-worker run never reaches real codex for grading either
-    return canon_check.codex_vision
+        return None  # a mock-worker run never reaches a real judge either
+    return canon_check.judge_vision
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -2970,7 +2967,6 @@ def parse_args(argv=None) -> argparse.Namespace:
                      help="disable the canon ADVISOR (vision grade of each passed render against its "
                           "canon entry / owner note, attached to the result; never blocks). It is also off when --worker-script is not the real "
                           "codex worker, unless $ARTPIPE_CANON_VISION_MOCK names a mock reply file")
-    ap.add_argument("--canon-model", default=canon_check.DEFAULT_MODEL)
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args(argv)
     if args.reconcile_min_age is None:
@@ -3291,11 +3287,11 @@ def main(argv=None) -> int:
                  args.verbose, slots, args.gemini_worker_script, args.gemini_timeout,
                  throughput_log=args.throughput_log,
                  done_dir=args.done_dir, failed_dir=args.failed_dir,
-                 canon_vision=_canon_vision_for(args), canon_model=args.canon_model)
+                 canon_vision=_canon_vision_for(args))
     if ctx.canon_vision is None:
         console_obj.info("canon advisor OFF for this run")
     else:
-        console_obj.info(f"canon advisor on — {args.canon_model} grades every passed render; advisory only, never blocks")
+        console_obj.info("canon advisor on — picture_judge.py (Gemini, then Claude) grades every passed render; advisory only, never blocks")
     detector = Detector()
     leave_line = LeaveLine(say=console_obj.info)
     stop_event = threading.Event()

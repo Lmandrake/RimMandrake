@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_codex_art_only.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/codex_art_only.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/Utils/codex_advice.py",
+    "src/RimMandrake/Utils/account_plan.py",
+    "src/RimMandrake/Utils/agent_runner.py",
+    "src/RimMandrake/Utils/gpt_consult.py",
+    "src/RimMandrake/rimflow/launch_providers.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/fresh_read_beside.py",
+    "src/RimMandrake/rimflow/tweak.py",
+    "src/RimMandrake/rimflow/codex_lane.py"
+  ]
+}

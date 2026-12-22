@@ -81,7 +81,7 @@ def plan_answer(points, kind=None):
     if os.environ.get("RM_UNDER_SELFTEST") and not os.environ.get("RM_ACCOUNT_PLAN_DIR"):
         return AP.COULD_NOT_LOOK, "COULD NOT LOOK: selftest child: the live account plan is not read"
     try:
-        return AP.meter_answer("codex", points=points, kind=kind or "art")     # the stop was asked by stop_gate
+        return AP.meter_answer("codex", points=points, stop=False)     # the stop was asked by stop_gate
     except Exception as e:  # noqa: BLE001  a plan that broke is could not look, by name
         return AP.COULD_NOT_LOOK, "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)
 
@@ -97,7 +97,7 @@ def stop_gate(kind=None):
     if rf not in sys.path:
         sys.path.insert(0, rf)
     import codex_art_only
-    why = codex_art_only.refusal(kind)
+    why = codex_art_only.refusal(kind, door="agent")
     if why:
         raise Held(why)
 

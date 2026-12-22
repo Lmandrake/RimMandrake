@@ -29,8 +29,9 @@ read on the sheet / in chat; it never blocks, never files a job failed, and neve
 Evidence: Transient/art_review_2026-10-15/pipeline_review.md §3 (FAIL predicted 0 of 64 owner rejections).
 
 ROUTE
-  One question with pictures and a JSON answer schema through Dispatch's Codex door (dispatch_door.py, gpt_door.ask).
-  Model: $ARTPIPE_CANON_MODEL, else gpt_consult's consult default (gpt-6.1-sol); effort high.
+  One question with pictures and a JSON answer schema to picture_judge.py: Gemini while it has room, else Claude. Codex
+  draws the pictures and never grades them (his order of 2026-12-22, S20261222T175228Z-733c). When no judge runs, the
+  record says so (status `error`); it is never a PASS. The verdict's `judge` and `model` name who graded.
 
 CLI (retroactive grading of finished renders; it never requeues anything)
     python3 canon_check.py <job_id> [...]          grade these done/ (or failed/) renders
@@ -45,9 +46,7 @@ import json
 import os
 import re
 import sys
-import tempfile
 import threading
-import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -61,9 +60,6 @@ common.image_skills.add_to_path()
 CANON_ROOT = common.CANON_ROOT
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp"}
 MAX_CANON_IMAGES = 4
-DEFAULT_MODEL = os.environ.get("ARTPIPE_CANON_MODEL") or os.environ.get("CODEX_CONSULT_MODEL") or "gpt-6.1-sol"
-DEFAULT_EFFORT = "high"
-DEFAULT_TIMEOUT_S = 600
 OWNER_MARK = re.compile(r"\bowner\b|\brejected\b|\bruled\b|\bpraised\b", re.I)
 SLUG_IN_TEXT = re.compile(r"canon_references/([A-Za-z0-9_\-]+)/")
 # Old retry jobs (before the grader became an advisor, 2026-10-15) carry this block in their prompt; it is stripped
@@ -285,23 +281,21 @@ def build_prompt(spec: dict) -> str:
     return "\n\n".join(p) + "\n"
 
 
-def codex_vision(prompt: str, images: list[Path], *, model: str = DEFAULT_MODEL, effort: str = DEFAULT_EFFORT,
-                 timeout: int = DEFAULT_TIMEOUT_S, home: Path | None = None, schema: dict | None = None) -> str:
-    """One question with pictures through Dispatch's Codex door; returns the answer text. Raises CanonCheckError."""
+def judge_vision(prompt: str, images: list[Path], *, schema: dict | None = None, name: str = "canon grade"):
+    """One question with pictures to the picture judge (picture_judge.py: Gemini, then Claude; never Codex, his order of
+    2026-12-22). -> its answer text, which carries .provider and .model. Raises CanonCheckError when no judge ran."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    import codex_advice  # noqa: E402 - Codex's leave line (./acct can-use codex), asked before each question
-    if codex_advice.gate("canon_check", kind="art") != 0:
-        raise CanonCheckError("Codex is at its leave line (./acct can-use codex): no canon question is sent")
-    import dispatch_door  # noqa: E402 - lazily, so selftests never need the door
-    door = dispatch_door.load()
-    with tempfile.TemporaryDirectory(prefix="canoncheck-") as td:
-        sch = Path(td) / "schema.json"
-        sch.write_text(json.dumps(schema or RESPONSE_SCHEMA))
-        a = door.ask(prompt, images=[str(i) for i in images], model=model, effort=effort, purpose="vision",
-                     timeout=timeout, home=home, schema=sch, caller="rimmandrake/canon_check")
-    if not a.answered:
-        raise CanonCheckError(f"no answer from codex ({a.kind}: {a.outcome}, exit {a.rc}): {a.detail.strip()[-400:]}")
-    return a.text.strip()
+    import picture_judge  # noqa: E402 - lazily, so a selftest with a mock never needs it
+    try:
+        return picture_judge.ask(prompt, images, name=name, schema=schema or RESPONSE_SCHEMA)
+    except picture_judge.NotJudged as e:
+        raise CanonCheckError(f"no judge ran: {e}") from e
+
+
+def _judge_of(*answers) -> dict:
+    """Who gave the answers a verdict rests on, for its record: {"judge": gemini|claude|mock, "model": its model}."""
+    who = list(dict.fromkeys((getattr(a, "provider", None) or "mock", getattr(a, "model", None) or "mock") for a in answers))
+    return {"judge": "+".join(p for p, _ in who), "model": "+".join(m for _, m in who)}
 
 
 def parse_answer(text: str, lines: list[str]) -> list[dict]:
@@ -395,7 +389,7 @@ def _gated(spec: dict) -> tuple[dict, int]:
 
 
 def grade_v2(render: Path, spec: dict, vision=None, **vision_kw) -> dict:
-    vision = vision or codex_vision
+    vision = vision or judge_vision
     gspec, g = _gated(spec)
     imgs = [Path(render)] + [Path(p) for p in spec["images"]]
     dtext = vision(describe_prompt(spec), imgs, schema=DESCRIBE_SCHEMA, **vision_kw)
@@ -421,19 +415,19 @@ def grade_v2(render: Path, spec: dict, vision=None, **vision_kw) -> dict:
             "na": len(rows) - len(graded), "kind": spec["kind"], "slug": spec.get("slug"),
             "slug_via": spec.get("slug_via"), "lines": rows, "summary": summary,
             "descriptions": desc, "gate_failed": any(r["verdict"] == "fail" for r in rows[:g]),
-            "model": vision_kw.get("model", DEFAULT_MODEL if vision is codex_vision else "mock"),
+            **_judge_of(dtext, text),
             "render": str(render), "canon_images": [str(p) for p in spec["images"]],
             "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
 
 def grade(render: Path, spec: dict, vision=None, mode: str = "v1", **vision_kw) -> dict:
-    """-> verdict dict. `vision(prompt, images, **kw) -> str` defaults to codex_vision (tests pass a mock).
+    """-> verdict dict. `vision(prompt, images, **kw) -> str` defaults to judge_vision (tests pass a mock).
     mode "v1" (default, what the daemon runs) or the candidate "v2" (see grade_v2)."""
     if mode not in MODES:
         raise CanonCheckError(f"unknown grade mode {mode!r}")
     if mode == "v2":
         return grade_v2(render, spec, vision=vision, **vision_kw)
-    vision = vision or codex_vision
+    vision = vision or judge_vision
     images = [Path(render)] + [Path(p) for p in spec["images"]]
     text = vision(build_prompt(spec), images, **vision_kw)
     rows, summary = parse_answer(text, spec["lines"])
@@ -447,7 +441,7 @@ def grade(render: Path, spec: dict, vision=None, mode: str = "v1", **vision_kw) 
             "score": f"{passed}/{len(graded)}", "passed": passed, "graded": len(graded),
             "na": len(rows) - len(graded), "kind": spec["kind"], "slug": spec.get("slug"),
             "slug_via": spec.get("slug_via"), "lines": rows, "summary": summary,
-            "model": vision_kw.get("model", DEFAULT_MODEL if vision is codex_vision else "mock"),
+            **_judge_of(text),
             "render": str(render), "canon_images": [str(p) for p in spec["images"]],
             "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
@@ -564,8 +558,6 @@ def main(argv=None) -> int:
     ap.add_argument("--force", action="store_true", help="re-grade jobs already graded")
     ap.add_argument("--dry-run", action="store_true", help="resolve canon/owner specs only; no model calls")
     ap.add_argument("-j", "--jobs", type=int, default=2)
-    ap.add_argument("-m", "--model", default=DEFAULT_MODEL)
-    ap.add_argument("--effort", default=DEFAULT_EFFORT)
     ap.add_argument("--mode", choices=MODES, default="v1",
                     help="v2 = CANDIDATE gate lines + describe-then-diff (not validated; the daemon never uses it)")
     ap.add_argument("--json-out", type=Path, help="write all results here")
@@ -588,9 +580,9 @@ def main(argv=None) -> int:
     ids = list(dict.fromkeys(ids))
     if not ids:
         ap.error("no jobs: give job ids or --since")
-    print(f"[canon_check] {len(ids)} job(s), model {a.model} effort {a.effort}, -j {a.jobs}", file=sys.stderr)
+    print(f"[canon_check] {len(ids)} job(s), judge: Gemini, then Claude, -j {a.jobs}", file=sys.stderr)
     kw = dict(done=a.done_dir, failed=a.failed_dir, artsrc=a.artsrc_dir, force=a.force, dry_run=a.dry_run,
-              model=a.model, effort=a.effort, mode=a.mode)
+              mode=a.mode)
     with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
         results = list(ex.map(lambda i: check_one(i, **kw), ids))
     fails = []

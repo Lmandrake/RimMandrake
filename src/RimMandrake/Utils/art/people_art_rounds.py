@@ -13,7 +13,7 @@ worn clothing, carried weapons). One call does all that is ready now; run it aga
 
 Run it in a clone that will land the result: installs and verdicts are files to commit. It keeps no state of its own: the
 drawings, the judge's decision logs and the art queue say what is next. The judge is not the drawer (art_eval: an Opus
-review, then a GPT second look). `run` only lists a set at the round limit; `rule` settles it."""
+review, then a second look by picture_judge.py). `run` only lists a set at the round limit; `rule` settles it."""
 from __future__ import annotations
 
 import argparse
@@ -34,6 +34,9 @@ import item_icon_redraw as I  # noqa: E402
 import people_gear_feed as F  # noqa: E402
 import species_heads_redraw as D  # noqa: E402
 import worn_gear_redraw as W  # noqa: E402
+
+sys.path.append(str(HERE.parent))
+import picture_judge as PJ  # noqa: E402  (Gemini, then Claude: Codex draws and never judges)
 
 ROUNDS = (1, 2, 3)
 PER_RUN = 4             # sets of one judge process: a stopped run loses at most the one it was on
@@ -310,12 +313,12 @@ def fits(kind: Kind, subject: str, rnd: int) -> bool:
     return p.is_file() and json.loads(p.read_text())["candidate"] == f"r{rnd}"
 
 
-def rule_one(kind: Kind, s: dict, subject: str) -> tuple[int | None, str]:
-    """(round picked, 0 = keep the old picture, None = no ruling; the judge's answer). Only rounds that fit are shown."""
+def rule_one(kind: Kind, s: dict, subject: str) -> tuple[int | None, str, str | None]:
+    """(round picked, 0 = keep the old picture, None = no ruling; the judge's answer; the judge). Only rounds that fit are shown."""
     said = verdicts(D.RUNS)
     rounds = [n for n in ROUNDS if all((kind.folder() / "renders" / f"{j}.png").is_file() for j in kind.ids(s, n)) and fits(kind, subject, n)]
     if not rounds:
-        return 0, "no drawn round passes the size gate"
+        return 0, "no drawn round passes the size gate", "the size gate"
     faults = []
     for n in rounds:
         found = ((said.get((subject, n)) or {}).get("regen") or {}).get("request", {}).get("edits", [])
@@ -330,11 +333,11 @@ def rule_one(kind: Kind, s: dict, subject: str) -> tuple[int | None, str]:
     ask = RULING_ASK.format(what=what, desc=desc, faults="\n".join(faults),
                             canon=" The second image is the canon reference." if canon else "")
     sheet = ruling_sheet(kind, s, rounds, kind.folder() / "rulings" / f"{subject}.png")
-    r = subprocess.run([sys.executable, str(D.REPO / "src/RimMandrake/Utils/gpt_consult.py"), ask, "--kind", "art", "-i", str(sheet),
-                        *(["-i", str(canon)] if canon else [])], capture_output=True, text=True, timeout=3600)     # hang guard
-    if r.returncode:
-        return None, f"rc {r.returncode}: {(r.stderr or r.stdout).strip()[-300:]}"
-    return pick_of(r.stdout, rounds), r.stdout.strip()[-1500:]
+    try:
+        said = PJ.ask(ask, [sheet, *([canon] if canon else [])], name=f"ruling on {subject}")
+    except PJ.NotJudged as e:
+        return None, f"no judge ran: {e}"[-600:], None
+    return pick_of(said, rounds), said.strip()[-1500:], f"picture_judge.py: {said.provider} {said.model}"
 
 
 def cmd_rule(a) -> int:
@@ -346,7 +349,7 @@ def cmd_rule(a) -> int:
         todo = [x for x in todo if x not in ruled]
         with ThreadPoolExecutor(a.at_once) as pool:
             answers = list(pool.map(lambda x: rule_one(kind, known[x], x), todo))
-        for subject, (pick, answer) in zip(todo, answers):
+        for subject, (pick, answer, judge) in zip(todo, answers):
             if pick is None:
                 print(subject, "NO RULING:", answer[-300:])
                 bad += 1
@@ -355,7 +358,7 @@ def cmd_rule(a) -> int:
             RULINGS.mkdir(parents=True, exist_ok=True)
             rf = RULINGS / f"{subject}.json"
             rf.write_text(json.dumps(dict(subject=subject, pick=f"r{pick}" if pick else "keep", ruling=answer,
-                                          judge="gpt_consult.py --kind art"), indent=1) + "\n")
+                                          judge=judge), indent=1) + "\n")
             print(subject, "ruled", f"r{pick}" if pick else "keep the old picture")
             if not pick:
                 continue

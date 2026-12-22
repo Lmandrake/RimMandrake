@@ -133,14 +133,15 @@ codex(LINE + 30)
 db_file = TMP / "control.db"
 kept = db_file.read_bytes()
 db_file.unlink()
-rc, err = consult("--kind", "art")
-check("no control store: COULD NOT LOOK is said, and an art job is sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
-rc, err = consult()
-check("no control store: a non-art job is refused, naming the stop it could not read (the art-only order of 2026-12-20)",
-      rc == CA.EXIT_LINE and "COULD NOT LOOK at the Codex stop" in err, (rc, err))
+adv = CA.advice(kind="art", door="image")
+check("no control store: COULD NOT LOOK is said, and a drawing job is sent", adv["state"] == "UNMEASURED", adv)
+for argv in ((), ("--kind", "art")):
+    rc, err = consult(*argv)
+    check(f"no control store: a question {argv} is refused, naming the stop it could not read (the art-only order "
+          "of 2026-12-20)", rc == CA.EXIT_LINE and "COULD NOT LOOK at the Codex stop" in err, (rc, err))
 db_file.write_text("{broken")
-rc, err = consult("--kind", "art")
-check("a corrupt control store: COULD NOT LOOK, an art job is sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
+adv = CA.advice(kind="art", door="image")
+check("a corrupt control store: COULD NOT LOOK, a drawing job is sent", adv["state"] == "UNMEASURED", adv)
 db_file.write_bytes(kept)
 codex(LINE - 5)
 saved_dir = os.environ.pop("RM_ACCOUNT_PLAN_DIR")
@@ -160,43 +161,11 @@ check("a selftest child that names its store still reads it", CA.advice()["state
 doc = (HERE / "gpt_consult.py").read_text()
 check("gpt_consult's own text states no percent of Codex's line", "25%" not in doc and "25 percent" not in doc)
 
-# 4. the art-eval callers
-import runner as R  # noqa: E402
-
-seen = []
-
-
-class Res:
-    def __init__(self, rc):
-        self.returncode, self.stderr, self.stdout = rc, "REFUSED", ""
-
-
-def fake_run(rc):
-    def run(cmd, **k):
-        seen.append(cmd)
-        return Res(rc)
-    return run
-
-
-work = TMP / "work"
-work.mkdir()
-R.subprocess.run = fake_run(4)
-_, meta = R.Reviewers().gpt("p", [], work)
-cmd = seen[-1]
-check("art-eval second look passes --required with the pipeline rule",
-      "--required" in cmd and cmd[cmd.index("--required") + 1] == R.SECOND_LOOK_RULE, cmd)
-check("art-eval second look passes --kind art",
-      "--kind" in cmd and cmd[cmd.index("--kind") + 1] == "art", cmd)
-check("art-eval: exit 4 is read as Codex refused at its leave line", meta.get("codex_refused") == "LINE" and meta.get("error"), meta)
-_, meta = R.call_gpt("p", [], work)
-check("art-eval: a bare call_gpt (race.py's experiments) is not marked required", "--required" not in seen[-1], seen[-1])
-check("art-eval: a bare call_gpt still passes --kind art",
-      "--kind" in seen[-1] and seen[-1][seen[-1].index("--kind") + 1] == "art", seen[-1])
-import re  # noqa: E402
-race = (HERE / "art_eval" / "race.py").read_text()
-calls = [race[m.start():m.start() + 200] for m in re.finditer(r"R\.call_gpt\(", race)]   # each call, + its args
-check("race.py's GPT calls are found and none is marked required",
-      len(calls) == 2 and not any("required" in c for c in calls) and "SECOND_LOOK_RULE" not in race, calls)
+# 4. the art-eval callers: a judgement of a picture is never Codex's (picture_judge.py; selftest_picture_judge.py)
+for rel in ("art_eval/runner.py", "art_eval/race.py", "artpipe/canon_check.py", "art/people_art_rounds.py"):
+    text = (HERE / rel).read_text()
+    check(f"{rel} starts no Codex consult", "gpt_consult.py\"" not in text and "import gpt_consult" not in text
+          and "GPT_CONSULT" not in text)
 
 print(f"{'FAIL' if FAILS else 'PASS'}: selftest_codex_advice ({len(FAILS)} failing)")
 sys.exit(1 if FAILS else 0)

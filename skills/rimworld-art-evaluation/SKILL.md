@@ -1,6 +1,6 @@
 ---
 name: rimworld-art-evaluation
-description: Automated evaluation of RimMandrake game art — creatures (walkers, swimmers, flyers, catch items), plants, and machines with ports — by the user's pipeline. Opus scores first; good is auto-accepted, really bad is regenerated, weak goes to a targeted GPT second look; GPT strong-accept accepts, anything else regenerates with reason-driven prompt edits (3 rounds, then escalate), and every decision lands on a shadow review sheet afterwards until a template earns trust. Use whenever a render or regen lands and must be judged, before ANY art reaches the user, when a review sheet needs its prereview record, when asked "does this art look right / is this facing / perspective / pipe bore correct", when a catch item, flyer or machine assembly needs judging, when the user overrides an agent art verdict or a live walk finds bad art the pipeline passed (that is a criteria-ledger entry), and when prompts, templates or severity rules for art judging change (re-run the regression set).
+description: Automated evaluation of RimMandrake game art — creatures (walkers, swimmers, flyers, catch items), plants, and machines with ports — by the user's pipeline. Opus scores first; good is auto-accepted, really bad is regenerated, weak goes to a targeted second look by another judge (Gemini, then Claude); its strong-accept accepts, anything else regenerates with reason-driven prompt edits (3 rounds, then escalate), and every decision lands on a shadow review sheet afterwards until a template earns trust. Use whenever a render or regen lands and must be judged, before ANY art reaches the user, when a review sheet needs its prereview record, when asked "does this art look right / is this facing / perspective / pipe bore correct", when a catch item, flyer or machine assembly needs judging, when the user overrides an agent art verdict or a live walk finds bad art the pipeline passed (that is a criteria-ledger entry), and when prompts, templates or severity rules for art judging change (re-run the regression set).
 ---
 
 # RimWorld art evaluation — the user's pipeline, with guards
@@ -34,11 +34,11 @@ card (cards.py) ── incomplete? ───────────────
 Opus first pass (claude -p, Read only) ─ band by severity_policy.md
    │ GOOD        = 0 blocking findings + every checklist item ok (or allowed n/a) + model did not doubt      ─► ACCEPT
    │ REALLY_BAD  = a gross code, or a blocking finding at confidence ≥ 0.8                      ─► REGEN
-   │ WEAK        = anything else                                                                ─► GPT
+   │ WEAK        = anything else                                                                ─► second look
    │ user-KEPT art: routed the same, needs a revert record (else HOLD_KEPT); a redraw is flagged
    │   "replaced your kept art" on the shadow sheet with REVERT (the user's card 2026-10-23)
    ▼
-GPT targeted second look (gpt_consult.py + images): answers EACH Opus concern confirmed/refuted/unclear
+Targeted second look (picture_judge.py: Gemini, then Claude; never Codex): answers EACH Opus concern confirmed/refuted/unclear
    │ strong_accept AND every concern refuted WITH evidence AND no blocking finding of its own   ─► ACCEPT
    │ anything else                                                                              ─► REGEN
    ▼
@@ -68,7 +68,7 @@ python3 selftest_art_eval.py                            # pure parts + a mocked 
 
 - `DEF:LETTER` names one candidate picture of the pilot. A catch item is the caught animal as an object,
   a dead specimen. For a catch item, a third part names the picture of the living animal.
-- **Batch size.** Give each `run` call a few subjects. One Opus call takes ~40–70 s. One GPT call takes ~25–45 s.
+- **Batch size.** Give each `run` call a few subjects. One Opus call takes ~40–70 s. One second look by Gemini takes ~35–90 s with six at once.
 - **A run id is resumable.** A second call with the same run id skips each subject that the run already decided. So you can
   split a batch across calls freely. A `HOLD_ERROR` record also counts as decided
   ([references/traps.md](references/traps.md) § Run it).
@@ -174,7 +174,7 @@ Neighbours:
 - `design/RimMandrake/art_judge_brief.md`: the constraint IDs that the codes cite.
 - `rimworld-sprite-facings` and `generating-rimworld-sprites`: the facts that the preamble quotes.
 - `rimworld-live-review`: machine captures.
-- `chatgpt-consult`: GPT is guidance, never a grading key.
+- `src/RimMandrake/Utils/picture_judge.py`: the second look's door. Its answer is guidance, never a grading key.
 
 **Style memory**, learned from the user's overrides: `design/RimMandrake/art_style_memory.md`. That file is a reference for the art
 judge, not a constraint. The pipeline, its timers and its judge run exactly as this skill says.

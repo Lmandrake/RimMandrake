@@ -863,9 +863,15 @@ def spec_kind(spec):
 
 
 def except_kind_passes(r, spec):
-    """-> True when provider-stop row `r` names the kind of `spec` among the kinds it lets through. Pure."""
+    """-> True when provider-stop row `r` names the kind of `spec` among the kinds it lets through. A launch named art whose
+    item asks for a judgement makes no picture and does not pass (codex_art_only.judging). Pure."""
     kinds = _extra(r).get("except_kind")
-    return isinstance(kinds, list) and spec_kind(spec) in kinds
+    kind = spec_kind(spec)
+    if kind == "art":
+        import codex_art_only
+        if codex_art_only.judging((spec or {}).get("item")):
+            kind = "other"
+    return isinstance(kinds, list) and kind in kinds
 
 
 def run_passes(r, spec):

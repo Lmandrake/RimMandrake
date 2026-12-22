@@ -60,7 +60,7 @@ STATE_WORDS = ("Wrecked", "Ruined", "Broken", "Damaged", "Derelict", "Kludged", 
 STATE_RE = re.compile(r"^(?P<stem>.+?)_(?P<state>" + "|".join(STATE_WORDS) + r")$")
 PREVIEW_RE = re.compile(r"preview only|never install", re.I)
 HOW = ("Look at every row yourself (or have a naive judge do it: a fresh Opus that did not make it, or "
-       "gpt_consult.py for a big sheet), fix or drop what is obviously broken, then record it: "
+       "picture_judge.py for a big sheet: Codex judges no picture), fix or drop what is obviously broken, then record it: "
        "`python3 src/RimMandrake/Utils/art/prereview.py init <sheet> --by seat:<SEAT>|judge:<model>` and fill each "
        "row's verdict OK/FIXED/FLAG + note, `caught`, `dropped`. Rule: standing_rulings.md \"Nothing reaches the owner unread\".")
 

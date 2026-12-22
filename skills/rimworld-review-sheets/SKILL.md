@@ -84,7 +84,7 @@ realistic game human for scale. It's the only way I can judge the art quality/re
 2. **Read it first** (the user, 2026-10-22: *"Read it first and see if it's obviously broken, malfunctioning, or
    problematic before wasting a human's time to tell that to you."*).
    - Look at every row yourself, or give every row to a naive judge. A naive judge is a fresh Opus that did not make
-     the sheet. For a big sheet, use `gpt_consult.py`.
+     the sheet. For a big sheet, use `src/RimMandrake/Utils/picture_judge.py` (Gemini, then Claude; never Codex).
    - Ask four questions about each row:
      - Does the row render?
      - Is the picture recognisable as what it is?

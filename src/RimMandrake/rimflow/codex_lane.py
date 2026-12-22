@@ -124,8 +124,9 @@ GEMINI_JOB_GIB = 2.0
 GEMINI_LOW_AVAILABLE_GIB = 16.3
 GEMINI_KINDS = ("gemini", "gemini-review")
 # graphics keep their route (the owner's order of 2026-12-05: "Shift our codex work to Gemini work, except for graphics
-# of course"): art generation, image work, the art pipeline and its judges. A path or a word of the art pipeline in the
-# ticket's check (never its title: graphics() says why).
+# of course"): art generation and image work. A picture path or word in the ticket's check (never its title: graphics()
+# says why). A judge of pictures and the code of the art pipeline make no picture; PROGRAM_RX takes programs out first.
+PROGRAM_RX = re.compile(r"\S+\.(?:py|sh)\b")
 GRAPHICS_RX = re.compile(r"(?:^|[\s/_.:-])(?:art(?:pipe|_eval|board|_[a-z]+)?|sprites?|textures?|images?|imagegen|"
                          r"pictures?|graphics?|canon_check|prereview)(?=[\s/_.:-]|$)", re.I)
 GEMINI_REVIEW_BRIEF = """
@@ -243,9 +244,9 @@ def share(adv, label="Codex"):
 
 
 def read_advice(kind=None):
-    """codex_advice.advice() for a job of `kind` (default: the plain leave line, asked for art, which a Codex stop never holds)."""
+    """codex_advice.advice() for an agent job of `kind` (default: the plain leave line, asked for art, which a Codex stop never holds)."""
     import codex_advice
-    return codex_advice.advice(kind=kind or "art")
+    return codex_advice.advice(kind=kind or "art", door="agent")
 
 
 def item_kind(item):
@@ -896,16 +897,23 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
 def graphics(item):
     """-> True for graphics work, which keeps its route and never goes to Gemini first and is reserved to Codex: a picture
     product or an image-generation title (picture_product), the art group (list_home.is_art_work), an art home
-    (game:art-*), or an art-pipeline path or word in its check. A word in the TITLE is not enough: the title of a
+    (game:art-*), or a picture path or word in its check. A ticket whose title or id asks for a judgement and for no
+    picture (codex_art_only.judging), or whose check names only a program of the art pipeline (a .py file), makes no
+    picture: it is not graphics (his order of 2026-12-22, S20261222T175228Z-733c: "PleasE ONLY use Codex for art, ok?").
+    A word in the TITLE is not enough: the title of a
     control-store ticket that names the key `art_eval.regen_rounds_before_escalate` or the role "art image call" made
     the router refuse it for ever (2026-12-10: two tickets ordered to Claude waited 2 hours, reservation graphics ->
     codex). The danger a title word would guard, a picture made by a provider the owner did not reserve it to, is
     guarded by picture_product (title verbs that draw) and by the ticket's home and group."""
     from list_home import is_art_work
 
+    from codex_art_only import judging
+
     it = item or {}
+    if judging(it.get("title")) or judging(it.get("item") or it.get("id")):
+        return False
     return bool(picture_product(it) or is_art_work(it) or str(it.get("home") or "").startswith("game:art")
-                or GRAPHICS_RX.search(str(it.get("effect") or "")))
+                or GRAPHICS_RX.search(PROGRAM_RX.sub(" ", str(it.get("effect") or ""))))
 
 
 def picture_product(item):
@@ -3033,7 +3041,7 @@ def gate(kind=None):
     cannot be read sends nothing here (exit 2): the lane is a bulk sender, and a blind meter could spend his share.
     kind: the job's kind (item_kind): a Codex stop that spares art only refuses any other (exit 4)."""
     import codex_advice
-    adv = codex_advice.advice(kind=kind) if kind else codex_advice.advice()
+    adv = codex_advice.advice(kind=kind, door="agent") if kind else codex_advice.advice()
     if adv["state"] == "OK":
         return 0
     if adv["state"] in ("LINE", "STOP"):

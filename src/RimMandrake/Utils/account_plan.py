@@ -2157,8 +2157,9 @@ def can_use(plan, f, a, carried=False):
     return NO, "NO: %s has %s%% left, at or under its %s%% line%s" % (a, g(r["left"]), g(rl["line"]), tail)
 
 
-def codex_stop_answer(a, kind=None):
-    """-> (NO, one line) when a Temporary Stop holds Codex for a job of `kind` (default $RM_CODEX_KIND, else `other`), else
+def codex_stop_answer(a, kind=None, door="ask"):
+    """-> (NO, one line) when a Temporary Stop holds Codex for a job of `kind` (default $RM_CODEX_KIND, else `other`) through
+    `door` (codex_art_only.DOORS), else
     None. His order of 2026-12-20 (S20261221T065703Z-a67b): Codex is for art generation only; the stop is `pipe off all
     --provider codex --except-kind art` and rimflow/codex_art_only.py reads it. Every program that asks whether a job
     may go to Codex asks here, so a route that would have picked Codex reads NO and picks another provider."""
@@ -2168,17 +2169,18 @@ def codex_stop_answer(a, kind=None):
     if rf not in sys.path:
         sys.path.insert(0, rf)
     import codex_art_only
-    held = codex_art_only.refusal(kind)
+    held = codex_art_only.refusal(kind, door=door)
     return (NO, "NO: " + held) if held else None
 
 
-def meter_answer(a, now=None, slow=False, points=None, plan=None, kind=None):
+def meter_answer(a, now=None, slow=False, points=None, plan=None, kind=None, door="ask", stop=True):
     """`./acct can-use <a meter account>` for a program (Codex's door, the allocator's advice line). -> (OK | NO |
     COULD_NOT_LOOK, one line). slow: read the meter now (about 2 s); else the last timed pass's reading, which is could
     not look once it is older than NOTICE_FRESH_S. points: Codex's meter as its caller just read it
-    (agent_runner.quota_gate), judged as given. No plan file is could not look: a caller then sends its job."""
+    (agent_runner.quota_gate), judged as given. No plan file is could not look: a caller then sends its job.
+    kind, door: the Codex job (codex_stop_answer). stop=False: the leave line only, for a caller that asks the stop itself."""
     now = clock() if now is None else now
-    held = codex_stop_answer(a, kind)
+    held = codex_stop_answer(a, kind, door) if stop else None
     if held:
         return held
     if plan is None:
@@ -3764,7 +3766,8 @@ def parser():
     p.add_argument("account", nargs="?")
     p.add_argument("--carried", action="store_true", help="the run is a continuation of a live run")
     p.add_argument("--kind", choices=("art", "design", "pipeline", "other"),
-                   help="the kind of job, for a Temporary Stop that holds Codex for some kinds only (default other)")
+                   help="the kind of job, for a Temporary Stop that holds Codex for some kinds only (default other); art: "
+                        "it makes or changes a picture, never a judgement of one")
     p = sub.add_parser("account", parents=[who], help="add a meter account (a pool our work spends, paced by its "
                        "leave line); Claude accounts come from the account switcher")
     p.add_argument("act", choices=("add", "lend", "unlend"), help="add a meter account; lend|unlend: mark an account "
@@ -3967,7 +3970,10 @@ def run(argv) -> int:
         return rc
     if a.cmd == "can-use":
         if dig(plan, "accounts.%s.kind" % a.account) == "meter":
-            rc, text = meter_answer(a.account, now=now, slow=True, plan=plan, kind=a.kind)
+            rc, text = meter_answer(a.account, now=now, slow=True, plan=plan, kind=a.kind,
+                                    door="image" if a.kind == "art" else "ask")
+            if a.account == "codex" and a.kind == "art":
+                text += " (for a job that makes or changes a picture; a question about a picture goes to picture_judge.py)"
         else:
             rc, text = can_use(plan, gather(now), a.account, a.carried)
         print(text)

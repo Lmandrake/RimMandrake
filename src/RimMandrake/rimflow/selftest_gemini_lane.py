@@ -835,8 +835,6 @@ def t_graphics_keep_their_route():
     import codex_lane as CL
     art = {"G1": _item(group="art", home="game:art-canon"),
            "G2": _item(home="game:art-canon"),
-           "G3": _item(effect="cmd:python3 src/RimMandrake/Utils/selftest_art_checks.py"),
-           "G4": _item(effect="cmd:python3 src/RimMandrake/Utils/artpipe/selftest_art_install_dryrun.py"),
            "G5": _item(title="Redraw the sprites of the tank"),
            "G6": _item(product="sprite")}
     rd = _tick(art, _Tick())
@@ -846,6 +844,10 @@ def t_graphics_keep_their_route():
     for plain in (_item(), _item(effect="cmd:python3 src/RimMandrake/rimflow/selftest_start_check.py"),
                   _item(effect="cmd:python3 src/RimMandrake/rimflow/selftest_artifact.py"),
                   _item(title="Restart the partial startup tool"),
+                  # a program of the art pipeline in the CHECK is code, and a judgement of pictures makes none
+                  _item(effect="cmd:python3 src/RimMandrake/Utils/selftest_art_checks.py"),
+                  _item(effect="cmd:python3 src/RimMandrake/Utils/artpipe/selftest_art_install_dryrun.py"),
+                  _item(title="Grade the sprites of the tank"),
                   # a word of the art pipeline in the TITLE of control-store work does not make a picture
                   _item(title="Wire art_eval.regen_rounds_before_escalate to its reader"),
                   _item(title="Hold the art image call model in the store")):

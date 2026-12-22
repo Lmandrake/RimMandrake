@@ -11,7 +11,7 @@ reads that copy through ART_EVAL_REFS. `incumbent`
 names the live references/ directory.
 
     python3 race.py run   --race <tag> --rows <rows.jsonl>... --variant incumbent --variant <name>=<dir> \
-                          [--family opus|gpt] [--shards 3] [--budget 540]
+                          [--family opus|gemini] [--shards 3] [--budget 540]
     python3 race.py score --race <tag> --rows <rows.jsonl>...         # the comparison table (markdown)
 
 `run` is resumable: each (variant, family, shard) is one runner run id `race_<tag>_<variant>_<family>_s<k>`; a
@@ -20,8 +20,10 @@ redone next call). Rows are regression rows: {"pilot": "DEF:LETTER[:LIVING]"} or
 "expect": ACCEPT|NOT_ACCEPT. A race judges each picture on its own: a catch's `depends_on` is dropped (the living
 animal's verdict is code, not prompt), and the regen prompt-edit call is skipped (a deterministic stand-in).
 
-`--family gpt` runs the first pass on GPT (gpt_consult.py, images attached) with the same prompt files, so the same
-variant can be compared across model families. Everything is a --test run: no rounds, no delegated verdicts, no jobs.
+`--family gemini` runs the first pass on the second judge (picture_judge.py: Gemini while it has room, else Claude; the
+record's models name who answered) with the same prompt files, so the same variant can be compared across model families.
+Runs of family `gpt` are older races, asked of GPT through Codex, which only draws since 2026-12-22.
+Everything is a --test run: no rounds, no delegated verdicts, no jobs.
 """
 from __future__ import annotations
 
@@ -99,7 +101,8 @@ def attached_note(imgs: list) -> str:
 
 
 def gpt_first_pass(R, prompt: str, card_dir: Path):
-    """The GPT family's stand-in for the Opus first pass. capped_images tiles sets and refuses, never truncates; a
+    """The other family's stand-in for the Opus first pass (picture_judge.py). capped_images tiles sets and refuses, never
+    truncates; a
     refusal (ImageCapError) is returned as an error meta, so ask_validated makes it this row's HOLD_ERROR instead of
     an exception that kills the whole shard."""
     try:
@@ -107,7 +110,7 @@ def gpt_first_pass(R, prompt: str, card_dir: Path):
     except R.ImageCapError as e:
         return "", {"error": f"gpt first pass: {e}", "models_reported": []}
     work = card_dir / "gpt_first"; work.mkdir(exist_ok=True)
-    text, meta = R.call_gpt(attached_note(imgs) + prompt, imgs, work)
+    text, meta = R.call_judge(attached_note(imgs) + prompt, imgs, work)
     meta["models_reported"] = [meta.get("model_reported")]
     return text, meta
 
@@ -126,7 +129,7 @@ def worker(race: str, variant: str, family: str, k: int, shards: int, rows_paths
         def regen(self, prompt, work):
             return "", {"skipped": "race: regen prompt edit not called"}
 
-        if family == "gpt":
+        if family == "gemini":
             def opus(self, prompt, card_dir):
                 return gpt_first_pass(R, prompt, card_dir)
 
@@ -232,7 +235,7 @@ def replay_worker(src_races: str, src_variant: str, out_race: str, name: str, k:
                 gp = R.gpt_prompt(card, tpl, items, policy, card_dir, concerns, attached)
                 work = card_dir / f"gpt_replay_{out_race}_{name}"; work.mkdir(exist_ok=True)
                 greply, graws, gmetas, gerr = R.ask_validated(
-                    lambda extra: R.call_gpt(gp + (("\n\n# Your previous reply was rejected\n\n" + extra) if extra else ""),
+                    lambda extra: R.call_judge(gp + (("\n\n# Your previous reply was rejected\n\n" + extra) if extra else ""),
                                              attached, work),
                     lambda r: P.validate_gpt(r, concerns), "{err}. Return the JSON object exactly as specified.")
                 rec["models"]["gpt"] = gmetas
@@ -396,7 +399,7 @@ def main(argv=None):
     r.add_argument("--race", required=True)
     r.add_argument("--rows", nargs="+", required=True)
     r.add_argument("--variant", action="append", required=True, help="incumbent | name=<overlay dir of changed references/ files>")
-    r.add_argument("--family", choices=("opus", "gpt"), default="opus")
+    r.add_argument("--family", choices=("opus", "gemini"), default="opus")
     r.add_argument("--shards", type=int, default=3)
     r.add_argument("--budget", type=int, default=540, help="seconds before busy shards are killed (resumable)")
     rp = sub.add_parser("replay-gpt", help="re-ask only the GPT stage (variant gpt prompt) on recorded Opus passes")

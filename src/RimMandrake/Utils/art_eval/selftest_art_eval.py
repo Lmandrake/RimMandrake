@@ -218,7 +218,7 @@ def cap_checks():
         def fake_gpt(p, imgs, work):
             sent.update(p=p, imgs=[Path(i).name for i in imgs])
             return "{}", {"model_reported": "stub"}
-        stub = types.SimpleNamespace(ImageCapError=runner.ImageCapError, call_gpt=fake_gpt,
+        stub = types.SimpleNamespace(ImageCapError=runner.ImageCapError, call_judge=fake_gpt,
                                      capped_images=lambda c, d: runner.capped_images(many, d))
         try:
             _, meta = race.gpt_first_pass(stub, "TASK", td / "card")
@@ -317,7 +317,7 @@ def race_replay_checks():
 
         with patch.object(race, "STATE", state_dir), patch.object(RN, "STATE", state_dir), \
                 patch.object(RN, "storage_root", return_value=work_root), \
-                patch.object(RN, "call_gpt", side_effect=fake_call_gpt):
+                patch.object(RN, "call_judge", side_effect=fake_call_gpt):
             RN.run([s], race.run_id("src", "incumbent", "opus", 0), rev=WeakMock(), test=True,
                    work_root=work_root / "runs", state_root=state_dir / "runs")
             with contextlib.redirect_stderr(io.StringIO()):

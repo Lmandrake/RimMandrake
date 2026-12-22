@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_picture_judge.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/picture_judge.py",
+    "src/RimMandrake/Utils/artpipe/canon_check.py",
+    "src/RimMandrake/Utils/art_eval/runner.py"
+  ]
+}
