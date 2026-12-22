@@ -12,6 +12,7 @@ Scratch vaults, a scratch ~/.claude and a fake claude only: it never reads the l
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -95,6 +96,61 @@ def test_auth_reads_the_login():
     world("lukas")
     out, rc = run_shim("auth", "status")
     check("auth-reads-the-login", out == "dir= args=auth status", out)
+    out_v, rc_v = run_shim("--version")
+    check("version-reads-the-login", rc_v == 0 and out_v == "dir= args=--version", (rc_v, out_v))
+
+
+def test_fallback_finds_claude_without_rm_real_claude():
+    """Without RM_REAL_CLAUDE and with PATH excluding ~/.local/bin, claude_routed.sh resolves $HOME/.local/bin/claude."""
+    world("lukas")
+    local_claude = HOME.parent / ".local" / "bin" / "claude"
+    local_claude.parent.mkdir(parents=True, exist_ok=True)
+    local_claude.write_text('#!/usr/bin/env bash\necho "dir=${CLAUDE_CONFIG_DIR:-} args=$*"\n')
+    local_claude.chmod(0o755)
+    env = dict(HOME=str(HOME.parent), PATH="/usr/bin:/bin",
+               RM_ACCOUNT_ROUTE_FILE=str(TMP / "route.json"), RM_ACCOUNTS_DIR=str(ACC),
+               RM_CLAUDE_HOME=str(HOME), RM_CLAUDE_JSON=str(HOME.parent / ".claude.json"))
+    r = subprocess.run([str(SHIM), "-p", "hi"], capture_output=True, text=True, env=env, timeout=60)
+    check("fallback-finds-local-bin-claude",
+          r.returncode == 0 and r.stdout.strip() == "dir=%s args=-p hi" % (ACC / "lukas"),
+          (r.returncode, r.stdout, r.stderr))
+
+
+def test_control_agent_drill_puts_real_claude_on_unit_path():
+    """control_agent_drill.launch() runs claude_bounded.sh (which sources claude_routed.sh), so the unit's PATH must
+    include the real claude binary's directory (~/.local/bin when not on PATH), not Utils/."""
+    fake_home = TMP / "drill_home"
+    local_bin = fake_home / ".local" / "bin"
+    local_bin.mkdir(parents=True, exist_ok=True)
+    fake_claude = local_bin / "claude"
+    fake_claude.write_text("#!/bin/sh\necho ok\n")
+    fake_claude.chmod(0o755)
+    probe = (
+        "import os, shutil, sys, types\n"
+        "sys.path.insert(0, %r)\n"
+        "import control_agent_drill as D\n"
+        "seen = []\n"
+        "def fake_launch(argv, spec, **kw):\n"
+        "    seen.append(argv)\n"
+        "    return types.SimpleNamespace(returncode=0, refused=False, why='', stderr='')\n"
+        "D.C.launch_unit = fake_launch\n"
+        "D.state = lambda u: 'started'\n"
+        "try:\n"
+        "    D.launch('easy', hooked=False)\n"
+        "finally:\n"
+        "    shutil.rmtree(D.TMP, ignore_errors=True)\n"
+        "for i, a in enumerate(seen[0]):\n"
+        "    if a == '--setenv' and seen[0][i + 1].startswith('PATH='):\n"
+        "        print(seen[0][i + 1][5:])\n"
+        "        break\n"
+    ) % str(REPO / "src" / "RimMandrake" / "rimflow")
+    env = dict(os.environ, HOME=str(fake_home), PATH="/usr/bin:/bin")
+    r = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, env=env, timeout=60)
+    unit_path = r.stdout.strip()
+    found = shutil.which("claude", path=unit_path) if unit_path else None
+    check("control-agent-drill-puts-real-claude-on-unit-path",
+          r.returncode == 0 and found == str(fake_claude),
+          (r.returncode, found, unit_path, r.stderr.strip()))
 
 
 def test_claude_bounded_routes_by_the_same_glue():
@@ -107,8 +163,8 @@ def test_claude_bounded_routes_by_the_same_glue():
 # Lines that name the claude program but launch no model: each names why it needs no route.
 NOT_A_LAUNCH = {      # file -> (why, substrings of its lines that launch no model)
     "src/RimMandrake/rimflow/run_host.py": ("claude --version only (the host facts)", ("--version",)),
-    "src/RimMandrake/rimflow/control_agent_drill.py": ("the check that a claude exists before the drill",
-                                                       ("exists(", "no claude binary")),
+    "src/RimMandrake/rimflow/control_agent_drill.py": ("preflight existence check and unit PATH for claude_bounded.sh",
+                                                       ("exists(", "no claude binary", "claude_bin = ")),
     "src/RimMandrake/rimflow/detached_helper.py": ("claude_bin() itself, the binary's place", ("RM_DISPATCHER_CLAUDE",)),
     "src/RimMandrake/rimflow/dispatcher.py": ("claude_exe(), the binary's place for its unit PATH and its probe",
                                               ("RM_DISPATCHER_CLAUDE",)),

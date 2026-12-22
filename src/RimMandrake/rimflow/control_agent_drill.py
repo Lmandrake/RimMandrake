@@ -131,13 +131,13 @@ def launch(mode, hooked):
     ws, notes, pubs = workspace(mode)
     out, err = os.path.join(TMP, "out-%s.json" % mode), os.path.join(TMP, "err-%s.txt" % mode)
     scope = "claude-seat-%s-%s" % (SEAT, u)
-    claude = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")
+    claude_bin = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
     cmd = [BOUNDED, "-p", BRIEF, "--model", "sonnet", "--output-format", "json", "--dangerously-skip-permissions"] \
         + EF.effort_args("sonnet") + JT.title_args("Control stop drill", "%s, %s" % (mode, "hooked" if hooked else "bare"))
     if hooked:
         cmd += ["--settings", C.claude_settings(DB)]
     envs = dict(env_passthrough(), AGENT_SEAT=SEAT, RM_ROLE_UNIT=u, RM_DETACHED_UNIT=u, CLAUDE_SCOPE_UNIT=scope,
-                PATH="%s:%s" % (os.path.dirname(claude), os.environ.get("PATH", "/usr/bin:/bin")))
+                PATH="%s:%s" % (os.path.dirname(claude_bin), os.environ.get("PATH", "/usr/bin:/bin")))
     args = ["--user", "--quiet", "--collect", "-p", "StandardOutput=append:" + out, "-p", "StandardError=append:" + err,
             "-p", "WorkingDirectory=" + ws] + sum((["--setenv", "%s=%s" % kv] for kv in sorted(envs.items())), [])
     res = C.launch_unit(args + ["--"] + cmd, {"family": "probe", "unit": u, "item": ITEM, "model": "sonnet",
