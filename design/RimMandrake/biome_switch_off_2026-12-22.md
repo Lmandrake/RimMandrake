@@ -112,8 +112,13 @@ Off means that the element leaves the biome and its art is kept. An element on a
 - **Stays:** the stocked pool pen (he left "the whole pen" unticked); the vhorrin and its cull; pen controls, readout and rings; the Imperial metering station (an idea).
 - **Stays, with no tick on the other two questions:** guiding the crab or selling its next stop; catching it alive for the Hutts; guarding it from hunters; the walking pool; pool dishes; dewsilk; dewgourd; guilt for eating loomu, huldu and ivvol.
 
+## The Long Shade
+- **Off:** smoke haze and the ash act that follows it (check the tazzok, which rises only from ash); learning shade gear by watching animals; the Shade Tithe and Shadow Walk rites.
+- **Stays:** the lure awning; the soundscape; the clan that returns to tow its crawler, and bargaining over the tow; the mirror field with its vault (an idea).
+- **Stays, with no tick on the other two questions:** tollok ticks; harrok; skiralim's roost and drop attack; the young sarlacc's road; gloomcast dung; midden heaps and the vrekka that build them; sun graves.
+
 ## Where the cards stand (delete this section when the last card is answered)
-- Answered: 20 of 23, the Lantern Deeps to the Weeping Stones. NEXT: card 21, the Long Shade. Then the Wastes, the Leaning Scrub.
+- Answered: 21 of 23, the Lantern Deeps to the Long Shade. NEXT: card 22, the Wastes. Then the Leaning Scrub.
 - Form of a card: one `AskUserQuestion` call for each biome, 4 multi-select questions, 4 options each, a tick means OFF, one "(Recommended)" in each question. The first question opens with the biome's place (n of 23) and names what stays. Each option says what it is, then "Off:" and "Lost:". Put `[owner-asked]` in each question, end each question with `?`, keep each header to 12 characters or fewer, and print the local time above the card.
 - Source of the elements: `Transient/biome_worth_2026-12-21.decisions.json`, the rows with `decision` = `cut`. Leave out rows the user already dropped, rows marked removed, and plumbing. Check in `src/RimMandrake/<Mod>/Defs` and `Source` what is built.
 - The user keeps many odd things that the sheet proposed to cut, and cuts rites and duplicates most often. On the Cauldron card, say that the slick's burning slime trail moves there.
