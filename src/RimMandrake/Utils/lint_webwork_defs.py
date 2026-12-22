@@ -2,14 +2,13 @@
 """Offline lint of Webwork (mandrake.rm.webwork): the generic mod lint (lint_mod_defs.py) plus data checks the generic lint cannot see:
 
   ww-urraveth-layout  the seven-piece skeleton: every Layout def exists, each footprint (XML <size>) sits inside the 15 x 9 site, no two
-                      overlap, the chapters are exactly the kernel's ChapterOrder, one skull holds the highest rank, every piece of rank > 0
-                      has a strictly lower-rank NEIGHBOUR (the kernel's adjacency) or losing the pieces below it can never load it, the
-                      graph is connected, tickerType is Rare (StepLoad runs from TickRare), and the fuzz's copy of the layout equals the mod's
+                      overlap, the body is connected, and every piece is a plain Building that never ticks (scenery and shelter)
+  ww-webfall          webfall is there to look at: it changes nobody's aim
   ww-settings         every slider's shipped default lies inside the slider range; the ranges cannot drive the kernel out of domain
-                      (warning window above one rare tick, relay multiplier above the kernel floor, chance 0..1)
+                      (relay multiplier above the kernel floor, chance 0..1)
   ww-lance            the traction lance's tether ladder cloth < devilstrand < thrixweave on range / strength / reel and the reverse on snap,
-                      the rigging fuel filter equals the fabrics the ladder names, stuff categories, the research that unlocks it, the gutter
-                      junction that grants that research, and the extension fields exist on the CreatureBehaviors class
+                      the rigging fuel filter equals the fabrics the ladder names, stuff categories, the research that unlocks it (an
+                      ordinary bench project), and the extension fields exist on the CreatureBehaviors class
   ww-nest             nest GenStep constants name defs that exist, the relay comp sits on the wall with the ruled 20~30 day range and a mother
                       race that exists, the GenStepDefs order the nest (324) before the skeleton (325) and both are added to the map generator
   ww-economy          the thrixweave neighbours: this mod relabels Hyperweave and no other mod relabels it a second time, and no def outside
@@ -68,7 +67,7 @@ def main(argv):
     remains = read(os.path.join(src, "RM_UrravethRemains.cs"))
     settings = read(os.path.join(src, "RM_WebworkMod.cs"))
     defs = os.path.join(mod, "Defs")
-    n = {"pieces": 0, "sliders": 0, "factors": 0, "neighbours": 0}
+    n = {"pieces": 0, "sliders": 0, "factors": 0}
 
     # ---- the skeleton ----
     layout = [(m.group(1), int(m.group(2)), int(m.group(3))) for m in re.finditer(r'\("(RM_Urraveth_\w+)", (\d+), (\d+)\)', remains)]
@@ -79,61 +78,34 @@ def main(argv):
         dn = td.findtext("defName")
         if not dn:
             continue
-        ext = td.find("modExtensions/li")
         sz = re.match(r"\((\d+),\s*(\d+)\)", td.findtext("size") or "")
-        xml[dn] = dict(size=(int(sz.group(1)), int(sz.group(2))) if sz else None,
-                       rank=int(ext.findtext("supportRank")) if ext is not None and ext.findtext("supportRank") else None,
-                       cap=float(ext.findtext("loadCapacity")) if ext is not None and ext.findtext("loadCapacity") else None,
-                       chapter=ext.findtext("chapter") if ext is not None else None,
-                       skull=(ext.findtext("isSkull") == "true") if ext is not None else False,
-                       examine=int(ext.findtext("examineTicks")) if ext is not None and ext.findtext("examineTicks") else 3000)
+        xml[dn] = (int(sz.group(1)), int(sz.group(2))) if sz else None
+        if td.findtext("thingClass") not in (None, "Building") or td.find("comps") is not None or td.find("modExtensions") is not None:
+            E("ww-urraveth-layout", f"{dn} is more than a plain Building: the bones are scenery and shelter (the user, 2026-12-22)")
     base = next((td for td in root.iter("ThingDef") if td.get("Name") == "RM_UrravethPieceBase"), None)
-    if base is None or base.findtext("tickerType") != "Rare":
-        E("ww-urraveth-layout", "RM_UrravethPieceBase is not tickerType Rare: StepLoad runs from TickRare, so the bones would never creak")
-    if "public override void TickRare()" not in remains:
-        E("ww-urraveth-layout", "RM_Building_UrravethPiece no longer overrides TickRare")
+    if base is None or base.findtext("thingClass") != "Building" or base.findtext("tickerType") != "Never":
+        E("ww-urraveth-layout", "RM_UrravethPieceBase is not a plain Building that never ticks")
     if not layout or not sw:
         print("LINT UNMEASURED: urraveth Layout / site size not parsed from RM_UrravethRemains.cs")
         return 2
     SW, SH = int(sw.group(1)), int(sw.group(2))
     rects, rows = [], []
     for name, x, z in layout:
-        d = xml.get(name)
-        if d is None or d["size"] is None or d["rank"] is None or d["cap"] is None:
-            E("ww-urraveth-layout", f"Layout names {name} but RM_Urraveth_Remains.xml has no complete def (size / supportRank / loadCapacity) for it")
+        size = xml.get(name)
+        if size is None:
+            E("ww-urraveth-layout", f"Layout names {name} but RM_Urraveth_Remains.xml has no def with a size for it")
             continue
         n["pieces"] += 1
-        w, h = d["size"]
+        w, h = size
         if x < 0 or z < 0 or x + w > SW or z + h > SH:
             E("ww-urraveth-layout", f"{name} at ({x},{z}) size {w}x{h} leaves the {SW}x{SH} site")
         rects.append((x, z, x + w - 1, z + h - 1))
-        rows.append((name, d))
-        if d["cap"] <= 0:
-            E("ww-urraveth-layout", f"{name} loadCapacity {d['cap']} <= 0: it is overloaded the moment it is placed")
-        if d["examine"] < 60:
-            W("ww-urraveth-layout", f"{name} examineTicks {d['examine']} below the kernel floor of 60")
+        rows.append(name)
     for i in range(len(rects)):
         for j in range(i + 1, len(rects)):
             a, b = rects[i], rects[j]
             if not (b[0] > a[2] or b[2] < a[0] or b[1] > a[3] or b[3] < a[1]):
-                E("ww-urraveth-layout", f"{rows[i][0]}#{i} and {rows[j][0]}#{j} overlap")
-    skulls = [i for i, (_nm, d) in enumerate(rows) if d["skull"]]
-    if len(skulls) != 1:
-        E("ww-urraveth-layout", f"{len(skulls)} skulls in the layout (exactly one holds the last wrapping)")
-    elif rows[skulls[0]][1]["rank"] != max(d["rank"] for _n, d in rows):
-        E("ww-urraveth-layout", "the skull is not the highest-ranked piece")
-    order = re.search(r"ChapterOrder = \{([^}]*)\}", kernel)
-    chapters = re.findall(r'"(\w+)"', order.group(1)) if order else []
-    have = sorted(set(d["chapter"] for _n, d in rows))
-    if sorted(chapters) != have or len(chapters) != 4:
-        E("ww-urraveth-layout", f"the kernel's ChapterOrder {chapters} is not the set of chapters the pieces carry {have}")
-    for i, (name, d) in enumerate(rows):
-        if d["rank"] == 0:
-            continue
-        lower = [rows[j][0] for j in range(len(rows)) if j != i and rows[j][1]["rank"] < d["rank"] and adjacent(rects[i], rects[j])]
-        n["neighbours"] += len(lower)
-        if not lower:
-            E("ww-urraveth-layout", f"{name}#{i} (rank {d['rank']}) touches no piece of lower rank: nothing below it can ever load it")
+                E("ww-urraveth-layout", f"{rows[i]}#{i} and {rows[j]}#{j} overlap")
     seen, stack = {0}, [0]
     while stack and rects:
         i = stack.pop()
@@ -143,17 +115,9 @@ def main(argv):
                 stack.append(j)
     if rects and len(seen) != len(rects):
         E("ww-urraveth-layout", f"the skeleton is not connected: {len(seen)} of {len(rects)} pieces reachable by adjacency")
-    fz = os.path.join(src, "SelfTest", "WebworkFuzz.cs")
-    if os.path.exists(fz):
-        frows = [(m.group(1), m.group(2), m.group(3) == "true", int(m.group(4)), float(m.group(5)), int(m.group(6)), int(m.group(7)), int(m.group(8)), int(m.group(9)))
-                 for m in re.finditer(r'\("(\w+)", "(\w+)", (true|false), (\d+), ([0-9.]+)f, (\d+), (\d+), (\d+), (\d+)\)', read(fz))]
-        want = []
-        for (name, x, z), (_n, d) in zip(layout, rows):
-            want.append((name.replace("RM_Urraveth_", ""), d["chapter"], d["skull"], d["rank"], d["cap"], x, z, d["size"][0], d["size"][1]))
-        if frows != want:
-            E("ww-urraveth-layout", "the fuzz's copy of the layout differs from the mod's (Layout + XML): " + str([r for r in frows if r not in want][:2]))
-    if "HeavyDamageFraction = RM_UrravethKernel.HeavyDamageFraction" not in remains:
-        E("ww-urraveth-layout", "RM_Urraveth.HeavyDamageFraction is no longer an alias of the kernel's")
+    wf = xml_root(os.path.join(defs, "WeatherDefs", "RM_Webfall.xml")).find("WeatherDef")
+    if float(wf.findtext("accuracyMultiplier") or 1) != 1:
+        E("ww-webfall", "webfall changes shooting accuracy: it is only there to look at (the user, 2026-12-22)")
 
     # ---- settings ranges ----
     fields = dict((m.group(1), float(m.group(2))) for m in re.finditer(r"public static (?:float|int) (\w+) = ([0-9.]+)f?;", settings))
@@ -167,8 +131,6 @@ def main(argv):
     if not sl:
         print("LINT UNMEASURED: no Mod Settings sliders parsed from RM_WebworkMod.cs")
         return 2
-    if "urravethWarningHours" in sl and sl["urravethWarningHours"][0] * 2500 < 250:
-        E("ww-settings", "the shortest creak warning is below one rare tick")
     if "eggRelayIntervalMultiplier" in sl and sl["eggRelayIntervalMultiplier"][0] < 0.01:
         E("ww-settings", "the relay multiplier slider can go below the kernel's 0.01 floor")
     if "urravethSiteChance" in sl and not (sl["urravethSiteChance"][0] >= 0 and sl["urravethSiteChance"][1] <= 1):
@@ -202,15 +164,8 @@ def main(argv):
     rproj = xml_root(os.path.join(defs, "ResearchProjectDefs", "RM_Research_TractionLance.xml")).find("ResearchProjectDef")
     if res != [rproj.findtext("defName")]:
         E("ww-lance", f"researchPrerequisites {res} is not the shipped project {rproj.findtext('defName')}")
-    req = [e.text for e in rproj.findall("requiredAnalyzed/li")]
-    gj = xml_root(os.path.join(defs, "ThingDefs_Items", "RM_GutterJunction.xml")).find("ThingDef")
-    if req != [gj.findtext("defName")]:
-        E("ww-lance", f"the research needs {req} analysed but the junction def is {gj.findtext('defName')}")
-    grants = [e.text for e in gj.findall(".//grantsResearch/li")]
-    if rproj.findtext("defName") not in grants:
-        E("ww-lance", "studying the gutter junction does not grant the traction lance research (it would stay locked)")
-    if gj.findtext("stackLimit") != "1":
-        E("ww-lance", "the gutter junction stacks: an analyzable item must be single")
+    if rproj.find("requiredAnalyzed") is not None or not float(rproj.findtext("baseCost") or 0) > 0:
+        E("ww-lance", "the lance's research is not an ordinary bench project (nothing on a Webwork map can be studied for it)")
     cb = os.path.join(SRC, "RimMandrake", "CreatureBehaviors", "Source")
     ext_src = ""
     for p in glob.glob(os.path.join(cb, "**", "*.cs"), recursive=True):
@@ -223,17 +178,6 @@ def main(argv):
     for ch in lance.find("modExtensions/li"):
         if ch.tag not in ("factors",) and not re.search(r"public \w+ " + ch.tag + r"\b", ext_src):
             E("ww-lance", f"the lance sets <{ch.tag}> but RM_TetherStuffExtension has no such field")
-    ids = set(re.findall(r"<analysisID>(\d+)</analysisID>", read(os.path.join(defs, "ThingDefs_Items", "RM_GutterJunction.xml"))))
-    for p in glob.glob(os.path.join(SRC, "*", "*", "Defs", "**", "*.xml"), recursive=True):
-        if os.path.abspath(p).startswith(os.path.abspath(os.path.join(defs, "ThingDefs_Items", "RM_GutterJunction.xml"))):
-            continue
-        try:
-            t = read(p)
-        except OSError:
-            continue
-        for i in ids:
-            if f"<analysisID>{i}</analysisID>" in t and os.path.basename(p) != "RM_GutterJunction.xml":
-                E("ww-lance", f"analysisID {i} is reused by {os.path.relpath(p, SRC)}")
 
     # ---- the nest ----
     nestsrc = read(os.path.join(src, "RM_GenStep_WebworkNest.cs"))
@@ -330,21 +274,21 @@ def main(argv):
             print(l)
     for l in errs:
         print(l)
-    print(f"webwork lint (data): {n['pieces']} skeleton pieces ({n['neighbours']} support links), {n['sliders']} slider ranges, "
+    print(f"webwork lint (data): {n['pieces']} skeleton pieces, {n['sliders']} slider ranges, "
           f"{n['factors']} tether factors, {len(errs)} ERROR, {len(warns)} WARN")
     return 1 if errs else 0
 
 
 PLANTS = [
-    ("hind legs back at z 1", "Source/RM_UrravethRemains.cs", '("RM_Urraveth_LimbPile", 1, 2)', '("RM_Urraveth_LimbPile", 1, 1)'),
+    ("forelegs lie apart from the body", "Source/RM_UrravethRemains.cs", '("RM_Urraveth_LimbPile", 9, 1)', '("RM_Urraveth_LimbPile", 13, 0)'),
     ("piece off the site", "Source/RM_UrravethRemains.cs", '("RM_Urraveth_Skull", 12, 4)', '("RM_Urraveth_Skull", 14, 4)'),
     ("two pieces overlap", "Source/RM_UrravethRemains.cs", '("RM_Urraveth_RibSection", 6, 3)', '("RM_Urraveth_RibSection", 5, 3)'),
-    ("pieces stop ticking", "Defs/ThingDefs_Buildings/RM_Urraveth_Remains.xml", "<tickerType>Rare</tickerType>", "<tickerType>Never</tickerType>"),
-    ("chapter order drifts", "Source/Kernel/RM_WebworkKernel.cs", '"pinned", "bound", "cut", "eaten"', '"pinned", "bound", "cut", "devoured"'),
-    ("slider default outside its range", "Source/RM_WebworkMod.cs", "urravethWarningHours = list.Slider(urravethWarningHours, 1f, 24f)", "urravethWarningHours = list.Slider(urravethWarningHours, 8f, 24f)"),
+    ("the bones tick again", "Defs/ThingDefs_Buildings/RM_Urraveth_Remains.xml", "<tickerType>Never</tickerType>", "<tickerType>Rare</tickerType>"),
+    ("webfall spoils aim again", "Defs/WeatherDefs/RM_Webfall.xml", "<windSpeedFactor>", "<accuracyMultiplier>0.85</accuracyMultiplier>\n    <windSpeedFactor>"),
+    ("slider default outside its range", "Source/RM_WebworkMod.cs", "siegeMaxDays = list.Slider(siegeMaxDays, 0.5f, 10f)", "siegeMaxDays = list.Slider(siegeMaxDays, 4f, 10f)"),
     ("tether ladder inverted", "Defs/ThingDefs_Buildings/RM_TractionLance.xml", "<strength>1.6</strength>", "<strength>0.5</strength>"),
     ("rigging accepts a fabric the ladder lacks", "Defs/ThingDefs_Buildings/RM_TractionLance.xml", "<li>DevilstrandCloth</li>\n            <li>Hyperweave</li>", "<li>DevilstrandCloth</li>\n            <li>Hyperweave</li>\n            <li>Synthread</li>"),
-    ("junction grants nothing", "Defs/ThingDefs_Items/RM_GutterJunction.xml", "<li>RM_Research_TractionLance</li>", "<li>RM_Research_Nothing</li>"),
+    ("the lance's research locked behind a study", "Defs/ResearchProjectDefs/RM_Research_TractionLance.xml", "<techLevel>", "<requiredAnalyzed><li>RM_OllathrixEgg</li></requiredAnalyzed>\n    <techLevel>"),
     ("relay range drifts", "Defs/ThingDefs_Buildings/RM_Webwork_Nest.xml", "<relayIntervalDays>20~30</relayIntervalDays>", "<relayIntervalDays>2~3</relayIntervalDays>"),
     ("skeleton generates before the nest", "Defs/MapGeneration/RM_UrravethRemains.xml", "<order>325</order>", "<order>300</order>"),
     ("skeleton step unpatched", "Patches/RM_UrravethRemains_MapGenPatch.xml", "<li>RM_UrravethRemainsScatter</li>", "<li>RM_UrravethRemainsScatterX</li>"),

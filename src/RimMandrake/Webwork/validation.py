@@ -77,7 +77,7 @@ def _base_port_findings():
     bad = []
     txt = lambda rel: re.sub(r"<!--.*?-->", "", _read(rel), flags=re.S)
     st = txt(os.path.join("Defs", "ThingDefs_Buildings", "RM_WebworkStructures.xml"))
-    for n in ("Anchor", "Web", "Gutter"):
+    for n in ("Anchor", "Web"):
         m = re.search(r"<defName>RM_Webwork_%s</defName>(.*?)</ThingDef>" % n, st, flags=re.S)
         if not m:
             bad.append("RM_Webwork_%s not defined" % n)
@@ -86,10 +86,10 @@ def _base_port_findings():
                 bad.append("RM_Webwork_%s needs a thrixweave killedLeavings and a sense-web comp" % n)
             if "RM_CompProperties_EmergentSpawnOnDestroy" not in m.group(1):
                 bad.append("RM_Webwork_%s carries no emergent-spawn comp (a cut has no teeth)" % n)
-            if n != "Gutter" and not ("RimMandrake.Webwork.RM_CompProperties_HarvestYield" in m.group(1)
-                                      and "<yield>Hyperweave</yield>" in m.group(1)
-                                      and "<alwaysDeconstructible>true</alwaysDeconstructible>" in m.group(1)
-                                      and "<claimable>false</claimable>" in m.group(1)):
+            if not ("RimMandrake.Webwork.RM_CompProperties_HarvestYield" in m.group(1)
+                    and "<yield>Hyperweave</yield>" in m.group(1)
+                    and "<alwaysDeconstructible>true</alwaysDeconstructible>" in m.group(1)
+                    and "<claimable>false</claimable>" in m.group(1)):
                 bad.append("RM_Webwork_%s is not a colonist-harvestable node (alwaysDeconstructible, claimable false, "
                            "RM_CompProperties_HarvestYield of Hyperweave)" % n)
             if not os.path.isfile(os.path.join(HERE, "Textures", "Things", "Building", "Natural", "RM_Webwork_%s.png" % n)):
@@ -127,7 +127,7 @@ def _base_port_findings():
 
 
 def _traction_lance_findings():
-    """WEBWORK_TRACTION_LANCE_BUILD_1, offline half: one pull, two buildings, two doors, fabric tether."""
+    """WEBWORK_TRACTION_LANCE_BUILD_1, offline half: one pull, two buildings, ordinary research, fabric tether."""
     bad = []
     rm = os.path.normpath(os.path.join(HERE, ".."))
     pull_cls = "RimMandrake.CreatureBehaviors.RM_CompProperties_TetherPull"
@@ -162,12 +162,9 @@ def _traction_lance_findings():
         bad.append("sanity probe: the pull search did not find RM_CompTetherPull.cs (the check is blind)")
     if pull_sites:
         bad.append("a second pull implementation exists: %s" % sorted(pull_sites))
-    junction = _read(os.path.join("Defs", "ThingDefs_Items", "RM_GutterJunction.xml"))
-    if "RM_CompProperties_AnalyzableGrantResearch" not in junction or "RM_Research_TractionLance" not in junction:
-        bad.append("RM_GutterJunction does not grant RM_Research_TractionLance")
-    structures = _read(os.path.join("Defs", "ThingDefs_Buildings", "RM_WebworkStructures.xml"))
-    if "<specimen>RM_GutterJunction</specimen>" not in structures or "<alwaysDeconstructible>true</alwaysDeconstructible>" not in structures:
-        bad.append("RM_Webwork_Gutter cannot be cut out into an RM_GutterJunction")
+    row = ET.parse(os.path.join(HERE, "Defs", "ResearchProjectDefs", "RM_Research_TractionLance.xml")).getroot().find("ResearchProjectDef")
+    if row.find("requiredAnalyzed") is not None or not float(row.findtext("baseCost") or 0) > 0:
+        bad.append("RM_Research_TractionLance is not an ordinary bench project")
     dj_p = os.path.join(rm, "TheSump", "Defs", "ThingDefs_Items", "RM_PreservedDrawJoint.xml")
     if os.path.isfile(dj_p) and "RM_Research_TractionLance" not in open(dj_p, encoding="utf-8").read():
         bad.append("the Sump draw-joint does not grant RM_Research_TractionLance")
@@ -624,7 +621,7 @@ def _build_suite():
                 elif "StockGenerator_ThrixweaveResale" not in gens:
                     raise ExpectationFailed("Orbital_Exotic carries no StockGenerator_ThrixweaveResale: %r" % (gens,))
         with t.component("structures_resolve", beyond_toggle=True):
-            for n in ("Anchor", "Web", "Gutter"):
+            for n in ("Anchor", "Web"):
                 f = _deep(t, "ThingDef/RM_Webwork_" + n, "killedLeavings")
                 if f is not None and "Hyperweave" not in "|".join(_flat(f.get("killedLeavings"))):
                     raise ExpectationFailed("RM_Webwork_%s yields no Hyperweave on kill: %r" % (n, f.get("killedLeavings")))
@@ -830,10 +827,7 @@ def _build_suite():
 
     @suite.chain("urraveth_remains")
     def urraveth_remains(t):
-        """WEBWORK_DEAD_GIANT_BUILD_1 criteria A2, on the CURRENT map through RM_UrravethProof (static_call). Order matters:
-        site (chance 0, then 1), read one limb pile, read all, open the skull, then the load gauntlet (idle, clear, leave;
-        leave collapses the rib, so it runs last). The planet half of criterion 1 needs no check: the GenStep is a map
-        GenStep and the proof never touches Find.WorldGrid (static: RM_UrravethRemains_MapGenPatch.xml)."""
+        """The skeleton is laid at the set chance, on the CURRENT map through RM_UrravethProof (static_call)."""
         with t.component("site_chance_zero_places_none", toggle="urravethSiteChance", beyond_toggle=True):
             text = _up(t, "ProofSite", "0")
             if _live(t):
@@ -842,7 +836,7 @@ def _build_suite():
                 p = _arrow(text, "pieces")
                 if _field(text, "rolled") != "False" or not p or p[0] != p[1]:
                     raise ExpectationFailed("site chance 0 still placed remains: %s" % text)
-        with t.component("site_places_every_piece_wrapped", toggle="urravethEnabled"):
+        with t.component("site_places_every_piece", toggle="urravethEnabled"):
             text = _up(t, "ProofSite", "1")
             if _live(t):
                 if not text.startswith("SITE"):
@@ -852,50 +846,8 @@ def _build_suite():
                 p, rows = _arrow(text, "pieces"), int(_field(text, "layoutRows") or 0)
                 if _field(text, "rolled") != "True" or not p or p[1] - p[0] != rows or rows < 1:
                     raise ExpectationFailed("site chance 1 did not lay one piece per layout row: %s" % text)
-                if int(_field(text, "pieceDefs") or 0) < 5 or _field(text, "allWrapped") != "True":
-                    raise ExpectationFailed("a piece def is missing or a piece spawned unwrapped: %s" % text)
-        with t.component("reading_one_piece_cuts_its_wrapping", toggle="urravethThrixweavePerPiece", beyond_toggle=True):
-            text = _up(t, "ProofRead", "RM_Urraveth_LimbPile")
-            if _live(t):
-                if not text.startswith("READ"):
-                    _unmeasured(t, "ProofRead gave no answer: %r" % text[:160]); raise RowDone
-                if _field(text, "wrapped(RM_Urraveth_LimbPile)") != "False" or "pinned" not in (_field(text, "chapters") or ""):
-                    raise ExpectationFailed("reading a limb pile did not unwrap it or record 'pinned': %s" % text)
-                if int(_field(text, "thrixweaveNear") or 0) < int(_field(text, "perPieceSetting") or 1):
-                    raise ExpectationFailed("no thrixweave stack of the configured size beside the read piece: %s" % text)
-        with t.component("all_read_then_skull_opens_complete", beyond_toggle=True):
-            _up(t, "ProofRead", "all")
-            text = _up(t, "ProofRead", "final")
-            if _live(t):
-                if not text.startswith("READ"):
-                    _unmeasured(t, "ProofRead final gave no answer: %r" % text[:160]); raise RowDone
-                if _field(text, "chapters") != "[pinned,bound,cut,eaten]" or _field(text, "complete") != "True":
-                    raise ExpectationFailed("the reading is not complete with the four chapters in order: %s" % text)
-                if not int(_field(text, "outlineCells") or 0) > 0:
-                    raise ExpectationFailed("the urraveth outline was not drawn: %s" % text)
-        with t.component("unloaded_bones_never_creak", beyond_toggle=True):
-            text = _up(t, "ProofLoad", "0|idle")
-            if _live(t) and not (text.startswith("IDLE") and _field(text, "everCreaking") == "False"):
-                raise ExpectationFailed("an unloaded rib creaked over 60,000 ticks (or no answer): %s" % text)
-        with t.component("load_creaks_and_clearing_saves_it", toggle="urravethWarningHours", beyond_toggle=True):
-            text = _up(t, "ProofLoad", "4|clear")
-            if _live(t):
-                if "CLEAR" not in text:
-                    _unmeasured(t, "ProofLoad clear gave no CLEAR answer (mode not reached?): %r" % text[:200]); raise RowDone
-                if _field(text, "creaking") != "True" or _field(text, "ticksLeft") != _field(text, "window"):
-                    raise ExpectationFailed("four colonists on a rib did not start a full warning window: %s" % text)
-                if _field(text, "CLEAR creaking") != "False" or _field(text, "ribSpawned") != "True" or _field(text, "anyPawnHurt") != "False":
-                    raise ExpectationFailed("taking the load off did not end the creak harmlessly: %s" % text)
-        with t.component("load_left_collapses_with_rubble_and_spreads", toggle="urravethCollapseDamageMultiplier", beyond_toggle=True):
-            text = _up(t, "ProofLoad", "4|leave")
-            if _live(t):
-                if "LEAVE" not in text:
-                    _unmeasured(t, "ProofLoad leave gave no LEAVE answer: %r" % text[:200]); return
-                if _field(text, "LEAVE ribGone") != "True" or not int(_field(text, "rubbleCells") or 0) > 0 or _field(text, "pawnDamaged") != "True":
-                    raise ExpectationFailed("a rib left loaded past its window did not collapse into rubble and hurt someone: %s" % text)
-                nb = _field(text, "neighbour") or ""
-                if not nb.startswith("none") and not nb.endswith("creaking True"):
-                    raise ExpectationFailed("the piece the rib held up did not start creaking: %s" % text)
+                if int(_field(text, "pieceDefs") or 0) < 5:
+                    raise ExpectationFailed("a piece def is missing: %s" % text)
 
     def _lp(t, method, args):
         # RM_TractionLanceProof lives in mandrake.rm.creaturebehaviors (the shared pull); ProofPull takes TWO params, so its
@@ -909,8 +861,7 @@ def _build_suite():
     @suite.chain("traction_lance")
     def traction_lance(t):
         """WEBWORK_TRACTION_LANCE_BUILD_1 criteria A3 (the parts a proof exists for). RM_TractionLance is this mod's def;
-        the pull is CreatureBehaviors' RM_CompTetherPull. Not covered here: per-toggle off effects, and the junction cut
-        registering a touch in RM_MapComponent_SenseWeb."""
+        the pull is CreatureBehaviors' RM_CompTetherPull. Not covered here: per-toggle off effects."""
         def pull(t, stuff, mode):
             text = _lp(t, "ProofPull", "%s|%s" % (stuff, mode))
             if _live(t) and not text.startswith("LANCE"):
@@ -983,8 +934,6 @@ def _build_suite():
                 _unmeasured(t, "could not reset RM_Research_TractionLance to unfinished: %r" % kv); return
             if kv.get("after") != "True" or kv.get("buildable") != "True":
                 raise ExpectationFailed("studying %s did not finish RM_Research_TractionLance / make the lance buildable: %r" % (item, kv))
-        with t.component("gutter_junction_study_teaches_the_lance", beyond_toggle=True):
-            door(t, "junction", "RM_GutterJunction")
         with t.component("sump_drawjoint_study_teaches_the_lance", beyond_toggle=True):
             door(t, "drawjoint", "RM_PreservedDrawJoint (needs mandrake.rm.thesump loaded)")
 
@@ -1168,8 +1117,7 @@ def mock_harvest_fog_timeout():
 
 
 class _MockUrravethSession(_MockSession):
-    """--mock: urraveth_remains against a working mod. broken="pipe" answers ProofLoad as the pre-2026-10-22 DLL did (it split
-    only on '|', so 'N;clear' fell through to the default mode, leave); broken="order" records the chapters out of order."""
+    """--mock: urraveth_remains against a working mod. broken="short" lays one piece too few."""
 
     def __init__(self, broken=None):
         _MockSession.__init__(self)
@@ -1182,34 +1130,19 @@ class _MockUrravethSession(_MockSession):
             if m == "ProofSite":
                 b = self.pieces
                 if a == "1":
-                    self.pieces += 7
-                return {"success": True, "result": "SITE rolled %s | placed %d | pieces %d->%d | layoutRows 7 | pieceDefs 5 | allWrapped True | "
+                    self.pieces += 6 if self.broken == "short" else 7
+                return {"success": True, "result": "SITE rolled %s | placed %d | pieces %d->%d | layoutRows 7 | pieceDefs 5 | "
                         "RM_Urraveth_Skull=1" % (a == "1", 7 if a == "1" else 0, b, self.pieces)}
-            if m == "ProofRead":
-                ch = {"RM_Urraveth_LimbPile": "[pinned]", "all": "[pinned,bound,cut,eaten]",
-                      "final": "[bound,pinned,cut,eaten]" if self.broken == "order" else "[pinned,bound,cut,eaten]"}[a]
-                return {"success": True, "result": "READ x | wrapped(%s) False | chapters %s | complete %s | outlineCells %d | thrixweaveNear 8 | "
-                        "perPieceSetting 8" % ("RM_Urraveth_LimbPile" if a != "final" else "RM_Urraveth_Skull", ch, a == "final", 40 if a == "final" else 0)}
-            if m == "ProofLoad":
-                mode = a.split("|")[-1] if self.broken == "pipe" else re.split(r"[|;]", a)[-1]
-                mode = mode if mode in ("clear", "idle") else "leave"
-                if mode == "idle":
-                    return {"success": True, "result": "IDLE load 0.00 | everCreaking False | spawned True"}
-                head = "LOAD pawns 4 | load 4.00 | capacity 3.00 | creaking True | ticksLeft 15000 | window 15000"
-                if mode == "clear":
-                    return {"success": True, "result": head + " | CLEAR creaking False | ribSpawned True | anyPawnHurt False"}
-                return {"success": True, "result": head + " | LEAVE ribGone True | rubbleCells 6 | pawnDamaged True | neighbour RM_Urraveth_Pelvis creaking True"}
         return super(_MockUrravethSession, self).call(tool, **kw)
 
 
 def mock_urraveth():
-    """urraveth_remains: all 7 PASS on a working mod; the old '|'-only split reads UNMEASURED (never PASS) on the idle/clear rows;
-    chapters out of order read FAIL."""
+    """urraveth_remains: both rows PASS on a working mod; a piece too few reads FAIL."""
     from runner import run_suite
     chains = list(suite.chains)
     out = {}
     try:
-        for broken in (None, "pipe", "order"):
+        for broken in (None, "short"):
             suite.chains[:] = [c for c in chains if c[0] == "urraveth_remains"]
             res = run_suite(suite, _MockUrravethSession(broken), anchor=(50, 50))
             out[broken] = {c.get("name"): str(c.get("verdict", "")).upper()
@@ -1217,20 +1150,16 @@ def mock_urraveth():
     finally:
         suite.chains[:] = chains
     good = out[None]
-    ok = len(good) == 7 and set(good.values()) == {"PASS"}
-    ok = ok and out["pipe"].get("load_creaks_and_clearing_saves_it") == "UNMEASURED" \
-        and out["pipe"].get("unloaded_bones_never_creak") == "FAIL"
-    ok = ok and out["order"].get("all_read_then_skull_opens_complete") == "FAIL"
-    print("MOCK urraveth: %s (good=%s pipe=%s order=%s)" % ("PASS" if ok else "FAIL", good,
-          {k: v for k, v in out["pipe"].items() if v != "PASS"}, {k: v for k, v in out["order"].items() if v != "PASS"}))
+    ok = len(good) == 2 and set(good.values()) == {"PASS"} and out["short"].get("site_places_every_piece") == "FAIL"
+    print("MOCK urraveth: %s (good=%s short=%s)" % ("PASS" if ok else "FAIL", good, out["short"]))
     return ok
 
 
 class _MockLanceSession(_MockSession):
     """--mock: traction_lance against a working pull. broken= "wall" pulls straight through the wall (outcome arrived);
     "friendly" ignores the friendly-pull setting (FindTarget picks the downed colonist with it OFF, and drags it);
-    "ollathrix" has no pull for an ollathrix (snaps for mass, as with a body-size cap under 2.6); "door:junction" /
-    "door:drawjoint" has no grant on that specimen (its study finishes nothing; one at a time, as a FAIL stops the chain); "night" is a working lance whose end cell is not sunlit (must read UNMEASURED)."""
+    "ollathrix" has no pull for an ollathrix (snaps for mass, as with a body-size cap under 2.6); "door:drawjoint" has no grant
+    on that specimen (its study finishes nothing); "night" is a working lance whose end cell is not sunlit (must read UNMEASURED)."""
 
     def __init__(self, broken=None):
         _MockSession.__init__(self)
@@ -1244,10 +1173,9 @@ class _MockLanceSession(_MockSession):
                         "maxMass=2.0 | Hyperweave: range=15.6 snap=0.030 maxMass=3.0"}
             if kw.get("method") == "ProofResearchDoor":
                 door = kw.get("args") or ""
-                item = "RM_GutterJunction" if door == "junction" else "RM_PreservedDrawJoint"
                 done = self.broken != "door:" + door
-                return {"success": True, "result": "DOOR door=%s item=%s grantComp=True studies=%d before=False buildableBefore=False "
-                        "after=%s buildable=%s" % (door, item, 1 if door == "junction" else 2, done, done)}
+                return {"success": True, "result": "DOOR door=%s item=RM_PreservedDrawJoint grantComp=True studies=2 before=False buildableBefore=False "
+                        "after=%s buildable=%s" % (door, done, done)}
             stuff, mode = (kw.get("args") or "|").split("|")
             extra = ""
             if mode == "friendlyoff":
@@ -1285,7 +1213,7 @@ def mock_lance():
     chains = list(suite.chains)
     out = {}
     try:
-        for broken in (None, "wall", "friendly", "ollathrix", "door:junction", "door:drawjoint", "night"):
+        for broken in (None, "wall", "friendly", "ollathrix", "door:drawjoint", "night"):
             suite.chains[:] = [c for c in chains if c[0] == "traction_lance"]
             res = run_suite(suite, _MockLanceSession(broken), anchor=(50, 50))
             out[broken] = {c.get("name"): str(c.get("verdict", "")).upper()
@@ -1295,10 +1223,9 @@ def mock_lance():
     red = {"wall": out["wall"].get("wall_stops_the_pull"),
            "friendly": out["friendly"].get("friendly_pull_off_leaves_a_downed_colonist"),
            "ollathrix": out["ollathrix"].get("ollathrix_pulled_from_shade_into_sun"),
-           "door_junction": out["door:junction"].get("gutter_junction_study_teaches_the_lance"),
            "door_drawjoint": out["door:drawjoint"].get("sump_drawjoint_study_teaches_the_lance")}
     night = out["night"].get("ollathrix_pulled_from_shade_into_sun")
-    ok = (len(out[None]) == 10 and set(out[None].values()) == {"PASS"} and set(red.values()) == {"FAIL"}
+    ok = (len(out[None]) == 9 and set(out[None].values()) == {"PASS"} and set(red.values()) == {"FAIL"}
           and night not in ("PASS", "FAIL", None))
     print("MOCK lance: %s (good=%s red=%s night=%s)" % ("PASS" if ok else "FAIL", out[None], red, night))
     return ok

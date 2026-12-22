@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Approach B fuzz of the Webwork kernel (src/RimMandrake/Webwork/Source/Kernel/RM_HoistKernel.cs), no game.
+"""Approach B fuzz of the Webwork kernel (src/RimMandrake/Webwork/Source/Kernel/RM_WebworkKernel.cs), no game.
 
-Seeded fuzz with explicit invariants: action sequences on the urraveth skeleton (loads, damage, deconstruction, a watcher, rare ticks,
-examines) through the production load / creak / collapse / cascade kernel against an independent cell-set spec (urraveth), the nest wall's
-egg-clutch relay timer against a ledger (relay), and gridded tables for the emergent-spawn gate, biome score, margins, outline ring,
-rounding and the Mod Settings ranges (tables). Built through winbuild.stage_build (dotnet.exe is Windows-native), then run.
+Seeded fuzz with explicit invariants: the nest wall's egg-clutch relay timer against a ledger (relay), and gridded tables for the
+emergent-spawn gate, biome score, margins, the site roll and the Mod Settings ranges (tables). Built through winbuild.stage_build (dotnet.exe is Windows-native), then run.
 
-    python3 src/RimMandrake/Utils/selftest_webwork_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only urraveth|relay|tables|webnet]
+    python3 src/RimMandrake/Utils/selftest_webwork_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only relay|tables|webnet]
 
 A failing case is shrunk and printed as `family seed N: message | actions`; --fuzz-seed N replays it.
 """

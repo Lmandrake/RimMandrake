@@ -4,8 +4,8 @@ using Verse;
 
 namespace RimMandrake.CreatureBehaviors
 {
-    // WEBWORK_TRACTION_LANCE_BUILD_1 step 4: "two places to learn it". One research row, granted outright by
-    // whichever study finishes first: the Webwork's gutter junction or the Sump's preserved draw-joints.
+    // WEBWORK_TRACTION_LANCE_BUILD_1 step 4: a study that also finishes another mod's research row (the Sump's preserved
+    // draw-joints finish the traction lance, which is otherwise ordinary bench research).
     //
     // RM_CompProperties_AnalyzableGrantResearch is the vanilla analyzable (Biotech signal-chip shape: its own
     // requiredAnalyzed unlocks still work, letters unchanged) plus a list of research rows FINISHED when this
@@ -69,77 +69,6 @@ namespace RimMandrake.CreatureBehaviors
                 }
             }
             return granted;
-        }
-    }
-
-    // The gutter-junction cut. A building carrying this leaves `specimen` ONLY when it is deconstructed (cut out
-    // carefully: "brace and cut out ... without breaking it"); killed, it leaves its ordinary killedLeavings and
-    // no specimen. With tripSenseWeb the cut registers like a touch in RM_MapComponent_SenseWeb on the pawn(s)
-    // doing it, so the web's owners come.
-    public class RM_CompProperties_SpecimenOnDeconstruct : CompProperties
-    {
-        public ThingDef specimen;
-        public int count = 1;
-        public bool tripSenseWeb = true;
-
-        public RM_CompProperties_SpecimenOnDeconstruct()
-        {
-            compClass = typeof(RM_CompSpecimenOnDeconstruct);
-        }
-
-        public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
-        {
-            foreach (string e in base.ConfigErrors(parentDef))
-            {
-                yield return e;
-            }
-            if (specimen == null)
-            {
-                yield return "RM_CompProperties_SpecimenOnDeconstruct has no specimen";
-            }
-        }
-    }
-
-    public class RM_CompSpecimenOnDeconstruct : ThingComp
-    {
-        public RM_CompProperties_SpecimenOnDeconstruct Props => (RM_CompProperties_SpecimenOnDeconstruct)props;
-
-        // Proof reads (static: the parent is gone by the time anyone asks).
-        public static int lastSpecimensSpawned;
-        public static int lastTouchesRegistered;
-
-        public override void PostDestroy(DestroyMode mode, Map previousMap)
-        {
-            base.PostDestroy(mode, previousMap);
-            lastSpecimensSpawned = 0; // proof fields describe THIS call, never a stale earlier one
-            lastTouchesRegistered = 0;
-            if (mode != DestroyMode.Deconstruct || previousMap == null || Props.specimen == null)
-            {
-                return;
-            }
-            IntVec3 at = parent.Position;
-            Thing t = ThingMaker.MakeThing(Props.specimen);
-            int count = System.Math.Max(1, Props.count);
-            t.stackCount = count;
-            bool placed = GenPlace.TryPlaceThing(t, at, previousMap, ThingPlaceMode.Near);
-            lastSpecimensSpawned = placed ? count : 0; // count what was placed, not the (possibly merged-away) temp stack
-            lastTouchesRegistered = 0;
-            if (!Props.tripSenseWeb)
-            {
-                return;
-            }
-            RM_MapComponent_SenseWeb web = previousMap.GetComponent<RM_MapComponent_SenseWeb>();
-            if (web == null)
-            {
-                return;
-            }
-            foreach (Pawn p in previousMap.mapPawns.AllPawnsSpawned)
-            {
-                if (p.Position.InHorDistOf(at, 2.9f) && p.CurJobDef == JobDefOf.Deconstruct && web.RegisterTouch(p))
-                {
-                    lastTouchesRegistered++;
-                }
-            }
         }
     }
 }

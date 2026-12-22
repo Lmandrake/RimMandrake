@@ -77,8 +77,8 @@ namespace RimMandrake.Webwork
 			return RM_WebworkSettings.webfallCommonality;
 		}
 
-		/// <summary>SHOKKWEAVE_SOLE_SOURCE_1: webHarvestEnabled off withdraws the Deconstruct route from the two silk
-		/// nodes (the gutter keeps it: cutting one out is the traction-lance specimen route, not this setting's).</summary>
+		/// <summary>SHOKKWEAVE_SOLE_SOURCE_1: webHarvestEnabled off withdraws the Deconstruct route from the
+		/// silk nodes.</summary>
 		public static readonly string[] HarvestNodeDefNames = { "RM_Webwork_Anchor", "RM_Webwork_Web", "RM_Webwork_Cable" };
 
 		public static void ApplyWebHarvest()

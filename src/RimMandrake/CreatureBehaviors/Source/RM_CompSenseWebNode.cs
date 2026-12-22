@@ -11,7 +11,7 @@ namespace RimMandrake.CreatureBehaviors
     }
 
     // WEBWORK_KIT_BUILD_1, mechanic 1 (webwork_kit_spec.md §1) — attach to any
-    // web/anchor/gutter ThingDef to register/deregister its occupied cells
+    // web/anchor ThingDef to register/deregister its occupied cells
     // with the map's RM_MapComponent_SenseWeb. Registration is unconditional
     // (cheap dictionary bookkeeping); the mod-option gate lives in the
     // MapComponent's own scan, so toggling the option mid-game never leaves a

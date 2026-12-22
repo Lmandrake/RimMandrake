@@ -35,8 +35,7 @@ def _models():
     return _ROUTES
 
 
-_THRIX_SPECS = ("ThingDef/Hyperweave", "TraderKindDef/Orbital_Exotic", "ThingDef/RM_Webwork_Anchor", "ThingDef/RM_Webwork_Web",
-                "ThingDef/RM_Webwork_Gutter")
+_THRIX_SPECS = ("ThingDef/Hyperweave", "TraderKindDef/Orbital_Exotic", "ThingDef/RM_Webwork_Anchor", "ThingDef/RM_Webwork_Web")
 _SETTINGS = {}
 
 

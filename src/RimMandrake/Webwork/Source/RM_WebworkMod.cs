@@ -50,9 +50,6 @@ namespace RimMandrake.Webwork
 		// WEBWORK_DEAD_GIANT_BUILD_1: the urraveth remains (RM_UrravethRemains.cs). Numbers PROVISIONAL.
 		public static bool urravethEnabled = true;
 		public static float urravethSiteChance = 0.25f;
-		public static int urravethThrixweavePerPiece = 8;
-		public static float urravethWarningHours = 6f;
-		public static float urravethCollapseDamageMultiplier = 1f;
 
 		// WEBWORK_TERRAIN_WEATHER_PASS_1: the web a Webwork map is laid with (RM_GenStep_WebworkWeb: cables, local webs, silk
 		// carpet at spider sites; map generation) and webfall (RM_WebworkStartupGate: the biome's weather row; next game start).
@@ -94,9 +91,6 @@ namespace RimMandrake.Webwork
 			Scribe_Values.Look(ref webHarvestEnabled, "webHarvestEnabled", true);
 			Scribe_Values.Look(ref urravethEnabled, "urravethEnabled", true);
 			Scribe_Values.Look(ref urravethSiteChance, "urravethSiteChance", 0.25f);
-			Scribe_Values.Look(ref urravethThrixweavePerPiece, "urravethThrixweavePerPiece", 8);
-			Scribe_Values.Look(ref urravethWarningHours, "urravethWarningHours", 6f);
-			Scribe_Values.Look(ref urravethCollapseDamageMultiplier, "urravethCollapseDamageMultiplier", 1f);
 			Scribe_Values.Look(ref webNetworkEnabled, "webNetworkEnabled", true);
 			Scribe_Values.Look(ref siteCarpetEnabled, "siteCarpetEnabled", true);
 			Scribe_Values.Look(ref localWebDensityMultiplier, "localWebDensityMultiplier", 1f);
@@ -145,7 +139,7 @@ namespace RimMandrake.Webwork
 
         /// <summary>Section header (click to collapse), a scope tag line, and a per-section reset. Returns whether the controls
         /// should draw. Scope AUDITED per setting against its read site (2026-10-10): biome score = worldgen; nest GenStep and urraveth
-        /// site roll = map generation; startup gate (static constructor) = next game start; comps, jobs and collapse = now.</summary>
+        /// site roll = map generation; startup gate (static constructor) = next game start; comps and jobs = now.</summary>
         private static bool Group(Listing_Standard list, string title, RimMandrake.Shared.SettingScope scope, string[] names, string tagOverride = null)
         {
             bool searching = !string.IsNullOrWhiteSpace(searchQuery);
@@ -191,8 +185,8 @@ namespace RimMandrake.Webwork
             if (Group(list, "Emergent spawn", RimMandrake.Shared.SettingScope.Now, new[] { "emergentSpawnEnabled", "emergentSpawnChanceMultiplier" }))
             {
                 list.CheckboxLabeled("Emergent ollathrix spawn enabled", ref emergentSpawnEnabled,
-                    "Destroying a harvest-type Thing this is attached to (a web node, a "
-                  + "gutter, …) has a chance to spawn a hostile, manhunter-forced ollathrix on the "
+                    "Destroying a harvest-type Thing this is attached to (a web "
+                  + "node) has a chance to spawn a hostile, manhunter-forced ollathrix on the "
                   + "spot. Off: destroying those things never spawns anything.");
                 list.Label("Spawn chance: " + emergentSpawnChanceMultiplier.ToString("0.00")
                     + "x (each def's own base chance, e.g. the shipped default of 3%)");
@@ -237,30 +231,17 @@ namespace RimMandrake.Webwork
                     "On: anchor lines, sheet webs and web cables can be marked with "
                   + "the Deconstruct tool; a colonist cuts them for thrixweave (3 per anchor line, 2 per sheet web), and "
                   + "any cut can wake the emergent ollathrix spawn above. Off: those two can only be broken by force (which "
-                  + "still drops their silk). Gutters stay cuttable either way. Applies at startup.");
+                  + "still drops their silk). Applies at startup.");
                 list.GapLine();
             }
 
-            if (Group(list, "Urraveth remains: new maps (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "urravethSiteChance" }))
+            if (Group(list, "Urraveth remains: new maps (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "urravethEnabled", "urravethSiteChance" }))
             {
-                list.Label("Site chance per new Webwork map: " + urravethSiteChance.ToStringPercent()
-                    + " (also needs the toggle below on)");
+                list.CheckboxLabeled("The giant's bones on new Webwork maps", ref urravethEnabled,
+                    "MAP-GENERATION-AFFECTING. On: a new RM_Webwork map may hold the wrapped skeleton of an urraveth, bigger than a "
+                  + "building, to look at and shelter under. Off: no new skeleton is placed; one already on a map stays.");
+                list.Label("Chance per new Webwork map: " + urravethSiteChance.ToStringPercent());
                 urravethSiteChance = list.Slider(urravethSiteChance, 0f, 1f);
-                list.GapLine();
-            }
-
-            if (Group(list, "The dead giant (urraveth remains)", RimMandrake.Shared.SettingScope.Now, new[] { "urravethEnabled", "urravethThrixweavePerPiece", "urravethWarningHours", "urravethCollapseDamageMultiplier" }))
-            {
-                list.CheckboxLabeled("Urraveth remains enabled", ref urravethEnabled,
-                    "On: a new RM_Webwork map may hold the wrapped skeleton of an urraveth, read "
-                  + "bone by bone; loaded bones creak and can collapse. Off: no new site generates, and existing remains "
-                  + "cannot be examined and never creak (that part applies at once). The planet is never changed either way.");
-                list.Label("Thrixweave per piece read: " + urravethThrixweavePerPiece);
-                urravethThrixweavePerPiece = Mathf.RoundToInt(list.Slider(urravethThrixweavePerPiece, 0f, 40f));
-                list.Label("Creak warning before a collapse: " + urravethWarningHours.ToString("0.#") + " in-game hours");
-                urravethWarningHours = list.Slider(urravethWarningHours, 1f, 24f);
-                list.Label("Collapse damage: " + urravethCollapseDamageMultiplier.ToString("0.00") + "x (vanilla thin-roof collapse)");
-                urravethCollapseDamageMultiplier = list.Slider(urravethCollapseDamageMultiplier, 0f, 3f);
                 list.GapLine();
             }
 
@@ -283,7 +264,7 @@ namespace RimMandrake.Webwork
             if (Group(list, "Webfall weather (restart)", RimMandrake.Shared.SettingScope.Now, new[] { "webfallEnabled", "webfallCommonality" }, "[next game start]"))
             {
                 list.CheckboxLabeled("Webfall happens in the Webwork", ref webfallEnabled,
-                    "On: shed silk drifts down out of the canopy as a Webwork weather (ranged accuracy x0.85; it does not "
+                    "On: shed silk drifts down out of the canopy as a Webwork weather, to look at (it does not "
                   + "darken the sky, so the owners' light-moat holds). Off: webfall never occurs. Applies at startup.");
                 list.Label("Webfall commonality: " + webfallCommonality.ToString("0.0")
                     + " (against Clear 50, Fog 5, Rain 5 in the same biome; shipped default 6)");

@@ -2,25 +2,25 @@
   ============================================================================
   RM_WebworkStructures.xml             Webwork - WEBWORK_BASE_PORT_BUILD_1
   ============================================================================
-  The Webwork's web network (webwork_kit_spec): anchor line, sheet web and silk
-  irrigation gutter. Ported from the campaign tier (RUT_Webwork_*, UtinniPatches,
+  The Webwork's web network (webwork_kit_spec): anchor line and sheet web.
+  Ported from the campaign tier (RUT_Webwork_*, UtinniPatches,
   WEBWORK_KIT_BUILD_1 / WEBWORK_WEB_STRUCTURES_1) into the free mod; the RUT_
   defs are deleted. Each carries RM_CompProperties_SenseWebNode so it registers
   with RM_MapComponent_SenseWeb; the anchor also carries RM_ChewableExtension
   (the thing anchor-beetles chew); the sheet web carries the commandable
   adhesive (Flickable + RM_CompProperties_AdhesiveSlick -> RM_Webwork_Slick).
 
-  Nothing places these three any more (the front that scattered them was deleted by owner card 2026-10-22; the web a
+  Nothing places these two any more (the front that scattered them was deleted by owner card 2026-10-22; the web a
   Webwork map is laid with is RM_WebworkWebNetwork.xml). Breaking a node by force yields thrixweave (Hyperweave,
   renamed in Patches/RM_Thrixweave_Rename.xml) through killedLeavings.
   SHOKKWEAVE_SOLE_SOURCE_1, the web-node harvest: the anchor line and
   sheet web are alwaysDeconstructible (claimable false, so the route is the
   setting's alone), a colonist cuts them with the vanilla Deconstruct job, and
-  RM_CompHarvestYield drops the same silk on DestroyMode.Deconstruct. All three
+  RM_CompHarvestYield drops the same silk on DestroyMode.Deconstruct. Both
   carry RM_CompProperties_EmergentSpawnOnDestroy (base 3%), which counts a
   Deconstruct as a harvest and never fires on a combat kill.
 
-  Art: placeholder flat-fills for Anchor/Gutter; real art is queued in artpipe. HP/fillPercent/pathCost/yields are invented
+  Art: a placeholder flat-fill for the Anchor; real art is queued in artpipe. HP/fillPercent/pathCost/yields are invented
   first values for the live-balance pass.
   ============================================================================
 -->
@@ -36,7 +36,7 @@
          ReadingPolicyDatabase.GenerateStartingPolicies() NREs on
          item.thingClass.SameOrSubclassOf, for EVERY Game construction, not
          just this one. Found live 2026-09-12 (FOUNDRY): missing here on
-         all 3 defs in this file plus RM_Webwork_Nest, blocking every
+         every def in this file plus RM_Webwork_Nest, blocking every
          quicktest and every save load on the whole mod list. -->
     <thingClass>Building</thingClass>
     <graphicData>
@@ -119,7 +119,7 @@
       <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_SenseWebNode" />
       <!-- WEBWORK_WEB_STRUCTURES_1 — the deferred "commandable adhesive
            slick/locked" mechanism (kit spec §3), v1: this sheet web is the
-           one of the three structures a pawn actually stands IN, so it is
+           one of the two structures a pawn actually stands IN, so it is
            the one that carries the adhesive. CompProperties_Flickable is
            the whole "commandable" half — the player's own Gizmo toggle,
            zero new C#; see RM_WebworkSlick.xml for the hediff's own
@@ -129,51 +129,6 @@
         <slickHediff>RM_Webwork_Slick</slickHediff>
         <radiusCells>0</radiusCells>
       </li>
-    </comps>
-  </ThingDef>
-
-  <ThingDef ParentName="BuildingNaturalBase">
-    <defName>RM_Webwork_Gutter</defName>
-    <label>silk irrigation gutter</label>
-    <description>A woven channel of dense silk, carrying the stolen river's water further than roots alone could reach. Plumbing, not habitat — but it is still web, and it still feels.</description>
-    <!-- see RM_Webwork_Anchor's comment above: BuildingNaturalBase sets no thingClass -->
-    <thingClass>Building</thingClass>
-    <graphicData>
-      <texPath>Things/Building/Natural/RM_Webwork_Gutter</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <shaderType>Transparent</shaderType>
-      <drawSize>1.0</drawSize>
-    </graphicData>
-    <uiIconScale>0.5</uiIconScale>
-    <altitudeLayer>Building</altitudeLayer>
-    <rotatable>false</rotatable>
-    <fillPercent>0.05</fillPercent>
-    <passability>Standable</passability>
-    <pathCost>0</pathCost>
-    <tickerType>Never</tickerType>
-    <statBases>
-      <MaxHitPoints>50</MaxHitPoints>
-      <Flammability>1.2</Flammability>
-      <!-- WEBWORK_TRACTION_LANCE_BUILD_1: the work to brace and cut a junction out whole. PROVISIONAL. -->
-      <WorkToBuild>1200</WorkToBuild>
-    </statBases>
-    <killedLeavings>
-      <Hyperweave>5</Hyperweave>
-    </killedLeavings>
-    <!-- WEBWORK_TRACTION_LANCE_BUILD_1 step 4: a colonist may deconstruct a gutter the colony does not own
-         (vanilla building.alwaysDeconstructible). Cut out that way it leaves an intact RM_GutterJunction to study;
-         broken by damage it leaves only the silk above. The cut trips the sense-web on the cutter. -->
-    <building>
-      <alwaysDeconstructible>true</alwaysDeconstructible>
-    </building>
-    <comps>
-      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_SenseWebNode" />
-      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_SpecimenOnDeconstruct">
-        <specimen>RM_GutterJunction</specimen>
-        <tripSenseWeb>true</tripSenseWeb>
-      </li>
-      <!-- SHOKKWEAVE_SOLE_SOURCE_1: cutting a gutter out is a harvest too, with the same teeth. -->
-      <li Class="RimMandrake.Webwork.RM_CompProperties_EmergentSpawnOnDestroy" />
     </comps>
   </ThingDef>
 

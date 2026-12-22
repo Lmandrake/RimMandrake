@@ -221,8 +221,8 @@ sunlit regions should shine and be clearly visible."*
   a guaranteed Ollathrix sits — every other one on the map is a roll."* Wounding a guardian is its own alarm:
   the nest's defenders turn out to attack whoever did it and stand down only after a quiet spell.
 - **Three ways in.** Follow the mites, free and slow, and *"arrive felt"*. Burn a corridor, which is unfelt and is
-  also *"a light-moat pointing at the nest, so every Ollathrix on the map converges on the fire."* Or lure the
-  beetles along a route for *"the only silent approach"* (0.2.0). What comes out, in order of worth: eggs, wall
+  also *"a light-moat pointing at the nest, so every Ollathrix on the map converges on the fire."* Or walk a gap the
+  beetles have already chewed. What comes out, in order of worth: eggs, wall
   silk, the mother's mandibles and fangs, and the dead's gear, *"the consolation take"* (later).
 - **The eggs.** *"The smuggler's jackpot, priced in risk."* An egg in a crew member's hands marks them to every
   web they pass. Set on a shelf aboard, it is quiet. *"Drop the eggs and the web loses you within a day; keep them
@@ -286,8 +286,7 @@ a single slash."*
   in the crew's field of fire.
 - **A bound trooper is somebody's dinner.** Whoever is spat on and left is collected.
 - **The crew's corridor works for the crew.** The cut and burned paths are known to the people who made them.
-- *0.2.0:* **the traction lance,** a crewed tether emplacement learned from a junction cut out of the web's own
-  plumbing, which reels a target in along the ground: a downed crew member out of danger, or, in the words of the idea he
+- *0.2.0:* **the traction lance,** a crewed tether emplacement from ordinary research, which reels a target in along the ground: a downed crew member out of danger, or, in the words of the idea he
   chose, *"an ollathrix out into the sun"*.
 - *0.2.0:* **cocoons.** Downed people in the shade are wrapped and have a clock on them: a day, by his card of
   2026-10-22. That goes for both sides.
@@ -454,15 +453,13 @@ see); each line goes back by one move:*
   same day: they work in shade only, the silk yields thrixweave, a cocooned person dies after a day, the silk
   stays until cut. (built; failed its live run of 2026-11-06, and as written it can arrive across open sun)
 - Cocoons with a rescue clock, on the home map too. (built)
-- The traction lance, its rigging in cloth, devilstrand or thrixweave, and learning it from a cut junction (or from
-  the Sump's draw-joints). (built; passed live 2026-11-06. Nothing places gutter junctions any more, so today it
-  can only be learned in the Sump.)
-- The giant the spiders ate: a wrapped skeleton bigger than a building, read bone by bone, whose loaded bones
-  creak and come down. (built)
+- The traction lance, its rigging in cloth, devilstrand or thrixweave. Learned at a research bench like any project;
+  studying the Sump's draw-joints also teaches it. (built; passed live 2026-11-06)
+- The giant the spiders ate: a wrapped skeleton bigger than a building, scenery and shelter, safe to stand and build
+  on. (built)
 - Plants that act: the snap-trap, the needle-wand, the bait bell. (built in part)
 - The still-tree's liquor as fuel. (the liquor is built; nothing burns it)
-- Beetles herded along a route to cut a corridor. (not built)
-- Webfall spoiling aim; passive stickiness of web underfoot. (built)
+- Passive stickiness of web underfoot. (built)
 - The spiders' pale flowers showing which lines are live and which abandoned. (not built as a state; see the
   choices page)
 - The ship's acoustic scanner readings here. (built)
@@ -473,8 +470,7 @@ see); each line goes back by one move:*
   room: campaign.
 - The titanic battle he asked for on 2026-10-22: *"Use a neighboring giant but also spawn some giant spiders to
   attack it."*
-- The Felled Noon rite (tabled with all rites, 2026-10-03; and by his card it waits for the tree-shade model).
-- Silk gutters as moving water; the still-burner as a weapon.
+- The still-burner as a weapon.
 - An egg that can be planted as a weapon outside a quest (filed as future work by his card of 2026-09-24).
 - Two sketched campaign jobs that suit a ship: *"Fragile Cargo"*, the Cartel paying to move a clutch across
   Webwork ground against the mark, and *"Something in the Walls"*: *"someone paid to put an egg in your colony —
@@ -498,8 +494,12 @@ see); each line goes back by one move:*
 - The egg broker as a Bazaar tab (cut 2026-10-23).
 - The three donor animals and the six generic donor plants (cut at this biome's own sitting).
 - Biome placement scoring as a feature (no worldgen, ever; the existing worker stays as it is by his card).
-- **Recommended for dropping, not yet his:** the old duplicate anchor, sheet-web and gutter objects that nothing
-  places any more; the mutator that seeds owners on other biomes' maps.
+- Switched off by the user, 2026-12-22 (the record is `design/RimMandrake/biome_switch_off_2026-12-22.md`, The
+  Webwork): herding beetles through webs (they still make gaps on their own); webfall spoiling aim (the weather stays,
+  to look at); the dulloth's shade-cloth lesson; reading the giant's bones, and the skeleton that creaks and collapses
+  (the bones stay as scenery and shelter); the Felled Noon rite; silk gutters that carry water; learning the lance from
+  a gutter junction; the mutator that put ollathrix nests on other biomes' maps.
+- **Recommended for dropping, not yet his:** the old duplicate anchor and sheet-web objects that nothing places any more.
 
 ## NEEDS HIM
 

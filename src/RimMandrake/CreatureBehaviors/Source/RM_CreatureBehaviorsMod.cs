@@ -829,7 +829,7 @@ namespace RimMandrake.CreatureBehaviors
             if (Group(list, "Web-sense", new[] { "senseWebEnabled", "chewAnchorsBehaviorEnabled" }, new[] { "SenseWebNode", "ChewAnchors", "Chewable" }))
             {
                 list.CheckboxLabeled("Web-sense network", ref senseWebEnabled,
-                    "A registered web/anchor/gutter network stops sensing and marking intruders "
+                    "A registered web/anchor network stops sensing and marking intruders "
                   + "(nodes still track, but nothing gets felt).");
                 list.CheckboxLabeled("Anchor-chewing behavior", ref chewAnchorsBehaviorEnabled,
                     "A beetle-like animal stops seeking out web anchors to chew through.");

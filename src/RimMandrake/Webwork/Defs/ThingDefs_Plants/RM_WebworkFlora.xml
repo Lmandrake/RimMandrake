@@ -233,7 +233,7 @@
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_Sellith</defName>
     <label>sellith</label>
-    <description>A pale green weed that grows only along the silk irrigation gutters, rooted into the drip, hanging in neat fringes under the lines. Its shape is the web's shape — it never occurs except in runs. The gutter-weed: a sellith run overhead means a live gutter, means stolen water moving.</description>
+    <description>A pale green weed that grows only along the lines of the web, rooted into the drip, hanging in neat fringes under them. Its shape is the web's shape — it never occurs except in runs. The drip-weed: a sellith run overhead means a line that still beads with stolen water.</description>
     <statBases>
       <MaxHitPoints>15</MaxHitPoints>
       <Flammability>0.3</Flammability>

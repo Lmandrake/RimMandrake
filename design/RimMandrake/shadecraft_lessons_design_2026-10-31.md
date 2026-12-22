@@ -90,7 +90,6 @@ from the thing's own description, and any of them can be swapped without changin
 | Weeping Stones | `RM_Dripfringe` | dew off | a curtain of drip-tips |
 | Contagion | `RM_Bleedleaf` | dew off | leaves that shed fluid from their tips |
 | Pyrelands | `RM_FE_Plant_ScorchFruit` | deep cloth | a casing sealed against heat until fire cracks it |
-| Webwork | `RM_Dulloth` | deep cloth | door-sized leaves that meet pane to pane, a ceiling |
 | Rust Cathedral | `RM_CathedralRoachShell` | dew off | a curved plate; this biome has no plant of ours to study |
 | The Forge | `RM_HeatsinkFungus` | deep cloth | a body that takes heat in |
 | The Scald | `RM_Seepcandle` | dew off | a waxy skin that sheds its melt |
@@ -98,6 +97,9 @@ from the thing's own description, and any of them can be swapped without changin
 | Greentide | `RM_Veluthar` | deep cloth | one tier of paddle leaves, like an opened umbrella |
 | Scarlands | `RM_Glower` | deep cloth | a varnish that eats radiation on hot ground |
 | Miasma | `RM_Vellamine` | deep cloth | broad leaves laid over one another with no gap |
+
+The Webwork teaches none: the user switched the dulloth lesson off on 2026-12-22
+(`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 
 The biome list is the extreme-heat table in `design/RimMandrake/unified_direct_sun_heat_2026-10-19.md`.
 The `RUT_` twins are not listed: their casts differ, so the build checks each twin's cast and adds a

@@ -296,7 +296,7 @@ def main():
     for op in patch:
         apply_op(tree, op)
     rows = design_table()
-    check(len(rows) >= 15, "the design's biome table parses (%d rows)" % len(rows))
+    check(len(rows) >= 14, "the design's biome table parses (%d rows)" % len(rows))
 
     def comps_of(defname):
         t = tree.xpath('/Defs/ThingDef[defName="%s"]' % defname)

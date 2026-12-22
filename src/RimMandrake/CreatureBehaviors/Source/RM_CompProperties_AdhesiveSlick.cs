@@ -53,7 +53,7 @@ namespace RimMandrake.CreatureBehaviors
 
         /// <summary>Cells beyond the parent's own cell also scanned. 0 means
         /// "only a pawn standing on this exact cell" — the natural reading
-        /// for a floor-like structure (a sheet web, a gutter) rather than an
+        /// for a floor-like structure (a sheet web) rather than an
         /// area no pawn is actually touching.</summary>
         public float radiusCells = 0f;
 

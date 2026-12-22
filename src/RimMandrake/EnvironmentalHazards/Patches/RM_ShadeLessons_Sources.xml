@@ -280,44 +280,6 @@
     </nomatch>
   </Operation>
 
-  <!-- Webwork: RM_Dulloth teaches deeper shade cloth -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>Defs/ThingDef[defName="RM_Dulloth"]/comps</xpath>
-    <match Class="PatchOperationAdd">
-      <xpath>Defs/ThingDef[defName="RM_Dulloth"]/comps</xpath>
-      <value>
-            <li Class="RimMandrake.EnvironmentalHazards.CompProperties_FoundTechStudy">
-              <project>RM_ShadeIdea_DeepCloth</project>
-              <gateKey>EnvironmentalHazards.ShadeLessons</gateKey>
-              <frequencyTicks>15000</frequencyTicks>
-              <knowledgeToReveal>12</knowledgeToReveal>
-              <letterLabel>Deeper shade cloth</letterLabel>
-              <letterText>{STUDIER} has walked under dulloth leaves that meet pane to pane, a ceiling with no gap for the sun.</letterText>
-              <inspectLabel>Shade cloth study (colony)</inspectLabel>
-            </li>
-      </value>
-    </match>
-    <nomatch Class="PatchOperationConditional">
-      <xpath>Defs/ThingDef[defName="RM_Dulloth"]</xpath>
-      <match Class="PatchOperationAdd">
-        <xpath>Defs/ThingDef[defName="RM_Dulloth"]</xpath>
-        <value>
-          <comps>
-            <li Class="RimMandrake.EnvironmentalHazards.CompProperties_FoundTechStudy">
-              <project>RM_ShadeIdea_DeepCloth</project>
-              <gateKey>EnvironmentalHazards.ShadeLessons</gateKey>
-              <frequencyTicks>15000</frequencyTicks>
-              <knowledgeToReveal>12</knowledgeToReveal>
-              <letterLabel>Deeper shade cloth</letterLabel>
-              <letterText>{STUDIER} has walked under dulloth leaves that meet pane to pane, a ceiling with no gap for the sun.</letterText>
-              <inspectLabel>Shade cloth study (colony)</inspectLabel>
-            </li>
-          </comps>
-        </value>
-      </match>
-    </nomatch>
-  </Operation>
-
   <!-- Rust Cathedral: RM_CathedralRoachShell teaches keeping dew off -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="RM_CathedralRoachShell"]/comps</xpath>

@@ -25,8 +25,8 @@
 
   Refreshed by RM_CompAdhesiveSlick (RimMandrake.CreatureBehaviors) — see
   RM_WebworkStructures.xml for the structure wiring (RM_Webwork_Web, the
-  sheet web, is the one of the three that carries it: a broad plane a pawn
-  actually stands IN, not a thin anchor line or a plumbing gutter).
+  sheet web, is the one of the two that carries it: a broad plane a pawn
+  actually stands IN, not a thin anchor line).
 
   ❓INVENTED: all severity numbers, expecting the same live-balance pass
   every other number in this kit's build carries.

@@ -294,7 +294,6 @@ MODS = {
         "Egg economy": "Now",
         "Thrixweave (restart)": "NextGameStart",
         "Urraveth remains: new maps (WORLDGEN-AFFECTING)": "NewMapsOnly",
-        "The dead giant (urraveth remains)": "Now",
         "Web network on new maps (WORLDGEN-AFFECTING)": "NewMapsOnly",
         "Webfall weather (restart)": "NextGameStart",
         "Sound (restart)": "NextGameStart",
