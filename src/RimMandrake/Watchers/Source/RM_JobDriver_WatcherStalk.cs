@@ -168,7 +168,7 @@ namespace RimMandrake.Watchers
             {
                 stalk.Play(stalk.Props.retractAnimation);
             }
-            if ((kit & StepFlags.RaiseAlarm) != 0 && (o.flags & (StalkFlags.StartRetract | StalkFlags.ApplyHide)) != 0)
+            if ((o.flags & StalkFlags.RaiseAlarm) != 0)
             {
                 // The kit's alarm ripple goes out at the flinch, not when the stalk is finally down.
                 RM_WatcherAlarm.Raise(pawn, map);

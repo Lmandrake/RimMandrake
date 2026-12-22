@@ -34,7 +34,8 @@ NS = "RimMandrake.Watchers."
 suite = Suite("Watchers")
 suite.toggles = ["watchersEnabled", "hideAndFlinch", "turnToFace", "stayOnMedium", "alarmRipple",
                  "flinchRadiusScale", "emergeDelayScale", "maxActivePerMap",
-                 "cueGas", "cueHeat", "cueFire", "cueSteam", "cueShade", "cueBuried", "cueLight"]
+                 "cueGas", "cueHeat", "cueFire", "cueSteam", "cueShade", "cueBuried", "cueLight",
+                 "watcherStalkEnabled", "watcherStalkAnimation", "watcherStalkSmoothTracking"]
 # The optional non-body cues (owner ruling 2026-10-08, "Full set"): kind -> (toggle, what a live proof needs).
 # No shipped member carries a cue yet (members are admitted at each biome's sitting), so each proof needs a
 # test race given that cue; the state read is the same as flinch_hides_with_sign (hediff + sign, no body near).
@@ -159,6 +160,17 @@ def _grep_src_defs(defname, tag):
     return False
 
 
+def _source_cs_files(src_dir):
+    """Repo-relative-to-Source paths of shipping C# files (including Kernel/, excluding SelfTest/obj/bin)."""
+    out = []
+    for dp, dns, fns in os.walk(src_dir):
+        dns[:] = [x for x in dns if x not in ("obj", "bin", "SelfTest")]
+        for fn in sorted(fns):
+            if fn.endswith(".cs"):
+                out.append(os.path.relpath(os.path.join(dp, fn), src_dir))
+    return sorted(out)
+
+
 def static_checks():
     """Offline, no game. Returns failure strings; empty means pass."""
     bad = []
@@ -175,11 +187,13 @@ def static_checks():
         if (tag, dn) not in d:
             bad.append("%s not defined in this mod" % ref)
 
+    src_dir = os.path.join(HERE, "Source")
+    cs_files = _source_cs_files(src_dir)
+
     # Every Class / driverClass / giverClass / thingClass of ours names a class the source defines.
     classes = set()
-    for f in os.listdir(os.path.join(HERE, "Source")):
-        if f.endswith(".cs"):
-            classes |= set(re.findall(r"\bclass (\w+)", _src(f)))
+    for rel in cs_files:
+        classes |= set(re.findall(r"\bclass (\w+)", open(os.path.join(src_dir, rel), encoding="utf-8").read()))
     named = set()
     for dp, _dns, fns in os.walk(HERE):
         for fn in fns:
@@ -189,11 +203,13 @@ def static_checks():
     for c in sorted(named - classes):
         bad.append("XML names RimMandrake.Watchers.%s, which no source file defines" % c)
 
-    # DefOf fields match defs of the right type.
-    defof = _src("RM_WatchersDefOf.cs")
-    for typ, name in re.findall(r"public static (\w+) (\w+);", defof):
-        if (typ, name) not in d:
-            bad.append("DefOf %s %s has no matching def (it would be null at startup)" % (typ, name))
+    # DefOf fields match defs of the right type (across every [DefOf] class in shipping source).
+    for rel in cs_files:
+        txt = open(os.path.join(src_dir, rel), encoding="utf-8").read()
+        for m in re.finditer(r"\[DefOf\]\s*public static class \w+\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", txt):
+            for typ, name in re.findall(r"public static (\w+) (\w+);", m.group(1)):
+                if (typ, name) not in d:
+                    bad.append("DefOf %s %s has no matching def (it would be null at startup)" % (typ, name))
 
     hidden = d.get(("HediffDef", "RM_WatcherHidden"))
     if hidden is not None:
@@ -290,22 +306,25 @@ def static_checks():
         if "c.%s != null && RM_WatchersSettings.%s" % (kind, tog) not in cues_src:
             bad.append("cue %s is not gated by its toggle %s" % (kind, tog))
 
-    src_dir = os.path.join(HERE, "Source")
     proj = open(os.path.join(src_dir, "RM_Watchers.csproj"), encoding="utf-8").read()
-    for f in os.listdir(src_dir):
-        if f.endswith(".cs") and ('Compile Include="%s"' % f) not in proj:
-            bad.append("%s is not in the csproj (compiles into nothing)" % f)
+    for rel in cs_files:
+        inc = rel.replace("/", "\\")
+        if ('Compile Include="%s"' % inc) not in proj:
+            bad.append("%s is not in the csproj (compiles into nothing)" % inc)
     mod = _src("RM_WatchersMod.cs")
     for f in suite.toggles:
         if not re.search(r'Scribe_Values\.Look\(ref %s, "%s"' % (f, f), mod):
             bad.append("toggle %s is not Scribed" % f)
     if "maxOneColumn = true" not in mod or "BeginScrollView" not in mod:
         bad.append("settings screen does not scroll with maxOneColumn (Webwork cfdba9344)")
-    keyed = open(os.path.join(HERE, "Languages", "English", "Keyed", "RM_Watchers.xml"), encoding="utf-8").read()
+    keyed_dir = os.path.join(HERE, "Languages", "English", "Keyed")
+    keyed = "\n".join(
+        open(os.path.join(keyed_dir, fn), encoding="utf-8").read()
+        for fn in sorted(os.listdir(keyed_dir)) if fn.endswith(".xml")
+    )
     used = set()
-    for f in os.listdir(src_dir):
-        if f.endswith(".cs"):
-            used |= set(re.findall(r'"(RM_Watchers_[A-Za-z_]+)"', _src(f)))
+    for rel in cs_files:
+        used |= set(re.findall(r'"(RM_Watcher(?:s|Stalk)_[A-Za-z_]+)"', open(os.path.join(src_dir, rel), encoding="utf-8").read()))
     for k in sorted(used):
         if "<%s>" % k not in keyed:
             bad.append("keyed string %s missing" % k)

@@ -16,7 +16,7 @@ namespace RimMandrake.Watchers
     }
 
     /// <summary>What one step of the Watcher's watch job decided on top of the kit's StepFlags. Applied in order: ApplyEmerge, StartRise,
-    /// StartRetract, ApplyHide, Face, then the End flags.</summary>
+    /// StartRetract, RaiseAlarm, ApplyHide, Face, then the End flags.</summary>
     [Flags]
     public enum StalkFlags
     {
@@ -30,6 +30,9 @@ namespace RimMandrake.Watchers
         EndInterrupted = 64,
         ResetWatchClock = 128,
         RestoreSign = 256,
+        /// <summary>This flinch was caused by a body (not a cue, not an alarm, and not the completion of an already-started retract):
+        /// raise the bounded alarm ripple once, at the flinch.</summary>
+        RaiseAlarm = 512,
     }
 
     public struct StalkIn
@@ -103,6 +106,7 @@ namespace RimMandrake.Watchers
                     {
                         // Visible with the stalk down (a bout's first step): it hides with nothing to pull down.
                         o.flags |= StalkFlags.ApplyHide;
+                        if ((k & StepFlags.RaiseAlarm) != 0) o.flags |= StalkFlags.RaiseAlarm;
                         return o;
                     }
                     if ((k & StepFlags.EndSucceeded) != 0)
@@ -119,6 +123,7 @@ namespace RimMandrake.Watchers
                     if ((k & StepFlags.Hide) != 0)
                     {
                         o.flags |= StalkFlags.StartRetract;
+                        if ((k & StepFlags.RaiseAlarm) != 0) o.flags |= StalkFlags.RaiseAlarm;
                         o.phase = StalkPhase.Retracting;
                         o.phaseChanged = true;
                         o.endAfterRetract = false;
