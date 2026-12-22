@@ -1,0 +1,204 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3",
+ "subject": "Ignition fire looks r2 (check of the repairs)",
+ "repairs": {
+  "ember": "MET: every frame now has a yellow to pale-yellow lower centre (8.0-9.2% of opaque pixels above green 200, was 0.0%), and it still shows at 12 px. A new fault came with the redraw, in FireC only.",
+  "blaze": "MET: all four frames are now several smooth, tapering tongues rising from a broad white-yellow base. No zigzag or bolt at full size, in the game shots or at play zoom."
+ },
+ "verdicts": [
+  {
+   "picture": "frames/tongues (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Still the most natural flame. The brighter core and glow help it when small and add no box, halo edge or outline. FireC's loose curl is gone and left no scar.",
+   "weak": [
+    "Still thin: FireC covers only 20% of the canvas, so the fire dims for a beat on that frame.",
+    "At play zoom the small fires are modest orange marks, and on chemfuel it is close to the liquid's colour.",
+    "The stronger glow and brighter orange make the colour slightly less deep than in the first look; acceptable."
+   ]
+  },
+  {
+   "picture": "frames/brushfire (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "The outer flames now end by themselves inside the canvas, and no side is cut. It is brighter than before and still the only set that joins into one burning front.",
+   "weak": [
+    "Still the weakest core: yellow is 2.2-4.2% of opaque pixels (was 1.4-2.8%). At play zoom it is an even orange, FireC most.",
+    "Small fires flatten into a low smear; on chemfuel they nearly merge with the liquid.",
+    "FireD's single tall spike still jumps against FireA and FireB.",
+    "Over violent chemfuel, thrown big and spinning, it becomes a busy orange scribble.",
+    "It sits less well than the others on the torch and in the brazier bowl."
+   ]
+  },
+  {
+   "picture": "frames/ember/FireA.png, FireB.png, FireD.png",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "The hot core is there. Painted folds, soft edges and no drawn outline. Real contrast at small sizes, the strongest candidate on sand, soil and chemfuel.",
+   "weak": [
+    "The most stylised of the four and the nearest to vanilla's shape: a fat, rounded, closed body, a flat base, and a red rim around a yellow centre. At play zoom the rim reads a little like a border. It is much less cartoonish than vanilla, but it answers the owner's words least.",
+    "FireD is a plain cone and lighter in mass (35% against 44-45%), so the swap pulses."
+   ]
+  },
+  {
+   "picture": "frames/ember/FireC.png",
+   "facing": "none",
+   "verdict": "REDO",
+   "violated": "WORK_ORDER.natural_flame_tongues",
+   "quote": "natural flame tongues",
+   "seen": "FireC is a broad body with two thick arms that curl inward around a deep gap, a small hook between them, and a flat base. It reads as a red crab with raised pincers, or a horned crown, not as fire. It is plain on the muffalo and the medium sand fire at night, and in the tar grid at close and at play zoom, where several fires show it at once. The first look's FireC had two rising, tapering tongues; the redraw caused this.",
+   "redo_brief": "Redraw ember FireC only: keep the palette, yellow core, body width and base line of FireA, but give it one leading tongue off centre with two or three shorter tongues of unequal height that rise and taper to points, with no inward-curling pair and no deep central gap. If that redraw also fails, ship ember with FireA, FireB and FireD only and rebuild FireAnimated.png to match (vanilla also uses three frames)."
+  },
+  {
+   "picture": "frames/blaze (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Reads as a hot, bright fire at every size. It is a separate choice from tongues: a compact round crown with a white-hot base and a yellow glow, against tall, open, orange tongues on a flat line. At play zoom blaze has a white-yellow spot that tongues does not have.",
+   "weak": [
+    "Tongues and blaze are now the closest pair of the four; at the smallest size only the brighter core separates them.",
+    "The rounded underside and even crown make it a little like a lotus or a gas burner, and it floats slightly on open ground where tongues sits flat. It still reads as fire.",
+    "The four frames are alike in shape and symmetry, so the flicker is calmer than in tongues.",
+    "It is drawn narrower than the other sets (about 77% of the canvas), so a full fire looks a little smaller.",
+    "The fine yellow threads get busy over violent chemfuel."
+   ]
+  }
+ ],
+ "set_verdicts": {
+  "tongues": "KEEP",
+  "brushfire": "KEEP",
+  "ember": "REDO (FireC only)",
+  "blaze": "KEEP"
+ },
+ "ranking": [
+  "tongues",
+  "blaze",
+  "brushfire",
+  "ember"
+ ],
+ "ranking_why": "For 'much less cartoonish': tongues is the most natural flame. Blaze is nearly as natural and is easier to see when small. Brushfire is natural and different, but dull and flat when small. Ember is the easiest to see but the most stylised, and one frame fails.",
+ "distinctness": "Four separate choices: tall open tongues, wind-blown low front, fat deep-red body, compact white-hot crown. No pair is too close.",
+ "not_seen": "Flicker judged from single GIF frames and stills, not in motion. The yellow round blobs in the violent chemfuel shots appear under every candidate set and are not in any candidate frame, so they were not judged.",
+ "proposals": [
+  "Tongues: thicken FireC a little so the fire does not dim on that frame.",
+  "Brushfire: widen the yellow foot, FireC most."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REDRAW_FIRE_LESS_CARTOONISH_IN_IGNITION",
+  "family": "art_judge_brief",
+  "sha": "f991d9f681c829d91edd697f6695e5c4c01b1a8820c9b7ae1fc5b52157c41dab",
+  "passed": [
+   {
+    "clause": "WORK_ORDER.hot_core",
+    "evidence": [
+     "src/all_frames.png",
+     "captures/fire_day_all__cell_rect.png"
+    ]
+   },
+   {
+    "clause": "WORK_ORDER.distinct_sets",
+    "evidence": [
+     "src/all_frames.png",
+     "captures/fire_day_all__cell_rect.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "captures/fire_day_all__cell_rect.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "captures/closeup_day_rows.png",
+     "captures/fire_day_all__cell_rect.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "captures/closeup_day_rows.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   },
+   {
+    "clause": "E1",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   },
+   {
+    "clause": "E2",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "WORK_ORDER.natural_flame_tongues",
+    "criterion_hash": "236d42664e4790a5",
+    "evidence": [
+     "frames/ember/FireC.png",
+     "captures/fn_night_pawn3.png",
+     "captures/fn_night_size3.png",
+     "captures/fn_night_tar3.png",
+     "captures/fire_day_all__cell_rect.png"
+    ],
+    "observed": "FireC is a broad body with two thick arms that curl inward around a deep gap, a small hook between them, and a flat base. It reads as a red crab with raised pincers, or a horned crown, not as fire. It is plain on the muffalo and the medium sand fire at night, and in the tar grid at close and at play zoom, where several fires show it at once. The first look's FireC had two rising, tapering tongues; the redraw caused this.",
+    "would_pass": "ember FireC is made of rising, tapering tongues of unequal height, and does not read as pincers, horns or a crown at full size or in the tar grid at play zoom; or ember ships without FireC",
+    "smallest_fix": {
+     "what": "Redraw ember FireC only: keep the palette, yellow core, body width and base line of FireA, but give it one leading tongue off centre with two or three shorter tongues of unequal height that rise and taper to points, with no inward-curling pair and no deep central gap. If that redraw also fails, ship ember with FireA, FireB and FireD only and rebuild FireAnimated.png to match (vanilla also uses three frames).",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "It follows from the owner's words 'much less cartoonish'. Ember's own FireA, FireB and FireD meet it.",
+    "new_since": "changed:frames/ember/FireC.png"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "captures/closeup_day_rows.png",
+    "captures/fire_day_all__cell_rect.png",
+    "captures/fn_night_pawn3.png",
+    "captures/fn_night_size3.png",
+    "captures/fn_night_tar3.png",
+    "frames/ember/FireC.png",
+    "src/all_frames.png"
+   ],
+   "criteria": {
+    "B1a": "B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never",
+    "WORK_ORDER.hot_core": "hot core",
+    "E2": "E2. Script-drawn stand-ins and borrowed vanilla textures are no art (`placeholder_detect.py`). — The user",
+    "D4": "D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter",
+    "D1": "D1. Judge at true scale beside a vanilla human at 128–256 px/cell, and at 32 px/cell. — the user 2026-10-04 (req 2)",
+    "D2": "D2. The canvas errs generous (drawSize × 128 px per cell). Never down-resolve. — the user 2026-08-23, 2026-09-14,",
+    "B2": "B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly",
+    "WORK_ORDER.natural_flame_tongues": "natural flame tongues",
+    "D3": "D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is",
+    "WORK_ORDER.distinct_sets": "three or four sets clearly different from each other",
+    "E1": "E1. Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and"
+   },
+   "root": "/mnt/d/ClaudeWork/art/ignition-fire-2026-12-22/"
+  }
+ }
+}

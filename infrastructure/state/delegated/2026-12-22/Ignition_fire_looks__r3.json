@@ -1,0 +1,128 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3",
+ "subject": "Ignition fire looks r3 (ember FireC repair, and the four FireSpew_A strips)",
+ "repairs": {
+  "ember FireC": "MET. One leading tongue off centre, then shorter tongues of unequal height that rise and taper to points. The inward-curling pair and the deep central gap are gone. It does not read as a crab, pincers or a crown at full size, at 32 px or in the tar grid at play zoom."
+ },
+ "verdicts": [
+  {
+   "picture": "frames/ember/FireC.png",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Belongs with FireA, FireB and FireD: same red-orange body, yellow core at the lower centre, painted folds, soft edge, base line and width.",
+   "weak": [
+    "The lowest frame of the set (it starts 81 px down a 512 px canvas; the others start at 2-6 px), so the fire dips for a beat.",
+    "Its short tongues step down to the right in an even row, a little like a comb. It still reads as fire."
+   ]
+  },
+  {
+   "picture": "frames/tongues/FireSpew_A.png",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Five cells of 256 px. No visible flame or glow reaches a cell edge, there is no box when it is added as light over dark ground, and the tips point right. Tips, side licks and loose sparks are whole."
+  },
+  {
+   "picture": "frames/brushfire/FireSpew_A.png",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Five cells of 256 px. No visible flame or glow reaches a cell edge, there is no box when it is added as light over dark ground, and the tips point right. The flat line of the ground front stands upright at the tail; it is the end of the flame, not a cut. The two long licks are whole."
+  },
+  {
+   "picture": "frames/ember/FireSpew_A.png",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Five cells of 256 px. No visible flame or glow reaches a cell edge, there is no box when it is added as light over dark ground, and the tips point right. The third cell carries the redrawn FireC. As a glow the dark red rim lifts to orange, so it looks less outlined than the normal frames."
+  },
+  {
+   "picture": "frames/blaze/FireSpew_A.png",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Five cells of 256 px. No visible flame or glow reaches a cell edge, there is no box when it is added as light over dark ground, and the tips point right. The white-hot base burns out to plain white as a glow, which suits a thrown flame."
+  }
+ ],
+ "set_verdicts": {
+  "tongues": "KEEP",
+  "brushfire": "KEEP",
+  "ember": "KEEP",
+  "blaze": "KEEP"
+ },
+ "not_seen": "The strips were judged as stills, added as light over flat dark ground, and in one still of the burning chemfuel shot for each look. Their motion was not seen.",
+ "proposals": [],
+ "contract": {
+  "item": "RIMMANDRAKE_REDRAW_FIRE_LESS_CARTOONISH_IN_IGNITION",
+  "family": "art_judge_brief",
+  "sha": "90947f743c1f2c604fe23326cd0b4519339571595696c554cf3e69e4afdb2d46",
+  "passed": [
+   {
+    "clause": "WORK_ORDER.natural_flame_tongues",
+    "evidence": [
+     "frames/ember/FireC.png",
+     "captures/fn_day_tar3.png",
+     "captures/fire_day_all__cell_rect.png"
+    ]
+   },
+   {
+    "clause": "WORK_ORDER.hot_core",
+    "evidence": [
+     "frames/ember/FireC.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "frames/ember/FireC.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "captures/fire_day_all__cell_rect.png"
+    ]
+   },
+   {
+    "clause": "B3",
+    "evidence": [
+     "frames/ember/FireC.png",
+     "frames/ember/FireA.png",
+     "frames/ember/FireB.png",
+     "frames/ember/FireD.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "frames/ember/FireC.png",
+     "frames/tongues/FireSpew_A.png",
+     "frames/brushfire/FireSpew_A.png",
+     "frames/ember/FireSpew_A.png",
+     "frames/blaze/FireSpew_A.png"
+    ]
+   }
+  ],
+  "refusals": [],
+  "given": {
+   "inputs": [
+    "captures/fire_day_all__cell_rect.png",
+    "captures/fn_day_tar3.png",
+    "frames/blaze/FireSpew_A.png",
+    "frames/brushfire/FireSpew_A.png",
+    "frames/ember/FireA.png",
+    "frames/ember/FireB.png",
+    "frames/ember/FireC.png",
+    "frames/ember/FireD.png",
+    "frames/ember/FireSpew_A.png",
+    "frames/tongues/FireSpew_A.png"
+   ],
+   "criteria": {
+    "B1a": "B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never",
+    "WORK_ORDER.hot_core": "hot core",
+    "D4": "D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter",
+    "WORK_ORDER.natural_flame_tongues": "natural flame tongues",
+    "B2": "B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly",
+    "B3": "B3. Matches its **sibling keeps**: the other sex, lifestages and variants that the user already approved set the style,"
+   },
+   "root": "/mnt/d/ClaudeWork/art/ignition-fire-2026-12-22/"
+  }
+ }
+}

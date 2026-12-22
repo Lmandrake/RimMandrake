@@ -1,0 +1,216 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3",
+ "subject": "Ignition fire looks r1",
+ "verdicts": [
+  {
+   "picture": "frames/tongues (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "Clearly separate curling tongues that taper from a pale yellow-white base to red translucent tips; the most like real fire at close zoom, day and night. No box, halo or cut edge. The four frames share one base line, width and palette, so random swaps hold together.",
+   "weak": [
+    "Weakest set for being noticed small: thin tongues cover 20-29% of the canvas (vanilla 44-48%) and its summed colour contrast with the ground is the lowest of the four, about half of vanilla at 5 and 12 px. The 0.25-cell fire is a faint orange dot at play zoom.",
+    "On orange chemfuel at play zoom it nearly merges with the liquid.",
+    "FireC is the thinnest frame (20%) and has a loose worm-shaped curl floating at its left; on a pawn or campfire it dims the fire for a beat."
+   ]
+  },
+  {
+   "picture": "frames/brushfire (set)",
+   "facing": "none",
+   "verdict": "KEEP",
+   "notes": "A low, wide, wind-leaned line of ragged flames; side by side the fires join into one burning front, which no other set does. Broken soft edges, no outline. Reads as fire on sand, soil and tar.",
+   "weak": [
+    "Yellow is only a thin line at the foot (2-4% of opaque pixels), so the hot core is the least a KEEP can carry; at play zoom the set is an even dull orange.",
+    "Small and medium fires flatten into a low smear, and on chemfuel they nearly merge with the liquid.",
+    "FireA and FireB fill the canvas to both sides and are faded out over about 20 px; the side flames end in a near-vertical line at full size. Not visible in the game shots.",
+    "It is wider than a campfire's logs, the torch and the brazier bowl, so it sits on them less well than tongues.",
+    "FireD has one tall spike where A and B are low; the swap is a visible jump, acceptable for a flicker."
+   ]
+  },
+  {
+   "picture": "frames/ember (set)",
+   "facing": "none",
+   "verdict": "REDO",
+   "violated": "WORK_ORDER.hot_core",
+   "quote": "hot core",
+   "seen": "No frame has a hot core: none of the opaque pixels reaches yellow (0.0% above green 200; brightest 1% is orange, about 255,141-176,24-40). At play zoom each fire is a nearly even red-orange blob, and burning chemfuel becomes one solid red mass that looks like lava or cloth more than flame.",
+   "redo_brief": "Keep the ember set's shapes, broad body, soft edges and deep red tips; relight the lower centre of all four frames to yellow and pale yellow, fading through orange to red, so the core still shows at 12 px.",
+   "failing_frames": [
+    "FireA",
+    "FireB",
+    "FireC",
+    "FireD"
+   ],
+   "weak": [
+    "FireD is a plain cone and much lighter in mass than FireA and FireB, so the swap pulses.",
+    "FireB has a detached star-shaped scrap at lower right; FireC a small one at left.",
+    "Strength to preserve: its solid body has the best contrast of the four on sand, soil and chemfuel at small sizes."
+   ]
+  },
+  {
+   "picture": "frames/blaze (set)",
+   "facing": "none",
+   "verdict": "REDO",
+   "violated": "WORK_ORDER.natural_flame_tongues",
+   "quote": "natural flame tongues",
+   "seen": "The near-white core runs as a sharp zigzag, not as rising tongues. FireD reads as a lightning bolt, FireA has the same bolt inside it, and FireC is a forked V like antlers. It shows in the fire front, on the muffalo and on tar at play zoom, and the violent chemfuel fire looks like crossed lightning. The hard stylised zigzag also keeps it in cartoon territory.",
+   "redo_brief": "Keep the blaze palette, brightness and ragged red edge; redraw the core of all four frames as several rising tongues with smooth curves that taper upward from a broad white-yellow base, with no zigzag and no single S-shaped bolt.",
+   "failing_frames": [
+    "FireD (worst)",
+    "FireA",
+    "FireC",
+    "FireB (mildest; redraw to match)"
+   ],
+   "weak": [
+    "Busy fine filaments turn to speckle at play zoom.",
+    "Strength to preserve: the brightest set, with the hottest core and the best small-fire brightness after vanilla."
+   ]
+  }
+ ],
+ "ranking": [
+  "tongues",
+  "brushfire",
+  "blaze",
+  "ember"
+ ],
+ "ranking_why": "For 'much less cartoonish': tongues is the most natural flame; brushfire is natural but dull and flat when small; blaze is bright but its lightning core is stylised; ember has no heat in it.",
+ "distinctness": "No two sets are too close. Ember and blaze share the same four poses, but their colour, core and edge differ enough to be separate choices.",
+ "not_seen": "Stills only: the flicker was judged from the frames and the three fire sizes on sand in the eight flicker moments, not in motion.",
+ "proposals": [
+  "State a minimum for noticing a small fire: at play zoom the 0.25-cell and 0.67-cell fires should stand out from sand about as well as vanilla. Every candidate is below vanilla (summed CIELAB difference at 12 px on sand: vanilla 38, ember 30, blaze 27, brushfire 26, tongues 21). No constraint states a floor, so this decided no verdict.",
+  "Tongues: thicken the tongues or widen the pale base a little, FireC most, and remove FireC's floating curl.",
+  "Brushfire: bring FireA and FireB in from the canvas sides so the outer flames end by themselves."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REDRAW_FIRE_LESS_CARTOONISH_IN_IGNITION",
+  "family": "art_judge_brief",
+  "sha": "1e7e365cb88e5f5648a5233c09f53f8adee788b31d5f1f2dfd9ca916f0811299",
+  "passed": [
+   {
+    "clause": "B1a",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "captures/closeup_day_rows.png",
+     "captures/fire_day_all__cell_rect.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "captures/closeup_day_rows.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   },
+   {
+    "clause": "E1",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   },
+   {
+    "clause": "E2",
+    "evidence": [
+     "src/all_frames.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "captures/fire_day_all__cell_rect.png",
+     "captures/fire_night_all__cell_rect.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "WORK_ORDER.hot_core",
+    "criterion_hash": "c2d72cf044dad1c6",
+    "evidence": [
+     "frames/ember/FireA.png",
+     "frames/ember/FireB.png",
+     "frames/ember/FireC.png",
+     "frames/ember/FireD.png",
+     "captures/closeup_day_liquids.png"
+    ],
+    "observed": "No frame has a hot core: none of the opaque pixels reaches yellow (0.0% above green 200; brightest 1% is orange, about 255,141-176,24-40). At play zoom each fire is a nearly even red-orange blob, and burning chemfuel becomes one solid red mass that looks like lava or cloth more than flame.",
+    "would_pass": "every ember frame shows a yellow to pale-yellow lower centre that is still visible as a lighter core when the frame is drawn 12 px wide on sand",
+    "smallest_fix": {
+     "what": "Keep the ember set's shapes, broad body, soft edges and deep red tips; relight the lower centre of all four frames to yellow and pale yellow, fading through orange to red, so the core still shows at 12 px.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "Heat at the base is what makes a small flame read as fire; tongues and blaze both reach it, so it is attainable. A deep-red look stays possible with a small yellow core.",
+    "new_since": "first"
+   },
+   {
+    "clause": "WORK_ORDER.natural_flame_tongues",
+    "criterion_hash": "236d42664e4790a5",
+    "evidence": [
+     "frames/blaze/FireA.png",
+     "frames/blaze/FireB.png",
+     "frames/blaze/FireC.png",
+     "frames/blaze/FireD.png",
+     "captures/closeup_day_rows.png",
+     "captures/closeup_day_liquids.png"
+    ],
+    "observed": "The near-white core runs as a sharp zigzag, not as rising tongues. FireD reads as a lightning bolt, FireA has the same bolt inside it, and FireC is a forked V like antlers. It shows in the fire front, on the muffalo and on tar at play zoom, and the violent chemfuel fire looks like crossed lightning. The hard stylised zigzag also keeps it in cartoon territory.",
+    "would_pass": "every blaze frame is made of rising, tapering tongues with smooth curves, and no frame's bright core reads as a zigzag or a lightning bolt at full size or at play zoom",
+    "smallest_fix": {
+     "what": "Keep the blaze palette, brightness and ragged red edge; redraw the core of all four frames as several rising tongues with smooth curves that taper upward from a broad white-yellow base, with no zigzag and no single S-shaped bolt.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "It follows directly from the owner's words 'much less cartoonish', and the tongues set shows that it can be met.",
+    "new_since": "first"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "captures/closeup_day_liquids.png",
+    "captures/closeup_day_rows.png",
+    "captures/fire_day_all__cell_rect.png",
+    "captures/fire_night_all__cell_rect.png",
+    "frames/blaze/FireA.png",
+    "frames/blaze/FireB.png",
+    "frames/blaze/FireC.png",
+    "frames/blaze/FireD.png",
+    "frames/ember/FireA.png",
+    "frames/ember/FireB.png",
+    "frames/ember/FireC.png",
+    "frames/ember/FireD.png",
+    "src/all_frames.png"
+   ],
+   "criteria": {
+    "B1a": "B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never",
+    "WORK_ORDER.hot_core": "hot core",
+    "D4": "D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter",
+    "D1": "D1. Judge at true scale beside a vanilla human at 128–256 px/cell, and at 32 px/cell. — the user 2026-10-04 (req 2)",
+    "B2": "B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly",
+    "D2": "D2. The canvas errs generous (drawSize × 128 px per cell). Never down-resolve. — the user 2026-08-23, 2026-09-14,",
+    "E2": "E2. Script-drawn stand-ins and borrowed vanilla textures are no art (`placeholder_detect.py`). — The user",
+    "WORK_ORDER.natural_flame_tongues": "natural flame tongues",
+    "D3": "D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is",
+    "E1": "E1. Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and"
+   },
+   "root": "/mnt/d/ClaudeWork/art/ignition-fire-2026-12-22/"
+  }
+ }
+}
