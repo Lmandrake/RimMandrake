@@ -547,6 +547,35 @@ def vanilla(rel: str, size: int = CANVAS):
     return a
 
 
+def pack_place(s: dict, facing: str, body: str = "Male") -> tuple:
+    """((x, up), (width, height)): how far the game moves a pack on this facing and how it scales it (the engine's
+    WornGraphicData.BeltOffsetAt and BeltScaleAt), from the def or its parents."""
+    defs = people_reach.defs()
+    d = defs.of_type("ThingDef")[s["defs"][0]]
+
+    def pair(path, none):
+        v = defs.text(d, f"apparel/wornGraphicData/{path}")
+        return tuple(float(x) for x in v.strip("()").split(",")) if v else none
+    b = body.lower()
+    offs = pair(f"{facing}/offset", (0.0, 0.0)), pair(f"{facing}/{b}/offset", (0.0, 0.0))
+    scales = pair(f"{facing}/scale", (1.0, 1.0)), pair(f"{b}/scale", (1.0, 1.0))
+    return (tuple(round(sum(v), 4) for v in zip(*offs)), tuple(round(v[0] * v[1], 4) for v in zip(*scales)))
+
+
+def _placed(im, place: tuple):
+    """A pack's picture where the game draws it: scaled about the body's middle, then moved."""
+    import numpy as np
+    from PIL import Image
+    (x, up), (w, h) = place
+    n = im.shape[0]
+    size = round(n * w), round(n * h)
+    small = np.stack([np.asarray(Image.fromarray(im[..., c]).resize(size, Image.LANCZOS)) for c in range(4)], -1)
+    out = np.zeros_like(im)
+    top, left = (n - size[1]) // 2, (n - size[0]) // 2
+    out[top:top + size[1], left:left + size[0]] = np.clip(small, 0, 1)
+    return _shift(out, round(x / 1.5 * n), -round(up / 1.5 * n))
+
+
 def worn_preview(s: dict, files: dict, out: Path) -> Path:
     """The pictures as the game layers them, on a vanilla person of every body type (rows: south, east, north), tinted
     like brown cloth where the game tints them."""
@@ -560,10 +589,13 @@ def worn_preview(s: dict, files: dict, out: Path) -> Path:
         for j, f in enumerate(FACINGS):
             scene = np.ones((CANVAS, CANVAS, 4), np.float32) * np.array([0.47, 0.42, 0.33, 1], np.float32)
             down = 70 if on_head(s) else -45
-            if is_pack(s) and f != "north" and ("", f) in files:       # behind the wearer
+            pack = None
+            if is_pack(s) and ("", f) in files:
                 pack = _rgba(files[("", f)])
                 pack[..., :3] *= tint
-                scene = _over(scene, _shift(pack, 0, 60 + down))
+                pack = _shift(_placed(pack, pack_place(s, f, b)), 0, 60 + down)
+            if pack is not None and f == "south":                      # behind the wearer
+                scene = _over(scene, pack)
             scene = _over(scene, _shift(vanilla(f"Bodies/Naked_{b}_{f}.png"), 0, 60 + down))
             if (b if s["kind"] == "body" else "", f) not in files:
                 continue
@@ -574,7 +606,7 @@ def worn_preview(s: dict, files: dict, out: Path) -> Path:
             worn = _rgba(files[(b if s["kind"] == "body" else "", f)])
             worn[..., :3] *= tint
             if is_pack(s):
-                layers = (head, _shift(worn, 0, 60 + down)) if f == "north" else (head,)
+                layers = {"south": (head,), "east": (pack, head), "north": (head, pack)}[f]
             elif s["kind"] == "body":
                 worn = _shift(worn, 0, 60 + down)
                 layers = (head, worn) if f == "north" else (worn, head)
@@ -633,6 +665,7 @@ def spec_for(s: dict, rnd: int) -> dict:
     return dict(template="apparel", module=module_of(s), subject=f"wgear_{s['slot']}", candidate=f"r{rnd}",
                 label=s["label"], tinted=not coloured(s), owner_kept=False, kept_install=[],
                 description=(TEXT.get(s["key"]) or f"{s['label']}: {s['desc']}")
+                + (". By design the set shows the pack alone, with no straps on any facing" if is_pack(s) else "")
                 + f". Code measured that it covers at least {min(cover.values()):.0%} of the outline the game's shipped "
                   "set has on every body type.",
                 images=dict(imgs, assembled=[str(d / "worn.png")]), artpipe_job=job_base(s, rnd),

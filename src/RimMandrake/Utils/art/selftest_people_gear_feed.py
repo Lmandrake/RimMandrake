@@ -14,6 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -274,6 +275,40 @@ def main() -> int:
     check("a backpack is described, previewed and judged as a pack, never as headgear", len(packs) == 6 and all(
         x["slot"].startswith("pack_") and "headgear" not in W.prompt_for(x) and "no straps" in W.prompt_for(x)
         and W.module_of(x) == "partial" for x in packs), [(x["slot"], W.module_of(x)) for x in packs])
+
+    # the game moves a pack back and scales it (wornGraphicData); a preview without that shows a good pack inside the chest
+    named = {x["slot"]: x for x in packs}
+    check("a pack's place comes from its def, inherited or its own",
+          W.pack_place(named["pack_backpack_big"], "east") == ((-0.35, -0.05), (0.75, 0.75))
+          and W.pack_place(named["pack_backpack"], "east") == ((-0.3, -0.05), (0.75, 0.75))
+          and W.pack_place(named["pack_jetpack_heavy"], "east") == ((-0.35, -0.05), (0.65, 0.65))
+          and W.pack_place(named["pack_backpack_big"], "south") == ((0.0, 0.0), (0.75, 0.75)),
+          {n: W.pack_place(x, "east") for n, x in named.items()})
+    with tempfile.TemporaryDirectory() as td:
+        full = np.zeros((W.CANVAS, W.CANVAS, 4), np.uint8)
+        full[156:356, 206:306] = 255
+        for f in D.FACINGS:
+            Image.fromarray(full).save(Path(td) / f"{f}.png")
+
+        def person(rel, size=W.CANVAS):          # a blue body and no head
+            a = np.zeros((size, size, 4), np.float32)
+            if rel.startswith("Bodies"):
+                a[156:356, 176:336] = (0, 0, 1, 1)
+            return a
+        d = Path(td) / "fit" / "pack_backpack_small" / "v1"
+        d.mkdir(parents=True)
+        (d / "coverage.json").write_text('{"south": 1.0}')
+        with patch.object(W, "data", return_value=Path(td)):
+            check("the judge is told that a pack has no straps by design", "no straps" in W.spec_for(named["pack_backpack_small"], 1)["description"])
+        with patch.object(W, "vanilla", person):
+            sheet = np.asarray(Image.open(W.worn_preview(named["pack_backpack_big"], {("", f): Path(td) / f"{f}.png" for f in D.FACINGS}, Path(td))).convert("RGB")).astype(int)
+        cell = sheet.shape[1] // 3
+        blue = lambda im: (im[..., 2] > 200) & (im[..., 0] < 60)
+        south, east, north = (sheet[:, i * cell:(i + 1) * cell] for i in range(3))
+        cloth = np.abs(east - (np.array(W.CLOTH) * 255)).sum(-1) < 9
+        cols, body = np.where(cloth.any(0))[0], np.where(blue(east).any(0))[0]
+        check("from the side the pack is on the wearer's back, over the body", len(cols) and cols[0] < body[0] - 5 and cols[-1] < cell / 2, (cols[:1], cols[-1:], body[:1]))
+        check("from the front the pack is behind the wearer, from behind in front", blue(south).sum() > 1.2 * blue(north).sum(), (blue(south).sum(), blue(north).sum()))
 
     with tempfile.TemporaryDirectory() as td:
         for f in D.FACINGS:
