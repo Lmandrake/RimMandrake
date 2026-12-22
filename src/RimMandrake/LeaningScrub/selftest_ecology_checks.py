@@ -40,9 +40,9 @@ def fixture(kind, offset=(1,0), bank=2.25, suffix='1', origin=100):
                 reload_target=target,reload_wrap=.2 if active else 0))
         return out
     if kind=='tree_landmark':
-        tree=dict(id='tree'+suffix,name='Name'+suffix,history=['named'],reload_name='Name'+suffix,
-                  reload_history=['named'],reload_id='tree'+suffix,growth=1,age_years=300,
-                  history_gizmo=True,history_opened=True,origin='genstep')
+        tree=dict(id='tree'+suffix,name='Name'+suffix,reload_name='Name'+suffix,
+                  reload_id='tree'+suffix,growth=1,age_years=300,
+                  origin='genstep')
         return [arm(n,enabled=n!='off',master=n!='master_off',chance=0 if n=='zero' else .3 if n=='ordinary' else 1,
                     maps=[dict(seed=1,fit_sampled=True,preexisting=[],trees=[copy.deepcopy(tree)]),dict(seed=2,fit_sampled=False,preexisting=[],trees=[])] if n=='ordinary' else
                          [dict(seed=1,fit_sampled=True,preexisting=[],trees=[copy.deepcopy(tree)] if n=='one' else [])],
@@ -177,7 +177,7 @@ class Instruments(unittest.TestCase):
             arms=fixture('strangler');arms[0]['candidates'][0][key]=value
             if key=='cell':arms[0]['candidates'][0]['cells']=[value]
             self.assertTrue(C.offences('strangler',arms))
-        arms=fixture('tree_landmark');arms[0]['maps'][0]['trees'][0]['reload_history']=[]
+        arms=fixture('tree_landmark');arms[0]['maps'][0]['trees'][0]['reload_name']=''
         self.assertTrue(C.offences('tree_landmark',arms))
         arms=fixture('tree_landmark');arms[0]['variants'][0]['canopy']='other'
         self.assertTrue(C.offences('tree_landmark',arms))

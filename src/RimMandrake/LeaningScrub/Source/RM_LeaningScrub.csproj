@@ -96,12 +96,9 @@
     <Compile Include="Kernel\RM_FormVisualKernel.cs" />
     <Compile Include="RM_ScrubEcology.cs" />
     <Compile Include="Kernel\RM_EcologyKernel.cs" />
-    <Compile Include="RM_MaterialFuel.cs" />
-    <Compile Include="Kernel\RM_FuelKernel.cs" />
 
     <Compile Include="Kernel\RM_HealingKernel.cs" />
     <Compile Include="RM_GenStep_SweetlineTrees.cs" />
-    <Compile Include="RM_SweetlineFelt.cs" />
     <Compile Include="RM_FireStamp.cs" />
     <Compile Include="RM_VenomvineForms.cs" />
     <Compile Include="RM_VenomvineIslands.cs" />
@@ -114,7 +111,6 @@
     <Compile Include="RM_VenomvineFourForms.cs" />
     <Compile Include="Kernel\RM_CoatKernel.cs" />
     <Compile Include="Kernel\RM_RippleKernel.cs" />
-    <Compile Include="Kernel\RM_PyreKernel.cs" />
     <Compile Include="Kernel\RM_InjectionKernel.cs" />
     <Compile Include="RM_Ripple.cs" />
     <Compile Include="Kernel\RM_RippleTargetingKernel.cs" />
@@ -123,7 +119,6 @@
     <Compile Include="RM_VineFormsObservation.cs" />
     <Compile Include="RM_NativeProgressScope.cs" />
     <Compile Include="Kernel\RM_ProgressScopeKernel.cs" />
-    <Compile Include="RM_CallingPyre.cs" />
     <Compile Include="RM_ScrubInjections.cs" />
     <Compile Include="Kernel\RM_StallHuntKernel.cs" />
     <Compile Include="RM_StallHunt.cs" />

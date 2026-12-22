@@ -9,26 +9,40 @@
       "sc_camps": "deferred/out of current scope",
       "sc_crown": "owner-only observation; builder never starts flight",
       "sc_economy_production_observer": "deferred/out of current scope",
-      "sc_pyre_beliefs": "deferred/out of current scope",
-      "sc_pyre_ritual": "deferred/out of current scope",
+      "sc_felt_comfort": "switched off by the user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md)",
+      "sc_pyre_beliefs": "switched off by the user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md)",
+      "sc_pyre_ritual": "switched off by the user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md)",
       "sc_ruins": "deferred/out of current scope",
+      "sc_scent": "switched off by the user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md)",
       "sc_shirrel_flight": "owner-only observation; builder never starts flight",
+      "sc_tree_traces": "switched off by the user on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md)",
       "sc_vaporator": "deferred/out of current scope"
     },
     "inputs": {
       "exclude_bars": [
         "bloom",
+        "calling_pyre",
         "crown",
         "crown_mob",
+        "felt_comfort",
+        "premium_dead_cane",
+        "ribbonwhip_wind_concealment",
         "runway_bloom",
+        "scent",
         "shirrel_flight",
         "shirrel_flight_art",
-        "shirrel_glide"
+        "shirrel_glide",
+        "sweetline_visits",
+        "tree_traces",
+        "upwind_scent"
       ],
       "exclude_checks": [
         "sc_bloom",
         "sc_crown",
-        "sc_shirrel_flight"
+        "sc_felt_comfort",
+        "sc_scent",
+        "sc_shirrel_flight",
+        "sc_tree_traces"
       ],
       "numerical_checks": [],
       "scope": null,
@@ -43,7 +57,7 @@
     "made_by": "src/RimMandrake/LeaningScrub/saved_family_frames.py",
     "schema": 1,
     "table": "design/concepts/LeaningScrub/version/test_table.json",
-    "table_sha256": "d8c27a00e17a0b7b970a72b29fa2eb5eab5e3acb7a166537f06228851935f615"
+    "table_sha256": "ddd96c8e3a2b418c977725537f7abfeace0757919b492d7831171881f9f79a50"
   },
   "scenes": {
     "ix_conceal_hunt": {
@@ -414,6 +428,13 @@
         "working_wind"
       ],
       "capture_with": "screen",
+      "declared": [
+        {
+          "def": "WeatherController",
+          "kind": "condition",
+          "why": "the scene locks its own weather on its maps through jawa/weather_set lockWeather (home_growth_range.py _phase, home_wind_range.py Clear then RM_Gale, home_workload_range.py), which registers the vanilla WeatherController condition"
+        }
+      ],
       "saved_family": {
         "checks": [
           "ix_route_growth",
@@ -584,7 +605,9 @@
               "sha256": "adeeabe16a79bd91ba90236704a423bd533c681cddf62355d2270205d0e76dbd",
               "target": "read"
             },
-            "regime_sources": [],
+            "regime_sources": [
+              "SWITCHES"
+            ],
             "regimes": [
               "locked real route branches and reloads"
             ],
@@ -1532,14 +1555,7 @@
         "numerical_only": false,
         "originals": "native census plus retained manifest paths",
         "schema": 1
-      },
-      "declared": [
-        {
-          "kind": "condition",
-          "def": "WeatherController",
-          "why": "the scene locks its own weather on its maps through jawa/weather_set lockWeather (home_growth_range.py _phase, home_wind_range.py Clear then RM_Gale, home_workload_range.py), which registers the vanilla WeatherController condition"
-        }
-      ]
+      }
     },
     "saved_family_loaded_colony": {
       "bars": [
@@ -1551,7 +1567,6 @@
         "dead_cane_fuel",
         "gale_drawing",
         "native_cast",
-        "premium_dead_cane",
         "proximity_hatch",
         "quench",
         "rearing",
@@ -2203,7 +2218,6 @@
         "pillowmoss_wet_spot",
         "ribbon_route",
         "ribbonwhip_canopy_route",
-        "ribbonwhip_wind_concealment",
         "ripple",
         "rollbug",
         "rollbug_carrion",
@@ -2227,6 +2241,13 @@
         "windbreak_lee"
       ],
       "capture_with": "screen",
+      "declared": [
+        {
+          "def": "WeatherController",
+          "kind": "condition",
+          "why": "the scene locks its own weather on its maps through jawa/weather_set lockWeather (RM_Gale, RM_ScrubWindFog, RM_Stall: ecology_range.py _ribbon and the moss arm, stall_forms_producer.py weather), which registers the vanilla WeatherController condition"
+        }
+      ],
       "saved_family": {
         "checks": [
           "ix_conceal_hunt",
@@ -5176,42 +5197,30 @@
         "numerical_only": false,
         "originals": "native census plus retained manifest paths",
         "schema": 1
-      },
-      "declared": [
-        {
-          "kind": "condition",
-          "def": "WeatherController",
-          "why": "the scene locks its own weather on its maps through jawa/weather_set lockWeather (RM_Gale, RM_ScrubWindFog, RM_Stall: ecology_range.py _ribbon and the moss arm, stall_forms_producer.py weather), which registers the vanilla WeatherController condition"
-        }
-      ]
+      }
     },
     "saved_family_sweetline_economy": {
       "bars": [
-        "felt_comfort",
         "sweetline_canopy",
         "sweetline_felt_bank",
         "sweetline_landmark",
         "sweetline_scratching",
         "sweetline_scratching_healing",
         "sweetline_shed",
-        "sweetline_visits",
         "tree_bank",
         "tree_healing",
         "tree_landmark",
         "tree_scratch",
-        "tree_shed",
-        "tree_traces"
+        "tree_shed"
       ],
       "capture_with": "screen",
       "saved_family": {
         "checks": [
-          "sc_felt_comfort",
           "sc_tree_bank",
           "sc_tree_healing",
           "sc_tree_landmark",
           "sc_tree_scratch",
-          "sc_tree_shed",
-          "sc_tree_traces"
+          "sc_tree_shed"
         ],
         "phase_groups": {
           "sweetline.bank": {
@@ -5239,7 +5248,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.bank. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
+              "sha256": "3406c10e76c3ac868116def39e8430e0b80d76e41532741083cb16faf63c2ce6",
               "target": "_bank"
             },
             "regime_sources": [
@@ -5261,49 +5270,6 @@
             ],
             "support_only": false,
             "target": "_bank"
-          },
-          "sweetline.comfort": {
-            "bars": [
-              "felt_comfort"
-            ],
-            "checks": [
-              "sc_felt_comfort"
-            ],
-            "clauses": {
-              "felt_comfort": [
-                "The observer sees configured material comfort offset and a single apparel thought regardless of garment count, gone when all felt is removed."
-              ]
-            },
-            "explicit": false,
-            "family": "sweetline_economy",
-            "id": "sweetline.comfort",
-            "look": true,
-            "maps": "primary",
-            "module": "sweetline_range",
-            "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.comfort. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
-            "producer": {
-              "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
-              "target": "_comfort"
-            },
-            "regime_sources": [
-              "('felt','cloth')",
-              "enumerate((m['shirt'],m['pants']),1)",
-              "(m['shirt'],m['pants'])"
-            ],
-            "regimes": [
-              "all original comfort arms in actual producer"
-            ],
-            "select": {},
-            "session": [
-              "session"
-            ],
-            "states": [
-              "before",
-              "after"
-            ],
-            "support_only": false,
-            "target": "_comfort"
           },
           "sweetline.healing": {
             "bars": [
@@ -5330,7 +5296,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.healing. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
+              "sha256": "3406c10e76c3ac868116def39e8430e0b80d76e41532741083cb16faf63c2ce6",
               "target": "_healing"
             },
             "regime_sources": [
@@ -5384,7 +5350,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.landmark. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
+              "sha256": "3406c10e76c3ac868116def39e8430e0b80d76e41532741083cb16faf63c2ce6",
               "target": "_landmark"
             },
             "regime_sources": [
@@ -5435,7 +5401,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.scratch. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
+              "sha256": "3406c10e76c3ac868116def39e8430e0b80d76e41532741083cb16faf63c2ce6",
               "target": "_scratch"
             },
             "regime_sources": [
@@ -5480,7 +5446,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.shed. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
+              "sha256": "3406c10e76c3ac868116def39e8430e0b80d76e41532741083cb16faf63c2ce6",
               "target": "_shed"
             },
             "regime_sources": [
@@ -5500,51 +5466,6 @@
             ],
             "support_only": false,
             "target": "_shed"
-          },
-          "sweetline.traces": {
-            "bars": [
-              "sweetline_visits",
-              "tree_traces"
-            ],
-            "checks": [
-              "sc_tree_traces"
-            ],
-            "clauses": {
-              "sweetline_visits": [
-                "Timed home-map tree visits are abstract traces: ash or token and history, with no arriving visitor pawns."
-              ],
-              "tree_traces": [
-                "The player sees ash/token and matching saved history entry described as an abstract trace; no arriving pawn is promised or counted."
-              ]
-            },
-            "explicit": false,
-            "family": "sweetline_economy",
-            "id": "sweetline.traces",
-            "look": true,
-            "maps": "primary",
-            "module": "sweetline_range",
-            "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.traces. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
-            "producer": {
-              "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
-              "target": "_traces"
-            },
-            "regime_sources": [
-              "SIX.ARMS['tree_traces']"
-            ],
-            "regimes": [
-              "all original traces arms in actual producer"
-            ],
-            "select": {},
-            "session": [
-              "session"
-            ],
-            "states": [
-              "before",
-              "after"
-            ],
-            "support_only": false,
-            "target": "_traces"
           }
         },
         "range_scene": "sweetline_economy",
@@ -5618,6 +5539,13 @@
         "weeper"
       ],
       "capture_with": "screen",
+      "declared": [
+        {
+          "def": "WeatherController",
+          "kind": "condition",
+          "why": "the scene locks its own weather on its map through jawa/weather_set lockWeather (vine_rooms_range.py: Clear, and RM_Gale for shedding), which registers the vanilla WeatherController condition"
+        }
+      ],
       "saved_family": {
         "checks": [
           "sc_dripping",
@@ -7538,14 +7466,7 @@
         "numerical_only": false,
         "originals": "native census plus retained manifest paths",
         "schema": 1
-      },
-      "declared": [
-        {
-          "kind": "condition",
-          "def": "WeatherController",
-          "why": "the scene locks its own weather on its map through jawa/weather_set lockWeather (vine_rooms_range.py: Clear, and RM_Gale for shedding), which registers the vanilla WeatherController condition"
-        }
-      ]
+      }
     },
     "saved_family_weather_plain": {
       "bars": [
@@ -7556,20 +7477,24 @@
         "lean_heading",
         "plant_lean",
         "raid_weight",
-        "scent",
-        "upwind_scent",
         "weather_calendar",
         "wind_audio",
         "wind_plain",
         "wind_sound"
       ],
       "capture_with": "screen",
+      "declared": [
+        {
+          "def": "WeatherController",
+          "kind": "condition",
+          "why": "the scene forces its own weather on its map through the vanilla weather controller condition, which is the thing it shows"
+        }
+      ],
       "saved_family": {
         "checks": [
           "sc_gale_drawing",
           "sc_gale_exposure",
           "sc_raid_weight",
-          "sc_scent",
           "sc_wind_audio",
           "sc_wind_plain"
         ],
@@ -7599,7 +7524,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.audio. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "347109689338d64b2c7577d927a0d47f9e31b774bbcce612ea89c58f9055884d",
+              "sha256": "17456f58226e569f92b961ed9532aad7a5a900d0acaf188a68c5203da383b1c9",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7652,7 +7577,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.calendar. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "347109689338d64b2c7577d927a0d47f9e31b774bbcce612ea89c58f9055884d",
+              "sha256": "17456f58226e569f92b961ed9532aad7a5a900d0acaf188a68c5203da383b1c9",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7693,7 +7618,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.exposure. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "347109689338d64b2c7577d927a0d47f9e31b774bbcce612ea89c58f9055884d",
+              "sha256": "17456f58226e569f92b961ed9532aad7a5a900d0acaf188a68c5203da383b1c9",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7741,7 +7666,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.gale. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "347109689338d64b2c7577d927a0d47f9e31b774bbcce612ea89c58f9055884d",
+              "sha256": "17456f58226e569f92b961ed9532aad7a5a900d0acaf188a68c5203da383b1c9",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7797,7 +7722,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.geometry. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "347109689338d64b2c7577d927a0d47f9e31b774bbcce612ea89c58f9055884d",
+              "sha256": "17456f58226e569f92b961ed9532aad7a5a900d0acaf188a68c5203da383b1c9",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7845,7 +7770,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.raid. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "347109689338d64b2c7577d927a0d47f9e31b774bbcce612ea89c58f9055884d",
+              "sha256": "17456f58226e569f92b961ed9532aad7a5a900d0acaf188a68c5203da383b1c9",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7855,54 +7780,6 @@
               "actual empty incident queue",
               "all loaded raid strategies",
               "on",
-              "off"
-            ],
-            "select": {},
-            "session": [
-              "session"
-            ],
-            "states": [
-              "before",
-              "after"
-            ],
-            "support_only": false,
-            "target": "read.collect"
-          },
-          "weather.scent": {
-            "bars": [
-              "scent",
-              "upwind_scent"
-            ],
-            "checks": [
-              "sc_scent"
-            ],
-            "clauses": {
-              "scent": [
-                "The observer sees eligible wild non-predators choose attributed scent flee for an upwind in-range person."
-              ],
-              "upwind_scent": [
-                "Eligible wild non-predators acquire a flee response to an upwind humanlike within configured range on leaning maps."
-              ]
-            },
-            "explicit": true,
-            "family": "weather_plain",
-            "id": "weather.scent",
-            "look": true,
-            "maps": "primary",
-            "module": "weather_plain_range",
-            "observation": "Inspect only the original before/after native states and actual retained traces of weather.scent. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
-            "producer": {
-              "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "347109689338d64b2c7577d927a0d47f9e31b774bbcce612ea89c58f9055884d",
-              "target": "read.collect"
-            },
-            "regime_sources": [
-              "bars"
-            ],
-            "regimes": [
-              "upwind",
-              "downwind",
-              "blocked",
               "off"
             ],
             "select": {},
@@ -7967,14 +7844,7 @@
         "numerical_only": false,
         "originals": "native census plus retained manifest paths",
         "schema": 1
-      },
-      "declared": [
-        {
-          "kind": "condition",
-          "def": "WeatherController",
-          "why": "the scene forces its own weather on its map through the vanilla weather controller condition, which is the thing it shows"
-        }
-      ]
+      }
     },
     "sc_shedding": {
       "bars": [
@@ -9204,73 +9074,6 @@
       "bars": [
         "sweetline_shed",
         "tree_shed"
-      ],
-      "capture_with": "screen",
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
-      },
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "states": {
-        "action": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "after": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "before": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "controls": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      },
-      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight."
-    },
-    "sc_tree_traces": {
-      "bars": [
-        "sweetline_visits",
-        "tree_traces"
       ],
       "capture_with": "screen",
       "captures": {

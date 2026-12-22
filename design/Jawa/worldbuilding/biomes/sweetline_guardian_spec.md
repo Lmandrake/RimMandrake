@@ -13,6 +13,11 @@ Items: `SHRUBLAND_TREE_GUARDIAN_1` (closed, built `fd8b0b8d2`), `SWEETLINE_SCRAT
 `TREE_GRAPHICS_OWNERSHIP_1` (tree art pick). Mod: `mandrake.rm.leaningscrub`
 (`src/RimMandrake/LeaningScrub/`), shipped inside the composed `mandrake.rm.biomes`.
 
+> **Off:** the felt's comfort (furniture and apparel), the pilgrims, camps and tokens at the trees, and the tree's
+> History register are switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
+> The sections below that describe them are the record of what was built, not what ships. The name, the shed, the
+> rubbing, the felt store, the healing and the harvest stay.
+
 ## 0. Summary
 
 - **The tree** (`RM_SweetlineTree`) is an ancient named giant. A **rare map step** plants one or

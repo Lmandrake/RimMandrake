@@ -85,14 +85,6 @@ def main():
     check("SCRUB_REGISTRY_FIX_GHOST_MAP_TENANTS: Deregister drops an emptied map entry",
           "trees.Remove(map);" in d, d)
 
-    # SCRUB_PYRE_FIX_FIVE_FIRES_FIVE_ISLANDS
-    cp = read("RM_CallingPyre.cs")
-    p = method_body(cp, "protected override void ApplyExtraOutcome(")
-    tl = method_body(cp, "public static string ThinLine(Map map)")
-    check("SCRUB_PYRE_FIX_FIVE_FIRES_FIVE_ISLANDS: 'too little caught' asks FindBlaze (via ThinLine), not the fire count",
-          "RM_CallingPyre.ThinLine(map)" in p and "FindBlaze().IsValid" in tl
-          and "lit < RM_MapComponent_FireStamp.MinOpenFires" not in p, (p, tl))
-
     # SCRUB_GENSTEP_FIX_TIDIES_THEN_QUITS
     pl = method_body(read("RM_GenStep_SweetlineTrees.cs"), "private bool Plant(IntVec3 c, Map map)")
     refuse, destroy = pl.find("return false;"), pl.find("t.Destroy();")
@@ -106,11 +98,6 @@ def main():
     check("SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: ProofStamp snapshots fires and clears only new ones",
           "HashSet<int> firesBefore = FireIds(map);" in stamp and "ClearNewFires(map, firesBefore, spot, 30f)" in stamp
           and "!before.Contains(f.thingIDNumber)" in clear and "f.Position.InHorDistOf(spot, 30f)) f.Destroy()" not in stamp)
-    pyre = method_body(read("RM_CallingPyre.cs"), "public static string ProofPyre(string arg)")
-    snap, ign = pyre.find("RM_FireStampProof.FireIds(map)"), pyre.find("RM_CallingPyre.Ignite(")
-    check("SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: ProofPyre snapshots fires before Ignite and clears only new ones",
-          0 < snap < ign and "RM_FireStampProof.ClearNewFires(map, firesBefore, spot, 30f)" in pyre
-          and "f.Position.InHorDistOf(spot, 30f)) f.Destroy()" not in pyre, (snap, ign))
     vf = read("RM_VenomvineForms.cs")
     stand = method_body(vf, "private static Plant Stand(")
     check("SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: Stand despawns a bystander plant instead of destroying it",

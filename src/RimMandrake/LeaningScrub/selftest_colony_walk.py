@@ -14,8 +14,8 @@ class Readings(unittest.TestCase):
     def good(self):
         ids=['colonist'+str(i) for i in range(40)]
         return dict(order='A',before=ids,after=ids,hurt=[],trip=dict(out=True,back=True,delivered=2),
-                    ordinary_haul=80,premium_burned=0.1,fuel_burned=0.1,rub=1,felt_harvested=20,blankets=2,claims=2,bank_saved=1,
-                    repeat_trip=dict(out=True,back=True,delivered=4),bank_paid_after_reload=True,reload=True,reload_identity=True,claim_clock=True,mixed_fuel=True,cooldown=True,
+                    ordinary_haul=80,fuel_burned=0.1,rub=1,felt_harvested=20,blankets=2,claims=2,bank_saved=1,
+                    repeat_trip=dict(out=True,back=True,delivered=4),bank_paid_after_reload=True,reload=True,reload_identity=True,claim_clock=True,fuel_kept=True,cooldown=True,
                     pose_kept=True,wind_work=True,baseline_restored=True,phases=[dict(name=name,state='PASS',ticks=6000,limit=6000) for name in W.FIXED_PHASES+(W.BULK_PHASE,)])
 
     def test_clean_and_closed_limit(self):
@@ -28,7 +28,7 @@ class Readings(unittest.TestCase):
                    'missing felt':('felt_harvested',0),'missing craft':('blankets',0),
                    'missing claim':('claims',0),'missing bank':('bank_saved',0),
                    'missing reload':('reload',False),'changed timers':('claim_clock',False),
-                   'lost mixed credit':('mixed_fuel',False),'reset cooldown':('cooldown',False),
+                   'lost stove fuel':('fuel_kept',False),'reset cooldown':('cooldown',False),
                    'unpowered work':('wind_work',False),'wrong baseline':('baseline_restored',False),
                    'overrun':('phases',[dict(ticks=6001,limit=6000)])}
         for label,(key,value) in mutations.items():
@@ -161,6 +161,7 @@ class NativeCommands(unittest.TestCase):
         w.record=[]
         w.snapshot=lambda:dict(tick=p.tick,pawns=[dict(id='Human1',job={'def':'DoBill'})],health={'Human1':dict(hediffs=[])})
         w.resource=lambda key,family:copy.deepcopy(p.frame.get(family,{}))
+        w.stove_fuel=lambda:p.frame['stove_fuel']
         w.count=lambda definition:p.frame.get(definition,0)
         w.items=lambda definition=None:copy.deepcopy(p.frame.get('items',[]))
         return w,p
@@ -193,7 +194,7 @@ class NativeCommands(unittest.TestCase):
         with self.assertRaises(W.Unmeasured):w.craft('hand_bench')
 
     def test_refuel_requires_native_fuel_gain(self):
-        w,p=self.walk([dict(fuel=dict(fraction=0)),dict(fuel=dict(fraction=1))])
+        w,p=self.walk([dict(stove_fuel=0.),dict(stove_fuel=1.)])
         w.fuel('wood')
         self.assertEqual(dict(pawnId='Human1',jobDef='Refuel',waitTicks=0,targetAId='Stove7',targetBId='Wood8',count=1),p.calls[0][1])
 
@@ -420,7 +421,7 @@ independent native frames, including the real economy packet checker.
         self.resources={}
         for key in ('craft_tree','bank_tree'):self.res(key,'bank',0,['rmSweetlineFeltStore'])
         for key in ('coat_a','coat_b'):self.res(key,'coat',1,['woolGrowth'])
-        self.res('stove','fuel',0,['fuel','rmMaterialFuelCredits','rmFuelBurnedSinceHeat','rmPremiumBurnedSinceHeat','rmFuelClippedCredit'],dict(valid=True,segments=[]))
+        self.stove_fuel=0.
         self.recipes={}
 
     def add(self,identity,definition,x,z,count,item=True):self.things[identity]=dict(id=identity,**{'def':definition},x=x,z=z,stackCount=count,_item=item)
@@ -468,9 +469,7 @@ independent native frames, including the real economy packet checker.
         elif job=='Refuel':
             row=self.things[args['targetBId']];material=row['def']
             if self.fault=='fuel_unpatched' and material==W.CANE:return False
-            units=1 if material=='WoodLog' else 2
-            self.decrease(material,1);fuel=self.resources[self.m['stove']+':fuel'];fuel['fraction']+=units
-            fuel['meta']['segments'].append(dict(material=material,remaining=units,units=units,premium=material==W.CANE))
+            self.decrease(material,1);self.stove_fuel+=1
         elif job=='RM_SmotherVenomvine':
             self.decrease('RM_SmotherBlanket',1);plant=args['targetAId'];identity=plant+':claim'
             start=self.tick-1 if self.fault!='bad_start' else 0
@@ -482,12 +481,7 @@ independent native frames, including the real economy packet checker.
                 self.decrease('RM_FuzzFiber',40);self.decrease(W.FELT,15);self.new('RM_SmotherBlanket',1)
             else:
                 bulk=task['recipe']=='CookMealSimpleBulk';self.decrease('RawRice',40 if bulk else 10);self.new('MealSimple',4 if bulk else 1)
-                fuel=self.resources[self.m['stove']+':fuel'];used=1.6 if bulk else .4
-                if self.fault=='nothing_burned':used=0
-                fuel['fraction']-=used
-                for segment in list(fuel['meta']['segments']):
-                    take=min(segment['remaining'],used);segment['remaining']-=take;used-=take
-                    if segment['remaining']==0:fuel['meta']['segments'].remove(segment)
+                if self.fault!='nothing_burned':self.stove_fuel-=1.6 if bulk else .4
         else:raise AssertionError('unverified native job '+job)
         self.jobs[pid]=None;self.pending=None;return True
 
@@ -526,6 +520,7 @@ independent native frames, including the real economy packet checker.
             return dict(success=True,pawns=rows,readErrors=[],truncated=0,ticksGame=self.tick)
         if tool=='jawa/list_pawns':return dict(success=True,pawns=[dict(id=pid,health=dict(hediffs=[],capacities={},painTotal=0,bleedRate=0)) for pid in self.cols])
         if tool=='jawa/list_things':return dict(success=True,things=[copy.deepcopy(row) for row in self.things.values() if not args.get('defName') or row['def']==args['defName']],isCompleteList=True)
+        if tool=='jawa/thing_refuel':return dict(success=True,fuelAfter=self.stove_fuel)
         if tool=='jawa/comp_read':return dict(success=True,missing=[],values=dict(readyTick=str(self.cooldown)))
         if tool=='jawa/thing_read':
             rows=[]
@@ -544,7 +539,7 @@ independent native frames, including the real economy packet checker.
 
     def save(self,name):
         self.calls.append(('save',name))
-        keys=('tick','positions','jobs','things','growth','resources','cooldown','pending','active','capture','events','before','reloads','serial')
+        keys=('tick','positions','jobs','things','growth','resources','cooldown','pending','stove_fuel','active','capture','events','before','reloads','serial')
         self.saves[name]={key:copy.deepcopy(getattr(self,key)) for key in keys}
     def reload(self,name):
         self.calls.append(('reload',name))
@@ -552,7 +547,7 @@ independent native frames, including the real economy packet checker.
         for key,value in self.saves[name].items():setattr(self,key,copy.deepcopy(value))
         if self.active:self.reloads+=1
         if self.fault=='reload_loses_pawn':self.cols=self.cols[:-1]
-        if self.fault=='lost_mixed_credit':self.resources[self.m['stove']+':fuel']['meta']['segments']=[]
+        if self.fault=='lost_stove_fuel':self.stove_fuel=0.
         if self.fault=='lost_cooldown':self.cooldown=-1
 
 
@@ -567,7 +562,7 @@ class FullNativeProtocol(unittest.TestCase):
         self.assertEqual(1,len([1 for tool,args in port.calls if tool=='reload' and args.endswith('_baseline')]))
 
     def test_original_and_new_adversarial_worlds_are_refused(self):
-        for fault in ('trip_never_returns','fuel_unpatched','reload_loses_pawn','colonist_downed','missing_rub','duplicate_bank','missing_craft','nothing_burned','expired_token','bad_start','bad_duration','no_wind','omitted_reload','lost_mixed_credit','lost_cooldown'):
+        for fault in ('trip_never_returns','fuel_unpatched','reload_loses_pawn','colonist_downed','missing_rub','duplicate_bank','missing_craft','nothing_burned','expired_token','bad_start','bad_duration','no_wind','omitted_reload','lost_stove_fuel','lost_cooldown'):
             with self.subTest(fault=fault):
                 port=NativeReplay(fault);result=W.run(port,port.m)
                 self.assertNotEqual('PASS',result['outcome'],fault)

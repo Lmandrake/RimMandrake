@@ -381,14 +381,6 @@ class Fake(object):
                     and self.ticks >= tr["wool"]:
                 tr["wool"] = self.ticks + 5 * 60000
                 self.new("RM_SweetlineWool", tr["x"], tr["z"], stackCount=5)
-            tr.setdefault("visit", self.ticks + 8 * 60000)
-            tr.setdefault("visits", 0)
-            if self.on("sweetlineStationsEnabled") and long_tick and "no_visits" not in b \
-                    and (self.on("sweetlineVisitorsEnabled") or "visitors_ignore_toggle" in b) \
-                    and self.ticks >= tr["visit"]:
-                tr["visit"] = self.ticks + 8 * 60000
-                tr["visits"] += 1
-                self.new("RM_SweetlineToken", tr["x"], tr["z"], stackCount=1)
 
     # ------------------------------------------------------------ tools
     def t_step_game_ticks(self, ticks=0, **k):
@@ -495,11 +487,6 @@ class Fake(object):
                 wt.append({"weather": "RM_ScrubOvercast", "commonality": 2})
             return {"success": True, "foundCount": 1, "notFound": [], "defs": [{"defName": V.CAST_CONTROL_BIOME, "fields": {
                 "wildPlants": [{"plant": "Plant_Grass", "commonality": 1.0}], "baseWeatherCommonalities": wt}}]}
-        if fields == "label" and want and all(w in V._pyre_shipped() for w in want):
-            gone = {"pyre_def_discarded": "RM_CallingPyre_LastRite", "pyre_ritual_discarded": "RM_Ritual_CallingPyre"}
-            drop = set(n for b, n in gone.items() if b in self.broken)
-            rows = [{"defName": w.split("/", 1)[1], "fields": {"label": "x"}} for w in want if w.split("/", 1)[1] not in drop]
-            return {"success": True, "foundCount": len(rows), "notFound": [], "defs": rows}
         if want == ["ThingDef/%s" % V.TREE]:
             return {"success": True, "foundCount": 1, "notFound": [],
                     "defs": [{"defName": V.TREE, "fields": {"label": "sweetline tree", "thingClass": "Plant", "comps": [
@@ -770,16 +757,6 @@ class Fake(object):
         if method == "ProofHeading":
             return {"success": True, "result": "FAIL: the wind does not point at the sun heading=10.000 want=237.500"
                     if "wind_off_sun" in self.broken else "PASS sunBearing=212.500 heading=237.500 want=237.500"}
-        if method == "ProofScent":
-            if "@" not in args:     # the suite must name the pad it cleared (no person within 40 cells)
-                return {"success": True, "result": "UNMEASURED: args must be on@x,z or off@x,z, got " + args}
-            mode = args.split("@")[0]
-            flees = (mode != "off" and "scent_never" not in self.broken) or (mode == "off" and "scent_ignores_toggle" in self.broken)
-            if mode != "off":
-                return {"success": True, "result": "PASS upwind=Flee downwind=none beyond=none" if flees else
-                        "FAIL: no flee from a person 8 cells upwind upwind=none"}
-            return {"success": True, "result": "FAIL: leanScentEnabled off but the animal fled an upwind person"
-                    if flees else "PASS off upwind=none"}
         if method == "ProofFire":
             if "@" not in args:
                 return {"success": True, "result": "UNMEASURED: args must be on@x,z or off@x,z, got " + args}
@@ -811,20 +788,6 @@ class Fake(object):
                         "FAIL: a hungry meat eater beside the arm chose something else drawn=[] notDrawn=[RM_Surrik]"}
             return {"success": True, "result": "FAIL: visslerArmFoodEnabled off but the arm drew drawn=[RM_Surrik]" if drawn
                     else "PASS off drawn=[] notDrawn=[RM_Surrik,RM_Ribbonwhip]"}
-        if method == "ProofPyre" and args.startswith("thin@"):
-            return {"success": True, "result": "FAIL: five fires as five islands read as a catch islandsThin=False clusterThin=False"
-                    if "pyre_counts_fires" in self.broken else "PASS fires=5 gap=8 islandsThin=True clusterThin=False"}
-        if method == "ProofPyre":
-            if args == "defs":
-                return {"success": True, "result": "FAIL: RM_CallingPyre_Venerated not gated on Ritualist"
-                        if "pyre_ungated" in self.broken else "PASS defs"}
-            if args == "off":
-                return {"success": True, "result": "FAIL: callingPyreEnabled off but the gate said ok"
-                        if "pyre_ignores_toggle" in self.broken else "PASS off: gate refuses"}
-            if "@" not in args:     # the suite must name its crop patch: the scrub's own flora is fireproof (ban 9)
-                return {"success": True, "result": "FAIL: the pyre lit fewer fires than the stamp threshold lit=0"}
-            return {"success": True, "result": "FAIL: the pyre lit fewer fires than the stamp threshold lit=2"
-                    if "pyre_no_fire" in self.broken else "PASS lit=6 came=3 raging=1"}
         if method == "ProofVaporator":
             return {"success": True, "result": "FAIL: no techprint for RM_WindVaporators"
                     if "vaporator_unlearnable" in self.broken else "PASS vaporator"}
@@ -832,10 +795,6 @@ class Fake(object):
             wrecks = 0 if "no_farmstead" in self.broken else 3
             people = 0 if "no_camp_people" in self.broken else 4
             return {"success": True, "result": "PLACED sites=4 vaporatorWrecks=+%d campPeople=+%d farmers=True scavengers=False" % (wrecks, people)}
-        if method == "ProofComfortDelta":
-            on = self.on("sweetlineFeltComfortEnabled") or "comfort_ignores_toggle" in self.broken
-            d = 0.10 if on and "no_comfort" not in self.broken else 0.0
-            return {"success": True, "result": "DELTA %.2f" % d}
         if method in ("ProofDen", "ProofStand", "ProofOrderRoll", "ProofBite"):
             return self.dens_proof(type, method, args)
         if method == "ProofVisuals":
@@ -1038,11 +997,6 @@ class Fake(object):
                 self.roofed -= self.cells(nums)
             if d == "RoofConstructed":
                 self.roofed |= self.cells(nums)
-            if d == "RoofConstructed":
-                rr = tuple(int(v) for v in nums.split(","))
-                for f in self.of("Campfire"):
-                    if inrect(f["x"], f["z"], rr):
-                        f["enclosed_at"] = self.ticks
         return {"success": True}
 
     def t_get_roof_batch(self, rects=None, **k):
@@ -1135,7 +1089,7 @@ class Fake(object):
             moving = self.ticks < p.get("moving_until", 0) and "ripple_stall_move_hidden" not in b
             still = self.weather == "RM_Stall" or (cover and self.lee(p))
             hide = (on and wild and not p["dead"] and cover and BODY.get(p["kind"], 1.0) <= limit
-                    and not (still and moving) and not ("ribbon_unhidden" in b and self.in_ribbon_scene()))
+                    and not (still and moving) and (p["kind"] != V.RIBBON or "ribbon_hides" in b))
             hs = p["hediffs"]
             if hide and "RM_RippleHidden" not in hs:
                 hs.append("RM_RippleHidden")
@@ -1255,14 +1209,6 @@ class Fake(object):
             return {"success": False, "message": "no CompRefuelable on %s" % thingId}
         bias = 1.2 if "fuel_meter_biased" in self.broken and t["x"] > 110 else 1.0
         return {"success": True, "fuelAfter": self.fuel(thingId) * bias, "capacity": 20}
-
-    def t_cell_temperature(self, cell=None, **k):
-        x, z = [int(v) for v in cell.split(",")]
-        for f in self.of("Campfire"):
-            if abs(f["x"] - x) <= 4 and abs(f["z"] - z) <= 4 and f.get("enclosed_at") is not None:
-                rate = 6.0 if f.get("burning") == "RM_DeadVenomvine" and "cane_no_heat_bonus" not in self.broken else 4.0
-                return {"success": True, "temperature": 20 + rate * (self.ticks - f["enclosed_at"]) / 1000.0}
-        return {"success": True, "temperature": 20.0}
 
     def t_running_mods(self, **k):
         ids = [p for p in V.DLC_PACKAGES if not ("dlc_missing" in self.broken and p.endswith("odyssey"))]
@@ -1467,8 +1413,8 @@ class Fake(object):
         return max(0.0, t.get("fuel_level", 20) - 10.0 * (self.ticks - t.get("fuel_at", t.get("born", self.ticks))) / 60000)
 
     def credit(self, d):
-        """Fuel per item: wood 1, dead venomvine 2 (the scenes' designed premium)."""
-        return 2.0 if d == "RM_DeadVenomvine" and "cane_no_premium" not in self.broken else 1.0
+        """Fuel per item: 1, whatever burns."""
+        return 2.0 if d == "RM_DeadVenomvine" and "cane_pays_double" in self.broken else 1.0
 
     def t_ordered_job(self, pawnId=None, jobDef=None, targetAId=None, targetBId=None, targetAX=-1, targetAZ=-1, **k):
         if jobDef == "Wait":        # an ordered wait: a wild animal holds still (no wander)
@@ -1497,8 +1443,8 @@ class Fake(object):
         if jobDef == "FixBrokenDownBuilding":
             self.jobs[pawnId] = {"kind": "repair", "a": targetAId, "b": targetBId, "left": 600}
             return {"success": True, "accepted": True}
-        if jobDef in ("Ignite", "Wear", "RemoveApparel"):
-            return self.instant_job(pawnId, jobDef, targetAId)
+        if jobDef == "Ignite":
+            return self.ignite(pawnId, targetAId)
         kind = {"RM_SmotherVenomvine": "smother", "Refuel": "refuel", "Harvest": "harvest"}.get(jobDef)
         if kind == "refuel" and 20 - self.fuel(targetAId) < 1:   # JobDriver_Refuel ends on CompRefuelable.IsFull
             return {"success": False, "accepted": True, "afterJobDef": "Wait_MaintainPosture"}
@@ -1766,14 +1712,12 @@ class Fake(object):
             lines = ["Loose sweetline felt falls in 4 days."]
             if t.get("felt", 0) >= 1:
                 lines.append("Felted into the bark: %d (harvestable)." % int(t["felt"]))
-            if t.get("visits") and (self.on("sweetlineVisitorsEnabled") or "visitors_ignore_toggle" in self.broken):
-                lines.insert(0, "Visitors remembered: %d camps, 0 pilgrims." % t["visits"])
         elif d == V.TREE:
             label = "sweetline tree"
         return {"success": True, "things": [{"id": t["id"], "label": label, "inspect": lines}]}
 
 
-    # ------------------------------------------------------------ scenes batch 4 (fire, dripping, felt, routes)
+    # ------------------------------------------------------------ scenes batch 4 (fire, dripping, routes)
     def lean_bias(self):
         if not self.on("leanFireEnabled") or "fire_no_bias" in self.broken:
             return 0.0
@@ -1857,36 +1801,12 @@ class Fake(object):
         if target in self.pawns:
             herd[0]["x"], herd[0]["z"] = self.pawns[target]["x"] + 1, self.pawns[target]["z"]
 
-    def instant_job(self, pid, job, target):
-        p, t = self.pawns.get(pid), self.things.get(target)
-        if p is None or (t is None and job != "RemoveApparel"):
+    def ignite(self, pid, target):
+        t = self.things.get(target)
+        if self.pawns.get(pid) is None or t is None:
             return {"success": False, "message": "no pawn %s or thing %s" % (pid, target)}
-        if job == "Ignite":
-            self.light(t["x"], t["z"], pid, size=0.1)      # an Ignite job's fire starts small
-        elif job == "Wear":
-            p.setdefault("worn", []).append(t)
-            del self.things[target]
-        else:
-            p["worn"] = [w for w in p.get("worn") or [] if w["id"] != target]
+        self.light(t["x"], t["z"], pid, size=0.1)      # an Ignite job's fire starts small
         return {"success": True, "accepted": True}
-
-    def t_pawn_gear(self, pawn=None, action=None, clearWhat="all", **k):
-        if action == "clear" and pawn in self.pawns:
-            self.pawns[pawn]["worn"] = []
-        return {"success": True}
-
-    def t_stat_explain(self, subject=None, stats=None, **k):
-        t = self.things.get(subject)
-        felt = (t or {}).get("stuff") == V.FELT and self.on("sweetlineFeltComfortEnabled") and "felt_no_comfort" not in self.broken
-        v = 0.5 + (V.FELT_OFFSET if felt else 0.0)
-        return {"success": True, "stats": [{"defName": "Comfort", "value": v, "explanation": "Base value: 0.50"
-                                            + ("\nSweetline felt: +%.2f" % V.FELT_OFFSET if felt else "")}]}
-
-    def t_pawn_thoughts(self, pawn=None, **k):
-        felt = [w for w in self.pawns[pawn].get("worn") or [] if w.get("stuff") == V.FELT]
-        on = self.on("sweetlineFeltApparelEnabled") or "felt_apparel_ignores_toggle" in self.broken
-        n = 0 if not (on and felt) else (len(felt) if "felt_thought_stacks" in self.broken else 1)
-        return {"success": True, "thoughts": [{"def": V.FELT_THOUGHT, "moodOffset": 2} for _ in range(n)]}
 
     def t_stop_job(self, pawnId=None, **k):
         if pawnId in self.pawns and "cancel_ignored" not in self.broken:
@@ -1963,7 +1883,7 @@ def V_rect(s):
 
 # Dedicated models remain acceptance dependencies of main(); the legacy Fake
 # cannot manufacture sealed live evidence. No original scene or fault is excluded.
-DELEGATED_CHAINS = {"scene_colony_walk", "scene_route_observer", "scene_scent", "scene_rollbug", "scene_ruins", "scene_camps"} | {
+DELEGATED_CHAINS = {"scene_colony_walk", "scene_route_observer", "scene_rollbug", "scene_ruins", "scene_camps"} | {
     "scene_" + k for k in ("stall_wait", "stall_predation", "ix_conceal_hunt", "sleeper", "smother_claim")}
 
 ROOF_STRIPS = []    # rects the suite opened to the sky (modcheck4 2026-10-16: unsupported mountain roof crushed actors)
@@ -2007,7 +1927,6 @@ def run(broken=()):
 BREAKS = {
     "missing_def": ("defs.defs_resolve", "scene_floor_payload.payload_running_list_and_defs",
                     "scene_removed_save_preservation.saves_scene_current_products_kept"),
-    "pyre_counts_fires": "edge_fixes.pyre_thin_line_follows_blaze",
     "bloom_scares_manhunter": ("edge_fixes.bloom_spares_manhunter", "scene_bloom.bloom_scene_manhunter_keeps_its_state"),
     "genstep_tidies": "edge_fixes.map_step_refuses_pawn_cell",
     "arm_draws_none": "edge_fixes.vissler_arm_draws_meat_eaters",
@@ -2036,8 +1955,10 @@ BREAKS = {
     "no_smother_bank": "smother.smother_claims_stands",
     "smother_ignores_toggle": "smother.smother_off_holds_claims",
     "no_mature": "smother.smother_matures_to_dead_wood",
-    "regrow_broken": ("dripping.dripping_survives_harvest", "scene_dripping.dripping_scene_startup_apply"),
-    "regrow_full": ("dripping.dripping_survives_harvest", "scene_dripping.dripping_scene_startup_apply"),
+    "regrow_broken": ("dripping.dripping_survives_harvest", "scene_dripping.dripping_scene_startup_apply",
+                      "scene_dripping.dripping_scene_write_on_regrows"),
+    "regrow_full": ("dripping.dripping_survives_harvest", "scene_dripping.dripping_scene_startup_apply",
+                      "scene_dripping.dripping_scene_write_on_regrows"),
     "crown_ignores_toggle": ("crown.crown_toggle_off_stays_away", "scene_crown.crown_scene_toggle_off_quiet"),
     "no_crown": ("crown.crown_mob_gathers", "scene_crown.crown_scene_arrivals_attributed"),
     "bloom_ignores_toggle": ("bloom.bloom_toggle_off_quiet", "scene_bloom.bloom_scene_toggle_off_quiet",
@@ -2072,11 +1993,7 @@ BREAKS = {
     "four_weeper_ignores_toggle": "four_forms.weeper_toggle_off",
     "four_sleeper_ignores_toggle": "four_forms.sleeper_toggle_off",
     "four_lure_ignores_toggle": "four_forms.lure_toggle_off",
-    "no_comfort": "sweetline.felt_furniture_comfort",
-    "comfort_ignores_toggle": "sweetline.felt_comfort_toggle_off_plain",
     "map_step_ignores_chance": "sweetline.map_step_chance_zero_plants_none",
-    "visitors_ignore_toggle": "sweetline.visitors_toggle_off_quiet",
-    "no_visits": "sweetline.visitors_come_and_leave_marks",
     "log_error": ("log.log_clean", "scene_floor_recovery.recovery_log_window_clean", "scene_floor_recovery.<CRASH>"),
     "stamp_never": "stamp.stamp_answers_a_blaze",
     "stamp_ignores_toggle": "stamp.stamp_toggle_off_ignores_fire",
@@ -2084,13 +2001,8 @@ BREAKS = {
     "stallhunt_ignores_toggle": "stallhunt.stallhawk_toggle_off_idle",
     "ripple_never": "ripple.ripple_hides_small_creatures",
     "wind_off_sun": "lean.lean_heading_from_sun",
-    "scent_never": "lean.lean_scent_upwind_flees",
-    "scent_ignores_toggle": "lean.lean_scent_toggle_off",
     "fire_unbiased": "lean.lean_fire_downwind",
     "ripple_ignores_toggle": "ripple.ripple_toggle_off_nobody_hides",
-    "pyre_ungated": "pyre.pyre_beliefs_gated_on_memes",
-    "pyre_no_fire": "pyre.pyre_lights_fields_and_calls_herd",
-    "pyre_ignores_toggle": "pyre.pyre_toggle_off_refuses",
     "vaporator_unlearnable": "injections.vaporator_learned_from_farmstead",
     "no_farmstead": "injections.map_holds_ruins_and_camps",
     "no_camp_people": "injections.map_holds_ruins_and_camps",
@@ -2127,13 +2039,10 @@ BREAKS.update({
     # scenes batch 2 (2026-11-16)
     "cast_never_generates": "scene_native_cast.cast_roster_generates",
     "cast_leaks_to_control": "scene_native_cast.cast_roster_generates",
-    "pyre_def_discarded": "scene_pyre_beliefs.pyre_beliefs_characterized",
-    "pyre_ritual_discarded": "scene_pyre_ritual.pyre_ritual_characterized",
     "payload_not_attached": "scene_acoustic_payload.acoustic_payload_attached",
     "pulse_reads_quiet": "scene_acoustic_payload.acoustic_pulses_read_their_target",
     "pulse_reads_without_target": "scene_acoustic_payload.acoustic_pulses_read_their_target",
-    "ripple_bare_hides": ("scene_concealment.concealment_bare_lane_visible",
-                          "scene_ribbon_route.ribbon_concealment_preserved"),
+    "ripple_bare_hides": "scene_concealment.concealment_bare_lane_visible",
     "ripple_stall_move_hidden": ("scene_concealment.concealment_stall_move_reveals",
                                  "scene_lee_reveal.lee_moving_in_lee_revealed"),
     "ripple_gale_no_extend": "scene_concealment.concealment_gale_extends_size",
@@ -2141,10 +2050,8 @@ BREAKS.update({
     "ripple_ignores_toggles": ("scene_concealment.concealment_toggle_off_nobody_hidden",
                                "scene_settings.settings_all_off_quiet"),
     "ripple_dead_after_master_off": ("scene_settings.settings_reenabled_effect_returns",
-                                     "scene_lee_reveal.lee_still_in_lee_hidden",
-                                     "scene_ribbon_route.ribbon_concealment_preserved"),
-    "cane_no_premium": "scene_cane_fuel.cane_more_burn_per_item",
-    "cane_no_heat_bonus": "scene_cane_fuel.cane_heat_rate_higher",
+                                     "scene_lee_reveal.lee_still_in_lee_hidden"),
+    "cane_pays_double": "scene_cane_fuel.cane_burns_like_wood",
     "cane_credit_lost_on_reload": "scene_cane_fuel.cane_credit_survives_reload",
     "fuel_meter_biased": "scene_cane_fuel.cane_wood_control_alike",
     # The joined driver retains trip_never_returns, reload_loses_pawn,
@@ -2182,9 +2089,6 @@ BREAKS.update({
     "unwitnessed_pursues": ("scene_ix_fire_accountability.accountability_unwitnessed_no_pursuit",
                             "scene_maker.maker_no_event_no_pursuit"),
     "regrow_ignores_write": "scene_dripping.dripping_scene_write_off_one_shot",
-    "felt_no_comfort": "scene_felt_comfort.felt_scene_seat_offset",
-    "felt_thought_stacks": "scene_felt_comfort.felt_scene_single_thought",
-    "felt_apparel_ignores_toggle": "scene_felt_comfort.felt_scene_toggles_independent",
     "walking_invades_developed": ("scene_home_routes.routes_maintained_carry_work",
                                   "scene_ix_route_growth.ixroutes_only_authorized_in_hazard"),
     "upkeep_never_cuts": "scene_home_routes.routes_maintained_carry_work",
@@ -2309,7 +2213,7 @@ BREAKS.update({         # batch 8: rearing, quench, proximity_hatch, pillowmoss,
     "ribbon_touches_ground": "scene_ribbon_route.ribbon_ordinary_route_on_canopy",
     "ribbon_crosses_gap": "scene_ribbon_route.ribbon_hunt_refuses_bare_gap",
     "ribbon_silent": "scene_ribbon_route.ribbon_inability_readable",
-    "ribbon_unhidden": "scene_ribbon_route.ribbon_concealment_preserved",
+    "ribbon_hides": "scene_ribbon_route.ribbon_always_seen",
     "ribbon_no_sway": "scene_ribbon_route.ribbon_sway_preserved",
 })
 

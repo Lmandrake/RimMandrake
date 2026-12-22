@@ -118,13 +118,11 @@
         "gale_dust",
         "gale_exposure",
         "gale_raid_weight",
-        "upwind_scent",
         "wind_vaporator",
         "wind_plain",
         "gale_drawing",
         "wind_audio",
-        "raid_weight",
-        "scent"
+        "raid_weight"
       ],
       "allow_map_edge": true,
       "scene_inputs": [
@@ -195,15 +193,12 @@
         "sweetline_shed",
         "sweetline_scratching",
         "sweetline_felt_bank",
-        "felt_comfort",
-        "sweetline_visits",
         "sweetline_scratching_healing",
         "tree_landmark",
         "tree_shed",
         "tree_scratch",
         "tree_healing",
-        "tree_bank",
-        "tree_traces"
+        "tree_bank"
       ],
       "scene_inputs": [
         "src/RimMandrake/LeaningScrub/sweetline_range.py"
@@ -230,7 +225,6 @@
       "bars": [
         "downwind_fire",
         "fire_stamping",
-        "calling_pyre",
         "fire_maker_witness_trail",
         "fire_bias",
         "stamping",
@@ -278,7 +272,6 @@
         "colony_walk",
         "smother_craft",
         "dead_cane_fuel",
-        "premium_dead_cane",
         "smother_claim",
         "cane_fuel"
       ],
@@ -316,7 +309,6 @@
         "thornhold_quills",
         "thornhold_den_stand",
         "surrik_crustswim",
-        "ribbonwhip_wind_concealment",
         "shirrel_glide",
         "shirrel_flight_art",
         "rollbug_carrion",

@@ -8,7 +8,6 @@ import json
 import math
 import os
 from pathlib import Path
-import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -21,7 +20,7 @@ OBSERVER='RimMandrake.LeaningScrub.RM_WeatherObservation'
 SIZE=(160,180)
 DISTURBS=['weather','wind']
 INTERFERERS=['fire','hostile','downed','error']
-BARS=tuple('weather_calendar wind_sound lean_heading plant_lean gale_dust gale_exposure gale_raid_weight upwind_scent wind_vaporator wind_plain gale_drawing wind_audio raid_weight scent'.split())
+BARS=tuple('weather_calendar wind_sound lean_heading plant_lean gale_dust gale_exposure gale_raid_weight wind_vaporator wind_plain gale_drawing wind_audio raid_weight'.split())
 SNAPSHOT_FIELDS=tuple('schema map tile tick ticks_abs biome lat lon substellar heading wind weather weather_age transition speed raw factor offset range condition_min source_max pawns'.split())
 LIMIT=6000  # plan.md: per declared predicate/job phase; never a whole-scene silent timeout
 
@@ -220,29 +219,12 @@ def _geometry_stage(port):
 
 
 def stage(session,bay):
-    import check_scent as S
-    p=Port(session);x,z,w,h=bay['rect'];need(w>=SIZE[0] and h>=SIZE[1],'weather bay smaller than separated scent/control fixture footprint')
+    p=Port(session);x,z,w,h=bay['rect'];need(w>=SIZE[0] and h>=SIZE[1],'weather bay smaller than the exposure/plant fixture footprint')
     geometry=_geometry_stage(p)
     native=p.native();need(native['biome']=='RM_LeaningScrub','weather range must use actual Leaning Scrub biome')
-    # One original wild subject/person crosses all direction/range controls by
-    # ordinary walking. Predator/tame controls are original separate subjects.
-    cx,cz=x+70,z+50;wind=native['wind'];parking=[x+125,z+75]
-    cast=dict(weather_wild=dict(kind='RM_Fuzzrunner',at=(cx,cz),faction='none'),
-              weather_predator=dict(kind='RM_Fuzzviper',at=(x+20,z+15),faction='none'),
-              weather_tame=dict(kind='RM_Fuzzrunner',at=(x+40,z+15),faction='player'),
-              weather_person=dict(kind='Colonist',at=tuple(parking),faction='player'),
-              weather_inside=dict(kind='Colonist',at=(x+20,z+130),faction='player'),
+    cast=dict(weather_inside=dict(kind='Colonist',at=(x+20,z+130),faction='player'),
               weather_outside=dict(kind='Colonist',at=(x+40,z+130),faction='player'),
               weather_mech=dict(kind='Mech_Lancer',at=(x+60,z+130),faction='player'))
-    arms=[]
-    for name in S.ARM_NAMES:
-        range_=int(name.split('_')[-1]) if name.startswith('upwind_') or name=='beyond_4' else 16
-        distance={'upwind_4':2,'upwind_30':23,'beyond':20}.get(name,8)
-        sign=1 if name=='downwind' else -1
-        at=[cx+round(sign*distance*wind[0]),cz+round(sign*distance*wind[1])]
-        arms.append(dict(name=name,animal_alias='weather_predator' if name=='predator' else 'weather_tame' if name=='tame' else 'weather_wild',
-                         person_alias=None if name=='no_person' else 'weather_person',start=[cx,cz],person=None if name=='no_person' else at,
-                         wind=wind,range=range_,expected=name.startswith('upwind_')))
     # The native room tool clears all destroyable things in its rectangle.
     # Finish that preparation before any original saved exposure actor exists.
     p.call('jawa/make_empty_room',rect=f'{x+16},{z+126},9,9',stuffDef='Steel')
@@ -254,16 +236,16 @@ def stage(session,bay):
         for need_name in (('MechEnergy',) if cast[k]['kind'].startswith('Mech_') else ('Food','Rest')):
             p.call('jawa/pawn_need',pawn=pid,action='need',need=need_name,level=1.)
     for k,pid in ids.items():
-        if k=='weather_person' or k in ('weather_inside','weather_outside'):p.call('jawa/set_draft',pawnId=pid,drafted=True)
+        if k in ('weather_inside','weather_outside'):p.call('jawa/set_draft',pawnId=pid,drafted=True)
     p.call('jawa/pen_pin',pawns=','.join(ids.values()),includeHumanlike=True,restore=False,ticks=600000)
     # Explicit identity persistence preconditions, not an assumed native ThingID promise.
     defs=p.call('jawa/get_defs',defs=';'.join('ThingDef/'+n for n in ('RM_Fuzzrunner','RM_Fuzzviper','Human','Mech_Lancer')),fields='saveCompressible',limit=4)
     need(len(defs.get('defs',[]))==4 and all(r.get('found') is True and r.get('fields',{}).get('saveCompressible') is False for r in defs['defs']),'identity-bearing fixture defs not proven noncompressible')
     _plant_lean(p,x+90,z+130)
     p.call('jawa/map_commit')
-    return dict(name=bay['name'],rect=list(bay['rect']),map=native['map'],tile=native['tile'],ids=ids,arms=arms,geometry=geometry,
+    return dict(name=bay['name'],rect=list(bay['rect']),map=native['map'],tile=native['tile'],ids=ids,geometry=geometry,
                 range_maps=[row['range_map'] for row in geometry if not row.get('dropped_before_save')],
-                initial=p.native([ids[k] for k in ('weather_inside','weather_outside','weather_mech')]),lean_defs=_lean_defs(),parking=parking)
+                initial=p.native([ids[k] for k in ('weather_inside','weather_outside','weather_mech')]),lean_defs=_lean_defs())
 
 
 def _defs(p,names,fields,deep=False):
@@ -361,53 +343,6 @@ def _gale(p,staged,V):
     return result
 
 
-def _walk(p,pawn,cell):
-    """Actual ordinary Goto, bounded by arrival; a command's OK is not arrival."""
-    import scene_cond as c
-    old=p.native([pawn]);need(len(old['pawns'])==1,'reset lane lost its original actor')
-    if [old['pawns'][0]['x'],old['pawns'][0]['z']]!=list(cell):
-        p.call('jawa/ordered_job',pawnId=pawn,jobDef='Goto',targetAX=cell[0],targetAZ=cell[1],waitTicks=0)
-        try:result=FLIGHTS.run(p,p.s,until=(c.value('thing:'+pawn,'positionInt.x')==cell[0]) & (c.value('thing:'+pawn,'positionInt.z')==cell[1]),limit=LIMIT,speed='Normal')
-        except FLIGHTS.Unmeasured as ex:raise Unmeasured(str(ex)) from ex
-        need(result.why=='hit' and 0<=result.tick-result.tick_from<=LIMIT,'original actor did not walk to reset lane within phase')
-        p.phases.append(dict(name='reset_lane_walk',ticks=result.tick-result.tick_from,limit=LIMIT,from_tick=result.tick_from,to_tick=result.tick))
-    actual=p.native([pawn]);need(len(actual['pawns'])==1 and [actual['pawns'][0]['x'],actual['pawns'][0]['z']]==list(cell),'reset lane arrival was not physically read back')
-    p.call('jawa/pen_pin',pawns=pawn,includeHumanlike=True,restore=False,ticks=600000)
-
-
-def _scent(p,staged):
-    import check_scent as S
-    s=p.s;old_aliases=dict(s._aliases);arms=[]
-    try:
-        for original in staged['arms']:
-            arm=dict(original);name=arm['name'];animal=staged['ids'][arm['animal_alias']];person=staged['ids'].get(arm['person_alias'])
-            with p.settings(modEnabled=True,leanEnabled=True,leanScentEnabled=name!='off',leanScentRange=arm['range'],stallFreezeEnabled=False,runwayBloomEnabled=False):
-                p.weather('RM_ScrubWind')
-                # Reposition by useful native movement, retaining original IDs.
-                # These setup jobs precede the autonomous observation trace.
-                person_original=staged['ids']['weather_person']
-                _walk(p,person_original,staged['parking'])
-                _walk(p,animal,arm['start'])
-                if person is not None:_walk(p,person,arm['person'])
-                # Replace bindings for this one native cast; null aliases unbind,
-                # they never spawn or hide another pawn from the physical world.
-                bindings={k:None for k in old_aliases};bindings.update(animal=animal,person=person)
-                p.call('jawa/session',action='bind',driver=s.id,bindings=json.dumps(bindings))
-                p.call('jawa/stop_job',pawnId=animal,mode='stopall')
-                result=p.advance(S.PHASE_TICKS)
-                rows=s._trace(s._run)
-                need(isinstance(rows,list) and rows,'native scent trace absent')
-                arm.update(rows=rows,tick_from=result.tick_from,tick=result.tick,animal=int(re.search(r'(\d+)$',animal).group(1)))
-                arms.append(arm)
-                p.call('jawa/pen_pin',pawns=animal,includeHumanlike=True,restore=False,ticks=600000)
-    finally:
-        bindings=dict(old_aliases,animal=None,person=None)
-        p.call('jawa/session',action='bind',driver=s.id,bindings=json.dumps(bindings))
-    bad=S.offences(arms)
-    if any(b.startswith('UNMEASURED') for b in bad):raise Unmeasured('; '.join(bad))
-    return judge(bad,dict(arms=arms),len(arms))
-
-
 def read(session,staged,split=None):
     """split (split_read.Split): each weather group is one step; a group that raises loses only its own bars, and each
     later group's readings name the error (the groups share the map and its weather)."""
@@ -449,7 +384,6 @@ def read(session,staged,split=None):
             out['wind_plain']=judge(weather_faces,dict(calendar=out['weather_calendar']['evidence'],geometry=out['wind_plain']['evidence']),len(weather_faces))
         collect('gale',('gale_dust','gale_drawing'),lambda:_gale(p,staged,V))
         collect('raid',('gale_raid_weight','raid_weight'),lambda:_raid(p,V))
-        collect('scent',('upwind_scent','scent'),lambda:_scent(p,staged))
         packet=getattr(session,'weather_audio_evidence',None) or os.environ.get('LSCRUB_WIND_AUDIO_EVIDENCE')
         collect('audio',('wind_audio','wind_sound'),lambda:audio(packet))
         def vaporator():

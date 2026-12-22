@@ -62,11 +62,11 @@ class PayloadProtocol(unittest.TestCase):
         import tempfile,json
         for fault in (None,'omitted','cancel','foreign_host'):
             with tempfile.TemporaryDirectory(prefix='payload-ui-') as tmp:
-                folder=Path(tmp);file=folder/'Mod_Biomes_RM_LeaningScrubMod.xml';original=b'\xef\xbb\xbf{"sweetlineVisitIntervalDays":8.0,"rippleEnabled":true}'
+                folder=Path(tmp);file=folder/'Mod_Biomes_RM_LeaningScrubMod.xml';original=b'\xef\xbb\xbf{"smotherDays":120.0,"rippleEnabled":true}'
                 file.write_bytes(original)
                 class Session:
                     id='payload.ui.protocol';run_dir=str(folder/'run')
-                    def __init__(self):self.values=dict(sweetlineVisitIntervalDays=8.,rippleEnabled=True);self.calls=[]
+                    def __init__(self):self.values=dict(smotherDays=120.,rippleEnabled=True);self.calls=[]
                     def _look(self,tool,**a):
                         self.calls.append((tool,a));out=dict(success=True)
                         if tool=='rimworld/list_mod_settings_surfaces':out['surfaces']=[dict(modId='surface',settingsType=R.SETTINGS,folderName='Biomes',hasSettingsWindow=True)]
@@ -77,14 +77,14 @@ class PayloadProtocol(unittest.TestCase):
                             elif a['method']=='ReadAllText':out['result']=Path(a['args']).read_text(encoding='utf-8-sig')
                             else:raise AssertionError(a)
                         elif tool=='jawa/mod_settings_field':
-                            if a['action']=='set':self.values[a['field']]=float(a['value']) if a['field']=='sweetlineVisitIntervalDays' else str(a['value']).lower()=='true'
+                            if a['action']=='set':self.values[a['field']]=float(a['value']) if a['field']=='smotherDays' else str(a['value']).lower()=='true'
                             out['value']=self.values[a['field']]
                         elif tool=='rimworld/open_mod_settings':out.update(changed=True,dialog=dict(windowType='RimWorld.Dialog_ModSettings'))
                         elif tool=='rimworld/close_window':file.write_text(json.dumps(self.values))
                         elif tool=='rimworld/reload_mod_settings':
                             if fault=='cancel':raise KeyboardInterrupt('actual UI reload cancelled')
                             self.values=json.loads(file.read_text())
-                            if fault=='omitted':self.values['sweetlineVisitIntervalDays']=8.
+                            if fault=='omitted':self.values['smotherDays']=120.
                         else:raise AssertionError(tool)
                         return out
                 session=Session();port=R.Port(session,[0,0,112,112])
@@ -99,8 +99,8 @@ class PayloadProtocol(unittest.TestCase):
                     import hashlib
                     written=Path(packet['written_bytes_path']);self.assertTrue(written.is_absolute());self.assertTrue(written.is_file())
                     self.assertEqual(hashlib.sha256(written.read_bytes()).hexdigest(),packet['written_sha256'])
-                    self.assertEqual(json.loads(written.read_text())['sweetlineVisitIntervalDays'],packet['expected']['sweetlineVisitIntervalDays'])
-                self.assertEqual(file.read_bytes(),original);self.assertEqual(session.values,dict(sweetlineVisitIntervalDays=8.,rippleEnabled=True))
+                    self.assertEqual(json.loads(written.read_text())['smotherDays'],packet['expected']['smotherDays'])
+                self.assertEqual(file.read_bytes(),original);self.assertEqual(session.values,dict(smotherDays=120.,rippleEnabled=True))
     def test_visual_saved_original_captures_need_actual_external_readings(self):
         import loaded_payload_protocol as Q
         packet=dict(manifest={'Tree':dict(texPath='Plants/OwnTree',size=5)},originals={'Tree':dict(id='Tree1',cell=[10,10])},textures={'Tree':'Plants/OwnTree'},captures={'Tree':[dict(path='native-normal.png',appliedRootSize=24),dict(path='native-close.png',appliedRootSize=11)]},overhang=dict(art_click=True,beyond_click=False,ack='Goto'))

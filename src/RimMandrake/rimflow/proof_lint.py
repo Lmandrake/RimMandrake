@@ -68,7 +68,7 @@ EXIT1_UNLOADED = re.compile(r"No loaded type '|is not loaded in the running game
 # A verdict-shaped line: the LAST one says what the proof itself concluded
 VERDICT_LINE = re.compile(r"^(?:(?:VERDICT|LIVE)\s*:?\s*|RESULT\s+\S+\s+|[\w./-]+:\s+)?(PASS|FAIL|UNMEASURED|NOT REPRODUCED|NOT SHARED)\b")
 # RELENTLESS_DIAGNOSE_REPRO_MISS_AS_GAME_FAIL: a defect-repro proof that ran on its site and did not see the defect says so
-# in its own verdict (LEANINGSCRUB_STALL_SHARED_MOVE_1's repro_stall_move.py: "NOT REPRODUCED: neither animal moved",
+# in its own verdict (LEANINGSCRUB_STALL_SHARED_MOVE_1's repro said "NOT REPRODUCED: neither animal moved",
 # "NOT SHARED: the two net moves differ"). That is an answer, not a dud and never the mod's FAIL: 20 attempts and 4 live
 # misses were booked game_fail or game_unmeasured and sent to new builders. Its why starts REPRO_MISS; relentless_game
 # holds the item as not reproduced after repro_miss_limit of them on one build.

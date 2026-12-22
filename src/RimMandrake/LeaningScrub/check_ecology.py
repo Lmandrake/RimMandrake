@@ -131,10 +131,9 @@ def tree_landmark(a):
         seeds.append(m['seed']);counts.append(len(m['trees']))
         require(len({t['id'] for t in m['trees']})==len(m['trees']),'duplicate tree identity')
         for t in m['trees']:
-            require(text(t['id']) and text(t['name']) and isinstance(t['history'],list) and t['history'] and all(text(v) for v in t['history']),'no generated name/history')
+            require(text(t['id']) and text(t['name']),'no generated name')
             require(t['origin']=='genstep' and number(t['growth']) and t['growth']==1 and number(t['age_years']) and t['age_years']>=source_limit('RM_GenStep_SweetlineTrees.cs',r'ancientAgeYears = ([0-9]+)'),'not a generated mature ancient tree')
-            require(t['reload_id']==t['id'] and t['reload_name']==t['name'] and t['reload_history']==t['history'],'saved identity/history changed')
-            flag(t,'history_gizmo',True);flag(t,'history_opened',True)
+            require(t['reload_id']==t['id'] and t['reload_name']==t['name'],'saved identity changed')
         require(len({t['name'] for t in m['trees']})==len(m['trees']),'nonunique generated names')
     require(len(set(seeds))==len(seeds),'duplicate seed map')
     if n=='one':require(all(1<=c<=2 for c in counts),'chance-one generation failed')

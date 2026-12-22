@@ -3,10 +3,6 @@
 // "UNMEASURED ..." and leaves the map as it found it (it destroys only what it spawned, and restores every setting).
 //   ProofHeading()         the wind points at the sun: HeadingDegrees == HeadingFromSunBearing(SunGeometry(tile)),
 //                          Downwind == its (cos, sin), and a second read answers the same (one heading per map).
-//   ProofScent("on@x,z")   a wild non-predator native at (x,z) flees a person 8 cells UPWIND (within leanScentRange),
-//                          never one 8 cells DOWNWIND, never one upwind beyond the range. Through the SHIPPED path:
-//                          JobGiver_AnimalFlee.TryIssueJobPackage, so the Harmony postfix runs as in play.
-//   ProofScent("off@x,z")  leanScentEnabled false: the upwind person draws no flee.
 //   ProofFire("on@x,z")    300 single fires per arm on a nine-cell grass bed, each spread through the SHIPPED
 //                          Fire.TrySpread (prefix included); among immediate neighbour ignitions the downwind share
 //                          must beat the leanFireEnabled-off share by half the lift leanFireBias promises, z >= 3.
@@ -18,13 +14,11 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using Verse.AI;
 
 namespace RimMandrake.LeaningScrub
 {
     public static class RM_TheLeanProof
     {
-        private const int ScentStep = 8;
         private const int FireTrials = 300;
         private const float FireBed = 1.5f; // the trial fire and its eight neighbours: the grass bed
 
@@ -78,144 +72,6 @@ namespace RimMandrake.LeaningScrub
             if (Mathf.Abs(d.x - wx) > 1e-3f || Mathf.Abs(d.y - wz) > 1e-3f) return "FAIL: Downwind is not (cos,sin) of the heading " + st;
             if (h2 != h1) return "FAIL: the heading moved between two reads " + st;
             return "PASS " + st;
-        }
-
-        // ── scent ────────────────────────────────────────────────────────────────────────────────────────────────
-        private static PawnKindDef NativeNonPredator(Map map)
-        {
-            foreach (PawnKindDef k in map.Biome.AllWildAnimals)
-            {
-                if (k?.RaceProps != null && k.RaceProps.Animal && !k.RaceProps.predator && !k.RaceProps.Dryad
-                    && !k.RaceProps.Insect && map.Biome.CommonalityOfAnimal(k) > 0f)
-                {
-                    return k;
-                }
-            }
-            return null;
-        }
-
-        private static IntVec3 Offset(IntVec3 c, Vector2 dir, float k)
-        {
-            RM_LeanKernel.Step(c.x, c.z, dir.x, dir.y, k, out int ox, out int oz);
-            return new IntVec3(ox, 0, oz);
-        }
-
-        // A FRESH pawn with no relations: the convenience overload may redress an existing world pawn, which the
-        // cleanup would then destroy (GPT review 2026-11-02).
-        private static Pawn Fresh(PawnKindDef kind)
-        {
-            return PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, null, forceGenerateNewPawn: true,
-                canGeneratePawnRelations: false));
-        }
-
-        // Destroy, then discard: Destroy alone may pass the pawn to WorldPawns and keep it referenced.
-        private static void Dispose(Pawn p)
-        {
-            if (p == null) return;
-            if (!p.Destroyed) p.Destroy();
-            if (Find.WorldPawns.Contains(p)) Find.WorldPawns.RemoveAndDiscardPawnViaGC(p);
-            else if (!p.Discarded) p.Discard(true);
-        }
-
-        private static Job FleeJobFor(Pawn animal)
-        {
-            JobGiver_AnimalFlee giver = new JobGiver_AnimalFlee();
-            ThinkResult r = giver.TryIssueJobPackage(animal, default(JobIssueParams));
-            return r.Job;
-        }
-
-        // canFlee: whether FleeUtility could route the animal away from this person at all (calibration: a boxed-in
-        // animal fleeing nothing is UNMEASURED, never a scent FAIL). The distance mirrors RM_TheLeanPatches.AnimalFlee_Postfix:
-        // max(24, ceil(distance) + 12).
-        private static string Probe(Pawn animal, IntVec3 personAt, Map map, PawnKindDef personKind, out bool fled, out bool canFlee)
-        {
-            fled = canFlee = false;
-            if (!personAt.InBounds(map) || !personAt.Standable(map)) return "cell " + personAt + " not standable";
-            Pawn person = Fresh(personKind);
-            try
-            {
-                GenSpawn.Spawn(person, personAt, map);
-                Job j = FleeJobFor(animal);
-                fled = j != null && (j.def == JobDefOf.Flee || j.def == JobDefOf.FleeAndCower);
-                int dist = (int)Math.Ceiling((animal.Position - person.Position).LengthHorizontal);
-                canFlee = FleeUtility.FleeJob(animal, person, Math.Max(24, dist + 12)) != null;
-                return j == null ? "none" : j.def.defName;
-            }
-            finally
-            {
-                Dispose(person);
-            }
-        }
-
-        public static string ProofScent(string args)
-        {
-            if (!ParseAt(args, out string mode, out IntVec3 at)) return "UNMEASURED: args must be on@x,z or off@x,z, got " + args;
-            Map map = Find.CurrentMap;
-            string why = LeanOrWhy(map, out RM_MapComponent_Lean lean);
-            if (why != null) return why;
-            PawnKindDef kind = NativeNonPredator(map);
-            if (kind == null) return "UNMEASURED: RM_LeaningScrub lists no wild non-predator animal";
-            // A factionless wild man: a person the animal can smell, with no colony and no hostility of its own.
-            PawnKindDef personKind = DefDatabase<PawnKindDef>.GetNamedSilentFail("WildMan") ?? PawnKindDefOf.Villager;
-            float range = RM_LeaningScrubSettings.leanScentRange;
-            if (range <= ScentStep) return "UNMEASURED: leanScentRange " + range + " is not beyond the " + ScentStep + "-cell probe";
-            if (!at.InBounds(map) || !at.Standable(map)) return "UNMEASURED: anchor " + at + " not standable";
-            foreach (Pawn h in map.mapPawns.AllHumanlikeSpawned)
-            {
-                if (h.Position.InHorDistOf(at, range * 2f + ScentStep))
-                    return "UNMEASURED: " + h.LabelShort + " at " + h.Position + " is within scent reach of the anchor " + at;
-            }
-            Vector2 dir = lean.Downwind;
-            bool savedMod = RM_LeaningScrubSettings.modEnabled, savedLean = RM_LeaningScrubSettings.leanEnabled,
-                savedScent = RM_LeaningScrubSettings.leanScentEnabled;
-            Pawn animal = null;
-            try
-            {
-                RM_LeaningScrubSettings.modEnabled = true;
-                RM_LeaningScrubSettings.leanEnabled = true;
-                RM_LeaningScrubSettings.leanScentEnabled = mode != "off";
-                animal = Fresh(kind);
-                GenSpawn.Spawn(animal, at, map);
-                string alone = FleeJobFor(animal)?.def.defName ?? "none";
-                if (alone != "none") return "UNMEASURED: the animal flees with nobody near (" + alone + ") kind=" + kind.defName;
-                IntVec3 upAt = Offset(at, dir, -ScentStep);
-                float upDist = (upAt - at).LengthHorizontal;
-                if (upDist > range) return "UNMEASURED: the rounded upwind probe sits " + upDist + " cells out, beyond leanScentRange " + range;
-                // Flee destinations are a random search: the upwind probe gets three tries (any flee counts); every
-                // negative probe must show the animal COULD have fled, else its "no flee" proves nothing.
-                string up = "none";
-                bool fledUp = false, canUp = true;
-                for (int tries = 0; tries < 3 && !fledUp; tries++)
-                {
-                    up = Probe(animal, upAt, map, personKind, out fledUp, out bool can);
-                    canUp &= can;
-                }
-                string down = Probe(animal, Offset(at, dir, ScentStep), map, personKind, out bool fledDown, out bool canDown);
-                string far = Probe(animal, Offset(at, dir, -(range + 4f)), map, personKind, out bool fledFar, out bool canFar);
-                string st = string.Format("kind={0} heading={1:F1} range={2} upwind={3} downwind={4} beyond={5}",
-                    kind.defName, lean.HeadingDegrees, range, up, down, far);
-                if (up.StartsWith("cell")) return "UNMEASURED: the upwind probe cell was not standable " + st;
-                if (mode == "off")
-                {
-                    if (!fledUp && !canUp) return "UNMEASURED: off arm, the animal has nowhere to flee to " + st;
-                    return fledUp ? "FAIL: leanScentEnabled off but the animal fled an upwind person " + st : "PASS off " + st;
-                }
-                if (up.StartsWith("cell") || down.StartsWith("cell") || far.StartsWith("cell"))
-                    return "UNMEASURED: a probe cell was not standable " + st;
-                if (!fledUp && !canUp) return "UNMEASURED: the animal has nowhere to flee to " + st;
-                if (!fledUp) return "FAIL: no flee from a person " + ScentStep + " cells upwind " + st;
-                if (fledDown) return "FAIL: fled a person downwind (it can never smell them) " + st;
-                if (fledFar) return "FAIL: fled a person upwind beyond leanScentRange " + st;
-                if (!canDown || !canFar) return "UNMEASURED: a negative probe had nowhere to flee to " + st;
-                return "PASS " + st;
-            }
-            finally
-            {
-                Dispose(animal);
-                RM_LeaningScrubSettings.modEnabled = savedMod;
-                RM_LeaningScrubSettings.leanEnabled = savedLean;
-                RM_LeaningScrubSettings.leanScentEnabled = savedScent;
-            }
         }
 
         // ── fire ─────────────────────────────────────────────────────────────────────────────────────────────────

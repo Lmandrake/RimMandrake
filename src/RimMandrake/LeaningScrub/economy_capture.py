@@ -15,8 +15,7 @@ for directory in (HERE,HERE.parent/'Utils',HERE.parent/'Utils/modcheck'):
     if str(directory) not in sys.path:sys.path.insert(0,str(directory))
 EXPORT='RimMandrake.LeaningScrub.RM_EconomyCapture'
 FIELDS={'items':{'stackCount'},'claims':{'rmSmotherStartTick','rmSmotherDurationTicks','rmSmotherScheduledTicks','rmSmotherDueTick'},
-        'coat':{'woolGrowth'},'bank':{'rmSweetlineFeltStore'},
-        'fuel':{'fuel','rmMaterialFuelCredits','rmFuelBurnedSinceHeat','rmPremiumBurnedSinceHeat','rmFuelClippedCredit'}}
+        'coat':{'woolGrowth'},'bank':{'rmSweetlineFeltStore'}}
 
 
 def need(ok,why):
@@ -82,20 +81,11 @@ def normalize(packet,reload=False):
                 need(meta.get('valid') is True and type(meta.get('duration')) is int and meta['duration']>0 and type(row.get('due')) is int,'invalid immutable claim fields')
                 need(type(meta.get('start')) is int and meta['start']>=0 and type(meta.get('scheduled_duration')) is int and meta['scheduled_duration']>0 and row['due']==meta['start']+meta['scheduled_duration'],'saved smother schedule is inconsistent')
                 need(numeric(meta.get('proof_clock_scale'),'current proof scale unreadable')>0,'invalid current proof scale')
-            if family in ('coat','bank','fuel'):numeric(row.get('fraction'),'fraction unreadable')
+            if family in ('coat','bank'):numeric(row.get('fraction'),'fraction unreadable')
             if family=='arms' and ':arm:' in row['id']:
                 need({'rmShedParts','rmShedAt','rmShedWounds'}<=set(row['fields']),'anatomical timer fields absent')
                 need(meta.get('missing') is True and isinstance(meta.get('part'),int) and meta.get('wound') and row['id'].endswith(meta['wound']),'actual missing-part identity absent')
                 need(type(meta.get('shed_at')) is int and row.get('due')==meta['shed_at']+15*60000,'arm timer changed from the declared season')
-            if family=='fuel':
-                need(meta.get('valid') is True and isinstance(meta.get('segments'),list),'material fuel ledger invalid')
-                total=0
-                for segment in meta['segments']:
-                    need(segment.get('material') and type(segment.get('premium')) is bool,'material provenance absent')
-                    remain=numeric(segment.get('remaining'),'residual credit unreadable');units=numeric(segment.get('units'),'material value unreadable')
-                    need(remain>0 and units>0,'nonpositive fuel segment');total+=remain
-                # Same tolerance as the shipped native-fuel ledger's validity check.
-                need(total<=row['fraction']+.00001,'material credit exceeds independently read native fuel')
         need(len(ids)==len(set(ids)),'duplicate actual object identity in '+name)
     required=packet.get('required')
     need(isinstance(required,list) and required and set(required)<=set(FIELDS)|{'arms'},'required observation families absent')

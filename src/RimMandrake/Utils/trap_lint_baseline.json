@@ -210,7 +210,6 @@
   "src/RimMandrake/LeaningScrub/live_proof.py",
   "src/RimMandrake/LeaningScrub/northstar/wildlife_mapgen_live.py",
   "src/RimMandrake/LeaningScrub/repro_crown_mob.py",
-  "src/RimMandrake/LeaningScrub/repro_stall_move.py",
   "src/RimMandrake/LeaningScrub/validation.py",
   "src/RimMandrake/LongShade/prove_jawatow.py",
   "src/RimMandrake/LongShade/prove_shade_extras.py",

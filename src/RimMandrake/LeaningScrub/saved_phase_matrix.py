@@ -18,7 +18,6 @@ def declarations():
   ('geometry','sc_wind_plain',['two actual wind tiles','same-tile reload/generation','on','off'],'family',True),
   ('gale','sc_gale_drawing',['positive','disabled','ordinary','returning'],'primary',True),
   ('raid','sc_raid_weight',['actual empty incident queue','all loaded raid strategies','on','off'],'primary',False),
-  ('scent','sc_scent',['upwind','downwind','blocked','off'],'primary',True),
   ('audio','sc_wind_audio',['actual supplied PCM and transition observations'],'primary',True)]:
   add('weather.'+key,W,'weather_plain_range','read.collect',checks,regimes,maps=maps,look=look,explicit=True)
  H='home_routes_expedition'
@@ -41,7 +40,7 @@ def declarations():
   add('vine.dripping.'+name,V,'vine_rooms_range','_dripping_run','sc_dripping',[name],select={'index':index,'enabled':enabled,'apply_ui':apply},session=('p','session'))
  add('vine.sworn',V,'vine_rooms_range','_sworn_run','sc_sworn',['research','sow','craft','use','player/neutral','expiry','spare off','other form'],session=('p','session'))
  S='sweetline_economy'
- for name,check in [('landmark','sc_tree_landmark'),('scratch','sc_tree_scratch'),('shed','sc_tree_shed'),('healing','sc_tree_healing'),('traces','sc_tree_traces'),('bank','sc_tree_bank'),('comfort','sc_felt_comfort')]:
+ for name,check in [('landmark','sc_tree_landmark'),('scratch','sc_tree_scratch'),('shed','sc_tree_shed'),('healing','sc_tree_healing'),('bank','sc_tree_bank')]:
   add('sweetline.'+name,S,'sweetline_range','_'+name,check,['all original '+name+' arms in actual producer'],maps='family' if name=='landmark' else 'primary')
  F='fire_accountability'
  add('fire.property',F,'fire_accountability_range','run','sc_maker ix_fire_accountability',['humanlike_taking','animal_only','no_los','no_adapter','swapped_actor_tick','expired','fire_only_same_actor'],session=('port','s'))

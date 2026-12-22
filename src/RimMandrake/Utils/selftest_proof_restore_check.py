@@ -437,7 +437,6 @@ check("baseline: a filed key hides only as many hits as it had when filed",
 # ---------------------------------------------------------------- 5. the waived restores exist and put back the prior
 SRC = os.path.normpath(os.path.join(HERE, ".."))
 CROWN = os.path.join(SRC, "LeaningScrub", "repro_crown_mob.py")
-STALL = os.path.join(SRC, "LeaningScrub", "repro_stall_move.py")
 LEAN = os.path.join(SRC, "LeaningScrub", "Source", "RM_TheLeanProof.cs")
 LUMINOUS = os.path.join(SRC, "LuminousPigment", "Source", "RM_LuminousFamilySettingsProbe.cs")
 VERBS = os.path.join(SRC, "RimProperty", "Source", "RM_SettlementVerbsProof.cs")
@@ -554,18 +553,13 @@ def run_live(source, path, game):
             sys.modules["rimbridge_client"] = was
 
 
-CROWN_FIELDS = ("crownMobEnabled", "runwayBloomEnabled", "leanScentEnabled", "stallFreezeEnabled")
-STALL_FIELDS = ("leanScentEnabled",)
+CROWN_FIELDS = ("crownMobEnabled", "runwayBloomEnabled", "stallFreezeEnabled")
 # where a run can go wrong after the first poke: (tool, nth, mode, expected end). 'throws' must propagate as the throw.
 CROWN_ENDS = [("set", 1, "raise", "throws"), ("set", 3, "raise", "throws"), ("set", 6, "raise", "throws"),
               ("rimworld/step_game_ticks", 1, "raise", "throws"), ("rimworld/step_game_ticks", 90, "raise", "throws"),
               ("jawa/spawn_pawn", 1, "raise", "throws"), ("jawa/spawn_pawn", 8, "raise", "throws"),
               ("jawa/pawn_force_incapacitate", 1, "raise", "throws"),
-              ("jawa/spawn_pawn", 2, "refuse", "code2"), ("set", 5, "drop", "code2")]     # #5 is mob_off's crownMob=False
-STALL_ENDS = [("set", 1, "raise", "throws"), ("set", 2, "raise", "throws"),
-              ("rimworld/step_game_ticks", 1, "raise", "throws"), ("rimworld/step_game_ticks", 15, "raise", "throws"),
-              ("jawa/spawn_pawn", 1, "raise", "throws"), ("jawa/spawn_pawn", 3, "raise", "throws"),
-              ("jawa/spawn_pawn", 2, "refuse", "code2"), ("set", 2, "drop", "returns")]   # the OFF arm did not take: ON's verdict stands
+              ("jawa/spawn_pawn", 2, "refuse", "code2"), ("set", 4, "drop", "code2")]     # #4 is mob_off's crownMob=False
 
 
 def live_problems(source, path, fields, ends, full_spawns):
@@ -600,11 +594,7 @@ def live_problems(source, path, fields, ends, full_spawns):
 
 
 def crown_problems(source):
-    return live_problems(source, CROWN, CROWN_FIELDS, CROWN_ENDS, 15)
-
-
-def stall_problems(source):
-    return live_problems(source, STALL, STALL_FIELDS, STALL_ENDS, 4)
+    return live_problems(source, CROWN, CROWN_FIELDS, CROWN_ENDS, 12)
 
 
 def method_of(f, p):
@@ -695,12 +685,10 @@ def verbs_problems(text):
 # A waiver is only audited where the row above reads its restore: a new one in these files must be audited too, not
 # copied. path -> the WHOLE line (stripped) each waiver must sit directly above, in order. Whole-line equality, not a
 # search: a second write tacked onto the audited line (blind check 3a033c99: `leanFireEnabled = leanOn;
-# leanScentEnabled = leanOn;` stayed green) is code the waiver never audited. The waiver itself must be a comment-only
+# leanPlantsEnabled = leanOn;` stayed green) is code the waiver never audited. The waiver itself must be a comment-only
 # line, so it cannot ride on the end of another write either.
 _VERB = ('string off = ToggleOff(() => PropertySettings.{0}, v => PropertySettings.{0} = v, map, actor, {1});')
 WAIVERS = {CROWN: ["if not setting(f, v):"],
-           STALL: ['r = call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="leanScentEnabled", '
-                   'value=str(scent))'],
            LEAN: ["RM_LeaningScrubSettings.leanFireEnabled = leanOn;"],
            LUMINOUS: ["LuminousPigmentSettings.familyEnabled = arr;"],
            VERBS: [_VERB.format(*a) for a in
@@ -724,11 +712,9 @@ def waiver_problems(path, text):
     return out
 
 
-TEXT = dict((p, read(p)) for p in (CROWN, STALL, LEAN, LUMINOUS, VERBS))
+TEXT = dict((p, read(p)) for p in (CROWN, LEAN, LUMINOUS, VERBS))
 for label, got in (("crown repro: every touched field back at its prior, on every prior and exit path",
                     crown_problems(TEXT[CROWN])),
-                   ("stall repro: leanScentEnabled back at its prior, on every prior and exit path",
-                    stall_problems(TEXT[STALL])),
                    ("RM_TheLeanProof: every Arm call inside a try whose finally writes the captured savedFire",
                     lean_problems(TEXT[LEAN])),
                    ("RM_LuminousFamilySettingsProbe: every SetAllOnExcept inside the try that reloads the file and "
@@ -753,8 +739,6 @@ def red(name, audit, path, old, new):
 
 
 CROWN_RESTORE = "            setting(f, was)\n"
-check("the blind check's stall restore line is where the mutants expect it",
-      TEXT[STALL].count('value=str(prior_scent))') == 1)
 red("crown: finally restore -> pass", crown_problems, CROWN, CROWN_RESTORE, "            pass\n")
 red("crown: finally restore -> setting(f, True)", crown_problems, CROWN, CROWN_RESTORE, "            setting(f, True)\n")
 red("crown: finally restore -> setting(f, False)", crown_problems, CROWN, CROWN_RESTORE, "            setting(f, False)\n")
@@ -762,17 +746,11 @@ red("crown: restore runs only when no arm threw", crown_problems, CROWN,
     "    finally:\n        for f, was in priors.items():",
     "    except ZeroDivisionError:\n        pass\n    if True:\n        for f, was in priors.items():")
 red("crown: stallFreezeEnabled dropped from TOUCHED", crown_problems, CROWN,
-    '"leanScentEnabled", "stallFreezeEnabled")\n\n', '"leanScentEnabled")\n\n')
+    '"runwayBloomEnabled", "stallFreezeEnabled")\n\n', '"runwayBloomEnabled")\n\n')
 red("crown: weather left locked", crown_problems, CROWN,
     '        setting(f, was)\n        call("jawa/weather_set", weather="Clear", lockWeather=True)\n'
     '        call("jawa/weather_set", unlock=True)\n',
     '        setting(f, was)\n        call("jawa/weather_set", weather="Clear", lockWeather=True)\n')
-STALL_RESTORE = '        call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="leanScentEnabled", value=str(prior_scent))\n'
-red("stall: finally restore -> pass", stall_problems, STALL, STALL_RESTORE, "        pass\n")
-red("stall: finally restore -> value='True'", stall_problems, STALL, STALL_RESTORE,
-    STALL_RESTORE.replace("str(prior_scent)", '"True"'))
-red("stall: restore runs only when no arm threw", stall_problems, STALL,
-    "    finally:\n" + STALL_RESTORE, "    except ZeroDivisionError:\n        pass\n    if True:\n" + STALL_RESTORE)
 LEAN_RESTORE = "                RM_LeaningScrubSettings.leanFireEnabled = savedFire;\n"
 red("Lean: the finally's savedFire write deleted", lean_problems, LEAN, LEAN_RESTORE, "")
 red("Lean: the finally's write commented out", lean_problems, LEAN, LEAN_RESTORE, "                //" + LEAN_RESTORE.lstrip())
@@ -804,18 +782,16 @@ check("a waiver moved off its write is caught",
 
 LEAN_WAIVED = "            RM_LeaningScrubSettings.leanFireEnabled = leanOn;\n"
 red("the blind check's same-line second write under the Lean waiver", lambda t: waiver_problems(LEAN, t), LEAN,
-    LEAN_WAIVED, LEAN_WAIVED.rstrip("\n") + " RM_LeaningScrubSettings.leanScentEnabled = leanOn;\n")
+    LEAN_WAIVED, LEAN_WAIVED.rstrip("\n") + " RM_LeaningScrubSettings.leanPlantsEnabled = leanOn;\n")
 red("a call tacked onto the Luminous waived write", lambda t: waiver_problems(LUMINOUS, t), LUMINOUS,
     "LuminousPigmentSettings.familyEnabled = arr;\n", "LuminousPigmentSettings.familyEnabled = arr; Leak();\n")
 red("a second write tacked onto a Verbs waived ToggleOff", lambda t: waiver_problems(VERBS, t), VERBS,
     '"Pickpocket ");\n', '"Pickpocket "); PropertySettings.bribeEnabled = true;\n')
 red("a second statement tacked onto the crown waived line", lambda t: waiver_problems(CROWN, t), CROWN,
     "            if not setting(f, v):\n", "            if not setting(f, v) or setting(\"crownMobEnabled\", True):\n")
-red("a second statement tacked onto the stall waived write", lambda t: waiver_problems(STALL, t), STALL,
-    "value=str(scent))\n", "value=str(scent)); setting_leak()\n")
 red("the Lean waiver riding on the end of a write", lambda t: waiver_problems(LEAN, t), LEAN,
     "            // restore-check: ok only ProofFire",
-    "            RM_LeaningScrubSettings.leanScentEnabled = leanOn; // restore-check: ok only ProofFire")
+    "            RM_LeaningScrubSettings.leanPlantsEnabled = leanOn; // restore-check: ok only ProofFire")
 
 # ---------------------------------- 7. ExplosiveKnockback's storeroom proof: its settings waiver, run for real
 # storeroom_pit_proof.py waives its resets on "the run snapshots every saved setting before its first reset and

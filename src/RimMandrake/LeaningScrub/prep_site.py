@@ -95,8 +95,7 @@ STEPS = B.steps(S, " 8b lean: map_comp_read %s %s -> Applies True, HeadingDegree
                    "(cos, sin) (recorded)\n" % (S.LEAN_COMP, ",".join(S.LEAN_LOCK_MEMBERS))) + """\
    at 10, map_comp_read %s %s -> the SAME heading, within %s deg.
 Then: northstar_driver run --mod LeaningScrub --plan src/RimMandrake/LeaningScrub/northstar_plan.py on the loaded
-site; validation.py's lean chain (walk lines 39-41) reads that map: lean_heading_from_sun, lean_scent_upwind_flees,
-lean_fire_downwind (RM_TheLeanProof).
+site; validation.py's lean chain (walk lines 39-41) reads that map: lean_heading_from_sun, lean_fire_downwind (RM_TheLeanProof).
 """ % (S.LEAN_COMP, ",".join(S.LEAN_RELOAD_MEMBERS), S.HEADING_TOL)
 
 

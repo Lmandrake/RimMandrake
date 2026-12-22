@@ -1,6 +1,6 @@
 # Saved Sweetline family: declared situations
 
-This family retains original trees, animals, workers, furniture, apparel and
+This family retains original trees, animals, workers and
 resources in one native250x250 Scrub map. Separate original normal-generated
 maps provide generation chance arms. Generation and fixture preparation happen
 before the baseline save. A read generates no maps, replaces no actor and calls
@@ -8,7 +8,7 @@ no product proof helper. It uses no raid, hostile human faction or flyer.
 
 Generation varies zero, one and ordinary chances, the master and station
 switches, native seeds and original eligible placement. Loaded source graphic
-variants remain a separate capture dimension. The original name, history,
+variants remain a separate capture dimension. The original name,
 canopy and current growth are read independently before and after reload.
 Free shedding varies sapling, mature, harvested and reloaded original trees,
 station and master switches, exact saved due values and native long ticks.
@@ -39,12 +39,7 @@ challenges. It replaces frozen native trajectories with exact attributed pulse
 edges and independently recorded matched controls. The shipped kernel and
 loaded disease manifest remain the authority for the dose and removal rule.
 
-Visits vary original home and nonhome maps, saplings, switches, original token
-saturation and actual random camp or pilgrim outcomes. The instrument observes
-the actual branch instead of choosing a random result. Original pawn census,
-physical traces, History, counters and saved next-visit values must agree.
-Furniture and apparel comfort use actual native stat and mood pipelines with
-matching ordinary-stuff controls and switches. Each visual claim remains
+Each visual claim remains
 CAPTURED until a fresh judge decides the original captured scene.
 
 The check range includes missing fields, swapped original IDs, forged pulse
@@ -71,8 +66,7 @@ The offline shipped Refresh sweep decides the elapsed-remaining regimes.
 A negative healing arm has no healing condition and therefore no healing pulse.
 Its elapsed native observation checkpoints are recorded separately from the
 empty pulse list. The reader must never demand synthetic pulses from an absent
-condition. Camp traces also remain meaningful when the token store is full:
-only the pilgrim branch reads the token cap, while a camp still leaves cold ash.
+condition.
 
 The positive clinical arm exercises every member of the actual loaded disease
 manifest, with one distinct treated and untreated original per definition. The
@@ -83,8 +77,8 @@ observed, with other patients pinned. This combines the disease-specific pulse
 coverage with the disease-independent native completed-rub grant gate; it does
 not claim every patient was roped or interrupted. The healthy arm has no disease.
 
-Generation requires at least seven distinct, unused actual world tile IDs in
-the bay's `tree_tiles`, or `LSCRUB_SWEETLINE_TILES`. Five native control maps and
+Generation requires at least six distinct, unused actual world tile IDs in
+the bay's `tree_tiles`, or `LSCRUB_SWEETLINE_TILES`. Four native control maps and
 both planted and empty ordinary seed outcomes remain original retained maps.
 Further supplied ordinary tiles are tried before baseline until both outcomes
 exist. Unretained exploratory maps are dropped during Stage only. Each retained
@@ -103,7 +97,7 @@ result. No observer calls the random yield getter. Physical output deltas must
 equal the actual base quantity plus bank payout. A bank placement cannot stand
 in for a base placement, including the zero-base-roll boundary.
 
-Free shedding and visit controls use explicit clock-only saved deadline edges,
+Free shedding controls use explicit clock-only saved deadline edges,
 followed by actual native ticks. They do not claim days of elapsed growth. The
 coat readiness arm instead runs actual native coat growth from its declared
 one-step-below-readiness Stage input. Harvesting and hauling are original native
@@ -114,7 +108,7 @@ blocks every subsequent family from starting another capture.
 Offline protocol command: `python3 src/RimMandrake/LeaningScrub/selftest_sweetline_range.py`.
 Native family entry: `sweetline_range.stage(session, bay)` and
 `sweetline_range.read(session, staged)`, under the saved-range driver. The family
-returns fourteen exact bar/check aliases; visual results remain CAPTURED until
-the fresh judge. `check_six.py` and `selftest_six_checks.py` carry the six shared
-reader deciders, so any edit to that shared test file requires all six red-run
+returns ten exact bar/check aliases; visual results remain CAPTURED until
+the fresh judge. `check_six.py` and `selftest_six_checks.py` carry the five shared
+reader deciders, so any edit to that shared test file requires all five red-run
 certificates to be renewed. No native game or visual result is claimed here.

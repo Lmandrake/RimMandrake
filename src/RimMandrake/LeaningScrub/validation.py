@@ -72,9 +72,6 @@ DEFAULTS = {
     "sweetlineHealingEnabled": True,
     "sweetlineHealingDays": 1.0,
     "sweetlineHealingRate": 0.01,
-    "premiumCaneFuelEnabled": True,
-    "premiumCaneFuelValue": 2.0,
-    "premiumCaneHeatFactor": 1.25,
 
     "modEnabled": True, "venomvinePassabilityEnabled": True,
     "stallFreezeEnabled": True, "stallFreezeMaxBodySize": 0.5,
@@ -82,19 +79,18 @@ DEFAULTS = {
     "galeTurbineBreakdownMtbDays": 3.0, "galeRaidWeightingEnabled": True, "galeRaidWeightFactor": 2.0,
     "twitcherLashEnabled": True, "twitcherLashDamageFactor": 1.0, "twitcherLashRecoveryFactor": 1.0,
     "smotherCraftEnabled": True, "smotherDays": 120.0, "smotherYieldFactor": 1.0,
-    "leanEnabled": True, "leanScentEnabled": True, "leanScentRange": 16.0, "leanFireEnabled": True,
+    "leanEnabled": True, "leanFireEnabled": True,
     "leanFireBias": 0.5, "leanPlantsEnabled": True, "galeDustOverlayEnabled": True,
     "drippingRegrowEnabled": True, "crownMobEnabled": True, "runwayBloomEnabled": True,
-    "sweetlineStationsEnabled": True, "sweetlineVisitorsEnabled": True, "sweetlineVisitIntervalDays": 8.0,
+    "sweetlineStationsEnabled": True,
     "visslerArmFoodEnabled": True,
     "sweetlineScratchingEnabled": True, "sweetlineCoatReady": 0.8, "sweetlineFeltShare": 0.2,
-    "sweetlineTreeMapChance": 0.25, "sweetlineFeltComfortEnabled": True, "sweetlineFeltApparelEnabled": True,
+    "sweetlineTreeMapChance": 0.25,
     "fireStampEnabled": True,
     "thornholdDenEnabled": True, "thornholdStandEnabled": True, "rollbugCarrionEnabled": True,
     "rollbugTakesColonyCorpses": True,
-    # LEANINGSCRUB_MECHANICS_BUILD_1 parts 6, 5b, 8 (RM_Ripple.cs, RM_CallingPyre.cs, RM_ScrubInjections.cs)
+    # LEANINGSCRUB_MECHANICS_BUILD_1 parts 6, 8 (RM_Ripple.cs, RM_ScrubInjections.cs)
     "rippleEnabled": True, "rippleMaxBodySize": 0.6, "stallHuntEnabled": True, "leanWakesEnabled": True,
-    "callingPyreEnabled": True, "callingPyreRadius": 14.0, "callingPyreHerdFactor": 1.0,
     "scrubInjectionsEnabled": True, "scrubRuinsPerMap": 3, "scrubCampsEnabled": True,
     # LEANINGSCRUB_VENOMVINE_FORMS_PITCH_1 (RM_VenomvineForms.cs)
     "rearingEnabled": True, "rearingHours": 2.0, "walkingEnabled": True, "walkingMaxCellsPerMap": 120,
@@ -121,12 +117,11 @@ PADS = {"stall": (-45, -45), "gale": (0, -45), "lash": (45, -45), "smother": (-4
 PAD_SIZE = 24
 SOIL = "Soil"
 
-# The five Harmony rules (RM_WindCalendarPatches, RM_TheLeanPatches): type, method, kind, patch name.
+# The Harmony rules (RM_WindCalendarPatches, RM_TheLeanPatches): type, method, kind, patch name.
 RULES = (
     ("JobGiver_Wander", "TryGiveJob", "prefixes", "RM_WindCalendarPatches.Wander_Prefix"),
     ("CompPowerPlantWind", "get_DesiredPowerOutput", "postfixes", "RM_WindCalendarPatches.WindOutput_Postfix"),
     ("IncidentWorker", "ChanceFactorNow", "postfixes", "RM_WindCalendarPatches.ChanceFactorNow_Postfix"),
-    ("JobGiver_AnimalFlee", "TryGiveJob", "postfixes", "RM_TheLeanPatches.AnimalFlee_Postfix"),
     ("Fire", "TrySpread", "prefixes", "RM_TheLeanPatches.TrySpread_Prefix"),
     ("Thing", "get_IngestibleNow", "postfixes", "RM_VisslerArmPatches.IngestibleNow_Postfix"),
 )
@@ -760,25 +755,20 @@ def windlean_chain(t):
 # --------------------------------------------------------------------------- chain: the Lean
 
 # LEANING_SCRUB_SITE_BUILD_LEANS_ONE_WAY (walk lines 39-41). RM_TheLeanProof (RM_TheLeanProof.cs) reads the SHIPPED wind
-# on the current map: heading == 90 - sun bearing; a wild non-predator flees a person upwind within leanScentRange
-# (through JobGiver_AnimalFlee, the Harmony postfix included) and never one downwind or beyond; fire through the shipped
+# on the current map: heading == 90 - sun bearing; fire through the shipped
 # Fire.TrySpread lands downwind more than with leanFireEnabled off (300 trials per arm, z >= 3). Every hook answers
 # UNMEASURED off a Leaning Scrub map: run on the saved site (test_site_saves.py load leaningscrub).
-PADS["lean"] = (-55, 55)     # far from the site colonists at the centre: the scent hook wants no person within 40 cells
-LEAN_PAD = 48                # _prep clears 56 square: the probe people stand 8 and leanScentRange + 4 (20) cells out
+PADS["lean"] = (-55, 55)     # far from the site colonists at the centre
+LEAN_PAD = 48                # _prep clears 56 square for the fire trials
 
 
 @suite.chain("lean")
 def lean_chain(t):
-    """The Lean on a Leaning Scrub map: one wind toward the sun, scent upwind only, fire leaning downwind."""
+    """The Lean on a Leaning Scrub map: one wind toward the sun, fire leaning downwind."""
     _proof(t, "lean_heading_from_sun", "RM_TheLeanProof", "ProofHeading", "", "lean heading")
     _prep(t, "lean", size=LEAN_PAD)
     try:
         x, z = t.anchor
-        _proof(t, "lean_scent_upwind_flees", "RM_TheLeanProof", "ProofScent", "on@%d,%d" % (x, z),
-               "lean scent (on)", "leanScentEnabled")
-        _proof(t, "lean_scent_toggle_off", "RM_TheLeanProof", "ProofScent", "off@%d,%d" % (x, z),
-               "lean scent (off)", "leanScentEnabled")
         _proof(t, "lean_fire_downwind", "RM_TheLeanProof", "ProofFire", "on@%d,%d" % (x, z),
                "lean fire (on vs off)", "leanFireEnabled")
     finally:
@@ -905,7 +895,7 @@ def settings_chain(t):
     # Toggles whose EFFECT this suite cannot drive (see the module docstring): the field must
     # exist, read its shipped default and be writable, restored afterwards.
     for field in ("venomvinePassabilityEnabled", "galeRaidWeightingEnabled", "leanEnabled",
-                  "leanScentEnabled", "leanFireEnabled"):
+                  "leanFireEnabled"):
         # independent: each field: reads its own default, flips it and restores it in _setting's finally
         with _comp(t, "%s_roundtrip" % field, toggle=field, independent=True):
             if _live(t):
@@ -1052,9 +1042,8 @@ def stall_chain(t):
                 # races (RM_VenomvineRooms.cs:134, RM_FireStamp.cs:61).
                 # NOT REPRODUCED 2026-10-16 (two runs, jobs sampled, bystanders drafted by _settle_bystanders since
                 # ce15acb1cb): Thornhold path 0.0, only Wait_Wander/Wait_MaintainPosture; Shirrel only wander-family.
-                # The 10-07 job stays unnamed. Leading UNPROVEN theory: the lean-scent flee (RM_TheLeanPatches.
-                # AnimalFlee_Postfix, 24 cells off any humanlike upwind, Stall not exempt) fired on then-undrafted
-                # colonists. A recurrence prints the job: check_stall_move.py <run.json> (live_evidence/ holds 10-16).
+                # The 10-07 job stays unnamed. A recurrence prints the job: check_stall_move.py <run.json>
+                # (live_evidence/ holds 10-16).
                 res = _path(t, list(ids.values()), steps=12, step=125)
                 _note(t, "Stall: path lengths (cells) and sampled jobs over 1500 ticks", res)
                 small, big = res[ids["small"]], res[ids["big"]]
@@ -1674,13 +1663,13 @@ def _proof(t, name, typ, method, args, label, toggle=None):
 
 # --------------------------------------------------------------------------- chain: ripple
 
-FUZZ_PATCH = 15    # cells square: wider than the pyre's 6-cell ignite radius on every side of its centre
+FUZZ_PATCH = 15    # cells square
 
 
 def _fuzz_patch(t):
-    """Lay a mature RM_Fuzz patch (ripple cover) on the bloom pad, which the bloom chain leaves bare. The ripple and pyre
-    proof hooks look for cover/unroofed fuzz ON THE MAP; LIVE 2026-10-16 the run map held none ("no fuzz cover plant on
-    this map", "no unroofed fuzz on this map"), so both rows were UNMEASURED whatever the mod did. The patch is the
+    """Lay a mature RM_Fuzz patch (ripple cover) on the bloom pad, which the bloom chain leaves bare. The ripple proof
+    hook looks for cover ON THE MAP; LIVE 2026-10-16 the run map held none ("no fuzz cover plant on this map"), so its
+    row was UNMEASURED whatever the mod did. The patch is the
     fixture the hooks need, laid by the chain itself so the rows never depend on ambient flora."""
     _prep(t, "bloom")
     if _live(t):
@@ -1811,42 +1800,6 @@ def dens_chain(t):
         _unlock_weather(t)
 
 
-# --------------------------------------------------------------------------- chain: pyre
-
-PYRE_CROP = "Plant_Potato"     # vanilla crop, Flammability 1: the "fields" the rite torches
-
-
-def _crop_patch(t):
-    """Lay a mature crop patch on the bloom pad for the pyre. NOT the fuzz: the scrub's living flora is fireproof by
-    design (arid_shrubland.md ban 9, RM_Fuzz Flammability 0) and LIVE 2026-10-16 the pyre lit 0 fires on a 225-cell
-    fuzz patch -- FireUtility.TryStartFireIn refuses a cell with nothing flammable. The rite torches the colony's
-    FIELDS, so the fixture is a field."""
-    _prep(t, "bloom")
-    if _live(t):
-        x, z = t.anchor
-        h = FUZZ_PATCH // 2
-        t.bridge_call("jawa/set_plants", ops="%s:%d,%d,%d,%d" % (PYRE_CROP, x - h, z - h, FUZZ_PATCH, FUZZ_PATCH),
-                      growth=1.0)
-        try:    # evidence only: a patch that did not take shows up as the hook's own FAIL/UNMEASURED, never a PASS
-            _note(t, "crop patch laid (cells)", _count(t, PYRE_CROP, _rs((x - h, z - h, FUZZ_PATCH, FUZZ_PATCH))))
-        except ExpectationFailed as ex:
-            _note(t, "crop patch count unreadable", str(ex)[:200])
-
-
-@suite.chain("pyre")
-def pyre_chain(t):
-    """Part 5b the calling-pyre (RM_CallingPyre.cs; Q7 three beliefs, N3 fire/ritual memes only). Defs gated on the
-    memes; the SHIPPED Ignite/CallHerd on a crop patch; the gate refuses with the toggle off."""
-    _proof(t, "pyre_beliefs_gated_on_memes", "RM_CallingPyreProof", "ProofPyre", "defs", "pyre defs")
-    _crop_patch(t)
-    x, z = t.anchor
-    _proof(t, "pyre_lights_fields_and_calls_herd", "RM_CallingPyreProof", "ProofPyre", "fire@%d,%d" % (x, z), "pyre fire",
-           "callingPyreEnabled")
-    _clear_fuzz_patch(t)
-    _unlock_weather(t)
-    _proof(t, "pyre_toggle_off_refuses", "RM_CallingPyreProof", "ProofPyre", "off", "pyre off", "callingPyreEnabled")
-
-
 # --------------------------------------------------------------------------- chain: injections
 
 @suite.chain("injections")
@@ -1920,7 +1873,7 @@ def _ids(t, rect=None, **kw):
 
 @suite.chain("bystanders")
 def bystanders_chain(t):
-    """SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL A1 (749eea3aa): the stamp, pyre and forms proof hooks touch only what they
+    """SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL A1 (749eea3aa): the stamp and forms proof hooks touch only what they
     made. Before 749eea3aa their cleanup destroyed every fire within 30 cells, the plant on a fixture cell, every steel
     stack within 4 cells and scratched any colonist on sworn thorns anywhere. Each row stages a bystander INSIDE the
     hook's cleanup reach but OUTSIDE the clear disc the hook demands (else the hook rightly answers UNMEASURED), runs the
@@ -1953,27 +1906,6 @@ def bystanders_chain(t):
                 t.bridge_call("jawa/destroy_batch", rects=_rs((fx - 1, fz - 1, 3, 3)), categories="All")
     finally:
         _unlock_weather(t)
-    # pyre: crop patch on the bloom pad, Ignite radius 6, cleanup 30 -> a map fire 12 cells off must survive
-    _crop_patch(t)
-    with _comp(t, "bystander_fire_survives_pyre"):
-        if _live(t):
-            x, z = t.anchor
-            fx, fz = x, z + 12
-            t.bridge_call("jawa/spawn_batch", ops="Fire:%d,%d" % (fx, fz))
-            before = _ids(t, _rs((fx, fz, 1, 1)), defName="Fire")
-            if not before:
-                _unmeasured(t, "no fire stood at (%d,%d) after spawn_batch: nothing to protect" % (fx, fz))
-            r = t.bridge_call("jawa/static_call", type="RimMandrake.LeaningScrub.RM_CallingPyreProof",
-                              method="ProofPyre", args="fire@%d,%d" % (x, z))
-            txt = str((r or {}).get("result") or (r or {}).get("value") or r)
-            _note(t, "pyre proof (fire) with a bystander fire", txt[:300])
-            after = _ids(t, _rs((fx, fz, 1, 1)), defName="Fire")
-            if not txt.startswith("PASS"):
-                _unmeasured(t, "pyre proof did not PASS with the bystander present: %s" % txt[:200])
-            if not before <= after:
-                _fail("the pyre proof's cleanup destroyed the map's own fire at (%d,%d)" % (fx, fz))
-    _clear_fuzz_patch(t)
-    _unlock_weather(t)
     # forms: a steel stack, a colonist standing in unmarked sworn thorns, and every plant on the map
     _prep(t, "sweetline")
     sx, sz = t.anchor
@@ -2154,39 +2086,6 @@ def sweetline_chain(t):
                           "the 20%% felt share)" % (wool1 - wool0))
                 if not re.search(r"Felted into the bark: \d+", " ".join(lines)):
                     _fail("no felt-store line on the tree after a rub: %s" % lines)
-        with _comp(t, "visitors_toggle_off_quiet", toggle="sweetlineVisitorsEnabled"):
-            if _live(t):
-                def seen():
-                    _, lines = _inspect(t, ids["tree"])
-                    m = re.search(r"Visitors remembered: (\d+) camps, (\d+) pilgrims", " ".join(lines))
-                    return (int(m.group(1)) + int(m.group(2))) if m else 0
-                before_v = seen()
-                with _setting(t, "sweetlineVisitorsEnabled", False):
-                    # timeException=True: jump past the visit interval instead of simulating 13 days (safe-advance gate)
-                    t.bridge_call("jawa/time_set_ticks", ticks=int(t.session._ticks() + 13 * 60000), timeException=True)
-                    t.wait_ticks(2100)
-                _requiet(t)
-                off_v = seen()     # toggle restored, no tick has passed: the line is visible again
-                _note(t, "sweetline visits before / after a 13-day jump, visitors OFF", [before_v, off_v])
-                ids["visits_seen"] = seen      # before the verdict: the ON arm reads these even when this one fails
-                ids["visits_base"] = off_v
-                if off_v != before_v:
-                    _fail("sweetlineVisitorsEnabled OFF but %d visit(s) were recorded" % (off_v - before_v))
-        with _comp(t, "visitors_come_and_leave_marks", toggle="sweetlineVisitorsEnabled"):
-            if _live(t):
-                tok0 = _stack_total(t, "RM_SweetlineToken", _rs(_rect(t)))
-                # timeException=True: jump past the visit interval instead of simulating 13 days (safe-advance gate)
-                t.bridge_call("jawa/time_set_ticks", ticks=int(t.session._ticks() + 13 * 60000), timeException=True)
-                t.wait_ticks(2100)
-                _requiet(t)
-                got = ids["visits_seen"]() - ids["visits_base"]
-                tok1 = _stack_total(t, "RM_SweetlineToken", _rs(_rect(t)))
-                _note(t, "sweetline visits recorded / tokens before-after, visitors ON", [got, tok0, tok1])
-                if got < 1:
-                    _fail("no visit recorded after a 13-day jump with visitors ON (needs a home map, "
-                          "a mature tree and sweetlineStationsEnabled)")
-                if tok1 > tok0 + 3:
-                    _fail("a single visit left %d tokens (cap is 3 near the tree)" % (tok1 - tok0))
         # SWEETLINE_TREE_MAP_STEP_1: the real map step, run on the current map with its chance forced
         # (RM_GenStep_SweetlineTrees.ProofMapStep). Trees land >= 40 cells from any standing one, so off
         # this chain's pad. Not proven here: a freshly GENERATED Leaning Scrub map carrying them (the
@@ -2195,27 +2094,6 @@ def sweetline_chain(t):
             r = t.bridge_call("jawa/static_call", type="RimMandrake.LeaningScrub.RM_GenStep_SweetlineTrees",
                               method="ProofMapStep", args="current|%s" % chance)
             return str((r or {}).get("result", "")) or "no result: %r" % (r,)
-        # SWEETLINE_FELT_COMFORT_BUILD_1: the Comfort stat part, read through the real stat pipeline on an
-        # armchair made of felt vs cloth. Not proven here: the +2 apparel thought (needs a dressed colonist).
-        def comfort_delta():
-            r = t.bridge_call("jawa/static_call", type="RimMandrake.LeaningScrub.RM_SweetlineFeltProof",
-                              method="ProofComfortDelta", args="Armchair")
-            return str((r or {}).get("result", "")) or "no result: %r" % (r,)
-        # independent: a static proof on its own armchairs; reads no tree, the earlier toggles restore in _setting's finally
-        with _comp(t, "felt_comfort_toggle_off_plain", toggle="sweetlineFeltComfortEnabled", independent=True):
-            if _live(t):
-                with _setting(t, "sweetlineFeltComfortEnabled", False):
-                    text = comfort_delta()
-                _note(t, "felt armchair comfort delta, setting OFF", text)
-                if text != "DELTA 0.00":
-                    _fail("sweetlineFeltComfortEnabled OFF but a felt armchair still differs from cloth: %s" % text)
-        # independent: the same self-contained comfort proof; the OFF arm restores its toggle in _setting's finally
-        with _comp(t, "felt_furniture_comfort", toggle="sweetlineFeltComfortEnabled", independent=True):
-            if _live(t):
-                text = comfort_delta()
-                _note(t, "felt armchair comfort delta", text)
-                if text != "DELTA 0.10":
-                    _fail("a felt armchair's comfort is not cloth +0.10: %s" % text)
         # independent: the map step at chance 0 plants nothing whatever earlier rows left
         with _comp(t, "map_step_chance_zero_plants_none", toggle="sweetlineStationsEnabled", independent=True):
             if _live(t):
@@ -2241,12 +2119,9 @@ def sweetline_chain(t):
 
 @suite.chain("edge_fixes")
 def edge_fixes_chain(t):
-    _prep(t, "spawn", size=40)                       # the thin row's islands span 33 cells
+    _prep(t, "spawn", size=40)
     x, z = t.anchor
     try:
-        # SCRUB_PYRE_FIX_FIVE_FIRES_FIVE_ISLANDS A1: no stamper creature needed (the clause asks only for a blaze)
-        _proof(t, "pyre_thin_line_follows_blaze", "RM_CallingPyreProof", "ProofPyre", "thin@%d,%d" % (x, z - 6),
-               "pyre thin line", "callingPyreEnabled")
         # SCRUB_BLOOM_FIX_MANHUNTER_GETS_SHY A1: a walker (RM_Crustweevil, Scatter), never the eruptor
         _proof(t, "bloom_spares_manhunter", "RM_MapComponent_RunwayBloom", "ProofManhunter", "manhunter@%d,%d" % (x, z + 10),
                "bloom vs a manhunter", "runwayBloomEnabled")
@@ -2885,7 +2760,7 @@ def scene_cuts(t):
 
 
 # =========================================================================== scenes, batch 2 (Stage 3, 2026-11-16)
-# sc_native_cast, sc_pyre_beliefs, sc_pyre_ritual, sc_acoustic_payload, sc_concealment, sc_cane_fuel, sc_colony_walk,
+# sc_native_cast, sc_acoustic_payload, sc_concealment, sc_cane_fuel, sc_colony_walk,
 # floor_runtime, sc_settings, floor_persistence (design/concepts/LeaningScrub/scenes.json). Each scene is UNRUN in game
 # until Stage 6; each keeps its verdict in a pure checker the scene also shows refusing injected bad readings.
 
@@ -3044,73 +2919,6 @@ def scene_native_cast(t):
                 if missed:
                     _fail("the cast checker passed injected census(es) %s: it is blind there" % missed)
     with _scene(t, "sc_native_cast", "immediate"):
-        _stable(t, body)
-
-
-# --------------------------------------------------------------------------- scenes: pyre_beliefs, pyre_ritual
-
-PYRE_XML = os.path.join(HERE, "Defs", "Ideology", "RM_CallingPyre.xml")
-
-
-def _pyre_shipped():
-    """["DefType/defName"] of every concrete def RM_CallingPyre.xml ships, comments stripped."""
-    with open(PYRE_XML, encoding="utf-8") as fh:
-        txt = re.sub(r"<!--.*?-->", "", fh.read(), flags=re.S)
-    out = []
-    for m in re.finditer(r"<(\w+Def)\b([^>]*)>(.*?)</\1>", txt, re.S):
-        nm = re.search(r"<defName>([^<]+)</defName>", m.group(3))
-        if nm and not re.search(r'Abstract\s*=\s*"[Tt]rue"', m.group(2)):
-            out.append("%s/%s" % (m.group(1), nm.group(1).strip()))
-    return out
-
-
-def _is_ritual_def(w):
-    typ, name = w.split("/", 1)
-    return "Ritual" in typ or "Ritual" in name or typ == "ThoughtDef" and re.search(r"_(Terrible|Poor|Good|Great)$", name)
-
-
-def _pyre_record(t, wanted, label):
-    """The characterization record: which shipped defs resolve live. A shipped def absent live was discarded by the
-    engine (a missing type or a broken parent): that, and only that, is a FAIL; the rest is recorded."""
-    defs, r = _get_defs(t, ";".join(wanted), "label", deep=False)
-    gone = set(str(n).split("/")[-1] for n in (r or {}).get("notFound") or [])
-    present = sorted(w for w in wanted if w.split("/", 1)[1] in defs and w.split("/", 1)[1] not in gone)
-    missing = sorted(set(wanted) - set(present))
-    _note(t, label, {"present": present, "missing": missing, "callingPyreEnabled": _get_setting(t, "callingPyreEnabled")})
-    if missing:
-        _fail("%s: shipped in RM_CallingPyre.xml but absent from the running game: %s" % (label, missing))
-
-
-@suite.chain("scene_pyre_beliefs")
-def scene_pyre_beliefs(t):
-    """sc_pyre_beliefs (exploration; a capability deferred under OWNER:1794835478275153823): a characterization record
-    of the belief half of the calling pyre as it ships -- which precepts, thoughts and history events resolve, the gate
-    hook's own answer and the toggle. No acceptance result follows; nothing deferred is implemented or required."""
-    _pad(t, "spawn")
-
-    def body():
-        with _comp(t, "pyre_beliefs_characterized"):
-            if _live(t):
-                _pyre_record(t, [w for w in _pyre_shipped() if not _is_ritual_def(w)], "pyre beliefs as shipped")
-                r = t.bridge_call("jawa/static_call", type="RimMandrake.LeaningScrub.RM_CallingPyreProof",
-                                  method="ProofPyre", args="defs")
-                _note(t, "pyre gate hook (record only)", str((r or {}).get("result") or r)[:300])
-    with _scene(t, "sc_pyre_beliefs", "immediate"):
-        _stable(t, body)
-
-
-@suite.chain("scene_pyre_ritual")
-def scene_pyre_ritual(t):
-    """sc_pyre_ritual (exploration; deferred under OWNER:1794835478275153823): a characterization record of the ritual
-    half (precept, pattern, behaviour, outcome and its memories) as it ships. Reads only: starting the rite waits for a
-    separately authorized sitting. No acceptance result follows."""
-    _pad(t, "spawn")
-
-    def body():
-        with _comp(t, "pyre_ritual_characterized"):
-            if _live(t):
-                _pyre_record(t, [w for w in _pyre_shipped() if _is_ritual_def(w)], "pyre ritual as shipped")
-    with _scene(t, "sc_pyre_ritual", "immediate"):
         _stable(t, body)
 
 
@@ -3287,7 +3095,7 @@ def _scanner_site(t, x, z, got):
 
 # --------------------------------------------------------------------------- scene: concealment
 
-RIPPLE_SMALL, RIPPLE_GALE_ONLY = "RM_Ribbonwhip", "RM_Shirrel"   # baseBodySize 0.25 (<= 0.6) and 0.7 (<= 0.6 x 2 in Gale)
+RIPPLE_SMALL, RIPPLE_GALE_ONLY = "RM_Fuzzrunner", "RM_Shirrel"   # baseBodySize 0.2 (<= 0.6) and 0.7 (<= 0.6 x 2 in Gale)
 
 
 @suite.chain("scene_concealment")
@@ -3391,20 +3199,15 @@ def _fuel(t, tid):
 
 
 def _fuel_offences(arms):
-    """The cane-fuel checker, pure. arms {"cane"|"wood"|"wood2": {"per_item": fuel per item burned, "rate": fuel per
-    1000 ticks, "rise": room temperature rise}}. Cane pays more burn per equal count and heats harder per tick; the two
-    matched wood arms read alike (the control). Ratios are recorded as tuning, never a bar."""
+    """The cane-fuel checker, pure. arms {"cane"|"wood"|"wood2": {"per_item": fuel per item burned}}. Dead venomvine is a
+    plain fuel: it pays what wood pays per item; the two matched wood arms read alike (the control)."""
     out = []
     c, w, w2 = arms.get("cane") or {}, arms.get("wood") or {}, arms.get("wood2") or {}
     if not c.get("per_item") or not w.get("per_item"):
         return ["an arm burned no fuel item, so no per-item credit was measured"]
-    if c["per_item"] <= w["per_item"] * 1.1:
-        out.append("cane pays %.2f fuel per item against wood's %.2f: no longer burn per equal count"
+    if abs(c["per_item"] - w["per_item"]) > 0.05 * w["per_item"]:
+        out.append("cane pays %.2f fuel per item against wood's %.2f: it should burn as plain wood does"
                    % (c["per_item"], w["per_item"]))
-    if c.get("rate") and w.get("rate") and c["rate"] > w["rate"] * 1.1:
-        out.append("cane credit burns down faster (%.2f against %.2f per 1000 ticks)" % (c["rate"], w["rate"]))
-    if c.get("rise") is not None and w.get("rise") is not None and c["rise"] <= w["rise"] + 0.3:
-        out.append("the cane fire's room warmed %.1f C against wood's %.1f C: no heat bonus" % (c["rise"], w["rise"]))
     if w2.get("per_item") and abs(w2["per_item"] - w["per_item"]) > 0.05 * w["per_item"]:
         out.append("two matched wood fires disagree (%.2f vs %.2f per item): the meter is biased"
                    % (w["per_item"], w2["per_item"]))
@@ -3413,12 +3216,11 @@ def _fuel_offences(arms):
 
 @suite.chain("scene_cane_fuel")
 def scene_cane_fuel(t):
-    """sc_cane_fuel (cane_fuel, premium_dead_cane): three matched campfires burn half a day down, then a colonist refuels
-    each through the real Refuel job: one with dead venomvine, two with wood logs (the control pair); then each fire is
-    walled and roofed in where it stands (a 5x5 room at ambient). Read: fuel credited per item burned, burn-down rate, the room's temperature rise, and the cane
-    fire's credit across a save and reload mid-burn. Cane must pay more burn per equal count, heat harder and keep its
-    credit across the reload; the two wood fires must read alike. The 2x / 1.25x numbers are agent tuning, recorded,
-    never a bar. A stove or generator pair is not staged; the campfire is the wood-filter consumer every colony has."""
+    """sc_cane_fuel (cane_fuel): three matched campfires burn half a day down, then a colonist refuels each through the
+    real Refuel job: one with dead venomvine, two with wood logs (the control pair). Read: fuel credited per item burned
+    and the cane fire's fuel across a save and reload mid-burn. Cane must be accepted, burn like wood and keep its fuel
+    across the reload; the two wood fires must read alike. A stove or generator pair is not staged; the campfire is the
+    wood-filter consumer every colony has."""
     _prep(t, "fuel", 24)
     x, z = t.anchor
     rooms = {"cane": (x - 11, z - 4), "wood": (x - 1, z - 4), "wood2": (x + 9, z - 4)}
@@ -3455,30 +3257,10 @@ def scene_cane_fuel(t):
                 _note(t, "refuel per arm", arms)
                 if not arms["cane"]["burned"]:
                     _fail("the colonist burned no dead venomvine in the campfire (fuel filter refuses it)")
-        with _comp(t, "cane_more_burn_per_item"):
+        with _comp(t, "cane_burns_like_wood"):
             if _live(t):
                 bad = [b for b in _fuel_offences(dict((k, {"per_item": v.get("per_item")}) for k, v in arms.items()))
-                       if "per equal count" in b or "burned no" in b]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "cane_heat_rate_higher"):
-            if _live(t):
-                for rx, rz in rooms.values():      # walls and roof round each burning fire now: the rooms start at ambient
-                    ring = ";".join("Wall:%d,%d" % (rx + i, rz + j) for i in range(7) for j in range(7) if i in (0, 6) or j in (0, 6))
-                    t.bridge_call("jawa/spawn_batch", ops=ring, stuff="Steel")
-                    t.bridge_call("jawa/set_roof_batch", ops="RoofConstructed:%d,%d,5,5" % (rx + 1, rz + 1))
-                t0 = dict((a, _temp(t, rx + 1, rz + 5)) for a, (rx, rz) in rooms.items())
-                f0 = dict((a, _fuel(t, ids[a])) for a in rooms)
-                t.wait_ticks(1000)
-                for a, (rx, rz) in rooms.items():
-                    if a not in arms:
-                        _unmeasured(t, "the %s arm was never refuelled" % a)
-                    arms[a]["rise"] = _temp(t, rx + 1, rz + 5) - t0[a]
-                    arms[a]["rate"] = f0[a] - _fuel(t, ids[a])
-                _note(t, "heat and burn rate per arm", arms)
-                if arms["wood"]["rise"] <= 0.2:
-                    _unmeasured(t, "the wood room did not warm (%.2f C): no heat signal to compare" % arms["wood"]["rise"])
-                bad = [b for b in _fuel_offences(arms) if "heat" in b or "faster" in b]
+                       if "plain wood" in b or "burned no" in b]
                 if bad:
                     _fail("; ".join(bad))
         with _comp(t, "cane_credit_survives_reload"):
@@ -3499,13 +3281,10 @@ def scene_cane_fuel(t):
         # independent: runs the checker on literal readings only; reads no game state
         with _comp(t, "cane_checker_rejects_injections", independent=True):
             if _live(t):
-                good = {"cane": {"per_item": 2.0, "rate": 1.0, "rise": 6.0}, "wood": {"per_item": 1.0, "rate": 1.0, "rise": 4.0},
-                        "wood2": {"per_item": 1.0}}
+                good = {"cane": {"per_item": 1.0}, "wood": {"per_item": 1.0}, "wood2": {"per_item": 1.0}}
                 if _fuel_offences(good):
                     _fail("the fuel checker refuses a clean reading: %s" % _fuel_offences(good))
-                injected = {"premium multiplier one": dict(good, cane=dict(good["cane"], per_item=1.0)),
-                            "heat factor one": dict(good, cane=dict(good["cane"], rise=4.0)),
-                            "cane burns faster": dict(good, cane=dict(good["cane"], rate=2.0)),
+                injected = {"cane pays double": dict(good, cane={"per_item": 2.0}),
                             "biased meter": dict(good, wood2={"per_item": 1.5}),
                             "nothing burned": dict(good, cane={"per_item": 0.0})}
                 missed = sorted(k for k, a in injected.items() if not _fuel_offences(a))
@@ -3513,14 +3292,6 @@ def scene_cane_fuel(t):
                     _fail("the fuel checker passed injected reading(s) %s: it is blind there" % missed)
     with _scene(t, "sc_cane_fuel", "immediate"):
         _stable(t, body)
-
-
-def _temp(t, x, z):
-    r = _ok(t.bridge_call("jawa/cell_temperature", cell="%d,%d" % (x, z)), "cell_temperature(%d,%d)" % (x, z))
-    v = r.get("temperature", r.get("celsius"))
-    if v is None:
-        _unmeasured(t, "cell_temperature(%d,%d) carries no temperature: %r" % (x, z, r))
-    return float(v)
 
 
 # --------------------------------------------------------------------------- scene: colony_walk
@@ -4627,7 +4398,7 @@ def scene_floor_payload(t):
 # --------------------------------------------------------------------------- scene: floor_recovery
 
 RECOVERY_KIND = "RM_Fuzzrunner"     # the same-def bystanders and the fixture
-RECOVERY_SETTING = "sweetlineVisitIntervalDays"   # a non-boolean setting the scene moves off its default (8)
+RECOVERY_SETTING = "smotherDays"   # a non-boolean setting the scene moves off its default (120)
 
 
 def _recovery_offences(before, after, records):
@@ -4785,15 +4556,14 @@ def scene_floor_recovery(t):
             _restore(t, RECOVERY_SETTING)        # unguarded: a failed component must not leave the setting moved
 
 
-# --------------------------------------------------------------------------- scenes batch 4: fire, dripping, felt, routes
+# --------------------------------------------------------------------------- scenes batch 4: fire, dripping, routes
 # RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_NINETY_FIVE_BARS_LEFT: sc_fire_bias, ix_fire_accountability, sc_dripping,
-# sc_felt_comfort, sc_home_routes and ix_route_growth (live; UNRUN in game until Stage 6) and sc_economy_observer
+# sc_home_routes and ix_route_growth (live; UNRUN in game until Stage 6) and sc_economy_observer
 # (offline: the accounting observer run on its fixtures). Contracts: design/concepts/LeaningScrub/scenes.json. Each live
 # scene keeps its verdict in a pure checker that a `*_checker_rejects_injections` row proves can fail.
 
 PADS["firebias"] = (40, 0)      # 32-cell pads: 40 + (32 + 8) / 2 = 60, inside the suite's anchor margin
 PADS["fireacct"] = (-40, 0)
-PADS["felt"] = (0, 40)
 PADS["routes"] = (0, 0)
 LEAN_DX = (0, 1, 1, 1, 0, -1, -1, -1)    # RM_LeanKernel.NeighbourDx / NeighbourDz
 LEAN_DZ = (1, 1, 0, -1, -1, -1, 0, 1)
@@ -4972,9 +4742,6 @@ def _accountability_offences(w, u):
         out.append("an unwitnessed blaze produced a maker pursuit")
     return out
 
-
-def _near(rows, pid, pos, reach):
-    return any(_xz(r) and _dist(_xz(r), pos) <= reach for k, r in rows.items() if k == pid)
 
 
 @suite.chain("scene_ix_fire_accountability")
@@ -5294,163 +5061,6 @@ def _apply_regrow(t):
     r = t.session.call("jawa/static_call", type="RimMandrake.LeaningScrub.RM_RegrowingHarvest", method="Apply", args="")
     if not isinstance(r, dict) or r.get("success") is False:
         print("[lscrub] RM_RegrowingHarvest.Apply failed: %r" % (r,), file=sys.stderr, flush=True)
-
-
-# --------------------------------------------------------------------------- scene: felt_comfort
-
-FELT, FELT_THOUGHT, SEAT = "RM_SweetlineWool", "RM_SweetlineFeltApparel", "Armchair"
-FELT_GARMENTS = ("Apparel_BasicShirt", "Apparel_Pants")
-
-
-def _felt_offset():
-    """RM_SweetlineWool's shipped RM_StuffComfortExtension.comfortOffset (read offline; the class default 0.10 when the
-    def sets none), None when the def ships no extension."""
-    for path in sorted(glob.glob(os.path.join(HERE, "Defs", "*", "*.xml"))):
-        with open(path, encoding="utf-8") as fh:
-            txt = re.sub(r"<!--.*?-->", "", fh.read(), flags=re.S)
-        for m in re.finditer(r"<ThingDef\b[^>]*>(.*?)</ThingDef>", txt, re.S):
-            if re.search(r"<defName>%s</defName>" % FELT, m.group(1)):
-                if "RM_StuffComfortExtension" not in m.group(1):
-                    return None
-                d = re.search(r"<comfortOffset>([\d.]+)</comfortOffset>", m.group(1))
-                return float(d.group(1)) if d else 0.10
-    return None
-
-
-FELT_OFFSET = _felt_offset()
-
-
-def _felt_offences(r, offset):
-    """The felt checker, pure. r {"seat_delta", "felt_explained", "cloth_explained", "thoughts" {0|1|2 garments: count},
-    "off_furniture": {"seat_delta", "thoughts_2"}, "off_apparel": {"seat_delta", "thoughts_2"}}. -> offences."""
-    out = []
-    if r.get("seat_delta") is None or abs(r["seat_delta"] - offset) > 0.005:
-        out.append("a felt seat's comfort is cloth %+.2f, not the configured +%.2f" % (r.get("seat_delta") or 0, offset))
-    if not r.get("felt_explained") or r.get("cloth_explained"):
-        out.append("the comfort explanation does not name felt on the felt seat alone")
-    th = r.get("thoughts") or {}
-    if th.get(1) != 1 or th.get(2) != 1:
-        out.append("felt apparel thoughts one/two garments = %s/%s, not one each" % (th.get(1), th.get(2)))
-    if th.get(0):
-        out.append("the felt thought outlived the last felt garment (%s)" % th.get(0))
-    of, oa = r.get("off_furniture") or {}, r.get("off_apparel") or {}
-    if of.get("seat_delta") is None or abs(of["seat_delta"]) > 0.005 or of.get("thoughts_2") != 1:
-        out.append("furniture toggle off: seat delta %s, thoughts %s (want 0 and the apparel thought kept)"
-                   % (of.get("seat_delta"), of.get("thoughts_2")))
-    if oa.get("thoughts_2") or oa.get("seat_delta") is None or abs(oa["seat_delta"] - offset) > 0.005:
-        out.append("apparel toggle off: thoughts %s, seat delta %s (want none and the seat kept)"
-                   % (oa.get("thoughts_2"), oa.get("seat_delta")))
-    return out
-
-
-@suite.chain("scene_felt_comfort")
-def scene_felt_comfort(t):
-    """sc_felt_comfort (felt_comfort): two armchairs of the same quality, one sweetline felt and one cloth, read through
-    jawa/stat_explain (the value and the info card's own breakdown); a colonist stripped of apparel puts on a felt shirt,
-    then felt trousers, through the real Wear job, and takes both off through RemoveApparel; jawa/pawn_thoughts counts
-    the felt thought at zero, one and two garments. Controls: each toggle off alone (sweetlineFeltComfortEnabled,
-    sweetlineFeltApparelEnabled) removes only its own effect, the thought never multiplies."""
-    _prep(t, "felt", 16)
-    x, z = t.anchor
-    r = {"thoughts": {}}
-    got = {}
-
-    def seat_delta():
-        t.bridge_call("jawa/stat_cache_bust")
-        vals, expl = {}, {}
-        for k in ("felt", "cloth"):
-            e = _ok(t.bridge_call("jawa/stat_explain", subject=got[k], stats="Comfort"), "stat_explain(%s)" % k)
-            row = (e.get("stats") or [{}])[0]
-            if row.get("value") is None:
-                _unmeasured(t, "stat_explain(%s) carries no Comfort value: %r" % (k, e))
-            vals[k], expl[k] = float(row["value"]), str(row.get("explanation") or "")
-        return round(vals["felt"] - vals["cloth"], 4), expl
-
-    def felt_thoughts():
-        th = _ok(t.bridge_call("jawa/pawn_thoughts", pawn=got["col"]), "pawn_thoughts")
-        return len([1 for x_ in (th.get("thoughts") or []) if x_.get("def") == FELT_THOUGHT])
-
-    def wear(defn, i):
-        t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d" % (defn, x + 2 + i, z), stuff=FELT)
-        ap = _things(t, defn, "%d,%d,1,1" % (x + 2 + i, z))
-        if not ap:
-            _unmeasured(t, "no felt %s stood after spawn_batch" % defn)
-        got.setdefault("worn", []).append(ap[0]["id"])
-        _ok(t.bridge_call("jawa/ordered_job", pawnId=got["col"], jobDef="Wear", targetAId=ap[0]["id"], waitTicks=60),
-            "ordered_job(Wear %s)" % defn)
-        t.wait_ticks(600)
-
-    def body():
-        with _comp(t, "felt_scene_staged", poison=True):
-            if _live(t):
-                if FELT_OFFSET is None:
-                    _fail("RM_SweetlineWool ships no RM_StuffComfortExtension: no configured offset to observe")
-                for k, stuff, dx in (("felt", FELT, -3), ("cloth", "Cloth", 3)):
-                    t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d" % (SEAT, x + dx, z - 4), stuff=stuff)
-                    seat = _things(t, SEAT, "%d,%d,1,1" % (x + dx, z - 4))
-                    if not seat:
-                        _unmeasured(t, "no %s armchair stood" % k)
-                    got[k] = seat[0]["id"]
-                    t.bridge_call("jawa/set_thing_props", thing=got[k], quality="Normal")
-                got["col"] = _spawn(t, "Colonist", x, z + 2, faction="player")
-                _full(t, got["col"])
-                t.bridge_call("jawa/pawn_gear", pawn=got["col"], action="clear", clearWhat="apparel")
-        with _comp(t, "felt_scene_seat_offset", toggle="sweetlineFeltComfortEnabled"):
-            if _live(t):
-                r["seat_delta"], expl = seat_delta()
-                r["felt_explained"] = "+%.2f" % FELT_OFFSET in expl["felt"]
-                r["cloth_explained"] = "+%.2f" % FELT_OFFSET in expl["cloth"]
-                _note(t, "felt vs cloth armchair", {"delta": r["seat_delta"], "felt": expl["felt"][-200:]})
-                bad = [b for b in _felt_offences(r, FELT_OFFSET) if "seat's comfort" in b or "explanation" in b]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "felt_scene_single_thought", toggle="sweetlineFeltApparelEnabled"):
-            if _live(t):
-                for i, g in enumerate(FELT_GARMENTS):
-                    wear(g, i)
-                    r["thoughts"][i + 1] = felt_thoughts()
-                with _setting(t, "sweetlineFeltComfortEnabled", False):
-                    r["off_furniture"] = {"seat_delta": seat_delta()[0], "thoughts_2": felt_thoughts()}
-                with _setting(t, "sweetlineFeltApparelEnabled", False):
-                    r["off_apparel"] = {"seat_delta": seat_delta()[0], "thoughts_2": felt_thoughts()}
-                for aid in got["worn"]:
-                    t.bridge_call("jawa/ordered_job", pawnId=got["col"], jobDef="RemoveApparel", targetAId=aid,
-                                  waitTicks=60)
-                    t.wait_ticks(400)
-                    for d in FELT_GARMENTS:      # gone from the map, or a naked pawn's outfit puts it straight back on
-                        for g_ in _things(t, d, _rs(_rect(t, 24))):
-                            t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % (g_["x"], g_["z"]), categories="All")
-                r["thoughts"][0] = felt_thoughts()
-                _note(t, "felt thoughts by garment count / controls", {"thoughts": r["thoughts"],
-                                                                        "off_furniture": r["off_furniture"],
-                                                                        "off_apparel": r["off_apparel"]})
-                bad = [b for b in _felt_offences(r, FELT_OFFSET) if "apparel thoughts" in b or "outlived" in b]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "felt_scene_toggles_independent"):
-            if _live(t):
-                bad = [b for b in _felt_offences(r, FELT_OFFSET) if "toggle off" in b]
-                if bad:
-                    _fail("; ".join(bad))
-        # independent: runs the checker on literal readings only; reads no game state
-        with _comp(t, "felt_checker_rejects_injections", independent=True):
-            if _live(t):
-                good = {"seat_delta": 0.10, "felt_explained": True, "cloth_explained": False,
-                        "thoughts": {0: 0, 1: 1, 2: 1}, "off_furniture": {"seat_delta": 0.0, "thoughts_2": 1},
-                        "off_apparel": {"seat_delta": 0.10, "thoughts_2": 0}}
-                if _felt_offences(good, 0.10):
-                    _fail("the felt checker refuses a clean reading: %s" % _felt_offences(good, 0.10))
-                injected = {"higher quality passes as material": dict(good, seat_delta=0.25),
-                            "stacked thoughts": dict(good, thoughts={0: 0, 1: 1, 2: 2}),
-                            "thought outlives felt": dict(good, thoughts={0: 1, 1: 1, 2: 1}),
-                            "furniture toggle kills apparel": dict(good, off_furniture={"seat_delta": 0.0, "thoughts_2": 0}),
-                            "apparel toggle ignored": dict(good, off_apparel={"seat_delta": 0.10, "thoughts_2": 1}),
-                            "cloth explained as felt": dict(good, cloth_explained=True)}
-                missed = sorted(k for k, a in injected.items() if not _felt_offences(a, 0.10))
-                if missed:
-                    _fail("the felt checker passed injected reading(s) %s: it is blind there" % missed)
-    with _scene(t, "sc_felt_comfort", "immediate"):
-        _stable(t, body)
 
 
 # --------------------------------------------------------------------------- scenes: home_routes, ix_route_growth
@@ -9233,7 +8843,8 @@ RIBBON_POLLS = 16          # samples of 250 ticks: 4000 ticks of travel
 def _ribbon_offences(r):
     """The ribbon-route checker, pure. r {"ordinary" (samples, bare samples), "gap" (bare samples, crossed to the far
     patch), "hunt" (PredatorHunt seen, bare samples) over a connected canopy, "readable" an inspect line names the
-    missing canopy, "hidden" (on fuzz, on bare), "sway" (most swaying, fled)}. -> offences."""
+    missing canopy, "hidden" (on fuzz, on bare: the ribbonwhip rides on top of the canopy, so
+    neither), "sway" (most swaying, fled)}. -> offences."""
     out = []
     o = r.get("ordinary") or (0, 1)
     if o[1]:
@@ -9246,8 +8857,8 @@ def _ribbon_offences(r):
         out.append("hunt: a canopy hunt stepped onto %s bare cell(s)" % h[1])
     if not r.get("readable"):
         out.append("readable: nothing on the ribbonwhip says the canopy is broken")
-    hd = r.get("hidden") or (False, True)
-    if not hd[0] or hd[1]:
+    hd = r.get("hidden") or (True, True)
+    if hd[0] or hd[1]:
         out.append("conceal: hidden on fuzz %s, on bare soil %s" % hd)
     s = r.get("sway") or (0, True)
     if not s[0] or s[1]:
@@ -9259,7 +8870,7 @@ def _ribbon_offences(r):
 def scene_ribbon_route(t):
     """sc_ribbon_route (ribbon_route): a ribbonwhip's ordinary travel and its hunts stay on the fuzz canopy; with only
     the canopy link broken and a hare beyond it, it never steps onto the bare gap and its inspect says why; over a
-    connected canopy a hunt runs on fuzz; Ripple concealment and the bloom sway still hold. Canopy confinement is a
+    connected canopy a hunt runs on fuzz; the ripple never hides it and the bloom sway still holds. Canopy confinement is a
     STUB (RM_LeaningScrubFauna.xml): the route rows read red until it ships."""
     _prep(t, "ribbon")
     x, z = t.anchor
@@ -9333,8 +8944,8 @@ def scene_ribbon_route(t):
                     _unmeasured(t, "the hungry ribbonwhip started no PredatorHunt in %d ticks" % (250 * RIBBON_POLLS))
                 r["hunt"] = (hunt, bare)
                 _only(_ribbon_offences(r), "hunt:")
-        # independent: own canopy and own pawns; reads only their concealment
-        with _comp(t, "ribbon_concealment_preserved", toggle="rippleEnabled", independent=True):
+        # independent: own canopy and own pawns; reads only whether the ripple hides them
+        with _comp(t, "ribbon_always_seen", toggle="rippleEnabled", independent=True):
             if _live(t):
                 canopy(pa)
                 on = _spawn(t, RIBBON, x - 8, z)
@@ -9371,11 +8982,11 @@ def scene_ribbon_route(t):
         with _comp(t, "ribbon_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"ordinary": (16, 0), "gap": (0, False), "hunt": (True, 0), "readable": True,
-                        "hidden": (True, False), "sway": (1, False)}
+                        "hidden": (False, False), "sway": (1, False)}
                 _rejects("ribbon_route", _ribbon_offences, good, {
                     "ground travel": dict(good, ordinary=(16, 3)), "gap crossed": dict(good, gap=(0, True)),
                     "gap stepped": dict(good, gap=(2, False)), "bare hunt": dict(good, hunt=(True, 2)),
-                    "silent": dict(good, readable=False), "no concealment": dict(good, hidden=(False, False)),
+                    "silent": dict(good, readable=False), "hidden on fuzz": dict(good, hidden=(True, False)),
                     "hidden everywhere": dict(good, hidden=(True, True)), "no sway": dict(good, sway=(0, False)),
                     "flees": dict(good, sway=(1, True))})
     with _scene(t, "sc_ribbon_route", "immediate"):
@@ -9404,12 +9015,6 @@ def scene_route_observer(t):
     with _comp(t, "route_observer_reconstructs_and_rejects_corruption"):
         cases = run()
         _note(t, "route observer", {"worst": 0, "limit": 0, "cases": cases})
-
-
-@suite.chain("scene_scent")
-def scene_scent(t):
-    from check_scent import run
-    run(t, _batch_api(t))
 
 
 @suite.chain("scene_rollbug")

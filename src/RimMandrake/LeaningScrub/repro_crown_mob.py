@@ -4,10 +4,9 @@
 On 2026-10-07 (validation.py crown chain) all three RM_Dustflutter, spawned ~16-20 cells from an RM_CrownVenomvine in a
 locked RM_Stall, ended 23-70 cells off with crownMobEnabled ON or OFF. RM_MapComponent_CrownMob claims only an IDLE
 mobber (no job / Wait_Wander / GotoWander / Wait), so whatever moved them held them in another job. Offline read
-(2026-11-03), two suspects that answer with JobDefOf.Flee:
+(2026-11-03), one suspect of ours that answers with JobDefOf.Flee:
   bloom  RM_RunwayBloom: a colonist, or an animal of body size >= 1, moving on a non-tree plant within 12 cells makes a
          dustflutter Erupt (Flee 40 cells + real takeoff, RM_LeaningScrubFauna.xml RM_RunwayBloomExtension);
-  scent  RM_TheLeanPatches.AnimalFlee_Postfix: a humanlike upwind within leanScentRange (24);
 plus vanilla JobGiver_AnimalFlee (an AlwaysFlee thing within 18 -- the item lists Tornado, RM_SteamDevil,
 RM_SandBusterMound, RM_DuneGale -- or a predator / hostile). A third hole was FIXED offline in the same change: the Stall
 freeze exempted an airborne animal, and vanilla wander never waits while flying (RM_StallHuntKernel.Freezes).
@@ -16,7 +15,7 @@ Repro (the item's words): crown pad = map centre -45,+45, RM_Stall locked, RM_Cr
 RM_Dustflutter at (x+16+i, z+4-4i), faction none; jobs (jawa/site_state) every 50 ticks + the AlwaysFlee defs within 18
 (jawa/list_things). The job read is the item's 500 ticks; the walk runs on to 2000 because a crown Goto is Walk urgency
 (Pawn_PathFollower: x2, at least 50 ticks a cell, so 20 cells is ~1000 ticks after a send on a 250-tick pass).
-Arms, fresh dustflutters each: mob_on, mob_off, mob_off_bloom_off, mob_off_scent_off, mob_on_quiet (bloom+scent off).
+Arms, fresh dustflutters each: mob_on, mob_off, mob_off_bloom_off, mob_on_quiet (bloom off).
   exit 0  every far move (>= FAR cells from the stand at any sample, in mob_on / mob_off) has its non-wander job NAMED
           and ATTRIBUTED (a toggle arm that stays near, or an AlwaysFlee thing sampled within 18), AND
           mob_on_quiet gathers >= 2 of 3 within NEAR of the stand; if no far move reproduces, mob_on must gather instead;
@@ -38,12 +37,11 @@ PAD = (-45, 45)
 STEP, JOB_STEPS, STEPS = 50, 10, 40     # jobs every 50 ticks; the item's 500, the walk to 2000
 FAR, NEAR = 23.0, 6.0    # 23 = the 10-07 floor (a flutter starts 16-18 off); 6 = validation.py crown_chain's `near`
 SETTINGS = "RimMandrake.LeaningScrub.RM_LeaningScrubSettings"
-ARMS = (("mob_on", {"crownMobEnabled": True, "runwayBloomEnabled": True, "leanScentEnabled": True}),
-        ("mob_off", {"crownMobEnabled": False, "runwayBloomEnabled": True, "leanScentEnabled": True}),
-        ("mob_off_bloom_off", {"crownMobEnabled": False, "runwayBloomEnabled": False, "leanScentEnabled": True}),
-        ("mob_off_scent_off", {"crownMobEnabled": False, "runwayBloomEnabled": True, "leanScentEnabled": False}),
-        ("mob_on_quiet", {"crownMobEnabled": True, "runwayBloomEnabled": False, "leanScentEnabled": False}))
-TOUCHED = ("crownMobEnabled", "runwayBloomEnabled", "leanScentEnabled", "stallFreezeEnabled")
+ARMS = (("mob_on", {"crownMobEnabled": True, "runwayBloomEnabled": True}),
+        ("mob_off", {"crownMobEnabled": False, "runwayBloomEnabled": True}),
+        ("mob_off_bloom_off", {"crownMobEnabled": False, "runwayBloomEnabled": False}),
+        ("mob_on_quiet", {"crownMobEnabled": True, "runwayBloomEnabled": False}))
+TOUCHED = ("crownMobEnabled", "runwayBloomEnabled", "stallFreezeEnabled")
 
 
 def _dist(a, b):
@@ -116,19 +114,17 @@ def verdict(arms):
                        % (k, s["unnamed"], s["far"]))
             continue
         if k == "mob_on" and not off["far"]:
-            # the toggle arms all run with the mob OFF, so they can only explain a move mob_off shares
+            # the bloom-off arm runs with the mob OFF, so it can only explain a move mob_off shares
             bad.append("mob_on: far move under %s that mob_off does not share: the crown mob itself drives it"
                        % s["jobs"])
             continue
         cause = []
         if not S["mob_off_bloom_off"]["far"]:
             cause.append("runway bloom (RM_RunwayBloom Erupt)")
-        if not S["mob_off_scent_off"]["far"]:
-            cause.append("lean scent (RM_TheLeanPatches.AnimalFlee_Postfix)")
         if not cause and s["threats"]:
             cause.append("vanilla JobGiver_AnimalFlee from %s" % ", ".join(s["threats"]))
         if not cause:
-            bad.append("%s: far move under %s but no toggle arm stays near and no AlwaysFlee thing within %d: "
+            bad.append("%s: far move under %s but the bloom-off arm does not stay near and no AlwaysFlee thing within %d: "
                        "the cause is NOT attributed (pawns sampled within %d: %s)" % (k, s["jobs"], FLEE_R, FLEE_R,
                                                                                      s["nearby"] or "none"))
             continue
@@ -311,17 +307,16 @@ def selftest():
                          "threats": []}) for k, v in base.items())
 
     cases = []
-    # bloom: far Flee in both mob arms and the scent-off arm, the bloom-off arm holds -> named, attributed, quiet gathers
-    cases.append(("bloom named", arms(mob_on=fled, mob_off=fled, mob_off_scent_off=fled), 0, "runway bloom"))
-    cases.append(("scent named", arms(mob_on=fled, mob_off=fled, mob_off_bloom_off=fled), 0, "lean scent"))
-    a = arms(mob_on=fled, mob_off=fled, mob_off_bloom_off=fled, mob_off_scent_off=fled)
+    # bloom: far Flee in both mob arms, the bloom-off arm holds -> named, attributed, quiet gathers
+    cases.append(("bloom named", arms(mob_on=fled, mob_off=fled), 0, "runway bloom"))
+    a = arms(mob_on=fled, mob_off=fled, mob_off_bloom_off=fled)
     a["mob_off"]["threats"] = a["mob_on"]["threats"] = ["Tornado"]
     cases.append(("vanilla named", a, 0, "JobGiver_AnimalFlee from Tornado"))
-    cases.append(("unattributed", arms(mob_on=fled, mob_off=fled, mob_off_bloom_off=fled, mob_off_scent_off=fled),
+    cases.append(("unattributed", arms(mob_on=fled, mob_off=fled, mob_off_bloom_off=fled),
                   1, "NOT attributed"))
     cases.append(("wander-only far", arms(mob_off=[tr([(116 + 2 * k, 104) for k in range(41)], "GotoWander")] * 3,
-                                          mob_off_bloom_off=fled, mob_off_scent_off=fled), 1, "NOT named"))
-    cases.append(("quiet mob fails", arms(mob_on=fled, mob_off=fled, mob_off_scent_off=fled, mob_on_quiet=held),
+                                          mob_off_bloom_off=fled), 1, "NOT named"))
+    cases.append(("quiet mob fails", arms(mob_on=fled, mob_off=fled, mob_on_quiet=held),
                   1, "mob_on_quiet gathered 0"))
     cases.append(("not reproduced, mob gathers", arms(mob_on=gathered), 0, "NOT REPRODUCED"))
     cases.append(("not reproduced, mob idle", arms(), 1, "mob_on gathered 0"))
@@ -332,7 +327,7 @@ def selftest():
     cases.append(("unmeasured arm", short, 2, "UNMEASURED"))
     # GPT review 2026-11-03: one Flee pawn must not name another pawn's wander excursion
     mixed = [fled[0], tr([(116 + 2 * k, 104) for k in range(41)], "GotoWander"), held[0]]
-    cases.append(("mixed pawns", arms(mob_off=mixed, mob_on=fled, mob_off_scent_off=fled), 1, "1 of 2 far"))
+    cases.append(("mixed pawns", arms(mob_off=mixed, mob_on=fled), 1, "1 of 2 far"))
     cases.append(("mob_on only", arms(mob_on=fled), 1, "the crown mob itself drives it"))
     part = arms()
     part["mob_on"]["tracks"] = dict(("p%d" % i, held[0][:20]) for i in range(3))
@@ -341,7 +336,7 @@ def selftest():
     lost["mob_off"]["tracks"] = dict(("p%d" % i, held[0][:-1] + [{"x": None, "z": None}]) for i in range(3))
     cases.append(("last sample lost", lost, 2, "mob_off"))
     toward = [tr([(116 - k, 104) for k in range(10)], "Goto") + tr([(106 + 3 * k, 104) for k in range(31)])] * 3
-    cases.append(("goto toward then wander away", arms(mob_off=toward, mob_off_scent_off=fled), 1, "NOT named"))
+    cases.append(("goto toward then wander away", arms(mob_off=toward), 1, "NOT named"))
     del short["mob_on_quiet"]
     cases.append(("missing arm", short, 2, "mob_on_quiet"))
     bad = 0

@@ -32,13 +32,6 @@ class Repairs(unittest.TestCase):
         self.assertNotIn("vaporator farmers", tooltip)
         self.assertIn("scavenger clan", tooltip)
 
-    def test_native_search_filters_zero_credit_in_both_job_types(self):
-        code = source("RM_MaterialFuel")
-        for native, prefix in (("FindBestFuel", "FindBestFuelPrefix"), ("FindAllFuel", "FindAllFuelPrefix")):
-            with self.subTest(native=native):
-                self.assertRegex(code, rf'"{native}"[^\n]+nameof\({prefix}\)')
-        self.assertEqual(2, code.count("filter.Allows(t) && RM_CompMaterialFuel.Value(t) > 0"))
-
     def test_rub_requires_station_before_coat_is_taken(self):
         code = source("RM_SweetlineScratching").split("public static void Rub", 1)[1].split("public static string Proof", 1)[0]
         self.assertRegex(code.split("RM_CoatKernel.Rub", 1)[0],

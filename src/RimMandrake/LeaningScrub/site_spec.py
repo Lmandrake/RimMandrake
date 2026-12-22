@@ -30,8 +30,7 @@ TEMP_BAND = (0.0, 32.0)                   # check_map's outdoor band at save and
 TILE = {"temperature": 19.7, "rainfall": 0.0, "elevation": 15.0, "hilliness": "Flat", "swampiness": 0.0}
 LAT_MAX = 45.0                            # scratch world only: any temperate land; the tile temperature is written
 
-# Natives: RM_LeaningScrub's MayRequire-free wildAnimals rows whose race is NOT a predator -- the Lean's scent row
-# needs "a wild non-predator" to flee a person standing upwind. selftest_leaningscrub_site.py re-derives this from
+# Natives: RM_LeaningScrub's MayRequire-free wildAnimals rows whose race is NOT a predator. selftest_leaningscrub_site.py re-derives this from
 # the BiomeDef + race defs and fails on drift.
 NATIVES = ("RM_Thunderstep", "RM_Vurra", "RM_Chikka", "RM_Durrok", "RM_Mullgoth", "RM_Fuzzrunner", "RM_Thornhold", "RM_Vissler", "RM_Dustflutter", "RM_Shirrel", "RM_Crustweevil",
            "RM_Rollbug", "RM_Tikkit")
@@ -48,7 +47,7 @@ DOWNWIND_TOL = 0.06                        # Vector2 text is rounded (F1/F2): co
 FOOD_PACKS = 60                           # 6 stacks along +x from centre+25 (x 150..155), clear of the dripping pad
 COLONY_NAME = "Northstar Scrub"
 
-SERVES = ("the Lean rows: heading locks per map, scent flee upwind within leanScentRange, downwind fire bias",
+SERVES = ("the Lean rows: heading locks per map, downwind fire bias",
           "every LeaningScrub chain on a real Scrub map (packet §1.3)")
 
 

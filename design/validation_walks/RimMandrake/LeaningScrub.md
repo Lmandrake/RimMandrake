@@ -17,7 +17,7 @@ Load and wiring
 - Each of the 13 wild kinds spawns a living wild pawn of that kind. → fauna.fauna_spawns
 - `RM_Dustflutter` can fly (`MaxFlightTime` above 0): the runway bloom and the crown mob launch it. State read only; flight in the air is never live-tested unattended. → fauna.dustflutter_can_fly
 - Every fuzz/shrub/venomvine plant def stands when placed. → flora.flora_spawns
-- The five Harmony rules (Stall freeze on `JobGiver_Wander`, Gale turbine surge on the wind plant, Gale raid weighting on `IncidentWorker.ChanceFactorNow`, Lean scent on `JobGiver_AnimalFlee`, Lean fire on `Fire.TrySpread`) are armed, each owned by `mandrake.rm.leaningscrub`. → patches.rules_armed
+- The Harmony rules (Stall freeze on `JobGiver_Wander`, Gale turbine surge on the wind plant, Gale raid weighting on `IncidentWorker.ChanceFactorNow`, Lean fire on `Fire.TrySpread`) are armed, each owned by `mandrake.rm.leaningscrub`. → patches.rules_armed
 - The shared `RM_VenomvineThicket` carries the smotherable comp (the patch matched; a patch that matches nothing logs nothing). → patches.thicket_smotherable
 - Dead venomvine is accepted as fuel by a campfire (every refuelable whose filter names wood). → patches.dead_venomvine_fuels_fire
 - All 25 Mod Settings fields exist and read their shipped defaults; a nonexistent field fails loudly. → settings.defaults
@@ -38,11 +38,9 @@ The Gale
 - `galeRaidWeightingEnabled` exists, defaults on and is writable. → settings.galeRaidWeightingEnabled_roundtrip
 
 The Lean
-- Each map of this biome takes one wind heading from its tile toward the substellar point (owner card 2026-10-20, "Point it at the sun, snap to a side"); scent, fire and the plant lean share it, and the lean shows on the closer side, east or west (due north/south ties go east). → lean.lean_heading_from_sun (on the saved Scrub site, test_site_saves.py load leaningscrub; off a Scrub map the hook answers UNMEASURED)
-- A wild non-predator bolts from a person standing upwind of it within `leanScentRange`; downwind it never knows. → lean.lean_scent_upwind_flees
+- Each map of this biome takes one wind heading from its tile toward the substellar point (owner card 2026-10-20, "Point it at the sun, snap to a side"); fire and the plant lean share it, and the lean shows on the closer side, east or west (due north/south ties go east). → lean.lean_heading_from_sun (on the saved Scrub site, test_site_saves.py load leaningscrub; off a Scrub map the hook answers UNMEASURED)
 - Fire spread picks downwind cells `leanFireBias` of the time. → lean.lean_fire_downwind (statistical: 300 spreads per arm, on beats off by half the bias at z >= 3)
 - `leanEnabled` exists, defaults on and is writable. → settings.leanEnabled_roundtrip
-- `leanScentEnabled` exists, defaults on and is writable. → settings.leanScentEnabled_roundtrip
 - `leanFireEnabled` exists, defaults on and is writable. → settings.leanFireEnabled_roundtrip
 
 The twitcher lash
@@ -68,7 +66,6 @@ Venomvine rooms, the runway bloom, sweetline trees
 - A sweetline tree carries a generated name (its label) and a wool-timer line in its inspect text. → sweetline.station_named_and_timed
 - With `sweetlineStationsEnabled` off the tree reads as a plain sweetline tree. → sweetline.station_toggle_off_plain
 - A mature sweetline tree sheds 5 `RM_SweetlineWool` beside its trunk once its timer has passed. → sweetline.station_sheds_wool
-- The tree's History panel lists dated entries (named, wool shed, struck). → UNCOVERED: the panel is a message-box dialog with no readable text through the bridge
 - A sweetline tree keeps its name across save and load. → UNCOVERED: save migration is a boundary instrument (debug_process §4)
 - Thickets block creatures above the huge body-size band on this biome only while `venomvinePassabilityEnabled` is on. → UNCOVERED: needs a huge pawn pathing through a thicket (the EnvironmentalHazards barrier's own script owns that); here only the toggle is checked
 - `venomvinePassabilityEnabled` exists, defaults on and is writable. → settings.venomvinePassabilityEnabled_roundtrip
@@ -90,7 +87,7 @@ Fauna behaviours (LEANINGSCRUBFAUNA_BUILD_STUBBED_BEHAVIOURS; wiring offline in 
 - A thornhold's quill lash leaves venomvine venom (`RM_VenomvineVenom`) on what it hits; hunting for food does not. → UNCOVERED live: needs a thornhold fighting a pawn; offline the tool → maneuver → damage → hediff chain resolves
 - A wild surrik on sand, soil or rich soil goes under (`RM_SurrikInCrust`, unseen) and comes up to strike, when struck, or off the crust; a take leaves its exit hole. → UNCOVERED live: no proof hook drives the sand-swim kit on a Scrub map yet; the kit's own walk (CreatureBehaviors) owns the mechanism
 - A runway bloom erupting under a submerged surrik drives it up before it flees, and the ripple never hides a surrik while `sandSwimEnabled` is on. → UNCOVERED live: needs a surrik under a bloom; offline the hooks are pinned (ForceSurface, IsCrustSwimmer)
-- A ribbonwhip on fuzz in wind is hidden moving or not; in the Stall a moving one is seen. → UNCOVERED live: ripple.ripple_hides_small_creatures drives a generic small animal, not the ribbonwhip; its size and bloom Sway are pinned offline
+- A ribbonwhip rides on top of the canopy and is never hidden by the ripple. → scene_ribbon_route.ribbon_always_seen; its canopy mark, the ripple's exclusion and its bloom Sway are pinned offline
 
 Thornhold den and stand (THORNHOLD_DECIDE_DEN_AND_STAND, owner by card 2026-10-26 "Stand its ground"; wiring offline in selftest_leaningscrub_fauna_behaviours.py row thornholdden; live rows NEXT for BENCH)
 - A wild thornhold dens on the nearest venomvine it can reach and keeps near it (HomeTether home = the den). → dens.thornhold_dens_in_venomvine
@@ -123,7 +120,7 @@ Leaning Scrub lets you make a dependable wind-powered home in a restless plain, 
 
 Adopted sentence: CONDUCTOR:1794792677711573340 (Evidence-for-Ask delegation).
 Observation authority: OWNER:1794835478275153823, answering turn_03.md with corrections.
-Technology and calling-pyre work belong to the next Design Version. Settings and current-schema
+Technology work belongs to the next Design Version. The calling-pyre is switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). Settings and current-schema
 save/reload remain universal floor duties; aliases, legacy import and migration are excluded.
 Optional integrations retain separate coverage duties. Every retained showcase is required;
 showing order is an agent call. Removed farmer camps, guardians and drying scar remain out.
@@ -137,8 +134,8 @@ Full source/proof/scope separation: record.json.
 
 - [ ] `scrub_wind_home` (change) — at normal play zoom and sound, the shared plant lean, ordinary wind, quiet Stall and driven Gale are legible; wind supplies useful colony power with exposure and repair risks.
 - [ ] `scrub_routes_deliberate` (change) — routine work uses maintained safe ways or visibly waits; only an explicit prepared expedition enters dangerous vines and returns. Developed ground stays dependable under creep and Walking; upkeep of dirt routes is measured.
-- [ ] `scrub_vines_integral` (change) — abundant tall varied vine islands leave a usable actual start; each ruled form has its own readable behavior and shared hazards, with banked years-long smothering and premium useful cane fuel.
-- [ ] `scrub_tree_economy` (change) — rare ancient named canopy landmarks keep history, free post-harvest shed, autonomous coat rubbing that gives the animal a healing hediff removing parasites and disease over time, conserved bank harvest and felt usefulness; abstract visit traces remain honest.
+- [ ] `scrub_vines_integral` (change) — abundant tall varied vine islands leave a usable actual start; each ruled form has its own readable behavior and shared hazards, with banked years-long smothering and useful cane fuel.
+- [ ] `scrub_tree_economy` (change) — rare ancient named canopy landmarks, free post-harvest shed, autonomous coat rubbing that gives the animal a healing hediff removing parasites and disease over time, conserved bank harvest and felt usefulness.
 - [ ] `scrub_native_ecology` (change) — the effective native cast appears naturally and its distinct life/product, concealment, runway, den, ambush, canopy, grazing and finite arm/regrowth mechanisms actually work; flight is observed only jointly with the owner.
 - [ ] `scrub_fire_and_belief` (change) — franchise-free thundersteps approach/stamp open blazes, identify makers through justified witness or fresh physical trail and lose contact.
 
@@ -148,7 +145,7 @@ Full source/proof/scope separation: record.json.
 - RULED OUT (live 2026-10-07): "the turbine breakdown roll never fires" — the test turbine was unowned and `RollTurbineBreakdowns` walks `listerBuildings.allBuildingsColonist` only; the check makes it the colony's.
 - RULED OUT (live 2026-10-07): "the lash ignores its toggle" — the hediffs gained were ambient `Heatstroke` / `RM_GlareBlind` (no body part); the lash checks count only part-bound injuries and `RM_VenomvineVenom`.
 - RULED OUT (live 2026-10-07): "a path length proves a wander" — in the Stall both test animals made the same deterministic non-wander move in two runs; the freeze replaces only `JobGiver_Wander`'s answer, so the Stall check now attributes moves by sampled job.
-- RULED OUT (LEANINGSCRUB_STALL_SHARED_MOVE_1, gen15-19): "the lean scent flee made the 10-07 shared move" — the 10-07 runs were on a NON-Scrub quicktest map (validation.py@f9647fd94a), where `RM_LeanExtension` cannot fire. The item's own repro (`src/RimMandrake/LeaningScrub/repro_stall_move.py`, every 25 ticks for 300) did not reproduce a shared move in 3 live runs on 05844f55/42584c60 (TemperateForest x2, 205226Z and 022149Z; one Scrub run that was the wrong site). Open: 12,12 diagonal (~17 cells) in <=250 ticks beats a 3.6 c/s walk, so the 10-07 move was a jog/sprint job (Flee-like), likely from leftovers of the earlier chains in that long run.
+- RULED OUT (LEANINGSCRUB_STALL_SHARED_MOVE_1, gen15-19): "the lean scent flee made the 10-07 shared move" — the 10-07 runs were on a NON-Scrub quicktest map (validation.py@f9647fd94a), where `RM_LeanExtension` cannot fire. The item's own repro (every 25 ticks for 300; deleted with the scent on 2026-12-22) did not reproduce a shared move in 3 live runs on 05844f55/42584c60 (TemperateForest x2, 205226Z and 022149Z; one Scrub run that was the wrong site). Open: 12,12 diagonal (~17 cells) in <=250 ticks beats a 3.6 c/s walk, so the 10-07 move was a jog/sprint job (Flee-like), likely from leftovers of the earlier chains in that long run.
 - RULED OUT (LEANINGSCRUB_STALL_SHARED_MOVE_1, test pilot sitting 2, 2026-11-04): "the repeated `A1 FAIL on the running game` is a live LeaningScrub defect, or a cause shared with the other Relentless items failing with that text". Every newest A1 log is the repro measuring correctly and finding the move ABSENT ("NOT SHARED" 21:51Z, "NOT REPRODUCED" 022149Z). The 10-07 shared move has now missed 4 times out of 4, so the A1 contract, which needs the defect to reproduce and calls a miss exit 1, cannot pass on a healthy mod. The cause is the contract's shape (HARNESS), not the Stall. The guard stays `repro_stall_move.py`'s verdict: a shared move still goes red and names its job. The 8 other items failing with the same Relentless text each fail on their own row: MOD (TITANIC t3 site, MINES bills, ACC RustCathedral setting, ART_OVERRIDE dead art, SUMP ratio), SITE (VITALS wrong tier, TITANIC LargePawns off-list), tool (BRIDGE_STALL Mono stack NotImplemented) and HOST (PLANET WSL vsock). Only the wording is shared.
   EXPLAINED: the proof EXPECTS both animals to move >= 6 cells with net moves within 4 cells of each other (the 10-07 +12,+12). What the game DID on a fresh non-Scrub quicktest: at 21:51Z Thornhold went (-5,-4) on `Goto` (the `RM_CompHomeTether` den walk) and Shirrel went (-3,5) on `GotoWander`, so two independent moves were 8 cells apart; at 022149Z Thornhold stayed (0,0) and Shirrel went (0,-5) on `GotoWander`. MECHANISM: a fresh map carries none of the state of the 10-07 long run (earlier chains, their raids, weather and fleeing). The only movers left are the tether walk and wander, both per-animal, so nothing makes the pair move together. A 17-cell diagonal in <=250 ticks is faster than a 3.6 c/s walk, so the 10-07 move was a run job left over from that run (sitting 1's open theory, which no repro has touched). The repro exits 1 on any miss, Relentless books exit 1 as `game_fail`, and the item loops. Fix owed: STALLREPRO_RETHINK_ABSENCE_IS_THE_PASS (contract) and RELENTLESS_DIAGNOSE_REPRO_MISS_AS_GAME_FAIL (booking).
 - RULED OUT (LEANINGSCRUB_STALL_SHARED_MOVE_1): "a lone Thornhold Goto in the Stall is the shared move" — it is `RM_CompHomeTether`'s den walk (THORNHOLD_TETHER_FIX_WALKS_THROUGH_THE_STALL). The repro now names a job only for a SHARED move, and exits 2 (UNMEASURED) before touching the pad on a Scrub/unnamed map or an unreachable bridge; `repro_stall_move_proof.py` goes red if either guard is removed.

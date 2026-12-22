@@ -185,7 +185,7 @@ namespace RimMandrake.LeaningScrub
                 GenPlace.TryPlaceThing(wool, tree.Position, tree.Map, ThingPlaceMode.Near);
             }
             SetFullness(coat, 0f);
-            station.Notify_Scratched(pawn, felted);
+            station.Notify_Scratched(felted);
             RM_SweetlineHealing.CompletedRub(pawn);
         }
 

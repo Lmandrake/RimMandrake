@@ -44,9 +44,6 @@ namespace RimMandrake.LeaningScrub
         public static bool sweetlineHealingEnabled = true;
         public static float sweetlineHealingDays = 1f;
         public static float sweetlineHealingRate = 0.01f;
-        public static bool premiumCaneFuelEnabled = true;
-        public static float premiumCaneFuelValue = 2f;
-        public static float premiumCaneHeatFactor = 1.25f;
 
 
         // Whether the shrubland's venomvine thickets (RM_VenomvineThicket)
@@ -81,8 +78,6 @@ namespace RimMandrake.LeaningScrub
 
         // ── part 2: the Lean (RM_TheLean.cs) ──
         public static bool leanEnabled = true;
-        public static bool leanScentEnabled = true;
-        public static float leanScentRange = 16f;
         public static bool leanFireEnabled = true;
         public static float leanFireBias = 0.5f;
         // part 2 windbreak calm wakes (RM_Ripple.cs InWindbreakLee): in a wall's lee the ripple behaves as in the Stall.
@@ -99,17 +94,12 @@ namespace RimMandrake.LeaningScrub
         public static bool crownMobEnabled = true;
         public static bool runwayBloomEnabled = true;
         public static bool sweetlineStationsEnabled = true;
-        public static bool sweetlineVisitorsEnabled = true;
-        public static float sweetlineVisitIntervalDays = 8f;
         // SWEETLINE_SCRATCHING_TREE_BUILD_1 (RM_SweetlineScratching.cs)
         public static bool sweetlineScratchingEnabled = true;
         public static float sweetlineCoatReady = 0.8f;
         public static float sweetlineFeltShare = 0.2f;
         // SWEETLINE_TREE_MAP_STEP_1 (RM_GenStep_SweetlineTrees.cs)
         public static float sweetlineTreeMapChance = 0.25f;
-        // SWEETLINE_FELT_COMFORT_BUILD_1 (RM_SweetlineFelt.cs)
-        public static bool sweetlineFeltComfortEnabled = true;
-        public static bool sweetlineFeltApparelEnabled = true;
         // LEANINGSCRUB_VISSLER_ARM_SCAVENGERS_1 (RM_VisslerArm.cs)
         public static bool visslerArmFoodEnabled = true;
         // THORNHOLD_DECIDE_DEN_AND_STAND + ROLLBUG_DECIDE_CARRION_BALL (RM_ScrubDens.cs). Defaults = the owner's choices.
@@ -126,11 +116,6 @@ namespace RimMandrake.LeaningScrub
         public static float rippleMaxBodySize = 0.6f;
         // part 1 (RM_StallHunt.cs): the stallhawk hunts while the Stall holds.
         public static bool stallHuntEnabled = true;
-
-        // LEANINGSCRUB_MECHANICS_BUILD_1 part 5, second half (RM_CallingPyre.cs). PROVISIONAL numbers.
-        public static bool callingPyreEnabled = true;
-        public static float callingPyreRadius = 14f;
-        public static float callingPyreHerdFactor = 1f;
 
         // LEANINGSCRUB_MECHANICS_BUILD_1 part 8 (RM_ScrubInjections.cs). New maps only. PROVISIONAL count.
         public static bool scrubInjectionsEnabled = true;
@@ -192,9 +177,6 @@ namespace RimMandrake.LeaningScrub
             Scribe_Values.Look(ref sweetlineHealingEnabled, "sweetlineHealingEnabled", true, true);
             Scribe_Values.Look(ref sweetlineHealingDays, "sweetlineHealingDays", 1f, true);
             Scribe_Values.Look(ref sweetlineHealingRate, "sweetlineHealingRate", 0.01f, true);
-            Scribe_Values.Look(ref premiumCaneFuelEnabled, "premiumCaneFuelEnabled", true, true);
-            Scribe_Values.Look(ref premiumCaneFuelValue, "premiumCaneFuelValue", 2f, true);
-            Scribe_Values.Look(ref premiumCaneHeatFactor, "premiumCaneHeatFactor", 1.25f, true);
 
             Scribe_Values.Look(ref venomvinePassabilityEnabled, "venomvinePassabilityEnabled", true, true);
             Scribe_Values.Look(ref stallFreezeEnabled, "stallFreezeEnabled", true, true);
@@ -214,22 +196,16 @@ namespace RimMandrake.LeaningScrub
             smotherDays = float.IsNaN(smotherDays) || float.IsInfinity(smotherDays) ? 120f : Mathf.Clamp(smotherDays, 120f, 600f);
             Scribe_Values.Look(ref smotherYieldFactor, "smotherYieldFactor", 1f, true);
             Scribe_Values.Look(ref leanEnabled, "leanEnabled", true, true);
-            Scribe_Values.Look(ref leanScentEnabled, "leanScentEnabled", true, true);
-            Scribe_Values.Look(ref leanScentRange, "leanScentRange", 16f, true);
             Scribe_Values.Look(ref leanFireEnabled, "leanFireEnabled", true, true);
             Scribe_Values.Look(ref leanFireBias, "leanFireBias", 0.5f, true);
             Scribe_Values.Look(ref drippingRegrowEnabled, "drippingRegrowEnabled", true, true);
             Scribe_Values.Look(ref crownMobEnabled, "crownMobEnabled", true, true);
             Scribe_Values.Look(ref runwayBloomEnabled, "runwayBloomEnabled", true, true);
             Scribe_Values.Look(ref sweetlineStationsEnabled, "sweetlineStationsEnabled", true, true);
-            Scribe_Values.Look(ref sweetlineVisitorsEnabled, "sweetlineVisitorsEnabled", true, true);
-            Scribe_Values.Look(ref sweetlineVisitIntervalDays, "sweetlineVisitIntervalDays", 8f, true);
             Scribe_Values.Look(ref sweetlineScratchingEnabled, "sweetlineScratchingEnabled", true, true);
             Scribe_Values.Look(ref sweetlineCoatReady, "sweetlineCoatReady", 0.8f, true);
             Scribe_Values.Look(ref sweetlineFeltShare, "sweetlineFeltShare", 0.2f, true);
             Scribe_Values.Look(ref sweetlineTreeMapChance, "sweetlineTreeMapChance", 0.25f, true);
-            Scribe_Values.Look(ref sweetlineFeltComfortEnabled, "sweetlineFeltComfortEnabled", true, true);
-            Scribe_Values.Look(ref sweetlineFeltApparelEnabled, "sweetlineFeltApparelEnabled", true, true);
             Scribe_Values.Look(ref visslerArmFoodEnabled, "visslerArmFoodEnabled", true, true);
             Scribe_Values.Look(ref fireStampEnabled, "fireStampEnabled", true, true);
             Scribe_Values.Look(ref thornholdDenEnabled, "thornholdDenEnabled", true, true);
@@ -243,9 +219,6 @@ namespace RimMandrake.LeaningScrub
             Scribe_Values.Look(ref shirrelGlideEnabled, "shirrelGlideEnabled", true, true);
             Scribe_Values.Look(ref rippleMaxBodySize, "rippleMaxBodySize", 0.6f, true);
             Scribe_Values.Look(ref stallHuntEnabled, "stallHuntEnabled", true, true);
-            Scribe_Values.Look(ref callingPyreEnabled, "callingPyreEnabled", true, true);
-            Scribe_Values.Look(ref callingPyreRadius, "callingPyreRadius", 14f, true);
-            Scribe_Values.Look(ref callingPyreHerdFactor, "callingPyreHerdFactor", 1f, true);
             Scribe_Values.Look(ref scrubInjectionsEnabled, "scrubInjectionsEnabled", true, true);
             Scribe_Values.Look(ref scrubRuinsPerMap, "scrubRuinsPerMap", 3, true);
             Scribe_Values.Look(ref scrubCampsEnabled, "scrubCampsEnabled", true, true);
@@ -284,22 +257,19 @@ namespace RimMandrake.LeaningScrub
         /// <summary>SETTINGS_KIT_BUILD_GREY_SWITCHES_AT_LAST: the master switch and each per-feature toggle with what it governs.
         /// "Mod enabled" gates every other setting (all read sites test modEnabled first), so turning it off greys the rest and keeps their values.</summary>
         internal static readonly RimMandrake.Shared.SettingDependencies Masters = new RimMandrake.Shared.SettingDependencies()
-            .Declare("modEnabled", "shokkaAmbushEnabled", "fuzzviperAmbushEnabled", "ribbonCanopyEnabled", "pillowmossCondensationEnabled", "tanglefuzzDenEnabled", "cruststarGrazingEnabled", "visslerRegrowthEnabled", "sweetlineHealingEnabled", "sweetlineHealingDays", "sweetlineHealingRate", "premiumCaneFuelEnabled", "premiumCaneFuelValue", "premiumCaneHeatFactor", "venomvinePassabilityEnabled", "stallFreezeEnabled", "stallFreezeMaxBodySize", "galeDeafenEnabled", "galeTurbineSurgeEnabled", "galeTurbineSurgeFactor", "galeTurbineBreakdownMtbDays", "galeRaidWeightingEnabled", "galeRaidWeightFactor", "twitcherLashEnabled", "twitcherLashDamageFactor", "twitcherLashRecoveryFactor", "smotherCraftEnabled", "smotherDays", "smotherYieldFactor", "leanEnabled", "leanScentEnabled", "leanScentRange", "leanFireEnabled", "leanFireBias", "leanWakesEnabled", "leanPlantsEnabled", "galeDustOverlayEnabled", "shirrelGlideEnabled", "drippingRegrowEnabled", "crownMobEnabled", "runwayBloomEnabled", "sweetlineStationsEnabled", "sweetlineVisitorsEnabled", "sweetlineVisitIntervalDays", "sweetlineScratchingEnabled", "sweetlineCoatReady", "sweetlineFeltShare", "sweetlineTreeMapChance", "sweetlineFeltComfortEnabled", "sweetlineFeltApparelEnabled", "visslerArmFoodEnabled", "fireStampEnabled", "thornholdDenEnabled", "thornholdStandEnabled", "rollbugCarrionEnabled", "rollbugTakesColonyCorpses", "rippleEnabled", "rippleMaxBodySize", "stallHuntEnabled", "callingPyreEnabled", "callingPyreRadius", "callingPyreHerdFactor", "scrubInjectionsEnabled", "scrubRuinsPerMap", "scrubCampsEnabled", "rearingEnabled", "rearingHours", "walkingEnabled", "walkingMaxCellsPerMap", "hoardEnabled", "hoardGrowInHours", "hoardKeepsDeadGear", "quenchEnabled", "quenchRecoveryDays", "swornSparesMarkedEnabled", "sheddingEnabled", "stranglerEnabled", "stranglerDamageFactor", "stranglerAutoTrim", "weeperEnabled", "weeperPollutes", "sleeperEnabled", "lureEnabled", "sheddingLength", "venomvineIslandsEnabled", "venomvineIslandShare", "venomvineIslandsMin", "venomvineIslandsMax", "venomvineIslandMaxCells", "venomvineIslandRoomsEnabled", "venomvineStartClearance", "venomvineCreepEnabled", "venomvineCreepDays", "venomvineCreepDownwindShare", "venomvineCreepCap")
-            .Declare("sweetlineStationsEnabled", "sweetlineVisitorsEnabled", "sweetlineVisitIntervalDays", "sweetlineScratchingEnabled", "sweetlineCoatReady", "sweetlineFeltShare", "sweetlineTreeMapChance")
-            .Declare("leanEnabled", "leanScentEnabled", "leanScentRange", "leanFireEnabled", "leanFireBias", "leanPlantsEnabled")
+            .Declare("modEnabled", "shokkaAmbushEnabled", "fuzzviperAmbushEnabled", "ribbonCanopyEnabled", "pillowmossCondensationEnabled", "tanglefuzzDenEnabled", "cruststarGrazingEnabled", "visslerRegrowthEnabled", "sweetlineHealingEnabled", "sweetlineHealingDays", "sweetlineHealingRate", "venomvinePassabilityEnabled", "stallFreezeEnabled", "stallFreezeMaxBodySize", "galeDeafenEnabled", "galeTurbineSurgeEnabled", "galeTurbineSurgeFactor", "galeTurbineBreakdownMtbDays", "galeRaidWeightingEnabled", "galeRaidWeightFactor", "twitcherLashEnabled", "twitcherLashDamageFactor", "twitcherLashRecoveryFactor", "smotherCraftEnabled", "smotherDays", "smotherYieldFactor", "leanEnabled", "leanFireEnabled", "leanFireBias", "leanWakesEnabled", "leanPlantsEnabled", "galeDustOverlayEnabled", "shirrelGlideEnabled", "drippingRegrowEnabled", "crownMobEnabled", "runwayBloomEnabled", "sweetlineStationsEnabled", "sweetlineScratchingEnabled", "sweetlineCoatReady", "sweetlineFeltShare", "sweetlineTreeMapChance", "visslerArmFoodEnabled", "fireStampEnabled", "thornholdDenEnabled", "thornholdStandEnabled", "rollbugCarrionEnabled", "rollbugTakesColonyCorpses", "rippleEnabled", "rippleMaxBodySize", "stallHuntEnabled", "scrubInjectionsEnabled", "scrubRuinsPerMap", "scrubCampsEnabled", "rearingEnabled", "rearingHours", "walkingEnabled", "walkingMaxCellsPerMap", "hoardEnabled", "hoardGrowInHours", "hoardKeepsDeadGear", "quenchEnabled", "quenchRecoveryDays", "swornSparesMarkedEnabled", "sheddingEnabled", "stranglerEnabled", "stranglerDamageFactor", "stranglerAutoTrim", "weeperEnabled", "weeperPollutes", "sleeperEnabled", "lureEnabled", "sheddingLength", "venomvineIslandsEnabled", "venomvineIslandShare", "venomvineIslandsMin", "venomvineIslandsMax", "venomvineIslandMaxCells", "venomvineIslandRoomsEnabled", "venomvineStartClearance", "venomvineCreepEnabled", "venomvineCreepDays", "venomvineCreepDownwindShare", "venomvineCreepCap")
+            .Declare("sweetlineStationsEnabled", "sweetlineScratchingEnabled", "sweetlineCoatReady", "sweetlineFeltShare", "sweetlineTreeMapChance")
+            .Declare("leanEnabled", "leanFireEnabled", "leanFireBias", "leanPlantsEnabled")
             .Declare("stallFreezeEnabled", "stallFreezeMaxBodySize")
             .Declare("galeTurbineSurgeEnabled", "galeTurbineSurgeFactor", "galeTurbineBreakdownMtbDays")
             .Declare("galeRaidWeightingEnabled", "galeRaidWeightFactor")
             .Declare("twitcherLashEnabled", "twitcherLashDamageFactor", "twitcherLashRecoveryFactor")
             .Declare("smotherCraftEnabled", "smotherDays", "smotherYieldFactor")
-            .Declare("leanScentEnabled", "leanScentRange")
             .Declare("leanFireEnabled", "leanFireBias")
-            .Declare("sweetlineVisitorsEnabled", "sweetlineVisitIntervalDays")
             .Declare("sweetlineScratchingEnabled", "sweetlineCoatReady", "sweetlineFeltShare")
             .Declare("thornholdDenEnabled", "thornholdStandEnabled")
             .Declare("rollbugCarrionEnabled", "rollbugTakesColonyCorpses")
             .Declare("rippleEnabled", "rippleMaxBodySize")
-            .Declare("callingPyreEnabled", "callingPyreRadius", "callingPyreHerdFactor")
             .Declare("scrubInjectionsEnabled", "scrubRuinsPerMap")
             .Declare("rearingEnabled", "rearingHours")
             .Declare("hoardEnabled", "hoardGrowInHours", "hoardKeepsDeadGear")
@@ -311,7 +281,6 @@ namespace RimMandrake.LeaningScrub
             .Declare("venomvineIslandsEnabled", "venomvineIslandShare", "venomvineIslandsMin", "venomvineIslandsMax", "venomvineIslandMaxCells", "venomvineStartClearance", "venomvineIslandRoomsEnabled")
             .Declare("venomvineCreepEnabled", "venomvineCreepDays", "venomvineCreepDownwindShare", "venomvineCreepCap")
             .Declare("sweetlineHealingEnabled", "sweetlineHealingDays", "sweetlineHealingRate")
-            .Declare("premiumCaneFuelEnabled", "premiumCaneFuelValue", "premiumCaneHeatFactor")
             .Name("modEnabled", "Mod enabled");
 
         private static object GetField(string n) => typeof(RM_LeaningScrubSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
@@ -385,9 +354,9 @@ namespace RimMandrake.LeaningScrub
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
             RimMandrake.Shared.SettingsKitMastersDrawer.ResetAllButton(list, "Leaning Scrub", ResetAllFields);
 
-            if (Group(list, "Ecology, recovery and fuel", RimMandrake.Shared.SettingScope.Now, new[] { "shokkaAmbushEnabled", "fuzzviperAmbushEnabled", "ribbonCanopyEnabled", "pillowmossCondensationEnabled", "tanglefuzzDenEnabled", "cruststarGrazingEnabled", "visslerRegrowthEnabled", "sweetlineHealingEnabled", "sweetlineHealingDays", "sweetlineHealingRate", "premiumCaneFuelEnabled", "premiumCaneFuelValue", "premiumCaneHeatFactor" }))
+            if (Group(list, "Ecology and recovery", RimMandrake.Shared.SettingScope.Now, new[] { "shokkaAmbushEnabled", "fuzzviperAmbushEnabled", "ribbonCanopyEnabled", "pillowmossCondensationEnabled", "tanglefuzzDenEnabled", "cruststarGrazingEnabled", "visslerRegrowthEnabled", "sweetlineHealingEnabled", "sweetlineHealingDays", "sweetlineHealingRate" }))
             {
-                using (Dependent(list, "shokkaAmbushEnabled", "fuzzviperAmbushEnabled", "ribbonCanopyEnabled", "pillowmossCondensationEnabled", "tanglefuzzDenEnabled", "cruststarGrazingEnabled", "visslerRegrowthEnabled", "sweetlineHealingEnabled", "sweetlineHealingDays", "sweetlineHealingRate", "premiumCaneFuelEnabled", "premiumCaneFuelValue", "premiumCaneHeatFactor"))
+                using (Dependent(list, "shokkaAmbushEnabled", "fuzzviperAmbushEnabled", "ribbonCanopyEnabled", "pillowmossCondensationEnabled", "tanglefuzzDenEnabled", "cruststarGrazingEnabled", "visslerRegrowthEnabled", "sweetlineHealingEnabled", "sweetlineHealingDays", "sweetlineHealingRate"))
                 {
                     list.CheckboxLabeled("Shokka edge ambush", ref shokkaAmbushEnabled);
                     list.CheckboxLabeled("Fuzzviper run-wall ambush", ref fuzzviperAmbushEnabled);
@@ -401,11 +370,6 @@ namespace RimMandrake.LeaningScrub
                     sweetlineHealingDays = list.Slider(sweetlineHealingDays, 0f, 5f);
                     list.Label("Recovery per pulse: " + sweetlineHealingRate.ToString("0.###"));
                     sweetlineHealingRate = list.Slider(sweetlineHealingRate, 0f, 0.1f);
-                    list.CheckboxLabeled("Premium cane fuel", ref premiumCaneFuelEnabled);
-                    list.Label("Fuel credit per cane: " + premiumCaneFuelValue.ToString("0.###"));
-                    premiumCaneFuelValue = list.Slider(premiumCaneFuelValue, 0f, 4f);
-                    list.Label("Cane heat rate factor: " + premiumCaneHeatFactor.ToString("0.###"));
-                    premiumCaneHeatFactor = list.Slider(premiumCaneHeatFactor, 0f, 2f);
                 }
             }
 
@@ -503,19 +467,14 @@ namespace RimMandrake.LeaningScrub
                 }
             }
 
-            if (Group(list, "The Lean (wind heading)", RimMandrake.Shared.SettingScope.Now, new[] { "leanEnabled", "leanScentEnabled", "leanFireEnabled", "leanPlantsEnabled", "leanScentRange", "leanFireBias" }))
+            if (Group(list, "The Lean (wind heading)", RimMandrake.Shared.SettingScope.Now, new[] { "leanEnabled", "leanFireEnabled", "leanPlantsEnabled", "leanFireBias" }))
             {
-                using (Dependent(list, "leanEnabled", "leanScentEnabled", "leanFireEnabled", "leanPlantsEnabled", "leanScentRange", "leanFireBias"))
+                using (Dependent(list, "leanEnabled", "leanFireEnabled", "leanPlantsEnabled", "leanFireBias"))
                 {
                     list.CheckboxLabeled("The Lean: one locked wind heading per map", ref leanEnabled,
                         "Each map of a biome that leans (the Leaning Scrub) keeps one wind heading for "
                         + "its whole life. Off: the effects below never apply, nor do the wall wakes, the "
                         + "walking and shedding venomvine, or the Gale dust's downwind stream.");
-                    list.CheckboxLabeled("Lean: wild prey smell people upwind of them", ref leanScentEnabled,
-                        "A wild non-predator bolts from a person standing upwind of it within the range "
-                        + "below. Approach from downwind and it never knows you are there.");
-                    list.Label("Scent range: " + leanScentRange.ToString("0") + " cells");
-                    leanScentRange = list.Slider(leanScentRange, 4f, 30f);
                     list.CheckboxLabeled("Lean: fire races downwind", ref leanFireEnabled,
                         "Part of every fire spread picks only downwind cells, so fire runs with the wind "
                         + "and creeps against it.");
@@ -547,27 +506,13 @@ namespace RimMandrake.LeaningScrub
                 }
             }
 
-            if (Group(list, "Sweetline trees", RimMandrake.Shared.SettingScope.Now, new[] { "sweetlineStationsEnabled", "sweetlineVisitorsEnabled", "sweetlineFeltComfortEnabled", "sweetlineFeltApparelEnabled", "sweetlineScratchingEnabled", "sweetlineVisitIntervalDays", "sweetlineCoatReady", "sweetlineFeltShare" }))
+            if (Group(list, "Sweetline trees", RimMandrake.Shared.SettingScope.Now, new[] { "sweetlineStationsEnabled", "sweetlineScratchingEnabled", "sweetlineCoatReady", "sweetlineFeltShare" }))
             {
-                using (Dependent(list, "sweetlineStationsEnabled", "sweetlineVisitorsEnabled", "sweetlineFeltComfortEnabled", "sweetlineFeltApparelEnabled", "sweetlineScratchingEnabled", "sweetlineVisitIntervalDays", "sweetlineCoatReady", "sweetlineFeltShare"))
+                using (Dependent(list, "sweetlineStationsEnabled", "sweetlineScratchingEnabled", "sweetlineCoatReady", "sweetlineFeltShare"))
                 {
                     list.CheckboxLabeled("Named sweetline trees", ref sweetlineStationsEnabled,
-                        "Every sweetline tree carries a name and a short remembered history, and lets go "
+                        "Every sweetline tree carries a name, and lets go "
                         + "loose sweetline felt beside its trunk every few days once grown.");
-                    list.CheckboxLabeled("Sweetline visitors", ref sweetlineVisitorsEnabled,
-                        "Road-folk now and then camp a night under a grown sweetline tree, and pilgrims "
-                        + "leave small tokens at its trunk. Each visit is remembered in the tree's history. "
-                        + "Needs named sweetline trees on. Home maps only.");
-                    if (sweetlineVisitorsEnabled)
-                    {
-                        list.Label("Days between visits (average): " + sweetlineVisitIntervalDays.ToString("F0"));
-                        sweetlineVisitIntervalDays = Mathf.Round(list.Slider(sweetlineVisitIntervalDays, 2f, 30f));
-                    }
-                    list.CheckboxLabeled("Sweetline felt furniture is more comfortable", ref sweetlineFeltComfortEnabled,
-                        "Chairs, beds and other furniture made of sweetline felt get +0.10 comfort.");
-                    list.CheckboxLabeled("Sweetline felt clothing lifts the mood", ref sweetlineFeltApparelEnabled,
-                        "Anyone wearing at least one piece made of sweetline felt is a little happier (+2), however many "
-                        + "pieces they wear.");
                     list.CheckboxLabeled("Animals scratch their coats off on sweetline trees", ref sweetlineScratchingEnabled,
                         "Any animal with a shearable coat (wild or tame, any wool) now and then walks to a sweetline tree "
                         + "within 60 cells and rubs its coat off: most of it drops beside the trunk, the rest felts into the "
@@ -637,9 +582,9 @@ namespace RimMandrake.LeaningScrub
                 }
             }
 
-            if (Group(list, "The ripple and the calling-pyre", RimMandrake.Shared.SettingScope.Now, new[] { "rippleEnabled", "rippleMaxBodySize", "leanWakesEnabled", "stallHuntEnabled", "callingPyreEnabled", "callingPyreRadius", "callingPyreHerdFactor" }))
+            if (Group(list, "The ripple and the Stall hunters", RimMandrake.Shared.SettingScope.Now, new[] { "rippleEnabled", "rippleMaxBodySize", "leanWakesEnabled", "stallHuntEnabled" }))
             {
-                using (Dependent(list, "rippleEnabled", "rippleMaxBodySize", "leanWakesEnabled", "stallHuntEnabled", "callingPyreEnabled", "callingPyreRadius", "callingPyreHerdFactor"))
+                using (Dependent(list, "rippleEnabled", "rippleMaxBodySize", "leanWakesEnabled", "stallHuntEnabled"))
                 {
                     list.CheckboxLabeled("Small creatures hide under the fuzz", ref rippleEnabled,
                         "A small wild animal standing in the fuzz cannot be shot, hunted or seen by predators; you see it "
@@ -656,16 +601,6 @@ namespace RimMandrake.LeaningScrub
                     list.CheckboxLabeled("Stall hunters hunt while the wind is dead", ref stallHuntEnabled,
                         "While the Stall holds, a wild zellik goes after the nearest small creature it can see, hungry "
                         + "or not. In wind its prey hides under the fuzz. Off: it hunts only when hungry, like any predator.");
-                    list.CheckboxLabeled("The calling-pyre ritual can be held", ref callingPyreEnabled,
-                        "Belief systems with a fire or ritual meme can hold the calling-pyre: the colony's own fields are "
-                        + "set alight and the fire-stamping giants come down on everyone. Off: the ritual cannot be started.");
-                    if (callingPyreEnabled)
-                    {
-                        list.Label("How far from the ritual spot the fields are lit: " + callingPyreRadius.ToString("0") + " cells");
-                        callingPyreRadius = Mathf.Round(list.Slider(callingPyreRadius, 4f, 30f));
-                        list.Label("Size of the herd it calls: " + callingPyreHerdFactor.ToString("0.0") + "x (PROVISIONAL)");
-                        callingPyreHerdFactor = Mathf.Round(list.Slider(callingPyreHerdFactor, 0f, 3f) * 10f) / 10f;
-                    }
                     list.GapLine();
                 }
             }

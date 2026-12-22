@@ -16,7 +16,7 @@ namespace RimMandrake.LeaningScrub
     // touched. Not retroactive: it runs only when a map is generated; the dev spawn remains
     // the way to place one by hand. A map with no tree is the normal case.
     //
-    // Spawning runs the station comp (name, History "named", registry) and the roost comp
+    // Spawning runs the station comp (name, registry) and the roost comp
     // (2-3 sleeping bark-wardens); pawns spawning during map generation is normal.
     // ════════════════════════════════════════════════════════════════════
     public class RM_GenStep_SweetlineTrees : GenStep

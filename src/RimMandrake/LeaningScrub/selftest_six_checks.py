@@ -1,5 +1,5 @@
 """Offline instruments only: sc_sworn, sc_tree_shed, sc_tree_scratch,
-sc_tree_healing, sc_tree_traces, sc_tanglefuzz. No fixture is live evidence.
+sc_tree_healing, sc_tanglefuzz. No fixture is live evidence.
 Bars: sworn sweetline_shed sweetline_scratching sweetline_visits
 sweetline_scratching_healing tanglefuzz.
 """
@@ -89,20 +89,6 @@ def fixture(kind, tick=100, suffix='1', share=.5, severity=.03):
                 refresh_remaining=1500 if active else 0,expired_count=0,post_expiry_change=0,
                 permanent_before=['missing_part'],permanent_after=['missing_part']))
         return result
-    if kind=='tree_traces':
-        result=[]
-        for n in C.ARMS[kind]:
-            active=n in ('camp','pilgrim','saturated');branch='camp' if n=='camp' else 'pilgrim' if active else ''
-            history=['named'];entry=('a road-party camped a night under it.' if branch=='camp' else 'a pilgrim stopped here and left a token at the trunk.') if active else '';after=history+([entry] if active else [])
-            traces=[dict(id='trace'+suffix,source='actor'+suffix,def_name='Filth_Ash' if branch=='camp' else 'RM_SweetlineToken',count=1)] if active and n!='saturated' else []
-            result.append(arm(n,enabled=n!='off',stations=n!='station_off',master=n!='master_off',home=n!='nonhome',
-                ever_mature=n!='sapling',due=tick+100 if active else -1,tick=tick+100,next_due=tick+200 if active else -1,
-                branch=branch,token_count=3 if n=='saturated' else 0,token_cap=3,
-                traces=traces,pawns_before=['bystander'],pawns_after=['bystander'],
-                history_before=history,history_after=after,reload_history=after,history_entry=entry,
-                visits_before=0,visits_after=1 if active else 0,reload_visits=1 if active else 0,
-                reload_actor='actor'+suffix,reload_due=tick+200 if active else -1,abstract=True))
-        return result
     species=['RM_Fuzzrunner','RM_Vissler','RM_Tikkit']
     result=[]
     for n in C.ARMS[kind]:
@@ -133,11 +119,6 @@ class Instruments(unittest.TestCase):
         arms=fixture('tree_scratch');arms[0]['coat_after']=.9
         self.assertTrue(C.offences('tree_scratch',arms))
         print('sweetline_scratching worst=0 missed coat debit failures; limit=0; cases=1')
-
-    def test_sweetline_visits(self):
-        arms=fixture('tree_traces');arms[0]['reload_history']=[]
-        self.assertTrue(C.offences('tree_traces',arms))
-        print('sweetline_visits worst=0 missed saved trace failures; limit=0; cases=1')
 
     def test_sweetline_scratching_healing(self):
         arms=fixture('tree_healing');arms[0]['conditions'][0]['removed']=False
@@ -190,16 +171,6 @@ class Instruments(unittest.TestCase):
         self.assertTrue(C.offences('tree_shed',arms))
         print('sapling native nonharvestability worst=0 incorrect decisions; limit=0; cases=2')
 
-    def test_excluded_visit_keeps_unarmed_or_prior_absolute_clock(self):
-        for due in (-1,100):
-            arms=fixture('tree_traces')
-            for a in arms:
-                if a['name'] not in ('camp','pilgrim','saturated'):a.update(due=due,next_due=due,reload_due=due,branch='')
-            self.assertEqual(C.offences('tree_traces',arms),[],due)
-            next(a for a in arms if a['name']=='off')['next_due']+=1
-            self.assertTrue(C.offences('tree_traces',arms))
-        print('excluded native visit timers worst=0 incorrect decisions; limit=0; cases=4')
-
     def test_missing_coat_and_native_pen_reachability_are_not_invented(self):
         arms=fixture('tree_scratch');hare=next(a for a in arms if a['name']=='non_shearable')
         hare.update(coat_initial=0.,coat_ready=0.,coat_after=0.,wool_def='',growth_origin='none')
@@ -219,30 +190,17 @@ class Instruments(unittest.TestCase):
         self.assertTrue(C.offences('tree_healing',arms))
         print('absent healing emits no phantom pulse worst=0 incorrect decisions; limit=0; cases=2')
 
-    def test_actual_camp_ignores_pilgrim_token_cap(self):
-        arms=fixture('tree_traces');next(a for a in arms if a['name']=='camp')['token_count']=3
-        self.assertEqual(C.offences('tree_traces',arms),[])
-        next(a for a in arms if a['name']=='pilgrim')['token_count']=3
-        self.assertTrue(C.offences('tree_traces',arms))
-        print('native camp token saturation worst=0 incorrect decisions; limit=0; cases=2')
-
     def test_tanglefuzz(self):
         arms=fixture('tanglefuzz');arms[0]['rows'][2]['at_anchor']=False
         self.assertTrue(C.offences('tanglefuzz',arms))
         print('tanglefuzz worst=0 missed absent den returns; limit=0; cases=1')
 
-    def test_shipped_trace_and_pen_observation(self):
-        import xml.etree.ElementTree as ET
-        tree=ET.parse(Path(__file__).parent/'Defs/ThingDefs_Plants/RM_SweetlineTree.xml')
-        token=tree.findtext('.//tokenThing')
-        arms=fixture('tree_traces')
-        next(a for a in arms if a['name']=='pilgrim')['traces'][0]['def_name']=token
-        self.assertEqual(C.offences('tree_traces',arms),[])
+    def test_shipped_pen_observation(self):
         arms=fixture('tree_scratch')
         pen=next(a for a in arms if a['name']=='pen_outside')
         pen.update(completed=False,job='',path=[],coat_after=pen['coat_ready'],ground=[],amount=0,felt=0,bank_after=0)
         self.assertEqual(C.offences('tree_scratch',arms),[])
-        print('shipped token and pen observation worst=0 incorrect refusals; limit=0; cases=2')
+        print('shipped pen observation worst=0 incorrect refusals; limit=0; cases=1')
 
     def test_reduced_growth_is_not_an_extra_tuning_limit(self):
         arms=fixture('tree_shed');arms[0]['rows'][1]['growth']=.9
@@ -283,7 +241,6 @@ class Instruments(unittest.TestCase):
             'tree_shed':[('lifecycle','scratch_count',1)],
             'tree_scratch':[('wild','growth_origin','filled'),('tame','coat_after',.9),('roped','completed',True),('area','job','RM_ScratchOnSweetline'),('wild','bank_after',0)],
             'tree_healing':[('treated','healing_count',0),('treated','grant_origin','debug'),('treated','strength_refresh',2),('treated','reload_actor','other'),('treated','expired_count',1),('treated','medicine',['dose']),('treated','permanent_after',[])],
-            'tree_traces':[('camp','traces',[]),('camp','pawns_after',['visitor']),('camp','abstract',False),('camp','reload_actor','other')],
             'tanglefuzz':[('RM_Fuzzrunner','saved_anchor',None),('RM_Tikkit','binding_after','root1'),('RM_Vissler','return_after_removal',True),('absent','reload_anchor','root1')]}
         cases=0
         for kind,mutations in faults.items():
@@ -298,12 +255,11 @@ class Instruments(unittest.TestCase):
             'tree_shed':lambda a:a['rows'][2].update(reload_tree='replacement'),
             'tree_scratch':lambda a:a['ground'][0].update(def_name='WrongWool'),
             'tree_healing':lambda a:a['conditions'][0].update(final=.03,removed=False),
-            'tree_traces':lambda a:a.update(reload_history=[]),
             'tanglefuzz':lambda a:a['rows'][2].update(at_anchor=False)}
         for kind,change in changes.items():
             arms=fixture(kind);change(arms[0]);self.assertTrue(C.offences(kind,arms),kind)
         arms=fixture('tree_healing');arms[0]['conditions'].pop();self.assertTrue(C.offences('tree_healing',arms))
-        print('nested behavior worst=0 missed; limit=0; cases=7')
+        print('nested behavior worst=0 missed; limit=0; cases=6')
 
     def test_malformed(self):
         cases=0

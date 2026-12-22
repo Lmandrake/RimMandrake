@@ -32,7 +32,7 @@ colony that stays. They are left exactly as locked, for a later Designer run to 
 `UNSETTLED` is a fact the sources do not fix. `UNMEASURED` is an engine fact nobody has checked. "Built" means a
 source file carries the behaviour; it does not mean it has passed anything live. The pipeline's own journal of
 2026-11-16 names what is still a stub or missing, and this design now says so where it matters: the thundersteps'
-knowledge of who lit a fire, the sweetline tree's healing, cane burning better than wood, the shokka's and the
+knowledge of who lit a fire, the sweetline tree's healing, the shokka's and the
 fuzzviper's ambushes, the ribbonwhip's canopy routes, pillowmoss wetting ground and crustweevils grazing cruststar.
 
 ---
@@ -107,8 +107,8 @@ look. The sheet's own word for a person here is the word for the ship: *"People 
   the crew cannot follow them into a thicket; that is built. Being *unseen* in there is not: no venomvine
   definition blocks sight or gives cover today (measured: none sets a cover value or carries the sight-blocker).
   The venomvine design of 2026-10-16 proposed exactly this and nobody built it: half cover inside or behind a
-  stand, a pawn deep inside an island hidden from view, and scent masked (*"the cane's own smell covers theirs...
-  Hunting from inside the thicket becomes the Jawa ambush"*). It is the crew's only possible cover on this map and
+  stand, a pawn deep inside an island hidden from view, and scent masked (scent is
+  switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`)). It is the crew's only possible cover on this map and
   it is `Answered on 2026-11-19` 4.
 - **Fog blunts every gun.** Wind-fog halves ranged accuracy for both sides (built into the weather). A Gale takes a
   fifth off accuracy and a tenth off walking speed, and deafens whoever is outdoors.
@@ -148,8 +148,7 @@ small is moving that cannot be selected, shot or seen.
   and out, or they are rescues.
 - **The young edge of the vine is harmless.** A fresh runner is rust-ochre, soft and thornless and carries no venom
   until it is half grown. Trimming the front of an island is a cheap chore; walking into its body is not.
-- **Which way the wind blows is a fact about the map.** Stand upwind of an animal and it smells the crew and
-  moves off. Fire runs downwind and creeps upwind. Anything built casts a calm lee, and in that lee the fuzz stops
+- **Which way the wind blows is a fact about the map.** Fire runs downwind and creeps upwind. Anything built casts a calm lee, and in that lee the fuzz stops
   shivering, so whatever moves there under the canopy shows.
 - **The runs are busy.** Walking across the fuzz sets off whatever lives under it: a flush of small bodies
   scattering, some of them straight up into the air.
@@ -256,13 +255,14 @@ Each can happen inside the visit. Each says what is on screen.
   flanking through a hedge as much as a Jawa robbing a nest; in a Gale the flag cannot be read. The pitch's line
   for it: its *"weapon is information, not injury."*
 - **Fog days are bad shooting days.** Half accuracy for everyone, on the commonest weather there is.
-- *0.2.0:* the calling-pyre. Light the plain on purpose and bring the herds down on *"ALL who remain — attacker,
+- *Off:* the calling-pyre, with its beliefs, is switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`); any big
+  fire still calls the giants. It was: light the plain on purpose and bring the herds down on *"ALL who remain — attacker,
   defender, farm and field"*, *"spoken of the way sailors speak of running aground on purpose."* On a siege camp
   parked beside the ship it is the most Jawa answer in the game: burn the lot and hope to be standing in the right
   place. He merged it by card on 2026-10-01 into the controlled waking, as that rite's Scrub form (god: Zizzik);
   its found inscription reads *"When there is no way out, burn your own field. The giants will come for the fire.
   Let them find everyone."* A quench stand stalls it, and so does any island of living vine.
-- *Later:* the Stall-Hold, the plain's other rite and the only cover idea in the sources that is pure Jawa: every
+- *Off:* the Stall-Hold is switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). It was the plain's other rite and the only cover idea in the sources that is pure Jawa: every
   member of the crew holds still in the open for the length of a Stall. *"When the wind stops, so do you.
   Everything is looking. Be the thing it does not see."* Its poor outcome is *"a scout spots the colony"*; its best
   is a raid that arrives not knowing the layout. Rites are tabled by his word of 2026-10-03.
@@ -308,11 +308,12 @@ Each can happen inside the visit. Each says what is on screen.
 - **Raw venom,** harvested from the dripping stands, three to a harvest, and the stand beads again. A trade good,
   and the makings of the sap-mark; the content item also names it a *"weapon coating / medicine precursor"*
   (neither is built).
-- **Sweetline felt,** *"a uniquely comfortable blend"*: bedding and coats for a cold hold (built: a comfort bonus
-  in furniture, a small mood lift worn). The older name "giant-wool" names a source that is no longer the source;
+- **Sweetline felt,** *"a uniquely comfortable blend"*: bedding and coats for a cold hold. It is a plain good: its
+  comfort bonus is switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). The older name "giant-wool" names a source that is no longer the source;
   the word for it has never been ruled.
 - **Cane:** dead venomvine, *"the finest fuel in the region — wood that spent its life refusing to burn and, dry
-  at last, burns long and hot."* As built it burns exactly like wood; burning better is owed. A grown stand gives
+  at last, burns long and hot."* It burns exactly like wood; burning better is
+  switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). A grown stand gives
   about forty.
 - **Pelts and meat** from the interface, *"reliable protein... for those who learn the crossings."* A shokka pelt
   *"takes dye badly and light beautifully, and a coat of it is the closest a person gets to being hard to see out
@@ -412,7 +413,7 @@ Settings: one switch per major feature, defaults as shipped, everything off leav
 ## Shared machinery
 
 **Featured here** (the Leaning Scrub is where each is vital and should be proven):
-- **Wind as a map fact** (`RM_TheLean`, `RM_WindCalendar`): one heading per map; scent, fire spread and plant lean
+- **Wind as a map fact** (`RM_TheLean`, `RM_WindCalendar`): one heading per map; fire spread and plant lean
   all read it; the Stall and the Gale are its two events. The owner's own example of shared machinery was *"wind
   effect on fire"*; this is where that is built and where it should be proven. The Pyrelands feature fire; the
   Scrub features the wind that steers it.
@@ -446,15 +447,14 @@ runner-up), now 0.2.0. Kept kinds of vine: dripping and hollow (the cleanse's tw
 
 **0.1.0, the stop**
 - The wind: the lean, ordinary windy days, the Stall, the Gale and what each does to sound, power, exposed people,
-  small animals and raid timing; scent and fire following the wind. (built)
+  small animals and raid timing; fire following the wind. (built; scent is switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`))
 - Venomvine as land: islands on generation, the size gate and contact venom, creep on its own capped clock,
   dependable built ground and kept routes, ordered expeditions only. (built)
 - Four kinds of vine: dripping, hollow, walking and strangler. (built)
 - Cane, taken from walking stands that have died back, as slow-route biomass and a trade good. (the item is built
-  and burns as wood; his fuel answer of 2026-11-19 keeps the Scrub on the slow route, so cane burning better than
-  wood waits in 0.2.0)
+  and burns as wood; his fuel answer of 2026-11-19 keeps the Scrub on the slow route)
 - The sweetline tree: named landmark, coats rubbed off, the healing his words added, wool on the ground, the one
-  harvest of felt, felt's comfort. (built, except the healing)
+  harvest of felt. (built, except the healing)
 - The native cast and what each does; pillowmoss wetting ground from fog; tanglefuzz anchoring dens; crustweevils
   grazing cruststar. (some built, several marked by the sheet as owed)
 - Parental enrage: getting near a thunderstep's young. (built)
@@ -483,11 +483,9 @@ see); each line goes back by one move:*
 - The nine other kinds' promise: lashes and droops, gathers a cloud in the Stall, rears when entered, keeps and
   returns what was left in it, quenches fire once, sheds thorns downwind, weeps a bounded pool, wakes once under a
   foot, bears fruit that draws the hungry.
-- Cane that burns better than wood (owed in the build; not a richer source by his fuel answer of 2026-11-19).
 - The dead farmstead, recovered plans, the plain wind vaporator, and the scavenger clans' camps with their peace
   and war. (built, unproven; his ruling. The vaporator has no dried wake: his card of 2026-10-16, *"Plain
   vaporator, no scar"*. The farming people's camps are gone: see "Dropped".)
-- The calling-pyre: its three beliefs, the rite, the field fire and the herds. (built, unproven; his ruling)
 - Blanketed claims found on the map, banked by somebody else and ripe; cane bought from traders and camps. (the
   injection step that places smother-claimed fields is built; buying is ordinary trade)
 - Wild sworn stands, *"those a dead settlement left behind"*, at the hedge homestead ruins: a hedge that spares
@@ -499,14 +497,13 @@ see); each line goes back by one move:*
 - Sworn venomvine: the one strain a player can sow, and the sap-mark that lets its own walk through. A hedge-fort
   is a home's wall.
 - Transplanted venomvine as fortification; farming under cover and growlight; the moisture farmer's whole trade.
-- The sweetline tree-roads, the name register's deeper layers, pilgrims and traveller camps at the trees.
-- The Stall-Hold rite. The Blurrg as a tamed-only mount (campaign; his words *"yes Blurrg here"*, then by card
+- The sweetline tree-roads, the name register's deeper layers. (Pilgrims and camps at the trees, their tokens and
+  the register of visitors are switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).)
+- The Blurrg as a tamed-only mount (campaign; his words *"yes Blurrg here"*, then by card
   tamed-only, arriving by trade, scenario or quest: *"carried here, the way saddles are — and the plain has not
   been consulted"*).
-- Cover, concealment and scent masking for a body inside a stand, unless he takes it sooner (`Answered on 2026-11-19` 4).
+- Cover and concealment for a body inside a stand, unless he takes it sooner (`Answered on 2026-11-19` 4).
 - Living cane as a spiked building material for fences and traps (venomvine design, proposed, never built).
-- People who actually walk in and camp under a sweetline tree. As built a "visit" is cold ash or a token left at
-  the trunk and a line in the tree's history, with nobody seen.
 - The fuzz changing colour along the gradient from the stormwall; the sweetline as a contour on the map.
 - A crust terrain of our own to replace open sand.
 

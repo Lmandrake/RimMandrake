@@ -118,7 +118,7 @@ class Flights(unittest.TestCase):
                 return SimpleNamespace(why='hit',tick=11,tick_from=10,trace='protocol')
         WalkSession.M=self.M
         ws=WalkSession()
-        with self.assertRaises(self.M.Unmeasured):weather._walk(weather.Port(ws),'original',[3,4])
+        with self.assertRaises(self.M.Unmeasured):weather.Port(ws).advance(60)
         self.assertEqual(ws.clocks,0)
         fs=WalkSession()
         fport=fire.Port(fs,dict(rect=[0,0,192,192],stampers=[],actor='1',innocent='2'))

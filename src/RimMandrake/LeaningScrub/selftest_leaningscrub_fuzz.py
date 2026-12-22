@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Approach B fuzz of the LeaningScrub kernels (LeaningScrub/Source/Kernel/*.cs), no game.
 
-Seeded fuzz over the production kernels with explicit invariants: the Lean's heading / alignment / scent / fire pick / Shed V
+Seeded fuzz over the production kernels with explicit invariants: the Lean's heading / alignment / fire pick / Shed V
 (lean), the smother claim clock and yield (smother), the blaze cluster and stamper dispatch (blaze), scratch / lash / rear / quench clocks and the hoard (forms), the walking stands' march (walk) and the coat rub,
 felt store and runway bloom (coat). The project is built through winbuild.stage_build (dotnet.exe is Windows-native), then run.
 

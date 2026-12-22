@@ -6,22 +6,10 @@
   "new": "if (sq < 0.01f) return 1f;"
  },
  {
-  "name": "lean: heading 0 treated as unset",
-  "file": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_LeanKernel.cs",
-  "old": "return current < 0f ? roll0to360 : current;",
-  "new": "return current <= 0f ? roll0to360 : current;"
- },
- {
   "name": "lean: fire window opens to 90 degrees",
   "file": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_LeanKernel.cs",
   "old": "public const float FireAlignment = 0.3f;",
   "new": "public const float FireAlignment = -0.2f;"
- },
- {
-  "name": "lean: scent threshold off",
-  "file": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_LeanKernel.cs",
-  "old": "if (Alignment(dx[i], dz[i], dirX, dirZ) < ScentAlignment) continue;",
-  "new": "if (Alignment(dx[i], dz[i], dirX, dirZ) < 0.3f) continue;"
  },
  {
   "name": "smother: a second smother restarts the clock",

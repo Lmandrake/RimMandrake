@@ -138,13 +138,6 @@ namespace RimMandrake.LeaningScrub
       +",\"missing\":"+(p.health.hediffSet.hediffs.Contains(wounds[i])?"true":"false")+"}");
     }
    }
-   var ledger=t.TryGetComp<RM_CompMaterialFuel>();var fuel=t.TryGetComp<CompRefuelable>();
-   if(ledger!=null&&fuel!=null)
-   {
-    string segments=string.Join(",",ledger.Credits.Select(c=>"{\"material\":"+Q(c.Material)+",\"remaining\":"+N(c.Remaining)+",\"units\":"+N(c.UnitsPerItem)+",\"premium\":"+(c.Premium?"true":"false")+"}"));
-    yield return Row(t.ThingID+":fuel",t.def.defName,1,owner,null,fuel.Fuel,new[]{"fuel","rmMaterialFuelCredits","rmFuelBurnedSinceHeat","rmPremiumBurnedSinceHeat","rmFuelClippedCredit"},"fuel",
-     "{\"segments\":["+segments+"],\"valid\":"+(RM_FuelKernel.Valid(ledger.Credits,fuel.Fuel)?"true":"false")+"}");
-   }
   }
   public string Read()
   {
@@ -202,7 +195,6 @@ namespace RimMandrake.LeaningScrub
    foreach(string name in new[]{"Notify_Scratched","GetAdditionalHarvestYield"})h.Patch(AccessTools.Method(typeof(RM_CompSweetlineStation),name),prefix:new HarmonyMethod(typeof(RM_EconomyCapture),nameof(BankBefore)),postfix:new HarmonyMethod(typeof(RM_EconomyCapture),nameof(BankAfter)));
    h.Patch(AccessTools.Method(typeof(RM_CompSmotherable),"StartSmotherAt"),prefix:new HarmonyMethod(typeof(RM_EconomyCapture),nameof(ClaimBefore)),postfix:new HarmonyMethod(typeof(RM_EconomyCapture),nameof(ClaimAfter)));
    foreach(string name in new[]{"ShedOne","Regrow"})h.Patch(AccessTools.Method(typeof(RM_CompNativeEcology),name),prefix:new HarmonyMethod(typeof(RM_EconomyCapture),nameof(ArmsBefore)),postfix:new HarmonyMethod(typeof(RM_EconomyCapture),nameof(ArmsAfter)));
-   foreach(string name in new[]{"Refuel","ConsumeFuel"})h.Patch(AccessTools.Method(typeof(CompRefuelable),name,new[]{typeof(float)}),prefix:new HarmonyMethod(typeof(RM_EconomyCapture),nameof(FuelBefore)),postfix:new HarmonyMethod(typeof(RM_EconomyCapture),nameof(FuelAfter)));
   }
   public static void Spawned(Thing __result,bool respawningAfterLoad)
   {
@@ -274,7 +266,5 @@ namespace RimMandrake.LeaningScrub
    foreach(string id in after.Except(__state))Active.Event("produce",id,1,reason:"actual anatomical shed");
    foreach(string id in __state.Except(after))Active.Event("consume",id,1,reason:"actual anatomical restoration");
   }
-  public static void FuelBefore(CompRefuelable __instance,out float? __state){__state=Active?.Selects(__instance.parent)==true&&__instance.parent.TryGetComp<RM_CompMaterialFuel>()!=null?(float?)__instance.Fuel:null;}
-  public static void FuelAfter(CompRefuelable __instance,float? __state){if(__state.HasValue)Active?.Event("accrue",__instance.parent.ThingID+":fuel",(double)__instance.Fuel-__state.Value,reason:"native refuel/consume");}
  }
 }

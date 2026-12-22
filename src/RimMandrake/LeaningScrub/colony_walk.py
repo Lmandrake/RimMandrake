@@ -85,10 +85,10 @@ def offences(r):
     for field in ('trip','repeat_trip'):
         trip=r.get(field,{})
         if not trip.get('out') or not trip.get('back') or not isinstance(trip.get('delivered'),(int,float)) or trip['delivered']<=0:bad.append('useful scoped haul did not return: '+field)
-    for key in ('fuel_burned','premium_burned','rub','felt_harvested','blankets','claims','bank_saved','ordinary_haul'):
+    for key in ('fuel_burned','rub','felt_harvested','blankets','claims','bank_saved','ordinary_haul'):
         value=r.get(key)
         if type(value) not in (int,float) or not math.isfinite(value) or value<=0:bad.append(key+' has no actual positive reading')
-    for key in ('reload','reload_identity','claim_clock','mixed_fuel','cooldown','pose_kept','wind_work','baseline_restored','bank_paid_after_reload'):
+    for key in ('reload','reload_identity','claim_clock','fuel_kept','cooldown','pose_kept','wind_work','baseline_restored','bank_paid_after_reload'):
         if r.get(key) is not True:bad.append(key+' was not proved')
     for key in ('blankets','claims'):
         if type(r.get(key)) in (int,float) and r[key]<2:bad.append('both original '+key+' were not exercised')
@@ -126,6 +126,12 @@ class Walk:
         rows=[x for x in self.resources() if x['id'].startswith(self.m[key]+':') and x['family']==family]
         require(len(rows)==1,'actual '+family+' resource missing for '+key)
         return rows[0]
+
+    def stove_fuel(self):
+        # amount=0 adds nothing: the tool reads CompRefuelable.Fuel back.
+        value=checked(self.p,'jawa/thing_refuel',thingId=self.m['stove'],amount=0).get('fuelAfter')
+        require(type(value) in (int,float),'native stove fuel unread')
+        return float(value)
 
     def census(self):
         r=checked(self.p,'jawa/pawn_census',ids=','.join(self.m['colonists']),includeDead=True,limit=40)
@@ -261,15 +267,15 @@ class Walk:
         self.fuel_item(self.m[key],key)
 
     def fuel_item(self,identity,label):
-        before=self.resource('stove','fuel')['fraction']
+        before=self.stove_fuel()
         self.order(self.m['worker'],'Refuel',targetAId=self.m['stove'],targetBId=identity,count=1)
-        self.phase('refuel '+label,lambda:self.resource('stove','fuel')['fraction']>before)
+        self.phase('refuel '+label,lambda:self.stove_fuel()>before)
 
     def cook(self,recipe='CookMealSimple'):
-        before=self.count('MealSimple');fuel=self.resource('stove','fuel')['fraction']
+        before=self.count('MealSimple');fuel=self.stove_fuel()
         start_bill(self.p,self.m['worker'],self.m['stove'],recipe)
         self.phase('useful fuel cooking '+recipe,lambda:self.count('MealSimple')>before)
-        burned=fuel-self.resource('stove','fuel')['fraction']
+        burned=fuel-self.stove_fuel()
         require(burned>0,'useful cooking did not burn native fuel')
         return burned
 
@@ -313,7 +319,7 @@ class Walk:
 
     def run_arm(self,order,baseline_restored):
         self.arm=order;self.record=[]
-        self.begin('pre',['coat','bank','fuel','arms'])
+        self.begin('pre',['coat','bank','arms'])
         initial=self.snapshot();self.original=initial
         r=dict(order=order,before=list(self.m['colonists']),hurt=[],baseline_restored=baseline_restored)
         before_fiber=next((x for x in self.items('RM_FuzzFiber') if x['id']==self.m['fiber']),None)
@@ -336,10 +342,9 @@ class Walk:
         harvested=next(x for x in saved_trees if x['id']==self.m['craft_tree'])
         require(float(harvested['values']['Growth'])<.1,'craft tree was not the same harvested, unregrown plant')
         require(cooldown>saved['tick'],'mid-save fixture never exercised a spent live Twitcher cooldown')
-        mixed=self.resource('stove','fuel')['meta']['segments']
-        require({'WoodLog',CANE}<=set(x['material'] for x in mixed),'mid-save native fuel lacks both original materials')
+        stove_fuel=self.stove_fuel()
         pre_packet=self.finish()
-        self.begin('reload',['claims','coat','bank','fuel','arms'])
+        self.begin('reload',['claims','coat','bank','arms'])
         name='RM_LeaningScrub_colony_'+order+'_mid'
         self.p.save(name);self.p.reload(name)
         loaded=self.snapshot();loaded_cooldown=self.field('twitcher','RM_CompLash','readyTick')
@@ -349,12 +354,12 @@ class Walk:
         r['reload']=reload_packet['reloads']>0
         r['reload_identity']=saved['resources']==loaded['resources'] and saved['tick']==loaded['tick']
         r['cooldown']=cooldown==loaded_cooldown and loaded_cooldown>loaded['tick']
-        r['mixed_fuel']=mixed==next(x for x in loaded['resources']['objects'] if x['id']==self.m['stove']+':fuel')['meta']['segments']
+        r['fuel_kept']=math.isclose(stove_fuel,self.stove_fuel(),abs_tol=.0001)
         r['claim_clock']=claim==next(x for x in loaded['resources']['objects'] if x['id']==self.m['claim_a']+':claim')
         r['after']=[x['id'] for x in loaded['pawns']]
         # Census order is not an identity; compare the canonical saved order.
         r['after']=sorted(r['after']);r['before']=sorted(r['before'])
-        self.begin('post',['coat','bank','fuel','arms'])
+        self.begin('post',['coat','bank','arms'])
         r['repeat_trip']=self.expedition(2)
         before_cane=self.count(CANE)
         self.power();felt=self.harvest('bank_tree');r['felt_harvested']+=felt
@@ -369,15 +374,7 @@ class Walk:
         produced=[x for x in self.items(CANE) if x['id'] not in new_ids]
         require(produced,'no original newly-produced claim cane stack remains')
         self.fuel_item(produced[0]['id'],'cane from original matured claim')
-        premium=lambda:sum(s['remaining'] for s in self.resource('stove','fuel')['meta']['segments'] if s['premium'])
-        paid=premium();r['premium_burned']=0
-        # Three finite native bulk bills (120 rice) are the declared useful
-        # work envelope. A zero premium debit refuses; no empty stove waiting.
-        for _ in range(3):
-            r['fuel_burned']+=self.cook('CookMealSimpleBulk')
-            r['premium_burned']=paid-premium()
-            if r['premium_burned']>0:break
-        require(r['premium_burned']>0,'declared useful cooking did not exercise premium material consumption')
+        r['fuel_burned']+=self.cook('CookMealSimpleBulk')
         r['packets']=[pre_packet,reload_packet,self.finish()];r['phases']=self.record
         r['final']=self.snapshot_without_capture()
         bad=offences(r)

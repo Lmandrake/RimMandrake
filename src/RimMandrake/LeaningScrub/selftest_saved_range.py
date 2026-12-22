@@ -78,7 +78,7 @@ class SavedRange(unittest.TestCase):
             known=set(getattr(R._module(scene['name']),'BARS',()))
             if scene['name']=='loaded_colony':known.update(loaded)
             if scene['name']=='runway_ecology':
-                known.update(RIPPLE.BARS);known.update(bar for bars in STALL.CHECK.BARS.values() for bar in bars);known.add('ribbonwhip_wind_concealment')
+                known.update(RIPPLE.BARS);known.update(bar for bars in STALL.CHECK.BARS.values() for bar in bars)
             known.update(R.deferred_readings(scene['bars']));known.update(R.OWNER_FLIGHT)
             self.assertFalse(set(scene['bars'])-known,scene['name']+': native bar has no binding')
 
@@ -200,7 +200,7 @@ class SavedRange(unittest.TestCase):
         eco=dict(ribbon_route=dict(value='PASS',evidence={'original':'route'}))
         rip=dict(ripple=dict(value='FAIL',evidence={'original':'real native ripple defect'}))
         stall=dict(stall_wait=dict(value='PASS',evidence={'original':'wait'}))
-        with patch.object(R,'_module',return_value=SimpleNamespace(read=lambda *a:order.append('ecology') or eco)),patch.object(RIPPLE,'read',side_effect=lambda *a:order.append('ripple') or rip) as read,patch.object(R,'_on_stall',selected),patch.object(STALL,'read',side_effect=lambda *a:order.append('stall') or stall),patch.object(R,'_scene',return_value=dict(bars=['ripple','stall_wait','ribbonwhip_wind_concealment'])):
+        with patch.object(R,'_module',return_value=SimpleNamespace(read=lambda *a:order.append('ecology') or eco)),patch.object(RIPPLE,'read',side_effect=lambda *a:order.append('ripple') or rip) as read,patch.object(R,'_on_stall',selected),patch.object(STALL,'read',side_effect=lambda *a:order.append('stall') or stall),patch.object(R,'_scene',return_value=dict(bars=['ripple','stall_wait'])):
             got=R._read(session,staged)
         self.assertEqual(order,['ecology','ripple','stall enter','stall','stall leave'])
         self.assertEqual(read.call_args.args,(session,parts['ripple']))

@@ -1,9 +1,7 @@
 # Saved fire family: observation range before code
 
 The current family decides downwind_fire/fire_bias, fire_stamping/stamping and
-fire_maker_witness_trail/maker plus ix_fire_accountability. Calling-pyre beliefs
-and ritual are read-only characterization under OWNER:1794835478275153823;
-neither ritual completion nor manhunting herd staging is current acceptance.
+fire_maker_witness_trail/maker plus ix_fire_accountability.
 
 One 192x192 fire bay contains the original 96x96 property station, sixteen
 isolated symmetric 3x3 grass beds, an open reachable blaze, a four-cell control,

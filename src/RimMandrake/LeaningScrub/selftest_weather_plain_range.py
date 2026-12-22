@@ -91,8 +91,8 @@ class WeatherRangeTests(unittest.TestCase):
     def test_read_has_no_fixture_writers(self):
         import ast
         tree=ast.parse((HERE/'weather_plain_range.py').read_text())
-        fns=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('read','_geometry_read','_gale','_exposure','_raid','_scent','_walk')]
-        self.assertEqual(7,len(fns))
+        fns=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('read','_geometry_read','_gale','_exposure','_raid')]
+        self.assertEqual(5,len(fns))
         for fn in fns:self.assertNotIn('stage(',ast.get_source_segment((HERE/'weather_plain_range.py').read_text(),fn))
         forbidden={'jawa/spawn_batch','jawa/spawn_pawn','jawa/set_plants','jawa/pawn_health','jawa/time_set_ticks'}
         for fn in fns:
@@ -101,7 +101,7 @@ class WeatherRangeTests(unittest.TestCase):
     def test_audio_cannot_pass_without_original_packet(self):
         r=W.audio(None);self.assertEqual(r['value'],'UNMEASURED');self.assertIn('record',r['evidence']['why'])
     def test_contract_emits_individual_bars(self):
-        self.assertEqual(set(W.BARS),set('weather_calendar wind_sound lean_heading plant_lean gale_dust gale_exposure gale_raid_weight upwind_scent wind_vaporator wind_plain gale_drawing wind_audio raid_weight scent'.split()))
+        self.assertEqual(set(W.BARS),set('weather_calendar wind_sound lean_heading plant_lean gale_dust gale_exposure gale_raid_weight wind_vaporator wind_plain gale_drawing wind_audio raid_weight'.split()))
 
 
 class StageSession:
@@ -171,8 +171,7 @@ class StageProtocolTests(unittest.TestCase):
         return session,json.loads(json.dumps(data))
     def test_stage_creates_once_and_staged_manifest_survives_json(self):
         session,data=self.staged()
-        self.assertEqual(10,len(data['arms']))
-        self.assertEqual(7,len(data['ids']))
+        self.assertEqual(3,len(data['ids']))
         self.assertLessEqual(max(W.SIZE),200)
         self.assertEqual(3,len(data['geometry']))
         self.assertEqual(2,len(data['range_maps']))
@@ -195,18 +194,6 @@ class StageProtocolTests(unittest.TestCase):
         self.assertEqual({},{pid:m for pid,m in session.flyers.items() if m in (9,10)})
         vanished=[a['pawn'] for t,a in session.calls if t=='jawa/pawn_force_incapacitate']
         self.assertEqual(sorted(vanished),['Shirrel10','Shirrel8','Shirrel9'])
-    def test_scent_cases_reuse_originals_and_preserve_requested_geometry(self):
-        session,data=self.staged()
-        self.assertEqual(3,len({a['animal_alias'] for a in data['arms']}))
-        self.assertEqual({'weather_person',None},{a['person_alias'] for a in data['arms']})
-        for arm in data['arms']:
-            self.assertIn(arm['animal_alias'],data['ids'])
-            if arm['person'] is not None:
-                import math
-                distance=math.dist(arm['start'],arm['person'])
-                self.assertGreater(distance,0)
-                if arm['name'].startswith('upwind_'):self.assertLessEqual(distance,arm['range'])
-                if arm['name'] in ('beyond','beyond_4'):self.assertGreater(distance,arm['range'])
     def test_geometry_pollutes_a_polluted_only_lean_plant_plot_before_planting(self):
         # RM_Grellspine is PollutedOnly: jawa/set_plants refused all 9 clean-soil cells on Steve1 (2026-12-13).
         self.assertTrue(W._polluted_only('RM_Grellspine'));self.assertFalse(W._polluted_only('RM_Fuzz'))
@@ -257,7 +244,7 @@ class StageProtocolTests(unittest.TestCase):
         captured=W.reading('CAPTURED',dict(actual='captured real channel in a live run'))
         # Calendar exercises its actual def reader, which refuses this fixture's
         # intentionally absent weather defs; other groups isolate dispatch only.
-        with patch.object(W,'_geometry_read',return_value=copy.deepcopy(captured)),patch.object(W,'_exposure',return_value=copy.deepcopy(captured)),patch.object(W,'_raid',return_value=copy.deepcopy(captured)),patch.object(W,'_gale',return_value=copy.deepcopy(captured)),patch.object(W,'_scent',return_value=copy.deepcopy(captured)),patch('check_vaporator.characterize',return_value=dict(outcome='CHARACTERIZED',acceptance=False)):
+        with patch.object(W,'_geometry_read',return_value=copy.deepcopy(captured)),patch.object(W,'_exposure',return_value=copy.deepcopy(captured)),patch.object(W,'_raid',return_value=copy.deepcopy(captured)),patch.object(W,'_gale',return_value=copy.deepcopy(captured)),patch('check_vaporator.characterize',return_value=dict(outcome='CHARACTERIZED',acceptance=False)):
             result=W.read(session,data)
         self.assertEqual(set(W.BARS),set(result))
         self.assertEqual('UNMEASURED',result['weather_calendar']['value'])
@@ -280,7 +267,7 @@ class StageProtocolTests(unittest.TestCase):
             return original(tool,**args)
         session._look=call
         captured=W.reading('CAPTURED',dict(actual='captured real channel in a live run'))
-        with patch.object(W,'_geometry_read',return_value=copy.deepcopy(captured)),patch.object(W,'_exposure',return_value=copy.deepcopy(captured)),patch.object(W,'_raid',return_value=copy.deepcopy(captured)),patch.object(W,'_gale',return_value=copy.deepcopy(captured)) as gale,patch.object(W,'_scent',return_value=copy.deepcopy(captured)),patch('check_vaporator.characterize',return_value=dict(outcome='CHARACTERIZED',acceptance=False)):
+        with patch.object(W,'_geometry_read',return_value=copy.deepcopy(captured)),patch.object(W,'_exposure',return_value=copy.deepcopy(captured)),patch.object(W,'_raid',return_value=copy.deepcopy(captured)),patch.object(W,'_gale',return_value=copy.deepcopy(captured)) as gale,patch('check_vaporator.characterize',return_value=dict(outcome='CHARACTERIZED',acceptance=False)):
             healthy=copy.deepcopy(W.read(session,data))
             gale.side_effect=RuntimeError('planted bridge error')
             result=W.read(session,data)
@@ -293,7 +280,7 @@ class StageProtocolTests(unittest.TestCase):
         for bar in affected:
             self.assertEqual('UNMEASURED',result[bar]['value']);self.assertEqual('weather.gale',result[bar]['evidence']['read_error']['step'])
         self.assertEqual('CAPTURED',result['gale_exposure']['value']);self.assertNotIn('read_after_error',result['gale_exposure']['evidence'])
-        self.assertEqual('CAPTURED',result['upwind_scent']['value']);self.assertEqual(['weather.gale'],result['upwind_scent']['evidence']['read_after_error'])
+        self.assertEqual(['weather.gale'],result['wind_audio']['evidence']['read_after_error'])
         self.assertEqual('CHARACTERIZED',result['wind_vaporator']['value'])
 
 
@@ -331,34 +318,6 @@ class ActualCollectors(unittest.TestCase):
         import validation as V
         staged=dict(map=7,ids=dict(weather_outside='Human0',weather_inside='Human1',weather_mech='Human2'))
         with self.assertRaises(W.Unmeasured):W._exposure(ExposureFrames(lambda rows:rows.pop()),staged,V)
-    def test_walk_requires_actual_arrival_not_a_command_success(self):
-        from types import SimpleNamespace
-        from selftest_loaded_map_flights import grounded_packet
-        from loaded_map_flights import EDGE
-        class Port:
-            def __init__(self,end,why='hit',flyer=False):
-                self.frames=[[1,2],end];self.calls=[];self.phases=[];self.clocks=0;self.flyer=flyer
-                def run(**kw):self.clocks+=1;return SimpleNamespace(why=why,tick=12,tick_from=10)
-                self.s=SimpleNamespace(run=run)
-            def native(self,ids):
-                x,z=self.frames.pop(0);return dict(pawns=[dict(id=ids[0],x=x,z=z)])
-            def call(self,tool,**args):
-                self.calls.append((tool,args))
-                if tool=='jawa/static_call' and args.get('type')==EDGE:
-                    packet=grounded_packet()
-                    if self.flyer:packet['maps'][0]['pawns']=[dict(id='flyer',flying=False,flight_capable=True)]
-                    return dict(success=True,result=json.dumps(packet))
-                return dict(success=True)
-        p=Port([3,4]);W._walk(p,'original',[3,4])
-        self.assertEqual('jawa/ordered_job',p.calls[0][0]);self.assertEqual('Goto',p.calls[0][1]['jobDef'])
-        self.assertTrue(any(tool=='jawa/static_call' and args.get('type')==EDGE for tool,args in p.calls))
-        self.assertEqual('jawa/pen_pin',p.calls[-1][0]);self.assertFalse(p.calls[-1][1]['restore'])
-        self.assertEqual(2,p.phases[0]['ticks'])
-        for end,why in (([1,2],'hit'),([3,4],'limit')):
-            with self.assertRaises(W.Unmeasured):W._walk(Port(end,why),'original',[3,4])
-        blocked=Port([3,4],flyer=True)
-        with self.assertRaises(W.Unmeasured):W._walk(blocked,'original',[3,4])
-        self.assertEqual(0,blocked.clocks)
 
 
     def test_exact_shipped_print_ledger_and_adversarial_generator(self):

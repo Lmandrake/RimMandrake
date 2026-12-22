@@ -27,7 +27,6 @@ namespace RimMandrake.LeaningScrub
     // per blaze), and any stamper standing within StampRadius of open fire
     // stamps it out: the fire is destroyed and whatever was burning under it
     // (the pawn it clings to, the buildings in its cell) takes a blunt stomp.
-    // The second half of part 5 (the calling-pyre Ideology ritual) is not here.
     //
     // Numbers marked PROVISIONAL are first guesses (owner ruling 2026-10-03).
     // Gate: modEnabled && fireStampEnabled.

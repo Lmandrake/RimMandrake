@@ -1,5 +1,5 @@
 // Approach B for LeaningScrub: seeded fuzz over the Verse-free kernels the mod calls (../Kernel/*.cs):
-//   lean      heading lock, alignment, scent threat, downwind fire pick, step rounding, the Shed V (RM_LeanKernel)
+//   lean      direction, alignment, downwind fire pick, step rounding, the Shed V (RM_LeanKernel)
 //   smother   the claim clock / maturation gate / yield and stacks (RM_SmotherKernel), as action sequences
 //   blaze     the open-fire cluster, stamper dispatch and the one-message-per-blaze rule (RM_BlazeKernel)
 //   forms     scratch clocks, lash, rearing, quench, the hoard grow-in clock (RM_FormsKernel), as action sequences
@@ -90,19 +90,11 @@ namespace RimMandrake.LeaningScrub.SelfTest
         }
 
         // ════════════════════════ lean ════════════════════════
-        public static long ScentThreats, FirePicks, ShedCellsMade, LockedHeadings;
+        public static long FirePicks, ShedCellsMade;
 
         private static string Lean(int seed)
         {
             var r = new Random(seed);
-            // heading lock: the first answer sticks forever
-            float first = (float)(r.NextDouble() * 360.0), later = (float)(r.NextDouble() * 360.0);
-            float h = RM_LeanKernel.LockHeading(-1f, first);
-            Check(h == first, "an unset heading did not take the roll");
-            Check(RM_LeanKernel.LockHeading(h, later) == first, "a locked heading changed on a later ask");
-            Check(RM_LeanKernel.LockHeading(0f, later) == 0f, "a heading of exactly 0 degrees was treated as unset");
-            LockedHeadings++;
-
             float heading = (float)(r.NextDouble() * 360.0);
             if (r.Next(6) == 0) heading = new[] { 0f, 45f, 90f, 135f, 180f, 225f, 270f, 315f, 360f }[r.Next(9)];
             float dx, dz;
@@ -162,30 +154,6 @@ namespace RimMandrake.LeaningScrub.SelfTest
             int k2 = r.Next(1, 6);
             RM_LeanKernel.Step(10, -7, dx, dz, k2, out sx, out sz);
             Check(sx == 10 + (int)Math.Round((double)(dx * k2), MidpointRounding.ToEven) && sz == -7 + (int)Math.Round((double)(dz * k2), MidpointRounding.ToEven), "step does not round like Mathf.RoundToInt");
-
-            // scent: the first threat in order; a threat is alive, within range, upwind (cos >= 0.7) and fleeable
-            int np = r.Next(0, 8);
-            var pdx = new int[np]; var pdz = new int[np]; var dead = new bool[np]; var canFlee = new bool[np];
-            float range = new[] { 5f, 12f, 25f }[r.Next(3)];
-            int expect = -1;
-            for (int i = 0; i < np; i++)
-            {
-                pdx[i] = r.Next(-30, 31); pdz[i] = r.Next(-30, 31);
-                if (r.Next(3) == 0 && (pdx[i] != 0 || pdz[i] != 0)) { double m = Math.Sqrt(pdx[i] * (double)pdx[i] + pdz[i] * (double)pdz[i]); pdx[i] = (int)Math.Round(dx * Math.Min(range - 1, 3 + r.Next(30)) ); pdz[i] = (int)Math.Round(dz * Math.Min(range - 1, 3 + r.Next(30))); }
-                dead[i] = r.Next(5) == 0; canFlee[i] = r.Next(4) != 0;
-            }
-            int called = 0;
-            int got = RM_LeanKernel.FirstScentThreat(np, pdx, pdz, dead, range, dx, dz, i => { called++; return canFlee[i]; });
-            for (int i = 0; i < np && expect < 0; i++)
-            {
-                if (dead[i] || (double)pdx[i] * pdx[i] + (double)pdz[i] * pdz[i] > (double)range * range) continue;
-                double mg = Math.Sqrt((double)pdx[i] * pdx[i] + (double)pdz[i] * pdz[i]);
-                double c = mg < 0.1 ? 0 : (pdx[i] * (double)dx + pdz[i] * (double)dz) / mg;
-                if (Math.Abs(c - 0.7) < 1e-4) { expect = got; break; }   // on the boundary: either answer is acceptable
-                if (c >= 0.7 && canFlee[i]) expect = i;
-            }
-            Check(got == expect, $"scent chose {got}, spec {expect}");
-            if (got >= 0) ScentThreats++;
 
             // the Shed V: counts, downwind, symmetric about the root
             int length = r.Next(1, 14);

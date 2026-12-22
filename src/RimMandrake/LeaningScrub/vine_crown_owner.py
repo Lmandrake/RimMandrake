@@ -64,7 +64,7 @@ def collect(session,seal):
   V.need(run.why=='hit' and 0<=run.tick-run.tick_from<=limit and limit<=6000,'actual owner Crown clock incomplete/overran')
   V.need(Path(run.trace).is_file(),'actual owner native per-tick flight trace absent');traces.append(run.trace)
   frames.append(V.forms(p));return run
- with p.settings(modEnabled=True,crownMobEnabled=True,runwayBloomEnabled=False,leanScentEnabled=False),p.hazards(contactVenomEnabled=False):
+ with p.settings(modEnabled=True,crownMobEnabled=True,runwayBloomEnabled=False),p.hazards(contactVenomEnabled=False):
   with V.capture(p,'vine_crown_owner_originals',ids+[seal['plant']]):
    before=V.forms(p);V.need(before['map']==seal['map'] and before['tick']==seal['tick'],'owner did not load the sealed original Crown clock/map')
    V.need(before['assembly_mvid']==seal['frame']['assembly_mvid'],'owner Crown observer/build changed from original staging')

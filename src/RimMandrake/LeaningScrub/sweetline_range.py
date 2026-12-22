@@ -23,7 +23,7 @@ READS_NEEDS=True
 TREE='RM_SweetlineTree'
 FAMILIES=dict(landmark=('sweetline_landmark','sweetline_canopy','tree_landmark'),shed=('sweetline_shed','tree_shed'),
  scratch=('sweetline_scratching','tree_scratch'),healing=('sweetline_scratching_healing','tree_healing'),
- traces=('sweetline_visits','tree_traces'),bank=('sweetline_felt_bank','tree_bank'),comfort=('felt_comfort',))
+ bank=('sweetline_felt_bank','tree_bank'))
 BARS=tuple(bar for bars in FAMILIES.values() for bar in bars)
 TICKS_PER_YEAR=60*60000 # Actual GenDate.TicksPerYear in the declared1.6 native source.
 
@@ -206,10 +206,6 @@ def stage(session,bay):
     open_workers=[cast('worker' if i==0 else 'worker'+str(i),'Colonist',_at(rect,24+i*2,204)) for i in range(6)]
     m['tree']=plant('lifecycle_tree',_at(rect,40,204));m['sapling']=plant('sapling_tree',_at(rect,60,204),.05)
     m['bank_actor']=cast('bank_actor','Muffalo',_at(rect,74,204),'none');m['bank_tree']=plant('bank_tree',_at(rect,85,204))
-    m['felt_seat']=thing('felt_seat','Armchair',_at(rect,109,204),'RM_SweetlineWool');m['cloth_seat']=thing('cloth_seat','Armchair',_at(rect,117,204),'Cloth')
-    m['shirt']=thing('shirt','Apparel_BasicShirt',_at(rect,130,204),'RM_SweetlineWool');m['pants']=thing('pants','Apparel_Pants',_at(rect,134,204),'RM_SweetlineWool')
-    for seat in (m['felt_seat'],m['cloth_seat']):p.call('jawa/set_thing_props',thing=seat,quality='Normal')
-    m['saturated_tree']=plant('saturated_tree',_at(rect,158,204));m['traces_tree']=plant('traces_tree',_at(rect,180,204))
     workers=open_workers+[r['worker'] for r in m['scratch'].values()]
     skill_rows=p.call('jawa/get_pawns_batch',pawns=','.join(open_workers)).get('rows',[]);eligible=[]
     for row in skill_rows:
@@ -254,31 +250,9 @@ def stage(session,bay):
         p.call('jawa/spawn_batch',ops=_stack_op('Kibble',_at(row['rect'],7,7),values[0]['v']))
     p.call('jawa/set_forbidden',rect=_rect(rect),forbidden=False);p.call('jawa/map_commit')
     m['native_inputs']=_native_metadata(p,roles,prefix+'ready_inputs')
-    saturated=_tree(m['native_inputs'],m['saturated_tree']);p.call('jawa/spawn_batch',ops=saturated['token_def']+':'+','.join(map(str,_at(rect,159,204)))+','+str(saturated['token_cap']))
-    m['token_inputs']=[r for r in _ground(p.native(),saturated['token_def']) if E._distance(r['cell'],saturated['cell'])<=5]
     m['generation']=_stage_generation(p,session,bay,m)
     G.need(p.native()['map']==m['home'],'Sweetline stage failed to restore home map')
     return m
-
-
-def _hold_nonhome(p,frame,gen):
-    """Hold the nonhome Camp map for the visit's nonhome trace arm. Vanilla removes a Camp with no free colonist within
-    ~900 ticks (measured 2026-12-13 on Steve1: a drafted colonist held one, a player-faction hare did not, the empty
-    control Camp went; rehearsal 47 then refused on 'No loaded map has uniqueID 20'). One drafted colonist, walled in at
-    the corner farthest from every generated tree, holds it and touches no tree."""
-    w,h=frame['size'];trees=[_tree(frame,t['id'])['cell'] for t in gen['trees']]
-    corners=[(6,6),(w-7,6),(6,h-7),(w-7,h-7)]
-    at=max(corners,key=lambda c:min([E._distance(list(c),t) for t in trees] or [float('inf')]))
-    made=p.call('jawa/spawn_pawn',kindDef='Colonist',x=at[0],z=at[1],faction='Player')
-    G.need(made.get('success') is True and made.get('spawnedCount')==1 and len(made.get('pawns') or [])==1,'nonhome Camp keeper colonist not spawned')
-    keeper=made['pawns'][0];x,z=keeper['x'],keeper['z']
-    import scene_cast;scene_cast.fix(p.call,keeper['id']) # the fixed cast: a known-good adult, never a random colonist
-    G.need(all(E._distance([x,z],t)>3 for t in trees),'nonhome Camp keeper stands within reach of a generated tree')
-    ring=';'.join('Wall:%d,%d'%(x+dx,z+dz) for dx in (-1,0,1) for dz in (-1,0,1) if (dx,dz)!=(0,0))
-    G.need(p.call('jawa/build_batch',ops=ring,stuff='Steel',faction='player',wipeExisting=True).get('success') is True,'nonhome Camp keeper walls not built')
-    G.need(p.call('jawa/set_draft',pawnId=keeper['id'],drafted=True).get('success') is True,'nonhome Camp keeper not drafted')
-    for need in ('Food','Rest'):p.call('jawa/pawn_need',pawn=keeper['id'],action='need',need=need,level=1.)
-    return dict(keeper=keeper['id'],cell=[x,z])
 
 
 def _stage_generation(p,session,bay,m):
@@ -286,13 +260,13 @@ def _stage_generation(p,session,bay,m):
     if supplied is None:
         try:supplied=[int(n) for n in os.environ.get('LSCRUB_SWEETLINE_TILES','').split(',') if n.strip()]
         except ValueError as error:raise G.Unmeasured('Sweetline tiles must name actual map-free integer world tiles') from error
-    G.need(isinstance(supplied,list) and len(supplied)>=7 and len(set(supplied))==len(supplied) and all(type(n) is int and n>=0 for n in supplied),'five generation controls and at least two ordinary actual world tiles are required')
+    G.need(isinstance(supplied,list) and len(supplied)>=6 and len(set(supplied))==len(supplied) and all(type(n) is int and n>=0 for n in supplied),'four generation controls and at least two ordinary actual world tiles are required')
     records=[];retained=[];ordinary={};default=p.get('sweetlineTreeMapChance')
     try:
         for i,tile in enumerate(supplied):
-            name=('one','zero','off','master_off','nonhome')[i] if i<5 else 'ordinary'
+            name=('one','zero','off','master_off')[i] if i<4 else 'ordinary'
             with p.settings(modEnabled=name!='master_off',sweetlineStationsEnabled=name!='off',sweetlineTreeMapChance=0. if name=='zero' else default if name=='ordinary' else 1.):
-                made=p.call('jawa/world_tile_map_generate',tile=tile,suggestedMapParent='Camp' if name=='nonhome' else 'Settlement',faction='Player',biome='RM_LeaningScrub',sizeX=250,sizeZ=250,_rimBridgeTimeoutMs=600000)
+                made=p.call('jawa/world_tile_map_generate',tile=tile,suggestedMapParent='Settlement',faction='Player',biome='RM_LeaningScrub',sizeX=250,sizeZ=250,_rimBridgeTimeoutMs=600000)
                 G.need(made.get('wasAlreadyGenerated') is False and type(made.get('mapId')) is int,'Sweetline generation tile already had a map')
                 map_id=made['mapId'];p.call('jawa/set_current_map',mapId=map_id);cleanup=FLIGHTS.prune_current(p,map_id);frame=p.native()
             G.need(frame['map']==map_id and frame['tile']==tile,'native generated map/tile identity differs')
@@ -303,14 +277,11 @@ def _stage_generation(p,session,bay,m):
             if name=='ordinary' and keep:ordinary[bool(gen['trees'])]=record
             if keep:
                 retained.append(record);record['wild_cleared']=_clear_wildlife(p)
-                if name=='nonhome':
-                    G.need(frame['home'] is False and gen['trees'],'native nonhome original named tree absent')
-                    record['keeper']=_hold_nonhome(p,frame,gen)
             else:
                 dropped=p.call('jawa/map_drop',notifyPlayer=False)
                 G.need(dropped.get('removedMap',{}).get('mapId')==map_id,'unretained ordinary generation map did not drop its actual identity')
             p.call('jawa/set_current_map',mapId=m['home'])
-            if i>=6 and set(ordinary)=={False,True}:break
+            if i>=5 and set(ordinary)=={False,True}:break
         G.need(set(ordinary)=={False,True},'actual ordinary seed range did not contain both planted and empty native maps; more actual unused input tiles are needed')
     finally:p.call('jawa/set_current_map',mapId=m['home'])
     m['range_maps']=[dict(name='sweetline.'+str(r['frame']['tile']),mapId=r['frame']['map'],tile=r['frame']['tile'],size=r['frame']['size'],biome=r['frame']['biome']) for r in retained]
@@ -324,17 +295,6 @@ def _clear_wildlife(p):
     out=p.call('jawa/destroy_bulk',filter='factionlessAnimals',dryRun=False)
     G.need(out.get('success') is True and out.get('dryRun') is False and len(out.get('destroyed',[]))==out.get('matchedCount'),'generated map wildlife not cleared')
     return out.get('matchedCount')
-
-def _history(p,tree_id):
-    p.call('jawa/select_things',ids=tree_id,action='select',jumpCamera=False)
-    gizmos=p.call('rimworld/list_selected_gizmos').get('gizmos',[]);matches=[g for g in gizmos if str(g.get('label') or g.get('defaultLabel') or '').strip()=='History']
-    G.need(len(matches)==1,'original native History command absent or ambiguous')
-    p.call('rimworld/execute_gizmo',gizmoId=matches[0].get('gizmoId') or matches[0].get('id'))
-    try:
-        value=_tree(p.native(),tree_id);G.need(value['history_windows'],'native History window did not actually open');return value
-    finally:p.call('rimworld/close_window',windowType='Dialog_MessageBox')
-
-
 def _landmark(session,m,baseline):
     p=_restore(session,m,baseline);arms=[];recordings=[]
     try:
@@ -354,9 +314,9 @@ def _landmark(session,m,baseline):
                 if ids:_originals(p,ids,'sweetline.generated.'+str(original['tile']),m)
                 current=p.native();G.need(current['map']==original['map'],'original generated tree map changed');trees=[]
                 for tree in record['generation']['trees']:
-                    now=_history(p,tree['id']);save='ls_sweet_tree_'+str(original['tile']);p.save(save);p.reload(save);loaded=_tree(p.native(),tree['id'])
-                    trees.append(dict(id=tree['id'],name=tree['name'],history=tree['history'],origin='genstep' if record['generation']['native'] else None,growth=tree['growth'],age_years=tree['age_ticks']/TICKS_PER_YEAR,
-                        reload_id=loaded['id'],reload_name=loaded['name'],reload_history=loaded['history'],history_gizmo='History' in now['gizmos'],history_opened=bool(now['history_windows'])))
+                    save='ls_sweet_tree_'+str(original['tile']);p.save(save);p.reload(save);loaded=_tree(p.native(),tree['id'])
+                    trees.append(dict(id=tree['id'],name=tree['name'],origin='genstep' if record['generation']['native'] else None,growth=tree['growth'],age_years=tree['age_ticks']/TICKS_PER_YEAR,
+                        reload_id=loaded['id'],reload_name=loaded['name']))
                 maps.append(dict(seed=original['generation_seed'],trees=trees,preexisting=record['generation']['preexisting'],fit_sampled=record['generation']['fits_accepted']>0))
                 if ids:recordings.append(_finish(p))
             source=next(r['generation']['settings'] for r in m['generation']['retained'] if r['name']==name)
@@ -371,7 +331,7 @@ def _landmark(session,m,baseline):
             for row in arm['maps']:
                 if not row['preexisting']==[]:bad.append('generation had preexisting authored tree')
                 for tree in row['trees']:
-                    if tree['name']!=tree['reload_name'] or tree['id']!=tree['reload_id'] or tree['history']!=tree['reload_history'] or not tree['history_opened']:bad.append('original native name/History/reload failed')
+                    if tree['name']!=tree['reload_name'] or tree['id']!=tree['reload_id']:bad.append('original native name/reload failed')
                     if tree['growth']!=1 or tree['age_years']<ECOLOGY.source_limit('RM_GenStep_SweetlineTrees.cs',r'ancientAgeYears = ([0-9]+)'):bad.append('native landmark was not fully grown and ancient')
                 if len({t['name'] for t in row['trees']})!=len(row['trees']):bad.append('original generated names were not unique')
         return bad,dict(arms=arms,records=recordings,rendered_variants=rendered,look_required='native close and colony canopy/trunk captures per original variant'),True
@@ -390,7 +350,7 @@ def _scratch(session,m,baseline):
     for name in SIX.ARMS['tree_scratch']:
         p=_restore(session,m,baseline);r=m['scratch'][name];roles=dict(actor=r['actor'],worker=r['worker'],tree=r['tree'],post=r['post']);_originals(p,roles,'sweetline.scratch.'+name,m)
         _economy_begin(p,'sweetline.scratch.'+name,[r['actor'],r['tree']],['coat','bank'] if name!='non_shearable' else ['bank'])
-        with p.settings(modEnabled=name!='master_off',sweetlineStationsEnabled=name!='station_off',sweetlineScratchingEnabled=name!='off',sweetlineVisitorsEnabled=False,runwayBloomEnabled=False):
+        with p.settings(modEnabled=name!='master_off',sweetlineStationsEnabled=name!='station_off',sweetlineScratchingEnabled=name!='off',runwayBloomEnabled=False):
             initial=p.native();start=initial['tick'];first=_detail(initial,r['actor']);first_bank=_tree(initial,r['tree'])['bank']
             if name=='roped':
                 _release(p,[r['worker']]);_order(p,r['worker'],'RopeRoamerToHitchingPost',targetAId=r['actor'],targetBId=r['post'])
@@ -423,29 +383,6 @@ def _scratch(session,m,baseline):
             staged_partial=m['initial_coats'].get(r['actor']),actual_native_growth=grown,actual_bank_before=first_bank))
         G.need(ECONOMY.evaluate(economy)['outcome']=='PASS','actual coat/bank economy did not reconcile')
     return SIX.offences('tree_scratch',arms),dict(arms=arms,records=records),True
-
-
-def _comfort(session,m,baseline):
-    p=_restore(session,m,baseline);_originals(p,dict(actor=m['worker'],shirt=m['shirt'],pants=m['pants'],felt=m['felt_seat'],cloth=m['cloth_seat']),'sweetline.comfort',m);raw=[]
-    def seats():
-        p.call('jawa/stat_cache_bust');values={}
-        for name in ('felt','cloth'):
-            report=p.call('jawa/stat_explain',subject=m[name+'_seat'],stats='Comfort');raw.append(report);rows=report.get('stats',[]);G.need(len(rows)==1 and type(rows[0].get('value')) in (int,float),'native Comfort stat unread');values[name]=rows[0]
-        return values['felt']['value']-values['cloth']['value'],values
-    def thoughts():
-        result=p.call('jawa/pawn_thoughts',pawn=m['worker']);raw.append(result);G.need(isinstance(result.get('thoughts'),list),'native mood-thought collection absent');return sum(t.get('def')=='RM_SweetlineFeltApparel' for t in result['thoughts'])
-    with p.settings(modEnabled=True,sweetlineFeltComfortEnabled=True,sweetlineFeltApparelEnabled=True):
-        reading=dict(thoughts={0:thoughts()});delta,explanations=seats();offset=E.validation().FELT_OFFSET
-        reading.update(seat_delta=delta,felt_explained=('+%.2f'%offset) in explanations['felt']['explanation'],cloth_explained=('+%.2f'%offset) in explanations['cloth']['explanation'])
-        _release(p,[m['worker']])
-        for i,identity in enumerate((m['shirt'],m['pants']),1):
-            _order(p,m['worker'],'Wear',targetAId=identity);_until(p,m,lambda f:identity in {g['id'] for g in _detail(f,m['worker'])['apparel']});reading['thoughts'][i]=thoughts()
-        with p.settings(sweetlineFeltComfortEnabled=False):reading['off_furniture']=dict(seat_delta=seats()[0],thoughts_2=thoughts())
-        with p.settings(sweetlineFeltApparelEnabled=False):reading['off_apparel']=dict(seat_delta=seats()[0],thoughts_2=thoughts())
-        for identity in (m['shirt'],m['pants']):
-            _order(p,m['worker'],'RemoveApparel',targetAId=identity);_until(p,m,lambda f:identity not in {g['id'] for g in _detail(f,m['worker'])['apparel']})
-        _pin(p,[m['worker']]);reading['thoughts'][0]=thoughts();record=_finish(p)
-    return E.validation()._felt_offences(reading,offset),dict(reading=reading,records=[record],native_reports=raw),True
 
 
 def _near_felt(frame,tree):
@@ -483,10 +420,10 @@ def _shed(session,m,baseline):
         # Mature an off-control through its actual due callback before disabling.
         # This proves preservation of a real prior lifecycle, never a flag write.
         if name in ('off','master_off'):
-            with p.settings(modEnabled=True,sweetlineStationsEnabled=True,sweetlineVisitorsEnabled=False):
+            with p.settings(modEnabled=True,sweetlineStationsEnabled=True):
                 due=_tree(p.native(),tree)['next_wool'];E._clock_only(p,max(p.native()['tick'],due),'clock-only original Sweetline mature deadline; no five-day elapsed-life claim');_run(p,m,2100,30)
                 G.need(_tree(p.native(),tree)['ever_mature'],'native off-control never acquired its original mature history');hauls.extend(_clear_near(p,m,tree))
-        with p.settings(modEnabled=name!='master_off',sweetlineStationsEnabled=name!='off',sweetlineVisitorsEnabled=False):
+        with p.settings(modEnabled=name!='master_off',sweetlineStationsEnabled=name!='off'):
             start=p.native()['tick']
             for phase in ('mature','harvested','reloaded'):
                 if phase=='harvested' and name!='sapling':receipt=_harvest(p,m,tree)
@@ -520,49 +457,6 @@ def _trace_delta(before,after,definition,tree):
     return rows
 
 
-def _trace_warm(p,m,tree):
-    # Keep the visit probe separate from a free-shed history update by first
-    # observing that real due callback, rather than changing its saved deadline.
-    first=_tree(p.native(),tree);visit=first['next_visit'];wool=first['next_wool']
-    if wool<=max(p.native()['tick'],visit)+2100:
-        E._clock_only(p,max(p.native()['tick'],wool),'clock-only native free shed before isolated visit edge');_run(p,m,2100,30)
-
-
-def _traces(session,m,baseline):
-    arms=[];records=[]
-    for name in SIX.ARMS['tree_traces']:
-        p=_restore(session,m,baseline);tree=m['sapling'] if name=='sapling' else m['saturated_tree'] if name=='saturated' else m['traces_tree']
-        if name=='nonhome':
-            record=next(r for r in m['generation']['retained'] if r['name']=='nonhome');p.call('jawa/set_current_map',mapId=record['frame']['map']);tree=record['generation']['trees'][0]['id']
-        _originals(p,dict(tree=tree,worker=m['worker']) if name!='nonhome' else dict(tree=tree),'sweetline.traces.'+name,m)
-        try:
-            with p.settings(modEnabled=True,sweetlineStationsEnabled=True,sweetlineVisitorsEnabled=True):_run(p,m,2100,30);_trace_warm(p,m,tree)
-            settings=dict(modEnabled=name!='master_off',sweetlineStationsEnabled=name!='station_off',sweetlineVisitorsEnabled=name!='off')
-            with p.settings(**settings):
-                active=name in ('camp','pilgrim','saturated');wanted='camp' if name=='camp' else 'pilgrim';before=None;after=None;branch='';entry='';due=None
-                # One native week is a declared observation window, not a reroll
-                # or a modified branch probability. Actual random results remain.
-                start=p.native()['tick'];end_limit=start+7*60000
-                while True:
-                    _trace_warm(p,m,tree);before=p.native();old=_tree(before,tree);due=old['next_visit']
-                    if due>=before['tick']:E._clock_only(p,due,'clock-only original abstract visit due; no elapsed traveller population claimed')
-                    _run(p,m,6000 if due<0 else 2100,30);after=p.native();new=_tree(after,tree)
-                    camp=new['camps']-old['camps'];pilgrim=new['pilgrims']-old['pilgrims'];G.need(camp in (0,1) and pilgrim in (0,1) and camp+pilgrim<=1,'ambiguous native abstract visit interval')
-                    branch='camp' if camp else 'pilgrim' if pilgrim else '';entry=new['history'][-1] if branch else ''
-                    if not active or branch==wanted:break
-                    G.need(after['tick']<=end_limit,'actual native week exposed no requested visit branch')
-                new=_tree(after,tree);old=_tree(before,tree);traces=_trace_delta(before,after,'Filth_Ash' if branch=='camp' else old['token_def'],tree)
-                token_count=sum(r['count'] for r in _ground(before,old['token_def']) if E._distance(r['cell'],old['cell'])<=5)
-                saved='ls_sweet_visit_'+name;p.save(saved);p.reload(saved);loaded=_tree(p.native(),tree)
-                record=_finish(p);records.append(record)
-                arms.append(dict(name=name,actor=tree,tick_from=start,tick_to=after['tick'],origin='natural',enabled=after['settings']['sweetlineVisitorsEnabled'],stations=after['settings']['sweetlineStationsEnabled'],master=after['settings']['modEnabled'],
-                    home=after['home'],ever_mature=old['ever_mature'],abstract=True,branch=branch,due=due,tick=after['tick'],next_due=new['next_visit'],token_count=token_count,token_cap=old['token_cap'],
-                    traces=traces,pawns_before=before['pawns'],pawns_after=after['pawns'],history_before=old['history'],history_after=new['history'],history_entry=entry,
-                    visits_before=old['camps']+old['pilgrims'],visits_after=new['camps']+new['pilgrims'],reload_visits=loaded['camps']+loaded['pilgrims'],reload_actor=loaded['id'],reload_due=loaded['next_visit'],reload_history=loaded['history']))
-        finally:p.call('jawa/set_current_map',mapId=m['home'])
-    return SIX.offences('tree_traces',arms),dict(arms=arms,records=records,proof_kind='clock-only native due edges, real random branches and physical ash/token changes'),True
-
-
 def _condition(frame,identity,definition,original=None):
     detail=_detail(frame,identity);matches=[d for d in detail['diseases'] if d['def']==definition]
     G.need(len(matches)<=1,'original biological condition ambiguous')
@@ -591,7 +485,7 @@ def _healing(session,m,baseline):
                 'disease_for_'+row['actor']+'_'+row['disease']['def_name']:row['actor'],'disease_for_'+row['control']+'_'+row['disease']['def_name']:row['control']})
         _originals(p,roles,'sweetline.healing.'+name,m)
         with p.settings(modEnabled=True,sweetlineStationsEnabled=True,sweetlineScratchingEnabled=True,sweetlineHealingEnabled=name!='off',sweetlineHealingRate=0. if name=='zero' else rate,
-            sweetlineHealingDays=duration/60000,sweetlineVisitorsEnabled=False,runwayBloomEnabled=False):
+            sweetlineHealingDays=duration/60000,runwayBloomEnabled=False):
             first=p.native();start=first['tick'];manifest=_manifest(first);initial={}
             for row in cohort:
                 definition=row['disease']['def_name'];initial[row['actor']]=_condition(first,row['actor'],definition);initial[row['control']]=_condition(first,row['control'],definition)
@@ -666,7 +560,7 @@ def _bank(session,m,baseline):
         roles=dict(worker=worker)
         for i,candidate in enumerate(choices):roles.update({'actor'+str(i):candidate['actor'],'tree_for_'+candidate['actor']:candidate['tree']})
         _originals(p,roles,'sweetline.bank.'+name,m);_economy_begin(p,'sweetline.bank.'+name,[v for c in choices for v in (c['actor'],c['tree'])],['coat','bank']);trials=[];chosen=None
-        with p.settings(modEnabled=True,sweetlineStationsEnabled=True,sweetlineScratchingEnabled=True,sweetlineFeltShare=0. if name=='zero' else default_share,sweetlineVisitorsEnabled=False,sweetlineHealingEnabled=False):
+        with p.settings(modEnabled=True,sweetlineStationsEnabled=True,sweetlineScratchingEnabled=True,sweetlineFeltShare=0. if name=='zero' else default_share,sweetlineHealingEnabled=False):
             start=p.native()['tick']
             for candidate in choices:
                 tree=candidate['tree'];animal=candidate['actor'];initial=p.native();bank_initial=_tree(initial,tree)['bank']
@@ -728,7 +622,7 @@ def _bank(session,m,baseline):
 def read(session,staged):
     """Read the retained originals; no scene is reconstructed here."""
     p=Port(session,staged['rect']);baseline='ls_sweetline_original_'+str(staged['map']);p.save(baseline);result={}
-    functions=dict(landmark=_landmark,shed=_shed,scratch=_scratch,healing=_healing,traces=_traces,bank=_bank,comfort=_comfort)
+    functions=dict(landmark=_landmark,shed=_shed,scratch=_scratch,healing=_healing,bank=_bank)
     for family,bars in FAMILIES.items():
         evidence={}
         try:

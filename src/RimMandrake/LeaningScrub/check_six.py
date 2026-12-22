@@ -1,4 +1,4 @@
-"""Six Stage 6 observation readers, built offline. No staging or game simulation.
+"""Five Stage 6 observation readers, built offline. No staging or game simulation.
 
 Schema/range and later-pass collection: version/evidence/six_checks/{range,live}.md.
 Normalized channels name observations; they are not guessed runtime field names.
@@ -19,19 +19,17 @@ ARMS = {
     'tree_scratch': ('wild', 'tame', 'pen_inside', 'pen_outside', 'off', 'station_off',
                      'master_off', 'non_shearable', 'below', 'unreachable', 'roped', 'area'),
     'tree_healing': ('treated', 'healthy', 'no_rub', 'interrupted', 'unreachable', 'roped', 'off', 'zero'),
-    'tree_traces': ('camp', 'pilgrim', 'saturated', 'off', 'station_off', 'master_off', 'nonhome', 'sapling'),
     'tanglefuzz': ('RM_Fuzzrunner', 'RM_Vissler', 'RM_Tikkit', 'off', 'absent', 'unreachable'),
 }
 BARS = {'sworn': ['sworn'], 'tree_shed': ['sweetline_shed', 'tree_shed'],
         'tree_scratch': ['sweetline_scratching', 'tree_scratch'],
         'tree_healing': ['sweetline_scratching_healing', 'tree_healing'],
-        'tree_traces': ['sweetline_visits', 'tree_traces'],
         'tanglefuzz': ['tanglefuzz', 'tanglefuzz_den_ecology']}
 
 
 def station_data():
     tree = ET.parse(HERE/'Defs/ThingDefs_Plants/RM_SweetlineTree.xml')
-    return {k: tree.findtext('.//'+k) for k in ('tokenThing', 'woolThing', 'woolCount', 'maxHistory')}
+    return {k: tree.findtext('.//'+k) for k in ('woolThing', 'woolCount')}
 
 
 def require(ok, why):
@@ -224,33 +222,6 @@ def tree_healing(a):
                 a['refresh_remaining'] >= a['remaining_after'], 'refresh stacked or lost duration')
     require(a['expired_count'] == a['post_expiry_change'] == 0, 'expired healing persisted/pulsed')
     require(a['permanent_before'] and a['permanent_after'] == a['permanent_before'], 'permanent condition repaired')
-
-
-def tree_traces(a):
-    channels(a, flags='enabled stations master home ever_mature abstract', strings='branch reload_actor history_entry',
-             nums='due tick next_due token_count token_cap visits_before visits_after reload_visits reload_due',
-             lists='traces pawns_before pawns_after history_before history_after reload_history')
-    n = a['name']; active = n in ('camp','pilgrim','saturated')
-    for key, value in dict(enabled=n!='off', stations=n!='station_off', master=n!='master_off',
-                           home=n!='nonhome', ever_mature=n!='sapling').items():
-        require(a[key] == value, 'wrong trace '+key+' regime')
-    require(a['abstract'] and a['pawns_before'] == a['pawns_after'], 'abstract visit claimed an arriving pawn')
-    require(type(a['due']) is int and type(a['next_due']) is int and type(a['tick']) is int and a['tick_from']<=a['tick']<=a['tick_to'],'unreadable visit clock')
-    if active:
-        require(a['branch']==('camp' if n=='camp' else 'pilgrim') and a['tick_from']<=a['due']<=a['tick']<a['next_due'],'wrong actual visit branch/due')
-    else:
-        require(a['branch']=='' and a['due']>=-1 and a['next_due']==a['due'],'excluded visit drew a branch or changed its absolute deadline')
-    require(a['token_cap']>0 and a['token_count']>=0,'unreadable native token store')
-    if n in ('pilgrim','saturated'):require((a['token_count']>=a['token_cap'])==(n=='saturated'),'wrong pilgrim saturation regime')
-    count = items(a['traces'], a['actor'], 'Filth_Ash' if n == 'camp' else station_data()['tokenThing'])
-    require((count > 0) == (active and n != 'saturated'), 'missing/unexpected abstract trace')
-    require(all(text(v) for v in a['history_before'] + a['history_after']), 'unreadable History')
-    require((text(a['history_entry']) and ('road-party' if a['branch'] == 'camp' else 'pilgrim') in a['history_entry']) if active else a['history_entry'] == '', 'missing/wrong history event')
-    expected = (a['history_before'] + ([a['history_entry']] if active else []))[-int(station_data()['maxHistory']):]
-    require(a['history_after'] == expected, 'trace/history mismatch')
-    require(a['visits_after'] == a['visits_before'] + int(active) and a['reload_visits'] == a['visits_after'] and
-            a['reload_actor'] == a['actor'] and a['reload_history'] == a['history_after'] and
-            a['reload_due'] == a['next_due'], 'lost abstract visit identity/history/counter/clock')
 
 
 def tanglefuzz(a):

@@ -482,12 +482,12 @@ namespace RimMandrake.LeaningScrub.SelfTest
             }
             if (only != null && !fam.Any(f => f.name == only)) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return false; }
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
-            Console.WriteLine($"reached: lean scent threats {ScentThreats}, fire picks {FirePicks}, shed cells {ShedCellsMade}; smother matured {Matured}, second starts {SecondStarts}, passes {SmPasses}; blaze found {Blazes}, none {NoBlazes}, messages {Messages}");
+            Console.WriteLine($"reached: lean fire picks {FirePicks}, shed cells {ShedCellsMade}; smother matured {Matured}, second starts {SecondStarts}, passes {SmPasses}; blaze found {Blazes}, none {NoBlazes}, messages {Messages}");
             Console.WriteLine($"reached: forms scratches {Scratches}, lashes {Lashes}, quenches {Quenches}, rears {RearSets}, hoard takes {HoardTakes}");
             Console.WriteLine($"reached: walk spawns {WalkSpawns}, kills {WalkKills}, stands {WalkStands}, smothered {WalkSmothered}, capped {WalkCapped}; coat rubs {Rubs}, felt paid {FeltPaid}, blooms {BloomsMade}, answers {BloomAnswers}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
-                if (ScentThreats == 0 || FirePicks == 0 || ShedCellsMade == 0 || Matured == 0 || SecondStarts == 0 || Blazes == 0 || NoBlazes == 0 || Messages == 0
+                if (FirePicks == 0 || ShedCellsMade == 0 || Matured == 0 || SecondStarts == 0 || Blazes == 0 || NoBlazes == 0 || Messages == 0
                     || Scratches == 0 || Lashes == 0 || Quenches == 0 || HoardTakes == 0 || WalkSpawns == 0 || WalkKills == 0 || WalkSmothered == 0
                     || WalkCapped == 0 || Rubs == 0 || FeltPaid == 0 || BloomsMade == 0 || BloomAnswers == 0)
                 { Console.WriteLine("FAIL a fuzz family never reached one of its key transitions (blind)"); ok = false; }

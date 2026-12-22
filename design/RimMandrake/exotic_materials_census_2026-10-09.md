@@ -432,7 +432,7 @@ source are from the def files. The proposal column says what would give each one
 | `RM_FossilSkeleton` | articulated fossil skeleton | trophy | RM_FossilSeam_Skeleton | RM_FloodedCanyon;RUT_CrackedLands | collector sale / display |
 | `RM_FungalMantisClaw` | fungal mimic mantis claw | trophy | RM_Skerrith | RM_TheRot | the 'special' recipe its RSW twin has |
 | `RM_GreatboleGrubSpines` | grub spines | trophy | RM_GreatboleGrub | — | spike-trap or arrow cost |
-| `RM_SweetlineToken` | pilgrim's token | trophy | — | — | ritual or pilgrimage use, or cut |
+| `RM_SweetlineToken` | pilgrim's token | trophy | — | — | switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`) |
 | `RM_WombpodSac` | wombpod sac | trophy | RM_Wombpod | RM_Contagion;RUT_Contagion | hatch mechanic (its description says it hatches); check C# |
 
 Not counted as orphans: 1 food item (`RM_SekkulaathCream`, see §13), and 11 out-of-scope rows (seven

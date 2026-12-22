@@ -59,13 +59,10 @@ namespace RimMandrake.LeaningScrub
    }
    return new Dictionary<string,object>{{"id",t.ThingID},{"cell",Cell(t.Position)},{"def",t.def.defName},{"label",t.LabelShort},{"name",station.TreeName},
     {"growth",plant?.Growth},{"age_ticks",plant?.Age},{"harvestable",plant?.HarvestableNow},{"base_yield",t.def.plant?.harvestYield},
-    {"ever_mature",Field(station,"everMature")},{"next_wool",Field(station,"nextWoolTick")},{"next_visit",Field(station,"nextVisitTick")},
-    {"history",((List<string>)Field(station,"history")).ToArray()},{"camps",Field(station,"campCount")},{"pilgrims",Field(station,"pilgrimCount")},
+    {"ever_mature",Field(station,"everMature")},{"next_wool",Field(station,"nextWoolTick")},
     {"bank",station.FeltStore},{"wool_def",station.Props.woolThing?.defName},{"wool_count",station.Props.woolCount},{"wool_days",station.Props.woolIntervalDays},
-    {"token_def",station.Props.tokenThing?.defName},{"token_cap",station.Props.maxTokensNear},{"pilgrim_chance",station.Props.pilgrimChance},
-    {"per_coat",station.Props.feltPerCoatUnit},{"cap",station.Props.feltCap},{"max_history",station.Props.maxHistory},
-    {"gizmos",station.CompGetGizmosExtra().OfType<Command>().Select(g=>g.defaultLabel).ToArray()},{"graphics",graphics},
-    {"history_windows",Find.WindowStack.Windows.OfType<Dialog_MessageBox>().Select(w=>w.text.ToString()).Where(s=>!string.IsNullOrEmpty(station.TreeName)&&s.StartsWith(station.TreeName)).ToArray()}};
+    {"per_coat",station.Props.feltPerCoatUnit},{"cap",station.Props.feltCap},
+    {"gizmos",station.CompGetGizmosExtra().OfType<Command>().Select(g=>g.defaultLabel).ToArray()},{"graphics",graphics}};
   }
   static Dictionary<string,object> Detail(Thing t,Dictionary<string,Thing> all=null)
   {

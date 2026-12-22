@@ -69,7 +69,7 @@ class RollbugCheck(unittest.TestCase):
 
 
 # The driver test feeds the same bridge replies that the live driver reads. The
-# cast observation boundary is independently tested by selftest_check_scent.py.
+# cast observation boundary is independently tested by selftest_cast_observe.py.
 import contextlib
 import pathlib
 import sys
@@ -126,7 +126,7 @@ class ScriptedGame:
     def load(self,name):
         self.stage,self.tick,self.bites,self.blocked=self.saves[name]
         return dict(success=True)
-    def observe(self,call,animal,person,driver,reader,**kw):
+    def observe(self,call,animal,driver,reader,**kw):
         limit=kw.get('limit',6000);until=kw.get('until')
         can=self.settings['rollbugCarrionEnabled'] and self.settings['rollbugTakesColonyCorpses'] and not self.blocked
         starts=[]
@@ -177,7 +177,7 @@ class Adapter:
 class RollbugDriver(unittest.TestCase):
     def drive(self,corrupt=None):
         g=ScriptedGame(corrupt);v=Adapter(g)
-        with patch('check_scent.observe',g.observe):C.run(g,v)
+        with patch('cast_observe.observe',g.observe):C.run(g,v)
         return g
     def test_actual_driver_on_scripted_healthy_bridge(self):
         g=self.drive()
@@ -192,18 +192,18 @@ class RollbugDriver(unittest.TestCase):
         for corrupt in ('gear_lost','control_collect'):
             g=ScriptedGame(corrupt);v=Adapter(g)
             with self.assertRaises(AssertionError):
-                with patch('check_scent.observe',g.observe):C.run(g,v)
+                with patch('cast_observe.observe',g.observe):C.run(g,v)
             self.assertEqual(g.stage,'empty')
             self.assertEqual(g.verbs,['scene-begin','scene-end'])
     def test_exhausted_natural_consumption_budget_is_unmeasured(self):
         g=ScriptedGame('slow_consumption');v=Adapter(g)
         with self.assertRaisesRegex(C.Unreadable,'consumption observation budget exhausted'):
-            with patch('check_scent.observe',g.observe):C.run(g,v)
+            with patch('cast_observe.observe',g.observe):C.run(g,v)
         self.assertEqual(g.stage,'empty')
     def test_exhausted_budget_does_not_hide_lost_gear(self):
         g=ScriptedGame('slow_gear_lost');v=Adapter(g)
         with self.assertRaisesRegex(AssertionError,'gear'):
-            with patch('check_scent.observe',g.observe):C.run(g,v)
+            with patch('cast_observe.observe',g.observe):C.run(g,v)
         self.assertEqual(g.stage,'empty')
     def test_declaration_does_not_call_a_bridge(self):
         g=ScriptedGame();g.session=None

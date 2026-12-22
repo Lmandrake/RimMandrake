@@ -1,4 +1,4 @@
-// Verse-free kernel of the Lean (RM_TheLean.cs): the wind heading, alignment, the scent gate, the downwind fire pick and
+// Verse-free kernel of the Lean (RM_TheLean.cs): the wind heading, alignment, the downwind fire pick and
 // the Shed V. SelfTest/LeaningScrubFuzz.cs compiles this file alone, so it must stay free of Verse/RimWorld/UnityEngine.
 using System;
 using System.Collections.Generic;
@@ -7,16 +7,12 @@ namespace RimMandrake.LeaningScrub
 {
     public static class RM_LeanKernel
     {
-        public const float ScentAlignment = 0.7f;   // within ~45 degrees of straight downwind
         public const float FireAlignment = 0.3f;    // a fire neighbour counts as downwind above this
         public const float Deg2Rad = 0.017453292f;  // UnityEngine.Mathf.Deg2Rad
 
         // The eight cells around a fire (any order: the pick among them is uniform).
         public static readonly int[] NeighbourDx = { 0, 1, 1, 1, 0, -1, -1, -1 };
         public static readonly int[] NeighbourDz = { 1, 1, 0, -1, -1, -1, 0, 1 };
-
-        // The heading locks the first time it is asked for and never changes after (Scribed; -1 = not yet chosen).
-        public static float LockHeading(float current, float roll0to360) { return current < 0f ? roll0to360 : current; }
 
         public static void Direction(float headingDegrees, out float x, out float z)
         {
@@ -34,23 +30,8 @@ namespace RimMandrake.LeaningScrub
             return (dx / mag) * dirX + (dz / mag) * dirZ;
         }
 
-        public static bool InHorDist(int dx, int dz, float range) { return (float)dx * dx + (float)dz * dz <= range * range; }
-
         // Verse's Rand.Chance with an injected roll in [0,1].
         public static bool Chance(float c, float roll) { return c >= 1f || (c > 0f && roll < c); }
-
-        // Scent: the index of the first person who is alive, up, within range, upwind of the animal, and whom the animal can
-        // flee (fleeOk), or -1. Persons are (dx,dz) = animal - person, the displacement scent travels along.
-        public static int FirstScentThreat(int n, int[] dx, int[] dz, bool[] downedOrDead, float range, float dirX, float dirZ, Func<int, bool> fleeOk)
-        {
-            for (int i = 0; i < n; i++)
-            {
-                if (downedOrDead[i] || !InHorDist(dx[i], dz[i], range)) continue;
-                if (Alignment(dx[i], dz[i], dirX, dirZ) < ScentAlignment) continue;
-                if (fleeOk(i)) return i;
-            }
-            return -1;
-        }
 
         // The neighbour indices (into NeighbourDx/Dz) that lie downwind of a fire.
         public static int DownwindNeighbours(float dirX, float dirZ, int[] outIdx)

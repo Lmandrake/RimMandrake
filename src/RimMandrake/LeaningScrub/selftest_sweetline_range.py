@@ -23,29 +23,6 @@ class Sweetline(unittest.TestCase):
             with self.assertRaises(self.M.G.Unmeasured):self.M.pulse_rows(bad)
         bad=copy.deepcopy(event);del bad['after'][0]['immunity']
         with self.assertRaises(self.M.G.Unmeasured):self.M.pulse_rows(bad)
-    def test_nonhome_camp_is_held_by_one_drafted_sealed_colonist(self):
-        # Vanilla removes a Camp with no free colonist within ~900 ticks (Steve1 2026-12-13: a drafted colonist held one,
-        # a player hare did not, the empty control went); the nonhome trace arm reads that map in the visit.
-        class FakePort:
-            def __init__(s,spawn_ok=True):s.calls=[];s.spawn_ok=spawn_ok
-            def call(s,tool,**a):
-                s.calls.append((tool,a))
-                if tool=='jawa/spawn_pawn':
-                    return dict(success=s.spawn_ok,spawnedCount=1 if s.spawn_ok else 0,pawns=[dict(id='Keeper1',x=a['x'],z=a['z'])] if s.spawn_ok else [])
-                if tool=='jawa/set_pawn_backstory':return dict(success=True,disabledWorkTypes=[])   # the fixed cast's read-back
-                return dict(success=True)
-        frame=dict(size=[250,250],trees=[dict(id='t1',cell=[10,12]),dict(id='t2',cell=[30,230])])
-        port=FakePort();held=self.M._hold_nonhome(port,frame,dict(trees=[dict(id='t1'),dict(id='t2')]))
-        self.assertEqual(held['keeper'],'Keeper1');self.assertEqual(held['cell'],[243,6])
-        tools=[t for t,_ in port.calls]
-        self.assertEqual(tools[0],'jawa/spawn_pawn');self.assertEqual(port.calls[0][1]['kindDef'],'Colonist');self.assertEqual(port.calls[0][1]['faction'],'Player')
-        walls=[a for t,a in port.calls if t=='jawa/build_batch'];self.assertEqual(len(walls),1);self.assertEqual(len(walls[0]['ops'].split(';')),8)
-        x,z=held['cell']
-        expected={f'Wall:{x+dx},{z+dz}' for dx in (-1,0,1) for dz in (-1,0,1) if (dx,dz)!=(0,0)}
-        self.assertEqual(set(walls[0]['ops'].split(';')),expected)
-        self.assertIn(('jawa/set_draft',dict(pawnId='Keeper1',drafted=True)),port.calls)
-        self.assertIn('jawa/set_pawn_backstory',tools)   # the keeper is the fixed cast (scene_cast), never a random colonist
-        with self.assertRaises(self.M.G.Unmeasured):self.M._hold_nonhome(FakePort(spawn_ok=False),frame,dict(trees=[dict(id='t1')]))
     def test_generation_record_requires_native_originals(self):
         row=dict(native=True,map=7,tile=23,preexisting=[],trees=[dict(id='tree',name='Original')],fits_tested=4,fits_accepted=1,settings=dict(sweetlineTreeMapChance=1.,sweetlineStationsEnabled=True,modEnabled=True))
         self.assertEqual(self.M.generation_record([row],7)['trees'][0]['id'],'tree')
@@ -165,7 +142,7 @@ class Sweetline(unittest.TestCase):
                     return dict(success=True,result=json.dumps(dict(schema=1,source='native_stall_forms',complete=True,install_errors=[],active=args['method']!='Stop')))
                 if tool=='jawa/static_call' and args.get('type')==M.EDGE:
                     objs=[dict(id=pid,coat=None,adult_age=1,parts=[dict(def_='Torso',**{'def':'Torso'})]) for pid in self.positions]
-                    trees=[dict(id=tid,cell=[px,pz],token_def='RM_SweetlineToken',token_cap=3) for (px,pz),tid in self.trees.items()]
+                    trees=[dict(id=tid,cell=[px,pz],wool_def='RM_SweetlineWool') for (px,pz),tid in self.trees.items()]
                     frame=dict(schema=1,source='native_sweetline',tick=10,map=7,tile=23,size=[250,250],biome='RM_LeaningScrub',install_errors=[],flight_capable=[],
                         base=dict(tick=10,map=7,objects=[]),objects=objs,trees=trees,ground=[],settings=dict(sweetlineCoatReady=.8),
                         manifest=[dict(def_name='GutWorms',family='parasite',adapter='severity',minimum=0.,initial=.2,lethal=-1.)])
@@ -278,19 +255,19 @@ class Sweetline(unittest.TestCase):
                     return dict(success=True,dryRun=a['dryRun'],matchedCount=len(gone),destroyed=gone[1:] if self.lie else gone)
                 raise AssertionError('unscripted '+tool)
             def native(self):
-                i=self.current;planted=i not in (2,3,4,7)
+                i=self.current;planted=i not in (2,3,4,6)
                 row=dict(native=True,map=i,preexisting=[],trees=[dict(id='t%d'%i,name='n%d'%i)] if planted else [],fits_tested=1,fits_accepted=1,settings={})
-                return dict(map=i,tile=self.tiles[i],home=i!=5,size=[250,250],biome='RM_LeaningScrub',generation=[json.dumps(row)])
-        old=(M.FLIGHTS.prune_current,M._hold_nonhome)
-        M.FLIGHTS.prune_current=lambda p,m:dict(removed=[]);M._hold_nonhome=lambda p,frame,gen:dict(keeper='k')
+                return dict(map=i,tile=self.tiles[i],home=True,size=[250,250],biome='RM_LeaningScrub',generation=[json.dumps(row)])
+        old=M.FLIGHTS.prune_current
+        M.FLIGHTS.prune_current=lambda p,m:dict(removed=[])
         try:
             world=World();m=dict(home=0)
-            out=M._stage_generation(world,None,dict(tree_tiles=list(range(20,27))),m)
+            out=M._stage_generation(world,None,dict(tree_tiles=list(range(20,26))),m)
             kept=[r['frame']['map'] for r in out['retained']]
             self.assertTrue(kept);self.assertEqual([[] for _ in kept],[world.maps[i] for i in kept])
             self.assertEqual(['home_pet'],world.maps[0]);self.assertEqual(0,world.current)
-            with self.assertRaises(M.G.Unmeasured if hasattr(M.G,'Unmeasured') else Exception):M._stage_generation(World(lie=True),None,dict(tree_tiles=list(range(20,27))),dict(home=0))
-        finally:M.FLIGHTS.prune_current,M._hold_nonhome=old
+            with self.assertRaises(M.G.Unmeasured if hasattr(M.G,'Unmeasured') else Exception):M._stage_generation(World(lie=True),None,dict(tree_tiles=list(range(20,26))),dict(home=0))
+        finally:M.FLIGHTS.prune_current=old
 
     def test_generation_reader_never_stages_or_drops(self):
         import ast

@@ -4,7 +4,6 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using Verse.AI;
 
 namespace RimMandrake.LeaningScrub
 {
@@ -14,14 +13,8 @@ namespace RimMandrake.LeaningScrub
     // Each map whose biome carries RM_LeanExtension has one wind heading: from
     // its tile toward the substellar point (owner card 2026-10-20, "Point it at
     // the sun, snap to a side"), derived from planet geometry, never rolled or
-    // saved. v1 scope, per the item: two local patches, no hunting-AI rewrite.
+    // saved. v1 scope: one local patch, no hunting-AI rewrite.
     //
-    //   Scent  JobGiver_AnimalFlee.TryGiveJob postfix. Vanilla wild animals
-    //          flee only fire and alwaysFlee things (RimSage, decompiled
-    //          JobGiver_AnimalFlee); here a wild non-predator also bolts from a
-    //          humanlike standing UPWIND of it within scent range — its scent
-    //          is carried down onto the animal. Approach from downwind and the
-    //          prey never knows.
     //   Fire   Fire.TrySpread prefix. Part of the time the spread picks only
     //          among the adjacent cells that lie downwind, then runs vanilla's
     //          own ChanceToStartFireIn / TryStartFireIn; otherwise vanilla's
@@ -30,8 +23,7 @@ namespace RimMandrake.LeaningScrub
     //
     // Windbreak calm wakes live with the ripple (RM_Ripple.cs InWindbreakLee,
     // setting leanWakesEnabled): in a wall's lee the ripple acts as in the Stall.
-    // Not in v1: the fog harvest (no such system) and predators hunting by scent
-    // (the spec's v1 scope rules out a hunting-AI rewrite).
+    // Not in v1: the fog harvest (no such system).
     // ════════════════════════════════════════════════════════════════════
     public class RM_LeanExtension : DefModExtension
     {
@@ -119,7 +111,7 @@ namespace RimMandrake.LeaningScrub
 
         // Unit vector the wind blows TOWARD, in map x/z. SCRUB_WIND_BUILD_LEAN_ON_PURPOSE (owner card 2026-10-20 17:28,
         // "Point it at the sun, snap to a side"): toward the substellar point, a pure function of the tile, so it needs
-        // no save and every consumer (scent, fire, ripple, creep, the plant lean, the Gale dust) shares one wind. The
+        // no save and every consumer (fire, ripple, creep, the plant lean, the Gale dust) shares one wind. The
         // bearing is CreatureBehaviors' own RM_MapComponent_PinnedSun.SunGeometry, never new maths.
         public Vector2 Downwind
         {
@@ -174,18 +166,14 @@ namespace RimMandrake.LeaningScrub
     [StaticConstructorOnStartup]
     public static class RM_TheLeanPatches
     {
-        private const int FleeDistance = 24;
-
         static RM_TheLeanPatches()
         {
             Harmony harmony = new Harmony("mandrake.rm.leaningscrub");
-            Patch(harmony, "lean-scent", AccessTools.Method(typeof(JobGiver_AnimalFlee), "TryGiveJob"),
-                null, nameof(AnimalFlee_Postfix));
             Patch(harmony, "lean-fire", AccessTools.Method(typeof(Fire), "TrySpread"),
-                nameof(TrySpread_Prefix), null);
+                nameof(TrySpread_Prefix));
         }
 
-        private static void Patch(Harmony harmony, string rule, System.Reflection.MethodBase target, string prefix, string postfix)
+        private static void Patch(Harmony harmony, string rule, System.Reflection.MethodBase target, string prefix)
         {
             if (target == null)
             {
@@ -194,60 +182,11 @@ namespace RimMandrake.LeaningScrub
             }
             try
             {
-                harmony.Patch(target,
-                    prefix: prefix == null ? null : new HarmonyMethod(typeof(RM_TheLeanPatches), prefix),
-                    postfix: postfix == null ? null : new HarmonyMethod(typeof(RM_TheLeanPatches), postfix));
+                harmony.Patch(target, prefix: new HarmonyMethod(typeof(RM_TheLeanPatches), prefix));
             }
             catch (Exception e)
             {
                 Log.Error("[RM LeaningScrub] " + rule + ": patch failed, rule NOT armed. " + e);
-            }
-        }
-
-        public static void AnimalFlee_Postfix(Pawn pawn, ref Job __result)
-        {
-            if (__result != null || pawn == null || pawn.Faction != null || !pawn.RaceProps.Animal
-                || pawn.RaceProps.predator || pawn.Downed || !pawn.Spawned
-                || !RM_LeaningScrubSettings.leanScentEnabled)
-            {
-                return;
-            }
-            RM_MapComponent_Lean lean = RM_MapComponent_Lean.For(pawn.Map);
-            if (lean == null)
-            {
-                return;
-            }
-            float range = RM_LeaningScrubSettings.leanScentRange;
-            IReadOnlyList<Pawn> people = pawn.Map.mapPawns.AllHumanlikeSpawned;
-            int n = people.Count;
-            int[] dx = new int[n], dz = new int[n];
-            bool[] gone = new bool[n];
-            for (int i = 0; i < n; i++)
-            {
-                Pawn h = people[i];
-                // Scent runs from the person toward the animal along the wind.
-                dx[i] = pawn.Position.x - h.Position.x;
-                dz[i] = pawn.Position.z - h.Position.z;
-                gone[i] = h.Dead || h.Downed;
-            }
-            Vector2 wind = lean.Downwind;
-            Job found = null;
-            RM_LeanKernel.FirstScentThreat(n, dx, dz, gone, range, wind.x, wind.y, i =>
-            {
-                // Flee PAST the person's current distance: FleeUtility moves fleeDistance - distanceToThreat, so a fixed 24
-                // went nowhere (or toward the person) once leanScentRange (slider to 30) let scent reach from 24+ cells.
-                int dist = (int)Math.Ceiling(Math.Sqrt((double)dx[i] * dx[i] + (double)dz[i] * dz[i]));
-                Job flee = FleeUtility.FleeJob(pawn, people[i], Math.Max(FleeDistance, dist + FleeDistance / 2));
-                if (flee == null)
-                {
-                    return false;
-                }
-                found = flee;
-                return true;
-            });
-            if (found != null)
-            {
-                __result = found;
             }
         }
 

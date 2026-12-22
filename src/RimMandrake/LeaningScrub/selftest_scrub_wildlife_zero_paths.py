@@ -297,6 +297,7 @@ check("Z4 patches", not patch_hits, patch_hits)
 # until someone re-reads the file and records the new value (`--fingerprints` prints them). Reviewed 2026-11-02, this item; Warscar and
 # TheRot re-read 2026-11-03 (NIGHTLY_COP_FIX_RED_NZZZPC_NAFD: hospice settings and a label; their roster code untouched); both re-read 2026-11-06 (NIGHTLY_REDS_FIX_REMAINING_REAL_FAILS:
 # TETCHIK_GLOWER_THRESHOLD_MEASURE_SPARSE changed only MinMapGlower 10 -> 1 and comments; no roster or density write).
+# Greentide, Warscar and TheRot re-read 2026-12-22 after the biome switch-offs: each still touches its own biome's rows only.
 # STATED LIMIT: a WINDOWED file's change outside its windows is not seen (GPT round 4); those four are bridge-tool and
 # dump sources that act only when a tool is called, and the live A1 census is the arbiter of a real map in any case.
 REVIEWED = {
@@ -308,15 +309,15 @@ REVIEWED = {
     "RimMandrake/EnvironmentalHazards/Source/GameCondition_EnvironmentalWeather.cs": ("13bdd45ce825d1c3", "returns its own def's "
         "factor while that condition runs on a map; no shipped def sets 0"),
     "RimMandrake/GelatinousSlime/Source/Titanoslime.cs": ("32d50651a8e0d2c2", "scales only rows whose animal is the titanoslime kind"),
-    "RimMandrake/Greentide/Source/RM_GreentideMod.cs": ("25c940e1459e44f9", "RM_Greentide only, removes RM_Krannock"),
+    "RimMandrake/Greentide/Source/RM_GreentideMod.cs": ("de447103f7163cfd", "RM_Greentide only, removes RM_Krannock"),
     "RimMandrake/Pyrelands/Source/RM_PyrelandsGiants.cs": ("ba4ab711d3e3291a", "RM_Pyrelands only"),
     "RimMandrake/RimDefDump/Source/DefDumper.cs": ("2e01cc23efd3d815", "reads rosters for the dump; writes none"),
     "RimMandrake/Scarlands/Source/Kernel/RM_TetchikGateKernel.cs": ("df50a6657a995224", "pure gate arithmetic, comment names the "
         "method"),
-    "RimMandrake/Scarlands/Source/RM_WarscarMod.cs": ("04432e3fd8a690cf", "RM_Warscar only, settings-off species"),
+    "RimMandrake/Scarlands/Source/RM_WarscarMod.cs": ("ef2660ca09641d81", "RM_Warscar only, settings-off species"),
     "RimMandrake/Scarlands/Source/RM_WarscarPatches.cs": ("b7e7cfb45db31290", "CommonalityOfAnimalNow postfix returns at once unless "
         "def is RM_Tetchik"),
-    "RimMandrake/TheRot/Source/RM_TheRotMod.cs": ("8303425c6afb163c", "RM_TheRot only, removes RM_Hwelgrue"),
+    "RimMandrake/TheRot/Source/RM_TheRotMod.cs": ("76dd3f2accac218d", "RM_TheRot only, removes RM_Hwelgrue"),
     "RimMandrake/TheSump/Source/RM_KethrelStartup.cs": ("4ad9eba0dbfbf322", "RM_TheSump only, RM_Kethrel rows"),
     "RimMandrake/TileFeatures/Source/RM_TileFeatureApplier.cs": ("480a08ceb14ac4ec", "snapshots/restores TileMutatorDef factors; "
         "site maps have their centre's mutators stripped"),

@@ -2,7 +2,7 @@ using System;
 
 namespace RimMandrake.LeaningScrub.SelfTest
 {
-    // LEANINGSCRUB_MECHANICS_BUILD_1 parts 5b/6/8: table checks of the ripple, calling-pyre and injection kernels.
+    // LEANINGSCRUB_MECHANICS_BUILD_1 parts 6/8: table checks of the ripple and injection kernels.
     internal static class LeaningScrubTonightCheck
     {
         public static bool Run()
@@ -49,30 +49,6 @@ namespace RimMandrake.LeaningScrub.SelfTest
             Eq("no freeze tame", RM_StallHuntKernel.Freezes(true, true, false, true, 0.08f, 0.5f), false);
             Eq("no freeze non-animal", RM_StallHuntKernel.Freezes(true, true, true, false, 0.08f, 0.5f), false);
             Eq("no freeze off", RM_StallHuntKernel.Freezes(false, true, true, true, 0.08f, 0.5f), false);
-            // pyre gate
-            Eq("off refuses", RM_PyreKernel.Gate(false, RM_PyreKernel.BeliefVenerated, 1), RM_PyreKernel.ReasonOff);
-            Eq("forbidden refuses", RM_PyreKernel.Gate(true, RM_PyreKernel.BeliefForbidden, 5), RM_PyreKernel.ReasonForbidden);
-            Eq("last rite needs enemies", RM_PyreKernel.Gate(true, RM_PyreKernel.BeliefLastRite, 0), RM_PyreKernel.ReasonNoEnemies);
-            Eq("last rite with enemies", RM_PyreKernel.Gate(true, RM_PyreKernel.BeliefLastRite, 2), RM_PyreKernel.Ok);
-            Eq("venerated any time", RM_PyreKernel.Gate(true, RM_PyreKernel.BeliefVenerated, 0), RM_PyreKernel.Ok);
-            Eq("no belief acts as last rite (enemies)", RM_PyreKernel.Gate(true, RM_PyreKernel.BeliefNone, 3), RM_PyreKernel.Ok);
-            Eq("no belief acts as last rite (none)", RM_PyreKernel.Gate(true, RM_PyreKernel.BeliefNone, 0), RM_PyreKernel.ReasonNoEnemies);
-            for (int tier = -2; tier < 7; tier++)
-            {
-                if (RM_PyreKernel.FireCount(tier) < 5) { bad++; Console.Error.WriteLine("FAIL fire tier " + tier + " under stamp threshold"); }
-                for (float f = 0f; f <= 3f; f += 0.5f)
-                {
-                    int h = RM_PyreKernel.HerdCount(tier, f);
-                    int r = RM_PyreKernel.RagingCount(tier, h);
-                    if (h < 0 || h > 40 || r < 0 || r > h) { bad++; Console.Error.WriteLine("FAIL herd " + tier + "/" + f + " h=" + h + " r=" + r); }
-                    if (f > 0f && h < 1) { bad++; Console.Error.WriteLine("FAIL herd vanished at factor " + f); }
-                }
-            }
-            Eq("zero factor zero herd", RM_PyreKernel.HerdCount(2, 0f), 0);
-            Eq("NaN factor zero herd", RM_PyreKernel.HerdCount(2, float.NaN), 0);
-            Eq("terrible all rage", RM_PyreKernel.RagingCount(0, 4), 4);
-            Eq("great quarter rage", RM_PyreKernel.RagingCount(3, 8), 2);
-            Eq("worse rite more rage", RM_PyreKernel.RagingCount(1, 6) >= RM_PyreKernel.RagingCount(2, 6), true);
             // injections
             Eq("first ruin farmstead", RM_InjectionKernel.RuinKind(0, 0.99), RM_InjectionKernel.RuinFarmstead);
             Eq("later low roll smother", RM_InjectionKernel.RuinKind(2, 0.1), RM_InjectionKernel.RuinSmotherField);

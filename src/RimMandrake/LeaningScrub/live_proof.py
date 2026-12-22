@@ -20,7 +20,7 @@ SITE_SAVES = os.path.join(REPO, "src", "RimMandrake", "Utils", "modcheck", "test
 NORTHSTAR = os.path.join(REPO, "src", "RimMandrake", "Utils", "northstar_driver", "cli.py")
 PLAN = os.path.join(HERE, "northstar_plan.py")
 SCRATCH = "/mnt/d/ClaudeWork/rimmandrake/scratch"
-BARS = {"A2": "lean.lean_heading_from_sun", "A3": "lean.lean_scent_upwind_flees", "A4": "lean.lean_fire_downwind"}
+BARS = {"A2": "lean.lean_heading_from_sun", "A4": "lean.lean_fire_downwind"}
 TIMEOUT = 520
 
 

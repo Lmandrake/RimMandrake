@@ -145,10 +145,10 @@ def _snapshot(t,V,fixture,phase):
 
 def _cast(t,V,fixture,limit=1,until=None):
     """Actual every-tick cast tracks read the carry slot, including held Things."""
-    from check_scent import observe
+    from cast_observe import observe
     from scene_world import RealWorld
     try:
-        rows,_,_=observe(t.session.call,fixture['bug'],None,
+        rows,_,_=observe(t.session.call,fixture['bug'],
             'LeaningScrub.sc_rollbug.'+uuid.uuid4().hex,RealWorld().read_trace,
             limit=limit,until=until,expected_end='hit' if until else 'limit')
     except RuntimeError as ex:

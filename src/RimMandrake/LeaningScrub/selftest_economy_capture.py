@@ -17,18 +17,16 @@ def fixture():
         return dict(id=identity,**{'def':'OwnedDef'},family=family,count=1,owner=None,due=900 if family=='claims' else None,
                     fraction=fraction,fields=sorted(C.FIELDS.get(family,{'stackCount'})),meta=meta)
     rows=[row('Plant1:claim','claims',duration=7200000,start=10,scheduled_duration=890,proof_clock_scale=1,valid=True),row('Animal1:coat','coat',.9),
-          row('Tree1:bank','bank',2),row('Arm1','arms'),
-          row('Burner1:fuel','fuel',9,valid=True,segments=[dict(material='WoodLog',remaining=4,units=1,premium=False),dict(material='RM_DeadVenomvine',remaining=5,units=2,premium=True)])]
+          row('Tree1:bank','bank',2),row('Arm1','arms')]
     rows[3]['count']=2;rows[3]['def']='RM_VisslerArm'
     before=dict(tick=10,map=2,objects=rows);after=copy.deepcopy(before);after['tick']=11
     after['objects'][1]['fraction']=0;after['objects'][2]['fraction']=3;after['objects'][3]['count']=1
-    after['objects'][4]['fraction']=8;after['objects'][4]['meta']['segments'][0]['remaining']=3
-    raw=[('accrue','Animal1:coat',-.9),('accrue','Tree1:bank',1),('consume','Arm1',1),('accrue','Burner1:fuel',-1),
+    raw=[('accrue','Animal1:coat',-.9),('accrue','Tree1:bank',1),('consume','Arm1',1),
          ('produce','TemporarySplit',1),('consume','TemporarySplit',1)]
     events=[dict(sequence=i+1,tick=11,kind=k,id=identity,amount=amount,owner=None,reason='actual native seam') for i,(k,identity,amount) in enumerate(raw)]
     return dict(schema=1,source='production',capture='test-capture',active=False,complete=True,failure=None,reloads=0,
                 scope=dict(items='all_noncompressible_map_and_held_items',excluded_compressible_defs=['ChunkGranite']),
-                required=['claims','coat','bank','arms','fuel'],before=before,after=after,events=events)
+                required=['claims','coat','bank','arms'],before=before,after=after,events=events)
 
 def main():
     cases=check_static_api(HERE/'Assemblies/RimMandrake.LeaningScrub.dll',
@@ -67,9 +65,7 @@ def main():
       'bank payout doubled':lambda p:p['after']['objects'][2].update(fraction=4),
       'arm original replaced':lambda p:p['after']['objects'][3].update(id='ReplacementArm'),
       'unsourced ownership':lambda p:p['after']['objects'][3].update(owner='other'),
-      'fuel credit minted':lambda p:p['after']['objects'][4]['meta']['segments'][0].update(remaining=999),
-      'lost material':lambda p:p['after']['objects'][4]['meta']['segments'][0].update(material=None),
-      'consume before birth':lambda p:p['events'][4].update(kind='consume'),
+      'consume before birth':lambda p:p['events'][3].update(kind='consume'),
       'unsupported family':lambda p:p.update(required=['unknown']),
       'missing family':lambda p:p['before']['objects'].pop(0) or None,
     }
@@ -79,23 +75,22 @@ def main():
         p=copy.deepcopy(base);mutate(p);check(C.evaluate(p)['outcome']!='PASS',label)
     destroyed=copy.deepcopy(base)
     claim=destroyed['after']['objects'].pop(0)
-    destroyed['events'].append(dict(sequence=7,tick=11,kind='resource_destroy',id='Plant1',amount=1,owner=None,reason=json.dumps(claim)))
+    destroyed['events'].append(dict(sequence=6,tick=11,kind='resource_destroy',id='Plant1',amount=1,owner=None,reason=json.dumps(claim)))
     check(C.evaluate(destroyed)['outcome']=='PASS','actual destroyed claim is consumed once')
     q=copy.deepcopy(destroyed);q['events'][-1]['reason']=json.dumps(dict(claim,id='OtherPlant:claim'))
     check(C.evaluate(q)['outcome']!='PASS','destroy event cannot consume another holder resource')
     transfer=copy.deepcopy(base);transfer['after']['objects'][0]['owner']='faction:new'
-    transfer['events'].append(dict(sequence=7,tick=11,kind='resource_owner',id='Plant1',amount=0,owner='faction:new',reason='native faction'))
+    transfer['events'].append(dict(sequence=6,tick=11,kind='resource_owner',id='Plant1',amount=0,owner='faction:new',reason='native faction'))
     check(C.evaluate(transfer)['outcome']=='PASS','actual resource owner transfer')
     created=copy.deepcopy(base);created['before']['objects'].pop(0)
-    created['events'].append(dict(sequence=7,tick=11,kind='produce',id='Plant1:claim',amount=1,owner=None,reason='completed smother claim'))
+    created['events'].append(dict(sequence=6,tick=11,kind='produce',id='Plant1:claim',amount=1,owner=None,reason='completed smother claim'))
     check(C.evaluate(created)['outcome']=='PASS','actual new saved claim')
     q=copy.deepcopy(base);q['after']['objects'][0]['meta']['scheduled_duration']+=1
     check(C.evaluate(q)['outcome']!='PASS','actual scheduled duration frozen')
     q=copy.deepcopy(base);q['after']['objects'][0]['meta'].pop('proof_clock_scale')
     check(C.evaluate(q)['outcome']!='PASS','actual proof scale read omitted')
     reload=copy.deepcopy(base);reload['after']=copy.deepcopy(reload['before']);reload['events']=[];reload['reloads']=1
-    check(C.evaluate(reload,reload=True)['outcome']=='PASS','same original objects and material order survive reload')
-    p=copy.deepcopy(reload);p['after']['objects'][4]['meta']['segments'].reverse();check(C.evaluate(p,reload=True)['outcome']!='PASS','mixed residual order lost')
+    check(C.evaluate(reload,reload=True)['outcome']=='PASS','same original objects survive reload')
     p=copy.deepcopy(reload);p['reloads']=0;check(C.evaluate(p,reload=True)['outcome']!='PASS','no actual reload')
     p=copy.deepcopy(reload);p['after']['tick']+=1;check(C.evaluate(p,reload=True)['outcome']!='PASS','clock moved across reload')
     arm=dict(id='Vissler1:arm:Hediff_7',**{'def':'RM_Vissler'},family='arms',count=1,owner=None,due=900010,fraction=None,
@@ -116,8 +111,8 @@ def main():
     C.begin(call,'test-capture',200,200,['Animal1'],['items'])
     check(calls[-1][1]['args']=='test-capture,200,200;Animal1;items','native generic items selector is passed without a fabricated family')
     source=(HERE/'Source/RM_EconomyCapture.cs').read_text()
-    for token in ['ThingOwnerUtility.GetAllThingsRecursively','claim.FrozenDueTick','claim.FrozenDurationTicks','coat.Fullness','bank.FeltStore','ledger.Credits','wounds[i].GetUniqueLoadID()',
-                  'nameof(Spawned)','nameof(Split)','nameof(Absorbed)','nameof(Destroyed)','nameof(HolderAdded)','nameof(CoatAfter)','nameof(BankAfter)','nameof(ArmsAfter)','nameof(FuelAfter)',
+    for token in ['ThingOwnerUtility.GetAllThingsRecursively','claim.FrozenDueTick','claim.FrozenDurationTicks','coat.Fullness','bank.FeltStore','wounds[i].GetUniqueLoadID()',
+                  'nameof(Spawned)','nameof(Split)','nameof(Absorbed)','nameof(Destroyed)','nameof(HolderAdded)','nameof(CoatAfter)','nameof(BankAfter)','nameof(ArmsAfter)',
                   'Scribe_Collections.Look(ref Core.Events','Scribe_Values.Look(ref Before','if(respawningAfterLoad','if(ingestDepth==0)',
                   'RM_EconomyCaptureKernel.ObserveItem','ValidateScope(things)','RequireIdentity(coat.Props.woolDef)',
                   'RequireIdentity(bank.Props.woolThing)','fuel.Props.fuelFilter.AllowedThingDefs','all_noncompressible_map_and_held_items']:

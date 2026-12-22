@@ -29,7 +29,6 @@
     <Compile Include="..\Kernel\RM_CoatKernel.cs" />
     <Compile Include="..\Kernel\RM_FourFormsKernel.cs" />
     <Compile Include="..\Kernel\RM_RippleKernel.cs" />
-    <Compile Include="..\Kernel\RM_PyreKernel.cs" />
     <Compile Include="..\Kernel\RM_InjectionKernel.cs" />
     <Compile Include="..\Kernel\RM_StallHuntKernel.cs" />
     <Compile Include="..\Kernel\RM_IslandKernel.cs" />

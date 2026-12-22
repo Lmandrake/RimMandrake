@@ -1,4 +1,4 @@
-"""Read-only Stage 6 six evidence; no staging or bridge/clock call."""
+"""Read-only Stage 6 five-scene evidence; no staging or bridge/clock call."""
 import argparse
 import json
 import os
@@ -38,10 +38,6 @@ def scene_tree_scratch(t):run(t,'tree_scratch')
 
 @suite.chain('scene_tree_healing')
 def scene_tree_healing(t):run(t,'tree_healing')
-
-
-@suite.chain('scene_tree_traces')
-def scene_tree_traces(t):run(t,'tree_traces')
 
 
 @suite.chain('scene_tanglefuzz')

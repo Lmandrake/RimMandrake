@@ -11,7 +11,6 @@ class Program
     // they are a test sampling region, not a gameplay rule.
     static int cases; static double worst;
     static void Check(bool good, string why) { cases++; if(!good)throw new Exception(why); }
-    static void Near(double a,double b,string why) { worst=Math.Max(worst,Math.Abs(a-b)); Check(Math.Abs(a-b)<0.00001,why+": "+a+" != "+b); }
     static int Main()
     {
         try
@@ -64,49 +63,12 @@ class Program
                 Check(!new RM_SmotherClaim {Start=c.Start,Duration=c.Duration,ScheduledDuration=0,Due=c.Due}.Valid,"missing current schedule is diagnosed, never imported");
                 Check(!new RM_SmotherClaim {Start=0,Duration=60000,ScheduledDuration=60000,Due=60000}.Valid,"historical short override not accepted as current schema");
             }
-            foreach(double capacity in new[]{0.0,0.25,1.0,2.0,10.0,100.0})
-            foreach(double initial in new[]{0.0,0.125,1.0,8.0})
-            foreach(double value in new[]{0.0,0.5,1.0,2.0,4.0})
-            foreach(int count in new[]{0,1,2,10})
-            {
-                double before=Math.Min(capacity,initial); var q=new List<RM_FuelCredit>();
-                double accepted=RM_FuelKernel.Add(q,"cane",count,value,capacity,before,true);
-                double wanted=count*value; Near(accepted,Math.Min(wanted,capacity-before),"credit clipped to capacity");
-                Near(RM_FuelKernel.Total(q),accepted,"only actual fuel credited");
-                double stored=accepted;
-                var reload=RM_FuelKernel.Copy(q); Near(RM_FuelKernel.Total(reload),stored,"reload conserves credits");
-                double consumed=RM_FuelKernel.Consume(reload,before+accepted,before+accepted/2);
-                Near(consumed,accepted/2,"unknown initial fuel burns first");
-                Near(RM_FuelKernel.Total(reload),accepted/2,"residual conserved");
-                RM_FuelKernel.Consume(reload,before+accepted/2,9999);
-                Near(RM_FuelKernel.Total(reload),0,"all credits exhausted");
-            }
             var proof=RM_SmotherClaim.Begin(10,120f,1.0/1200.0);
             Check(proof.Duration==7200000 && proof.ScheduledDuration==6000 && proof.Due==6010,"proof scale preserves frozen uncompressed claim");
             Check(proof.Remaining(6009)==1 && proof.Remaining(6010)==0,"production due boundary uses schedule");
             Check(RM_SmotherClaim.Begin(10,120f,0).ScheduledDuration==7200000,"invalid proof scale uses real clock");
-            var invalid=new List<RM_FuelCredit>{new RM_FuelCredit{Material="wood",Remaining=double.NaN,UnitsPerItem=1}};
-            Check(!RM_FuelKernel.Valid(invalid,1),"invalid saved credits diagnosed");
-            Check(!RM_FuelKernel.Valid(new List<RM_FuelCredit>{null},1),"null saved credit diagnosed");
-            Near(RM_FuelKernel.HeatFactor(double.NaN,1,1.25,true),1,"invalid heat evidence never poisons temperature");
             Check(!new RM_SmotherClaim{Start=1,Duration=60000,Due=1}.Valid,"inconsistent saved due rejected");
-            var mix=new List<RM_FuelCredit>(); RM_FuelKernel.Add(mix,"wood",1,1,20,0); RM_FuelKernel.Add(mix,"cane",2,2,20,1,true); RM_FuelKernel.Add(mix,"wood",1,1,20,5);
-            Near(RM_FuelKernel.Consume(mix,6,1),0,"wood first has no cane heat");
-            Near(RM_FuelKernel.Consume(mix,5,2),2,"then cane credit"); Check(mix[0].Material=="cane","ordered segment retains partial cane");
-            Near(RM_FuelKernel.HeatFactor(1,1,1.25,true),1.25,"cane burns hotter"); Near(RM_FuelKernel.HeatFactor(1,1,1.25,false),1,"off leaves vanilla heat"); Near(RM_FuelKernel.HeatFactor(0,1,1.25,true),1,"wood unchanged"); Near(RM_FuelKernel.HeatFactor(1,1,0,true),0,"zero heat control");
-            var rng=new Random(5303);
-            for(int run=0;run<1000;run++)
-            {
-                var q=new List<RM_FuelCredit>(); double fuel=0,added=0,burned=0;
-                for(int step=0;step<100;step++)
-                {
-                    if(rng.Next(2)==0){double delta=RM_FuelKernel.Add(q,rng.Next(2)==0?"wood":"cane",rng.Next(5),2,40,fuel); fuel+=delta;added+=delta;}
-                    else {double n=Math.Min(fuel,rng.NextDouble()*4);RM_FuelKernel.Consume(q,fuel,n);fuel-=n;burned+=n;}
-                    if(step%9==0)q=RM_FuelKernel.Copy(q);
-                    Near(RM_FuelKernel.Total(q),fuel,"mixed stream conservation"); Near(added-burned,fuel,"input-output balance");
-                }
-            }
-            Console.WriteLine("PASS economics worst="+worst+" limit=0.00001 cases="+cases+" (clock boundaries, mixed credits, clipping, heat, reload, 100000 seeded operations)"); return 0;
+            Console.WriteLine("PASS economics worst="+worst+" limit=0.00001 cases="+cases+" (clock boundaries, reload, refused begins)"); return 0;
         }
         catch(Exception e){Console.WriteLine("FAIL economics worst="+worst+" limit=0.00001 cases="+cases+" "+e);return 1;}
     }

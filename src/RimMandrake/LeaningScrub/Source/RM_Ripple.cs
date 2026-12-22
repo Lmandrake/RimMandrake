@@ -45,6 +45,12 @@ namespace RimMandrake.LeaningScrub
                 && def.HasModExtension<RimMandrake.CreatureBehaviors.RM_SandSwimExtension>();
         }
 
+        // The ribbonwhip rides on top of the canopy, not under it: the fuzz never covers it, so it is always seen.
+        public static bool RidesCanopy(ThingDef def)
+        {
+            return def?.GetModExtension<RM_EcologyExtension>()?.canopyOnly == true;
+        }
+
         public static bool OnCover(Pawn p)
         {
             Plant plant = p.Position.GetPlant(p.Map);
@@ -61,7 +67,8 @@ namespace RimMandrake.LeaningScrub
             // A creature in a mental state (manhunting, hunting the colony) never hides: it could not be shot back.
             // A crust-swimmer (CreatureBehaviors sand-swim kit, the surrik) hides by swimming, not under the fuzz: the
             // ripple leaves it alone so its surfacing strike is never masked by a second invisibility (LEANINGSCRUBFAUNA_BUILD_STUBBED_BEHAVIOURS).
-            bool wild = p.Faction == null && p.RaceProps.Animal && !p.InMentalState && !IsCrustSwimmer(p.def);
+            bool wild = p.Faction == null && p.RaceProps.Animal && !p.InMentalState && !IsCrustSwimmer(p.def)
+                && !RidesCanopy(p.def);
             bool cover = wild && OnCover(p);
             bool still = stall || (on && cover && InWindbreakLee(p.Position));
             return RM_RippleKernel.Hidden(on, wild, p.Downed, cover, p.BodySize,

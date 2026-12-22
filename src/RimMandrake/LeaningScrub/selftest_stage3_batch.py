@@ -1,4 +1,4 @@
-"""Acceptance for sc_rollbug, sc_ruins, sc_camps, sc_route_observer and sc_scent.
+"""Acceptance for sc_rollbug, sc_ruins, sc_camps and sc_route_observer.
 
 The older FakeGame models pre-v2 scenes; each new scene has a separate scripted bridge
 model here. Keeping the models separate does not exclude any existing scene or fault.
@@ -15,7 +15,6 @@ COMPONENTS = {
     'scene_ruins': 'ruins_characterization_only',
     'scene_camps': 'camps_characterization_only',
     'scene_route_observer': 'route_observer_reconstructs_and_rejects_corruption',
-    'scene_scent': 'scent_autonomous_direction_and_controls',
 }
 SCENES = COMPONENTS.keys()
 
@@ -54,12 +53,12 @@ assert actual == expected, (actual, expected)
         p=subprocess.run([sys.executable,'-c',probe],cwd=tmp)
     if p.returncode:return 1
     for script in ('selftest_route_observer.py','selftest_check_injections.py',
-                   'selftest_check_scent.py','selftest_check_rollbug.py'):
+                   'selftest_cast_observe.py','selftest_check_rollbug.py'):
         p=subprocess.run([sys.executable,str(HERE/script)],cwd=HERE)
         if p.returncode:return 1
     p=subprocess.run([sys.executable,str(HERE/'validation.py'),'scene_route_observer'],cwd=HERE)
     if p.returncode:return 1
-    print('stage3 batch worst=0 missing entries or undetected observation faults; limit=0; cases=5 deciders',flush=True)
+    print('stage3 batch worst=0 missing entries or undetected observation faults; limit=0; cases=4 deciders',flush=True)
     return 0
 
 

@@ -2,17 +2,14 @@
 
 Range written before implementation, 2026-12-12. The adapter varies the loaded
 weather roster (ordinary wind, fog, three windy twins, Stall, Gale and Clear),
-feature controls, original roofed/unroofed organic and mechanoid actors, native
-raid eligibility workers, and ten autonomous scent regimes at slider endpoints
-4/30 and default16. Each phase uses the existing scene session and the catalog's
+feature controls, original roofed/unroofed organic and mechanoid actors and native
+raid eligibility workers. Each phase uses the existing scene session and the catalog's
 6000-tick ceiling. Initial cast, terrain, roofs and plants are staged once; reads
 never create actors or reset their health, jobs' outcomes, resource balances or
-position by teleport. Setup walking is an observed native Goto on the original
-actor, bounded separately before the autonomous scent phase begins. Seven saved
-actors (three scent subjects, one person, three exposure subjects) fit160x180.
+position by teleport. Three saved exposure actors fit160x180.
 
 Production decision logic stays in shipped C#; this adapter gathers actual
-engine readings and feeds existing validation/check_scent offence readers.
+engine readings and feeds existing validation offence readers.
 Protocol tests generate missing, malformed, refused, changed-identity and leaking
 control channels; their scripted transports prove the instrument, never RimWorld.
 The native observer is read-only and reports errors instead of default values.
@@ -37,8 +34,8 @@ Missing tile inputs refuse before map/bay mutation. No map generation occurs in
 read. Source imports, native observer and loaded def inputs join fingerprints.
 
 Returned per-bar readings: weather_calendar,wind_sound,lean_heading,plant_lean,
-gale_dust,gale_exposure,gale_raid_weight,upwind_scent,wind_vaporator,wind_plain,
-gale_drawing,wind_audio,raid_weight,scent. Shared raw channels keep distinct keys.
+gale_dust,gale_exposure,gale_raid_weight,wind_vaporator,wind_plain,
+gale_drawing,wind_audio,raid_weight. Shared raw channels keep distinct keys.
 A successful numeric reading can PASS. Visual numeric/capture bundles return
 CAPTURED with visual_acceptance=False and the required fresh-look command;
 CAPTURED is instrument readiness, never a visual acceptance PASS. Audio requires
@@ -64,17 +61,7 @@ is false. The observer validates finite native fields and original pawn IDs;
 missing channels withhold a verdict. Settings are restored across cancellation,
 all restores are attempted and original interruption survives failed restoration.
 
-Scent consumes the unmodified check_scent.offences native cast protocol. Ordinary
-Goto reset jobs run before observation; they cannot substitute for attributed
-JobGiver_AnimalFlee starts. stop_job mode=stopall uses Pawn_JobTracker.StopAll,
-which cleans the current job/queue without immediate TryFindAndStartJob; the
-next simulated tick is therefore inside the recorded native session. Positive
-4/16/30, no-person-in-range, off, downwind, beyond16, beyond4, predator and tame
-phases reuse the same original subjects. A subject that leaves its declared
-region is UNMEASURED with the existing checker reason, never counted as a mod
-failure or reset into place. Other original subjects remain in Wait jobs.
-
-Not covered offline: Unity rendering or actual PCM, actual AI job choice,
+Not covered offline: Unity rendering or actual PCM,
 weather transitions, native capacity changes, save persistence and the fresh
 listening/visual verdict. No live/deploy/config change ran in this build.
 Root must integrate/build the prepared read-only observer before a rehearsal.
@@ -96,9 +83,7 @@ Test-first readings: missing adapter RED; missing required APIs RED9; standalone
 validator import RED; omitted loaded fields RED; failed setting restoration
 masked original cancellation RED; compact saved-actor requirements RED2. The
 completed protocol suite is GREEN22/22 plus400 generated transform regimes,
-worst0 rejected-valid/missed-invalid cases, limit0. Walking tests reject an
-accepted Goto that never physically arrived and a phase ending at its limit.
-Exposure collector fixtures reject missing original actors, roof/mech leaks,
+worst0 rejected-valid/missed-invalid cases, limit0. Exposure collector fixtures reject missing original actors, roof/mech leaks,
 unchanged actual hearing and absent organic deafening through the existing
 checker. Source checks reject action/tick/resource methods in the native reader.
 These are offline instrument results; no product behavior was observed here.
@@ -112,7 +97,7 @@ The actual print-ledger/scope generator also passes15494assertions across1000
 manifests; variant coverage follows each actual loaded manifest, not a count
 of all unrelated plant texture folders.
 
-Affected original suites remained green: selftest_check_scent.py12cases;
+Affected original suites remained green:
 selftest_wind_witness_checks.py13cases with922 witness streams;
 selftest_scrub_wind.py and its11 planted breaks. Python modules
 compile. The staging C# still needs root's atomic source include/build and

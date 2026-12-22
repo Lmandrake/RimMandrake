@@ -10,8 +10,8 @@ Rows (each one is checked on the real tree, then broken in memory to prove the r
              visibleToPlayer false); its marker, take filth and the runway bloom's Surface response resolve.
   hooks      RM_CompSandSwim.ForceSurface is public and gated on sandSwimEnabled; the runway bloom's Surface branch
              calls it; the ripple skips crust-swimmers only while the kit is on.
-  ribbonwhip "moving when the wind moves" = the ripple: body size within rippleMaxBodySize's default, a wild animal,
-             bloom response Sway. (The kernel's wind/Stall behaviour is pinned by SelfTest/LeaningScrubTonightCheck.cs.)
+  ribbonwhip it rides on top of the canopy: the ripple leaves a canopyOnly race visible, so it is always seen; bloom
+             response Sway. (The kernel's wind/Stall behaviour is pinned by SelfTest/LeaningScrubTonightCheck.cs.)
   thornholdden  THORNHOLD_DECIDE_DEN_AND_STAND (owner card "Stand its ground"): HomeTether then RM_CompVineDen on the
              thornhold, every den plant a real venomvine ThingDef, standState a ScopedAggression MentalStateDef,
              ContactVenomImmunity; the comp's damage hook starts the stand only for a wild, in-den, not-already-mental
@@ -242,25 +242,15 @@ def check_hooks(t):
     return errs
 
 
-def ripple_default(t):
-    m = re.search(r"public\s+static\s+float\s+rippleMaxBodySize\s*=\s*([0-9.]+)f", t["settings"])
-    return float(m.group(1)) if m else None
-
-
 def check_ribbonwhip(t):
     errs = []
     rw = defs(t["fauna"], "ThingDef").get("RM_Ribbonwhip")
     if rw is None:
         return ["no RM_Ribbonwhip ThingDef"]
-    limit = ripple_default(t)
-    try:
-        size = float(rw.findtext("race/baseBodySize") or "nan")
-    except ValueError:
-        size = float("nan")
-    if limit is None or not size <= limit:
-        errs.append("ribbonwhip body size %r not within rippleMaxBodySize default %r: the ripple would not hide it" % (size, limit))
-    if (rw.findtext("race/intelligence") or "Animal").strip() != "Animal":
-        errs.append("ribbonwhip is not an Animal (the ripple hides wild animals only)")
+    if not any(li.findtext("canopyOnly") == "true" for li in rw.findall("modExtensions/li")):
+        errs.append("ribbonwhip is not marked canopyOnly: the ripple would hide it")
+    if "canopyOnly" not in (method_body(t["ripple"], r"public\s+static\s+bool\s+RidesCanopy\s*\(") or "") or "&& !RidesCanopy(p.def)" not in t["ripple"]:
+        errs.append("the ripple no longer leaves a canopy rider visible")
     resp = [li.findtext("response") for li in rw.findall("modExtensions/li")
             if li.get("Class", "").endswith(".RM_RunwayBloomExtension")]
     if resp != ["Sway"]:
@@ -452,7 +442,7 @@ BREAKS = [
     ("rollbug", "dens", "if (ball != null)\n", "if (false)\n"),
     ("rollbug", "dens", 'Scribe_References.Look(ref ball, "rmLarderBall");', ""),
     ("hooks", "comp", "public void ForceSurface()", "internal void ForceSurface()"),
-    ("ribbonwhip", "settings", "rippleMaxBodySize = 0.6f", "rippleMaxBodySize = 0.2f"),
+    ("ribbonwhip", "ripple", "&& !RidesCanopy(p.def)", ""),
     ("thornholdden", "fauna", "<standState>RM_ThornholdStand</standState>", "<standState>Manhunter</standState>"),
     ("thornholdden", "fauna", "<li>RM_Venomvine</li>", "<li>RM_Venomvin</li>"),
     ("thornholdden", "fauna", '<li Class="RimMandrake.EnvironmentalHazards.ContactVenomImmunity" />', ""),
