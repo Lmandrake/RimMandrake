@@ -769,6 +769,15 @@ namespace RimMandrake.TheForge.SelfTest
                             bool spec = inCol || (leash > 0f && Math.Sqrt(dx * dx + dz * dz) <= leash);
                             Check(RM_SkyKernel.WanderDestOk(inCol, leash, within) == spec, $"WanderDestOk ({dx},{dz}) leash {leash}"); Steps++;
                         }
+                // truth table for WanderDestOk's leash > 0 guard (the grid above gates `within` on leash > 0, so a broken
+                // WanderDestOk that ignores leash <= 0 would pass without this)
+                foreach (bool inCol in new[] { false, true })
+                    foreach (float leash in new[] { -1f, 0f, 1f })
+                        foreach (bool within in new[] { false, true })
+                        {
+                            bool spec = inCol || (leash > 0f && within);
+                            Check(RM_SkyKernel.WanderDestOk(inCol, leash, within) == spec, $"WanderDestOk({inCol},{leash},{within}) spec {spec}"); Steps++;
+                        }
                 RM_SkyKernel.MotePos(10f, 10f, 0f, 7.5f, 0, out float x0, out float z0);
                 Check(Near(x0, 11.6, 1e-4) && Near(z0, 10.0, 1e-4), "mote starts 1.6 east of its column cell");
                 RM_SkyKernel.MotePos(10f, 10f, 0f, 7.5f, 239, out float x1, out float z1);
