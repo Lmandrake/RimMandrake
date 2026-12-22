@@ -139,8 +139,10 @@ namespace RimMandrake.CreatureBehaviors
                 }
 
                 bool inWeb = IsRegistered(pawn.Position);
-                bool carriesEgg = eggDef != null && pawn.inventory?.innerContainer != null
-                    && pawn.inventory.innerContainer.Contains(eggDef);
+                bool carriesEgg = eggDef != null
+                    && (pawn.carryTracker?.CarriedThing?.def == eggDef
+                        || (pawn.inventory?.innerContainer != null
+                            && pawn.inventory.innerContainer.Contains(eggDef)));
 
                 if (!inWeb && !carriesEgg)
                 {

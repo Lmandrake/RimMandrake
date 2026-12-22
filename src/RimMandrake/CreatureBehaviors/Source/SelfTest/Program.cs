@@ -2284,6 +2284,30 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     "RM_MapComponent_PinnedSun.MapComponentUpdate does not call EnsureEventState() on the current map");
             });
 
+            Case("sense_web_detects_carried_and_inventory_eggs", () =>
+            {
+                // A pawn hauling an egg holds it in pawn.carryTracker.CarriedThing rather than
+                // pawn.inventory.innerContainer; ScanAndMark must detect both so egg-haulers are marked.
+                string src = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_SenseWeb.cs"));
+                var m = System.Text.RegularExpressions.Regex.Match(src, @"private\s+void\s+ScanAndMark\s*\(\s*\)\s*\{");
+                Assert(m.Success, "RM_MapComponent_SenseWeb.ScanAndMark not found");
+                int open = m.Index + m.Length - 1, depth = 0, end = open;
+                for (int i = open; i < src.Length; i++)
+                {
+                    if (src[i] == '{') depth++;
+                    else if (src[i] == '}' && --depth == 0) { end = i; break; }
+                }
+                string body = src.Substring(open, end - open + 1);
+                var assign = System.Text.RegularExpressions.Regex.Match(body, @"\bbool\s+carriesEgg\s*=\s*(?<rhs>[^;]+);");
+                Assert(assign.Success, "RM_MapComponent_SenseWeb.ScanAndMark has no carriesEgg assignment");
+                string rhs = assign.Groups["rhs"].Value;
+                Assert(System.Text.RegularExpressions.Regex.IsMatch(rhs, @"pawn\.carryTracker\?\.CarriedThing\?\.def\s*==\s*eggDef"),
+                    "carriesEgg does not check pawn.carryTracker?.CarriedThing?.def == eggDef");
+                Assert(System.Text.RegularExpressions.Regex.IsMatch(rhs, @"pawn\.inventory\?\.innerContainer\s*!=\s*null\s*&&\s*pawn\.inventory\.innerContainer\.Contains\(\s*eggDef\s*\)"),
+                    "carriesEgg does not check pawn.inventory?.innerContainer.Contains(eggDef)");
+                Assert(rhs.Contains("||"), "carriesEgg does not combine carried and inventory egg checks with ||");
+            });
+
             foreach (string p in Pass) Console.WriteLine("PASS " + p);
             foreach (string f in Fail) Console.WriteLine("FAIL " + f);
             Console.WriteLine(Pass.Count + "/" + (Pass.Count + Fail.Count) + " passed");
