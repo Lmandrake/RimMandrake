@@ -4,8 +4,8 @@
 `src/RimMandrake/LeaningScrub/`; the campaign world's "arid shrubland"), rewritten 2026-11-18 on the owner's
 instruction to see every biome "through the lens of Utinni". It replaces the older definition sheet, cast bible,
 reviews and pitches as the place to read; what happened to every idea in them is in
-`design/concepts/LeaningScrub/rewrite_choices.md`. Nothing has been deleted. The Leaning Scrub is one of the biome
-mods HELD BY OWNER: this is a design document only and it launches nothing.
+`design/concepts/LeaningScrub/rewrite_choices.md`. Nothing has been deleted. The hold on this biome was lifted on 2026-12-19;
+this is a design document only and it launches nothing.
 
 **What kind of place this is (checked against the sheet's own header):** a surface biome on the day side, near the
 terminator; flat, mild, landable. The ship sets down on it like anywhere else.

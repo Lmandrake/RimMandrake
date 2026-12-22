@@ -4,8 +4,8 @@
 rewritten 2026-11-18 on the owner's instruction to see every biome "through the lens of Utinni". It replaces the two
 older definition sheets (the dune sea and the deep desert, which are regions of this one biome), the reviews, the
 cast documents and the cleanse proposal as the place to read; what happened to every idea in them is in
-`design/concepts/Stillsand/rewrite_choices.md`. Nothing has been deleted yet. The Stillsand is one of the mods HELD BY
-OWNER: this is a design document only and it launches nothing.
+`design/concepts/Stillsand/rewrite_choices.md`. Nothing has been deleted yet. The hold on this biome was lifted on 2026-12-19;
+this is a design document only and it launches nothing.
 
 **Kind, checked against the sheets' own headers:** land. Open sand on the deep dayside. *"The Dune Sea is a region,
 not a biome. Be careful!"* (owner, 2026-09-28.)

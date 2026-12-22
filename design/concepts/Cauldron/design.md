@@ -3,8 +3,8 @@
 **Status:** the one design document for the Cauldron biome (`RM_Cauldron`, source `src/RimMandrake/Cauldron/`),
 rewritten 2026-11-18 on the owner's instruction to see every biome "through the lens of Utinni". It replaces the
 older definition sheet, cast bible, reviews, pitches and the cleanse proposal as the place to read; what happened to
-every idea in them is in `design/concepts/Cauldron/rewrite_choices.md`. Nothing has been deleted yet. The Cauldron is
-one of the six biome mods HELD BY OWNER: this is a design document only and it launches nothing.
+every idea in them is in `design/concepts/Cauldron/rewrite_choices.md`. Nothing has been deleted yet. The hold on this biome was lifted on 2026-12-19;
+this is a design document only and it launches nothing.
 
 **Who reads this next:** a Designer run on this concept is handed the list of files in `design/concepts/Cauldron/`
 (`src/RimMandrake/rimflow/designer_cleanse.py`, `case_text`), so this file is in its path by sitting here. Nothing in

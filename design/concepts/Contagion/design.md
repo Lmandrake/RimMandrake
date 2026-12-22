@@ -4,8 +4,8 @@
 rewritten 2026-11-18 on the owner's instruction to see every biome "through the lens of Utinni". It replaces the
 older definition sheet, cast bible, limb sheet, the Rawshade design and the cleanse proposal as the place to read;
 what happened to every idea in them is in `design/concepts/Contagion/rewrite_choices.md`. Nothing has been deleted
-yet. The Contagion is one of the six biome mods HELD BY OWNER: this is a design document only and it launches
-nothing.
+yet. The hold on this biome was lifted on 2026-12-19;
+this is a design document only and it launches nothing.
 
 **Second reader, 2026-11-18:** a second agent that did not write this page read the older Contagion files again and
 repaired it. What the place does to the ship now rests on his shield rulings of 2026-09-02 and on what is built: the

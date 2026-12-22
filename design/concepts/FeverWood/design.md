@@ -4,7 +4,8 @@
 rewritten 2026-11-18 on the owner's instruction to see every biome "through the lens of Utinni". It replaces the older
 definition sheets, rosters, reviews and the cleanse proposal as the place to read; those files are listed, with what
 happened to every idea in them, in `design/concepts/FeverWood/rewrite_choices.md`. Nothing has been deleted yet.
-The Fever Wood is one of the six biome mods HELD BY OWNER: this is a design document only and it launches nothing.
+The hold on this biome was lifted on 2026-12-19;
+this is a design document only and it launches nothing.
 
 **Revised the same day** after his card of 2026-11-18, 3:10 PM PST, which answered four questions the first pass had
 left for him: how long a stop lasts, what hides a ship from orbit, where fuel comes from, and whether a biome wears

@@ -3,8 +3,8 @@
 **Status:** the one design document for the Greentide biome (`RM_Greentide`, source `src/RimMandrake/Greentide/`),
 rewritten 2026-11-18 on the owner's instruction to see every biome "through the lens of Utinni". It replaces the
 older definition sheet, rosters, reviews and the cleanse proposal as the place to read; what happened to every idea
-in them is in `design/concepts/Greentide/rewrite_choices.md`. Nothing has been deleted yet. The Greentide is one of
-the six biome mods HELD BY OWNER: this is a design document only and it launches nothing.
+in them is in `design/concepts/Greentide/rewrite_choices.md`. Nothing has been deleted yet. The hold on this biome was lifted on 2026-12-19;
+this is a design document only and it launches nothing.
 
 **Revised the same day** after his card of 2026-11-18, 3:10 PM PST, which answered the three questions the first
 pass had left for him here (cover from orbit, fuel, the hull) and ruled on how long a stop lasts. The answers are
