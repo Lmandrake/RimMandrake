@@ -239,6 +239,8 @@ def check_edifice_fuel_reads_stuff(dotnet: str, adapter: Path) -> bool:
             '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>',
             encoding="utf-8",
         )
+        for source in (adapter.parent.parent / "Kernel").glob("*.cs"):
+            shutil.copyfile(source, folder / source.name)
         shutil.copyfile(adapter, folder / adapter.name)
         (folder / "Program.cs").write_text(EDIFICE_FUEL_PROGRAM, encoding="utf-8")
         project_arg = _wsl_to_win(project) if stage is not None else str(project)
@@ -302,10 +304,7 @@ namespace RimWorld
 
 namespace RimMandrake.Ignition
 {
-    public enum FuelKind { Bare, Burned, Dry, Wet, Water, Door, Stone, Wood, Green, Brush }
-    public struct Cell2 { public int X, Y; }
-    public interface IIgnitionMap { }
-    public static class IgnitionMath { public static double Clamp(double value, double min, double max) => Math.Clamp(value, min, max); }
+    public static class RM_IgnitionSettings { public static bool fireKindsBehaviourEnabled = true; }
     public class RM_IgnitionMapComponent
     {
         public Map map = new Map();
@@ -321,6 +320,8 @@ namespace RimMandrake.Ignition
         public bool IsDeclaredSubmerged(int index) => false;
         public bool HasDeclaredGroundFuel(int index) => false;
         public void MarkBurned(int index) { }
+        public RM_FireKind SpillKindAt(IntVec3 cell) => RM_FireKind.None;
+        internal FuelProfile FrontProfile(IntVec3 cell, FuelKind fuel, FuelProfile today) => today;
     }
 }
 """
@@ -409,12 +410,19 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
         game = HERE / "Source" / "Game"
         for name in ("SmokePaint.cs", "SmokeReadout.cs", "RM_IgnitionMapComponent.cs", "AshCover.cs"):
             shutil.copyfile(game / name, folder / name)
-        shutil.copyfile(HERE / "Source" / "SelfTest" / "GameSmokeChecks.cs.txt", folder / "Program.cs")
+        program = (HERE / "Source" / "SelfTest" / "GameSmokeChecks.cs.txt").read_text(encoding="utf-8")
+        for declared in ("public class TickManager", "public static class Scribe_Values", "static class RM_DunesAdapter"):   # GAME_SMOKE_STUBS adds to these
+            if program.count(declared) != 1:
+                raise ValueError(f"GameSmokeChecks.cs.txt does not declare {declared!r} once")
+            program = program.replace(declared, declared.replace("class", "partial class"))
+        (folder / "Program.cs").write_text(program, encoding="utf-8")
+        (folder / "GameSmokeStubs.cs").write_text(GAME_SMOKE_STUBS, encoding="utf-8")
         shutil.copyfile(HERE / "Source" / "SelfTest" / "SmokeReadoutChecks.cs.txt", folder / "SmokeReadoutChecks.cs")
         air = (game / "Air.cs").read_text(encoding="utf-8")
         # The room and plume samplers have their own tests. Compile the actual save and load wiring here.
         methods = []
-        for signature in ("internal void RebuildAirFieldsAfterLoad()", "private void ExposeAir()"):
+        for signature in ("internal void RebuildAirFieldsAfterLoad()", "private void ExposeAir()", "private void RebuildBlockSum()",
+                          "private bool ClearBetween(", "internal void FinishAirWrite()"):
             start = air.index(signature)
             methods.append(air[start:air.index("\n        }", start) + len("\n        }")])
         (folder / "AirLoad.cs").write_text(
@@ -461,7 +469,7 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
         cleared = ash.index("        public void OnAshCleared(IntVec3 c)")
         cleared_end = ash.index("\n        }", cleared) + len("\n        }")
         (folder / "ShowAsh.cs").write_text(
-            "using System; using System.Collections.Generic; using RimWorld; using Verse; namespace RimMandrake.Ignition {"
+            "using System; using System.Collections.Generic; using RimWorld; using UnityEngine; using Verse; namespace RimMandrake.Ignition {"
             "public partial class RM_IgnitionMapComponent {\n" + ash[start:end] + ash[cleared:cleared_end] + "\n}}",
             encoding="utf-8",
         )
@@ -472,7 +480,13 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
             "namespace RimMandrake.Ignition {\n" + soot[start:end] + "\n}",
             encoding="utf-8",
         )
-        shutil.copyfile(HERE / "Source" / "SelfTest" / "GameVisualChecks.cs.txt", folder / "GameVisualChecks.cs")
+        # 0.2.0: a grown plant hides only under RM_AshKernel.GrownHideFactor (6) times its show-through depth, so the grass
+        # of ash_filth, hidden under 0.3 of ash and standing at 0.1, needs one of 0.04 (it was 0.2).
+        visual = (HERE / "Source" / "SelfTest" / "GameVisualChecks.cs.txt").read_text(encoding="utf-8")
+        old = "grassPlant.def.hideAtSnowOrSandDepth = 0.2f;"
+        if visual.count(old) != 1:
+            raise ValueError(f"GameVisualChecks.cs.txt does not hold {old!r} once")
+        (folder / "GameVisualChecks.cs").write_text(visual.replace(old, old.replace("0.2f", "0.04f")), encoding="utf-8")
         project_arg = _wsl_to_win(project) if stage is not None else str(project)
         checks = (only,) if only else ("ember_draw_tick", "load_biome", "section", "room", "paused", "hover_wisp", "hover_patch", "soot_reach", "ash_filth", "tar_flow", "pawn_soot_overlay")
         results = []
@@ -481,6 +495,57 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
                                                     "-c", "Release", "--", check], cwd=REPO)
             results.append(ok)
         return all(results)
+
+
+# What 0.2.0's compiled sources ask of the game beside GameSmokeChecks.cs.txt: the dev timer (off), the clock, and the
+# state of the methods taken from Air.cs, Wind.cs and HeatAshSky.cs.
+GAME_SMOKE_STUBS = """using System;
+using Verse;
+
+namespace RimMandrake.Ignition
+{
+    static class RM_IgnitionProf   // Game/Prof.cs: a Harmony timer, off in play
+    {
+        public static bool On, NoFix;
+        public static long Stamp() => 0;
+        public static long Mem() => 0;
+        public static void Add(int part, long since) { }
+        public static long AddNamed(string name, long since) => 0;
+        public static void NoteFrame() { }
+        public static void NoteMem() { }
+    }
+    static partial class RM_DunesAdapter { public static void RegisterAshField() { } }
+    public partial class RM_IgnitionMapComponent
+    {
+        private int[] blockSum;
+        private int airApplyTick = -1;   // no write is ever pending: WriteAirFields is a stand-in that lands at once
+        private System.Threading.Tasks.Task airSumTask = null;
+        private void SumAir() { }
+        private void ApplyAirWrite() { }
+        private int frontCellCount = 0;
+        private bool windDialActive;
+        private double windDialStrength, windDialBearing;
+        private void TickViolentLook(int t) { }
+        internal bool AshHolds(int x, int z) => InBounds(x, z);   // the smoke map is open ground
+    }
+}
+
+namespace Verse
+{
+    public static partial class Scribe_Values { public static void Look<T>(ref T value, string label, T unset) { } }
+    public enum TimeSpeed { Paused, Normal, Fast, Superfast, Ultrafast }
+    public partial class TickManager
+    {
+        public bool Paused => false;
+        public TimeSpeed CurTimeSpeed => TimeSpeed.Normal;
+    }
+}
+
+namespace UnityEngine
+{
+    public static class Time { public static float realtimeSinceStartup => 0f; }
+}
+"""
 
 
 def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
@@ -509,6 +574,8 @@ def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
         for name, signature in (("Jobs.cs", "public float SweepAsh(IntVec3 c)"),
                                 ("HeatAshSky.cs", "public void OnAshCleared(IntVec3 c)"),
                                 ("HeatAshSky.cs", "private void BuryAt(IntVec3 c)"),
+                                ("HeatAshSky.cs", "public void SetAshDepth(IntVec3 c, float depth)"),
+                                ("HeatAshSky.cs", "public float AshTotalDepth()"),
                                 ("AshMound.cs", "public const string AshMoundDefName"),
                                 ("AshMound.cs", "private static ThingDef AshMoundDef"),
                                 ("AshMound.cs", "private void PlaceAshMound(IntVec3 c)")):
@@ -599,6 +666,7 @@ namespace Verse
     public static class Log
     {
         public static void Warning(string text) { }
+        public static void Message(string text) { }
         public static void ErrorOnce(string text, int key) { }
     }
     public static class Find { public static readonly TickManager TickManager = new TickManager(); }
@@ -607,6 +675,11 @@ namespace Verse
     {
         public static Type GetTypeInAnyAssembly(string name) => typeof(GenTypes).Assembly.GetType(name);
     }
+}
+
+namespace UnityEngine
+{
+    public record struct Vector3(float x, float y, float z) { public static Vector3 zero => default; }
 }
 
 namespace RimMandrake.Ignition
@@ -629,6 +702,9 @@ namespace RimMandrake.Ignition
         private float[] ashDepth => map.AshDepth;
         private void InitAsh() => ash = new RM_AshKernel(2, 1);
         private int Idx(IntVec3 cell) => cell.x;
+        internal RM_IgnitionSettingsData S = new RM_IgnitionSettingsData();
+        public WindSample WeatherWind = default;
+        private readonly HashSet<int> ashPendingBury = new HashSet<int>(), ashPendingReveal = new HashSet<int>();
         // OnAshCleared shows the swept cell through the drawn-ash book (Kernel/RM_AshShow.cs); this check reads the burial
         private readonly RM_AshShow ashShow = new RM_AshShow(2, 0.03);
         private readonly int[] ashPathCost = new int[2];

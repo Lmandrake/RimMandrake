@@ -90,7 +90,7 @@ namespace RimMandrake.Ignition
         {
             if (burnedTick[i] < 0) return false;
             Building ed = CellOf(i).GetEdifice(map);
-            return RM_SpentFuelRule.Spent(burnedTick[i], FuelRegrown(i), ed != null ? ed.spawnedTick : -1);
+            return RM_SpentFuelRule.Spent(burnedTick[i], FuelRegrown(i), ed != null ? ed.spawnedTick : -1) && !SpillSince(i);
         }
 
         /// <summary>The front spent the cell's fuel: the plant burns away, the flame goes out, ash marks the ground.</summary>
@@ -109,6 +109,7 @@ namespace RimMandrake.Ignition
             // nor is a plant that is no fuel at all (FuelAt's own test: a fireproof, fire-born pod)
             bool notFuel = p != null && p.def.BaseFlammability <= 0f;
             if (p != null && !p.Destroyed && !p.def.plant.IsTree && !bornOfThisFire && !notFuel) p.Destroy(DestroyMode.Vanish);
+            BurnSpill(c);
             FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
         }
 
@@ -248,15 +249,54 @@ namespace RimMandrake.Ignition
             }
         }
 
+        /// <summary>The size of a front cell's flame once its plant has burned away (and of the flame stood again there).</summary>
+        public const float KeptFlameSize = 0.2f;
+
+        /// <summary>The moving front still burns this cell, and no crew or rain has put it out this step.</summary>
+        public bool FrontHolds(IntVec3 c) => S.MovingFireEnabled && fireEdge != null && fireEdge.Fires.ContainsKey(C2(c)) && !putOut.Contains(Idx(c));
+
         // ------------------------------------------------------------ the step
+        // Per-step scratch and cached delegates (allocation clean-up: a method group or a lambda passed as an argument
+        // allocates a delegate on every call). TickFire and TickEmbers are not re-entrant; the scratch never escapes.
+        private readonly HashSet<Cell2> standingScratch = new HashSet<Cell2>();
+        private readonly List<Cell2> goneScratch = new List<Cell2>();
+        private Action<Cell2, BurnRecord> onKernelIgnitedFn;
+        private Action<Cell2, Cell2> onSpreadFn;
+        private Action<EmberLanding> onLandingFn;
+        private Func<double, double, WindSample> emberLocalWindFn;
+        private Func<Cell2, double> emberLoftAtFn;
+        private Func<Cell2, bool> emberShelteredAtFn;
+        private Func<Cell2, bool> atRiskFn;
+        /// <summary>The tick of the ember step now running (read by onLandingFn).</summary>
+        private int emberStepTick;
+
+        private Action<Cell2, BurnRecord> OnKernelIgnitedFn => onKernelIgnitedFn ?? (onKernelIgnitedFn = OnKernelIgnited);
+
+        private void OnFrontSpread(Cell2 source, Cell2 cell)
+        {
+            int si = Idx(cell.X, cell.Y);
+            if (spreadLitTick[si] < 0 || burnedTick[si] >= 0 && spreadLitTick[si] < burnedTick[si])
+            {
+                spreadLitTick[si] = Now;
+                spreadSourceX[si] = source.X;
+            }
+            RecordFireSpread(source, cell, Now, burnCause.TryGetValue(si, out string bc) ? bc : "unknown",
+                burnActor.TryGetValue(si, out string ba) ? ba : "unknown");
+        }
+
         private void TickFire(int t)
         {
             if (t % FireStepTicks != 0) return;
+            // dev spans (RM_IgnitionProf.On): fire.things, fire.gone, fire.edge, fire.hearths, fire.thingFires,
+            // fire.popFront, fire.embers (fire.embers.step/.show/.loop inside it), fire.weather
+            bool prof = RM_IgnitionProf.On;
+            long ps = prof ? RM_IgnitionProf.Stamp() : 0;
             for (int k = 0; k < fireNowCells.Count; k++) fireNow[fireNowCells[k]] = false;
             fireNowCells.Clear();
 
             List<Thing> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire);
-            var standing = new HashSet<Cell2>();
+            HashSet<Cell2> standing = standingScratch;
+            standing.Clear();
             thingFires.Clear();
             for (int k = 0; k < fires.Count; k++)
             {
@@ -272,14 +312,18 @@ namespace RimMandrake.Ignition
                     if (S.EmbersOn) LaunchAttachedEmbers(f, t);
                     continue;
                 }
-                standing.Add(C2(pos));
-                // adopt a fire the front does not know (a placed fire, a vanilla ignition, a lightning strike)
-                if (S.MovingFireEnabled && !fireEdge.Fires.ContainsKey(C2(pos)))
-                    fireEdge.Light(gameMap, C2(pos), t, WeatherWind, 0.1, "vanilla", "unknown", OnKernelIgnited);
+                Cell2 pc = C2(pos);
+                standing.Add(pc);
+                // adopt a fire the front does not know (a placed fire, a vanilla ignition, a lightning strike); Light
+                // returns true exactly when it put the cell in the front
+                bool held = fireEdge.Fires.ContainsKey(pc);
+                if (S.MovingFireEnabled && !held)
+                    held = fireEdge.Light(gameMap, pc, t, WeatherWind, 0.1, "vanilla", "unknown", OnKernelIgnitedFn);
                 // a fire the front cannot hold (burning furniture or items on ground that is not fuel) still throws embers
-                if (!fireEdge.Fires.ContainsKey(C2(pos))) thingFires.Add(f);
+                if (!held) thingFires.Add(f);
             }
 
+            if (prof) ps = RM_IgnitionProf.AddTime("fire.things", ps);
             WindSample wind = WeatherWind;
             WindSample before = hasLastFireWind ? lastFireWind : wind;
             lastFireWind = wind;
@@ -294,10 +338,12 @@ namespace RimMandrake.Ignition
             }
 
             // a front cell whose vanilla fire is gone: spent (its fuel burned away) or put out (fuel left)
-            var gone = new List<Cell2>();
+            List<Cell2> gone = goneScratch;
+            gone.Clear();
             foreach (Cell2 c in fireEdge.Fires.Keys) if (!standing.Contains(c)) gone.Add(c);
-            foreach (Cell2 c in gone)
+            for (int g = 0; g < gone.Count; g++)
             {
+                Cell2 c = gone[g];
                 int gi = Idx(c.X, c.Y);
                 if (putOut.Contains(gi) || gameMap.FuelAt(c) == FuelKind.Wet || gameMap.IsSubmerged(c) || gameMap.HasFirefoam(c))
                     fireEdge.Extinguish(c);
@@ -305,70 +351,85 @@ namespace RimMandrake.Ignition
                 {
                     // the vanilla flame shrank away on its own (its plant burned): the front cell still burns
                     Fire f = (Fire)ThingMaker.MakeThing(ThingDefOf.Fire);
-                    f.fireSize = 0.2f;
+                    f.fireSize = KeptFlameSize;
                     GenSpawn.Spawn(f, IV(c), map, Rot4.North);
+                    if (prof) RM_IgnitionProf.AddCount("fire.respawned", 1);
                 }
             }
+            if (prof) RM_IgnitionProf.AddCount("fire.gone", gone.Count);
+            gone.Clear();
             putOut.Clear();
+            if (prof) ps = RM_IgnitionProf.AddTime("fire.gone", ps);
 
-            fireEdge.Step(gameMap, t, wind, S, OnKernelIgnited, onSpread: (source, cell) =>
-            {
-                int si = Idx(cell.X, cell.Y);
-                if (spreadLitTick[si] < 0 || burnedTick[si] >= 0 && spreadLitTick[si] < burnedTick[si])
-                {
-                    spreadLitTick[si] = Now;
-                    spreadSourceX[si] = source.X;
-                }
-                RecordFireSpread(source, cell, Now, burnCause.TryGetValue(si, out string bc) ? bc : "unknown",
-                    burnActor.TryGetValue(si, out string ba) ? ba : "unknown");
-            });
+            if (onSpreadFn == null) onSpreadFn = OnFrontSpread;
+            fireEdge.Step(gameMap, t, wind, S, OnKernelIgnitedFn, onSpread: onSpreadFn);
+            if (prof) ps = RM_IgnitionProf.AddTime("fire.edge", ps);
             EmitHearths(t);
+            if (prof) ps = RM_IgnitionProf.AddTime("fire.hearths", ps);
             EmitThingFires(t);
+            if (prof) ps = RM_IgnitionProf.AddTime("fire.thingFires", ps);
             PopFront(t);
+            if (prof) ps = RM_IgnitionProf.AddTime("fire.popFront", ps);
             TickEmbers(t, before, wind);
+            if (prof) ps = RM_IgnitionProf.AddTime("fire.embers", ps);
             TickFireWeather(t);
+            if (prof) RM_IgnitionProf.AddTime("fire.weather", ps);
             frontCellCount = fireEdge.Fires.Count;
+        }
+
+        private void OnEmberLanding(EmberLanding landing)
+        {
+            int t = emberStepTick;
+            emberShow.Landed(landing, t);
+            Cell2 tg = landing.Target;
+            if (!gameMap.InBounds(tg)) return;
+            int i = Idx(tg.X, tg.Y);
+            emberLandTick[i] = t;
+            emberLandCount[i]++;
+            int si = gameMap.InBounds(landing.Flight.Source) ? Idx(landing.Flight.Source.X, landing.Flight.Source.Y) : -1;
+            if (si >= 0)
+            {
+                double dx = tg.X - landing.Flight.Source.X, dz = tg.Y - landing.Flight.Source.Y;
+                emberReach[si] = (float)Math.Sqrt(dx * dx + dz * dz);
+            }
+            if (landing.Lit)
+            {
+                emberLitTick[i] = t;
+                emberLitSource[i] = si;
+                if (litTick[i] < 0) litTick[i] = t;
+                if (declaredGroundFuel.Contains(i) && spillLitTick[i] < 0) spillLitTick[i] = t;
+                // the spot fire keeps its flight's lineage (contract AshAndBurn: cause and actor through spread)
+                burnCause[i] = string.IsNullOrEmpty(landing.Flight.Cause) ? "ember" : landing.Flight.Cause;
+                burnActor[i] = RM_BurnRead.Name(landing.Flight.ActorId);
+                RecordFireSpread(landing.Flight.Source, tg, t, burnCause[i], burnActor[i]);
+                IntVec3 c = IV(tg);
+                if (c.GetFirstThing(map, ThingDefOf.Fire) == null)
+                {
+                    // the catch: a young flame on the touchdown spot that grows (vanilla Fire grows its size)
+                    Fire f = (Fire)ThingMaker.MakeThing(ThingDefOf.Fire);
+                    f.fireSize = YoungFlameSize;
+                    GenSpawn.Spawn(f, c, map, Rot4.North);
+                }
+            }
         }
 
         private void TickEmbers(int t, WindSample before, WindSample now)
         {
-            embers.Step(gameMap, fireEdge, t, before, now, S, onLanding: landing =>
+            if (onLandingFn == null)
             {
-                emberShow.Landed(landing, t);
-                Cell2 tg = landing.Target;
-                if (!gameMap.InBounds(tg)) return;
-                int i = Idx(tg.X, tg.Y);
-                emberLandTick[i] = t;
-                emberLandCount[i]++;
-                int si = gameMap.InBounds(landing.Flight.Source) ? Idx(landing.Flight.Source.X, landing.Flight.Source.Y) : -1;
-                if (si >= 0)
-                {
-                    double dx = tg.X - landing.Flight.Source.X, dz = tg.Y - landing.Flight.Source.Y;
-                    emberReach[si] = (float)Math.Sqrt(dx * dx + dz * dz);
-                }
-                if (landing.Lit)
-                {
-                    emberLitTick[i] = t;
-                    emberLitSource[i] = si;
-                    if (litTick[i] < 0) litTick[i] = t;
-                    if (declaredGroundFuel.Contains(i) && spillLitTick[i] < 0) spillLitTick[i] = t;
-                    // the spot fire keeps its flight's lineage (contract AshAndBurn: cause and actor through spread)
-                    burnCause[i] = string.IsNullOrEmpty(landing.Flight.Cause) ? "ember" : landing.Flight.Cause;
-                    burnActor[i] = RM_BurnRead.Name(landing.Flight.ActorId);
-                    RecordFireSpread(landing.Flight.Source, tg, t, burnCause[i], burnActor[i]);
-                    IntVec3 c = IV(tg);
-                    if (c.GetFirstThing(map, ThingDefOf.Fire) == null)
-                    {
-                        // the catch: a young flame on the touchdown spot that grows (vanilla Fire grows its size)
-                        Fire f = (Fire)ThingMaker.MakeThing(ThingDefOf.Fire);
-                        f.fireSize = YoungFlameSize;
-                        GenSpawn.Spawn(f, c, map, Rot4.North);
-                    }
-                }
-            }, localWind: (lx, lz) => WindAt(new IntVec3((int)Math.Round(lx), 0, (int)Math.Round(lz))),
-            loftAt: c => gameMap.InBounds(c) ? loft[Idx(c.X, c.Y)] : 0.0,
-            shelteredAt: c => ShelteredAt(IV(c)));
+                onLandingFn = OnEmberLanding;
+                emberLocalWindFn = (lx, lz) => WindAt(new IntVec3((int)Math.Round(lx), 0, (int)Math.Round(lz)));
+                emberLoftAtFn = c => gameMap.InBounds(c) ? loft[Idx(c.X, c.Y)] : 0.0;
+                emberShelteredAtFn = c => ShelteredAt(IV(c));
+            }
+            emberStepTick = t;
+            bool prof = RM_IgnitionProf.On;
+            long ps = prof ? RM_IgnitionProf.Stamp() : 0;
+            embers.Step(gameMap, fireEdge, t, before, now, S, onLanding: onLandingFn,
+                localWind: emberLocalWindFn, loftAt: emberLoftAtFn, shelteredAt: emberShelteredAtFn);
+            if (prof) ps = RM_IgnitionProf.AddTime("fire.embers.step", ps);
             ShowNewFlights();
+            if (prof) ps = RM_IgnitionProf.AddTime("fire.embers.show", ps);
             // counts, the flights aloft over each cell, and their drift
             for (int k = 0; k < emberOverCells.Count; k++)
             {
@@ -403,6 +464,7 @@ namespace RimMandrake.Ignition
             }
             lastEmberSerialSeen = maxSerial;
             emberAloft = aloft;
+            if (prof) RM_IgnitionProf.AddTime("fire.embers.loop", ps);
         }
 
         private static List<ThingDef> hearthDefs;
@@ -501,10 +563,12 @@ namespace RimMandrake.Ignition
                 IntVec3 pos = f.Position;
                 bool sheltered = ShelteredAt(pos);
                 double heat = 0.5 + 0.5 * f.fireSize;
+                double share = RM_FireKindKernel.Of(CompRM_IgnitionFireKind.KindOf(f))?.Embers ?? 1.0;   // a gas jet throws none
+                if (share <= 0.0) continue;
                 embers.EmitSteady(t, C2(pos), heat, WindAt(pos).Strength, true, "vanilla", "unknown", FireStepTicks, 1.0, sheltered);
                 Vec2 air = AirAt(pos, sheltered);
-                emberShow.Trickle(t, FireStepTicks, pos.x + 0.5, pos.z + 0.5, ThingTricklePerSecond, air);
-                emberShow.Pops(t, FireStepTicks, pos.x + 0.5, pos.z + 0.5, ThingPopsPerSecond, air);
+                emberShow.Trickle(t, FireStepTicks, pos.x + 0.5, pos.z + 0.5, ThingTricklePerSecond * share, air);
+                emberShow.Pops(t, FireStepTicks, pos.x + 0.5, pos.z + 0.5, ThingPopsPerSecond * share, air);
             }
         }
 
@@ -522,8 +586,27 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>Hands the show every kernel flight it has not seen (after the Step that decided its kind).</summary>
+        // atRisk per cell for one ShowNewFlights (the show asks the 3x3 around every landing flight's end, and landings
+        // crowd): nothing the show does changes the fires or the map, so the front's answer holds for the whole call
+        private int[] atRiskStamp;
+        private bool[] atRiskMemo;
+        private int atRiskSerial;
+
+        private bool AtRiskMemo(Cell2 c)
+        {
+            if (!gameMap.InBounds(c)) return fireEdge.IsAvailable(gameMap, c);
+            int i = Idx(c.X, c.Y);
+            if (atRiskStamp[i] == atRiskSerial) return atRiskMemo[i];
+            bool v = fireEdge.IsAvailable(gameMap, c);
+            atRiskStamp[i] = atRiskSerial;
+            atRiskMemo[i] = v;
+            return v;
+        }
+
         private void ShowNewFlights(WindSample? windOverride = null, double maxBirthTick = double.PositiveInfinity)
         {
+            if (atRiskStamp == null || atRiskStamp.Length != N) { atRiskStamp = new int[N]; atRiskMemo = new bool[N]; atRiskSerial = 0; }
+            if (++atRiskSerial == int.MaxValue) { Array.Clear(atRiskStamp, 0, atRiskStamp.Length); atRiskSerial = 1; }
             long max = lastShownSerial;
             foreach (EmberFlight fl in embers.Flights.Values)
             {
@@ -534,7 +617,8 @@ namespace RimMandrake.Ignition
                     Vec2 air = windOverride.HasValue
                         ? RM_EmberShow.AirOf(windOverride.Value, fl.Sheltered)
                         : AirAt(IV(fl.Source), fl.Sheltered);
-                    emberShow.SeeFlight(fl, air, embers, c => fireEdge.IsAvailable(gameMap, c), maxBirthTick);
+                    if (atRiskFn == null) atRiskFn = AtRiskMemo;
+                    emberShow.SeeFlight(fl, air, embers, atRiskFn, maxBirthTick);
                 }
             }
             lastShownSerial = max;
@@ -575,6 +659,7 @@ namespace RimMandrake.Ignition
             LookInts(ref emberLitTick, "fireEmberLitTick", N, -1);
             LookInts(ref emberLitSource, "fireEmberLitSource", N, -1);
             LookFloats(ref wetness, "fireWetness", N);
+            ExposeKinds();
             Scribe_Values.Look(ref emberLaunched, "fireEmberLaunched");
             Scribe_Values.Look(ref lastEmberSerialSeen, "fireLastEmberSerial", -1);
             // the burn lineage outlives the flame (contract AshAndBurn: cause and actor through spread, reload, extinction)
@@ -596,6 +681,9 @@ namespace RimMandrake.Ignition
         {
             var b = new BurnInfo { Cause = "unknown", Actor = "unknown", LitTick = -1, SpentTick = -1 };
             if (!c.InBounds(map)) return b;
+            // Asked during map generation (a fertility read under GenStep_Plants), before this component's grids exist:
+            // nothing has burned on a map that is still being made.
+            if (litTick == null || burnedTick == null || burnCause == null || burnActor == null) return b;
             int i = Idx(c);
             b.LitTick = litTick[i];
             b.SpentTick = burnedTick[i];

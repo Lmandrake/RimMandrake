@@ -28,6 +28,8 @@
     <Compile Include="AshShowTests.cs" />
     <Compile Include="BlackTests.cs" />
     <Compile Include="BlastTests.cs" />
+    <Compile Include="ViolentFireTests.cs" />
+    <Compile Include="FireKindTests.cs" />
     <Compile Include="SkyTests.cs" />
     <Compile Include="SmokeFlowTests.cs" />
     <Compile Include="BreathingLaneTests.cs" />

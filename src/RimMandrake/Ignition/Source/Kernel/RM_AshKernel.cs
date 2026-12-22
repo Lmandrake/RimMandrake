@@ -238,7 +238,33 @@ namespace RimMandrake.Ignition
             return d;
         }
 
+        /// <summary>Someone outside the kernel wrote depth[i] (Moving Dunes drifting the ash): keep the set of ash cells
+        /// right for that one cell, so the rain and the mounds see it. Off the array: nothing.</summary>
+        public void NoteDepth(float[] depth, int i)
+        {
+            if (i < 0 || i >= depth.Length) return;
+            if (depth[i] > 0f) cells.Add(i);
+            else cells.Remove(i);
+        }
+
         public static bool ShouldReveal(double depth) => depth <= RevealDepth;
+
+        /// <summary>What a write of a cell's ash depth from outside the kernel (Moving Dunes' drift, through SetAshDepth) does
+        /// to the cell's loose items: +1 buries them (a rise to or through burial depth), -1 gives them back (a fall from
+        /// above the reveal depth to it), 0 nothing.</summary>
+        public static int OutsideCrossing(double before, double after)
+        {
+            if (before < BuryDepth && after >= BuryDepth) return 1;
+            if (!ShouldReveal(before) && ShouldReveal(after)) return -1;
+            return 0;
+        }
+
+        /// <summary>The most depth Ignition registers for its ash with Moving Dunes' powder registry. Moving Dunes clamps
+        /// every write of the powder to it (ProviderDuneField.Write, RM_DuneKernel.SetDepthHysteretic), and a slab taken
+        /// from a deeper cell would cut the cell down to it. Ignition's ash has no ceiling (the measured deepest bank,
+        /// Pyrelands 1.0.6 on Steve2, 2026-12-21: 3.36), so the most is far above any depth a sky lays: the drift never
+        /// cuts ash. Moving Dunes also scales its supply cap by it; ash has no supply (RM_Dunes_Ash influxPerDay 0).</summary>
+        public const float DriftDepthMost = 1000f;
 
         /// <summary>The most ash clumps vanilla draws on one cell (Filth.MaxThickness; Graphic_Cluster draws a filth's
         /// thickness as that many clumps).</summary>
@@ -285,8 +311,50 @@ namespace RimMandrake.Ignition
             return a <= 0.0 ? 0 : Math.Max(1, (int)Math.Round(a * CoverLevels));
         }
 
+        /// <summary>The most opacity the cover has on a cell where a plant stands drawn (not hidden by the ash, not a
+        /// tree). Danger it guards (Pyrelands review 020, F6, bar 2 "after ash falls, standing grass shows under the ash and
+        /// bare ash shows only where no grass stands"): after days of ash fall every cell is past BuryDepth, the cover was
+        /// whole under every tuft, and the grass carpet read as grey ash with pale tufts on it at both zooms. The ground
+        /// between the blades now shows mostly through; bare ash beside it keeps the whole cover, and the corner blend
+        /// (RM_AshCoverLook) keeps it one smooth cover.</summary>
+        public const double CoverOverPlantOpacity = 0.40;
+
+        /// <summary>The cover's opacity on a cell, with a plant standing drawn on it or not.</summary>
+        public static double CoverOpacity(double depth, double visibleDepth, bool plantStands)
+        {
+            double a = CoverOpacity(depth, visibleDepth);
+            return plantStands ? Math.Min(a, CoverOverPlantOpacity) : a;
+        }
+
+        /// <summary>The cover's drawn step on a cell, with a plant standing drawn on it or not.</summary>
+        public static int CoverLevel(double depth, double visibleDepth, bool plantStands)
+        {
+            double a = CoverOpacity(depth, visibleDepth, plantStands);
+            return a <= 0.0 ? 0 : Math.Max(1, (int)Math.Round(a * CoverLevels));
+        }
+
+        /// <summary>Depth per redraw step of the cover's relief above burial depth (finding N2 of the Moving Dunes 0.2.5
+        /// review, 2026-12-19). The cover's opacity is whole at burial depth, so CoverLevel stops there; but the relief
+        /// shade (RM_AshCoverLook.ReliefShade) reads the depth beyond it, and a drifted bank 1.4 deep must be redrawn as
+        /// it grows. A tenth of a depth is a fifth of the shade's ramp (RM_AshCoverLook.ReliefFullDrop): coarse enough that
+        /// a map-wide fall above burial depth redraws a cell about once per 0.1 of fallen ash (the danger CoverLevels names).</summary>
+        public const double ReliefDepthStep = 0.1;
+        /// <summary>The most relief steps a cell keeps (fits a byte; depth 0.35 + 250 * 0.1 is far beyond any ash).</summary>
+        public const int ReliefStepsMost = 250;
+
+        /// <summary>The relief redraw step of a cell: 0 at burial depth and below (CoverLevel alone decides there), then one
+        /// more for each ReliefDepthStep of depth above it. Separate from CoverLevel, so what reads the cover step
+        /// (CoverHidesClumps, RM_AshShow.Cover / ClumpsHidden) sees exactly what it saw before.</summary>
+        public static int ReliefStep(double depth)
+        {
+            if (!(depth > BuryDepth)) return 0;
+            return Math.Min(ReliefStepsMost, 1 + (int)Math.Floor((depth - BuryDepth) / ReliefDepthStep));
+        }
+
         /// <summary>A plant under this much growth is very small (a seedling: less than a quarter grown, as a player reads it).</summary>
         public const double VerySmallGrowth = 0.25;
+        /// <summary>How many times its show-through depth of ash a grown plant stands through before it hides.</summary>
+        public const double GrownHideFactor = 6.0;
 
         /// <summary>Whether ash of `depth` hides a plant (plan.md: ordinary ash leaves grass visible, hides very small plants;
         /// deep ash hides low plants). A plant with a vanilla show-through depth (ThingDef.hideAtSnowOrSandDepth below 1:
@@ -299,7 +367,12 @@ namespace RimMandrake.Ignition
             if (tree) return false;
             // a very small sown plant (a seedling) hides under visible ash whatever show-through depth another mod gave it
             if (sown && growth < VerySmallGrowth && depth >= visibleDepth) return true;
-            if (vanillaHideDepth < 1.0) return depth > vanillaHideDepth;
+            // A grown plant stands up through the ash: it hides only under GrownHideFactor times its show-through depth.
+            // Danger it guards (Pyrelands review 020, F6; bar 2 "after ash falls, standing grass shows under the ash"):
+            // the depth has no ceiling, one ash fall adds 1.0, and at the bare show-through depth (grass 0.65-0.80) a
+            // week of weather hid every grown grass on the map, which then read grey and bare. The show-through depth
+            // still hides the very small.
+            if (vanillaHideDepth < 1.0) return depth > (growth < VerySmallGrowth ? vanillaHideDepth : vanillaHideDepth * GrownHideFactor);
             return growth < VerySmallGrowth && depth >= visibleDepth;
         }
 

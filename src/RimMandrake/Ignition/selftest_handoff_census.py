@@ -419,6 +419,21 @@ IGN_SITES = {
         ("blast soot on walls, doors, furniture and floors", "the blast soot's one coat"),
     ("paint", "Source/Game/Soot.cs", "RM_IgnitionMapComponent", "TickSoot"):
         (None, "weathered soot gives the original paint back (RM_SootBook restore), no second coat"),
+    ("paint", "Source/Game/FireKindDraw.cs", "RM_FireKindDraw", "Flame"):
+        (None, "fades one flame frame into the next (a MaterialPropertyBlock on the flame's own mesh), no soot"),
+    ("smoke", "Source/Game/FireKindDraw.cs", "RM_FireKindDraw", "Throw"):
+        (None, "a flame's own puff in place of RimWorld's Fire.SpawnSmokeParticles, which its prefix suppresses"),
+    ("smoke", "Source/Game/ViolentFire.cs", "RM_IgnitionMapComponent", "TickViolentLook"):
+        (None, "the dark flecks rolling in a violent liquid flame's tongues, part of that flame's own smoke"),
+}
+# The 0.2.0 flame sites are let off only for the calls they had when they were named, and only while the code that makes
+# them no second producer is in the file: site -> (most calls, text the file must hold)
+IGN_SITE_LIMITS = {
+    ("paint", "Source/Game/FireKindDraw.cs", "RM_FireKindDraw", "Flame"): (1, r"\bMaterialPropertyBlock\s+fade\b[\s\S]*\bfade\.SetColor\("),
+    ("smoke", "Source/Game/FireKindDraw.cs", "RM_FireKindDraw", "Throw"):
+        (1, r"typeof\(Fire\), \"SpawnSmokeParticles\"\)[\s\S]*=\s*RM_FireKindDraw\.Throw\([^;]*;\s*return false;"),
+    # the null check and the throw
+    ("smoke", "Source/Game/ViolentFire.cs", "RM_IgnitionMapComponent", "TickViolentLook"): (2, r"\bviolentCells\b"),
 }
 IGN_APIS = {"smoke": IGN_SMOKE_API, "paint": PAINT}
 IGN_BLAST_READ = r"\bBlastNotice\b|\bSubmitBlast\b|\bBlastCell\b|" + EXPLOSION_READ
@@ -477,11 +492,15 @@ def _ignition_extra(ign: Path) -> dict[str, list[str]]:
             found.setdefault("lung condition from smoke", []).append(
                 "%s gives %s" % (rel, re.search(IGN_LUNG_GIVEN, code).group(0)))
         blocks = None
+        used: dict[tuple, int] = {}
         for api, pattern in IGN_APIS.items():
             for m in re.finditer(pattern, code):
                 blocks = blocks if blocks is not None else _blocks(code)
                 cls, meth, mo, mc = _site(blocks, m.start())
-                if (api, rel, cls, meth) in IGN_SITES:
+                site = (api, rel, cls, meth)
+                used[site] = used.get(site, 0) + 1
+                most, holds = IGN_SITE_LIMITS.get(site, (None, ""))
+                if site in IGN_SITES and (most is None or used[site] <= most and re.search(holds, code)):
                     continue
                 where = "%s %s.%s: %s" % (rel, cls or "?", meth or "?", m.group(0))
                 if api == "paint":

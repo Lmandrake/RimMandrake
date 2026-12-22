@@ -29,7 +29,8 @@ namespace RimMandrake.Ignition
         bool ReadPlant(int i, out double hideDepth, out bool tree, out double growth, out bool sown);
         /// <summary>Refresh a standing plant when its visibility or dusted appearance changes.</summary>
         void HideChanged(int i);
-        /// <summary>The ash cover's step on cell i changed (RM_AshKernel.CoverLevel): redraw the cover there; when
+        /// <summary>The ash cover's step on cell i changed (RM_AshKernel.CoverLevel, or above burial depth its relief step,
+        /// RM_AshKernel.ReliefStep): redraw the cover there and wherever its relief shade reaches (two cells); when
         /// clumpsFlip, the cover now hides (or no longer hides) the cell's clumps (RM_AshKernel.CoverHidesClumps): redraw
         /// the cell's things too.</summary>
         void CoverChanged(int i, bool clumpsFlip);
@@ -44,12 +45,13 @@ namespace RimMandrake.Ignition
         public const int RefreshVisits = 16;
 
         private const byte PlantUnread = 0, PlantNone = 1, PlantHere = 2, PlantUnreadAfterLoad = 3;
-        private const byte BitSmall = 1, BitSown = 2;
+        private const byte BitSmall = 1, BitSown = 2, BitStands = 4;
 
         private readonly int n;
         private readonly double visible;
         private readonly byte[] drawn;
         private readonly byte[] cover;
+        private readonly byte[] relief;
         private readonly bool[] deepAsh;
         private readonly byte[] plant;
         private readonly byte[] plantBits;
@@ -64,6 +66,7 @@ namespace RimMandrake.Ignition
             visible = visibleDepth;
             drawn = new byte[cells];
             cover = new byte[cells];
+            relief = new byte[cells];
             deepAsh = new bool[cells];
             plant = new byte[cells];
             plantBits = new byte[cells];
@@ -77,6 +80,12 @@ namespace RimMandrake.Ignition
         public int Cover(int i) => cover[i];
         /// <summary>Whether the cover drawn on cell i hides its ash clumps (RM_AshKernel.CoverHidesClumps).</summary>
         public bool ClumpsHidden(int i) => RM_AshKernel.CoverHidesClumps(cover[i]);
+        /// <summary>Whether a plant stands drawn on cell i as the book last saw it (not hidden by the ash, not a tree): the
+        /// cover under it is thinned (RM_AshKernel.CoverOverPlantOpacity).</summary>
+        public bool PlantStands(int i) => (plantBits[i] & BitStands) != 0;
+        /// <summary>The relief step the book last drew on cell i (0: at burial depth or less; RM_AshKernel.ReliefStep).
+        /// Only the cover's redraw reads it; the clumps, burial, path cost and plants never do.</summary>
+        public int Relief(int i) => relief[i];
 
         /// <summary>After a load: the ash drawn is the ash the depth draws; every plant is unread, so the first visit of each
         /// ash cell reads its plant and sets its filth to the depth.</summary>
@@ -86,8 +95,10 @@ namespace RimMandrake.Ignition
             {
                 drawn[i] = (byte)RM_AshKernel.FilthThickness(depth[i], visible);
                 cover[i] = (byte)RM_AshKernel.CoverLevel(depth[i], visible);   // a load draws every section from the depth
+                relief[i] = (byte)RM_AshKernel.ReliefStep(depth[i]);
                 deepAsh[i] = depth[i] >= (float)RM_AshKernel.BuryDepth;
                 plant[i] = drawn[i] > 0 ? PlantUnreadAfterLoad : PlantUnread;
+                plantBits[i] = 0;   // unread: whole cover until the first visit reads the plant and thins it
             }
         }
 
@@ -115,12 +126,25 @@ namespace RimMandrake.Ignition
             int want = RM_AshKernel.FilthThickness(d, visible);
             if (want != had || (refresh && want > 0)) DrawFilth(i, had, want, loaded, w);
 
-            // the grey cover follows the depth alone, never the clumps: a pawn cleaning the clumps leaves it as it is
-            int level = RM_AshKernel.CoverLevel(d, visible);
-            if (level != cover[i])
+            if (refresh && d > 0f) ReadPlant(i, w);   // no ash hides no plant: a bare cell's plant is read when ash comes
+            bool hide = d > 0f && plant[i] == PlantHere
+                        && RM_AshKernel.HidesPlant(d, plantHide[i], false, (plantBits[i] & BitSmall) != 0 ? 0.0 : 1.0, visible,
+                                                   (plantBits[i] & BitSown) != 0);
+            // a plant drawn on the cell thins the cover under it (RM_AshKernel.CoverOverPlantOpacity); the layer reads
+            // PlantStands, so a change of it is a change of the cover step and marks the section like a change of depth
+            bool stands = d > 0f && plant[i] == PlantHere && !hide;
+            plantBits[i] = (byte)(stands ? plantBits[i] | BitStands : plantBits[i] & ~BitStands);
+
+            // the grey cover follows the depth and the standing plant, never the clumps: a pawn cleaning the clumps leaves it
+            // above burial depth the opacity is whole, but the relief shade still reads the depth (finding N2, Moving
+            // Dunes 0.2.5 review): its coarse step redraws the cover too, and never touches the cover step itself
+            int level = RM_AshKernel.CoverLevel(d, visible, stands);
+            int rel = RM_AshKernel.ReliefStep(d);
+            if (level != cover[i] || rel != relief[i])
             {
                 bool flip = RM_AshKernel.CoverHidesClumps(level) != RM_AshKernel.CoverHidesClumps(cover[i]);
                 cover[i] = (byte)level;
+                relief[i] = (byte)rel;
                 w.CoverChanged(i, flip);
             }
 
@@ -130,11 +154,6 @@ namespace RimMandrake.Ignition
                 pathCost[i] = cost;
                 w.PathCostChanged(i);
             }
-
-            if (refresh && d > 0f) ReadPlant(i, w);   // no ash hides no plant: a bare cell's plant is read when ash comes
-            bool hide = d > 0f && plant[i] == PlantHere
-                        && RM_AshKernel.HidesPlant(d, plantHide[i], false, (plantBits[i] & BitSmall) != 0 ? 0.0 : 1.0, visible,
-                                                   (plantBits[i] & BitSown) != 0);
             // A plant can change its dusted sprite within a single cover opacity step.
             bool deep = d >= (float)RM_AshKernel.BuryDepth;
             if (hide != hides[i] || deep != deepAsh[i])

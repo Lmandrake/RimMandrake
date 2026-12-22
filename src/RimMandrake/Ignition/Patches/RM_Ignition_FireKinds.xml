@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 0.2.0, kinds of fire: the base game's things whose own properties do not say what fire they make. Easy to change: one
+       list a kind. Any other mod says it on its own defs with the same li (RM_IgnitionBurnsAs), guarded MayRequire. -->
+  <!-- exotic technology: antigrain, reactors, gravtech, archotech and psychic things -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Shell_AntigrainWarhead" or defName="Ship_Reactor" or defName="Ship_ComputerCore" or defName="GravEngine"
+      or defName="GravlitePanel" or defName="PowerfocusChip" or defName="PsychicEmanator" or defName="PsychicAmplifier" or defName="AIPersonaCore"
+      or defName="TechprofSubpersonaCore" or defName="MechSerumHealer" or defName="MechSerumResurrector" or defName="VanometricPowerCell"
+      or defName="InfiniteChemreactor" or defName="PsychicAnimalPulser" or defName="PsychicSoothePulser" or defName="OrbitalTargeterBombardment"
+      or defName="OrbitalTargeterPowerBeam" or defName="NanostructuringChip" or defName="SignalChip" or defName="Apparel_PsychicShockLance"
+      or defName="Apparel_PsychicInsanityLance"]</xpath>
+    <value><li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Exotic</kind></li></value>
+  </Operation>
+  <!-- oil: the smear a machine leaves -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Filth_OilSmear"]</xpath>
+    <value><li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Oil</kind><spill>true</spill><soaks>false</soaks></li></value>
+  </Operation>
+  <!-- chemfuel: the old barrels, canisters and trucks -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="AncientChemfuelCanister" or defName="AncientChembarrel" or defName="AncientChembarrelPallet" or defName="AncientChemtruck" or defName="AncientTableStoveFueled" or defName="AncientTableSmithingFueled" or defName="Filth_ChemfuelStain"]</xpath>
+    <value><li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Chemfuel</kind></li></value>
+  </Operation>
+  <!-- strange: the boomshroom -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Boomshroom"]</xpath>
+    <value><li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Strange</kind></li></value>
+  </Operation>
+  <!-- electrical: dead machines, which draw no power -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="CryptosleepCasket" or defName="AncientCryptosleepCasket" or defName="AncientCryptosleepPod" or defName="AncientBandNode" or defName="AncientBasicRecharger" or defName="AncientStandardRecharger" or defName="AncientCommsConsole" or defName="AncientDisplayBank" or defName="AncientEmergencyLight_Blue" or defName="AncientEmergencyLight_Green" or defName="AncientEmergencyLight_Red" or defName="AncientEquipmentBlocks" or defName="AncientGenerator" or defName="AncientLamp" or defName="AncientLargeMechGestator" or defName="AncientMachine" or defName="AncientMechGestator" or defName="AncientMechGestatorTank" or defName="AncientOperatingTable" or defName="AncientStorageCylinder" or defName="AncientSystemRack" or defName="AncientTableDrugLab" or defName="AncientTableMachining" or defName="AncientTableSmithingElectric" or defName="AncientTableStoveElectric" or defName="AncientTableTailorElectric" or defName="AncientToxifierGenerator" or defName="AncientTransportPod" or defName="AncientUplink" or defName="BroadshieldProjector" or defName="GravshipHull" or defName="MalfunctioningTransportPod" or defName="MechanoidDropPod" or defName="RM_IgnitionFirefoamSprayer"]</xpath>
+    <value><li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Electrical</kind></li></value>
+  </Operation>
+  <!-- flesh: what grows of flesh and of insects -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Fleshbulb" or defName="Fleshmass" or defName="Fleshmass_Active" or defName="FleshmassSpitter" or defName="FleshSack" or defName="NerveBundle" or defName="Hive" or defName="GlowPod" or defName="EggSac"]</xpath>
+    <value><li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Flesh</kind></li></value>
+  </Operation>
+  <!-- flesh: living ground -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/TerrainDef[defName="Flesh" or defName="InsectSludge"]</xpath>
+    <value><li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Flesh</kind></li></value>
+  </Operation>
+</Patch>

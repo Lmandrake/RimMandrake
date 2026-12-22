@@ -34,8 +34,8 @@ BLAST = "RM_BlastKernel.cs"
 PLANTS = [
     ("P_ALPHA", "public const double FlightSightAlpha = 0.5;", "public const double FlightSightAlpha = 0.95;",
      "blast_show/does_not_hide_what_flies"),
-    ("P_LIFE", "BaseSeconds = 12.0, BaseRadius = 4.0, MinSeconds = 6.0, MaxSeconds = 40.0;",
-     "BaseSeconds = 1200.0, BaseRadius = 4.0, MinSeconds = 6.0, MaxSeconds = 4000.0;",
+    ("P_LIFE", "BaseSeconds = 9.0, BaseRadius = 4.0, MinSeconds = 5.0, MaxSeconds = 30.0;",
+     "BaseSeconds = 1200.0, BaseRadius = 4.0, MinSeconds = 5.0, MaxSeconds = 4000.0;",
      "blast_show/gone_in_a_while"),
 ]
 

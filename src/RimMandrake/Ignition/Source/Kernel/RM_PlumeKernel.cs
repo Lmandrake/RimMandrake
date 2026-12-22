@@ -61,6 +61,18 @@ namespace RimMandrake.Ignition
 
         public List<SmokePuff> Puffs { get; private set; } = new List<SmokePuff>();
 
+        /// <summary>Optional shortcut for the wall test (fire cost, 2026-12-18): true when no air-blocking cell lies in
+        /// the rectangle spanned by two cells, so no line between them can cross one and WallBetween need not walk it.
+        /// It must answer false when it cannot tell (a corner off the map). Null: every pair is walked.</summary>
+        public Func<int, int, int, int, bool> ClearBetween;
+
+        private bool Walled(SmokePuff p, Cell2 cell, Func<Cell2, bool> blocksAir)
+        {
+            if (ClearBetween != null && ClearBetween((int)Math.Round(p.X, MidpointRounding.ToEven), (int)Math.Round(p.Y, MidpointRounding.ToEven), cell.X, cell.Y))
+                return false;
+            return WallBetween(p.X, p.Y, cell, blocksAir);
+        }
+
         private struct PuffView
         {
             public SmokePuff Puff;
@@ -71,40 +83,79 @@ namespace RimMandrake.Ignition
 
         private readonly Dictionary<Cell2, List<PuffView>> _bins = new Dictionary<Cell2, List<PuffView>>();
 
+        // Reused between steps so a step allocates nothing once warm (fire cost, 2026-12-18: thousands of fires made
+        // ~11 MB of garbage per air step). Main thread only: the parallel field write reads _bins and Puffs, never these.
+        private readonly List<List<PuffView>> _spareViewLists = new List<List<PuffView>>();
+        private readonly List<SmokePuff> _sparePuffs = new List<SmokePuff>();
+        private readonly List<KeyValuePair<SmokePuff, double>> _withdrawScratch = new List<KeyValuePair<SmokePuff, double>>();
+        private readonly Dictionary<Cell2, int> _emitIndex = new Dictionary<Cell2, int>();
+        private EmitAcc[] _emitAccs = new EmitAcc[64];
+        private readonly Dictionary<MergeKey, int> _mergeIndex = new Dictionary<MergeKey, int>();
+        private MergeAcc[] _mergeAccs = new MergeAcc[64];
+
+        /// <summary>A puff with these fields: a dead one reused if any (none of them is referenced once it has left Puffs),
+        /// else a new one.</summary>
+        private SmokePuff NewPuff(double x, double y, double mass, double variance, double age, SmokeMaterialKind material, double rise)
+        {
+            int n = _sparePuffs.Count;
+            if (n == 0) return new SmokePuff(x, y, mass, variance, age, material, rise);
+            SmokePuff p = _sparePuffs[n - 1];
+            _sparePuffs.RemoveAt(n - 1);
+            p.X = x; p.Y = y; p.Mass = mass; p.Variance = variance; p.Age = age; p.Material = material; p.Rise = rise;
+            return p;
+        }
+
+        private static void Grow<T>(ref T[] array, int count)
+        {
+            if (count < array.Length) return;
+            var bigger = new T[array.Length * 2];
+            Array.Copy(array, bigger, array.Length);
+            array = bigger;
+        }
+
         /// <summary>Exact port of sim/gas.py::sources: a burning wall emits equally into passable 4-neighbors.</summary>
         public static List<SmokeEmission> ExpandWallEmissions(IIgnitionMap map, IEnumerable<SmokeEmission> rawEmitters)
         {
             var result = new List<SmokeEmission>();
-            foreach (SmokeEmission em in rawEmitters)
-            {
-                if (map.BlocksAir(em.Cell))
-                {
-                    Cell2[] candidates =
-                    {
-                        new Cell2(em.Cell.X - 1, em.Cell.Y),
-                        new Cell2(em.Cell.X + 1, em.Cell.Y),
-                        new Cell2(em.Cell.X, em.Cell.Y - 1),
-                        new Cell2(em.Cell.X, em.Cell.Y + 1),
-                    };
-                    var open = new List<Cell2>(4);
-                    for (int i = 0; i < candidates.Length; i++)
-                    {
-                        if (map.InBounds(candidates[i]) && !map.BlocksAir(candidates[i]))
-                            open.Add(candidates[i]);
-                    }
-                    if (open.Count > 0)
-                    {
-                        double share = em.Amount / open.Count;
-                        for (int i = 0; i < open.Count; i++)
-                            result.Add(new SmokeEmission(open[i], share, em.Material, em.Rise));
-                    }
-                }
-                else
-                {
-                    result.Add(em);
-                }
-            }
+            ExpandWallEmissions(map, rawEmitters, result);
             return result;
+        }
+
+        /// <summary>ExpandWallEmissions into a caller's list (appended; the list is not cleared).</summary>
+        public static void ExpandWallEmissions(IIgnitionMap map, IEnumerable<SmokeEmission> rawEmitters, List<SmokeEmission> result)
+        {
+            if (rawEmitters is IReadOnlyList<SmokeEmission> list)
+            {
+                // indexed: a foreach over the interface would box its enumerator
+                for (int i = 0; i < list.Count; i++) ExpandOne(map, list[i], result);
+                return;
+            }
+            foreach (SmokeEmission em in rawEmitters) ExpandOne(map, em, result);
+        }
+
+        private static void ExpandOne(IIgnitionMap map, SmokeEmission em, List<SmokeEmission> result)
+        {
+            if (!map.BlocksAir(em.Cell))
+            {
+                result.Add(em);
+                return;
+            }
+            // the passable 4-neighbours in the order -x, +x, -y, +y
+            var c0 = new Cell2(em.Cell.X - 1, em.Cell.Y);
+            var c1 = new Cell2(em.Cell.X + 1, em.Cell.Y);
+            var c2 = new Cell2(em.Cell.X, em.Cell.Y - 1);
+            var c3 = new Cell2(em.Cell.X, em.Cell.Y + 1);
+            bool o0 = map.InBounds(c0) && !map.BlocksAir(c0);
+            bool o1 = map.InBounds(c1) && !map.BlocksAir(c1);
+            bool o2 = map.InBounds(c2) && !map.BlocksAir(c2);
+            bool o3 = map.InBounds(c3) && !map.BlocksAir(c3);
+            int open = (o0 ? 1 : 0) + (o1 ? 1 : 0) + (o2 ? 1 : 0) + (o3 ? 1 : 0);
+            if (open == 0) return;
+            double share = em.Amount / open;
+            if (o0) result.Add(new SmokeEmission(c0, share, em.Material, em.Rise));
+            if (o1) result.Add(new SmokeEmission(c1, share, em.Material, em.Rise));
+            if (o2) result.Add(new SmokeEmission(c2, share, em.Material, em.Rise));
+            if (o3) result.Add(new SmokeEmission(c3, share, em.Material, em.Rise));
         }
 
         /// <summary>Whether the line from (x, y) to the target crosses a blocking cell other than its endpoints.
@@ -163,7 +214,7 @@ namespace RimMandrake.Ignition
                 double dy = cell.Y - v.Puff.Y;
                 double distSq = dx * dx + dy * dy;
                 if (distSq > v.Limit) continue;
-                if (blocksAir != null && WallBetween(v.Puff.X, v.Puff.Y, cell, blocksAir)) continue;
+                if (blocksAir != null && Walled(v.Puff, cell, blocksAir)) continue;
                 double c = v.Puff.Mass * v.Factor * Math.Exp(-distSq * v.Inverse);
                 result += c;
                 if (!any || c > best)
@@ -178,6 +229,11 @@ namespace RimMandrake.Ignition
 
         public void RebuildIndex()
         {
+            foreach (List<PuffView> old in _bins.Values)
+            {
+                old.Clear();
+                _spareViewLists.Add(old);
+            }
             _bins.Clear();
             for (int i = 0; i < Puffs.Count; i++)
             {
@@ -203,7 +259,16 @@ namespace RimMandrake.Ignition
                         var key = new Cell2(bx, by);
                         if (!_bins.TryGetValue(key, out List<PuffView> list))
                         {
-                            list = new List<PuffView>();
+                            int spare = _spareViewLists.Count;
+                            if (spare > 0)
+                            {
+                                list = _spareViewLists[spare - 1];
+                                _spareViewLists.RemoveAt(spare - 1);
+                            }
+                            else
+                            {
+                                list = new List<PuffView>();
+                            }
                             _bins[key] = list;
                         }
                         list.Add(view);
@@ -220,7 +285,8 @@ namespace RimMandrake.Ignition
             if (!_bins.TryGetValue(binKey, out List<PuffView> views))
                 return 0.0;
 
-            var weighted = new List<KeyValuePair<SmokePuff, double>>();
+            List<KeyValuePair<SmokePuff, double>> weighted = _withdrawScratch;
+            weighted.Clear();
             double total = 0.0;
             for (int i = 0; i < views.Count; i++)
             {
@@ -230,7 +296,7 @@ namespace RimMandrake.Ignition
                 double distSq = dx * dx + dy * dy;
                 if (distSq <= v.Limit && v.Puff.Mass > 0.0)
                 {
-                    if (blocksAir != null && WallBetween(v.Puff.X, v.Puff.Y, cell, blocksAir)) continue;
+                    if (blocksAir != null && Walled(v.Puff, cell, blocksAir)) continue;
                     double w = v.Puff.Mass * v.Factor * Math.Exp(-distSq * v.Inverse);
                     weighted.Add(new KeyValuePair<SmokePuff, double>(v.Puff, w));
                     total += w;
@@ -247,6 +313,7 @@ namespace RimMandrake.Ignition
                 puff.Mass -= amount;
                 removed += amount;
             }
+            weighted.Clear();
             return removed;
         }
 
@@ -261,7 +328,7 @@ namespace RimMandrake.Ignition
             public override int GetHashCode() => unchecked(((X * 397) ^ Y) * 397 ^ AgeBucket);
         }
 
-        private sealed class MergeAcc
+        private struct MergeAcc
         {
             public double Mass;
             public double SumX;
@@ -279,7 +346,10 @@ namespace RimMandrake.Ignition
             int stride = 4;
             while (Puffs.Count > PuffBudget)
             {
-                var clusters = new Dictionary<MergeKey, MergeAcc>();
+                // clusters in first-seen order (the order the port's dictionary enumerated them in)
+                Dictionary<MergeKey, int> clusters = _mergeIndex;
+                clusters.Clear();
+                int count = 0;
                 for (int i = 0; i < Puffs.Count; i++)
                 {
                     SmokePuff p = Puffs[i];
@@ -289,11 +359,14 @@ namespace RimMandrake.Ignition
                         Y = (int)Math.Floor(p.Y / stride),
                         AgeBucket = (int)Math.Floor(p.Age / stride),
                     };
-                    if (!clusters.TryGetValue(key, out MergeAcc acc))
+                    if (!clusters.TryGetValue(key, out int slot))
                     {
-                        acc = new MergeAcc();
-                        clusters[key] = acc;
+                        Grow(ref _mergeAccs, count);
+                        slot = count++;
+                        _mergeAccs[slot] = default(MergeAcc);
+                        clusters[key] = slot;
                     }
+                    ref MergeAcc acc = ref _mergeAccs[slot];
                     acc.Mass += p.Mass;
                     acc.SumX += p.Mass * p.X;
                     acc.SumY += p.Mass * p.Y;
@@ -307,22 +380,28 @@ namespace RimMandrake.Ignition
                     }
                 }
 
-                var next = new List<SmokePuff>(clusters.Count);
-                foreach (MergeAcc acc in clusters.Values)
+                // the merged puffs overwrite the list's first slots in place (there are never more clusters than puffs)
+                int w = 0;
+                for (int c = 0; c < count; c++)
                 {
+                    ref MergeAcc acc = ref _mergeAccs[c];
                     if (acc.Mass <= 0.0) continue;
                     double x = acc.SumX / acc.Mass;
                     double y = acc.SumY / acc.Mass;
                     double age = acc.SumAge / acc.Mass;
                     double variance = Math.Max(0.72, acc.Moment / acc.Mass - (x * x + y * y) * 0.5 - SpreadGrowth(age));
-                    next.Add(new SmokePuff(x, y, acc.Mass, variance, age, acc.DominantMaterial, acc.SumRise / acc.Mass));
+                    SmokePuff m = Puffs[w++];
+                    m.X = x; m.Y = y; m.Mass = acc.Mass; m.Variance = variance; m.Age = age;
+                    m.Material = acc.DominantMaterial; m.Rise = acc.SumRise / acc.Mass;
                 }
-                Puffs = next;
+                for (int i = w; i < Puffs.Count; i++) _sparePuffs.Add(Puffs[i]);
+                Puffs.RemoveRange(w, Puffs.Count - w);
+                clusters.Clear();
                 stride *= 2;
             }
         }
 
-        private sealed class EmitAcc
+        private struct EmitAcc
         {
             public double Mass;
             public double SumX;
@@ -355,10 +434,12 @@ namespace RimMandrake.Ignition
             double distance = 0.36 * wind.Strength;
             // switched off: the residual clears visibly fast (plan.md §Settings: "lets its residual effect clear")
             double keep = smokeOn ? 0.946 : 0.70;
-            var remaining = new List<SmokePuff>(Puffs.Count);
-            for (int i = 0; i < Puffs.Count; i++)
+            // survivors are compacted to the front of Puffs in order; the dead are kept for reuse
+            List<SmokePuff> puffs = Puffs;
+            int kept = 0;
+            for (int i = 0; i < puffs.Count; i++)
             {
-                SmokePuff puff = Puffs[i];
+                SmokePuff puff = puffs[i];
                 if (localWind != null)
                 {
                     // the one local vector at the puff (weather plus fire inflow and fans), never a separate drift
@@ -389,23 +470,31 @@ namespace RimMandrake.Ignition
                 puff.Mass *= keep;
                 puff.Age += 1.0;
                 if (puff.Age < LifetimeSteps && puff.Mass >= 0.008 && PeakDensity(puff) >= DiluteFloor)
-                    remaining.Add(puff);
+                    puffs[kept++] = puff;
+                else
+                    _sparePuffs.Add(puff);
             }
-            Puffs = remaining;
+            puffs.RemoveRange(kept, puffs.Count - kept);
 
             if (smokeOn && outsideEmissions != null && outsideEmissions.Count > 0)
             {
-                var clusters = new Dictionary<Cell2, EmitAcc>();
+                // clusters in first-seen order (the order the port's dictionary enumerated them in)
+                Dictionary<Cell2, int> clusters = _emitIndex;
+                clusters.Clear();
+                int count = 0;
                 for (int i = 0; i < outsideEmissions.Count; i++)
                 {
                     SmokeEmission em = outsideEmissions[i];
                     if (em.Amount <= 0.0) continue;
                     var key = new Cell2(IgnitionMath.FloorDiv(em.Cell.X, ClusterSize), IgnitionMath.FloorDiv(em.Cell.Y, ClusterSize));
-                    if (!clusters.TryGetValue(key, out EmitAcc acc))
+                    if (!clusters.TryGetValue(key, out int slot))
                     {
-                        acc = new EmitAcc();
-                        clusters[key] = acc;
+                        Grow(ref _emitAccs, count);
+                        slot = count++;
+                        _emitAccs[slot] = default(EmitAcc);
+                        clusters[key] = slot;
                     }
+                    ref EmitAcc acc = ref _emitAccs[slot];
                     acc.Mass += em.Amount;
                     acc.SumX += em.Cell.X * em.Amount;
                     acc.SumY += em.Cell.Y * em.Amount;
@@ -419,8 +508,9 @@ namespace RimMandrake.Ignition
                 }
 
                 int segments = Math.Max(1, (int)Math.Ceiling(distance / 2.5));
-                foreach (EmitAcc acc in clusters.Values)
+                for (int c = 0; c < count; c++)
                 {
+                    ref EmitAcc acc = ref _emitAccs[c];
                     if (acc.Mass <= 0.0) continue;
                     double x = acc.SumX / acc.Mass;
                     double y = acc.SumY / acc.Mass;
@@ -428,7 +518,7 @@ namespace RimMandrake.Ignition
                     for (int s = 0; s < segments; s++)
                     {
                         double along = s * distance / segments;
-                        Puffs.Add(new SmokePuff(
+                        Puffs.Add(NewPuff(
                             x + along * wv.X,
                             y + along * wv.Y,
                             acc.Mass / segments,
@@ -438,6 +528,7 @@ namespace RimMandrake.Ignition
                             acc.SumRise / acc.Mass));
                     }
                 }
+                clusters.Clear();
             }
 
             MergePuffs();

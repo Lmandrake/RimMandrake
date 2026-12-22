@@ -128,6 +128,11 @@ namespace RimMandrake.Ignition
         private long _nextSerial;
         /// <summary>Serials launched or added and not yet decided Rise or Lands (Classify empties it each Step).</summary>
         private readonly List<long> _unclassified = new List<long>();
+        /// <summary>Step's copy of the flight serials it moves (reused: Step is not re-entrant).</summary>
+        private readonly List<long> _serialScratch = new List<long>();
+        /// <summary>The tick a landing lights at, read by the cached onIgnited delegate (set just before each Light).</summary>
+        private int _landingTick;
+        private Action<Cell2, BurnRecord> _registerLandingSource;
 
         private struct ArrivalEntry
         {
@@ -427,9 +432,12 @@ namespace RimMandrake.Ignition
             // that meets the surface flow (a flight the column lofted rides above it for the rest: sc_embers heat_changes_reach).
             if (localWind != null && Flights.Count > 0)
             {
-                var serials = new List<long>(Flights.Keys);
-                foreach (long serial in serials)
+                List<long> serials = _serialScratch;
+                serials.Clear();
+                serials.AddRange(Flights.Keys);
+                for (int si = 0; si < serials.Count; si++)
                 {
+                    long serial = serials[si];
                     EmberFlight f = Flights[serial];
                     if (f.Sheltered) continue;
                     EmberPosition at = PositionOf(f, currentTick);
@@ -467,6 +475,9 @@ namespace RimMandrake.Ignition
                         : IgnitionChance(flight.RemainingHeat, flam);
                     if (flight.Roll < chance)
                     {
+                        _landingTick = currentTick;
+                        if (_registerLandingSource == null)
+                            _registerLandingSource = (cell, burn) => RegisterFireSource(_landingTick, cell, burn);
                         lit = fireEdge.Light(
                             map,
                             target,
@@ -475,7 +486,7 @@ namespace RimMandrake.Ignition
                             0.1,
                             flight.Cause,
                             flight.ActorId,
-                            (cell, burn) => RegisterFireSource(currentTick, cell, burn));
+                            _registerLandingSource);
                         if (lit)
                             Spots.Add(target);
                     }

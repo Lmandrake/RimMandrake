@@ -85,7 +85,8 @@ namespace RimMandrake.Ignition
         }
 
         // ------------------------------------------------------------ state
-        private sealed class Smooth
+        // a struct held inline in its Ember (five per drawn ember): built once, then only read
+        private struct Smooth
         {
             private readonly double f0, f1, f2, p0, p1, p2, w0, w1, w2;
             public Smooth(DeterministicRng rng, double fmin, double fmax, int n = 3)
@@ -116,6 +117,26 @@ namespace RimMandrake.Ignition
             public Smooth Nx, Ny, Nh, Fl1, Fl2;
 
             public double End => Kind == EmberLookKind.Rise ? Life : Kind == EmberLookKind.Dud ? Life * DudAt : Life;
+
+            /// <summary>Back to the state `new Ember()` has (a pooled ember is reused only after this).</summary>
+            public void Reset()
+            {
+                Id = 0; Kind = default(EmberLookKind); Serial = -1; Birth = 0;
+                SrcX = 0; SrcY = 0; AirX = 0; AirY = 0; Life = 0; DudAt = 0; TargetX = 0; TargetY = 0;
+                Lift = 0; LiftT = 0; Wander = 0; KickX = 0; KickY = 0; OffX = 0; OffY = 0; Apex = 0; Base = 0; Size = 0;
+                Smoky = false;
+                Nx = default(Smooth); Ny = default(Smooth); Nh = default(Smooth); Fl1 = default(Smooth); Fl2 = default(Smooth);
+            }
+        }
+
+        /// <summary>Embers the frame dropped, kept for reuse (allocation clean-up: one object per drawn ember otherwise).
+        /// An ember enters only once nothing refers to it (out of _embers and _arcBySerial); capped so it never holds much.</summary>
+        private readonly Stack<Ember> _pool = new Stack<Ember>();
+        private const int PoolCap = 16384;
+
+        private void Recycle(Ember e)
+        {
+            if (_pool.Count < PoolCap) _pool.Push(e);
         }
 
         private struct Glow
@@ -130,6 +151,8 @@ namespace RimMandrake.Ignition
         private readonly List<Glow> _glows = new List<Glow>();
         private readonly List<Glow> _flares = new List<Glow>();
         private long _nextId = 1;
+        /// <summary>SeeFlight's cells at risk near an arc's end (reused: SeeFlight is not re-entrant).</summary>
+        private readonly List<Cell2> _nearScratch = new List<Cell2>(9);
 
         /// <summary>Counts since this show began: landing arcs, duds, and ground glows (one per touchdown).</summary>
         public int Arcs { get; private set; }
@@ -158,14 +181,15 @@ namespace RimMandrake.Ignition
 
         private Ember NewEmber(EmberLookKind kind, double birth, double sx, double sy, Vec2 air)
         {
-            var e = new Ember
-            {
-                Id = _nextId++, Kind = kind, Birth = birth, SrcX = sx, SrcY = sy, AirX = air.X, AirY = air.Y,
-                Nx = new Smooth(_rng, 0.8, 3.2), Ny = new Smooth(_rng, 0.8, 3.2), Nh = new Smooth(_rng, 1.0, 3.5),
-                Fl1 = new Smooth(_rng, 4.0, 9.0, 2), Fl2 = new Smooth(_rng, 9.0, 15.0, 2),
-                Base = _rng.Uniform(0.80, 1.0), Size = _rng.Uniform(0.85, 1.25), Smoky = _rng.NextDouble() < SmokyShare,
-                OffX = Normal(0.12), OffY = Normal(0.06),
-            };
+            Ember e;
+            if (_pool.Count > 0) { e = _pool.Pop(); e.Reset(); }
+            else e = new Ember();
+            // the same assignments, in the same order (and so the same draws), as the object initializer this replaced
+            e.Id = _nextId++; e.Kind = kind; e.Birth = birth; e.SrcX = sx; e.SrcY = sy; e.AirX = air.X; e.AirY = air.Y;
+            e.Nx = new Smooth(_rng, 0.8, 3.2); e.Ny = new Smooth(_rng, 0.8, 3.2); e.Nh = new Smooth(_rng, 1.0, 3.5);
+            e.Fl1 = new Smooth(_rng, 4.0, 9.0, 2); e.Fl2 = new Smooth(_rng, 9.0, 15.0, 2);
+            e.Base = _rng.Uniform(0.80, 1.0); e.Size = _rng.Uniform(0.85, 1.25); e.Smoky = _rng.NextDouble() < SmokyShare;
+            e.OffX = Normal(0.12); e.OffY = Normal(0.06);
             return e;
         }
 
@@ -209,6 +233,7 @@ namespace RimMandrake.Ignition
                     _embers.Add(e);
                     alive++;
                 }
+                else Recycle(e);
             }
             return alive;
         }
@@ -270,7 +295,8 @@ namespace RimMandrake.Ignition
 
             // the duds: toward a cell at risk near the arc's cell (its own when none other is)
             var endCell = new Cell2((int)Math.Round(end.X, MidpointRounding.ToEven), (int)Math.Round(end.Y, MidpointRounding.ToEven));
-            var near = new List<Cell2>(9);
+            List<Cell2> near = _nearScratch;
+            near.Clear();
             for (int dx = -1; dx <= 1; dx++)
                 for (int dy = -1; dy <= 1; dy++)
                 {
@@ -391,6 +417,15 @@ namespace RimMandrake.Ignition
         /// drawn).</summary>
         public void Frame(RM_EmberKernel kernel, double tick, List<EmberPiece> into)
         {
+            Frame(kernel, tick, into, double.NegativeInfinity, double.NegativeInfinity, double.PositiveInfinity, double.PositiveInfinity);
+        }
+
+        /// <summary>The same frame for a view: an ember, glow or flare whose place lies outside the given bounds (the
+        /// caller's view plus a margin wider than a trail) adds no pieces. Its life is kept as in the whole frame.</summary>
+        public void Frame(RM_EmberKernel kernel, double tick, List<EmberPiece> into, double minX, double minZ, double maxX, double maxZ)
+        {
+            _minX = minX; _minZ = minZ; _maxX = maxX; _maxZ = maxZ;
+            _inView = 0;
             int keep = 0;
             for (int i = 0; i < _embers.Count; i++)
             {
@@ -400,12 +435,15 @@ namespace RimMandrake.Ignition
                 if (gone)
                 {
                     if (e.Kind == EmberLookKind.Arc) _arcBySerial.Remove(e.Serial);
+                    // nothing refers to it now (out of _embers below, and out of _arcBySerial)
+                    Recycle(e);
                     continue;
                 }
                 _embers[keep++] = e;
                 if (age >= 0.0) Draw(e, kernel, age, into);
             }
             _embers.RemoveRange(keep, _embers.Count - keep);
+            InViewLast = _inView;
 
             keep = 0;
             for (int i = 0; i < _glows.Count; i++)
@@ -414,7 +452,7 @@ namespace RimMandrake.Ignition
                 double ga = (tick - gl.Birth) * SecondsPerTick;
                 if (ga > gl.Life) continue;
                 _glows[keep++] = gl;
-                if (ga < 0.0) continue;
+                if (ga < 0.0 || gl.X < minX || gl.X > maxX || gl.Y < minZ || gl.Y > maxZ) continue;
                 double q = ga / gl.Life;
                 double g = Math.Pow(1.0 - q, 1.5) * (1.0 + 0.6 * Math.Exp(-ga / 0.05));
                 into.Add(Round(EmberPieceKind.GroundHalo, gl.Id, gl.X, gl.Y, 3.2 * CellsPerPixel, 0.10 * g, HaloR, HaloG, HaloB));
@@ -431,11 +469,22 @@ namespace RimMandrake.Ignition
                 double dt = (tick - fl.Birth) * SecondsPerTick;
                 if (dt > fl.Life) continue;
                 _flares[keep++] = fl;
-                if (dt < 0.0) continue;
+                if (dt < 0.0 || fl.X < minX || fl.X > maxX || fl.Y < minZ || fl.Y > maxZ) continue;
                 into.Add(Round(EmberPieceKind.Flare, fl.Id, fl.X, fl.Y, 5.0 * CellsPerPixel * 1.6, 0.35 * Math.Exp(-dt / 0.12), HaloR, HaloG, HaloB));
             }
             _flares.RemoveRange(keep, _flares.Count - keep);
         }
+
+        /// <summary>Draw-side thinning for a view crowded with embers (the caller sets these from InViewLast; the
+        /// defaults draw everything): of 1,024 embers in view KeepOf1024 make pieces (chosen by id, so an ember is
+        /// drawn for its whole flight or not at all), and SkipSmoke leaves out the pale trails.</summary>
+        public int KeepOf1024 = 1024;
+        public bool SkipSmoke;
+        /// <summary>Flying embers inside the bounds of the last Frame, before any thinning.</summary>
+        public int InViewLast { get; private set; }
+        private int _inView;
+
+        private double _minX = double.NegativeInfinity, _minZ = double.NegativeInfinity, _maxX = double.PositiveInfinity, _maxZ = double.PositiveInfinity;
 
         private static EmberPiece Round(EmberPieceKind kind, long id, double x, double z, double sigma, double alpha, double r, double g, double b)
         {
@@ -448,9 +497,12 @@ namespace RimMandrake.Ignition
             if (g <= 0.0) return;
             if (!Pos(e, kernel, age, out double x, out double y, out double h)) return;
             double hx = x, hz = y + h * HeightToScreen;
+            if (hx < _minX || hx > _maxX || hz < _minZ || hz > _maxZ) return;
+            _inView++;
+            if (KeepOf1024 < 1024 && (((e.Id * 0x9E3779B1L) >> 9) & 1023) >= KeepOf1024) return;
 
             // the pale smoke trail: the path of the last SmokeSeconds, widening and fading behind (four segments)
-            if (e.Smoky)
+            if (e.Smoky && !SkipSmoke)
             {
                 double prevX = hx, prevZ = hz;
                 for (int k = 1; k <= 4; k++)

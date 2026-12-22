@@ -200,13 +200,24 @@ namespace RimMandrake.Ignition
         {
             if (show == null) return;
             pieces.Clear();
-            show.Frame(embers, tick, pieces);
-            if (pieces.Count == 0) return;
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(3);
+            // a piece is drawn only inside the view (below); an ember whose head lies more than a trail's length outside
+            // it makes no pieces at all (fire cost, 2026-12-18: 7 ms a frame for the whole map's embers at 3,600 fires)
+            // A long front in view flies many hundreds of embers at once, five to nine quads each: 5,900 quads a frame
+            // with 450 flames in view (review 021, N2, measured 2026-12-19). Past EmberTrailsMax in view the pale smoke
+            // trails are left out; past EmberMax only that many are drawn.
+            int crowd = RM_IgnitionProf.NoFix ? 0 : show.InViewLast;
+            show.SkipSmoke = crowd > EmberTrailsMax;
+            show.KeepOf1024 = crowd > EmberMax ? Mathf.Max(64, 1024 * EmberMax / crowd) : 1024;
+            if (RM_IgnitionProf.NoFix) show.Frame(embers, tick, pieces);
+            else show.Frame(embers, tick, pieces, view.minX - EmberCullMargin, view.minZ - EmberCullMargin, view.maxX + 1 + EmberCullMargin, view.maxZ + 1 + EmberCullMargin);
+            LastPieces = pieces.Count; LastDrawn = 0;
+            if (pieces.Count == 0) return;
             for (int n = 0; n < pieces.Count; n++)
             {
                 EmberPiece p = pieces[n];
                 if (p.Alpha <= 0.004 || !view.Contains(new IntVec3((int)p.X, 0, (int)p.Z))) continue;
+                LastDrawn++;
                 Material mat = MaterialFor(p);
                 float alt = Alt[(int)p.Kind];
                 Matrix4x4 m;
@@ -231,6 +242,10 @@ namespace RimMandrake.Ignition
         }
 
         private static readonly List<EmberPiece> pieces = new List<EmberPiece>();
+        /// <summary>Dev read-out: pieces made and pieces drawn in the last frame.</summary>
+        public static int LastPieces, LastDrawn;
+        private const double EmberCullMargin = 12.0;
+        public const int EmberTrailsMax = 400, EmberMax = 800;
 
         /// <summary>The fractional game tick of this frame: the whole tick plus the share of the next tick the tick manager
         /// has already run through in real time (TickManager.realTimeToTickThrough lies in (-time per tick, 0] after its

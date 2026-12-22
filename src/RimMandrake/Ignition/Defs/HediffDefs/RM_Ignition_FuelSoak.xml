@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 0.2.0: fuel splashed on a creature. While any is left, a fire on it burns as that fuel (RM_IgnitionBurnsAs); alight it
+       burns off in about 15 seconds, unlit it dries in two hours. Another mod's own soaked hediff can carry the same li. -->
+  <HediffDef Name="RM_IgnitionSoakBase" Abstract="True">
+    <hediffClass>RimMandrake.Ignition.RM_HediffFuelSoak</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+  <HediffDef ParentName="RM_IgnitionSoakBase">
+    <defName>RM_IgnitionSoakedChemfuel</defName>
+    <label>soaked in chemfuel</label>
+    <description>Chemfuel on skin and clothes. If it catches, it burns with a great roaring flame until the fuel is gone. Left alone it dries off within a few hours.</description>
+    <defaultLabelColor>(0.95, 0.62, 0.25)</defaultLabelColor>
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Chemfuel</kind></li>
+    </modExtensions>
+  </HediffDef>
+  <HediffDef ParentName="RM_IgnitionSoakBase">
+    <defName>RM_IgnitionSoakedOil</defName>
+    <label>covered in oil</label>
+    <description>Oil or tar on skin and clothes. If it catches, it burns slowly under thick black smoke until it is gone. Left alone it dries off within a few hours.</description>
+    <defaultLabelColor>(0.62, 0.42, 0.32)</defaultLabelColor>
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Oil</kind></li>
+    </modExtensions>
+  </HediffDef>
+  <HediffDef ParentName="RM_IgnitionSoakBase">
+    <defName>RM_IgnitionSoakedStrange</defName>
+    <label>spattered with strange fuel</label>
+    <description>A strange fuel on skin and clothes. If it catches, it burns green and unevenly until it is gone. Left alone it dries off within a few hours.</description>
+    <defaultLabelColor>(0.55, 0.9, 0.4)</defaultLabelColor>
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_IgnitionBurnsAs"><kind>Strange</kind></li>
+    </modExtensions>
+  </HediffDef>
+</Defs>

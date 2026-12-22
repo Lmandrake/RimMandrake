@@ -235,14 +235,14 @@ namespace RimMandrake.Ignition
         /// <summary>The fewest puffs of a column (Explosive Knockback 0.2.0's floor of 3).</summary>
         public const int MinPuffs = 3;
         /// <summary>The most puffs of one column (Explosive Knockback 0.2.0's cap of 30).</summary>
-        public const int MaxPuffs = 30;
+        public const int MaxPuffs = 12;   // 0.1.5 light smoke (the owner 2026-12-21: "only lightly"); was 30
         /// <summary>Grey of the root puff and of the palest (Explosive Knockback 0.2.0: Lerp(0.08, 0.42)).</summary>
-        public const double RootGrey = 0.08, TopGrey = 0.42;
+        public const double RootGrey = 0.28, TopGrey = 0.56;   // 0.08/0.42 was invisible on soil for one shell (seen live 2026-12-20); 0.1.5 a light grey haze
         /// <summary>Each puff's own scatter of grey and of heading (Explosive Knockback 0.2.0: +-0.03, +-12 degrees).</summary>
         public const double GreyJitter = 0.03, JitterDeg = 12.0;
         /// <summary>How long the column of an ordinary blast shows (Explosive Knockback 0.2.0: 12 s at power 1; here a
         /// radius-4 blast), growing with the square root of the radius, never past MaxSeconds.</summary>
-        public const double BaseSeconds = 12.0, BaseRadius = 4.0, MinSeconds = 6.0, MaxSeconds = 40.0;
+        public const double BaseSeconds = 9.0, BaseRadius = 4.0, MinSeconds = 5.0, MaxSeconds = 30.0;   // 0.1.5: was 12/6/40
         /// <summary>The upward roll and the most the wind leans it (screen units per second): a full wind adds as much
         /// sideways drift as the column's own rise, and its north-south part half as much, so it always rolls upward.</summary>
         public const double Rise = 0.5, Lean = 0.5;
@@ -255,6 +255,8 @@ namespace RimMandrake.Ignition
         /// RM_SmokePaint.MaxAlphaOf(Blast) holds it.</summary>
         public const double FlightSightAlpha = 0.5;
 
+        /// <summary>Light smoke (0.1.5, the owner at the Explosive Knockback 0.4.4 walk: "some smoke after a blast for sure,
+        /// though only lightly"): 3 x root of the radius (a shell's 2.9: 5 puffs; 0.1.4 drew 10, an opaque cloud).</summary>
         public static int PuffCount(double radius) =>
             radius <= 0 ? 0 : Math.Max(MinPuffs, Math.Min(MaxPuffs, (int)Math.Round(3.0 * Math.Sqrt(radius))));
 
@@ -286,11 +288,11 @@ namespace RimMandrake.Ignition
                 {
                     OffsetX = d * Math.Cos(a),
                     OffsetZ = d * Math.Sin(a),
-                    Scale = Range(1.4, 2.4) * size,
+                    Scale = Range(1.6, 2.4) * size,      // 0.1.5 light: was 2.0-3.2
                     VelocityAngleDeg = heading + Range(-JitterDeg, JitterDeg),
                     Speed = Range(0.25, 0.55) + 0.5 * w01,
                     Grey = Math.Max(0.0, Math.Min(1.0, RootGrey + (TopGrey - RootGrey) * t + Range(-GreyJitter, GreyJitter))),
-                    Alpha = Range(0.75, 0.95),
+                    Alpha = Range(0.40, 0.55),           // 0.1.5 see-through haze: was 0.90-1.0, an opaque cloud
                     Seconds = seconds * Range(0.75, 1.0),
                     RotationDeg = Range(0, 360),
                     RotationRateDeg = 0.0,          // it never spins (his words, Explosive Knockback 0.2.0)

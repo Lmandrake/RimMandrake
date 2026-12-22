@@ -121,6 +121,9 @@ namespace RimMandrake.Ignition
                 aiming,
                 hasThreateningFire: true);
             if (pre != RM_StepAwayVerdict.StepAway && pre != RM_StepAwayVerdict.CrawlAway) return null;
+            // A pawn that cannot catch fire has nothing to step away from (a people whose wraps do not burn work the black
+            // beside the flames). Read after the gate, so the stat is only asked when a move was about to be given.
+            if (pawn.GetStatValue(StatDefOf.Flammability) <= 0f) return null;
 
             IntVec3 p = pawn.Position;
             Room room = p.GetRoom(map);

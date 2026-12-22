@@ -278,22 +278,71 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(lower == covered, $"the rain thins every covered cell ({lower} of {covered})");
             });
 
+            // Pyrelands review 020, F6 (bar 2: "after ash falls, standing grass shows under the ash and bare ash shows only
+            // where no grass stands"): after days of ash fall the cover was whole under every tuft and the carpet read grey.
+            t.RunCase("ash/cover_thins_under_standing_plant", () =>
+            {
+                TestRunner.AssertNear(RM_AshKernel.CoverOpacity(2.0, Visible), RM_AshKernel.CoverOpacity(2.0, Visible, false), 1e-12,
+                    "bare deep ash keeps its whole cover");
+                TestRunner.AssertNear(RM_AshKernel.CoverOverPlantOpacity, RM_AshKernel.CoverOpacity(2.86, Visible, true), 1e-12,
+                    "deep ash under a standing plant draws at most the plant cap");
+                TestRunner.AssertNear(RM_AshKernel.CoverOpacity(Visible, Visible), RM_AshKernel.CoverOpacity(Visible, Visible, true), 1e-12,
+                    "a dusting under a plant is the dusting");
+                TestRunner.AssertTrue(RM_AshKernel.CoverHidesClumps(RM_AshKernel.CoverLevel(2.0, Visible, true)),
+                    "the thinned cover still hides the clumps (one ash, drawn once)");
+                // one cell of grass (show-through 0.80, grown) and the ash rising past burial depth, then past its hide depth
+                var w = NewWorld(1);
+                w.HasPlant[0] = true; w.HideDepth[0] = 0.8; w.Growth[0] = 1.0;
+                var depth = new[] { 0.5f };
+                var book = new RM_AshShow(1, Visible);
+                var hides = new bool[1];
+                book.Visit(0, 0, false, depth, new int[1], hides, w);
+                TestRunner.AssertTrue(book.PlantStands(0) && !hides[0], "grass under 0.5 ash stands drawn");
+                TestRunner.AssertEqual(RM_AshKernel.CoverLevel(0.5, Visible, true), book.Cover(0), "its cover is the thinned step");
+                TestRunner.AssertTrue(book.Cover(0) < RM_AshKernel.CoverLevels, "thinner than bare ash of the same depth");
+                int stepBefore = book.Cover(0);
+                depth[0] = 1.2f;
+                book.Visit(0, 1, false, depth, new int[1], hides, w);
+                TestRunner.AssertTrue(book.PlantStands(0) && !hides[0], "grown grass stands through a week of ash fall (past its bare show-through depth)");
+                TestRunner.AssertEqual(stepBefore, book.Cover(0), "and its cover step does not change (the relief step may redraw it)");
+                long before = w.CoverCalls;
+                depth[0] = (float)(0.8 * RM_AshKernel.GrownHideFactor + 0.2);
+                book.Visit(0, 2, false, depth, new int[1], hides, w);
+                TestRunner.AssertTrue(hides[0] && !book.PlantStands(0), "past GrownHideFactor times its show-through depth the grass hides");
+                TestRunner.AssertEqual(RM_AshKernel.CoverLevels, book.Cover(0), "a hidden plant's cell draws the whole cover");
+                TestRunner.AssertEqual(before + 1, w.CoverCalls, "the change marks the cover once");
+                // the plant goes (burnt, cut): seen on the next refresh visit, the cover fills
+                depth[0] = 0.5f;
+                book.Visit(0, 2, false, depth, new int[1], hides, w);
+                w.HasPlant[0] = false;
+                book.Visit(0, 3, true, depth, new int[1], hides, w);
+                TestRunner.AssertTrue(!book.PlantStands(0), "no plant, no thinning");
+                TestRunner.AssertEqual(RM_AshKernel.CoverLevel(0.5, Visible), book.Cover(0), "bare ash draws the depth's cover");
+                var loaded = new RM_AshShow(1, Visible);
+                loaded.Load(new[] { 2.0f });
+                TestRunner.AssertTrue(!loaded.PlantStands(0), "a loaded cell draws whole cover until its plant is read");
+            });
+
             t.RunCase("ash/cover_redrawn_only_on_change", () =>
             {
                 var depth = new float[1];
                 var w = NewWorld(1);
                 var book = new RM_AshShow(1, Visible);
-                int tick = 0, changes = 0, last = 0;
+                int tick = 0, changes = 0, last = 0, lastRelief = 0;
                 for (int s = 0; s < 80; s++)
                 {
                     depth[0] = (float)(s * 0.01);
                     AirStep(book, ref tick, depth, new int[1], new bool[1], w);
                     int lv = RM_AshKernel.CoverLevel(depth[0], Visible);
-                    if (lv != last) { changes++; last = lv; }
+                    int rel = RM_AshKernel.ReliefStep(depth[0]);
+                    if (lv != last || rel != lastRelief) { changes++; last = lv; lastRelief = rel; }
                     TestRunner.AssertEqual(lv, book.Cover(0), $"step {s}: the drawn cover step");
+                    TestRunner.AssertEqual(rel, book.Relief(0), $"step {s}: the drawn relief step");
                 }
-                TestRunner.AssertEqual(changes, w.CoverRedraws[0], "one redraw for each change of the cover step");
-                TestRunner.AssertTrue(changes <= RM_AshKernel.CoverLevels, $"a rising cell redraws at most once a step ({changes})");
+                TestRunner.AssertEqual(changes, w.CoverRedraws[0], "one redraw for each change of the cover or relief step");
+                int reliefSteps = RM_AshKernel.ReliefStep(0.79);
+                TestRunner.AssertTrue(changes <= RM_AshKernel.CoverLevels + reliefSteps,
+                    $"a rising cell redraws at most once a step ({changes}; {reliefSteps} relief steps to 0.79)");
                 w.Filth[0] = 0;   // a pawn cleaned the clumps
                 AirStep(book, ref tick, depth, new int[1], new bool[1], w);
                 TestRunner.AssertEqual(changes, w.CoverRedraws[0], "cleaning the clumps does not redraw the cover");
@@ -440,6 +489,209 @@ namespace RimMandrake.Ignition.SelfTest
                 }
                 Console.WriteLine($"  ash show: {maps} maps x 24 air steps agree with the full pass cell by cell; world calls {newCalls:N0} against the full pass's {oldCalls:N0} reads ({(double)newCalls / oldCalls:P1}); worst tick {worstTick:N0} calls; worst quiet air step {worstQuietReads:N0} reads ({worstQuiet}), limit {quietBudget:N0}");
                 TestRunner.AssertTrue(newCalls * 4 < oldCalls, $"the book's world calls ({newCalls:N0}) are not a quarter of the full pass's reads ({oldCalls:N0})");
+            });
+
+            t.RunCase("ash/relief_flat_ash_stays_white", () =>
+            {
+                foreach (float d in new[] { 0f, 0.03f, 0.1f, 0.35f, 0.6f, 1.0f, 1.4f, 1.5f })
+                {
+                    int W = 20, H = 20;
+                    var depth = new float[W * H];
+                    for (int i = 0; i < depth.Length; i++) depth[i] = d;
+                    for (int z = 0; z < H; z++)
+                        for (int x = 0; x < W; x++)
+                        {
+                            double sh = RM_AshCoverLook.ReliefShadeAt(depth, W, H, x, z);
+                            TestRunner.AssertEqual(0.0, sh, $"flat ash {d}: cell {x},{z} has no shade");
+                        }
+                }
+                TestRunner.AssertEqual((byte)255, RM_AshCoverLook.ReliefChannel(0.0), "no shade draws exactly white");
+                TestRunner.AssertEqual((byte)255, RM_AshCoverLook.ReliefChannel(-1.0), "a lit flank draws exactly white (darken only)");
+                TestRunner.AssertEqual((byte)Math.Round(255 * RM_AshCoverLook.ReliefDarkest), RM_AshCoverLook.ReliefChannel(1.0),
+                    "a whole shade draws ReliefDarkest");
+                TestRunner.AssertTrue(RM_AshCoverLook.ReliefDarkest >= 0.55 && RM_AshCoverLook.ReliefDarkest <= 0.8,
+                    "a whole shade is 0.55 to 0.8 of full brightness");
+            });
+
+            t.RunCase("ash/relief_ridge_shades_one_flank", () =>
+            {
+                int W = 24, H = 24;
+                // a north-south ridge of 1.4 on ground of 0.6 (a bank beside a wall): only its east flank falls away
+                var depth = new float[W * H];
+                for (int i = 0; i < depth.Length; i++) depth[i] = 0.6f;
+                for (int z = 0; z < H; z++) depth[z * W + 10] = 1.4f;
+                for (int z = 0; z < H; z++)
+                    for (int x = 0; x < W; x++)
+                    {
+                        double sh = RM_AshCoverLook.ReliefShadeAt(depth, W, H, x, z);
+                        if (x == 11 || x == 9) TestRunner.AssertTrue(sh > 0.5, $"flank {x},{z} is shaded ({sh:F2})");
+                        else TestRunner.AssertEqual(0.0, sh, $"cell {x},{z} (ridge top or flat) has no shade");
+                    }
+                byte flank = RM_AshCoverLook.ReliefChannel(RM_AshCoverLook.ReliefShadeAt(depth, W, H, 11, 5));
+                TestRunner.AssertTrue(flank < 215 && flank >= 140, $"the bank's flank reads darker ({flank}), not black");
+                // Pyrelands 1.0.6 (2026-12-21, Steve2): a cinderfall's lee bank rose from 0.33 to 1.97 over six cells beside a wall,
+                // about 0.3 a cell, and at a half shade it could not be seen under the Burn's red smoke tint: such a flank is whole
+                var lee = new float[W * H];
+                for (int z = 0; z < H; z++)
+                    for (int x = 0; x < W; x++) lee[z * W + x] = (float)Math.Max(0.33, 1.97 - 0.27 * Math.Max(0, x - 11));
+                TestRunner.AssertNear(1.0, RM_AshCoverLook.ReliefShadeAt(lee, W, H, 14, 5), 1e-4, "a drifted lee bank's flank (0.27 a cell) is whole shade");
+                // an east-west ridge: only its south flank falls away
+                for (int i = 0; i < depth.Length; i++) depth[i] = 0.6f;
+                for (int x = 0; x < W; x++) depth[10 * W + x] = 1.4f;
+                for (int z = 0; z < H; z++)
+                    for (int x = 0; x < W; x++)
+                    {
+                        double sh = RM_AshCoverLook.ReliefShadeAt(depth, W, H, x, z);
+                        if (z == 9 || z == 11) TestRunner.AssertTrue(sh > 0.5, $"flank {x},{z} is shaded ({sh:F2})");
+                        else TestRunner.AssertEqual(0.0, sh, $"cell {x},{z} (ridge top or flat) has no shade");
+                    }
+            });
+
+            t.RunCase("ash/relief_wall_beside_flat_ash_stays_white", () =>
+            {
+                // A cell that cannot hold ash (a wall, rock, a roof) keeps depth 0; read as bare ground it made flat deep ash
+                // beside it look like a slope, a dark rim round every building (fresh read of Pyrelands 1.0.6, 2026-12-21).
+                int W = 20, H = 20;
+                foreach (float d in new[] { 0.6f, 1.0f, 2.0f })
+                {
+                    var depth = new float[W * H];
+                    for (int z = 0; z < H; z++)
+                        for (int x = 0; x < W; x++) depth[z * W + x] = x == 10 || z == 4 ? 0f : d;
+                    Func<int, int, bool> holds = (x, z) => x != 10 && z != 4;
+                    for (int z = 0; z < H; z++)
+                        for (int x = 0; x < W; x++)
+                            TestRunner.AssertEqual(0.0, RM_AshCoverLook.ReliefShadeAt(depth, W, H, x, z, holds),
+                                $"flat ash {d} beside a wall: cell {x},{z} has no shade");
+                    // bare ground that does hold ash is a real foot of the bank: it still shades
+                    TestRunner.AssertTrue(RM_AshCoverLook.ReliefShadeAt(depth, W, H, 11, 10, (x, z) => true) > 0.0,
+                        $"flat ash {d} beside bare open ground keeps its shade");
+                }
+            });
+
+            t.RunCase("ash/relief_dead_band_and_ramp", () =>
+            {
+                int W = 30, H = 30;
+                var depth = new float[W * H];
+                // a slope falling east: below the dead band none, at ReliefFullDrop and steeper whole
+                foreach (double per in new[] { 0.05, 0.11, 0.3, 0.5, 0.6 })
+                {
+                    for (int z = 0; z < H; z++)
+                        for (int x = 0; x < W; x++) depth[z * W + x] = (float)(0.6 + per * (W - x));
+                    double sh = RM_AshCoverLook.ReliefShadeAt(depth, W, H, 15, 15);
+                    if (per < RM_AshCoverLook.ReliefDeadBand) TestRunner.AssertEqual(0.0, sh, $"slope {per}/cell draws nothing");
+                    else if (per >= RM_AshCoverLook.ReliefFullDrop) TestRunner.AssertNear(1.0, sh, 1e-4, $"slope {per}/cell is whole shade");
+                    else TestRunner.AssertTrue(sh > 0.0 && sh < 1.0, $"slope {per}/cell is part shade ({sh:F2})");
+                    // the same slope rising east draws the same shade
+                    for (int z = 0; z < H; z++)
+                        for (int x = 0; x < W; x++) depth[z * W + x] = (float)(0.6 + per * x);
+                    TestRunner.AssertNear(sh, RM_AshCoverLook.ReliefShadeAt(depth, W, H, 15, 15), 1e-4, $"slope {per}/cell rising east is shaded the same (the foot of a bank is shaded all round)");
+                }
+                // an uneven field: neighbours differ by at most 0.11 (random, above burial depth): nothing anywhere
+                var rnd = new Random(5);
+                for (int i = 0; i < depth.Length; i++) depth[i] = (float)(0.6 + 0.11 * (rnd.NextDouble() - 0.5));
+                int shaded = 0;
+                for (int z = 0; z < H; z++)
+                    for (int x = 0; x < W; x++) if (RM_AshCoverLook.ReliefShadeAt(depth, W, H, x, z) > 0) shaded++;
+                TestRunner.AssertEqual(0, shaded, "an ordinary uneven field draws no shade");
+            });
+
+            t.RunCase("ash/relief_shared_vertices_agree", () =>
+            {
+                // 3 x 3 sections of 17 cells, a bank across the section borders: each cell computes its vertices from
+                // its own view (as SectionLayer_RMAshCover does); a vertex shared by cells must get one colour
+                int S = 17, W = 3 * S, H = 3 * S;
+                var depth = new float[W * H];
+                var rnd = new Random(11);
+                for (int z = 0; z < H; z++)
+                    for (int x = 0; x < W; x++)
+                    {
+                        double r = Math.Sqrt((x - 17.3) * (x - 17.3) + (z - 16.6) * (z - 16.6));
+                        depth[z * W + x] = (float)(0.6 + Math.Max(0.0, 0.9 - 0.25 * r) + 0.05 * rnd.NextDouble());
+                    }
+                double Sh(int x, int z) => RM_AshCoverLook.ReliefShadeAt(depth, W, H, x, z);
+                byte NE(int x, int z) => RM_AshCoverLook.ReliefChannel(RM_AshCoverLook.ReliefCorner(Sh(x, z), Sh(x + 1, z), Sh(x, z + 1), Sh(x + 1, z + 1)));
+                byte SW(int x, int z) => RM_AshCoverLook.ReliefChannel(RM_AshCoverLook.ReliefCorner(Sh(x - 1, z - 1), Sh(x, z - 1), Sh(x - 1, z), Sh(x, z)));
+                byte NW(int x, int z) => RM_AshCoverLook.ReliefChannel(RM_AshCoverLook.ReliefCorner(Sh(x - 1, z), Sh(x, z), Sh(x - 1, z + 1), Sh(x, z + 1)));
+                byte SE(int x, int z) => RM_AshCoverLook.ReliefChannel(RM_AshCoverLook.ReliefCorner(Sh(x, z - 1), Sh(x + 1, z - 1), Sh(x, z), Sh(x + 1, z)));
+                byte E(int x, int z) => RM_AshCoverLook.ReliefChannel(RM_AshCoverLook.ReliefEdge(Sh(x, z), Sh(x + 1, z)));
+                byte Wm(int x, int z) => RM_AshCoverLook.ReliefChannel(RM_AshCoverLook.ReliefEdge(Sh(x - 1, z), Sh(x, z)));
+                byte N(int x, int z) => RM_AshCoverLook.ReliefChannel(RM_AshCoverLook.ReliefEdge(Sh(x, z), Sh(x, z + 1)));
+                byte Sm(int x, int z) => RM_AshCoverLook.ReliefChannel(RM_AshCoverLook.ReliefEdge(Sh(x, z - 1), Sh(x, z)));
+                int dark = 0, borderDark = 0;
+                for (int z = 0; z < H - 1; z++)
+                    for (int x = 0; x < W - 1; x++)
+                    {
+                        byte v = NE(x, z);
+                        TestRunner.AssertTrue(v == SW(x + 1, z + 1) && v == NW(x + 1, z) && v == SE(x, z + 1), $"corner NE of {x},{z} is one colour");
+                        TestRunner.AssertEqual(E(x, z), Wm(x + 1, z), $"edge E of {x},{z} is one colour");
+                        TestRunner.AssertEqual(N(x, z), Sm(x, z + 1), $"edge N of {x},{z} is one colour");
+                        if (v < 255) { dark++; if ((x + 1) % S == 0 || (z + 1) % S == 0) borderDark++; }
+                    }
+                TestRunner.AssertTrue(dark > 10 && borderDark > 0, $"the mound draws shade ({dark} corners, {borderDark} on section borders)");
+            });
+
+            t.RunCase("ash/relief_redraw_step_above_burial", () =>
+            {
+                double bury = RM_AshKernel.BuryDepth;
+                for (int k = 0; k <= 1000; k++)
+                {
+                    double d = bury * k / 1000.0;
+                    TestRunner.AssertEqual(0, RM_AshKernel.ReliefStep(d), $"depth {d:F4} at or under burial depth has no relief step");
+                }
+                TestRunner.AssertTrue(RM_AshKernel.ReliefStep(0.6) != RM_AshKernel.ReliefStep(1.4), "a bank 1.4 deep is another relief step than 0.6");
+                TestRunner.AssertTrue(RM_AshKernel.ReliefStep(1.5) - RM_AshKernel.ReliefStep(bury + 1e-6) <= 12,
+                    "burial depth to 1.5 is a dozen relief steps or fewer (a map-wide fall stays cheap)");
+                TestRunner.AssertEqual(RM_AshKernel.CoverLevels, RM_AshKernel.CoverLevel(1.4, Visible), "the cover step stays whole above burial depth");
+
+                // the book: a cell at 0.6 rising to 1.4 redraws the cover, and the clumps, cover step and path cost see the same
+                var w = NewWorld(1);
+                var depth = new[] { 0.6f };
+                var book = new RM_AshShow(1, Visible);
+                book.Load(depth);
+                int tick = 0;
+                var cost = new int[1];
+                var hides = new bool[1];
+                AirStep(book, ref tick, depth, cost, hides, w);
+                long redraws = w.CoverRedraws[0], flips = w.ClumpFlips, costBefore = cost[0];
+                int filthBefore = book.Drawn(0);
+                depth[0] = 0.62f;   // same relief step
+                AirStep(book, ref tick, depth, cost, hides, w);
+                TestRunner.AssertEqual(redraws, (long)w.CoverRedraws[0], "a rise inside one relief step does not redraw");
+                depth[0] = 1.4f;
+                AirStep(book, ref tick, depth, cost, hides, w);
+                TestRunner.AssertEqual(redraws + 1, (long)w.CoverRedraws[0], "a rise across relief steps redraws the cover");
+                TestRunner.AssertEqual(RM_AshKernel.ReliefStep(1.4), book.Relief(0), "the book keeps the relief step");
+                TestRunner.AssertEqual(RM_AshKernel.CoverLevels, book.Cover(0), "the cover step is unchanged");
+                TestRunner.AssertEqual(flips, w.ClumpFlips, "the clumps are not flipped by a relief step");
+                TestRunner.AssertEqual(filthBefore, book.Drawn(0), "the clumps are unchanged");
+                TestRunner.AssertTrue(book.ClumpsHidden(0), "the clumps stay hidden");
+                depth[0] = 0.3f;   // a sweep or the rain back under burial depth: relief 0, the cover step as before
+                AirStep(book, ref tick, depth, cost, hides, w);
+                TestRunner.AssertEqual(0, book.Relief(0), "under burial depth there is no relief step");
+                TestRunner.AssertEqual(RM_AshKernel.CoverLevel(0.3, Visible), book.Cover(0), "the cover step follows the depth as before");
+                // a load reads the relief step from the depth
+                depth[0] = 1.0f;
+                book.Load(depth);
+                TestRunner.AssertEqual(RM_AshKernel.ReliefStep(1.0), book.Relief(0), "a load keeps the relief step of the depth");
+            });
+
+            t.RunCase("ash/relief_old_levels_unchanged_to_burial", () =>
+            {
+                // at or under burial depth the redraws are exactly the cover-step changes of the old rule
+                var depth = new float[1];
+                var w = NewWorld(1);
+                var book = new RM_AshShow(1, Visible);
+                int tick = 0, changes = 0, last = 0;
+                for (int s = 0; s <= 35; s++)
+                {
+                    depth[0] = (float)(s * 0.01);
+                    if (depth[0] > (float)RM_AshKernel.BuryDepth) break;
+                    AirStep(book, ref tick, depth, new int[1], new bool[1], w);
+                    int lv = RM_AshKernel.CoverLevel(depth[0], Visible);
+                    if (lv != last) { changes++; last = lv; }
+                    TestRunner.AssertEqual(0, book.Relief(0), $"step {s}: no relief step under burial depth");
+                }
+                TestRunner.AssertEqual(changes, w.CoverRedraws[0], "under burial depth: one redraw for each change of the old cover step");
             });
         }
     }

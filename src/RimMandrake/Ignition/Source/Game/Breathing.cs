@@ -54,7 +54,7 @@ namespace RimMandrake.Ignition
         {
             var p = parent as Pawn;
             if (p == null || !p.Spawned) return;
-            radiant = RM_IgnitionSettings.hotWallsEnabled ? m.RadiantAt(p.Position) : 0f;
+            radiant = Math.Min(1f, (RM_IgnitionSettings.hotWallsEnabled ? m.RadiantAt(p.Position) : 0f) + m.ViolentRadiantAt(p.Position));
             stress = (float)RM_HotWallRule.StressStep(stress, radiant, RM_IgnitionMapComponent.BreathStepTicks / 60.0);
             if (radiant > 0.3f && p.RaceProps.IsFlesh)
                 HealthUtility.AdjustSeverity(p, HediffDefOf.Heatstroke, 0.004f * radiant);
@@ -163,6 +163,17 @@ namespace RimMandrake.Ignition
                     var ext = h.def.GetModExtension<RM_SmokeProtectionExtension>();
                     if (ext != null) { bp = Math.Max(bp, ext.breathProtection); ep = Math.Max(ep, ext.eyeProtection); }
                 }
+            // a gene that keeps the air out (another mod's declaration: a people whose head is its mask)
+            if (p.genes != null)
+            {
+                List<Gene> genes = p.genes.GenesListForReading;
+                for (int gi = 0; gi < genes.Count; gi++)
+                {
+                    if (!genes[gi].Active) continue;
+                    var ext = genes[gi].def.GetModExtension<RM_SmokeProtectionExtension>();
+                    if (ext != null) { bp = Math.Max(bp, ext.breathProtection); ep = Math.Max(ep, ext.eyeProtection); }
+                }
+            }
             // the native read, for every pawn (an animal wears nothing): the pawn's toxic environment resistance stops the
             // lung dose, whether a gas mask, a gene, a race or a health condition gives it (a burrowed animal's dome)
             if (StatDefOf.ToxicEnvironmentResistance != null)

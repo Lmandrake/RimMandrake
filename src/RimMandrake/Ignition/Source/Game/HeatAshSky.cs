@@ -87,10 +87,10 @@ namespace RimMandrake.Ignition
             sourceHeatCells.Clear();
             if (fireEdge != null)
                 foreach (KeyValuePair<Cell2, BurnRecord> kv in fireEdge.Fires)
-                    PutHeat(IV(kv.Key), RM_EmberKernel.SourceHeat(kv.Value, gameMap.DrynessAt(kv.Key), t));
+                    PutHeat(IV(kv.Key), RM_EmberKernel.SourceHeat(kv.Value, gameMap.DrynessAt(kv.Key), t) * KindHeat(Idx(kv.Key.X, kv.Key.Y)));
             List<Thing> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire);
             for (int k = 0; k < fires.Count; k++)
-                if (fires[k].Spawned && ((Fire)fires[k]).parent == null) PutHeat(fires[k].Position, ((Fire)fires[k]).fireSize);
+                if (fires[k].Spawned && ((Fire)fires[k]).parent == null) PutHeat(fires[k].Position, ((Fire)fires[k]).fireSize * KindHeat(Idx(fires[k].Position)));
             List<Thing> heaters = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
             for (int k = 0; k < heaters.Count; k++)
             {
@@ -115,6 +115,7 @@ namespace RimMandrake.Ignition
                     PutHeat(c, src.Heat);
                 }
             }
+            WriteViolentHeat();
         }
 
         public static bool IsHeatWall(Building b, out bool metal)
@@ -243,6 +244,10 @@ namespace RimMandrake.Ignition
             ashShowWorld = new AshShowWorld(this);
         }
 
+        /// <summary>Whether cell (x, z) can take ash: open to the sky and no full wall or rock on it (the drawn relief reads a
+        /// cell that cannot as no foot of a bank, RM_AshCoverLook.ReliefShadeAt).</summary>
+        internal bool AshHolds(int x, int z) => AshExposed(x, z);
+
         private bool AshExposed(int x, int z)
         {
             int i = Idx(x, z);
@@ -258,11 +263,12 @@ namespace RimMandrake.Ignition
             // the drawn ash follows the depth: each tick the cells of its phase, so each cell once in each air step
             ShowAsh(t);
             if (t % IgnitionMath.AirStepTicks != 0) return;
-            FlushAshCover();
+            layerFlushPending = true;
             if (on) EmitAsh(t);
             List<int> crossed = ash.Step(ashDepth, AshExposed, PuffWind, on, map.weatherManager.RainRate);
             SyncAshMounds();
             if (on) foreach (int i in crossed) BuryAt(CellOf(i));
+            SettleOutsideAshCrossings(on);
             // a buried stack shows again when its ash cache reveals (Moving Dunes reads AshDepthAt on its own rare tick);
             // its mound goes with it
             ClearGoneAshMounds();
@@ -383,6 +389,26 @@ namespace RimMandrake.Ignition
         /// <summary>Mark the sections of the cells whose cover changed, once each air step: a map-wide fall changes the
         /// cover of cells all over the map on every tick, and a mark on every tick would rebuild every section every
         /// frame. A cell's corners read its neighbours, so the sections beside it are marked too.</summary>
+        internal bool layerFlushPending;
+        private float lastLayerFlushReal = -10f;
+        /// <summary>Real seconds between two redraws of the painted smoke and the ash cover while the game runs above
+        /// normal speed. At normal speed an air step is a second, so nothing changes there. Faster, the air steps come
+        /// several a second and each one rebuilt every section in view, and in this game build a section rebuild copies
+        /// its whole mesh on the managed heap: that fed the 0.7 s garbage-collection freezes (bar 26, 2026-12-18).</summary>
+        public const float LayerFlushSeconds = 0.9f;
+        /// <summary>Once a frame: sends the pending redraws of the smoke paint and the ash cover to the map drawer.</summary>
+        private void FlushLayersPaced()
+        {
+            if (!layerFlushPending) return;
+            float now = Time.realtimeSinceStartup;
+            bool fast = Find.TickManager != null && !Find.TickManager.Paused && Find.TickManager.CurTimeSpeed > TimeSpeed.Normal;
+            if (fast && !RM_IgnitionProf.NoFix && now - lastLayerFlushReal < LayerFlushSeconds) return;
+            layerFlushPending = false;
+            lastLayerFlushReal = now;
+            FlushSmokePaint();
+            FlushAshCover();
+        }
+
         private void FlushAshCover()
         {
             if (ashCoverDirty.Count == 0) return;
@@ -401,6 +427,9 @@ namespace RimMandrake.Ignition
         public bool AshHidesPlantAt(IntVec3 c) => ashHidesPlant != null && c.InBounds(map) && ashHidesPlant[Idx(c)];
         /// <summary>Whether the ash cover hides the ash clumps on c (Patch_Thing_Print_AshCoverHidesClumps).</summary>
         public bool AshClumpsHiddenAt(IntVec3 c) => ashShow != null && c.InBounds(map) && ashShow.ClumpsHidden(Idx(c));
+        /// <summary>Whether a plant stands drawn on cell index i as the drawn ash last saw it (SectionLayer_RMAshCover thins the
+        /// cover there, RM_AshKernel.CoverOverPlantOpacity).</summary>
+        public bool AshPlantStandsAt(int i) => ashShow != null && ashShow.PlantStands(i);
 
         /// <summary>The world calls of RM_AshShow on this map.</summary>
         private sealed class AshShowWorld : IAshShowWorld
@@ -477,6 +506,12 @@ namespace RimMandrake.Ignition
             Scribe_Collections.Look(ref pm, "ashParcelMass", LookMode.Value);
             Scribe_Collections.Look(ref pa, "ashParcelAge", LookMode.Value);
             Scribe_Values.Look(ref lost, "ashLostMass");
+            // the burials and reveals an outside write left for the next air step (SetAshDepth): a save between the write and
+            // that step keeps them, or the loaded game would leave the items in sight under deep ash
+            List<int> pendBury = Scribe.mode == LoadSaveMode.Saving ? new List<int>(ashPendingBury) : null;
+            List<int> pendReveal = Scribe.mode == LoadSaveMode.Saving ? new List<int>(ashPendingReveal) : null;
+            Scribe_Collections.Look(ref pendBury, "ashPendingBury", LookMode.Value);
+            Scribe_Collections.Look(ref pendReveal, "ashPendingReveal", LookMode.Value);
             List<DeclaredAshFall> falls = Scribe.mode == LoadSaveMode.Saving ? new List<DeclaredAshFall>(ashFalls.Values) : null;
             Scribe_Collections.Look(ref falls, "ashFalls", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.LoadingVars)
@@ -489,6 +524,9 @@ namespace RimMandrake.Ignition
                 ash.RebuildCells(ashDepth);
                 ashFalls.Clear();
                 if (falls != null) foreach (DeclaredAshFall f in falls) if (f?.Id != null) ashFalls[f.Id] = f;
+                ashPendingBury.Clear(); ashPendingReveal.Clear();
+                if (pendBury != null) foreach (int i in pendBury) if (i >= 0 && i < N) ashPendingBury.Add(i);
+                if (pendReveal != null) foreach (int i in pendReveal) if (i >= 0 && i < N) ashPendingReveal.Add(i);
                 ashShow.Load(ashDepth);
             }
         }
@@ -504,6 +542,71 @@ namespace RimMandrake.Ignition
             ashShow.Visit(idx, Find.TickManager.TicksGame / IgnitionMath.AirStepTicks, true, ashDepth, ashPathCost,
                           ashHidesPlant, ashShowWorld);
             FlushAshCover();   // the swept cell shows bare at once
+        }
+
+        /// <summary>Cells an outside write (SetAshDepth) took up through burial depth, or down to the reveal depth; the next
+        /// air step buries or reveals them (TickAsh), as it does the kernel's own crossings.</summary>
+        private readonly HashSet<int> ashPendingBury = new HashSet<int>();
+        private readonly HashSet<int> ashPendingReveal = new HashSet<int>();
+
+        /// <summary>Write the ash depth of one cell from outside Ignition (Moving Dunes drifts the ash with the wind: it reads
+        /// AshDepthAt and writes here, some thousands of cells per batch in a storm). The depth is clamped at 0; the kernel's
+        /// set of ash cells follows it. A rise through burial depth buries the cell's loose supplies, and a fall to the
+        /// reveal depth gives them back, at the next air step: Moving Dunes is in the middle of its own batch when it calls
+        /// this, so its burial service is not called back from inside it.
+        /// The drawn ash (filth, cover, path cost, plant hiding) is NOT visited here: ashShow.Tick visits every cell once
+        /// each air step anyway and FlushAshCover redraws the cover at the step's end, so moved ash shows within about 60
+        /// ticks (a second of play). A visit per write would cost world calls (filth thicken/thin, path cost recalculation,
+        /// the plant read of a refresh round) on each of the batch's writes, several on a cell the drift writes twice, where
+        /// the tick's visit does each cell's once.</summary>
+        public void SetAshDepth(IntVec3 c, float depth)
+        {
+            if (ashDepth == null || !c.InBounds(map)) return;
+            if (ash == null) InitAsh();
+            if (!(depth > 0f)) depth = 0f;   // NaN too
+            int i = Idx(c);
+            float before = ashDepth[i];
+            ashDepth[i] = depth;
+            ash.NoteDepth(ashDepth, i);
+            int crossing = RM_AshKernel.OutsideCrossing(before, depth);
+            if (crossing > 0)
+            {
+                ashPendingReveal.Remove(i);
+                if (S.AshEnabled) ashPendingBury.Add(i);
+            }
+            else if (crossing < 0)
+            {
+                ashPendingBury.Remove(i);
+                ashPendingReveal.Add(i);
+            }
+        }
+
+        /// <summary>The map's whole ash depth (the mass Moving Dunes' drift keeps): the sum over the ash cells.</summary>
+        public float AshTotalDepth()
+        {
+            if (ash == null || ashDepth == null) return 0f;
+            double s = 0;
+            foreach (int i in ash.AshCells) s += ashDepth[i];
+            return (float)s;
+        }
+
+        /// <summary>The air step's burials and reveals of the cells SetAshDepth moved (each checked again against the depth
+        /// now: the drift may have taken it back).</summary>
+        private void SettleOutsideAshCrossings(bool on)
+        {
+            if (ashPendingBury.Count > 0)
+            {
+                if (on)
+                    foreach (int i in ashPendingBury)
+                        if (ashDepth[i] >= (float)RM_AshKernel.BuryDepth) BuryAt(CellOf(i));
+                ashPendingBury.Clear();
+            }
+            if (ashPendingReveal.Count > 0)
+            {
+                foreach (int i in ashPendingReveal)
+                    if (RM_AshKernel.ShouldReveal(ashDepth[i])) RM_DunesAdapter.RevealAshAt(CellOf(i), map);
+                ashPendingReveal.Clear();   // their mounds go at TickAsh's ClearGoneAshMounds, just after
+            }
         }
 
         // ------------------------------------------------------------ Direct Sun, red sun and shimmer
@@ -522,9 +625,17 @@ namespace RimMandrake.Ignition
         private float[] groundShown;
         private readonly List<int> groundShownCells = new List<int>();
         private readonly HashSet<int> groundQuads = new HashSet<int>();
-        private readonly List<Vector3> groundVerts = new List<Vector3>();
-        private readonly List<Color32> groundColors = new List<Color32>();
-        private readonly List<int> groundTris = new List<int>();
+        private Func<int, int, double> groundUnderFn;
+        private Vector3[] groundVertArr = new Vector3[0];
+        private Color32[] groundColorArr = new Color32[0];
+        private int[] groundTriArr = new int[0];
+        private int groundVertCount, groundTriCount;
+        /// <summary>Raised whenever the ground tint's inputs change (sky step, air step); the mesh follows it.</summary>
+        internal int groundTintStamp;
+        private int groundBuiltStamp = -1;
+        private float groundBuiltReal = -10f;
+        private bool groundBuiltSmoke;
+        private CellRect groundBuiltView;
         private Mesh groundMesh;
         private static Material groundMat;
 
@@ -582,6 +693,7 @@ namespace RimMandrake.Ignition
         /// and its sign at once, not after the first unpaused second (2026-12-05: palDensity and skyRedness read 0 at load).</summary>
         internal void SkyLightStep()
         {
+            groundTintStamp++;
             if (skyColumn == null || skyColumn.Length != N) { skyColumn = new double[N]; shimmerWork = new double[N]; groundTint = new float[N]; }
             double glow = GenCelestial.CurCelestialSunGlow(map);
             litWaterCells.Clear();
@@ -662,17 +774,32 @@ namespace RimMandrake.Ignition
             if (heatDistortion == null) heatDistortion = DefDatabase<FleckDef>.GetNamedSilentFail("HeatDistortion");
             CellRect view = Find.CameraDriver.CurrentViewRect;
             int step = t / SkyStepTicks;
+            // A long front puts a thousand shimmering cells in view, and each cell's flecks overlap two or three deep:
+            // 2,600 of the 3,900 flecks alive with 450 flames in view were these (review 021, N2, measured 2026-12-19:
+            // 3.7 ms of each frame drawing flecks). Past ShimmerCellsInView cells in view, only that many throw, each a
+            // little larger, so the waver still covers the front.
+            int inView = 0;
+            if (!RM_IgnitionProf.NoFix)
+            {
+                foreach (int i in shimmerCells) if (view.Contains(CellOf(i))) inView++;
+            }
+            int keepOf1024 = inView > ShimmerCellsInView ? Mathf.Max(1, 1024 * ShimmerCellsInView / inView) : 1024;
+            float grow = keepOf1024 >= 1024 ? 1f : Mathf.Min(1.8f, Mathf.Sqrt(1024f / keepOf1024));
             foreach (int i in shimmerCells)
             {
                 if ((step + i) % 4 != 0) continue;   // one fleck per cell about every 4 s; each lives about 9 s
                 IntVec3 c = CellOf(i);
                 if (!view.Contains(c)) continue;
+                if (keepOf1024 < 1024 && (Gen.HashCombineInt(i, step) & 1023) >= keepOf1024) continue;
                 Vector3 at = c.ToVector3Shifted() + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, Rand.Range(0f, 0.3f));
                 // the renderer fallback (plan.md): with no refraction fleck, a soft heat glow keeps the heat readable
-                if (heatDistortion != null) FleckMaker.Static(at, map, heatDistortion, 0.9f + 1.1f * shimmer[i]);
+                if (heatDistortion != null) FleckMaker.Static(at, map, heatDistortion, (0.9f + 1.1f * shimmer[i]) * grow);
                 else FleckMaker.ThrowHeatGlow(c, map, 0.5f + 0.5f * shimmer[i]);
             }
         }
+
+        /// <summary>The most cells in view that throw heat shimmer at full density; past it they are thinned.</summary>
+        public const int ShimmerCellsInView = 220;
 
         /// <summary>The warm highlight of the red sun on sunlit water, and the sunlight reddened by the smoke over each
         /// cell, drawn under the smoke by render queue (RM_SkyKernel.GroundTintQueue < RM_SmokePaint.RenderQueue), so the
@@ -704,10 +831,31 @@ namespace RimMandrake.Ignition
         /// grid (RM_SkyKernel.GroundTintDrawn, SkyTests sky/ground_tint_has_no_cell_steps) instead of a flat square per cell.</summary>
         private void DrawGroundTint(CellRect view, float y)
         {
+            bool smokeOn = smokeHead != null && RM_IgnitionSettings.smokeAndVentilationEnabled;
+            // The mesh is rebuilt only when what it shows changed: the view, the lit cells (sky step) or the smoke over
+            // them (air step). Rebuilding it every frame was 0.5 MB of garbage a frame on a burning map (2026-12-18).
+            bool stale = groundTintStamp != groundBuiltStamp;
+            // above normal speed the steps come several a second: follow them at the layers' pace (LayerFlushSeconds)
+            if (stale && Time.realtimeSinceStartup - groundBuiltReal < LayerFlushSeconds
+                && Find.TickManager != null && !Find.TickManager.Paused && Find.TickManager.CurTimeSpeed > TimeSpeed.Normal) stale = false;
+            if (RM_IgnitionProf.NoFix || groundMesh == null || view != groundBuiltView || stale || smokeOn != groundBuiltSmoke)
+            {
+                BuildGroundTint(view, y, smokeOn);
+                groundBuiltView = view; groundBuiltSmoke = smokeOn;
+                if (stale || RM_IgnitionProf.NoFix) { groundBuiltStamp = groundTintStamp; groundBuiltReal = Time.realtimeSinceStartup; }
+            }
+            if (groundTriCount == 0) return;
+            if (groundMat == null)
+                groundMat = new Material(ShaderDatabase.TransparentPostLight)
+                    { name = "RM_IgnitionGroundTint", mainTexture = BaseContent.WhiteTex, renderQueue = RM_SkyKernel.GroundTintQueue };
+            Graphics.DrawMesh(groundMesh, Matrix4x4.identity, groundMat, 0);
+        }
+
+        private void BuildGroundTint(CellRect view, float y, bool smokeOn)
+        {
             int N = Width * Height;
             if (groundShown == null || groundShown.Length != N) groundShown = new float[N];
             CellRect near = view.ExpandedBy(1);
-            bool smokeOn = smokeHead != null && RM_IgnitionSettings.smokeAndVentilationEnabled;
             foreach (int i in litGroundCells)
             {
                 if (!near.Contains(CellOf(i))) continue;
@@ -731,45 +879,53 @@ namespace RimMandrake.Ignition
                             groundQuads.Add(nz * Width + nx);
                     }
             }
-            groundVerts.Clear(); groundColors.Clear(); groundTris.Clear();
-            Func<int, int, double> under = (cx, cz) => cx < 0 || cz < 0 || cx >= Width || cz >= Height ? 0.0 : groundShown[cz * Width + cx];
+            // Arrays kept between builds: in this game build Mesh.SetVertices(List) copies the list to a new array each
+            // call (measured: 12 bytes a vertex), the array overloads do not.
+            int need = groundQuads.Count * 4;
+            if (groundVertArr.Length < need)
+            {
+                int cap = Math.Max(need, groundVertArr.Length * 2);
+                groundVertArr = new Vector3[cap]; groundColorArr = new Color32[cap]; groundTriArr = new int[cap / 4 * 6];
+            }
+            groundVertCount = 0; groundTriCount = 0;
+            // one cached delegate (per frame otherwise); it reads groundShown and the map size when called
+            Func<int, int, double> under = groundUnderFn ?? (groundUnderFn = (cx, cz) => cx < 0 || cz < 0 || cx >= Width || cz >= Height ? 0.0 : groundShown[cz * Width + cx]);
             foreach (int q in groundQuads)
             {
                 int x = q % Width, z = q / Width;
                 // vertices (0,0), (0,1), (1,1), (1,0) and triangles (0,1,2), (0,2,3): the split RM_SkyKernel.GroundTintDrawn models
-                int b = groundVerts.Count;
+                int b = groundVertCount;
                 AddGroundCorner(under, x, z, y);
                 AddGroundCorner(under, x, z + 1, y);
                 AddGroundCorner(under, x + 1, z + 1, y);
                 AddGroundCorner(under, x + 1, z, y);
-                groundTris.Add(b); groundTris.Add(b + 1); groundTris.Add(b + 2);
-                groundTris.Add(b); groundTris.Add(b + 2); groundTris.Add(b + 3);
+                int[] t = groundTriArr; int k = groundTriCount;
+                t[k] = b; t[k + 1] = b + 1; t[k + 2] = b + 2; t[k + 3] = b; t[k + 4] = b + 2; t[k + 5] = b + 3;
+                groundTriCount = k + 6;
             }
             foreach (int i in groundShownCells) groundShown[i] = 0f;
             groundShownCells.Clear();
-            if (groundTris.Count == 0) return;
             if (groundMesh == null)
             {
                 groundMesh = new Mesh { name = "RM_IgnitionGroundTint", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
                 groundMesh.MarkDynamic();
             }
+            long pm = RM_IgnitionProf.On ? RM_IgnitionProf.Mem() : 0;
             groundMesh.Clear();
-            groundMesh.SetVertices(groundVerts);
-            groundMesh.SetColors(groundColors);
-            groundMesh.SetTriangles(groundTris, 0);
-            if (groundMat == null)
-                groundMat = new Material(ShaderDatabase.TransparentPostLight)
-                    { name = "RM_IgnitionGroundTint", mainTexture = BaseContent.WhiteTex, renderQueue = RM_SkyKernel.GroundTintQueue };
-            Graphics.DrawMesh(groundMesh, Matrix4x4.identity, groundMat, 0);
+            if (groundTriCount == 0) return;
+            groundMesh.SetVertices(groundVertArr, 0, groundVertCount);
+            groundMesh.SetColors(groundColorArr, 0, groundVertCount);
+            groundMesh.SetTriangles(groundTriArr, 0, groundTriCount, 0);
+            if (RM_IgnitionProf.On) { RM_IgnitionProf.AddNamed("tint.setmesh", pm); RM_IgnitionProf.AddCount("tint.vertcount", groundVertCount); }
         }
 
         private void AddGroundCorner(Func<int, int, double> under, int x, int z, float y)
         {
             double c = Math.Max(0.0, Math.Min(1.0, RM_SkyKernel.GroundTintCorner(under, x, z)));
             RM_SkyKernel.Tint(0.9, 0.9, 0.9, c, out double r, out double g, out double bl);
-            groundVerts.Add(new Vector3(x, y, z));
-            groundColors.Add(new Color32((byte)Math.Round(255 * r), (byte)Math.Round(255 * g), (byte)Math.Round(255 * bl),
-                (byte)Math.Round(255 * RM_SkyKernel.GroundTintAlpha * c)));
+            groundVertArr[groundVertCount] = new Vector3(x, y, z);
+            groundColorArr[groundVertCount++] = new Color32((byte)Math.Round(255 * r), (byte)Math.Round(255 * g), (byte)Math.Round(255 * bl),
+                (byte)Math.Round(255 * RM_SkyKernel.GroundTintAlpha * c));
         }
 
         /// <summary>The sky's light colour this frame, pulled toward amber then red by the pall (red sun).</summary>

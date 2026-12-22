@@ -57,6 +57,13 @@ namespace RimMandrake.Ignition
     {
         private readonly Dictionary<int, RoomSmokeStore> _stores = new Dictionary<int, RoomSmokeStore>();
 
+        // StepWithPlumes scratch, reused so a step allocates nothing once warm (fire cost, 2026-12-18). Main thread only.
+        private readonly List<SmokeEmission> _expandedScratch = new List<SmokeEmission>();
+        private readonly List<SmokeEmission> _outsideScratch = new List<SmokeEmission>();
+        private readonly Dictionary<int, double> _roomInputScratch = new Dictionary<int, double>();
+        private IIgnitionMap _blocksAirMap;
+        private Func<Cell2, bool> _blocksAir;
+
         public RoomSmokeStore GetOrCreateStore(int roomId)
         {
             if (!_stores.TryGetValue(roomId, out RoomSmokeStore store))
@@ -100,7 +107,16 @@ namespace RimMandrake.Ignition
         {
             roomInputs = new Dictionary<int, double>();
             outsideEmissions = new List<SmokeEmission>();
+            SplitSourcesInto(rooms, emitters, roomInputs, outsideEmissions);
+        }
 
+        /// <summary>SplitSources into a caller's dictionary and list (added to; neither is cleared).</summary>
+        public void SplitSourcesInto(
+            IReadOnlyList<RoomDescriptor> rooms,
+            IReadOnlyList<SmokeEmission> emitters,
+            Dictionary<int, double> roomInputs,
+            List<SmokeEmission> outsideEmissions)
+        {
             if (emitters == null) return;
 
             for (int i = 0; i < emitters.Count; i++)
@@ -145,20 +161,41 @@ namespace RimMandrake.Ignition
             Func<Cell2, double, double> withdrawExterior,
             RM_IgnitionSettingsData settings = null)
         {
-            return ExchangeAtPorts(room, internalAmount, port => exteriorDensity(port.OutsideCell),
-                (port, amount) => withdrawExterior(port.OutsideCell, amount), settings);
+            var flux = new List<SmokeEmission>();
+            ExchangeAtPorts(room, internalAmount, exteriorDensity, withdrawExterior, null, null, settings, flux);
+            return flux;
         }
 
-        private List<SmokeEmission> ExchangeAtPorts(
+        /// <summary>The outside air at a port: the caller's function, or (plumes set) the head-height plume read that
+        /// StepWithPlumes uses (a roof vent reads unwalled, a head-height port through blocksAir).</summary>
+        private static double PortDensity(RoomPort port, Func<Cell2, double> exteriorDensity, RM_PlumeKernel plumes, Func<Cell2, bool> blocksAir)
+        {
+            if (plumes == null) return exteriorDensity(port.OutsideCell);
+            return port.ExchangesFromRoof
+                ? plumes.OutdoorDensity(port.OutsideCell)
+                : plumes.OutdoorDensityAndMaterial(port.OutsideCell, out _, out _, blocksAir);
+        }
+
+        private static double PortWithdraw(RoomPort port, double amount, Func<Cell2, double, double> withdrawExterior, RM_PlumeKernel plumes, Func<Cell2, bool> blocksAir)
+        {
+            if (plumes == null) return withdrawExterior(port.OutsideCell, amount);
+            return plumes.Withdraw(port.OutsideCell, amount, port.ExchangesFromRoof ? null : blocksAir);
+        }
+
+        /// <summary>One room's exchange; its port fluxes are appended to flux. The outside air comes from plumes when
+        /// set (no delegate per room), else from the two functions.</summary>
+        private void ExchangeAtPorts(
             RoomDescriptor room,
             double internalAmount,
-            Func<RoomPort, double> exteriorDensity,
-            Func<RoomPort, double, double> withdrawExterior,
-            RM_IgnitionSettingsData settings)
+            Func<Cell2, double> exteriorDensity,
+            Func<Cell2, double, double> withdrawExterior,
+            RM_PlumeKernel plumes,
+            Func<Cell2, bool> blocksAir,
+            RM_IgnitionSettingsData settings,
+            List<SmokeEmission> flux)
         {
-            var flux = new List<SmokeEmission>();
             if (room == null || room.Area <= 0)
-                return flux;
+                return;
 
             RoomSmokeStore store = GetOrCreateStore(room.RoomId);
             bool smokeOn = settings == null || settings.SmokeAndVentilationEnabled;
@@ -188,7 +225,7 @@ namespace RimMandrake.Ignition
                     RoomPort port = room.OpenPorts[i];
                     if (port.Share <= 0.0) continue;
 
-                    double outside = 0.20 * exteriorDensity(port);
+                    double outside = 0.20 * PortDensity(port, exteriorDensity, plumes, blocksAir);
                     // A port moves at most one store volume per step: it can bring the store to its outside target, never
                     // past it. Without this cap a store whose volume (area / 6) is under 2 x share x vent (under 12 cells
                     // for a door at vent 1: a small roofed pocket, Air.BuildPockets) overshoots: a one-cell pocket read 2.4x
@@ -200,7 +237,7 @@ namespace RimMandrake.Ignition
                         // Chimney / smoke hole vents from the roof layer (never creates negative mass).
                         double exRoof = Math.Min(roof * volume, capped ? (roof - outside) * volume : (roof - outside) * 2.0 * port.Share * ventScale);
                         if (exRoof < 0.0)
-                            exRoof = -withdrawExterior(port, -exRoof);
+                            exRoof = -PortWithdraw(port, -exRoof, withdrawExterior, plumes, blocksAir);
                         roof -= exRoof / volume;
                         if (exRoof > 0.0)
                             flux.Add(new SmokeEmission(port.OutsideCell, exRoof, SmokeMaterialKind.OrdinaryFire));
@@ -209,7 +246,7 @@ namespace RimMandrake.Ignition
                     {
                         double exchange = Math.Min(head * volume, capped ? (head - outside) * volume : (head - outside) * 2.0 * port.Share * ventScale);
                         if (exchange < 0.0)
-                            exchange = -withdrawExterior(port, -exchange);
+                            exchange = -PortWithdraw(port, -exchange, withdrawExterior, plumes, blocksAir);
                         head -= exchange / volume;
                         if (exchange > 0.0)
                             flux.Add(new SmokeEmission(port.OutsideCell, exchange, SmokeMaterialKind.OrdinaryFire));
@@ -221,7 +258,6 @@ namespace RimMandrake.Ignition
             store.Floor = floor * decay;
             store.Head = head * decay;
             store.Roof = roof * decay;
-            return flux;
         }
 
         /// <summary>Jointly step room exchange + outdoor plumes on the shared AIR_STEP clock (matches PlumeSmoke.step).</summary>
@@ -239,29 +275,33 @@ namespace RimMandrake.Ignition
             if (currentTick % IgnitionMath.AirStepTicks != 0)
                 return;
 
-            List<SmokeEmission> expanded = RM_PlumeKernel.ExpandWallEmissions(map, rawEmitters);
-            SplitSources(rooms, expanded, out Dictionary<int, double> roomInputs, out List<SmokeEmission> outside);
+            List<SmokeEmission> expanded = _expandedScratch;
+            List<SmokeEmission> outside = _outsideScratch;
+            Dictionary<int, double> roomInputs = _roomInputScratch;
+            expanded.Clear(); outside.Clear(); roomInputs.Clear();
+            RM_PlumeKernel.ExpandWallEmissions(map, rawEmitters, expanded);
+            SplitSourcesInto(rooms, expanded, roomInputs, outside);
 
             if (rooms != null)
             {
-                Func<Cell2, bool> blocksAir = map.BlocksAir;
+                // one delegate per map, not one per step
+                if (!ReferenceEquals(_blocksAirMap, map))
+                {
+                    _blocksAirMap = map;
+                    _blocksAir = map.BlocksAir;
+                }
+                Func<Cell2, bool> blocksAir = _blocksAir;
                 for (int i = 0; i < rooms.Count; i++)
                 {
                     RoomDescriptor room = rooms[i];
                     roomInputs.TryGetValue(room.RoomId, out double input);
-                    List<SmokeEmission> flux = ExchangeAtPorts(
-                        room,
-                        input,
-                        port => port.ExchangesFromRoof
-                            ? plumes.OutdoorDensity(port.OutsideCell)
-                            : plumes.OutdoorDensityAndMaterial(port.OutsideCell, out _, out _, blocksAir),
-                        (port, amount) => plumes.Withdraw(port.OutsideCell, amount, port.ExchangesFromRoof ? null : blocksAir),
-                        settings);
-                    outside.AddRange(flux);
+                    // a room's port fluxes join the outside emissions right after the ones before them, as AddRange did
+                    ExchangeAtPorts(room, input, null, null, plumes, blocksAir, settings, outside);
                 }
             }
 
             plumes.Step(currentTick, wind, outside, settings, localWind, risingWind);
+            expanded.Clear(); outside.Clear(); roomInputs.Clear();
         }
 
         public double SampleHeadDensity(Cell2 cell, IReadOnlyList<RoomDescriptor> rooms, RM_PlumeKernel plumes)

@@ -94,6 +94,9 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(0.3, none, false, 0.6, visible), "a grown crop shows through");
                 TestRunner.AssertTrue(RM_AshKernel.HidesPlant(0.8, 0.5, false, 0.15, visible), "deep ash hides a low plant");
                 TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(5.0, none, true, 0.1, visible), "a tree never hides");
+                TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(2.9, 0.65, false, 1.0, visible), "grown grass stands through a week of ash fall");
+                TestRunner.AssertTrue(RM_AshKernel.HidesPlant(2.9, 0.65, false, 0.15, visible), "a seedling under the same ash is covered");
+                TestRunner.AssertTrue(RM_AshKernel.HidesPlant(0.65 * RM_AshKernel.GrownHideFactor + 0.1, 0.65, false, 1.0, visible), "very deep ash hides grown grass");
                 TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(0.01, none, false, 0.15, visible), "unseen dust hides nothing");
                 // live pass 1 (dn_turn_north, seedling_hidden): Moving Dunes gives Plant_Potato a show-through depth of 0.55,
                 // so a sown seedling under 0.086 visible ash stayed visible; a very small sown plant hides under visible ash
@@ -219,6 +222,48 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!RM_AshKernel.IsBurialCandidate(true, true, true, true, false, false), "not a thing that vanishes when dropped");
                 TestRunner.AssertTrue(!RM_AshKernel.IsBurialCandidate(true, true, true, false, true, false), "not a stack a pawn has reserved");
                 TestRunner.AssertTrue(!RM_AshKernel.IsBurialCandidate(false, true, true, false, false, false), "not an unspawned thing");
+            });
+
+            t.RunCase("ash/drift_keeps_deep_ash", () =>
+            {
+                // Moving Dunes clamps every write of a provider powder to the most depth the provider registered
+                // (ProviderDuneField.Write). Ignition's ash has no ceiling, so a slab taken from any depth the skies lay
+                // must leave the rest: a most of 1.5 cut a 3.0 bank to 1.5 at its first touch (fresh read, 2026-12-21).
+                foreach (float d in new[] { 1.6f, 2.0f, 3.36f, 10f, 100f })
+                {
+                    float after = Math.Min(Math.Max(d - 0.04f, 0f), RM_AshKernel.DriftDepthMost);
+                    TestRunner.AssertNear(d - 0.04f, after, 1e-4, $"a slab taken from {d} leaves {d - 0.04f}");
+                }
+            });
+
+            t.RunCase("ash/outside_write_crossings", () =>
+            {
+                // SetAshDepth buries a cell's loose items when a write rises through burial depth, and gives them back when it
+                // falls to the reveal depth; other writes change nothing
+                TestRunner.AssertEqual(1, RM_AshKernel.OutsideCrossing(0.30, 0.40), "a rise through burial depth buries");
+                TestRunner.AssertEqual(1, RM_AshKernel.OutsideCrossing(0.0, RM_AshKernel.BuryDepth), "a rise to burial depth buries");
+                TestRunner.AssertEqual(-1, RM_AshKernel.OutsideCrossing(0.40, 0.10), "a fall to the reveal depth reveals");
+                TestRunner.AssertEqual(0, RM_AshKernel.OutsideCrossing(0.40, 0.50), "deeper buried ash: nothing");
+                TestRunner.AssertEqual(0, RM_AshKernel.OutsideCrossing(0.20, 0.30), "a rise under burial depth: nothing");
+                TestRunner.AssertEqual(0, RM_AshKernel.OutsideCrossing(0.05, 0.0), "already revealed: nothing");
+            });
+
+            t.RunCase("ash/outside_write_keeps_the_ash_cells", () =>
+            {
+                // Moving Dunes drifts the ash by writing depths from outside the kernel (SetAshDepth): the cells the rain
+                // washes and the mounds walk must follow those writes, both ways.
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                int a = 5 * W + 5, b = 6 * W + 5;
+                d[a] = 0.2f; k.NoteDepth(d, a);
+                d[b] = 0.4f; k.NoteDepth(d, b);
+                TestRunner.AssertEqual(2, k.AshCellCount, "two written cells are ash cells");
+                d[a] = 0f; k.NoteDepth(d, a);
+                TestRunner.AssertEqual(1, k.AshCellCount, "a cell written to 0 is no ash cell");
+                k.NoteDepth(d, -1); k.NoteDepth(d, W * H);
+                TestRunner.AssertEqual(1, k.AshCellCount, "off the array: nothing");
+                k.Step(d, (x, y) => true, (x, y) => new WindSample(0, 0), false, 1.0);
+                TestRunner.AssertNear(0.4 - RM_AshKernel.RainClearPerStep, d[b], 1e-6, "the rain washes the written cell");
             });
         }
     }

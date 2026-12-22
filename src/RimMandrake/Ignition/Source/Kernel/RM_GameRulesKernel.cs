@@ -221,19 +221,64 @@ namespace RimMandrake.Ignition
 
         public static double Exposed(double heat, bool roofed) => Math.Max(0.0, heat) * (roofed ? RoofKeeps : 1.0);
 
-        public static List<FireWeatherColumn> Columns(IList<FireWeatherCell> cells)
+        /// <summary>Reusable buffers for Columns (an allocation clean-up for the per-step caller). The columns it returns,
+        /// and each column's Cells, belong to the scratch and are overwritten by its next use.</summary>
+        public sealed class ColumnsScratch
         {
-            var result = new List<FireWeatherColumn>();
-            var byCell = new Dictionary<Cell2, int>();
-            for (int k = 0; k < cells.Count; k++) if (cells[k].Heat > 0.0) byCell[cells[k].Cell] = k;
-            var seen = new HashSet<Cell2>();
-            var keys = new List<Cell2>(byCell.Keys);
-            keys.Sort();
-            foreach (Cell2 start in keys)
+            internal readonly List<FireWeatherColumn> Result = new List<FireWeatherColumn>();
+            internal readonly Dictionary<Cell2, int> ByCell = new Dictionary<Cell2, int>();
+            internal readonly HashSet<Cell2> Seen = new HashSet<Cell2>();
+            internal readonly List<Cell2> Keys = new List<Cell2>();
+            internal readonly Queue<Cell2> Queue = new Queue<Cell2>();
+            internal readonly List<List<Cell2>> Groups = new List<List<Cell2>>();
+        }
+
+        public static List<FireWeatherColumn> Columns(IList<FireWeatherCell> cells) => Columns(cells, null);
+
+        /// <summary>Columns with reused buffers (null: fresh ones, the plain Columns). Same columns, same order.</summary>
+        public static List<FireWeatherColumn> Columns(IList<FireWeatherCell> cells, ColumnsScratch scratch)
+        {
+            List<FireWeatherColumn> result;
+            Dictionary<Cell2, int> byCell;
+            HashSet<Cell2> seen;
+            List<Cell2> keys;
+            Queue<Cell2> queue;
+            int groupsUsed = 0;
+            if (scratch != null)
             {
+                result = scratch.Result; result.Clear();
+                byCell = scratch.ByCell; byCell.Clear();
+                seen = scratch.Seen; seen.Clear();
+                keys = scratch.Keys; keys.Clear();
+                queue = scratch.Queue; queue.Clear();
+            }
+            else
+            {
+                result = new List<FireWeatherColumn>();
+                byCell = new Dictionary<Cell2, int>();
+                seen = new HashSet<Cell2>();
+                keys = new List<Cell2>();
+                queue = null;
+            }
+            for (int k = 0; k < cells.Count; k++) if (cells[k].Heat > 0.0) byCell[cells[k].Cell] = k;
+            keys.AddRange(byCell.Keys);
+            keys.Sort();
+            for (int ki = 0; ki < keys.Count; ki++)
+            {
+                Cell2 start = keys[ki];
                 if (!seen.Add(start)) continue;
-                var group = new List<Cell2>();
-                var queue = new Queue<Cell2>();
+                List<Cell2> group;
+                if (scratch != null)
+                {
+                    if (groupsUsed == scratch.Groups.Count) scratch.Groups.Add(new List<Cell2>());
+                    group = scratch.Groups[groupsUsed++];
+                    group.Clear();
+                }
+                else
+                {
+                    group = new List<Cell2>();
+                    queue = new Queue<Cell2>();
+                }
                 queue.Enqueue(start);
                 while (queue.Count > 0)
                 {
@@ -247,15 +292,20 @@ namespace RimMandrake.Ignition
                         }
                 }
                 double e = 0, sx = 0, sy = 0;
-                foreach (Cell2 c in group)
+                for (int gi = 0; gi < group.Count; gi++)
                 {
+                    Cell2 c = group[gi];
                     FireWeatherCell fc = cells[byCell[c]];
                     double w = Exposed(fc.Heat, fc.Roofed);
                     e += w; sx += w * c.X; sy += w * c.Y;
                 }
                 if (e <= 0.0) continue;
                 double cx = sx / e, cy = sy / e, ext = 0;
-                foreach (Cell2 c in group) ext = Math.Max(ext, Math.Sqrt((c.X - cx) * (c.X - cx) + (c.Y - cy) * (c.Y - cy)));
+                for (int gi = 0; gi < group.Count; gi++)
+                {
+                    Cell2 c = group[gi];
+                    ext = Math.Max(ext, Math.Sqrt((c.X - cx) * (c.X - cx) + (c.Y - cy) * (c.Y - cy)));
+                }
                 double coh = group.Count / (group.Count + HalfCoherence);
                 double strength = e * coh;
                 result.Add(new FireWeatherColumn

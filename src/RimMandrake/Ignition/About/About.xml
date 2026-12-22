@@ -3,9 +3,10 @@
   <name>Ignition: Fire &amp; Air</name>
   <author>Mandrake</author>
   <packageId>mandrake.rm.ignition</packageId>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>0.2.0</modVersion>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>Read the wind and the air to fight a fire, find shelter and reclaim what the ash covers.
 

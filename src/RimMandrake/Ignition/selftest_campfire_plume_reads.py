@@ -172,6 +172,8 @@ namespace RimMandrake.Ignition
         public T TryGetComp<T>() where T : class => Components.Find(c => c is T) as T;
     }
     internal class Fire : Thing { public bool Spawned; public double fireSize; }
+    internal static class RM_IgnitionSettings { public static bool fireKindsBehaviourEnabled = true; }
+    internal static class CompRM_IgnitionFireKind { public static RM_FireKind KindOf(Fire f) => RM_FireKind.None; }
     internal class OverlayProps { public double fireSize; }
     internal class CompFireOverlay { public OverlayProps Props; }
     internal class CompRefuelable { public bool HasFuel; }

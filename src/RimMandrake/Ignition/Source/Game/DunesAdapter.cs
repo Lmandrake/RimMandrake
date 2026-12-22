@@ -10,6 +10,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using UnityEngine;
 using Verse;
 
 namespace RimMandrake.Ignition
@@ -64,6 +65,43 @@ namespace RimMandrake.Ignition
             registered = true;
             Func<Map, IntVec3, float> depth = (m, c) => RM_IgnitionMapComponent.Of(m)?.AshDepthAt(c) ?? 0f;
             register.Invoke(null, new object[] { AshProvider, depth, (float)RM_AshKernel.RevealDepth });
+        }
+
+        private static bool powderLooked;
+
+        /// <summary>Let Moving Dunes drift Ignition's ash with the wind (once per game start). Its DunePowderRegistry takes
+        /// (a) the ash as a powder field: read AshDepthAt, write SetAshDepth, the mass AshTotalDepth, at most 1.5 deep on a
+        /// cell; and (b) Ignition's weather wind, so the drift goes the way the smoke and embers go: x, z the way it blows
+        /// toward, y its strength on vanilla's WindSpeed scale (Ignition's unforced strength is vanilla's x 4). Wind off in
+        /// Ignition's settings, or calm: zero (Moving Dunes then uses its own wind). An older Moving Dunes without the
+        /// registry: said once, nothing drifts.</summary>
+        public static void RegisterAshField()
+        {
+            if (powderLooked) return;
+            powderLooked = true;
+            Type t = GenTypes.GetTypeInAnyAssembly("RimMandrake.MovingDunes.DunePowderRegistry");
+            const BindingFlags F = BindingFlags.Public | BindingFlags.Static;
+            MethodInfo field = t?.GetMethod("RegisterPowderField", F, null, new[] { typeof(string), typeof(Func<Map, IntVec3, float>),
+                typeof(Action<Map, IntVec3, float>), typeof(Func<Map, float>), typeof(float) }, null);
+            MethodInfo wind = t?.GetMethod("RegisterWind", F, null, new[] { typeof(string), typeof(Func<Map, Vector3>) }, null);
+            if (field == null || wind == null)
+            {
+                Log.Message("[Ignition] Moving Dunes has no powder registry (not loaded, or an older build): ash does not drift with the wind");
+                return;
+            }
+            Func<Map, IntVec3, float> get = (m, c) => RM_IgnitionMapComponent.Of(m)?.AshDepthAt(c) ?? 0f;
+            Action<Map, IntVec3, float> set = (m, c, d) => RM_IgnitionMapComponent.Of(m)?.SetAshDepth(c, d);
+            Func<Map, float> total = m => RM_IgnitionMapComponent.Of(m)?.AshTotalDepth() ?? 0f;
+            field.Invoke(null, new object[] { AshProvider, get, set, total, RM_AshKernel.DriftDepthMost });
+            Func<Map, Vector3> read = m =>
+            {
+                RM_IgnitionMapComponent comp = RM_IgnitionMapComponent.Of(m);
+                if (comp == null || comp.S == null || !comp.S.WindEnabled) return Vector3.zero;
+                WindSample w = comp.WeatherWind;
+                if (w.IsCalm) return Vector3.zero;
+                return new Vector3((float)w.Vx, (float)(w.Strength / 4.0), (float)w.Vy);
+            };
+            wind.Invoke(null, new object[] { AshProvider, read });
         }
 
         /// <summary>Moving Dunes' eligibility, kept for ash (plan.md §Scope: "Keep the existing sand eligibility rules"): a

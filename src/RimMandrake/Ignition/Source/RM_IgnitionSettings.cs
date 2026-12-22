@@ -32,8 +32,15 @@ namespace RimMandrake.Ignition
         public static bool fireSenseEnabled = true;
         public static bool mealBeforeFireDutyEnabled = true;
         public static bool incomingFiresEnabled = true;
-        public static bool fireStartMarkEnabled = true;
+        public static bool fireStartMarkEnabled = false;   // the owner, 2026-12-20: reads as a debug marker; off unless asked for
+        public static bool windReadoutEnabled = true;
         public static bool embersEnabled = true;
+        /// <summary>0.1.5: burning fuel that its mod declares violent (FlowWorks's chemfuel) burns as a violent fire.</summary>
+        public static bool violentFuelFireEnabled = true;
+
+        /// <summary>0.2.0: ten kinds of fire. The look (off: RimWorld's own fire) and the burning (off: every fire burns alike).</summary>
+        public static bool fireKindsLookEnabled = true;
+        public static bool fireKindsBehaviourEnabled = true;
 
         // Tuning controls — defaults equal shipped behaviour.
         public static float windStrengthScale = 1.0f;
@@ -44,6 +51,13 @@ namespace RimMandrake.Ignition
         public static float smokeDangerScale = 1.0f;
         public static float ventilationScale = 1.0f;
         public static float shimmerStrength = 1.0f;
+        public static float violentFireHeatScale = 1.0f;
+        public static float fireKindSizeScale = 1.0f;
+        public static float chemfuelFlameScale = 1.0f;
+        public static float fireKindLightScale = 1.0f;
+        public static float fireKindHeatScale = 1.0f;
+        public static float fireKindDurationScale = 1.0f;
+        public static float splashBurnScale = 1.0f;
 
         public static RM_IgnitionSettingsData ToKernelSettings()
         {
@@ -103,7 +117,8 @@ namespace RimMandrake.Ignition
             Scribe_Values.Look(ref fireSenseEnabled, "fireSenseEnabled", true);
             Scribe_Values.Look(ref mealBeforeFireDutyEnabled, "mealBeforeFireDutyEnabled", true);
             Scribe_Values.Look(ref incomingFiresEnabled, "incomingFiresEnabled", true);
-            Scribe_Values.Look(ref fireStartMarkEnabled, "fireStartMarkEnabled", true);
+            Scribe_Values.Look(ref fireStartMarkEnabled, "fireStartMarkEnabledV2", false);
+            Scribe_Values.Look(ref windReadoutEnabled, "windReadoutEnabled", true);
             Scribe_Values.Look(ref embersEnabled, "embersEnabled", true);
 
             Scribe_Values.Look(ref windStrengthScale, "windStrengthScale", 1.0f);
@@ -114,6 +129,25 @@ namespace RimMandrake.Ignition
             Scribe_Values.Look(ref smokeDangerScale, "smokeDangerScale", 1.0f);
             Scribe_Values.Look(ref ventilationScale, "ventilationScale", 1.0f);
             Scribe_Values.Look(ref shimmerStrength, "shimmerStrength", 1.0f);
+            Scribe_Values.Look(ref violentFuelFireEnabled, "violentFuelFireEnabled", true);
+            Scribe_Values.Look(ref violentFireHeatScale, "violentFireHeatScale", 1.0f);
+            Scribe_Values.Look(ref fireKindsLookEnabled, "fireKindsLookEnabled", true);
+            Scribe_Values.Look(ref fireKindsBehaviourEnabled, "fireKindsBehaviourEnabled", true);
+            Scribe_Values.Look(ref fireKindSizeScale, "fireKindSizeScale", 1.0f);
+            Scribe_Values.Look(ref chemfuelFlameScale, "chemfuelFlameScale", 1.0f);
+            Scribe_Values.Look(ref fireKindLightScale, "fireKindLightScale", 1.0f);
+            Scribe_Values.Look(ref fireKindHeatScale, "fireKindHeatScale", 1.0f);
+            Scribe_Values.Look(ref fireKindDurationScale, "fireKindDurationScale", 1.0f);
+            Scribe_Values.Look(ref splashBurnScale, "splashBurnScale", 1.0f);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                fireKindSizeScale = Mathf.Clamp(fireKindSizeScale, 0.5f, 2f);
+                chemfuelFlameScale = Mathf.Clamp(chemfuelFlameScale, 0.5f, 2f);
+                fireKindLightScale = Mathf.Clamp(fireKindLightScale, 0.25f, 2f);
+                fireKindHeatScale = Mathf.Clamp(fireKindHeatScale, 0f, 3f);
+                fireKindDurationScale = Mathf.Clamp(fireKindDurationScale, 0.25f, 4f);
+                splashBurnScale = Mathf.Clamp(splashBurnScale, 0.25f, 4f);
+            }
         }
 
         // Must remain the LAST static field initialiser so SnapshotDefaults captures every shipped default.
@@ -153,6 +187,9 @@ namespace RimMandrake.Ignition
         private static readonly HashSet<string> collapsedSections = new HashSet<string>();
         private static Vector2 scrollPos;
         private static float viewHeight = 760f;
+        // the look and the light the standing fires were last given: a change in this window reaches them at once
+        private static bool appliedLook = true;
+        private static float appliedLight = 1f;
 
         private static bool Group(Listing_Standard list, string title, RimMandrake.Shared.SettingScope scope, string[] names)
         {
@@ -189,9 +226,9 @@ namespace RimMandrake.Ignition
             {
                 "windEnabled", "windStrengthScale", "prevailingBearingOverrideEnabled",
                 "prevailingBearingDegrees", "prevailingBearingBias", "movingFireEnabled", "embersEnabled", "firePace",
-                "fireWeatherEnabled", "fireOrdersEnabled", "hotWallsEnabled",
+                "fireWeatherEnabled", "fireOrdersEnabled", "hotWallsEnabled", "violentFuelFireEnabled", "violentFireHeatScale",
                 "foamPathEnabled", "fireSenseEnabled", "mealBeforeFireDutyEnabled",
-                "incomingFiresEnabled", "fireStartMarkEnabled",
+                "incomingFiresEnabled", "fireStartMarkEnabled", "windReadoutEnabled",
             }))
             {
                 list.CheckboxLabeled("Wind enhancements and readers", ref windEnabled,
@@ -221,14 +258,54 @@ namespace RimMandrake.Ignition
                     "An urgently hungry undrafted colonist eats before fighting fires on any map where a fire burns. Off: vanilla work priority.");
                 list.CheckboxLabeled("Incoming fires from upwind", ref incomingFiresEnabled,
                     "Allows declared incoming fires to enter from a fuelled upwind edge. Off: incoming fires do not start and declaring mods send no warning.");
-                list.CheckboxLabeled("Fire-start mark", ref fireStartMarkEnabled,
+                list.CheckboxLabeled("Fire-start mark (off by default)", ref fireStartMarkEnabled,
                     "Leaves a selectable scorched mark at the start cell of a large fire naming what lit it. Off: no new marks placed.");
+                list.CheckboxLabeled("Wind readout (bottom right)", ref windReadoutEnabled,
+                    "Shows the wind's strength and direction under the temperature. Off: no wind line.");
                 list.CheckboxLabeled("Local fire weather (inflow and lofting)", ref fireWeatherEnabled,
                     "Broad hot fronts draw nearby air inward and loft smoke. Off: background wind only.");
                 list.CheckboxLabeled("Deliberate fire orders (direct light and burning rag)", ref fireOrdersEnabled,
                     "Player orders to light dry fuel or toss a burning rag. Off: hides added fire orders.");
                 list.CheckboxLabeled("Hot wall heat conduction", ref hotWallsEnabled,
                     "Fierce fire conducts bounded heat through stone and metal walls. Off: walls stay cool on the far face.");
+                list.CheckboxLabeled("Violent fuel fires (burning chemfuel)", ref violentFuelFireEnabled,
+                    "Burning fuel that its own mod marks as violent (a lit chemfuel trench or pool in FlowWorks) burns as a violent fire: twisting, leaping flames and rolling dark smoke, twice the heat of a wood fire, and heat that radiates onto people several cells away (heatstroke close by). Off: it looks and heats as its own mod draws it.");
+                if (violentFuelFireEnabled)
+                {
+                    list.Label("Violent fire heat: " + violentFireHeatScale.ToString("0.00") + "x  (how hot and how far its heat reaches)");
+                    violentFireHeatScale = Mathf.Round(list.Slider(violentFireHeatScale, 0f, 2f) * 20f) / 20f;
+                }
+                list.GapLine();
+            }
+
+            if (Group(list, "Kinds of Fire", RimMandrake.Shared.SettingScope.Now, new[]
+            {
+                "fireKindsLookEnabled", "fireKindsBehaviourEnabled", "fireKindSizeScale", "chemfuelFlameScale", "fireKindLightScale",
+                "fireKindHeatScale", "fireKindDurationScale", "splashBurnScale",
+            }))
+            {
+                list.CheckboxLabeled("Each kind of fire has its own look", ref fireKindsLookEnabled,
+                    "Grass, wood, flesh and green plants, cloth, chemfuel, oil and tar, gas, electrical, strange and exotic fires each have their own flame, size and light. Off: RimWorld's own fire for all of them.");
+                if (fireKindsLookEnabled)
+                {
+                    list.Label("Flame size: " + fireKindSizeScale.ToString("0.00") + "x");
+                    fireKindSizeScale = Mathf.Round(list.Slider(fireKindSizeScale, 0.5f, 2f) * 20f) / 20f;
+                    list.Label("Chemfuel flame size: " + chemfuelFlameScale.ToString("0.00") + "x");
+                    chemfuelFlameScale = Mathf.Round(list.Slider(chemfuelFlameScale, 0.5f, 2f) * 20f) / 20f;
+                    list.Label("Reach of firelight: " + fireKindLightScale.ToString("0.00") + "x");
+                    fireKindLightScale = Mathf.Round(list.Slider(fireKindLightScale, 0.25f, 2f) * 20f) / 20f;
+                }
+                list.CheckboxLabeled("Each kind of fire burns in its own way", ref fireKindsBehaviourEnabled,
+                    "Each kind has its own growth, heat, burn time and smoke: grass is fast and brief, wood long and hot, cloth flares and is gone, chemfuel is the hottest, oil burns longest. Off: every fire burns alike, as before.");
+                if (fireKindsBehaviourEnabled)
+                {
+                    list.Label("Heat of all kinds: " + fireKindHeatScale.ToString("0.00") + "x");
+                    fireKindHeatScale = Mathf.Round(list.Slider(fireKindHeatScale, 0f, 3f) * 20f) / 20f;
+                    list.Label("Burn time of every fire but grass: " + fireKindDurationScale.ToString("0.00") + "x");
+                    fireKindDurationScale = Mathf.Round(list.Slider(fireKindDurationScale, 0.25f, 4f) * 20f) / 20f;
+                }
+                list.Label("Burn time of fuel splashed on a creature: " + splashBurnScale.ToString("0.00") + "x");
+                splashBurnScale = Mathf.Round(list.Slider(splashBurnScale, 0.25f, 4f) * 20f) / 20f;
                 list.GapLine();
             }
 
@@ -275,6 +352,12 @@ namespace RimMandrake.Ignition
                 list.GapLine();
             }
 
+            if ((appliedLook != fireKindsLookEnabled || appliedLight != fireKindLightScale) && Current.ProgramState == ProgramState.Playing)
+            {
+                appliedLook = fireKindsLookEnabled;
+                appliedLight = fireKindLightScale;
+                foreach (Map map in Find.Maps) RM_IgnitionMapComponent.Of(map)?.RefreshFireLights();
+            }
             viewHeight = list.CurHeight + 24f;
             list.End();
             Widgets.EndScrollView();

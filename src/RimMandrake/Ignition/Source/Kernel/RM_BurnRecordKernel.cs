@@ -178,9 +178,24 @@ namespace RimMandrake.Ignition
             return false;
         }
 
+        // NormalizeCause is a pure function of its text, run on every ignition (Trim and ToLowerInvariant build strings):
+        // its answers are kept per cause text (a handful of ids in play; capped)
+        private static readonly Dictionary<string, string> NormalizedCauses = new Dictionary<string, string>(StringComparer.Ordinal);
+        private static readonly object NormalizedLock = new object();
+
         public static string NormalizeCause(string cause)
         {
             if (string.IsNullOrWhiteSpace(cause)) return "unknown";
+            lock (NormalizedLock)
+                if (NormalizedCauses.TryGetValue(cause, out string known)) return known;
+            string result = NormalizeCauseUncached(cause);
+            lock (NormalizedLock)
+                if (NormalizedCauses.Count < 256) NormalizedCauses[cause] = result;
+            return result;
+        }
+
+        private static string NormalizeCauseUncached(string cause)
+        {
             string c = cause.Trim().ToLowerInvariant();
             if (c.Contains("lightning") || c.Contains("flashstorm")) return "lightning";
             if (c.Contains("blast") || c.Contains("explosion") || c.Contains("flash")) return "blast";

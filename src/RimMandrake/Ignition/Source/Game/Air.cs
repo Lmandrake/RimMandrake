@@ -79,14 +79,25 @@ namespace RimMandrake.Ignition
         public float SmokeHeadAt(IntVec3 c) => c.InBounds(map) ? smokeHead[Idx(c)] : 0f;
 
         // ------------------------------------------------------------ the step
+        // per-step scratch (TickAir is not re-entrant; the kernels read these lists during the step and keep none of them)
+        private readonly List<SmokeEmission> airHeadScratch = new List<SmokeEmission>();
+        private readonly List<SmokeEmission> airOverScratch = new List<SmokeEmission>();
+        private readonly List<SmokeEmission> airUnderScratch = new List<SmokeEmission>();
+        private readonly Dictionary<int, KeyValuePair<SmokeMaterialKind, double>> spaceBestScratch = new Dictionary<int, KeyValuePair<SmokeMaterialKind, double>>();
+        private Func<double, double, WindSample> puffWindFn, risingPuffWindFn;
+
+        private static long P(string n, long m) => RM_IgnitionProf.On ? RM_IgnitionProf.AddNamed(n, m) : 0;
         private void TickAir(int t)
         {
+            if (airApplyTick >= 0 && t >= airApplyTick) FinishAirWrite();
             if (t % IgnitionMath.AirStepTicks != 0) return;
-            var head = new List<SmokeEmission>();
-            var over = new List<SmokeEmission>();
-            var under = new List<SmokeEmission>();
+            FinishAirWrite();   // the step moves the puffs: a write still pending lands first
+            List<SmokeEmission> head = airHeadScratch, over = airOverScratch, under = airUnderScratch;
+            head.Clear(); over.Clear(); under.Clear();
+            if (puffWindFn == null) { puffWindFn = PuffWind; risingPuffWindFn = RisingPuffWind; }
+            long pm = RM_IgnitionProf.On ? RM_IgnitionProf.Mem() : 0;
             CollectFireEmissions(head);
-            CollectWeatherSmokeEmissions(t, head);
+            CollectWeatherSmokeEmissions(t, head); pm = P("air.collect", pm);
             foreach (DeclaredSmokeSource s in smokeSources.Values)
             {
                 if (s.AmountPerStep <= 0 || s.Cells.Count == 0) continue;
@@ -105,15 +116,17 @@ namespace RimMandrake.Ignition
                     into.Add(new SmokeEmission(C2(c), each, s.Material));
                 }
             }
-            BuildRooms(t);
-            NoteSpaceMaterials(head);
-            rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S, PuffWind, RisingPuffWind);
+            BuildRooms(t); pm = P("air.BuildRooms", pm);
+            RebuildBlockSum(); pm = P("air.BlockSum", pm);
+            NoteSpaceMaterials(head); pm = P("air.NoteSpace", pm);
+            rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S, puffWindFn, risingPuffWindFn); pm = P("air.StepWithPlumes", pm);
             overheadPlumes.Step(t, WeatherWind, over, S);
-            underDeckPlumes.Step(t, WeatherWind, under, S);
-            WriteAirFields();
+            underDeckPlumes.Step(t, WeatherWind, under, S); pm = P("air.overUnder", pm);
+            WriteAirFieldsDeferred(t); pm = P("air.WriteAirFields", pm);
             TickGasAdapter(t);
-            TickGasDrift(t);
-            WriteHazard();   // after the gas sample: hazard and gas describe the same step
+            TickGasDrift(t); pm = P("air.gas", pm);
+            WriteHazard(); pm = P("air.WriteHazard", pm);   // after the gas sample. With a deferred smoke write (a big burn) the hazard is one air step behind the smoke
+            head.Clear(); over.Clear(); under.Clear();
         }
 
         /// <summary>The local vector at a puff's position (head-height puffs move with fire inflow and fans).</summary>
@@ -138,6 +151,16 @@ namespace RimMandrake.Ignition
                 {
                     amt = prof.Smoke;
                     if (br.Fuel == FuelKind.Dry || br.Fuel == FuelKind.Green || br.Fuel == FuelKind.Brush) mat = SmokeMaterialKind.Grass;
+                }
+                if (RM_IgnitionSettings.fireKindsBehaviourEnabled)
+                {
+                    // each kind its own smoke: black and thick from fuel and tar, hardly any from gas
+                    RM_FireKindProfile kp = RM_FireKindKernel.Of(CompRM_IgnitionFireKind.KindOf(f));
+                    if (kp != null)
+                    {
+                        if (kp.Kind != RM_FireKind.Grass) amt = kp.Smoke * Math.Min(1.0, 0.35 + 0.65 * f.fireSize / kp.MaxFireSize);
+                        mat = kp.SmokeMaterial;
+                    }
                 }
                 // smoke born in flame rises with the air its fire draws in (SmokeEmission.Rise): no fire's inflow holds it
                 into.Add(new SmokeEmission(C2(f.Position), amt, mat, 1.0));
@@ -182,15 +205,18 @@ namespace RimMandrake.Ignition
         /// <summary>The material an enclosed space's smoke shows: its largest source this step (kept while it has none).</summary>
         private void NoteSpaceMaterials(List<SmokeEmission> head)
         {
-            var best = new Dictionary<int, KeyValuePair<SmokeMaterialKind, double>>();
-            foreach (SmokeEmission e in head)
+            Dictionary<int, KeyValuePair<SmokeMaterialKind, double>> best = spaceBestScratch;
+            best.Clear();
+            for (int k = 0; k < head.Count; k++)
             {
+                SmokeEmission e = head[k];
                 int id = SpaceIdAt(IV(e.Cell));
                 if (id == 0) continue;
                 if (!best.TryGetValue(id, out var cur) || e.Amount > cur.Value)
                     best[id] = new KeyValuePair<SmokeMaterialKind, double>(e.Material, e.Amount);
             }
             foreach (var kv in best) spaceMaterial[kv.Key] = kv.Value.Key;
+            best.Clear();
         }
 
         /// <summary>The enclosed space a cell belongs to (a closed room or a roofed pocket), or 0 outdoors.</summary>
@@ -211,6 +237,9 @@ namespace RimMandrake.Ignition
             roomDescs.Clear();
             roomKeyById.Clear();
             spaceCells.Clear();
+            // the rooms' cell lists are reused from step to step (a new list per room per step was 0.6 MB a step)
+            for (int k = 0; k < roomCellLists.Count; k++) { roomCellLists[k].Clear(); roomCellPool.Add(roomCellLists[k]); }
+            roomCellLists.Clear();
             for (int k = 0; k < portCells.Count; k++) portShare[portCells[k]] = -1f;
             portCells.Clear();
             IReadOnlyList<Room> all = map.regionGrid.AllRooms;
@@ -220,7 +249,11 @@ namespace RimMandrake.Ignition
                 if (room == null || room.TouchesMapEdge || room.UsesOutdoorTemperature || room.IsDoorway) continue;
                 if (room.CellCount <= 0 || room.CellCount > 4000) continue;
                 Room captured = room;
-                var cells = new List<IntVec3>(room.Cells);
+                List<IntVec3> cells;
+                if (roomCellPool.Count > 0) { cells = roomCellPool[roomCellPool.Count - 1]; roomCellPool.RemoveAt(roomCellPool.Count - 1); }
+                else cells = new List<IntVec3>();
+                cells.AddRange(room.Cells);
+                roomCellLists.Add(cells);
                 int key = RM_RoomExchangeKernel.ClosedRoomKey(room.ID, CellsAs2(cells), Width);
                 var desc = new RoomDescriptor { RoomId = key, Area = room.CellCount, ContainsCell = c => captured.ContainsCell(IV(c)) };
                 foreach (IntVec3 b in room.BorderCells)
@@ -264,10 +297,12 @@ namespace RimMandrake.Ignition
                 }
             }
             // a store whose space is gone (a breached or unroofed room, a pocket that closed) is dropped
-            var live = new HashSet<int>();
-            foreach (RoomDescriptor d in roomDescs) live.Add(d.RoomId);
-            rooms.RetainStores(live);
+            liveRoomKeys.Clear();
+            foreach (RoomDescriptor d in roomDescs) liveRoomKeys.Add(d.RoomId);
+            rooms.RetainStores(liveRoomKeys);
         }
+        private readonly List<List<IntVec3>> roomCellLists = new List<List<IntVec3>>(), roomCellPool = new List<List<IntVec3>>();
+        private readonly HashSet<int> liveRoomKeys = new HashSet<int>();
 
         private static IEnumerable<Cell2> CellsAs2(List<IntVec3> cells)
         {
@@ -367,19 +402,98 @@ namespace RimMandrake.Ignition
         /// <summary>A cell that air cannot cross at pawn height (a wall, a closed door): head-height smoke stops at it.</summary>
         private Func<Cell2, bool> blocksAirAt;
 
+        // The count of air-blocking cells in every rectangle from the map's corner (a summed-area table), rebuilt each
+        // air step: a puff and a cell with no blocker in the rectangle between them need no wall walk (fire cost,
+        // 2026-12-18: the walk per puff per cell was 7 of 18 ms a tick under a 3,600-cell front).
+        private int[] blockSum;
+        private double[] sumOutdoor, sumOverhead;
+        private SmokeMaterialKind[] sumMat;
+        private bool[] sumAny;
+
+        private void RebuildBlockSum()
+        {
+            int w1 = Width + 1;
+            if (blockSum == null || blockSum.Length != w1 * (Height + 1)) blockSum = new int[w1 * (Height + 1)];
+            for (int z = 0; z < Height; z++)
+            {
+                int row = 0;
+                for (int x = 0; x < Width; x++)
+                {
+                    if (gameMap.BlocksAir(new Cell2(x, z))) row++;
+                    blockSum[(z + 1) * w1 + x + 1] = blockSum[z * w1 + x + 1] + row;
+                }
+            }
+            if (plumes.ClearBetween == null) plumes.ClearBetween = ClearBetween;
+        }
+
+        private bool ClearBetween(int ax, int az, int bx, int bz)
+        {
+            int x0 = ax < bx ? ax : bx, x1 = ax < bx ? bx : ax, z0 = az < bz ? az : bz, z1 = az < bz ? bz : az;
+            if (RM_IgnitionProf.NoFix || x0 < 0 || z0 < 0 || x1 >= Width || z1 >= Height) return false;   // off the map reads blocked: walk it
+            int w1 = Width + 1;
+            return blockSum[(z1 + 1) * w1 + x1 + 1] - blockSum[z0 * w1 + x1 + 1] - blockSum[(z1 + 1) * w1 + x0] + blockSum[z0 * w1 + x0] == 0;
+        }
+
+        // The write of the air fields in three parts, so the air step can leave the costly middle one (the sum over
+        // puffs at every smoky cell) to the other cores and go on: under a 2,000-cell front that sum held one tick in
+        // every sixty for 15 ms, and at 3x a frame that long loses the ticks it could not run (review 021, N2,
+        // measured 2026-12-19). The fields then follow the step by AirApplyDelayTicks. Nothing changes the puffs in
+        // between: the air step and a blast's smoke both finish a pending write first, and so do a save and a pause.
+        public const int AirApplyDelayTicks = 9;
+        private readonly List<int> airOld = new List<int>();   // the cells of the write before: cleared when the new one lands
+        private System.Threading.Tasks.Task airSumTask;
+        private int airApplyTick = -1;
+        private int airSumCount, airSumReach;
+        private Action airSumAction;
+        private Action<int> airSumChunk;
+        private const int AirSumChunkCells = 512;
+
         private void WriteAirFields()
         {
-            if (blocksAirAt == null) blocksAirAt = c => gameMap.BlocksAir(c);
-            for (int k = 0; k < airDirty.Count; k++)
+            FinishAirWrite();
+            BeginAirWrite();
+            SumAir();
+            ApplyAirWrite();
+        }
+
+        /// <summary>The air step's write: at once when it is small or the old paths are asked for, else summed on the
+        /// other cores and applied AirApplyDelayTicks later.</summary>
+        private void WriteAirFieldsDeferred(int t)
+        {
+            FinishAirWrite();
+            BeginAirWrite();
+            if (RM_IgnitionProf.NoFix || airSumCount < 2 * AirSumChunkCells)
             {
-                int i = airDirty[k];
-                if (smokeHead[i] > 0f || smokeOverhead[i] > 0f || smokeRoofLayer[i] > 0f) MarkSmokePaint(i);
-                smokeHead[i] = 0f;
-                smokeOverhead[i] = 0f;
-                smokeUnderDeck[i] = 0f;
-                smokeRoofLayer[i] = 0f;
-                smokeMaterial[i] = -1;
+                SumAir();
+                ApplyAirWrite();
+                return;
             }
+            if (airSumAction == null) airSumAction = SumAir;
+            airSumTask = System.Threading.Tasks.Task.Run(airSumAction);
+            airApplyTick = t + AirApplyDelayTicks;
+        }
+
+        /// <summary>Lands a pending write now (waiting for its sum if it still runs). Cheap when none is pending.</summary>
+        internal void FinishAirWrite()
+        {
+            if (airApplyTick < 0) return;
+            airApplyTick = -1;
+            System.Threading.Tasks.Task task = airSumTask;
+            airSumTask = null;
+            try { task?.Wait(); }
+            catch (Exception e)
+            {
+                Log.ErrorOnce("[Ignition] the smoke sum failed off the main thread; summed again on it: " + e, 0x1A9177);
+                SumAir();
+            }
+            ApplyAirWrite();
+        }
+
+        private void BeginAirWrite()
+        {
+            if (blocksAirAt == null) blocksAirAt = c => gameMap.BlocksAir(c);
+            airOld.Clear();
+            airOld.AddRange(airDirty);
             airDirty.Clear();
             airStampGen++;
             MarkPuffCells(plumes);
@@ -390,6 +504,65 @@ namespace RimMandrake.Ignition
                 if (!rooms.TryGetStore(d.RoomId, out RoomSmokeStore st) || st.Head + st.Roof + st.Floor <= 0) continue;
                 if (spaceCells.TryGetValue(d.RoomId, out List<IntVec3> cells)) foreach (IntVec3 c in cells) MarkAir(Idx(c));
             }
+            // no puff reaches farther than three of its own spreads: a cell with no air-blocking cell (and no map edge)
+            // inside that reach has no wall between it and any puff that reaches it, so none is looked for
+            double maxSpread = 0.0;
+            List<SmokePuff> headPuffs = plumes.Puffs;
+            for (int k = 0; k < headPuffs.Count; k++) if (headPuffs[k].Spread > maxSpread) maxSpread = headPuffs[k].Spread;
+            airSumReach = (int)Math.Ceiling(3.0 * Math.Sqrt(maxSpread)) + 1;
+            airSumCount = airDirty.Count;
+            if (sumOutdoor == null || sumOutdoor.Length < airSumCount)
+            {
+                sumOutdoor = new double[N]; sumOverhead = new double[N]; sumMat = new SmokeMaterialKind[N]; sumAny = new bool[N];
+            }
+        }
+
+        private void SumAirCell(int k)
+        {
+            int ci = airDirty[k];
+            int cx = ci % Width, cz = ci / Width;
+            var cc = new Cell2(cx, cz);
+            int reach = airSumReach;
+            bool open = blockSum != null && ClearBetween(cx - reach, cz - reach, cx + reach, cz + reach);
+            sumOutdoor[k] = plumes.OutdoorDensityAndMaterial(cc, out SmokeMaterialKind m1, out bool a1, open ? null : blocksAirAt);
+            sumMat[k] = m1;
+            sumAny[k] = a1;
+            sumOverhead[k] = overheadPlumes.OutdoorDensity(cc);
+        }
+
+        // the sum over puffs at each smoky cell is the costly part and each cell's sum reads nothing another writes
+        // (puffs, their index, the edifice grid): the cells are summed on every core, then written in order (ApplyAirWrite)
+        private void SumAir()
+        {
+            int dirtyCount = airSumCount;
+            if (RM_IgnitionProf.NoFix || dirtyCount < 2 * AirSumChunkCells)
+            {
+                for (int k = 0; k < dirtyCount; k++) SumAirCell(k);
+                return;
+            }
+            if (airSumChunk == null)
+                airSumChunk = ch =>
+                {
+                    int end = Math.Min(airSumCount, (ch + 1) * AirSumChunkCells);
+                    for (int k = ch * AirSumChunkCells; k < end; k++) SumAirCell(k);
+                };
+            System.Threading.Tasks.Parallel.For(0, (dirtyCount + AirSumChunkCells - 1) / AirSumChunkCells, airSumChunk);
+        }
+
+        private void ApplyAirWrite()
+        {
+            groundTintStamp++;   // the smoke over the lit ground changes: the tint's mesh follows
+            for (int k = 0; k < airOld.Count; k++)
+            {
+                int i = airOld[k];
+                if (smokeHead[i] > 0f || smokeOverhead[i] > 0f || smokeRoofLayer[i] > 0f) MarkSmokePaint(i);
+                smokeHead[i] = 0f;
+                smokeOverhead[i] = 0f;
+                smokeUnderDeck[i] = 0f;
+                smokeRoofLayer[i] = 0f;
+                smokeMaterial[i] = -1;
+            }
+            airOld.Clear();
             for (int k = 0; k < airDirty.Count; k++)
             {
                 int i = airDirty[k];
@@ -397,8 +570,10 @@ namespace RimMandrake.Ignition
                 var c2 = new Cell2(c.x, c.z);
                 int space = SpaceIdAt(c);
                 bool indoor = space != 0;
-                double outdoor = plumes.OutdoorDensityAndMaterial(c2, out SmokeMaterialKind mat, out bool any, blocksAirAt);
-                double overhead = overheadPlumes.OutdoorDensity(c2);
+                double outdoor = sumOutdoor[k];
+                SmokeMaterialKind mat = sumMat[k];
+                bool any = sumAny[k];
+                double overhead = sumOverhead[k];
                 if (indoor)
                 {
                     rooms.TryGetStore(space, out RoomSmokeStore st);
@@ -424,7 +599,7 @@ namespace RimMandrake.Ignition
                 if (HasDeckAt(i)) smokeUnderDeck[i] = (float)underDeckPlumes.OutdoorDensity(c2);
                 if (smokeHead[i] > 0f || smokeOverhead[i] > 0f || smokeRoofLayer[i] > 0f) MarkSmokePaint(i);
             }
-            FlushSmokePaint();
+            layerFlushPending = true;   // the paint follows at the next frame, or later at speed (FlushLayersPaced)
             WriteHazard();
         }
 
@@ -436,6 +611,7 @@ namespace RimMandrake.Ignition
         {
             int keepPockets = pocketsBuiltTick;
             BuildRooms(Now);
+            RebuildBlockSum();
             pocketsBuiltTick = keepPockets;   // the pocket schedule of the air step stays as it was saved
             WriteAirFields();
         }
@@ -456,6 +632,7 @@ namespace RimMandrake.Ignition
 
         private void ExposeAir()
         {
+            if (Scribe.mode == LoadSaveMode.Saving) FinishAirWrite();
             List<SmokePuff> head = plumes?.Puffs, over = overheadPlumes?.Puffs, under = underDeckPlumes?.Puffs;
             LookPuffs(ref head, "airPuffs");
             LookPuffs(ref over, "airPuffsOverhead");

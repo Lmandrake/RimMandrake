@@ -173,6 +173,7 @@ namespace RimMandrake.Ignition
             // the column is there at once (outdoors), then the scorched centre keeps smoking for LingerSteps air steps
             if (!map.roofGrid.Roofed(n.Center))
             {
+                FinishAirWrite();   // a sum still running reads the puffs
                 plumes.Puffs.Add(new SmokePuff(n.Center.x, n.Center.z, RM_BlastAftermathKernel.SmokeMass(n.Radius), 0.72, 0.0,
                                                SmokeMaterialKind.Blast));
                 plumes.RebuildIndex();

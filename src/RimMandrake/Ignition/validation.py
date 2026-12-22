@@ -95,7 +95,7 @@ SCENES = [
     ("sc_whole_fire", "acceptance", ("whole_fire",), None),
 ]
 
-# Expected major feature toggles (plan.md §Settings, save and load; all default ON).
+# Expected major feature toggles (plan.md §Settings, save and load; all default ON but UI_DEFAULT_OFF).
 EXPECTED_FEATURE_TOGGLES = (
     "windEnabled",
     "movingFireEnabled",
@@ -119,6 +119,9 @@ EXPECTED_FEATURE_TOGGLES = (
     "fireStartMarkEnabled",
     "embersEnabled",
 )
+# The one toggle a player starts with OFF, by the owner's word (2026-12-20: the fire-start mark "reads as a debug marker").
+# Its RM_IgnitionSettingsData.cs default stays true, as for every toggle.
+UI_DEFAULT_OFF = ("fireStartMarkEnabled",)
 
 CRITERIA = [
     ("IG.sim", "L0", "Kept Python simulator passes (28/28 tests in design/specs/2026-12-01-ignition-engine-proof/sim)"),
@@ -259,8 +262,10 @@ def static_checks() -> list[str]:
                 findings.append(f"RM_IgnitionSettingsData.cs toggle {toggle} default is {data_fields[toggle][1]!r}, expected 'true'")
             if toggle not in ui_fields:
                 findings.append(f"RM_IgnitionSettings.cs missing toggle {toggle}")
-            elif ui_fields[toggle][1] != "true":
-                findings.append(f"RM_IgnitionSettings.cs toggle {toggle} default is {ui_fields[toggle][1]!r}, expected 'true'")
+            else:
+                want = "false" if toggle in UI_DEFAULT_OFF else "true"
+                if ui_fields[toggle][1] != want:
+                    findings.append(f"RM_IgnitionSettings.cs toggle {toggle} default is {ui_fields[toggle][1]!r}, expected {want!r}")
             if toggle not in scribed:
                 findings.append(f"RM_IgnitionSettings.cs missing Scribe_Values.Look for {toggle}")
 

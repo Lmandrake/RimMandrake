@@ -10,7 +10,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RimMandrakeIgnition</AssemblyName>
     <RootNamespace>RimMandrake.Ignition</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -35,6 +35,15 @@
   <ItemGroup>
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
+    <Compile Include="Game\Prof.cs" />
+    <Compile Include="Game\WindReadout.cs" />
+    <Compile Include="Game\ViolentFire.cs" />
+    <Compile Include="Game\FireKindOf.cs" />
+    <Compile Include="Game\FireKinds.cs" />
+    <Compile Include="Game\FireKindDraw.cs" />
+    <Compile Include="Game\FireStations.cs" />
+    <Compile Include="Kernel\RM_ViolentFireKernel.cs" />
+    <Compile Include="Kernel\RM_FireKindKernel.cs" />
     <Compile Include="Kernel\RM_AshKernel.cs" />
     <Compile Include="Kernel\RM_AshShow.cs" />
     <Compile Include="Kernel\RM_AshCoverLook.cs" />
@@ -110,6 +119,10 @@
     </Reference>
     <Reference Include="UnityEngine.IMGUIModule">
       <HintPath>$(RimWorldManaged)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">

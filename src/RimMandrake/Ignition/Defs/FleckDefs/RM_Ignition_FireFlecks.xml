@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The leaping tongue of a violent fuel fire, in Ignition's own chemfuel picture (Biotech's FireAnimated is not touched). -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>RM_IgnitionChemTongue</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.55</solidTime>
+    <fadeOutTime>0.3</fadeOutTime>
+    <graphicData>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <shaderType>TransparentAnimated</shaderType>
+      <texPath>RM_Ignition/Fire/Chemfuel/FireAnimated</texPath>
+      <shaderParameters>
+        <_NumFrames>4</_NumFrames>
+        <_FramesPerSec>6</_FramesPerSec>
+      </shaderParameters>
+    </graphicData>
+  </FleckDef>
+</Defs>

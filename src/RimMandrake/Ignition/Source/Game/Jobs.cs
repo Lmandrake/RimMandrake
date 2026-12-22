@@ -101,13 +101,46 @@ namespace RimMandrake.Ignition
             act.initAction = () => Act(RM_IgnitionMapComponent.Of(pawn.Map), job.targetA.Cell);
             act.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return act;
+            // Step back from the fire just lit. A player's pawn that stands still beside a fire beats it out by reflex
+            // (JobDriver_Wait.CheckForAutoAttack), so a drafted lighter left on the stand cell put out the fire it had
+            // been ordered to light (seen 2026-12-20: lit at +150 ticks, gone by +220, fuel unburned).
+            var back = ToilMaker.MakeToil("RM_StepBack");
+            back.initAction = () =>
+            {
+                IntVec3 dest = lit ? StepBackCell() : IntVec3.Invalid;
+                if (dest.IsValid) pawn.pather.StartPath(dest, PathEndMode.OnCell);
+                else ReadyForNextToil();
+            };
+            back.defaultCompleteMode = ToilCompleteMode.PatherArrival;
+            yield return back;
+        }
+
+        private bool lit;
+        public const int StepBackCells = 3;
+
+        /// <summary>The farthest standable, reachable, unburning cell up to StepBackCells away from the lit cell, on the
+        /// line from it through the pawn (the stand cell is the upwind neighbour, so this is upwind); Invalid if none.</summary>
+        private IntVec3 StepBackCell()
+        {
+            IntVec3 from = pawn.Position, target = job.targetA.Cell;
+            int dx = System.Math.Sign(from.x - target.x), dz = System.Math.Sign(from.z - target.z);
+            if (dx == 0 && dz == 0) return IntVec3.Invalid;
+            IntVec3 best = IntVec3.Invalid;
+            for (int k = 1; k <= StepBackCells; k++)
+            {
+                IntVec3 c = new IntVec3(from.x + dx * k, 0, from.z + dz * k);
+                if (!c.InBounds(pawn.Map) || !c.Standable(pawn.Map) || c.ContainsStaticFire(pawn.Map)) break;
+                if (!pawn.CanReach(c, PathEndMode.OnCell, Danger.Deadly)) break;
+                best = c;
+            }
+            return best;
         }
 
         protected override void Act(RM_IgnitionMapComponent m, IntVec3 cell)
         {
             int why = m.RefusalReason(cell);
             if (why >= 0) { m.ShowRefusal(cell, why); return; }
-            if (m.TryIgnite(cell, "order", pawn)) m.RecordOrderLit(cell, pawn.Position);
+            if (m.TryIgnite(cell, "order", pawn)) { lit = true; m.RecordOrderLit(cell, pawn.Position); }
             else m.ShowRefusal(cell, m.RefusalReason(cell) < 0 ? RM_FireOrderReason.NotFuel : m.RefusalReason(cell));
         }
     }

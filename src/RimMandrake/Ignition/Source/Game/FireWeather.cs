@@ -21,6 +21,19 @@ namespace RimMandrake.Ignition
         private const int RoarFollowCells = 8;
         private readonly List<int> loftCells = new List<int>();
         private readonly HashSet<string> inflowIds = new HashSet<string>();
+        // per-step scratch (TickFireWeather is not re-entrant; none of it escapes the step)
+        private readonly HashSet<string> fwKeep = new HashSet<string>();
+        private readonly List<FireWeatherCell> fwCells = new List<FireWeatherCell>();
+        private readonly Dictionary<Cell2, FireWeatherCell> fwHeatAt = new Dictionary<Cell2, FireWeatherCell>();
+        private readonly RM_FireWeatherRule.ColumnsScratch fwColumns = new RM_FireWeatherRule.ColumnsScratch();
+        /// <summary>The inflow source ids by column index ("fireweather/" + k), built once each.</summary>
+        private readonly List<string> fwIds = new List<string>();
+
+        private string FireWeatherId(int k)
+        {
+            while (fwIds.Count <= k) fwIds.Add("fireweather/" + fwIds.Count);
+            return fwIds[k];
+        }
 
         private void TickFireWeather(int t)
         {
@@ -28,33 +41,37 @@ namespace RimMandrake.Ignition
             for (int k = 0; k < loftCells.Count; k++) loft[loftCells[k]] = 0f;
             loftCells.Clear();
             columnStrength = 0f;
-            var keep = new HashSet<string>();
+            HashSet<string> keep = fwKeep;
+            keep.Clear();
             // the column reads the moving front's live records: with moving fire off the front is frozen, so no column,
             // no inflow and no roar (the inflow sources are removed below)
             if (S.FireWeatherEnabled && S.MovingFireEnabled && fireEdge != null && fireEdge.Fires.Count > 0)
             {
-                var cells = new List<FireWeatherCell>(fireEdge.Fires.Count);
+                List<FireWeatherCell> cells = fwCells;
+                cells.Clear();
                 foreach (KeyValuePair<Cell2, BurnRecord> kv in fireEdge.Fires)
                 {
                     double heat = RM_EmberKernel.SourceHeat(kv.Value, gameMap.DrynessAt(kv.Key), t);
                     cells.Add(new FireWeatherCell(kv.Key, heat, IV(kv.Key).Roofed(map)));
                 }
-                var heatAt = new Dictionary<Cell2, FireWeatherCell>();
-                foreach (FireWeatherCell c in cells) heatAt[c.Cell] = c;
-                List<FireWeatherColumn> cols = RM_FireWeatherRule.Columns(cells);
+                Dictionary<Cell2, FireWeatherCell> heatAt = fwHeatAt;
+                heatAt.Clear();
+                for (int k = 0; k < cells.Count; k++) heatAt[cells[k].Cell] = cells[k];
+                List<FireWeatherColumn> cols = RM_FireWeatherRule.Columns(cells, fwColumns);
                 FireWeatherColumn best = default(FireWeatherColumn);
                 for (int k = 0; k < cols.Count; k++)
                 {
                     FireWeatherColumn col = cols[k];
-                    foreach (Cell2 c in col.Cells)
+                    for (int ci = 0; ci < col.Cells.Count; ci++)
                     {
+                        Cell2 c = col.Cells[ci];
                         FireWeatherCell fc = heatAt[c];
                         int i = Idx(c.X, c.Y);
                         loft[i] = (float)RM_FireWeatherRule.LoftOf(fc.Heat, fc.Roofed, col);
                         loftCells.Add(i);
                     }
                     if (col.Strength > best.Strength) best = col;
-                    string id = "fireweather/" + k;
+                    string id = FireWeatherId(k);
                     keep.Add(id);
                     RegisterLocalWindSource(RM_FireWeatherRule.InflowSource(id, col));
                     if (Find.CurrentMap == map && col.Strength > 1.0)
@@ -67,6 +84,9 @@ namespace RimMandrake.Ignition
             foreach (string id in inflowIds) if (!keep.Contains(id)) RemoveLocalWindSource(id);
             inflowIds.Clear();
             foreach (string id in keep) inflowIds.Add(id);
+            keep.Clear();
+            fwCells.Clear();
+            fwHeatAt.Clear();
         }
 
         /// <summary>One sound per map for the strongest burning area (plan.md: decouple sound from individual flecks; a

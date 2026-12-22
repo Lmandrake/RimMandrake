@@ -50,6 +50,81 @@ namespace RimMandrake.Ignition
         public static double EdgeOpacity(double a, double b) =>
             ShapeBoundary(0.5 * (a + b), Math.Min(a, b), Math.Max(a, b));
 
+        // Relief: finding N2 of the Moving Dunes 0.2.5 review (2026-12-19). Moving Dunes drifts the ash, so banks 1.4 deep
+        // build beside walls on ground of 0.6; the cover is whole at burial depth, so the bank could not be told from the
+        // flat ash around it. Where the ground of ash is steep (the foot of a bank, whichever way it falls) the cover is
+        // darkened through the vertex colour, which multiplies the texture: the bank's top stays light inside a darker
+        // foot. Darken only: flat ash of any depth stays exactly white, as the owner accepted the flat look.
+
+        /// <summary>Below this fall (depth per cell, see ReliefFall) a cell draws no shade: the ordinary small unevenness
+        /// of an ash field must not speckle it.</summary>
+        public const double ReliefDeadBand = 0.12;
+        /// <summary>At this fall per cell (and steeper) the shade is whole.</summary>
+        /// Pyrelands 1.0.6 (2026-12-21): 0.25, was 0.5. A cinderfall's lee bank falls about 0.27 a cell (0.33 to 1.97 over
+        /// six cells, Steve2); at half shade it did not show under a burn's red smoke tint.
+        public const double ReliefFullDrop = 0.25;
+        /// <summary>The brightness of a whole shade (vertex colour, 1 = white): a flank reads as relief, not as soot.</summary>
+        public const double ReliefDarkest = 0.55;
+
+        /// <summary>How steep the ash lies across a cell, from the depths of its four neighbours (central differences
+        /// both ways; on a steady slope it is the depth difference between neighbours). Off the map, pass the cell's own
+        /// depth.</summary>
+        public static double ReliefFall(double w, double e, double s, double n)
+        {
+            // Seen live (ArchBig, 2026-12-19): a shade on the flank away from a fixed light alone was too faint to read, and
+            // a bank lying against a wall on that side showed nothing at all. So the foot of a bank is shaded all round:
+            // the steepness of the ground whichever way it falls (central differences both ways).
+            double dx = 0.5 * (w - e), dz = 0.5 * (n - s);
+            return Math.Sqrt(dx * dx + dz * dz);
+        }
+
+        /// <summary>The shade of one cell, 0 (none) .. 1 (whole): zero inside the dead band, rising
+        /// linearly to whole at ReliefFullDrop.</summary>
+        public static double ReliefShade(double w, double e, double s, double n)
+        {
+            double f = ReliefFall(w, e, s, n);
+            if (!(f > ReliefDeadBand)) return 0.0;
+            return Math.Min(1.0, (f - ReliefDeadBand) / (ReliefFullDrop - ReliefDeadBand));
+        }
+
+        /// <summary>The shade of cell (x, z) on a map of raw depths (index z * width + x, as RM_IgnitionMapComponent.Idx):
+        /// a neighbour off the map reads as the cell's own depth (no slope at the edge); a cell off the map has none.</summary>
+        public static double ReliefShadeAt(float[] depth, int width, int height, int x, int z) =>
+            ReliefShadeAt(depth, width, height, x, z, null);
+
+        /// <summary>The shade of cell (x, z) where holds(x, z) says which cells can take ash (null: all). A neighbour that
+        /// cannot (a wall, rock, a roof) reads as the cell's own depth, as a neighbour off the map does: its depth 0 is no
+        /// foot of a bank, and read as bare ground it drew a dark rim on flat deep ash round every wall. A cell that cannot
+        /// take ash has no shade.</summary>
+        public static double ReliefShadeAt(float[] depth, int width, int height, int x, int z, Func<int, int, bool> holds)
+        {
+            if (x < 0 || z < 0 || x >= width || z >= height) return 0.0;
+            if (holds != null && !holds(x, z)) return 0.0;
+            // Only what lies above burial depth counts as relief: the rim of an ordinary ash patch on bare ground keeps the
+            // look it had (no shade), and the redraw steps (RM_AshKernel.ReliefStep) exist only above burial depth too.
+            double floor = RM_AshKernel.BuryDepth;
+            double d = Math.Max(floor, depth[z * width + x]);
+            double w = x > 0 && (holds == null || holds(x - 1, z)) ? Math.Max(floor, depth[z * width + x - 1]) : d;
+            double e = x < width - 1 && (holds == null || holds(x + 1, z)) ? Math.Max(floor, depth[z * width + x + 1]) : d;
+            double s = z > 0 && (holds == null || holds(x, z - 1)) ? Math.Max(floor, depth[(z - 1) * width + x]) : d;
+            double n = z < height - 1 && (holds == null || holds(x, z + 1)) ? Math.Max(floor, depth[(z + 1) * width + x]) : d;
+            return ReliefShade(w, e, s, n);
+        }
+
+        /// <summary>A cell corner's shade: the mean of the four cells that meet there (the same from each of them).</summary>
+        public static double ReliefCorner(double a, double b, double c, double d) => 0.25 * (a + b + c + d);
+        /// <summary>A cell-edge midpoint's shade: the mean of the two cells that share the edge.</summary>
+        public static double ReliefEdge(double a, double b) => 0.5 * (a + b);
+
+        /// <summary>One vertex colour channel (0..255) for a shade: 255 exactly at no shade, 255 * ReliefDarkest whole.
+        /// Shared vertices take the mean of the cells' shades that meet there (corner: four, edge midpoint: two, centre:
+        /// the cell's own), the same from either cell, so the shade runs across cells and sections with no seam.</summary>
+        public static byte ReliefChannel(double shade)
+        {
+            double s = Math.Max(0.0, Math.Min(1.0, shade));
+            return (byte)Math.Round(255.0 * (1.0 - (1.0 - ReliefDarkest) * s));
+        }
+
         /// <summary>World-space texture coordinate of a cell coordinate (x or z, integer or half-cell).</summary>
         public static double UV(double cell) => cell / TileCells;
 

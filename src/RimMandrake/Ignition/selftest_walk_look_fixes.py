@@ -7,8 +7,8 @@ Guards four regressions seen by the fresh walk-look judge on build a3c125742b9f:
      Station 10 fixtures (RM_IgnitionFixture_AshFall, RM_IgnitionFixture_WindScript_Gale) keep PartySpot
      so the owner can locate and destroy them after the ash storm.
   2. Tar smoke colour (RM_SmokePaint.ColorOf) painted at 0.10 over dark soil read as a near-black stain
-     rather than a dark-grey smoke bank. Neutral grey in [0.16, 0.25] keeps dark-grey tone while preserving
-     Lum(Tar) + 0.2 < Lum(Grass) (0.47).
+     rather than a dark-grey smoke bank. The owner's order of 2026-12-22 ("thick black smoke") replaced that grey:
+     neutral in [0.10, 0.16], and still Lum(Tar) + 0.2 < Lum(Grass) (0.47).
   3. walk_stage.json station LOOK/TEST NOW lines must match what is staged at +600 (Refuge A's closed west
      door, Station 1's active ash fall, Station 3's bush, Station 5's green grass, Station 6's lit hay,
      Station 9's delayed device mark).
@@ -140,9 +140,10 @@ def check_tar_smoke_colour():
     if not m:
         return
     r, g, b = (float(m.group(i)) for i in (1, 2, 3))
-    check("tar_smoke_is_dark_grey_not_near_black",
-          r == g == b and 0.16 <= r <= 0.25,
-          "Tar RGB=(%.3f, %.3f, %.3f), expected neutral grey in [0.16, 0.25]" % (r, g, b))
+    # The owner's order of 2026-12-22 (oil and tar "thick black smoke", chemfuel "black smoke") replaced the grey tar.
+    check("tar_smoke_is_neutral_black",
+          r == g == b and 0.10 <= r <= 0.16,
+          "Tar RGB=(%.3f, %.3f, %.3f), expected neutral in [0.10, 0.16]" % (r, g, b))
     mg = re.search(
         r"SmokeMaterialKind\.Grass\)\)\s*\{\s*r\s*=\s*([0-9.]+)\s*;\s*g\s*=\s*([0-9.]+)\s*;\s*b\s*=\s*([0-9.]+)\s*;",
         text,
@@ -244,9 +245,10 @@ def check_tar_billow_contrast():
     m_shift = re.search(r"tar\s*\?\s*([0-9.]+)\s*:.*-\(tar\s*\?\s*([0-9.]+)", ktxt)
     crest = float(m_shift.group(1)) if m_shift else 0.0
     crevice = float(m_shift.group(2)) if m_shift else 0.0
-    check("tar_flow_sheet_color_lifts_grey_billow_crests",
-          crest >= 0.30 and crevice >= 0.08,
-          "tar FlowSheetColor crest=+%.3f crevice=-%.3f, expected crest>=0.30 crevice>=0.08" % (crest, crevice))
+    # The same order (2026-12-22) replaced the pale crests: a small lift keeps the billows without greying the black smoke.
+    check("tar_flow_sheet_color_keeps_black_billows",
+          0.05 <= crest <= 0.15 and 0.05 <= crevice <= 0.12,
+          "tar FlowSheetColor crest=+%.3f crevice=-%.3f, expected crest in [0.05, 0.15] crevice in [0.05, 0.12]" % (crest, crevice))
     check("smoke_paint_game_uses_flow_sheet_color",
           "RM_SmokePaint.FlowSheetColor(" in gtxt,
           "SmokePaint.cs AddSheet does not call RM_SmokePaint.FlowSheetColor")

@@ -5,7 +5,7 @@ using Verse;
 
 namespace RimMandrake.Ignition
 {
-    public sealed class RM_GameIgnitionMap : IIgnitionMap
+    public sealed class RM_GameIgnitionMap : IIgnitionMap, IIgnitionKindMap
     {
         private readonly RM_IgnitionMapComponent comp;
         private readonly Map map;
@@ -59,8 +59,13 @@ namespace RimMandrake.Ignition
                 return FuelKind.Dry;
             }
             if (comp.HasDeclaredGroundFuel(i)) return FuelKind.Dry;
+            // a puddle of fuel carries the front over bare ground (0.2.0; with the moving front on, nothing else does)
+            if (RM_IgnitionSettings.fireKindsBehaviourEnabled && comp.SpillKindAt(cell) != RM_FireKind.None) return FuelKind.Dry;
             return FuelKind.Bare;
         }
+
+        /// <summary>Each kind of fuel catches and lasts in its own way; dry grass and brush as before (RM_FireKindKernel).</summary>
+        public FuelProfile ProfileAt(Cell2 c, FuelKind fuel, FuelProfile today) => comp.FrontProfile(RM_IgnitionMapComponent.IV(c), fuel, today);
 
         public void SetFuel(Cell2 c, FuelKind fuel)
         {

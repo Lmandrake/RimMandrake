@@ -131,7 +131,7 @@ namespace RimMandrake.Ignition
             // his pick at the second look, 2026-12-05 ("I preferred column C"): grass and ordinary fire smoke paint in
             // the darker grey of blast smoke (column C of IGNITION_0.1.0_SECOND_LOOK)
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.47; g = 0.47; b = 0.47; return; }   // grass smoke: thin (Thickness), column C's grey
-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.20; g = 0.20; b = 0.20; return; }     // dark charcoal grey tar bank (walk_look_arrival_1: 0.10 read as a near-black stain over dark soil; 0.20 keeps a grey tone while staying >0.20 darker than grass 0.47)
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.13; g = 0.13; b = 0.13; return; }     // 0.2.0: the owner's list of kinds asks "black smoke" of chemfuel and "thick black smoke" of oil and tar (0.10 once read as a stain over dark soil, 0.20 with its pale crest as grey-blue haze over a burning pool)
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) { r = 0.47; g = 0.47; b = 0.47; return; }   // sooty blast smoke
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) { r = 0.66; g = 0.60; b = 0.52; return; } // a dusty weather bank
             r = 0.47; g = 0.47; b = 0.47;                                                                                          // ordinary fire smoke: column C's grey
@@ -145,7 +145,7 @@ namespace RimMandrake.Ignition
             ColorOf(material, out r, out g, out b);
             bool tar = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
             bool weather = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather);
-            double shift = layer <= 0 ? (tar ? 0.34 : weather ? 0.06 : 0.16) : -(tar ? 0.10 : weather ? 0.05 : 0.06);
+            double shift = layer <= 0 ? (tar ? 0.09 : weather ? 0.06 : 0.16) : -(tar ? 0.07 : weather ? 0.05 : 0.06);
             r = Math.Max(0.0, Math.Min(1.0, r + shift));
             g = Math.Max(0.0, Math.Min(1.0, g + shift));
             b = Math.Max(0.0, Math.Min(1.0, b + shift));

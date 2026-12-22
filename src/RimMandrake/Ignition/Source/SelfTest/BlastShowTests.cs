@@ -58,12 +58,36 @@ namespace RimMandrake.Ignition.SelfTest
                         for (int i = 1; i < p.Count; i++)
                             TestRunner.AssertTrue(p[i].Grey >= p[i - 1].Grey - 0.07, $"r={r} seed={seed}: the column pales upward (puff {i})");
                     }
-                TestRunner.AssertTrue(worstRoot <= 0.15, $"the root is near-black soot (darkest-case worst {worstRoot:F2}, limit 0.15)");
+                // 0.1.5: the root is the darkest grey of the column but readable on dark soil (0.08 near-black read as
+                // nothing there, seen live 2026-12-20; the owner, 2026-12-21: "some smoke after a blast ... only lightly")
+                TestRunner.AssertTrue(worstRoot <= 0.40, $"the root is the dark end of the column (darkest-case worst {worstRoot:F2}, limit 0.40)");
                 TestRunner.AssertTrue(worstTop >= 0.35, $"the top thins to grey (palest-case worst {worstTop:F2}, limit 0.35)");
                 // the cell smoke that outlasts the puffs is the plain grey of blast smoke (the second look's column C)
                 RM_SmokePaint.ColorOf(RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast), out double g, out _, out _);
                 TestRunner.AssertTrue(g >= worstTop - 0.1, $"the lingering blast smoke is grey ({g:F2})");
-                Console.WriteLine($"  blast_show/dark_at_the_root: {cases} cases, root grey worst {worstRoot:F2} (limit 0.15), top grey worst {worstTop:F2} (limit 0.35)");
+                Console.WriteLine($"  blast_show/dark_at_the_root: {cases} cases, root grey worst {worstRoot:F2} (limit 0.40), top grey worst {worstTop:F2} (limit 0.35)");
+            });
+            // 0.1.5, the owner at the Explosive Knockback 0.4.4 walk (2026-12-21): "Ignition should draw some smoke after a
+            // blast for sure, though only lightly". Light: a few see-through puffs for a shell, never an opaque cloud;
+            // still there: every puff at least a third opaque.
+            t.RunCase("blast_show/light_not_a_cloud", () =>
+            {
+                int shell = RM_BlastSmokeShow.PuffCount(2.9);
+                TestRunner.AssertTrue(shell >= 3 && shell <= 6, $"a mortar shell (radius 2.9) draws a few puffs, 3 to 6 ({shell})");
+                TestRunner.AssertTrue(RM_BlastSmokeShow.PuffCount(12) <= 12, $"even a big blast draws at most 12 ({RM_BlastSmokeShow.PuffCount(12)})");
+                double hiA = 0, loA = 1, hiS = 0;
+                foreach (double r in Radii)
+                    for (int seed = 1; seed <= 40; seed++)
+                        foreach (BlastSmokePuff p in RM_BlastSmokeShow.Plan(r, 0.3, 0.2, false, seed))
+                        {
+                            hiA = Math.Max(hiA, p.Alpha); loA = Math.Min(loA, p.Alpha);
+                            if (r <= 4) hiS = Math.Max(hiS, p.Scale);
+                        }
+                TestRunner.AssertTrue(hiA <= 0.6, $"every puff is see-through (most opaque {hiA:F2}, limit 0.60)");
+                TestRunner.AssertTrue(loA >= 0.33, $"every puff is still seen (least opaque {loA:F2}, limit 0.33)");
+                TestRunner.AssertTrue(hiS <= 2.8, $"an ordinary blast's puffs stay small (largest {hiS:F2} cells, limit 2.8)");
+                TestRunner.AssertTrue(RM_BlastSmokeShow.Seconds(2.9) <= 10.0, $"a shell's smoke is gone in about ten seconds ({RM_BlastSmokeShow.Seconds(2.9):F1})");
+                Console.WriteLine($"  blast_show/light_not_a_cloud: shell {shell} puffs, alpha {loA:F2}-{hiA:F2}, largest puff {hiS:F2}, shell {RM_BlastSmokeShow.Seconds(2.9):F1} s");
             });
             t.RunCase("blast_show/rolls_upward_and_never_spins", () =>
             {

@@ -114,12 +114,20 @@ namespace RimMandrake.Ignition
         public static double TravelTicks(WindSample wind, double dryness, double flammability, int dx, int dy, double pace = 1.0)
         {
             Vec2 wv = wind.UnitVector;
+            return TravelTicks(wind.Strength, wv.X, wv.Y, Math.Pow(wind.Strength, 1.67), dryness, flammability, dx, dy, pace);
+        }
+
+        /// <summary>TravelTicks with the wind's unit vector and Math.Pow(strength, 1.67) worked out by the caller (the same
+        /// arithmetic: they depend on the wind alone).</summary>
+        private static double TravelTicks(double strength, double wvX, double wvY, double powStrength, double dryness,
+            double flammability, int dx, int dy, double pace)
+        {
             double length = Math.Sqrt((double)(dx * dx + dy * dy));
-            double dot = (dx * wv.X + dy * wv.Y) / length;
+            double dot = (dx * wvX + dy * wvY) / length;
             double slow = dryness * (0.065 + 0.13 * dryness * dryness);
-            slow /= 1.0 + wind.Strength * (0.025 + 0.16 * Math.Max(0.0, -dot));
+            slow /= 1.0 + strength * (0.025 + 0.16 * Math.Max(0.0, -dot));
             double posDot = Math.Max(0.0, dot);
-            double fast = 0.048 * Math.Pow(wind.Strength, 1.67) * dryness * dryness * (posDot * posDot * posDot);
+            double fast = 0.048 * powStrength * dryness * dryness * (posDot * posDot * posDot);
             double speed = Math.Min(6.0, (slow + fast) * pace * flammability);
             return speed > 0.0 ? IgnitionMath.TicksPerSecond * length / speed : double.PositiveInfinity;
         }
@@ -130,18 +138,23 @@ namespace RimMandrake.Ignition
             return (int)(profile.Duration * (0.26 + 0.20 * dryness));
         }
 
-        public bool IsAvailable(IIgnitionMap map, Cell2 cell)
+        public bool IsAvailable(IIgnitionMap map, Cell2 cell) => IsAvailable(map, cell, out _);
+
+        /// <summary>IsAvailable, the same reads in the same order, and the fuel it read (default when it stopped before
+        /// reading the fuel). The map does not change between this read and the caller's use of the fuel.</summary>
+        private bool IsAvailable(IIgnitionMap map, Cell2 cell, out FuelKind fuel)
         {
-            return map.InBounds(cell)
-                && !Fires.ContainsKey(cell)
-                && !map.IsSubmerged(cell)
-                && !map.HasFirefoam(cell)
-                && FuelCatalog.IsCombustible(map.FuelAt(cell));
+            fuel = default(FuelKind);
+            if (!map.InBounds(cell) || Fires.ContainsKey(cell) || map.IsSubmerged(cell) || map.HasFirefoam(cell)) return false;
+            fuel = map.FuelAt(cell);
+            return FuelCatalog.IsCombustible(fuel);
         }
 
-        public bool CanLink(IIgnitionMap map, Cell2 source, Cell2 target)
+        public bool CanLink(IIgnitionMap map, Cell2 source, Cell2 target) => CanLink(map, source, target, out _);
+
+        private bool CanLink(IIgnitionMap map, Cell2 source, Cell2 target, out FuelKind targetFuel)
         {
-            if (!IsAvailable(map, target)) return false;
+            if (!IsAvailable(map, target, out targetFuel)) return false;
             if (source.X == target.X || source.Y == target.Y) return true;
             return FuelCatalog.IsCombustible(map.FuelAt(new Cell2(target.X, source.Y)))
                 || FuelCatalog.IsCombustible(map.FuelAt(new Cell2(source.X, target.Y)));
@@ -157,9 +170,23 @@ namespace RimMandrake.Ignition
             string actorId = "unknown",
             Action<Cell2, BurnRecord> onIgnited = null)
         {
-            if (!IsAvailable(map, cell)) return false;
-            FuelKind fuel = map.FuelAt(cell);
-            FuelCatalog.TryGetProfile(fuel, out FuelProfile profile);
+            if (!IsAvailable(map, cell, out FuelKind fuel)) return false;
+            return LightAvailable(map, cell, fuel, bornTick, currentWind, startSize, cause, actorId, onIgnited);
+        }
+
+        /// <summary>Light's work once IsAvailable(cell) held and read the cell's fuel (nothing changed since).</summary>
+        private bool LightAvailable(
+            IIgnitionMap map,
+            Cell2 cell,
+            FuelKind fuel,
+            double bornTick,
+            WindSample currentWind,
+            double startSize,
+            string cause,
+            string actorId,
+            Action<Cell2, BurnRecord> onIgnited)
+        {
+            TryProfileAt(map, cell, fuel, out FuelProfile profile);
             int lifetime = LifetimeTicks(profile, map.GlobalDryness);
             var burn = new BurnRecord(bornTick, startSize, bornTick + lifetime, fuel, cause, actorId);
             Fires[cell] = burn;
@@ -171,11 +198,19 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < NearOffsets.Length; i++)
             {
                 var target = new Cell2(cell.X + NearOffsets[i].X, cell.Y + NearOffsets[i].Y);
-                if (CanLink(map, cell, target))
-                    Plan(map, cell, target, bornTick, windToUse, 0.0);
+                if (CanLink(map, cell, target, out FuelKind targetFuel))
+                    Plan(map, cell, target, bornTick, windToUse, 0.0, targetFuel);
             }
 
             onIgnited?.Invoke(cell, burn);
+            return true;
+        }
+
+        /// <summary>The profile a cell burns by: its fuel's, as the map's fire kinds change it (0.2.0).</summary>
+        private static bool TryProfileAt(IIgnitionMap map, Cell2 cell, FuelKind fuel, out FuelProfile profile)
+        {
+            if (!FuelCatalog.TryGetProfile(fuel, out profile)) return false;
+            if (map is IIgnitionKindMap kinds) profile = kinds.ProfileAt(cell, fuel, profile);
             return true;
         }
 
@@ -382,9 +417,10 @@ namespace RimMandrake.Ignition
                     if (Links.TryGetValue(key, out HeatLink link) && ev.When == link.Due)
                     {
                         Links.Remove(key);
-                        if (IsAvailable(map, ev.Target))
+                        if (IsAvailable(map, ev.Target, out FuelKind targetFuel))
                         {
-                            bool lit = Light(map, ev.Target, ev.When, _wind, 0.1, sourceBurn.Cause, sourceBurn.ActorId, onIgnited);
+                            // Light would read IsAvailable again, unchanged since: it lights
+                            bool lit = LightAvailable(map, ev.Target, targetFuel, ev.When, _wind, 0.1, sourceBurn.Cause, sourceBurn.ActorId, onIgnited);
                             if (lit)
                                 onSpread?.Invoke(ev.Source, ev.Target);
                             else
@@ -475,12 +511,17 @@ namespace RimMandrake.Ignition
         }
 
         private void Plan(IIgnitionMap map, Cell2 source, Cell2 target, double when, WindSample wind, double credit)
+            => Plan(map, source, target, when, wind, credit, map.FuelAt(target));
+
+        /// <summary>Plan with the target's fuel read by the caller (the map unchanged since).</summary>
+        private void Plan(IIgnitionMap map, Cell2 source, Cell2 target, double when, WindSample wind, double credit, FuelKind targetFuel)
         {
             int dx = target.X - source.X;
             int dy = target.Y - source.Y;
-            if (!FuelCatalog.TryGetProfile(map.FuelAt(target), out FuelProfile profile))
+            if (!TryProfileAt(map, target, targetFuel, out FuelProfile profile))
                 return;
-            double duration = TravelTicks(wind, map.GlobalDryness, profile.Flammability, dx, dy, Pace);
+            TravelWind(wind);
+            double duration = TravelTicks(wind.Strength, _tvX, _tvY, _tvPow, map.GlobalDryness, profile.Flammability, dx, dy, Pace);
             if (double.IsPositiveInfinity(duration))
                 return;
             var link = new HeatLink(when, duration, Math.Min(1.0, credit));
@@ -488,31 +529,61 @@ namespace RimMandrake.Ignition
             Push(link.Due, ActionArrive, source, target);
         }
 
+        // TravelTicks' wind-only parts for the last wind planned with (a wind turn replans every link at one wind)
+        private bool _tvSet;
+        private long _tvStrengthBits, _tvBearingBits;
+        private double _tvX, _tvY, _tvPow;
+
+        private void TravelWind(WindSample wind)
+        {
+            long sb = BitConverter.DoubleToInt64Bits(wind.Strength), bb = BitConverter.DoubleToInt64Bits(wind.BearingDegrees);
+            if (_tvSet && sb == _tvStrengthBits && bb == _tvBearingBits) return;
+            Vec2 wv = wind.UnitVector;
+            _tvX = wv.X;
+            _tvY = wv.Y;
+            _tvPow = Math.Pow(wind.Strength, 1.67);
+            _tvStrengthBits = sb;
+            _tvBearingBits = bb;
+            _tvSet = true;
+        }
+
+        /// <summary>Replan's per-target read (IsAvailable and the fuel; -1 not available): the map and the fires do not
+        /// change while Replan runs, and several links share a target.</summary>
+        private readonly Dictionary<Cell2, int> _replanTarget = new Dictionary<Cell2, int>();
+
+        /// <summary>Replan's copy of the links it replans (reused: Replan is not re-entrant; Plan never calls it).</summary>
+        private readonly List<KeyValuePair<CellPair, HeatLink>> _oldLinks = new List<KeyValuePair<CellPair, HeatLink>>();
+        private static readonly Predicate<FireEdgeEvent> NotArrive = ev => ev.Action != ActionArrive;
+
         private void Replan(IIgnitionMap map, double currentTick, WindSample newWind)
         {
-            var oldLinks = new List<KeyValuePair<CellPair, HeatLink>>(Links);
+            List<KeyValuePair<CellPair, HeatLink>> oldLinks = _oldLinks;
+            oldLinks.Clear();
+            oldLinks.AddRange(Links);
             Links.Clear();
 
-            var kept = new List<FireEdgeEvent>();
-            foreach (FireEdgeEvent ev in _queue.SnapshotItems())
-            {
-                if (ev.Action != ActionArrive)
-                    kept.Add(ev);
-            }
-            _queue.RebuildFrom(kept);
+            // drop every pending arrival (kept: the expiries, in their heap order) and restore the heap
+            _queue.KeepOnly(NotArrive);
             _wind = newWind;
 
             for (int i = 0; i < oldLinks.Count; i++)
             {
                 CellPair pair = oldLinks[i].Key;
                 HeatLink link = oldLinks[i].Value;
-                if (IsAvailable(map, pair.Target))
+                if (!_replanTarget.TryGetValue(pair.Target, out int read))
+                {
+                    read = IsAvailable(map, pair.Target, out FuelKind f) ? (int)f : -1;
+                    _replanTarget[pair.Target] = read;
+                }
+                if (read >= 0)
                 {
                     double elapsed = currentTick - link.Began;
                     double accumulated = link.Credit + elapsed / link.Duration;
-                    Plan(map, pair.Source, pair.Target, currentTick, newWind, accumulated);
+                    Plan(map, pair.Source, pair.Target, currentTick, newWind, accumulated, (FuelKind)read);
                 }
             }
+            oldLinks.Clear();
+            _replanTarget.Clear();
         }
     }
 }

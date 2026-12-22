@@ -355,6 +355,21 @@ namespace RimMandrake.Ignition
 
         public List<T> SnapshotItems() => new List<T>(_items);
 
+        /// <summary>Keeps only the items <paramref name="keep"/> accepts, in their present array order, then restores the
+        /// heap: the same result as RebuildFrom(the kept items of SnapshotItems()) without the two copies.</summary>
+        public void KeepOnly(Predicate<T> keep)
+        {
+            int n = 0;
+            for (int i = 0; i < _items.Count; i++)
+            {
+                T item = _items[i];
+                if (keep(item)) _items[n++] = item;
+            }
+            if (n < _items.Count) _items.RemoveRange(n, _items.Count - n);
+            for (int i = (_items.Count / 2) - 1; i >= 0; i--)
+                SiftDown(i);
+        }
+
         public void Clear() => _items.Clear();
 
         private void SiftUp(int idx)

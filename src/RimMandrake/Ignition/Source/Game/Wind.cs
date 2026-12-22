@@ -136,8 +136,15 @@ namespace RimMandrake.Ignition
             }
             if (!drawn) return WindAt(c);
             return windKernel.SampleAt(C2(c), weatherInputStrength, windBearingDeg, Prevailing, S, WindForcedNow,
-                gameMap.BlocksAir, leeShare[Idx(c)], false);
+                BlocksAirFn, leeShare[Idx(c)], false);
         }
+
+        /// <summary>One cached delegate for gameMap.BlocksAir (a method-group argument allocates a delegate per call; the
+        /// local-source square calls SampleAt once per cell). Shared with Air (blocksAirAt): it reads gameMap at call time.</summary>
+        private Func<Cell2, bool> BlocksAirFn => blocksAirAt ?? (blocksAirAt = c => gameMap.BlocksAir(c));
+
+        /// <summary>Scratch copy of the kernel's local sources for one wind step (TickWind only; it is not re-entrant).</summary>
+        private readonly List<LocalWindSource> savedSourcesScratch = new List<LocalWindSource>();
 
         // ------------------------------------------------------------ the step
         private void TickWind(int t)
@@ -153,7 +160,10 @@ namespace RimMandrake.Ignition
 
             double strength, bearing;
             bool forced = false;
-            if (S.WindEnabled)
+            // the dev-mode dial outranks every registered forcing and every gust bound (WindReadout.cs)
+            bool dialled = S.WindEnabled && windDialActive;
+            if (dialled) forced = SetWeather(windDialStrength, windDialBearing);
+            if (S.WindEnabled && !forced)
             {
                 for (int i = forcings.Count - 1; i >= 0 && !forced; i--)
                     forced = RM_WindForcing.Evaluate(forcings[i].Segments, t - forcings[i].Start, out strength, out bearing)
@@ -166,7 +176,7 @@ namespace RimMandrake.Ignition
                 bearing = S.WindEnabled ? weatherBearing : 0.0;
                 SetWeather(strength, bearing);
             }
-            if (gustBounds.Count > 0 && S.WindEnabled)
+            if (gustBounds.Count > 0 && S.WindEnabled && !dialled)
             {
                 double bounded = RM_ContractRules.BoundGust(weatherInputStrength, gustBounds.Values);
                 if (bounded < weatherInputStrength) SetWeather(bounded, windBearingDeg);
@@ -183,30 +193,38 @@ namespace RimMandrake.Ignition
             double ws = weatherInputStrength, wb = windBearingDeg;
             var centre = new Cell2(Width / 2, Height / 2);
             // the uniform weather part: sampled with no local source in reach of the centre
-            var savedSources = new List<LocalWindSource>(windKernel.LocalSources);
+            List<LocalWindSource> savedSources = savedSourcesScratch;
+            savedSources.Clear();
+            savedSources.AddRange(windKernel.LocalSources);
             windKernel.ClearLocalSources();
             WeatherWind = windKernel.SampleAt(centre, ws, wb, prev, S, forced);
-            foreach (LocalWindSource s in savedSources) windKernel.RegisterLocalSource(s);
+            for (int k = 0; k < savedSources.Count; k++) windKernel.RegisterLocalSource(savedSources[k]);
 
             // the weather part at each cell is cut by the lee of walls upwind of it (RM_WindLee)
-            UpdateLee(t, WeatherWind.BearingDegrees);
+            long ps = RM_IgnitionProf.On ? RM_IgnitionProf.Stamp() : 0;
+            bool anyLocal = false;
+            for (int k = 0; k < savedSources.Count && !anyLocal; k++) anyLocal = savedSources[k].Active && savedSources[k].Radius > 0;
+            // the map's air-blocking cells, read once this step (nothing in the step changes them): the local-source
+            // pass and a lee rebuild read this grid instead of the map
+            if (anyLocal)
+            {
+                airGrid.UseRectangles = !RM_IgnitionProf.NoFix;
+                airGrid.Rebuild(Width, Height, BlocksAirFn);
+            }
+            if (RM_IgnitionProf.On) ps = RM_IgnitionProf.AddTime("wind.grid", ps);
+            UpdateLee(t, WeatherWind.BearingDegrees, anyLocal);
+            if (RM_IgnitionProf.On) ps = RM_IgnitionProf.AddTime("wind.lee", ps);
             float ux = (float)WeatherWind.Vx, uz = (float)WeatherWind.Vy;
             for (int i = 0; i < N; i++) { cellWindX[i] = ux * leeShare[i]; cellWindZ[i] = uz * leeShare[i]; }
-            for (int k = 0; k < savedSources.Count; k++)
-            {
-                LocalWindSource src = savedSources[k];
-                if (!src.Active || src.Radius <= 0) continue;
-                int r = (int)Math.Ceiling(src.Radius);
-                for (int z = Math.Max(0, src.Origin.Y - r); z <= Math.Min(Height - 1, src.Origin.Y + r); z++)
-                    for (int x = Math.Max(0, src.Origin.X - r); x <= Math.Min(Width - 1, src.Origin.X + r); x++)
-                    {
-                        int i = Idx(x, z);
-                        WindSample w = windKernel.SampleAt(new Cell2(x, z), ws, wb, prev, S, forced, gameMap.BlocksAir, leeShare[i]);
-                        cellWindX[i] = (float)w.Vx;
-                        cellWindZ[i] = (float)w.Vy;
-                    }
-            }
+            // each local source's square: the per-cell SampleAt of every cell in it (RM_WindKernel.FillLocalSources is
+            // that loop, bit for bit, with the per-step part hoisted and the wall walk skipped where no wall can be)
+            if (anyLocal)
+                windKernel.FillLocalSources(Width, Height, leeShare, cellWindX, cellWindZ, ws, wb, prev, S, forced, airGrid);
+            if (RM_IgnitionProf.On) RM_IgnitionProf.AddTime("wind.local", ps);
         }
+
+        /// <summary>The air-blocking cells for one wind step (TickWind only).</summary>
+        private readonly RM_AirBlockGrid airGrid = new RM_AirBlockGrid();
 
         // ------------------------------------------------------------ the lee of walls
         /// <summary>Ticks between full lee rebuilds at one bearing (a wall built or removed shows within this). A guess at
@@ -216,17 +234,42 @@ namespace RimMandrake.Ignition
         private double leeBearing = double.NaN;
         private int leeTick = -1;
 
-        private void UpdateLee(int t, double bearing)
+        private void UpdateLee(int t, double bearing, bool gridNow = false)
         {
             if (leeShare == null || leeShare.Length != N) { leeShare = new float[N]; leeBearing = double.NaN; }
             bool turned = double.IsNaN(leeBearing) || Math.Abs(RM_WindKernel.AngularDiffDegrees(leeBearing, bearing)) > 3.0;
             if (!turned && t - leeTick < LeeRebuildTicks) return;
             leeBearing = bearing;
             leeTick = t;
-            Func<int, int, bool> blocks = (x, z) => gameMap.BlocksAir(new Cell2(x, z));
+            // gridNow: airGrid was rebuilt this step from the same map reads
+            Func<int, int, bool> blocks = gridNow ? (Func<int, int, bool>)airGrid.Blocks : (x, z) => gameMap.BlocksAir(new Cell2(x, z));
             for (int z = 0; z < Height; z++)
                 for (int x = 0; x < Width; x++)
                     leeShare[Idx(x, z)] = (float)RM_WindLee.Share(x, z, bearing, blocks, Width, Height);
+        }
+
+        // ------------------------------------------------------------ the dev-mode wind dial (held until cleared, saved)
+        private bool windDialActive;
+        private double windDialStrength;
+        private double windDialBearing;   // the bearing the wind blows TOWARD, degrees anticlockwise from east
+        public bool WindDialled => windDialActive;
+
+        /// <summary>Holds the weather wind at this strength, blowing FROM this compass bearing (0 north, 90 east), until
+        /// ClearWindDial. Fire, embers, smoke and shimmer read it from the next wind step (at once: the step is forced).</summary>
+        public void DialWind(double strength, double fromCompassDegrees)
+        {
+            windDialActive = true;
+            windDialStrength = Math.Max(0.0, strength);
+            windDialBearing = WindSample.WrapDegrees(270.0 - fromCompassDegrees);
+            lastWindTick = -1;
+            if (Find.TickManager != null) TickWind(Find.TickManager.TicksGame);
+        }
+
+        public void ClearWindDial()
+        {
+            windDialActive = false;
+            lastWindTick = -1;
+            if (Find.TickManager != null) TickWind(Find.TickManager.TicksGame);
         }
 
         private bool SetWeather(double strength, double bearing)
@@ -247,6 +290,9 @@ namespace RimMandrake.Ignition
             Scribe_Values.Look(ref snap.PhaseGust, "windPhaseGust");
             Scribe_Values.Look(ref snap.PhaseLull, "windPhaseLull");
             Scribe_Values.Look(ref weatherBearing, "windWeatherBearing");
+            Scribe_Values.Look(ref windDialActive, "windDialActive", false);
+            Scribe_Values.Look(ref windDialStrength, "windDialStrength", 0.0);
+            Scribe_Values.Look(ref windDialBearing, "windDialBearing", 0.0);
             long rng = (long)wanderRng;
             Scribe_Values.Look(ref rng, "windWanderRng");
             if (Scribe.mode == LoadSaveMode.LoadingVars)

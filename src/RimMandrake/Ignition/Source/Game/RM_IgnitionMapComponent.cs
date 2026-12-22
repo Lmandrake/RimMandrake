@@ -52,6 +52,7 @@ namespace RimMandrake.Ignition
         {
             base.FinalizeInit();
             RM_DunesAdapter.RegisterAsh();
+            RM_DunesAdapter.RegisterAshField();
             EnsureInit();
             RegisterBiomeWind();
             RefreshSettings(true);
@@ -86,12 +87,14 @@ namespace RimMandrake.Ignition
             RefreshSettings(false);
             try
             {
+                if (RM_IgnitionProf.On) { TickTimed(t); return; }
                 TickWind(t);
                 TickFire(t);
                 TickFoamPath(t);
                 TickFireStartMarks(t);
                 TickAir(t);
                 TickHeat(t);
+                TickViolentLook(t);
                 TickBlack(t);
                 TickBlast(t);
                 TickSoot(t);
@@ -104,11 +107,67 @@ namespace RimMandrake.Ignition
             }
         }
 
+
+        internal int ProfFrontCells => frontCellCount;
+
+        internal string ProfAirAB()
+        {
+            bool keep = RM_IgnitionProf.NoFix;
+            FinishAirWrite();
+            RebuildBlockSum();
+            RM_IgnitionProf.NoFix = true;
+            long s0 = RM_IgnitionProf.Stamp(); WriteAirFields(); long s1 = RM_IgnitionProf.Stamp();
+            float[] oldHead = (float[])smokeHead.Clone();
+            int[] oldMat = (int[])smokeMaterial.Clone();
+            RM_IgnitionProf.NoFix = false;
+            long s2 = RM_IgnitionProf.Stamp(); WriteAirFields(); long s3 = RM_IgnitionProf.Stamp();
+            RM_IgnitionProf.NoFix = keep;
+            float maxDiff = 0f; int smoky = 0, matDiff = 0, blockers = blockSum[blockSum.Length - 1];
+            for (int i = 0; i < N; i++)
+            {
+                float d = Math.Abs(oldHead[i] - smokeHead[i]);
+                if (d > maxDiff) maxDiff = d;
+                if (smokeHead[i] > 0f) smoky++;
+                if (oldMat[i] != smokeMaterial[i]) matDiff++;
+            }
+            double toMs = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            return "puffs=" + plumes.Puffs.Count + " smokyCells=" + smoky + " airBlockingCells=" + blockers + " maxHeadDiff=" + maxDiff + " materialDiffCells=" + matDiff
+                + " oldMs=" + ((s1 - s0) * toMs).ToString("F1") + " newMs=" + ((s3 - s2) * toMs).ToString("F1");
+        }
+
+        // the same order as MapComponentTick, each part under the dev timer (Game/Prof.cs)
+        private void TickTimed(int t)
+        {
+            long s;
+            RM_IgnitionProf.NoteMem();
+            s = RM_IgnitionProf.Stamp(); TickWind(t); RM_IgnitionProf.Add(0, s);
+            s = RM_IgnitionProf.Stamp(); TickFire(t); RM_IgnitionProf.Add(1, s);
+            s = RM_IgnitionProf.Stamp(); TickFoamPath(t); RM_IgnitionProf.Add(2, s);
+            s = RM_IgnitionProf.Stamp(); TickFireStartMarks(t); RM_IgnitionProf.Add(3, s);
+            s = RM_IgnitionProf.Stamp(); TickAir(t); RM_IgnitionProf.Add(4, s);
+            s = RM_IgnitionProf.Stamp(); TickHeat(t); TickViolentLook(t); RM_IgnitionProf.Add(5, s);
+            s = RM_IgnitionProf.Stamp(); TickBlack(t); RM_IgnitionProf.Add(6, s);
+            s = RM_IgnitionProf.Stamp(); TickBlast(t); RM_IgnitionProf.Add(7, s);
+            s = RM_IgnitionProf.Stamp(); TickSoot(t); RM_IgnitionProf.Add(8, s);
+            s = RM_IgnitionProf.Stamp(); TickAsh(t); RM_IgnitionProf.Add(9, s);
+            s = RM_IgnitionProf.Stamp(); TickSky(t); RM_IgnitionProf.Add(10, s);
+        }
+
         public override void MapComponentUpdate()
         {
             base.MapComponentUpdate();
+            if (RM_IgnitionProf.On) { RM_IgnitionProf.NoteFrame(); RM_IgnitionProf.NoteMem(); }
+            long profS = RM_IgnitionProf.On ? RM_IgnitionProf.Stamp() : 0;
+            try { UpdateBody(); }
+            finally { if (RM_IgnitionProf.On) RM_IgnitionProf.Add(11, profS); }
+        }
+
+        private void UpdateBody()
+        {
             if (!initialized || Find.CurrentMap != map) { EndFireSound(); return; }
+            if (airApplyTick >= 0 && Find.TickManager.Paused) FinishAirWrite();   // a paused look is current
             CheckPaintSwitch();
+            FlushLayersPaced();
             SectionLayer_RMSmoke.SetBrightness(map.skyManager.CurSkyGlow);
             SectionLayer_RMSmoke.UpdateFlow(WeatherWind);
             UpdateSky();
