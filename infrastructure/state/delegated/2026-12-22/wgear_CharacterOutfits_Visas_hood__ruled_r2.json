@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_CharacterOutfits_Visas_hood",
+ "decision": "RULED",
+ "artpipe_job": "wgear_CharacterOutfits_Visas_hood_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_CharacterOutfits_Visas_hood.json",
+ "pictures": {
+  "east.png": "46871db514aa17f3ebfcebe0412e346b397029470d01ee054b1c63fb789910a3",
+  "north.png": "462feb6c4597003d097d04895892b55139af44c2f1f2f90a7068d2c1a091aa9f",
+  "south.png": "101593b501c32dc9af3990223fb0acce0e733a3f65da1720b067202e3acdf992"
+ }
+}

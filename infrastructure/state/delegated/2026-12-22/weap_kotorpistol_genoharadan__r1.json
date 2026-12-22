@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 13.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3489096
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 18.3,
+    "error": " \"image_seen\": \"<one line: what the attached images show, so a wrong attachment is caught>\",\n  \"concerns\": [{\"id\": \"K1\", \"answer\": \"confirmed|refuted|unclear\", \"evidence\": \"<what in the picture>\"}],\n  \"findings\": [{\"code\": \"<code>\", \"where\": \"<image/facing>\", \"seen\": \"<what>\", \"quote\": \"<rule>\",\n                \"confidence\": 0.0, \"model_severity\": \"blocking|polish\", \"fix\": \"<one positive sentence>\"}],\n  \"verdict\": \"strong_accept|regen|unsure\"\n}\n\n\n\n[consult] VERDICT=NO_ANSWER_UNCLASSIFIED exit=1\n"
+   },
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 47.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "weap_kotorpistol_genoharadan",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "weapon@v1",
+   "sha": "da37e77bced0"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "63627a1c4c7f88404eac39a65ec11b0dc3bc83973387191050daab3603daf115",
+  "scale.png": "b45afdcb52d639c4fe5a57c5554a273b18e6ddc2ea44f23c2041645a89d69cef"
+ },
+ "source_sha256": {
+  "single": "63627a1c4c7f88404eac39a65ec11b0dc3bc83973387191050daab3603daf115",
+  "scale": "b45afdcb52d639c4fe5a57c5554a273b18e6ddc2ea44f23c2041645a89d69cef"
+ }
+}

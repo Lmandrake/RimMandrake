@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Malgus_Hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a deep black cloth hood over a dark steel rebreather mask with two small red lights. It is shown exactly as the game wears it, in its worn shape as if fitted snugly on an invisible head, painted as the gear alone on an empty transparent background.\n\nFront view, eye opening toward the viewer: the rebreather is one solid, fully opaque plate of dark steel that spans the whole lower face from cheek edge to cheek edge, covering the nose, both cheeks, mouth and chin. The steel runs unbroken up to the straight lower edge of the eye opening. The metal on both sides of the grille is painted as densely as the grille itself, with its folds and seams shown as darker and lighter paint on the solid surface, and it meets the hood cloth with full overlap. The single transparent area inside the hood and mask is one crisp, narrow horizontal eye opening at eye height, bounded above by the hood brim and below by the top edge of the steel mask.\n\nSide view in profile, facing right: the hood brim reaches far forward, to the front edge of the forehead, and the steel mask reaches equally far forward below it. Brim, mask and cloth form one continuous opaque front edge, with one small crisp eye notch set just inside that edge, the only place the wearer shows.\n\nRear view, seen from behind: the back of the deep black hood, one continuous opaque surface of cloth folds.\n\nPainted in full natural colour, rich but matte. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_heads_4",
+  "module": "headgear",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Malgus/Hood/MalgusHM"
+ }
+]

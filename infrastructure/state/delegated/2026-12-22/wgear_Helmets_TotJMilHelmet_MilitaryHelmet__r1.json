@@ -3,17 +3,17 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 25.2,
+    "seconds": 23.6,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.3961424
+    "cost_usd": 0.3933174
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 19.4
+    "seconds": 36.0
    }
   ]
  },
@@ -50,21 +50,21 @@
    "sha": "ade4e15d1fb1"
   },
   "severity": {
-   "tag": "severity@v10",
-   "sha": "8c87c3d663ac"
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
   }
  },
  "image_sha256": {
-  "south.png": "8158c706add02570a315ef8d18e2af4d6944128b8e53caa691b6f6fb746f86ff",
-  "east.png": "3a3728a9683d14d1e6e69124065410702b8ee1a48c5d3a70f793325d933276b1",
-  "north.png": "cc39aff6cbbe28c0c868b32cb461a1a4514be3b111f3d5f0989a0bb8ec3732af",
-  "assembled_1.png": "eb9a842a39182ca5fa30974901871c376c861c43bc0772b48d971757e603bb3b",
-  "facings.png": "a5df0ad7580ff1dbbbcf2b13bd254f05d44ea46a3643a5666b9f59cd75daef34"
+  "south.png": "f37ebed8bae0028d739d5c3a5e35a3c646dd0a0808c5a5e47bc6908b6af00ff1",
+  "east.png": "fa0e6b72076ba96f4463e553cdcc95bb525871951fc90b7ddea8857a40231512",
+  "north.png": "91acd4ed327f405e015a938c0c570adf4488b360a4fd8f769aad877931aeb39a",
+  "assembled_1.png": "f6923696f12a26c75f2afd8282b3d8f7b6e254d0b381a30356b90b219a1567c9",
+  "facings.png": "fa3f66e959ebdfb384c38e7e7fb77425f4514de25b21d17b07edb951cf61cc16"
  },
  "source_sha256": {
-  "south": "8158c706add02570a315ef8d18e2af4d6944128b8e53caa691b6f6fb746f86ff",
-  "east": "3a3728a9683d14d1e6e69124065410702b8ee1a48c5d3a70f793325d933276b1",
-  "north": "cc39aff6cbbe28c0c868b32cb461a1a4514be3b111f3d5f0989a0bb8ec3732af",
-  "assembled_1": "eb9a842a39182ca5fa30974901871c376c861c43bc0772b48d971757e603bb3b"
+  "south": "f37ebed8bae0028d739d5c3a5e35a3c646dd0a0808c5a5e47bc6908b6af00ff1",
+  "east": "fa0e6b72076ba96f4463e553cdcc95bb525871951fc90b7ddea8857a40231512",
+  "north": "91acd4ed327f405e015a938c0c570adf4488b360a4fd8f769aad877931aeb39a",
+  "assembled_1": "f6923696f12a26c75f2afd8282b3d8f7b6e254d0b381a30356b90b219a1567c9"
  }
 }

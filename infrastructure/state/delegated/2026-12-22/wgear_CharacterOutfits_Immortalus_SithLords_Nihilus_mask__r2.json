@@ -3,17 +3,17 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 26.2,
+    "seconds": 22.3,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.39718439999999994
+    "cost_usd": 0.3896676
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 21.7
+    "seconds": 24.0
    }
   ]
  },
@@ -21,7 +21,7 @@
  "subject": "wgear_CharacterOutfits_Immortalus_SithLords_Nihilus_mask",
  "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['LUMP', 'F_SIZE_JUMP']; polish ['GARMENT_DRIFT']",
+  "opus band WEAK (model said good); blocking ['F_SIZE_JUMP', 'LUMP']; polish ['GARMENT_DRIFT']",
   "gpt strong_accept: unsettled [], own blocking []"
  ],
  "prompt_versions": {
@@ -55,16 +55,16 @@
   }
  },
  "image_sha256": {
-  "south.png": "57880cee3bc18713a4fca59d1267935537b2ede69f89d6713ff98218aa276b66",
-  "east.png": "cffbdccdc4fa544fb6acf15d7b97d7fb502c971aba647614fb00c485d682a9a7",
-  "north.png": "e5778852746c5d8a5b34a561bce8d0c79a870aab36d8c4d0049d96b9aa7107ce",
-  "assembled_1.png": "4b93a7fc0d95f093a57d6fc68d6ee054429aa7f4abc529f1875cade6fce77dc7",
-  "facings.png": "378b4c24ec703b578a45b77b5ce6cc3e8d359e74546a9b9afd7976d4098006aa"
+  "south.png": "30953aef0ac7872537eda0f7548c96c736d72855309a8ba1015dda420dc76770",
+  "east.png": "9b0f9d6fa2f6378df1f6997acc0d9fbe23e24c3bfc0654ff90df028d15b8f054",
+  "north.png": "f927e180d9d9e70c80f7193d55cde941f1b105045e8ec574f4819cdca8b8da11",
+  "assembled_1.png": "45fea6ad138879710616a4f5d8141e39cfffd69c878abc5e75d8162d19444a49",
+  "facings.png": "2c2c0ab53d9ec36fe1cd01774999d8bca247f89882694280ec173696e1f1cfbe"
  },
  "source_sha256": {
-  "south": "57880cee3bc18713a4fca59d1267935537b2ede69f89d6713ff98218aa276b66",
-  "east": "cffbdccdc4fa544fb6acf15d7b97d7fb502c971aba647614fb00c485d682a9a7",
-  "north": "e5778852746c5d8a5b34a561bce8d0c79a870aab36d8c4d0049d96b9aa7107ce",
-  "assembled_1": "4b93a7fc0d95f093a57d6fc68d6ee054429aa7f4abc529f1875cade6fce77dc7"
+  "south": "30953aef0ac7872537eda0f7548c96c736d72855309a8ba1015dda420dc76770",
+  "east": "9b0f9d6fa2f6378df1f6997acc0d9fbe23e24c3bfc0654ff90df028d15b8f054",
+  "north": "f927e180d9d9e70c80f7193d55cde941f1b105045e8ec574f4819cdca8b8da11",
+  "assembled_1": "45fea6ad138879710616a4f5d8141e39cfffd69c878abc5e75d8162d19444a49"
  }
 }

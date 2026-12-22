@@ -3,17 +3,17 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 24.0,
+    "seconds": 22.6,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.39165099999999997
+    "cost_usd": 0.3885259999999999
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 21.7
+    "seconds": 18.4
    }
   ]
  },
@@ -21,7 +21,7 @@
  "subject": "wgear_Mandalorian_Supercommando_helmet",
  "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT']",
   "gpt strong_accept: unsettled [], own blocking []"
  ],
  "prompt_versions": {
@@ -50,21 +50,21 @@
    "sha": "ade4e15d1fb1"
   },
   "severity": {
-   "tag": "severity@v10",
-   "sha": "8c87c3d663ac"
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
   }
  },
  "image_sha256": {
-  "south.png": "dd8d05ca0378ac816f6fc871a52e3d65e355a3cad374a1f38732ed0d7dbdbafa",
+  "south.png": "f624b493391b17369e16e3ea85c466ccd34ec121bd92559c9c0383029df2c5ad",
   "east.png": "32b9bd8486ad4d6e5ad907ab4a1394acc76d0a23a3bf8910b5ecdde5d0ff39c5",
   "north.png": "33509ced827acfebf889a01a5d154fccf7cd288410d2e1ac60e18b700f76df18",
-  "assembled_1.png": "340207f92b8357e24810159bc1ef79ab206130587320da0a5e32114f63432ce6",
-  "facings.png": "9ac0b1c3b8e566c8deca78fe46bb23cbe126e146645f256e05b1b4a7928e438f"
+  "assembled_1.png": "a3c38c9c74dd474e203c10cf0346abcc1d70f9099c736ce5b88a850ed0a3a50b",
+  "facings.png": "85e907830bfed08eab1985e3b58e72c77f816925e92dfcf98f4cf6d2d53d94cb"
  },
  "source_sha256": {
-  "south": "dd8d05ca0378ac816f6fc871a52e3d65e355a3cad374a1f38732ed0d7dbdbafa",
+  "south": "f624b493391b17369e16e3ea85c466ccd34ec121bd92559c9c0383029df2c5ad",
   "east": "32b9bd8486ad4d6e5ad907ab4a1394acc76d0a23a3bf8910b5ecdde5d0ff39c5",
   "north": "33509ced827acfebf889a01a5d154fccf7cd288410d2e1ac60e18b700f76df18",
-  "assembled_1": "340207f92b8357e24810159bc1ef79ab206130587320da0a5e32114f63432ce6"
+  "assembled_1": "a3c38c9c74dd474e203c10cf0346abcc1d70f9099c736ce5b88a850ed0a3a50b"
  }
 }

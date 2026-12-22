@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Helmets_RepComHelmet_HeavyBattleHelmet_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Helmets_RepComHelmet_HeavyBattleHelmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a sealed commando helmet with an angular dark visor, a breathing grille at the mouth, thick cheek guards and a brow lamp. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The picture holds the helmet alone on a fully transparent background; any opening shows clean through to transparency, and the game draws the wearer underneath.\n\nViews: the south view is the front of the helmet, with visor, mouth grille and brow lamp facing the viewer. The north view is the rear of the helmet, seen from behind, showing the back of the shell. The east view is a strict side profile facing the screen's right, a flat side elevation at exactly 90 degrees to the front view. In the east view the front of the helmet is a single clean side contour: the mouth grille is seen edge-on as a narrow stepped ridge along the front of the lower helmet, its slats showing only as short side notches on that contour. The brow lamp is seen from its side, as a short squat housing projecting straight toward the screen's right from the brow, with its lens reduced to a thin vertical sliver at the rightmost tip. The angular visor appears as a side-on dark wedge reaching the front contour, and the thick near-side cheek guard is seen flat on.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_EAST_NOT_PROFILE, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_heads_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Helmets/RepComHelmet/HeavyBattleHelmet"
+ }
+]

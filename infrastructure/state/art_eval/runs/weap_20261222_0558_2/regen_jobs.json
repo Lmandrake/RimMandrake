@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_shockstaff_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_shockstaff",
+  "prompt": "A RimWorld weapon sprite: an electrostaff, a long slim dark metal staff with a central grip and a magnetic emitter at each end, finished in steel blue and pale steel blue. The electricity at each end is a few thin, sharp, crisply painted blue and pale-blue lightning filaments that wrap tightly around the emitter head and stay within about one head-width of the metal. The whole weapon alone, seen exactly from its side, lying on the diagonal at forty-five degrees, its front emitter toward the upper right and its rear emitter toward the lower left. The staff spans about three quarters of the canvas diagonal, centred, so both emitters and all their filaments end well inside the frame, with a wide clear margin at the upper-right and lower-left corners. The background is completely clear and fully transparent, at zero alpha between the filaments, around both emitter heads and right out to all four canvas corners. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges where value and colour contrast carry the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0558_2",
+  "module": "melee",
+  "target_texpath": "shockstaff"
+ }
+]

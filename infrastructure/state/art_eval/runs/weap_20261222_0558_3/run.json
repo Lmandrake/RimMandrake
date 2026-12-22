@@ -1,0 +1,12 @@
+{
+ "run_id": "weap_20261222_0558_3",
+ "test": false,
+ "started": "2026-12-22T05:58:35-08:00",
+ "subjects": [
+  "weap_vibrodoubleblade_zabrak",
+  "weap_vibroglaive_echani",
+  "weap_vibroglaive_krath",
+  "weap_vibrosword_baragwin"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v11#0786d1+creature@v6#ad07ca"
+}

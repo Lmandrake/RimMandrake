@@ -1,0 +1,78 @@
+[
+ {
+  "id": "arteval_wgear_Republic_officer_hat_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Republic_officer_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a stiff military officer's peaked cap with a dark peak and a pale flat crown. The cap is the only thing in the picture, shown in its worn shape as if resting on an invisible head, on a fully transparent background. The game draws the wearer underneath.\n\nShape of the cap: the crown is a taut, stiffened, flat-topped disc with a crisp rim, made of smooth tight cloth with only a few shallow creases. Below the crown a solid dark grey band circles the whole cap. A dark leather strap lies across the front of the band. A firm dark grey peak with a satin gloss is attached directly under the band and strap at the front. The crown is deep and roomy enough to cover the whole top of the skull.\n\nEvery view shows this same cap.\nFront view: the flat crown above, the band and strap running complete from side to side, and below them the whole peak as a broad, filled crescent curving down and forward across the brow, ending in a clean, solid lower rim. That rim is the lowest point of the picture.\nSide view, facing right: the flat crown stays tall through the middle and back and covers the whole top and back of the skull. The dark band and strap are fully opaque and run unbroken from the back of the cap to its front edge. The peak projects forward directly beneath them and joins the band along its whole root.\nRear view, seen from behind: the flat-topped crown with its crisp rim above the continuous dark band, the peak hidden on the far side.\n\nEach view is one single connected object with a clean, solid silhouette and completely clear space all around it.\n\nPainted in neutral greyscale values only: the crown pale and near-white with soft mid-grey shading, the band, strap and peak darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, F_INCONSISTENT, WEARER_UNCOVERED, WEARER_UNCOVERED, ALPHA_HALO, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_heads_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Republic/officer/hat"
+ },
+ {
+  "id": "arteval_wgear_Republic_trooper_Helmet_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Republic_trooper_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a fleet trooper's rounded helmet with a pale centre stripe, dark sides and a chin bar, open at the face. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The helmet is the only thing in the picture: the face opening and everything around the helmet are empty transparent background, and the game draws the wearer underneath.\n\nPainted in pure neutral greyscale, because the game multiplies the picture by the material's colour. The helmet has three clearly separated tones. The centre stripe is near white, the lightest and brightest thing on the helmet. The rounded dome on both sides of the stripe is a clear mid-grey. The side panels and fittings are a darker grey. The stripe reads at a glance as a pale band on a darker shell, even at small size and after tinting.\n\nThe stripe is a single band that follows the centre line of the dome, from the front of the brow over the crown to the back of the helmet, and it sits in the same place in every view. Front view: the pale stripe rises up the exact middle of the dome from the brow rim to the top. Side view, facing the viewer's right: the stripe is seen edge-on, a thin foreshortened pale band lying along the top silhouette of the dome, starting at the front tip of the brow, passing over the crown and continuing down the back; the whole visible side of the dome below it is mid-grey above a darker side panel. Rear view, seen from behind: the pale stripe runs down the exact middle of the back of the dome from the top toward the lower rim.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges with value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, F_INCONSISTENT, DESC_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_heads_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Republic/trooper/Helmet"
+ },
+ {
+  "id": "arteval_wgear_Republic_trooper_TSF_Helmet_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Republic_trooper_TSF_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a guard's rounded helmet with a dark centre stripe, side guards and a chin bar, open at the face. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head, on a transparent background.\n\nConstruction: the dome, side guards and chin bar form one continuous moulded shell. In the front view, eyes-side toward the viewer, each side guard sweeps down and curves into the chin bar as a broad, thick band of fully opaque painted material, so both lower corners are filled solidly right out to the helmet's outer edge. The front view has exactly one opening, the central face window: a single smooth rounded shape bounded by the brow above, the side guards left and right, and the chin bar's unbroken upper edge below. That window is clean empty transparent background, ready for the game to draw the wearer underneath. Everywhere else inside the helmet's shape is solid opaque material. In the side view the side guard joins the chin bar in the same solid, continuous way.\n\nPainted in neutral greyscale values only: the main material pale and near-white with soft mid-grey shading, the centre stripe and fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Value contrast against the ground carries the silhouette.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_heads_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Republic/trooper/TSF/Helmet"
+ },
+ {
+  "id": "arteval_wgear_Sith_commando_Helmet_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_commando_Helmet",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a polished commando helmet with a dark cross-shaped visor, angular brow and heavy cheek plates. It is a fully closed, sealed helmet, shown alone in its worn shape, exactly as it sits on the wearer's head, against a transparent background. In the front view, the helmet is solid and opaque from the crown to the bottom of the chin: a solid grey chin guard fills the whole area below the cross-shaped visor and joins the two cheek plates into one continuous piece of metal. This front chin guard matches the solid chin block of the side view. The chin guard is fully opaque painted metal right down to a crisp, clean lower edge, and the pixels beyond that edge are completely transparent. The visor is opaque, painted in deep dark grey. The side view shows the same closed helmet in profile with its solid chin block, and the rear view shows the back of the helmet shell, seen from behind. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, ALPHA_HALO, WEARER_UNCOVERED, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_heads_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Sith/commando/Helmet"
+ }
+]

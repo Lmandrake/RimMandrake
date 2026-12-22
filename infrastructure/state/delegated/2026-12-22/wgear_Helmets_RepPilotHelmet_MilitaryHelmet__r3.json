@@ -3,34 +3,27 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 28.8,
+    "seconds": 26.0,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.4060004
+    "cost_usd": 0.40016360000000006
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 28.9
+    "seconds": 24.9
    }
-  ],
-  "regen": {
-   "model_requested": "claude-sonnet-5-6",
-   "seconds": 16.5,
-   "models_reported": [
-    "claude-sonnet-5-6"
-   ],
-   "cost_usd": 0.1281368
-  }
+  ]
  },
  "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
  "subject": "wgear_Helmets_RepPilotHelmet_MilitaryHelmet",
- "decision": "REGEN",
+ "decision": "ESCALATE",
  "reasons": [
-  "opus band WEAK (model said weak); blocking ['WEARER_UNCOVERED', 'F_SIZE_JUMP', 'STYLE_OFF']; polish ['GARMENT_DRIFT']",
-  "gpt regen: unsettled ['K1'], own blocking ['WEARER_UNCOVERED']"
+  "opus band WEAK (model said weak); blocking ['WEARER_UNCOVERED', 'FOOTPRINT']; polish ['GARMENT_DRIFT']",
+  "gpt regen: unsettled ['K1'], own blocking ['WEARER_UNCOVERED']",
+  "still failing after 3 regen rounds \u2014 one line to the owner"
  ],
  "prompt_versions": {
   "preamble": {
@@ -63,16 +56,16 @@
   }
  },
  "image_sha256": {
-  "south.png": "ce72ba401042e6069dd6ce2490edef46b4c552ce85c929d7bb3ac37072b2e870",
-  "east.png": "7abec4b5a8ebab8c48f2d28c206fd21c7aa18be11c3ccc5fdeca7fdb5b021980",
-  "north.png": "b44fa2317fccd0941c1b2b743d0a83ab7b9c4552b2e99b2be2802f7977684a06",
-  "assembled_1.png": "a60094eb0b8cf526a6af5830ce07df43233b72c08a1e5921c7b120deb169e98f",
-  "facings.png": "6407e00fc8548c0fbe24e3e7c1da4ddf97de75a4cf84ca374b80ce4dc4dfcf0a"
+  "south.png": "1fc07ecb20f1b40866432a0f8fa822308bb0a1ccd08b0849cab787305b2928ee",
+  "east.png": "ed5b4f3d522b6783ef08bd398935593e2b60403bac25bbde86d61674fad254e3",
+  "north.png": "823f8457a9a311fd0050db831165f58213efcbe9a66af5e1a614874b170ed5f8",
+  "assembled_1.png": "b01339922113b6d7b7768ff2aa98d11d438ed308ebf77275013dd9ef1e71c8bc",
+  "facings.png": "ca3397db60acb0a0913b659a11cb1f89b5a9c01433d78ecd28f3eb93dc91745f"
  },
  "source_sha256": {
-  "south": "ce72ba401042e6069dd6ce2490edef46b4c552ce85c929d7bb3ac37072b2e870",
-  "east": "7abec4b5a8ebab8c48f2d28c206fd21c7aa18be11c3ccc5fdeca7fdb5b021980",
-  "north": "b44fa2317fccd0941c1b2b743d0a83ab7b9c4552b2e99b2be2802f7977684a06",
-  "assembled_1": "a60094eb0b8cf526a6af5830ce07df43233b72c08a1e5921c7b120deb169e98f"
+  "south": "1fc07ecb20f1b40866432a0f8fa822308bb0a1ccd08b0849cab787305b2928ee",
+  "east": "ed5b4f3d522b6783ef08bd398935593e2b60403bac25bbde86d61674fad254e3",
+  "north": "823f8457a9a311fd0050db831165f58213efcbe9a66af5e1a614874b170ed5f8",
+  "assembled_1": "b01339922113b6d7b7768ff2aa98d11d438ed308ebf77275013dd9ef1e71c8bc"
  }
 }

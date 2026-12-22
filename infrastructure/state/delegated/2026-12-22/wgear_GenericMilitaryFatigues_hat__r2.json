@@ -3,34 +3,26 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 23.3,
+    "seconds": 19.4,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.3890184
+    "cost_usd": 0.38144159999999994
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 29.2
+    "seconds": 17.9
    }
-  ],
-  "regen": {
-   "model_requested": "claude-sonnet-5-6",
-   "seconds": 12.9,
-   "models_reported": [
-    "claude-sonnet-5-6"
-   ],
-   "cost_usd": 0.1227468
-  }
+  ]
  },
  "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
  "subject": "wgear_GenericMilitaryFatigues_hat",
- "decision": "REGEN",
+ "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED']; polish []",
-  "gpt regen: unsettled ['K1'], own blocking ['WEARER_UNCOVERED']"
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
  ],
  "prompt_versions": {
   "preamble": {
@@ -63,16 +55,16 @@
   }
  },
  "image_sha256": {
-  "south.png": "8ae547e475fb361967c29aaabdfbbde9fdf13db079a9ecbf229f4a8c788af213",
-  "east.png": "e69a057cdce6b85c749a6efdf14fc3a920668c3038424d3f70dafbed67fcd64e",
-  "north.png": "4bd93e73ed03be4ddc2747ade30a5c7dd84838fdbe7f32bcffe687a0b07cb118",
-  "assembled_1.png": "baaf85bc28cf78023857aed039f5cb64d0d01fb08d351d5bdd3d92e7766a6ab1",
-  "facings.png": "43570a3626afe98de4f2ce483a8eaaf840919c1464b674f1637817fbcc147783"
+  "south.png": "d230f97a147670aab2b54ab56fea29d91b966f905776592dc66d532d03e204c5",
+  "east.png": "9bb14581c31696233b687886cffc99ba124e3c3ff8b0ac01de46b53de42cf0b8",
+  "north.png": "06678a4813aa7612fcf20db1b9519e78923922aeed91dfeee903c75250d4efb7",
+  "assembled_1.png": "b1336d1628091cbbeebc513730fe308fcd67ce2b82367c174bd760d694dbb257",
+  "facings.png": "3c6557d5bfcace1dc4b2d5b3b2ee07ff01617e112b972f8a673978a69604cd02"
  },
  "source_sha256": {
-  "south": "8ae547e475fb361967c29aaabdfbbde9fdf13db079a9ecbf229f4a8c788af213",
-  "east": "e69a057cdce6b85c749a6efdf14fc3a920668c3038424d3f70dafbed67fcd64e",
-  "north": "4bd93e73ed03be4ddc2747ade30a5c7dd84838fdbe7f32bcffe687a0b07cb118",
-  "assembled_1": "baaf85bc28cf78023857aed039f5cb64d0d01fb08d351d5bdd3d92e7766a6ab1"
+  "south": "d230f97a147670aab2b54ab56fea29d91b966f905776592dc66d532d03e204c5",
+  "east": "9bb14581c31696233b687886cffc99ba124e3c3ff8b0ac01de46b53de42cf0b8",
+  "north": "06678a4813aa7612fcf20db1b9519e78923922aeed91dfeee903c75250d4efb7",
+  "assembled_1": "b1336d1628091cbbeebc513730fe308fcd67ce2b82367c174bd760d694dbb257"
  }
 }

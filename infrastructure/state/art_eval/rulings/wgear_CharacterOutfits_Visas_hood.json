@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_CharacterOutfits_Visas_hood",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Its full, rounded crown and low embroidered band clearly veil the eyes while leaving the lower face open, and its clean, cohesive views improve on the old art at RimWorld size.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

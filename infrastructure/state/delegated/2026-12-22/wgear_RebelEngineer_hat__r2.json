@@ -3,17 +3,11 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 33.8,
+    "seconds": 28.6,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.40948260000000003
-   }
-  ],
-  "gpt": [
-   {
-    "model_reported": "UNMEASURED",
-    "seconds": 23.7
+    "cost_usd": 0.40360579999999996
    }
   ]
  },
@@ -21,8 +15,7 @@
  "subject": "wgear_RebelEngineer_hat",
  "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'ALPHA_HALO']; polish ['GARMENT_DRIFT']",
-  "gpt strong_accept: unsettled [], own blocking []"
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT', 'GARMENT_DRIFT', 'GARMENT_DRIFT']"
  ],
  "prompt_versions": {
   "preamble": {
@@ -55,16 +48,16 @@
   }
  },
  "image_sha256": {
-  "south.png": "13690efb824ea1223286bfff21a26066f04b6eaf7b3974dd5de5da6b9fc4d04a",
-  "east.png": "f98ca1f4f9f3efa54d8b71df0ca1202bff717067f8fdb52a817f8ee5f891209f",
-  "north.png": "d460cbb84186ad191cfcb800aa9c7d4bc0992805e58b781958a9d622f237641d",
-  "assembled_1.png": "e23c311c2c943b5da14781c4330c20899e098956ed1d7a2de0b133df67f33da9",
-  "facings.png": "8941e0c2e0545591acbbdf274f1ba53c982756c1097b917b1e8099a52ccf777d"
+  "south.png": "4d6e6706c0569b61bed95f7f870782d58673033b079adf774ab4ab554aa58df0",
+  "east.png": "2e7bbaf77184eea2a6fe1d8394b5b4fdaf09002bdf4e5e8eb9f624026adc4f29",
+  "north.png": "4b7831f3277ce8d9dba96c738a85148f984c30ce6a94dc806c3a459961aa72e1",
+  "assembled_1.png": "8bb0d5daa49f279a06548e85f2ade594838e6fc233f50fde9d83d0e89e267324",
+  "facings.png": "aa45f4afd959fb07832c68cf70c6d26120947f25bd5224c501997a3f758edd21"
  },
  "source_sha256": {
-  "south": "13690efb824ea1223286bfff21a26066f04b6eaf7b3974dd5de5da6b9fc4d04a",
-  "east": "f98ca1f4f9f3efa54d8b71df0ca1202bff717067f8fdb52a817f8ee5f891209f",
-  "north": "d460cbb84186ad191cfcb800aa9c7d4bc0992805e58b781958a9d622f237641d",
-  "assembled_1": "e23c311c2c943b5da14781c4330c20899e098956ed1d7a2de0b133df67f33da9"
+  "south": "4d6e6706c0569b61bed95f7f870782d58673033b079adf774ab4ab554aa58df0",
+  "east": "2e7bbaf77184eea2a6fe1d8394b5b4fdaf09002bdf4e5e8eb9f624026adc4f29",
+  "north": "4b7831f3277ce8d9dba96c738a85148f984c30ce6a94dc806c3a459961aa72e1",
+  "assembled_1": "8bb0d5daa49f279a06548e85f2ade594838e6fc233f50fde9d83d0e89e267324"
  }
 }
