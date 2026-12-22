@@ -3,9 +3,11 @@
 judge each set with the art-eval `head` template, install the accepted ones and draw them with the skin shader
 (SPECIES_HEADS_REDRAW_GREY_FOR_TINT; provenance: species_heads_provenance.py).
 
-Scope: every HeadTypeDef of the Togruta, Twi'lek, Duros, Bothan, Gungan, Herglic and Dathomirian head folders under
-Textures/RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/, and the Togruta montrals (gene RSW_TogrutaMontrals). One SET
-is one picture slot with its three facings (south, east, north); its judge subject is RSW_<Species>__<Variant>.
+Scope: every HeadTypeDef that a xenotype of ours can draw from a donor head folder: the folders named by SPECIES (key or
+`folder`) under Textures/RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/ and Textures/RimMandrakeSW/SWX/Pawn/HeadType/,
+and the Togruta montrals (gene RSW_TogrutaMontrals). A head folder that a xenotype draws and SPECIES does not name is
+reported by `unscoped()`, so the art feeder never reads it as "nothing owed". One SET is one picture slot with its
+three facings (south, east, north); its judge subject is RSW_<Species>__<Variant>.
 
     species_heads_redraw.py list                       the sets
     species_heads_redraw.py check [--json]             the item's outcome check: exit 0 met, 1 unmet, 2 could not look
@@ -53,6 +55,8 @@ TEX = REPO / MOD / "Textures"
 HEADS_XML = REPO / MOD / "Defs/HeadTypeDefs/SW_HeadTypes.xml"
 GENES_XML = REPO / MOD / "Defs/GeneDefs/SW_Genes.xml"
 HEAD_DIR = "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads"
+HEAD_DIR_SWX = "RimMandrakeSW/SWX/Pawn/HeadType"
+XENOTYPES = REPO / MOD / "Defs/XenotypeDefs"
 MONTRALS = "RimMandrakeSW/OR/OuterRim/Genes/Headbone/Montrals"
 PROVENANCE = HERE / "species_heads_provenance.json"
 DELEGATED = REPO / "infrastructure/state/delegated"
@@ -125,8 +129,146 @@ SPECIES = {
     "Dathomirian": dict(canon="dathomirian", ref="wookieepedia_nightbrother_archer.jpg", text=(
         "The head of a Dathomirian Zabrak: an ordinary near-human face and a bald, smooth scalp (horns, where the "
         "pawn has them, are a separate layer drawn over it).")),
+    # ------ the species the first redraw did not name (RIMMANDRAKE_FEED_ART_QUEUE_WITH_WEAK_PEOPLE_AND_GEAR)
+    "Rakatan": dict(canon="rakata", ref="wookieepedia_legends_infobox.jpg", text=(
+        "The head of a Rakata: a narrow vertical wedge of a face under a tall, backswept, blade-like cranial crest that "
+        "rises to a point; two short thick stalks stand out sideways from the skull just above the cheeks, each ending "
+        "in a forward-facing eye with a visible iris and lid; small nostril slits, a small low downturned mouth; "
+        "hairless moist amphibian skin with fine darker speckling.")),
+    "Geonosian": dict(canon="geonosian", ref="wookieepedia_sunfac_swctp.png", text=(
+        "The head of a Geonosian warrior: a gaunt, skeletal, elongated head of hard chitin jutting forward into a long "
+        "down-curved snout; small dark narrow eyes set deep under hooded brow folds; paired outer and inner mandibles "
+        "at the mouth; ridged, plated cheeks and a bony swept-back crown; mottled chitin with darker seams.")),
+    "Wookiee": dict(canon="wookiee", ref="wookieepedia_infobox_fullbody.jpg", text=(
+        "The head of a Wookiee: long shaggy hair falling down and outward from a crown parting over the brow and the "
+        "sides of the head, ending at about the jaw line; a lighter, shorter-haired face mask; small dark close-set "
+        "eyes under a heavy brow, a broad flat dark nose pad, a short muzzle with a closed mouth; strands with visible "
+        "direction, darker at the roots and lighter at the tips. The head is no taller than a human head and its hair.")),
+    "MonCalamari": dict(canon="mon_calamari", ref="wookieepedia_ackbar_closeup_rotj.jpg", text=(
+        "The head of a Mon Calamari: a tall smooth rounded dome swept back above the eye line; two large round "
+        "goggle-like eyes on bulges at the sides of the head, each with a mid-grey iris, a big dark pupil and a pale "
+        "rim; two small nostril slits on a short ridge; a very wide thin downturned mouth above a pale, wrinkled "
+        "pendulous chin sac with short barbels; wet wrinkled hide with darker mottling over the dome.")),
+    "Quarren": dict(canon="quarren", ref="wookieepedia_infobox_three_quarren.jpg", text=(
+        "The head of a Quarren: a smooth bald cranium rising to a rounded peak; two wide leaf-shaped fins standing out "
+        "sideways from the head; small close-set eyes high on the face; four thick fleshy tentacles hanging from under "
+        "the mouth like a curling beard, ending a short way below the jaw; moist mottled skin, darker in the creases.")),
+    "Nikto": dict(canon="nikto", ref="wookieepedia_nikto_profile_liveaction.jpg", text=(
+        "The head of a Nikto: a bald crown covered in large hard overlapping plates like a close-fitting segmented "
+        "helmet; two prominent pale tusk-like horns curving up and inward from the cheeks past eye level; a flat, "
+        "deeply creased face with furrows radiating from the eyes and mouth; small dark deep-set eyes, two slit "
+        "nostrils, a wide downturned mouth with a heavy lower lip.")),
+    "Hutt": dict(folder="hutt", canon="hutt", ref="wookieepedia_jabba_puppet_face.png", text=(
+        "The head of an adult Hutt: a broad, flat, neckless head, wider than tall, with heavy jowl and chin folds "
+        "stacked under the jaw; an enormous thin-lipped downturned mouth spanning the whole width of the head; a broad "
+        "flat nose with two slit nostrils; two eyes with horizontal slit pupils set high and wide under heavy shelf-like "
+        "brows; thick wet hide with deep horizontal furrows, darker on the crown and paler on the jaw.")),
+    "Gand": dict(folder="gand", canon="gand", ref="wookieepedia_gand_fdev.png", text=(
+        "The bare head of a Gand: a smooth chitinous insect skull sweeping backward, with heavy folded plating; two "
+        "enormous domed compound eyes on the sides of the head, standing proud of the skull, pale and glassy; a small "
+        "faceted central face with mandible-like structures and no lips; hard wrinkled chitin with seams.")),
+    "Muun": dict(folder="quarren", canon="muun", ref="wookieepedia_san_hill_aotc.jpg", text=(
+        "The head of a Muun: a tall, narrow, smooth hairless cranium sweeping up and back, with the long gaunt face in "
+        "the lower half; small dark deep-set eyes under heavy hooded lids; a long shallow nose with almost no bridge; a "
+        "small thin-lipped downturned mouth; a small flat ear disc low and far back on each side; fine vertical creases "
+        "in the cheeks, long horizontal creases across the brow, irregular darker freckles over the cranium.")),
+    "Aqualish": dict(canon="aqualish", ref="wookieepedia_crime_family_bobf.jpg", text=(
+        "The head of an Aqualish: a bald, smooth, domed crown; very large round glossy domed black eyes set wide and "
+        "low, each with a bright highlight; slit nostrils and no nose; two thick blunt pale tusks joined at the top and "
+        "curving down over the mouth, the lightest part of the face; finely wrinkled skin; short dark fur at the sides "
+        "of the jaw.")),
+    "Kaminoan": dict(canon="kaminoan", ref="wookieepedia_lama_su_male.jpg", text=(
+        "The head of a Kaminoan: an oblong hairless head, bulbous behind and tapering down to a narrow rounded chin; "
+        "enormous almond eyes, upswept at the outer corner, glossy black with a large pale disc in each; a small keeled "
+        "nose with two nostrils; a small closed mouth with full lips a little darker than the skin; no ears; pale, "
+        "finely wrinkled skin, brightest on the crown.")),
+    "Cathar": dict(canon="cathar", ref="wookieepedia_legends_infobox.jpg", text=(
+        "The head of a Cathar, a lion-like people: short dense fur with visible direction, a true feline muzzle with a "
+        "dark nose pad, whisker pads and the tips of fangs, eyes with round pupils under a shelf brow, and tufted, "
+        "pointed, backswept ears on the upper sides of the head.")),
+    "Taung": dict(folder="taung", canon="taung", ref="wookieepedia_martial_arts_master.jpg", text=(
+        "The head of a Taung: a broad, angular, plated skull with heavy bony ridges over the brow and crown sweeping "
+        "back into pointed flanges at the temples; a wedge-shaped face narrowing to a pointed, downturned, beak-like "
+        "chin; no outer nose; small deep-set eyes, pale and bright in dark sockets under the brow shelf.")),
+    "Kubaz": dict(folder="kubaz", canon="kubaz", ref="wookieepedia_infobox.jpg", text=(
+        "The head of a Kubaz: a long, stiff, tapering tubular snout angling down from the middle of the face to a blunt "
+        "open tip a short way below the jaw, with a regular pattern of dark pits along its flanks; round strapped "
+        "goggles with dark lenses covering the eyes; a crest of stiff, spiky, near-white bristles running from the brow "
+        "back over the crown; dark mottled skin on the cranium and a lighter snout.")),
+    "Sith": dict(folder="Sov_sith", canon="sith_species", ref="wookieepedia_massassi_and_kissai_jmgd.jpg", text=(
+        "The head of a Sith of the ancient species: a bald, high-domed cranium with heavy vertical bony ridges on the "
+        "forehead and cheeks, a heavy brow, small bright eyes, a broad flat nose, a long bony chin, and a pair of short "
+        "fleshy tendrils hanging from the cheekbones to the jaw line.")),
+    "Selkath": dict(folder="selkath", canon="selkath", ref="wookieepedia_peex_curando_acolyte.jpg", text=(
+        "The head of a Selkath: a large smooth-domed manta-like head, wider than tall, sloping forward into a broad "
+        "blunt snout with two nostril pits; small eyes far back on the sides of the head; two thick fleshy lobes hanging "
+        "from the corners of the mouth to just below the chin; skin divided into irregular polygonal plates by pale "
+        "cracks over the cranium and snout, with a paler wrinkled throat.")),
+    "Ithorian": dict(canon="ithorian", ref="wookieepedia_mokshaiz_head_closeup.png", text=(
+        "The head of an Ithorian: a wide T-shaped hammer crossbar with a large glossy dark eye on a rounded pod at each "
+        "outer end; below the crossbar's middle a broad smooth fleshy column curves down and forward, with no mouth on "
+        "the face; leathery, deeply creased hide, the creases heaviest along the crossbar.")),
+    "Abednedo": dict(canon="abednedo", ref="wookieepedia_caithrenalli_cgswg.png", text=(
+        "The head of an Abednedo: a smooth, bald, elongated dome; two separate raised bulges near the top of the head, "
+        "each with a small dark eye on its outer side; a long downward-tapering snout that hangs a little below the jaw "
+        "line and ends in a blunt fleshy tip; two long thin tendrils hanging from the underside of the snout; no ears; "
+        "skin mottled with fine darker speckles, wrinkled round the eyes and the snout's base.")),
+    "Mirialan": dict(canon="mirialan", ref="wookieepedia_luminara_closeup_aotc.jpg", text=(
+        "The head of a Mirialan: a fully human face with human eyes, nose, ears and mouth, the lips darkened, and a "
+        "bare scalp (hair is a separate layer); near-black facial tattoos made only of small geometric diamonds.")),
+    "Bith": dict(canon="bith", ref="wookieepedia_doikk_nats_musician.jpg", text=(
+        "The head of a Bith: a huge, hairless, bulbous cranium swelling up and backward past the face, with a vertical "
+        "furrow down the middle of the crown and a soft lobe on each side; two very large round glossy lidless black "
+        "eyes set low and wide, each with a highlight; no nose and no ears; two vertical wrinkled fleshy folds from "
+        "between the eyes down to a small thin-lipped closed mouth; pale waxy skin.")),
+    "Trandoshan": dict(canon="trandoshan", ref="wookieepedia_dokk_strassi_liveaction.jpg", text=(
+        "The head of a Trandoshan: a broad, heavy reptile skull with a wide flat muzzle and a low ridged crown; no outer "
+        "ears; coarse raised overlapping plate-scales; small pointed teeth showing along the closed mouth; small "
+        "deep-set eyes with slit pupils; darker mottling on the crown and the ridges.")),
+    "Cerean": dict(canon="cerean", ref="wookieepedia_kiadimundi_rots_closeup.png", text=(
+        "The head of a Cerean: an ordinary human face with human eyes, nose, ears and mouth under a tall, narrow, bald "
+        "cone of a skull that rises straight up from the temples, about as tall again as the face, side-pinched and "
+        "tapering to a blunt rounded top, with soft horizontal creases across it.")),
+    "Pyke": dict(canon="pyke", ref="wookieepedia_boss_bobf.jpg", text=(
+        "The head of a Pyke: a compact rounded skull; large, glossy, solid black, slanted almond eyes set wide on a "
+        "broad flat brow; a broad, bulbous, drooping fish-like snout with flat nostril folds above a small downturned "
+        "mouth; two fleshy barbels hanging from the upper lip to about the chin; pale wrinkled skin.")),
+    "Iktotchi": dict(canon="iktotchi", ref="bloggathehutt_iktotchi_live_action.png", text=(
+        "The head of an Iktotchi: a broad, smooth, domed, hairless cranium, wider than a human skull at the temples; two "
+        "long, thick, tapering horns growing from the temples and curving forward and down past the jaw, paler than the "
+        "skin and faintly streaked; heavy horizontal creases across the brow and long vertical folds in the cheeks; "
+        "human-like eyes, nose and mouth, and no eyebrows.")),
+    "Sullustan": dict(canon="sullustan", ref="wookieepedia_infobox_niennunb.jpg", text=(
+        "The head of a Sullustan: a broad, high, domed bald cranium; the head is widest low down, at two enormous "
+        "hanging jowl lobes that run from below the eyes past the jaw line and frame a small pursed mouth; large round "
+        "glossy solid-black eyes; large round ears set low, at mouth level, standing out sideways; no nose.")),
+    "Pantoran": dict(canon="pantoran", ref="wookieepedia_papanoida_body_shot.png", text=(
+        "The head of a Pantoran: a fully human face with human eyes with light irises, a human nose, ears and mouth, "
+        "and a bare scalp (hair is a separate layer); a few simple, sparse, near-white facial tattoo marks that read "
+        "clearly lighter than the light grey skin.")),
 }
 VARIANT = {
+    "Aqualish": {"Duo": "This individual has two eyes.",
+                 "Quad": "This individual has four eyes: a large upper pair and a smaller lower pair directly beneath."},
+    "Cathar": {"Male_Head": "A heavy, darker mane worn as thick ropes frames the face and falls to the jaw line.",
+               "Female_Head": "A flatter, more human face with a short muzzle and no mane; the scalp fur is short (hair is "
+                              "a separate layer)."},
+    "Kaminoan": {"MaleNormal": "A low fin crest runs front to back along the crown.",
+                 "FemaleNormal": "The crown is smooth, without a crest."},
+    "Mirialan": {"0": "A lattice of small diamonds on the chin below the lower lip, and one diamond on the forehead.",
+                 "1": "A row of small diamonds across each cheekbone, and a short column of diamonds on the chin.",
+                 "2": "Small diamonds at the outer corners of the eyes, a cluster on the forehead and a diamond block on "
+                      "the chin."},
+    "Pantoran": {"0": "Two slanted bars above the brows and one small mark between them.",
+                 "1": "One small round mark high on each cheekbone.",
+                 "2": "One thin vertical line down from each eye.",
+                 "3": "Three short vertical bars on the forehead.",
+                 "4": "A small arc over a dot in the middle of the forehead, and a short bar on the chin.",
+                 "5": "A curved stripe along each lower cheek.",
+                 "6": "A small round mark on the forehead with a short stem to the bridge of the nose, and a dot on each "
+                      "cheek.",
+                 "7": "A swept bar at each temple and a curved line under each eye.",
+                 "8": "One thin wavy line across both cheeks and the bridge of the nose."},
     "Togruta": {"0": "Large near-white patches enclose both eyes and the forehead around a slightly darker central "
                      "face-mask, with two small dark brow bars.",
                 "1": "Near-white brow markings, near-white cheek chevrons and a small dark diamond on the forehead.",
@@ -175,20 +317,47 @@ GENDER_TEXT = {"Male": "A male: a broader jaw and heavier brow.", "Female": "A f
 def sets() -> list[dict]:
     """Every slot in scope, read from the defs (never a hand list): subject, def, texPath, module, species."""
     out = []
-    root = ET.parse(HEADS_XML).getroot()
-    for h in root.findall("HeadTypeDef"):
+    folders = {v.get("folder") or k: k for k, v in SPECIES.items()}
+    drawn = None
+    for h in ET.parse(HEADS_XML).getroot().findall("HeadTypeDef"):
         gp = h.findtext("graphicPath") or ""
-        m = re.match(re.escape(HEAD_DIR) + r"/(\w+)/(\w+)$", gp)
-        if not m or m.group(1) not in SPECIES:
+        m = HEAD_SLOT.match(gp)
+        sp = folders.get(m.group(2)) if m else None
+        if not sp or (m.group(1) == HEAD_DIR_SWX) != ("folder" in SPECIES[sp]):
             continue
-        sp, stem = m.group(1), m.group(2)
+        if "folder" in SPECIES[sp]:      # the SWX tree also holds heads no xenotype draws
+            drawn = drawn_heads() if drawn is None else drawn
+            if h.findtext("defName") not in drawn:
+                continue
+        stem = m.group(3)
         gender = h.findtext("gender") or "None"
-        variant = re.sub(r"^(Male|Female)_", r"\1", stem).replace(sp, "").replace("_", "") or "Head"
+        if "folder" in SPECIES[sp]:
+            variant = gender if gender != "None" else "Head"
+        else:
+            variant = re.sub(r"^(Male|Female)_", r"\1", stem).replace(sp, "").replace("_", "") or "Head"
         out.append(dict(subject=f"RSW_{sp}__{variant}", target_def=h.findtext("defName"), tex=gp, module="head",
                         species=sp, gender=gender, variant=variant))
     out.append(dict(subject="RSW_Togruta__Montrals", target_def="RSW_TogrutaMontrals", tex=MONTRALS,
                     module="attachment", species="Togruta", gender="None", variant="Montrals"))
     return out
+
+
+HEAD_SLOT = re.compile(f"({re.escape(HEAD_DIR)}|{re.escape(HEAD_DIR_SWX)})" + r"/(\w+)/(\w+)$")
+
+
+def drawn_heads() -> set:
+    """defNames of the HeadTypeDefs that a gene of some xenotype of ours forces."""
+    genes = {g.findtext("defName"): g for g in ET.parse(GENES_XML).getroot().findall("GeneDef")}
+    used = {li.text.strip() for x in sorted(XENOTYPES.glob("*.xml")) for li in ET.parse(x).getroot().iterfind(
+        "XenotypeDef/genes/li") if li.text}
+    return {li.text.strip() for g in used if g in genes for li in genes[g].iterfind("forcedHeadTypes/li") if li.text}
+
+
+def unscoped() -> list[str]:
+    """Donor head slots a xenotype of ours draws that sets() does not hold: owed work nobody described yet."""
+    have, drawn = {s["target_def"] for s in sets()}, drawn_heads()
+    return sorted(h.findtext("defName") for h in ET.parse(HEADS_XML).getroot().findall("HeadTypeDef")
+                  if HEAD_SLOT.match(h.findtext("graphicPath") or "") and h.findtext("defName") in drawn - have)
 
 
 def by_subject(names) -> list[dict]:
@@ -703,7 +872,7 @@ def canon_card(s: dict) -> dict | None:
     Engine limits with the reason, never silently dropped."""
     sys.path.insert(0, str(ART_EVAL))
     import cards as C
-    c = C.canon_for(f"RSW_{s['species']}")
+    c = C.canon_for(f"RSW_{SPECIES[s['species']]['canon']}")
     if not c:
         return None
     must, lim = [], list(c.get("engine_limits") or [])
@@ -728,6 +897,9 @@ def canon_card(s: dict) -> dict | None:
                        f"values, template head item 4) {line}")
         else:
             must.append(line)
+    if s["module"] == "head":
+        lim.append("(head canvas) the picture is a head alone, painted in greyscale: a claim about the neck, body, limbs, "
+                   "hands, wings, height or clothing is outside it, and a named hue comes from the pawn's skin colour")
     if s["species"] in ("Twilek", "Gungan") and s["module"] == "head":
         lim.append("(head canvas) an appendage may hang only about a quarter of a head below the chin "
                    "(src/RimMandrake/Utils/art/head_envelope.json appendage_below_chin_max): lekku or haillu longer than "

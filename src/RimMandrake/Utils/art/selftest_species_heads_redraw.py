@@ -35,11 +35,23 @@ def head_png(p: Path, fill=(200, 200, 200), size=512):
     im.save(p)
 
 
+def _planted_heads() -> Path:
+    """A HeadTypeDefs file with one drawn head whose species the driver does not know."""
+    p = Path(tempfile.mkdtemp()) / "Heads.xml"
+    p.write_text(f"<Defs><HeadTypeDef><defName>RSW_PlantedHead</defName><graphicPath>{D.HEAD_DIR}/NoSuchSpecies/"
+                 "NoSuchSpecies_Head</graphicPath></HeadTypeDef></Defs>")
+    return p
+
+
 def main() -> int:
     # --- scope: read from the defs
     s = D.sets()
     subj = [x["subject"] for x in s]
-    check("28 sets", len(s) == 28, len(s))
+    check("every head that a xenotype draws is ours or in scope (a donor head outside the scope is never queued)",
+          D.unscoped() == [], D.unscoped())
+    with patch.object(D, "drawn_heads", return_value=D.drawn_heads() | {"RSW_PlantedHead"}), \
+            patch.object(D, "HEADS_XML", _planted_heads()):
+        check("a donor head that no species entry covers is reported", D.unscoped() == ["RSW_PlantedHead"], D.unscoped())
     check("subjects unique", len(set(subj)) == len(subj))
     check("montrals are an attachment", any(x["subject"] == "RSW_Togruta__Montrals" and x["module"] == "attachment"
                                            for x in s))
@@ -84,6 +96,9 @@ def main() -> int:
         old = (D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED, D.ART_EVENTS, D.REPO)
         D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED, D.ART_EVENTS, D.REPO = (tex, runs, prov, td / "delegated",
                                                                           td / "art_events", td)
+        # check_rows measures every picture of every set: the six sets read below are enough
+        all_sets, s, real_sets = s, s[:6] + [x for x in s if x["module"] == "attachment"], D.sets
+        D.sets = lambda: s
         try:
             for x in s:
                 for f in D.FACINGS:
@@ -157,6 +172,7 @@ def main() -> int:
             check("a missing facing -> UNMEASURED", rows6[s[3]["subject"]]["state"] == "UNMEASURED")
         finally:
             D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED, D.ART_EVENTS, D.REPO = old
+            s, D.sets = all_sets, real_sets
 
     # --- the montrals head_reference composite: {label: file}, never one path string (the card builder iterates it)
     with tempfile.TemporaryDirectory() as td:
