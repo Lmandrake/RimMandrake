@@ -7,7 +7,6 @@ rules: `design/RimMandrake/maturation_context.md`). Add what each sitting teache
 
 - One model (Fable 5.2 or Opus 5.6) builds one mod alone. Its world is small: the game, the bridge, the tools, the
   concept (`VISION.md`, `BARS.md`, `WORDS.md`) and its own notes. Never copy RimMandrake rules or state into a run.
-- A run refines and does not simply finish. It runs until it is told to stop.
 - The user, 2026-12-18: "build any newly comissioned work out fully, THEN review for each".
 
 ## Where things are
@@ -25,14 +24,14 @@ rules: `design/RimMandrake/maturation_context.md`). Add what each sitting teache
 1. Concept: `concepts/<Mod>/`, made with the user.
 2. Builder run: `harness/new_run.sh <Mod> <Game...>`, then `harness/start_run.sh runs/<run>` (on Archmagi, source
    `harness/archmagi_env.sh` first). The run writes `DONE` and `outbox/walk_request.md`.
-3. Review run: `runs/<Mod>ReviewNNN-<stamp>/`, made by hand, with `KIND` set to `review`. A fresh Opus or Sonnet
+3. Review run: `runs/<Mod>ReviewNNN-<stamp>/`, made by hand, with `KIND` set to `review`. A fresh
    reviewer checks every bar live and writes `outbox/findings.md`.
-4. Fix pass: findings and a fix-pass note go into the builder's `inbox/`. One batch: it fixes EVERY open finding, closes
-   each in `FINDINGS.md`, bumps the version and ends. A review runs only on a closed batch (`hansolo_steward.md`).
+4. Fix pass: findings and a fix-pass note go into the builder's `inbox/`. One batch closes
+   EVERY open finding; a review runs only on a closed batch (`hansolo_steward.md`).
    Enforced by: `~/hansolo/harness/fix_batch.py`.
 5. Walk: the user's verdict is the only check that counts.
-   A walk shows the mod's intent and bar-level capabilities, each station a scenario where he sees one happen and
-   how it works. No station confirms a fix or ticket (review does that); decide lines ask intent only (SOLOWALK.md).
+   A walk shows the mod's intent and bar-level capabilities, one scenario a station; no station confirms a fix or
+   ticket (review does that); decide lines ask intent only (SOLOWALK.md).
    Enforcement: none, intent-level is a reading judgement (the walk's fresh reader).
 6. Close: write `RUN_RESULT.md` and restore the games (SETUP §5).
 
@@ -48,10 +47,12 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 - Start or stop: `fleet.py start|stop <machine> <run>`; here `harness/stop_run.sh runs/<run>` (after the session).
 - Tell a run something: write the user's words, word for word, to `runs/<run>/inbox/<UTC stamp>_<name>.md`.
 - Walk: run `walk.py status <run>`, then `walk.py begin <run> --words "..."`, then
-  `walk.py end <run> --verdict "<exact words>"`.
+  `walk.py end <run> --verdict "<exact words>" --missed "<what the review missed>"`.
 - A walk made on SteveDesktop: `~/hansolo/harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
   game; for a manual restore, use `walk_port.py status` and `restore <game>`.
 - Locks: `game_lock.py query all` (bench).
+- Six lean guards (his card, 2026-12-21), `~/hansolo/harness/lean.py --help`. A run's `outbox/PARKED.md` means: no more
+  reviews, his walk next. Give his answer on a game-wide line by `lean.py word <concept> "<his words>" [--no]`.
 
 ## Games and walks
 
@@ -66,10 +67,10 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 
 ## Learned
 
-- 2026-12-19: walks, not reviews, are the bottleneck.
-- 2026-12-19: a game a review holds shows its scene, not a walk. Name each game's holder.
-- 2026-12-19: read `hansolo_steward.md` before a review or fix pass. To end a run after its phase:
+- Walks, not reviews, are the bottleneck.
+- A game that a review holds shows its scene, not a walk.
+- Read `hansolo_steward.md` before a review or fix pass. To end a run after its phase:
   `fleet.py stop <machine> <run>`.
 - 2026-12-19: `walk.py begin` on a stopped game loads nothing later. Launch with `game_instance.py launch <Game> --wait
   --despite-hold ".." --front ".."`, then load the save by `walk.bridge(...)` (`rimworld/load_game_ready`).
-- 2026-12-19: SteveDesktop's meters: `readings_from` in `~/.claude-accounts/account_usage.json`.
+- SteveDesktop's meters: `readings_from` in `~/.claude-accounts/account_usage.json`.

@@ -49,3 +49,6 @@ role=Operations max_age=3d
 # The Temporary Stop age-out (RIMMANDRAKE_BUILD_THE_TEMPORARY_STOP_AS_AN_OFFICIAL_OBJECT): each live maturation tick runs
 # temporary_stop.sweep, which lifts a stop past its age-out with a Conductor log line; a stale reading means no stop is lifted or logged
 unit=rm-maturation-dispatch.timer reading=/home/mandrake/.local/state/rimmandrake/control/temporary_stop_sweep max_age=1h host=archmagi
+# The weekly HanSolo harness meter (~/hansolo/harness/lean.py meter --write): harness spend against mod spend, one line
+# in the Conductor's log; it says PRUNE past 10%
+unit=hansolo-meter.timer max_age=8d host=archmagi

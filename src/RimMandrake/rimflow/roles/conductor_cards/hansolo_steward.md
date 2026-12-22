@@ -5,9 +5,10 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
 
 ## The chain
 
-- The order is builder run, fresh review run, fix pass in the SAME builder folder, fresh review again. Repeat
-  until a review finds only polish. That polish goes to the builder as one last batch, and then the mod waits for the
-  user's walk. Never chain a review straight after a review.
+- The order is builder run, fresh review run, fix pass in the SAME builder folder, fresh review again. After
+  the first review in which every bar passes, at most two more reviews run; then the mod waits for the user's walk with
+  its open findings in `outbox/PARKED.md`. Never chain a review straight after a review. Enforced by:
+  `~/hansolo/harness/lean.py` (`start` in `start_run.sh`; a reason in `concept/REVIEW_ANYWAY` lifts it).
 - A fix pass is one batch. It takes EVERY open finding: every review's findings in the builder's `inbox/` (polish
   too) and everything the builder's own checks show. The builder fixes them all in one session, checks each itself,
   lists each closed in its `FINDINGS.md`, then ends. A fresh review runs only on that closed batch, never after a
@@ -24,7 +25,7 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
 - New review (`gr_rev038.sh`, `sws_rev038.sh`, `fw_rev37.sh`): copy the builder's `mod/` and `concept/` into
   `runs/<Mod>ReviewNNN-<stamp>/`, and add these files:
   - `BUILDER_BAR_STATUS.md`, `PREVIOUS_FINDINGS_<n>.md` and `BUILDER_DONE.md`;
-  - `CLAUDE.md` (the review brief), `GAMES.md`, and `run.env` with the chosen account;
+  - `CLAUDE.md` (the review brief), `GAMES.md` (two games, or `only: <why>` on the line), and `run.env` with the chosen account;
   - `concept/BUILDER_RUN` (the builder run's folder name), which `start_run.sh` needs to check the batch closed.
   The brief asks the reviewer to give every finding its own `## <ID>.` heading, earlier findings that still hold
   included: the builder closes each finding by its heading. Then run `land_fix.py --check-run`. Pipe the script into `bash -s` on the run's machine, then run
