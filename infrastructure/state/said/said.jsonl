@@ -1018,3 +1018,4 @@
 {"at": "2026-12-22T15:54:25Z", "eid": "S20261222T155425Z-cce1", "ev": "said", "host": "Archmagi", "key": "S20261222T155425Z-cce1", "session": "7a8ded12-404e-4b61-a6d7-7c20739b1900", "source": "typed", "words": "We should make sure FlowWorks tests its river related stuff too"}
 {"at": "2026-12-22T15:58:15Z", "by": "BENCH", "eid": "S20261222T155425Z-cce1-b-29996d", "ev": "bind", "key": "S20261222T155425Z-cce1", "to": ["item:RIMMANDRAKE_FLOWWORKS_ITS_BUILDER_RERUNS_THE_RIVER_SCENES_ON"]}
 {"at": "2026-12-22T16:06:48Z", "by": "rm-role-conductor-1797955290", "eid": "S20261222T142101Z-70bf-b-90589b", "ev": "bind", "key": "S20261222T142101Z-70bf", "to": ["item:RIMMANDRAKE_BIOME_ODD_ELEMENT_CARDS_ONE_CARD_FOR_EACH_OF"]}
+{"at": "2026-12-22T16:06:59Z", "by": "rm-role-conductor-1797955290", "eid": "S20261222T141242Z-1453-b-20a1e3", "ev": "bind", "key": "S20261222T141242Z-1453", "to": ["item:RIMMANDRAKE_SHOW_THE_MACHINE_NAME_GUARDIAN_IN_PLACE_OF"]}
