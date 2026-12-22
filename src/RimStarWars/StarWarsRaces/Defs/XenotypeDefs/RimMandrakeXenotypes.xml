@@ -1962,6 +1962,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_NamerPersonSandP</nameMaker>
     <genes>
+      <li>RSW_Tusken_Masked</li>
       <li>RSW_FacialRidges_bumpy</li>
       <li>RSW_Body_gaunt</li>
       <li>MinTemp_SmallIncrease</li>

@@ -1287,6 +1287,7 @@ OWNER_GENE_REMOVALS = {
 # Ugnaught canon is 200+ years / "centuries"; double is 160 on a baseline of 80, quad is 320.
 OWNER_GENE_ADDITIONS = {
     "RSW_RimMandrakeUgnaught": ["RSW_lifespan_quad"],
+    "RSW_RimMandrakeTusken": ["RSW_Tusken_Masked"],             # the mask and wraps ARE its head and body (Defs/GeneDefs/RSW_TuskenMasked.xml)
     "RSW_RimMandrakeDevaronian": ["PsychicAbility_Enhanced"],    # Force-sensitivity "higher frequency"
     # XENOTYPE_CANON_CORRECTION_1 Pattern 4, 2026-10-29: signature traits that had no gene.
     # Genes hand-authored in Defs/GeneDefs/RSW_SpeciesSignature.xml (never rewritten here).

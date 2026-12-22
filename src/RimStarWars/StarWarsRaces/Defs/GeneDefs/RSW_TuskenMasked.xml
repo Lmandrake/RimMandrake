@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A Tusken is never seen without its mask and wraps: they are part of the body, like the Jawa's hood, so nothing can be
+       stripped (owner, 2026-12-18: "Do not allow the players to unmask the Tusken Raiders at all"). The look is chosen by sex,
+       age and build in Source/RSW_TuskenLook.cs. Canon: design/RimStarWars/canon_references/tusken_raider. -->
+  <GeneDef>
+    <defName>RSW_Tusken_Masked</defName>
+    <label>sand-wrapped</label>
+    <labelShortAdj>sand-wrapped</labelShortAdj>
+    <description>Carriers are wrapped and masked from birth to death, and never take the wraps or the mask off before an outsider.</description>
+    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Tusken</iconPath>
+    <displayCategory>RSW_SWparts_Category</displayCategory>
+    <displayOrderInCategory>802</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <selectionWeight>0</selectionWeight>
+    <tattoosVisible>false</tattoosVisible>
+    <renderNodeProperties>
+      <!-- Cloth dyes: from the film's warm tan to the cold grey-brown of the later tribe pictures. -->
+      <li Class="RimMandrake.StarWars.Races.RSW_TuskenNodeProperties">
+        <debugLabel>Tusken wraps</debugLabel>
+        <nodeClass>RimMandrake.StarWars.Races.RSW_TuskenNode</nodeClass>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>6</baseLayer>
+        <shaderTypeDef>CutoutComplex</shaderTypeDef>
+        <texRoot>RimMandrakeSW/Tusken/</texRoot>
+        <maleCloth>
+          <li>(209,157,104)</li>
+          <li>(196,164,122)</li>
+          <li>(172,140,104)</li>
+          <li>(150,132,112)</li>
+          <li>(122,112,102)</li>
+        </maleCloth>
+        <femaleCloth>
+          <li>(236,208,164)</li>
+          <li>(226,208,178)</li>
+          <li>(205,192,170)</li>
+        </femaleCloth>
+        <childCloth>
+          <li>(168,160,128)</li>
+          <li>(150,146,122)</li>
+          <li>(172,150,112)</li>
+        </childCloth>
+      </li>
+      <!-- Above hair, beard and every eye gene, below hats; drawn over bones too, so no Tusken is ever seen unmasked. -->
+      <li Class="RimMandrake.StarWars.Races.RSW_TuskenNodeProperties">
+        <debugLabel>Tusken mask</debugLabel>
+        <nodeClass>RimMandrake.StarWars.Races.RSW_TuskenNode</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>66</baseLayer>
+        <shaderTypeDef>CutoutComplex</shaderTypeDef>
+        <texRoot>RimMandrakeSW/Tusken/</texRoot>
+        <head>true</head>
+        <maleMasks>2</maleMasks>
+        <maleCloth>
+          <li>(209,157,104)</li>
+          <li>(196,164,122)</li>
+          <li>(172,140,104)</li>
+          <li>(150,132,112)</li>
+          <li>(122,112,102)</li>
+        </maleCloth>
+        <femaleCloth>
+          <li>(236,208,164)</li>
+          <li>(226,208,178)</li>
+          <li>(205,192,170)</li>
+        </femaleCloth>
+        <childCloth>
+          <li>(168,160,128)</li>
+          <li>(150,146,122)</li>
+          <li>(172,150,112)</li>
+        </childCloth>
+      </li>
+    </renderNodeProperties>
+  </GeneDef>
+</Defs>

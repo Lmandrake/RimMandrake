@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Tusken clothing is painted in full colour (canon: design/RimStarWars/canon_references/tusken_raider; art source
+     StarWarsRaces/_artsrc/tusken). Its masks (…m.png) hold the cloth only, so the dye never touches leather or metal: that needs the
+     mask shader worn and on the ground. The dyes run from the film's warm tan to cold grey-brown, so a party is not identical.
+     A patch, because the absorbed def files are written by Source/gen_kotorcore_absorption.py. -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="GS_SandP_Body"]/graphicData</xpath>
+    <value>
+      <shaderType>CutoutComplex</shaderType>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="GS_SandP_Body"]/apparel</xpath>
+    <value>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="guy762_Robes_tusken"]/graphicData</xpath>
+    <value>
+      <shaderType>CutoutComplex</shaderType>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="guy762_Robes_tusken"]/apparel</xpath>
+    <value>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="GS_SandP_Body"]/colorGenerator</xpath>
+    <value>
+        <colorGenerator Class="ColorGenerator_Options" Inherit="False">
+          <options>
+            <li>
+              <weight>10</weight>
+              <only>(209,157,104)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(196,164,122)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(172,140,104)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(150,132,112)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(122,112,102)</only>
+            </li>
+          </options>
+        </colorGenerator>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="GS_SandP_Hood"]/colorGenerator</xpath>
+    <value>
+        <colorGenerator Class="ColorGenerator_Options" Inherit="False">
+          <options>
+            <li>
+              <weight>10</weight>
+              <only>(209,157,104)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(196,164,122)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(172,140,104)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(150,132,112)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(122,112,102)</only>
+            </li>
+          </options>
+        </colorGenerator>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="guy762_Robes_tusken"]/colorGenerator</xpath>
+    <value>
+        <colorGenerator Class="ColorGenerator_Options" Inherit="False">
+          <options>
+            <li>
+              <weight>10</weight>
+              <only>(209,157,104)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(196,164,122)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(172,140,104)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(150,132,112)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(122,112,102)</only>
+            </li>
+          </options>
+        </colorGenerator>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="guy762_TuskenMask"]/colorGenerator</xpath>
+    <value>
+        <colorGenerator Class="ColorGenerator_Options" Inherit="False">
+          <options>
+            <li>
+              <weight>10</weight>
+              <only>(209,157,104)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(196,164,122)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(172,140,104)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(150,132,112)</only>
+            </li>
+            <li>
+              <weight>10</weight>
+              <only>(122,112,102)</only>
+            </li>
+          </options>
+        </colorGenerator>
+    </value>
+  </Operation>
+  <!-- The cycler rifles stood 3.7 and 2.7 cells long beside a pawn 1.5 cells tall; in the films the rifle is about as long as its raider. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="guy762_slugrifle_SovTusken"]/graphicData/drawSize</xpath>
+    <value>
+      <drawSize>1.4</drawSize>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="guy762_slugrifle_tusken"]/graphicData/drawSize</xpath>
+    <value>
+      <drawSize>1.3</drawSize>
+    </value>
+  </Operation>
+</Patch>

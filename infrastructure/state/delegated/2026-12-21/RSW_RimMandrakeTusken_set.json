@@ -1,0 +1,891 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3fed2b461cd08ebb396939b49457f54",
+ "subject": "RSW_RimMandrakeTusken: every mask, wrap, robe, shroud, weapon, projectile, ground item and icon",
+ "decision": "ACCEPT",
+ "note": "Four separate `claude -p` reads, none by the maker. The first three looked at everything; their two REDOs (ItemMaskB, Robe_Fat south) and four UNSUREs were repaired or given their missing picture, and the `repair` read passed all of them. The Codex sheets these were cut from are in the art store (StarWarsRaces/_artsrc/tusken/sheets.json).",
+ "reads": {
+  "masks": {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3fed2b461cd08ebb396939b49457f54",
+   "subject": "RSW_RimMandrakeTusken",
+   "sheets_sha256": {
+    "masks.png": "aa17a9b6a926c208d5b4fedb1c85fbc62aa46829626c221525e01a4063e76e18",
+    "young.png": "ffd221ecd3febead62697e09b1d676d84fea8025946a81d93a311c6fa6e83032"
+   },
+   "verdicts": [
+    {
+     "picture": "masks.png#Head_MaleA",
+     "texture": "Head_MaleA",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: covered head yes; bandage strips yes; two dark lenses in raised metal rims yes; ribbed grille with central tubes, projecting in the side view, yes; not the donor dot-eyed head yes. Crown pegs match the family and McQuarrie pictures. North is closed wrappings (C1). All facings are 205 px tall on the sheet (C2). The red-brown leather muzzle matches the family picture (A3); at 96 px/cell it can look like a ruddy face at first glance, but the lens rims and grille still identify it."
+    },
+    {
+     "picture": "masks.png#Head_MaleB",
+     "texture": "Head_MaleB",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2 as MaleA, all yes, plus the mouth canister. Dark patches under pale strips match the live-action tribe. The hole by the neck in the east view shows black, no skin. North closed. All facings are 205 px tall. In the darkest dye the lens rims and grille still read at 32 px/cell."
+    },
+    {
+     "picture": "masks.png#Head_Female",
+     "texture": "Head_Female",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: pale draped hood yes; rigid domed brass mask plate with a narrow eye slit yes; no skin or eye yes. The canon female mask has no snout grille (family picture, A3), so the grille line is not held against it. North is closed cloth. Facings are 195-196 px tall. Hood and plate read clearly at 32 px/cell. The studded bib hanging below the canon mask is not part of this head texture."
+    },
+    {
+     "picture": "masks.png#Head_Child",
+     "texture": "Head_Child",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: covered yes; olive cowl with one dark slot and pleated lower cloth matches the family picture (A3: the child has no metal grille). No glowing eyes, not a Jawa. North closed. Facings are 182 px tall. The strongest play-zoom read of the set."
+    },
+    {
+     "picture": "masks.png#Head_Wrapped",
+     "texture": "Head_Wrapped",
+     "facing": "south",
+     "verdict": "UNSURE",
+     "why": "UNSURE: not given a true-scale live picture (D1, 96 px/cell or 32 px/cell): Head_Wrapped was not found in cast.png, races.png, extra.png or baby.png. The brief also does not decide whether the canon lines on lenses and mouth grille bind a fallback head that has no mask by design.",
+     "seen": "Bandages with two black eye slits and the relief of a nose under the cloth. No skin, eye or hair. Reads as a generic mummy, not a Tusken. It appears near-white on the sheet, much paler than the dyed heads beside it."
+    },
+    {
+     "picture": "masks.png#Head_Wrapped",
+     "texture": "Head_Wrapped",
+     "facing": "east",
+     "verdict": "UNSURE",
+     "why": "UNSURE: not given a true-scale live picture (D1, 96 px/cell or 32 px/cell): Head_Wrapped was not found in cast.png, races.png, extra.png or baby.png. The brief also does not decide whether the canon lines on lenses and mouth grille bind a fallback head that has no mask by design.",
+     "seen": "Bandages with one black eye slit, brow, nose and chin contour under the cloth. No skin, eye or hair. It appears near-white on the sheet, much paler than the dyed heads beside it."
+    },
+    {
+     "picture": "masks.png#Head_Wrapped",
+     "texture": "Head_Wrapped",
+     "facing": "north",
+     "verdict": "UNSURE",
+     "why": "UNSURE: not given a true-scale live picture (D1, 96 px/cell or 32 px/cell): Head_Wrapped was not found in cast.png, races.png, extra.png or baby.png. The brief also does not decide whether the canon lines on lenses and mouth grille bind a fallback head that has no mask by design.",
+     "seen": "Closed bandages, no face. No fault seen on the sheet. It appears near-white on the sheet, much paler than the dyed heads beside it."
+    },
+    {
+     "picture": "young.png#Body_Child",
+     "texture": "Body_Child",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: covered yes; olive/sage tunic, yoke, sash, wrapped hands and rust-orange satchel match the family picture. Satchel is on the front in south and east and absent in north. Facings are 182 px tall. B2 by eye: it is the weakest play-zoom read here, because the olive cloth is near the ground value (in cast.png, mean luminance 87-101 against ground 110), but the outline, the head above it and the satchel keep it legible. Not grey mud."
+    },
+    {
+     "picture": "young.png#Body_Baby",
+     "texture": "Body_Baby",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: covered yes; swaddling strips and cord, no skin. No canon picture shows a Tusken baby; the wrapping agrees with the covered-body line. North has no knot (C1). Facings are 177 px tall. The open collar is hidden by the head in baby.png. Only south was seen live uncovered; in extra.png a vanilla garment covers most of the baby body, so east and north were judged on the sheet and at the same measured size."
+    }
+   ],
+   "proposals": [
+    "State whether a fallback head with no mask must carry the canon lenses and mouth grille. Evidence: Head_Wrapped is fully covered but reads as a mummy.",
+    "State how far a child's cloth value must stand from desert ground at 32 px/cell. Evidence: Body_Child east measures luminance 87 against ground 110 in cast.png."
+   ],
+   "contract": {
+    "item": "RIMMANDRAKE_REDRAW_TUSKEN_RAIDERS_TO_BEAST_ART_QUALITY",
+    "family": "art_judge_brief",
+    "sha": "see sheets_sha256",
+    "scope_note": "passed covers the six KEEP textures; Head_Wrapped is UNSURE and is not covered",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "masks.png",
+       "young.png",
+       "cast.png"
+      ]
+     },
+     {
+      "clause": "A3",
+      "evidence": [
+       "wookieepedia_family_male_female_child.jpg"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "masks.png",
+       "young.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "masks.png",
+       "young.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "cast_32px.png",
+       "races_32px.png",
+       "baby.png"
+      ]
+     },
+     {
+      "clause": "B3",
+      "evidence": [
+       "masks.png",
+       "young.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "masks.png",
+       "young.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "masks.png",
+       "young.png"
+      ]
+     },
+     {
+      "clause": "C4",
+      "evidence": [
+       "masks.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "cast.png",
+       "races.png",
+       "baby.png"
+      ]
+     },
+     {
+      "clause": "D2",
+      "evidence": [
+       "texture files: 512x512 for a 1.5-cell canvas"
+      ]
+     },
+     {
+      "clause": "D3",
+      "evidence": [
+       "cast.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "texture files: transparent corners, 2-5% soft-edge pixels"
+      ]
+     },
+     {
+      "clause": "E1",
+      "evidence": [
+       "masks.png",
+       "young.png"
+      ]
+     },
+     {
+      "clause": "E4",
+      "evidence": [
+       "before.png",
+       "cast.png"
+      ]
+     },
+     {
+      "clause": "F1",
+      "evidence": [
+       "cast.png",
+       "races.png",
+       "extra.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  },
+  "bodies": {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3fed2b461cd08ebb396939b49457f54",
+   "subject": "RSW_RimMandrakeTusken",
+   "verdicts": [
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/wraps.png#Wraps_Male",
+     "texture": "Wraps_Male",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan robe with leather bandolier, pouch belt and yellow sash as in the canon family picture. B1/B1a painterly, no keyline. C1/C2: north is a closed back with a plain strap; size, palette and bandolier side agree. D3/D4 clean. The shoulder edge is slightly soft at 4x zoom; invisible in the live picture."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/wraps.png#Wraps_Female",
+     "texture": "Wraps_Female",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan robe with leather bandolier, pouch belt and yellow sash as in the canon family picture. B1/B1a painterly, no keyline. C1/C2: north is a closed back with a plain strap; size, palette and bandolier side agree. D3/D4 clean. East sleeve hem sweeps back to a point; reads as cloth."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/wraps.png#Wraps_Thin",
+     "texture": "Wraps_Thin",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan robe with leather bandolier, pouch belt and yellow sash as in the canon family picture. B1/B1a painterly, no keyline. C1/C2: north is a closed back with a plain strap; size, palette and bandolier side agree. D3/D4 clean. "
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/wraps.png#Wraps_Fat",
+     "texture": "Wraps_Fat",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan robe with leather bandolier, pouch belt and yellow sash as in the canon family picture. B1/B1a painterly, no keyline. C1/C2: north is a closed back with a plain strap; size, palette and bandolier side agree. D3/D4 clean. "
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/wraps.png#Wraps_Hulk",
+     "texture": "Wraps_Hulk",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan robe with leather bandolier, pouch belt and yellow sash as in the canon family picture. B1/B1a painterly, no keyline. C1/C2: north is a closed back with a plain strap; size, palette and bandolier side agree. D3/D4 clean. The hem ends about 2 px above the canvas bottom at 400 px; not cut off."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/robe.png#Robe_Male",
+     "texture": "Robe_Male",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan-ochre robe, wrapped hands, heavy neck wrap. The robe has no leather chest plates; accepted as a plain robe item because the live-action canon picture shows robes with little or no chest leather (A3). B1/B1a painterly, no keyline. C1/C2: north is a closed back; size and palette agree. Patch positions differ a little between facings; no constraint covers this."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/robe.png#Robe_Female",
+     "texture": "Robe_Female",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan-ochre robe, wrapped hands, heavy neck wrap. The robe has no leather chest plates; accepted as a plain robe item because the live-action canon picture shows robes with little or no chest leather (A3). B1/B1a painterly, no keyline. C1/C2: north is a closed back; size and palette agree. "
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/robe.png#Robe_Thin",
+     "texture": "Robe_Thin",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan-ochre robe, wrapped hands, heavy neck wrap. The robe has no leather chest plates; accepted as a plain robe item because the live-action canon picture shows robes with little or no chest leather (A3). B1/B1a painterly, no keyline. C1/C2: north is a closed back; size and palette agree. East leans forward with the narrow side body (rig limit, A4); a short belt stub shows behind the sleeve, invisible live."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/robe.png#Robe_Fat_south",
+     "texture": "Robe_Fat",
+     "facing": "south",
+     "verdict": "REDO",
+     "violated": "D4",
+     "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+     "seen": "a detached reddish-brown vertical fleck, 13 px in area at 400 px, floats in the empty canvas to the right of the hem, near x=341 y=355 of the 400 px picture; it is not attached to the robe",
+     "redo_brief": "Erase the detached fleck right of the hem in Robe_Fat_south (set its alpha to 0); change nothing else.",
+     "notes": "The robe itself passes every other line; this is a pixel cleanup, not a redraw."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/robe.png#Robe_Fat",
+     "texture": "Robe_Fat",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan-ochre robe, wrapped hands, heavy neck wrap. The robe has no leather chest plates; accepted as a plain robe item because the live-action canon picture shows robes with little or no chest leather (A3). B1/B1a painterly, no keyline. C1/C2: north is a closed back; size and palette agree. "
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/robe.png#Robe_Fat",
+     "texture": "Robe_Fat",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan-ochre robe, wrapped hands, heavy neck wrap. The robe has no leather chest plates; accepted as a plain robe item because the live-action canon picture shows robes with little or no chest leather (A3). B1/B1a painterly, no keyline. C1/C2: north is a closed back; size and palette agree. "
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/robe.png#Robe_Hulk",
+     "texture": "Robe_Hulk",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: no skin, face or hair; coarse tan-ochre robe, wrapped hands, heavy neck wrap. The robe has no leather chest plates; accepted as a plain robe item because the live-action canon picture shows robes with little or no chest leather (A3). B1/B1a painterly, no keyline. C1/C2: north is a closed back; size and palette agree. Hem ends about 2 px above the canvas bottom; not cut off."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/shroud.png#Shroud_Female",
+     "texture": "Shroud_Female",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: pale cream full-length shroud with frayed bands, studded brass bib and ring pouch, as in the canon family picture; no skin. B1/B1a painterly, no keyline; the palest shape on the ground, so B2 is strong at 32 px/cell. C1/C2: north is a closed back; size and palette agree. The tan underskirt under the paler shawl matches canon, and the skirt colour measures the same on all facings. The pouch hangs on the figure's left hip in south but also shows in east, which is the figure's right side; no constraint covers this (see proposals)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/shroud.png#Shroud_Thin",
+     "texture": "Shroud_Thin",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: pale cream full-length shroud with frayed bands, studded brass bib and ring pouch, as in the canon family picture; no skin. B1/B1a painterly, no keyline; the palest shape on the ground, so B2 is strong at 32 px/cell. C1/C2: north is a closed back; size and palette agree. Pouch side agrees between south and east."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/shroud.png#Shroud_Fat",
+     "texture": "Shroud_Fat",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: pale cream full-length shroud with frayed bands, studded brass bib and ring pouch, as in the canon family picture; no skin. B1/B1a painterly, no keyline; the palest shape on the ground, so B2 is strong at 32 px/cell. C1/C2: north is a closed back; size and palette agree. The pouch hangs on the figure's left hip in south but also shows in east, which is the figure's right side; no constraint covers this (see proposals)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/judge/shroud.png#Shroud_Hulk",
+     "texture": "Shroud_Hulk",
+     "facing": "south,east,north",
+     "verdict": "KEEP",
+     "notes": "A2: pale cream full-length shroud with frayed bands, studded brass bib and ring pouch, as in the canon family picture; no skin. B1/B1a painterly, no keyline; the palest shape on the ground, so B2 is strong at 32 px/cell. C1/C2: north is a closed back; size and palette agree. The pouch hangs on the figure's left hip in south but also shows in east, which is the figure's right side; no constraint covers this (see proposals). The bib centre is filled with brass where the siblings show cloth."
+    }
+   ],
+   "proposals": [
+    "A worn item on one side of the body (pouch, holster) stays on that side in every facing. Evidence: Shroud_Female, Shroud_Fat and Shroud_Hulk show the pouch on the figure's left in south and on the visible right side in east; Shroud_Thin agrees with itself."
+   ],
+   "not_seen": [
+    "The source texture files were not opened: only the 400 px dyed sheets and live pictures were judged, so canvas resolution (D2) and exact alpha were not measured."
+   ],
+   "contract": {
+    "item": "RIMMANDRAKE_REDRAW_TUSKEN_RAIDERS_TO_BEAST_ART_QUALITY",
+    "family": "art_judge_brief",
+    "sha": "4a27868a48809d1c5ad1bdc3b7fb76adaad3788f77df580d8718b59f62c0d2c5",
+    "passed": [
+     {
+      "clause": "A1",
+      "evidence": [
+       "wraps.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "A2",
+      "evidence": [
+       "wraps.png",
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "A3",
+      "evidence": [
+       "robe.png"
+      ]
+     },
+     {
+      "clause": "A4",
+      "evidence": [
+       "cast.png",
+       "races.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "wraps.png",
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "wraps.png",
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "cast_32px.png",
+       "races_32px.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "wraps.png",
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "wraps.png",
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "cast.png",
+       "races.png",
+       "cast_32px.png",
+       "races_32px.png"
+      ]
+     },
+     {
+      "clause": "D3",
+      "evidence": [
+       "wraps.png",
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "E4",
+      "evidence": [
+       "before.png",
+       "cast.png"
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "clause": "D4",
+      "criterion_hash": "",
+      "evidence": [
+       "robe.png"
+      ],
+      "observed": "Robe_Fat_south: a detached reddish-brown vertical fleck, 13 px in area at 400 px, floats in the empty canvas to the right of the hem, near x=341 y=355 of the 400 px picture; it is not attached to the robe",
+      "would_pass": "Robe_Fat_south has no opaque or part-opaque pixels detached from the robe",
+      "smallest_fix": {
+       "what": "Erase the detached fleck right of the hem in Robe_Fat_south (set its alpha to 0); change nothing else.",
+       "attainable": "yes",
+       "cost": "rerun"
+      },
+      "criterion_verdict": "sound",
+      "criterion_why": "A sprite's empty canvas must be fully transparent or stray marks float beside the pawn; one erase meets it.",
+      "new_since": "first"
+     }
+    ]
+   }
+  },
+  "things": {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3",
+   "subject": "RSW_RimMandrakeTusken: weapons, projectiles, ground items, icon",
+   "method": "Sheets things.png, extra.png, cast.png, races.png and the 32 px copies viewed, with zoomed crops. No 32 px copy of extra.png was given, so one was made by downscaling the given extra.png (crops/e32.png).",
+   "verdicts": [
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Gaffi.png",
+     "texture": "Gaffi",
+     "sha256": "355d86a8be423c474c8ec2e35191fcad354018345f40a72beae3ab51ae5b5ec6",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "A1 yes: bent club with bronze flanged ball and spike, dark shaft, finned spear point, as in the family photo and the warriors illustration. B1/B1a painterly, no keyline. B2 reads as hook plus blade at 32 px/cell. D3 about 1.45 cells long beside a 1.5-cell pawn. CONCERN, not an art fault: the stuffable def GS_Gaffi (CutoutComplex, no Stick_m.png beside Stick.png) shows the whole stick near-black in cast.png and extra.png, wrappings and bronze included, while the other gaffi in races.png keeps its colours. Probable cause: the stuff colour multiplies the whole texture. Still legible, so no REDO; the repair is a mask or def fix, not a redraw."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Cycler_flat.png",
+     "texture": "Cycler_flat",
+     "sha256": "58f192bb91683cbd2de7b2969954e7c993ca6af6ea286dc4a21fb9e15eb6dd46",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "A1 yes: matches the warriors illustration (flared crescent stock with wire loop, wrapped wrist, long wood fore-end, under-barrel rod, thin barrel, stepped muzzle). B4 wood, iron and cloth read as such. B2 long thin rifle with flared stock at 32 px/cell. D3 about 1.2 cells on the ground."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Cycler_diag.png",
+     "texture": "Cycler_diag",
+     "sha256": "0f2df8a89398e2f13ad52b2987bc7a0e84f144bfdef96d17bb74ef2a4728cb72",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Same rifle as Cycler_flat; design, palette and proportions agree (B3). In hand it is about as long as the raider, as in canon; stock and muzzle both show past the body in every facing."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/SlugRifle_diag.png",
+     "texture": "SlugRifle_diag",
+     "sha256": "009772907c8e6cdc93ac5109ebc1befc728ed96e5f58df969986a5c6a7c62142",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "No canon picture of this particular rifle in the folder; it shares wood, rust leather and cloth bindings with the Cycler (B3). The busiest of the weapons, but at 32 px/cell stock, scope and dark barrel still separate as three shapes (B2), in hand and on the ground."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/ScavPistol.png",
+     "texture": "ScavPistol",
+     "sha256": "6aa7e3056a1b3f9342027cb6ada6ded2accd0725a84df3ab2edb351231bd37ff",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Scavenged blaster bound with cloth, as briefed. B2 pale wrapped grip against dark body and thin barrel reads at 32 px/cell. D3 pistol-sized against the pawn in extra.png."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/ScavIonPistol.png",
+     "texture": "ScavIonPistol",
+     "sha256": "3b7f1ab13be42c9636f83491077f928495981558ef9daaab181eb9e76d39a339",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Tells apart from ScavPistol by copper coil, square muzzle and leather grip. The darkest and most compact weapon at 32 px/cell, but still a pistol shape clear of the ground (B2)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Slug.png",
+     "texture": "Slug",
+     "sha256": "736ea101251b8f7b4eeb106d9e60c2c5a67207e95336896c061b580582a5cbaf",
+     "facing": "single",
+     "verdict": "UNSURE",
+     "why": "not given a true-scale panel beside a vanilla human, a 32 px/cell copy or any in-game picture of this projectile (brief, What is given; D1). It does not appear in extra.png, cast.png or races.png.",
+     "notes": "On the texture alone no violated line was seen: copper bullet with a short smoke wisp, no keyline."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/BoltRed.png",
+     "texture": "BoltRed",
+     "sha256": "843297f6188a478cce9636225d5adba22d5d721112fe6a0ad5b8c1f1a12b4f2d",
+     "facing": "single",
+     "verdict": "UNSURE",
+     "why": "not given a true-scale panel beside a vanilla human, a 32 px/cell copy or any in-game picture of this projectile (brief, What is given; D1). It does not appear in extra.png, cast.png or races.png.",
+     "notes": "On the texture alone no violated line was seen: white-hot core, red glow. The outer glow stops at a faint straight edge on the left and right (alpha up to 67 of 255 at the bounding box), seen only at about 3x zoom."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/BoltBlue.png",
+     "texture": "BoltBlue",
+     "sha256": "3f16f9335f5f885fa08c0982cd3c270a90fe15eba6213a9a74af59c863e4ab17",
+     "facing": "single",
+     "verdict": "UNSURE",
+     "why": "not given a true-scale panel beside a vanilla human, a 32 px/cell copy or any in-game picture of this projectile (brief, What is given; D1). It does not appear in extra.png, cast.png or races.png.",
+     "notes": "On the texture alone no violated line was seen: distinct from BoltRed by colour and arcs. The outer glow stops at a faint straight edge on the left and right (alpha up to 64 of 255 at the bounding box), seen only at about 3x zoom."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/ItemWraps.png",
+     "texture": "ItemWraps",
+     "sha256": "84058c1b27b980e76bb87e8848c8fe8fddb67a24b90b7f12b9b92e3f2e7b0b01",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Folded coarse robe with the canon rust-leather bandolier and rolled neck cloth. On grey-brown dye the cloth is close to the desert ground, but the shaded folds and the bandolier hold the shape at 32 px/cell (B2). Real alpha, no ground shadow (D4)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/ItemRobe.png",
+     "texture": "ItemRobe",
+     "sha256": "a6fdd7ff355f8748dea525a91a719c267df556324e5f65312dd76d6bdf71b0d7",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Folded robe tied with rope; tells apart from ItemWraps by the cross-tie. Reads as a cloth bundle at 32 px/cell (B2). Real alpha, no ground shadow (D4)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/ItemMaskA.png",
+     "texture": "ItemMaskA",
+     "sha256": "98da5e608795a86129b3601dc1444b390bed5d11ceca10add08cb70a812be921",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "A2 male mask lines yes: cloth strips, two round dark lenses in raised metal rims, ribbed mouth grille with centre tubes; crown pegs as in the family photo. No skin, face or hair. Same design as its worn mask, Head_MaleA (B3)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/ItemMaskB.png",
+     "texture": "ItemMaskB",
+     "sha256": "5a21e350bd792d1d62c86b31298ff7ad92cde05d4cc0ccd18cd8e86c81c81b31",
+     "facing": "single",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture.",
+     "must_show_quote": "A ribbed/tubed mouth grille projecting forward and down from the lower face is present on the mask",
+     "also_violated": "B3: Matches its sibling keeps (supporting only: the sibling, Head_MaleB, is itself a candidate, not yet a keep)",
+     "seen": "A wide riveted metal drum lies across the whole mouth. No ribs, no tubes and no tusk-tube are visible, so the answer to the grille line is no. Its worn picture, Head_MaleB, has three crown pegs, a visible ribbed grille with metal teeth and a small round filter; this one has four pegs and a horizontal drum, so the same item (guy762_TuskenMask) looks like two different masks on the ground and on the head. In extra.png the drum reads as a bare metal bar.",
+     "redo_brief": "Redraw ItemMaskB as the Head_MaleB mask lying on the ground: three crown pegs, dark-patched torn wraps, ribbed grille and metal teeth fully visible, small round filter at the lower centre, no drum across the mouth."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Icon.png",
+     "texture": "Icon",
+     "sha256": "18cde3e101e0d6871131fe26a0b63a01abf05e9a48ed16a47d17e6dd9eecdfba",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "A2 male mask lines yes: wraps, rimmed lenses, ribbed grille with centre tubes, crown pegs, neck cloth; no skin, face or hair. An interface picture, so the map-scale panel does not apply; downscaled to 64 and 32 px on dark grey, lenses, rust snout and grille still read."
+    }
+   ],
+   "proposals": [
+    "An apparel item's ground picture shows the same design as its worn picture. Evidence: ItemMaskB against Head_MaleB, two different masks for one def.",
+    "A stuffable weapon with painted materials carries a mask, so the stuff colour tints only the metal. Evidence: GS_Gaffi goes near-black all over in cast.png.",
+    "A glow fades to zero alpha before the edge of the cut-out. Evidence: BoltRed and BoltBlue stop at alpha of about 65."
+   ],
+   "contract": {
+    "item": "RIMMANDRAKE_REDRAW_TUSKEN_RAIDERS_TO_BEAST_ART_QUALITY",
+    "family": "art_judge_brief",
+    "sha": "5a21e350bd792d1d62c86b31298ff7ad92cde05d4cc0ccd18cd8e86c81c81b31",
+    "passed": [
+     {
+      "clause": "B1",
+      "evidence": [
+       "things.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "things.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "crops/e32.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "extra.png"
+      ]
+     },
+     {
+      "clause": "D3",
+      "evidence": [
+       "extra.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "things.png"
+      ]
+     },
+     {
+      "clause": "E1",
+      "evidence": [
+       "things.png"
+      ]
+     },
+     {
+      "clause": "E4",
+      "evidence": [
+       "things.png"
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "clause": "A2",
+      "criterion_hash": "",
+      "evidence": [
+       "things.png",
+       "extra.png",
+       "masks.png"
+      ],
+      "observed": "ItemMaskB: a riveted metal drum covers the whole mouth; no ribbed or tubed grille is visible, and the design differs from the worn Head_MaleB mask of the same item.",
+      "would_pass": "The ground mask shows the ribbed mouth grille with its metal teeth, and is recognisably the Head_MaleB mask.",
+      "smallest_fix": {
+       "what": "Redraw ItemMaskB from Head_MaleB_south: three pegs, torn dark-patched wraps, visible ribbed grille, small round filter, no drum; keep canvas, scale and dye mask.",
+       "attainable": "yes",
+       "cost": "rerun"
+      },
+      "criterion_verdict": "sound",
+      "criterion_why": "The canon entry calls the mouth grille the identity feature, and ItemMaskA and Head_MaleB both show it at this size.",
+      "new_since": "first"
+     }
+    ]
+   }
+  },
+  "repair": {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3",
+   "subject": "RSW_RimMandrakeTusken: repair read",
+   "method": "Repair read only. Sheets, live pictures and 32 px copies viewed, with zoomed crops. Source textures measured for loose pieces (alpha above 8) and canvas clearance. flight.png had no 32 px copy, so one was made by reducing it (crops/r_flight32.png); the zoom of each panel is not labelled, so that reduction is approximate.",
+   "verdicts": [
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/ItemMaskB.png",
+     "texture": "ItemMaskB",
+     "sha256": "041d36abc4db53af156884549e04b2c2722c72aeedefa00f2d17d286f42305f4",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Earlier REDO (A2, mouth grille) is fixed: the ribbed grille and metal teeth now show, the drum is gone and a small round filter sits at the lower centre. Three crown pegs, dark patch, rimmed round lenses and rust muzzle match the worn Head_MaleB (B3). No skin, face or hair. On the ground in extra.png it reads as a Tusken mask at 96 and 32 px/cell. One connected shape, real alpha (D4)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Slug.png",
+     "texture": "Slug",
+     "sha256": "736ea101251b8f7b4eeb106d9e60c2c5a67207e95336896c061b580582a5cbaf",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Earlier UNSURE is settled by flight.png: a copper bullet with a pale wisp, pointing along its flight. Only a few pixels long at 32 px/cell, but the pale wisp and dark copper both separate from the ground (B2), and a bullet should be small. No vanilla human in its own flight panel; scale taken from the stated 64 px/cell."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/BoltRed.png",
+     "texture": "BoltRed",
+     "sha256": "843297f6188a478cce9636225d5adba22d5d721112fe6a0ad5b8c1f1a12b4f2d",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Earlier UNSURE is settled by flight.png: white core and red tail, aligned with its flight, clearly apart from the ground at 64 px/cell and when reduced to 32 (B2). In scale beside the shooters. The faint cut edge of the glow noted before cannot be seen in flight."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/BoltBlue.png",
+     "texture": "BoltBlue",
+     "sha256": "3f16f9335f5f885fa08c0982cd3c270a90fe15eba6213a9a74af59c863e4ab17",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Earlier UNSURE is settled by flight.png: tells apart from BoltRed by colour, clearly apart from the ground at 64 px/cell and when reduced to 32 (B2). The arcs merge into the glow in flight, which breaks no line. The faint cut edge of the glow cannot be seen in flight."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Gaffi.png",
+     "texture": "Gaffi",
+     "sha256": "355d86a8be423c474c8ec2e35191fcad354018345f40a72beae3ab51ae5b5ec6",
+     "facing": "single",
+     "verdict": "KEEP",
+     "notes": "Earlier concern is fixed: in cast.png and extra.png the shaft is brown, the wrappings pale, the club bronze and the point steel, no longer black (B4). Bent club, spike and finned point match canon (A1). Hook and blade read at 32 px/cell (B2)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Robe_Fat_south.png",
+     "texture": "Robe_Fat",
+     "sha256": "d305feeb4e79982bf5c999c4fcf2f230017c93834ae5bf2fdb8de5c1af03da89",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "Earlier REDO (D4, loose fleck) is fixed: the source texture is one connected shape at alpha above 8. The robe is unchanged in look and agrees with its east and north."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Shroud_Female_south.png",
+     "texture": "Shroud_Female",
+     "sha256": "83d87b31f184624bfd52ad529e57c86fc7cef575ec365a5cae994d8f136063aa",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "Mirrored: the pouch is on her right hip, agreeing with east. Banded cape, studded brass bib and ring pouch as in the family picture; the mirroring left no visible fault."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Shroud_Fat_south.png",
+     "texture": "Shroud_Fat",
+     "sha256": "3387ebd45ae6ff017a11d611ca0743025db1fe338b4fa7f03263fe6ba06f2fbe",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "Mirrored: the pouch is on her right hip, agreeing with east, on the sheet and in cast.png. Bib, bands and hem are whole."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Shroud_Hulk_south.png",
+     "texture": "Shroud_Hulk",
+     "sha256": "68a2df8934861189785c6dab20532cfec13ef42081324f2a6eba65bfb5f6a7b3",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "Mirrored: the pouch is on her right hip, agreeing with east, on the sheet and in cast.png. Hem whole and clear of the canvas edge (last row y=505 of 512)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Shroud_Hulk_east.png",
+     "texture": "Shroud_Hulk",
+     "sha256": "096016101ef2db069d501144102c878096a0242770c765ce61136ba594e4d89d",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "Hem now clear of the canvas edge (last row y=505 of 512) and not cut. Height matches south and north, both y=122 to 505 (C2). One stray single pixel lies apart from the shape at x=134, y=203 of the source; it cannot be seen on the sheet or in the game."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Shroud_Hulk_north.png",
+     "texture": "Shroud_Hulk",
+     "sha256": "1f1aa7b969ead3696e4730547d293e3269d8601d1956b7bb7034aa25c0aff835",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "Hem now clear of the canvas edge (last row y=505 of 512) and not cut. Closed back, same height as south and east (C1, C2)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Head_Wrapped_south.png",
+     "texture": "Head_Wrapped",
+     "sha256": "996b5d6d90e78c5fc51ec23483f9a699e06cc5d0ff4aa5d6b3f5a977c549d912",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "Bandages cover the whole head, with two empty black slits. No skin, eye or hair. Judged only as the def's fallback bandaged head, as instructed; the launching window states that the game always draws the mask in its place, so no live picture exists and D1 was not checked."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Head_Wrapped_east.png",
+     "texture": "Head_Wrapped",
+     "sha256": "2b3d1e64399a5817ec380331d2138e96b7c9e71d8b2c0dcffb948f18a7eea99b",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "Bandages cover the whole head, with one empty black slit. No skin, eye or hair. Judged only as the def's fallback bandaged head, as instructed; the launching window states that the game always draws the mask in its place, so no live picture exists and D1 was not checked."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/art/tusken-2026-12-22/work/tex/Head_Wrapped_north.png",
+     "texture": "Head_Wrapped",
+     "sha256": "3185fd0559598bab6644d313697b7d7965d79e5c3bee59df9f7d63c2fc3fb74a",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "Closed bandages, no face, skin or hair (C1). Judged only as the def's fallback bandaged head, as instructed; the launching window states that the game always draws the mask in its place, so no live picture exists and D1 was not checked."
+    }
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_REDRAW_TUSKEN_RAIDERS_TO_BEAST_ART_QUALITY",
+    "family": "art_judge_brief",
+    "sha": "041d36abc4db53af156884549e04b2c2722c72aeedefa00f2d17d286f42305f4",
+    "passed": [
+     {
+      "clause": "A1",
+      "evidence": [
+       "things.png",
+       "cast.png"
+      ]
+     },
+     {
+      "clause": "A2",
+      "evidence": [
+       "things.png",
+       "masks.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "things.png",
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "things.png",
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "cast_32px.png",
+       "extra_32px.png",
+       "flight.png"
+      ]
+     },
+     {
+      "clause": "B3",
+      "evidence": [
+       "things.png",
+       "masks.png"
+      ]
+     },
+     {
+      "clause": "B4",
+      "evidence": [
+       "cast.png",
+       "extra.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "shroud.png",
+       "masks.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "cast.png",
+       "extra.png",
+       "flight.png"
+      ]
+     },
+     {
+      "clause": "D3",
+      "evidence": [
+       "shroud.png",
+       "cast.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "things.png",
+       "robe.png",
+       "shroud.png"
+      ]
+     },
+     {
+      "clause": "E4",
+      "evidence": [
+       "cast.png",
+       "masks.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  }
+ }
+}

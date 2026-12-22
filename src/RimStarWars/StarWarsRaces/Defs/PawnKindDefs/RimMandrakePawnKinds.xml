@@ -950,7 +950,7 @@
     <defaultFactionDef>PlayerColony</defaultFactionDef>
     <initialResistanceRange>10~20</initialResistanceRange>
     <apparelTags>
-      <li>IndustrialBasic</li>
+      <li>SaV_apparel_tusken</li>
     </apparelTags>
     <apparelMoney>350~600</apparelMoney>
     <xenotypeSet>

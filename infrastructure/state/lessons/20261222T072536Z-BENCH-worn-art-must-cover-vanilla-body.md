@@ -1,0 +1,2 @@
+A painted robe without a drawn outline must cover the vanilla naked body in all three facings, or skin and the body's black outline show at its edge on an ordinary colonist. Measure it before the game: count vanilla-body pixels (exported Naked_<build>_<facing>) that the art leaves bare, and widen the cloth row by row (cover() in StarWarsRaces/_artsrc/tusken/cut.py).
+home: skills/generating-rimworld-sprites/SKILL.md
