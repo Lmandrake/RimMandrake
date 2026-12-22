@@ -304,6 +304,11 @@ def t_closing_and_lifting_are_one_line_commands():
             assert rc == 0 and "the Conductor" in out and HWS.CONDUCTOR_ACT in out and "conductor hold" in out, (rc, out)
             rc, out = run("open", STEVE, "--per-ruling", HWS.CONDUCTOR_ACT, "--why", "conductor lift")
             assert rc == 0 and "OPENED" in out, (rc, out)
+        # Display name ("Guardian") printed by show / pipe show works for both close and open
+        rc, out = run("close", "Guardian", "--reason", REASON, "--ends-when", ENDS, "--said", HIS)
+        assert rc == 0 and "CLOSED Guardian" in out and STEVE in MC.closed_texts(), (rc, out)
+        rc, out = run("open", "Guardian", "--said", "the disks are done")
+        assert rc == 0 and "OPENED Guardian" in out and STEVE not in MC.closed_texts(), (rc, out)
         # First close on a store with no machine_closed.machines row writes the setting's first row itself
         first_db = DB.with_name("first_close_without_row.db")
         C.init(p=first_db, seed_settings=False)
