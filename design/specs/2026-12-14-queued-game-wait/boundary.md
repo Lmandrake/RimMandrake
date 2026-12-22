@@ -1,4 +1,4 @@
-# BOUNDARY: one queued wait for a held game, and a take of any free game, Design Version 0.1.0
+# BOUNDARY: one queued wait for a held game, and a take of any free game, Design Version 0.2.0
 
 Line: `RIMMANDRAKE_ADD_ONE_QUEUED_WAIT_AND_A_TAKE_ANY_FREE`, written 2026-12-14, from finding 10 of
 `design/RimMandrake/waste_scan_2026-12-14.md` (waits for a held game: at least 272 calls in 89 runs, at least 39 hours
@@ -37,7 +37,25 @@ prints that line. It has no time limit and no flag for one. The caller writes no
 Each local game's lock has a directory beside it, `<lock>.queue/`. `wait` writes one ticket file (`<ns clock>-<pid>.json`,
 holding its identity, seat, purpose and mod) into the directory of each local game it wants, and removes them when it ends
 by a claim, a signal or an error. A ticket is live while its wait process lives (`driver_lock.process_alive`); a dead
-waiter's ticket is skipped and its file removed by the next reader. A queue directory with no ticket is removed.
+waiter's ticket is skipped. A queue directory with no ticket and no kept place is removed.
+
+**The kept place** (0.2.0, 2026-12-22, `RIMMANDRAKE_KEEP_A_WAITING_RUN_S_PLACE_IN_THE_GAME`). HanSolo's waiter
+(`~/hansolo/harness/wait_lock.sh`) ends after 50 minutes, to guard the one-hour prompt cache, and a queue of 4 to 6 runs at
+40 minutes a turn is longer than that: each new arm stood last, and Miasma had no game in 4.3 hours. So a waiter that ends
+without a game, however it ends, leaves its place behind as `<ticket>.kept` (the ticket's record; the file's mtime is when
+the waiter left). The next wait of the same job inside `PLACE_GRACE_S` (10 min) takes that ticket's id, and with it the place.
+A kept place is no ticket: nobody waits for it, and a free game goes to the first live waiter. The job is `RM_GAME_JOB`
+(HanSolo's door passes the run's label), else the launched run's unit, else the claude or codex window; a bare shell has none.
+`query` prints the kept places after the live waiters.
+
+**One game per job.** A job that queues on two games runs one wait per game. When one of them claims, the lock says the job
+(`job`), and the job's other waits on this machine end with exit 75 and leave their queues. A wait armed while the job already
+holds a game is a wait for a second game, and goes on.
+
+**Beside the code of before 2026-12-22.** An old waiter reads `.json` files only and deletes a ticket whose process is gone, so
+it neither obeys nor deletes a `.kept` file, and it obeys a re-taken place, which is an ordinary ticket with an old id. A
+place that an old waiter leaves is not kept (the old code deletes its own ticket): that run loses its place once more. An old
+waiter whose killed neighbour left a ticket deletes it before the new code can keep it.
 
 `game_lock.claim` of a fresh take refuses with `QUEUED` (exit 75) while a live ticket stands before the caller's own, or
 when the caller has none. So a freed game goes to the longest waiter, never to a caller that polls at the right second.
@@ -66,6 +84,8 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
   ordered by who came first. (A shared queue needs a home both machines write; not built.)
 - **a-door-that-does-not-ask-the-queue.** `rimflow bridge take`, `host_guard.py take` and `driver_lock.acquire` do not read
   the queue; `game_lock.claim` does, and so do `run`, `claim --any` and `wait`, which call it.
+- **a-place-in-the-other-machines-queue.** A far game has no ticket here, so its waiter has no place to keep.
+- **two-waiters-of-one-job-that-want-one-place.** The first new wait takes it; the second joins at the back.
 - **a-waiter-that-cannot-be-inspected.** A waiter run by Windows `python.exe` reads as not live, so its ticket is skipped.
 - **a-live-waiter-that-wants-a-game-for-ever.** A live `wait <Game>` for a game that is held for days keeps its ticket, and a
   plain claim of that game is refused `QUEUED` the whole time it stands free for a moment; that waiter takes it within one poll.
@@ -90,6 +110,21 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
   "Circular reference detected" after the claim, the caller never learned its game, and the claim's holder died with it.
 - **a-dead-waiter-is-skipped.** Its ticket never blocks a claim and is swept.
 - **a-waiter-that-is-stopped-leaves-no-ticket.**
+- **a-waiter-that-ends-keeps-its-place-for-the-same-job.** Its last line says `NOT YOURS` and until when the place is kept.
+- **an-absent-waiter-never-blocks-the-next-in-line.** Back inside its grace, it is first again.
+- **a-place-is-dropped-after-its-grace.**
+- **a-kept-place-is-only-its-own-jobs.** Of two new waits of the job, one takes it.
+- **a-killed-waiter-keeps-its-place-too.**
+- **a-waiter-of-the-old-code-works-beside-the-new-code.**
+- **a-job-that-gets-one-game-leaves-the-other-queue.**
+- **a-waiter-that-can-claim-nothing-gives-the-front-of-the-line-up.** Every wanted game read COULD NOT LOOK or OLD COMPANION
+  for `BLIND_END_S` (60 s): it ends with the cause and keeps its place. (LanternDeeps and TheRot sat so at the front of a free
+  game for 35 and 100 minutes on 2026-12-22.)
+- **a-stopped-wait-never-leaves-a-claim.** A claim that lands as the stop comes is released.
+- **a-stopped-wait-with-no-reader-never-exits-0.**
+- **the-shared-wsl-relay-is-no-ones-process-tree.** WSL's relay, its session leader and the tmux server are ancestors of every
+  run; a hold recorded on one belongs to the job that took it, and no new claim is recorded on one. (Steve1, 2026-12-22 13:19:
+  four waiters were told the Abyss run's game was theirs, and one restarted it.)
 - **wait-takes-a-game-of-the-other-machine-when-this-machines-are-held.**
 - **wait-ends-at-once-when-it-can-look-at-nothing.** Exit 2 by name on the first look; nothing to wait for.
 - **wait-takes-a-flyers-flight-like-any-work.** A flight purpose waits for a game and claims it (the user lifted the human-only

@@ -19,7 +19,8 @@ an old-style release frees it.
     game_lock.py claim   --any [--list full|tier] [--machine archmagi|stevedesktop] --for "<what>"   the first free game
                          of the five that can run the caller's list, on either machine; says which
     game_lock.py wait    <Game>|--any --for "<what>" [--list ..] [--machine ..]   queue first come first served; returns
-                         once a game is free and claimed for the caller; no time limit (page 2026-12-14-queued-game-wait)
+                         once a game is free and claimed for the caller; no time limit (page 2026-12-14-queued-game-wait).
+                         A wait that ends with no game says NOT YOURS last and keeps its place for the same job's next wait
     game_lock.py release ArchBig|ArchSmall [--force WHY]      release what this process tree holds
     game_lock.py run     ArchBig|ArchSmall --for "<what>" [--seat S] [--despite-hold WHY] -- CMD [ARGS...]  hold for CMD's life
     game_lock.py mine    ArchBig|ArchSmall              0 this process drives it, 1 it does not, 2 could not look
@@ -146,16 +147,26 @@ def game_of_lock(path):
 
 
 # --- the process tree ---------------------------------------------------------------------------------------------
-SESSION_MANAGERS = ("systemd", "init")
+def lock_job(cur):
+    """-> the job a lock was taken for (its `job`), or None."""
+    return (cur or {}).get("job") or None
+
+
+def is_jobs(cur, job):
+    """Lock `cur` was taken for `job`: its `job` field, or, on a lock written before that field, its purpose, which
+    HanSolo's door begins with "<job> - "."""
+    if not cur or not job:
+        return False
+    return lock_job(cur) == job if lock_job(cur) else (cur.get("purpose") or "").startswith(job + " - ")
 
 
 def _tree():
     """-> [(pid, start)] for this process and its ancestors (WSL/Linux), nearest first. The walk stops below a session
-    manager (systemd, init): it is an ancestor of every process, so a hold that recorded it as holder (an orphaned caller's
+    manager (driver_lock.is_session_manager): it is an ancestor of every process, so a hold that recorded it as holder (an orphaned caller's
     parent, 2026-12-15 Archmagi pid 292) would read 'held by this process tree' to every run on the machine."""
     out, p = [], os.getpid()
     for _ in range(64):
-        if not p or p <= 1 or driver_lock._comm(p) in SESSION_MANAGERS:
+        if not p or p <= 1 or driver_lock.is_session_manager(driver_lock._comm(p)):
             break
         out.append((p, driver_lock._proc_start(p)))
         p = driver_lock._ppid(p)
@@ -165,16 +176,16 @@ def _tree():
 def in_my_tree(ident, cur=None):
     """The holder is this process, one of its ancestors (same pid, same start, same boot), or the process this one takes
     for (driver_lock.my_identity: the nearest claude/codex ancestor, or RM_DRIVER_PID). A hold whose holder is a session
-    manager (systemd --user: an orphaned caller's parent) is in no tree; the run that took it still owns it by its unit
-    (lock `cur`'s role_unit == this run's RM_ROLE_UNIT), so it can release what it took."""
+    manager (systemd --user, WSL's relay: an orphaned caller's parent) is in no tree; the run that took it still owns it by
+    its unit (lock `cur`'s role_unit == this run's RM_ROLE_UNIT) or its job (RM_GAME_JOB), so it can release what it took."""
     if not ident:
         return False
     same_owner = driver_lock.same_process(ident, driver_lock.my_identity())
     if same_owner or os.name == "nt":
         return same_owner
-    if isinstance(ident.get("pid"), int) and driver_lock._comm(ident["pid"]) in SESSION_MANAGERS:
+    if isinstance(ident.get("pid"), int) and driver_lock.is_session_manager(driver_lock._comm(ident["pid"])):
         unit = os.environ.get("RM_ROLE_UNIT")
-        return bool(unit) and bool(cur) and cur.get("role_unit") == unit
+        return (bool(unit) and bool(cur) and cur.get("role_unit") == unit) or is_jobs(cur, os.environ.get("RM_GAME_JOB"))
     if (ident.get("host") or "").lower() not in ("", driver_lock._local_host()) or ident.get("platform") != "wsl":
         return False
     if ident.get("boot_id") and ident["boot_id"] != driver_lock.current_boot_id():
@@ -308,9 +319,15 @@ def query(g, pipe=True, path=None):
             r.update(state="FREE", code=EX_FREE, note="its last holder (%s) is gone" % how)
     else:
         r.update(state="FREE", code=EX_FREE, generation=driver_lock._last_gen(path))
-    waiting = _wait().live_tickets(path) if os.path.isdir(path + driver_lock.QUEUE_SUFFIX) else []
-    if waiting:
-        r["waiting"] = [{"seat": t.get("seat"), "purpose": t.get("purpose"), "since": t.get("since")} for _i, t in waiting]
+    if os.path.isdir(path + driver_lock.QUEUE_SUFFIX):
+        W = _wait()
+        waiting = W.live_tickets(path)
+        if waiting:
+            r["waiting"] = [{"seat": t.get("seat"), "purpose": t.get("purpose"), "since": t.get("since")} for _i, t in waiting]
+        places = W.kept_places(path)
+        if places:
+            r["places_kept"] = [{"job": t.get("job"), "purpose": t.get("purpose"), "until": left + W.place_grace_s()}
+                                for _i, t, left in places]
     kept = driver_lock.reservation(path)
     if kept and kept.get("attempt"):
         kept = driver_lock.run_keep(path, rec=kept)
@@ -380,6 +397,9 @@ def line(r):
     if r.get("waiting"):
         out += "; %d waiting, first come first served: %s" % (len(r["waiting"]), ", ".join(
             "%s (%s)" % (w.get("seat"), w.get("purpose") or "?") for w in r["waiting"]))
+    if r.get("places_kept"):
+        out += "; place kept until its waiter is armed again: %s" % ", ".join("%s (place kept until %s)" % (
+            p.get("purpose") or "?", time.strftime("%H:%M %Z", time.localtime(p["until"]))) for p in r["places_kept"])
     if r.get("cause") and st != "UNKNOWN":
         out += "; COULD NOT LOOK at his pipe hold: %s" % r["cause"]
     return out
@@ -1025,7 +1045,11 @@ def main(argv=None):
                 r = _wait().wait(a.purpose, seat=a.seat, only=a.game, list_kind=a.list_kind, machine=a.machine,
                                    despite=a.despite, with_owner=a.with_owner, poll_s=a.poll,
                                    far_poll_s=a.far_poll, companion=True, despite_companion=a.despite_companion)
-            _emit(r, a.json)
+            try:
+                _emit(r, a.json)
+                sys.stdout.flush()
+            except OSError:     # the caller's pipe is gone: the exit code still says whether a game was claimed (the
+                os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())      # BrokenPipe door below says 0)
             return r["code"]
     if a.cmd in ("claim", "release") and game_names.elsewhere(a.game) and not a.identity_json:
         return far_verb(a)

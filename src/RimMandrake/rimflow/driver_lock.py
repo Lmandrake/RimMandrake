@@ -200,6 +200,16 @@ def _ppid(pid):
         return None
 
 
+# Processes that are ancestors of many unrelated runs and outlive them: a hold recorded on one would read as "this process
+# tree" to every run below it. WSL names its relay "Relay(<pid>)" and its session leader "SessionLeader" (both /init): the
+# Abyss run's orphaned waiter claimed Steve1 under the relay on 2026-12-22, and four other runs were told the game was theirs.
+SESSION_MANAGERS = ("systemd", "init", "SessionLeader", "tmux: server")
+
+
+def is_session_manager(comm):
+    return comm in SESSION_MANAGERS or comm.startswith(("Relay(", "init("))
+
+
 def owner_pid():
     """The process that owns a take: RM_DRIVER_PID, else the nearest Claude/Codex ancestor, else the parent."""
     env = os.environ.get("RM_DRIVER_PID")
@@ -219,7 +229,7 @@ def owner_pid():
     # detached run's ancestor and never ends, so a take it held would be read as its own by every other run (ArchBig,
     # 2026-12-15 02:05). The orphan then owns its take itself; a job that must hold past its own end carries
     # RM_DRIVER_PID (waitalive.driver_env).
-    if parent <= 1 or _comm(parent) in ("systemd", "init"):
+    if parent <= 1 or is_session_manager(_comm(parent)):
         return os.getpid()
     return parent
 
@@ -845,6 +855,8 @@ def _acquire(path, seat, purpose, identity, force, spare_owner, owner_heartbeat,
                 "generation": _last_gen(path, prev) + 1, "clone": TAKER_CLONE}
         if os.environ.get("RM_ROLE_UNIT"):            # which launched unit took it (seat_restart, wrapup attribute by it)
             body["role_unit"] = os.environ["RM_ROLE_UNIT"]
+        if os.environ.get("RM_GAME_JOB"):             # the job it is for (HanSolo's door): game_wait, game_lock.in_my_tree
+            body["job"] = os.environ["RM_GAME_JOB"]
         if force and (broke or problem):
             body["override"] = force
         if broke and prev is not None:

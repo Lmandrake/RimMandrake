@@ -6,6 +6,7 @@ throwaway Archmagi (games ArchBig = a, ArchSmall = b); the other machine is a se
 SteveDesktop (Steve1 = a, Steve2 = b), reached through RM_FAR_SSH, a stub that runs the far command with the far box's
 environment instead of ssh. Holders and waiters are real processes, named with RM_DRIVER_PID.
 """
+import copy
 import json
 import os
 import select
@@ -71,11 +72,87 @@ def spawn(bx, holder, *args):
     return p
 
 
-def tickets(path):
+def tickets(path, end=".json"):
+    """The live-ticket files of a game's queue (end=".kept": the kept places)."""
     try:
-        return sorted(os.listdir(path + ".queue"))
+        return sorted(n for n in os.listdir(path + ".queue") if n.endswith(end))
     except OSError:
         return []
+
+
+def as_job(bx, job, **env):
+    """The same box, seen by a caller that names its job (HanSolo's door sets RM_GAME_JOB to the run's label)."""
+    other = copy.copy(bx)
+    other.env = dict(bx.env, RM_GAME_JOB=job, **env)
+    return other
+
+
+def last_line(text):
+    return (text.strip().splitlines() or [""])[-1]
+
+
+def stop(p, times=1):
+    """End a waiter as `timeout` does: TERM to the process, and again to its group."""
+    for _ in range(times):
+        p.send_signal(signal.SIGTERM)
+    return finish(p, 15)
+
+
+# A waiter as every tools folder ran it before the kept place (2026-12-22): it polls its game's queue, deletes a ticket whose
+# process is gone, stands behind every live ticket older than its own, and knows nothing of a `.kept` file. The rules of
+# game_wait.py at 58c46162dd (live_tickets, ahead, leave) in one file, so the test needs no old clone.
+OLD_WAITER = os.path.join(TMP, "old_waiter.py")
+with open(OLD_WAITER, "w", encoding="utf-8") as _f:
+    _f.write("""import json, os, signal, sys, time
+sys.path.insert(0, sys.argv[1])
+import driver_lock as D
+lock, purpose = sys.argv[2:4]
+q = lock + ".queue"
+me = {"pid": os.getpid(), "start": D._proc_start(os.getpid()), "boot_id": D.current_boot_id(), "platform": "wsl"}
+tid = "%020d-%d" % (time.time_ns(), os.getpid())
+def stop(s, f):
+    raise SystemExit(128 + s)
+signal.signal(signal.SIGTERM, stop)
+os.makedirs(q, exist_ok=True)
+with open(os.path.join(q, tid + ".json"), "w") as f:
+    json.dump({"identity": me, "seat": "HANSOLO", "purpose": purpose, "mod": None, "since": "2026-12-22T21:45:13Z"}, f)
+def live():
+    out = []
+    for n in sorted(n for n in os.listdir(q) if n.endswith(".json") and not n.startswith(".")):
+        try:
+            rec = json.load(open(os.path.join(q, n)))
+        except (OSError, ValueError):
+            continue
+        if D.process_alive(rec["identity"]) is True:
+            out.append(n[:-5])
+        else:
+            os.unlink(os.path.join(q, n))
+    return out
+try:
+    while True:
+        cur, _p = D._read(lock)
+        if (cur is None or not D._alive(cur)[0]) and live()[0] == tid:
+            r = D.acquire(lock, "HANSOLO", purpose, D.my_identity())
+            if r["ok"]:
+                print("CLAIMED", flush=True)
+                break
+        time.sleep(0.3)
+finally:
+    os.unlink(os.path.join(q, tid + ".json"))
+    try:
+        os.rmdir(q)
+    except OSError:
+        pass
+""")
+
+
+def spawn_old(bx, holder, purpose):
+    n = len(tickets(bx.b))
+    p = subprocess.Popen([sys.executable, OLD_WAITER, HERE, bx.b, purpose], env=dict(bx.env, RM_DRIVER_PID=str(holder.pid)),
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    WAITERS.append(p)
+    until(lambda: len(tickets(bx.b)) == n + 1)
+    return p
 
 
 def until(fn, secs=20):
@@ -421,23 +498,286 @@ def t_the_ticket_names_who_waits():
     kill(holder)
 
 
+def t_a_waiter_that_ends_keeps_its_place_for_the_same_job():
+    """2026-12-22, Guardian: Contagion queued on Steve2 at 12:04 with 3 ahead, its 50-minute waiter ended at 12:54, and the
+    waiter it armed at once stood behind a run that had queued at 12:18. A ticket lived only while its process lived."""
+    bx, _far = world()
+    holder = hold(bx, "b")
+    one, two = as_job(bx, "SOLO: One review"), as_job(bx, "SOLO: Two review")
+    w1, w2 = sleeper(), sleeper()
+    p1 = spawn(one, w1, "wait", "b", "--for", "look one", "--poll", "0.3")
+    place = until(lambda: tickets(bx.b))
+    p2 = spawn(two, w2, "wait", "b", "--for", "look two", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    rc, out, err = stop(p1, times=2)
+    end = last_line(out)
+    check(rc == 143 and "NOT YOURS" in end and "is kept until" in end and "0 ahead" in end,
+          "a stopped waiter ends non-zero, and its last line says the game is not its own and until when its place is kept",
+          (rc, out, err))
+    r = bx.gl("query", "b")
+    check("1 waiting" in r.stdout and "look one (place kept until" in r.stdout,
+          "query tells the live waiter from the kept place", r.stdout)
+    w1b = sleeper()       # a new session of the same job, with other words for the look
+    p1b = spawn(one, w1b, "wait", "b", "--for", "look one, again", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    check(tickets(bx.b)[:1] == place and not tickets(bx.b, ".kept"), "the same job's new waiter stands in the old place",
+          (place, tickets(bx.b), tickets(bx.b, ".kept")))
+    kill(holder)
+    rc, out, err = finish(p1b, 20)
+    check(rc == 0 and bx.lock(bx.b)["identity"]["pid"] == w1b.pid and p2.poll() is None,
+          "the freed game goes to the job that waited longest, across its new arm", (rc, out, err, bx.lock(bx.b)))
+    for x in (w1, w1b, w2, p2):
+        kill(x)
+
+
+def t_an_absent_waiter_never_blocks_the_next_in_line():
+    bx, _far = world()
+    holder = hold(bx, "b")
+    one, two = as_job(bx, "SOLO: One review"), as_job(bx, "SOLO: Two review")
+    p1 = spawn(one, sleeper(), "wait", "b", "--for", "absent", "--poll", "0.3")
+    until(lambda: tickets(bx.b))
+    w2, w3 = sleeper(), sleeper()
+    p2 = spawn(two, w2, "wait", "b", "--for", "present", "--poll", "0.3")
+    p3 = None
+    until(lambda: len(tickets(bx.b)) == 2)
+    p3 = spawn(as_job(bx, "SOLO: Three review"), w3, "wait", "b", "--for", "third", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 3)
+    stop(p1)
+    kill(holder)
+    t0 = time.time()
+    rc, out, err = finish(p2, 20)
+    check(rc == 0 and time.time() - t0 < 6 and bx.lock(bx.b)["identity"]["pid"] == w2.pid,
+          "a free game goes at once to the first live waiter, past the kept place", (rc, out, err, time.time() - t0))
+    w1b = sleeper()
+    p1b = spawn(one, w1b, "wait", "b", "--for", "back again", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    kill(w2)
+    rc, out, err = finish(p1b, 20)
+    check(rc == 0 and bx.lock(bx.b)["identity"]["pid"] == w1b.pid and p3.poll() is None,
+          "the one that came back inside its grace is first again", (rc, out, err, bx.lock(bx.b)))
+    for x in (w1b, w3, p3):
+        kill(x)
+
+
+def t_a_place_is_dropped_after_its_grace():
+    bx, _far = world()
+    holder = hold(bx, "b")
+    one = as_job(bx, "SOLO: One review", RM_PLACE_GRACE_S="1")
+    p1 = spawn(one, sleeper(), "wait", "b", "--for", "late", "--poll", "0.3")
+    place = until(lambda: tickets(bx.b))
+    p2 = spawn(as_job(bx, "SOLO: Two review", RM_PLACE_GRACE_S="1"), sleeper(), "wait", "b", "--for", "stays", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    stop(p1)
+    check(len(tickets(bx.b, ".kept")) == 1, "the place is kept first", tickets(bx.b, ".kept"))
+    check(until(lambda: not tickets(bx.b, ".kept"), 10), "the place is gone after its grace", tickets(bx.b, ".kept"))
+    p1b = spawn(one, sleeper(), "wait", "b", "--for", "late", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    check(len(tickets(bx.b)) == 2 and place[0] not in tickets(bx.b), "a job that comes back after its grace joins at the back",
+          (place, tickets(bx.b)))
+    for x in (holder, p1b, p2):
+        kill(x)
+
+
+def t_a_kept_place_is_only_its_own_jobs():
+    bx, _far = world()
+    holder = hold(bx, "b")
+    p1 = spawn(as_job(bx, "SOLO: One review"), sleeper(), "wait", "b", "--for", "x", "--poll", "0.3")
+    place = until(lambda: tickets(bx.b))
+    stop(p1)
+    p2 = spawn(as_job(bx, "SOLO: Two review"), sleeper(), "wait", "b", "--for", "x", "--poll", "0.3")
+    until(lambda: tickets(bx.b))
+    check(tickets(bx.b) != place and len(tickets(bx.b, ".kept")) == 1, "another job never takes the place, whatever its purpose",
+          (place, tickets(bx.b), tickets(bx.b, ".kept")))
+    p1b = spawn(as_job(bx, "SOLO: One review"), sleeper(), "wait", "b", "--for", "y", "--poll", "0.3")
+    p1c = spawn(as_job(bx, "SOLO: One review"), sleeper(), "wait", "b", "--for", "y", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 3)
+    check(len(tickets(bx.b)) == 3 and tickets(bx.b)[:1] == place, "of two new waiters of one job, one takes the place",
+          (place, tickets(bx.b)))
+    for x in (holder, p1b, p1c, p2):
+        kill(x)
+
+
+def t_a_killed_waiter_keeps_its_place_too():
+    bx, _far = world()
+    holder = hold(bx, "b")
+    one = as_job(bx, "SOLO: One review")
+    p1 = spawn(one, sleeper(), "wait", "b", "--for", "x", "--poll", "0.3")
+    place = until(lambda: tickets(bx.b))
+    p2 = spawn(as_job(bx, "SOLO: Two review"), sleeper(), "wait", "b", "--for", "x", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    p1.kill()
+    p1.wait()
+    check(until(lambda: tickets(bx.b, ".kept")), "the next reader turns a killed waiter's ticket into a kept place", tickets(bx.b))
+    p1b = spawn(one, sleeper(), "wait", "b", "--for", "x", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    check(tickets(bx.b)[:1] == place, "the same job stands in it again", (place, tickets(bx.b)))
+    for x in (holder, p1b, p2):
+        kill(x)
+
+
+def t_a_waiter_of_the_old_code_works_beside_the_new_code():
+    """19 runs waited with the old code in memory when the kept place landed. An old waiter deletes a dead ticket and lists
+    `.json` files only, so a kept place must live in a file it does not touch, and a re-taken place must be a ticket it obeys."""
+    bx, _far = world()
+    holder = hold(bx, "b")
+    one = as_job(bx, "SOLO: One review")
+    p1 = spawn(one, sleeper(), "wait", "b", "--for", "new code", "--poll", "0.3")
+    place = until(lambda: tickets(bx.b))
+    wo = sleeper()
+    old = spawn_old(bx, wo, "SOLO: Old review - look")
+    stop(p1)
+    time.sleep(1)                               # three polls of the old waiter
+    check(len(tickets(bx.b, ".kept")) == 1, "an old waiter's sweep leaves the kept place alone", tickets(bx.b, ".kept"))
+    w1b = sleeper()
+    p1b = spawn(one, w1b, "wait", "b", "--for", "new code", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    check(tickets(bx.b)[:1] == place, "the re-taken place stands before the old waiter's ticket", (place, tickets(bx.b)))
+    kill(holder)
+    rc, out, err = finish(p1b, 20)
+    check(rc == 0 and old.poll() is None and bx.lock(bx.b)["identity"]["pid"] == w1b.pid,
+          "the old waiter lets the re-taken place go first", (rc, out, err, old.poll()))
+    kill(w1b)
+    rc, out, err = finish(old, 20)
+    check(rc == 0 and bx.lock(bx.b)["identity"]["pid"] == wo.pid, "then the old waiter gets the game", (rc, out, err))
+    kill(wo)
+    holder = hold(bx, "b")
+    old = spawn_old(bx, sleeper(), "SOLO: Old review - look")
+    r = bx.gl("claim", "b", "--for", "sniper", pid=sleeper().pid)
+    p2 = spawn(as_job(bx, "SOLO: Two review"), sleeper(), "wait", "b", "--for", "behind", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    kill(holder)
+    rc, out, err = finish(old, 20)
+    check(r.returncode == 75 and rc == 0 and p2.poll() is None, "a new waiter stands behind an old one that came first",
+          (r.stdout, rc, out, err, p2.poll()))
+    kill(p2)
+
+
+def t_a_job_that_gets_one_game_leaves_the_other_queue():
+    """BlueDesert, TheRot and Greentide each queued on two games with one waiter per game (2026-12-22). The second waiter
+    took the second game as well when its turn came, and the queue behind it waited for a game nobody drove."""
+    bx, _far = world()
+    ha, hb = hold(bx, "a"), hold(bx, "b")
+    one = as_job(bx, "SOLO: One review")
+    w1, w2 = sleeper(), sleeper()
+    pa = spawn(one, w1, "wait", "a", "--for", "either game", "--poll", "0.3")
+    pb = spawn(one, w1, "wait", "b", "--for", "either game", "--poll", "0.3")
+    until(lambda: tickets(bx.a) and tickets(bx.b))
+    p2 = spawn(as_job(bx, "SOLO: Two review"), w2, "wait", "b", "--for", "next in line", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    kill(ha)
+    rc, out, err = finish(pa, 20)
+    check(rc == 0, "the first waiter gets its game", (rc, out, err))
+    rc, out, err = finish(pb, 10)
+    check(rc == 75 and "NOT YOURS" in last_line(out) and "ArchBig" in last_line(out) and not tickets(bx.b, ".kept"),
+          "the job's other waiter ends, says which game the job got, and keeps no place", (rc, out, err, tickets(bx.b, ".kept")))
+    kill(hb)
+    rc, out, err = finish(p2, 20)
+    check(rc == 0 and bx.lock(bx.b)["identity"]["pid"] == w2.pid, "the other queue goes on to the next job", (rc, out, err))
+    p3 = spawn(one, w1, "wait", "b", "--for", "a second game on purpose", "--poll", "0.3")
+    until(lambda: tickets(bx.b))
+    time.sleep(1.5)
+    check(p3.poll() is None, "a wait armed while the job already holds a game is a wait for a second game: it goes on",
+          p3.poll())
+    for x in (w1, w2, p3):
+        kill(x)
+
+
+def t_a_waiter_that_can_claim_nothing_gives_the_front_of_the_line_up():
+    """LanternDeeps (ArchBig, 35 min) and TheRot (Steve3, 100 min), 2026-12-22: at the front of the queue of a FREE game the
+    claim read COULD NOT LOOK (the companion's source could not be hashed), and the waiter sat there while all behind it waited."""
+    bx, _far = world()
+    holder = hold(bx, "b")
+    one = as_job(bx, "SOLO: One review", RM_BLIND_END_S="1")
+    p1 = spawn(one, sleeper(), "wait", "b", "--for", "blind later", "--poll", "0.3")
+    until(lambda: tickets(bx.b))
+    w2 = sleeper()
+    p2 = spawn(as_job(bx, "SOLO: Two review"), w2, "wait", "b", "--for", "next", "--poll", "3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    with open(bx.b, "w", encoding="utf-8") as f:
+        f.write("not a lock")
+    rc, out, err = finish(p1, 15)
+    check(rc == 2 and "COULD NOT LOOK" in out and "NOT YOURS" in last_line(out), "a waiter whose games all read could not look, "
+          "pass after pass, ends with the cause", (rc, out, err))
+    check(len(tickets(bx.b, ".kept")) == 1, "its place is kept for the arm that repairs the cause", tickets(bx.b, ".kept"))
+    kill(p2)
+    kill(holder)
+
+
+def t_a_stopped_wait_never_leaves_a_claim():
+    """`timeout` reports 124 whatever its command says, so a claim that lands in the same moment as the stop would be a game
+    held for a caller that was told it has none."""
+    bx, _far = world()
+    code = ("import os, signal, sys\nsys.path.insert(0, %r)\nimport game_lock as G, game_wait as W\nreal = G.claim\n"
+            "def claim(*a, **k):\n    r = real(*a, **k)\n    os.kill(os.getpid(), signal.SIGTERM)\n    return r\n"
+            "G.claim = claim\nsys.argv = ['game_lock.py']\n"
+            "sys.exit(G.main(['wait', 'b', '--for', 'x', '--poll', '0.3', '--despite-old-companion', 'test']))\n" % HERE)
+    h = sleeper()
+    r = subprocess.run([sys.executable, "-c", code], env=dict(as_job(bx, "SOLO: One review").env, RM_DRIVER_PID=str(h.pid)),
+                       capture_output=True, text=True, timeout=30)
+    check(r.returncode == 143 and "NOT YOURS" in last_line(r.stdout) and bx.lock(bx.b) is None,
+          "a claim that lands as the wait is stopped is released, and the last line says NOT YOURS",
+          (r.returncode, r.stdout, r.stderr, bx.lock(bx.b)))
+
+
+def t_a_stopped_wait_with_no_reader_never_exits_0():
+    bx, _far = world()
+    holder = hold(bx, "b")
+    p = spawn(as_job(bx, "SOLO: One review"), sleeper(), "wait", "b", "--for", "x", "--poll", "0.3")
+    until(lambda: tickets(bx.b))
+    p.stdout.close()                            # the caller's pipe is gone (`wait ... | tail`, the tail killed)
+    p.send_signal(signal.SIGTERM)
+    rc = p.wait(15)
+    check(rc == 143 and len(tickets(bx.b, ".kept")) == 1, "its exit code is the stop's, never 0, and the place is kept",
+          (rc, tickets(bx.b, ".kept")))
+    p.stdout = None
+    kill(holder)
+
+
+def t_the_shared_wsl_relay_is_no_ones_process_tree():
+    """2026-12-22 13:19, Steve1: the Abyss run's orphaned waiter had WSL's relay (/init, comm "Relay(2358891)") as its parent
+    and claimed the game under that pid, an ancestor of every run. Four other waiters read "already held by this process
+    tree" and exited 0; GelatinousSlime restarted the game under Abyss."""
+    import driver_lock as D
+    import game_lock as G
+    from unittest.mock import patch
+    chain = {500: (400, "bash"), 400: (300, "claude"), 300: (292, "tmux: server"), 292: (2, "Relay(2358891)")}
+    held = {"identity": {"pid": 292, "start": 1.0, "boot_id": "b", "platform": "wsl", "host": D._local_host()},
+            "purpose": "SOLO: Abyss review - first look"}
+    with patch.object(D, "_comm", side_effect=lambda p: chain.get(p, (0, ""))[1]), \
+         patch.object(D, "_ppid", side_effect=lambda p: chain.get(p, (0, ""))[0]), \
+         patch.object(D, "_proc_start", return_value=1.0), patch.object(D, "current_boot_id", return_value="b"), \
+         patch.object(G.os, "getpid", return_value=500), \
+         patch.object(D, "my_identity", return_value=dict(held["identity"], pid=400)):
+        os.environ.pop("RM_GAME_JOB", None)
+        check(not G.in_my_tree(held["identity"], held), "a hold whose holder is the shared relay is in no caller's tree")
+        try:
+            os.environ["RM_GAME_JOB"] = "SOLO: Slime review"
+            check(not G.in_my_tree(held["identity"], held), "another job does not own it")
+            os.environ["RM_GAME_JOB"] = "SOLO: Abyss review"
+            check(G.in_my_tree(held["identity"], held), "the job that took it still owns it, and can release it")
+        finally:
+            os.environ.pop("RM_GAME_JOB", None)
+    for comm in ("Relay(2358891)", "SessionLeader", "init(Ubuntu)", "tmux: server"):
+        with patch.object(D, "_ppid", return_value=292), patch.object(D.os, "getppid", return_value=292), \
+             patch.object(D, "_comm", side_effect=lambda p, comm=comm: comm if p == 292 else "python3"), \
+             patch.object(D.os, "getpid", return_value=555), patch.dict(os.environ):
+            os.environ.pop("RM_DRIVER_PID", None)
+            check(D.owner_pid() == 555, "an orphan under %s never makes it the holder" % comm, D.owner_pid())
+
+
+TESTS = [v for k, v in list(globals().items()) if k.startswith("t_")]
+
+
 def main():
-    t_claim_any_takes_the_first_free_game_and_says_which()
-    t_a_full_list_caller_is_offered_only_the_full_list_game()
-    t_claim_any_reaches_a_game_of_the_other_machine()
-    t_the_holder_of_a_far_game_refreshes_and_releases_it_from_here()
-    t_a_far_machine_that_cannot_be_reached_is_could_not_look_never_free()
-    t_wait_returns_the_moment_a_game_is_free()
-    t_the_queue_is_first_come_first_served()
-    t_a_waiter_whose_ticket_is_removed_writes_it_again_in_its_place()
-    t_wait_json_prints_one_answer_when_it_claims()
-    t_a_dead_waiter_is_skipped()
-    t_a_waiter_that_is_stopped_leaves_no_ticket()
-    t_wait_takes_a_game_of_the_other_machine_when_this_machines_are_held()
-    t_wait_ends_at_once_when_it_can_look_at_nothing()
-    t_wait_takes_a_flyers_flight_like_any_work()
-    t_take_back_passes_the_queue()
-    t_the_ticket_names_who_waits()
+    """With names as arguments, only those tests: split the file over a few processes and they run side by side."""
+    want = sys.argv[1:]
+    unknown = [n for n in want if n not in [t.__name__ for t in TESTS]]
+    if unknown:
+        print("no such test: %s" % ", ".join(unknown))
+        return 2
+    for t in TESTS:
+        if not want or t.__name__ in want:
+            t()
     for p in SG.SLEEPERS + WAITERS:
         if p.poll() is None:
             p.kill()
