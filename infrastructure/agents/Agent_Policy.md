@@ -10,7 +10,7 @@
 ## The seat models
 
 - The fleet model ladder is `~/dev/Lodestar/claude/rules/subagents.md`. This file holds only how that ladder applies here: which of this repo's seats and jobs go to which rung. No other file in this repo holds it.
-- The Conductor window runs on Opus 5.5 and orchestrates. Its model is the control-store setting `seat_windows.conductor.model` (`./pipe model conductor <model>`).
+- The Conductor window runs on Opus 5.6 and orchestrates. Its model is the control-store setting `seat_windows.conductor.model` (`./pipe model conductor <model>`).
 - The Conductor does not grind.
 - The headless quick checks of the Conductor role run on Opus. Their model is the role `conductor-check` in the control store.
 - The control store holds every role's model and effort, and the code holds no second copy: `./pipe model` lists them, and `./pipe model <role> <model> [--effort <level>] --why "..."` sets one without a publish (`design/specs/2026-12-11-role-models-in-store/boundary.md`).
@@ -50,8 +50,10 @@
 | | Alias | For |
 |---|---|---|
 | **Fable 5.2** | `fable` | One agent finishing a whole mod against its checklist. Design from a blank page. A helper only for design work or for an extremely difficult problem. Never a fan-out helper, a rerun of the same job on the same model, a fleet worker or a game-waiter; the ladder's step to Fable 5.2 for a stuck worker is a fresh escalation (§Effort), not a rerun. Every run has a hard dollar budget, enforced from outside by `spend_watchdog.py`. Never use `--max-budget-usd`. Tell no agent its spend. **Exception, the Test Pilot (`rm-testpilot`): Fable 5.2,** although a sitting waits on a live game. |
-| **Opus 5.5** (+fast mode) | `opus` | **The Conductor's window.** **Design** that is not a blank page, always as a backgrounded helper (for the Conductor, a detached run): design judgment, decision drafting, synthesis across contradictory evidence, rosters, specs, skill curation. **Complex code generation**: Harmony/C#, new systems, multi-file forensics, bridge writes, the frozen world. |
-| **Sonnet 5.5** | `sonnet` | **Well-defined coding with a checkable outcome**: patches, defs, deploys, quicktests, fixes that a selftest or validator proves. Log triage, interpretive sweeps, first drafts. **OS-level searches**: greps, globs, censuses, existence checks, inventories. The default for helpers that build. |
+| **Opus 5.6** (+fast mode) | `opus` | **The Conductor's window.** **Design** that is not a blank page, always as a backgrounded helper (for the Conductor, a detached run): design judgment, decision drafting, synthesis across contradictory evidence, rosters, specs, skill curation. **Complex code generation**: Harmony/C#, new systems, multi-file forensics, bridge writes, the frozen world. |
+| **Sonnet 5.6** | `sonnet` | **Well-defined coding with a checkable outcome**: patches, defs, deploys, quicktests, fixes that a selftest or validator proves. Log triage, interpretive sweeps, first drafts. **OS-level searches**: greps, globs, censuses, existence checks, inventories. The default for helpers that build. |
+
+- Each alias launches the id that the variable `ANTHROPIC_DEFAULT_<TIER>_MODEL` names: first the environment, then the `env` of `~/.claude/settings.json` on that machine. Claude Code 2.1.354 resolves a bare `opus` or `sonnet` with no variable to 5.5, so each machine keeps the variables. Enforced by: `src/RimMandrake/rimflow/role_launch.py` (`launch_model` passes the id as `--model`).
 
 ### Effort
 
@@ -148,7 +150,7 @@
 - In its close, a run names each file it changed outside the files its brief named.
 - Attempt the item before you escalate. An escalation that names what was tried and what would settle the question counts as a success.
 - Record each escalation as a note on its item.
-- On each close, stamp the model in the `note`: `model=sonnet-5.5`.
+- On each close, stamp the model in the `note`: `model=sonnet-5.6`.
 - Then the ledger can answer the accepted-work rate per model.
 
 ## Hooks and Claude Code session quirks

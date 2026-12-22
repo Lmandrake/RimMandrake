@@ -88,12 +88,15 @@ check(msg is not None and "claude-nonesuch-9-9" in msg, "V3 an unknown model in 
 msg = raises(RL.run_tokens, {"usage": U}, None)
 check(msg is not None, "V3 usage with no model raises, never a fallback weight (%r)" % msg)
 saved = os.environ.pop(RL.MODEL_VARS["opus"], None)
+saved_settings = RL.SETTINGS   # resolve_model reads the env, then this file: hide both, or a machine's live pin answers
+RL.SETTINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "no-such-settings.json")
 try:
     msg = raises(RL.resolve_model, "opus")
     check(msg is not None and "opus" in msg, "V3 an alias with its env var unset raises by name (%r)" % msg)
     os.environ[RL.MODEL_VARS["opus"]] = "xx.anthropic.claude-opus-5-5-v1:0"
     check(RL.resolve_model("opus") == OPUS, "V3 an alias resolves through its env var")
 finally:
+    RL.SETTINGS = saved_settings
     os.environ.pop(RL.MODEL_VARS["opus"], None)
     if saved is not None:
         os.environ[RL.MODEL_VARS["opus"]] = saved
@@ -101,7 +104,8 @@ finally:
 # V4
 for mid, want in (("xx.anthropic.claude-opus-5-5-v1:0", OPUS), ("anthropic.claude-fable-5-2", FABLE),
                   ("claude-opus-5-5@20261101", OPUS), ("claude-opus-5-5[1m]", OPUS),
-                  ("claude-sonnet-4-5-20250929", "claude-sonnet-4-5"), ("CLAUDE-OPUS-5-5", OPUS)):
+                  ("claude-sonnet-4-5-20250929", "claude-sonnet-4-5"), ("CLAUDE-OPUS-5-5", OPUS),
+                  ("claude-opus-5-6[1m]", "claude-opus-5-6"), ("claude-sonnet-5-6", "claude-sonnet-5-6")):
     got = None
     try:
         got = RL.resolve_model(mid)

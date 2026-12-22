@@ -138,9 +138,16 @@ def test_unit_state_and_scope_of():
 
 # ---------------------------------------------------------------- launch
 def test_launch_result():
-    role = {"name": "r", "seat": "SEAT", "clone": "/tmp/clone", "model": "sonnet", "run_max_s": 1800}
     import tempfile
     with tempfile.TemporaryDirectory(prefix="selftest_role_launch_") as root:
+        # the clone's claude_bounded.sh must exist: control.launch_unit refuses a unit whose executable is absent here
+        clone = os.path.join(root, "clone")
+        bounded = os.path.join(clone, "src", "RimMandrake", "Utils", "claude_bounded.sh")
+        os.makedirs(os.path.dirname(bounded))
+        with open(bounded, "w") as f:
+            f.write("#!/bin/sh\n")
+        os.chmod(bounded, 0o755)
+        role = {"name": "r", "seat": "SEAT", "clone": clone, "model": "sonnet", "run_max_s": 1800}
         kw = {}
 
         def bad(argv, **k):
