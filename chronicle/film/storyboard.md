@@ -12,7 +12,7 @@ The paper is already in the pictures. It is the endless paper that feeds back in
 
 ![The measured strip](strip.svg)
 
-*Every stroke is one rated conversation with you, 403 of them, in time order. Blue-green reaches up for joy and red reaches down for despair, each on a scale of 0 to 3. A solid tear is a pipeline torn down. A dashed line is a stop, a rebuild inside the same pipeline, or old code deleted. The bars at the bottom are commits.*
+*The strip holds your 403 rated conversations in time order, one narrow stroke each. Blue-green reaches up for joy and red reaches down for despair, each on a scale of 0 to 3. The 29 conversations rated 0 on both leave no mark. Open the image to read the labels. A solid tear is a pipeline torn down. A dashed line is a stop, a rebuild inside the same pipeline, or old code deleted. The bars at the bottom are commits.*
 
 ## What I need from you
 
@@ -228,7 +228,7 @@ Three agent voices answer you. **Claude** is the heron, **Codex** is the crab, *
 
 **No frame. The strip, end to end** · Aug 5 to Dec 21
 
-**We see.** Pull back until all 139 days fit on the screen, tears, tape and all. The two colours stand on the same days, all the way along. Three plain captions, one at a time: "403 conversations with him." "224 held real frustration and a real win at once." "Nine pipelines torn down." The pen lifts. The paper goes on, blank, off the edge.
+**We see.** Pull back until all 139 days fit on the screen, tears, tape and all. Wherever the pen ran, the two colours stand together. Three plain captions, one at a time: "403 conversations with him." "224 held real frustration and a real win at once." "Nine pipelines torn down." The pen lifts. The paper goes on, blank, off the edge.
 
 | voice | line | how it is said |
 |---|---|---|
@@ -291,7 +291,7 @@ The weighted-token cost of building the film is not estimated here: nothing like
 
 ## Your lines, with their sources
 
-"Session from" means that the record gives the start of the conversation and not the minute of the line. Where a minute is given, it comes from the time stamp on that line in the Claude Code session file on Archmagi, or from the `said.jsonl` key.
+Some lines are cut from a longer message; no words are changed or left out inside a line. "Session from" means that the record gives the start of the conversation and not the minute of the line. Where a minute is given, it comes from the time stamp on that line in the Claude Code session file on Archmagi, or from the `said.jsonl` key.
 
 | line | when he said it (Pacific, 2026) | source |
 |---|---|---|
@@ -310,8 +310,8 @@ The weighted-token cost of building the film is not estimated here: nothing like
 | YOU SOLVED IT! | Nov 22, 6:09 PM | `conversations/2026-11-22-2355-5e50f2e0.md` line 1586 |
 | OMG I just got a Firehawk on the map to fly around! It's a PASS! FINALLY! Mark that sucker DONE!!!!! | Nov 24, 7:00 PM | `conversations/2026-11-25-0056-6f26a88c.md` line 875 |
 | I am at keyboard. How can I help? | Dec 7, 5:27 AM | `conversations/2026-12-07-0921-ebbaba1a.md` line 481 |
+| Are we going in circles or churning because we're having poor memory? Let's be careful. | Dec 7, session from 1:38 PM, later than the line that opens the film | `conversations/2026-12-07-2138-ed56d5ff.md` line 377 |
 | WHY has it gotten this bad? What did we do wrong? | Dec 10, 8:49 PM | `conversations/2026-12-11-0401-88875ab2.md` line 291 |
-| Are we going in circles or churning because we're having poor memory? Let's be careful. | Dec 7, session from 1:38 PM, after the line above it in the film | `conversations/2026-12-07-2138-ed56d5ff.md` line 377 |
 | That's it, kill all mod work right now. End it. | Dec 16, 7:25 PM | `infrastructure/state/said/said.jsonl` key `S20261217T032544Z-337a` |
 | Good lord. This is superb! | Dec 16, about 9:58 PM | `chronicle/record/spans/10_2026-12-09_2026-12-22/hansolo_fill.md` line 38 |
 | That was... amazing. This feels TOTALLY different than walking with the Maturation Pipeline. | Dec 20, 10:50 PM | `infrastructure/state/said/said.jsonl` key `S20261221T065049Z-d3f9` |
