@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Sith__Male__r1t_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Sith__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer, hand-painted in oils in the manner of vanilla RimWorld pawn art. The whole head, from the crown to the tip of the chin, is painted with one broad flat brush: bold, matte, faceted value planes laid side by side, bristle strokes showing, each plane a distinct step of grey that follows the form beneath it. The face is built exactly like the cranium: the brow ridges, eyelids, cheek ridges, nose, lips, both cheek tendrils and the long chin are each blocked in as a few chunky painted planes, with the same stroke size and the same dry brush texture as the top of the skull. Each eye is a small bright dab set in a few broad shadow strokes. Simplified, readable detail, a flat matte finish, soft painted edges; value contrast carries the silhouette.\n\nSubject: the bare head of a male Sith of the ancient species. A bald, high-domed cranium with heavy vertical bony ridges on the forehead and cheeks, a heavy brow, small bright eyes, a broad flat nose, a broad jaw, a long bony chin, and a pair of short fleshy tendrils hanging from the cheekbones to the jaw line. Keep the head shape, proportions and feature placement of the reference image, and repaint its surface in the brushwork described above.\n\nThe head is bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_8",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/Sov_sith/Male_Bone_Normal"
+ }
+]

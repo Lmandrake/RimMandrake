@@ -16,12 +16,15 @@ One tick:
   2. the owed list = the newest <state>/_idle_fill/<stamp>/jobs.json. None, or older than --max-age-h -> rebuild it:
      biome_census.py -> texture_regen_audit.py -> donor_regen_jobs.py build (~11 min, reads the game folder; only
      ever when the queue is idle). A failed rebuild falls back to the previous list; with none -> BUILD_FAILED.
-  3. `donor_regen_jobs.py submit --jobs <list> --cap <cap>`. Already-filed ids, the 429 back-off and the failed-pool
+  3. people_gear_feed.py feed: the species heads and worn clothing that still show a donor's picture. The biome audit
+     never walks them, so the queue once stood empty for a day on NOTHING_OWED while 208 such sets were owed.
+  4. `donor_regen_jobs.py submit --jobs <list> --cap <cap>`. Already-filed ids, the 429 back-off and the failed-pool
      requeue are submit's.
-  4. <state>/status/idle_fill.json records depth, action (BUSY / FED / NOTHING_OWED / BUILD_FAILED / LOCKED), the
-     count filed and the list used, so a briefing can tell "nothing owed" from "owed but nobody fed it".
+  5. <state>/status/idle_fill.json records depth, action (BUSY / FED / NOTHING_OWED / OWED_UNDESCRIBED / BUILD_FAILED /
+     LOCKED), the counts filed and the list used, so a briefing can tell "nothing owed" from "owed but nobody fed it".
      Other actions: BACKOFF_429 (submit saw 429s), SUBMIT_FAILED, and a failed rebuild is not retried for
-     BUILD_BACKOFF_H hours.
+     BUILD_BACKOFF_H hours. NOTHING_OWED means both sources are empty; OWED_UNDESCRIBED means only heads are left that
+     no driver has words for.
 
 Run by the user timer rm-artpipe-idle-fill.timer (src/RimMandrake/Utils/systemd/). It never judges art and never
 installs it: Opus/GPT judging (art_eval) and installs stay where they were.
@@ -130,8 +133,24 @@ def real_submit(root: Path):
     return submit
 
 
-def tick(root: Path, low_water: int, cap: int, max_age_h: float, dry: bool, build=None, submit=None) -> dict:
+def real_people(root: Path):
+    def people(cap: int, dry: bool) -> dict:
+        (root / "logs").mkdir(exist_ok=True)
+        with (root / "logs" / f"idle_fill_{time.strftime('%Y%m%d')}.log").open("a") as log:
+            cmd = [sys.executable, ART_TOOLS / "people_gear_feed.py", "feed", "--cap", str(cap)]
+            r = riding_enomem(lambda: _run(cmd + (["--dry-run"] if dry else []), root, log, 1200))
+        lines = r.stdout.strip().splitlines()
+        try:
+            return dict(json.loads(lines[-1]), rc=r.returncode)
+        except (IndexError, ValueError):
+            raise RuntimeError(f"people_gear_feed.py rc={r.returncode}: {(r.stderr or r.stdout).strip()[-300:]}") from None
+    return people
+
+
+def tick(root: Path, low_water: int, cap: int, max_age_h: float, dry: bool, build=None, submit=None,
+         people=None) -> dict:
     state_dir.require(root)                          # SystemExit: wrong machine / unset, never "empty queue"
+    people = people or real_people(root)
     build = build or real_build(root)
     submit = submit or real_submit(root)
     rec = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "depth": depth(root), "low_water": low_water, "cap": cap,
@@ -144,6 +163,11 @@ def tick(root: Path, low_water: int, cap: int, max_age_h: float, dry: bool, buil
             fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             return _finish(root, rec, "LOCKED", dry)
+        # before the biome list: that list can fail to build, and people are met on every map
+        try:
+            rec["people"] = people(cap - rec["depth"], dry)
+        except Exception as e:                       # noqa: BLE001 — the other source still feeds
+            rec["people_error"] = f"{type(e).__name__}: {e}"
         lst = newest_list(root)
         failed_recently = _failed_attempt_age(root)
         if failed_recently is not None and failed_recently < BUILD_BACKOFF_H * 3600:
@@ -164,7 +188,8 @@ def tick(root: Path, low_water: int, cap: int, max_age_h: float, dry: bool, buil
         except Exception as e:                       # noqa: BLE001 — a hung/crashed submit still leaves a status
             rec["submit_error"] = f"{type(e).__name__}: {e}"
             return _finish(root, rec, "SUBMIT_FAILED", dry)
-    rec["filed"] = int(res.get("filed") or 0)
+    fed_people = rec.get("people") or {}
+    rec["filed"] = int(res.get("filed") or 0) + int(fed_people.get("filed") or 0)
     rec["submit_rc"] = res.get("rc")
     rec["depth_after"] = depth(root)
     tail = res.get("tail") or []
@@ -174,8 +199,10 @@ def tick(root: Path, low_water: int, cap: int, max_age_h: float, dry: bool, buil
         action = "FED"
     elif any("backing off" in ln for ln in tail):
         action = "BACKOFF_429"
-    elif res.get("rc"):
+    elif res.get("rc") or fed_people.get("rc") or "people_error" in rec:
         action = "SUBMIT_FAILED"
+    elif fed_people.get("undescribed"):
+        action = "OWED_UNDESCRIBED"
     else:
         action = "NOTHING_OWED"
     return _finish(root, rec, action, dry)

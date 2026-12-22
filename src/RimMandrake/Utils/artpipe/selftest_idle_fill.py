@@ -59,8 +59,13 @@ class Fake:
         return {"rc": 0, "filed": self.filed}
 
 
+def no_people(cap, dry):
+    return {"rc": 0, "filed": 0, "owed": 0, "undescribed": 0}
+
+
 def main() -> int:
     import idle_fill as IF
+    IF.real_people = lambda root: no_people        # the cases above the people-and-gear block test the other source
 
     with tempfile.TemporaryDirectory() as t:
         st = state(Path(t), pending=0)
@@ -179,6 +184,36 @@ def main() -> int:
         r = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=True, build=f.build, submit=f.submit)
         check("--dry-run passes dry to submit and writes no status", f.submitted and f.submitted[0][2] is True
               and not (st / "status" / "idle_fill.json").exists(), str(f.submitted))
+
+    # The queue stood idle from 2026-12-21 00:26 and the feeder read NOTHING_OWED while 59 head sets and 149 worn sets
+    # were donor art: its audit walks biomes and creatures only. People and gear are a second source of every tick.
+    with tempfile.TemporaryDirectory() as t:
+        st = state(Path(t))
+        f, asked = Fake(filed=0), []
+
+        def people(cap, dry):
+            asked.append((cap, dry))
+            return {"rc": 0, "filed": 9, "owed": 40, "undescribed": 0}
+        r = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f.build, submit=f.submit, people=people)
+        check("nothing owed in the biomes, people and gear owed: FED", r["action"] == "FED" and r["filed"] == 9
+              and r["people"]["owed"] == 40 and asked == [(40, False)], str(r))
+
+        def none_owed(cap, dry):
+            return {"rc": 0, "filed": 0, "owed": 0, "undescribed": 0}
+        r = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f.build, submit=f.submit, people=none_owed)
+        check("NOTHING_OWED only when both sources are empty", r["action"] == "NOTHING_OWED", str(r))
+
+        def undescribed(cap, dry):
+            return {"rc": 0, "filed": 0, "owed": 0, "undescribed": 2}
+        r = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f.build, submit=f.submit, people=undescribed)
+        check("donor art that no driver describes is not NOTHING_OWED", r["action"] == "OWED_UNDESCRIBED", str(r))
+
+        def broken(cap, dry):
+            raise RuntimeError("people feed crashed")
+        f5 = Fake(filed=0)
+        r = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f5.build, submit=f5.submit, people=broken)
+        check("a crashed people feed does not stop the other source and is not NOTHING_OWED",
+              len(f5.submitted) == 1 and r["action"] == "SUBMIT_FAILED" and "people_error" in r, str(r))
 
     # the parsed count of the real submit's summary line (the tick reports what it filed)
     check("parse_filed reads submit's summary", IF.parse_filed(

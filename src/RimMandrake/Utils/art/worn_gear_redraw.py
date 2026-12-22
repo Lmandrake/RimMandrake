@@ -357,7 +357,8 @@ def cmd_fetch(a) -> int:
         if r.returncode or not r.stdout:
             print("COULD NOT FETCH:", r.stderr.decode(errors="replace").strip()[-300:])
             return 2
-        subprocess.run(["tar", "-C", str(out), "--strip-components=1", "-xf", "-"], input=r.stdout, check=True)
+        subprocess.run(["tar", "-C", str(out), "--strip-components=1", "-xf", "-"], input=r.stdout, check=True,
+                       timeout=600)     # hang guard: 40 pictures unpack in a second
     states = {}
     for i in want:
         states[st[i]] = states.get(st[i], 0) + 1

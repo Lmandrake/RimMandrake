@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_RSW_Iktotchi__FemaleNormal__r1t_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Iktotchi__FemaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside. The long horns hang down past this edge, and everything around the jaw and the horns is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface a pure neutral grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas, and the skull from crown to chin fills about the middle half of it, like a vanilla RimWorld head; the horn tips sit fully inside the canvas with clear transparent margin beneath them. Soft light from the upper left.\n\nA realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with loose, clearly visible bristle brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail, soft painted edges, and value contrast that carries the silhouette. Brush texture, stroke size and level of detail are uniform across the whole head, from the crown to the chin. The face is painted as boldly and roughly as the cranium: each eye is a simple dark almond under one mid-grey lid plane, the nose is one light plane with two soft shadow planes, the lips are two flat value shapes, and the facial shading is laid in as a few large strokes of matte paint. The face reads as a handful of simple shapes at small size.\n\nThe head of an Iktotchi: a broad, smooth, domed, hairless cranium, wider than a human skull at the temples; heavy horizontal creases across the brow and long vertical folds in the cheeks, each painted as a broad soft stroke; human-like eyes, nose and mouth, with bare brow ridges. A female: finer, narrower features.\n\nTwo long, thick, tapering horns, paler than the skin and faintly streaked, grow from thick roots at the temples and sweep forward and down in long open curves, well past the jaw and toward chest level. Their slender tips end about one third of the head's height below the chin and point down and forward. The horns have the same temple roots, length, curve and taper in every view: front view with the eyes toward the viewer, side view in profile, and rear view showing the back of the domed skull.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, CANON_MISS, STYLE_OFF, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_6",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Iktotchi/Female_Normal"
+ },
+ {
+  "id": "arteval_RSW_Kubaz__Female__r1t_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kubaz__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art, with the coarse, simplified look of a quick oil study painted with a wide flat brush. The whole head is built from large matte value planes with visible soft brushstrokes that follow the forms of the skull, cheeks, jaw and snout. Each form is two or three broad values with soft brushed transitions. Detail is gathered into large simple shapes that read clearly at small size. The goggles, snout and crest are painted with the same wide brush and the same coarseness as the skull. Soft painted edges; value and colour contrast carry the silhouette. An even, dry, matte finish.\n\nThe head of a Kubaz, female, with finer, narrower features. A long, stiff, tapering tubular snout angles down from the middle of the face to a blunt open tip a short way below the jaw. The snout is a light grey, smooth continuous tube shaded in a few broad planes. SNOUT PITS, the key feature: three regular rows of round dark pits run along each flank of the snout and onto its underside, from the root of the snout all the way to the blunt tip, evenly lined up, bold and large enough to read at small size. In the front view the pit rows show down both the left and right sides of the snout; in the side view the rows cover the visible flank of the snout from root to tip. The cheeks behind the snout are smooth, softly mottled skin.\n\nRound strapped goggles with dark lenses cover the eyes. A crest of stiff, spiky, near-white bristles runs from the brow back over the crown, painted as a handful of chunky pointed tufts, each tuft one or two brushstrokes. The cranium is dark skin with mottling painted as a few broad, soft-edged patches of irregular size, shape and spacing, clearly darker than the snout. In the rear view, seen from behind, the back of the skull shows the tuft crest, the goggle strap and the same broad irregular patches.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, STYLE_OFF, DESC_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_6",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/kubaz/Female_Kubaz"
+ },
+ {
+  "id": "arteval_RSW_Selkath__Male__r1t_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Selkath__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare alien skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside. The two mouth lobes are the only forms that hang below that edge. All around and below the head is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted entirely in neutral greyscale values, light skin as near-white and shading as soft mid greys, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the dome, snout and jaw, simplified detail, softly blended painted edges and an even matte finish. Value contrast carries the silhouette. The eyes, nostril pits, mouth and lobes are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the level of detail of the rest of the head.\n\nThe head of a Selkath, an aquatic alien with the head of a manta ray: a large smooth-domed head, wider than tall, sloping forward and down into a very broad, blunt, flat-fronted snout with two nostril pits. The surface runs smooth and continuous from the crown over the snout, giving a calm, neutral, aquatic-animal expression. The eyes are small, simple, round animal eyes, each with a single thick lid rim, placed far back on the sides of the skull. The mouth is a wide, simple slit low under the snout. From its two corners hang two long, thick, fleshy lobes with rounded tips that end clearly below the chin line, about a fifth of the head's height lower, standing out plainly in the lower silhouette. The skin is divided into irregular polygonal plates by pale cracks over the cranium and snout, and the throat is paler and wrinkled. A male: a broader, deeper jaw and a heavier, thicker dome.\n\nFront view: the two eyes sit at the far left and far right edges of the head, each looking outward to its own side and seen nearly edge-on, and the broad smooth plated snout fills the whole wide space between them. Both lobes hang well below the chin, one at each side of the mouth.\n\nSide view: a true right-facing side profile at exactly ninety degrees. The snout is a single clean side contour with one nostril pit. One small eye sits far back on the side of the skull, well behind the middle of the head, looking straight out to the side. The near lobe fully covers the far lobe and hangs clearly below the chin, the same length as in the front view.\n\nRear view, seen from behind: the broad smooth plated dome and the back of the skull, rounded at its base.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, F_EAST_NOT_PROFILE, CANON_MISS, CANON_MISS, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_6",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/selkath/fishy_male"
+ }
+]

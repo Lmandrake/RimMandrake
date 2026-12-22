@@ -1,0 +1,78 @@
+[
+ {
+  "id": "arteval_RSW_Wookiee__Head__r1t_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Wookiee__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure neutral grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the whole head, skin and hair alike, is built from broad matte painted value planes with visible, textured brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail, soft painted edges, and an even flat matte finish. Value contrast carries the silhouette. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same coarseness as the rest of the head. The head of a Wookiee: long shaggy hair falling down and outward from a crown parting over the brow and the sides of the head, ending at about the jaw line; a lighter, shorter-haired face mask; small dark close-set eyes under a heavy brow, a broad flat dark nose pad, a short muzzle with a closed mouth. The shaggy hair is painted as a small number of broad, chunky matte locks, each one a wide flat shape laid down with a thick, dry-textured brushstroke that shows its direction, with simple internal shading of two or three values. The crown, side fur and back of the head are massed into these same broad locks, deeper grey at the roots and soft mid grey toward the tips, with only a few wide, dim, softly brushed highlights, giving a rough hand-painted surface that reads clearly at small size. The head is no taller than a human head and its hair.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Wookiee/Wookiee"
+ },
+ {
+  "id": "arteval_RSW_Aqualish__Duo__r1t_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Aqualish__Duo",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic, painted throughout with a wide flat brush: the whole head is built from large, broad, matte value planes with visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail, soft painted edges and an even matte skin finish. One brush size serves the whole head, so the eyes, eyelids, muzzle, wrinkles and tusks are as broad and chunky in handling as the crown. Each feature is a few bold simplified shapes that read clearly at a very small size.\n\nThe head of an Aqualish: a bald, smooth, domed crown; very large round glossy domed black eyes set wide and low, each with a bright highlight laid on as a single thick dab of paint; the eyelids are one thick painted band around each eye. Two slit nostrils sit in a flat face. The muzzle is two or three large rounded value masses with a single deep fold on each side. The leathery skin is creased into a few large, simple, widely spaced folds, each painted as one broad light plane beside one broad mid-grey plane, with calm open skin between them. Two thick blunt pale tusks, joined at the top and curving down over the mouth, are each built from two or three flat value planes and are the lightest part of the face. Short dark fur at the sides of the jaw, massed into a few broad tufts. This individual has two eyes.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Aqualish/Duo"
+ },
+ {
+  "id": "arteval_RSW_Aqualish__Quad__r1t_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Aqualish__Quad",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a completely hairless head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hats and clothing as separate layers). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nostrils and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the rest of the head in texture. The head of an Aqualish: a smooth domed crown; very large round glossy domed black eyes set wide and low, each with a bright highlight; a flat face with slit nostrils set flush in the skin; two thick blunt pale tusks joined at the top and curving down over the mouth, the lightest part of the face. This individual has four eyes: a large upper pair and a smaller lower pair directly beneath. Bare, finely wrinkled, leathery skin runs continuously over the crown, cheeks, jaw, sides and back of the skull, in the same light greys as the rest of the head. The edge of the cheeks, jaw and skull is a clean, smooth, softly painted contour of skin. The front view, side view and rear view all show this same bare wrinkled skin. The rear view, seen from behind, is a smooth domed skull with soft painted creases low on the back and sides, with the eyes and tusks hidden on the far side.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Aqualish/Quad"
+ },
+ {
+  "id": "arteval_RSW_Ithorian__Normal__r1t_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Ithorian__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of detail as the rest of the head. The head of an Ithorian: a wide T-shaped hammer crossbar with a large rounded eye pod at each outer end, each pod substantial and hanging well below the underside of the bar; below the crossbar's middle a broad smooth fleshy column curves down and forward. Leathery, deeply creased hide, the creases heaviest along the crossbar. It is one solid three-dimensional head turned to each viewing direction: the crossbar keeps the same tip-to-tip width, thickness and height on the canvas in every view, and the two eye pods keep the same size, drop and position at its ends. Front view, eyes toward the viewer: each pod holds a large glossy dark eye, and the face of the fleshy column is smooth unbroken skin. Rear view, seen from behind: the back of the full-width crossbar, just as wide as in the front view, with the wrinkled, rounded backs of the two eye pods hanging clearly below its outer ends as two distinct downward bulges, separated from the central neck column by open transparent space just as in the front view; the eyes are on the far side, hidden from the viewer, and the whole visible surface is creased hide.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Ithorian/Normal"
+ }
+]
