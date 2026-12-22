@@ -116,11 +116,14 @@ def t_a_past_deadline_says_expired():
     if not have():
         return
     with tempfile.TemporaryDirectory() as d:
-        vault(d, {"system": NOW - 3600})
+        dl = NOW - 3600
+        vault(d, {"system": dl})
         _, a = run({}, obs(d))
         al = kinds(a)
-        check("a-past-deadline-says-expired", len(al) == 1 and "EXPIRED" in al[0]["raise_first"],
-              repr([(x.get("kind"), x.get("raise_first")) for x in al]))
+        when = "EXPIRED %s" % LW._local(dl)
+        check("a-past-deadline-says-expired", len(al) == 1 and when in al[0]["raise_first"]
+              and when in al[0]["why"] and "A switch to it is refused." in al[0]["why"],
+              repr([(x.get("kind"), x.get("why"), x.get("raise_first")) for x in al]))
 
 
 def t_a_login_far_from_its_deadline_is_quiet():

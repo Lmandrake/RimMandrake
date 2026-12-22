@@ -7,7 +7,9 @@ Cases: no marker; mid-swap valid (live == tier_md5: no refusal, marker untouched
 repo); a proofs clause without its `live-proof` line; TESTQ_PREFLIGHT=0; and the worker: a refusal ends the job
 REFUSED/PREFLIGHT with no attempt spawned. Each is meant to fail with the check removed (see MUTANT below).
 """
+import contextlib
 import hashlib
+import io
 import json
 import os
 import subprocess
@@ -360,7 +362,31 @@ check(any(n == "display_sleep" for n, _ in res["refused"]),
 
 # worker: a refusal is a finished REFUSED/PREFLIGHT attempt, nothing spawned
 check("PREFLIGHT" in S.CAUSES, "schema CAUSES has PREFLIGHT")
-src = open(os.path.join(HERE, "worker.py")).read()
-check('cause="PREFLIGHT"' in src and src.index("preflight_job(job, d)") < src.index("spawn("), "worker.cmd_start refuses before it spawns")
+import worker as W  # noqa: E402
+w_home = tempfile.mkdtemp(prefix="pf_worker_")
+w_job = S.validate_job(dict(S.DEFAULTS, schema=S.JOB_SCHEMA, id=S.new_job_id(), item="X", mod="M",
+                            selector={"chains": ["a"]}, purpose="fix", requested_by="BENCH", source_sha=base))
+w_spawned = []
+w_out = io.StringIO()
+with patch.dict(os.environ, {"TESTQ_SKIP_PULL": "1"}), \
+        patch.object(W, "HOME", w_home), patch.object(W, "CLONE", repo), \
+        patch.object(W, "PF", P), \
+        patch.object(W, "deferred_hold", return_value=None), \
+        patch.object(W, "repair_reset_list", return_value=None), \
+        patch.object(W, "preflight_job", return_value={"refused": [("dll_current", "stale DLL")], "fixed": [], "skipped": []}), \
+        patch.object(W, "spawn", side_effect=lambda aid, d: w_spawned.append(aid)), \
+        patch.object(sys, "stdin", io.StringIO(json.dumps(w_job))), \
+        contextlib.redirect_stdout(w_out):
+    w_rc = W.cmd_start(False)
+w_reply = json.loads(w_out.getvalue().strip())
+w_aid = w_reply.get("attempt", "")
+w_res = W.read_json(os.path.join(w_home, "attempts", w_aid, "result.json")) or {}
+w_box = W.read_json(os.path.join(w_home, "outbox", w_aid + ".json")) or {}
+check(w_rc == 0 and w_reply.get("state") == "finished" and w_reply.get("outcome") == "REFUSED"
+      and w_reply.get("cause") == "PREFLIGHT" and not w_spawned
+      and not os.path.exists(os.path.join(w_home, "current"))
+      and w_res.get("outcome") == "REFUSED" and w_res.get("cause") == "PREFLIGHT"
+      and "dll_current" in w_res.get("note", "") and w_box == w_res,
+      "worker.cmd_start refuses REFUSED/PREFLIGHT before spawning (got %r, spawned=%r)" % (w_reply, w_spawned))
 print("\n%d failed" % len(FAILS))
 sys.exit(1 if FAILS else 0)

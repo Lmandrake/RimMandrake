@@ -387,6 +387,19 @@ def t_the_alive_line_is_the_runs_own():
           and "$" not in RA.line("u", "x", ["abc1234 cap at $40"], NOW))
     check("no commits (looked) and commits unread differ", "none (looked)" in RA.line("u", "x", [], NOW) and
           "its commits: could not look" in RA.line("u", "x", None, NOW))
+    check("empty message (looked) and message unread differ",
+          "no message yet (looked)" in RA.line("u", "", [], NOW) and
+          "could not look" not in RA.line("u", "", [], NOW) and
+          "its last message: could not look" in RA.line("u", None, [], NOW) and
+          "no message yet (looked)" not in RA.line("u", None, [], NOW))
+    c_empty, _ = new_clone("empty_msg")
+    say(c_empty, "", name="66666666-ffff")
+    el = RA.run_line(new_rec(c_empty), NOW, projects=PROJ)
+    c_notx, _ = new_clone("no_tx")
+    nl = RA.run_line(new_rec(c_notx), NOW, projects=PROJ)
+    check("run_line distinguishes an empty transcript from an unreadable one",
+          "no message yet (looked)" in el and "could not look" not in el and
+          "its last message: could not look" in nl and "no message yet (looked)" not in nl, (el, nl))
     big = say(c, name="22222222-bbbb", raw=json.dumps({"type": "assistant", "message": {"content": [
         {"type": "text", "text": "the early words"}]}}) + "\n" + json.dumps({"type": "user", "pad": "x" * (RA.TAIL + 10)}) + "\n")
     check("a message older than the last MB is found", RA.last_message(big) == "the early words")
