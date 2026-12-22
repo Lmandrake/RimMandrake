@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1797918356.040985,
+ "last_act_at": 1797927857.7294488,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -141,15 +141,12 @@
   }
  },
  "owner_holds": {},
- "rev": 1276,
+ "rev": 1281,
  "schema": 1,
- "sent_at": 1797918936.433286,
- "sent_at_utc": "2026-12-22T05:55:36Z",
+ "sent_at": 1797927938.095745,
+ "sent_at_utc": "2026-12-22T08:25:38Z",
  "settings": {
   "account_plan.accounts": {
-   "agy": {
-    "kind": "meter"
-   },
    "codex": {
     "kind": "meter"
    },
@@ -169,11 +166,7 @@
   },
   "account_plan.holds": [],
   "account_plan.ledger_item": "RIMMANDRAKE_DESIGN_ACCOUNT_PLAN_ONE_FILE_COMMANDED_IN_ONE_LINE",
-  "account_plan.machines": {
-   "stevedesktop": {
-    "ssh": "stevedesktop-wsl"
-   }
-  },
+  "account_plan.machines": {},
   "account_plan.numbers.account_end.burn_min_span_min": 10.0,
   "account_plan.numbers.account_end.burn_window_min": 45.0,
   "account_plan.numbers.account_end.clear_pct": 5.0,
@@ -215,194 +208,33 @@
   },
   "account_plan.numbers.switch_cost_pts": 3.0,
   "account_plan.pins": [],
-  "account_plan.requests": [
-   {
-    "at": "2026-12-01T13:55:26-08:00",
-    "ends": "2026-12-02T13:55:26-08:00",
-    "now": false,
-    "to": "steven",
-    "why": "I need you to switch to Steven's account RIGHT NOW"
-   },
-   {
-    "at": "2026-12-02T12:02:35-08:00",
-    "ends": "2026-12-02T13:02:35-08:00",
-    "now": true,
-    "to": "system",
-    "why": "Once the system account restores (it does this first), we can switch to it and then all holds are off."
-   },
-   {
-    "at": "2026-12-02T12:21:29-08:00",
-    "ends": "2026-12-02T13:21:29-08:00",
-    "now": true,
-    "to": "system",
-    "why": "Once the system account restores (it does this first), we can switch to it and then all holds are off."
-   },
-   {
-    "at": "2026-12-06T13:34:03-08:00",
-    "ends": "2026-12-06T14:34:03-08:00",
-    "now": true,
-    "to": "steven",
-    "why": "It's time to do the account transfer, you're about to perish!"
-   },
-   {
-    "at": "2026-12-09T12:33:00-08:00",
-    "ends": "2026-12-09T13:33:00-08:00",
-    "now": true,
-    "to": "system",
-    "why": "no reason given"
-   }
-  ],
-  "account_plan.rev": 58,
+  "account_plan.requests": [],
+  "account_plan.rev": 63,
   "account_plan.steps": [
    {
-    "ends": "2026-11-27T16:00:00-08:00",
-    "ends_at_reset_of": "steven",
-    "from": "2026-11-20T16:45:00-08:00",
-    "leave": 1,
-    "name": "SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20.lukas",
-    "use": "lukas",
-    "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
-   },
-   {
-    "leave": 1,
-    "name": "lukas",
-    "use": "lukas",
-    "why": "from switching_plan.json (standing)"
-   },
-   {
-    "ends_at_reset_of": "steven",
-    "from": "2026-12-15T13:57:49-08:00",
-    "leave": 15,
-    "name": "steven.T42",
-    "use": "steven"
-   },
-   {
-    "ends_at_reset_of": "steven",
-    "from": "2026-12-11T20:20:29-08:00",
-    "leave": 1,
-    "name": "steven.T34",
-    "use": "steven"
-   },
-   {
-    "ends_at_reset_of": "steven",
-    "from": "2026-12-08T06:15:08-08:00",
-    "leave": 5,
-    "name": "steven.T30",
-    "use": "steven"
-   },
-   {
-    "ends": "2026-12-07T00:00:00-08:00",
-    "from": "2026-12-05T22:30:14-08:00",
     "leave": 52,
-    "name": "steven.T24",
-    "use": "steven"
-   },
-   {
-    "ends": "2026-11-27T16:00:00-08:00",
-    "ends_at_reset_of": "steven",
-    "from": "2026-11-20T16:45:00-08:00",
-    "leave": 5,
-    "name": "SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20.steven",
-    "use": "steven",
-    "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
-   },
-   {
-    "ends": "2026-12-24T00:00",
-    "from": "2026-12-23T14:00",
-    "leave": 1,
-    "name": "steven_gift_burn",
-    "use": "steven"
-   },
-   {
-    "leave": 52.0,
     "name": "steven",
-    "schedule": "Mon 00:00=52 hold; Tue 06:00=30 hold; Wed 06:00=20 hold; Wed 13:00=10 hold",
     "use": "steven",
-    "when": "hours_since_reset <= 48 or hours_to_reset <= 62",
-    "why": "from switching_plan.json (standing)"
-   },
-   {
-    "ends": "2026-12-01T23:59:00-08:00",
-    "from": "2026-12-01T11:34:58-08:00",
-    "leave": 3,
-    "name": "system.T10",
-    "use": "system"
-   },
-   {
-    "ends_at_reset_of": "system",
-    "from": "2026-11-26T20:16:17-08:00",
-    "leave": 5,
-    "name": "system.T4",
-    "use": "system"
-   },
-   {
-    "ends": "2026-11-27T16:00:00-08:00",
-    "ends_at_reset_of": "steven",
-    "from": "2026-11-20T16:45:00-08:00",
-    "leave": 3,
-    "name": "SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20.system",
-    "use": "system",
-    "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
+    "when": "hours_since_reset <= 48",
+    "why": "the standing rule of the first plan (the owner's order of 2026-10-28)"
    },
    {
     "leave": 1,
     "name": "system",
     "use": "system",
-    "why": "from switching_plan.json (standing)"
+    "why": "the standing rule of the first plan (the owner's order of 2026-10-28)"
    },
    {
-    "ends_at_reset_of": "codex",
-    "from": "2026-12-16T00:30:39-08:00",
-    "leave": 10,
-    "name": "codex.T46",
-    "use": "codex"
+    "leave": 1,
+    "name": "lukas",
+    "use": "lukas",
+    "why": "the standing rule of the first plan (the owner's order of 2026-10-28)"
    },
    {
-    "ends": "2026-12-16T02:21:36-08:00",
-    "from": "2026-12-16T00:21:36-08:00",
-    "leave": 16,
-    "name": "codex.T45",
-    "use": "codex"
-   },
-   {
-    "ends": "2026-12-02T12:30:00-08:00",
-    "from": "2026-12-02T01:15:05-08:00",
-    "leave": 45,
-    "name": "codex.T12",
-    "use": "codex"
-   },
-   {
-    "leave": 20,
+    "leave": 25,
     "name": "codex",
     "use": "codex",
     "why": "owner 2026-11-24: 'preserve 25% for personal use unless otherwise instructed'"
-   },
-   {
-    "ends": "2026-12-16T15:00:00-08:00",
-    "from": "2026-12-15T14:34:18-08:00",
-    "leave": 30,
-    "name": "agy.T44",
-    "use": "agy"
-   },
-   {
-    "ends": "2026-12-16T15:00:00-08:00",
-    "from": "2026-12-15T13:57:58-08:00",
-    "leave": 40,
-    "name": "agy.T43",
-    "use": "agy"
-   },
-   {
-    "ends_at_reset_of": "agy",
-    "from": "2026-12-07T17:53:00-08:00",
-    "leave": 0,
-    "name": "agy.T28",
-    "use": "agy"
-   },
-   {
-    "leave": 90.0,
-    "name": "agy",
-    "schedule": "Sat 17:30=90 hold; Sat 17:00=0 ramp",
-    "use": "agy"
    }
   ],
   "context.checkpoint_resume_max_tokens": 350000,
