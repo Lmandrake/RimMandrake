@@ -3543,19 +3543,27 @@ def t_a_switch_is_recorded_only_after_its_login_is_read_back():
         out = push(pm, rb(nxt) if rb else None)
         rec = AP.read_json(AP.plan_dir() / "machine.box2.json", {}).get("switch") or {}
         line = (out["box2"].get("switch") or "")
+        rec_line = rec.get("line") or ""
         said = "switched to %s" % nxt
         if want == "login":
-            good = nxt and said in line and rec.get("login") == nxt and rec.get("ok") is True
+            phrases = (said,)
+            good = nxt and rec.get("login") == nxt and rec.get("ok") is True
         elif want == "route":
-            good = (nxt and said not in line and "route set to %s" % nxt in line and "login stays steven" in line
+            phrases = ("route set to %s" % nxt, "login stays steven")
+            good = (nxt and said not in line and said not in rec_line
                     and rec.get("login") == "steven" and rec.get("ok") is True)
         elif want == "unread":
-            good = nxt and said not in line and "NOT READ BACK" in line and rec.get("login") is None
+            phrases = ("NOT READ BACK",)
+            good = nxt and said not in line and said not in rec_line and rec.get("login") is None
         else:
-            good = nxt and said not in line and "did not take" in line and rec.get("ok") is False
+            phrases = ("did not take",)
+            good = (nxt and said not in line and said not in rec_line
+                    and rec.get("login") == "steven" and rec.get("ok") is False)
+        good = good and all(p in line and p in rec_line for p in phrases)
         check(n + ": " + case, bool(good), (line, rec, probe["box2"].get("switch")))
         status = "\n".join(AP.machine_lines(pm, NOW + 60))
-        check(n + ": the status line of " + case + " says what was read back", (said in status) == (want == "login"),
+        check(n + ": the status line of " + case + " says what was read back",
+              (said in status) == (want == "login") and all(p in status for p in phrases),
               status)
 
 
