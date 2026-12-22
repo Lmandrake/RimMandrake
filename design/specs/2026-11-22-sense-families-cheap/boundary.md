@@ -95,6 +95,12 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
   its point carries `na` with the cause: no target flag rises on it (`andon`), an alarm target on it reads clear
   (`target_state`), and the digest row says "target not applicable" with the cause, so nothing escalates. A setting
   that cannot be read leaves the target applicable and says why on the reading. Guard: the same selftest.
+- **the-bridge-hours-count-every-door.** `process.bridge_h_24h` and `process.bridge_h_7d` are the hours in which at least
+  one game of this machine was held, from the hold history beside each game's driver lock (`bridge_hours.py`), never from
+  the ledger's `bridge` events, which `game_lock.py claim` and `run` do not write. A history that does not cover the
+  window reads UNMEASURED with the game's name, never a low count. Why: on 2026-12-22 the ledger gave 20 h for a week in
+  which the histories gave 109 h, and BRIDGE_LANE_LOW stood 72 h on it. Guard:
+  `src/RimMandrake/Utils/selftest_bridge_hours.py` and `src/RimMandrake/Utils/selftest_ops_watch_process_one_ledger.py`.
 - **few-old-progress-names-are-restatted.** A pass stats every new name in a progress folder and at most
   `PROGRESS_RESTAT` old ones; a rewrite in place under an old name is still seen once the cursor reaches it.
 - **codex-skips-day-folders-past-the-lookback.** `readings(newer_than=…)` stats no rollout in a day folder older than

@@ -505,6 +505,16 @@ def t_the_share_target_waits_while_no_mod_may_run():
           _probe_share_cases(other_failed, ("no mods:", "unread:")))
 
 
+def t_the_bridge_hours_count_every_door():
+    """Incident ops_watch-20261222081547: the hours come from the games' hold histories, not the ledger."""
+    for guard, end in (("selftest_bridge_hours.py", "selftest_bridge_hours: OK"),
+                       ("selftest_ops_watch_process_one_ledger.py", "0 failed")):
+        r = subprocess.run([sys.executable, str(HERE / guard)], capture_output=True, text=True, timeout=600)   # hang guard
+        last = (r.stdout.strip().splitlines() or [""])[-1]
+        check("the-bridge-hours-count-every-door: %s passes" % guard, r.returncode == 0 and last == end,
+              "rc=%s %s %s" % (r.returncode, r.stdout[-600:], r.stderr[-300:]))
+
+
 def main():
     for t in (t_a_family_left_unread_raises_the_blind_alarm,
               t_a_blind_familys_points_say_why,
@@ -519,7 +529,8 @@ def main():
               t_an_unreadable_series_is_not_blind,
               t_a_failed_series_read_is_retried_never_an_alarm,
               t_the_share_counts_chosen_commits,
-              t_the_share_target_waits_while_no_mod_may_run):
+              t_the_share_target_waits_while_no_mod_may_run,
+              t_the_bridge_hours_count_every_door):
         try:
             t()
         except (Exception, SystemExit) as e:  # noqa: BLE001  a test that raises is a red, named

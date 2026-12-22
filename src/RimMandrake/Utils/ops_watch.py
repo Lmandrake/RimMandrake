@@ -3483,17 +3483,16 @@ def c_process(now, rules, ctx):
         if n_mods == 0:
             pt["na"] = "mod_pipeline.mods_at_once is 0: no mod may run, so the share cannot move"
         out["process." + key] = pt
-    try:  # the live lane's occupancy (FOUNDRY_THROUGHPUT_MEASURE_V2_GAP); a ledger that will not read must not cost the shares above
+    try:  # the live lane's occupancy (FOUNDRY_THROUGHPUT_MEASURE_V2_GAP); a history that will not read must not cost the shares above
         import bridge_hours as BH
-        evs = ctx.get("events")     # the ledger this pass's flow family read: one reader a pass (c_flow)
-        if evs is None:
-            import ops_ledger as pc
-            evs = pc._model().read_clone(str(data_clone() / "infrastructure" / "state" / "ledger" / "events.jsonl"))
-        for key, span in (("bridge_h_24h", DAY), ("bridge_h_7d", 7 * DAY)):
-            out["process." + key] = M(BH.held_hours(evs, now, span), "hours the bridge lock was held (each hold cut at 6 h)")
+        rows, unread = BH.lock_histories(now, 7 * DAY)
     except Exception as e:  # noqa: BLE001
-        for key in ("bridge_h_24h", "bridge_h_7d"):
-            out["process." + key] = U("ledger: %s: %s" % (type(e).__name__, str(e)))
+        rows, unread = {}, "%s: %s" % (type(e).__name__, e)
+    for key, span in (("bridge_h_24h", DAY), ("bridge_h_7d", 7 * DAY)):
+        out["process." + key] = U("hold history: " + unread) if unread else M(
+            BH.held_hours(rows.values(), now, span),
+            "hours at least one game of this machine was held (each hold cut at 6 h)",
+            by_game={g: BH.held_hours([r], now, span) for g, r in sorted(rows.items())})
     return out
 
 
