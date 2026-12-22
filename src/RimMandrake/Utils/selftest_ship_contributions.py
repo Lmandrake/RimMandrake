@@ -135,7 +135,7 @@ def main():
         ("exempt with a bare quote mark", set_defs(real, "Webwork", []).replace(
             "| Webwork | **the traction lance**", '| Webwork | EXEMPT: no "ship" part yet', 1), "cites no owner ruling"),
         ("exempt borrowing the gift's owner date", real.replace(
-            "| Blue Desert | **the cold hold**", "| Blue Desert | EXEMPT for now, no ship part yet", 1),
+            "| The Contagion | **the ship-mounted cloud repulsor**", "| The Contagion | EXEMPT for now, no ship part yet", 1),
             "cites no owner ruling"),
         ("joined rows", real.replace("|\n| The Forge", "|| The Forge", 1), "malformed table line"),
     ]
