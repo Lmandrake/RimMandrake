@@ -139,7 +139,7 @@ def _defs_in(subdir):
 
 
 _BY_DIR = dict((d, _defs_in(d)) for d in (
-    "BiomeDefs", "GameConditionDefs", "HediffDefs", "PawnRenderTreeDefs", "ResearchProjectDefs", "SoundDefs",
+    "BiomeDefs", "GameConditionDefs", "HediffDefs", "PawnRenderTreeDefs", "SoundDefs",
     "TerrainDefs", "ThingDefs_Buildings", "ThingDefs_Items", "ThingDefs_Plants", "ThingDefs_Races", "WeatherDefs"))
 
 
