@@ -263,7 +263,6 @@ with tempfile.TemporaryDirectory() as tmp:
     d.write_text(json.dumps({"savedBy": "x", "writeCount": 1, "decisions": {}}), encoding="utf-8")
     dv2 = UTILS / "art/decisions_v2.py"
     check(run(dv2, d, "--returned", *BARE, "--apply").returncode != 0, "decisions_v2 --returned refuses a bare reason")
-    check(run(dv2, d, "--accept-looks", *WRONG, "--apply").returncode != 0, "decisions_v2 --accept-looks refuses another ruling")
     check(run(dv2, d, "--returned", *RIGHT, "--apply").returncode == 0 and CA.RULING in d.read_text(encoding="utf-8"), "decisions_v2 --returned takes the Conductor's instruction")
     snapshot = Path(tmp) / "snapshot.json"
     snapshot.write_text(json.dumps({"rows": {"r1": {
@@ -271,6 +270,10 @@ with tempfile.TemporaryDirectory() as tmp:
     }}}), encoding="utf-8")
     looks = Path(tmp) / "looks.json"
     looks.write_text(json.dumps({"snapshot": str(snapshot), "decisions": {}}), encoding="utf-8")
+    for flags, reason in ((BARE, "a bare reason"), (WRONG, "another ruling")):
+        refused = run(dv2, looks, "--accept-looks", *flags, "--apply")
+        check(refused.returncode != 0 and json.loads(looks.read_text(encoding="utf-8"))["decisions"] == {},
+              "decisions_v2 --accept-looks refuses %s without changing decisions" % reason)
     rc = run(dv2, looks, "--accept-looks", *RIGHT, "--apply").returncode
     accepted = json.loads(looks.read_text(encoding="utf-8"))["decisions"].get("r1", {})
     check(rc == 0 and accepted.get("decision") == "A"
