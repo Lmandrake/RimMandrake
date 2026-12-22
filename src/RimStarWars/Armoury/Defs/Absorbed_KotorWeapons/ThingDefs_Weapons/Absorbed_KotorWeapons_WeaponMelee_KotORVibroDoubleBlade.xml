@@ -120,7 +120,7 @@
     <graphicData>
       <texPath>vibrodoubleblade_sith</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>4</drawSize>
+      <drawSize>2</drawSize>
     </graphicData>
     <equippedAngleOffset>-30</equippedAngleOffset>
     <techLevel>Spacer</techLevel>
@@ -213,7 +213,7 @@
     <graphicData>
       <texPath>vibrodoubleblade_zabrak</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>4</drawSize>
+      <drawSize>2</drawSize>
     </graphicData>
     <equippedAngleOffset>-30</equippedAngleOffset>
     <techLevel>Spacer</techLevel>
@@ -377,7 +377,7 @@
     <graphicData>
       <texPath>vibrodoubleblade_yusanis</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>4</drawSize>
+      <drawSize>2</drawSize>
     </graphicData>
     <equippedAngleOffset>-30</equippedAngleOffset>
     <techLevel>Spacer</techLevel>

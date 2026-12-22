@@ -207,7 +207,7 @@
     <graphicData>
       <texPath>kotorsonrifle_argazdan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>35</equippedAngleOffset>
     <soundInteract>kotorsound_select_carbine</soundInteract>
@@ -284,7 +284,7 @@
     <graphicData>
       <texPath>kotorsonrifle_bothan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>35</equippedAngleOffset>
     <soundInteract>kotorsound_select_carbine</soundInteract>
@@ -363,7 +363,7 @@
     <graphicData>
       <texPath>kotorsonrifle_arkanian</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>35</equippedAngleOffset>
     <soundInteract>kotorsound_select_carbine</soundInteract>
@@ -441,7 +441,7 @@
     <graphicData>
       <texPath>kotorsoncarbine_nagai</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>35</equippedAngleOffset>
     <soundInteract>kotorsound_select_carbine</soundInteract>

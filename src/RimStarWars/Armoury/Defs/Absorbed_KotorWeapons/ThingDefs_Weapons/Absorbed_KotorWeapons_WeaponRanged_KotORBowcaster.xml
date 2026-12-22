@@ -126,7 +126,7 @@
     <graphicData>
       <texPath>kotorbowcaster_war</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.2</drawSize>
+      <drawSize>1.1</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_bowcaster</soundInteract>
@@ -212,7 +212,7 @@
     <graphicData>
       <texPath>kotorbowcaster_chuundar</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.2</drawSize>
+      <drawSize>1.1</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_bowcaster</soundInteract>
@@ -439,7 +439,7 @@
     <graphicData>
       <texPath>kotorbowcaster_zaalbar</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.2</drawSize>
+      <drawSize>1.1</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_bowcaster</soundInteract>

@@ -117,7 +117,7 @@
     <graphicData>
       <texPath>kotorpistol_republic</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_pistol</soundInteract>
     <statBases>
@@ -199,7 +199,7 @@
     <graphicData>
       <texPath>kotorpistol_mandalorian</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_pistol</soundInteract>
     <statBases>
@@ -284,7 +284,7 @@
     <graphicData>
       <texPath>kotorpistol_genoharadan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_pistol</soundInteract>
     <statBases>
@@ -496,7 +496,7 @@
     <graphicData>
       <texPath>kotorpistol_micropulse</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_pistol</soundInteract>
     <statBases>
@@ -570,7 +570,7 @@
     <graphicData>
       <texPath>kotorpistol_onasi</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_pistol</soundInteract>
     <statBases>
@@ -655,7 +655,7 @@
     <graphicData>
       <texPath>kotorpistol_bendak</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_pistol</soundInteract>
     <statBases>

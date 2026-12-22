@@ -116,7 +116,7 @@
     <graphicData>
       <texPath>kotorcarbine_sith</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_carbine</soundInteract>
     <statBases>
@@ -205,7 +205,7 @@
     <graphicData>
       <texPath>kotorcarbine_cinnigar</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_carbine</soundInteract>
     <statBases>
@@ -285,7 +285,7 @@
     <graphicData>
       <texPath>kotorcarbine_repcom</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_carbine</soundInteract>
     <statBases>
@@ -502,7 +502,7 @@
     <graphicData>
       <texPath>kotorcarbine_hogra</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_carbine</soundInteract>
     <statBases>
@@ -573,7 +573,7 @@
     <graphicData>
       <texPath>kotorcarbine_kalta</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_carbine</soundInteract>
     <statBases>

@@ -132,7 +132,7 @@
     <graphicData>
       <texPath>kotorslugrifle_cinnagar</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.2</drawSize>
+      <drawSize>1.1</drawSize>
     </graphicData>
     <equippedAngleOffset>41</equippedAngleOffset>
     <soundInteract>kotorsound_select_slug</soundInteract>
@@ -209,7 +209,7 @@
     <graphicData>
       <texPath>kotorslugrifle_kaleesh</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.7</drawSize>
+      <drawSize>1.35</drawSize>
     </graphicData>
     <equippedAngleOffset>41</equippedAngleOffset>
     <soundInteract>kotorsound_select_slug</soundInteract>
@@ -370,7 +370,7 @@
     <graphicData>
       <texPath>Sovereign_TuskenCycler</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>3</drawSize>
+      <drawSize>1.5</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_slug</soundInteract>
@@ -460,7 +460,7 @@
     <graphicData>
       <texPath>kotorslugrifle_verpine</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.2</drawSize>
+      <drawSize>1.1</drawSize>
     </graphicData>
     <equippedAngleOffset>41</equippedAngleOffset>
     <soundInteract>kotorsound_select_slug</soundInteract>

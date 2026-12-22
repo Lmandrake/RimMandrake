@@ -111,7 +111,7 @@
     <graphicData>
       <texPath>kotormicrorepeater_narshaddaa</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_slug</soundInteract>
     <statBases>
@@ -194,7 +194,7 @@
     <graphicData>
       <texPath>kotormicrorepeater_mando</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_slug</soundInteract>
     <statBases>
@@ -275,7 +275,7 @@
     <graphicData>
       <texPath>kotormicrorepeater_trandoshan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_slug</soundInteract>
     <statBases>
@@ -343,7 +343,7 @@
     <graphicData>
       <texPath>kotormicrorepeater_mira</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_slug</soundInteract>
     <statBases>

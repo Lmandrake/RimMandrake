@@ -186,7 +186,7 @@
     <graphicData>
       <texPath>kotorhvypistol_mando</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_hvypistol</soundInteract>
     <statBases>
@@ -270,7 +270,7 @@
     <graphicData>
       <texPath>kotorhvypistol_zabrak</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_hvypistol</soundInteract>
     <statBases>
@@ -347,7 +347,7 @@
     <graphicData>
       <texPath>kotorhvypistol_zabraktystel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_hvypistol</soundInteract>
     <statBases>
@@ -426,7 +426,7 @@
     <graphicData>
       <texPath>kotorhvypistol_cassus</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_hvypistol</soundInteract>
     <statBases>
@@ -497,7 +497,7 @@
     <graphicData>
       <texPath>kotorhvypistol_nadd</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_hvypistol</soundInteract>
     <statBases>

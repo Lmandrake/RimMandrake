@@ -129,7 +129,7 @@
     <graphicData>
       <texPath>kotorhvyrepeater_mando</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_hvyrep</soundInteract>
@@ -330,7 +330,7 @@
     <graphicData>
       <texPath>kotorhvyrepeater_baragwin</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_hvyrep</soundInteract>
@@ -412,7 +412,7 @@
     <graphicData>
       <texPath>kotorhvyrepeater_ordo</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_hvyrep</soundInteract>

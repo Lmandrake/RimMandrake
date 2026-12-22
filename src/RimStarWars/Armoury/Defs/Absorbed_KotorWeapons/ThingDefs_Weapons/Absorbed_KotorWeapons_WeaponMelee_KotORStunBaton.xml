@@ -124,7 +124,7 @@
       <texPath>stunbaton_vulkar</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>TransparentPostLight</shaderType>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>-65</equippedAngleOffset>
     <techLevel>Spacer</techLevel>
@@ -217,7 +217,7 @@
       <texPath>stunbaton_gand</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>TransparentPostLight</shaderType>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>-65</equippedAngleOffset>
     <techLevel>Spacer</techLevel>
@@ -298,7 +298,7 @@
       <texPath>stunbaton_bothan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>TransparentPostLight</shaderType>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>-65</equippedAngleOffset>
     <techLevel>Spacer</techLevel>
@@ -390,7 +390,7 @@
       <texPath>stunbaton_rakatan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>TransparentPostLight</shaderType>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>-65</equippedAngleOffset>
     <techLevel>Spacer</techLevel>

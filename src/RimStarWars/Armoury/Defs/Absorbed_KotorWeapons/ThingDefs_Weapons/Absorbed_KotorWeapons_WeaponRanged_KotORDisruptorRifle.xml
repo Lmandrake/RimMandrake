@@ -207,7 +207,7 @@
     <graphicData>
       <texPath>kotordisrifle_charric</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_dis</soundInteract>
     <statBases>
@@ -275,7 +275,7 @@
     <graphicData>
       <texPath>kotordisrifle_tenloss</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_dis</soundInteract>
     <statBases>
@@ -352,7 +352,7 @@
     <graphicData>
       <texPath>kotordisrifle_zabrak</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_dis</soundInteract>
     <statBases>
@@ -425,7 +425,7 @@
     <graphicData>
       <texPath>kotordisrifle_baragwin</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_dis</soundInteract>
     <statBases>
@@ -498,7 +498,7 @@
     <graphicData>
       <texPath>kotordisrifle_hk47</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_dis</soundInteract>
     <statBases>

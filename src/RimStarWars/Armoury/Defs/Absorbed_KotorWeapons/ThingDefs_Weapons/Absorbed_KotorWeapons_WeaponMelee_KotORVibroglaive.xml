@@ -119,7 +119,7 @@
     <graphicData>
       <texPath>vibroglaive_krath</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>3</drawSize>
+      <drawSize>1.5</drawSize>
     </graphicData>
     <equippedAngleOffset>-30</equippedAngleOffset>
     <techLevel>Spacer</techLevel>
@@ -213,7 +213,7 @@
     <graphicData>
       <texPath>vibroglaive_echani</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>3</drawSize>
+      <drawSize>1.5</drawSize>
     </graphicData>
     <equippedAngleOffset>-30</equippedAngleOffset>
     <techLevel>Spacer</techLevel>

@@ -112,7 +112,7 @@
     <graphicData>
       <texPath>kotorsonpistol_bothan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_pistol</soundInteract>
     <statBases>
@@ -192,7 +192,7 @@
     <graphicData>
       <texPath>kotorsonpistol_heavy</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_pistol</soundInteract>
     <statBases>
@@ -347,7 +347,7 @@
     <graphicData>
       <texPath>kotorsonpistol_dashade</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.6</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>kotorsound_select_pistol</soundInteract>
     <statBases>

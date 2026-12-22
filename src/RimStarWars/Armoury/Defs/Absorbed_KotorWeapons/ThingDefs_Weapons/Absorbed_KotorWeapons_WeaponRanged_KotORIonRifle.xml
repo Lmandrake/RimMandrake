@@ -202,7 +202,7 @@
     <graphicData>
       <texPath>kotorionrifle_bothan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_ion</soundInteract>
@@ -276,7 +276,7 @@
     <graphicData>
       <texPath>kotorionrifle_verpine</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_ion</soundInteract>
@@ -349,7 +349,7 @@
     <graphicData>
       <texPath>kotorionrifle_baragwin</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1</drawSize>
     </graphicData>
     <equippedAngleOffset>45</equippedAngleOffset>
     <soundInteract>kotorsound_select_ion</soundInteract>
