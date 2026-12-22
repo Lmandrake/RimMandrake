@@ -62,6 +62,11 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 
 - Every walk follows `~/hansolo/SOLOWALK.md` (board, station signs, `outbox/walk_plan.json`), fresh-read before he
   sees it.
+- A walk map has four regions (variations, builds, edge cases, nominal), and its stations are numbered region by
+  region from the upper left. Enforced by: `~/hansolo/harness/walk.py signs --check` (solowalk_v2).
+- His walk message carries `~/hansolo/harness/walk.py brief <run>` as it prints (what he decides, which stations to
+  look at), never a hand-written summary of the board. Enforcement: none, the message is the Conductor's own text;
+  the brief verb makes the right message one command.
 - Tools feed and water walk and test crews (`provision.py`); a hunger test opts out. Enforced by:
   `src/RimMandrake/Utils/selftest_provision.py`.
 - The user walks on ArchBig (C:) and ArchSmall (D:) only; walks come over from Steve1-3 by `walk_port.py`.

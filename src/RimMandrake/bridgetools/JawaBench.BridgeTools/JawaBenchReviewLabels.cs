@@ -44,6 +44,12 @@ namespace JawaBench.BridgeTools
         public string Text, Sub, Tag, SubRaw, SizeName;
         public Color Color;
         public GameFont Font;
+        // Format (op field 8, 'key=value;key=value'; every key optional, so an op without it draws as before):
+        // align = center (default, the old look) | left | right, for the title and the sub lines;
+        // bg = #rrggbb[aa] box fill; sub = #rrggbb sub-line colour; title = tiny|small|medium title font (else size).
+        public string FmtRaw;
+        public TextAnchor TitleAnchor = TextAnchor.UpperCenter, SubAnchor = TextAnchor.UpperCenter;
+        public Color? BgColor, SubTextColor;
         private readonly System.WeakReference<Game> _game = new System.WeakReference<Game>(null);
         public Game Game          // map uniqueIDs restart per game
         {
@@ -80,7 +86,8 @@ namespace JawaBench.BridgeTools
         {
             return l.X.ToString(CultureInfo.InvariantCulture) + "|" + l.Z.ToString(CultureInfo.InvariantCulture) + "|" +
                    l.Text + "|" + (l.SubRaw ?? "") + "|#" + ColorUtility.ToHtmlStringRGB(l.Color) + "|" +
-                   (l.SizeName ?? "medium") + "|" + (l.Tag ?? "");
+                   (l.SizeName ?? "medium") + "|" + (l.Tag ?? "") +
+                   (string.IsNullOrEmpty(l.FmtRaw) ? "" : "|" + l.FmtRaw);
         }
 
         /// <summary>Parse one add-op line onto a map. Returns null on success, else the refusal.</summary>
@@ -103,13 +110,63 @@ namespace JawaBench.BridgeTools
                 else if (sz != "medium") return "size must be tiny/small/medium";
             }
             string raw = f.Length > 3 ? f[3] : null;
-            Labels.Add(new JawaReviewLabel
+            var label = new JawaReviewLabel
             {
                 MapId = map.uniqueID, Game = Current.Game, X = x, Z = z, Text = f[2], SubRaw = raw,
                 Sub = raw == null ? null : raw.Replace("\\n", "\n"),
                 Color = col, Font = font, SizeName = sz,
                 Tag = f.Length > 6 && f[6].Length > 0 ? f[6] : (defaultTag ?? "")
-            });
+            };
+            if (f.Length > 7 && f[7].Trim().Length > 0)
+            {
+                string why = ApplyFormat(label, f[7].Trim());
+                if (why != null) return why;
+            }
+            Labels.Add(label);
+            return null;
+        }
+
+        /// <summary>Parse op field 8 ('key=value;...') onto a label. Returns null on success, else the refusal: an
+        /// unknown key or value is refused, never ignored, so a caller learns at once that its look did not take.</summary>
+        internal static string ApplyFormat(JawaReviewLabel l, string fmt)
+        {
+            foreach (string part in fmt.Split(';'))
+            {
+                string kv = part.Trim();
+                if (kv.Length == 0) continue;
+                int eq = kv.IndexOf('=');
+                if (eq <= 0) return "format '" + kv + "' is not key=value";
+                string k = kv.Substring(0, eq).Trim().ToLowerInvariant(), v = kv.Substring(eq + 1).Trim();
+                string vl = v.ToLowerInvariant();
+                if (k == "align")
+                {
+                    TextAnchor a;
+                    if (vl == "left") a = TextAnchor.UpperLeft;
+                    else if (vl == "center" || vl == "centre") a = TextAnchor.UpperCenter;
+                    else if (vl == "right") a = TextAnchor.UpperRight;
+                    else return "align must be left/center/right";
+                    l.TitleAnchor = l.SubAnchor = a;
+                }
+                else if (k == "bg")
+                {
+                    if (!ColorUtility.TryParseHtmlString(v, out Color c)) return "bad bg colour " + v;
+                    l.BgColor = c;
+                }
+                else if (k == "sub")
+                {
+                    if (!ColorUtility.TryParseHtmlString(v, out Color c)) return "bad sub colour " + v;
+                    l.SubTextColor = c;
+                }
+                else if (k == "title")
+                {
+                    if (vl == "tiny") l.Font = GameFont.Tiny;
+                    else if (vl == "small") l.Font = GameFont.Small;
+                    else if (vl == "medium") l.Font = GameFont.Medium;
+                    else return "title must be tiny/small/medium";
+                }
+                else return "unknown format key '" + k + "' (align, bg, sub, title)";
+            }
+            l.FmtRaw = fmt;
             return null;
         }
 
@@ -264,17 +321,22 @@ namespace JawaBench.BridgeTools
                     if (!string.IsNullOrEmpty(sub)) { Text.Font = GameFont.Small; s2 = Text.CalcSize(sub); }
                     float w = Mathf.Max(s1.x, s2.x) + 14f, hgt = s1.y + s2.y + 6f;
                     var r = new Rect(p.x - w / 2f, p.y - hgt / 2f, w, hgt);
-                    Widgets.DrawBoxSolid(r, Bg);
+                    Widgets.DrawBoxSolid(r, l.BgColor ?? Bg);
                     GUI.color = l.Color;
                     Widgets.DrawBox(r, 1);
-                    Text.Anchor = TextAnchor.UpperCenter;
+                    // A left or right anchor keeps 7 px off each border; centre keeps the old full-width rect, so a
+                    // centred sign wraps and draws exactly as before (a rect only CalcSize wide may wrap its last word).
+                    bool centred = l.TitleAnchor == TextAnchor.UpperCenter;
+                    var inner = centred ? new Rect(r.x, r.y, w, hgt) : new Rect(r.x + 7f, r.y, w - 7f, hgt);
+                    Text.Anchor = l.TitleAnchor;
                     Text.Font = l.Font;
-                    Widgets.Label(new Rect(r.x, r.y + 2f, w, s1.y + 2f), l.Text);
+                    Widgets.Label(new Rect(inner.x, r.y + 2f, inner.width, s1.y + 2f), l.Text);
                     if (s2.y > 0)
                     {
-                        GUI.color = SubColor;
+                        GUI.color = l.SubTextColor ?? SubColor;
                         Text.Font = GameFont.Small;
-                        Widgets.Label(new Rect(r.x, r.y + 2f + s1.y, w, s2.y + 2f), sub);
+                        Text.Anchor = l.SubAnchor;
+                        Widgets.Label(new Rect(inner.x, r.y + 2f + s1.y, inner.width, s2.y + 2f), sub);
                     }
                     GUI.color = Color.white;
                 }
@@ -301,8 +363,9 @@ namespace JawaBench.BridgeTools
             "jawa/review_label",
             Description = "DEV ONLY (human review maps). Floating text labels pinned to map cells, drawn every frame " +
                 "over the current map until cleared. action=add: ops is newline-separated label lines " +
-                "'x|z|text[|sub[|#rrggbb[|tiny,small,medium[|tag]]]]' (sub = a smaller second line; default colour " +
-                "#ffd27f, size medium). action=clear: removes the labels of the current map whose tag equals 'tag' (all " +
+                "'x|z|text[|sub[|#rrggbb[|tiny,small,medium[|tag[|format]]]]]]' (sub = a smaller second line; default colour " +
+                "#ffd27f, size medium; format = 'key=value;...' with align=left|center|right (default center), bg=#rrggbb[aa], " +
+                "sub=#rrggbb (sub-line colour), title=tiny|small|medium; an unknown key or value is refused). action=clear: removes the labels of the current map whose tag equals 'tag' (all " +
                 "of this map's labels when tag is empty). action=list: returns them. action=show/hide toggles drawing. " +
                 "Labels live in process memory only: NOT saved into the savegame, gone after a restart or a load (re-add " +
                 "them), EXCEPT that every SaveGame writes this map's labels to a sidecar " +
@@ -314,7 +377,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
             [ToolParameter(Description = "add | clear | list | show | hide")] string action = "list",
-            [ToolParameter(Description = "add: newline-separated 'x|z|text[|sub[|#rrggbb[|size[|tag]]]]'")] string ops = null,
+            [ToolParameter(Description = "add: newline-separated 'x|z|text[|sub[|#rrggbb[|size[|tag[|format]]]]]]'")] string ops = null,
             [ToolParameter(Description = "clear: only labels with this tag (empty = all on this map); add: default tag for ops without one")] string tag = null,
             [ToolParameter(Description = "save_sidecar / load_sidecar: the save name (no .rws) whose sign sidecar to write from / read onto this map")] string saveName = null)
         {
@@ -383,7 +446,7 @@ namespace JawaBench.BridgeTools
                     added, removed, refused,
                     count = mine.Count,
                     draws = JawaBenchReviewLabelDrawer.Draws,
-                    labels = act == "list" ? mine.Select(l => new { x = l.X, z = l.Z, text = l.Text, sub = l.Sub, tag = l.Tag }).ToList() : null,
+                    labels = act == "list" ? mine.Select(l => new { x = l.X, z = l.Z, text = l.Text, sub = l.Sub, tag = l.Tag, format = l.FmtRaw }).ToList() : null,
                     ticksGame = TicksGameSafe()
                 };
             }, cancellationToken);
