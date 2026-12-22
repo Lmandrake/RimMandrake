@@ -8,7 +8,7 @@ Code: `src/RimMandrake/rimflow/codex_art_only.py` (the one decision of what coun
 `src/RimMandrake/Utils/picture_judge.py` (the door for a question about pictures). Callers of the door: `canon_check.py`,
 `art_eval/runner.py`, `art_eval/race.py`, `art/people_art_rounds.py`. Tests:
 `src/RimMandrake/rimflow/selftest_codex_art_only.py` (with its mutants) and `src/RimMandrake/Utils/selftest_picture_judge.py`,
-whose checks carry the promise names below. No test asks a live model.
+each `t_` function one promise by name. No test asks a live model.
 
 ## ACCEPTS
 
