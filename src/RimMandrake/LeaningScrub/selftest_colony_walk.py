@@ -415,7 +415,7 @@ independent native frames, including the real economy packet checker.
         self.things={};self.growth={self.m['craft_tree']:1.,self.m['bank_tree']:1.}
         for key in ('craft_tree','bank_tree','claim_a','claim_b','twitcher','stove','hand_bench','electric_bench','turbine'):
             self.add(self.m[key],key,20,25,1,item=False)
-        for key,definition,count,at in [('fiber','RM_FuzzFiber',80,(8,30)),('wood','WoodLog',1,(18,32)),('cane',W.CANE,1,(17,32)),('rice','RawRice',150,(22,32)),('arm_item','RM_VisslerArm',1,(8,33))]:self.add(self.m[key],definition,*at,count)
+        for key,definition,count,at in [('fiber','RM_FuzzFiber',80,(8,30)),('wood','WoodLog',1,(18,32)),('cane',W.CANE,2,(17,32)),('rice','RawRice',150,(22,32)),('arm_item','RM_VisslerArm',1,(8,33))]:self.add(self.m[key],definition,*at,count)
         for identity,count,at in zip(self.m['expeditions'],(2,3,4),((57,16),(60,16),(62,16))):self.add(identity,'Steel',*at,count)
         self.positions.update(Muffalo102=(10,38),Muffalo103=(16,38))
         self.resources={}
@@ -560,6 +560,10 @@ class FullNativeProtocol(unittest.TestCase):
         self.assertEqual({'HaulToCell','RM_ExpeditionHaul','RM_ScratchOnSweetline','Harvest','Refuel','RM_SmotherVenomvine'},jobs)
         self.assertEqual(2,len([1 for tool,args in port.calls if tool=='reload' and args.endswith('_mid')]))
         self.assertEqual(1,len([1 for tool,args in port.calls if tool=='reload' and args.endswith('_baseline')]))
+        cane_refuels=[args['targetBId'] for tool,args in port.calls if tool=='jawa/ordered_job' and args.get('jobDef')=='Refuel' and args.get('targetBId')!=port.m['wood']]
+        self.assertEqual(4,len(cane_refuels))
+        self.assertEqual([port.m['cane'],port.m['cane']],[cane_refuels[0],cane_refuels[2]])
+        self.assertTrue(all(tid!=port.m['cane'] and tid.startswith(W.CANE) for tid in (cane_refuels[1],cane_refuels[3])),cane_refuels)
 
     def test_original_and_new_adversarial_worlds_are_refused(self):
         for fault in ('trip_never_returns','fuel_unpatched','reload_loses_pawn','colonist_downed','missing_rub','duplicate_bank','missing_craft','nothing_burned','expired_token','bad_start','bad_duration','no_wind','omitted_reload','lost_stove_fuel','lost_cooldown'):

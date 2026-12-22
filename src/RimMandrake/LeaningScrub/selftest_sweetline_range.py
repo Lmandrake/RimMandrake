@@ -283,6 +283,193 @@ class Sweetline(unittest.TestCase):
         for token in ('YieldNow(', 'Rand.Value','Rand.Range','Rand.Chance','SetFullness(','ForceSurface(','AddHediff('):self.assertNotIn(token,text)
         self.assertIn('"count",state.Count',text);self.assertIn('"Advance",null,"AdvanceAfter"',text)
 
+    @staticmethod
+    def _extract_cs_member(source, signature):
+        start = source.index(signature)
+        depth = 0
+        for i in range(source.index('{', start), len(source)):
+            depth += (source[i] == '{') - (source[i] == '}')
+            if depth == 0:
+                return source[start:i + 1]
+        raise AssertionError('incomplete C# member: ' + signature)
+
+    def test_detail_handles_unspawned_pawn_without_active_capture(self):
+        import os, subprocess, tempfile
+        from pathlib import Path
+        here = Path(self.M.__file__).parent
+        src = (here / 'Source/RM_SweetlineObservation.cs').read_text()
+        detail = self._extract_cs_member(src, 'static Dictionary<string,object> Detail(Thing t,Dictionary<string,Thing> all=null)')
+        harness = """#:property PublishAot=false
+#nullable disable
+using System;
+using System.Collections.Generic;
+using System.Linq;
+struct IntVec3 { public int x,z; public bool IsValid=>true; public bool InAllowedArea(Pawn p)=>true; }
+enum PathEndMode { Touch }
+enum Danger { Some }
+class ThingDef { public string defName="Muffalo"; }
+class LifeStage { public bool shearable=true; }
+class LifeStageAge { public float minAge=1f; }
+class BodyPartDef { public string defName="Torso"; }
+class BodyPartRecord { public int Index; public BodyPartDef def=new(); public int depth; }
+class BodyDef { public List<BodyPartRecord> AllParts=new(); }
+class RaceProps { public List<LifeStageAge> lifeStageAges=new(){new()}; public BodyDef body=new(); }
+class AgeTracker { public LifeStage CurLifeStage=new(); }
+class Roping { public bool IsRoped,IsRopedToSpot; public Thing RopedToHitchingSpot; }
+class HediffDef { public string defName="Cut"; public float minSeverity; }
+class Hediff { public HediffDef def=new(); public float Severity; public int ageTicks; public BodyPartRecord Part; public string LabelInBrackets=""; public string GetUniqueLoadID()=>"H1"; }
+class Hediff_Injury : Hediff { public bool IsPermanent()=>false; }
+class RM_HediffSweetlineHealing : Hediff {}
+class HediffSet { public List<Hediff> hediffs=new(); public bool PartIsMissing(BodyPartRecord p)=>false; }
+class ImmunityHandler { public float GetImmunity(HediffDef d)=>0f; }
+class HealthTracker { public HediffSet hediffSet=new(); public ImmunityHandler immunity=new(); }
+class Apparel : Thing { public ThingDef Stuff; }
+class ApparelTracker { public List<Apparel> WornApparel=new(); }
+class CompShearableProps { public float shearIntervalDays=10; public int woolAmount=50; public ThingDef woolDef=new(); }
+class CompShearable { public float Fullness; public CompShearableProps Props=new(); }
+class RM_CompSweetlineStation {}
+class Thing {
+    public string ThingID="Muffalo1"; public ThingDef def=new(); public IntVec3 PositionHeld,Position; public bool Spawned; public int stackCount=1;
+    public Map Map,MapHeld;
+    public virtual T TryGetComp<T>() where T:class => null;
+}
+class Pawn : Thing {
+    public RaceProps RaceProps=new(); public AgeTracker ageTracker=new(); public Roping roping;
+    public HealthTracker health=new(); public ApparelTracker apparel=new();
+    public bool CanReach(Thing t,PathEndMode m,Danger d){ if(!Spawned) throw new InvalidOperationException("unspawned CanReach"); return true; }
+}
+class PenState { public bool Enclosed; }
+class Pen { public Thing parent=new(); public PenState PenState=new(); }
+static class AnimalPenUtility { public static Pen GetCurrentPenOf(Pawn p,bool b)=>null; }
+static class PawnUtility { public static float BodyResourceGrowthSpeed(Pawn p)=>1f; }
+static class DefDatabase<T> { public static HediffDef GetNamed(string n)=>new(){defName=n}; }
+class RM_MapComponent_StallFormsObservation {
+    public Dictionary<string,string> Roles=new(){{"tree","Tree1"},{"disease_for_Muffalo1_Flu","Flu"}};
+    public Dictionary<string,Thing> Things()=>new(){{"Tree1",new Thing{ThingID="Tree1"}}};
+}
+class Map {
+    public RM_MapComponent_StallFormsObservation Obs=new();
+    public T GetComponent<T>() where T:class => Obs as T;
+}
+static class Find { public static Map CurrentMap; }
+static class Program {
+    static RM_MapComponent_StallFormsObservation Capture=>null;
+    static Dictionary<string,object> Tree(Thing t)=>null;
+    static object Cell(IntVec3 c)=>new[]{c.x,c.z};
+    static object Field(object o,string n)=>0;
+    static Dictionary<string,Dictionary<string,object>> Diseases(Pawn p)=>new();
+    // DETAIL
+    static void Main() {
+        var map=new Map(); Find.CurrentMap=map;
+        var p=new Pawn{ThingID="Muffalo1",Spawned=false,Map=null,MapHeld=map};
+        var row=Detail(p,new Dictionary<string,Thing>{{"Muffalo1",p},{"Tree1",new Thing{ThingID="Tree1"}}});
+        if(!Equals(row["id"],"Muffalo1")||!Equals(row["spawned"],false)) throw new Exception("unexpected detail row");
+    }
+}
+"""
+        with tempfile.TemporaryDirectory(prefix='sweet-obs-detail-') as tmp:
+            prog = Path(tmp) / 'Check.cs'
+            prog.write_text(harness.replace('// DETAIL', detail))
+            res = subprocess.run([str(Path.home() / '.dotnet/dotnet'), 'run', '--file', str(prog)],
+                                 cwd=tmp, capture_output=True, text=True,
+                                 env=dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT='1'))
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+    def test_harvested_mature_tree_keeps_shedding_even_before_first_wool_tick(self):
+        import os, subprocess, tempfile
+        from pathlib import Path
+        here = Path(self.M.__file__).parent
+        src = (here / 'Source/RM_SweetlineStation.cs').read_text()
+        mature = self._extract_cs_member(src, 'private bool Mature')
+        post_spawn = self._extract_cs_member(src, 'public override void PostSpawnSetup(bool respawningAfterLoad)')
+        tick_long = self._extract_cs_member(src, 'public override void CompTickLong()')
+        yield_add = self._extract_cs_member(src, 'public override IEnumerable<ThingDefCountClass> GetAdditionalHarvestYield()')
+        harness = """#:property PublishAot=false
+#nullable disable
+using System;
+using System.Collections.Generic;
+enum PlantLifeStage { Sowing, Growing, Mature }
+enum ThingPlaceMode { Near }
+class RulePackDef {}
+class ThingDef { public string label="felt"; }
+class ThingDefCountClass { public ThingDef thingDef; public int count; public ThingDefCountClass(ThingDef d,int c){thingDef=d;count=c;} }
+class IntVec3 {}
+class Map {}
+class Thing { public ThingDef def=new(); public IntVec3 Position=new(); public Map Map=new(); public bool Spawned=true; public int stackCount; }
+class Plant : Thing { public float Growth=1f; public PlantLifeStage LifeStage=>Growth>=1f?PlantLifeStage.Mature:PlantLifeStage.Growing; }
+class CompProperties {}
+class RM_CompProperties_SweetlineStation : CompProperties { public RulePackDef namer; public ThingDef woolThing=new(); public int woolCount=5; public float woolIntervalDays=5f; }
+class ThingComp { public Thing parent; public CompProperties props; public virtual void PostSpawnSetup(bool r){} public virtual void CompTickLong(){} public virtual IEnumerable<ThingDefCountClass> GetAdditionalHarvestYield()=>null; }
+static class GenDate { public const int TicksPerDay=60000; }
+class TickManager { public int TicksGame; }
+static class Find { public static TickManager TickManager=new(); }
+static class Rand { public static int Next=120000; public static int Range(int a,int b)=>Next; }
+static class NameGenerator { public static string GenerateName(RulePackDef r,Func<string,bool> ok)=>"TreeName"; }
+static class RM_SweetlineScratching { public static void Register(Thing t){} }
+static class RM_LeaningScrubSettings { public static bool sweetlineStationsEnabled=true; }
+static class RM_WindCalendar { public static bool On(bool b)=>b; }
+static class RM_CoatKernel { public static int Payout(float s,bool e,bool h)=>e&&h?(int)Math.Floor(s):0; }
+static class ThingMaker { public static Thing MakeThing(ThingDef d)=>new Thing{def=d}; }
+static class GenPlace { public static int Placed; public static bool TryPlaceThing(Thing t,IntVec3 c,Map m,ThingPlaceMode mode){ Placed+=t.stackCount; return true; } }
+class RM_CompSweetlineStation : ThingComp {
+    private string treeName; private int nextWoolTick=-1; private float feltStore; private bool everMature;
+    public RM_CompProperties_SweetlineStation Props=>(RM_CompProperties_SweetlineStation)props;
+    private static bool Enabled=>RM_WindCalendar.On(RM_LeaningScrubSettings.sweetlineStationsEnabled);
+    private bool NameTakenOnMap(string c)=>false;
+    // MATURE
+    // POST_SPAWN
+    // TICK_LONG
+    // YIELD_ADD
+}
+static class Program {
+    static void Main() {
+        // Case 1: mature tree spawns with nextWoolTick in future, harvested before nextWoolTick -> must still shed at nextWoolTick.
+        Find.TickManager.TicksGame=0; GenPlace.Placed=0; Rand.Next=120000;
+        var t1=new Plant{Growth=1f};
+        var c1=new RM_CompSweetlineStation{parent=t1,props=new RM_CompProperties_SweetlineStation()};
+        c1.PostSpawnSetup(false);
+        Find.TickManager.TicksGame=30000;
+        foreach(var _ in c1.GetAdditionalHarvestYield()){}
+        t1.Growth=0.05f;
+        Find.TickManager.TicksGame=120000;
+        c1.CompTickLong();
+        if(GenPlace.Placed!=5) throw new Exception("harvested freshly-spawned mature tree stopped shedding: placed="+GenPlace.Placed);
+
+        // Case 2: sapling matures before nextWoolTick, gets a CompTickLong while mature, then is harvested before nextWoolTick -> must shed.
+        Find.TickManager.TicksGame=0; GenPlace.Placed=0; Rand.Next=120000;
+        var t2=new Plant{Growth=0.2f};
+        var c2=new RM_CompSweetlineStation{parent=t2,props=new RM_CompProperties_SweetlineStation()};
+        c2.PostSpawnSetup(false);
+        t2.Growth=1f;
+        Find.TickManager.TicksGame=60000;
+        c2.CompTickLong();
+        t2.Growth=0.05f;
+        Find.TickManager.TicksGame=120000;
+        c2.CompTickLong();
+        if(GenPlace.Placed!=5) throw new Exception("tree matured between shed intervals lost everMature on harvest: placed="+GenPlace.Placed);
+
+        // Case 3: sapling that never matured does not shed.
+        Find.TickManager.TicksGame=0; GenPlace.Placed=0; Rand.Next=120000;
+        var t3=new Plant{Growth=0.5f};
+        var c3=new RM_CompSweetlineStation{parent=t3,props=new RM_CompProperties_SweetlineStation()};
+        c3.PostSpawnSetup(false);
+        Find.TickManager.TicksGame=120000;
+        c3.CompTickLong();
+        if(GenPlace.Placed!=0) throw new Exception("immature sapling shed wool: placed="+GenPlace.Placed);
+    }
+}
+"""
+        for marker, body in (('// MATURE', mature), ('// POST_SPAWN', post_spawn),
+                             ('// TICK_LONG', tick_long), ('// YIELD_ADD', yield_add)):
+            harness = harness.replace(marker, body)
+        with tempfile.TemporaryDirectory(prefix='sweet-station-shed-') as tmp:
+            prog = Path(tmp) / 'Check.cs'
+            prog.write_text(harness)
+            res = subprocess.run([str(Path.home() / '.dotnet/dotnet'), 'run', '--file', str(prog)],
+                                 cwd=tmp, capture_output=True, text=True,
+                                 env=dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT='1'))
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
 def main():
     result=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Sweetline))
     print('Sweetline native saved protocol worst=%d; limit=0; cases=%d'%(len(result.failures)+len(result.errors),result.testsRun),flush=True)

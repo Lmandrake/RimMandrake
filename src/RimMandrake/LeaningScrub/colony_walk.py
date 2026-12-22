@@ -361,7 +361,7 @@ class Walk:
         r['after']=sorted(r['after']);r['before']=sorted(r['before'])
         self.begin('post',['coat','bank','arms'])
         r['repeat_trip']=self.expedition(2)
-        before_cane=self.count(CANE)
+        before_cane=self.count(CANE);before_cane_ids={x['id'] for x in self.items(CANE)}
         self.power();felt=self.harvest('bank_tree');r['felt_harvested']+=felt
         r['bank_paid_after_reload']=self.resource('bank_tree','bank')['fraction']==0
         power_before=self.power();r['blankets']+=self.craft('electric_bench');power_after=self.power()
@@ -370,8 +370,7 @@ class Walk:
         self.phase('first immutable claim matures',lambda:self.count(CANE)>before_cane or not any(x['id']==self.m['claim_a'] for x in self.items()))
         require(not any(x['id']==self.m['claim_a'] for x in self.items()),'first claim did not really disappear')
         require(self.count(CANE)>before_cane,'claim disappearance did not produce actual cane')
-        new_ids={x['id'] for x in loaded['resources']['objects']}
-        produced=[x for x in self.items(CANE) if x['id'] not in new_ids]
+        produced=[x for x in self.items(CANE) if x['id'] not in before_cane_ids]
         require(produced,'no original newly-produced claim cane stack remains')
         self.fuel_item(produced[0]['id'],'cane from original matured claim')
         r['fuel_burned']+=self.cook('CookMealSimpleBulk')

@@ -43,6 +43,13 @@ namespace RimMandrake.LeaningScrub.SelfTest
                 Check(h >= 0f && h < 360f, $"bearing {b}: heading {h} outside [0,360)");
                 n++;
             }
+            // Sub-ULP south of due east: 90.0 - b is tiny negative, so 360.0 + (90.0 - b) must not round up to 360f.
+            foreach (float edge in new[] { 90.00001f, 90f + 1.5e-5f, 450.00001f, -269.99999f })
+            {
+                float h = RM_LeanKernel.HeadingFromSunBearing(edge);
+                Check(h >= 0f && h < 360f, $"bearing {edge}: heading {h} outside [0,360)");
+                n++;
+            }
             // Planet sweep: the side is the closer of east/west to the sun bearing; only the exact tie goes east by rule.
             for (int lat = -85; lat <= 85; lat += 5)
                 for (int lon = -180; lon < 180; lon += 5)

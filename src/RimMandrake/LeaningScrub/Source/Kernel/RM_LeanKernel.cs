@@ -79,7 +79,8 @@ namespace RimMandrake.LeaningScrub
         {
             double h = (90.0 - sunBearingDeg) % 360.0;
             if (h < 0) h += 360.0;
-            return (float)h;
+            float f = (float)h;
+            return f >= 360f ? 0f : f;
         }
 
         // The mirror decision for one mesh: true = flip the UVs.

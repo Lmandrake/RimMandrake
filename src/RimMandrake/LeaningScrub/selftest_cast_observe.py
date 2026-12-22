@@ -66,6 +66,44 @@ class Observe(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'did not close'):
             C.observe(Bridge(stuck_close=True).call, 'Animal1', 'driver', lambda *a: ROWS, limit=LIMIT)
 
+    def test_an_incomplete_trace_without_close_record_raises(self):
+        b = Bridge()
+        with patch.object(scene, 'CLOSE_RECORD_S', 0), patch.object(scene, 'POLL_S', 0):
+            with self.assertRaisesRegex(RuntimeError, 'closing scene trace record is unreadable'):
+                C.observe(b.call, 'Animal1', 'driver', lambda *a: [dict(rec='open')], limit=LIMIT)
+        self.assertEqual(len(b.did('jawa/session', 'close')), 1)
+
+    def test_an_advancing_multi_poll_run_resets_stall_timer_and_completes(self):
+        steps = iter([
+            ('running', 0),
+            ('running', 100),
+            ('running', 200),
+            ('running', 200),
+            ('closed', LIMIT),
+        ])
+
+        class AdvancingBridge(Bridge):
+            def call(self, tool, **args):
+                self.calls.append((tool, args))
+                if tool == 'jawa/session':
+                    if args['action'] == 'open':
+                        return dict(success=True, recordDir='dir', writerSession='writer')
+                    return dict(success=True, stage='closed')
+                if args['action'] in ('start', 'status'):
+                    stage, tick = next(steps, ('closed', LIMIT))
+                    return dict(success=True, stage=stage, why='limit', run='run', tick=tick, tickFrom=0)
+                return dict(success=True, stage='closed')
+
+        import itertools
+        clocks = itertools.count(0.0, 0.6)
+        b = AdvancingBridge()
+        with patch.object(scene, 'STALL_S', 1.0), patch.object(scene, 'POLL_S', 0), \
+             patch.object(C.time, 'monotonic', side_effect=lambda: next(clocks)):
+            got = C.observe(b.call, 'Animal1', 'driver', lambda *a: ROWS, limit=LIMIT)
+        self.assertEqual(got, (ROWS, 0, LIMIT))
+        self.assertEqual(len(b.did('jawa/run_until', 'cancel')), 0)
+        self.assertEqual(len(b.did('jawa/session', 'close')), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -31,6 +31,7 @@ class Program
                     Check(claim.Duration==duration&&claim.ScheduledDuration==scheduled,"full owed duration/schedule not clipped at clock end");
                     Check(claim.Due==raw+scheduled,"diagnostic retains the attempted full due");
                     if(!expected)Check(claim.Remaining(int.MaxValue)==int.MaxValue,"invalid overflow never becomes payable");
+                    if(offset==0)Check(claim.Remaining(int.MaxValue)==0&&claim.Remaining(int.MaxValue-1)==1,"final representable due stays payable at int.MaxValue");
                     int installed=0,consumed=0;
                     bool committed=RM_SmotherClaim.Commit(claim,false,c=>{installed++;Check(object.ReferenceEquals(c,claim),"commit installs the measured candidate without recomputation");},()=>consumed++);
                     Check(committed==expected&&installed==(expected?1:0)&&consumed==(expected?1:0),"rejected begin neither creates a claim nor consumes a blanket");
@@ -66,7 +67,8 @@ class Program
             var proof=RM_SmotherClaim.Begin(10,120f,1.0/1200.0);
             Check(proof.Duration==7200000 && proof.ScheduledDuration==6000 && proof.Due==6010,"proof scale preserves frozen uncompressed claim");
             Check(proof.Remaining(6009)==1 && proof.Remaining(6010)==0,"production due boundary uses schedule");
-            Check(RM_SmotherClaim.Begin(10,120f,0).ScheduledDuration==7200000,"invalid proof scale uses real clock");
+            foreach(double badScale in new[]{0.0,-1.0,double.NaN,double.PositiveInfinity,1.5})
+                Check(RM_SmotherClaim.Begin(10,120f,badScale).ScheduledDuration==7200000,"invalid proof scale "+badScale+" uses real clock");
             Check(!new RM_SmotherClaim{Start=1,Duration=60000,Due=1}.Valid,"inconsistent saved due rejected");
             Console.WriteLine("PASS economics worst="+worst+" limit=0.00001 cases="+cases+" (clock boundaries, reload, refused begins)"); return 0;
         }

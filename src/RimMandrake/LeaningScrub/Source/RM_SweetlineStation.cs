@@ -89,6 +89,7 @@ namespace RimMandrake.LeaningScrub
         {
             base.PostSpawnSetup(respawningAfterLoad);
             RM_SweetlineScratching.Register(parent);
+            _ = Mature;
             if (treeName == null && Props.namer != null)
             {
                 treeName = NameGenerator.GenerateName(Props.namer, n => !NameTakenOnMap(n));
@@ -121,6 +122,10 @@ namespace RimMandrake.LeaningScrub
         public override void CompTickLong()
         {
             base.CompTickLong();
+            if (parent.Spawned)
+            {
+                _ = Mature;
+            }
             if (!Enabled || !parent.Spawned || Props.woolThing == null)
             {
                 return;
@@ -158,6 +163,7 @@ namespace RimMandrake.LeaningScrub
         // than in PlantCollected so a failed harvest roll does not throw the store away.
         public override IEnumerable<ThingDefCountClass> GetAdditionalHarvestYield()
         {
+            _ = Mature;
             int pay = RM_CoatKernel.Payout(feltStore, Enabled, Props.woolThing != null);
             if (pay <= 0)
             {

@@ -75,13 +75,16 @@ namespace RimMandrake.LeaningScrub
      {"wool_def",coat.Props.woolDef?.defName},{"growth_speed",PawnUtility.BodyResourceGrowthSpeed(p)},{"shearable_stage",p.ageTracker.CurLifeStage.shearable}};
     row["adult_age"]=p.RaceProps.lifeStageAges.Last().minAge;row["roped"]=p.roping?.IsRoped==true;row["roped_to_spot"]=p.roping?.IsRopedToSpot==true;row["hitching_spot"]=p.roping?.RopedToHitchingSpot?.ThingID;
     var pen=AnimalPenUtility.GetCurrentPenOf(p,false);row["pen"]=pen==null?null:new Dictionary<string,object>{{"id",pen.parent.ThingID},{"enclosed",pen.PenState.Enclosed}};
-    var access=new List<object>();if(all==null)all=Capture.Things();
-    var selected=Capture?.Roles??p.Map.GetComponent<RM_MapComponent_StallFormsObservation>().Roles;
-    foreach(string role in new[]{"tree_for_"+p.ThingID,"tree"})if(selected.TryGetValue(role,out string id)&&all.TryGetValue(id,out Thing candidate)&&candidate.TryGetComp<RM_CompSweetlineStation>()!=null)
-     access.Add(new Dictionary<string,object>{{"tree",id},{"reachable",p.CanReach(candidate,PathEndMode.Touch,Danger.Some)},{"allowed",candidate.Position.InAllowedArea(p)}});
+    var access=new List<object>();
+    var obs=Capture??(p.Map??p.MapHeld??Find.CurrentMap)?.GetComponent<RM_MapComponent_StallFormsObservation>();
+    if(all==null)all=obs?.Things();
+    var selected=obs?.Roles;
+    if(selected!=null&&all!=null&&p.Spawned)
+     foreach(string role in new[]{"tree_for_"+p.ThingID,"tree"})if(selected.TryGetValue(role,out string id)&&all.TryGetValue(id,out Thing candidate)&&candidate.TryGetComp<RM_CompSweetlineStation>()!=null)
+      access.Add(new Dictionary<string,object>{{"tree",id},{"reachable",p.CanReach(candidate,PathEndMode.Touch,Danger.Some)},{"allowed",candidate.Position.InAllowedArea(p)}});
     row["tree_access"]=access.ToArray();
     var diseases=Diseases(p);row["diseases"]=diseases.Values.ToArray();var names=new HashSet<string>(diseases.Values.Select(d=>(string)d["def"]));
-    string conditionPrefix="disease_for_"+p.ThingID+"_";foreach(string role in selected.Keys)if(role.StartsWith(conditionPrefix))names.Add(role.Substring(conditionPrefix.Length));
+    string conditionPrefix="disease_for_"+p.ThingID+"_";if(selected!=null)foreach(string role in selected.Keys)if(role.StartsWith(conditionPrefix))names.Add(role.Substring(conditionPrefix.Length));
     row["immunity"]=names.ToDictionary(name=>name,name=>p.health.immunity.GetImmunity(DefDatabase<HediffDef>.GetNamed(name)));row["parts"]=p.RaceProps.body.AllParts.Select(part=>(object)new Dictionary<string,object>{{"index",part.Index},{"def",part.def.defName},{"depth",part.depth.ToString()},{"missing",p.health.hediffSet.PartIsMissing(part)}}).ToArray();
     row["health"]=p.health.hediffSet.hediffs.Select(h=>(object)new Dictionary<string,object>{{"id",h.GetUniqueLoadID()},{"def",h.def.defName},{"severity",h.Severity},{"age",h.ageTicks},{"part",h.Part?.Index},
       {"permanent",h is Hediff_Injury injury&&injury.IsPermanent()},{"healing",h is RM_HediffSweetlineHealing?new Dictionary<string,object>{{"remaining",Field(h,"remaining")},{"carry",Field(h,"pulseRemainder")},{"label",h.LabelInBrackets}}:null}}).ToArray();
