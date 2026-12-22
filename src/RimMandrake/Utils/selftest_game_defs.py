@@ -226,8 +226,10 @@ def t_every_tier_loads_cherry_picker():
             + list(MB.DLC_IDS)}
     flagged = sorted(n for n, t in MB.TIERS.items() if any(k.startswith("no_cherry") for k in t))
     check(not flagged, "every-tier-loads-cherry-picker: no tier carries no_cherry (%s)" % flagged)
-    pids = MB.resolve_tier("gimmesomeslack_walk", inst)[0]
-    check(MB.CHERRY in pids, "...the walk tier of Gimme Some Slack resolves with Cherry Picker")
+    bare = sorted(t for t in MB.TIERS if MB.CHERRY not in MB.resolve_tier(t, inst)[0])
+    check(not bare, "...every tier of modset_builder resolves with Cherry Picker (%d tiers; bare=%s)" % (len(MB.TIERS), bare[:5]))
+    check(MB.CHERRY in MB.resolve_tier("mods__mandrake_rm_gimmesomeslack", inst)[0],
+          "...and a mods__ tier built from its name resolves with Cherry Picker")
     MB.TIERS["_selftest_nc"] = {"why": "selftest", "want": [MB.BRIDGE], "dlc": True, "no_cherry": True}
     try:
         check(MB.CHERRY in MB.resolve_tier("_selftest_nc", inst)[0], "...a tier that still says no_cherry gets it anyway")

@@ -264,7 +264,8 @@ def t_a_fail_of_one_mod_leaves_the_other(tmp):
                         by="BENCH", why="selftest", advance_fn=boom, build_why=lambda r, m, s: None)
     check(first == ("his_walk", False, False) and second == ("his_walk", True, True)
           and res2.get(A, {}).get("ok") is False and "boom" in str(res2.get(A, {}).get("why"))
-          and M.load(root2, B)["stage"] == "his_walk",
+          and M.load(root2, B)["stage"] == "his_walk"
+          and res2.get(B, {}).get("ok") is True and os.path.exists(result_file(root2, B)),
           "a-fail-of-one-mod-leaves-the-other", {"first": first, "second": second, "res2": res2})
 
 
