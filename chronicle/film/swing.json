@@ -1,0 +1,1248 @@
+{
+ "summary": {
+  "sessions_with_him": 403,
+  "days_rated": 72,
+  "first_rated_day": "2026-10-02",
+  "last_rated_day": "2026-12-13",
+  "sessions_clear_frustration": 255,
+  "sessions_real_win": 307,
+  "sessions_both": 224,
+  "sessions_strong_despair": 20,
+  "sessions_celebrated_win": 10,
+  "days_both": 70,
+  "day_pairs_that_change_sign": 11
+ },
+ "peaks": [
+  {
+   "record": "2026-10-15-1939-5e86e9cb",
+   "began": "2026-10-15 12:39",
+   "despair": 2,
+   "joy": 3
+  },
+  {
+   "record": "2026-10-22-1436-5453bc27",
+   "began": "2026-10-22 07:36",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-10-23-0519-6e26ec97",
+   "began": "2026-10-22 22:19",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-10-29-1401-80595943",
+   "began": "2026-10-29 07:01",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-10-31-2137-4cc19c6f",
+   "began": "2026-10-31 14:37",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-11-05-0532-28bc6c79",
+   "began": "2026-11-04 21:32",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-11-06-0643-4d8425d6",
+   "began": "2026-11-05 22:43",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-11-06-2230-85f1dcd0",
+   "began": "2026-11-06 14:30",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-11-08-1614-b3adbfe1",
+   "began": "2026-11-08 08:14",
+   "despair": 2,
+   "joy": 3
+  },
+  {
+   "record": "2026-11-16-1421-3d862c7d",
+   "began": "2026-11-16 06:21",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-11-16-2016-3effef65",
+   "began": "2026-11-16 12:16",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-11-19-2220-5eb9f45b",
+   "began": "2026-11-19 14:20",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-11-20-1329-aab6064a",
+   "began": "2026-11-20 05:29",
+   "despair": 2,
+   "joy": 3
+  },
+  {
+   "record": "2026-11-21-0240-8c581a3a",
+   "began": "2026-11-20 18:40",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-11-22-1508-3907fdef",
+   "began": "2026-11-22 07:08",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-11-22-2355-5e50f2e0",
+   "began": "2026-11-22 15:55",
+   "despair": 2,
+   "joy": 3
+  },
+  {
+   "record": "2026-11-24-1924-f6e66ecb",
+   "began": "2026-11-24 11:24",
+   "despair": 2,
+   "joy": 3
+  },
+  {
+   "record": "2026-11-24-2232-51220ea6",
+   "began": "2026-11-24 14:32",
+   "despair": 2,
+   "joy": 3
+  },
+  {
+   "record": "2026-11-25-0056-6f26a88c",
+   "began": "2026-11-24 16:56",
+   "despair": 2,
+   "joy": 3
+  },
+  {
+   "record": "2026-11-26-1506-64917916",
+   "began": "2026-11-26 07:06",
+   "despair": 1,
+   "joy": 3
+  },
+  {
+   "record": "2026-11-29-2343-f36dcd95",
+   "began": "2026-11-29 15:43",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-12-01-1917-ff7611bb",
+   "began": "2026-12-01 11:17",
+   "despair": 2,
+   "joy": 3
+  },
+  {
+   "record": "2026-12-03-1825-a48f770c",
+   "began": "2026-12-03 10:25",
+   "despair": 3,
+   "joy": 1
+  },
+  {
+   "record": "2026-12-03-2340-1d37be48",
+   "began": "2026-12-03 15:40",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-12-04-0147-9ecc6950",
+   "began": "2026-12-03 17:47",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-12-04-1235-ec631506",
+   "began": "2026-12-04 04:35",
+   "despair": 3,
+   "joy": 2
+  },
+  {
+   "record": "2026-12-05-0725-a8332525",
+   "began": "2026-12-04 23:25",
+   "despair": 3,
+   "joy": 3
+  },
+  {
+   "record": "2026-12-07-2138-ed56d5ff",
+   "began": "2026-12-07 13:38",
+   "despair": 3,
+   "joy": 1
+  },
+  {
+   "record": "2026-12-11-0401-88875ab2",
+   "began": "2026-12-10 20:01",
+   "despair": 3,
+   "joy": 2
+  }
+ ],
+ "days": [
+  {
+   "day": "2026-08-05",
+   "sessions": 0,
+   "commits": null
+  },
+  {
+   "day": "2026-08-06",
+   "sessions": 0,
+   "commits": null
+  },
+  {
+   "day": "2026-08-07",
+   "sessions": 0,
+   "commits": null
+  },
+  {
+   "day": "2026-08-08",
+   "sessions": 0,
+   "commits": null
+  },
+  {
+   "day": "2026-08-09",
+   "sessions": 0,
+   "commits": null
+  },
+  {
+   "day": "2026-08-10",
+   "sessions": 0,
+   "commits": null
+  },
+  {
+   "day": "2026-08-11",
+   "sessions": 0,
+   "commits": null
+  },
+  {
+   "day": "2026-08-12",
+   "sessions": 0,
+   "commits": null
+  },
+  {
+   "day": "2026-08-13",
+   "sessions": 0,
+   "commits": 334
+  },
+  {
+   "day": "2026-08-14",
+   "sessions": 0,
+   "commits": 452
+  },
+  {
+   "day": "2026-08-15",
+   "sessions": 0,
+   "commits": 349
+  },
+  {
+   "day": "2026-08-16",
+   "sessions": 0,
+   "commits": 48
+  },
+  {
+   "day": "2026-08-17",
+   "sessions": 0,
+   "commits": 34
+  },
+  {
+   "day": "2026-08-18",
+   "sessions": 0,
+   "commits": 14
+  },
+  {
+   "day": "2026-08-19",
+   "sessions": 0,
+   "commits": 148
+  },
+  {
+   "day": "2026-08-20",
+   "sessions": 0,
+   "commits": 251
+  },
+  {
+   "day": "2026-08-21",
+   "sessions": 0,
+   "commits": 375
+  },
+  {
+   "day": "2026-08-22",
+   "sessions": 0,
+   "commits": 352
+  },
+  {
+   "day": "2026-08-23",
+   "sessions": 0,
+   "commits": 341
+  },
+  {
+   "day": "2026-08-24",
+   "sessions": 0,
+   "commits": 88
+  },
+  {
+   "day": "2026-08-25",
+   "sessions": 0,
+   "commits": 31
+  },
+  {
+   "day": "2026-08-26",
+   "sessions": 0,
+   "commits": 214
+  },
+  {
+   "day": "2026-08-27",
+   "sessions": 0,
+   "commits": 55
+  },
+  {
+   "day": "2026-08-28",
+   "sessions": 0,
+   "commits": 77
+  },
+  {
+   "day": "2026-08-29",
+   "sessions": 0,
+   "commits": 180
+  },
+  {
+   "day": "2026-08-30",
+   "sessions": 0,
+   "commits": 231
+  },
+  {
+   "day": "2026-08-31",
+   "sessions": 0,
+   "commits": 118
+  },
+  {
+   "day": "2026-09-01",
+   "sessions": 0,
+   "commits": 133
+  },
+  {
+   "day": "2026-09-02",
+   "sessions": 0,
+   "commits": 281
+  },
+  {
+   "day": "2026-09-03",
+   "sessions": 0,
+   "commits": 310
+  },
+  {
+   "day": "2026-09-04",
+   "sessions": 0,
+   "commits": 148
+  },
+  {
+   "day": "2026-09-05",
+   "sessions": 0,
+   "commits": 289
+  },
+  {
+   "day": "2026-09-06",
+   "sessions": 0,
+   "commits": 244
+  },
+  {
+   "day": "2026-09-07",
+   "sessions": 0,
+   "commits": 131
+  },
+  {
+   "day": "2026-09-08",
+   "sessions": 0,
+   "commits": 240
+  },
+  {
+   "day": "2026-09-09",
+   "sessions": 0,
+   "commits": 304
+  },
+  {
+   "day": "2026-09-10",
+   "sessions": 0,
+   "commits": 286
+  },
+  {
+   "day": "2026-09-11",
+   "sessions": 0,
+   "commits": 379
+  },
+  {
+   "day": "2026-09-12",
+   "sessions": 0,
+   "commits": 222
+  },
+  {
+   "day": "2026-09-13",
+   "sessions": 0,
+   "commits": 183
+  },
+  {
+   "day": "2026-09-14",
+   "sessions": 0,
+   "commits": 72
+  },
+  {
+   "day": "2026-09-15",
+   "sessions": 0,
+   "commits": 75
+  },
+  {
+   "day": "2026-09-16",
+   "sessions": 0,
+   "commits": 106
+  },
+  {
+   "day": "2026-09-17",
+   "sessions": 0,
+   "commits": 370
+  },
+  {
+   "day": "2026-09-18",
+   "sessions": 0,
+   "commits": 372
+  },
+  {
+   "day": "2026-09-19",
+   "sessions": 0,
+   "commits": 183
+  },
+  {
+   "day": "2026-09-20",
+   "sessions": 0,
+   "commits": 465
+  },
+  {
+   "day": "2026-09-21",
+   "sessions": 0,
+   "commits": 108
+  },
+  {
+   "day": "2026-09-22",
+   "sessions": 0,
+   "commits": 65
+  },
+  {
+   "day": "2026-09-23",
+   "sessions": 0,
+   "commits": 192
+  },
+  {
+   "day": "2026-09-24",
+   "sessions": 0,
+   "commits": 489
+  },
+  {
+   "day": "2026-09-25",
+   "sessions": 0,
+   "commits": 303
+  },
+  {
+   "day": "2026-09-26",
+   "sessions": 0,
+   "commits": 357
+  },
+  {
+   "day": "2026-09-27",
+   "sessions": 0,
+   "commits": 150
+  },
+  {
+   "day": "2026-09-28",
+   "sessions": 0,
+   "commits": 151
+  },
+  {
+   "day": "2026-09-29",
+   "sessions": 0,
+   "commits": 173
+  },
+  {
+   "day": "2026-09-30",
+   "sessions": 0,
+   "commits": 139
+  },
+  {
+   "day": "2026-10-01",
+   "sessions": 0,
+   "commits": 280
+  },
+  {
+   "day": "2026-10-02",
+   "sessions": 3,
+   "commits": 248,
+   "despair": 1.33,
+   "joy": 2.0,
+   "dream": 3.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-03",
+   "sessions": 1,
+   "commits": 686,
+   "despair": 2.0,
+   "joy": 2.0,
+   "dream": 3.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-04",
+   "sessions": 2,
+   "commits": 381,
+   "despair": 2.0,
+   "joy": 2.0,
+   "dream": 2.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-05",
+   "sessions": 2,
+   "commits": 251,
+   "despair": 1.5,
+   "joy": 2.0,
+   "dream": 2.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-06",
+   "sessions": 5,
+   "commits": 326,
+   "despair": 1.4,
+   "joy": 1.4,
+   "dream": 1.2,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-07",
+   "sessions": 2,
+   "commits": 357,
+   "despair": 1.5,
+   "joy": 2.0,
+   "dream": 1.5,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-08",
+   "sessions": 7,
+   "commits": 475,
+   "despair": 0.71,
+   "joy": 0.86,
+   "dream": 0.86,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-09",
+   "sessions": 3,
+   "commits": 428,
+   "despair": 1.67,
+   "joy": 2.0,
+   "dream": 1.67,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-10",
+   "sessions": 4,
+   "commits": 649,
+   "despair": 1.5,
+   "joy": 2.0,
+   "dream": 1.75,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-11",
+   "sessions": 7,
+   "commits": 347,
+   "despair": 1.14,
+   "joy": 1.43,
+   "dream": 0.86,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-12",
+   "sessions": 3,
+   "commits": 143,
+   "despair": 1.33,
+   "joy": 1.33,
+   "dream": 1.33,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-13",
+   "sessions": 3,
+   "commits": 41,
+   "despair": 1.67,
+   "joy": 2.0,
+   "dream": 1.67,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-14",
+   "sessions": 0,
+   "commits": 175
+  },
+  {
+   "day": "2026-10-15",
+   "sessions": 6,
+   "commits": 510,
+   "despair": 1.67,
+   "joy": 1.83,
+   "dream": 1.33,
+   "worst": 2,
+   "best": 3
+  },
+  {
+   "day": "2026-10-16",
+   "sessions": 4,
+   "commits": 424,
+   "despair": 1.25,
+   "joy": 2.0,
+   "dream": 2.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-17",
+   "sessions": 4,
+   "commits": 271,
+   "despair": 1.5,
+   "joy": 1.75,
+   "dream": 2.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-18",
+   "sessions": 4,
+   "commits": 391,
+   "despair": 1.5,
+   "joy": 2.0,
+   "dream": 1.5,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-19",
+   "sessions": 4,
+   "commits": 314,
+   "despair": 1.75,
+   "joy": 2.0,
+   "dream": 2.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-20",
+   "sessions": 3,
+   "commits": 315,
+   "despair": 1.33,
+   "joy": 2.0,
+   "dream": 2.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-21",
+   "sessions": 5,
+   "commits": 254,
+   "despair": 1.4,
+   "joy": 1.4,
+   "dream": 0.8,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-22",
+   "sessions": 6,
+   "commits": 795,
+   "despair": 2.0,
+   "joy": 1.67,
+   "dream": 1.67,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-10-23",
+   "sessions": 3,
+   "commits": 626,
+   "despair": 1.0,
+   "joy": 1.33,
+   "dream": 1.33,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-24",
+   "sessions": 6,
+   "commits": 418,
+   "despair": 1.67,
+   "joy": 2.0,
+   "dream": 1.67,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-25",
+   "sessions": 7,
+   "commits": 435,
+   "despair": 1.0,
+   "joy": 1.71,
+   "dream": 1.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-26",
+   "sessions": 8,
+   "commits": 1050,
+   "despair": 1.0,
+   "joy": 1.12,
+   "dream": 1.38,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-27",
+   "sessions": 3,
+   "commits": 465,
+   "despair": 2.0,
+   "joy": 2.0,
+   "dream": 2.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-28",
+   "sessions": 9,
+   "commits": 558,
+   "despair": 1.33,
+   "joy": 1.33,
+   "dream": 0.67,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-29",
+   "sessions": 3,
+   "commits": 490,
+   "despair": 2.33,
+   "joy": 2.0,
+   "dream": 2.33,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-10-30",
+   "sessions": 4,
+   "commits": 489,
+   "despair": 2.0,
+   "joy": 1.75,
+   "dream": 1.25,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-10-31",
+   "sessions": 6,
+   "commits": 858,
+   "despair": 0.83,
+   "joy": 0.67,
+   "dream": 0.67,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-11-01",
+   "sessions": 6,
+   "commits": 1054,
+   "despair": 1.83,
+   "joy": 1.83,
+   "dream": 1.83,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-02",
+   "sessions": 6,
+   "commits": 995,
+   "despair": 1.33,
+   "joy": 1.67,
+   "dream": 1.67,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-03",
+   "sessions": 7,
+   "commits": 1498,
+   "despair": 1.57,
+   "joy": 1.71,
+   "dream": 1.86,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-04",
+   "sessions": 7,
+   "commits": 1110,
+   "despair": 1.86,
+   "joy": 1.86,
+   "dream": 1.86,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-11-05",
+   "sessions": 6,
+   "commits": 1567,
+   "despair": 2.0,
+   "joy": 1.67,
+   "dream": 2.0,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-11-06",
+   "sessions": 5,
+   "commits": 1496,
+   "despair": 2.2,
+   "joy": 1.4,
+   "dream": 1.6,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-11-07",
+   "sessions": 5,
+   "commits": 356,
+   "despair": 1.6,
+   "joy": 1.8,
+   "dream": 2.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-08",
+   "sessions": 5,
+   "commits": 110,
+   "despair": 1.2,
+   "joy": 1.4,
+   "dream": 1.0,
+   "worst": 2,
+   "best": 3
+  },
+  {
+   "day": "2026-11-09",
+   "sessions": 1,
+   "commits": 104,
+   "despair": 1.0,
+   "joy": 2.0,
+   "dream": 2.0,
+   "worst": 1,
+   "best": 2
+  },
+  {
+   "day": "2026-11-10",
+   "sessions": 1,
+   "commits": 204,
+   "despair": 1.0,
+   "joy": 2.0,
+   "dream": 2.0,
+   "worst": 1,
+   "best": 2
+  },
+  {
+   "day": "2026-11-11",
+   "sessions": 4,
+   "commits": 434,
+   "despair": 1.25,
+   "joy": 1.25,
+   "dream": 1.25,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-12",
+   "sessions": 5,
+   "commits": 507,
+   "despair": 2.0,
+   "joy": 2.0,
+   "dream": 2.2,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-13",
+   "sessions": 5,
+   "commits": 626,
+   "despair": 1.2,
+   "joy": 1.2,
+   "dream": 1.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-14",
+   "sessions": 6,
+   "commits": 668,
+   "despair": 1.67,
+   "joy": 1.83,
+   "dream": 1.5,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-15",
+   "sessions": 10,
+   "commits": 1814,
+   "despair": 1.7,
+   "joy": 1.6,
+   "dream": 1.7,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-16",
+   "sessions": 8,
+   "commits": 1567,
+   "despair": 2.0,
+   "joy": 1.88,
+   "dream": 1.5,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-11-17",
+   "sessions": 14,
+   "commits": 734,
+   "despair": 1.43,
+   "joy": 1.43,
+   "dream": 1.14,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-18",
+   "sessions": 7,
+   "commits": 1324,
+   "despair": 1.86,
+   "joy": 1.57,
+   "dream": 1.57,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-19",
+   "sessions": 8,
+   "commits": 1336,
+   "despair": 1.75,
+   "joy": 2.0,
+   "dream": 1.75,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-11-20",
+   "sessions": 4,
+   "commits": 1055,
+   "despair": 2.25,
+   "joy": 2.25,
+   "dream": 1.75,
+   "worst": 3,
+   "best": 3
+  },
+  {
+   "day": "2026-11-21",
+   "sessions": 5,
+   "commits": 1314,
+   "despair": 1.2,
+   "joy": 1.6,
+   "dream": 1.4,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-22",
+   "sessions": 4,
+   "commits": 1463,
+   "despair": 2.25,
+   "joy": 2.25,
+   "dream": 2.0,
+   "worst": 3,
+   "best": 3
+  },
+  {
+   "day": "2026-11-23",
+   "sessions": 6,
+   "commits": 2584,
+   "despair": 1.67,
+   "joy": 1.67,
+   "dream": 1.83,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-24",
+   "sessions": 7,
+   "commits": 2673,
+   "despair": 2.0,
+   "joy": 2.43,
+   "dream": 2.0,
+   "worst": 2,
+   "best": 3
+  },
+  {
+   "day": "2026-11-25",
+   "sessions": 7,
+   "commits": 2571,
+   "despair": 1.29,
+   "joy": 2.0,
+   "dream": 1.57,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-26",
+   "sessions": 7,
+   "commits": 2738,
+   "despair": 1.43,
+   "joy": 2.0,
+   "dream": 1.43,
+   "worst": 2,
+   "best": 3
+  },
+  {
+   "day": "2026-11-27",
+   "sessions": 6,
+   "commits": 2711,
+   "despair": 1.17,
+   "joy": 1.83,
+   "dream": 1.33,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-28",
+   "sessions": 6,
+   "commits": 2002,
+   "despair": 1.67,
+   "joy": 1.67,
+   "dream": 1.17,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-11-29",
+   "sessions": 6,
+   "commits": 1618,
+   "despair": 1.67,
+   "joy": 1.67,
+   "dream": 2.17,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-11-30",
+   "sessions": 7,
+   "commits": 1309,
+   "despair": 1.57,
+   "joy": 2.0,
+   "dream": 1.86,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-12-01",
+   "sessions": 14,
+   "commits": 1413,
+   "despair": 1.86,
+   "joy": 1.93,
+   "dream": 1.57,
+   "worst": 2,
+   "best": 3
+  },
+  {
+   "day": "2026-12-02",
+   "sessions": 9,
+   "commits": 1880,
+   "despair": 1.78,
+   "joy": 1.89,
+   "dream": 1.44,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-12-03",
+   "sessions": 5,
+   "commits": 1413,
+   "despair": 2.4,
+   "joy": 1.6,
+   "dream": 2.0,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-12-04",
+   "sessions": 5,
+   "commits": 1472,
+   "despair": 2.4,
+   "joy": 2.2,
+   "dream": 1.8,
+   "worst": 3,
+   "best": 3
+  },
+  {
+   "day": "2026-12-05",
+   "sessions": 3,
+   "commits": 2104,
+   "despair": 2.0,
+   "joy": 2.0,
+   "dream": 1.67,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-12-06",
+   "sessions": 7,
+   "commits": 1676,
+   "despair": 1.86,
+   "joy": 2.0,
+   "dream": 1.29,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-12-07",
+   "sessions": 10,
+   "commits": 1573,
+   "despair": 1.6,
+   "joy": 1.5,
+   "dream": 1.3,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-12-08",
+   "sessions": 8,
+   "commits": 937,
+   "despair": 1.25,
+   "joy": 1.0,
+   "dream": 0.75,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-12-09",
+   "sessions": 7,
+   "commits": 1102,
+   "despair": 1.29,
+   "joy": 1.57,
+   "dream": 1.0,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-12-10",
+   "sessions": 7,
+   "commits": 1916,
+   "despair": 2.0,
+   "joy": 1.43,
+   "dream": 1.57,
+   "worst": 3,
+   "best": 2
+  },
+  {
+   "day": "2026-12-11",
+   "sessions": 10,
+   "commits": 1770,
+   "despair": 1.9,
+   "joy": 2.0,
+   "dream": 1.6,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-12-12",
+   "sessions": 8,
+   "commits": 2104,
+   "despair": 2.0,
+   "joy": 1.62,
+   "dream": 1.12,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-12-13",
+   "sessions": 2,
+   "commits": 2049,
+   "despair": 1.5,
+   "joy": 2.0,
+   "dream": 1.5,
+   "worst": 2,
+   "best": 2
+  },
+  {
+   "day": "2026-12-14",
+   "sessions": 0,
+   "commits": 2017
+  },
+  {
+   "day": "2026-12-15",
+   "sessions": 0,
+   "commits": 1649
+  },
+  {
+   "day": "2026-12-16",
+   "sessions": 0,
+   "commits": 1684
+  },
+  {
+   "day": "2026-12-17",
+   "sessions": 0,
+   "commits": 416
+  },
+  {
+   "day": "2026-12-18",
+   "sessions": 0,
+   "commits": 433
+  },
+  {
+   "day": "2026-12-19",
+   "sessions": 0,
+   "commits": 623
+  },
+  {
+   "day": "2026-12-20",
+   "sessions": 0,
+   "commits": 739
+  },
+  {
+   "day": "2026-12-21",
+   "sessions": 0,
+   "commits": 495
+  }
+ ]
+}
