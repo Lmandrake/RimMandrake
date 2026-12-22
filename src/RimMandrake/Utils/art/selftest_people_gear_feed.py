@@ -366,6 +366,36 @@ def main() -> int:
         except ValueError:
             check("a picture changed after its verdict is refused", True)
 
+    # the game shows the copy of the mod that loads last, and a _west picture before a mirrored _east: an old copy hides ours
+    from PIL import Image as Img
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        for m in ("Tier/Own", "Tier/Twin", "Tier/Kept"):
+            (root / "src" / m / "Textures" / "gear").mkdir(parents=True)
+        old, mine = Img.new("RGBA", (4, 4), (9, 9, 9, 255)), Img.new("RGBA", (4, 4), (0, 0, 0, 0))
+        mine.putpixel((0, 1), (200, 0, 0, 255))
+        for m, f in (("Own", "h_south"), ("Own", "h_east"), ("Own", "h_west"), ("Twin", "h_south")):
+            old.save(root / "src/Tier" / m / f"Textures/gear/{f}.png")
+        mine.save(root / "src/Tier/Kept/Textures/gear/h_south.png")
+        for f in ("south", "east"):
+            mine.save(root / f"{f}.png")
+        (root / "v.json").write_text("{}")
+        donor = {D.sha(root / "src/Tier/Own/Textures/gear/h_south.png")}
+        done = {}
+
+        def put(argv):
+            done[(argv[1], argv[2])] = Img.open(argv[4]).convert("RGBA").copy()
+            return 0
+        import art
+        with patch.object(W, "REPO", root), patch.object(W, "donor_shas", lambda: donor), patch.object(art, "main", put):
+            ok = W.install_set("x", dict(mod="src/Tier/Own"), {}, root / "v.json",
+                               lambda s, sp: [(f"gear/h_{f}.png", root / f"{f}.png") for f in ("south", "east")], False)
+        check("an install also replaces the old copy that another mod holds of the same picture, and no picture that is not old",
+              ok and {k for k in done if k[1].endswith("south.png")} == {("Own", "gear/h_south.png"), ("Twin", "gear/h_south.png")}, list(done))
+        west = done.get(("Own", "gear/h_west.png"))
+        check("and an old _west picture gets our _east picture mirrored", west is not None and west.getpixel((3, 1))[0] == 200, list(done))
+    check("no old picture in the mods hides one of ours", not W.hiding(), W.hiding())
+
     # a pack ships as one picture for all bodies, as headgear does, but it is worn on the back
     packs = [x for x in gear if "backpack" in x["worn"] or "Jetpacks" in x["worn"]]
     check("a backpack is described, previewed and judged as a pack, never as headgear", len(packs) == 6 and all(

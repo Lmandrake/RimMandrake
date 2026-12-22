@@ -141,6 +141,28 @@ def donor_shas() -> set:
     return {r["sha"] for r in json.loads(PROVENANCE.read_text())["rows"]}
 
 
+def copies(rel: str, donor: set) -> list[str]:
+    """The mods whose Textures/<rel> is still a donor's. The game shows the copy of the mod that loads last."""
+    return [p.relative_to(REPO).as_posix().split("/Textures/")[0]
+            for p in sorted((REPO / "src").glob(f"*/*/Textures/{rel}")) if D.sha(p) in donor]
+
+
+def hiding() -> list[str]:
+    """Donor pictures that can hide one of ours: the same texture path in another mod, or a _west beside our _east
+    (with no _west the game mirrors _east)."""
+    donor, out = donor_shas(), []
+    for r in json.loads(PROVENANCE.read_text())["rows"]:
+        p = REPO / r["ours"]
+        if not p.is_file() or D.sha(p) not in donor:
+            continue
+        rel = r["ours"].partition("/Textures/")[2]
+        same = [q for q in (REPO / "src").glob(f"*/*/Textures/{rel}") if q != p]
+        same += [p.with_name(p.name.replace("_west.", "_east."))] if "_west." in p.name else []
+        if any(q.is_file() and D.sha(q) not in donor for q in same):
+            out.append(r["ours"])
+    return out
+
+
 def worn_donor(s: dict, donor: set) -> bool:
     """True while a picture the slot shows is still a donor's byte for byte."""
     return any(D.sha(p) in donor for p in pictures(s).values())
@@ -804,27 +826,37 @@ def install_plan(s: dict, sp: dict) -> list[tuple]:
     donor = donor_shas()
     front = d / ("Male_south.png" if s["kind"] == "body" else "north.png" if is_pack(s) else "south.png")
     for icon in s["icons"]:
-        if is_pack(s) or D.sha(REPO / s["mod"] / "Textures" / f"{icon}.png") in donor:
+        if is_pack(s) or copies(f"{icon}.png", donor):
             plan.append((f"{icon}.png", front))
     return plan
 
 
 def install_set(subj: str, s: dict, sp: dict, verdict: Path, plan_of, dry: bool) -> bool:
-    """Install one set's fitted pictures under a verdict file, through art.py's own install."""
+    """Install one set's fitted pictures under a verdict file, through art.py's own install, over every donor copy
+    that the game could show in their place."""
     sys.path.insert(0, str(HERE.parent))
     import art
+    from PIL import Image, ImageOps
     try:
         plan = plan_of(s, sp)
     except ValueError as e:
         print(subj, "NOT INSTALLED:", e)
         return False
-    rcs = []
-    for rel, f in plan:         # art.py takes a picture from inside this clone only
-        stage = REPO / "Transient" / "worn_stage" / f"{subj}_{f.name}"
+    rcs, donor, jobs = [], donor_shas(), []
+    for rel, f in plan:
+        jobs += [(mod, rel, f, False) for mod in dict.fromkeys([s["mod"], *copies(rel, donor)])]
+        if rel.endswith("_east.png"):
+            west = rel.replace("_east.png", "_west.png")
+            jobs += [(mod, west, f, True) for mod in copies(west, donor)]
+    for mod, rel, f, mirror in jobs:         # art.py takes a picture from inside this clone only
+        stage = REPO / "Transient" / "worn_stage" / f"{subj}_{'mirrored_' if mirror else ''}{f.name}"
         stage.parent.mkdir(parents=True, exist_ok=True)
-        stage.write_bytes(f.read_bytes())
+        if mirror:
+            ImageOps.mirror(Image.open(f)).save(stage)
+        else:
+            stage.write_bytes(f.read_bytes())
         with contextlib.redirect_stdout(io.StringIO()) as said:
-            rcs.append(art.main(["install", s["mod"].split("/")[-1], rel, "--file", str(stage), "--why",
+            rcs.append(art.main(["install", mod.split("/")[-1], rel, "--file", str(stage), "--why",
                                  f"delegated: art {verdict.relative_to(REPO)}"] + (["--dry-run"] if dry else [])))
         stage.unlink()
         if rcs[-1]:
