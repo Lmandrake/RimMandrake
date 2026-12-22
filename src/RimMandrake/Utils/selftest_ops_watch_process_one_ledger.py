@@ -46,7 +46,7 @@ ROWS = {"ArchBig": [row(5, "take"), row(3, "release")], "ArchSmall": [row(2, "ta
 BUSY = {"ArchBig": [r for d in range(7) for r in (row(24 * (7 - d) - 1, "take"), row(24 * (7 - d) - 6, "release"))],
         "ArchSmall": [r for d in range(7) for r in (row(24 * (7 - d) - 8, "take"), row(24 * (7 - d) - 13, "release"))]}
 RULES = {"process_regex": "^design/"}
-TARGETS = json.loads((HERE / "ops_watch_rules.json").read_text())
+TARGETS = json.loads((HERE.parent / "rimflow/fixtures/settings/Utils/ops_watch_rules.json").read_text())
 reads = []
 
 
