@@ -546,7 +546,7 @@ CLUSTER_OVERRIDES = {
         "RM_CapturedTetchik", "RM_Shell_Thump", "RSW_Shell_BrainWormEgg", "RSW_Skewer", "RM_CargoFloat",
         "RM_TetherChain", "RM_SandSieve", "RUT_SealedWaterJar", "RM_BlueIceMeltwaterCan", "RM_BrimlockWater",
         "RM_CondenserWater", "KotOR_water", "RM_DrainedFluids", "RUT_FallWreck_Tank", "RUT_FallWreck_Cargo",
-        "RUT_FallWreck_Hull", "RSW_DW_DroidHead", "RSW_MarshFungus", "RSW_BactaPatch", "RSW_BactaSpray",
+        "RUT_FallWreck_Hull", "RSW_DW_DroidHead", "RSW_BactaPatch", "RSW_BactaSpray",
         "RM_HulduBreedingStock", "RM_IvvolBreedingStock", "RM_KarrekBreedingStock", "RM_LoomuBreedingStock",
         "RM_MurrinBreedingStock", "RM_SkarrinBreedingStock", "RM_VizhikBreedingStock")},
 }

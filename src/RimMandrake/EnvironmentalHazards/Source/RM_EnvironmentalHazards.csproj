@@ -125,15 +125,10 @@
     <Compile Include="RM_PlaceWorker_OnRequiredVentComp.cs" />
     <Compile Include="RM_GradientAxisExtension.cs" />
     <Compile Include="RM_GenStep_GradientAxis.cs" />
-    <Compile Include="RM_HediffComp_LocalGrowthAura.cs" />
-    <Compile Include="RM_HediffComp_PeriodicInspiration.cs" />
     <Compile Include="RM_CompTimedTerrainBurn.cs" />
     <Compile Include="RM_ScattererValidator_BrineShallowWater.cs" />
     <Compile Include="RM_SetPieceElement_SpawnMarker.cs" />
     <Compile Include="RM_SetPieceElement_AnchoredPawn.cs" />
-    <Compile Include="RM_CompCrecheMarker.cs" />
-    <Compile Include="RM_MapComponent_CrecheMemory.cs" />
-    <Compile Include="RM_Patch_CrecheDespoilManhunterFactor.cs" />
     <Compile Include="RM_CompBeastWakeRelay.cs" />
     <Compile Include="RM_CompStationEater.cs" />
     <Compile Include="RM_CompTarBeast.cs" />

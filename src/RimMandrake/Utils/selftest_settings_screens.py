@@ -155,7 +155,7 @@ MODS = {
         "Predators and stranding": "Now",
         "Flotsam in the root-lines": "Now",
         "Attar: still, glaze and balm": "Now",
-        "Decay cells and the rotting bed": "Now",
+        "The rotting bed": "Now",
         "The mother's price": "Now",
     }, ()),
     "Abyss": ("RM_AbyssMod.cs", "RM_Abyss.csproj", {

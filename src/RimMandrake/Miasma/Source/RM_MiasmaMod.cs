@@ -21,7 +21,7 @@ namespace RimMandrake.Miasma
     // the SHARED mandrake.rm.environmentalhazards assembly, gated by THAT
     // mod's own static toggles (RM_EnvironmentalHazardsSettings) —
     // strandingPoolsEnabled, wardenCrecheScattererEnabled,
-    // crecheDespoilMemoryEnabled and biomeGlowMultiplierEnabled are already
+    // and biomeGlowMultiplierEnabled are already
     // shared with Greentide and Sump (both also carry
     // RM_StrandingPoolsExtension). Duplicating a Miasma-only copy of any of
     // those switches here would either do nothing (the shared class only
@@ -33,8 +33,7 @@ namespace RimMandrake.Miasma
     // shape here). What this screen DOES carry: the worldgen-rarity slider,
     // and the switches for the mechanics this assembly implements itself
     // (succession, young call, predation, deformation,
-    // bozzuga, lastvine, attar, flotsam, decay cells, rotting bed, mother's
-    // price), each defined below.
+    // bozzuga, lastvine, attar, flotsam, rotting bed, mother's price), each defined below.
     //
     // STATIC FIELD, read from the biome worker which runs during worldgen
     // with no Mod instance handy — same pattern as every sibling.
@@ -45,14 +44,9 @@ namespace RimMandrake.Miasma
         // 1 = the shipped default.
         public static float biomeRarityFactor = 1f;
 
-        // WARDEN_MOTHER_SUCCESSION_1: unlike the six mechanics above, self-
-        // taming/water-scoped training/succession is implemented entirely in
-        // THIS mod's own assembly (RM_WardenMotherSuccession.cs) — no shared
-        // EnvironmentalHazards switch to point at instead, so it belongs on
-        // this screen. Default = shipped behavior; off degrades gracefully
-        // (the young simply stay wild and the crèche is never inherited).
+        // WARDEN_MOTHER_SUCCESSION_1: the succession is implemented entirely in THIS mod's own assembly
+        // (RM_WardenMotherSuccession.cs), so its switch belongs on this screen. Off: the crèche is never inherited.
         public static bool wardenSuccessionEnabled = true;
-        public static float selfTameChancePerCheck = 0.12f;
 
         // MIASMA_SETTINGS_SWITCHES_1. Defaults = shipped behaviour; each off degrades to
         // "the mechanic simply does not fire".
@@ -77,13 +71,10 @@ namespace RimMandrake.Miasma
         public static bool flotsamEnabled = true;
         public static float flotsamAmount = 1f;
 
-        // MIASMA_DECAY_CELLS_1: the old meter appears on Miasma maps, and built decay cells make power.
-        public static bool decayCellsEnabled = true;
-        public static float decayCellPowerMultiplier = 1f;
         // MIASMA_ROTTING_BED_CORPSES_1: a rotting bed rots stored corpses down to bones and skulls.
         public static bool rottingBedCorpsesEnabled = true;
         public static float rottingBedRotDays = 3f;
-        // MIASMA_MOTHERS_PRICE_1: a held stranded young is worth a fortune; a buyer comes; selling it betrays her.
+        // MIASMA_MOTHERS_PRICE_1: a held stranded young is worth a fortune; selling it betrays her.
         public static bool mothersPriceEnabled = true;
         public static float youngPriceOffset = 1500f;
 
@@ -93,15 +84,12 @@ namespace RimMandrake.Miasma
             Scribe_Values.Look(ref youngCallEnabled, "youngCallEnabled", true, true);
             Scribe_Values.Look(ref flotsamEnabled, "flotsamEnabled", true, true);
             Scribe_Values.Look(ref flotsamAmount, "flotsamAmount", 1f, true);
-            Scribe_Values.Look(ref decayCellsEnabled, "decayCellsEnabled", true, true);
-            Scribe_Values.Look(ref decayCellPowerMultiplier, "decayCellPowerMultiplier", 1f, true);
             Scribe_Values.Look(ref rottingBedCorpsesEnabled, "rottingBedCorpsesEnabled", true, true);
             Scribe_Values.Look(ref rottingBedRotDays, "rottingBedRotDays", 3f, true);
             Scribe_Values.Look(ref mothersPriceEnabled, "mothersPriceEnabled", true, true);
             Scribe_Values.Look(ref youngPriceOffset, "youngPriceOffset", 1500f, true);
             Scribe_Values.Look(ref biomeRarityFactor, "biomeRarityFactor", 1f, true);
             Scribe_Values.Look(ref wardenSuccessionEnabled, "wardenSuccessionEnabled", true, true);
-            Scribe_Values.Look(ref selfTameChancePerCheck, "selfTameChancePerCheck", 0.12f, true);
             Scribe_Values.Look(ref plantPredationEnabled, "plantPredationEnabled", true, true);
             Scribe_Values.Look(ref strandedDeformationEnabled, "strandedDeformationEnabled", true, true);
             Scribe_Values.Look(ref strandedDeformationChance, "strandedDeformationChance", 0.25f, true);
@@ -140,7 +128,7 @@ namespace RimMandrake.Miasma
         /// <summary>Section header (click to collapse), a scope tag line, and a per-section reset. Returns whether the controls
         /// should draw. Scope AUDITED per setting against its read site (2026-10-10): only the biome rarity slider is read at world
         /// generation ([new maps only]); everything else is read on a tick, a stat query, a trade or a def edit applied when the
-        /// window closes ([now]). Decay cells and flotsam act on live maps; their start-of-map placement is described in the text.</summary>
+        /// window closes ([now]). Flotsam acts on live maps; its start-of-map placement is described in the text.</summary>
         private static bool Group(Listing_Standard list, string title, RimMandrake.Shared.SettingScope scope, string[] names)
         {
             bool searching = !string.IsNullOrWhiteSpace(searchQuery);
@@ -190,19 +178,12 @@ namespace RimMandrake.Miasma
                       + "those same switches.");
             list.GapLine();
 
-            if (Group(list, "Warden mother young", RimMandrake.Shared.SettingScope.Now, new[] { "wardenSuccessionEnabled", "youngCallEnabled", "selfTameChancePerCheck" }))
+            if (Group(list, "Warden mother young", RimMandrake.Shared.SettingScope.Now, new[] { "wardenSuccessionEnabled", "youngCallEnabled" }))
             {
-                list.CheckboxLabeled("Warden mother young: self-taming and succession",
+                list.CheckboxLabeled("Warden mother young: succession",
                     ref wardenSuccessionEnabled,
-                    "A stranded young may quietly self-tame if the player never harms one "
-                    + "of its crèche-mates, becomes trainable for water-bound work only, "
-                    + "and can inherit the crèche if the mother dies of old age. Off: the "
-                    + "young stay wild and the crèche is never inherited.");
-                if (wardenSuccessionEnabled)
-                {
-                    list.Label("  Self-tame chance per check: " + (selfTameChancePerCheck * 100f).ToString("0") + "%");
-                    selfTameChancePerCheck = list.Slider(selfTameChancePerCheck, 0.01f, 0.5f);
-                }
+                    "A stranded young that your colony holds can inherit its crèche when the warden mother dies, unless you "
+                    + "ever sold one of hers. Off: the crèche is never inherited.");
                 list.CheckboxLabeled("Stranded young call",
                     ref youngCallEnabled,
                     "A stranded young cries out, a letter points at the first one, and the warden mother lumbers toward "
@@ -261,22 +242,11 @@ namespace RimMandrake.Miasma
                 list.GapLine();
             }
 
-            if (Group(list, "Decay cells and the rotting bed", RimMandrake.Shared.SettingScope.Now, new[] { "decayCellsEnabled", "rottingBedCorpsesEnabled", "decayCellPowerMultiplier", "rottingBedRotDays" }))
+            if (Group(list, "The rotting bed", RimMandrake.Shared.SettingScope.Now, new[] { "rottingBedCorpsesEnabled", "rottingBedRotDays" }))
             {
-                list.CheckboxLabeled("Decay cells: power from rot",
-                    ref decayCellsEnabled,
-                    "An old meter still reading current lies in a compost bed on each new Miasma map; analyzing it unlocks "
-                    + "the decay cell research. A built cell fed rotting goods makes power, less as the feed runs down, and "
-                    + "a cell that has digested its lifetime of feed becomes a rotting bed. Off: no meter is placed on maps "
-                    + "started afterwards and cells make no power (built ones stay).");
-                if (decayCellsEnabled)
-                {
-                    list.Label("  Power: " + decayCellPowerMultiplier.ToStringPercent());
-                    decayCellPowerMultiplier = list.Slider(decayCellPowerMultiplier, 0.25f, 2f);
-                }
                 list.CheckboxLabeled("Rotting bed: corpse disposal",
                     ref rottingBedCorpsesEnabled,
-                    "A spent decay cell's rotting bed takes corpses as storage, one per cell, and rots them down one at a "
+                    "A rotting bed takes corpses as storage, one per cell, and rots them down one at a "
                     + "time: the body is consumed, its gear drops beside the bed, and it leaves bones and, for a person "
                     + "with a head, a skull that names whose it was. Off: the bed still holds corpses but nothing rots down.");
                 if (rottingBedCorpsesEnabled)
@@ -291,10 +261,10 @@ namespace RimMandrake.Miasma
             {
                 list.CheckboxLabeled("The mother's price: a held stranded young is worth a fortune",
                     ref mothersPriceEnabled,
-                    "A stranded young your colony holds sells for a fortune to any trader, and a caravan comes for it a day or "
-                    + "two after you take one in. Sell it and its crèche remembers: the warden mother never tolerates your "
-                    + "colony again and none of her young will be yours. Carry it back into her water instead and she "
-                    + "tolerates your whole colony from then on. Off: no price, no buyer, no betrayal, no return.");
+                    "A stranded young your colony holds sells for a fortune to any trader. "
+                    + "Sell it and its crèche remembers: the warden mother never tolerates your "
+                    + "colony again. Carry it back into her water instead and she "
+                    + "tolerates your whole colony from then on. Off: no price, no betrayal, no return.");
                 if (mothersPriceEnabled)
                 {
                     list.Label("  Extra price for a stranded young: " + youngPriceOffset.ToString("0") + " silver");

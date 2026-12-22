@@ -25,12 +25,8 @@ namespace RimMandrake.EnvironmentalHazards
         // Optional. When set, the spawned pawn anchors to whichever Thing
         // of this def is found at `loc` (typically a marker element listed
         // earlier in the same GenStepDef's `elements`, sharing the same
-        // scattered site) — anchoring to the actual Thing, not just its
-        // cell, is what lets RM_CompTerritorialAnchor.Notify_Killed later
-        // reach that Thing's own comps (the despoiled-memory mechanic reads
-        // this). When null/not found, the pawn still anchors to `loc`
-        // itself (a valid LocalTargetInfo), same functional radius, just
-        // with no Thing for a death-listener comp to be found on.
+        // scattered site). When null/not found, the pawn still anchors to
+        // `loc` itself (a valid LocalTargetInfo), same functional radius.
         public ThingDef anchorMarkerDef;
 
         // WARDEN_MOTHER_BEFRIENDING_1 spec, §6 owner ruling verbatim: "when

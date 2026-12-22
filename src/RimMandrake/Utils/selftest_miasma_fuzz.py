@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Approach B fuzz of the Miasma kernel (RM_MiasmaKernel.cs), no game.
 
-Seeded action sequences over the production kernel (the warden mother's young ledger and its one-shot succession, the self-taming
-timer, the buyer schedule for held stranded young, decay-cell digestion, the rotting bed, the flotsam yard, the nearest-thing pickers,
+Seeded action sequences over the production kernel (the warden mother's young ledger and its one-shot succession,
+the rotting bed, the flotsam yard, the nearest-thing pickers,
 the attar balm and the biome score), with design invariants checked after every step. Same wrapper shape as selftest_abyss_fuzz.py.
 
-    python3 src/RimMandrake/Utils/selftest_miasma_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only creche|tame|price|decay|rot|flotsam|pick|units]
+    python3 src/RimMandrake/Utils/selftest_miasma_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only creche|rot|flotsam|pick|units]
 
 A failing case is shrunk and printed as `family seed N: message | actions`; --fuzz-seed N replays it.
 """

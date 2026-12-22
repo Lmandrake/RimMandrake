@@ -1,8 +1,5 @@
 // Approach B for the Miasma: seeded random ACTION SEQUENCES over the Verse-free kernel the mod calls (RM_MiasmaKernel.cs):
-//   creche  - the warden mother's young ledger: registration, the clean record, betrayal, returns, the one-shot succession
-//   tame    - the self-taming timer of a stranded young
-//   price   - the buyer schedule for held stranded young
-//   decay   - decay-cell fuel digestion and the output curve
+//   creche  - the warden mother's young ledger: registration, betrayal, returns, the one-shot succession
 //   rot     - the rotting bed's clock, bones and stacks
 //   flotsam - the yard's seed / restock cadence, request sizing and table pick
 //   pick    - the three nearest-thing pickers against a brute-force reference
@@ -97,7 +94,6 @@ namespace RimMandrake.Miasma.Fuzz
             public List<Young> registered = new List<Young>();     // reference: registration order
             public bool motherDead, setting = true;
             public int promotions, nextId = 1, returned, nulls;
-            public bool wasDone, wasBetrayed, wasDirty;
         }
 
         private static bool Eligible(Young y) { return !y.dead && !y.destroyed && y.player; }
@@ -107,7 +103,7 @@ namespace RimMandrake.Miasma.Fuzz
         {
             Young pick = w.all.Count == 0 ? null : w.all[a.a % w.all.Count];
             var L = w.ledger;
-            bool doneBefore = L.successionDone, cleanBefore = L.recordClean, betrayedBefore = L.betrayed;
+            bool doneBefore = L.successionDone, betrayedBefore = L.betrayed;
             var heirBefore = L.heir;
             switch (a.kind)
             {
@@ -122,12 +118,11 @@ namespace RimMandrake.Miasma.Fuzz
                     Check(L.young.Count(x => x == null) <= w.nulls, "Register(null) added a null");
                     break;
                 }
-                case 1: if (pick != null) pick.player = true; break;                         // it self-tames
+                case 1: if (pick != null) pick.player = true; break;                         // it is tamed by hand
                 case 2: if (pick != null) pick.dead = true; break;
                 case 3: if (pick != null) pick.destroyed = true; break;
-                case 4: L.BreakRecord(); break;
-                case 5: L.Betray(); Hit("creche.betray"); break;
-                case 6: // carried back to its mother (the caller refuses when the mother is betrayed)
+                case 4: L.Betray(); Hit("creche.betray"); break;
+                case 5: // carried back to its mother (the caller refuses when the mother is betrayed)
                 {
                     if (pick == null || RM_MiasmaKernel.ReturnRefused(L.betrayed)) break;
                     int before = L.returnedCount;
@@ -138,8 +133,8 @@ namespace RimMandrake.Miasma.Fuzz
                     Hit("creche.returned");
                     break;
                 }
-                case 7: w.motherDead = true; break;
-                case 8: // the comp's poll
+                case 6: w.motherDead = true; break;
+                case 7: // the comp's poll
                 {
                     if (!L.PollDue(w.setting) || !w.motherDead) break;
                     Young want = w.registered.FirstOrDefault(Eligible);
@@ -149,15 +144,15 @@ namespace RimMandrake.Miasma.Fuzz
                     if (got != null) { w.promotions++; Check(L.heir == got, "heir not recorded"); Hit("creche.heir"); } else Hit("creche.noheir");
                     break;
                 }
-                case 9: w.setting = !w.setting; break;
-                case 10: // save + load: Scribe copies the list by reference and the fields by value
+                case 8: w.setting = !w.setting; break;
+                case 9: // save + load: Scribe copies the list by reference and the fields by value
                 {
                     var n = new RM_MiasmaKernel.CrecheLedger<Young>();
                     n.young = new List<Young>(L.young);
                     // Scribe_Collections (reference mode) hands back a null for a young that was destroyed while off the map
                     for (int i = 0; i < n.young.Count; i++)
                         if (n.young[i] != null && n.young[i].destroyed && (a.b & 1) == 0) { w.registered.Remove(n.young[i]); n.young[i] = null; w.nulls++; Hit("creche.nulled"); }
-                    n.recordClean = L.recordClean; n.heir = L.heir; n.successionDone = L.successionDone; n.betrayed = L.betrayed; n.returnedCount = L.returnedCount;
+                    n.heir = L.heir; n.successionDone = L.successionDone; n.betrayed = L.betrayed; n.returnedCount = L.returnedCount;
                     w.ledger = n;
                     break;
                 }
@@ -167,181 +162,13 @@ namespace RimMandrake.Miasma.Fuzz
             Check(L.young.Where(y => y != null).Distinct().Count() == L.young.Count(y => y != null) && L.young.Count(y => y == null) <= w.nulls, "the young list holds a duplicate or an unexplained null");
             Check(L.young.Where(y => y != null).SequenceEqual(w.registered), "the young list drifted from the registration order");
             if (doneBefore) Check(L.successionDone, "a spent succession came back");
-            if (!cleanBefore) Check(!L.recordClean, "a broken record healed");
-            if (betrayedBefore) Check(L.betrayed && !L.recordClean && L.successionDone && L.heir == null, "a betrayal was undone or left an heir");
-            if (L.betrayed) Check(!L.recordClean && L.successionDone && L.heir == null, "a betrayed creche is not void");
+            if (betrayedBefore) Check(L.betrayed && L.successionDone && L.heir == null, "a betrayal was undone or left an heir");
+            if (L.betrayed) Check(L.successionDone && L.heir == null, "a betrayed creche is not void");
             if (L.heir != null) { Check(L.successionDone && !L.betrayed, "an heir without a spent succession, or in a betrayed creche"); Check(L.young.Contains(L.heir) || w.ledger.heir == heirBefore, "the heir is not one of the young"); }
             Check(L.YoungOwed(Owed) == w.registered.Count(Owed), "owed " + L.YoungOwed(Owed) + " != reference " + w.registered.Count(Owed));
             Check(w.promotions <= 1, "the creche promoted " + w.promotions + " heirs (one attempt, ever)");
             Check(L.PollDue(w.setting) == (!L.successionDone && w.setting), "PollDue disagrees with its definition");
             if (L.successionDone) Check(!L.PollDue(true), "a spent creche is still polled");
-        }
-
-        // ===================================================================== tame: the self-taming timer
-
-        private sealed class TameWorld
-        {
-            public int next = -1, now = 1000;
-            public bool setting = true, hasLedger = true, clean = true, tamed;
-            public Random rng;
-            public int intervalDraws, chanceDraws, schedules;
-            public float p = 0.12f;
-        }
-
-        private static void TameStep(TameWorld w, Act a)
-        {
-            switch (a.kind)
-            {
-                case 0:
-                {
-                    w.now += new[] { 1, 7, 100, 700, 2000, 3200, 9000 }[a.a % 7];
-                    int nextBefore = w.next;
-                    w.intervalDraws = w.chanceDraws = 0;
-                    bool did = RM_MiasmaKernel.SelfTameStep(ref w.next, w.now, () => { w.intervalDraws++; return 2000 + w.rng.Next(1201); }, w.setting, w.hasLedger, w.clean, () => { w.chanceDraws++; return w.rng.NextDouble() < w.p; });
-                    if (nextBefore < 0)
-                    {
-                        Check(!did && w.intervalDraws == 1 && w.chanceDraws == 0, "the first look must only schedule");
-                        Check(w.next >= w.now + 2000 && w.next <= w.now + 3200, "first check scheduled " + (w.next - w.now) + " ticks out (2000..3200)");
-                        break;
-                    }
-                    if (w.now < nextBefore) { Check(!did && w.next == nextBefore && w.intervalDraws == 0 && w.chanceDraws == 0, "an early step changed the timer or rolled"); break; }
-                    Check(w.intervalDraws == 1 && w.next >= w.now + 2000 && w.next <= w.now + 3200, "a due step must reschedule exactly once, 2000..3200 out");
-                    bool allowed = w.setting && !(w.hasLedger && !w.clean);
-                    Check(w.chanceDraws == (allowed ? 1 : 0), "the chance was rolled " + w.chanceDraws + " times where " + (allowed ? 1 : 0) + " expected (option " + w.setting + ", ledger " + w.hasLedger + ", clean " + w.clean + ")");
-                    if (did) { Check(allowed, "a young tamed while barred"); Hit("tame.tamed"); }
-                    if (!allowed) Hit("tame.barred");
-                    break;
-                }
-                case 1: w.setting = !w.setting; break;
-                case 2: w.clean = false; break;
-                case 3: w.hasLedger = !w.hasLedger; break;
-                case 4: w.p = new[] { 0f, 0.12f, 0.5f, 1f }[a.a % 4]; break;
-            }
-        }
-
-        // ===================================================================== price: the buyer schedule
-
-        private sealed class PriceWorld
-        {
-            public List<int> offered = new List<int>();
-            public Dictionary<int, int> at = new Dictionary<int, int>();
-            public HashSet<int> held = new HashSet<int>();
-            public Dictionary<int, int> firstSeen = new Dictionary<int, int>();
-            public Dictionary<int, int> sentTimes = new Dictionary<int, int>();
-            public int now = 2500;
-            public Random rng;
-            public double successRate = 0.5;
-            public List<int> everOffered = new List<int>();
-        }
-
-        private static void PriceStep(PriceWorld w, Act a)
-        {
-            switch (a.kind)
-            {
-                case 0: w.held.Add(a.a % 6); break;                 // a young comes into the player's hands
-                case 1: w.held.Remove(a.a % 6); break;               // it leaves (returned, sold, dead)
-                case 2: // a poll (every 2500 ticks), with a gap
-                {
-                    w.now += 2500 * (1 + a.a % 40);
-                    var atBefore = new Dictionary<int, int>(w.at);
-                    var offeredBefore = new List<int>(w.offered);
-                    var sends = new List<int>();
-                    var heldNow = w.held.OrderBy(x => x).ToList();
-                    RM_MiasmaKernel.BuyerPoll(w.offered, w.at, heldNow, w.now, (lo, hi) => lo + w.rng.Next(hi - lo), id => { sends.Add(id); return w.rng.NextDouble() < w.successRate; });
-                    foreach (int id in heldNow)
-                    {
-                        if (offeredBefore.Contains(id)) { Check(!sends.Contains(id), "an already-offered young got a second buyer"); continue; }
-                        if (!atBefore.ContainsKey(id))
-                        {
-                            Check(w.at.ContainsKey(id) && w.at[id] >= w.now + 60000 && w.at[id] < w.now + 120000, "first sighting booked a buyer " + (w.at.ContainsKey(id) ? (w.at[id] - w.now).ToString() : "never") + " ticks out (60000..120000)");
-                            Check(!sends.Contains(id), "a buyer was sent on the first sighting");
-                            Hit("price.booked");
-                        }
-                        else if (w.now < atBefore[id]) Check(!sends.Contains(id) && w.at[id] == atBefore[id], "a buyer was sent or rebooked before its day");
-                        else
-                        {
-                            Check(sends.Count(x => x == id) == 1, "a due young was tried " + sends.Count(x => x == id) + " times");
-                            Hit("price.tried");
-                            if (w.offered.Contains(id)) { Check(!w.at.ContainsKey(id), "an offered young kept its booking"); Hit("price.offered"); }
-                            else { Check(w.at[id] == w.now + 60000, "a failed send rebooked " + (w.at[id] - w.now) + " ticks out (60000)"); Hit("price.retry"); }
-                        }
-                    }
-                    foreach (int id in sends) Check(heldNow.Contains(id), "a buyer was sent for a young not held");
-                    Check(w.offered.Distinct().Count() == w.offered.Count, "a young was offered twice");
-                    foreach (int id in w.offered) if (!w.everOffered.Contains(id)) w.everOffered.Add(id);
-                    Check(offeredBefore.All(w.offered.Contains), "an offer was forgotten");
-                    if (w.at.Keys.Any(k => !w.held.Contains(k) && !w.offered.Contains(k))) Hit("price.staleBooking");      // a booking for a young that left is never cleared
-                    break;
-                }
-                case 3: w.successRate = new[] { 0.0, 0.5, 1.0 }[a.a % 3]; break;
-            }
-        }
-
-        // ===================================================================== decay: digestion
-
-        private sealed class DecayWorld
-        {
-            public float fuel = 5f, capacity = 10f, lifetime = 600f, minFraction = 0.3f;
-            public float lastFuel = -1f, digested;
-            public double trueBurn, undercountBound;
-            public bool spent, hasSpentDef = true, spawned = true;
-            public int observations;
-            public bool firstWindowDone;
-            public Random rng;
-        }
-
-        private static void DecayStep(DecayWorld w, Act a)
-        {
-            switch (a.kind)
-            {
-                case 0: // a 250 tick window: burn, maybe a refill (before or after), then the observation
-                {
-                    float burn = new[] { 0f, 0.1f, 0.5f, 2f, 7f }[a.a % 5];
-                    float refill = new[] { 0f, 0f, 0f, 1f, 4f, 10f }[a.b % 6];
-                    bool refillFirst = a.c % 2 == 0;
-                    float start = w.fuel;
-                    if (refillFirst) w.fuel = Math.Min(w.capacity, w.fuel + refill);
-                    float burned = Math.Min(burn, w.fuel);
-                    w.fuel -= burned;
-                    if (!refillFirst) w.fuel = Math.Min(w.capacity, w.fuel + refill);
-                    bool seenBefore = w.lastFuel >= 0f;
-                    float digestedBefore = w.digested;
-                    bool becomes = RM_MiasmaKernel.DecayObserve(ref w.lastFuel, ref w.digested, w.fuel, w.lifetime, w.hasSpentDef, w.spawned);
-                    Check(w.digested >= digestedBefore, "digestion went backwards");
-                    Check(w.lastFuel == w.fuel, "the last look was not recorded");
-                    if (seenBefore)
-                    {
-                        w.trueBurn += burned;
-                        // exact when no refill fell inside the window; otherwise it may only UNDER-count, by at most min(burn, refill)
-                        if (refill == 0f || w.fuel >= start) { }
-                        double added = w.digested - digestedBefore;
-                        double net = start - w.fuel;
-                        Check(Math.Abs(added - Math.Max(0.0, net)) < 1e-4, "digested " + F(added) + " in a window where fuel went " + F(start) + " -> " + F(w.fuel));
-                        if (refill == 0f) Check(Math.Abs(added - burned) < 1e-4, "a refill-free window digested " + F(added) + " but burned " + burned);
-                        else w.undercountBound += Math.Min(burned, refill);
-                        Check(added <= burned + 1e-4, "digested more than burned");
-                    }
-                    else { w.firstWindowDone = true; Check(w.digested == 0f, "digestion counted before the first look"); }
-                    Check(w.digested <= w.trueBurn + 1e-3, "digested " + w.digested + " over the true burn " + F(w.trueBurn));
-                    Check(w.trueBurn - w.digested <= w.undercountBound + 1e-3, "digestion under-counts the true burn by " + F(w.trueBurn - w.digested) + " (bound " + F(w.undercountBound) + ")");
-                    Check(becomes == (w.digested >= w.lifetime && w.hasSpentDef && w.spawned), "spent=" + becomes + " at digested " + w.digested + "/" + w.lifetime);
-                    if (becomes) { w.spent = true; Hit("decay.spent"); w.digested = 0f; w.lastFuel = -1f; w.trueBurn = 0; w.undercountBound = 0; w.fuel = 5f; }
-                    break;
-                }
-                case 1: w.hasSpentDef = !w.hasSpentDef; break;
-                case 2: w.spawned = !w.spawned; break;
-                case 3: // the output curve at a random fullness
-                {
-                    float f1 = (a.a % 101) / 100f, f2 = Math.Min(1f, f1 + (a.b % 40) / 100f);
-                    float o1 = RM_MiasmaKernel.OutputFraction(f1, w.minFraction), o2 = RM_MiasmaKernel.OutputFraction(f2, w.minFraction);
-                    Check(o1 >= 0f && o1 <= 1f && o2 <= 1f, "output fraction outside [0,1]");
-                    Check(f1 > 0f ? o1 >= w.minFraction - 1e-6f : o1 == 0f, "output " + o1 + " at fullness " + f1 + " (min " + w.minFraction + ")");
-                    Check(o2 >= o1 - 1e-6f, "more fuel gave less power");
-                    Check(RM_MiasmaKernel.OutputFraction(1f, w.minFraction) == 1f && RM_MiasmaKernel.OutputFraction(5f, w.minFraction) == 1f, "a full cell is not at full power");
-                    Check(RM_MiasmaKernel.OutputFraction(-1f, w.minFraction) == 0f && RM_MiasmaKernel.OutputFraction(0f, w.minFraction) == 0f, "an empty cell makes power");
-                    break;
-                }
-            }
         }
 
         // ===================================================================== rot: the rotting bed
@@ -569,25 +396,7 @@ namespace RimMandrake.Miasma.Fuzz
             try
             {
                 Steps += 40;
-                if (RM_MiasmaKernel.Lerp(2f, 6f, -1f) != 2f || RM_MiasmaKernel.Lerp(2f, 6f, 2f) != 6f || RM_MiasmaKernel.Lerp(2f, 6f, 0.5f) != 4f) bad("Lerp must clamp t to 0..1");
-                for (float m = 0f; m <= 1f; m += 0.125f)
-                    for (float f = 0.0625f; f <= 1.25f; f += 0.1875f)
-                    {
-                        float want = m + (1f - m) * Math.Min(1f, f);
-                        if (Math.Abs(RM_MiasmaKernel.OutputFraction(f, m) - want) > 1e-5f) bad("output fraction at fullness " + f + " min " + m + " is " + RM_MiasmaKernel.OutputFraction(f, m) + ", want " + want);
-                    }
                 if (RM_MiasmaKernel.RotDownTicks(0.50001f, 60000) != 30001 || RM_MiasmaKernel.RotDownTicks(0.49999f, 60000) != 29999 || RM_MiasmaKernel.RotDownTicks(1f, 2500) != 2500) bad("rot-down length must round to nearest");
-                // the buyer books 60000..120000 ticks out and is tried on the day, not a tick before
-                {
-                    var offered = new List<int>(); var at = new Dictionary<int, int>(); int sends = 0;
-                    var held = new[] { 7 };
-                    RM_MiasmaKernel.BuyerPoll(offered, at, held, 1000, (lo, hi) => 60000, id => { sends++; return true; });
-                    if (sends != 0 || at[7] != 61000) bad("first sighting must book now+roll and send nothing");
-                    RM_MiasmaKernel.BuyerPoll(offered, at, held, 60999, (lo, hi) => 60000, id => { sends++; return true; });
-                    if (sends != 0) bad("a buyer was sent one tick before its day");
-                    RM_MiasmaKernel.BuyerPoll(offered, at, held, 61000, (lo, hi) => 60000, id => { sends++; return false; });
-                    if (sends != 1 || at[7] != 121000 || offered.Count != 0) bad("a failed send must rebook 60000 ticks out");
-                }
                 // a finished rot clears its target (the next bed tick must pick a new corpse, not keep rotting the old one)
                 {
                     int target = 0, rot = 2500 - 250; bool done;
@@ -620,10 +429,7 @@ namespace RimMandrake.Miasma.Fuzz
             int S(int baseSeed) { return oneSeed ?? baseSeed; }
             var fam = new (string name, Func<List<string>> run)[]
             {
-                ("creche", () => RunFamily("creche", N(4000), S(1), 7919, new[] { "Young", "Tame", "Die", "Destroy", "Harm", "Sell", "Return", "MotherDies", "Poll", "Setting", "Reload" }, new[] { 10, 3, 2, 1, 2, 1, 3, 2, 6, 1, 2 }, 100, seed => new CrecheWorld(), CrecheStep, 20, 10, 10)),
-                ("tame", () => RunFamily("tame", N(3000), S(1), 104729, new[] { "Step", "Setting", "Harm", "Ledger", "Chance" }, new[] { 20, 1, 1, 1, 1 }, 150, seed => new TameWorld { rng = new Random(seed * 3 + 1) }, TameStep, 10, 10, 10)),
-                ("price", () => RunFamily("price", N(3000), S(1), 6007, new[] { "Hold", "Release", "Poll", "SendRate" }, new[] { 4, 2, 10, 1 }, 100, seed => new PriceWorld { rng = new Random(seed * 5 + 1) }, PriceStep, 60, 10, 10)),
-                ("decay", () => RunFamily("decay", N(3000), S(1), 30011, new[] { "Window", "SpentDef", "Spawned", "Curve" }, new[] { 20, 1, 1, 2 }, 150, seed => new DecayWorld { rng = new Random(seed), minFraction = new[] { 0f, 0.3f, 0.8f }[seed % 3], lifetime = new[] { 20f, 100f, 600f }[seed % 3] }, DecayStep, 100, 100, 100)),
+                ("creche", () => RunFamily("creche", N(4000), S(1), 7919, new[] { "Young", "Tame", "Die", "Destroy", "Sell", "Return", "MotherDies", "Poll", "Setting", "Reload" }, new[] { 10, 3, 2, 1, 1, 3, 2, 6, 1, 2 }, 100, seed => new CrecheWorld(), CrecheStep, 20, 10, 10)),
                 ("rot", () => RunFamily("rot", N(3000), S(1), 15485863, new[] { "Add", "Remove", "Ticks", "Days" }, new[] { 4, 3, 10, 1 }, 100, seed => new RotWorld(), RotStepFn, 100, 10, 10)),
                 ("flotsam", () => RunFamily("flotsam", N(3000), S(1), 32452843, new[] { "Look", "Recede", "NoAxis", "Amount", "Haul" }, new[] { 12, 3, 1, 1, 2 }, 100, seed => new FlotsamWorld(), FlotsamStepFn, 100, 10, 10)),
                 ("pick", () => RunFamily("pick", N(20000), S(1), 49979687, new[] { "Pick" }, new[] { 1 }, 20, seed => (object)null, PickStep, 5000, 1000, 1000)),
@@ -642,10 +448,8 @@ namespace RimMandrake.Miasma.Fuzz
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
             if (only == null && !oneSeed.HasValue && scale >= 1)
             {
-                string[] mustSee = { "creche.nulled", "creche.betray", "creche.returned", "creche.heir", "creche.noheir", "tame.tamed", "tame.barred", "price.booked", "price.tried", "price.offered", "price.retry",
-                    "decay.spent", "rot.done", "flotsam.seed", "flotsam.restock", "pick.ties", "pick.atBound" };
+                string[] mustSee = { "creche.nulled", "creche.betray", "creche.returned", "creche.heir", "creche.noheir", "rot.done", "flotsam.seed", "flotsam.restock", "pick.ties", "pick.atBound" };
                 var missing = mustSee.Where(k => !Stats.ContainsKey(k)).ToList();
-                if (Stats.TryGetValue("price.staleBooking", out long stale)) Info.Add("buyer bookings outlive the young that left the player's hands (never cleared): seen in " + stale + " polls");
                 Console.WriteLine("coverage: " + string.Join(" ", mustSee.Select(k => k + "=" + (Stats.TryGetValue(k, out long v) ? v : 0))));
                 if (missing.Count > 0) { Console.WriteLine("FAIL the fuzz never reached: " + string.Join(", ", missing)); ok = false; }
             }

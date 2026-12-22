@@ -43,11 +43,11 @@
   Each disease gets its OWN boon table, not a shared one across all seven:
   the 30% slot names ONLY that disease's own RUT_HardenedImmunity_<disease>
   (surviving Plague can only ever forge plague-hardening, never
-  flu-hardening) — the 14%/1% tiers are the same three/five generic hediffs
-  for every disease, per the spec's own table. Weights: 55 (noBoonWeight) +
-  30 (own HardenedImmunity) + 14 (split evenly across the 3 FeverForged
-  minor hediffs, ~4.6667 each) + 1 (split evenly across the 5 strange-tier
-  hediffs, 0.2 each) = 100, matching the spec's own percentages exactly.
+  flu-hardening); the 14% tier is the same three generic hediffs for every
+  disease. Weights: 56 (noBoonWeight) + 30 (own HardenedImmunity) + 14 (split
+  evenly across the 3 FeverForged minor hediffs, ~4.6667 each) = 100. The 1%
+  tier of five strange traits was switched off by the user
+  (design/RimMandrake/biome_switch_off_2026-12-22.md).
 
   minPeakSeverity 0.6 is the class's own default, written out explicit here
   for citation (spec's own INVENTED value — "a brush with it doesn't
@@ -73,17 +73,12 @@
         <li Class="RimMandrake.EnvironmentalHazards.HediffCompProperties_ForgeOnSurvival">
           <onlyInBiomes><li>RM_Miasma</li></onlyInBiomes>
           <minPeakSeverity>0.6</minPeakSeverity>
-          <noBoonWeight>55</noBoonWeight>
+          <noBoonWeight>56</noBoonWeight>
           <boonOptions>
             <li><hediff>RM_HardenedImmunity_Flu</hediff><weight>30</weight></li>
             <li><hediff>RM_FeverForged_Toughskin</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Painworn</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Saltblood</hediff><weight>4.6667</weight></li>
-            <li><hediff>RM_Miasma_SwarmMarked</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_SaltBlooded</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_LoamLunged</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_MotherDreamed</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_FeverTempered</hediff><weight>0.2</weight></li>
           </boonOptions>
         </li>
       </value>
@@ -98,17 +93,12 @@
         <li Class="RimMandrake.EnvironmentalHazards.HediffCompProperties_ForgeOnSurvival">
           <onlyInBiomes><li>RM_Miasma</li></onlyInBiomes>
           <minPeakSeverity>0.6</minPeakSeverity>
-          <noBoonWeight>55</noBoonWeight>
+          <noBoonWeight>56</noBoonWeight>
           <boonOptions>
             <li><hediff>RM_HardenedImmunity_Animal_Flu</hediff><weight>30</weight></li>
             <li><hediff>RM_FeverForged_Toughskin</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Painworn</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Saltblood</hediff><weight>4.6667</weight></li>
-            <li><hediff>RM_Miasma_SwarmMarked</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_SaltBlooded</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_LoamLunged</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_MotherDreamed</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_FeverTempered</hediff><weight>0.2</weight></li>
           </boonOptions>
         </li>
       </value>
@@ -123,17 +113,12 @@
         <li Class="RimMandrake.EnvironmentalHazards.HediffCompProperties_ForgeOnSurvival">
           <onlyInBiomes><li>RM_Miasma</li></onlyInBiomes>
           <minPeakSeverity>0.6</minPeakSeverity>
-          <noBoonWeight>55</noBoonWeight>
+          <noBoonWeight>56</noBoonWeight>
           <boonOptions>
             <li><hediff>RM_HardenedImmunity_Plague</hediff><weight>30</weight></li>
             <li><hediff>RM_FeverForged_Toughskin</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Painworn</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Saltblood</hediff><weight>4.6667</weight></li>
-            <li><hediff>RM_Miasma_SwarmMarked</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_SaltBlooded</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_LoamLunged</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_MotherDreamed</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_FeverTempered</hediff><weight>0.2</weight></li>
           </boonOptions>
         </li>
       </value>
@@ -148,17 +133,12 @@
         <li Class="RimMandrake.EnvironmentalHazards.HediffCompProperties_ForgeOnSurvival">
           <onlyInBiomes><li>RM_Miasma</li></onlyInBiomes>
           <minPeakSeverity>0.6</minPeakSeverity>
-          <noBoonWeight>55</noBoonWeight>
+          <noBoonWeight>56</noBoonWeight>
           <boonOptions>
             <li><hediff>RM_HardenedImmunity_Animal_Plague</hediff><weight>30</weight></li>
             <li><hediff>RM_FeverForged_Toughskin</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Painworn</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Saltblood</hediff><weight>4.6667</weight></li>
-            <li><hediff>RM_Miasma_SwarmMarked</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_SaltBlooded</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_LoamLunged</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_MotherDreamed</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_FeverTempered</hediff><weight>0.2</weight></li>
           </boonOptions>
         </li>
       </value>
@@ -173,17 +153,12 @@
         <li Class="RimMandrake.EnvironmentalHazards.HediffCompProperties_ForgeOnSurvival">
           <onlyInBiomes><li>RM_Miasma</li></onlyInBiomes>
           <minPeakSeverity>0.6</minPeakSeverity>
-          <noBoonWeight>55</noBoonWeight>
+          <noBoonWeight>56</noBoonWeight>
           <boonOptions>
             <li><hediff>RM_HardenedImmunity_Malaria</hediff><weight>30</weight></li>
             <li><hediff>RM_FeverForged_Toughskin</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Painworn</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Saltblood</hediff><weight>4.6667</weight></li>
-            <li><hediff>RM_Miasma_SwarmMarked</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_SaltBlooded</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_LoamLunged</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_MotherDreamed</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_FeverTempered</hediff><weight>0.2</weight></li>
           </boonOptions>
         </li>
       </value>
@@ -198,17 +173,12 @@
         <li Class="RimMandrake.EnvironmentalHazards.HediffCompProperties_ForgeOnSurvival">
           <onlyInBiomes><li>RM_Miasma</li></onlyInBiomes>
           <minPeakSeverity>0.6</minPeakSeverity>
-          <noBoonWeight>55</noBoonWeight>
+          <noBoonWeight>56</noBoonWeight>
           <boonOptions>
             <li><hediff>RM_HardenedImmunity_SleepingSickness</hediff><weight>30</weight></li>
             <li><hediff>RM_FeverForged_Toughskin</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Painworn</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Saltblood</hediff><weight>4.6667</weight></li>
-            <li><hediff>RM_Miasma_SwarmMarked</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_SaltBlooded</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_LoamLunged</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_MotherDreamed</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_FeverTempered</hediff><weight>0.2</weight></li>
           </boonOptions>
         </li>
       </value>
@@ -223,17 +193,12 @@
         <li Class="RimMandrake.EnvironmentalHazards.HediffCompProperties_ForgeOnSurvival">
           <onlyInBiomes><li>RM_Miasma</li></onlyInBiomes>
           <minPeakSeverity>0.6</minPeakSeverity>
-          <noBoonWeight>55</noBoonWeight>
+          <noBoonWeight>56</noBoonWeight>
           <boonOptions>
             <li><hediff>RM_HardenedImmunity_WoundInfection</hediff><weight>30</weight></li>
             <li><hediff>RM_FeverForged_Toughskin</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Painworn</hediff><weight>4.6667</weight></li>
             <li><hediff>RM_FeverForged_Saltblood</hediff><weight>4.6667</weight></li>
-            <li><hediff>RM_Miasma_SwarmMarked</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_SaltBlooded</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_LoamLunged</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_MotherDreamed</hediff><weight>0.2</weight></li>
-            <li><hediff>RM_Miasma_FeverTempered</hediff><weight>0.2</weight></li>
           </boonOptions>
         </li>
       </value>

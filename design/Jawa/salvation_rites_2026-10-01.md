@@ -19,6 +19,11 @@ record in `design/Jawa/divine_satiation_engine.md` §2.0b; rites-as-invitation i
   salvation mod suite. Decide where rites go in there and unify them."* There is no separate
   rituals mod.
 
+> **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`): every rite marked `SWITCHED OFF 2026-12-22` below
+> (the five darkness rites of the Abyss; the Chime Vigil and the Mud Claim; the Filtered Cup, the Engine Hour and the
+> Capping; the Felled Noon; the Mending Weld and the Stranger's Overhaul; the Recall of the Written-Off). Do not build one.
+> The counts per god in this file were made before that day.
+
 ## (a) Where rites live
 
 **Decision: every rite of The Salvation lives in `mandrake.rut.rites`, folder
@@ -89,11 +94,11 @@ safely), **consolation** (lay grief down), **warding** (keep a god's attention a
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Dark Vigil | Ishko | feeding (stillness offered) | absolute darkness | the Abyss, the inscription where no light has reached | SPECCED | this doc §c1 |
-| The Blind Offering | Mob'Unloo | settlement | absolute darkness | the Abyss, the Nhaleth circle | SPECCED | §c2 |
-| The Snuffing | Sh'kaar | starving | makes the dark | the Abyss, the ring of dead lamps | SPECCED | §c3 |
-| The Lightless Burial | Ozzik | consolation (grief vented) | absolute darkness | the Abyss, the rescue ship in Lightfall | SPECCED | §c4 |
-| The Unlit Wedding | Oomo, Ishko | variant (no new rite) | absolute darkness | unlocked by learning any darkness rite | SPECCED (variant) | §c5 |
+| The Dark Vigil (SWITCHED OFF 2026-12-22) | Ishko | feeding (stillness offered) | absolute darkness | the Abyss, the inscription where no light has reached | SPECCED | this doc §c1 |
+| The Blind Offering (SWITCHED OFF 2026-12-22) | Mob'Unloo | settlement | absolute darkness | the Abyss, the Nhaleth circle | SPECCED | §c2 |
+| The Snuffing (SWITCHED OFF 2026-12-22) | Sh'kaar | starving | makes the dark | the Abyss, the ring of dead lamps | SPECCED | §c3 |
+| The Lightless Burial (SWITCHED OFF 2026-12-22) | Ozzik | consolation (grief vented) | absolute darkness | the Abyss, the rescue ship in Lightfall | SPECCED | §c4 |
+| The Unlit Wedding (SWITCHED OFF 2026-12-22) | Oomo, Ishko | variant (no new rite) | absolute darkness | unlocked by learning any darkness rite | SPECCED (variant) | §c5 |
 
 ### B3. The Salvation's rituals in the `.rid` (IN .RID, 23, XML-parsed 2026-10-01)
 
@@ -159,11 +164,11 @@ He switched off the three Wasteland rows on 2026-12-22 (*"remove waste rites"*; 
 | The Inherited Wreck | Rekko | settlement | a failed expedition's wreck in the hot ground | Wasteland, the dead crew's log panel | SWITCHED OFF (the user, 2026-12-22: "remove waste rites"; `design/RimMandrake/biome_switch_off_2026-12-22.md`) | `biome_rites_pass_2026-10-01.md` §2.3 |
 | The Returned | Ta'Baa | consolation | a body the ablation line gave up, sealed aboard | Blue Desert, a returned hull's hatch | ruled-kept | `biome_rites_pass_2026-10-01.md` §3.1 |
 | The Charged Reed | Ishko | feeding | a charged reed cut from a ripe field's heart; no fire, ion or light carried | Blue Desert, a Rakatan Warning panel | ruled, reworked | `biome_rites_pass_2026-10-01.md` §3.2 |
-| The Chime Vigil | Oomo | warding | the chime window, on a refuge ledge | Cracked Lands, chime-tenders' marks | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §4.1 |
-| The Mud Claim | Rekko | feeding | the salvage-strike window after a recede | Cracked Lands, a flood-turned hull | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §4.2 |
-| The Filtered Cup | Oomo | consolation | first water from a filter converter | Cauldron, a spent cartridge housing in a ruin | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §5.1 |
-| The Engine Hour | Ohm | feeding | the ground loud, not a bloom's silence | Cauldron, a capped wellhead's housing | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §5.2 |
-| The Capping | Zizzik | starving | an uncapped vent; no flame in radius | Cauldron, a blown capping collar | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §5.3 |
+| The Chime Vigil (SWITCHED OFF 2026-12-22) | Oomo | warding | the chime window, on a refuge ledge | Cracked Lands, chime-tenders' marks | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §4.1 |
+| The Mud Claim (SWITCHED OFF 2026-12-22) | Rekko | feeding | the salvage-strike window after a recede | Cracked Lands, a flood-turned hull | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §4.2 |
+| The Filtered Cup (SWITCHED OFF 2026-12-22) | Oomo | consolation | first water from a filter converter | Cauldron, a spent cartridge housing in a ruin | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §5.1 |
+| The Engine Hour (SWITCHED OFF 2026-12-22) | Ohm | feeding | the ground loud, not a bloom's silence | Cauldron, a capped wellhead's housing | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §5.2 |
+| The Capping (SWITCHED OFF 2026-12-22) | Zizzik | starving | an uncapped vent; no flame in radius | Cauldron, a blown capping collar | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §5.3 |
 | The Anvil Gift | Sh'kaar | venting | a lava lake or crater; a weapon given | Forge, an obsidian slab on a crater lip | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §6.1 |
 | The Flawed Masterwork | Ozzik | feeding | a masterwork made at a vent forge | Forge, a tender's tool rack in a foundry tower | ruled-kept, pending `FLAWED_MASTERWORK_ENGINE_CHECK_1` | `biome_rites_pass_2026-10-01.md` §6.2 |
 | The Stall-Hold | Ishko | feeding | a Stall; everyone still in the open | Leaning Scrub, a sweetline tree's hide | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §7.2 |
@@ -192,7 +197,7 @@ He switched off the three Wasteland rows on 2026-12-22 (*"remove waste rites"*; 
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Felled Noon | Sh'kaar | feeding | the tallest living tree felled by hand at the hour of highest sun; participants stand bare-headed in the hole it leaves; on the Webwork the owners gather at the shade line and wait | Webwork, a great kollavane stump carved with a sun-mark, ringed by bleached ollathrix legs | RULED (owner, 2026-10-02, question card); build `WEBWORK_FELLED_NOON_RITE_1` | `design/concepts/Webwork/rewrite_choices.md` (old Webwork bedazzle review; deleted 2026-11-28) §6 R1 |
+| The Felled Noon (SWITCHED OFF 2026-12-22) | Sh'kaar | feeding | the tallest living tree felled by hand at the hour of highest sun; participants stand bare-headed in the hole it leaves; on the Webwork the owners gather at the shade line and wait | Webwork, a great kollavane stump carved with a sun-mark, ringed by bleached ollathrix legs | RULED (owner, 2026-10-02, question card); build `WEBWORK_FELLED_NOON_RITE_1` | `design/concepts/Webwork/rewrite_choices.md` (old Webwork bedazzle review; deleted 2026-11-28) §6 R1 |
 
 ### B11. Found rites ruled at the Greentide sitting (RULED)
 
@@ -221,8 +226,8 @@ rite is Ohm's and is named the Stranger's Overhaul.
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Mending Weld | Rekko | feeding (very sacred) | a broken stretch of old, non-colony structure rebuilt by hand, in its own material where it has one, into one enclosed, roofed room that keeps its original owner; scrapping it later is scrapping the mendable | Rust Cathedral, a conduit-wall gap mended in a foreign hand and roofed, its plate scratched *what was broken is whole* | RULED (owner, 2026-10-02, typed); build `RUSTCATHEDRAL_MENDING_WELD_RITE_1` | `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral bedazzle review; deleted 2026-11-28) §6 R1, §8 |
-| The Stranger's Overhaul | Ohm (Mob'Unloo, Ozzik react) | feeding | a damaged droid that is not the colony's, repaired in the open; at half progress, capture it (Mob'Unloo and Ohm pleased; Ozzik, the Free Droid Enclaves and the Cathedral angered) or finish and release it (Mob'Unloo annoyed; Ohm, the Enclaves and the Cathedral pleased); on the borehulk it is the Worn Bit's last stage | Rust Cathedral, a droid chassis on its back by the enclaves' road, panel open, tools laid round it, scratched *fixed, not kept* | RULED (owner, 2026-10-02, typed); build `RUSTCATHEDRAL_STRANGERS_OVERHAUL_RITE_1` | `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral bedazzle review; deleted 2026-11-28) §8 |
+| The Mending Weld (SWITCHED OFF 2026-12-22) | Rekko | feeding (very sacred) | a broken stretch of old, non-colony structure rebuilt by hand, in its own material where it has one, into one enclosed, roofed room that keeps its original owner; scrapping it later is scrapping the mendable | Rust Cathedral, a conduit-wall gap mended in a foreign hand and roofed, its plate scratched *what was broken is whole* | RULED (owner, 2026-10-02, typed); build `RUSTCATHEDRAL_MENDING_WELD_RITE_1` | `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral bedazzle review; deleted 2026-11-28) §6 R1, §8 |
+| The Stranger's Overhaul (SWITCHED OFF 2026-12-22) | Ohm (Mob'Unloo, Ozzik react) | feeding | a damaged droid that is not the colony's, repaired in the open; at half progress, capture it (Mob'Unloo and Ohm pleased; Ozzik, the Free Droid Enclaves and the Cathedral angered) or finish and release it (Mob'Unloo annoyed; Ohm, the Enclaves and the Cathedral pleased); on the borehulk it is the Worn Bit's last stage | Rust Cathedral, a droid chassis on its back by the enclaves' road, panel open, tools laid round it, scratched *fixed, not kept* | RULED (owner, 2026-10-02, typed); build `RUSTCATHEDRAL_STRANGERS_OVERHAUL_RITE_1` | `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral bedazzle review; deleted 2026-11-28) §8 |
 
 Ohm carries five found rites (the Engine Hour, the Last Track, the Deserter's Welcome, B7, accepted; the
 Answering, B8, ruled; the Stranger's Overhaul, B12): at the cap. Rekko's count is at B17 (four, one under the cap).
@@ -279,7 +284,7 @@ side (Ishko) were not chosen.
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Recall of the Written-Off | Rekko | — (unruled) | a found disposal order, struck out in the rite, calls an old salvage operation whose machines strip loose metal and then the colony's powered buildings, the ship included, until driven off; a dramatic, risky world event | the Miasma, a river-mouth disposal depot: an inscription under condemnation stamps | RULED (owner, 2026-10-02, question card); build `MIASMA_RECALL_WRITTEN_OFF_RITE_1` | `design/concepts/Miasma/rewrite_choices.md` (old Miasma bedazzle review; deleted 2026-11-28) §5 idea 4, §8 |
+| The Recall of the Written-Off (SWITCHED OFF 2026-12-22) | Rekko | — (unruled) | a found disposal order, struck out in the rite, calls an old salvage operation whose machines strip loose metal and then the colony's powered buildings, the ship included, until driven off; a dramatic, risky world event | the Miasma, a river-mouth disposal depot: an inscription under condemnation stamps | RULED (owner, 2026-10-02, question card); build `MIASMA_RECALL_WRITTEN_OFF_RITE_1` | `design/concepts/Miasma/rewrite_choices.md` (old Miasma bedazzle review; deleted 2026-11-28) §5 idea 4, §8 |
 
 Rekko carries four found rites (the Unfinished Laid Down, the Mud Claim, B7, accepted; the Mending Weld, B12;
 the Recall of the Written-Off, B17): **one under the cap**. The Inherited Wreck (B7) is switched off. (The Seating, B4, is a pantheon-design rite, not a found one, and is not counted,

@@ -1,5 +1,5 @@
 // Miasma offline fuzz entry. Knobs (forwarded by selftest_miasma_fuzz.py): --fuzz-scale F (multiplies every case count, 0 skips),
-// --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (creche|tame|price|decay|rot|flotsam|pick|units).
+// --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (creche|rot|flotsam|pick|units).
 using System;
 
 namespace RimMandrake.Miasma.Fuzz

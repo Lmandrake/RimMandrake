@@ -9,7 +9,7 @@ Miasma extras:
   - RM_MiasmaKernel.cs stays free of Verse/UnityEngine (the MiasmaFuzz project compiles it on plain net8.0)
   - the creche ledger's Scribe labels are the ones saves already use (renaming one silently resets that creche), one per ledger field
   - helper-style reflection (`Get(comp, "Betrayed")`, `Call(comp, "RevokeForever")`) names members that exist in src/
-  - the defs the components look up by name exist (stranded hediff, creche marker, warden mother kind, meter, loam, ...)
+  - the defs the components look up by name exist (stranded hediff, creche marker, warden mother kind, loam, ...)
 Then it PLANTS a break of each kind into the in-memory inputs and proves each is caught.
 """
 import copy
@@ -22,9 +22,9 @@ sys.path.insert(0, HERE)
 import moddefs_lint as ml  # noqa: E402
 
 MOD = os.path.join(ml.SRC, "RimMandrake", "Miasma")
-LEDGER_LABELS = {"young": "registeredYoung", "recordClean": "recordClean", "heir": "heirPawn", "successionDone": "successionDone", "betrayed": "betrayed", "returnedCount": "returnedCount"}
+LEDGER_LABELS = {"young": "registeredYoung", "heir": "heirPawn", "successionDone": "successionDone", "betrayed": "betrayed", "returnedCount": "returnedCount"}
 HELPER_CALL = re.compile(r'\b(?:Get|Call)\(\s*[^;"]*?,\s*"(\w+)"\s*\)')
-NAMED_DEFS = ["RM_StrandedDeformation", "RM_CrecheMarker", "RM_WardenMother", "RM_OldCurrentMeter", "RM_DeltaLoam", "RM_Bones", "RM_Attar", "RM_GlazeArtwork",
+NAMED_DEFS = ["RM_StrandedDeformation", "RM_CrecheMarker", "RM_WardenMother", "RM_DeltaLoam", "RM_Bones", "RM_Attar", "RM_GlazeArtwork",
               "RM_BalmScar", "RM_MakeAttar", "RM_AttarStill", "RM_Bozzuga", "RM_Thessamor", "RM_Brelloch", "RM_Thrannock", "RM_Quennath"]
 
 

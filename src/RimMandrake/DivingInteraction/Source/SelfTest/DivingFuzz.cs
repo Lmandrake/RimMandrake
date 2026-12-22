@@ -624,7 +624,7 @@ namespace RimMandrake.DivingInteraction.SelfTest
             // Fuelled power plants from the def-dump census (2026-10-26), comp sets as shipped (glow, heat, overlay):
             if (!Banned(true, true, true, false, false, true, true)) fails.Add("fireban units: BioferriteGenerator (\"igniting bioferrite\": glow, heat) is not a flame building");
             if (!Banned(true, false, true, false, false, true, true)) fails.Add("fireban units: KOTOR_ReactorRhydonium_small (\"igniting motes of Rhydonium\": heat, no glow) is not a flame building");
-            if (Banned(true, false, false, false, false, true, true)) fails.Add("fireban units: RM_DecayCell (digests rot: no glow, heat or flame) was banned");
+            if (Banned(true, false, false, false, false, true, true)) fails.Add("fireban units: a plant with no glow, heat or flame was banned");
             if (Banned(true, true, false, false, false, true, true)) fails.Add("fireban units: RUT_VaultHeart / OuterRim_FusionReactorLight (glow only, nothing burns) was banned");
             // VQE The Generator, Buildings_Nuclear_Genetrons.xml (1.6): refuel (RefuelableWithOverdrive), glow, heat, power plant.
             if (Banned(true, true, true, false, false, true, true, true)) fails.Add("fireban units: VQE_Genetron_UraniumPowered (fission, RM_NonCombustionExtension) was banned — it burns nothing");

@@ -25,13 +25,7 @@
                                             toxic buildup," defaultBaseValue
                                             0 - a modest offset here is the
                                             brine/salt-hardening flavor for
-                                            _Saltblood, distinct from the 1%
-                                            strange-tier "Salt-blooded"
-                                            hediff (RM_Miasma_SaltBlooded,
-                                            RUT_Miasma_StrangeTier.xml),
-                                            deliberately spelled/named
-                                            differently to avoid confusion
-                                            between the two tiers.
+                                            _Saltblood.
 
   Offset magnitudes below are this pass's own INVENTED tuning: small enough
   to read as "a little tougher," not a build-defining stat block.

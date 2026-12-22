@@ -1,9 +1,9 @@
-// Miasma pure kernel: the rules of the warden mother's creche (young ledger, succession, self-taming), the mother's price (buyers,
-// betrayal, returns), the decay cell's digestion, the rotting bed, the flotsam yard, the nearest-thing pickers, the attar balm and the
+// Miasma pure kernel: the rules of the warden mother's creche (young ledger, succession), the mother's price (betrayal,
+// returns), the rotting bed, the flotsam yard, the nearest-thing pickers, the attar balm and the
 // biome score. Each used to be an inline expression in a comp, hediff comp or map component tangled with Verse/Unity calls; they live
 // here so an offline fuzz (Source/MiasmaFuzz) can drive the SAME code the game runs. NO `using Verse;` / `using UnityEngine;` may ever
 // land in this file: the fuzz project compiles it on plain net8.0 and the build breaks - the guard rail working.
-// Mathf.RoundToInt / Lerp / Clamp01 are restated with their Unity definitions (RoundToInt is Math.Round, round-half-even).
+// Mathf.RoundToInt is restated with its Unity definition (RoundToInt is Math.Round, round-half-even).
 using System;
 using System.Collections.Generic;
 
@@ -11,11 +11,6 @@ namespace RimMandrake.Miasma
 {
     public static class RM_MiasmaKernel
     {
-        public static float Clamp01(float v) { return v < 0f ? 0f : (v > 1f ? 1f : v); }
-
-        /// <summary>Mathf.Lerp (t clamped).</summary>
-        public static float Lerp(float a, float b, float t) { return a + (b - a) * Clamp01(t); }
-
         // ================================================================= nearest-thing pickers (three flavours the code already had)
 
         /// <summary>First strictly-closest within max (distSq &lt;= maxSq): the creche marker search. -1 when none.</summary>
@@ -50,20 +45,16 @@ namespace RimMandrake.Miasma
         public sealed class CrecheLedger<T> where T : class
         {
             public List<T> young = new List<T>();
-            public bool recordClean = true, successionDone, betrayed;
+            public bool successionDone, betrayed;
             public T heir;
             public int returnedCount;
 
             public void Register(T y) { if (y != null && !young.Contains(y)) young.Add(y); }
 
-            /// <summary>The player harmed one of this creche's young: no more self-taming from it.</summary>
-            public void BreakRecord() { recordClean = false; }
-
-            /// <summary>The player sold a young: the record is gone, succession is void for good.</summary>
+            /// <summary>The player sold a young: succession is void for good.</summary>
             public void Betray()
             {
                 betrayed = true;
-                recordClean = false;
                 successionDone = true;
                 heir = null;
             }
@@ -106,23 +97,8 @@ namespace RimMandrake.Miasma
             }
         }
 
-        /// <summary>
-        /// RM_HediffComp_SelfTameOnRecord's timer: the first call schedules, a due call reschedules and then may tame. Barred with the option
-        /// off and when the creche's ledger exists and its record is broken (a ledger-less young can still tame).
-        /// </summary>
-        public static bool SelfTameStep(ref int nextCheckTick, int now, Func<int> intervalRoll, bool settingOn, bool hasLedger, bool recordClean, Func<bool> chance)
-        {
-            if (nextCheckTick < 0) { nextCheckTick = now + intervalRoll(); return false; }
-            if (now < nextCheckTick) return false;
-            nextCheckTick = now + intervalRoll();
-            if (!settingOn) return false;
-            if (hasLedger && !recordClean) return false;
-            return chance();
-        }
-
         // ================================================================= the mother's price
 
-        public const int BuyerDelayMin = 60000, BuyerDelayMax = 120000, BuyerRetryTicks = 60000;
         public const float DefaultReach = 16f;
 
         /// <summary>RM_MothersPrice.ReachOf: the anchor's radius if it reads as a positive float, else 16.</summary>
@@ -149,53 +125,6 @@ namespace RimMandrake.Miasma
         public static bool RefusalMaySpeak(bool refusedBefore, int refusedAt, int now)
         {
             return !refusedBefore || now < refusedAt || now - refusedAt >= RefusalQuietTicks;
-        }
-
-        /// <summary>
-        /// RM_MapComponent_MothersPrice.CheckBuyers over the stranded young the player holds: the first sighting schedules a buyer 60k..120k
-        /// ticks out, a due one is sent (success: offered for good; failure: try again in 60k). rangeExclusive is Rand.Range(int,int).
-        /// </summary>
-        public static void BuyerPoll(List<int> offered, Dictionary<int, int> buyerAt, IEnumerable<int> heldStranded, int now,
-            Func<int, int, int> rangeExclusive, Func<int, bool> trySend)
-        {
-            foreach (int id in heldStranded)
-            {
-                if (offered.Contains(id)) continue;
-                if (!buyerAt.TryGetValue(id, out int at))
-                {
-                    buyerAt[id] = now + rangeExclusive(BuyerDelayMin, BuyerDelayMax);
-                    continue;
-                }
-                if (now >= at)
-                {
-                    if (trySend(id))
-                    {
-                        offered.Add(id);
-                        buyerAt.Remove(id);
-                    }
-                    else buyerAt[id] = now + BuyerRetryTicks;
-                }
-            }
-        }
-
-        // ================================================================= decay cells
-
-        /// <summary>Output fraction by fuel fullness: nothing when empty, else min..1 along the fullness.</summary>
-        public static float OutputFraction(float fullness, float minFraction)
-        {
-            if (fullness <= 0f) return 0f;
-            return Lerp(minFraction, 1f, Clamp01(fullness));
-        }
-
-        /// <summary>
-        /// One fuel observation (every 250 ticks): fuel that fell since the last look is digested, a refill is not. Returns true when the cell
-        /// is spent (digested its lifetime) and has a bed to rot into.
-        /// </summary>
-        public static bool DecayObserve(ref float lastFuel, ref float digested, float fuel, float lifetimeFeed, bool hasSpentDef, bool spawned)
-        {
-            if (lastFuel >= 0f && fuel < lastFuel) digested += lastFuel - fuel;
-            lastFuel = fuel;
-            return digested >= lifetimeFeed && hasSpentDef && spawned;
         }
 
         // ================================================================= rotting bed

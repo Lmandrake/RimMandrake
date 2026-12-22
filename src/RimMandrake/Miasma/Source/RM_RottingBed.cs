@@ -7,7 +7,7 @@ using Verse;
 namespace RimMandrake.Miasma
 {
     // MIASMA_ROTTING_BED_CORPSES_1 (owner typed 2026-10-02: "That rotting bed could also be used to corpse dispose as
-    // well... and produce skulls and bones!"). The spent decay cell is a corpse store: haulers bring corpses to it
+    // well... and produce skulls and bones!"). The bed, an ordinary building, is a corpse store: haulers bring corpses to it
     // like any storage (its filter takes flesh corpses only, one per cell), and it rots them down one at a time.
     // When one is done it is stripped (gear drops beside the bed), destroyed, and leaves RM_Bones by body size and,
     // for a humanlike with its head, a vanilla Skull naming whose it was (CompHasSources, as JobDriver_ExtractSkull
@@ -131,7 +131,7 @@ namespace RimMandrake.Miasma
         }
     }
 
-    /// <summary>Proof hook for the decay_cells chain (static_call): spawns a rotting bed and a dead human, stores
+    /// <summary>Proof hook for the rotting_bed_corpses chain (static_call): spawns a rotting bed and a dead human, stores
     /// the corpse in it, rots it down at once, and reports what came out.</summary>
     public static class RM_RottingBedProof
     {

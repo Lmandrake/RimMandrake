@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RM_RottingBed: an ordinary building (delta loam, delta silt, a little steel; no research) that takes corpses as storage and
+     rots them down to bones and a named skull (RM_Building_RottingBed, Source/RM_RottingBed.cs; MIASMA_ROTTING_BED_CORPSES_1).
+     It was what a spent decay cell became until the user switched the decay cell off
+     (design/RimMandrake/biome_switch_off_2026-12-22.md). Numbers // INVENTED. -->
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RM_RottingBed</defName>
+    <label>rotting bed</label>
+    <description>A sunken bed of delta loam and silt, kept as a warm, stinking mat. A corpse laid in it rots down in a few days to bones and, if it was a person, a skull that names whose it was.</description>
+    <thingClass>RimMandrake.Miasma.RM_Building_RottingBed</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>Things/Building/Power/RM_RottingBed/RM_RottingBed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(85,70,50)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>40</pathCost>
+    <rotatable>false</rotatable>
+    <size>(2,2)</size>
+    <canOverlapZones>false</canOverlapZones>
+    <surfaceType>Item</surfaceType>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Beauty>-20</Beauty>
+    </statBases>
+    <costList>
+      <RM_DeltaLoam>40</RM_DeltaLoam>
+      <RM_DeltaSilt>20</RM_DeltaSilt>
+      <Steel>15</Steel>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Misc</designationCategory>
+    <building>
+      <blueprintClass>Blueprint_Storage</blueprintClass>
+      <claimable>true</claimable>
+      <maxItemsInCell>1</maxItemsInCell>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Corpses</li>
+          </categories>
+          <disallowedCategories>
+            <li>CorpsesMechanoid</li>
+          </disallowedCategories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>Corpses</li>
+          </categories>
+          <disallowedCategories>
+            <li>CorpsesMechanoid</li>
+          </disallowedCategories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <modExtensions>
+      <li Class="RimMandrake.Miasma.RM_RottingBedExtension">
+        <bonesPerBodySize>8</bonesPerBodySize>
+        <bonesDef>RM_Bones</bonesDef>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- RM_Bones (bonesDef above) moved to src/RimMandrake/Bones (BONES_LEAN_PORT_BUILD_TREELESS_WORLD), composed
+       into the same mandrake.rm.biomes package. -->
+</Defs>

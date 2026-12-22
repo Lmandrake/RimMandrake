@@ -37,18 +37,14 @@
   stop" — kept generic on the hediff so every deformed stranded animal
   calls, regardless of which mechanism stranded it.
 
-  WARDEN_MOTHER_SUCCESSION_1: also carries RM_HediffCompProperties_SelfTameOnRecord
-  (RimMandrake.Miasma, this mod's own assembly — no MayRequire needed) for
-  the roster's §6a "the babies should be trainable... they should frequently
-  self-tame if there are no hostilities against them," and the water-scoped
-  trained-behaviour backstop that same section rules. See that class's own
-  header (Source/RM_WardenMotherSuccession.cs) for why this is scoped to
-  hediff carriers only, not every rescued nursery juvenile.
+  WARDEN_MOTHER_SUCCESSION_1: also carries RM_HediffCompProperties_CrecheYoung
+  (RimMandrake.Miasma, this mod's own assembly), which ties the young to its
+  nearest crèche, so a sale is remembered there and a held young can inherit it.
 
   🔴 WARDEN_MOTHER_PATHFINDER_VERIFY_1 fix, live-measured 2026-09-29:
   `<hediffClass>Hediff</hediffClass>` above was wrong — a plain `Hediff` never
   reads `HediffDef.comps` at all (only `HediffWithComps` does), so both comps
-  on this def, LocatableCall and SelfTameOnRecord, were dead weight that
+  on this def were dead weight that
   compiled clean and never once ran. Caught as `Config error in
   RM_StrandedDeformation: has comps but hediffClass is not HediffWithComps
   or subclass thereof` on a live baroque_wave0 quicktest load — the exact
@@ -80,19 +76,10 @@
         <callSound>Pawn_Frog_Call</callSound>
         <callIntervalTicksRange>900~1500</callIntervalTicksRange>
       </li>
-      <li Class="RimMandrake.Miasma.RM_HediffCompProperties_SelfTameOnRecord">
-        <checkIntervalTicksRange>2000~3200</checkIntervalTicksRange>
-      </li>
+      <li Class="RimMandrake.Miasma.RM_HediffCompProperties_CrecheYoung" />
     </comps>
-    <!-- MIASMA_MOTHERS_PRICE_1: priceOffset is written from Mod Settings (youngPriceOffset) at startup; the buyer names
-         are generic here and named by UtinniPatches (RUT_MothersPrice_Buyers.xml). -->
+    <!-- MIASMA_MOTHERS_PRICE_1: priceOffset is written from Mod Settings (youngPriceOffset) at startup. -->
     <priceOffset>1500</priceOffset>
-    <modExtensions>
-      <li Class="RimMandrake.Miasma.RM_MothersPriceExtension">
-        <buyerPen>a dealer in rare beasts</buyerPen>
-        <buyerSea>a sea-trader who knows what these are worth</buyerSea>
-      </li>
-    </modExtensions>
   </HediffDef>
 
 </Defs>

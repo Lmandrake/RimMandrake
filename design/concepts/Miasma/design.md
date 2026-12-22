@@ -18,8 +18,7 @@ cleanse proposal of 2026-11-17, which this design supersedes and which was never
 **Second reader, 2026-11-18.** A second reader who did not write this design read the sources to their ends and
 repaired it; what changed and why is at the top of `rewrite_choices.md`. In short: the hull section now rests on
 his shield rulings of 2026-09-02 and the built frame, and says plainly which wear is built, which is his ruling
-waiting on one flag, and which is this rewrite's proposal; the decay cell is named as the Miasma's row on his
-ship-gift register and described as it is built; the cast uses his names of 2026-10-08; and several lines say
+waiting on one flag, and which is this rewrite's proposal; the cast uses his names of 2026-10-08; and several lines say
 "as built" where the first read said "built".
 
 **Tags:** `NEEDS HIM` is a question only the owner can settle, with the real answers and the default used here.
@@ -52,11 +51,6 @@ The sheet lists them among the inhabitants: *"The Jawa — flotsam-combing crews
 surge; the delta is a harvest that restocks itself."* It is *"the planet's driftwood-and-salvage beach."* The crew
 know what a salvage beach is. What they do not know is mud, brine, fever, a food chain that clicks, or the size of
 the thing in the shallows whose children keep washing up at their feet with a price on them.
-
-His question to every biome, typed on 2026-09-24, was the lens seven weeks early: *"how can this biome uniquely add
-something to the ship?... What can they take and improve their ships environment with?"* The Miasma's row on that
-register (`infrastructure/state/items/BIOME_SHIP_CONTRIBUTIONS_1.md`) is the **decay cell**: *"power from rot, in a
-bed of delta loam, silt and salt."* (The pick is an agent's, carded to him; no answer was found.)
 
 What holds the place together is his own answer of 2026-11-10: *"Abundance forces difficult choices: there are
 competing worthwhile opportunities."* Every surge delivers more than a small crew can pick up.
@@ -136,11 +130,6 @@ drift of things the sea left, some of them metal.
   stranded young of her own already calling from a cut-off pool. The roster's reason is the lens's reason: without
   this *"the entire relationship waits on an irregular, storm-driven surge... the offer arrives with her."* A stop
   too short to see a surge can still be asked the question.
-- **A dead meter in a compost bed is still reading current.** New maps hold one. Working out why teaches the crew
-  to build a **decay cell**: a bed that makes power from ordinary rot. *"Opportunistic extra power, using waste
-  already on hand"* (his answer of 2026-11-10). The design is that spoiled food, scraps and the day's butchering
-  all go in: *"spoiled freight becomes power."* **As built it does not do that yet:** the cell needs the
-  electricity research and its hopper takes raw food, not rot (`Answered on 2026-11-19` 7).
 
 ## The first week
 
@@ -209,12 +198,10 @@ Each can happen inside the visit. Each says what is on screen.
     screen comes up and the scuttlers peel back from the hull in a ring; the ship stands in the only bare mud on
     the map.
 
-*0.2.0 adds:* the survivor who gets up from the fever changed; the young that decide they belong to the crew and
-cannot leave the water (one *"stops at the waterline and watches you walk inland. It is there when you come
-back."*); the beauty oil pressed from the ugliest mud on the planet; the lastvine (*"It is not a plant."*) that
+*0.2.0 adds:* the survivor who gets up from the fever changed; the beauty oil pressed from the ugliest mud on the planet; the lastvine (*"It is not a plant."*) that
 spits acid, the duskfire that spits fire (*"never fight one near anything you want to keep"*) and the fermatalis,
 *"usually drunk on it"*, which ferments whatever it breathes on and takes to a crew *"especially if you bring a
-drink"*; the cell that takes a corpse and gives back bones and a named skull. With the campaign's cast: the hell's
+drink"*; the bed that takes a corpse and gives back bones and a named skull. With the campaign's cast: the hell's
 lantern, a muffalo-sized worm whose pods *"glow a sickly orange"* in the dusk under the roots.
 
 ## When the Empire arrives
@@ -239,8 +226,6 @@ lantern, a muffalo-sized worm whose pods *"glow a sickly orange"* in the dusk un
 - **Ordinary predators** of the channels and the mud, and the swarms, which bring fever rather than wounds.
 - **Other flotsam crews,** Jawa among them, work these root-lines in the campaign's world. They are rivals for
   the same yard and the nearest thing to neighbours; the biome mod places none of them.
-- **Buyers.** In the campaign the ones who come for a held young have names: the Deepwater vigil, who want it
-  *"for the sea"*, and margin traders, who want it *"for the pens."* They are not the same sale.
 - **The Wildsteam** hold a seat on this coast, Bitterleaf, and make pilgrimage here: *"come here when all hope is
   lost, and you either die or return with hope found."* *"A Wildsteam pilgrim in the muck is on the worst day of
   their life, on purpose."* **The Deepwater vigil** watches the sea die from posts at
@@ -257,7 +242,7 @@ lantern, a muffalo-sized worm whose pods *"glow a sickly orange"* in the dusk un
 
 **Stay, longer than the Empire would like:**
 - Canopy and haze over the hull.
-- Food that restocks itself, salvage that restocks itself, power from the waste of both.
+- Food that restocks itself, and salvage that restocks itself.
 - A tolerant mother in the channel, which is a guard nobody posted.
 - Fresh-end ground the crew chose well.
 
@@ -265,30 +250,21 @@ lantern, a muffalo-sized worm whose pods *"glow a sickly orange"* in the dusk un
 
 - **Flotsam:** timber, brined frames and tanks, loose goods. The reason to come.
 - **Silver for a stranded young,** and what it cost.
-- **The decay cell,** the Miasma's gift to the ship on his register: learned here, built on the deck, usable
-  anywhere there is rot. On a ship that always has spoiled food and butchery waste, this is the stop's most
-  lasting gain. *"The gravship becomes a scrapbook of everywhere it has been."*
 - **Scuttler meat, delta loam** (clean, fertile soil from the sickest ground), **delta salt, delta silt.**
 - **Thessamor wood** from the mangals; **liliana silk** (his moth of 2026-10-08, which *"never stops"* spinning)
   and eggs; **sarrash cloth**; **sharpshrimp chitin**.
-- *0.2.0:* **a fever survived,** best of all the one that leaves a crew member **fever-tempered**, comfortable
-  across a wider span of heat and cold, which *"pays game-wide on a planet whose geography is temperature"*;
-  **attar,** *"an expensive oil that restores beauty... the planet's loveliest luxury, pressed from its
-  ugliest mud"*; **a fever survived,** with what it left behind; **bizarre ingredients** from a spent cell's
-  rotting bed (*"Decay cells, but they become a rotting bed that is part of Star Wars Cuisine ingredients"*,
-  owner, 2026-10-02).
+- *0.2.0:* **attar,** *"an expensive oil that restores beauty... the planet's loveliest luxury, pressed from its
+  ugliest mud"*; **a fever survived,** with the toughened skin or hardened immunity it left behind; **bones and a
+  named skull** from a rotting bed.
 
 ## Fuel, and what this place does to the ship
 
 **Fuel: the emergency-slow kind, in the one place it is never short of feedstock; and a coast where it can be
 bought.** (Owner's ruling of 2026-11-18.) Nothing in any Miasma source is a fuel. Rendering biomass is as slow
-here as anywhere, but there is no end of biomass. What the Miasma offers instead is the thing that saves fuel: a
-ship running its lights and benches off decay cells is not burning its tanks to do it. *"Rot is power."* Fuel
+here as anywhere, but there is no end of biomass. Fuel
 proper is bought: Bitterleaf, the Wildsteam seat on this coast, runs stills (*"stills running attar, liquor, and
 hope"*), and the flotsam crews trade. Both are campaign layer, and whether Bitterleaf's stills sell fuel is
-`UNSETTLED`. Bitterleaf is a sea-facing island with no road, so "on this coast" means a flight, not a walk. And
-the fuel-saving half of this paragraph holds only when the cell eats waste: as built it eats raw food, which on a
-hungry ship is fuel of another kind (`Answered on 2026-11-19` 7).
+`UNSETTLED`. Bitterleaf is a sea-facing island with no road, so "on this coast" means a flight, not a walk.
 
 **What wears on the ship (owner's ruling of 2026-11-18: in 0.1.0, from what the sources already say).** The frame
 exists and is not redesigned here: `src/RimUtinni/ShipShields/`, on his shield rulings of 2026-09-02. *"The
@@ -342,7 +318,6 @@ The fever wears on the crew, not the ship, and is covered above.
 | the player sees | the scene | what rules out a fake |
 |---|---|---|
 | Where a warden mother is present, she keeps to water, defends her reach, tolerates a crew that returned her young, and never forgives a sale; harvesting inside her reach ends tolerance at once. | A map with a mother: return one young; then harvest inside and outside her reach. A second map: sell one. | A mother on every map. A mother on dry land. Tolerance that survives a sale. |
-| A dead meter found on the map teaches the decay cell; a cell fed ordinary rot gives real power. | Find, study, build, feed with spoiled food, run a bench from it. | A cell that runs on nothing. A cell that only takes good food (what is built today). |
 
 Settings: one switch per major feature, defaults as shipped, everything off leaves an ordinary hot mangrove swamp
 (standing rule, every mod).
@@ -356,7 +331,6 @@ Settings: one switch per major feature, defaults as shipped, everything off leav
 - **A large animal anchored to a place and bound to water, with a list of whom it tolerates.** The witness and
   tolerance bookkeeping is kin to the Leaning Scrub's giants knowing who lit the fire.
 - **Small breeding prey as a floor** (`CreatureBehaviors` vermin breeding), and plants that eat it.
-- **Power from rot** (the decay cell), learned here and usable everywhere.
 
 **Merely active here:** canals (`FlowWorks`: water where the crew digs it, and brine if they dig from the wrong
 end); wreck salvage (`Wreckage`, as brined frames and tanks); fast-growth rosters; bones; the acoustic scanner's
@@ -373,8 +347,7 @@ schedule, wets the ground, moves the salt line and draws back; brine kills unflo
 flotsam in the root-lines and, sometimes, sea young crying in cut-off pools, to carry back or hold and sell. *Why a
 normal stop is sure to see it:* surges come without a schedule through any stop, and the ship's own landing ground
 sits on the fresh-to-brine line they move. His experience line: *"A stinking, beautiful nursery where the sea dumps
-everything. Rot is power, and every surge brings orphans."* *Runner-up:* rot becoming power in the decay cell (the
-cleanse's runner-up), now 0.2.0 with the mother's price, as this design's own one-signature reading named.
+everything. Rot is power, and every surge brings orphans."*
 
 **0.1.0, the stop**
 - The land: fertile mud, salt crust, mangal canopy, the fresh-to-brine gradient, the permanent haze and its
@@ -398,8 +371,7 @@ cleanse's runner-up), now 0.2.0 with the mother's price, as this design's own on
 see); each line goes back by one move:*
 - The mother's price: tolerant after a return, unforgiving after a sale; sometimes arriving with a stranded young of
   her own. (built, except that a return can credit the wrong mother where two nurseries are close)
-- The found meter and the decay cell, the Miasma's gift on his ship register. (built; moved in; as built it
-  takes raw food, not rot)
+
 *Already here before that answer:*
 - The mother dying of age and one of her young taking the nursery; the heir's guard. A crew that stays its full six
   weeks can watch her fail and leave a child on watch behind it. (The cleanse's own target puts her death 30 to 60
@@ -407,31 +379,28 @@ see); each line goes back by one move:*
   "later" by his first-version answer of 2026-11-19.)
 - Brine on the hull, with its answers by position and by hand (this rewrite's proposal; no source has it; new,
   small).
-- Fever-forging: a disease survived sometimes leaves a lasting change; the five strange ones he chose
-  (swarm-marked, salt-blooded, loam-lunged, mother-dreamed, fever-tempered). (part built: the five are stand-ins)
-- Young that tame themselves to a crew that has not harmed them, their guard and attack work, and the weaker
-  watch a rescued nursery's young keeps. (built in part)
+- Fever-forging: a disease survived sometimes leaves a lasting change. (built)
 - Attar: the still, the oil, the glaze on artwork. (built)
-- The spent cell's rotting bed and its ingredients; a cell that takes corpses and leaves bone. (built)
+- The rotting bed, an ordinary building of delta loam and silt, takes corpses and leaves bones and a named skull.
+  (built)
 - The creatures' own tricks: the lastvine rearing and spitting acid, the duskfire's burning spit, the
   sharpshrimp healing, the siezer's lockjaw, the drake fermenting and drinking. (built)
-- Buyers who come for a held young. (built)
 - Fever passed by the swarm's touch. (unbuilt)
 
 **Later (a crew that stays, a colony, or the campaign)**
 - Canals that bring her water, and her, inland; a colony *"buying her protection with labour instead of
   location"*.
-- Water-only hauling by tame young (the roster's *"single best fit between a creature and an existing economy in
-  this biome"*: an orphan working the root-lines for a salvage crew; unbuilt); trees bound to hosts and castings;
-  plants that show when they have fed.
-- The Recall of the Written-Off rite (the owner's pick of 2026-10-02; a second-version design by the census;
-  rites were tabled on 2026-10-03). It is the one Miasma idea that attacks the ship itself: its reclaimers
-  *"dismantle powered structures (the gravship included) until the colony drives them off."*
+- Trees bound to hosts and castings; plants that show when they have fed.
 - Bitterleaf, the pilgrimage, the vigil's posts, the named nurseries: campaign layer.
 - The arthropod harvest as an industry (a trap and one dish were left out of the batch he picked on 2026-10-02);
   delta loam as an export trade.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): special buyers who come for a held young (any trader still
+  buys one); the map-wide rise in wild aggression when a mother dies; young that tame themselves and work, haul or
+  guard for the crew; power from rot (the decay cell, the dead meter, its research, and the bed a spent cell became);
+  the five strange traits (swarm-marked, salt-blooded, loam-lunged, mother-dreamed, fever-tempered); the Recall of
+  the Written-Off rite; and marsh fungus for cooking, which fell with the decay cell.
 - Any medicine from this place (*"we have given medicine many times today"*); any gene machine; rain; a tide on a
   clock; saying whose plagues these are.
 - A rainbow bloom that harms (*"the rainbow flora never lies"*).
@@ -449,10 +418,7 @@ see); each line goes back by one move:*
   young, the mother's blind side (not chosen 2026-10-02); the Tide-reader boon (cut 2026-09-12); the pollination
   gate (removed 2026-11-02 by a delegated decision under his veto card, as *"invisible to the player"*).
 - The world-scoring worker and its biome-rarity slider (his ruling of 2026-08-15 and 2026-08-18: no worldgen, ever; no setting that could roll a second world).
-- **Recommended for dropping, not yet his:** the
-  map-wide rise in wild aggression when a mother dies at her site (built from the kit; his card of 2026-09-12
-  ruled its scope, *"marked sites only"*, so dropping it is his to confirm); the attar balm that changes injuries;
-  the old medicinal mangrove harvest.
+- **Recommended for dropping, not yet his:** the attar balm that changes injuries; the old medicinal mangrove harvest.
 
 ## NEEDS HIM
 
@@ -474,8 +440,6 @@ can undo any one by name.
    proposal for 0.2.0. The brine-proof plate stays not revived: his card of 2026-11-19 keeps declined ship ideas
    down. *Delegated call* (the plate: his card).
 4. **[other] Does a rescued young ever come aboard?** They stay in the water (the design's default). *Delegated call.*
-7. **[fuel] What the decay cell eats.** Rot, as promised. The build is wrong and is owed a fix (the design's default).
-   *Delegated call.*
 8. **[other] The sando aqua monster adult.** Held: it breaks the sheet's "no second giant" (the design's default).
    *Delegated call.*
 
@@ -486,8 +450,8 @@ can undo any one by name.
 3. **[other] The last dry deck.** *His card of 2026-11-19 (declined ship ideas):* it stays turned down. He can bring
    it back by name.
 5. **[scope] One signature, or the pieces.** *His card of 2026-11-19 (first version):* one signature a stop is sure
-   to see: the surge and what it leaves (Scope, top). The decay cell with its found meter, and the mother's price,
-   move to 0.2.0 with their text; the mother stays in 0.1.0 as an ordinary animal. **This changes the design's
+   to see: the surge and what it leaves (Scope, top). The mother's price moves
+   to 0.2.0 with its text; the mother stays in 0.1.0 as an ordinary animal. **This changes the design's
    default.** Was: the pieces in 0.1.0.
 6. **[scope] Her death.** *His card of 2026-11-19 (first version):* not in 0.1.0; the rest goes to 0.2.0, so her
    death and the heir move from "later" to the 0.2.0 list.

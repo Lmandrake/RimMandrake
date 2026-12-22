@@ -17,12 +17,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SETTINGS_TYPE = "RimMandrake.Miasma.RM_MiasmaSettings"
-DEFAULTS = {"biomeRarityFactor": 1.0, "wardenSuccessionEnabled": True, "selfTameChancePerCheck": 0.12,
+DEFAULTS = {"biomeRarityFactor": 1.0, "wardenSuccessionEnabled": True,
             "plantPredationEnabled": True,
             "strandedDeformationEnabled": True, "strandedDeformationChance": 0.25,
             "ambushFrogHunts": True, "lastvineRearingEnabled": True,
             "flotsamEnabled": True, "flotsamAmount": 1.0, "youngCallEnabled": True,
-            "attarEnabled": True, "decayCellsEnabled": True, "decayCellPowerMultiplier": 1.0,
+            "attarEnabled": True,
             "rottingBedCorpsesEnabled": True, "rottingBedRotDays": 3.0,
             "mothersPriceEnabled": True, "youngPriceOffset": 1500.0}
 # Every declared field round-trips (the first five were left out until 2026-10-06; the walk named the gap).
@@ -173,36 +173,16 @@ def static_checks():
               "Item/Resource/RM_DeltaLoam/RM_DeltaLoam_a.png"):
         if not os.path.exists(os.path.join(HERE, "Textures", "Things", *t.split("/"))):
             bad.append("missing texture " + t)
-    # MIASMA_DECAY_CELLS_1 part A
-    dc = open(os.path.join(HERE, "Defs", "ThingDefs_Buildings", "RM_DecayCell.xml"), encoding="utf-8").read()
-    for d in ("RM_DecayCell", "RM_RottingBed"):
-        if dc.count("<defName>%s</defName>" % d) != 1:
-            bad.append("%s ThingDef missing or duplicated" % d)
-    for needle in ("RM_CompPowerPlantDecay", "<spentDef>RM_RottingBed</spentDef>", "<li>RM_DecayCells</li>",
-                   "<RM_DeltaLoam>", "<RM_RawSalt>"):
-        if needle not in dc:
-            bad.append("RM_DecayCell lacks %s" % needle)
-    rp = open(os.path.join(HERE, "Defs", "ResearchProjectDefs", "RM_DecayCells.xml"), encoding="utf-8").read()
-    if "<li>RM_OldCurrentMeter</li>" not in rp:
-        bad.append("RM_DecayCells is not gated on analyzing the old meter")
-    mt = open(os.path.join(HERE, "Defs", "ThingDefs_Items", "RM_OldCurrentMeter.xml"), encoding="utf-8").read()
-    if "CompProperties_CompAnalyzableUnlockResearch" not in mt or "<requiresMechanitor>false" not in mt:
-        bad.append("old meter is not analyzable by any colonist")
-    cs = open(os.path.join(HERE, "Source", "RM_DecayCells.cs"), encoding="utf-8").read()
-    for needle in ("decayCellsEnabled", "decayCellPowerMultiplier", "BecomeRottingBed", "RM_OldCurrentMeter"):
-        if needle not in cs:
-            bad.append("RM_DecayCells.cs lacks %s" % needle)
-    # output curve, mirrored from DecayCellMath.OutputFraction (lerp(min, 1, fullness), 0 when empty)
-    def frac(full, mn=0.3):
-        return 0.0 if full <= 0 else mn + (1 - mn) * min(1.0, full)
-    if not (frac(0) == 0 and abs(frac(0.01) - 0.307) < 1e-3 and frac(1) == 1 and frac(0.5) < frac(1)):
-        bad.append("decay output curve: empty must be 0 and output must fall as feed is spent")
+    dc = open(os.path.join(HERE, "Defs", "ThingDefs_Buildings", "RM_RottingBed.xml"), encoding="utf-8").read()
+    if dc.count("<defName>RM_RottingBed</defName>") != 1:
+        bad.append("RM_RottingBed ThingDef missing or duplicated")
     # MIASMA_ROTTING_BED_CORPSES_1: the bed is a corpse store with the rot-down class; bones exist; skull is vanilla
     bed = dc[dc.index("<defName>RM_RottingBed</defName>"):]
     bed = bed[:bed.index("</ThingDef>")]
     for needle in ("RimMandrake.Miasma.RM_Building_RottingBed", "<tickerType>Rare</tickerType>", "<li>Corpses</li>",
                    "<li>CorpsesMechanoid</li>", "<maxItemsInCell>1</maxItemsInCell>", "ITab_Storage",
-                   "<bonesDef>RM_Bones</bonesDef>"):
+                   "<bonesDef>RM_Bones</bonesDef>",
+                   "<designationCategory>", "<RM_DeltaLoam>", "<WorkToBuild>"):   # an ordinary building with a normal cost
         if needle not in bed:
             bad.append("RM_RottingBed lacks %s" % needle)
     # BONES_LEAN_PORT_BUILD_TREELESS_WORLD: RM_Bones moved to the Bones engine (same composed package)
@@ -225,7 +205,7 @@ def static_checks():
     # MIASMA_MOTHERS_PRICE_1 + MIASMA_WARDEN_MOTHER_ART_1
     mp = open(os.path.join(HERE, "Source", "RM_MothersPrice.cs"), encoding="utf-8").read()
     for needle in ("TradeAction.PlayerSells", "nameof(Pawn.PreTraded)", "nameof(Tradeable.TraderWillTrade)",
-                   '"RevokeForever"', '"GrantColonyTolerance"', ".Betray(", "IncidentDefOf.TraderCaravanArrival",
+                   '"RevokeForever"', '"GrantColonyTolerance"', ".Betray(",
                    "RM_MiasmaSettings.mothersPriceEnabled", "IsWater"):
         if needle not in mp:
             bad.append("RM_MothersPrice.cs lacks %s" % needle)
@@ -238,8 +218,8 @@ def static_checks():
     if "if (p == null || betrayed)" not in anchor:
         bad.append("a betrayed mother must tolerate nobody (IsTolerated)")
     sd = open(os.path.join(HERE, "Defs", "HediffDefs", "RM_StrandedDeformation.xml"), encoding="utf-8").read()
-    if "RimMandrake.Miasma.RM_MothersPriceExtension" not in sd or "<priceOffset>" not in sd:
-        bad.append("RM_StrandedDeformation lacks the mother's price extension or its priceOffset")
+    if "RM_HediffCompProperties_CrecheYoung" not in sd or "<priceOffset>" not in sd:
+        bad.append("RM_StrandedDeformation lacks its crèche tie or its priceOffset")
     if "hd.priceOffset = RM_MiasmaSettings.mothersPriceEnabled" not in open(os.path.join(HERE, "Source", "RM_MiasmaMod.cs"), encoding="utf-8").read():
         bad.append("youngPriceOffset is not written to the hediff's priceOffset")
     led = open(os.path.join(HERE, "Source", "RM_WardenMotherSuccession.cs"), encoding="utf-8").read()
@@ -274,7 +254,7 @@ def static_checks():
 def _build_suite():
     from modcheck import Suite, ExpectationFailed, RowDone
     suite = Suite("Miasma")
-    suite.toggles = ["decayCellsEnabled", "youngCallEnabled", "attarEnabled", "plantPredationEnabled",
+    suite.toggles = ["youngCallEnabled", "attarEnabled", "plantPredationEnabled",
                      "strandedDeformationEnabled", "wardenSuccessionEnabled", "mothersPriceEnabled",
                      "flotsamEnabled", "rottingBedCorpsesEnabled", "lastvineRearingEnabled"]
 
@@ -360,37 +340,6 @@ def _build_suite():
                              "Miasma map; the stranding pool is a map GenStep the bridge cannot regenerate")
             return
 
-    @suite.chain("decay_cells")
-    def decay_cells(t):
-        """MIASMA_COVERAGE_GAPS_1: RM_MiasmaProof.ProofDecayCell drives the real comp on the current map:
-        output by feed level, the switch-off arm, and the lifetime digestion (ObserveFuel, what CompTick runs)."""
-        state = {}
-        with t.component("output_falls_with_feed_and_stops_empty", toggle="decayCellsEnabled"):
-            if t.session is None:
-                raise RowDone
-            text = _proof(t, "ProofDecayCell")
-            if text.startswith("UNMEASURED"):
-                _unmeasured(t, text)
-                raise RowDone
-            kv = _kv(text)
-            state.update(kv)
-            try:
-                full, low, empty = float(kv["full"]), float(kv["low"]), float(kv["empty"])
-            except (KeyError, ValueError):
-                raise ExpectationFailed("decay cell proof unreadable: %s" % text[:200])
-            if not (full > low > 0 and empty == 0):
-                raise ExpectationFailed("want full > low > 0 and empty 0: %s" % text[:200])
-        with t.component("switch_off_makes_no_power", toggle="decayCellsEnabled"):
-            if t.session is None:
-                raise RowDone
-            if state.get("off") != "0":
-                raise ExpectationFailed("decayCellsEnabled off still powers: off=%s" % state.get("off"))
-        with t.component("lifetime_feed_turns_cell_into_rotting_bed", toggle="decayCellsEnabled"):
-            if t.session is None:
-                return
-            if state.get("becameBed") != "True":
-                raise ExpectationFailed("a cell fed its lifetime did not become RM_RottingBed: %s" % state)
-
     @suite.chain("rotting_bed_corpses")
     def rotting_bed_corpses(t):
         """MIASMA_ROTTING_BED_CORPSES_1. Runs on the CURRENT map. Not proven here: haulers choosing the bed (a
@@ -421,8 +370,7 @@ def _build_suite():
         """MIASMA_MOTHERS_PRICE_1. Runs on the CURRENT map (RM_MothersPriceProof spawns a warden mother on any water
         cell if none is there, and stages its own held young). Return first, then sale: a held young in her water is
         taken back (goes wild, loses the deformation) and the colony is tolerated; a sold young revokes it for good and
-        reprices at the fortune. NOT proven here: the buyer caravan (step 2 days on a home map holding a young), the
-        trade dialog itself, and succession void on a real crèche (no RM_CrecheMarker on a quicktest) -- first poke
+        reprices at the fortune. NOT proven here: the trade dialog itself, and succession void on a real crèche (no RM_CrecheMarker on a quicktest) -- first poke
         on a Miasma map: ProofSell, then read the crèche marker's inspect string."""
         def proof(t, method):
             r = t.bridge_call("jawa/static_call", type="RimMandrake.Miasma.RM_MothersPriceProof", method=method, args="current")

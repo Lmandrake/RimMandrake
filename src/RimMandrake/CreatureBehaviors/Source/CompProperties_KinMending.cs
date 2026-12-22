@@ -14,10 +14,8 @@ namespace RimMandrake.CreatureBehaviors
 	public class CompProperties_KinMending : HediffCompProperties
 	{
 		/// <summary>Ticks between healing-boost cycles. INVENTED: 2500
-		/// (~1 in-game hour) — this assembly's own
-		/// CompProperties_LocalGrowthAura precedent for a passive, periodic,
-		/// deliberately-not-per-tick aura (EnvironmentalHazards' MIASMA_MECHANICS_1
-		/// M5 build).</summary>
+		/// (~1 in-game hour), a passive, periodic,
+		/// deliberately-not-per-tick aura.</summary>
 		public int tickIntervalTicks = 2500;
 
 		/// <summary>Extra severity healed off the carrier's own tendable

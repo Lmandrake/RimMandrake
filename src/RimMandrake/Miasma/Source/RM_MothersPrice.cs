@@ -11,21 +11,14 @@ namespace RimMandrake.Miasma
     // item 2). A held stranded young is worth a fortune: carry it home to her, or sell it.
     //  - Price: RM_StrandedDeformation.priceOffset = youngPriceOffset while on (RM_MiasmaSettingsApplier), and any pawn
     //    trader will take one (Tradeable.TraderWillTrade postfix), since the nursery species carry no trade tags.
-    //  - The buyer: once per young the colony holds on a home map, a trader caravan comes for it 1-2 days later, with a
-    //    letter naming the buyer (RM_MothersPriceExtension on the hediff: generic in the free mod, named by Utinni).
-    //  - Sold (Pawn.PreTraded postfix, PlayerSells): its crèche ledger is betrayed (self-taming barred, succession void)
+    //  - Sold (Pawn.PreTraded postfix, PlayerSells): its crèche ledger is betrayed (succession void)
     //    and the mother's tolerance is revoked forever (RM_CompTerritorialAnchor.RevokeForever, reached by reflection:
     //    this assembly holds no reference to the shared kit). Letter.
+    //  - No buyer comes for a young: the user switched that off (design/RimMandrake/biome_switch_off_2026-12-22.md).
     //  - Brought back (a held young standing in water, or carried by a colonist standing in water, within her reach):
     //    she takes it back (the young goes wild and loses the deformation), the whole colony is tolerated from then on
     //    (GrantColonyTolerance), letter. A betrayed mother refuses it.
     // The cry while held is MIASMA_YOUNG_CALL_1's (any spawned carrier calls). Numbers // INVENTED.
-    public class RM_MothersPriceExtension : DefModExtension
-    {
-        public string buyerPen = "a dealer in rare beasts";
-        public string buyerSea = "a sea-trader who knows what these are worth";
-    }
-
     public static class RM_MothersPrice
     {
         public const string StrandedHediff = "RM_StrandedDeformation";
@@ -73,13 +66,12 @@ namespace RimMandrake.Miasma
 
         public static bool MotherTolerates(Pawn mother) => Get(AnchorOf(mother), "ColonyTolerated");
 
-        public static RM_MothersPriceExtension Ext => StrandedDef?.GetModExtension<RM_MothersPriceExtension>() ?? new RM_MothersPriceExtension();
 
         /// <summary>The young's own crèche if it registered with one, else the nearest crèche marker on its map.</summary>
         public static Thing CrecheOf(Pawn young)
         {
             Hediff h = young?.health?.hediffSet?.GetFirstHediffOfDef(StrandedDef);
-            Thing marker = (h as HediffWithComps)?.comps?.OfType<RM_HediffComp_SelfTameOnRecord>().FirstOrDefault()?.CrecheMarker;
+            Thing marker = (h as HediffWithComps)?.comps?.OfType<RM_HediffComp_CrecheYoung>().FirstOrDefault()?.CrecheMarker;
             if (marker != null && !marker.Destroyed)
             {
                 return marker;
@@ -124,7 +116,7 @@ namespace RimMandrake.Miasma
             Find.LetterStack.ReceiveLetter("Sold: " + young.LabelShort,
                 (buyer.NullOrEmpty() ? "The buyer" : buyer.CapitalizeFirst()) + " paid well for " + young.LabelShort
                 + ", and it went on crying all the way to the edge of the map.\n\nIts crèche remembers. The warden mother "
-                + "will never tolerate your colony again, and none of her young will ever be yours.",
+                + "will never tolerate your colony again.",
                 LetterDefOf.NegativeEvent, mother != null && mother.Spawned ? new LookTargets(mother) : null);
             return "betrayed marker=" + (marker != null) + " mother=" + (mother != null) + " anchor=" + (anchor != null);
         }
@@ -162,37 +154,6 @@ namespace RimMandrake.Miasma
             return true;
         }
 
-        /// <summary>The trader caravan for a held young. False when no faction can send one now.</summary>
-        public static bool SendBuyer(Pawn young, Map map)
-        {
-            Faction f = Find.FactionManager.AllFactionsListForReading
-                .Where(x => !x.IsPlayer && !x.defeated && !x.Hidden && !x.temporary && !x.HostileTo(Faction.OfPlayer)
-                            && x.def.caravanTraderKinds != null && x.def.caravanTraderKinds.Count > 0)
-                .RandomElementWithFallback();
-            if (f == null)
-            {
-                return false;
-            }
-            IncidentParms parms = new IncidentParms
-            {
-                target = map,
-                faction = f,
-                traderKind = f.def.caravanTraderKinds.RandomElement(),
-                forced = true
-            };
-            if (!IncidentDefOf.TraderCaravanArrival.Worker.TryExecute(parms))
-            {
-                return false;
-            }
-            string buyer = IsWater(young.PositionHeld, map) ? Ext.buyerSea : Ext.buyerPen;
-            Find.LetterStack.ReceiveLetter("A buyer for the young",
-                "Word has gone round that you hold " + young.LabelShort + ", a stranded young of the warden mother. "
-                + buyer.CapitalizeFirst() + " travels with the " + f.Name + " caravan arriving now, and will pay a fortune "
-                + "for it.\n\nSell it and her crèche will remember: she will never tolerate your colony, and none of her "
-                + "young will ever be yours. Or carry it back into her water.",
-                LetterDefOf.NeutralEvent, new LookTargets(young));
-            return true;
-        }
     }
 
     [StaticConstructorOnStartup]
@@ -232,18 +193,12 @@ namespace RimMandrake.Miasma
         }
     }
 
-    /// <summary>On every map: the return check (250 t) and, on home maps, the buyer for a held young (2500 t).</summary>
+    /// <summary>On every map: the return check (250 t).</summary>
     public class RM_MapComponent_MothersPrice : MapComponent
     {
         private const int ReturnPoll = 250;
-        private const int BuyerPoll = 2500;
-
-        private List<int> offered = new List<int>();
-        private Dictionary<int, int> buyerAt = new Dictionary<int, int>();
         // Not saved: after a load a refused young may hear the refusal once more, then the window holds again.
         private readonly Dictionary<int, int> refusedAt = new Dictionary<int, int>();
-        private List<int> tmpKeys;
-        private List<int> tmpVals;
 
         public RM_MapComponent_MothersPrice(Map map) : base(map) { }
 
@@ -253,14 +208,9 @@ namespace RimMandrake.Miasma
             {
                 return;
             }
-            int now = Find.TickManager.TicksGame;
-            if (now % ReturnPoll == 0)
+            if (Find.TickManager.TicksGame % ReturnPoll == 0)
             {
                 CheckReturns();
-            }
-            if (now % BuyerPoll == 0 && map.IsPlayerHome)
-            {
-                CheckBuyers(now);
             }
         }
 
@@ -319,31 +269,6 @@ namespace RimMandrake.Miasma
                 }
             }
             return taken;
-        }
-
-        public void CheckBuyers(int now)
-        {
-            // the schedule (first sight books a buyer 60k..120k ticks out, a failed send retries in 60k, one offer per young) is
-            // RM_MiasmaKernel.BuyerPoll, offline-fuzzed
-            var held = new List<Pawn>();
-            foreach (Pawn p in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).ToList())
-            {
-                if (RM_MothersPrice.IsStrandedYoung(p)) held.Add(p);
-            }
-            RM_MiasmaKernel.BuyerPoll(offered, buyerAt, held.Select(p => p.thingIDNumber), now, Rand.Range,
-                id => RM_MothersPrice.SendBuyer(held.First(p => p.thingIDNumber == id), map));
-        }
-
-        public override void ExposeData()
-        {
-            base.ExposeData();
-            Scribe_Collections.Look(ref offered, "offered", LookMode.Value);
-            Scribe_Collections.Look(ref buyerAt, "buyerAt", LookMode.Value, LookMode.Value, ref tmpKeys, ref tmpVals);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            {
-                offered = offered ?? new List<int>();
-                buyerAt = buyerAt ?? new Dictionary<int, int>();
-            }
         }
     }
 

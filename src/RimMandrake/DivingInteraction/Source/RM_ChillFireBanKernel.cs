@@ -20,7 +20,7 @@ namespace RimMandrake.DivingInteraction
         /// A refuelable building whose fuel feeds a flame: a COMBUSTION generator — a fuelled power plant that pushes
         /// heat or draws a flame (WoodFiredGenerator, ChemfuelPoweredGenerator, BioferriteGenerator, the KotOR Rhydonium
         /// and Tibanna reactors all carry a heat pusher) — or an unpowered building that glows, heats, draws a flame or
-        /// works bills. A fuelled plant with neither is not burning anything (RM_DecayCell digests rot, RUT_VaultHeart
+        /// works bills. A fuelled plant with neither is not burning anything (RUT_VaultHeart
         /// eats a persona core; CHILLFIREBAN_FIX_NONCOMBUSTION_PLANT_BANNED; Outer Rim's tibanna fusion reactors carry no
         /// heat pusher either) and keeps working. Heat is a proxy, not proof: VQE's four uranium Genetrons push heat and
         /// burn nothing, so they opt out per def with RM_NonCombustionExtension (`burnsNothing`,

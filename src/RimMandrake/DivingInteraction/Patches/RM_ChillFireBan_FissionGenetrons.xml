@@ -3,7 +3,7 @@
   CHILL_FIRE_BAN_1 / CHILLFIREBAN_FIX_MODDED_OVERRIDES_BYPASS. The seabed ban is "no flame works" (no oxygen), and a
   fuelled power plant is banned when it pushes heat (RM_ChillFireBanKernel.UsesFlame). VQE The Generator's four uranium
   Genetrons push heat but burn nothing: their own description is "a reaction that occurs when uranium breaks down inside
-  the core". Like RM_DecayCell and RUT_VaultHeart (CHILLFIREBAN_FIX_NONCOMBUSTION_PLANT_BANNED) they keep working down
+  the core". Like RUT_VaultHeart (CHILLFIREBAN_FIX_NONCOMBUSTION_PLANT_BANNED) they keep working down
   there. RM_NonCombustionExtension ("burns nothing") is read ONLY by UsesFlame, so it keeps the reactor running and
   grants no fire: a meltdown's flame explosions (Building_Genetron Signal_NuclearCriticalBreakdown_Detonate, DamageDefOf.Flame
   with instigator = the Genetron, decomp VQEGen all.cs:1889-1932) find no oxygen on the seabed and do not catch or spread

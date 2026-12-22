@@ -13,10 +13,8 @@ namespace RimMandrake.CreatureBehaviors
     // constant — see CompProperties_KinMending.healPerDayPerBodySize and
     // ApplyMendingBoost below for the formula.
     //
-    // Periodic-aura shape cribbed from this assembly's own
-    // RM_HediffComp_LocalGrowthAura (CompPostTickInterval + a staggered
-    // ticksUntilCycle counter) — same idiom, substituting an injury-severity
-    // nudge on the CARRIER pawn for a plant-growth nudge on nearby cells.
+    // Periodic aura: CompPostTickInterval + a staggered ticksUntilCycle
+    // counter, an injury-severity nudge on the CARRIER pawn.
     //
     // Kin identity comes from the carrier's own race RM_WoundLinkExtension
     // (tag/radius/kinMendingMinKin) — the same extension RM_CompWoundLink

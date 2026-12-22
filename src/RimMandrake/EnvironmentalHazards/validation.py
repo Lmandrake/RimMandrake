@@ -65,7 +65,6 @@ RULES = (
     ("JobDriver_PredatorHunt", "MakeNewToils", "postfixes", "MakeNewToils_Postfix", "waterTruceSuppressionEnabled"),
     ("WildPlantSpawner", "CalculatePlantsWhichCanGrowAt", "postfixes", "CalculatePlantsWhichCanGrowAt_Postfix", "leachmossEnabled"),
     ("GenStep_GravshipMarker", "Generate", "postfixes", "Generate_Postfix", "biomeArrivalLettersEnabled"),
-    ("IncidentWorker", "ChanceFactorNow", "postfixes", "ChanceFactorNow_Postfix", "crecheDespoilMemoryEnabled"),
     ("CompTemperatureRuinable", "CompTick", "prefixes", "CompTick_Prefix", "livePrepStrictViability"),
     ("JobGiver_OptimizeApparel", "ApparelScoreRaw", "transpilers", "ApparelScoreRaw_Transpiler", "hazardApparelAIAwarenessEnabled"),
     ("TradeDeal", "TryExecute", "prefixes", "TryExecute_Prefix", "treasureConscienceEnabled"),

@@ -59,23 +59,12 @@ namespace RimMandrake.EnvironmentalHazards
     //      plants stop reading the burst window and grow at their normal
     //      (unmultiplied) rate instead of being stuck at the "outside
     //      window" penalty forever.
-    //  11. localGrowthAuraEnabled — RM_HediffComp_LocalGrowthAura
-    //      (MIASMA_MECHANICS_1 M5, "Loam-lunged"). Off: a carrier stops
-    //      nudging nearby plant growth; the hediff itself is untouched.
-    //  12. periodicInspirationEnabled — RM_HediffComp_PeriodicInspiration
-    //      (MIASMA_MECHANICS_1 M5, "Mother-dreamed"). Off: a carrier stops
-    //      rolling for a random vanilla Inspiration.
     //  13. wardenCrecheScattererEnabled — RM_ScattererValidator_
     //      BrineShallowWater (MIASMA_MECHANICS_1 M6). WORLDGEN-AFFECTING:
     //      off means RM_GenStep_CrecheScatterer finds no valid site on any
     //      map generated while it is off, so no crèche marker or anchored
     //      pawn is ever placed on that map — already-generated maps and
     //      their existing markers/pawns are unaffected either way.
-    //  14. crecheDespoilMemoryEnabled — RM_CompCrecheMarker /
-    //      RM_MapComponent_CrecheMemory (MIASMA_MECHANICS_1 M6, §8). Off:
-    //      a despoiled marker still flips its own despoiled flag (flavor,
-    //      inspect string), but the map-wide manhunter-chance factor is
-    //      never registered or applied.
     //  15. bubbleSailorScattererEnabled — RM_ScattererValidator_NearThingDef
     //      (SCALD_MECHANICS_1 S5). WORLDGEN-AFFECTING: off means
     //      RM_GenStep_ScaldSailScatterer finds no valid site on any map
@@ -372,10 +361,7 @@ namespace RimMandrake.EnvironmentalHazards
         public static bool biomeGlowMultiplierEnabled = true;
         public static float hazardDamageMultiplier = 1f;
         public static bool weatherPulseEnabled = true;
-        public static bool localGrowthAuraEnabled = true;
-        public static bool periodicInspirationEnabled = true;
         public static bool wardenCrecheScattererEnabled = true;
-        public static bool crecheDespoilMemoryEnabled = true;
         public static bool bubbleSailorScattererEnabled = true;
         public static bool strandingPoolsEnabled = true;
         public static bool livingBolesEnabled = true;
@@ -551,10 +537,7 @@ namespace RimMandrake.EnvironmentalHazards
             Scribe_Values.Look(ref biomeGlowMultiplierEnabled, "biomeGlowMultiplierEnabled", true);
             Scribe_Values.Look(ref hazardDamageMultiplier, "hazardDamageMultiplier", 1f);
             Scribe_Values.Look(ref weatherPulseEnabled, "weatherPulseEnabled", true);
-            Scribe_Values.Look(ref localGrowthAuraEnabled, "localGrowthAuraEnabled", true);
-            Scribe_Values.Look(ref periodicInspirationEnabled, "periodicInspirationEnabled", true);
             Scribe_Values.Look(ref wardenCrecheScattererEnabled, "wardenCrecheScattererEnabled", true);
-            Scribe_Values.Look(ref crecheDespoilMemoryEnabled, "crecheDespoilMemoryEnabled", true);
             Scribe_Values.Look(ref bubbleSailorScattererEnabled, "bubbleSailorScattererEnabled", true);
             Scribe_Values.Look(ref strandingPoolsEnabled, "strandingPoolsEnabled", true);
             Scribe_Values.Look(ref livingBolesEnabled, "livingBolesEnabled", true);
@@ -774,7 +757,7 @@ namespace RimMandrake.EnvironmentalHazards
                   + "Off: the tile keeps its biome's own stones on maps generated afterwards. Maps already generated keep their walls.");
                 list.GapLine();
             }
-            if (Group(list, "Living towers, crèches and stranded creatures", RimMandrake.Shared.SettingScope.Now, new[] { "livingRegrowthEnabled", "livingRegrowthRateMultiplier", "crecheDespoilMemoryEnabled", "strandingPoolsEnabled", "waterLockedRecoveryWalk" }))
+            if (Group(list, "Living towers and stranded creatures", RimMandrake.Shared.SettingScope.Now, new[] { "livingRegrowthEnabled", "livingRegrowthRateMultiplier", "strandingPoolsEnabled", "waterLockedRecoveryWalk" }))
             {
                 list.CheckboxLabeled("Living-tower regrowth", ref livingRegrowthEnabled,
                     "A placed bole stops scheduling new regrowth, stops warning, and stops crushing/ejecting "
@@ -782,9 +765,6 @@ namespace RimMandrake.EnvironmentalHazards
                   + "Mining and sealing chambers is unaffected either way.");
                 list.Label("Living-tower regrowth speed: " + livingRegrowthRateMultiplier.ToString("0.00") + "x days");
                 livingRegrowthRateMultiplier = list.Slider(livingRegrowthRateMultiplier, 0.25f, 4f);
-                list.CheckboxLabeled("Crèche despoil memory", ref crecheDespoilMemoryEnabled,
-                    "Killing a placed crèche's warden stops raising manhunter-pack odds on that map afterward. "
-                  + "The marker itself still remembers it was despoiled either way.");
                 list.CheckboxLabeled("Stranding pools and the stranded", ref strandingPoolsEnabled,
                     "A biome built to leave cut-off water pools behind a receding surge stops detecting new "
                   + "ones, stops spawning anything stranded in them, and freezes every pool already tracked "
@@ -932,12 +912,8 @@ namespace RimMandrake.EnvironmentalHazards
                 waterTruceRadius = Mathf.Round(list.Slider(waterTruceRadius, 3f, 25f));
                 list.GapLine();
             }
-            if (Group(list, "Rot, heat, growth and plants", RimMandrake.Shared.SettingScope.Now, new[] { "localGrowthAuraEnabled", "periodicInspirationEnabled", "acceleratedRotEnabled", "acceleratedRotItemMultiplier", "acceleratedRotCorpseMultiplier", "livingProduceHeatEnabled", "warmGroundEnabled", "warmGroundOffsetCelsius", "sheenExposureEnabled", "sunlightScaldEnabled", "leachmossEnabled", "treeFallEnabled" }))
+            if (Group(list, "Rot, heat, growth and plants", RimMandrake.Shared.SettingScope.Now, new[] { "acceleratedRotEnabled", "acceleratedRotItemMultiplier", "acceleratedRotCorpseMultiplier", "livingProduceHeatEnabled", "warmGroundEnabled", "warmGroundOffsetCelsius", "sheenExposureEnabled", "sunlightScaldEnabled", "leachmossEnabled", "treeFallEnabled" }))
             {
-                list.CheckboxLabeled("Local growth aura", ref localGrowthAuraEnabled,
-                    "A hediff built to slightly speed up plant growth around its carrier stops doing so.");
-                list.CheckboxLabeled("Periodic inspiration dreams", ref periodicInspirationEnabled,
-                    "A hediff built to rarely grant its carrier a random Inspiration stops rolling for one.");
                 list.CheckboxLabeled("Accelerated rot and outdoor filth thinning", ref acceleratedRotEnabled,
                     "A biome built to rot exposed things faster and slowly thin outdoor filth stops doing "
                   + "either; everything rots at vanilla's own rate again.");

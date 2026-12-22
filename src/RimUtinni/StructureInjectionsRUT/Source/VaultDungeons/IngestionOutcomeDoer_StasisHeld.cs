@@ -10,7 +10,7 @@ namespace RimMandrake.Utinni.StructureInjectionsRUT
     // Each meal rolls on its own. With chance strangeChance the eater gains the `strange` memory, otherwise the
     // ordinary meal thoughts apply (the def's preferability). Separately, with chance visionChance, it tries a random
     // inspiration. The inspiration call is the one vanilla uses (IngestionOutcomeDoer_Psilocap,
-    // CompAbilityEffect_GiveInspiration, and this repo's RM_HediffComp_PeriodicInspiration):
+    // CompAbilityEffect_GiveInspiration):
     // InspirationHandler.TryStartInspiration already refuses a pawn who is already inspired, blocked by a hediff, or
     // not eligible for that inspiration, so this class only rolls the chance and picks from vanilla's random pool.
     // There is no vanilla doer that gives an inspiration, so this class exists.

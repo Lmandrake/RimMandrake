@@ -25,43 +25,21 @@
   is meant to be built.
 
   destroyable false + useHitPoints false: this is map STATE, not a prop a
-  raid or a mishap can casually erase — the despoiled-memory mechanic
-  (RM_CompCrecheMarker) is keyed on the WARDEN pawn's death, never on the
-  marker's own, so a marker that could be destroyed independently would
-  let a player dodge the memory mechanic entirely by demolishing it. This
+  raid or a mishap can casually erase. The crèche's ledger lives on it. This
   mirrors ThingDef.ConfigErrors' own flammability/useHitPoints pairing
   BuriedCache's own header already flags — Flammability 0 avoids that trap
   here too.
 
-  selectable true (unlike BuriedCache) so RM_CompCrecheMarker.
-  CompInspectStringExtra's despoiled/intact line is actually visible to a
+  selectable true (unlike BuriedCache) so the ledger's inspect
+  lines (the heir, the young she is owed, a sale) are visible to a
   player who clicks the crèche shallows — "mapped and named" ground should
   read as inspectable, not merely present.
 
-  despoiledManhunterFactorDurationDays 10 / despoiledManhunterChanceFactor
-  1.5 are the spec's own INVENTED M6 §8 values, passed straight through
-  ("manhunter-chance factor x1.5 for 10 days — a factor, not an event").
-
-  Translation keys RM_CrecheMarkerDespoiled/RM_CrecheMarkerIntact are
-  referenced by RM_CompCrecheMarker.CompInspectStringExtra but not yet
-  added to a Languages/ folder — same owed shape this item's own M4/M5
-  build passes already flagged for their own letter keys (.Translate()
-  falls back to the raw key rather than erroring; does not block anything).
-
-  WARDEN_MOTHER_SUCCESSION_1: also carries RM_CompCrecheYoungLedger
-  (RimMandrake.Miasma, this mod's own assembly — no MayRequire needed),
-  a sibling to RM_CompCrecheMarker's despoiled-memory comp above, not a
-  replacement for it. Tracks which stranded young belong to this crèche,
-  whether the player's record against them is clean (self-taming, piece 1),
-  and promotes a self-tamed survivor when the warden mother dies (piece 3).
-  See that class's own header (Source/RM_WardenMotherSuccession.cs) for why
-  it detects her death by polling rather than via IRM_AnchorDeathListener.
-
-  tickerType flips Never -> Normal for that same reason: polling needs a
-  real tick. RM_CompCrecheMarker's own despoiled-memory comp is event-driven
-  (IRM_AnchorDeathListener) and never needed one, which is why Never was
-  correct before this item; drawerType/useHitPoints/destroyable/rotatable
-  are all unaffected and remain exactly as reasoned above.
+  WARDEN_MOTHER_SUCCESSION_1: carries RM_CompCrecheYoungLedger
+  (RimMandrake.Miasma, this mod's own assembly). It tracks which stranded
+  young belong to this crèche and whether one was sold, and promotes a held
+  survivor when the warden mother dies. It learns of her death by polling, so
+  tickerType is Normal: polling needs a real tick.
   ============================================================================
 -->
 <Defs>
@@ -89,10 +67,6 @@
       <Beauty>0</Beauty>
     </statBases>
     <comps>
-      <li Class="RimMandrake.EnvironmentalHazards.CompProperties_CrecheMarker">
-        <despoiledManhunterFactorDurationDays>10</despoiledManhunterFactorDurationDays>
-        <despoiledManhunterChanceFactor>1.5</despoiledManhunterChanceFactor>
-      </li>
       <li Class="RimMandrake.Miasma.CompProperties_CrecheYoungLedger">
         <pollIntervalTicks>600</pollIntervalTicks>
         <motherSearchRadius>20</motherSearchRadius>

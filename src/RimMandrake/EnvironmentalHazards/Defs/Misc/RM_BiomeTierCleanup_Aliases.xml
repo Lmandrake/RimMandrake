@@ -28,11 +28,6 @@
       <li><from>RUT_HardenedImmunity_SleepingSickness</from><to>RM_HardenedImmunity_SleepingSickness</to><defType>HediffDef</defType></li>
       <li><from>RUT_HardenedImmunity_WoundInfection</from><to>RM_HardenedImmunity_WoundInfection</to><defType>HediffDef</defType></li>
       <li><from>RUT_MiasmaExposure</from><to>RM_MiasmaExposure</to><defType>HediffDef</defType></li>
-      <li><from>RUT_Miasma_FeverTempered</from><to>RM_Miasma_FeverTempered</to><defType>HediffDef</defType></li>
-      <li><from>RUT_Miasma_LoamLunged</from><to>RM_Miasma_LoamLunged</to><defType>HediffDef</defType></li>
-      <li><from>RUT_Miasma_MotherDreamed</from><to>RM_Miasma_MotherDreamed</to><defType>HediffDef</defType></li>
-      <li><from>RUT_Miasma_SaltBlooded</from><to>RM_Miasma_SaltBlooded</to><defType>HediffDef</defType></li>
-      <li><from>RUT_Miasma_SwarmMarked</from><to>RM_Miasma_SwarmMarked</to><defType>HediffDef</defType></li>
       <li><from>RUT_ScaldExposure</from><to>RM_ScaldExposure</to><defType>HediffDef</defType></li>
       <li><from>RUT_StrandedDeformation</from><to>RM_StrandedDeformation</to><defType>HediffDef</defType></li>
       <li><from>RUT_FeverWood_MirrorBreak</from><to>RM_FeverWood_MirrorBreak</to><defType>IncidentDef</defType></li>

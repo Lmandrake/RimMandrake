@@ -5,16 +5,7 @@
     src/RimMandrake/Cauldron/Source/RM_Cauldron.csproj — copy that
     header if this one goes stale.
 
-    Harmony IS referenced, for ONE patch only:
-    RM_Patch_WardenYoungTrainableGate.cs (WARDEN_MOTHER_TRAINABLE_GATE_1),
-    postfixes on Pawn_TrainingTracker.CanAssignToTrain/HasLearned — there is
-    no XML lever for per-pawn TrainableDef exclusion. Everything else here is a
-    plain extension point. (The six real mechanics this biome ships all live in the SHARED
-    mandrake.rm.environmentalhazards assembly, which brings its own Harmony
-    dependency separately — this mod only needs loadAfter on it, not a
-    second Harmony reference.)
-
-    Build from a clone (never the read-only D:\Luke\dev\RimMandrake mirror):
+ (never the read-only D:\Luke\dev\RimMandrake mirror):
       python3 src/RimMandrake/Utils/winbuild.py src/RimMandrake/Miasma/Source/RM_Miasma.csproj   (from a clone; stages on D:\ClaudeWork\rimmandrake\build)
 
     Output lands in ../Assemblies/, which is where RimWorld looks.
@@ -50,14 +41,12 @@
     <Compile Include="RM_MiasmaBiome.cs" />
     <Compile Include="RM_WardenMotherSuccession.cs" />
     <Compile Include="RM_MothersPrice.cs" />
-    <Compile Include="RM_Patch_WardenYoungTrainableGate.cs" />
     <Compile Include="RM_CompProperties_PlantPredator.cs" />
     <Compile Include="RM_CompPlantPredator.cs" />
     <Compile Include="RM_AmbushFrogHunting.cs" />
     <Compile Include="RM_Attar.cs" />
     <Compile Include="RM_MapComponent_FlotsamYard.cs" />
     <Compile Include="RM_MapComponent_YoungCall.cs" />
-    <Compile Include="RM_DecayCells.cs" />
     <Compile Include="RM_RottingBed.cs" />
     <Compile Include="RM_MiasmaProof.cs" />
     <Compile Include="RM_MiasmaKernel.cs" />
