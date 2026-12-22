@@ -5,7 +5,6 @@ actual words through the existing Scene authority path. No cast, destination,
 flight flag, cooldown or gameplay outcome is created by the collector.
 """
 import argparse
-import copy
 import json
 from pathlib import Path
 import subprocess
@@ -20,8 +19,9 @@ def faults(data):
  if not frames or not expected or data.get('packet',{}).get('complete') is not True:return ['original owner Crown channels incomplete']
  busy=data['busy'];first={}
  for frame in frames:
-  for plant in frame['plants']:
-   if 'crown' not in plant:continue
+  crowns=[plant for plant in frame['plants'] if 'crown' in plant]
+  if not crowns:bad.append('original Crown stand missing')
+  for plant in crowns:
    c=plant['crown'];members=c['members']
    if {p['id'] for p in members}!=expected:bad.append('original Crown actors changed')
    held=sum(p['member'] and (p['resident'] or p['heading']) for p in members)
@@ -37,7 +37,7 @@ def faults(data):
  for e in sends:
   old=e['before']['plant'];c=old['crown'];actor=next((p for p in c['members'] if p['id']==e['actor']),None)
   held=sum(p['member'] and (p['resident'] or p['heading']) for p in c['members'])
-  if e.get('natural') is not True or e['actor'] not in expected or e['actor']==busy or actor is None or actor.get('idle') is not True or held>=c['cap']:bad.append('Crown send bypassed the actual native idle/cap gate')
+  if e.get('natural') is not True or e['actor'] not in expected or e['actor']==busy or actor is None or actor.get('member') is not True or actor.get('idle') is not True or actor.get('resident') is not False or actor.get('heading') is not False or held>=c['cap']:bad.append('Crown send bypassed the actual native idle/cap gate')
   if e.get('job')!='Goto' or e.get('after',{}).get('grounded') is not False:bad.append('Crown send did not actually launch its original actor')
   target=e.get('target')
   if not isinstance(target,list) or len(target)!=2 or sum((a-b)**2 for a,b in zip(target,old['at']))>(c['settle_radius']+1.)**2:bad.append('actual Crown flight target is outside the original stand region')

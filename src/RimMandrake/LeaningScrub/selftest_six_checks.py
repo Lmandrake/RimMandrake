@@ -3,9 +3,12 @@ sc_tree_healing, sc_tanglefuzz. No fixture is live evidence.
 Bars: sworn sweetline_shed sweetline_scratching sweetline_visits
 sweetline_scratching_healing tanglefuzz.
 """
+import contextlib
 import copy
 import hashlib
+import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -339,6 +342,125 @@ with patch.object(Path, 'read_text', before_table):
                 raw.write_text('[]')
                 with patch.object(C,'sealed_look',return_value=True):self.assertEqual(C.evaluate(kind,p)['outcome'],'UNMEASURED')
         print('packet identity worst=0 false passes; limit=0; cases=78')
+
+    def test_validation_six_cli_outcomes_and_evidence_sources(self):
+        import validation_six as V
+
+        fail_mutations = {
+            'sworn': ('marked_owner', 'damage', [dict(source='hedge1', target='actor1', injury=1, venom=.1)]),
+            'tree_shed': ('lifecycle', 'scratch_count', 1),
+            'tree_scratch': ('wild', 'growth_origin', 'filled'),
+            'tree_healing': ('treated', 'healing_count', 0),
+            'tanglefuzz': ('RM_Fuzzrunner', 'saved_anchor', None),
+        }
+        cases = 0
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for kind in C.ARMS:
+                def write_packet(tag, arms):
+                    raw = root / f'{kind}_{tag}.json'
+                    raw.write_text(json.dumps(arms))
+                    pkt = root / f'{kind}_{tag}_packet.json'
+                    pkt.write_text(json.dumps(dict(
+                        scene='sc_' + kind, build='b', mod_list_hash='m', look_id='look', scene_fp='fp',
+                        observations=raw.name, sha256=hashlib.sha256(raw.read_bytes()).hexdigest())))
+                    return pkt
+
+                pass_pkt = write_packet('pass', fixture(kind))
+                bad_arms = fixture(kind)
+                arm_name, field, value = fail_mutations[kind]
+                next(a for a in bad_arms if a['name'] == arm_name)[field] = value
+                fail_pkt = write_packet('fail', bad_arms)
+
+                def call_cli(argv, env, sealed):
+                    buf = io.StringIO()
+                    with patch.dict(os.environ, env, clear=True), \
+                         patch.object(C, 'sealed_look', return_value=sealed), \
+                         contextlib.redirect_stdout(buf):
+                        rc = V.main(argv)
+                    return rc, json.loads(buf.getvalue())
+
+                rc, out = call_cli(['scene_' + kind, '--evidence', str(pass_pkt)], {}, True)
+                self.assertEqual((rc, out['outcome']), (0, 'PASS'), kind); cases += 1
+                rc, out = call_cli(['scene_' + kind, '--evidence', str(fail_pkt)], {}, True)
+                self.assertEqual((rc, out['outcome']), (1, 'FAIL'), kind); cases += 1
+                rc, out = call_cli(['scene_' + kind, '--evidence', str(pass_pkt)], {}, False)
+                self.assertEqual((rc, out['outcome']), (1, 'UNMEASURED'), kind); cases += 1
+                rc, out = call_cli(['scene_' + kind], {'LSCRUB_SIX_EVIDENCE': str(pass_pkt)}, True)
+                self.assertEqual((rc, out['outcome']), (0, 'PASS'), kind); cases += 1
+                rc, out = call_cli(['scene_' + kind, '--evidence', str(fail_pkt)],
+                                   {'LSCRUB_SIX_EVIDENCE': str(pass_pkt)}, True)
+                self.assertEqual((rc, out['outcome']), (1, 'FAIL'), kind); cases += 1
+        print(f'validation_six cli worst=0 wrong exit/source decisions; limit=0; cases={cases}')
+
+    def test_validation_six_suite_chains_and_run_outcomes(self):
+        import validation_six as V
+
+        class StubContext:
+            def __init__(self, six_evidence=None):
+                self.six_evidence = six_evidence
+                self.upstream_failed = False
+                self.recorded = []
+                self.components = []
+
+            @contextlib.contextmanager
+            def component(self, name):
+                self.components.append(name)
+                yield
+
+            def _record(self, status, why):
+                self.recorded.append((status, why))
+
+        cases = 0
+        for chain_name, fn in V.suite.chains:
+            kind = chain_name.removeprefix('scene_')
+            seen = []
+
+            def fake_eval(outcome, why):
+                def _eval(k, ev):
+                    seen.append((k, ev))
+                    return dict(outcome=outcome, why=why)
+                return _eval
+
+            ctx = StubContext(six_evidence='from_attr.json')
+            buf = io.StringIO()
+            with patch.dict(os.environ, {}, clear=True), \
+                 patch.object(V, 'evaluate', side_effect=fake_eval('PASS', 'ok')), \
+                 contextlib.redirect_stdout(buf):
+                fn(ctx)
+            self.assertEqual(seen[-1], (kind, 'from_attr.json'))
+            self.assertEqual(ctx.components, [kind + '_captured_observations'])
+            self.assertEqual(ctx.recorded, [])
+            self.assertFalse(ctx.upstream_failed)
+            self.assertEqual(json.loads(buf.getvalue())['outcome'], 'PASS')
+            cases += 1
+
+            ctx = StubContext(six_evidence=None)
+            buf = io.StringIO()
+            with patch.dict(os.environ, {'LSCRUB_SIX_EVIDENCE': 'from_env.json'}, clear=True), \
+                 patch.object(V, 'evaluate', side_effect=fake_eval('FAIL', 'broken arm')), \
+                 contextlib.redirect_stdout(buf):
+                with self.assertRaisesRegex(V.ExpectationFailed, 'broken arm'):
+                    fn(ctx)
+            self.assertEqual(seen[-1], (kind, 'from_env.json'))
+            self.assertEqual(ctx.components, [kind + '_captured_observations'])
+            self.assertEqual(ctx.recorded, [])
+            self.assertFalse(ctx.upstream_failed)
+            cases += 1
+
+            ctx = StubContext(six_evidence=None)
+            buf = io.StringIO()
+            with patch.dict(os.environ, {}, clear=True), \
+                 patch.object(V, 'evaluate', side_effect=fake_eval('UNMEASURED', 'missing live evidence')), \
+                 contextlib.redirect_stdout(buf):
+                with self.assertRaisesRegex(RuntimeError, 'missing live evidence'):
+                    fn(ctx)
+            self.assertEqual(seen[-1], (kind, None))
+            self.assertEqual(ctx.components, [kind + '_captured_observations'])
+            self.assertEqual(ctx.recorded, [('UNMEASURED', 'missing live evidence')])
+            self.assertTrue(ctx.upstream_failed)
+            cases += 1
+        print(f'validation_six chains worst=0 wrong run/dispatch outcomes; limit=0; cases={cases}')
 
 
 def main():
