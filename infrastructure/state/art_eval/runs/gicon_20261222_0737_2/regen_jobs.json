@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_gicon_Stimulants_hyperstim_blue_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Stimulants_hyperstim_blue",
+  "prompt": "A RimWorld item icon: a Star Wars adrenal stimulant injector with a slim metal needle barrel, a short cylinder of serum and a three-pronged grip end, with a second booster vial strapped alongside. The injector lies diagonally, needle toward the lower left and grip toward the upper right. The grip end is a round rear hub carrying exactly three flat metal prongs of equal length and width, fanned evenly like a three-bladed claw: one pointing up and left, one pointing straight back to the upper right in line with the barrel, one pointing down and right. All three prongs are fully visible, with a clear gap of empty space between neighbours, and they form the outer silhouette of the upper-right end. The booster vial is strapped lower along the barrel, leaving the whole three-pronged claw in open view. Colour scheme in two shades of steel blue: all the metal (needle collar, barrel, hub, prongs, straps and vial caps) is pale steel blue, a light silvery grey clearly tinted blue; the serum in both the main cylinder and the booster vial is steel blue, a soft, muted, greyish mid-blue. The object by itself as it lies on the ground, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Muted, matte, natural colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS, DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0737_2",
+  "module": "pile",
+  "target_texpath": "Items/Consumables/Stimulants/hyperstim_blue/hyperstim_blue_a"
+ },
+ {
+  "id": "arteval_gicon_Stimulants_hyperstim_red_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Stimulants_hyperstim_red",
+  "prompt": "A RimWorld item icon: a Star Wars adrenal stimulant injector lying diagonally, needle tip at the lower left and grip end at the upper right. It has a slim metal needle barrel, a short coloured cylinder of serum, and a second booster vial strapped alongside the lower part of the barrel. The grip end is a large round metal hub turned flat toward the viewer, with exactly three short, thick, matching rust-red prongs spreading from it like a three-spoke star: the first prong points to the upper left, the second to the upper right, the third to the lower right. Each of the three prongs has the same length and shape, is fully visible, and is divided from its neighbours by a wide clear gap. The slim injector barrel joins the same hub from the lower left as a separate fourth arm, much longer than the prongs and clearly different in shape. The grip end is drawn generously large so that all three prongs read clearly at small size. Finished in rust red and dark rust red with bare worn metal. The object alone, resting on the ground, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0737_2",
+  "module": "pile",
+  "target_texpath": "Items/Consumables/Stimulants/hyperstim_red/hyperstim_red_a"
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_Items_Armorweave_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Items_Armorweave",
+  "prompt": "A RimWorld item icon: one folded square of armorweave, a thick, heavy ballistic fabric in dark gunmetal grey. The cloth has a fine, tight plain weave of narrow threads packed closely together, about twenty slender threads across the top face, each thread thin and lying flush with its neighbours, giving a dense, even, low-relief textile surface. It is soft, thick cloth folded over on itself, with a rounded fold on one side, stacked layers of fabric showing along the thick edges, and a stitched hem with a clear row of small, slightly lighter stitches. The object alone as it lies on the ground, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes across the folds with soft visible brushstrokes, the fine weave suggested by small, regular touches of lighter and darker grey, matte woven fabric with gentle creases and slightly worn cloth edges, simplified detail that reads at small size. Soft painted edges; value and colour contrast carry the silhouette, with a lighter top face, darker side layers and a gently lit upper-left edge. Soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0737_1",
+  "module": "pile",
+  "target_texpath": "Items/Armorweave/armorweave_a"
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_raw_resources_stygium_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_raw_resources_stygium",
+  "prompt": "A RimWorld item icon: one cluster of jagged black translucent crystals with sharp glinting edges, in dark gunmetal black and steel grey. The two large crystals are smoky black crystal like dark smoky quartz, with clear translucent depth: soft grey light passes into them and shines through their thinner edges and tips, which glow a pale smoke-grey, while their thick cores stay deep gunmetal black. Cloudy wisps and angled inner fracture planes are visible beneath the surface of each face, showing depth inside the crystal. The smaller points share the same light-transmitting material. Facets are smooth, glassy and polished, with crisp bright glints along the sharp edges and points. The translucency is painted as light inside each crystal, and every crystal keeps a solid, fully painted silhouette. The cluster alone as it lies on the ground, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad painted value planes with soft visible brushstrokes, a glossy vitreous finish on the crystal, simplified detail that reads at small size, softly blended painted edges, strong value contrast between the dark cores, the pale lit tips and the bright glints, soft light from the upper left. Painted in full natural colour, rich and deep.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0745_3",
+  "module": "pile",
+  "target_texpath": "raw_resources/stygium/stygium_a"
+ }
+]

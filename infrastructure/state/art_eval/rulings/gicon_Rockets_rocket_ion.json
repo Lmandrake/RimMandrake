@@ -1,0 +1,6 @@
+{
+ "subject": "gicon_Rockets_rocket_ion",
+ "pick": "keep",
+ "ruling": "no drawn round passes the size gate",
+ "judge": "gpt_consult.py --kind art"
+}
