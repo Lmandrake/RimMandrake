@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1797914427.494569,
+ "last_act_at": 1797918356.040985,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -107,6 +107,14 @@
    "mod": "Pyrelands",
    "said": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
   },
+  "PyrelandsMechanics": {
+   "act": "ct_001276",
+   "at_pacific": "2026-12-21 09:45:56 PM PST",
+   "control": true,
+   "date": "2026-12-21",
+   "mod": "PyrelandsMechanics",
+   "said": "Operations, incident maturation-20261222013924: his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1) replaced the Maturation Pipeline with HanSolo; this mod escaped that order's stops only because its older faction hold still stood then, and ct_001256 lifted that hold on 12-20. HanSolo built the Tribes (0.2.3) in the Pyrelands run, whose stop says two systems must not drive one mod, and he passed Pyrelands at his walk 2026-12-21 5:02 PM PST"
+  },
   "SacredRepair": {
    "act": "ct_001247",
    "at_pacific": "2026-12-19 09:38:38 AM PST",
@@ -133,10 +141,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1275,
+ "rev": 1276,
  "schema": 1,
- "sent_at": 1797914435.6017013,
- "sent_at_utc": "2026-12-22T04:40:35Z",
+ "sent_at": 1797918936.433286,
+ "sent_at_utc": "2026-12-22T05:55:36Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1292,6 +1300,17 @@
    "scope": "mod:Pyrelands",
    "until": 1798840872.384951,
    "why": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
+  },
+  {
+   "act": "ct_001276",
+   "at_pacific": "2026-12-21 09:45:56 PM PST",
+   "date": "2026-12-22",
+   "extra": "{\"temporary_stop\": {\"what\": \"every new start on mod:PyrelandsMechanics (the Maturation Designer and what follows it); HanSolo work on the Deep Desert Tribes still runs\", \"why\": \"Operations, incident maturation-20261222013924: his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1) replaced the Maturation Pipeline with HanSolo; this mod escaped that order's stops only because its older faction hold still stood then, and ct_001256 lifted that hold on 12-20. HanSolo built the Tribes (0.2.3) in the Pyrelands run, whose stop says two systems must not drive one mod, and he passed Pyrelands at his walk 2026-12-21 5:02 PM PST\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797918356.040985, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"mod:PyrelandsMechanics\"], \"missing\": []}}",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:PyrelandsMechanics",
+   "until": 1829203200.0,
+   "why": "Operations, incident maturation-20261222013924: his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1) replaced the Maturation Pipeline with HanSolo; this mod escaped that order's stops only because its older faction hold still stood then, and ct_001256 lifted that hold on 12-20. HanSolo built the Tribes (0.2.3) in the Pyrelands run, whose stop says two systems must not drive one mod, and he passed Pyrelands at his walk 2026-12-21 5:02 PM PST"
   },
   {
    "act": "ct_001247",
