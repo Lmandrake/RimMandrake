@@ -26,11 +26,9 @@ Spend is in weighted tokens (`weighted_v2`). "M" is million, "B" is billion. The
   with about nine walks staged and waiting for you. No Solo walk failed outright (the Graffiti walk of 12-19 asked for
   one more fix round before the next walk); most walks were not taken. Your walk hours are now the limit, not tokens,
   games or agents.
-- **WholeGame adds something neither other method had: it chooses work from the played game.** Its own cost is small
-  (about 6% of the fleet that it runs). In 17 hours it found the largest defects on record for the least spend: the game
-  had never been loaded whole on RimWorld 1.7, and on the old start save no Jawa survived an unattended first week. Its
-  weakness is the same thing turned around: when WholeGame misreads your intent, it spends a whole builder on the misreading (Arms; the opening
-  that was really a theft).
+- **WholeGame chooses its work from the played game.** Its own cost is small (about 6% of the fleet that it runs). Its
+  weakness: when WholeGame misreads your intent, it spends a whole builder on the misreading (Arms; the opening that was
+  really a theft).
 - **Good and bad, in one line each.** The Pipeline was good at recording and at reaching your walk with a checked build,
   and bad at cost, speed and at spending your attention on the machine. Solo is good at building fast and at finding
   faults live, and bad at knowing when it is done: its builders overclaim, and its review loop never ends without a
@@ -116,17 +114,7 @@ Each conclusion says how sure it is, what it rests on, what to do, and what woul
 - What would settle it: one middle-sized mod with art, built Solo from a vision alone, walked by you. The Stillsand
   (about 32M, review 2 done, walk staged, built to a design that existed) is the nearest thing to that today.
 
-### 7. Start from the whole game, played. It finds the largest faults for the least spend. **Firm.**
-
-- Evidence: the FirstLanding line, in its first hours, made the first full-list load on RimWorld 1.7 on record, showed
-  that every Jawa died before day 7 in three unattended runs on the old start save (its work types were all off; with
-  them on and food given, 12 of 12 lived a week, and the theft's week ends with 4 of 6 alive), and listed what is absent
-  from the first week (the Empire's clock never runs; a landing on a Leaning Scrub tile freezes the game). The Balance
-  line found that a creature's own armour stops almost nothing in the present game. Four months of per-mod gates could
-  not see any of these, because each gate looked at one mod on a small list.
-- Do: keep one "spine" line always alive on the full list, and choose mod work from what a player meets there. Keep
-  small lists for building; they are still the fast game.
-- What would change it: nothing here; this is the clearest result of the three days.
+### 7. A whole-game line may still be valuable; how to run and tune it is open.
 
 ### 8. WholeGame is worth keeping as the chooser, with your intent as its input before it commissions. **Tentative (one session).**
 

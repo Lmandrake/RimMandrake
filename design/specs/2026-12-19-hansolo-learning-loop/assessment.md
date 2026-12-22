@@ -26,7 +26,7 @@ The scripts that produced every figure are in the agent storage root, `scratch/a
 | Run | Model of the main session | weighted_v2 | Basis | What it bought (state at 11:50 PM) |
 |---|---|---:|---|---|
 | WholeGame | Fable 5.2 | 6,410,030 | measured | 5 outbox pages, 8 research reports, 8 runs started, `FOR_HIM.md` kept current, 9 checks of the fleet |
-| FirstLanding | Fable 5.2 | 15,660,623 | 3 of 4 sessions floor | The first load of the whole mod list on 1.7 on record (317 mods, 110-150 s to the menu); start-up reds 34 down to 4; `FIRST_WEEK.md` ("nobody survives it"); a second start in which 12 of 12 Jawa live to day 7; the landing walk staged. Bars 1-6 pass by its own checks; no fresh review yet |
+| FirstLanding | Fable 5.2 | 15,660,623 | 3 of 4 sessions floor | The first load of the whole mod list on 1.7 on record (317 mods, 110-150 s to the menu); start-up reds 34 down to 4; `FIRST_WEEK.md`; a second start save; the landing walk staged. Bars 1-6 pass by its own checks; no fresh review yet |
 | Stillsand | Fable 5.2 | 20,314,268 | measured | 18 bars "working" by its own checks; walk save `STILL_WALK_1` staged; 4 Codex pictures. 7,481,196 of the 20.3M were Opus subagents in its first 3.1 hours |
 | ExplosiveKnockback | Fable 5.2 | 9,972,706 | measured | Bars 1-13 checked live on 1.7, the air wave built; no walk map (bar 14) |
 | Arms | Fable 5.2 | 17,523,240 | measured | `ARSENAL.md` and `LAWS.md` (410 weapons, 85 turrets, 262 armour pieces; the Balance run reads them); draft 0.2.2 and an unapplied candidate 0.3.0, both parked by the owner's ruling of 9:53 PM |
@@ -78,9 +78,6 @@ Inside WholeGame's own 6,410,030 (measured, `metrics/20261220T001547Z_s001.jsonl
 
 ### Decisions that were right
 
-- **FirstLanding was the first line started (the "spine").** By 9:00 PM it showed that every Jawa dies before day 7
-  on the real list. That set the first milestone: an opening that a careful player survives (`FIRST_WEEK.md`;
-  `BAR_STATUS.md` bars 1-6 pass).
 - **FirstLanding got a second game at 5:20 PM**, after 2.5 hours of waiting. The first full-list load on 1.7 followed at
   5:40 PM (`PROGRESS.md` 5:20 PM and 6:05 PM).
 - **No walk counts as ready from a builder's word.** ArmsReview001 (4,865,204) found 7 of 10 bars failing where the
