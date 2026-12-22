@@ -379,6 +379,8 @@ def t_whole_job_screen_shows_queue_start_and_end_evidence():
     check.assertIn("WAIT · Gemini · queued", page)
     check.assertIn("Archmagi is at its load line", page)
     check.assertIn("LIVE · Codex on Guardian · running", page)
+    check.assertEqual(R.destination(dict(machine="SteveDesktop", provider="Claude", account="lukas")),
+                      "Guardian / Claude / lukas")
     check.assertIn("END · Gemini on Archmagi · ended", page)
     for item, recorded_time in (("WAIT", "Tue 09:29 PST"), ("LIVE", "Tue 09:30 PST"),
                                 ("END", "Tue 09:28 PST")):

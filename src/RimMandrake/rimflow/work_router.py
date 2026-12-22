@@ -2708,7 +2708,7 @@ def machine_line(name, host):
 
 
 def destination(row):
-    return " / ".join(row.get(k) or UNMEASURED for k in ("machine", "provider", "account"))
+    return " / ".join(_shown(row.get(k)) or UNMEASURED for k in ("machine", "provider", "account"))
 
 
 def route_preview(runs):
