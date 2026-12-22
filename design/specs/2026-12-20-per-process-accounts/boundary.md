@@ -100,6 +100,12 @@ as before."
   `claude-account use`; only a machine that refuses the route (no usable vault, or code with no route step) gets the
   old `use`. The plan reads that machine's account as its route account when the route there can carry a process, else
   as its login. Each pass also runs the route guard there (`guard_machine`).
+- **a-switch-is-recorded-only-after-its-login-is-read-back.** After the plan's switch of another machine,
+  `account_plan_machines.machine_readback` reads that machine's login and route, and `account_plan.switch_record` writes
+  "switched to X" only when the login read back is X. A switch that moved only the route says "route set to X" and names
+  the login that stays; a read-back that failed says NOT READ BACK; a read-back with neither on X is a failed switch,
+  asked again (2026-12-21: the record said "switched to lukas" for SteveDesktop while its login and both Fleet windows
+  stayed on system at 1% left). Check: `selftest_account_plan.py` t_a_switch_is_recorded_only_after_its_login_is_read_back.
 
 ## LIMITS
 

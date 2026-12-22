@@ -43,6 +43,22 @@ def machine_account(alias, step=None):
     return route or login, None
 
 
+def machine_readback(alias, step=None):
+    """-> ({"login": the machine login there, "route": the route account there or None, "usable": bool}, None) or
+    (None, why): the read-back after a switch of the machine behind `alias`. The login is `claude-account`'s live
+    account (what every process with no route, and every Fleet window, runs on); the route is the account NEW routed
+    processes start on (design/specs/2026-12-20-per-process-accounts). 2026-12-21: the plan recorded "switched to
+    lukas" for SteveDesktop when only its route moved; its login and both Fleet windows stayed on system at 1% left."""
+    import account_live as AL
+    ans = AL.read(target=alias, timeout=ACCOUNT_DEADLINE_S)
+    login = AL.name_of(ans)
+    if not login:
+        return None, "its login could not be read: %s" % AL.why_of(ans)
+    ok, r = (step or remote_step)(alias, {"do": "route"}, ACCOUNT_DEADLINE_S)
+    route = (r.get("route") or {}).get("account") if ok and isinstance(r, dict) else None
+    return {"login": login, "route": route, "usable": bool(route) and bool(ok and r.get("usable"))}, None
+
+
 def guard_machine(alias, emergency_pct):
     """account_actuator.route_guard on the machine behind `alias`, by its own code and readings: the detached runs of an
     account at or under `emergency_pct` stop (stop_resume carries them on), and one seat window moves."""

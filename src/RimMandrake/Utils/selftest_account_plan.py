@@ -3492,7 +3492,8 @@ def t_a_failed_switch_of_another_machine_is_asked_again_at_the_next_pass():
 
     def push(t):
         return AP.push_machines(pm, F("lukas", end), t, account_of=lambda a: ("steven", None),
-                                send=lambda a, nt: (True, ""), runs_of=lambda a: (0, None), switch=sw)
+                                send=lambda a, nt: (True, ""), runs_of=lambda a: (0, None), switch=sw,
+                                readback=lambda a: ({"login": calls[-1][2], "route": None, "usable": False}, None))
     push(NOW)
     out = push(NOW + 300)
     check(n + ": a switch that failed is asked again at the next pass (red: once in 5 min)",
@@ -3507,6 +3508,55 @@ def t_a_failed_switch_of_another_machine_is_asked_again_at_the_next_pass():
     nt = AP.machine_notice(pm, F("lukas", end), to, NOW + 900 + AP.SWITCH_RETRY_S, "box2")
     check(n + ": once on the account it was switched to, its notice lets runs start", nt["state"] == "none"
           and not nt["drain"] and not AP.notice_refusal(nt, NOW + 900 + AP.SWITCH_RETRY_S), nt)
+
+
+def t_a_switch_is_recorded_only_after_its_login_is_read_back():
+    """RIMMANDRAKE_SWITCH_STEVEDESKTOP_TO_LUKAS_AND_FIX_FALSE_RECORD: on 2026-12-21 at 14:00 PST the plan's switch of
+    SteveDesktop wrote only its route (new processes on lukas) and recorded "switched to lukas"; `./acct status` said
+    "on lukas; its last switch: switched to lukas", while its login and both Fleet windows stayed on system at 1% left.
+    Red (the old code): the record says "switched to lukas" with the login never read. Green: the record carries the
+    login read back, and "switched to X" only when that login is X."""
+    n = "a_switch_is_recorded_only_after_its_login_is_read_back"
+    end = {"steven": R(5, 20), "system": R(80, 110), "lukas": R(18, 120)}
+
+    def push(pm, readback, t=NOW):
+        return AP.push_machines(pm, F("lukas", end), t, account_of=lambda a: ("steven", None),
+                                send=lambda a, nt: (True, ""), runs_of=lambda a: (0, None),
+                                switch=lambda a, nm, acct: (True, "route: new Claude processes on box2 start on %s" % acct),
+                                **({"readback": readback} if readback else {}))
+    for case, rb, want in (
+            ("a pass with no read-back seam (red on the old code: it said switched with nothing read)", None, "unread"),
+            ("a route-only switch (login stays on the old account)",
+             lambda nxt: (lambda a: ({"login": "steven", "route": nxt, "usable": True}, None)), "route"),
+            ("a switch whose login is read back on the new account",
+             lambda nxt: (lambda a: ({"login": nxt, "route": None, "usable": False}, None)), "login"),
+            ("a switch whose login could not be read back", lambda nxt: (lambda a: (None, "ssh: timed out")), "unread"),
+            ("a switch that did not take", lambda nxt: (lambda a: ({"login": "steven", "route": None, "usable": False},
+                                                                     None)), "none")):
+        pm = NEW()
+        pm["machines"] = {"box2": {"ssh": "box2-wsl"}}
+        fresh(pm)
+        probe = push(pm, None)     # learns the account the plan switches to
+        rec = AP.read_json(AP.plan_dir() / "machine.box2.json", {}).get("switch") or {}
+        nxt = rec.get("to")
+        fresh(pm)
+        out = push(pm, rb(nxt) if rb else None)
+        rec = AP.read_json(AP.plan_dir() / "machine.box2.json", {}).get("switch") or {}
+        line = (out["box2"].get("switch") or "")
+        said = "switched to %s" % nxt
+        if want == "login":
+            good = nxt and said in line and rec.get("login") == nxt and rec.get("ok") is True
+        elif want == "route":
+            good = (nxt and said not in line and "route set to %s" % nxt in line and "login stays steven" in line
+                    and rec.get("login") == "steven" and rec.get("ok") is True)
+        elif want == "unread":
+            good = nxt and said not in line and "NOT READ BACK" in line and rec.get("login") is None
+        else:
+            good = nxt and said not in line and "did not take" in line and rec.get("ok") is False
+        check(n + ": " + case, bool(good), (line, rec, probe["box2"].get("switch")))
+        status = "\n".join(AP.machine_lines(pm, NOW + 60))
+        check(n + ": the status line of " + case + " says what was read back", (said in status) == (want == "login"),
+              status)
 
 
 def t_status_on_a_following_machine_says_its_notice():
@@ -3620,7 +3670,7 @@ def t_a_cached_codex_reading_is_aged_when_read():
 
 
 def main():
-    for t in (t_scan_flush_ledger_isolates_progress_write_error, t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_a_switch_is_recorded_only_after_its_login_is_read_back, t_scan_flush_ledger_isolates_progress_write_error, t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,

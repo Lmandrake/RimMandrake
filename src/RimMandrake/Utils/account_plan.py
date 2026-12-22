@@ -2457,7 +2457,36 @@ def machine_bound_s(plan, d):
         g(h) if is_num(h) else "null", g(cfg["save_need_min"])))
 
 
-def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order=None, stop=None, d=None):
+def switch_record(nxt, now, ok, words, fails, live, stopped, end, readback):
+    """-> the record of a switch act to `nxt` that answered (ok, words), from its read-back (`readback`: (dict, None) or
+    (None, why), account_plan_machines.machine_readback). The line says "switched to X" only when the machine login
+    read back is X; a switch that moved only the route says so and names the login that stays; a read-back that failed
+    says NOT READ BACK. A switch whose read-back shows neither the login nor a usable route on X did not take (ok False,
+    asked again as a failed switch). Pure."""
+    if not ok:
+        return {"to": nxt, "at": iso(now), "ok": False, "end": end, "fails": fails + 1,
+                "line": "the switch to %s failed: %s" % (nxt, words)}
+    rb, why = readback if isinstance(readback, tuple) else (None, "no read-back")
+    after = (" (%d run(s) still listed %s after their stop: the switch closes them)" % (live, dur(now - stopped))
+             ) if live and stopped is not None else ""
+    rec = {"to": nxt, "at": iso(now), "ok": True, "end": None, "fails": 0, "words": words}
+    if not isinstance(rb, dict):
+        return dict(rec, login=None, line="switch to %s asked (%s)%s; NOT READ BACK: %s" % (nxt, words, after, why))
+    login, route = rb.get("login"), rb.get("route") if rb.get("usable") else None
+    rec.update(login=login, route=route, read_at=iso(now))
+    if login == nxt:
+        return dict(rec, line="switched to %s (login read back: %s)%s" % (nxt, login, after))
+    if route == nxt:
+        return dict(rec, line="route set to %s (read back): new Claude processes start on %s; the login stays %s "
+                              "(read back), so every process that started before, and each Fleet window, stays on %s%s"
+                              % (nxt, nxt, login, login, after))
+    return dict(rec, ok=False, end=end, fails=fails + 1,
+                line="the switch to %s did not take: read back login %s, route %s (%s)" % (
+                    nxt, login, rb.get("route") or "none", words))
+
+
+def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order=None, stop=None, d=None,
+                   readback=None):
     """RIMMANDRAKE_AUTOMATE_STEVEDESKTOP_ACCOUNT_SWITCH_PLAN_SAYS_NEVER: a machine whose notice says its account is at
     its end is switched to the plan's next account when it lists no live helper run (the switch closes every Claude
     window there). Its account is at its end at its line (the notice's `account_end`), or above it when no step uses
@@ -2524,10 +2553,8 @@ def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, ord
         return {"to": nxt, "at": None, "ok": False, "end": end,
                 "line": "%d live run(s) there; the switch to %s waits; %s" % (live, nxt, "; ".join(said))}
     ok, words = switch(m["ssh"], name, nxt)
-    return {"to": nxt, "at": iso(now), "ok": bool(ok), "end": end if not ok else None, "fails": 0 if ok else fails + 1,
-            "line": ("switched to %s%s" % (nxt, (" (%d run(s) still listed %s after their stop: the switch closes them)"
-                                                 % (live, dur(now - stopped))) if live else ""))
-            if ok else "the switch to %s failed: %s" % (nxt, words)}
+    rb = (readback or (lambda alias: (None, "no read-back given")))(m["ssh"]) if ok else None
+    return switch_record(nxt, now, bool(ok), words, fails, live, stopped, end, rb)
 
 
 def dur(s):
@@ -2536,7 +2563,7 @@ def dur(s):
 
 
 def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch=None, order=None, stop=None,
-                  kick=None, carry=True, guard=None) -> dict:
+                  kick=None, carry=True, guard=None, readback=None) -> dict:
     """Each machine of the plan gets the plan's decision for the account that it is on, from the readings of this pass.
     -> {machine: {ok, account, state, line}}. Never raises: a machine that could not be reached is said, and its own
     gate refuses new runs once its notice is older than NOTICE_FRESH_S. With `carry` (the pass that drives, as this
@@ -2548,7 +2575,9 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
         none = lambda *a: (False, "no seam given")  # noqa: E731
         runs_of = runs_of or (lambda alias: (None, "no runs reader given"))
         order, stop, kick, guard = order or none, stop or none, kick or none, guard or none
+        readback = readback or (lambda alias: (None, "no read-back given"))
     runs_of, switch = runs_of or MS.machine_runs, switch or MS.switch_machine
+    readback = readback or MS.machine_readback
     guard = guard or MS.guard_machine
     order, kick = order or MS.order_machine, kick or MS.kick_machine
     stop = stop or (lambda alias, units, why: MS.stop_machine_runs(
@@ -2562,7 +2591,8 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
             d = decide(plan, machine_facts(f, account)) if account else {}
             n = machine_notice(plan, f, account, now, name, prev, why, d=d)
             ok, err = (send or MS.send_notice)(m["ssh"], n)
-            sw = machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order, stop, d=d) if ok else None
+            sw = machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order, stop, d=d,
+                                readback=readback) if ok else None
             if ok:
                 rec = dict(n)
                 if sw and sw.get("at"):
