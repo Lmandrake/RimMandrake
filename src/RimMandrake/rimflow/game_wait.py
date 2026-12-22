@@ -51,12 +51,12 @@ FAR_POLL_S = 20.0                   # one ssh reads and claims the other machine
 FAR_CALL_TIMEOUT_S = 60
 KEPT = ".kept"
 BEAT_S = 600.0                      # a line on stderr that the wait still goes on (a caller's output stays alive)
-# Danger: a place kept for ever would put a job that went away hours ago in front of every waiter when it came back for
-# something else. It ends no work: an absent waiter blocks nobody, and past it the job joins at the back. Evidence: HanSolo's
-# lock history to 2026-12-22, 47 waits armed again after a stop: 38 within 10 min (34 of them within 1 min), 9 after 16-34.
+# budget: danger=a place kept for ever would put a job that went away hours ago in front of every waiter when it came back
+# budget: ends no work: an absent waiter blocks nobody, and past it the job joins at the back. Evidence: HanSolo's lock
+# history to 2026-12-22, 47 waits armed again after a stop: 38 within 10 min (34 of them within 1 min), 9 after 16 to 34 min
 PLACE_GRACE_S = 600.0
-# Danger: a waiter at the front whose claim reads COULD NOT LOOK or OLD COMPANION holds up all behind it on a free game
-# (100 min on Steve3, 2026-12-22). A lock caught mid-write reads so for 1 s (game_lock.WRITING_WAIT_S). Its place is kept.
+# budget: danger=a waiter at the front whose claim reads COULD NOT LOOK or OLD COMPANION holds up all behind it on a free game;
+# budget: evidence=100 min on Steve3, 2026-12-22; its place is kept; longest=1s (a lock caught mid-write, WRITING_WAIT_S)
 BLIND_END_S = 60.0
 FAR = {"archmagi": ("ARCHMAGI_WSL", "mandrake@archmagi-wsl", "~/rm/bench"),
        "stevedesktop": ("STEVE_WSL", "mandrake@stevedesktop-wsl", "~/rm/runner")}
