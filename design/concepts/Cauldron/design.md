@@ -130,8 +130,6 @@ atmosphere and... detonates when you shoot it... Make it both disturbing and bea
   loose goods. A gap with no gas in it, or a sealed wall, stops it; a pond does not. The cloud rides the wind, on a
   heading that changes by the day, so the crew can see which way it will go. The dry storms overhead are real
   lightning, and lightning is a spark.
-- **The ruin.** One corroded works stands on the map: wellhead, condenser stack, dead tanks, broken pipe, a spent
-  filter cartridge. It is salvage, and studying its rig in place is how the crew learns to build its own.
 - **Food that bites back.** Every animal's meat is toxic and prized; the sulphur-yellow tsevrix (*"a spill of wet
   lanterns that give no light"*) roasts into something safe, *"the only plant food in a biome whose meat is all
   poison"*, and *"only to a camp with a fire"*; selvix is the local medicine herb. None of it is a larder, and the
@@ -139,12 +137,10 @@ atmosphere and... detonates when you shoot it... Make it both disturbing and bea
 
 ## The first week
 
-- **Cap and filter.** A gas-tap scaffold on a vent stops that vent's leak and banks condensate: *"a scavenger's
-  answer to a hole in the world that breathes fire: a clamped scaffold of salvage steel."* A powered,
-  cartridge-fed Filter-Works turns condensate into saleable reagent and toxic or acid water into water the crew can
-  drink. This is the point at which a stop can last. The cartridges are local craft and local salvage: *"crushed
-  crust-mineral, frond-felt from the xithess crowns, a wax seal at each end. Spent ones turn the colour of what
-  they caught. The ruins are full of spent ones."* And the scaffold has a rival: *"Every scaffold in the forest has
+- **Cap and boil.** A gas-tap scaffold on a vent stops that vent's leak and banks condensate: *"a scavenger's
+  answer to a hole in the world that breathes fire: a clamped scaffold of salvage steel."* An ordinary fueled still
+  boils the condensate down to saleable reagent, and the same still makes drinking water of bad water. This is the
+  point at which a stop can last. And the scaffold has a rival: *"Every scaffold in the forest has
   pry-marks on it, because something out there prefers to drink from the tap."*
 - **Fuel.** Xithess, the pale filter-frond plant, harvests straight to chemfuel, *"a fistful of the forest's own
   refinery"*; the amber sessarix resin boil does the same.
@@ -221,7 +217,7 @@ Each can happen inside the visit. Each says what is on screen.
 ## What forces the crew out; what lets them stay
 
 **Out, before the Empire:**
-- Water, until the filter runs.
+- Water, until a still runs.
 - The load: each exposure is permanent until purged, and the purge needs medicine the crew must have brought or
   bought.
 - A gas fire through the stores.
@@ -229,7 +225,7 @@ Each can happen inside the visit. Each says what is on screen.
 
 **Stay, longer than the Empire would like:**
 - A sky that slows the search by a step.
-- Filter-Works: water, and reagent to sell.
+- A still: water, and reagent to sell.
 - Capped vents near the ship and uncapped ones where visitors will walk.
 - Vexxith, for whatever must stand in the acid.
 
@@ -243,7 +239,6 @@ Each can happen inside the visit. Each says what is on screen.
   fuel. The richer reading is kept in the 0.2.0 list as text.
 - **Toxic prized meat,** *"the things a cook brags about surviving."*
 - **Vexxith,** *"everything made from it outlives the argument, the forge, and the smith."*
-- **The knowledge of filtering,** which works anywhere there is bad water.
 - **The load,** in whoever was careless. It comes too.
 
 ## What the place does to the ship
@@ -295,8 +290,7 @@ own, said a month earlier, and it is built. This design adds no hull system and 
 | The pools are what they are through contact, filling, pumping and filtering. | A pawn wades, a tank is filled, the tank is filtered, the output is drunk. | A coloured pool, or a tank filled by hand for the test, proves nothing about delivered water. |
 | One spark carries through connected gas, over water, and stops at a gas-free gap and at a sealed wall; a save mid-burn resumes burning. | A gas field across a pond with one gap and one walled corner; ignite; save halfway. | The pond does not stop it. |
 | A gas blast visibly throws nearby loose goods. | Stacks beside an ignited pocket. | Goods that move with no visible blast, or a blast that moves nothing, both fail. |
-| A tap stops its vent and banks condensate; a powered Filter-Works makes reagent from it and drinking water from bad water, and says why when it stops. | Tap, tank, works; run it short of power, cartridges and room in turn. | Stored stock never silently disappears. |
-| The ruin is on the map, can be stripped, and its rig can be studied to learn the works. | A fresh map; study to completion. | |
+| A tap stops its vent and banks condensate; a fueled still makes reagent from it, and says why when it stops. | Tap, tank, still; run it short of fuel and room in turn. | Stored stock never silently disappears. |
 | Shooting a suush sets it off as a gas blast. | One shot, one punched. | Melee does not start it. |
 | A wild vexxiss drinks a vent quiet, pries an ordinary tap, and goes for whoever lit a fire and puts it out; tame, it shears for vexxith. | A vent, a tap and a lit fire near a wild one; a tame one sheared. | It never attacks its own faction's fire-lighter. |
 | Rhossak keep to their grove and say so; galled ones give edible galls. | A bound herd with its tree, then with the tree felled. | With no tree left they read as unbound animals; none disappears. |
@@ -312,7 +306,7 @@ allowed, but stills do not show animation smoothness (standing rule).
   largest system in the mod).
 - **Blasts that throw goods** (`ExplosiveKnockback`, designed on his instruction after this biome's answer).
 - **Air that harms the unsealed, with a warning first** (`RM_AcidAir`, `RM_VentBloomExposure`, the falter).
-- **One fluid filtered into another** (Filter-Works on `FlowWorks` liquids).
+- **One fluid filtered into another** (`FlowWorks`' fueled still on the tapped condensate).
 - **A landed ship worn by the air** (the acid-hull sampler and its liner).
 - **Trees that pay a second material** (`RM_CompMetalYield`).
 
@@ -353,8 +347,10 @@ see); each line goes back by one move:*
 - The assay and the metal flecks. (built; seven fleck textures missing)
 - Connected gas fire over water; thrown goods. (built; saving mid-burn is owed; throwing needs
   `ExplosiveKnockback`)
-- Gas tap, tank, Filter-Works, cartridges. (built; four live checks passed 2026-10-21)
-- The corroded ruin and study of its rig. (built; live checks passed 2026-10-21)
+- Gas tap, tank, and a fueled still that makes reagent of the condensate. (built; the still's step is not yet seen
+  live)
+- The zisska's burning trail: each cell it walks off is left wet with fuel for about half an hour, and a spark runs
+  along it like a fuse. It came from the Lantern Deeps' slick on 2026-12-22. (built; not yet seen live)
 - The suush's burst. The vexxiss drinking vents, prying taps, warding fire; tame shearing for vexxith. (built)
 - Rhossak binding and galls. (built)
 *Already here before that answer:*
@@ -363,8 +359,8 @@ see); each line goes back by one move:*
   the plants are picked, not pumped."*
 - The vexxiss poisoning water it wades through, and its identifiable tracks. (built)
 - Zisska fire-spit, bedbug paralysis, the garsulix's death blast, fexxil venom, kissaveth gas when cut. (built)
-- Vexxith-lined tap and filter vessel; the plate-only door. (built)
-- Dew beads and plants that flare in wrong colours in dewfall; flower rings that show a vent's state; nettles on
+- Vexxith-lined tap; the plate-only door. (built)
+- Dew beads and plants that flare in wrong colours in dewfall; nettles on
   poisoned shores. (built; five dew textures missing)
 - The ship's acoustic sounder readings here. (built)
 
@@ -373,10 +369,12 @@ see); each line goes back by one move:*
 - Rhossak seeding plants and rooting new groves: the forest renewing itself.
 - The age-based scab and crystal-fan coat on trunks.
 - Refining shed ossrith crystal to uranium.
-- The three rites (the Filtered Cup, the Engine Hour, the Capping) and Oomo's grudging shrine.
 - A Farmer work party as an encounter (new here; the sources only name the Farmers in descriptions).
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the Filter-Works with
+  its cartridge, its research and its vexxith vessel; the corroded filter rig and its ruin; flower rings that show a
+  vent's state; the Filtered Cup, Engine Hour and Capping rites and Oomo's grudging shrine; the Engine Below.
 - The bespoke soundscape, the engine underfoot as audio, directional hisses, the vexxiss bellow (sound out,
   2026-10-03). The seismograph (*"I don't like that idea."*, 2026-10-15).
 - The exploding vexxiss (*"too many exploding giant beasts"*, 2026-09-28).
@@ -411,7 +409,7 @@ can undo any one by name.
    them all and let git be provenance."* Re-cut the tree from this file when the hold lifts.
 4. **Oomo's shrine: in, or later?** *His ruling:* his ruling of 2026-11-17: *"The rituals. Little custom details that
    weren't strictly necessary. They absolutely should be, at minimum, moved to the next version if not retired
-   outright."* It is later than the list of 2026-10-15. Later.
+   outright."* It is later than the list of 2026-10-15. Later. On 2026-12-22 the user switched the shrine and the rites off.
 
 **Answered by his five cards of 2026-11-19** (item
 `RIMMANDRAKE_ENACT_FIVE_BIOME_ANSWERS_INTO_26_DESIGNS`; each card and his pick, word for word:

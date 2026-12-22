@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """DetoxWorks stages are one plant (DETOX_WORKS_REDRAW_SAME_PLANT_EACH_STAGE).
 
-Repaired is the master (its texture also serves RM_FilterWorks and
-RM_VexxithFilterWorks) and must stay the same picture; Kludged and Wrecked are
+Repaired is the master and must stay the same picture; Kludged and Wrecked are
 condition-only redraws of it. Checks: Repaired unchanged, the other two
 replaced, their alpha silhouettes overlap Repaired's (IoU; the old art scored
 0.765 Kludged / 0.563 Wrecked), and the committed naive-judge verdict passes

@@ -3,7 +3,7 @@
   CAULDRON_MECHANICS_BUILD_1 part 3: the gas-tap scaffold (Source/RM_GasTap.cs). "Caps a vent: stops the leak AND banks
   flow for refining — safety and industry as one act." Built exactly over a vent (RM_PlaceWorker_OnCauldronVent, the
   geothermal-on-geyser shape). No research: capping a leak is the safety half and needs no learning; what it banks is
-  only useful once the Filter-Works is researched. A FlowWorks liquid tank standing beside it receives the condensate.
+  worth money once a fueled still (FlowWorks) boils it down to vent reagent. A FlowWorks liquid tank standing beside it receives the condensate.
 
   PROVISIONAL: cost, work, hit points. ART OWED: it borrows FlowWorks' liquid-tap texture as a placeholder.
 -->

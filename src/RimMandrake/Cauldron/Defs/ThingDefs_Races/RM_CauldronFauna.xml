@@ -389,7 +389,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Zisska</defName>
     <label>zisska</label>
-    <description>A low, broad grazer armoured in rough stone-like plates, the zisska rasps mineral deposits from rocks and old trunks. Its flesh is valued as meat, though accumulated contaminants make butchering it hazardous. When cornered, it spits sulphur-rich material that ignites in air; a frightened herd can set the forest burning.</description>
+    <description>A low, broad grazer armoured in rough stone-like plates, the zisska rasps mineral deposits from rocks and old trunks. Its flesh is valued as meat, though accumulated contaminants make butchering it hazardous. When cornered, it spits sulphur-rich material that ignites in air; a frightened herd can set the forest burning. The oily slime it leaves as it walks burns like a fuse until it dries.</description>
     <statBases>
       <MoveSpeed>2.2</MoveSpeed>
       <Mass>60</Mass>
@@ -448,6 +448,10 @@
            Owner 2026-10-16: "Add firespit to something in the Cauldron that needs some pizzaz." -->
       <li Class="VEF.AnimalBehaviours.CompProperties_InitialAbility" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
         <initialAbility>RM_FireSpit</initialAbility>
+      </li>
+      <!-- The slick's burning trail, moved here from the Lantern Deeps (the user, 2026-12-22). Setting zisskaTrailEnabled. -->
+      <li Class="RimMandrake.Cauldron.RM_CompProperties_FuelTrail">
+        <filth>Filth_Fuel</filth>
       </li>
     </comps>
     <tradeTags>

@@ -129,7 +129,7 @@ namespace RimMandrake.Cauldron
         static RM_VexxithGearGate()
         {
             if (RM_CauldronSettings.vexxithGearEnabled) return;
-            foreach (string name in new[] { "RM_VexxithFilterWorks", "RM_VentGasTapLined", "RM_HullLinerRig" })
+            foreach (string name in new[] { "RM_VentGasTapLined", "RM_HullLinerRig" })
             {
                 ThingDef b = DefDatabase<ThingDef>.GetNamedSilentFail(name);
                 if (b == null) continue;

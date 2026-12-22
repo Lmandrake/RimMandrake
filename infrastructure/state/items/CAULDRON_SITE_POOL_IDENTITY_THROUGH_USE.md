@@ -10,7 +10,7 @@ Approved requirements: pool_chemistry. Read design/concepts/Cauldron/tree.json a
 
 ## Verify
 
-One real site pool and a vexxiss-converted pool followed through transfer and Filter-Works using actual input identity. Keep authored pool delivery distinct from the scratch-site fixture.
+One real site pool and a vexxiss-converted pool followed through transfer and a FlowWorks still (the Filter-Works was switched off by the user on 2026-12-22) using actual input identity. Keep authored pool delivery distinct from the scratch-site fixture.
 
 Scene entry points owed or consumed:
 

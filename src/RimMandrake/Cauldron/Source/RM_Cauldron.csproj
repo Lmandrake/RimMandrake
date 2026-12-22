@@ -77,7 +77,7 @@
     <Compile Include="Kernel\RM_VentGasKernel.cs" />
     <Compile Include="RM_VentGas.cs" />
     <Compile Include="RM_GasTap.cs" />
-    <Compile Include="RM_CauldronRuinKit.cs" />
+    <Compile Include="RM_FuelTrail.cs" />
     <Compile Include="Kernel\RM_RhossakKernel.cs" />
     <Compile Include="Kernel\RM_AcidAirKernel.cs" />
     <Compile Include="RM_CompRhossakGrove.cs" />

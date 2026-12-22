@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  RM_VentReagent   the "valuable liquid reagent" the owner named: sealed vials boiled out of vent condensate in a fueled
+                   still (Defs/LiquidDefs/RM_Liquid_VentCondensate.xml). A trade good. PROVISIONAL value 14.
+  ART OWED: it borrows vanilla's Neutroamine vials as a placeholder until its own render exists.
+-->
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RM_VentReagent</defName>
+    <label>vent reagent</label>
+    <description>Sealed vials of a clear, faintly green reagent boiled out of the Cauldron's vent condensate. Laboratories and drug-makers pay well for it; nobody is quite sure what else it is good for.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Neutroamine</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.9</drawSize>
+      <color>(0.78,0.92,0.62)</color>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>14</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>1.0</Flammability>
+      <DeteriorationRate>1.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>

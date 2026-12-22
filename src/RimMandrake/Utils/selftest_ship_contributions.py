@@ -81,7 +81,7 @@ def unit_checks(sc, data_dir):
     # consumption-only and path-only mentions are not sources (code review 2026-11-11): RM_DeltaSilt's RM_MakeAttar
     # ingredient filter, RM_Vexxith's `<costList Inherit="False">` lines, an item's own texPath
     for item, notfrom in (("RM_DeltaSilt", "RM_MakeAttar"), ("RM_Vexxith", "RM_VentGasTap"),
-                          ("RM_Vexxith", "RM_FilterWorks"), ("RM_FossilSkeleton", "RM_Fossils.xml")):
+                          ("RM_FossilSkeleton", "RM_Fossils.xml")):
         if any(notfrom in h for h in sc.material_sources(item)):
             errs.append("%s: %s counted as a source" % (item, notfrom))
     # second review: a C# lookup table that spawns nothing is not a source; a name-table spawner is

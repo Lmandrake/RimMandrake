@@ -202,7 +202,7 @@ MODS = {
         "Acid air": "Now",
         "Vexxith gear": "NextGameStart",
         "Vent gas": "Now",
-        "Corroded ruins (WORLDGEN-AFFECTING)": "NewMapsOnly",
+        "Zisska's burning trail": "Now",
         "Rhossak groves": "Now",          # RM_CompRhossakGrove reads all three on its 250-tick check
     }, ()),
     "Pyrelands": ("RM_PyrelandsMod.cs", "FireEcologyHook.csproj", {

@@ -37,8 +37,7 @@ namespace RimMandrake.FlowWorks.SelfTest.TheftHarness
         private static readonly (string file, string signature)[] setup = {
             ("RM_NorthstarProofs.cs", "public static string ProofTank("),
             ("Hose/HoseNetProbe.cs", "public static string TryRun("),
-            ("Machinery/RM_LiquidWorksRuins.cs", "public override void PostSpawnSetup("),
-            ("../../Cauldron/Source/RM_CauldronRuinKit.cs", "public override void PostSpawnSetup(")
+            ("Machinery/RM_LiquidWorksRuins.cs", "public override void PostSpawnSetup(")
         };
         private const string Mutation = @"\.Try(?:Add|Remove)Liquid\(|\btryRemove\.Invoke\(";
         private static (int start, int end) Body(string source, string signature)
@@ -111,8 +110,6 @@ namespace RimMandrake.FlowWorks.SelfTest.TheftHarness
                 if (level.Contains(".TryRemoveLiquid(") || level.Contains(".TryAddLiquid(")) throw new Exception("levelling gained tank path without an actor");
                 string bridge = files["../../LuminousPigment/Source/FlowWorksWaterBridge.cs"];
                 if (!bridge.Contains("AccessTools.Method(theft, \"As\", new[] { typeof(Thing) })") || !bridge.Contains("tryRemove != null && enterActor != null")) throw new Exception("soft binding must resolve and require the shipping actor API");
-                string ruin = files["../../Cauldron/Source/RM_CauldronRuinKit.cs"];
-                if (!ruin.Contains("if (parent.Faction == Faction.OfPlayer) return;")) throw new Exception("setup exemption gained a player path");
                 // Both external transfer bodies are compiled and reached by their normal production entry points.
                 string gas = files["../../Cauldron/Source/RM_GasTap.cs"]; var rare = Body(gas,"public override void CompTickRare()");
                 if (!File.ReadAllText(RiverSwitchFlipChecks.SrcPath("../../LuminousPigment/Source/RM_LuminousPigment.csproj")).Contains("Compile Include=\"FlowWorksWaterBridge.cs\"")

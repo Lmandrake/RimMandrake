@@ -70,7 +70,7 @@ namespace RimMandrake.Cauldron
         public static bool assayFlecksEnabled = true;
         public static bool vexxissPrintsEnabled = true;
         // CAULDRON_MECHANICS_BUILD_1 part 3/4/5: the vent gas (a new gas type on its own grid), its burning into toxic
-        // smoke, the gas-tap scaffold, the vexxiss prying at scaffolds, and the corroded ruin kit (WORLDGEN-affecting).
+        // smoke, the gas-tap scaffold and the vexxiss prying at scaffolds.
         public static bool ventGasEnabled = true;
         public static float ventGasEmissionFactor = 1f;
         public static bool ventGasDrifts = true;
@@ -78,7 +78,8 @@ namespace RimMandrake.Cauldron
         public static bool ventGasToxicSmoke = true;
         public static bool gasTapBanksCondensate = true;
         public static bool vexxissPriesTaps = true;
-        public static bool ruinKitEnabled = true;
+        // The zisska's fuel trail (RM_FuelTrail.cs), moved here from the Lantern Deeps' slick (the user, 2026-12-22).
+        public static bool zisskaTrailEnabled = true;
         public static bool faunaHushEnabled = true;
         // RHOSSAK_MIGRATE_ROOTS_TAKE_HOLD (owner by card 2026-10-19: "Make them animals and make them bind."): RM_CompRhossakGrove.
         public static bool rhossakBindEnabled = true;
@@ -127,7 +128,7 @@ namespace RimMandrake.Cauldron
             Scribe_Values.Look(ref ventGasToxicSmoke, "ventGasToxicSmoke", true, true);
             Scribe_Values.Look(ref gasTapBanksCondensate, "gasTapBanksCondensate", true, true);
             Scribe_Values.Look(ref vexxissPriesTaps, "vexxissPriesTaps", true, true);
-            Scribe_Values.Look(ref ruinKitEnabled, "ruinKitEnabled", true, true);
+            Scribe_Values.Look(ref zisskaTrailEnabled, "zisskaTrailEnabled", true, true);
             Scribe_Values.Look(ref faunaHushEnabled, "faunaHushEnabled", true, true);
             Scribe_Values.Look(ref rhossakBindEnabled, "rhossakBindEnabled", true, true);
             Scribe_Values.Look(ref rhossakSproutEnabled, "rhossakSproutEnabled", true, true);
@@ -299,7 +300,7 @@ namespace RimMandrake.Cauldron
                 list.CheckboxLabeled("Gas taps bank condensate",
                     ref gasTapBanksCondensate,
                     "A gas-tap scaffold over a vent always stops the leak; on, it also banks the flow as condensate and "
-                    + "pours it into a liquid tank standing beside it, for the Filter-Works to refine. Off: it only caps.");
+                    + "pours it into a liquid tank standing beside it, where a fueled still can distil it into vent reagent. Off: it only caps.");
                 list.CheckboxLabeled("Vexxiss pry at gas taps",
                     ref vexxissPriesTaps,
                     "A vexxiss drinking from a capped vent damages the scaffold while it drinks; a broken scaffold uncaps "
@@ -307,13 +308,12 @@ namespace RimMandrake.Cauldron
                 list.GapLine();
             }
 
-            if (Group(list, "Corroded ruins (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "ruinKitEnabled" }))
+            if (Group(list, "Zisska's burning trail", RimMandrake.Shared.SettingScope.Now, new[] { "zisskaTrailEnabled" }))
             {
-                list.CheckboxLabeled("Corroded filter ruins (new maps only)",
-                    ref ruinKitEnabled,
-                    "WORLDGEN: a Cauldron map made from now on gets one corroded filter rig with its wrecked tanks. "
-                    + "Studying the rig teaches the Filter-Works research. Off: no ruin, and the Filter-Works cannot be "
-                    + "learned on that map (a rig on another map still teaches it).");
+                list.CheckboxLabeled("Zisska leave a trail that burns",
+                    ref zisskaTrailEnabled,
+                    "A walking zisska leaves a thin trail of fuel that dries in about half an hour. A spark runs along the "
+                    + "wet part like a fuse. Off: no trail.");
                 list.GapLine();
             }
 
@@ -408,7 +408,7 @@ namespace RimMandrake.Cauldron
             {
                 list.CheckboxLabeled("Vexxith gear (restart to apply)",
                     ref vexxithGearEnabled,
-                    "Vexxith bottles, buckets and barrels, the lined filter vessel and gas tap, the hull liner rig and the "
+                    "Vexxith bottles, buckets and barrels, the lined gas tap, the hull liner rig and the "
                     + "vexxith suit. Off: they leave the benches and the architect menu on the next launch; what is built stays.");
                 list.GapLine();
             }

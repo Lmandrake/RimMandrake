@@ -11,6 +11,10 @@ sounds, 2026-10-03); the seismograph is CUT (*"I don't like that idea."*); vent 
 drifting clouds (Q1, N2); the Filter-Works, ruin set-pieces and Oomo shrine are IN (Q2); falter target about one
 in-game hour.
 
+Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`) and removed: the
+Filter-Works with its cartridge, research and ruin, and the Oomo shrine. FlowWorks' fueled still now makes the vent
+reagent. Build none of it from this item.
+
 ## spec
 
 Five organs, one machine:

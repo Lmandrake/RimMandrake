@@ -13,8 +13,8 @@ namespace RimMandrake.Cauldron
     // Built only exactly over a vent (RM_PlaceWorker_OnCauldronVent, the PlaceWorker_OnSteamGeyser shape). While it stands
     // the vent is capped (RM_Building_CauldronVent.IsCapped): no gas, no puffs. Every rare tick it banks condensate in
     // proportion to the vent's output (a chronic leak twice as fast, a silenced vent not at all) up to a small cap, and
-    // pours whole units into any FlowWorks liquid tank TOUCHING it as RM_Liquid_VentCondensate — the input the Filter-Works
-    // refines into reagents. Touching only, deliberately: it is not a FlowWorks net member (net roles are FlowWorks'
+    // pours whole units into any FlowWorks liquid tank TOUCHING it as RM_Liquid_VentCondensate — which a fueled
+    // still distils into vent reagent. Touching only, deliberately: it is not a FlowWorks net member (net roles are FlowWorks'
     // own types), so a hose line to it would do nothing; stand a tank beside it.
     //
     // A wild vexxiss still drinks a capped vent and pries at the scaffold while it does (RM_JobDriver_VexxissDrinkVent):

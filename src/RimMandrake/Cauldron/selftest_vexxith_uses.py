@@ -134,17 +134,7 @@ def gates():
 
 
 def machines():
-    fw = defs(root(HERE, "Defs/ThingDefs_Buildings/RM_FilterWorks.xml"))
     tap = defs(root(HERE, "Defs/ThingDefs_Buildings/RM_VentGasTap.xml"))
-    v = fw.get("RM_VexxithFilterWorks")
-    check(v is not None and v.get("ParentName") == "RM_FilterWorksBase", "filter vessel descends from the Filter-Works")
-    if v is not None:
-        check(v.find("costList/RM_Vexxith") is not None and has_ext(v, "RM_AcidImmuneExtension"), "filter vessel: vexxith, acid-proof")
-        fuel = float(v.findtext(".//fuelPerDay"))
-        base = float(fw["RM_FilterWorks"].findtext(".//fuelPerDay"))
-        check(fuel < base, "filter vessel uses cartridges slower (%s < %s)" % (fuel, base))
-        check(len(v.findall("comps/li")) == len(fw["RM_FilterWorks"].findall("comps/li")) and v.find("comps").get("Inherit") == "False",
-              "filter vessel replaces the comps, no doubled converter")
     t = tap.get("RM_VentGasTapLined")
     check(t is not None and t.get("ParentName") == "RM_VentGasTapBase", "vent liner descends from the gas tap")
     if t is not None:
@@ -187,7 +177,7 @@ def settings():
         drawn = "ref %s" % f in mod or "list.Slider(%s" % f in mod
         check("\"%s\"" % f in mod and drawn, "setting %s saved and drawn" % f)
     gate = text(HERE, "Source/RM_AcidAir.cs")
-    for n in ("RM_VexxithFilterWorks", "RM_VentGasTapLined", "RM_HullLinerRig", "RM_Make_Barrel_Vexxith", "Make_RM_VexxithSuit"):
+    for n in ("RM_VentGasTapLined", "RM_HullLinerRig", "RM_Make_Barrel_Vexxith", "Make_RM_VexxithSuit"):
         check('"%s"' % n in gate, "gear gate covers %s" % n)
 
 

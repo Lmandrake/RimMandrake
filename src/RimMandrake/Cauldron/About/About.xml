@@ -85,10 +85,9 @@ are never touched). Fire lights it, the burn runs through the cloud and leaves
 vanilla tox gas behind, and the fire carries whoever lit the first spark, so the
 vexxiss goes for them. A gas-tap scaffold built over a vent stops the leak and
 banks the flow as vent condensate (a FlowWorks liquid) into a tank beside it; a
-drinking vexxiss pries at the scaffold. Each Cauldron map holds one corroded
-filter rig with its wrecked tanks: studying it unlocks the Filter-Works, a powered
-FlowWorks converter fed with filter cartridges that refines condensate into vent
-reagent and filters toxic water into fresh. All of it is Mod Settings-gated.
+drinking vexxiss pries at the scaffold. A fueled still boils the condensate down to
+vent reagent, a trade good. All of it is Mod Settings-gated. A walking zisska leaves a
+short trail of fuel that burns like a fuse; that too is a toggle.
 
 VEXXITH_CLOSED_LOOP_BUILD_1: anything made of vexxith, and the plate-only
 acid-proof vexxith door, takes no acid damage (vanilla acid burn, and the
@@ -97,7 +96,7 @@ patch, so it now needs Harmony. Both are Mod Settings toggles.
 
 VEXXITH_USES_1: vexxith bottles, buckets and barrels hold acid like plasteel;
 canal gates of vexxith (or plasteel) stand in acid that eats any other gate; a
-lined filter vessel and gas tap; a hull liner rig; a vexxith environmental suit
+lined gas tap; a hull liner rig; a vexxith environmental suit
 and helmet. The air of the Cauldron and the Forge slowly burns anyone unsealed
 under open sky, raiders included, and exposed gravship hulls. All Mod Settings.
 
