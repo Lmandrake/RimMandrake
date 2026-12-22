@@ -2273,6 +2273,17 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     "the grid does not hand every cast it makes to the drawn layer");
             });
 
+            Case("pinned_sun_event_syncs_on_map_update", () =>
+            {
+                // Toggling drawnShadeEnabled or pinnedSunEnabled off (letting WeatherEventHandler drop the expired
+                // event) and back on while paused or mid-interval must re-insert RM_WeatherEvent_PinnedSun on the
+                // next frame rather than waiting for TicksGame % CheckIntervalTicks == 0.
+                string pin = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_PinnedSun.cs"));
+                Assert(System.Text.RegularExpressions.Regex.IsMatch(pin,
+                    @"public\s+override\s+void\s+MapComponentUpdate\s*\(\s*\)\s*\{[^{}]*if\s*\(\s*Find\.CurrentMap\s*==\s*map\s*\)\s*\{\s*EnsureEventState\s*\(\s*\)\s*;\s*\}"),
+                    "RM_MapComponent_PinnedSun.MapComponentUpdate does not call EnsureEventState() on the current map");
+            });
+
             foreach (string p in Pass) Console.WriteLine("PASS " + p);
             foreach (string f in Fail) Console.WriteLine("FAIL " + f);
             Console.WriteLine(Pass.Count + "/" + (Pass.Count + Fail.Count) + " passed");

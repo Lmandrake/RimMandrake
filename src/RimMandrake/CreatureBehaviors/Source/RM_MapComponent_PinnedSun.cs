@@ -144,6 +144,15 @@ namespace RimMandrake.CreatureBehaviors
             EnsureEventState();
         }
 
+        public override void MapComponentUpdate()
+        {
+            base.MapComponentUpdate();
+            if (Find.CurrentMap == map)
+            {
+                EnsureEventState();
+            }
+        }
+
         public override void MapComponentTick()
         {
             base.MapComponentTick();
