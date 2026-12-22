@@ -233,8 +233,9 @@ def _quota_diff_lines(prev: QuotaState, new: QuotaState) -> list[tuple[str, str]
 
     # Row 3 concurrency drop: diffed at a note_meters()-derived snapshot
     # (slowdown_mode is None there — see quota_state()), so a current_n
-    # drop seen here is never a row-4 slowdown.
+    # drop seen here is never a row-4 slowdown or a row-1 TooManyRequests pause.
     if (new.current_n < prev.current_n and new.slowdown_mode is None
+            and not new.hard_stop
             and not (new.sleep_until and new.sleep_until != prev.sleep_until)):
         out.append(("33", f"5h window {_pct(new.five_h_pct)} → concurrency "
                           f"{prev.current_n}→{new.current_n}"))
@@ -255,8 +256,11 @@ def _quota_diff_lines(prev: QuotaState, new: QuotaState) -> list[tuple[str, str]
             and not new.stop_all and not new.hard_stop):
         out.append(("32", f"weekly {_pct(new.weekly_pct)} → admitting again"))
     if new.current_n > prev.current_n:
-        out.append(("32", f"5h window {_pct(new.five_h_pct)} → concurrency "
-                          f"restored to {new.current_n}"))
+        if prev.hard_stop or new.five_h_pct is None:
+            out.append(("32", f"concurrency restored to {new.current_n}"))
+        else:
+            out.append(("32", f"5h window {_pct(new.five_h_pct)} → concurrency "
+                              f"restored to {new.current_n}"))
     return out
 
 

@@ -328,6 +328,48 @@ def test_row1_refusal_is_a_pause_that_ends():
     d.note_rate_limited(now=1e6)
     ok("pause: and the next refusal starts from the short pause", d.throttled_until == 1e6 + base)
 
+    d2 = artpiped.Detector()
+    d2.note_rate_limited(now=time.time() - base - 1.0)
+    ok("pause: once the pause elapses, hard_stop and admission_blocked both clear",
+       not d2.hard_stop and not d2.admission_blocked(), (d2.hard_stop, d2.admission_blocked()))
+    ok("pause: after elapsed pause, probe stays at one job at a time until answered",
+       d2.current_n(5) == 1, d2.current_n(5))
+    with tempfile.TemporaryDirectory() as td:
+        q = Queue(Path(td))
+        make_job(q.pending, "probeok", q.reference, channel="codex")
+        claimed = artpiped.claim_next(q.pending, q.active)
+        result = {"id": "probeok", "channel": "codex", "status": "ok",
+                  "worker_status": "ok", "validator": "PASS", "elapsed_s": 5.0,
+                  "attempt_elapsed_s": 5.0, "mode": "generate",
+                  "meter_before": None, "meter_after": None, "daemon_attempts": 1}
+        budget = artpiped.GeminiBudget(1000.0, q.throughput_log)
+        artpiped.finalize_job(claimed, result, q.done, q.failed, q.active,
+                              q.throughput_log, d2, budget, 5)
+    ok("pause: finalize_job on an ok codex job calls note_answered and restores full rate",
+       d2.current_n(5) == 5, d2.current_n(5))
+
+    import console as console_mod
+    prev_q = console_mod.QuotaState(
+        weekly_pct=27.0, five_h_pct=12.0, weekly_resets_at=None, sleep_until=None,
+        refuse_new=False, stop_all=False, hard_stop=False, admission_blocked=False,
+        current_n=5, throttled_until=0.0)
+    paused_q = console_mod.QuotaState(
+        weekly_pct=27.0, five_h_pct=12.0, weekly_resets_at=None, sleep_until=None,
+        refuse_new=False, stop_all=False, hard_stop=True, admission_blocked=True,
+        current_n=1, throttled_until=1700000300.0)
+    enter_lines = console_mod._quota_diff_lines(prev_q, paused_q)
+    ok("pause console: multi-worker TooManyRequests emits only the pause line, never a 5h-window drop",
+       len(enter_lines) == 1 and "TooManyRequests" in enter_lines[0][1]
+       and not any("5h window" in t for _, t in enter_lines), enter_lines)
+    restored_q = console_mod.QuotaState(
+        weekly_pct=27.0, five_h_pct=12.0, weekly_resets_at=None, sleep_until=None,
+        refuse_new=False, stop_all=False, hard_stop=False, admission_blocked=False,
+        current_n=5, throttled_until=1700000300.0)
+    restore_lines = console_mod._quota_diff_lines(paused_q, restored_q)
+    ok("pause console: concurrency restore from TooManyRequests does not blame the 5h window",
+       len(restore_lines) == 1 and "restored to 5" in restore_lines[0][1]
+       and "5h window" not in restore_lines[0][1], restore_lines)
+
 
 def test_row1_refused_job_goes_back_to_the_queue():
     """The refused job drew nothing: it waits with the others, and only a job refused RATE_LIMIT_REQUEUES times fails."""
