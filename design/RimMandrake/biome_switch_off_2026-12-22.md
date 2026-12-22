@@ -66,8 +66,13 @@ Off means that the element leaves the biome and its art is kept. An element on a
 - **Stays:** slime chemistry research; slime poured down the Glowing Throat (an idea).
 - **Stays, with no tick on the other three questions:** the gene hunt with its coma; the archive vat; the slime-proof gene; slime-marked; wuum; oombs that grow and split; gappo lanes; the giant that leaks gelatids; footprints that fill in; fields that turn back into slime; the chunk that melts sealed doors; the flesh-plugged vault.
 
+## The Blue Desert
+- **Off:** the blue-ice cold rack (loose blue ice still cools the hold); the Charged Reed and the Returned rites; qeshra roe as animal feed (natives cannot be fed aboard).
+- **Stays:** thaw loot in mined blue ice; the Haze's film on the lungs; ice fog grounds shuttles; studying the five ages of quarry walls; a second passing giant (an idea).
+- **Stays, with no tick on the question:** thunderbeast lightning and storm call; murrek under the sand; tame dovvik minesweeper; tapping a live vhaulk; rimetangle; milelace, hazebell and longglass; vashpuk; kethevar char-lace.
+
 ## Where the cards stand (delete this section when the last card is answered)
-- Answered: 12 of 23, the Lantern Deeps to the Gelatinous Slime. NEXT: card 13, the Blue Desert. Then Warscar, the Contagion, the Greentide, the four sea floors (`TerminalBiomes`), the Stillsand, the Cauldron, the Weeping Stones, the Long Shade, the Wastes, the Leaning Scrub.
+- Answered: 13 of 23, the Lantern Deeps to the Blue Desert. NEXT: card 14, Warscar. Then the Contagion, the Greentide, the four sea floors (`TerminalBiomes`), the Stillsand, the Cauldron, the Weeping Stones, the Long Shade, the Wastes, the Leaning Scrub.
 - Form of a card: one `AskUserQuestion` call for each biome, 4 multi-select questions, 4 options each, a tick means OFF, one "(Recommended)" in each question. The first question opens with the biome's place (n of 23) and names what stays. Each option says what it is, then "Off:" and "Lost:". Put `[owner-asked]` in each question, end each question with `?`, keep each header to 12 characters or fewer, and print the local time above the card.
 - Source of the elements: `Transient/biome_worth_2026-12-21.decisions.json`, the rows with `decision` = `cut`. Leave out rows the user already dropped, rows marked removed, and plumbing. Check in `src/RimMandrake/<Mod>/Defs` and `Source` what is built.
 - The user keeps many odd things that the sheet proposed to cut, and cuts rites and duplicates most often. On the Cauldron card, say that the slick's burning slime trail moves there.
