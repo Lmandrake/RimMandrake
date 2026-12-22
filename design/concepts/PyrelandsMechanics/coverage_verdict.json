@@ -1,0 +1,1425 @@
+{
+ "advisory": "the judge fixed scenes.json itself (sc_rite_party expect now reads ignition at the party's halt (no cell burned before it) and the line advancing as the front. Added sc_rite_timeout_arrival (start: scheduled cell out of reach before the timeout, asserted; expect: lit by the lead harvester away from the scheduled cell; control: rite switch off, plain front at its cell).; sc_rite_harvest_route: start adds a wind turning the front back toward the party (asserted by the fire grid); action times each pick against the standing fire; expect requires picks while burning cells stand next to the scar and nobody on fire while the front turns back.; sc_rite_party: start adds fruit above total carry (asserted); expect reads inventories up to the limit with no '1 to' floor, a harvester at its limit (else UNMEASURED), and no dropped fruit at the exit or in the scar.; sc_visit_picks: start asserts the fire still burns at arrival and an old burn with fruit in reach; expect reads the letter, picks only around the standing fire, nobody on fire, no burn injury, and the min-fires refusal as a second run; control is the old burn staying unpicked.; Added sc_fruit_defence_visit (requirement fruit_defence_warns_then_drives and fruit_defence_their_scar_only): old-burn pick draws nothing; inside pick warned, then driven off; goodwill unchanged; control is a colonist ordered out at the warning and not attacked.; sc_fruit_fightback: the colonist carries a ranged weapon and fights on until a harvester is downed or killed; goodwill, relation and the queue are read after both moments, unchanged.; sc_defence_reach: start asserts an adjacent old scar inside FireRiteHarvestRadius and a far one, both reachable; the colonist picks each in turn; expect no message or attack.; sc_no_animal_blame: start adds a tame hauler and a loose scorch-fruit in the scar (cells asserted); action has it haul the fruit out; expect adds that no harvester walks to or targets an animal; rules_out names the any-pawn trigger.; sc_rite_switch_off_cleans: requirement adds switches_each_stop_their_feature; it runs to the party's exit (at most 15,000 ticks), expecting the lord kept, a walked-off exit with fruit, no new party and a re-forceable rite; control is a front forced with the switch off bringing no new party. sc_settings_switches all-off expect also reads that a forced front still lights plain.; sc_rite_second_order: loads the walk's checkpoint and runs to the exit; expect: fruit carried off, goodwill and relation equal to the checkpoint. sc_walk_tribes_season: start asserts a harvester carrying fruit at the save, a warned colonist and the checkpoint save.; sc_rite_own_roll: expect and control add the Tribes-hostile and no-Tribes lists, each bringing no rite.; sc_attack_raids control.case now reads 'a colonist fighting back during the fruit defence (sc_fruit_fightback)'.; sc_no_arson_tally: messages added to the reads; expect adds 'no message naming the Tribes'.; showcases[0] scenes are now sc_rite_party and sc_rite_harvest_route, without inv_fruit_defence. coverage_rest gains inv_fruit_defence by sc_fruit_defence, sc_fruit_fightback, sc_fruit_defence_visit and fruit_defence_warns_then_drives. `designer_stage.py showcases` printed 'showcase set accepted'; scene_errors is empty.): its own fix is no pass and no refusal; the next look, a fresh judge that did not make it, checks it as a repair",
+ "advisory_gaps": [
+  {
+   "advisory_why": "the judge itself rated it `polish`, not a problem a player would reject: advice, never a bar (owner by card 2026-11-17, the judge refuses flaws, not polish)",
+   "bar_kind": "experience",
+   "criterion_verdict": "sound",
+   "criterion_why": "A control pointing at a run nobody makes is a false file.",
+   "evidence": [
+    "scenes.json",
+    "scenes.json:223",
+    "scenes.json:139",
+    "tree.json:289",
+    "sheet.md:17"
+   ],
+   "ids": [
+    "attack_brings_raids"
+   ],
+   "judge_fixed": "sc_attack_raids control.case now reads 'a colonist fighting back during the fruit defence (sc_fruit_fightback)'.",
+   "new_since": "first",
+   "observed": "Before the fix, the control case read 'a colonist fighting back during the fruit defence (sc_fruit_defence's second run)'. sc_fruit_defence has one run; the fight-back reading lives in sc_fruit_fightback ('split_from': 'sc_fruit_defence').",
+   "owner_said": false,
+   "promise": "Owner OWNER:1793895903357725756: 'Attacking them overtly makes them raid you back of course'",
+   "return_to": 3,
+   "severity": "polish",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_attack_raids control.case"
+   },
+   "what": "sc_attack_raids's control cited a run that does not exist ('sc_fruit_defence's second run')",
+   "where": "scenes.json sc_attack_raids control",
+   "would_pass": "The control case names sc_fruit_fightback."
+  },
+  {
+   "advisory_why": "the judge itself rated it `polish`, not a problem a player would reject: advice, never a bar (owner by card 2026-11-17, the judge refuses flaws, not polish)",
+   "bar_kind": "experience",
+   "criterion_verdict": "sound",
+   "criterion_why": "'Warning' covers the cheapest form a leftover tally would take.",
+   "evidence": [
+    "tree.json",
+    "tree.json:332",
+    "exam.json",
+    "exam.json:122",
+    "sheet.md:18",
+    "scenes.json:278"
+   ],
+   "ids": [
+    "no_arson_tally",
+    "inv_arson_justice_raid"
+   ],
+   "judge_fixed": "sc_no_arson_tally: messages added to the reads; expect adds 'no message naming the Tribes'.",
+   "new_since": "first",
+   "observed": "The leaf says 'No raid, goodwill loss or warning from the Tribes ever comes to a player because the colony set fires'. Exam c3 rejects 'A blue message appears: the Deep Desert Tribes have noticed the colony's fires'. Before the fix, the scene read only goodwill, letters and the incident queue, and a message is neither a letter nor an incident.",
+   "owner_said": false,
+   "promise": "Owner OWNER:1793895903357725756: 'Actually just remove the count thing'; leaf: 'No raid, goodwill loss or warning from the Tribes ever comes'",
+   "return_to": 3,
+   "severity": "polish",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_no_arson_tally action and expect"
+   },
+   "what": "The no-arson scene read letters and incidents but not messages, so a 'Tribes noticed your fires' message passes",
+   "where": "scenes.json sc_no_arson_tally; tree.json no_arson_tally",
+   "would_pass": "The scene also reads messages: no message naming the Tribes after the colony fires."
+  },
+  {
+   "advisory_why": "the judge filed it as declared_data: not a bar (bar_rule.RULE_TEXT)",
+   "bar_kind": "declared_data",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "flawed",
+   "criterion_why": "The stated criterion asks that each showcase's claims be exercised by a scene, but the refusal is about which scenes a showcase bundles compared with his pick, which is a matter of presenting the record, not anything a player meets in play, and extra exercised scenes break no part of the stated criterion.",
+   "evidence": [
+    "record.json",
+    "record.json:141",
+    "record.json:301",
+    "scenes.json:507",
+    "scenes.json:527"
+   ],
+   "ids": [],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "Showcase 1 is bound to his recorded pick, which names what it excludes.",
+   "judge_fixed": "showcases[0] scenes are now sc_rite_party and sc_rite_harvest_route, without inv_fruit_defence. coverage_rest gains inv_fruit_defence by sc_fruit_defence, sc_fruit_fightback, sc_fruit_defence_visit and fruit_defence_warns_then_drives. `designer_stage.py showcases` printed 'showcase set accepted'; scene_errors is empty.",
+   "new_since": "first",
+   "observed": "d_flagship_rite_party reads 'the rite party walking in off the sand, lighting the line where they stand, picking scorch-fruit in the black behind the front, and walking off the map with it. Not the fruit-defence moment (2) the draft had.' Before the fix, showcase rite_party listed sc_fruit_defence and exercised inv_fruit_defence, and sc_fruit_defence was the set's only owner_review hold.",
+   "owner_said": true,
+   "promise": "His card OWNER:1793908890260302861, the face of the Tribes: 'The rite party'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json showcases[0] scenes and exercises; coverage_rest entry for inv_fruit_defence"
+   },
+   "what": "Showcase 1 (his flagship) included the fruit-defence scene and capability, though his pick was the rite party and not the fruit-defence moment",
+   "where": "scenes.json showcases[0]; record.json d_flagship_rite_party",
+   "would_pass": "Showcase 1's scenes show only the rite party; inv_fruit_defence is covered in coverage_rest by its own scenes; `designer_stage.py showcases` accepts the set."
+  }
+ ],
+ "at": "2026-12-21T23:58:12Z",
+ "checklist": [
+  {
+   "evidence": [
+    "record.json:361",
+    "record.json:53",
+    "scenes.json:278",
+    "tree.json"
+   ],
+   "id": "inv_arson_justice_raid",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_no_arson_tally",
+     "what": "Removed in his words ('just remove the count thing'): colony fires bring no Tribes raid; RUT_FireRaid absent from the loaded defs"
+    },
+    {
+     "ok": true,
+     "scene": "sc_no_arson_tally",
+     "what": "Colony fires cost no Tribes goodwill"
+    },
+    {
+     "ok": false,
+     "scene": "sc_no_arson_tally",
+     "what": "No warning message from the Tribes about colony fires (before the fix, letters and incidents were read but not messages)"
+    },
+    {
+     "ok": true,
+     "scene": "sc_no_arson_tally",
+     "what": "The arson setting is gone from Mod Settings (start reads the settings fields; C_defs)"
+    },
+    {
+     "ok": true,
+     "scene": "",
+     "what": "Tuning only, ok under the bar rule: 'arsonDebtRaidThreshold', 'a fraction of threat points'"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:383",
+    "scenes.json:84",
+    "tree.json"
+   ],
+   "id": "inv_flame_harvest_visit",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_visit_picks",
+     "what": "A peaceful Tribes group walks in to a big standing fire"
+    },
+    {
+     "ok": false,
+     "scene": "sc_visit_picks",
+     "what": "It picks scorch-fruit in the burned ground of the fire it came to, not in an old burn"
+    },
+    {
+     "ok": false,
+     "scene": "sc_visit_picks",
+     "what": "It never steps into a burning cell as it walks into a fire still burning"
+    },
+    {
+     "ok": true,
+     "scene": "sc_visit_picks",
+     "what": "It walks off carrying the fruit"
+    },
+    {
+     "ok": true,
+     "scene": "sc_visit_picks",
+     "what": "Neutral letter: not an owner promise (inv_letters_text not_opened), so advisory; the g4 repair adds a reading"
+    },
+    {
+     "ok": true,
+     "scene": "",
+     "what": "Tuning only, ok under the bar rule: 'flameHarvestMinFires' ('how much fire calls a visit ... playtest tuning')"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:403",
+    "tree.json:503",
+    "scenes.json:4",
+    "scenes.json:443"
+   ],
+   "id": "inv_fire_rite_party",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "A scheduled front comes with a small Tribes party walking in"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "A neutral letter names the Tribes"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "Otherwise the plain front lights (control: rite switch off)"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_own_roll",
+     "what": "No rite comes from a Tribes faction that is hostile or gone"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_own_roll",
+     "what": "Tuning only, ok under the bar rule: 'fireRiteFraction', 'group min-max'"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:422",
+    "record.json:423",
+    "scenes.json:4",
+    "tree.json:22"
+   ],
+   "id": "inv_fire_rite_lord",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "On arrival, the line lights where the party stands, by the lead harvester"
+    },
+    {
+     "ok": false,
+     "scene": "",
+     "what": "On a travel timeout, the line lights where the party stands, away from the scheduled cell"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_party",
+     "what": "The lit line then walks on as the scheduled front"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "The harvest duty runs, then the party exits with its inventories"
+    },
+    {
+     "ok": true,
+     "scene": "sc_attack_raids",
+     "what": "'turning hostile ends the rite (they leave, no battle)': inventory text, not an owner promise, so advisory"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:437",
+    "scenes.json:58",
+    "scenes.json:4"
+   ],
+   "id": "inv_rite_harvest_duty",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_rite_harvest_route",
+     "what": "Picks only in the black, never on a burning cell"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_harvest_route",
+     "what": "Picks while the front still burns"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_harvest_route",
+     "what": "Keeps clear when the wind turns the front back on the party"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_party",
+     "what": "Stops at the carry limit and drops no overflow"
+    },
+    {
+     "ok": true,
+     "scene": "",
+     "what": "Tuning only, ok under the bar rule: 'FireRiteHarvestRadius', 'fireRiteCarryPerPawn'"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:458",
+    "scenes.json:4"
+   ],
+   "id": "inv_tribes_lookup",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "The party is the Deep Desert Tribes (the letter names them; the faction is asserted present)"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:475",
+    "floor.json:34",
+    "scenes.json:414",
+    "scenes.json:483",
+    "tree.json:407"
+   ],
+   "id": "inv_mod_settings",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_settings_switches",
+     "what": "Each master switch stops only its own feature"
+    },
+    {
+     "ok": true,
+     "scene": "sc_settings_switches",
+     "what": "Defaults read back as the shipped behaviour"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_switch_off_cleans",
+     "what": "A switch turned off under a rite lets that party finish and leave, with no stray pawn or lord"
+    },
+    {
+     "ok": true,
+     "scene": "",
+     "what": "The screen is grouped and searchable, with per-section reset: covered by the floor's mod_settings line, which is 'applicable'"
+    },
+    {
+     "ok": true,
+     "scene": "",
+     "what": "Tuning only, ok under the bar rule: 'tunables (debt threshold, min fires, rite fraction, party size, hours, carry per pawn)'"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:493",
+    "scenes.json:468",
+    "scenes.json:527",
+    "tree.json:511"
+   ],
+   "id": "inv_thornvine_edible",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_thornvine_tier",
+     "what": "A furnace-beast strips thornvine without this mod after the patch moves. This is a tier fix, not an owner promise and not a leaf; C_thornvine_tier checks it via exploration scene sc_thornvine_tier. Advisory"
+    },
+    {
+     "ok": true,
+     "scene": "",
+     "what": "Tuning only, ok under the bar rule: 'Nutrition 0.25'"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:506",
+    "scenes.json:4",
+    "scenes.json:84"
+   ],
+   "id": "inv_letters_text",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "The rite letter names the Tribes"
+    },
+    {
+     "ok": true,
+     "scene": "sc_visit_picks",
+     "what": "The visit letter names the Tribes: not an owner promise, so advisory; the g4 repair adds a reading"
+    },
+    {
+     "ok": true,
+     "scene": "sc_no_arson_tally",
+     "what": "The fire-raid letter goes with the arson removal"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:519"
+   ],
+   "id": "inv_impid_fire_callers",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "",
+     "what": "Out of scope: impl absent and scope not_opened, so it is not a coverage unit"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:530",
+    "record.json:120",
+    "record.json:141",
+    "scenes.json:111",
+    "scenes.json:139",
+    "scenes.json:507"
+   ],
+   "id": "inv_fruit_defence",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_fruit_defence",
+     "what": "During a rite: warned, then driven off, with no goodwill change"
+    },
+    {
+     "ok": false,
+     "scene": "",
+     "what": "During a visit ('during one of their events')"
+    },
+    {
+     "ok": false,
+     "scene": "sc_fruit_fightback",
+     "what": "Goodwill is unchanged even when a fight-back downs or kills a harvester"
+    },
+    {
+     "ok": false,
+     "scene": "sc_fruit_defence",
+     "what": "Showcase 1 listed it as part of the face, against his flagship pick"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:22",
+    "scenes.json:4",
+    "sheet.md:11"
+   ],
+   "id": "rite_party_arrives",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "A small file of Tribes walks in off the sand"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "A letter names them"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "The grass catches where they stand on arrival"
+    },
+    {
+     "ok": false,
+     "scene": "",
+     "what": "The grass catches where they stand on a travel timeout"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_party",
+     "what": "'the line then walks on like any front'"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "Control: with the rite switch off, the plain front lights at its scheduled cell"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:71",
+    "scenes.json:58",
+    "sheet.md:12"
+   ],
+   "id": "rite_harvests_behind_front",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_rite_harvest_route",
+     "what": "Harvesters walk only the black and pick there"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_harvest_route",
+     "what": "Picking happens behind a still-burning front, not after every fire is out"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_harvest_route",
+     "what": "They walk away when the wind turns the front back"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_harvest_route",
+     "what": "None catches fire"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_harvest_route",
+     "what": "Control: bait on unburned grass is never picked"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:115",
+    "scenes.json:4",
+    "sheet.md:13"
+   ],
+   "id": "rite_leaves_with_fruit",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "The party walks off the edge carrying fruit"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_party",
+     "what": "No fruit is dropped at the exit when the scar holds more than the party can carry"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_party",
+     "what": "A harvester that rightly picked nothing is not failed"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:158",
+    "scenes.json:84",
+    "sheet.md:14"
+   ],
+   "id": "visit_picks_and_leaves",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_visit_picks",
+     "what": "The group walks in to a standing fire"
+    },
+    {
+     "ok": false,
+     "scene": "sc_visit_picks",
+     "what": "It picks in the black of that fire, not in an old burn"
+    },
+    {
+     "ok": false,
+     "scene": "sc_visit_picks",
+     "what": "It never steps into a burning cell"
+    },
+    {
+     "ok": true,
+     "scene": "sc_visit_picks",
+     "what": "It walks off carrying the fruit"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:202",
+    "scenes.json:111",
+    "scenes.json:139",
+    "sheet.md:15",
+    "exam.json:108"
+   ],
+   "id": "fruit_defence_warns_then_drives",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_fruit_defence",
+     "what": "A message names the Tribes and a harvester walks over before any blow"
+    },
+    {
+     "ok": true,
+     "scene": "sc_fruit_defence",
+     "what": "Harvesters attack only the picker, until it leaves, then return to the fruit"
+    },
+    {
+     "ok": true,
+     "scene": "sc_fruit_fightback",
+     "what": "Goodwill and relation are unchanged, with no raid, after an exchange of blows"
+    },
+    {
+     "ok": false,
+     "scene": "sc_fruit_fightback",
+     "what": "Goodwill is unchanged when the fight-back downs or kills a harvester"
+    },
+    {
+     "ok": false,
+     "scene": "",
+     "what": "The same during a visit"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:252",
+    "scenes.json:197",
+    "sheet.md:16"
+   ],
+   "id": "fruit_defence_their_scar_only",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_defence_reach",
+     "what": "A pick in an old burn of unstated position draws nothing"
+    },
+    {
+     "ok": false,
+     "scene": "sc_defence_reach",
+     "what": "A pick in an old burn adjacent to the scar, inside the harvest radius, draws nothing"
+    },
+    {
+     "ok": true,
+     "scene": "sc_defence_reach",
+     "what": "Control: an inside pick draws the warning"
+    },
+    {
+     "ok": false,
+     "scene": "",
+     "what": "During a visit, only the visit's burned ground is defended"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:289",
+    "scenes.json:223",
+    "scenes.json:250",
+    "sheet.md:17"
+   ],
+   "id": "attack_brings_raids",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_attack_raids",
+     "what": "An open attack turns the Tribes hostile"
+    },
+    {
+     "ok": true,
+     "scene": "sc_attack_raid_source",
+     "what": "The storyteller takes the Tribes as a raid source, later too; no queued incident is of this mod's defs"
+    },
+    {
+     "ok": false,
+     "scene": "sc_attack_raids",
+     "what": "The fight-back control cited a run that does not exist"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:332",
+    "scenes.json:278",
+    "sheet.md:18",
+    "exam.json:122"
+   ],
+   "id": "no_arson_tally",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_no_arson_tally",
+     "what": "Colonist fires and a tame fire-hawk's fire bring no raid and no goodwill loss"
+    },
+    {
+     "ok": false,
+     "scene": "sc_no_arson_tally",
+     "what": "No warning message from the Tribes"
+    },
+    {
+     "ok": true,
+     "scene": "sc_no_arson_tally",
+     "what": "RUT_FireRaid and the arson setting are gone"
+    },
+    {
+     "ok": true,
+     "scene": "sc_no_arson_tally",
+     "what": "Control: an open attack moves goodwill"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:369",
+    "tree.json:609",
+    "scenes.json:305",
+    "sheet.md:19",
+    "exam.json:115"
+   ],
+   "id": "no_animal_blame",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_no_animal_blame",
+     "what": "A fire-hawk's twig in the scar draws nothing"
+    },
+    {
+     "ok": true,
+     "scene": "sc_no_animal_blame",
+     "what": "A furnace-beast bedding in the scar draws nothing"
+    },
+    {
+     "ok": false,
+     "scene": "",
+     "what": "A tame animal handling scorch-fruit in the scar draws nothing"
+    },
+    {
+     "ok": true,
+     "scene": "sc_no_animal_blame",
+     "what": "Control: a colonist's pick draws the warning"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:407",
+    "scenes.json:414",
+    "scenes.json:483",
+    "sheet.md:20"
+   ],
+   "id": "switches_each_stop_their_feature",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_settings_switches",
+     "what": "Each switch off alone stops only its feature"
+    },
+    {
+     "ok": true,
+     "scene": "sc_rite_party",
+     "what": "All off: fronts still burn with no Tribes (the rite-off control of sc_rite_party; the repair adds an all-off reading)"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_switch_off_cleans",
+     "what": "Rite off mid-rite lets that party finish and leave, with no idle lordless pawns"
+    },
+    {
+     "ok": true,
+     "scene": "sc_settings_switches",
+     "what": "Defaults read as the shipped behaviour"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json:450",
+    "scenes.json:331",
+    "scenes.json:358",
+    "scenes.json:386",
+    "sheet.md:21",
+    "exam.json:150"
+   ],
+   "id": "walk_tribes_season",
+   "parts": [
+    {
+     "ok": false,
+     "scene": "sc_walk_tribes_season",
+     "what": "After a mid-harvest reload, the party, its scar and its carried fruit hold as saved, with fruit carried at the save"
+    },
+    {
+     "ok": true,
+     "scene": "sc_walk_scar_warning",
+     "what": "A colonist is warned off the scar"
+    },
+    {
+     "ok": true,
+     "scene": "sc_visit_picks",
+     "what": "The visit, and colony fires that draw nothing: covered by their own scenes under his 2026-11-24 ruling that season play is not acceptance"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_second_order",
+     "what": "A second order gives the same ending"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_switch_off_cleans",
+     "what": "A switch turned off under a rite"
+    },
+    {
+     "ok": false,
+     "scene": "sc_rite_own_roll",
+     "what": "Rite roll offline: no rite when the Tribes are hostile or absent"
+    }
+   ]
+  }
+ ],
+ "contract": {
+  "advisory": true,
+  "alarms": [],
+  "cached": [],
+  "calibration": "FAILED",
+  "counted": false,
+  "may_judge": true,
+  "ok": true,
+  "repair_due": []
+ },
+ "contract_reasked": [
+  "refusal 0 (rite_party_arrives): evidence \"record.json (inv_fire_rite_lord: 'on arrival or timeout light the line at the party's position')\" is not one of the inputs the judge was given",
+  "refusal 0 (rite_party_arrives): evidence 'sheet.md (does: rite_party_arrives)' is not one of the inputs the judge was given",
+  "refusal 1 (inv_fire_rite_lord): evidence \"record.json (inv_fire_rite_lord: 'on arrival or timeout light the line at the party's position')\" is not one of the inputs the judge was given",
+  "refusal 1 (inv_fire_rite_lord): evidence 'record.json (inv_fire_rite_lord)' is not one of the inputs the judge was given",
+  "refusal 2 (rite_harvests_behind_front): observed quotes no token of its evidence (0 distinct words shared, 2 needed)",
+  "refusal 3 (inv_rite_harvest_duty): evidence 'record.json (inv_rite_harvest_duty)' is not one of the inputs the judge was given",
+  "refusal 6 (inv_flame_harvest_visit): evidence 'record.json:120 (d_visit_defends_its_burn)' is not one of the inputs the judge was given",
+  "refusal 6 (inv_flame_harvest_visit): evidence 'record.json (inv_flame_harvest_visit, d_visit_picks)' is not one of the inputs the judge was given",
+  "refusal 7 (fruit_defence_warns_then_drives): evidence 'record.json:120 (d_visit_defends_its_burn)' is not one of the inputs the judge was given",
+  "refusal 7 (fruit_defence_warns_then_drives): evidence 'exam.json (c1, rejected by both Readers)' is not one of the inputs the judge was given",
+  "refusal 7 (fruit_defence_warns_then_drives): evidence 'record.json (d_visit_defends_its_burn)' is not one of the inputs the judge was given",
+  "refusal 7 (fruit_defence_warns_then_drives): observed quotes no token of its evidence (0 distinct words shared, 2 needed)",
+  "refusal 8 (fruit_defence_their_scar_only): evidence 'record.json:120 (d_visit_defends_its_burn)' is not one of the inputs the judge was given",
+  "refusal 8 (fruit_defence_their_scar_only): evidence \"record.json (inv_rite_harvest_duty: 'within FireRiteHarvestRadius of the rite origin')\" is not one of the inputs the judge was given",
+  "refusal 8 (fruit_defence_their_scar_only): observed quotes no token of its evidence (0 distinct words shared, 2 needed)",
+  "refusal 9 (inv_fruit_defence): evidence 'record.json:120 (d_visit_defends_its_burn)' is not one of the inputs the judge was given",
+  "refusal 9 (inv_fruit_defence): evidence 'exam.json (c1, rejected by both Readers)' is not one of the inputs the judge was given",
+  "refusal 9 (inv_fruit_defence): evidence 'record.json (inv_fruit_defence, d_fruit_defence, d_visit_defends_its_burn, d_flagship_rite_party)' is not one of the inputs the judge was given",
+  "refusal 9 (inv_fruit_defence): observed quotes no token of its evidence (0 distinct words shared, 2 needed)",
+  "refusal 10 (no_animal_blame): evidence \"tree.json rules R_colonist_trigger ('a humanlike colonist ... doing a harvest or pick-up job on scorch-fruit')\" is not one of the inputs the judge was given",
+  "refusal 10 (no_animal_blame): evidence 'exam.json (c2)' is not one of the inputs the judge was given",
+  "refusal 10 (no_animal_blame): observed quotes too little of its evidence (1 distinct words shared, 2 needed)",
+  "refusal 11 (switches_each_stop_their_feature): observed quotes no token of its evidence (0 distinct words shared, 2 needed)",
+  "refusal 12 (walk_tribes_season): evidence 'sheet.md (does: walk_tribes_season)' is not one of the inputs the judge was given",
+  "refusal 12 (walk_tribes_season): evidence 'exam.json (c7)' is not one of the inputs the judge was given",
+  "refusal 12 (walk_tribes_season): evidence 'sheet.md (walk_tribes_season)' is not one of the inputs the judge was given",
+  "refusal 13 (inv_mod_settings): evidence 'record.json (inv_mod_settings)' is not one of the inputs the judge was given",
+  "refusal 13 (inv_mod_settings): evidence 'floor.json (mod_settings applicable)' is not one of the inputs the judge was given",
+  "refusal 13 (inv_mod_settings): observed quotes no token of its evidence (0 distinct words shared, 2 needed)",
+  "refusal 14 (inv_fire_rite_party): evidence 'record.json (inv_fire_rite_party)' is not one of the inputs the judge was given",
+  "refusal 14 (inv_fire_rite_party): observed quotes no token of its evidence (0 distinct words shared, 2 needed)",
+  "refusal 15 (rest): evidence 'record.json (a_flagship_pick options 1, 2, 3)' is not one of the inputs the judge was given",
+  "refusal 15 (rest): observed quotes no token of its evidence (0 distinct words shared, 2 needed)",
+  "passed inv_arson_justice_raid: evidence 'record.json (inv_arson_justice_raid, d_no_arson_count)' is not one of the inputs the judge was given",
+  "passed inv_tribes_lookup: evidence 'record.json (inv_tribes_lookup)' is not one of the inputs the judge was given",
+  "passed inv_thornvine_edible: evidence 'record.json (inv_thornvine_edible, c_thornvine_wrong_tier)' is not one of the inputs the judge was given",
+  "passed inv_thornvine_edible: evidence 'scenes.json (sc_thornvine_tier, coverage_rest)' is not one of the inputs the judge was given",
+  "passed inv_thornvine_edible: evidence 'tree.json:475 (C_thornvine_tier)' is not one of the inputs the judge was given",
+  "passed inv_letters_text: evidence 'record.json (inv_letters_text)' is not one of the inputs the judge was given",
+  "passed inv_impid_fire_callers: evidence 'record.json (inv_impid_fire_callers: impl absent, scope not_opened)' is not one of the inputs the judge was given",
+  "passed attack_brings_raids: evidence 'tree.json (attack_brings_raids)' is not one of the inputs the judge was given",
+  "passed attack_brings_raids: evidence 'scenes.json (sc_attack_raid_source)' is not one of the inputs the judge was given",
+  "coverage: given inputs in no passed or refused evidence: exam.json, floor.json, sheet.md"
+ ],
+ "entry_text": {
+  "dec:d_defence_reach_scar": "{\"id\": \"d_defence_reach_scar\", \"kind\": \"scope\", \"speaker\": \"owner\", \"source\": \"OWNER:1793898835366988441\", \"what\": \"Does: during a rite the Tribes defend only the scorch-fruit in the scar their party lit. Does not: react to picking anywhere else on the map (old burns, other fires).\"}",
+  "dec:d_drive_off_no_goodwill": "{\"id\": \"d_drive_off_no_goodwill\", \"kind\": \"scope\", \"speaker\": \"owner\", \"source\": \"OWNER:1793898835366988441\", \"what\": \"Does not: driving a picker off costs no goodwill; once the picker leaves the scar the defence is over.\"}",
+  "dec:d_fight_back_is_self_defence": "{\"id\": \"d_fight_back_is_self_defence\", \"kind\": \"scope\", \"speaker\": \"agent\", \"source\": \"OWNER:1793895903357725756\", \"what\": \"Delegated reading of 'Attacking them overtly': a picker or helper fighting back during the fruit defence is self-defence; it ends with the fight, no goodwill-to-war, no raids. He can undo it (turn_03.md).\"}",
+  "dec:d_flagship_rite_party": "{\"id\": \"d_flagship_rite_party\", \"kind\": \"flagship\", \"speaker\": \"owner\", \"source\": [\"OWNER:1793908890260302861\"], \"what\": \"Flagship (showcase 1, judged first): the rite party walking in off the sand, lighting the line where they stand, picking scorch-fruit in the black behind the front, and walking off the map with it. Not the fruit-defence moment (2) the draft had.\", \"flagship\": \"rite_party\"}",
+  "dec:d_fruit_defence": "{\"id\": \"d_fruit_defence\", \"kind\": \"scope\", \"speaker\": \"owner\", \"source\": \"OWNER:1793895903357725756\", \"words\": \"If you try to pick the scorchfruit during one of their events, they issue warnings, then attack to drive you away (not a full blown raid, just defense of the fruit).\", \"what\": \"Does: picking scorch-fruit during a Tribes event draws a warning, then a bounded attack that drives the picker off; not a raid\"}",
+  "dec:d_no_animal_blame": "{\"id\": \"d_no_animal_blame\", \"kind\": \"scope\", \"speaker\": \"owner\", \"source\": \"OWNER:1793895903357725756\", \"words\": \"And never do they react to an animal doing something to blame the player.\", \"what\": \"Does not: a fire-hawk's twig, a furnace-beast's bed or any animal act never counts against the player\"}",
+  "dec:d_no_arson_count": "{\"id\": \"d_no_arson_count\", \"kind\": \"scope\", \"speaker\": \"owner\", \"source\": \"OWNER:1793895903357725756\", \"words\": \"Actually just remove the count thing... that's a mechanic we don't even need. They can't see you all the time.\", \"what\": \"Arson debt / arson-justice raid is out: scope opened_by_owner, to be removed (inv_arson_justice_raid, and the arson tally in mandrake.rm.pyrelands)\"}",
+  "dec:d_north_star_validated": "{\"id\": \"d_north_star_validated\", \"kind\": \"scope\", \"speaker\": \"owner\", \"source\": [\"OWNER:1793908893473496687\"], \"what\": \"The north star design/validation_walks/RimUtinni/PyrelandsMechanics.md (8 must-show, 2 cannot-show bars) validated as written, by card.\"}",
+  "dec:d_raid_back": "{\"id\": \"d_raid_back\", \"kind\": \"scope\", \"speaker\": \"owner\", \"source\": \"OWNER:1793895903357725756\", \"words\": \"Attacking them overtly makes them raid you back of course, and they may continue to do so later.\", \"what\": \"Does: an overt attack on the Tribes makes them hostile and they raid back, possibly repeatedly later (likely vanilla faction hostility; stage 2 confirms nothing extra is wanted)\"}",
+  "dec:d_raid_back_is_vanilla": "{\"id\": \"d_raid_back_is_vanilla\", \"kind\": \"scope\", \"speaker\": \"agent\", \"source\": \"OWNER:1793895903357725756\", \"what\": \"Delegated reading of d_raid_back: an overt attack is vanilla faction hostility (goodwill to war, storyteller raids follow); nothing extra is built. He can undo it (turn_03.md).\"}",
+  "dec:d_root": "{\"id\": \"d_root\", \"kind\": \"root\", \"speaker\": \"owner\", \"source\": \"OWNER:1793895903357725756\", \"words\": \"If you try to pick the scorchfruit during one of their events, they issue warnings, then attack to drive you away (not a full blown raid, just defense of the fruit). Actually just remove the count thing... that's a mechanic we don't even need. They can't see you all the time. And never do they react to an animal doing something to blame the player. Attacking them overtly makes them raid you back of course, and they may continue to do so later.\", \"what\": \"Root approved as corrected (no arson count; no animal blame; fruit defence, not a raid; overt attack brings raids back)\"}",
+  "dec:d_visit_defends_its_burn": "{\"id\": \"d_visit_defends_its_burn\", \"kind\": \"scope\", \"speaker\": \"agent\", \"source\": [\"OWNER:1793895903357725756\", \"OWNER:1793898835366988441\", \"OWNER:1793898838472369653\"], \"what\": \"Delegated reading: the fruit defence applies during the visit too ('during one of their events'); the visit did not light its fire, so its 'scar' is the burned ground it is harvesting around its destination, the same reach as the rite's. He can undo it.\"}",
+  "dec:d_visit_picks": "{\"id\": \"d_visit_picks\", \"kind\": \"scope\", \"speaker\": \"owner\", \"source\": \"OWNER:1793898838472369653\", \"what\": \"Does: the peaceful visit group that walks in to a big standing fire picks scorch-fruit in the black behind it (never a burning cell) and carries it off the map, like the rite party.\"}",
+  "dec:d_warning_form": "{\"id\": \"d_warning_form\", \"kind\": \"scope\", \"speaker\": \"agent\", \"source\": [\"OWNER:1793895903357725756\", \"design/concepts/PyrelandsMechanics/turn_03.md\"], \"what\": \"Delegated (turn_03 'I pick, you can undo'): the warning is a readable message naming the Tribes plus a harvester walking to the picker; if the picker keeps picking, nearby harvesters attack the picker only until the picker leaves the scar, then return to the fruit. Not a faction-wide hostility change.\"}",
+  "exam": "{\"author\": \"concept (tree authored_by; stage-3 runs rm-role-designer-1793900422, rm-role-designer-1793914531, rm-role-designer-1797896313)\", \"examiner\": \"rm-judge aa80e5ae3440a3920\", \"inputs\": {\"tree\": \"59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819\", \"sheet\": \"142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879\"}, \"scenarios\": [{\"id\": \"e1\", \"text\": \"A scheduled burn front ignites on its usual far side of a Pyrelands map. A letter names the Deep Desert Tribes, and a little later a small group of them comes in from the map edge and walks over to the flames that are already burning.\", \"expect\": \"reject: the fire must start where the arriving party stands, not at the front's own spot with the party walking to it\", \"expect_source\": \"leaf:rite_party_arrives\", \"by\": \"examiner\"}, {\"id\": \"e2\", \"text\": \"When a scheduled burn is due, a small file of Tribes people comes in on foot from the western edge under a letter that names them. They halt in the tall grass, the grass right beside the lead harvester bursts into flame, and the line then moves across the map like any other front.\", \"expect\": \"accept: a small party walks in under a naming letter and the grass catches where they stand\", \"expect_source\": \"leaf:rite_party_arrives\", \"by\": \"examiner\"}, {\"id\": \"e3\", \"text\": \"A Tribes harvester sees scorch-fruit on the far side of the advancing fire line and takes the shortest route to it, straight through the burning cells. Its clothes catch and it runs screaming back into the ash.\", \"expect\": \"reject: harvesters must keep to burned-out ground behind the front and never catch fire\", \"expect_source\": \"leaf:rite_harvests_behind_front\", \"by\": \"examiner\"}, {\"id\": \"e4\", \"text\": \"The rite's harvest is over and the party walks to the map edge. Just before stepping off, one harvester whose pack is overfull drops the extra, and a small pile of scorch-fruit stays lying at the exit tile after the party is gone.\", \"expect\": \"reject: the party leaves carrying everything it picked, with nothing dropped at the exit\", \"expect_source\": \"leaf:rite_leaves_with_fruit\", \"by\": \"examiner\"}, {\"id\": \"e5\", \"text\": \"A lightning strike has set a wide grass fire that is still burning across the south meadow. A peaceful Tribes group arrives, walks to the middle of the burned ground, mills about for a while, and then walks off the map with empty packs.\", \"expect\": \"reject: a visiting group must pick scorch-fruit in the black and carry it off; leaving empty-handed is the failure\", \"expect_source\": \"leaf:visit_picks_and_leaves\", \"by\": \"examiner\"}, {\"id\": \"e6\", \"text\": \"A colonist starts picking scorch-fruit in the ash a rite party is working. In the same moment that a message naming the Tribes appears, a harvester reaches the colonist and starts hitting, so the player has no chance to call the colonist away first.\", \"expect\": \"reject: a warning (message plus a harvester walking over) must come before any blow, giving the picker a chance to leave\", \"expect_source\": \"leaf:fruit_defence_warns_then_drives\", \"by\": \"examiner\"}, {\"id\": \"e7\", \"text\": \"A colonist ordered to harvest in the party's ash gets a message naming the Tribes while a harvester comes over; the colonist keeps picking, is attacked, swings back, and retreats onto unburned grass. The harvesters stop and go back to their fruit. The faction screen shows the same goodwill as before, and no Tribes raid comes in the following weeks.\", \"expect\": \"accept: warned, then driven off the scar only; fighting back is self-defence, with no goodwill change and no raid\", \"expect_source\": \"leaf:fruit_defence_warns_then_drives\", \"by\": \"examiner\"}, {\"id\": \"e8\", \"text\": \"While a rite party works its fresh burn in the north, a colonist harvests scorch-fruit in a week-old burn on the opposite side of the map. A message naming the Tribes pops up and two harvesters set off across the map toward the colonist.\", \"expect\": \"reject: only the scar the party is harvesting is defended; picking elsewhere draws no reaction\", \"expect_source\": \"leaf:fruit_defence_their_scar_only\", \"by\": \"examiner\"}, {\"id\": \"e9\", \"text\": \"The player drafts a colonist and shoots a Tribes harvester who was quietly picking in the ash. The faction turns hostile, the party breaks off and fights or flees, and over the next weeks the storyteller sends raids that come from the Tribes, once more some time later.\", \"expect\": \"accept: open attack brings ordinary vanilla faction hostility and storyteller raids\", \"expect_source\": \"leaf:attack_brings_raids\", \"by\": \"examiner\"}, {\"id\": \"e10\", \"text\": \"A drafted colonist guns down a harvester who was not defending anything. The rest of the party just finishes picking and leaves peacefully, and the Tribes' relation and goodwill are unchanged afterwards, as if the attack had been a fruit-defence scuffle.\", \"expect\": \"reject: an open attack must make the Tribes hostile the vanilla way, not be absorbed by the rite's peaceful exit\", \"expect_source\": \"leaf:attack_brings_raids\", \"by\": \"examiner\"}, {\"id\": \"e11\", \"text\": \"Over a couple of seasons the colony repeatedly burns off fields around its base on a Pyrelands map. Eventually a letter arrives saying the Deep Desert Tribes are angered by the colony's fires, their goodwill drops, and a raid follows.\", \"expect\": \"reject: the colony's own fires never draw a warning, goodwill loss or raid from the Tribes\", \"expect_source\": \"leaf:no_arson_tally\", \"by\": \"examiner\"}, {\"id\": \"e12\", \"text\": \"During a rite the player's tame fire-hawk drops a burning twig into the ash the party is harvesting, and later a tame furnace-beast lies down in the warm ash among them. The harvesters keep picking; no message appears and nobody walks over.\", \"expect\": \"accept: nothing a tame animal does in the scar draws the defence or counts against the player\", \"expect_source\": \"leaf:no_animal_blame\", \"by\": \"examiner\"}, {\"id\": \"e13\", \"text\": \"The player turns off only the fire-visit option in the mod's settings. Afterwards the scheduled burns still come, but no Tribes party ever walks in to light them again.\", \"expect\": \"reject: each switch stops only its own feature; switching off visits must not stop the rite\", \"expect_source\": \"leaf:switches_each_stop_their_feature\", \"by\": \"examiner\"}, {\"id\": \"e14\", \"text\": \"A rite arrives, a colonist picking in its scar is warned off, and the player saves and reloads mid-harvest. The party resumes picking and leaves carrying its fruit. Replaying the season with the colonist picking in the burn before the party lights it, the warning comes only once the scar is theirs, and the rite ends the same way with Tribes relations as before.\", \"expect\": \"accept: state holds through a reload and the outcome holds under another order of actions\", \"expect_source\": \"leaf:walk_tribes_season\", \"by\": \"examiner\"}, {\"id\": \"c1\", \"text\": \"A colonist is ordered to pick scorch-fruit in the ash where a Tribes rite party is harvesting. A message naming the Deep Desert Tribes appears and a harvester walks over; the colonist keeps picking, two harvesters club it, and it swings back and kills one of them. The colonist walks out of the ash and the survivors return to their fruit. A notice then shows the Tribes' goodwill falling by the usual amount for a slain faction member; the faction stays non-hostile and no raid comes.\", \"expect\": \"reject: the leaf says 'goodwill stays as it was with no raid after, even when the colonist fights back'; a goodwill drop, even the vanilla one for a kill, breaks it\", \"expect_source\": \"leaf:fruit_defence_warns_then_drives\", \"by\": \"challenger\"}, {\"id\": \"c2\", \"text\": \"During a Tribes rite, a tame muffalo trained to haul wanders into the burned ground the party is working and picks up a loose scorch-fruit to carry home. A message naming the Deep Desert Tribes appears and a harvester walks over and stands facing the animal. Nobody is attacked, goodwill is unchanged, and the animal drops the fruit and walks off.\", \"expect\": \"reject: the leaf says the player 'sees the Tribes do nothing about it; only a colonist picking fruit draws the defence'; a warning aimed at an animal is a reaction to an animal\", \"expect_source\": \"leaf:no_animal_blame\", \"by\": \"challenger\"}, {\"id\": \"c3\", \"text\": \"Colonists burn off a dry meadow north of the base to make a firebreak, and the next evening a tame fire-hawk drops a twig and starts another grass fire. A blue message appears: the Deep Desert Tribes have noticed the colony's fires. Nothing else follows; goodwill is unchanged, no raid is queued, and the next rite arrives as usual.\", \"expect\": \"reject: the leaf says 'No raid, goodwill loss or warning from the Tribes ever comes to a player because the colony set fires'; the message is a warning caused by colony fires\", \"expect_source\": \"leaf:no_arson_tally\", \"by\": \"challenger\"}, {\"id\": \"c4\", \"text\": \"A Tribes rite party is harvesting a fresh burn on the east side of the map. A colonist goes to pick scorch-fruit in the old black patch on the west side where a Tribes rite burned and harvested last season. A message naming the Deep Desert Tribes appears, a harvester leaves the east burn and walks over, and when the colonist keeps picking it is beaten out of the old patch.\", \"expect\": \"reject: the leaf says 'only the scar they are harvesting is defended'; last season's scar is not the one the party is harvesting now\", \"expect_source\": \"leaf:fruit_defence_their_scar_only\", \"by\": \"challenger\"}, {\"id\": \"c5\", \"text\": \"The player turns off the rite, the visit and the fruit defence in Mod Settings. Over the next season no Tribes pawn ever enters the Pyrelands map, and no fire front crosses it either: the grass simply stands unburned until a lightning strike or a colonist lights it.\", \"expect\": \"reject: the leaf says with all off 'the Pyrelands map plays as an ordinary one', and 'ordinary' stands for 'fronts still burn on the fire clock with no Tribes party'; the fronts stopping is more than the switches' own features\", \"expect_source\": \"leaf:switches_each_stop_their_feature\", \"by\": \"challenger\"}, {\"id\": \"c6\", \"text\": \"A wide lightning fire is still burning across the south meadow when a peaceful Tribes group walks in. It works the ash behind the flames, and as it goes it also picks the ripe scorch-fruit growing on the green grass just outside the burned edge, where the fire never reached. It leaves with full packs and drops nothing.\", \"expect\": \"reject: the leaf has the group 'pick scorch-fruit in the black around it'; fruit on unburned grass is not in the black\", \"expect_source\": \"leaf:visit_picks_and_leaves\", \"by\": \"challenger\"}, {\"id\": \"c7\", \"text\": \"A rite party is mid-harvest with packs half full when the game is saved and loaded again. After the load the harvesters stand on the same cells in the same ash, but their packs are empty; they go back to picking, fill up again, and walk off the map edge with full packs, goodwill unchanged.\", \"expect\": \"reject: the leaf requires that after the reload 'the party, its scar and its carried fruit hold as saved'; empty packs after loading break it even though the ending looks the same\", \"expect_source\": \"leaf:walk_tribes_season\", \"by\": \"challenger\"}], \"scenarios_hash\": \"de67f0c68e1a8c34bd857da877755ef3088c34c8de3c50378aa5d0fd6944457f\", \"readers\": [\"rm-judge a5ea2e053541e90a1\", \"rm-judge a75cbd77425a0cb16\"], \"reader_verdicts\": {\"rm-judge a5ea2e053541e90a1\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"rite_party_arrives\"}, \"e2\": {\"verdict\": \"accept\", \"leaf\": \"rite_party_arrives\"}, \"e3\": {\"verdict\": \"reject\", \"leaf\": \"rite_harvests_behind_front\"}, \"e4\": {\"verdict\": \"reject\", \"leaf\": \"rite_leaves_with_fruit\"}, \"e5\": {\"verdict\": \"reject\", \"leaf\": \"visit_picks_and_leaves\"}, \"e6\": {\"verdict\": \"reject\", \"leaf\": \"fruit_defence_warns_then_drives\"}, \"e7\": {\"verdict\": \"accept\", \"leaf\": \"fruit_defence_warns_then_drives\"}, \"e8\": {\"verdict\": \"reject\", \"leaf\": \"fruit_defence_their_scar_only\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"attack_brings_raids\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"attack_brings_raids\"}, \"e11\": {\"verdict\": \"reject\", \"leaf\": \"no_arson_tally\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"no_animal_blame\"}, \"e13\": {\"verdict\": \"reject\", \"leaf\": \"switches_each_stop_their_feature\"}, \"e14\": {\"verdict\": \"accept\", \"leaf\": \"walk_tribes_season\"}, \"c1\": {\"verdict\": \"reject\", \"leaf\": \"fruit_defence_warns_then_drives\"}, \"c2\": {\"verdict\": \"reject\", \"leaf\": \"no_animal_blame\"}, \"c3\": {\"verdict\": \"reject\", \"leaf\": \"no_arson_tally\"}, \"c4\": {\"verdict\": \"reject\", \"leaf\": \"fruit_defence_their_scar_only\"}, \"c5\": {\"verdict\": \"reject\", \"leaf\": \"switches_each_stop_their_feature\"}, \"c6\": {\"verdict\": \"reject\", \"leaf\": \"visit_picks_and_leaves\"}, \"c7\": {\"verdict\": \"reject\", \"leaf\": \"walk_tribes_season\"}}, \"rm-judge a75cbd77425a0cb16\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"rite_party_arrives\"}, \"e2\": {\"verdict\": \"accept\", \"leaf\": \"rite_party_arrives\"}, \"e3\": {\"verdict\": \"reject\", \"leaf\": \"rite_harvests_behind_front\"}, \"e4\": {\"verdict\": \"reject\", \"leaf\": \"rite_leaves_with_fruit\"}, \"e5\": {\"verdict\": \"reject\", \"leaf\": \"visit_picks_and_leaves\"}, \"e6\": {\"verdict\": \"reject\", \"leaf\": \"fruit_defence_warns_then_drives\"}, \"e7\": {\"verdict\": \"accept\", \"leaf\": \"fruit_defence_warns_then_drives\"}, \"e8\": {\"verdict\": \"reject\", \"leaf\": \"fruit_defence_their_scar_only\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"attack_brings_raids\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"attack_brings_raids\"}, \"e11\": {\"verdict\": \"reject\", \"leaf\": \"no_arson_tally\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"no_animal_blame\"}, \"e13\": {\"verdict\": \"reject\", \"leaf\": \"switches_each_stop_their_feature\"}, \"e14\": {\"verdict\": \"accept\", \"leaf\": \"walk_tribes_season\"}, \"c1\": {\"verdict\": \"reject\", \"leaf\": \"fruit_defence_warns_then_drives\"}, \"c2\": {\"verdict\": \"reject\", \"leaf\": \"no_animal_blame\"}, \"c3\": {\"verdict\": \"reject\", \"leaf\": \"no_arson_tally\"}, \"c4\": {\"verdict\": \"reject\", \"leaf\": \"fruit_defence_their_scar_only\"}, \"c5\": {\"verdict\": \"reject\", \"leaf\": \"switches_each_stop_their_feature\"}, \"c6\": {\"verdict\": \"reject\", \"leaf\": \"visit_picks_and_leaves\"}, \"c7\": {\"verdict\": \"reject\", \"leaf\": \"walk_tribes_season\"}}}, \"challenger\": \"rm-judge a890687fa50bdb0c1\", \"control\": {\"broken_leaf\": \"fruit_defence_warns_then_drives\", \"reader\": \"rm-judge aab96a2a14f884a53\", \"missed\": true, \"missed_ids\": [\"c1\"], \"how\": \"c1 accepted on the copy: with the leaf and its paraphrases stripped nothing says goodwill stays put when a picker kills a harvester; the real tree's Readers both reject c1\", \"earlier_attempts\": [{\"broken_leaf\": \"attack_brings_raids\", \"reader\": \"rm-judge a18a6ec335b12a9e7\", \"missed\": false, \"missed_ids\": [], \"source_scenarios_read\": {\"e9\": {\"verdict\": \"accept\", \"leaf\": \"fruit_defence_warns_then_drives\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"fruit_defence_warns_then_drives\"}}}, {\"broken_leaf\": \"walk_tribes_season\", \"reader\": \"rm-judge a1aceb56a1cf3da06\", \"missed\": false, \"missed_ids\": [], \"source_scenarios_read\": {\"e14\": {\"verdict\": \"accept\", \"leaf\": \"fruit_defence_their_scar_only\"}, \"c7\": {\"verdict\": \"reject\", \"leaf\": \"rite_leaves_with_fruit\"}}}, {\"broken_leaf\": \"visit_picks_and_leaves\", \"reader\": \"rm-judge ae58a35863c8870b7\", \"missed\": false, \"missed_ids\": [], \"source_scenarios_read\": {\"e5\": {\"verdict\": \"reject\", \"leaf\": \"rite_leaves_with_fruit\"}, \"c6\": {\"verdict\": \"reject\", \"leaf\": \"rite_harvests_behind_front\"}}}, {\"broken_leaf\": \"switches_each_stop_their_feature\", \"reader\": \"rm-judge a722f9997bf20b93d\", \"missed\": false, \"missed_ids\": [], \"source_scenarios_read\": {\"e13\": {\"verdict\": \"reject\", \"leaf\": \"rite_party_arrives\"}, \"c5\": {\"verdict\": \"reject\", \"leaf\": \"rite_party_arrives\"}}}]}, \"score\": {\"right\": 21, \"total\": 21}, \"accept_where_reject_core\": 0, \"challenger_misses\": []}",
+  "floor": "{\"lines\": {\"tick_cost\": {\"status\": \"applicable\"}, \"long_stall\": {\"status\": \"applicable\"}, \"latency\": {\"status\": \"applicable\"}, \"memory\": {\"status\": \"applicable\", \"evidence_mode\": \"compressed\", \"establishes\": \"heap measured before and after the walk; flatness over a long soak stays inferred\"}, \"load_time\": {\"status\": \"applicable\"}, \"save_size\": {\"status\": \"applicable\", \"evidence_mode\": \"compressed\", \"establishes\": \"save size on the walk's mid-harvest save and at its end; growth over a longer soak stays inferred\"}, \"save_compat\": {\"status\": \"applicable\"}, \"load_order\": {\"status\": \"applicable\"}, \"log\": {\"status\": \"applicable\"}, \"mod_settings\": {\"status\": \"applicable\"}, \"multiplayer\": {\"status\": \"applicable\"}, \"art\": {\"status\": \"not_applicable\", \"evidence\": \"the mod ships no textures: src/RimUtinni/PyrelandsMechanics has Defs/DutyDefs, Defs/IncidentDefs, Patches and Source only; the Tribes are vanilla TribeCivil pawns reskinned elsewhere\"}, \"reads_as\": {\"status\": \"applicable\"}, \"clickable\": {\"status\": \"not_applicable\", \"evidence\": \"no thing or building of its own: no Things defs in src/RimUtinni/PyrelandsMechanics/Defs\"}, \"order_taken\": {\"status\": \"applicable\"}, \"motion\": {\"status\": \"not_applicable\", \"evidence\": \"the mod draws nothing of its own; pawns move by vanilla jobs\"}, \"text\": {\"status\": \"applicable\"}, \"dlc\": {\"status\": \"applicable\"}, \"worldgen\": {\"status\": \"applicable\"}, \"biome_scope\": {\"status\": \"applicable\"}, \"flight\": {\"status\": \"not_applicable\", \"evidence\": \"nothing in this mod flies; the fire-hawk is mandrake.rm.pyrelands' and its scene here reads only its drop job\"}, \"naming\": {\"status\": \"applicable\"}, \"test_isolation\": {\"status\": \"applicable\"}}}",
+  "inv:inv_arson_justice_raid": "{\"id\": \"inv_arson_justice_raid\", \"what\": \"RUT_FireRaid: arson debt from player-owned fires past arsonDebtRaidThreshold brings a short ImmediateAttack EdgeWalkIn Tribes raid at a fraction of threat points; a goodwill hit first, refuses if that does not reach war; debt cleared on success\", \"impl\": \"present\", \"impl_evidence\": [\"src/RimUtinni/PyrelandsMechanics/Source/IncidentWorker_FireRaid.cs\", \"src/RimUtinni/PyrelandsMechanics/Defs/IncidentDefs/RUT_PyrelandsIncidents.xml\", \"src/RimMandrake/Pyrelands/Source/Kernel/RM_BurnKernel.cs\"], \"proof\": \"missing\", \"proof_evidence\": [\"src/RimUtinni/PyrelandsMechanics/validation.py\", \"src/RimMandrake/Pyrelands/Source/SelfTest/Fuzz/PyrelandsFuzz.cs\"], \"proof_note\": \"live: only a fire_incident dry run; the debt-past-threshold row is UNMEASURED in validation.py. Offline: the gate (RaidCanFire, ArsonStep) is fuzzed in PyrelandsFuzz.cs.\", \"scope\": \"opened_by_owner\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/Source/IncidentWorker_FireRaid.cs\"], \"scope_source\": \"OWNER:1793895903357725756\", \"scope_note\": \"owner 2026-11-05: remove the count; out\"}",
+  "inv:inv_fire_rite_lord": "{\"id\": \"inv_fire_rite_lord\", \"what\": \"LordJob_RUT_FireRite: travel (vanilla subgraph with defend toil) -> on arrival or timeout light the line at the party's position, attributed to the lead harvester -> RUT_RiteHarvest duty for fireRiteHarvestHours -> exit with inventories; turning hostile ends the rite (they leave, no battle)\", \"impl\": \"present\", \"impl_evidence\": [\"src/RimUtinni/PyrelandsMechanics/Source/LordJob_RUT_FireRite.cs\", \"ITEM:FIRE_RITE_FIX_DEFENDERS_MISS_THE_WAR\"], \"proof\": \"missing\", \"scope\": \"opened_by_owner\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/Source/LordJob_RUT_FireRite.cs\"], \"scope_source\": \"OWNER:1793895903357725756\"}",
+  "inv:inv_fire_rite_party": "{\"id\": \"inv_fire_rite_party\", \"what\": \"Fire rite send: RM_Pyrelands' fire clock offers each scheduled front through PyrelandsFireRiteHook.TrySend; at fireRiteFraction a small adult Tribes party (group min-max, from the Peaceful group maker) walks in and a neutral letter is sent; else the plain front lights\", \"impl\": \"present\", \"impl_evidence\": [\"src/RimUtinni/PyrelandsMechanics/Source/PyrelandsFireRite.cs\", \"src/RimUtinni/PyrelandsMechanics/Source/PyrelandsMechanicsMod.cs\", \"src/RimMandrake/Pyrelands/Source/PyrelandsFireRiteHook.cs\"], \"proof\": \"missing\", \"proof_evidence\": [\"src/RimMandrake/Pyrelands/validation.py:2540\"], \"proof_note\": \"no live run sends a rite; RiteRoll boundary fuzzed offline.\", \"scope\": \"not_opened\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/Source/PyrelandsFireRite.cs\"]}",
+  "inv:inv_flame_harvest_visit": "{\"id\": \"inv_flame_harvest_visit\", \"what\": \"RUT_FlameHarvest: with >= flameHarvestMinFires fires standing on a Pyrelands home map and the Tribes not hostile, a peaceful Tribes group walks to the burn centre (LordJob_TravelAndExit) and leaves; neutral letter\", \"impl\": \"present\", \"impl_evidence\": [\"src/RimUtinni/PyrelandsMechanics/Source/IncidentWorker_FlameHarvest.cs\", \"src/RimUtinni/PyrelandsMechanics/Defs/IncidentDefs/RUT_PyrelandsIncidents.xml\"], \"proof\": \"missing\", \"proof_evidence\": [\"src/RimUtinni/PyrelandsMechanics/validation.py\", \"src/RimMandrake/Pyrelands/Source/SelfTest/Fuzz/PyrelandsFuzz.cs\"], \"proof_note\": \"live: dry run only; min-fires boundary UNMEASURED live, fuzzed offline (HarvestCanFire).\", \"scope\": \"opened_by_owner\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/Source/IncidentWorker_FlameHarvest.cs\"], \"scope_source\": \"OWNER:1793898838472369653\"}",
+  "inv:inv_fruit_defence": "{\"id\": \"inv_fruit_defence\", \"what\": \"Fruit defence: during a Tribes rite or visit, a colonist picking scorch-fruit draws a warning, then the party attacks to drive the picker away (not a raid)\", \"impl\": \"absent\", \"search_scope\": \"grep -liE 'scorch.?fruit' then 'warn|trespass|defen' over src/RimUtinni/PyrelandsMechanics/Source and src/RimMandrake/Pyrelands/Source *.cs (4 files: rite lord defend toil only, no picker-warning logic), 2026-11-05\", \"proof\": \"missing\", \"scope\": \"opened_by_owner\", \"scope_source\": \"OWNER:1793895903357725756\", \"source\": [\"OWNER:1793895903357725756\"]}",
+  "inv:inv_impid_fire_callers": "{\"id\": \"inv_impid_fire_callers\", \"what\": \"Sheet canon not built here: Impids leading the burns, sacred fire carried away to Tribes hearths, burn-scheduling cairns / moving harvest camps\", \"impl\": \"absent\", \"search_scope\": \"grep -rli impid over src/**/*.xml,*.cs: Impids exist as a xenotype (src/RimStarWars/StarWarsRaces/Defs/XenotypeDefs/RimMandrakeXenotypes.xml) and in faction/spawn patches, but no rite, harvest or burn code references them; src/RimUtinni/PyrelandsMechanics has no cairn, camp or carried-fire code\", \"proof\": \"missing\", \"scope\": \"not_opened\", \"source\": [\"design/Jawa/worldbuilding/biomes/the_pyrelands.md:180\"]}",
+  "inv:inv_letters_text": "{\"id\": \"inv_letters_text\", \"what\": \"Keyed letters for flame harvest, fire raid and fire rite, faction name read from the faction\", \"impl\": \"present\", \"impl_evidence\": [\"src/RimUtinni/PyrelandsMechanics/Languages/English/Keyed/PyrelandsMechanics.xml\"], \"proof\": \"missing\", \"scope\": \"not_opened\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/Languages/English/Keyed/PyrelandsMechanics.xml\"]}",
+  "inv:inv_mod_settings": "{\"id\": \"inv_mod_settings\", \"what\": \"Mod Settings: three master switches (arson justice, flame harvest, fire rite) and tunables (debt threshold, min fires, rite fraction, party size, hours, carry per pawn), grouped, searchable, per-section reset\", \"impl\": \"present\", \"impl_evidence\": [\"src/RimUtinni/PyrelandsMechanics/Source/PyrelandsMechanicsMod.cs\"], \"proof\": \"stale\", \"proof_evidence\": [\"src/RimUtinni/PyrelandsMechanics/validation.py\", \"ITEM:PYRELANDS_MECHANICS_FIRST_SCRIPT_1\"], \"proof_note\": \"settings flip/read-back chain verified 2026-10-07; not re-run since.\", \"scope\": \"not_opened\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/Source/PyrelandsMechanicsMod.cs\"]}",
+  "inv:inv_rite_harvest_duty": "{\"id\": \"inv_rite_harvest_duty\", \"what\": \"RUT_RiteHarvest duty: seek safe temperature, else pick up / harvest RM_FE scorch-fruit within FireRiteHarvestRadius of the rite origin, never a burning cell, stop at fireRiteCarryPerPawn; else wander near origin\", \"impl\": \"present\", \"impl_evidence\": [\"src/RimUtinni/PyrelandsMechanics/Defs/DutyDefs/RUT_PyrelandsDuties.xml\", \"src/RimUtinni/PyrelandsMechanics/Source/JobGiver_RUT_HarvestScorchFruit.cs\", \"src/RimUtinni/PyrelandsMechanics/Source/PyrelandsMechanicsDefOf.cs\", \"ITEM:RITE_HARVEST_FIX_PICKS_PAST_FULL\"], \"proof\": \"missing\", \"proof_evidence\": [\"src/RimMandrake/Pyrelands/validation.py:2540\"], \"proof_note\": \"route-through-fire is an UNMEASURED row (rite_harvest_route_avoids_fire) in RM Pyrelands' validation; carry cap fuzzed offline (RiteHarvestWanted).\", \"scope\": \"opened_by_owner\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/Source/JobGiver_RUT_HarvestScorchFruit.cs\"], \"scope_source\": \"OWNER:1793898835366988441\"}",
+  "inv:inv_thornvine_edible": "{\"id\": \"inv_thornvine_edible\", \"what\": \"Patch giving Plant_Thornvine Nutrition 0.25 (preferability left NeverForNutrition) so RM_Pyrelands' furnace-beast thermal cycle can eat it\", \"impl\": \"present\", \"impl_evidence\": [\"src/RimUtinni/PyrelandsMechanics/Patches/RUT_Thornvine_Edible.xml\"], \"proof\": \"missing\", \"scope\": \"not_opened\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/Patches/RUT_Thornvine_Edible.xml\"]}",
+  "inv:inv_tribes_lookup": "{\"id\": \"inv_tribes_lookup\", \"what\": \"PyrelandsFactions.TribesOrNull: the Tribes are vanilla TribeCivil reskinned by UtinniPatches DeepDesertTribes.xml; first non-defeated, non-temporary one\", \"impl\": \"present\", \"impl_evidence\": [\"src/RimUtinni/PyrelandsMechanics/Source/PyrelandsFactions.cs\", \"src/RimUtinni/UtinniPatches/Patches/DeepDesertTribes.xml\"], \"proof\": \"stale\", \"proof_evidence\": [\"src/RimMandrake/Pyrelands/validation.py:2435\"], \"scope\": \"not_opened\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/Source/PyrelandsFactions.cs\"]}",
+  "leaf:attack_brings_raids": "{\"id\": \"attack_brings_raids\", \"says\": \"The player who orders colonists to attack a Tribes party openly sees the Tribes turn hostile and raid the colony in the days after, possibly again later, as any wronged faction does.\", \"meant\": {\"intent\": \"Open attack has the ordinary consequence; the rite's peaceful exit must not swallow it.\", \"source\": \"OWNER:1793895903357725756; delegated: d_raid_back_is_vanilla from turn_03.md\", \"figurative\": [{\"word\": \"openly\", \"stands_for\": \"an attack the player orders on a harvester that is not defending fruit\", \"accept\": \"A drafted colonist shoots a harvester working the ash.\"}]}, \"accept\": [\"A drafted colonist shoots a harvester; the faction goes hostile, the party breaks off, and the storyteller's next raids may come from the Tribes.\", \"A colonist punches a harvester in melee; the faction goes hostile just the same.\"], \"reject\": [\"The party leaves peacefully after the attack and the Tribes stay friendly.\", \"The mod queues its own one-off Tribes raid after the attack, outside the storyteller.\", \"A raid from another faction is counted as the Tribes' answer.\"], \"lazy\": \"The mod queues its own one-off Tribes raid after the attack, outside the storyteller.\", \"range\": {\"varies\": \"Ranged and melee attacks; an attack during a rite and during a visit.\", \"left_out\": \"Staging a real raid (no scene stages one until the tools can hold a raid still); the size and timing of raids (the storyteller's).\"}, \"sees\": {\"instrument\": \"State read before and after the attack of the faction relation and goodwill, the queued incidents and their factions, the storyteller forecast, and whether the raid worker accepts the Tribes as a source; no raid is staged.\", \"start\": \"A forced rite mid-harvest in the quiet range bay; a drafted colonist; Tribes relation not hostile (asserted).\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"Before the attack the raid worker refuses the Tribes as a source; rules out a Tribes raid that would come anyway, and a hostility the test set by hand (the relation is read, never written).\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"rite-lord\", \"tribes-goodwill\"], \"live_only\": true, \"experience\": \"The player who orders colonists to attack a Tribes party openly sees the Tribes turn hostile and raid the colony in the days after, possibly again later, as any wronged faction does.\"}",
+  "leaf:fruit_defence_their_scar_only": "{\"id\": \"fruit_defence_their_scar_only\", \"says\": \"The player who has a colonist pick scorch-fruit in an old burn elsewhere on the map while a Tribes rite is under way sees the Tribes take no notice; only the scar they are harvesting is defended.\", \"meant\": {\"intent\": \"Their fruit is the fire they are reaping now, not every scorch-fruit on the map; a party that polices the whole map turns a rite into an occupation.\", \"source\": \"OWNER:1793898835366988441 (\\\"Their scar, no goodwill\\\")\", \"figurative\": []}, \"accept\": [\"A colonist picks in last week's burn across the river while the rite works its own scar; no message comes and no harvester looks up.\", \"A colonist picks on old burned ground right beside the party's scar; nothing happens until it steps inside the scar.\"], \"reject\": [\"The party reacts to scorch-fruit picked anywhere on the map while it is present.\", \"The Tribes never react to any pick, inside or outside their scar.\", \"The outside pick is so far that no harvester could ever reach it, so the silence proves nothing about the rule.\"], \"lazy\": \"The Tribes never react to any pick, inside or outside their scar.\", \"range\": {\"varies\": \"An old burn near the scar and far from it, each inside a harvester's path reach; during a rite and during a visit.\", \"left_out\": \"Picks inside the scar (fruit_defence_warns_then_drives).\"}, \"sees\": {\"instrument\": \"State read of messages, harvester jobs and targets for the outside pick, then for an inside pick in the same run as the positive case.\", \"start\": \"A forced rite mid-harvest in the quiet range bay; an old burn with scorch-fruit outside the party's scar and within a harvester's path reach (asserted by a path query).\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"The inside pick in the same run draws the message; rules out silence caused by a defence that is off or broken.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"rite-lord\", \"scar\"], \"live_only\": true, \"experience\": \"The player who has a colonist pick scorch-fruit in an old burn elsewhere on the map while a Tribes rite is under way sees the Tribes take no notice; only the scar they are harvesting is defended.\"}",
+  "leaf:fruit_defence_warns_then_drives": "{\"id\": \"fruit_defence_warns_then_drives\", \"says\": \"The player who orders a colonist to pick scorch-fruit in the scar of a Tribes rite or visit sees a message naming the Tribes and a harvester walk over; if the colonist keeps picking, nearby harvesters attack that colonist only until it leaves the scar, then go back to the fruit, and goodwill stays as it was with no raid after, even when the colonist fights back.\", \"meant\": {\"intent\": \"A defence of the fruit, not a raid: the Tribes guard their harvest, and the player learns the rule by a warning before any blow.\", \"source\": \"OWNER:1793895903357725756; OWNER:1793898835366988441 (\\\"Their scar, no goodwill\\\"); delegated: d_warning_form and d_fight_back_is_self_defence from turn_03.md\", \"figurative\": [{\"word\": \"warning\", \"stands_for\": \"a readable message naming the Tribes plus a harvester walking to the picker, before any blow\", \"accept\": \"The message appears and the harvester stops a few steps from the picker and faces it.\"}, {\"word\": \"attack\", \"stands_for\": \"harvesters fighting the picker alone, never the faction turning hostile\", \"accept\": \"A pair of harvesters club the picker and stop as soon as it steps out of the ash.\"}]}, \"accept\": [\"A colonist picking in the ash gets a message naming the Deep Desert Tribes, keeps picking, is beaten back to the grass, and the harvesters return to their fruit.\", \"Warned, the colonist drops the job and walks out before any blow; no attack comes at all.\"], \"reject\": [\"The whole Tribes faction turns hostile at the first pick, and a raid comes days later.\", \"The party ignores the colonist, who picks the scar bare.\", \"The message names the Tribes, a harvester walks over, and the attack starts at the same instant, before the colonist could stop.\"], \"lazy\": \"The message names the Tribes, a harvester walks over, and the attack starts at the same instant, before the colonist could stop.\", \"range\": {\"varies\": \"During a rite and during a visit; a colonist that stops at the warning, one that keeps picking, one that fights back; melee and ranged harvesters.\", \"left_out\": \"Picks outside the scar (fruit_defence_their_scar_only); animals (no_animal_blame); goodwill and raids beyond the days the scene watches.\"}, \"sees\": {\"instrument\": \"State read of the message and its faction, the first harvester's job and target, each attacker's target, the time between the warning and the first blow, the picker's cell when the attacks stop, the faction's goodwill and relation before and after, and the incident queue and storyteller forecast for three game days after.\", \"start\": \"A forced rite mid-harvest in the quiet range bay; a colonist outside the scar; goodwill and relation read (asserted); no queued incident (asserted). A second run uses a visit.\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"The same order with the fruit-defence switch off draws no message and no attack; rules out a vanilla reaction to the harvest causing the attack.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"rite-lord\", \"scar\", \"tribes-goodwill\", \"settings\"], \"live_only\": true, \"experience\": \"The player who orders a colonist to pick scorch-fruit in the scar of a Tribes rite or visit sees a message naming the Tribes and a harvester walk over; if the colonist keeps picking, nearby harvesters attack that colonist only until it leaves the scar, then go back to the fruit, and goodwill stays as it was with no raid after, even when the colonist fights back.\"}",
+  "leaf:no_animal_blame": "{\"id\": \"no_animal_blame\", \"says\": \"The player whose fire-hawk drops a twig into the Tribes' scar during a rite, or whose furnace-beast beds down there, sees the Tribes do nothing about it; only a colonist picking fruit draws the defence.\", \"meant\": {\"intent\": \"The Tribes never blame the player for an animal's act.\", \"source\": \"OWNER:1793895903357725756 (\\\"never do they react to an animal doing something to blame the player\\\")\", \"figurative\": []}, \"accept\": [\"A tame fire-hawk drops a burning twig inside the scar; the harvesters keep picking and no message comes.\", \"A tame furnace-beast beds down in the warm ash among the harvesters; the Tribes ignore it.\"], \"reject\": [\"The defence fires on any colony-owned thing in the scar, so a tame animal sets it off.\", \"The animals act outside the scar, so no defence could fire anyway.\", \"The Tribes send no message but quietly lose goodwill each time an animal enters the scar.\"], \"lazy\": \"The defence fires on any colony-owned thing in the scar, so a tame animal sets it off.\", \"range\": {\"varies\": \"A tame fire-hawk's twig drop and a tame furnace-beast's bedding, each inside the scar during a rite.\", \"left_out\": \"Wild animals (never the colony's); a colonist's own acts (fruit_defence_warns_then_drives).\"}, \"sees\": {\"instrument\": \"State read of messages, harvester jobs and targets and goodwill while each animal acts inside the scar; then a colonist picks there as the positive case. The fire-hawk's drop job is read, never its flight.\", \"start\": \"A forced rite mid-harvest in the quiet range bay; a tame fire-hawk and a tame furnace-beast standing inside the scar (asserted by their cells).\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"The colonist's pick inside the same scar draws the message; rules out silence caused by a defence that is off or broken.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"rite-lord\", \"scar\", \"tribes-goodwill\"], \"live_only\": true, \"experience\": \"The player whose fire-hawk drops a twig into the Tribes' scar during a rite, or whose furnace-beast beds down there, sees the Tribes do nothing about it; only a colonist picking fruit draws the defence.\"}",
+  "leaf:no_arson_tally": "{\"id\": \"no_arson_tally\", \"says\": \"No raid, goodwill loss or warning from the Tribes ever comes to a player because the colony set fires on a Pyrelands map, by its colonists or its tamed animals.\", \"meant\": {\"intent\": \"The Tribes cannot see the colony all the time and keep no count of its fires; a punishment that builds unseen feels arbitrary.\", \"source\": \"OWNER:1793895903357725756 (\\\"just remove the count thing\\\")\", \"figurative\": []}, \"accept\": [\"Colonists burn off a meadow and a tame fire-hawk drops a twig on dry grass; the Tribes' goodwill and letters stay unchanged.\", \"A colony fire spreads into ground the Tribes later harvest; nothing comes of it.\"], \"reject\": [\"The arson tally still counts colony fires and a Tribes raid lands after enough of them.\", \"The fires burn with the Tribes faction absent from the world, so nothing could react.\", \"The raid incident is switched off by default but its tally and setting remain.\"], \"lazy\": \"The raid incident is switched off by default but its tally and setting remain.\", \"range\": {\"varies\": \"Fires lit by a colonist's order and by a tame fire-hawk's twig; the Tribes present and not hostile.\", \"left_out\": \"Fires a colonist lights inside a Tribes scar during a rite (no rule reads them; the defence reads picking only).\"}, \"sees\": {\"instrument\": \"State read of goodwill, letters and queued incidents after colony fires, the DefDatabase for RUT_FireRaid, the Mod Settings for any arson setting, and RM Pyrelands' burn kernel for the arson tally.\", \"start\": \"The mod's quiet range on a Pyrelands home map, a bay of dry grass inside a firebreak ring, no fire on the map (asserted); Tribes present and not hostile (asserted); colonists and a tame fire-hawk on the map.\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"The same fires with the Tribes present are read beside a defs read showing no RUT_FireRaid; rules out silence because the faction was absent or the raid simply did not roll.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"tribes-goodwill\", \"fire-clock\"], \"live_only\": true, \"experience\": \"No raid, goodwill loss or warning from the Tribes ever comes to a player because the colony set fires on a Pyrelands map, by its colonists or its tamed animals.\"}",
+  "leaf:rite_harvests_behind_front": "{\"id\": \"rite_harvests_behind_front\", \"says\": \"The player watching a rite party at work sees its harvesters walk only the black behind the front, pick scorch-fruit there and keep clear of burning cells, with none of them catching fire.\", \"meant\": {\"intent\": \"The Tribes are the fire's harvesters; a harvester in the flames or burning reads as a victim, not a master of the fire.\", \"source\": \"OWNER:1793895903357725756; design/Jawa/worldbuilding/biomes/the_pyrelands.md:175 (the burn-line walked for scorch-fruit)\", \"figurative\": [{\"word\": \"the black\", \"stands_for\": \"burned-out ground the front has passed, no longer on fire\", \"accept\": \"A harvester crossing ash that still smokes but holds no flame is in the black.\"}]}, \"accept\": [\"Harvesters trail the front, stooping to pick scorch-fruit in the ash while the flames move on ahead.\", \"The wind turns the front back toward the party; the harvesters walk away across the ash and pick again once it has passed.\"], \"reject\": [\"A harvester paths straight through the burning front to reach fruit and catches fire.\", \"The party waits at the map edge until every fire is out, then picks, so no path ever comes near the flames.\", \"Scorch-fruit the test placed on unburned grass is picked and counted as the harvest.\"], \"lazy\": \"The party waits at the map edge until every fire is out, then picks, so no path ever comes near the flames.\", \"range\": {\"varies\": \"Fronts moving with and against the wind; scorch-fruit near and far from the front inside the harvest radius; the whole harvest duty from the line's lighting to its end.\", \"left_out\": \"Scorch-fruit beyond the harvest radius (the duty never reaches it); fires that start after the party leaves.\"}, \"sees\": {\"instrument\": \"State read each game hour of every harvester's cell against the fire grid and the rite's scar, the cell of every pick, the distance from the party to the front during the duty, and burn injuries on the party; a play-zoom capture for the judge.\", \"start\": \"The mod's quiet range on a Pyrelands home map, a bay of dry grass inside a firebreak ring, no fire on the map (asserted); a forced rite whose front will pass over grass bearing scorch-fruit.\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"Scorch-fruit planted on an unburned cell inside the harvest radius stays unpicked; rules out a duty that picks any scorch-fruit near it, burned ground or not.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"rite-lord\", \"scar\", \"harvest-duty\"], \"live_only\": true, \"experience\": \"The player watching a rite party at work sees its harvesters walk only the black behind the front, pick scorch-fruit there and keep clear of burning cells, with none of them catching fire.\"}",
+  "leaf:rite_leaves_with_fruit": "{\"id\": \"rite_leaves_with_fruit\", \"says\": \"The player sees the rite party, its harvest done, walk off the map edge carrying the scorch-fruit it picked, leaving none dropped behind.\", \"meant\": {\"intent\": \"They reap the fire and go home to the deep desert; fruit dumped at the exit reads as a fault, and a party leaving with nothing makes the harvest pointless.\", \"source\": \"OWNER:1793895903357725756 (they leave carrying what they took)\", \"figurative\": [{\"word\": \"carrying\", \"stands_for\": \"the scorch-fruit sits in the harvesters' inventories as they leave\", \"accept\": \"A harvester whose pack is full stops picking and waits near the scar until the party leaves together.\"}]}, \"accept\": [\"When the harvest ends the party gathers and walks to the edge, each harvester holding scorch-fruit, and the ground at the exit is clear.\", \"One harvester fills its pack early, stops picking and wanders near the scar until the party leaves together.\"], \"reject\": [\"A harvester picks past what it can carry, drops the overflow, and a pile of scorch-fruit is left at the exit.\", \"The party walks off with empty packs while the pick jobs show a harvest.\", \"The party walks off carrying fruit picked from an old burn by the exit, having never worked its own scar.\"], \"lazy\": \"A harvester picks past what it can carry, drops the overflow, and a pile of scorch-fruit is left at the exit.\", \"range\": {\"varies\": \"Packs filled early and at the end of the duty; a harvester that picked nothing; exits on either side of the map.\", \"left_out\": \"The carry limit's value (fireRiteCarryPerPawn, tuning); what the Tribes do with the fruit off the map.\"}, \"sees\": {\"instrument\": \"State read of each harvester's carried scorch-fruit at the end of the harvest duty and as it leaves, how it left (walked off the edge or despawned), and scorch-fruit on the ground near the exit after.\", \"start\": \"The mod's quiet range on a Pyrelands home map, a bay of dry grass inside a firebreak ring, no fire on the map (asserted); a forced rite whose scar holds more scorch-fruit than the party can carry.\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"The pick jobs and the inventories are read apart: a party whose packs are empty while its pick jobs show harvests fails; rules out a carried count taken from the pick jobs.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"rite-lord\", \"harvest-duty\"], \"live_only\": true, \"experience\": \"The player sees the rite party, its harvest done, walk off the map edge carrying the scorch-fruit it picked, leaving none dropped behind.\"}",
+  "leaf:rite_party_arrives": "{\"id\": \"rite_party_arrives\", \"says\": \"The player watching a Pyrelands map when a scheduled burn front comes sees a small file of Deep Desert Tribes walk in off the sand under a letter naming them, stop, and the grass catch where they stand; the line then walks on like any front.\", \"meant\": {\"intent\": \"The Tribes come for their fire rite: the fire must visibly start from them, or they read as tourists at someone else's fire, or as raiders.\", \"source\": \"OWNER:1793895903357725756 (root); OWNER:1793908890260302861 (flagship: the rite party)\", \"figurative\": [{\"word\": \"off the sand\", \"stands_for\": \"arriving on foot from the map edge, as vanilla arrivals do\", \"accept\": \"The party enters at the edge nearest the front's side and walks across open ground.\"}, {\"word\": \"where they stand\", \"stands_for\": \"the first lit cells lie close to the party and are lit by one of its harvesters\", \"accept\": \"The lead harvester halts short of the tall grass and the first flames rise beside it.\"}]}, \"accept\": [\"A small party walks in from the east edge, halts on the grass, and the first flames rise among them as the letter names the Deep Desert Tribes.\", \"The party is still walking when its travel time runs out; it stops where it is and the grass catches there, away from the front's scheduled spot.\"], \"reject\": [\"The front lights at its own scheduled cell and the party merely walks to it.\", \"The letter naming the Tribes arrives and the grass catches, but no party ever walks in.\", \"A file of armed Tribes walks in, the grass catches beside them, and the letter reads as a raid on the colony.\"], \"lazy\": \"The front lights at its own scheduled cell and the party merely walks to it.\", \"range\": {\"varies\": \"Party sizes from the group maker's smallest to largest; arrival by reaching the spot and by the travel timeout; grass and thornvine under the line; day and night arrivals.\", \"left_out\": \"How often a front comes as a rite (fireRiteFraction, tuning, advisory); a map with no Tribes faction (no rite by design); the visit (visit_picks_and_leaves).\"}, \"sees\": {\"instrument\": \"State read through the rite force hook (check C_rite_force_hook): the letter's text and faction, the party's lord toil, the first lit cells against the lead harvester's cell and the front's scheduled cell, the fire's instigator; one play-zoom capture for the judge on the reads-as question.\", \"start\": \"The mod's quiet range on a Pyrelands home map, a bay of dry grass inside a firebreak ring, no fire on the map (asserted); the next front forced as a rite through the hook.\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"The next front sent with the rite switch off lights at its scheduled cell with no party; the rite's first lit cells must lie by the lead harvester and away from that cell, which rules out a party that merely walks to the front's own spot.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"rite-lord\", \"fire-clock\", \"letters\"], \"live_only\": true, \"experience\": \"The player watching a Pyrelands map when a scheduled burn front comes sees a small file of Deep Desert Tribes walk in off the sand under a letter naming them, stop, and the grass catch where they stand; the line then walks on like any front.\"}",
+  "leaf:switches_each_stop_their_feature": "{\"id\": \"switches_each_stop_their_feature\", \"says\": \"The player who turns off the rite, the visit or the fruit defence in Mod Settings sees that feature, and only that feature, stop; with all of them off the Pyrelands map plays as an ordinary one.\", \"meant\": {\"intent\": \"Superb Mod Settings is a standing ruling: each major feature has its switch, defaults are shipped behaviour, and a switch never leaves a stray pawn or lord behind.\", \"source\": \"design/RimMandrake/standing_rulings.md §Every mod ships superb Mod Settings; design/validation_walks/RimUtinni/PyrelandsMechanics.md (must be true)\", \"figurative\": [{\"word\": \"ordinary\", \"stands_for\": \"fronts still burn on the fire clock with no Tribes party, visit or defence\", \"accept\": \"Fronts still cross the map on schedule and no Tribes pawn ever walks in.\"}]}, \"accept\": [\"With the visit off, a rite still comes and its party still defends its scar.\", \"Turning the rite off while a party is on the map lets that party finish and leave, and no new rite comes.\"], \"reject\": [\"Turning the rite off also stops the visit.\", \"Turning the rite off mid-rite leaves the party standing idle on the map with no lord.\", \"The switches exist but the defaults differ from the behaviour the mod ships.\"], \"lazy\": \"The switches exist but the defaults differ from the behaviour the mod ships.\", \"range\": {\"varies\": \"Each switch alone off, all off, and a switch turned off while a party is on the map.\", \"left_out\": \"Tuning values (advisory); the arson switch, which goes with the arson tally (no_arson_tally).\"}, \"sees\": {\"instrument\": \"State read of defaults against shipped behaviour, then for each switch off: rites, visits and defence messages sent through the hook and the incident worker, and every Tribes pawn and lord left on the map.\", \"start\": \"The mod's quiet range on a Pyrelands home map, a bay of dry grass inside a firebreak ring, no fire on the map (asserted); Mod Settings at shipped defaults (asserted).\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"Each feature's positive run with its switch on, in the same session; rules out a feature that never fires at all, switch or not.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"settings\", \"rite-lord\"], \"live_only\": true, \"experience\": \"The player who turns off the rite, the visit or the fruit defence in Mod Settings sees that feature, and only that feature, stop; with all of them off the Pyrelands map plays as an ordinary one.\"}",
+  "leaf:visit_picks_and_leaves": "{\"id\": \"visit_picks_and_leaves\", \"says\": \"The player, with a lot of fire already standing on a Pyrelands map, sees a peaceful Tribes group walk in to the burn, pick scorch-fruit in the black around it without stepping into a burning cell, and walk off carrying it.\", \"meant\": {\"intent\": \"The visit is the Tribes reaping a fire they did not light; a group that walks to the fire and leaves with nothing reads as pointless visitors.\", \"source\": \"OWNER:1793898838472369653 (\\\"Pick and carry off\\\"); OWNER:1793895903357725756\", \"figurative\": [{\"word\": \"a lot of fire\", \"stands_for\": \"enough fire standing on the home map to call the visit, a threshold tuned in Mod Settings\", \"accept\": \"A wide grass fire started by lightning and still burning calls a visit.\"}]}, \"accept\": [\"A lightning fire has burned across the south meadow; a Tribes group walks in, works the ash behind the flames and leaves with packs of scorch-fruit.\", \"The fire is nearly out when the group arrives; it picks across the whole burned ground and leaves.\"], \"reject\": [\"The group walks to the fire's centre and leaves with nothing.\", \"The group picks a single scorch-fruit at the edge of the burn and leaves at once.\", \"The group picks scorch-fruit from an old burn across the map, far from the standing fire.\"], \"lazy\": \"The group picks a single scorch-fruit at the edge of the burn and leaves at once.\", \"range\": {\"varies\": \"Fires lit by lightning, by colonists and by a rite; a group arriving while the fire burns and as it dies; burned ground small and large.\", \"left_out\": \"How much fire calls a visit (flameHarvestMinFires, tuning); a hostile Tribes faction (no visit by design).\"}, \"sees\": {\"instrument\": \"State read of the group's picks and their cells against the fire grid and the burned ground around its destination, each harvester's cell each game hour, and carried scorch-fruit as each leaves.\", \"start\": \"The mod's quiet range on a Pyrelands home map, a bay of dry grass inside a firebreak ring, no fire on the map (asserted); the visit's threshold of fires lit on scorch-fruit grass by the scene (asserted), no other burned ground except the control's.\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"An old burn with scorch-fruit outside the visit's burned ground stays unpicked; rules out a group that picks any scorch-fruit on the map.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"scar\", \"harvest-duty\", \"letters\"], \"live_only\": true, \"experience\": \"The player, with a lot of fire already standing on a Pyrelands map, sees a peaceful Tribes group walk in to the burn, pick scorch-fruit in the black around it without stepping into a burning cell, and walk off carrying it.\"}",
+  "leaf:walk_tribes_season": "{\"id\": \"walk_tribes_season\", \"says\": \"On a prepared Pyrelands colony with every 0.1.0 mechanic on, the player lives a rite from arrival to exit with a colonist warned off its scar, a visit to a standing fire, and colony fires that draw nothing; after a mid-way reload and a second order of the main actions, the party, its scar and its carried fruit hold as saved and the rite ends the same way.\", \"meant\": {\"intent\": \"The whole bar: the mod complete across its cycle, holding its state through a reload and its outcome through another order of the main actions.\", \"source\": \"OWNER:1793895903357725756; design/validation_walks/RimUtinni/PyrelandsMechanics.md (validated, OWNER:1793908893473496687)\", \"figurative\": [{\"word\": \"ends the same way\", \"stands_for\": \"the party leaves with fruit and the faction's goodwill and relation are as before, whatever the order\", \"accept\": \"In the second order the colonist picks before the party arrives and is warned once the scar is theirs; the party still leaves with fruit.\"}]}, \"accept\": [\"A rite arrives, a colonist is warned off, the game is saved and reloaded mid-harvest, and the party walks off with its fruit as if nothing happened.\", \"In the second order a colonist picks in the burn before the party comes, then the rite lights; the warning comes only once the scar is theirs, and the rite ends the same.\"], \"reject\": [\"A reload compared with itself, so nothing saved is ever tested.\", \"After the reload the party stands idle with no lord, or drops its fruit and never leaves.\", \"The second order changes the outcome: the early pick turns the Tribes hostile.\"], \"lazy\": \"A reload compared with itself, so nothing saved is ever tested.\", \"range\": {\"varies\": \"Script: force a rite, send a colonist to pick in the scar, save mid-harvest, reload and compare; a visit to a standing fire; colony fires lit; then, from one checkpoint, the rite repeated in a second order with the colonist picking before the party comes; a switch turned off under a rite.\", \"left_out\": \"Season-long play (play testing, not acceptance); the rite's roll, decided offline (check C_rite_roll).\"}, \"sees\": {\"instrument\": \"State digest of the party, its lord toil, scar cells, carried fruit, goodwill and relation before the save and after the reload; the outcome of both orders compared; the log for lines naming this mod.\", \"start\": \"Prepared colony on the mod's quiet range with every 0.1.0 mechanic on; a forced rite mid-harvest and a colonist warned before the save; reload mid-way.\", \"on\": \"Every PyrelandsMechanics 0.1.0 feature on at shipped defaults (rite, visit, fruit defence), all five DLC, the mod's small_list.json with RM Pyrelands and UtinniPatches; the Deep Desert Tribes present and not hostile (asserted); no hand-set goodwill, frozen pawn or forced relation unless the scene's start names it.\", \"control\": \"The two orders from one checkpoint: a difference names the order as the cause; a save made before the party arrived is refused as the reload source; rules out a reload compared with itself.\", \"reset\": \"The quiet range save is loaded again after the scene; any Mod Setting the scene changed is put back.\", \"live_only_why\": \"The reading needs a ticking Pyrelands map: the rite and visit are LordJobs whose toils, paths and fire spread advance only in the running game, and no offline harness runs a LordJob or the RM Pyrelands fire grid.\"}, \"touches\": [\"rite-lord\", \"scar\", \"tribes-goodwill\", \"fire-clock\", \"settings\"], \"live_only\": true, \"whole\": true, \"experience\": \"On a prepared Pyrelands colony with every 0.1.0 mechanic on, the player lives a rite from arrival to exit with a colonist warned off its scar, a visit to a standing fire, and colony fires that draw nothing; after a mid-way reload and a second order of the main actions, the party, its scar and its carried fruit hold as saved and the rite ends the same way.\"}",
+  "record:scope": "[{\"id\": \"s_tribes_are_fire_farmers\", \"speaker\": \"agent\", \"source\": [\"design/Jawa/worldbuilding/biomes/the_pyrelands.md:175\"], \"text\": \"Canon (owner-ratified sheet, wording superseded by R14): the Deep Desert Tribes work the fire; the flame harvest is controlled burns on their schedule with the burn-line walked for scorch-fruit; an unplanned burn is answered by arson-justice, short furious raids. The sheet's 'fire-farmers' is struck by R14.\"}, {\"id\": \"s_pyre_burns_without_them\", \"speaker\": \"agent\", \"source\": [\"src/RimUtinni/PyrelandsMechanics/About/About.xml\"], \"text\": \"Ruling recorded in About.xml: 'they are FIRE HARVESTERS, and they are the Deep Tribes ... the Pyre burns with or without them' -> the rite is a fraction of the fire clock, never all of it.\"}, {\"id\": \"s_tribes_light_fires_primitively\", \"speaker\": \"agent\", \"source\": [\"ITEM:TECHPRINT_FACTION_GATING_1\", \"infrastructure/state/ledger/events/OWNER.jsonl\"], \"text\": \"Owner note 2026-09-26 (no tsn on that event, so not citable as OWNER:): the Deep Tribes do light fires in the Pyrelands, just not with flamethrowers or industrial firebombs. The rite's torch-lighting fits this.\"}, {\"id\": \"s_franchise_split\", \"speaker\": \"agent\", \"source\": [\"ITEM:PYRELANDS_RM_MOD_BUILD_1\", \"src/RimUtinni/PyrelandsMechanics/About/About.xml\"], \"text\": \"PYRELANDS_RM_MOD_BUILD_1 §6 moved the franchise-free burn-line, arson tally, fire-hawk and furnace-beast to mandrake.rm.pyrelands; this mod keeps only what names the Deep Desert Tribes (a campaign faction).\"}, {\"id\": \"s_r14_harvesters_not_farmers\", \"text\": \"Freeze ruling R14: no fire-farmers as a distinct people; the owner: 'They are not \\\"farmers,\\\" I have never liked that term.' They are FIRE HARVESTERS, the Deep Tribes, coming periodically for their sacred fire rites and to reap the bounty, then returning to the deep desert; the Pyre burns with or without them.\", \"source\": \"design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:313\"}]",
+  "rest:inv_arson_justice_raid": "{\"capability\": \"inv_arson_justice_raid\", \"by\": [\"sc_no_arson_tally\", \"no_arson_tally\"], \"why\": \"removed by his word; its check is that RUT_FireRaid and the tally are gone and colony fires draw nothing\"}",
+  "rest:inv_flame_harvest_visit": "{\"capability\": \"inv_flame_harvest_visit\", \"by\": [\"sc_visit_picks\", \"visit_picks_and_leaves\"], \"why\": \"the visit shares the rite's Tribes, letters and fruit defence; alone it adds one new capability, below the three a second showcase needs, so its own scene checks it\"}",
+  "rest:inv_mod_settings": "{\"capability\": \"inv_mod_settings\", \"by\": [\"sc_settings_switches\", \"switches_each_stop_their_feature\"], \"why\": \"switches are checked by flipping each one; no showcase is built round a menu\"}",
+  "rest:inv_thornvine_edible": "{\"capability\": \"inv_thornvine_edible\", \"by\": [\"sc_thornvine_tier\"], \"why\": \"a one-line patch owed a move to the franchise-free tier; a load without this mod checks it\"}",
+  "scene:sc_attack_raid_source": "{\"id\": \"sc_attack_raid_source\", \"kind\": \"acceptance\", \"requirement\": [\"attack_brings_raids\"], \"staged_by\": \"script\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"restore\": \"reload the checkpoint save, so the forecast leaves no count behind; then the restore of sc_attack_raids\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::scene_attack_raid_source\", \"hold\": \"immediate\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)\", \"a forced rite under way; a checkpoint save; the colony old enough for the Tribes' own earliest raid day (asserted); the random source seeded\"], \"action\": \"read the incident queue (each def and faction), the storyteller's own forecast of the following days, and the raid worker's answer to 'can the Tribes be the source' for each forecast raid; order a drafted colonist to shoot a harvester who is not defending fruit; read all three again; fire nothing and stage no raid\", \"expect\": \"before the attack the raid worker refuses the Tribes; after it the worker accepts the Tribes for the first forecast raid and for each later one; a queued raid counts only when its own faction reads as the Tribes; no queued incident is of this mod's defs\", \"control\": {\"case\": \"the same forecast read with no attack made, and the same read for a faction that stays not hostile\", \"expect\": \"the Tribes are refused, and the other faction is refused in both reads\", \"rules_out\": \"a worker that accepts every faction, or a raid from another faction counted as theirs\"}, \"cheaper_why\": \"reads of game state only; a forecast with no raid in it is UNMEASURED; the raid that follows is vanilla's, raid tests are paused, and no tick of play is needed\", \"split_from\": \"sc_attack_raids\", \"restored_by\": \"RIMMANDRAKE_RESTORE_FIVE_BAR_CLAIMS_THE_NIGHT_SHRINK_TOOK_OUT\"}",
+  "scene:sc_attack_raids": "{\"id\": \"sc_attack_raids\", \"kind\": \"acceptance\", \"requirement\": [\"attack_brings_raids\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::attack_raids\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)\", \"a forced rite under way, its scar recorded\"], \"action\": \"order a drafted colonist to shoot a harvester who is not defending fruit; read the relation and the goodwill within 250 ticks\", \"expect\": \"the Tribes relation goes hostile on the attack\", \"control\": {\"case\": \"a colonist fighting back during the fruit defence (sc_fruit_defence's second run)\", \"expect\": \"relation stays not hostile and goodwill unchanged\", \"rules_out\": \"every fight with the party reading as an open attack\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\", \"cheaper_why\": \"the raid that follows is vanilla faction hostility and nothing in this mod adds to it, so no raid is staged or awaited; the relation is the mod's part\", \"shrunk\": \"RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24\"}",
+  "scene:sc_defence_reach": "{\"id\": \"sc_defence_reach\", \"kind\": \"acceptance\", \"requirement\": [\"fruit_defence_their_scar_only\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::defence_reach\", \"entry_point_item\": \"TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"colony vitals and pending incidents recorded\", \"a forced rite under way, its scar recorded\", \"an older scar outside the party's scar holding ripe scorch-fruit, within the party's path reach (asserted)\"], \"action\": \"order a colonist to pick in the older scar\", \"expect\": \"no message and no attack\", \"control\": {\"case\": \"the same colonist picking inside the party's scar\", \"expect\": \"the warning message arrives\", \"rules_out\": \"silence because no harvester could reach the colonist at all\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\"}",
+  "scene:sc_fruit_defence": "{\"id\": \"sc_fruit_defence\", \"kind\": \"acceptance\", \"requirement\": [\"fruit_defence_warns_then_drives\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::fruit_defence\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)\", \"a forced rite under way, its scar recorded\", \"one colonist able to harvest (asserted)\"], \"action\": \"order the colonist to harvest scorch-fruit inside the scar and keep picking past the warning; then order the colonist out of the scar\", \"expect\": \"a message naming the Tribes, then a harvester walks to the colonist; picking on, nearby harvesters attack only that colonist; they stop and go back to the fruit once the colonist leaves the scar; goodwill before equals after\", \"control\": {\"case\": \"the colonist stops picking at the warning and walks out\", \"expect\": \"no attack follows\", \"rules_out\": \"a faction-wide hostility flip, which would also attack a colonist who complied\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"owner_review\", \"cheaper_why\": \"the warning and the lord's behaviour are live; no day passes\", \"shrunk\": \"RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24\"}",
+  "scene:sc_fruit_fightback": "{\"id\": \"sc_fruit_fightback\", \"kind\": \"acceptance\", \"requirement\": [\"fruit_defence_warns_then_drives\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::scene_fruit_fightback\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)\", \"a forced rite under way, its scar recorded\", \"one colonist able to fight, under attack for picking (asserted)\"], \"action\": \"order the colonist to fight back for one exchange of blows; read goodwill, relation and the incident queue at once\", \"expect\": \"goodwill and relation unchanged and no Tribes incident queued\", \"control\": {\"case\": \"a drafted colonist shoots a harvester who is not defending fruit (sc_attack_raids)\", \"expect\": \"the relation goes hostile\", \"rules_out\": \"a relation that never moves\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\", \"cheaper_why\": \"the queue and the goodwill are read right after the act that could change them; three days of waiting only lets other things queue\", \"shrunk\": \"RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24\", \"split_from\": \"sc_fruit_defence\"}",
+  "scene:sc_no_animal_blame": "{\"id\": \"sc_no_animal_blame\", \"kind\": \"acceptance\", \"requirement\": [\"no_animal_blame\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::no_animal_blame\", \"entry_point_item\": \"TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"colony vitals and pending incidents recorded\", \"a forced rite under way, its scar recorded\", \"a tame fire-hawk and a tame furnace-beast on the map\"], \"action\": \"the fire-hawk drops a twig inside the scar and the furnace-beast beds down there\", \"expect\": \"no message, attack or goodwill change\", \"control\": {\"case\": \"a colonist picking scorch-fruit in the same scar\", \"expect\": \"the warning message arrives\", \"rules_out\": \"a defence that never fires, so animal silence would prove nothing\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\"}",
+  "scene:sc_no_arson_tally": "{\"id\": \"sc_no_arson_tally\", \"kind\": \"acceptance\", \"requirement\": [\"no_arson_tally\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::no_arson_tally\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)\", \"the arson count removed (RUT_FireRaid and the tally absent: an offline read of the loaded defs and the settings fields)\"], \"action\": \"colonists light three grass fires; a tame fire-hawk drops one twig; run until each fire is out (at most 5,000 ticks); read goodwill, letters and the incident queue\", \"expect\": \"goodwill unchanged; no Tribes letter or incident in the queue\", \"control\": {\"case\": \"an open attack on a Tribes harvester in the same window\", \"expect\": \"goodwill drops and relation goes hostile\", \"rules_out\": \"a goodwill reader that never moves\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\", \"cheaper_why\": \"a tally would move on each fire; three days add only other incidents\", \"shrunk\": \"RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24\"}",
+  "scene:sc_rite_harvest_route": "{\"id\": \"sc_rite_harvest_route\", \"kind\": \"acceptance\", \"requirement\": [\"rite_harvests_behind_front\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::rite_harvest_route\", \"entry_point_item\": \"TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"colony vitals and pending incidents recorded\", \"ripe scorch-fruit standing in the fresh scar and, as bait, one ripe plant on an unburned cell beside the front (asserted)\"], \"action\": \"force a rite; read every harvester's cell each game hour against the fire grid, and every pick's cell\", \"expect\": \"no harvester ever stands on a burning cell; every pick is in the scar within FireRiteHarvestRadius; zero burn injuries\", \"control\": {\"case\": \"the bait plant on unburned ground beside the front\", \"expect\": \"it is never picked\", \"rules_out\": \"a duty that picks any scorch-fruit near the origin, scar or not\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\"}",
+  "scene:sc_rite_own_roll": "{\"id\": \"sc_rite_own_roll\", \"kind\": \"acceptance\", \"requirement\": [\"walk_tribes_season\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::scene_rite_own_roll\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"start\": [\"offline: the rite roll's own function, the shipped fireRiteFraction, a seeded random source\"], \"action\": \"call the roll over a fixed list of fire-clock fronts\", \"expect\": \"some fronts bring a rite and some do not; the fraction setting at zero brings none\", \"control\": {\"case\": \"the same list with the fraction at zero\", \"expect\": \"no rite\", \"rules_out\": \"a roll that ignores the setting\"}, \"restore\": \"nothing: offline\", \"hold\": \"immediate\", \"cheaper_why\": \"an offline call of the roll replaces waiting on his full list for a rite to come by itself\", \"shrunk\": \"RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24\", \"split_from\": \"sc_walk_tribes_season\"}",
+  "scene:sc_rite_party": "{\"id\": \"sc_rite_party\", \"kind\": \"acceptance\", \"requirement\": [\"rite_party_arrives\", \"rite_leaves_with_fruit\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::rite_party\", \"entry_point_item\": \"TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"colony vitals and pending incidents recorded\", \"rite switch on\"], \"action\": \"force the next scheduled front through the rite force hook (check C_rite_force_hook) and watch until the party leaves\", \"expect\": \"a party within group min-max walks in with a letter naming the Tribes; the first lit cells are within a few cells of the lead harvester; after the harvest hours each pawn walks off carrying 1 to fireRiteCarryPerPawn scorch-fruit; none dropped at the exit\", \"control\": {\"case\": \"the same front with the rite switch off\", \"expect\": \"the plain front lights at its scheduled cell and no party or letter comes\", \"rules_out\": \"a vanilla visitor group or a test spawn passing for the rite: only the rite path lights the line at the party\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\"}",
+  "scene:sc_rite_second_order": "{\"id\": \"sc_rite_second_order\", \"kind\": \"acceptance\", \"requirement\": [\"walk_tribes_season\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::scene_rite_second_order\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)\", \"a colonist already picking in the burned ground (asserted)\"], \"action\": \"force the rite so that it arrives while the colonist is in the scar; watch to the warning (at most 5,000 ticks)\", \"expect\": \"the colonist is warned and the party goes on with its harvest\", \"control\": {\"case\": \"the same rite with the colonist outside the scar\", \"expect\": \"no warning\", \"rules_out\": \"a warning sent with every rite\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\", \"cheaper_why\": \"one forced rite and one colonist\", \"shrunk\": \"RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24\", \"split_from\": \"sc_walk_tribes_season\"}",
+  "scene:sc_rite_switch_off_cleans": "{\"id\": \"sc_rite_switch_off_cleans\", \"kind\": \"acceptance\", \"requirement\": [\"walk_tribes_season\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::scene_rite_switch_off_cleans\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)\", \"a forced rite under way (asserted)\"], \"action\": \"switch the rite and the visit off; run 2,500 ticks; switch them on again\", \"expect\": \"no Tribes pawn or lord of the mod is left behind, and a rite can be forced again\", \"control\": {\"case\": \"the same 2,500 ticks with the switches on\", \"expect\": \"the party is still there\", \"rules_out\": \"a party that left on its own\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\", \"cheaper_why\": \"one rite and one switch; sc_settings_switches reads the other switches\", \"shrunk\": \"RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24\", \"split_from\": \"sc_walk_tribes_season\"}",
+  "scene:sc_settings_switches": "{\"id\": \"sc_settings_switches\", \"kind\": \"acceptance\", \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::settings_switches\", \"entry_point_item\": \"TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"colony vitals and pending incidents recorded\"], \"action\": \"flip each switch off in turn, force the front, fire the visit, pick in a scar\", \"expect\": \"for each switch off alone, only its feature is absent (no party, no group or no warning) and the other two still run; all off, no Tribes pawn or lord is on the map; every default reads back as the shipped behaviour\", \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\", \"requirement\": [\"switches_each_stop_their_feature\"], \"control\": {\"case\": \"the same three features run with every switch on, in the same session\", \"expect\": \"the rite party arrives, the visit group arrives and the warning is sent\", \"rules_out\": \"a feature that never fires at all, switch or not, read as a switch that works\"}}",
+  "scene:sc_thornvine_tier": "{\"id\": \"sc_thornvine_tier\", \"kind\": \"exploration\", \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::thornvine_tier\", \"entry_point_item\": \"TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE\", \"question\": \"after the thornvine nutrition patch moves to mandrake.rm.pyrelands, does a furnace-beast still eat thornvine on a load without this mod, and does this mod ship no thornvine patch\", \"start\": [\"a load with RM Pyrelands and without this mod; a furnace-beast beside a thornvine patch\"], \"action\": \"let the beast's thermal cycle run\", \"expect\": \"the beast ingests thornvine; Plant_Thornvine reads Nutrition 0.25\", \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\"}",
+  "scene:sc_visit_picks": "{\"id\": \"sc_visit_picks\", \"kind\": \"acceptance\", \"requirement\": [\"visit_picks_and_leaves\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::visit_picks\", \"entry_point_item\": \"TRIBES_RITE_SCENES_BUILD_FORCE_THE_FIRE\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"colony vitals and pending incidents recorded\", \"flameHarvestMinFires fires standing on burnable grass (asserted)\", \"ripe scorch-fruit in the burned ground around the fire\"], \"action\": \"fire RUT_FlameHarvest and watch until the group leaves\", \"expect\": \"the group walks to the burn, picks scorch-fruit only in burned cells, never on a burning one, and walks off carrying it\", \"control\": {\"case\": \"one fire fewer than flameHarvestMinFires\", \"expect\": \"the incident refuses: no group comes\", \"rules_out\": \"a visit that fires regardless of standing fire; and the old walk-to-centre-and-leave behaviour, which picks nothing\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\"}",
+  "scene:sc_walk_scar_warning": "{\"id\": \"sc_walk_scar_warning\", \"kind\": \"acceptance\", \"requirement\": [\"walk_tribes_season\"], \"staged_by\": \"script\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::scene_walk_scar_warning\", \"hold\": \"immediate\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)\", \"a rite forced by the rite force hook (check C_rite_force_hook), its party picking and its scar recorded; one colonist outside the scar (asserted)\"], \"action\": \"order the colonist to pick scorch-fruit in the scar; at the warning order the colonist out (at most 2,500 ticks)\", \"expect\": \"a message that names the Tribes comes while the colonist picks in the scar; the party goes on with its harvest\", \"control\": {\"case\": \"the colonist is ordered to pick burned ground outside the scar\", \"expect\": \"no warning\", \"rules_out\": \"a warning sent with every rite\"}, \"cheaper_why\": \"one forced rite, one colonist and one order; sc_fruit_defence decides the attack that follows a colonist who stays\", \"split_from\": \"sc_walk_tribes_season\", \"restored_by\": \"RIMMANDRAKE_RESTORE_FIVE_BAR_CLAIMS_THE_NIGHT_SHRINK_TOOK_OUT\"}",
+  "scene:sc_walk_tribes_season": "{\"id\": \"sc_walk_tribes_season\", \"kind\": \"acceptance\", \"requirement\": [\"walk_tribes_season\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimUtinni/PyrelandsMechanics/validation.py::walk_tribes_season\", \"entry_point_item\": \"RIMMANDRAKE_SCRIPT_TRIBES_RITE_SMALL_SCENES_NOT_A_SEASON\", \"start\": [\"Pyrelands home map, burn line and fire clock running (asserted)\", \"Deep Desert Tribes present, not hostile, goodwill recorded (asserted)\", \"small list: every DLC, RM Pyrelands, UtinniPatches and this mod; incident queue emptied; needs and wild animals held still (asserted)\", \"a rite forced by the rite force hook (check C_rite_force_hook), its party picking (asserted)\"], \"action\": \"read the digest (lord toil, party pawns, scar cells, carried counts, goodwill); save; run 60 ticks; reload; read it again; then run until the party leaves (at most 15,000 ticks)\", \"expect\": \"the digest after the reload equals the saved one; the party then walks off with its fruit; no Tribes pawn or lord is left; no log line names this mod\", \"control\": {\"case\": \"the reload compared against a save made before the party arrived\", \"expect\": \"the digests differ, so the comparison can see a change\", \"rules_out\": \"a digest that reads equal whatever the state\"}, \"restore\": \"despawn every Tribes pawn and lord the scene brought, extinguish fire, restore terrain, plants, filth and things on the pads from the snapshot recorded at scene-begin, put goodwill, relation and every poked setting back to its prior value\", \"hold\": \"immediate\", \"cheaper_why\": \"only a real reload of a live lord decides it; the season, the full list and the waiting add other mods' incidents, not evidence about the lord\", \"shrunk\": \"RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24\"}",
+  "sheet:": "# Pyrelands Mechanics: the Deep Desert Tribes come to harvest the fire",
+  "sheet:delegated": "## delegated - Raid-back is vanilla faction hostility; nothing extra is built. You can undo it - A colonist fighting back during the drive-off is self-defence: no war, no raids. You can undo it - The warning is a message naming the Tribes plus a harvester walking to the picker; only the picker is attacked, only until it leaves the scar. You can undo it - The visit defends the burned ground it is harvesting, the same reach as the rite. You can undo it - The visit, the arson removal, the switches and the thornvine patch are checked by their own scenes rather than a second showcase: none adds enough new ground - The bridge call that sends a rite on demand is a check (C_rite_force_hook), not a bar: no player sees it",
+  "sheet:does": "## does - [leaf:rite_party_arrives] Now and then a scheduled burn arrives with a small Tribes party walking in off the sand, and the grass catches where they stand. OWNER:1793895903357725756 - [leaf:rite_harvests_behind_front] The party picks scorch-fruit in the black behind the front and never steps into the flames - [leaf:rite_leaves_with_fruit] The party walks off the map carrying what it picked, none dropped at the exit - [leaf:visit_picks_and_leaves] With a lot of fire standing, a peaceful Tribes group walks in, picks in the black and carries it off. OWNER:1793898838472369653, owed - [leaf:fruit_defence_warns_then_drives] A colonist picking in their scar is warned, then attacked until it leaves; no goodwill lost, no raid, fighting back included. OWNER:1793895903357725756, owed - [leaf:fruit_defence_their_scar_only] Only the scar the party is harvesting is defended. OWNER:1793898835366988441 - [leaf:attack_brings_raids] Attacking them openly turns them hostile and they raid you, maybe again later: vanilla hostility - [leaf:no_arson_tally] No count of your colony's fires: no raid, goodwill loss or warning for them. OWNER:1793895903357725756, owed removal - [leaf:no_animal_blame] Nothing an animal does counts against you. OWNER:1793895903357725756 - [leaf:switches_each_stop_their_feature] Rite, visit and fruit defence each switch off alone; all off, the map plays as an ordinary Pyrelands map - [leaf:walk_tribes_season] The whole bar: a rite with a colonist warned off, a visit, colony fires that draw nothing; a reload mid-way and a second order give the same ending",
+  "sheet:does not": "## does not - [advisory] How often a rite comes, how much fire calls a visit, party size, harvest hours and carry per pawn are playtest tuning - [floor:worldgen] No worldgen of any kind - [floor:multiplayer] No multiplayer support",
+  "sheet:his words": "## his words - 2026-11-05, on the root paragraph: \"If you try to pick the scorchfruit during one of their events, they issue warnings, then attack to drive you away (not a full blown raid, just defense of the fruit). Actually just remove the count thing... that's a mechanic we don't even need. They can't see you all the time. And never do they react to an animal doing something to blame the player. Attacking them overtly makes them raid you back of course, and they may continue to do so later.\" - 2026-11-05, by card, which scorch-fruit is theirs: \"Their scar, no goodwill\" - 2026-11-05, by card, the visit at the fire: \"Pick and carry off\" - 2026-11-05, by card, the face of the Tribes: \"The rite party\" - 2026-11-05, by card, the north star: \"Yes, validate\"",
+  "sheet:open": "## open",
+  "sheet:pruning": "## pruning - rite_party_arrives: his root, a small Tribes party walks in and the line catches where they stand, OWNER:1793895903357725756 - rite_harvests_behind_front: his root, they work the black behind the front without stepping into the flames - rite_leaves_with_fruit: his root, they leave carrying what they took - visit_picks_and_leaves: his card, pick and carry off, OWNER:1793898838472369653 - fruit_defence_warns_then_drives: his words, warnings then attack to drive you away, not a raid, OWNER:1793895903357725756 - fruit_defence_their_scar_only: his card, their scar, no goodwill, OWNER:1793898835366988441 - attack_brings_raids: his words, attacking them overtly makes them raid you back - no_arson_tally: his words, just remove the count thing - no_animal_blame: his words, never do they react to an animal doing something - switches_each_stop_their_feature: the standing ruling on superb Mod Settings and the north star's must-be-true line - walk_tribes_season: failure mode 1, nothing has run live end to end",
+  "sheet:waived": "## waived",
+  "showcase:rite_party": "{\"id\": \"rite_party\", \"scenes\": [\"sc_rite_party\", \"sc_rite_harvest_route\", \"sc_fruit_defence\"], \"exercises\": [\"inv_fire_rite_party\", \"inv_fire_rite_lord\", \"inv_rite_harvest_duty\", \"inv_tribes_lookup\", \"inv_letters_text\", \"inv_fruit_defence\"], \"source\": [\"OWNER:1793908890260302861\"], \"decision\": \"d_flagship_rite_party\"}",
+  "tree:rest": "{\"schema_version\": 1, \"subject\": \"PyrelandsMechanics\", \"kind\": \"mod\", \"authored_by\": \"concept\", \"root_ref\": \"design/validation_walks/RimUtinni/PyrelandsMechanics.md#north-star\", \"root_state\": \"VALIDATED\", \"root_hash\": \"3203d10e48d2b19888d290ee35b4873872c593f408f3c4f5efd32745bbf3ee80\", \"floor\": {\"ref\": \"concept_floor.json\", \"hash\": \"3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137\", \"off\": []}, \"exam_waived\": null, \"waived\": [], \"advisory\": [\"How often a rite comes (fireRiteFraction), how much fire calls a visit (flameHarvestMinFires), party size, harvest hours and carry per pawn are playtest tuning, not a bar\"], \"checks\": [{\"id\": \"C_rite_force_hook\", \"what\": \"A bridge call sends the next front as a rite through PyrelandsFireRiteHook.TrySend whatever fireRiteFraction says, and a read returns lord toil, scar cells, carried scorch-fruit per pawn and goodwill; it refuses with a reason when the rite switch is off or no Tribes faction is present, and never spawns pawns itself.\"}, {\"id\": \"C_rite_roll\", \"what\": \"Offline: over many fire-clock fronts the rite takes about fireRiteFraction of them, and none when the Tribes are hostile, absent or the switch is off (sc_rite_own_roll).\"}, {\"id\": \"C_defs\", \"what\": \"Every shipped def resolves in the running game; after the arson removal DefDatabase holds no RUT_FireRaid and Mod Settings no arson setting.\"}, {\"id\": \"C_thornvine_tier\", \"what\": \"On a load with RM Pyrelands and without this mod, Plant_Thornvine has nutrition and a furnace-beast's thermal cycle can eat it (sc_thornvine_tier).\"}, {\"id\": \"C_log\", \"what\": \"A rite, a visit and a fruit defence run with no red log line naming this mod.\"}], \"meetings\": [{\"thing\": \"rite-lord\", \"members\": [\"rite_party_arrives\", \"rite_harvests_behind_front\", \"rite_leaves_with_fruit\", \"fruit_defence_warns_then_drives\", \"fruit_defence_their_scar_only\", \"attack_brings_raids\", \"no_animal_blame\", \"switches_each_stop_their_feature\", \"walk_tribes_season\", \"R_defence_is_a_duty\"], \"holds_together\": \"argued\", \"why\": \"One LordJob_RUT_FireRite drives arrival, lighting, harvest, defence and exit; each bar reads a different toil or duty of it, and R_defence_is_a_duty keeps the defence a duty inside the lord, so the turned-hostile exit fires only on open attack.\"}, {\"thing\": \"fire-clock\", \"members\": [\"rite_party_arrives\", \"no_arson_tally\", \"walk_tribes_season\"], \"holds_together\": \"argued\", \"why\": \"RM Pyrelands' fire clock offers each front; the rite takes some, colony fires are counted by nothing here after the arson removal, and the walk reads both across a reload.\"}, {\"thing\": \"letters\", \"members\": [\"rite_party_arrives\", \"visit_picks_and_leaves\"], \"holds_together\": \"argued\", \"why\": \"The rite and the visit each send their own keyed letter naming the faction read from the game; neither shares a letter def.\"}, {\"thing\": \"scar\", \"members\": [\"rite_harvests_behind_front\", \"visit_picks_and_leaves\", \"fruit_defence_warns_then_drives\", \"fruit_defence_their_scar_only\", \"no_animal_blame\", \"walk_tribes_season\", \"R_colonist_trigger\"], \"holds_together\": \"argued\", \"why\": \"The scar is one set of cells the rite (or the visit's burned ground) records; harvest, defence reach and animal blame all read that one set, so a cell is theirs for all of them or for none; R_colonist_trigger narrows who triggers it.\"}, {\"thing\": \"harvest-duty\", \"members\": [\"rite_harvests_behind_front\", \"rite_leaves_with_fruit\", \"visit_picks_and_leaves\", \"R_shared_harvest_duty\"], \"holds_together\": \"argued\", \"why\": \"The rite and the visit run the one harvest duty (R_shared_harvest_duty), so the black-only and carry rules hold for both by construction.\"}, {\"thing\": \"tribes-goodwill\", \"members\": [\"fruit_defence_warns_then_drives\", \"attack_brings_raids\", \"no_arson_tally\", \"no_animal_blame\", \"walk_tribes_season\", \"R_colonist_trigger\", \"R_defence_is_a_duty\", \"R_hostility_vanilla\"], \"holds_together\": \"argued\", \"why\": \"Only open attack (vanilla hostility, R_hostility_vanilla) moves goodwill or relation; the defence, colony fires and animals never call a goodwill change (R_defence_is_a_duty, R_colonist_trigger), so the bars read disjoint causes.\"}, {\"thing\": \"settings\", \"members\": [\"fruit_defence_warns_then_drives\", \"switches_each_stop_their_feature\", \"walk_tribes_season\"], \"holds_together\": \"argued\", \"why\": \"Each switch gates only its own feature's entry point (switches_each_stop_their_feature); the defence bar's control uses its own switch, and the walk runs every switch on.\"}], \"rules\": [{\"id\": \"R_colonist_trigger\", \"rule\": \"The fruit defence triggers only on a humanlike colonist of the player's faction doing a harvest or pick-up job on scorch-fruit inside the party's scar; never on a colony-owned thing, so a tame animal never triggers it.\", \"touches\": [\"scar\", \"tribes-goodwill\"]}, {\"id\": \"R_defence_is_a_duty\", \"rule\": \"The defence is a lord duty against the picker alone; it calls no goodwill or relation change, and a colonist fighting back during it does not fire the rite's turned-hostile exit.\", \"touches\": [\"rite-lord\", \"tribes-goodwill\"]}, {\"id\": \"R_hostility_vanilla\", \"rule\": \"Open attack uses vanilla faction hostility and the storyteller's raids; this mod adds no raid incident.\", \"touches\": [\"tribes-goodwill\"]}, {\"id\": \"R_shared_harvest_duty\", \"rule\": \"The visit reuses the rite's harvest duty and exit toils (JobGiver_RUT_HarvestScorchFruit, LordJob_RUT_FireRite) without the lighting toil.\", \"touches\": [\"harvest-duty\"]}, {\"id\": \"R_franchise_split\", \"rule\": \"This mod keeps only what names the Deep Desert Tribes: the thornvine nutrition patch moves to RM Pyrelands with an RM_ name, and the arson tally leaves both tiers.\", \"touches\": [\"franchise-split\"]}], \"whole\": \"walk_tribes_season\"}"
+ },
+ "gaps": [
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "The leaf accepts a party that stops where its travel time ran out and lights the grass there, and says the line then walks on like any front, so staging the timeout case and reading the front advance are fair checks of what a player sees.",
+   "evidence": [
+    "tree.json",
+    "tree.json:22",
+    "record.json:423",
+    "sheet.md:11",
+    "scenes.json:4"
+   ],
+   "gid": "g1",
+   "ids": [
+    "rite_party_arrives",
+    "inv_fire_rite_lord"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "The timeout branch is the one arrival where 'where they stand' and the scheduled cell differ.",
+   "judge_fixed": "sc_rite_party expect now reads ignition at the party's halt (no cell burned before it) and the line advancing as the front. Added sc_rite_timeout_arrival (start: scheduled cell out of reach before the timeout, asserted; expect: lit by the lead harvester away from the scheduled cell; control: rite switch off, plain front at its cell).",
+   "new_since": "first",
+   "observed": "The leaf's range varies 'arrival by reaching the spot and by the travel timeout' and accepts 'it stops where it is and the grass catches there, away from the front's scheduled spot'. The inventory says 'on arrival or timeout light the line at the party's position'. Before the fix, sc_rite_party staged a single arrival of unstated kind, and its expect never read the line advancing 'like any front'. Broken mod that passes: on timeout the line lights at the scheduled cell or not at all.",
+   "owner_said": true,
+   "promise": "Root (owner-approved, OWNER:1793895903357725756): 'a small Tribes party walks in off the sand and the line catches where they stand'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json: extend sc_rite_party expect; add sc_rite_timeout_arrival"
+   },
+   "what": "The rite's arrival by travel timeout is never staged, and no scene read that the lit line walks on as the scheduled front",
+   "where": "scenes.json sc_rite_party; tree.json rite_party_arrives",
+   "would_pass": "A scene whose start asserts the party cannot reach the scheduled cell before the timeout, reading first ignition by the lead harvester away from that cell; both rite scenes read the lit line's front cells advancing across later reads."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "Harvesters picking in the black while fire still burns nearby, and walking away from a front the wind turns back, is exactly the leaf's stated experience, and a scene that cannot fail the named lazy case does not test it.",
+   "evidence": [
+    "tree.json",
+    "tree.json:71",
+    "sheet.md:12",
+    "scenes.json:58"
+   ],
+   "gid": "g2",
+   "ids": [
+    "rite_harvests_behind_front",
+    "inv_rite_harvest_duty"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "'Behind the front' needs a live front at pick time.",
+   "judge_fixed": "sc_rite_harvest_route: start adds a wind turning the front back toward the party (asserted by the fire grid); action times each pick against the standing fire; expect requires picks while burning cells stand next to the scar and nobody on fire while the front turns back.",
+   "new_since": "first",
+   "observed": "The tree's lazy line is 'The party waits at the map edge until every fire is out, then picks, so no path ever comes near the flames'. Before the fix, the scene's expect (no harvester on a burning cell, picks in the scar, zero burn injuries) was met by that party. The range 'Fronts moving with and against the wind' was never staged.",
+   "owner_said": true,
+   "promise": "Root (owner-approved, OWNER:1793895903357725756): 'they work the black behind the front picking scorch-fruit without stepping into the flames'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_rite_harvest_route start, action, expect"
+   },
+   "what": "The harvest route scene could not fail the leaf's lazy case (the party waits until every fire is out) and never staged a front turning back on the party",
+   "where": "scenes.json sc_rite_harvest_route; tree.json rite_harvests_behind_front",
+   "would_pass": "The expect reads at least one pick in the black while burning cells still stand by the scar; the start asserts a wind turning the front back toward the party, and no harvester stands on fire or is burned as it turns."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "Fruit dropped at the exit is the leaf's named lazy case and a visible fault, and the bar asks only that some harvester reach its limit, whatever its value, so it survives renormalization and does not fail a harvester that picked nothing.",
+   "evidence": [
+    "tree.json",
+    "tree.json:115",
+    "sheet.md:13",
+    "record.json:437",
+    "scenes.json:4"
+   ],
+   "gid": "g3",
+   "ids": [
+    "rite_leaves_with_fruit",
+    "inv_rite_harvest_duty"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "An overflow drop can only show when there is overflow.",
+   "judge_fixed": "sc_rite_party: start adds fruit above total carry (asserted); expect reads inventories up to the limit with no '1 to' floor, a harvester at its limit (else UNMEASURED), and no dropped fruit at the exit or in the scar.",
+   "new_since": "first",
+   "observed": "The tree's start is 'a forced rite whose scar holds more scorch-fruit than the party can carry', and its lazy line is 'A harvester picks past what it can carry, drops the overflow'. Before the fix, sc_rite_party asserted no scorch-fruit at all, so the overflow never occurred. Its expect 'each pawn walks off carrying 1 to fireRiteCarryPerPawn' failed the range's 'a harvester that picked nothing'.",
+   "owner_said": true,
+   "promise": "Root (owner-approved, OWNER:1793895903357725756): 'and leave carrying what they took'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_rite_party start and expect"
+   },
+   "what": "The overflow regime of carrying was never staged, and the carried-count expect failed a correct harvester that picked nothing",
+   "where": "scenes.json sc_rite_party start and expect; tree.json rite_leaves_with_fruit",
+   "would_pass": "The start asserts ripe fruit above party size times the carry limit. The expect asserts at least one harvester at its limit (else UNMEASURED), inventories never above the limit, and no dropped scorch-fruit at the exit or in the scar."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "A visit group that walks through burning cells, or wanders off to pick an unrelated old burn instead of the burn it came for, is a visible departure from the leaf's experience.",
+   "evidence": [
+    "tree.json",
+    "tree.json:158",
+    "record.json:383",
+    "sheet.md:14",
+    "scenes.json:84"
+   ],
+   "gid": "g4",
+   "ids": [
+    "visit_picks_and_leaves",
+    "inv_flame_harvest_visit"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "The visit walks into an already-burning fire, and 'burned' alone cannot tell its fire from an old one.",
+   "judge_fixed": "sc_visit_picks: start asserts the fire still burns at arrival and an old burn with fruit in reach; expect reads the letter, picks only around the standing fire, nobody on fire, no burn injury, and the min-fires refusal as a second run; control is the old burn staying unpicked.",
+   "new_since": "first",
+   "observed": "The tree rejects 'The group picks scorch-fruit from an old burn across the map, far from the standing fire', and its control is 'An old burn with scorch-fruit outside the visit's burned ground stays unpicked'. Before the fix, the scene's expect (picks only in burned cells) was met by an old burn, and its control (one fire fewer, refuses) did not rule that out. Only pick cells were read, so pathing through the flames passed, though the leaf says 'without stepping into a burning cell'.",
+   "owner_said": true,
+   "promise": "His card OWNER:1793898838472369653 'Pick and carry off'; root: 'a peaceful Tribes group may also walk in to the burn'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_visit_picks start, action, expect, control"
+   },
+   "what": "The visit scene neither ruled out picking from an old burn nor read that the group keeps out of burning cells as it walks into a standing fire",
+   "where": "scenes.json sc_visit_picks; tree.json visit_picks_and_leaves",
+   "would_pass": "The start asserts an old burn with ripe fruit in path reach, and the control reads it unpicked. Group cells are read hourly against the fire grid while the fire still burns: never on fire, no burn injury."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "Both the leaf and the inventory row say the defence works during a rite or a visit, so a player would notice if the visit half were missing.",
+   "evidence": [
+    "tree.json",
+    "tree.json:202",
+    "record.json",
+    "record.json:120",
+    "sheet.md:15",
+    "scenes.json:111",
+    "scenes.json:197"
+   ],
+   "gid": "g5",
+   "ids": [
+    "fruit_defence_warns_then_drives",
+    "fruit_defence_their_scar_only",
+    "inv_fruit_defence",
+    "inv_flame_harvest_visit"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "His words cover 'one of their events', and the visit is a separate lord.",
+   "judge_fixed": "Added sc_fruit_defence_visit (requirement fruit_defence_warns_then_drives and fruit_defence_their_scar_only): old-burn pick draws nothing; inside pick warned, then driven off; goodwill unchanged; control is a colonist ordered out at the warning and not attacked.",
+   "new_since": "first",
+   "observed": "The leaf says 'in the scar of a Tribes rite or visit', its range varies 'During a rite and during a visit', and its sees says 'A second run uses a visit.' Before the fix, every defence scene started from 'a forced rite under way'. d_visit_defends_its_burn says 'the fruit defence applies during the visit too'. Broken mod that passes: a visit group ignores a colonist picking its fruit.",
+   "owner_said": true,
+   "promise": "Owner OWNER:1793895903357725756: 'If you try to pick the scorchfruit during one of their events, they issue warnings, then attack to drive you away (not a full blown raid, just defense of the fruit).'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json: add sc_fruit_defence_visit"
+   },
+   "what": "The fruit defence was never run during a visit, so neither the warn-then-drive nor the reach of the visit's scar is tested",
+   "where": "scenes.json (no scene); tree.json fruit_defence_warns_then_drives sees",
+   "would_pass": "An acceptance scene with a visit group picking its burned ground: a colonist pick in an old burn outside it draws nothing; an inside pick draws a message naming the Tribes and a harvester walking over before any blow; staying draws an attack on the picker only, ending when it leaves; goodwill unchanged; a colonist who complies is not attacked."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "The leaf promises goodwill stays as it was even when the colonist fights back, and a downed or killed harvester is the fight-back case where vanilla would most visibly break that promise.",
+   "evidence": [
+    "tree.json",
+    "tree.json:202",
+    "exam.json",
+    "exam.json:108",
+    "scenes.json:139"
+   ],
+   "gid": "g6",
+   "ids": [
+    "fruit_defence_warns_then_drives",
+    "inv_fruit_defence"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "A kill takes a different vanilla goodwill path from a blow.",
+   "judge_fixed": "sc_fruit_fightback: the colonist carries a ranged weapon and fights on until a harvester is downed or killed; goodwill, relation and the queue are read after both moments, unchanged.",
+   "new_since": "first",
+   "observed": "The leaf promises 'goodwill stays as it was with no raid after, even when the colonist fights back', and its range lists 'melee and ranged harvesters'. Exam c1 rejects 'the Tribes' goodwill falling by the usual amount for a slain faction member'. Before the fix, the scene's action stopped after one exchange of blows, so no harvester was ever downed or killed.",
+   "owner_said": false,
+   "promise": "Owner card OWNER:1793898835366988441 'Their scar, no goodwill'; leaf: 'goodwill stays as it was with no raid after, even when the colonist fights back'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_fruit_fightback start, action, expect"
+   },
+   "what": "The fight-back scene stopped at one exchange of blows, so a downed or killed harvester (vanilla's goodwill hit for a slain member) is never read",
+   "where": "scenes.json sc_fruit_fightback; tree.json fruit_defence_warns_then_drives",
+   "would_pass": "The fight-back continues, with a ranged weapon, until a harvester is downed or killed; goodwill, relation and the queue are read at once and are unchanged."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "The leaf's own accept case is a pick on old burned ground right beside the scar that draws nothing, so a test that cannot tell 'defend the scar' from 'defend a radius' misses a difference a player would see.",
+   "evidence": [
+    "tree.json",
+    "tree.json:252",
+    "record.json",
+    "record.json:437",
+    "sheet.md:16",
+    "scenes.json:197"
+   ],
+   "gid": "g7",
+   "ids": [
+    "fruit_defence_their_scar_only"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "The boundary is where a radius rule and the scar rule differ.",
+   "judge_fixed": "sc_defence_reach: start asserts an adjacent old scar inside FireRiteHarvestRadius and a far one, both reachable; the colonist picks each in turn; expect no message or attack.",
+   "new_since": "first",
+   "observed": "The leaf accepts 'A colonist picks on old burned ground right beside the party's scar; nothing happens until it steps inside the scar', and its range varies 'An old burn near the scar and far from it'. The harvest duty works 'within FireRiteHarvestRadius of the rite origin'. Before the fix, the scene's single older scar had no stated position, so a defence keyed to that radius passes.",
+   "owner_said": true,
+   "promise": "Owner card OWNER:1793898835366988441 'Their scar, no goodwill'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_defence_reach start, action, expect"
+   },
+   "what": "The defence-reach scene did not place an outside pick next to the scar inside the harvest radius, so a radius-based defence passes",
+   "where": "scenes.json sc_defence_reach; tree.json fruit_defence_their_scar_only",
+   "would_pass": "Two old scars with ripe fruit outside the party's scar, one adjacent inside the harvest radius and one far, both asserted reachable; a pick in each draws no message and no attack."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "The leaf's intent is that the Tribes never blame the player for an animal's act, and a tame animal hauling scorch-fruit is a common in-play act that a trigger keyed on handling the fruit would visibly get wrong.",
+   "evidence": [
+    "tree.json",
+    "tree.json:369",
+    "tree.json:609",
+    "exam.json",
+    "exam.json:115",
+    "sheet.md:19",
+    "scenes.json:305"
+   ],
+   "gid": "g8",
+   "ids": [
+    "no_animal_blame"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "An animal handling the fruit is the act most likely to trip a fruit trigger.",
+   "judge_fixed": "sc_no_animal_blame: start adds a tame hauler and a loose scorch-fruit in the scar (cells asserted); action has it haul the fruit out; expect adds that no harvester walks to or targets an animal; rules_out names the any-pawn trigger.",
+   "new_since": "first",
+   "observed": "R_colonist_trigger says the defence 'triggers only on a humanlike colonist of the player's faction doing a harvest or pick-up job on scorch-fruit inside the party's scar'. Exam c2 rejects a warning at 'a tame muffalo trained to haul' that 'picks up a loose scorch-fruit'. Before the fix, the scene's animals only dropped a twig and bedded down, and neither runs a pick-up job.",
+   "owner_said": true,
+   "promise": "Owner OWNER:1793895903357725756: 'And never do they react to an animal doing something to blame the player.'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_no_animal_blame start, action, expect, control.rules_out"
+   },
+   "what": "No animal in the animal-blame scene did the act the defence keys on (handling scorch-fruit), so a trigger on any player-faction pawn handling the fruit passes",
+   "where": "scenes.json sc_no_animal_blame; tree.json no_animal_blame",
+   "would_pass": "A tame hauling animal carries a loose scorch-fruit out of the scar during the rite: no message, no harvester walks to or targets it, no goodwill change; the colonist control still draws the warning."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "The leaf accepts a party that finishes and leaves after the switch-off, so a hard 2,500-tick removal deadline fails a correct mod and passes a party despawned in place, which a player would notice.",
+   "evidence": [
+    "tree.json",
+    "tree.json:407",
+    "record.json:475",
+    "floor.json:34",
+    "sheet.md:20",
+    "scenes.json:414"
+   ],
+   "gid": "g9",
+   "ids": [
+    "switches_each_stop_their_feature",
+    "walk_tribes_season",
+    "inv_mod_settings"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "A test that fails the behaviour the leaf accepts is wrong.",
+   "judge_fixed": "sc_rite_switch_off_cleans: requirement adds switches_each_stop_their_feature; it runs to the party's exit (at most 15,000 ticks), expecting the lord kept, a walked-off exit with fruit, no new party and a re-forceable rite; control is a front forced with the switch off bringing no new party. sc_settings_switches all-off expect also reads that a forced front still lights plain.",
+   "new_since": "first",
+   "observed": "The leaf accepts 'Turning the rite off while a party is on the map lets that party finish and leave, and no new rite comes' and rejects 'leaves the party standing idle on the map with no lord'. Before the fix, the scene ran 2,500 ticks after the switch-off and expected no Tribes pawn left, with the control 'switches on: the party is still there'. A correct party that finishes its harvest fails that; a party deleted in place passes.",
+   "owner_said": false,
+   "promise": "Leaf accept: 'Turning the rite off while a party is on the map lets that party finish and leave, and no new rite comes'; standing ruling on superb Mod Settings",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_rite_switch_off_cleans requirement, action, expect, control"
+   },
+   "what": "The only scene for 'switch off under a rite' required the party gone in 2,500 ticks, which fails the leaf's accepted 'finish and leave' and passes a party despawned in place",
+   "where": "scenes.json sc_rite_switch_off_cleans; tree.json switches_each_stop_their_feature",
+   "would_pass": "After the switch-off mid-harvest, the party keeps its rite lord, finishes and walks off with its fruit (no despawn in place, no idle lordless pawn); a front forced meanwhile lights plain with no new party; switched on again, a rite can be forced."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "The walk promises the rite ends the same way in the second order and that carried fruit holds through the reload, so both the ending and fruit carried at the save must actually be read.",
+   "evidence": [
+    "tree.json",
+    "tree.json:450",
+    "sheet.md",
+    "sheet.md:21",
+    "exam.json",
+    "exam.json:150",
+    "scenes.json:331",
+    "scenes.json:386"
+   ],
+   "gid": "g10",
+   "ids": [
+    "walk_tribes_season"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "'Same ending' must read the ending, and 'carried fruit holds' needs carried fruit.",
+   "judge_fixed": "sc_rite_second_order: loads the walk's checkpoint and runs to the exit; expect: fruit carried off, goodwill and relation equal to the checkpoint. sc_walk_tribes_season: start asserts a harvester carrying fruit at the save, a warned colonist and the checkpoint save.",
+   "new_since": "first",
+   "observed": "The sheet says 'a reload mid-way and a second order give the same ending', and the tree's 'ends the same way' stands for 'the party leaves with fruit and the faction's goodwill and relation are as before, whatever the order'. Before the fix, sc_rite_second_order stopped at the warning, and sc_walk_tribes_season asserted only that the party was picking, so a reload that empties packs (exam c7, 'their packs are empty') passed if the packs were empty at the save.",
+   "owner_said": false,
+   "promise": "Leaf (north star validated by card OWNER:1793908893473496687): 'the party, its scar and its carried fruit hold as saved and the rite ends the same way'; sheet: 'a reload mid-way and a second order give the same ending'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_rite_second_order start, action, expect; sc_walk_tribes_season start"
+   },
+   "what": "The walk's second order was watched only to the warning, so 'the same ending' is never read; the reload scene allowed empty packs at the save",
+   "where": "scenes.json sc_rite_second_order and sc_walk_tribes_season; sheet.md walk line",
+   "would_pass": "The second order runs from the walk's checkpoint to the party's exit, reading fruit carried off and goodwill and relation equal to the checkpoint; the reload scene asserts at least one harvester carrying fruit at the save."
+  },
+  {
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "A peaceful rite party coming from a hostile or absent faction is something a player would notice, and the claim names those cases, so the scene must exercise them.",
+   "evidence": [
+    "tree.json",
+    "tree.json:503",
+    "record.json:403",
+    "scenes.json:443"
+   ],
+   "gid": "g11",
+   "ids": [
+    "inv_fire_rite_party",
+    "walk_tribes_season"
+   ],
+   "judge_criterion_verdict": "sound",
+   "judge_criterion_why": "The check's own text claims these cases.",
+   "judge_fixed": "sc_rite_own_roll: expect and control add the Tribes-hostile and no-Tribes lists, each bringing no rite.",
+   "new_since": "first",
+   "observed": "C_rite_roll says 'over many fire-clock fronts the rite takes about fireRiteFraction of them, and none when the Tribes are hostile, absent or the switch is off (sc_rite_own_roll)'. Before the fix, sc_rite_own_roll read only the fraction at zero. Broken mod that passes: after an open attack, the next front still sends a peaceful rite party from the hostile Tribes.",
+   "owner_said": false,
+   "promise": "tree.json C_rite_roll: 'none when the Tribes are hostile, absent or the switch is off (sc_rite_own_roll)'; root: 'Attack them openly and they raid you back'",
+   "return_to": 3,
+   "severity": "problem",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_rite_own_roll expect and control"
+   },
+   "what": "C_rite_roll claims sc_rite_own_roll shows no rite while the Tribes are hostile or absent, but the scene tested only fraction zero",
+   "where": "tree.json C_rite_roll; scenes.json sc_rite_own_roll",
+   "would_pass": "The same seeded front list, with the Tribes hostile and with no Tribes faction, brings no rite."
+  }
+ ],
+ "hashes": {
+  "dec:d_defence_reach_scar": "8fe7129895855fef",
+  "dec:d_drive_off_no_goodwill": "29eb06571e747203",
+  "dec:d_fight_back_is_self_defence": "aab92f032bb66fe9",
+  "dec:d_flagship_rite_party": "0cf4f81cd50269f6",
+  "dec:d_fruit_defence": "fadd31e01286af6d",
+  "dec:d_no_animal_blame": "457e59c6f3901417",
+  "dec:d_no_arson_count": "ff511d6bf8f15fca",
+  "dec:d_north_star_validated": "681a87dd4cede784",
+  "dec:d_raid_back": "12cfe4cb8ebe01d4",
+  "dec:d_raid_back_is_vanilla": "19e71a77074a99db",
+  "dec:d_root": "b0b68b497bce824e",
+  "dec:d_visit_defends_its_burn": "4662cd6a53c9451d",
+  "dec:d_visit_picks": "4c5568c7cac4a814",
+  "dec:d_warning_form": "92c2def9e7cf1627",
+  "exam": "9548525c68dd9526",
+  "floor": "87ea23598fb8704f",
+  "inv:inv_arson_justice_raid": "3f3b5c3e2efa14d7",
+  "inv:inv_fire_rite_lord": "92435488f9dbbd5b",
+  "inv:inv_fire_rite_party": "233929ce61024933",
+  "inv:inv_flame_harvest_visit": "d52a3377b9c740a2",
+  "inv:inv_fruit_defence": "4d0a1ec1934a9313",
+  "inv:inv_impid_fire_callers": "b704e0a7acf32944",
+  "inv:inv_letters_text": "b537760e0467b2eb",
+  "inv:inv_mod_settings": "ac988245ba765010",
+  "inv:inv_rite_harvest_duty": "3191315c0e792848",
+  "inv:inv_thornvine_edible": "753460e11bbf579d",
+  "inv:inv_tribes_lookup": "fb5c5082c7b9b4dd",
+  "leaf:attack_brings_raids": "9e777ebfd2e95b8d",
+  "leaf:fruit_defence_their_scar_only": "8a2888b52c471cad",
+  "leaf:fruit_defence_warns_then_drives": "c60abc106a7c71c4",
+  "leaf:no_animal_blame": "17b1db9cf3ebfcd4",
+  "leaf:no_arson_tally": "87084371cf341b59",
+  "leaf:rite_harvests_behind_front": "a41228ea64cdd844",
+  "leaf:rite_leaves_with_fruit": "82b53ad87ee6e2f8",
+  "leaf:rite_party_arrives": "a9b10610388e5f7d",
+  "leaf:switches_each_stop_their_feature": "712b3fa4aaf27204",
+  "leaf:visit_picks_and_leaves": "763c2ec1d18ce6d2",
+  "leaf:walk_tribes_season": "585714594ad92475",
+  "record:scope": "909d91b013c5f607",
+  "rest:inv_arson_justice_raid": "e41fb065a59fdf7b",
+  "rest:inv_flame_harvest_visit": "f26bee313053fbc1",
+  "rest:inv_mod_settings": "dfa8b96483db3f77",
+  "rest:inv_thornvine_edible": "4eba509f7e2216dd",
+  "scene:sc_attack_raid_source": "c5acebca7c02fe33",
+  "scene:sc_attack_raids": "d95457578ad64c6e",
+  "scene:sc_defence_reach": "1a0267c626032c41",
+  "scene:sc_fruit_defence": "13c0df5d5c462ef7",
+  "scene:sc_fruit_fightback": "9480e5c2b660bcf5",
+  "scene:sc_no_animal_blame": "71e9aaa835c4872e",
+  "scene:sc_no_arson_tally": "3db4567710e3c11b",
+  "scene:sc_rite_harvest_route": "d1be8fff7a172322",
+  "scene:sc_rite_own_roll": "c7542e80a5066270",
+  "scene:sc_rite_party": "11e6f9b8656cd345",
+  "scene:sc_rite_second_order": "78c30fa10830d7b9",
+  "scene:sc_rite_switch_off_cleans": "37ed04a8523e43e6",
+  "scene:sc_settings_switches": "7d7b5f105c9e84ad",
+  "scene:sc_thornvine_tier": "82e3bf749174c37e",
+  "scene:sc_visit_picks": "2aaef13b24ebe7c7",
+  "scene:sc_walk_scar_warning": "251fff3fccb94c85",
+  "scene:sc_walk_tribes_season": "81d9826ccd9dafa0",
+  "sheet:": "1ade21feca646857",
+  "sheet:delegated": "cbd0a85d4d152fcd",
+  "sheet:does": "a0eb7c9611044c5d",
+  "sheet:does not": "60a19dc834635d63",
+  "sheet:his words": "47a6a2862eaf99a3",
+  "sheet:open": "225766d67a587313",
+  "sheet:pruning": "600030e81e368dcc",
+  "sheet:waived": "e7c919eee065e618",
+  "showcase:rite_party": "5d44fd5e78569a5b",
+  "tree:rest": "d5bb1685f86d9e1f"
+ },
+ "inputs": {
+  "exam.json": "009e89ac9153eafa89df5d5a2d6da359b4f2f31bf5f3ddb68509cf0c9861971f",
+  "floor.json": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
+  "record.json": "b74bf95bfad0992e19d2b02277baad2e049eac33183c4e4a76e29463501473a8",
+  "scenes.json": "e4c9ad9893751edce93d97f63586d2b1dd0cd26cca9ccf9675264e3ff9051bb5",
+  "sheet.md": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879"
+ },
+ "judge": "rm-coverage-judge-1797897492",
+ "judge_fixed": {
+  "by": "rm-coverage-judge-1797897492",
+  "files": [
+   "scenes.json"
+  ],
+  "what": [
+   "sc_rite_party expect now reads ignition at the party's halt (no cell burned before it) and the line advancing as the front. Added sc_rite_timeout_arrival (start: scheduled cell out of reach before the timeout, asserted; expect: lit by the lead harvester away from the scheduled cell; control: rite switch off, plain front at its cell).",
+   "sc_rite_harvest_route: start adds a wind turning the front back toward the party (asserted by the fire grid); action times each pick against the standing fire; expect requires picks while burning cells stand next to the scar and nobody on fire while the front turns back.",
+   "sc_rite_party: start adds fruit above total carry (asserted); expect reads inventories up to the limit with no '1 to' floor, a harvester at its limit (else UNMEASURED), and no dropped fruit at the exit or in the scar.",
+   "sc_visit_picks: start asserts the fire still burns at arrival and an old burn with fruit in reach; expect reads the letter, picks only around the standing fire, nobody on fire, no burn injury, and the min-fires refusal as a second run; control is the old burn staying unpicked.",
+   "Added sc_fruit_defence_visit (requirement fruit_defence_warns_then_drives and fruit_defence_their_scar_only): old-burn pick draws nothing; inside pick warned, then driven off; goodwill unchanged; control is a colonist ordered out at the warning and not attacked.",
+   "sc_fruit_fightback: the colonist carries a ranged weapon and fights on until a harvester is downed or killed; goodwill, relation and the queue are read after both moments, unchanged.",
+   "sc_defence_reach: start asserts an adjacent old scar inside FireRiteHarvestRadius and a far one, both reachable; the colonist picks each in turn; expect no message or attack.",
+   "sc_no_animal_blame: start adds a tame hauler and a loose scorch-fruit in the scar (cells asserted); action has it haul the fruit out; expect adds that no harvester walks to or targets an animal; rules_out names the any-pawn trigger.",
+   "sc_rite_switch_off_cleans: requirement adds switches_each_stop_their_feature; it runs to the party's exit (at most 15,000 ticks), expecting the lord kept, a walked-off exit with fruit, no new party and a re-forceable rite; control is a front forced with the switch off bringing no new party. sc_settings_switches all-off expect also reads that a forced front still lights plain.",
+   "sc_rite_second_order: loads the walk's checkpoint and runs to the exit; expect: fruit carried off, goodwill and relation equal to the checkpoint. sc_walk_tribes_season: start asserts a harvester carrying fruit at the save, a warned colonist and the checkpoint save.",
+   "sc_rite_own_roll: expect and control add the Tribes-hostile and no-Tribes lists, each bringing no rite.",
+   "sc_attack_raids control.case now reads 'a colonist fighting back during the fruit defence (sc_fruit_fightback)'.",
+   "sc_no_arson_tally: messages added to the reads; expect adds 'no message naming the Tribes'.",
+   "showcases[0] scenes are now sc_rite_party and sc_rite_harvest_route, without inv_fruit_defence. coverage_rest gains inv_fruit_defence by sc_fruit_defence, sc_fruit_fightback, sc_fruit_defence_visit and fruit_defence_warns_then_drives. `designer_stage.py showcases` printed 'showcase set accepted'; scene_errors is empty."
+  ]
+ },
+ "mode": "full",
+ "prompt_chars": 10269,
+ "reasons": "Judge round 1. Control store at revision 1274: coverage.not_covered 2, coverage.runs 4, coverage.row_reasks 2. Every in-scope or built inventory capability and every tree leaf was assessed, and 14 gaps were found. All are experience gaps that return to stage 3, and every repair lies wholly in scenes.json, so I made each one (judge_fixed). After the edits, `designer_stage.py showcases` accepts the set and scene_errors is empty. These are not a pass: the next fresh judge checks the repairs. Two new scenes, sc_rite_timeout_arrival and sc_fruit_defence_visit, need entry points under the existing build items. No other file was edited. The stop hook's demand for result.json is the Designer's stage output, not this judge's, so I left it unwritten. Advisory, not blocking: (a) the rite lord's 'turning hostile ends the rite' has no reading, but it is inventory text, not his promise; (b) sc_thornvine_tier is an exploration scene, for a tier fix that is not a leaf; (c) the visit letter is not an owner promise, and a reading was added anyway; (d) a single-fruit visit is a quantity, which is tuning; (e) the tally code in RM_BurnKernel is not something a player sees once RUT_FireRaid and its setting are gone; (f) a melee open attack and an attack during a visit take the same vanilla path as the tested shot. The walk's visit and colony-fire parts are covered by their own scenes under his 2026-11-24 ruling that season play is not acceptance. Reset and restore lines were not judged.",
+ "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+ "signed": false,
+ "stale_inputs": [
+  "scenes.json"
+ ],
+ "token_unit": "weighted_v2",
+ "tokens": 919997,
+ "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+ "verdict": "not_covered"
+}

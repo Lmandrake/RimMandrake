@@ -247,10 +247,38 @@
     "ref": "run rm-role-designer-1797896745",
     "stage": 4,
     "tokens": 1268764
+   },
+   {
+    "at": "2026-12-22T00:06:56Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1797897492",
+    "stage": 5,
+    "tokens": 747763
+   },
+   {
+    "at": "2026-12-22T00:09:05Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1797897492",
+    "stage": 5,
+    "tokens": 172234
+   },
+   {
+    "at": "2026-12-22T00:09:33Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1797897492-reader",
+    "stage": 5,
+    "tokens": 152767
+   },
+   {
+    "at": "2026-12-22T00:11:13Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1797897442",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 6775126
+  "spent": 7847890
  },
  "coverage_releases": [
   {
@@ -258,6 +286,55 @@
    "judges_at": [],
    "rounds_at": 0,
    "why": "the user lifted the PyrelandsMechanics hold (CLAUDE.md §Faction work and every biome mod are open); the row is stale"
+  }
+ ],
+ "coverage_rounds": [
+  {
+   "at": "2026-12-21T23:58:12Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 11,
+   "ids": [
+    "fruit_defence_their_scar_only",
+    "fruit_defence_warns_then_drives",
+    "inv_fire_rite_lord",
+    "inv_fire_rite_party",
+    "inv_flame_harvest_visit",
+    "inv_fruit_defence",
+    "inv_mod_settings",
+    "inv_rite_harvest_duty",
+    "no_animal_blame",
+    "rite_harvests_behind_front",
+    "rite_leaves_with_fruit",
+    "rite_party_arrives",
+    "switches_each_stop_their_feature",
+    "visit_picks_and_leaves",
+    "walk_tribes_season"
+   ],
+   "judge": "rm-coverage-judge-1797897492",
+   "judge_fixed": true,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 4,
+   "overturned": 1,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": [
+    "scenes.json"
+   ],
+   "tags": {
+    "first": 11
+   },
+   "tokens": 919997,
+   "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
   }
  ],
  "history": [
@@ -500,6 +577,36 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 21 scenarios"
+  },
+  {
+   "at": "2026-12-21T23:58:10Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "6775126 of 4000000 spent; run rm-role-designer-1797897442 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-21T23:58:10Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1797897442, stage 5, budget 4000000"
+  },
+  {
+   "at": "2026-12-22T00:11:13Z",
+   "judge_look": {
+    "at": "2026-12-21T23:58:12Z",
+    "judge": "rm-coverage-judge-1797897492",
+    "next": "a fresh judge look (the judge fixed scenes.json itself)",
+    "verdict": "not_covered"
+   },
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designer-1797897442 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-22T00:11:13Z",
+   "stage": 5,
+   "what": "judge_look",
+   "why": "run rm-role-designer-1797897442: the stage-5 coverage judge rm-coverage-judge-1797897492 answered not_covered; next: a fresh judge look (the judge fixed scenes.json itself); its rejection spends no retry"
   }
  ],
  "item": "PYRELANDSMECHANICS_DESIGN_FIRST_TOUCH",
@@ -787,6 +894,21 @@
    "run": "rm-role-designer-1797896745",
    "stage": 4,
    "summary": "Whole cold-reader exam retaken on the six-part tree (tree 59f7d01a, sheet 142ec079): 21 scenarios frozen (14 Examiner, 7 Challenger; 16 probe a core reject), two fresh Readers right on 21/21, accept_where_reject_core 0, no Challenger miss. Control: fruit_defence_warns_then_drives removed with eight paraphrase strips; the control Reader accepted c1 (a goodwill drop after a picker kills a harvester), which both real Readers reject. Four earlier controls (attack_brings_raids, walk_tribes_season, visit_picks_and_leaves, switches_each_stop_their_feature) did not discriminate: each rule is also readable from other leaves; recorded in exam.json control.earlier_attempts. No tree or sheet change."
+  },
+  {
+   "at": "2026-12-22T00:11:13Z",
+   "judge_look": {
+    "at": "2026-12-21T23:58:12Z",
+    "judge": "rm-coverage-judge-1797897492",
+    "next": "a fresh judge look (the judge fixed scenes.json itself)",
+    "verdict": "not_covered"
+   },
+   "outcome": "rejected",
+   "run": "rm-role-designer-1797897442",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "claude",
