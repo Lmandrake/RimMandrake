@@ -410,6 +410,11 @@ def t_a_dead_waiter_is_skipped():
     rc, out, err = finish(p2, 20)
     check(rc == 0 and "ArchSmall" in out, "the next waiter gets the game past the dead one's ticket", (rc, out, err))
     check(bx.lock(bx.b)["identity"]["pid"] == w2.pid, "the lock names the surviving waiter's caller", bx.lock(bx.b))
+    p3 = spawn(bx, sleeper(), "wait", "b", "--for", "dies alone", "--poll", "1")
+    until(lambda: len(tickets(bx.b)) == 1)
+    p3.send_signal(signal.SIGKILL)       # no live waiter left to sweep this dead ticket before claim runs
+    p3.wait()
+    check(len(tickets(bx.b)) == 1, "a lone killed waiter leaves its ticket file behind for claim", tickets(bx.b))
     kill(w2)
     r = bx.gl("claim", "b", "--for", "after", pid=sleeper().pid, timeout=30)
     check(r.returncode == 0 and "QUEUED" not in r.stdout, "a dead waiter's ticket never blocks a claim (its stale ticket is "
@@ -576,6 +581,23 @@ def t_a_place_is_dropped_after_its_grace():
           (place, tickets(bx.b)))
     for x in (holder, p1b, p2):
         kill(x)
+    bx2, _far = world()
+    holder2 = hold(bx2, "b")
+    one2 = as_job(bx2, "SOLO: One review", RM_PLACE_GRACE_S="1")
+    p3 = spawn(one2, sleeper(), "wait", "b", "--for", "late unswept", "--poll", "0.3")
+    place2 = until(lambda: tickets(bx2.b))
+    old = spawn_old(bx2, sleeper(), "SOLO: Old review - look")
+    stop(p3)
+    time.sleep(1.3)
+    check(len(tickets(bx2.b, ".kept")) == 1, "beside an old waiter the expired kept place is still on disk",
+          tickets(bx2.b, ".kept"))
+    p3b = spawn(one2, sleeper(), "wait", "b", "--for", "late unswept", "--poll", "0.3")
+    until(lambda: len(tickets(bx2.b)) == 2)
+    check(len(tickets(bx2.b)) == 2 and place2[0] not in tickets(bx2.b) and not tickets(bx2.b, ".kept"),
+          "a returning job drops an unswept expired place itself and joins at the back",
+          (place2, tickets(bx2.b), tickets(bx2.b, ".kept")))
+    for x in (holder2, p3b, old):
+        kill(x)
 
 
 def t_a_kept_place_is_only_its_own_jobs():
@@ -701,6 +723,47 @@ def t_a_waiter_that_can_claim_nothing_gives_the_front_of_the_line_up():
     check(len(tickets(bx.b, ".kept")) == 1, "its place is kept for the arm that repairs the cause", tickets(bx.b, ".kept"))
     kill(p2)
     kill(holder)
+    bx2, _far = world()
+    holder2 = hold(bx2, "b")
+    p0 = spawn(as_job(bx2, "SOLO: Zero review"), sleeper(), "wait", "b", "--for", "ahead first", "--poll", "0.3")
+    until(lambda: tickets(bx2.b))
+    old_one = as_job(bx2, "SOLO: One review", RM_BLIND_END_S="1",
+                     RM_COMPANION_DLL_B=os.path.join(bx2.d, "missing.dll"))
+    p_old = spawn(old_one, sleeper(), "wait", "b", "--for", "old companion", "--poll", "0.3")
+    until(lambda: len(tickets(bx2.b)) == 2)
+    w_after = sleeper()
+    p_after = spawn(as_job(bx2, "SOLO: Two review"), w_after, "wait", "b", "--for", "behind old", "--poll", "0.3")
+    until(lambda: len(tickets(bx2.b)) == 3)
+    until(lambda: select.select([p_old.stderr], [], [], 0)[0])   # p_old completed its first pass (QUEUED behind p0)
+    stop(p0)                                    # p_old reaches the front of the queue and hits OLD COMPANION
+    rc, out, err = finish(p_old, 15)
+    check(rc == 4 and "OLD COMPANION" in out and "NOT YOURS" in last_line(out),
+          "a waiter whose games all read OLD COMPANION, pass after pass, ends with exit 4 and the cause", (rc, out, err))
+    kept_jobs = []
+    for n in tickets(bx2.b, ".kept"):
+        with open(os.path.join(bx2.b + ".queue", n), encoding="utf-8") as f:
+            kept_jobs.append(json.load(f).get("job"))
+    check("SOLO: One review" in kept_jobs, "the old-companion waiter keeps its place for the arm that repairs it", kept_jobs)
+    kill(holder2)
+    rc2, out2, err2 = finish(p_after, 15)
+    check(rc2 == 0 and bx2.lock(bx2.b)["identity"]["pid"] == w_after.pid,
+          "once the old-companion waiter gives up the front, the waiter behind it claims the freed game", (rc2, out2, err2))
+    kill(w_after)
+    bx3, _far = world()
+    ha = hold(bx3, "a")
+    with open(bx3.b, "w", encoding="utf-8") as f:
+        f.write("not a lock")
+    w3 = sleeper()
+    p3 = spawn(as_job(bx3, "SOLO: One review", RM_BLIND_END_S="1"), w3,
+               "wait", "--any", "--machine", "archmagi", "--for", "one blind one held", "--poll", "0.3")
+    until(lambda: tickets(bx3.a))
+    time.sleep(1.6)
+    check(p3.poll() is None, "one COULD NOT LOOK game beside a HELD wanted game never ends the wait", p3.poll())
+    kill(ha)
+    rc3, out3, err3 = finish(p3, 15)
+    check(rc3 == 0 and "ArchBig" in out3 and bx3.lock(bx3.a)["identity"]["pid"] == w3.pid,
+          "the wait goes on past RM_BLIND_END_S and claims the held game once it frees", (rc3, out3, err3))
+    kill(w3)
 
 
 def t_a_stopped_wait_never_leaves_a_claim():
@@ -740,24 +803,27 @@ def t_the_shared_wsl_relay_is_no_ones_process_tree():
     import driver_lock as D
     import game_lock as G
     from unittest.mock import patch
-    chain = {500: (400, "bash"), 400: (300, "claude"), 300: (292, "tmux: server"), 292: (2, "Relay(2358891)")}
-    held = {"identity": {"pid": 292, "start": 1.0, "boot_id": "b", "platform": "wsl", "host": D._local_host()},
-            "purpose": "SOLO: Abyss review - first look"}
-    with patch.object(D, "_comm", side_effect=lambda p: chain.get(p, (0, ""))[1]), \
-         patch.object(D, "_ppid", side_effect=lambda p: chain.get(p, (0, ""))[0]), \
-         patch.object(D, "_proc_start", return_value=1.0), patch.object(D, "current_boot_id", return_value="b"), \
-         patch.object(G.os, "getpid", return_value=500), \
-         patch.object(D, "my_identity", return_value=dict(held["identity"], pid=400)):
-        os.environ.pop("RM_GAME_JOB", None)
-        check(not G.in_my_tree(held["identity"], held), "a hold whose holder is the shared relay is in no caller's tree")
-        try:
-            os.environ["RM_GAME_JOB"] = "SOLO: Slime review"
-            check(not G.in_my_tree(held["identity"], held), "another job does not own it")
-            os.environ["RM_GAME_JOB"] = "SOLO: Abyss review"
-            check(G.in_my_tree(held["identity"], held), "the job that took it still owns it, and can release it")
-        finally:
+    shared = ("Relay(2358891)", "SessionLeader", "init(Ubuntu)", "tmux: server")
+    for comm in shared:
+        chain = {500: (400, "bash"), 400: (300, "claude"), 300: (2, comm)}
+        held = {"identity": {"pid": 300, "start": 1.0, "boot_id": "b", "platform": "wsl", "host": D._local_host()},
+                "purpose": "SOLO: Abyss review - first look"}
+        with patch.object(D, "_comm", side_effect=lambda p, chain=chain: chain.get(p, (0, ""))[1]), \
+             patch.object(D, "_ppid", side_effect=lambda p, chain=chain: chain.get(p, (0, ""))[0]), \
+             patch.object(D, "_proc_start", return_value=1.0), patch.object(D, "current_boot_id", return_value="b"), \
+             patch.object(G.os, "getpid", return_value=500), \
+             patch.object(D, "my_identity", return_value=dict(held["identity"], pid=400)), \
+             patch.dict(os.environ):
             os.environ.pop("RM_GAME_JOB", None)
-    for comm in ("Relay(2358891)", "SessionLeader", "init(Ubuntu)", "tmux: server"):
+            os.environ.pop("RM_ROLE_UNIT", None)
+            check(not G.in_my_tree(held["identity"], held),
+                  "a hold whose holder is %s is in no caller's tree" % comm)
+            os.environ["RM_GAME_JOB"] = "SOLO: Slime review"
+            check(not G.in_my_tree(held["identity"], held), "another job does not own a hold on %s" % comm)
+            os.environ["RM_GAME_JOB"] = "SOLO: Abyss review"
+            check(G.in_my_tree(held["identity"], held),
+                  "the job that took a hold on %s still owns it, and can release it" % comm)
+    for comm in shared:
         with patch.object(D, "_ppid", return_value=292), patch.object(D.os, "getppid", return_value=292), \
              patch.object(D, "_comm", side_effect=lambda p, comm=comm: comm if p == 292 else "python3"), \
              patch.object(D.os, "getpid", return_value=555), patch.dict(os.environ):
