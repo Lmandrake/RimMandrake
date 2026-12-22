@@ -103,6 +103,7 @@ def t_a_direct_launch_gets_the_route_account():
     for label, extra, args, want in (
             ("a bare env runs on lukas's vault", {}, ["-p", "x"], "%s|-p x" % (ACC / "lukas")),
             ("auth reads the login", {}, ["auth", "status"], "|auth status"),
+            ("--version reads the login", {}, ["--version"], "|--version"),
             ("a caller's CLAUDE_CONFIG_DIR is kept", {"CLAUDE_CONFIG_DIR": "/own"}, ["-p", "x"], "/own|-p x")):
         r = subprocess.run([str(HERE / "claude_routed.sh"), *args], capture_output=True, text=True, timeout=60,
                            env=dict(bare, RM_REAL_CLAUDE=str(fake), **extra))
@@ -469,9 +470,13 @@ def t_another_machine_switches_per_process():
     real_run = MS.subprocess.run
     MS.subprocess.run = lambda argv, **k: calls.append(argv) or subprocess.CompletedProcess(argv, 0, "switched", "")
     try:
-        ok, said = MS.switch_machine("box-wsl", "box", "lukas", step=lambda a, args, t: (True, {"ok": True}))
+        sw_seen = []
+        ok, said = MS.switch_machine("box-wsl", "box", "lukas",
+                                     step=lambda a, args, t: (sw_seen.append((a, args)) or (True, {"ok": True})))
         check(n + ": the plan's switch of another machine writes its route and runs no `claude-account use`",
-              ok and "route" in said and not calls, (ok, said, calls))
+              ok and "route" in said and not calls and len(sw_seen) == 1 and sw_seen[0][0] == "box-wsl"
+              and sw_seen[0][1].get("do") == "route" and sw_seen[0][1].get("set") == "lukas",
+              (ok, said, calls, sw_seen))
         ok, said = MS.switch_machine("box-wsl", "box", "steven", step=lambda a, args, t: (False, {"why": "no login"}))
         check(n + ": a machine that refuses the route gets the old `claude-account use`", ok and calls
               and "claude-account use steven --confirm box" in calls[-1][-1], calls)
