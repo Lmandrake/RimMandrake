@@ -1010,7 +1010,7 @@ def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", swi
     # Case 2: launching the OTHER game (`a` free while `b` is held) starts the new guard with `b` in its hold file (it
     # leaves b's window alone and keeps a behind) AND reaches any already-running live guard (2026-12-06: ArchBig launched at 09:48 and 09:57 while ArchSmall
     # was held under pipe off game:ArchSmall, and both unpaused guards sank ArchSmall).
-    w = _World(n=1)
+    w = _World(n=1, per_game=True)
     saved = {k: getattr(L, k) for k in seams if hasattr(L, k)}
     seen = {}
     try:
@@ -1032,11 +1032,14 @@ def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", swi
         L._spawn_hidden = spawn_b_held
         hs = lambda g: "held" if str(g).lower().endswith("b") else "free"
         ok, note = SG("L", sleep=lambda s: None, clock=lambda: 0.0, game="a", hold_state=hs)
+        live_hold = L._read_hold(os.path.join(w.d, w.guards[0]["stem"] + ".hold"))
         case("other game launch while b is held hands the guard b's hold and reaches live guards",
              ok and seen.get("hold_exists") is True and seen.get("hold_games") == {"b"}
-             and w.guards[0]["paused"] and "guard OFF" not in note
+             and w.guards[0]["paused"] and w.guards[0]["games"] == ["b"] and live_hold == {"b"}
+             and "guard OFF" not in note
              and "leaves %s alone" % launch_behind._show("b") in note,
-             {"ok": ok, "seen": seen, "live_paused": w.guards[0]["paused"], "note": note})
+             {"ok": ok, "seen": seen, "live_paused": w.guards[0]["paused"],
+              "live_games": w.guards[0]["games"], "live_hold": live_hold, "note": note})
     except Exception as e:      # noqa: BLE001
         case("other game launch while b is held hands the guard b's hold and reaches live guards", False, "raised %s: %s" % (type(e).__name__, e))
     finally:
@@ -1138,6 +1141,7 @@ def t_a_launch_under_a_hold_spares_the_held_game():
         (launch_behind, "guarded", "_lh_starts_guard_when_held", 'if game and _hold_state(game, hold_state) == "held":', "if False:"),
         (launch_behind, "guarded", "_lh_no_pause_existing", "p = pause(game)", 'p = {"off": True, "unknown": False, "line": "skipped"}'),
         (launch_behind, "start_guard", "_lh_only_launched_game", "_held_games(game, hold_state)", "([_letter(game)] if (hold_state or hold_state_of)(game) == 'held' else [], [])"),
+        (launch_behind, "start_guard", "_lh_live_guard_wrong_game", "pause(hg, d=d)", "pause(game, d=d)"),
         (control, "switch", "_lh_no_pipe_off_pause", "elif off and scope.startswith", "elif False and scope.startswith"),
         (driver_lock, "_acquire_fenced", "_lh_no_owner_acq_pause", 'if res.get("ok") and seat == "OWNER":', "if False:"),
     )
@@ -1203,6 +1207,10 @@ def _hold_per_window_faults(cs):
     check_hold = _cs_body(cs, "CheckHold")
     if "ReadHold(" not in check_hold or '\\"games\\":' not in check_hold:
         bad.append("CheckHold does not read the games in the hold file and log them")
+    if 'Add("*")' not in check_hold:
+        bad.append("CheckHold does not hold every window when ReadHold fails to read the hold file")
+    if 'Add("*")' not in _cs_body(cs, "ReadHold"):
+        bad.append("ReadHold does not hold every window when a hold file has no readable games list")
     if "!LeftAlone(h)" not in _cs_body(cs, "IsNewWatched"):
         bad.append("IsNewWatched counts the window of a held game as one to push")
     if "!LeftAlone(h)" not in _cs_body(cs, "OnFg"):
@@ -1210,7 +1218,13 @@ def _hold_per_window_faults(cs):
     for fn in ("ZCheck", "Sink"):
         if "His(" not in _cs_body(cs, fn):
             bad.append("%s does not count a held game's window as one of his" % fn)
+    if "LeftAlone(h)" not in _cs_body(cs, "His"):
+        bad.append("His does not include a held game's window opened after guard start")
     left = _cs_body(cs, "LeftAlone")
+    if not re.search(r'Contains\("\*"\)\s*\)\s*return\s+true\s*;', left):
+        bad.append("LeftAlone does not leave every window alone when the hold file could not be read")
+    if ".Contains(l)" not in left:
+        bad.append("LeftAlone does not leave a held game's window alone")
     if 'l == "?"' not in left:
         bad.append("a game window that cannot be told apart is not left alone during a hold")
     return bad
@@ -1236,33 +1250,71 @@ def t_a_hold_is_per_game_window():
             ("held_game_loses_focus", "bool thief = !LeftAlone(h) && ", "bool thief = "),
             ("off_for_every_game", "  static void ZCheck() {\n", "  static void ZCheck() {\n    if (paused) return;\n"),
             ("held_game_not_his", "if (His(z[i]) && OnScreen(z[i])) lowest", "if (OnScreen(z[i])) lowest"),
+            ("his_drops_held_window", "&& LeftAlone(h));", "&& false);"),
+            ("unreadable_hold_not_left_alone", 'if (s.Contains("*")) return true;', 'if (s.Contains("*")) return false;'),
+            ("held_letter_ignored", 'return s.Contains(l) || l == "?";', 'return l == "?";'),
+            ("readhold_empty_on_unreadable", 'if (got.Count == 0) got.Add("*");', ""),
+            ("checkhold_free_on_unreadable", 'now.Add("*");', ""),
             ("unknown_game_pushed", ' || l == "?"', "")):
         planted = cs.replace(old, new, 1)
         red = _hold_per_window_faults(planted) if planted != cs else []
         check("per_window_planted_red:" + what, bool(red), "; ".join(red) or "the plant did not apply or went undetected")
 
 
+def _per_game_bad(state_fn="guard_state"):
+    L = launch_behind
+    real_gs = L.guard_state
+    L.guard_state = getattr(L, state_fn)
+    bad = []
+    try:
+        w = _World(per_game=True)
+        try:
+            r1 = L.pause("b", **w.kw())
+            r2 = L.pause("a", **w.kw())
+            r3 = L.resume("a", hold_state=lambda g: "free", **w.kw())
+            if not (r1["off"] and r2["off"] and r3["resumed"] and w.guards[0]["games"] == ["b"]):
+                bad.append("pause b, pause a, resume a: %s %s %s %s" % (r1, r2, r3, w.guards))
+            w.deaf.add(7000)
+            r4 = L.pause("a", **w.kw())         # the file holds a and b, the guard's last line holds b only
+            if r4["off"]:
+                bad.append("a guard that answered for b only reads off for a: %s" % r4)
+            r5 = L.resume("a", hold_state=lambda g: "free", **w.kw())
+            if not r5["resumed"]:
+                bad.append("back to the answered set: %s" % r5)
+        finally:
+            w.done()
+        w = _World(per_game=True)
+        try:
+            L.pause("b", **w.kw())
+            L.pause("a", **w.kw())
+            w.deaf.add(7000)
+            r6 = L.resume("a", hold_state=lambda g: "free", **w.kw())
+            if r6["resumed"] or "NOT resumed" not in r6["line"]:
+                bad.append("deaf guard still logging [a, b] read as resumed for a: %s" % r6)
+        finally:
+            w.done()
+    finally:
+        L.guard_state = real_gs
+    return bad
+
+
 def t_a_per_game_guard_answers_for_its_games():
     """A guard of this build names its held games in its `pause` line. pause(b) is answered only when the line holds b;
-    resume(a) while b stays held turns the guard back on for a. A guard of an older build names no games: it is off for
-    every game, and stays read as that."""
-    L = launch_behind
-    bad = []
-    w = _World(per_game=True)
-    r1 = L.pause("b", **w.kw())
-    r2 = L.pause("a", **w.kw())
-    r3 = L.resume("a", hold_state=lambda g: "free", **w.kw())
-    if not (r1["off"] and r2["off"] and r3["resumed"] and w.guards[0]["games"] == ["b"]):
-        bad.append("pause b, pause a, resume a: %s %s %s %s" % (r1, r2, r3, w.guards))
-    w.deaf.add(7000)
-    r4 = L.pause("a", **w.kw())         # the file holds a and b, the guard's last line holds b only
-    if r4["off"]:
-        bad.append("a guard that answered for b only reads off for a: %s" % r4)
-    r5 = L.resume("a", hold_state=lambda g: "free", **w.kw())
-    if not r5["resumed"]:
-        bad.append("back to the answered set: %s" % r5)
-    w.done()
-    check("a_per_game_guard_answers_for_its_games", not bad, "; ".join(bad) or "5 acts read")
+    resume(a) while b stays held turns the guard back on for a only once a leaves the guard's last line. A guard of an
+    older build names no games: it is off for every game, and stays read as that."""
+    bad = _per_game_bad()
+    check("a_per_game_guard_answers_for_its_games", not bad, "; ".join(bad) or "6 acts read")
+    try:
+        _planted("_pg_subset_only", "guard_state",
+                 'set(acks[-1]["games"]) != want:',
+                 'not want.issubset(set(acks[-1]["games"])):')
+        red = _per_game_bad(state_fn="_pg_subset_only")
+    except AssertionError as e:
+        red = []
+        print("  (plant _pg_subset_only not planted: %s)" % e)
+    finally:
+        launch_behind.__dict__.pop("_pg_subset_only", None)
+    check("per_game_planted_red:_pg_subset_only", bool(red), "; ".join(red) or "the plant did not apply or went undetected")
 
 
 def t_builds_never_share_a_script():
