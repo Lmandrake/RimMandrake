@@ -77,7 +77,7 @@ TEXT = {
     "belt_capacity": BELT + "a jointed metal band with two round capacitors",
     "belt_jalshey": BELT + "a smooth slim metal band with one glowing green stone in a flat setting",
     "belt_jalshey_adv": BELT + "a smooth slim pale green metal band with one glowing violet stone in a flat setting",
-    "belt_medic": BELT + "a strap crowded with small medical pouches, vials and two blue-lit instruments",
+    "belt_medic": BELT + "a strap crowded with small medical pouches, vials and two blue-lit instruments, no cross or other emblem on any pouch",
     "belt_qeldroma": BELT + "a smooth slim teal metal band with one pale red stone in a flat setting",
     "belt_stealth": BELT + "a thick padded band with a square stealth generator in its middle",
     "belt_utility": BELT + "a plain woven strap with a steel buckle and two clip rings",

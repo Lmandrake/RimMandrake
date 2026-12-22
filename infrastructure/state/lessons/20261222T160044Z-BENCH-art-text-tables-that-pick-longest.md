@@ -1,0 +1,1 @@
+Art text tables that pick the longest matching key: a general key with a folder name in it (Items/belt) beats a short specific key (belt_medic); keep general keys short and test that every text is used by a slot.

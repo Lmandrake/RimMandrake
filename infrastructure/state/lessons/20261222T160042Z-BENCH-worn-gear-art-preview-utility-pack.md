@@ -1,0 +1,1 @@
+Worn-gear art: a preview of a utility pack must apply the def's wornGraphicData offset and scale for each facing; without it, good packs were judged wrong and drawn again (worn_gear_redraw.pack_place).
