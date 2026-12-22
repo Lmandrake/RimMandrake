@@ -2,10 +2,10 @@
 into the hole, the plug seated on a side outlet) show on the wall they sit on? (item RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN;
 owner, ArchBig, 2026-12-04: "The holes where the cables went into the walls are gone"; Modern: "the plug on the wall is missing".)
 
-Cause found in the sitting: the Patches mod's South-draws-front rule (mandrake.rm.patches, setting "Southern things draw in front") prints every
+Cause found in the sitting: the South Draws Front mod rule (mandrake.rm.patches, setting "Southern things draw in front") prints every
 building on Building..BuildingOnTop on the common layer, lifted by how far south it stands, so a wall at row 45 of a 250-row map prints at y 6.4647;
 GSS printed its wall-face pieces at BuildingOnTop - 0.02 (6.2015), under that wall, and the wall (Custom/Cutout, writes depth, queue 2900) hid them.
-On a list without the Patches mod (the 0.3.0 walk list on 1.6) the walls print at Building (5.49) and the pieces showed. Fixed pieces print 1.5
+On a list without the South Draws Front mod (the 0.3.0 walk list on 1.6) the walls print at Building (5.49) and the pieces showed. Fixed pieces print 1.5
 LayerTie (6e-5) over their wall, under the census's 4-decimal print: so the census cannot decide this, and the capture does.
 
 Kind A (deterministic): the walk save draws the same walls and plates.

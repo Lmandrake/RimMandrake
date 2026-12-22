@@ -97,7 +97,11 @@ def norm_list(xs):
 
 
 def same_list(a, b):
-    return norm_list(a) == norm_list(b)
+    """The same mods in the same order. A mod that every game loads (every_list_mods.EVERY: South Draws Front, which changes the
+    order of drawing and nothing else) is on every list now, so a row measured before it came still stands."""
+    sys.path.insert(0, UTILS) if UTILS not in sys.path else None
+    from every_list_mods import EVERY
+    return [p for p in norm_list(a) if p not in EVERY] == [p for p in norm_list(b) if p not in EVERY]
 
 
 # drvfs (/mnt/d) can refuse one read with ENOMEM under memory pressure and read the same file whole the next time

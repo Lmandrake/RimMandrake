@@ -72,6 +72,7 @@ ROOT = os.path.abspath(os.path.join(
 # Windows literals until 2026-08-13 and so were unusable under WSL.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from game_paths import LOCALLOW, WORKSHOP, LOCAL_MODS, GAME_DATA  # noqa: E402
+import every_list_mods  # noqa: E402
 
 LOWDIR = LOCALLOW
 GAME = os.path.dirname(LOCAL_MODS)      # ...\common\RimWorld
@@ -1277,6 +1278,8 @@ def resolve_tier(name, installed):
     # every tier (owner 2026-12-03); not installed: small_list.py check and tier_cut_creature_check.py read the list red
     if CHERRY in installed and CHERRY not in want:
         want.append(CHERRY)
+    # every tier (owner 2026-12-22): South Draws Front, which orders overlapping plants and animals (every_list_mods.EVERY)
+    want += [p for p in every_list_mods.missing_from(want) if p in installed]
     # a tier that wants Camera+, or pulls it in as a dependency, never gets the rival zoom mod, whether or not it says
     # no_zoom (Codex cd905b re-review): the zoom mod is added only after the closure is known to hold no Camera+
     pids, missing = close_over(want, installed)

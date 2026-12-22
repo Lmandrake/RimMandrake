@@ -47,7 +47,7 @@ def rec(pid, deps=(), name=None):
 
 
 def installed():
-    ids = [MB.CORE, MB.HARMONY, MB.BRIDGE, MB.ZOOM, MB.CHARACTER_EDITOR, MB.CHERRY, DEPA] + list(MB.DLC_IDS)
+    ids = [MB.CORE, MB.HARMONY, MB.BRIDGE, MB.ZOOM, MB.CHARACTER_EDITOR, MB.CHERRY, *MB.every_list_mods.EVERY, DEPA] + list(MB.DLC_IDS)
     out = {p: rec(p) for p in ids}
     out[PA] = rec(PA, [DEPA])
     out[DEPB] = rec(DEPB, name="Joint Dep B")

@@ -2,8 +2,8 @@
 """T_MAST_BEHIND_TALL_SOUTH_PICTURE_OFFLINE (bar poles_draw_in_front_when_south; RIMMANDRAKE_ORDER_SLACK_MAST_BEHIND_TALL_SOUTHERN_PICTURES):
 a building whose picture reaches north into a mast just north of it draws in front of the mast.
 
-Reads the SHIPPED decision, not a copy: MandrakePatches/Source/SouthDrawsFront/SouthDrawsFrontKernel.cs is compiled alone into
-MandrakePatches/Scenario/SouthDrawsFrontKernelProbe (plain net8.0, winbuild.stage_build) and asked, for every case, the altitude a
+Reads the SHIPPED decision, not a copy: SouthDrawsFront/Source/SouthDrawsFrontKernel.cs is compiled alone into
+SouthDrawsFront/Scenario/SouthDrawsFrontKernelProbe (plain net8.0, winbuild.stage_build) and asked, for every case, the altitude a
 thing prints and draws at (BuildingAltitude, PlantAltitude, BuildingLift, Orders). Each mast's layer comes from
 Defs/Aerial/RM_AerialAnchors.xml through selftest_gss_pole_south_draws_front.mast_defs (inheritance resolved). The wiring checks
 read SouthDrawsFrontPatches.cs: the print path and the real-time path both take their number from the kernel. Larger y is in front.
@@ -38,9 +38,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MPDIR = os.path.join(HERE, "..", "MandrakePatches")
+MPDIR = os.path.join(HERE, "..", "SouthDrawsFront")
 PROBE = os.path.join(MPDIR, "Scenario", "SouthDrawsFrontKernelProbe")
-PATCHES = os.path.join(MPDIR, "Source", "SouthDrawsFront", "SouthDrawsFrontPatches.cs")
+PATCHES = os.path.join(MPDIR, "Source", "SouthDrawsFrontPatches.cs")
 POLE = os.path.join(HERE, "selftest_gss_pole_south_draws_front.py")
 sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
 import winbuild  # noqa: E402
@@ -61,7 +61,7 @@ def load(name, path):
 
 def ask(lines):
     rc, rec = winbuild.stage_build(os.path.join(PROBE, "SouthDrawsFrontKernelProbe.csproj"), stage_name="SouthDrawsFrontKernelProbe",
-                                   extra_dirs=[os.path.join(MPDIR, "Source", "SouthDrawsFront")])
+                                   extra_dirs=[os.path.join(MPDIR, "Source")])
     if rc:
         return None, "probe build failed rc %d" % rc
     dll = winbuild.staged_win(rec, PROBE) + "\\bin\\Release\\net8.0\\SouthDrawsFrontKernelProbe.dll"
@@ -203,7 +203,7 @@ def main():
         ("print path decides with the kernel", "SouthDrawsFrontKernel.Orders(plant, layer)" in src),
         ("print lift is the kernel's BuildingLift", re.search(r"printingLift = SouthDrawsFrontKernel\.BuildingLift\(layer, t\.OccupiedRect\(\)\.minZ, map\.Size\.z\)", src) is not None),
         ("a building quad gets that one lift", "center.y += printingLift;" in src),
-        ("a plant quad prints at the kernel's PlantAltitude", "SouthDrawsFrontKernel.PlantAltitude(foot, printingMapZ)" in src),
+        ("a plant quad prints at the kernel's PlantAltitude", "SouthDrawsFrontKernel.PlantAltitude(printingLayer, foot, t.Position.z, printingMapZ)" in src),
         ("real-time lift is the same BuildingLift", re.search(r"drawingLift = SouthDrawsFrontKernel\.BuildingLift\(layer, __instance\.OccupiedRect\(\)\.minZ, map\.Size\.z\)", src) is not None),
         ("Thing.DynamicDrawPhase and Thing.DrawPos are patched", "nameof(Thing.DynamicDrawPhase)" in src and "nameof(Thing.DrawPos)" in src),
         ("DrawPos carries the lift only for the thing being drawn", "__instance == drawingThing && drawingHere" in src and "__result.y += drawingLift;" in src),

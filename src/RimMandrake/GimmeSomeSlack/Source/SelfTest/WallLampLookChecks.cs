@@ -322,7 +322,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             // a wall lamp (BuildingOnTop) hangs in front of a cord's plate in the same wall cell: the plates, holes and what is drawn on them (up to FaceLift + 0.004)
             // lie under that layer (the walked build drew the plate over the lamp's base, station 33)
             // The rule lives in Core/FaceAltitude.cs since RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN (compiled in: the shipped constant
-            // and rule, not a copy); here the unlifted case. Over a wall the Patches mod lifts, T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE reads the lamp order.
+            // and rule, not a copy); here the unlifted case. Over a wall the South Draws Front mod lifts, T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE reads the lamp order.
             string sec = File.ReadAllText(Path.Combine(Path.GetDirectoryName(dir), "SectionLayer_RM_MessyCords.cs"));
             float onTopProbe = 6.2195f, topStep = 0.004f;
             float plateTop = RimMandrake.GimmeSomeSlack.Core.FaceAltitude.Of(onTopProbe, topStep, null, 0.00004f);

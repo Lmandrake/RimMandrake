@@ -99,7 +99,7 @@ LEARNED (seed; each line is a check below, not prose only):
     drew flat because 1.7's ShaderDef Transparent declares `_MainTex` wrap Clamp, which overrides a texture's wrapMode (1.7 UnityStubs
     Material.CurrentShaderDeclaresWrap): every strand sampled its picture's last column. Checks: C# T_RIBBON_NEVER_WRAPS_OFFLINE,
     live_probes/cord_texture_capture.py (red on the old build, green on the fix). The holes and the Modern outlets were gone because the
-    Patches mod's South-draws-front (on the joint sitting list, not on the 1.6 walk list) prints walls up to BuildingOnTop + 0.30, over
+    South Draws Front mod (on the joint sitting list, not on the 1.6 walk list) prints walls up to BuildingOnTop + 0.30, over
     the face pieces at BuildingOnTop - 0.02. Checks: C# T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE, live_probes/wall_face_over_wall_live.py.
     Wiring of both: selftest_gss_cords_draw_on_one_seven.py. Live traps met: 1.7 does not render while its window is minimized, so every
     bridge capture times out (restore the window with ShowWindowAsync SW_SHOWNOACTIVATE: no focus taken); rootSize 0 keeps the current

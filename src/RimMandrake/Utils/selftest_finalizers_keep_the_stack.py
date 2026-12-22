@@ -4,7 +4,7 @@
 # selftest-covers: src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialPowerPatch.cs, src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_ConduitRuns.cs
 # selftest-covers: src/RimMandrake/WreckedMachines/Source/RM_ProcessLists.cs, src/RimMandrake/Wreckage/Source/RM_Patch_DeconstructSalvager.cs
 # selftest-covers: src/RimMandrake/TerminalBiomes/Source/RM_Patch_ScatterThingsClusterCenterGuard.cs, src/RimMandrake/FlowWorks/Source/Hose/RM_MapComponent_Hoses.cs
-# selftest-covers: src/RimMandrake/MandrakePatches/Source/SouthDrawsFront/SouthDrawsFrontPatches.cs, src/RimMandrake/Stillsand/Source/RM_HorizonWarning.cs
+# selftest-covers: src/RimMandrake/SouthDrawsFront/Source/SouthDrawsFrontPatches.cs, src/RimMandrake/Stillsand/Source/RM_HorizonWarning.cs
 """A Harmony finalizer that only cleans up is `void`, never `Exception F(Exception __exception) { ...; return __exception; }`.
 
 Harmony re-throws a RETURNED exception with `throw`, which restarts its stack trace at the patched method: the method

@@ -7,7 +7,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace RimMandrake.Patches
+namespace RimMandrake.SouthDrawsFront
 {
     [StaticConstructorOnStartup]
     public static class SouthDrawsFrontStartup
@@ -26,15 +26,22 @@ namespace RimMandrake.Patches
     //     printed quads, so a turret's gun, a battery's bar or a solar panel's fill stay over their lifted body.
     //     The one vanilla building part drawn at an explicit def.altitudeLayer.AltitudeFor() (decompiled 1.6,
     //     CompBandNode.cs:176, the band node's tuning bar) reads PartAltitudeFor instead, which adds the same lift.
-    // NOT covered: a pawn against a tall building or tree. Pawns sit on the Pawn layer, two layers above every
-    // building and plant, so a pawn standing north of a tree still draws over its canopy (vanilla's choice).
-    public static class SouthDrawsFrontPatches
+    //   * Large animals lying down or dead (LargeAnimals.cs): vanilla draws every sleeping or downed animal at one flat
+    //     altitude and every corpse at a random one, so two of them had no order; they take the pawn order instead.
+    //   * A large animal behind a large plant (SouthernPlantsOverAnimals.cs): the animal's part of the plant is drawn again
+    //     just above that animal, because pawns sit on a layer above every plant.
+    // NOT covered: a person or a small animal against a tree, and any pawn against a tall building. Vanilla keeps them in front so
+    // the player can see them.
+    public static partial class SouthDrawsFrontPatches
     {
-        public const string HarmonyId = "mandrake.rm.patches.southdrawsfront";
-        public const string LogTag = "[RimMandrake Patches] south draws front:";
+        public const string HarmonyId = "mandrake.rm.southdrawsfront";
+        public const string LogTag = "[RimMandrake South Draws Front]";
 
         private static bool installed;
-        private static bool pawnRouted, printRouted, realtimeRouted, partsRouted;
+        private static bool pawnRouted, printRouted, realtimeRouted, partsRouted, animalsRouted, plantsOverRouted;
+        // The Harmony id under which RimMandrake Patches carried this rule until 2026-12-22. An older RimMandrakePatches.dll still
+        // installed beside this mod would lift every building twice.
+        private const string FormerHarmonyId = "mandrake.rm.patches.southdrawsfront";
 
         // The thing SectionLayer_ThingsGeneral is printing, and what its quads get. ThreadStatic: a print on another
         // thread never reads this one's thing.
@@ -42,6 +49,7 @@ namespace RimMandrake.Patches
         [ThreadStatic] private static bool printingPlant;
         [ThreadStatic] private static float printingLift;
         [ThreadStatic] private static int printingMapZ;
+        [ThreadStatic] private static int printingLayer;
 
         // The thing DynamicDrawManager is drawing now (main thread, DrawPhase.Draw only) and its lift. drawingThing is a
         // plain static so Thing.DrawPos's postfix costs one reference compare; drawingHere (ThreadStatic) keeps another
@@ -54,12 +62,14 @@ namespace RimMandrake.Patches
         {
             get
             {
-                if (!RM_PatchesSettings.southDrawsFront)
+                if (!SouthDrawsFrontSettings.southDrawsFront)
                     return "Off: vanilla draw order (pawns by a random seed, printed things by their size).";
                 return "Pawns " + (pawnRouted ? "ordered" : "NOT patched") + "; buildings and plants "
                     + (printRouted ? "ordered" : "NOT patched") + "; real-time parts "
                     + (realtimeRouted ? "lifted with their body" : "NOT patched") + "; band node bar "
-                    + (partsRouted ? "lifted" : "NOT patched") + ".";
+                    + (partsRouted ? "lifted" : "NOT patched") + "; large animals lying or dead "
+                    + (animalsRouted ? "ordered" : "NOT patched") + "; large plants over large animals "
+                    + (plantsOverRouted ? "drawn" : "NOT patched") + ".";
             }
         }
 
@@ -68,6 +78,7 @@ namespace RimMandrake.Patches
             if (installed)
                 return;
             installed = true;
+            RemoveFormerCopy();
             var harmony = new Harmony(HarmonyId);
             try
             {
@@ -114,7 +125,47 @@ namespace RimMandrake.Patches
             {
                 Log.Error(LogTag + " could not patch CompBandNode.PostDraw: " + e.Message + ". Its tuning bar draws at vanilla altitude.");
             }
+            try
+            {
+                harmony.Patch(AccessTools.Method(typeof(PawnRenderer), "GetBodyPos"),
+                    postfix: new HarmonyMethod(typeof(LargeAnimals), nameof(LargeAnimals.GetBodyPosPostfix)));
+                harmony.Patch(AccessTools.Method(typeof(Corpse), nameof(Corpse.DynamicDrawPhaseAt)),
+                    prefix: new HarmonyMethod(typeof(LargeAnimals), nameof(LargeAnimals.CorpseDrawPrefix)));
+                harmony.Patch(AccessTools.Method(typeof(PawnRenderTree), nameof(PawnRenderTree.ParallelPreDraw)),
+                    postfix: new HarmonyMethod(typeof(LargeAnimals), nameof(LargeAnimals.ParallelPreDrawPostfix)));
+                animalsRouted = true;
+            }
+            catch (Exception e)
+            {
+                Log.Error(LogTag + " could not patch the pawn renderer: " + e.Message + ". Large animals lying down or dead keep vanilla order.");
+            }
+            try
+            {
+                harmony.Patch(AccessTools.Method(typeof(SectionLayer_Things), nameof(SectionLayer_Things.Regenerate)),
+                    prefix: new HarmonyMethod(typeof(SouthernPlantsOverAnimals), nameof(SouthernPlantsOverAnimals.RegeneratePrefix)));
+                harmony.Patch(AccessTools.Method(typeof(Pawn), nameof(Pawn.DynamicDrawPhaseAt)),
+                    postfix: new HarmonyMethod(typeof(SouthernPlantsOverAnimals), nameof(SouthernPlantsOverAnimals.PawnDrawPostfix)));
+                harmony.Patch(AccessTools.Method(typeof(DynamicDrawManager), nameof(DynamicDrawManager.DrawDynamicThings)),
+                    postfix: new HarmonyMethod(typeof(SouthernPlantsOverAnimals), nameof(SouthernPlantsOverAnimals.Flush)));
+                plantsOverRouted = true;
+            }
+            catch (Exception e)
+            {
+                Log.Error(LogTag + " could not patch the plant redraw: " + e.Message + ". A large animal draws over a large plant south of it.");
+            }
+            LongEventHandler.ExecuteWhenFinished(RemoveFormerCopy);
             Log.Message(LogTag + " " + Status);
+        }
+
+        /// <summary>Before this mod patches, and again after every mod's startup (the older DLL may start later): take the
+        /// former copy's patches out, and say so.</summary>
+        private static void RemoveFormerCopy()
+        {
+            if (!Harmony.HasAnyPatches(FormerHarmonyId))
+                return;
+            new Harmony(HarmonyId).UnpatchAll(FormerHarmonyId);
+            Log.Warning(LogTag + " an older RimMandrake Patches also carried this rule; its copy was removed for this run. "
+                + "Update RimMandrake Patches.");
         }
 
         public static IEnumerable<CodeInstruction> DrawPosTranspiler(IEnumerable<CodeInstruction> instructions)
@@ -145,16 +196,17 @@ namespace RimMandrake.Patches
         public static void TakePrintFromPrefix(Thing t)
         {
             printing = null;
-            if (!RM_PatchesSettings.southDrawsFront || t?.def == null)
+            if (!SouthDrawsFrontSettings.southDrawsFront || t?.def == null)
                 return;
             Map map = t.Map;
             if (map == null)
                 return;
             int layer = (int)t.def.altitudeLayer;
             bool plant = t is Plant;
-            if (!SouthDrawsFrontKernel.Orders(plant, layer))
+            if (plant ? !SouthDrawsFrontKernel.OrdersPlant(layer, MatureCells(t.def)) : !SouthDrawsFrontKernel.Orders(plant, layer))
                 return;
             printingPlant = plant;
+            printingLayer = layer;
             if (!plant)
                 // Every quad of one building gets one lift, so its own parts keep their order.
                 printingLift = SouthDrawsFrontKernel.BuildingLift(layer, t.OccupiedRect().minZ, map.Size.z);
@@ -162,12 +214,21 @@ namespace RimMandrake.Patches
             printing = t;
         }
 
+        /// <summary>How many cells a full-grown plant of this def is drawn across (its larger side).</summary>
+        public static float MatureCells(ThingDef def)
+        {
+            Vector2 d = def.graphicData?.drawSize ?? Vector2.one;
+            FloatRange r = def.plant?.visualSizeRange ?? new FloatRange(1f, 1f);
+            return Mathf.Max(d.x, d.y) * Mathf.Max(r.min, r.max);
+        }
+
         public static void TakePrintFromPostfix()
         {
             printing = null;
         }
 
-        public static void PrintPlanePrefix(ref Vector3 center, Vector2 size, ref float topVerticesAltitudeBias)
+        public static void PrintPlanePrefix(ref Vector3 center, Vector2 size, Material mat, float rot, bool flipUv, Vector2[] uvs,
+            Color32[] colors, float uvzPayload, ref float topVerticesAltitudeBias)
         {
             Thing t = printing;
             if (t == null)
@@ -180,7 +241,9 @@ namespace RimMandrake.Patches
                 if (carried > SouthDrawsFrontKernel.MaxCarriedOffset || carried < -SouthDrawsFrontKernel.MaxCarriedOffset)
                     carried = 0f;
                 float foot = SouthDrawsFrontKernel.PlantFoot(center.z, size.y, t.def.graphicData?.drawSize.x ?? 1f);
-                center.y = SouthDrawsFrontKernel.PlantAltitude(foot, printingMapZ) + carried;
+                center.y = SouthDrawsFrontKernel.PlantAltitude(printingLayer, foot, t.Position.z, printingMapZ) + carried;
+                if (rot == 0f && (size.x > SouthDrawsFrontKernel.LargeSize || size.y > SouthDrawsFrontKernel.LargeSize))
+                    SouthernPlantsOverAnimals.Record(t, center, size, mat, flipUv, uvs, colors, uvzPayload, carried > 0f);
             }
             else
             {
@@ -195,7 +258,7 @@ namespace RimMandrake.Patches
                 return;   // the parallel phases run on other threads: they never touch the statics
             drawingThing = null;
             drawingHere = false;
-            if (!RM_PatchesSettings.southDrawsFront || __instance?.def == null || __instance is Plant)
+            if (!SouthDrawsFrontSettings.southDrawsFront || __instance?.def == null || __instance is Plant)
                 return;
             int layer = (int)__instance.def.altitudeLayer;
             if (!SouthDrawsFrontKernel.Orders(false, layer))
@@ -250,39 +313,6 @@ namespace RimMandrake.Patches
             if (replaced != 1)
                 Log.Error(LogTag + " expected one AltitudeFor call in CompBandNode.PostDraw, found " + replaced
                     + ". Its tuning bar draws at vanilla altitude.");
-        }
-
-        /// <summary>Read-only live probe (prove_draw_order_live.py, by jawa/static_call): the setting, the routing, and
-        /// for every pair of large pawns on the current map that stand close enough to overlap (|dx| &lt;= 1.5,
-        /// 0 &lt; dz &lt;= 2.5), "south|north|zS|zN|yS|yN|seedS|seedN" with y = DrawPos.y. Allocates; never per frame.</summary>
-        public static string Probe()
-        {
-            var sb = new System.Text.StringBuilder();
-            sb.Append("setting=").Append(RM_PatchesSettings.southDrawsFront ? 1 : 0)
-              .Append(";pawnRouted=").Append(pawnRouted ? 1 : 0).Append(";printRouted=").Append(printRouted ? 1 : 0);
-            Map map = Find.CurrentMap;
-            if (map == null)
-                return sb.Append(";map=none").ToString();
-            var big = new List<Pawn>();
-            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
-                if (p.BodySize >= 1.5f || (p.ageTracker?.CurKindLifeStage?.bodyGraphicData?.drawSize.y ?? 1f) > 1.5f)
-                    big.Add(p);
-            sb.Append(";big=").Append(big.Count);
-            int pairs = 0;
-            foreach (Pawn a in big)
-                foreach (Pawn b in big)
-                {
-                    if (a == b || pairs >= 40) continue;
-                    Vector3 pa = a.Drawer.tweener.TweenedPos, pb = b.Drawer.tweener.TweenedPos;
-                    float dz = pb.z - pa.z;
-                    if (dz <= 0f || dz > 2.5f || Mathf.Abs(pb.x - pa.x) > 1.5f) continue;
-                    sb.Append(";pair=").Append(a.LabelShortCap).Append('|').Append(b.LabelShortCap).Append('|')
-                      .Append(pa.z.ToString("F3")).Append('|').Append(pb.z.ToString("F3")).Append('|')
-                      .Append(a.DrawPos.y.ToString("F5")).Append('|').Append(b.DrawPos.y.ToString("F5")).Append('|')
-                      .Append(a.Drawer.SeededYOffset.ToString("F5")).Append('|').Append(b.Drawer.SeededYOffset.ToString("F5"));
-                    pairs++;
-                }
-            return sb.ToString();
         }
 
         /// <summary>Settings changed: reprint every map's things so the switch shows at once (pawns follow by themselves).</summary>

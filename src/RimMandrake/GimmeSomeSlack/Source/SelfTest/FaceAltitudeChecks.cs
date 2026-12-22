@@ -1,6 +1,6 @@
 // T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE (RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN, faults 2 and 3; owner, ArchBig, 2026-12-04: "The holes
 // where the cables went into the walls are gone", "the plug on the wall is missing"). Reads the SHIPPED rules: GSS's Core/FaceAltitude.cs and the Patches
-// mod's SouthDrawsFrontKernel.cs (MandrakePatches/Source/SouthDrawsFront, compiled in: pure, no game types), the numbers its print patch adds to every
+// mod's SouthDrawsFrontKernel.cs (SouthDrawsFront/Source, compiled in: pure, no game types), the numbers its print patch adds to every
 // quad of a building on Building..BuildingOnTop (it prints flat: no north-edge tilt).
 // The range: map depth 25, 50, 75, 100 .. 400 by 25, 500, 750, 1000; every row of each; the piece's steps 0 (a hanging tail), 0.002 (plate, outlet),
 // 0.003 (the lead into the hole), 0.004 (a plug over a side outlet).
@@ -12,7 +12,7 @@
 // Plant(): the rule before the fix (the old altitude whatever the lift) must fail over a lifted wall.
 using System;
 using RimMandrake.GimmeSomeSlack.Core;
-using K = RimMandrake.Patches.SouthDrawsFrontKernel;
+using K = RimMandrake.SouthDrawsFront.SouthDrawsFrontKernel;
 
 namespace RimMandrake.GimmeSomeSlack.SelfTest
 {

@@ -1,6 +1,6 @@
 using Verse;
 
-namespace RimMandrake.Patches
+namespace RimMandrake.SouthDrawsFront
 {
     // The pawn half of RIMMASTER_FIX_SOUTH_DRAWS_FRONT_SAID_MANY_TIMES (math and measurements: SouthDrawsFrontKernel.cs).
     // Pawn_DrawTracker.DrawPos calls this where it read SeededYOffset (SouthDrawsFrontPatches routes the call). DrawPos is
@@ -9,7 +9,7 @@ namespace RimMandrake.Patches
     {
         public static float OrderedYOffset(Pawn_DrawTracker tracker, Pawn pawn)
         {
-            if (!RM_PatchesSettings.southDrawsFront || pawn == null)
+            if (!SouthDrawsFrontSettings.southDrawsFront || pawn == null)
                 return tracker.SeededYOffset;
             Map map = pawn.Map;
             if (map == null)

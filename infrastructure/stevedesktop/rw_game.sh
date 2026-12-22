@@ -166,6 +166,8 @@ up() {
         return $lrc
     fi
     audio_arm "$EXE_WIN" && armed=0
+    # the mods every game loads (South Draws Front): the step game_instance.launch does for a named game
+    python3 "$HERE/../../src/RimMandrake/Utils/every_list_mods.py" ensure "$RM_GAME_USERDATA/Config/ModsConfig.xml" "$GAME_WSL" || true
     local t0 launch_time
     t0=$(date +%s)
     launch_time=$(date -u '+%Y-%m-%d %H:%M:%S.%N %z')

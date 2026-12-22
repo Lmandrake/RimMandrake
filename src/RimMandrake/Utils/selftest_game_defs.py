@@ -237,7 +237,7 @@ def t_every_tier_loads_cherry_picker():
 
 def t_a_small_list_without_cherry_picker_fails():
     import small_list as SL
-    base = ["ludeon.rimworld", *SL.DLC, "ray1203.simplecamerasetting", SL.CHARACTER_EDITOR, "our.mod"]
+    base = ["ludeon.rimworld", *SL.DLC, "ray1203.simplecamerasetting", SL.CHARACTER_EDITOR, *SL.every_list_mods.EVERY, "our.mod"]
     f, _o = SL.judge({}, None, base, {}, set(), frozenset())
     check(len(f) == 1 and "owlchemist.cherrypicker" in f[0] and "want" in f[0],
           "a-small-list-without-cherry-picker-fails, with the repair (%s)" % f)
@@ -246,7 +246,7 @@ def t_a_small_list_without_cherry_picker_fails():
 
 def t_small_list_entry_points_refuse_missing_cherry():
     import small_list as SL
-    base = ["ludeon.rimworld", *SL.DLC, SL.ZOOMS[0], SL.CHARACTER_EDITOR]
+    base = ["ludeon.rimworld", *SL.DLC, SL.ZOOMS[0], SL.CHARACTER_EDITOR, *SL.every_list_mods.EVERY]
     with tempfile.TemporaryDirectory() as root:
         for mod in ("A", "B"):
             write(SL.spec_path(root, mod), json.dumps({"tier": mod.lower()}))

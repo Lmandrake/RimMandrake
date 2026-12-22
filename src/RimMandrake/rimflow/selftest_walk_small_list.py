@@ -47,7 +47,7 @@ class Patch:
 
 
 
-BASE = ["ludeon.rimworld", *SL.DLC, "ray1203.simplecamerasetting", SL.CHARACTER_EDITOR, SL.CHERRY, "our.mod"]
+BASE = ["ludeon.rimworld", *SL.DLC, "ray1203.simplecamerasetting", SL.CHARACTER_EDITOR, SL.CHERRY, *SL.every_list_mods.EVERY, "our.mod"]
 INST = {"other.mod": {"name": "Other Mod"}, "lite.mod": {"name": "Lite"}, "rare.mod": {"name": "Rare"}, "fold.mod": {"name": "Folded"}}
 FULL = {"other.mod", "lite.mod", SL.BIOMES}
 

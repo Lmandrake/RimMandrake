@@ -237,7 +237,7 @@ TexPathChecks.Run();           // RIMMANDRAKE_TRACE_GSS_ILLEGAL_PATH_ONLY_ON_FIR
             SwitchExitChecks.Run();        // T_SWITCH_EXIT_STRAIGHT_OFFLINE (his walk 2026-12-04, station 3): a cord leaves a switch stub straight: SwitchExitChecks.cs
             StubJoinChecks.Run();          // RIMMANDRAKE_BIND_SLACK_STUB_ANGLE_RULE_FOURTH_ASK (owner 2026-11-16): position AND slope at every stub
             HoleEntryChecks.Run();         // the walk of 2026-11-24, stations 33 and 12: a cord is drawn into the black of its hole
-            FaceAltitudeChecks.Run(); FaceAltitudeChecks.Plant();   // the Patches mod lifts walls: a wall-face piece follows its wall (FaceAltitudeChecks.cs)
+            FaceAltitudeChecks.Run(); FaceAltitudeChecks.Plant();   // the South Draws Front mod lifts walls: a wall-face piece follows its wall (FaceAltitudeChecks.cs)
             UvRunChecks.Run(); UvRunChecks.Plant();   // RimWorld 1.7 clamps Map/Transparent: a cord ribbon is cut so its u never passes 1 (UvRunChecks.cs)
             WallPlugChecks.Run();          // RIMMANDRAKE_STRAIGHTEN_SLACK_CORD_WHERE_IT_LEAVES_WALL_PLUG_HE_SAW_IT_LIVE (owner 2026-11-23): straight out of every wall plug
             LiveEndSweepChecks.Run();      // RIMMANDRAKE_INVENT_SLACK_LIVE_END_GREEN_BY_THIN_MARGIN: every live cut end the game can lay, by the three bars, with margin

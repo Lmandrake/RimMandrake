@@ -9,11 +9,22 @@ namespace UnityEngine
         public float x, y, z;
         public Vector3(float x, float y, float z) { this.x = x; this.y = y; this.z = z; }
     }
+    public struct Vector2
+    {
+        public float x, y;
+        public Vector2(float x, float y) { this.x = x; this.y = y; }
+    }
+    public struct Matrix4x4 { public float m11, m13; }
+    public static class Mathf
+    {
+        public static float Max(float a, float b) => a > b ? a : b;
+        public static float Abs(float a) => a < 0f ? -a : a;
+    }
 }
 
-namespace RimMandrake.Patches
+namespace RimMandrake.SouthDrawsFront
 {
-    public static class RM_PatchesSettings
+    public static class SouthDrawsFrontSettings
     {
         public static bool southDrawsFront = true;
     }
@@ -21,6 +32,7 @@ namespace RimMandrake.Patches
 
 namespace RimWorld
 {
+    public enum PawnPosture { Standing, LayingOnGroundNormal }
     public class Pawn_FlightTracker
     {
         public bool Flying;
@@ -30,7 +42,7 @@ namespace RimWorld
 
 namespace Verse
 {
-    using RimMandrake.Patches;
+    using RimMandrake.SouthDrawsFront;
     using UnityEngine;
 
     public struct IntVec3
@@ -57,6 +69,12 @@ namespace Verse
         public Map Map;
         public RimWorld.Pawn_FlightTracker flight;
         public Pawn_DrawTracker Drawer;
+        public RaceProperties RaceProps = new RaceProperties();
+        public AgeTracker ageTracker = new AgeTracker();
+        public PawnKindDef kindDef = new PawnKindDef();
+        public Gender gender;
+        public bool Spawned = true;
+        public Map MapHeld => Map;
 
         public Pawn(string label, Map map, float x, float z, float seededYOffset)
         {
@@ -65,6 +83,22 @@ namespace Verse
             Drawer = new Pawn_DrawTracker(this, seededYOffset);
             Drawer.tweener.TweenedPos = new Vector3(x, 0f, z);
         }
+    }
+
+    public enum Gender { None, Male, Female }
+    public class RaceProperties { public bool Humanlike; }
+    public class GraphicData { public UnityEngine.Vector2 drawSize; }
+    public class PawnKindLifeStage { public GraphicData bodyGraphicData, femaleGraphicData; }
+    public class PawnKindDef { public System.Collections.Generic.List<PawnKindLifeStage> lifeStages = new System.Collections.Generic.List<PawnKindLifeStage> { null }; }
+    public class AgeTracker { public PawnKindLifeStage CurKindLifeStage; }
+    public class Corpse { public bool Spawned = true; public Pawn InnerPawn; public Map Map; }
+    public enum AltitudeLayer { LayingPawn = 20, Pawn = 23 }
+    public struct PawnDrawParms { public UnityEngine.Matrix4x4 matrix; public bool Portrait, DrawNow; }
+    public struct PawnGraphicDrawRequest { public UnityEngine.Matrix4x4 preDrawnComputedMatrix; }
+    public static class Extensions
+    {
+        public static float AltitudeFor(this AltitudeLayer a) => (int)a * 0.36585367f;
+        public static bool NullOrEmpty<T>(this System.Collections.Generic.List<T> l) => l == null || l.Count == 0;
     }
 
     public class Pawn_DrawTracker

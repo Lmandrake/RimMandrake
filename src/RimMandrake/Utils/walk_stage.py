@@ -78,10 +78,12 @@ RIMFLOW = os.path.join(os.path.dirname(HERE), "rimflow")
 for _p in (HERE, RIMFLOW):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+import every_list_mods  # noqa: E402
 import time_budget  # noqa: E402
 
 EX_OK, EX_FAULT, EX_BLIND, EX_HELD = 0, 1, 2, 75
-HARNESS = ("brrainz.rimbridgeserver", "ray1203.simplecamerasetting", "brrainz.cameraplus", "void.charactereditor")
+HARNESS = ("brrainz.rimbridgeserver", "ray1203.simplecamerasetting", "brrainz.cameraplus", "void.charactereditor",
+           every_list_mods.SOUTH)     # South Draws Front: draw order only, nothing in a save
 HELD_ENV = "RM_WALK_STAGE_HELD"
 DESPITE_ENV = "RM_DESPITE_HOLD"   # the --despite-hold WHY, given to each rebuild child (scene.Session passes the pipe hold with it)
 # budget: danger=a hung deploy or modset write holds the game's lock for ever; measured need 180 s (deploy, 2026-11-24

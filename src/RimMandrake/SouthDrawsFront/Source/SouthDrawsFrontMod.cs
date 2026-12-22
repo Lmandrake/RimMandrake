@@ -1,0 +1,43 @@
+using UnityEngine;
+using Verse;
+
+namespace RimMandrake.SouthDrawsFront
+{
+    public class SouthDrawsFrontSettings : ModSettings
+    {
+        // RIMMASTER_FIX_SOUTH_DRAWS_FRONT_SAID_MANY_TIMES (owner 2026-10-16, 2026-11-08): more south draws in front.
+        public static bool southDrawsFront = true;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref southDrawsFront, "southDrawsFront", true);
+        }
+    }
+
+    public class SouthDrawsFrontMod : Mod
+    {
+        public SouthDrawsFrontMod(ModContentPack content) : base(content)
+        {
+            GetSettings<SouthDrawsFrontSettings>();
+        }
+
+        public override string SettingsCategory() => "RimMandrake South Draws Front";
+
+        public override void DoSettingsWindowContents(Rect inRect)
+        {
+            var l = new Listing_Standard { maxOneColumn = true };
+            l.Begin(inRect);
+            bool before = SouthDrawsFrontSettings.southDrawsFront;
+            l.CheckboxLabeled("Southern things draw in front", ref SouthDrawsFrontSettings.southDrawsFront,
+                "Where two big things overlap, the one standing further south (lower on screen) is drawn in front, on every map: "
+                + "animals and people among themselves, standing, asleep or dead; buildings and plants among themselves; and a "
+                + "plant larger than one cell in front of a large animal that stands north of it. People and small animals still "
+                + "draw over plants and buildings, as in vanilla, so you can see them. Off = vanilla order. Takes effect at once.");
+            l.Label(SouthDrawsFrontPatches.Status);
+            l.End();
+            if (SouthDrawsFrontSettings.southDrawsFront != before)
+                SouthDrawsFrontPatches.Reprint();
+        }
+    }
+}

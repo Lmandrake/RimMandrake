@@ -3,7 +3,7 @@
 2026-11-20 row 13: "Power poles need the 'huge things' ordering rule of appearing 'in front' when they are south of something.")
 
 Reads the SHIPPED decision: each standing mast's altitudeLayer from Defs/Aerial/RM_AerialAnchors.xml (inheritance resolved), and the
-SouthDrawsFront rule's constants from MandrakePatches/Source/SouthDrawsFront/SouthDrawsFrontKernel.cs (through MandrakePatches'
+SouthDrawsFront rule's constants from SouthDrawsFront/Source/SouthDrawsFrontKernel.cs (through SouthDrawsFront's
 own selftest parser, so neither can drift). The printed y of each thing is the patch's (SouthDrawsFrontPatches.cs): a plant prints
 flat on the common layer at its quad's foot; a building on Building..BuildingOnTop prints on the common layer too, lifted by its
 footprint's minZ, its own layer only breaking the tie inside one row (SouthDrawsFrontKernel.BuildingAltitude);
@@ -38,7 +38,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFS = os.path.join(HERE, "Defs", "Aerial", "RM_AerialAnchors.xml")
-MP = os.path.join(HERE, "..", "MandrakePatches", "selftest_south_draws_front.py")
+MP = os.path.join(HERE, "..", "SouthDrawsFront", "selftest_south_draws_front.py")
 POLE_TABLE = os.path.join(HERE, "Source", "Aerial", "PoleGeometryTable.cs")
 LAYERS = {"Building": 15, "BuildingOnTop": 17}      # AltitudeLayer indices, as SouthDrawsFrontKernel names them
 PAWN_STATE = 25                                     # AltitudeLayer.PawnState (SouthDrawsFrontKernel.cs header)

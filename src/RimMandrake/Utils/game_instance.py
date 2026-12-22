@@ -1329,8 +1329,14 @@ def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.ti
 
 
 def launch_stamp(name):
-    """stamp_list on the list and the install of the game `name` is about to start."""
-    return stamp_list(mods_config(name), game_dir(name))
+    """stamp_list on the list and the install of the game `name` is about to start, after every_list_mods.ensure put the mods
+    that every game loads into that list (South Draws Front), whoever wrote it."""
+    try:
+        import every_list_mods
+        said = every_list_mods.ensure(mods_config(name), game_dir(name))[1]
+    except Exception as e:      # noqa: BLE001 - a launch never fails on this step
+        said = "; South Draws Front COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
+    return said + stamp_list(mods_config(name), game_dir(name))
 
 
 def stamp_list(config, install_dir):

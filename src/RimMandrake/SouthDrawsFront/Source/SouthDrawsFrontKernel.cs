@@ -1,4 +1,4 @@
-namespace RimMandrake.Patches
+namespace RimMandrake.SouthDrawsFront
 {
     // ════════════════════════════════════════════════════════════════════
     // RIMMASTER_FIX_SOUTH_DRAWS_FRONT_SAID_MANY_TIMES — owner, 2026-10-16: "if you are more south, you go in front."
@@ -45,6 +45,23 @@ namespace RimMandrake.Patches
         // whose foot is under 2 * LayerTie / row of a cell north of a Building-layer thing is the only pair it turns.
         public const float LayerTie = 0.00004f;
 
+        // Large plants and animals (owner, 2026-12-22: "for all plants and animals in our entire game with size > 1 ...
+        // proper sorted order so south draws before north for overlap purposes"). A plant that grows larger than one cell joins
+        // the common layer from ANY layer in this range (ground mats of 1.1 cells sat on FloorEmplacement, a 20-cell
+        // mushroom on Skyfaller, potted flowers of 1.05 on Item). A plant of one cell or less keeps its layer.
+        public const float LargeSize = 1f;          // cells
+        public const int LargePlantMinLayer = 1;    // the layer above AltitudeLayer.TerrainEdges' floor
+        public const int LargePlantMaxLayer = 30;   // AltitudeLayer.Skyfaller
+        // An animal's own render nodes and the tilt of its meshes are squeezed to this part of one row, so its pack, its wounds
+        // or its back never draw over the animal in the next row south. The rest of the row holds the southern plants drawn over
+        // that animal.
+        public const float StackShare = 0.4f;
+        public const float PawnMeshLift = 0.0018292684f;   // MeshMakerPlanes.BackLiftAmount: a pawn mesh's north edge
+        public const float OverPlantFloor = 0.5f;   // of one row above the animal
+        public const float OverPlantBand = 0.4f;    // spread over OverPlantRows rows, so two such plants keep their order
+        public const float OverPlantRows = 32f;
+        public const float OverPlantMinRows = 0.5f; // the plant's cell centre must lie at least this far south of the animal
+
         /// <summary>0 at the map's north edge, 1 at its south edge.</summary>
         public static float Southness(float z, int mapSizeZ)
         {
@@ -81,6 +98,22 @@ namespace RimMandrake.Patches
             return layer >= (isPlant ? PlantMinLayer : BuildingMinLayer) && layer <= CommonLayer;
         }
 
+        /// <summary>Does the rule order this plant? Every plant on LowPlant..BuildingOnTop, and from any other layer the
+        /// ones that grow larger than one cell (max drawSize x the larger visualSizeRange).</summary>
+        public static bool OrdersPlant(int layer, float matureCells)
+        {
+            return Orders(true, layer)
+                || (matureCells > LargeSize && layer >= LargePlantMinLayer && layer <= LargePlantMaxLayer);
+        }
+
+        /// <summary>Inside one row a plant from below LowPlant stays under the row's other plants, and one from above
+        /// BuildingOnTop (a flower in its pot) stays over the row's buildings.</summary>
+        public static float PlantTie(int layer)
+        {
+            if (layer < PlantMinLayer) return -(CommonLayer - layer) * LayerTie;
+            return layer > CommonLayer ? LayerTie : 0f;
+        }
+
         /// <summary>How much higher one row further south prints: PrintBand spread over the map's rows.</summary>
         public static float RowStep(int mapSizeZ)
         {
@@ -108,6 +141,51 @@ namespace RimMandrake.Patches
         public static float BuildingLift(int layer, int footMinZ, int mapSizeZ)
         {
             return BuildingAltitude(layer, footMinZ, mapSizeZ) - LayerAltitude(layer);
+        }
+
+        /// <summary>The altitude a plant quad prints at from its donor layer: a plant from above the common layer is
+        /// ordered by its cell's south edge at most, so a potted flower whose quad sits higher stays over its pot.</summary>
+        public static float PlantAltitude(int layer, float foot, int cellZ, int mapSizeZ)
+        {
+            if (layer > CommonLayer && foot > cellZ) foot = cellZ;
+            return PlantAltitude(foot, mapSizeZ) + PlantTie(layer);
+        }
+
+        /// <summary>The scale of an animal's own lifts (render nodes and mesh tilt) whose largest is highestNode: at most StackShare of a
+        /// row, never a stretch.</summary>
+        public static float StackScale(float highestNode, int mapSizeZ)
+        {
+            float room = StackShare * RowStep(mapSizeZ);
+            return highestNode <= room ? 1f : room / highestNode;
+        }
+
+        /// <summary>Is a plant whose cell centre is at plantZ far enough south to stand in front of an animal at animalZ?</summary>
+        public static bool PlantCovers(float plantZ, float animalZ)
+        {
+            return animalZ - plantZ >= OverPlantMinRows;
+        }
+
+        /// <summary>The altitude at which a southern plant is drawn again over an animal drawn at animalY: above every node
+        /// of that animal, under the next row's animal, and the more southern of two such plants higher.</summary>
+        public static float OverPlantAltitude(float animalY, float plantZ, float animalZ, bool overlay, int mapSizeZ)
+        {
+            float rows = animalZ - plantZ + (overlay ? 0.25f : 0f);
+            if (rows < 0f) rows = 0f;
+            else if (rows > OverPlantRows) rows = OverPlantRows;
+            return animalY + RowStep(mapSizeZ) * (OverPlantFloor + OverPlantBand * rows / OverPlantRows);
+        }
+
+        /// <summary>The part [lo, hi] of a quad side [min, max] inside [cropMin, cropMax], as fractions of the side; false
+        /// when they do not overlap.</summary>
+        public static bool Crop(float min, float max, float cropMin, float cropMax, out float lo, out float hi)
+        {
+            float side = max - min;
+            lo = 0f;
+            hi = 1f;
+            if (side <= 0f) return false;
+            if (cropMin > min) lo = (cropMin - min) / side;
+            if (cropMax < max) hi = (cropMax - min) / side;
+            return hi > lo;
         }
 
         /// <summary>The foot of a printed plant quad: where Plant.Print plants the bottom of the plant

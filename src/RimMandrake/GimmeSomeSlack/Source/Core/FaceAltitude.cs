@@ -2,7 +2,7 @@
 // RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN, faults 2 and 3 (owner, ArchBig, 2026-12-04: "The holes where the cables went into the
 // walls are gone"; Modern: "the plug on the wall is missing"). The pieces GSS draws on a wall's face (the hole plate, the wall outlet, the cord's lead
 // into the hole, the plug seated on a side outlet, a hanging tail) printed at BuildingOnTop - 0.02: over every wall at Building, under a wall lamp
-// (BuildingOnTop) in the same cell. The Patches mod's South-draws-front rule (mandrake.rm.patches, "Southern things draw in front") prints every
+// (BuildingOnTop) in the same cell. The South Draws Front mod's rule (mandrake.rm.southdrawsfront, "Southern things draw in front") prints every
 // building on Building..BuildingOnTop on the common layer (BuildingOnTop) lifted by how far south it stands (SouthDrawsFrontKernel.BuildingAltitude:
 // up to 0.30 above BuildingOnTop, minus one LayerTie per layer below it). A wall then printed over the pieces (6.4647 against 6.2015 at row 45 of a
 // 250-row map) and, writing depth, hid them. So over a wall that rule lifts, a piece prints in that wall's row band: half a tie under the row's

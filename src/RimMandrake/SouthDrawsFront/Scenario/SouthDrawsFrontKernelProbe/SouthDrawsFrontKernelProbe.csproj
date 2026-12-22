@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    The SHIPPED SouthDrawsFront kernel (Source/SouthDrawsFront/SouthDrawsFrontKernel.cs), compiled alone into a plain net8.0
+    The SHIPPED SouthDrawsFront kernel (Source/SouthDrawsFrontKernel.cs), compiled alone into a plain net8.0
     console that answers altitude queries on stdin (Probe.cs). Offline tests ask it what a thing prints at instead of keeping a
     copy of the rule. Users: src/RimMandrake/GimmeSomeSlack/selftest_gss_mast_behind_tall_south_picture.py
   -->
@@ -19,7 +19,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\..\Source\SouthDrawsFront\SouthDrawsFrontKernel.cs" />
+    <Compile Include="..\..\Source\SouthDrawsFrontKernel.cs" />
     <Compile Include="Probe.cs" />
   </ItemGroup>
 

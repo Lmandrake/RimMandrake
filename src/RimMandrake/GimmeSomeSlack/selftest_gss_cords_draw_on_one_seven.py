@@ -8,10 +8,10 @@ RIBBONS  SectionLayer_RM_MessyCords.Ribbon (the static cords) and .RibbonInto (t
          Map/Transparent ShaderDef declares `_MainTex` wrap Clamp, which overrides the texture's Repeat, so a u past 1 drew the strip picture's
          last column all along the cord (the flat cords). The cut itself is checked by the C# T_RIBBON_NEVER_WRAPS_OFFLINE (UvRunChecks.cs).
 FACES    every wall-face print site of Regenerate (a strand hanging over a face, a face decal, a plug over a side outlet, a lead into a hole)
-         takes its altitude from Core/FaceAltitude.Of, through WallFaceLift (the wall the Patches mod's South-draws-front lifts). Why: that rule
+         takes its altitude from Core/FaceAltitude.Of, through WallFaceLift (the wall the South Draws Front mod lifts). Why: that rule
          printed walls over the pieces (the holes and outlets gone). The rule itself: the C# T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE.
-CONTRACT the names WallFaceLift reads by reflection still exist in the Patches mod with the types it binds (a rename there would turn the fix off
-         in silence): RM_PatchesSettings.southDrawsFront (public static bool), SouthDrawsFrontKernel.Orders(bool, int) -> bool,
+CONTRACT the names WallFaceLift reads by reflection still exist in the South Draws Front mod with the types it binds (a rename there would turn the fix off
+         in silence): SouthDrawsFrontSettings.southDrawsFront (public static bool), SouthDrawsFrontKernel.Orders(bool, int) -> bool,
          .BuildingAltitude(int, int, int) -> float, .LayerTie (const float); and its print patch adds one lift to every quad and prints them flat
          (`center.y += printingLift`, `topVerticesAltitudeBias = 0f`), the wall print the GSS rule assumes. Every new file is compiled by its project. The face-height C# suite also exercises
          the adapter with its fixture wall and the reflected setting on and off.
@@ -42,7 +42,7 @@ def body(src, signature):
 def main(argv):
     root = argv[argv.index("--root") + 1] if "--root" in argv else ROOT
     gss = os.path.join(root, "src", "RimMandrake", "GimmeSomeSlack", "Source")
-    pat = os.path.join(root, "src", "RimMandrake", "MandrakePatches", "Source")
+    pat = os.path.join(root, "src", "RimMandrake", "SouthDrawsFront", "Source")
     fails = []
 
     def read(p):
@@ -90,20 +90,20 @@ def main(argv):
         fails.append("FACES: a face site still prints at the fixed faceY")
     # CONTRACT
     lift = read(os.path.join(gss, "WallFaceLift.cs"))
-    for name in ("RimMandrake.Patches.RM_PatchesSettings:southDrawsFront", "RimMandrake.Patches.SouthDrawsFrontKernel:Orders",
-                 "RimMandrake.Patches.SouthDrawsFrontKernel:BuildingAltitude", "RimMandrake.Patches.SouthDrawsFrontKernel:LayerTie"):
+    for name in ("RimMandrake.SouthDrawsFront.SouthDrawsFrontSettings:southDrawsFront", "RimMandrake.SouthDrawsFront.SouthDrawsFrontKernel:Orders",
+                 "RimMandrake.SouthDrawsFront.SouthDrawsFrontKernel:BuildingAltitude", "RimMandrake.SouthDrawsFront.SouthDrawsFrontKernel:LayerTie"):
         if name not in lift:
             fails.append("CONTRACT: WallFaceLift does not read " + name)
-    settings = read(os.path.join(pat, "CaiFogOff", "RM_PatchesMod.cs"))
-    if not re.search(r"namespace RimMandrake\.Patches", settings) or not re.search(r"class RM_PatchesSettings\b", settings) \
+    settings = read(os.path.join(pat, "SouthDrawsFrontMod.cs"))
+    if not re.search(r"namespace RimMandrake\.SouthDrawsFront", settings) or not re.search(r"class SouthDrawsFrontSettings\b", settings) \
             or not re.search(r"public static bool southDrawsFront\b", settings):
-        fails.append("CONTRACT: RimMandrake.Patches.RM_PatchesSettings.southDrawsFront (public static bool) is gone")
-    kernel = read(os.path.join(pat, "SouthDrawsFront", "SouthDrawsFrontKernel.cs"))
+        fails.append("CONTRACT: RimMandrake.SouthDrawsFront.SouthDrawsFrontSettings.southDrawsFront (public static bool) is gone")
+    kernel = read(os.path.join(pat, "SouthDrawsFrontKernel.cs"))
     for sig in (r"public static bool Orders\(bool \w+, int \w+\)", r"public static float BuildingAltitude\(int \w+, int \w+, int \w+\)",
-                r"public const float LayerTie\b", r"namespace RimMandrake\.Patches", r"public static class SouthDrawsFrontKernel"):
+                r"public const float LayerTie\b", r"namespace RimMandrake\.SouthDrawsFront", r"public static class SouthDrawsFrontKernel"):
         if not re.search(sig, kernel):
             fails.append("CONTRACT: the kernel lost %s" % sig.replace("\\", ""))
-    patches = read(os.path.join(pat, "SouthDrawsFront", "SouthDrawsFrontPatches.cs"))
+    patches = read(os.path.join(pat, "SouthDrawsFrontPatches.cs"))
     pp = body(patches, "public static void PrintPlanePrefix(") or ""
     if "center.y += printingLift;" not in pp or "topVerticesAltitudeBias = 0f;" not in pp:
         fails.append("CONTRACT: the print patch no longer adds one flat lift to a building's quads (the wall print the face rule assumes)")
@@ -120,7 +120,7 @@ def main(argv):
         compiled = set()
     for f in ("../Core/UvRun.cs", "UvRunChecks.cs", "../Core/FaceAltitude.cs", "FaceAltitudeChecks.cs",
               "../WallFaceLift.cs", "WallFaceLiftChecks.cs",
-              "../../../MandrakePatches/Source/SouthDrawsFront/SouthDrawsFrontKernel.cs"):
+              "../../../SouthDrawsFront/Source/SouthDrawsFrontKernel.cs"):
         if f not in compiled:
             fails.append("the SelfTest project does not compile " + f)
     for f in fails:

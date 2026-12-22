@@ -3,7 +3,7 @@
 
 Owner, 2026-10-16: "if you are more south, you go in front."  2026-11-08: "for ALL large pawns and objects in the game".
 
-Constants are parsed from Source/SouthDrawsFront/SouthDrawsFrontKernel.cs, so this cannot drift from the C#.
+Constants are parsed from Source/SouthDrawsFrontKernel.cs, so this cannot drift from the C#.
 Larger y = nearer the camera = in front (pawn and plant materials are cutout, depth-written).
 
   PLANTS (moved from BiomesShell's selftest_plant_draw_order.py with the C#)
@@ -19,6 +19,8 @@ Larger y = nearer the camera = in front (pawn and plant materials are cutout, de
   7. A building's lift plus a vanilla +AltInc overlay stays under the next layer; southern rows lift higher.
   WIRING
   8. The patch reads the setting, routes SeededYOffset, and the setting defaults on in field, Scribe and UI.
+  9. Each hook of the large animals and of the plants over them is installed; no other mod still carries the rule.
+Lying, dead, the plant layers and the plants over animals run as C#: selftest_south_draws_front_scenarios.py.
 """
 import random
 import re
@@ -26,10 +28,10 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE / "Source" / "SouthDrawsFront" / "SouthDrawsFrontKernel.cs"
-PATCHES = HERE / "Source" / "SouthDrawsFront" / "SouthDrawsFrontPatches.cs"
-PAWN = HERE / "Source" / "SouthDrawsFront" / "SouthDrawsFrontPawn.cs"
-MOD = HERE / "Source" / "CaiFogOff" / "RM_PatchesMod.cs"
+SRC = HERE / "Source" / "SouthDrawsFrontKernel.cs"
+PATCHES = HERE / "Source" / "SouthDrawsFrontPatches.cs"
+PAWN = HERE / "Source" / "SouthDrawsFrontPawn.cs"
+MOD = HERE / "Source" / "SouthDrawsFrontMod.cs"
 LAYER = 0.36585367           # Altitudes.LayerSpacing (decompiled 1.6, Altitudes.cs:11)
 NODE = 0.0003658537          # PawnRenderUtility.AltitudeForLayer per layer (PawnRenderUtility.cs:334)
 SNOW = 0.0003658537          # Plant.Print snow overlay WithYOffset
@@ -176,14 +178,28 @@ def main():
     patches, pawn, mod = PATCHES.read_text(encoding="utf-8"), PAWN.read_text(encoding="utf-8"), MOD.read_text(encoding="utf-8")
     check("wiring: DrawPos transpiler routes SeededYOffset to OrderedYOffset",
           "nameof(Pawn_DrawTracker.SeededYOffset)" in patches and "nameof(SouthDrawsFrontPawn.OrderedYOffset)" in patches)
-    check("wiring: the pawn hook falls back to vanilla when off", "!RM_PatchesSettings.southDrawsFront" in pawn
+    check("wiring: the pawn hook falls back to vanilla when off", "!SouthDrawsFrontSettings.southDrawsFront" in pawn
           and "return tracker.SeededYOffset" in pawn)
-    check("wiring: the printer hook reads the setting", "RM_PatchesSettings.southDrawsFront" in patches)
+    check("wiring: the printer hook reads the setting", "SouthDrawsFrontSettings.southDrawsFront" in patches)
     check("wiring: setting defaults on (field, Scribe, UI label)",
           "public static bool southDrawsFront = true;" in mod and 'Scribe_Values.Look(ref southDrawsFront, "southDrawsFront", true);' in mod
           and '"Southern things draw in front"' in mod and "SouthDrawsFrontPatches.Reprint()" in mod)
     check("wiring: no allocation or LINQ in the per-frame pawn hook", "new " not in pawn.split("OrderedYOffset", 1)[1]
           and "System.Linq" not in pawn)
+
+    # 9 the hooks for large animals and the plants in front of them
+    for target, hook in (('typeof(PawnRenderer), "GetBodyPos"', "LargeAnimals.GetBodyPosPostfix"),
+                         ("nameof(Corpse.DynamicDrawPhaseAt)", "LargeAnimals.CorpseDrawPrefix"),
+                         ("nameof(PawnRenderTree.ParallelPreDraw)", "LargeAnimals.ParallelPreDrawPostfix"),
+                         ("nameof(SectionLayer_Things.Regenerate)", "SouthernPlantsOverAnimals.RegeneratePrefix"),
+                         ("nameof(Pawn.DynamicDrawPhaseAt)", "SouthernPlantsOverAnimals.PawnDrawPostfix"),
+                         ("nameof(DynamicDrawManager.DrawDynamicThings)", "SouthernPlantsOverAnimals.Flush")):
+        at = patches.find(target)
+        check("wiring: %s is hooked by %s" % (target, hook), at >= 0 and "nameof(%s)" % hook in patches[at:at + 260])
+    check("wiring: the printer records every large plant quad", "SouthernPlantsOverAnimals.Record(" in patches)
+    others = [str(p) for p in HERE.parent.glob("*/Source/**/*.cs") if HERE not in p.parents and "/obj/" not in str(p)
+              and "class SouthDrawsFrontPatches" in p.read_text(encoding="utf-8", errors="replace")]
+    check("one home: no other mod carries the patches", not others, others)
 
     print(("FAIL: %d check(s)" % len(fails)) if fails else "PASS: south draws front, all checks")
     return 1 if fails else 0

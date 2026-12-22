@@ -2,7 +2,7 @@
 using System;
 using System.Reflection;
 using RimMandrake.Shared.Slack;
-using RimMandrake.Patches;
+using RimMandrake.SouthDrawsFront;
 using Verse;
 
 namespace RimMandrake.GimmeSomeSlack.SelfTest
@@ -13,18 +13,18 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         {
             var map = new Map();
             var face = new V2(10.5, 45.5);
-            RM_PatchesSettings.southDrawsFront = true;
+            SouthDrawsFrontSettings.southDrawsFront = true;
             float expected = SouthDrawsFrontKernel.BuildingAltitude(SouthDrawsFrontKernel.CommonLayer, 45, 250);
             Program.Check(WallFaceLift.RowTopAt(map, face) == expected, "wall face adapter reads the lifted row when enabled");
-            RM_PatchesSettings.southDrawsFront = false;
+            SouthDrawsFrontSettings.southDrawsFront = false;
             Program.Check(WallFaceLift.RowTopAt(map, face) == null, "wall face adapter returns no lift when disabled");
         }
     }
 }
 
-namespace RimMandrake.Patches
+namespace RimMandrake.SouthDrawsFront
 {
-    internal static class RM_PatchesSettings
+    internal static class SouthDrawsFrontSettings
     {
         public static bool southDrawsFront;
     }

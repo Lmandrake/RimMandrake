@@ -9,10 +9,10 @@ using Verse;
 namespace RimMandrake.GimmeSomeSlack
 {
     /// <summary>
-    /// Where a wall-face piece prints when the Patches mod lifts the wall it sits on (Core/FaceAltitude.cs says why). Read by reflection from the
-    /// Patches mod's own public rule, so neither mod requires the other: the setting RimMandrake.Patches.RM_PatchesSettings.southDrawsFront, and
+    /// Where a wall-face piece prints when the South Draws Front mod lifts the wall it sits on (Core/FaceAltitude.cs says why). Read by reflection from the
+    /// South Draws Front mod's own public rule, so neither mod requires the other: the setting RimMandrake.SouthDrawsFront.SouthDrawsFrontSettings.southDrawsFront, and
     /// SouthDrawsFrontKernel.Orders / BuildingAltitude / LayerTie (the numbers its print patch adds to every quad of an ordered building). Without
-    /// the Patches mod, or with the setting off, every answer is null and the pieces print as they always did.
+    /// that mod, or with the setting off, every answer is null and the pieces print as they always did.
     /// </summary>
     internal static class WallFaceLift
     {
@@ -21,7 +21,7 @@ namespace RimMandrake.GimmeSomeSlack
         private static Func<bool, int, bool> orders;
         private static Func<int, int, int, float> buildingAltitude;
         public static float Tie = 0.00004f;
-        /// <summary>State read: whether the Patches mod's rule was found (null until the first ask).</summary>
+        /// <summary>State read: whether the South Draws Front mod's rule was found (null until the first ask).</summary>
         public static string Found = "not asked";
 
         private const int BuildingOnTop = 17;   // AltitudeLayer.BuildingOnTop: the row's common slot (SouthDrawsFrontKernel.CommonLayer)
@@ -32,25 +32,25 @@ namespace RimMandrake.GimmeSomeSlack
             resolved = true;
             try
             {
-                setting = AccessTools.Field("RimMandrake.Patches.RM_PatchesSettings:southDrawsFront");
-                MethodInfo o = AccessTools.Method("RimMandrake.Patches.SouthDrawsFrontKernel:Orders", new[] { typeof(bool), typeof(int) });
-                MethodInfo b = AccessTools.Method("RimMandrake.Patches.SouthDrawsFrontKernel:BuildingAltitude", new[] { typeof(int), typeof(int), typeof(int) });
-                FieldInfo t = AccessTools.Field("RimMandrake.Patches.SouthDrawsFrontKernel:LayerTie");
+                setting = AccessTools.Field("RimMandrake.SouthDrawsFront.SouthDrawsFrontSettings:southDrawsFront");
+                MethodInfo o = AccessTools.Method("RimMandrake.SouthDrawsFront.SouthDrawsFrontKernel:Orders", new[] { typeof(bool), typeof(int) });
+                MethodInfo b = AccessTools.Method("RimMandrake.SouthDrawsFront.SouthDrawsFrontKernel:BuildingAltitude", new[] { typeof(int), typeof(int), typeof(int) });
+                FieldInfo t = AccessTools.Field("RimMandrake.SouthDrawsFront.SouthDrawsFrontKernel:LayerTie");
                 if (setting == null || setting.FieldType != typeof(bool) || !setting.IsStatic || o == null || b == null)
                 {
                     setting = null;
-                    Found = "no Patches rule";
+                    Found = "no South Draws Front rule";
                     return;
                 }
                 orders = (Func<bool, int, bool>)Delegate.CreateDelegate(typeof(Func<bool, int, bool>), o);
                 buildingAltitude = (Func<int, int, int, float>)Delegate.CreateDelegate(typeof(Func<int, int, int, float>), b);
                 if (t != null && t.IsLiteral && t.GetRawConstantValue() is float tie && tie > 0f) Tie = tie;
-                Found = "Patches rule found";
+                Found = "South Draws Front rule found";
             }
             catch (Exception e)
             {
                 setting = null;
-                Found = "Patches rule unreadable: " + e.GetType().Name;
+                Found = "South Draws Front rule unreadable: " + e.GetType().Name;
             }
         }
 

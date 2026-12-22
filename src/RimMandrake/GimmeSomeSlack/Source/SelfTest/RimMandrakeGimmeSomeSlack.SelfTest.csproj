@@ -56,7 +56,7 @@
     <Compile Include="..\Core\HoleEntry.cs" />
     <Compile Include="..\Core\UvRun.cs" />
     <Compile Include="..\Core\FaceAltitude.cs" />
-    <Compile Include="..\..\..\MandrakePatches\Source\SouthDrawsFront\SouthDrawsFrontKernel.cs" Link="Patches\SouthDrawsFrontKernel.cs" />
+    <Compile Include="..\..\..\SouthDrawsFront\Source\SouthDrawsFrontKernel.cs" Link="Patches\SouthDrawsFrontKernel.cs" />
     <Compile Include="..\WallFaceLift.cs" />
     <Compile Include="WallFaceLiftChecks.cs" />
     <Compile Include="FaceAltitudeChecks.cs" />

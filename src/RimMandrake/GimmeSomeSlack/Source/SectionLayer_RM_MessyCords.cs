@@ -26,7 +26,7 @@ namespace RimMandrake.GimmeSomeSlack
         public const float StrandWidth = 0.08f;
         public const float ShadowWidth = 0.13f;
         /// <summary>The wall faces' pieces against BuildingOnTop: just under it, over every wall, so a wall lamp hangs in front of a plate in its cell.
-        /// Over a wall that the Patches mod's South-draws-front lifts, the pieces follow the wall (Core/FaceAltitude.cs, WallFaceLift.cs).</summary>
+        /// Over a wall that the South Draws Front mod lifts, the pieces follow the wall (Core/FaceAltitude.cs, WallFaceLift.cs).</summary>
         public const float FaceLift = FaceAltitude.Lift;
         public static int LastPrintedVerts;
         /// <summary>Hole leads printed into section meshes since the session began (state read: the probe's holes).</summary>

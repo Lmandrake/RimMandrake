@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Text;
-using RimMandrake.Patches;
+using RimMandrake.SouthDrawsFront;
 
 // One query per stdin line, one answer per stdout line (float "R", invariant culture):
 //   B <layer> <footMinZ> <mapSizeZ>   SouthDrawsFrontKernel.BuildingAltitude

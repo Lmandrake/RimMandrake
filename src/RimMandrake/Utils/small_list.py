@@ -14,8 +14,8 @@ joint walk of several mods, on the union of their tiers (`joint__<tier>__<tier>`
 The check. A patch that matches nothing logs nothing, so a list that lacks the patched mod passes every test and proves nothing.
 A mod NEEDS: the modDependencies of its About.xml, each PatchOperationFindMod <mods> name, each MayRequire / MayRequireAnyOf
 packageId (one of an AnyOf is enough), each `also`. A needed mod that Baroque Biomes folds in is held by mandrake.rm.biomes.
-  FAIL  a needed mod is absent from the list; a DLC, the zoom mod, Character Editor or Cherry Picker is absent; the tier is
-        refused
+  FAIL  a needed mod is absent from the list; a DLC, the zoom mod, Character Editor, Cherry Picker or a mod of
+        every_list_mods.EVERY (South Draws Front) is absent; the tier is refused
   ok    ... unless the needed mod is NOT on the whole list he plays (ModsConfig.FULL.LATEST.xml): no game of ours loads it,
         so the line reads OFF LIST with its name and is no fault
   FAIL  a FindMod name that no mod, installed or ours, has: the patch can never match
@@ -38,6 +38,8 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE) if HERE not in sys.path else None
+
+import every_list_mods  # noqa: E402
 
 BIOMES = "mandrake.rm.biomes"
 DLC = ("ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech", "ludeon.rimworld.anomaly",
@@ -271,6 +273,9 @@ def judge(need, also, tier_list, installed, full, fold):
     if CHERRY not in have:
         faults.append("no Cherry Picker (%s): every list loads it, so there is one def list; install it on this machine, "
                       "or %s" % (CHERRY, REPAIR))
+    for p in every_list_mods.missing_from(have):
+        faults.append("%s is absent: every list loads it, or overlapping plants and animals draw in a random order; deploy it "
+                      "(deploy_custom_mods.py --mod %s --apply)" % (p, every_list_mods.EVERY[p]))
     return faults, off
 
 
@@ -293,7 +298,8 @@ def walk_save_why(root, mod, save_mods, installed=None):
     want, bad = resolve(sp["tier"], installed if installed is not None else scan())
     if bad:
         return "the mod's small list (tier %s) cannot be built: %s" % (sp["tier"], "; ".join(bad))
-    w, s = set(want), {norm(x) for x in save_mods or []}
+    # a mod that every game loads leaves nothing in a save: the launch adds it to the list, so a save staged before it stands
+    w, s = set(want) - set(every_list_mods.EVERY), {norm(x) for x in save_mods or []} - set(every_list_mods.EVERY)
     if w == s:
         return None
     lack, more = sorted(w - s), sorted(s - w)
