@@ -130,7 +130,7 @@ TEXT = {
     "Icon_HK47": HEAD + "a long narrow rust-red droid head with two glowing yellow eyes and a jutting jaw plate",
     "Icon_KM1HMD": HEAD + "a low wide dull red labour droid head with heavy side housings and a small pair of lamps",
     "Icon_KX12UPD": HEAD + "a small dark grey probe droid head with several thin jointed sensor stalks",
-    "Icon_SentWD": HEAD + "a tall narrow pale armoured head with a dark visor slit and a pale blue lamp",
+    "Icon_SentWD": HEAD + "the head alone of a sentinel war droid: a tall wedge-shaped ivory-grey war helmet with a raised crest ridge from brow to chin, a narrow angry glowing amber visor on both sides of the ridge, a round ear housing on each side and a pointed chin plate, worn ivory-grey armour over dark bronze joints; no dome, no cylinder, no blue panels",
     "Icon_T3": HEAD + "a flat disc-shaped astromech head with one round blue lens and small sensor stubs",
     "Icon_gonk": HEAD + "a boxy dark blue power droid housing with a small panel of white lamps",
     "OuterRim/Items/DataSpike": "a data spike: a long slim metal tool with ringed grips, a copper collar and a pronged data plug at one end, lying level",
