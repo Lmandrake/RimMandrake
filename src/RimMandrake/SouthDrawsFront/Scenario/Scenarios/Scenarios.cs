@@ -81,6 +81,7 @@ public static class Scenarios
 
         LyingAndDead(map);
         PlantsAndAnimals();
+        ProbeFiltering();
 
         Console.WriteLine(failed == 0 ? "PASS: " + passed + " scenarios" : "FAIL: " + failed + " of " + (passed + failed) + " scenarios");
         // The rule itself, for the Python census (selftest_south_draws_front_scenarios.py compares every line).
@@ -211,5 +212,70 @@ public static class Scenarios
         float top = K.PlantAltitude(30, 0f, 0, 250) + K.MaxCarriedOffset;
         Check("no plant from any layer reaches the Item layer", top < 18 * Layer, top.ToString());
         Check("a plant of one cell keeps its layer outside LowPlant..BuildingOnTop", !K.OrdersPlant(7, 1f) && !K.OrdersPlant(18, 1f), "");
+    }
+
+    static void ProbeFiltering()
+    {
+        var map = new Map(250);
+        Find.CurrentMap = map;
+        Find.CameraDriver.CurrentViewRect = new CellRect { minX = 0, maxX = 100, minZ = 0, maxZ = 100 };
+
+        Pawn Drawn(string name, float x, float z, float cells)
+        {
+            var p = Beast(name, map, x, z, 0f, cells);
+            p.Drawer.renderer.SilhouettePos = new Vector3(x, p.Drawer.DrawPosY, z);
+            map.mapPawns.AllPawnsSpawned.Add(p);
+            return p;
+        }
+
+        // Visible pair: must appear and keep south-in-front order.
+        Drawn("Elephant", 10.5f, 20.5f, 3f);
+        Drawn("Elephant", 10.5f, 21.5f, 3f);
+
+        // Fogged large animal (e.g. megaspider in an unrevealed Ancient Danger): never drawn, SilhouettePos.y == 0.
+        var fogged = Beast("Megaspider", map, 10.5f, 19.5f, 0f, 1.8f);
+        map.fogGrid.SetFogged(fogged.PositionHeld);
+        map.mapPawns.AllPawnsSpawned.Add(fogged);
+
+        // Invisible large animal: PawnRenderer skips it, SilhouettePos.y == 0.
+        Drawn("VisibleNearHidden", 20.5f, 20.5f, 3f);
+        var hidden = Beast("InvisibleBeast", map, 20.5f, 19.5f, 0f, 2f);
+        hidden.Hidden = true;
+        map.mapPawns.AllPawnsSpawned.Add(hidden);
+
+        // Flying large animal north of a grounded one: intentionally lifted by +PawnBand, not a ground pair.
+        Drawn("GroundedElephant", 30.5f, 20.5f, 3f);
+        var flyer = Beast("GiantBird", map, 30.5f, 21.5f, 0f, 2.5f);
+        flyer.flight = new Pawn_FlightTracker { Flying = true, PositionOffsetFactor = 1f };
+        flyer.Drawer.renderer.SilhouettePos = new Vector3(30.5f, flyer.Drawer.DrawPosY, 21.5f);
+        map.mapPawns.AllPawnsSpawned.Add(flyer);
+
+        // Fogged corpse south of a visible animal: never drawn, SilhouettePos.y == 0.
+        Drawn("VisibleNearCorpse", 40.5f, 20.5f, 3f);
+        var deadInner = Beast("FoggedDead", map, 40.5f, 19.5f, 0f, 3f);
+        deadInner.Spawned = false;
+        deadInner.Dead = true;
+        var corpse = new Corpse { InnerPawn = deadInner, Map = map, Position = new IntVec3(40, 0, 19), DrawPos = new Vector3(40.5f, 0f, 19.5f) };
+        deadInner.Corpse = corpse;
+        map.fogGrid.SetFogged(corpse.Position);
+        map.listerThings.Corpses.Add(corpse);
+
+        // Visible corpse south of a visible animal: must still be included.
+        Drawn("VisibleNorthOfCorpse", 50.5f, 20.5f, 3f);
+        var visDeadInner = Beast("VisibleDead", map, 50.5f, 19.5f, 0f, 3f);
+        visDeadInner.Spawned = false;
+        visDeadInner.Dead = true;
+        var visCorpse = new Corpse { InnerPawn = visDeadInner, Map = map, Position = new IntVec3(50, 0, 19), DrawPos = new Vector3(50.5f, 0f, 19.5f) };
+        visDeadInner.Corpse = visCorpse;
+        visDeadInner.Drawer.renderer.SilhouettePos = new Vector3(50.5f, DeadY(visCorpse, 19.5f), 19.5f);
+        map.listerThings.Corpses.Add(visCorpse);
+
+        string probe = SouthDrawsFrontPatches.Probe();
+        Check("probe: visible large animals still produce a pair", probe.Contains(";pair=Elephant|Elephant|"), probe);
+        Check("probe: a visible large corpse still produces a pair", probe.Contains(";pair=VisibleDead (dead)|VisibleNorthOfCorpse|"), probe);
+        Check("probe: a fogged large animal is excluded (never emits SilhouettePos.y == 0)", !probe.Contains("Megaspider"), probe);
+        Check("probe: an invisible large animal is excluded", !probe.Contains("InvisibleBeast"), probe);
+        Check("probe: a flying large animal is excluded from ground pairs", !probe.Contains("GiantBird"), probe);
+        Check("probe: a fogged large corpse is excluded", !probe.Contains("FoggedDead"), probe);
     }
 }

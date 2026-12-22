@@ -29,10 +29,10 @@ namespace RimMandrake.SouthDrawsFront
                 return sb.Append(";map=none").ToString();
             var big = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
-                if (LargeAnimals.Is(p))
+                if (DrawnOnGround(p, map))
                     big.Add(p);
             foreach (Thing c in map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse))
-                if (c is Corpse corpse && LargeAnimals.Is(corpse.InnerPawn))
+                if (c is Corpse corpse && DrawnOnGround(corpse.InnerPawn, map))
                     big.Add(corpse.InnerPawn);
             var plants = new List<Thing>();
             CellRect view = Find.CameraDriver.CurrentViewRect;
@@ -80,6 +80,12 @@ namespace RimMandrake.SouthDrawsFront
                     n++;
                 }
             return sb.ToString();
+        }
+
+        private static bool DrawnOnGround(Pawn p, Map map)
+        {
+            return LargeAnimals.Is(p) && !p.IsHiddenFromPlayer() && (p.flight == null || !p.flight.Flying)
+                && (map.fogGrid == null || !map.fogGrid.IsFogged(p.PositionHeld));
         }
 
         private static float StandZ(Pawn p) => p.Spawned ? p.Drawer.tweener.TweenedPos.z : p.Corpse.DrawPos.z;

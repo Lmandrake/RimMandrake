@@ -24,6 +24,7 @@
     <Compile Include="..\..\Source\SouthDrawsFrontPawn.cs" />
     <Compile Include="..\..\Source\SouthDrawsFrontKernel.cs" />
     <Compile Include="..\..\Source\LargeAnimals.cs" />
+    <Compile Include="..\..\Source\SouthDrawsFrontProbe.cs" />
     <Compile Include="Stubs.cs" />
     <Compile Include="Scenarios.cs" />
   </ItemGroup>
