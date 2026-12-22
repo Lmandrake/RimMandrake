@@ -332,7 +332,7 @@ namespace RimMandrake.Contagion.SelfTest
             var th = new List<int> { 0, 6, 15 };
             foreach (var (mass, want) in new[] { (0, 0), (5, 0), (6, 1), (14, 1), (15, 2), (400, 2) }) Check(RM_CoalescenceKernel.Stage(mass, th) == want, $"Stage({mass})");
             Check(RM_CoalescenceKernel.Samples(2, 2, 2, 4, 15, 14) == 2 + 4 + 3 && RM_CoalescenceKernel.Samples(2, 2, 2, 0, 15, 14) == 6 && RM_CoalescenceKernel.Samples(2, 2, 2, 4, 400, 14) == 14, "Samples (cap, no divide by zero)");
-            Check(RM_CoalescenceKernel.Collapses(true) && !RM_CoalescenceKernel.Collapses(false) && !RM_CoalescenceKernel.Acts(true, true) && !RM_CoalescenceKernel.Acts(false, false) && RM_CoalescenceKernel.Acts(false, true), "collapse / acts truth");
+            Check(RM_CoalescenceKernel.Collapses(true) && !RM_CoalescenceKernel.Collapses(false) && !RM_CoalescenceKernel.Acts(true, true) && !RM_CoalescenceKernel.Acts(true, false) && !RM_CoalescenceKernel.Acts(false, false) && RM_CoalescenceKernel.Acts(false, true), "collapse / acts truth");
             Check(!RM_CoalescenceKernel.PassiveGrowthDue(0, 99999, 0) && RM_CoalescenceKernel.PassiveGrowthDue(60000, 60000, 0) && !RM_CoalescenceKernel.PassiveGrowthDue(60000, 59999, 0), "passive growth boundary");
             return null;
         }
