@@ -188,8 +188,10 @@ def t_the_count_lines_print_whatever_is_cut():
         check(head in out, "the page keeps its line `%s` beside long lists" % head[:40], out)
     check(len(out.encode("utf-8")) <= SR.WAKE_BYTES, "the page stays in its budget (%d bytes)" % len(out.encode("utf-8")))
     out = _wake_of_his(["his short message"], "W-counts-words", words=["w" * 20] * 400, _wake_said_lines=lambda full=True: said,
-                       _compact_owed=lambda seat: owed_l, _wake_direct=lambda seat: direct, _wake_records=lambda n=5: [])
-    check(all(h in out for h in (said[0], owed_l[0], direct[0], "== LIVE JOBS: LIVE_JOB_MARK 1")),
+                       _compact_owed=lambda seat: owed_l, _wake_direct=lambda seat: direct,
+                       _wake_conductor_log_lines=lambda *a: ("== CONDUCTOR LOG (40 line(s))", logs, None),
+                       _wake_records=lambda n=5: [])
+    check(all(h in out for h in (said[0], owed_l[0], direct[0], "== CONDUCTOR LOG (40", "== LIVE JOBS: LIVE_JOB_MARK 1")),
           "a long list of his recorded words hides no count line", out)
     few = _wake_of_his(["his short message"], "W-few", _wake_said_lines=lambda full=True: said[:3],
                        _compact_owed=lambda seat: owed_l[:3], _wake_records=lambda n=5: [])

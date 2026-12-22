@@ -125,7 +125,7 @@ def t_live_runs_read_from_the_run_records():
     try:
         os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "no_such_state")
         live, cause = O.read_live_runs(runner)
-        assert live is None and "OSError" in cause or "FileNotFoundError" in cause, (live, cause)
+        assert live is None and ("OSError" in cause or "FileNotFoundError" in cause), (live, cause)
     finally:
         os.environ["RM_DISPATCHER_STATE"] = saved
 
@@ -265,12 +265,12 @@ def t_the_short_wake_prints_the_count_and_the_command_beside_cut_words():
     w = world(*[line("COUNTED_LINE_%02d" % n) for n in range(60)])
     W.fixture()
     with W.window("W-direct"), patch.object(SR, "_wake_direct", real), patch.object(LM, "read", return_value=[]), \
-            patch.object(LM, "replay", return_value=w), \
+            patch.object(LM, "replay", return_value=w), patch.object(O.model, "epoch_now", return_value=NOW), \
             patch.object(O, "read_live_runs", return_value=({"COUNTED_LINE_07": ["rm-detached-x"]}, None)), \
             patch.object(WW.Wake, "word_blocks", lambda self, short=False: ["WORDS " + "w" * 9000]):
         out = W.restart_wake()
     got = [x for x in out.splitlines() if x.startswith("OPEN DIRECT LINES")]
-    assert len(got) == 1 and "(60)" in got[0] and "1 with a run live now, 59 with none" in got[0], out
+    assert len(got) == 1 and "(60)" in got[0] and "oldest 3d" in got[0] and "1 with a run live now, 59 with none" in got[0], out
     assert "queue CONDUCTOR --owed" in got[0] and O.TRIAGE_CMD in got[0], "the count line names the list and its triage"
     assert "COUNTED_LINE_03" not in out, "no row of the list on the short page"
     assert "More entries in the full wake." in out, "the cap still cuts the words"
