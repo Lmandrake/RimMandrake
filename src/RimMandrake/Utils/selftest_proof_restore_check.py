@@ -843,19 +843,87 @@ def spp_problems(text):
 
 
 
+WAIVERS[SPP] = [
+    'c("jawa/static_call", type=KP, method="Settings", args="reset")',
+    'r = str(c("jawa/static_call", type=KP, method="Settings", args=kv).get("result"))',
+    'c("jawa/static_call", type=KP, method="Settings", args="reset")',
+    'r = str(c("jawa/static_call", type=KP, method="Settings", args=kv).get("result"))',
+    'c("jawa/static_call", type=KP, method="Settings", args="reset")',
+]
+
+
 def spp_throw_problems(text):
-    """Run the real command through its first reset, then fail the scene before cleanup."""
+    """Run the real command through its first reset, failing both at the reset itself and at census before cleanup."""
+    fields = re.findall(r"Scribe_Values\.Look\(ref (\w+),", read(EK_MODCS))
+    if len(fields) < 2:
+        return ["cannot read the saved fields of %s" % EK_MODCS]
+    priors = {f: "v_" + f for f in fields}
+    out = []
+
+    class ResetFailure(BaseException):
+        pass
+
+    for fail_at in ("census", "reset"):
+        values = dict(priors)
+        reset = False
+        failure = RuntimeError("fake storeroom census failed") if fail_at == "census" else ResetFailure("fake throw at reset")
+
+        class FailedCensus:
+            def __iter__(self):
+                raise failure
+
+        class StoreroomBridge:
+            def call(self, tool, **kw):
+                nonlocal reset
+                if tool == "jawa/mod_settings_field":
+                    field = kw["field"]
+                    if kw["action"] == "get":
+                        return {"success": True, "value": values[field]}
+                    values[field] = kw["value"]
+                elif tool == "jawa/static_call" and kw["method"] == "Settings" and kw["args"] == "reset":
+                    reset = True
+                    values.update(dict.fromkeys(fields, "reset"))
+                    if fail_at == "reset":
+                        raise failure
+                elif tool == "jawa/list_things":
+                    return {"things": FailedCensus()}
+                return {"success": True}
+
+        hose = types.ModuleType("proof_hose")
+        hose.PB = StoreroomBridge
+        hose.V = types.SimpleNamespace(_wait_playing=lambda *args, **kw: None)
+        argv = [SPP, "--out", os.devnull]
+        try:
+            with patch.dict(sys.modules, {"proof_hose": hose}), patch.object(sys, "argv", argv), \
+                    patch.object(sys, "path", list(sys.path)), contextlib.redirect_stdout(io.StringIO()):
+                exec(compile(text, SPP, "exec"), {"__file__": SPP, "__name__": "__main__"})
+        except (RuntimeError, ResetFailure) as exc:
+            if exc is not failure:
+                raise
+        except SystemExit as exc:
+            out.append("%s: the command exited with %r before propagating the failure" % (fail_at, exc.code))
+            continue
+        else:
+            out.append("%s: the failure did not propagate" % fail_at)
+            continue
+        if not reset:
+            out.append("%s: failed before any settings reset" % fail_at)
+            continue
+        leaked = sorted(f for f in fields if values[f] != priors[f])
+        if leaked:
+            out.append("%s: settings left changed after throw: %s" % (fail_at, ", ".join(leaked)))
+    return out
+
+
+def spp_unreadable_problems(text):
+    """When one saved setting cannot be read, the real command must exit without resetting or changing any setting."""
     fields = re.findall(r"Scribe_Values\.Look\(ref (\w+),", read(EK_MODCS))
     if len(fields) < 2:
         return ["cannot read the saved fields of %s" % EK_MODCS]
     priors = {f: "v_" + f for f in fields}
     values = dict(priors)
     reset = False
-    failure = RuntimeError("fake storeroom census failed")
-
-    class FailedCensus:
-        def __iter__(self):
-            raise failure
+    writes = []
 
     class StoreroomBridge:
         def call(self, tool, **kw):
@@ -863,46 +931,73 @@ def spp_throw_problems(text):
             if tool == "jawa/mod_settings_field":
                 field = kw["field"]
                 if kw["action"] == "get":
+                    if field == fields[1]:
+                        return {"success": False}
                     return {"success": True, "value": values[field]}
+                writes.append((field, kw["value"]))
                 values[field] = kw["value"]
-            elif tool == "jawa/static_call" and kw["method"] == "Settings" and kw["args"] == "reset":
-                reset = True
-                values.update(dict.fromkeys(fields, "reset"))
-            elif tool == "jawa/list_things":
-                return {"things": FailedCensus()}
+            elif tool == "jawa/static_call" and kw["method"] == "Settings":
+                if kw["args"] == "reset":
+                    reset = True
+                    values.update(dict.fromkeys(fields, "reset"))
+                writes.append(("Settings", kw["args"]))
             return {"success": True}
 
     hose = types.ModuleType("proof_hose")
     hose.PB = StoreroomBridge
     hose.V = types.SimpleNamespace(_wait_playing=lambda *args, **kw: None)
     argv = [SPP, "--out", os.devnull]
+    code = None
     try:
-        with patch.dict(sys.modules, {"proof_hose": hose}), patch.object(sys, "argv", argv), patch.object(sys, "path", list(sys.path)):
+        with patch.dict(sys.modules, {"proof_hose": hose}), patch.object(sys, "argv", argv), \
+                patch.object(sys, "path", list(sys.path)), contextlib.redirect_stdout(io.StringIO()):
             exec(compile(text, SPP, "exec"), {"__file__": SPP, "__name__": "__main__"})
-    except RuntimeError as exc:
-        if exc is not failure:
-            raise
     except SystemExit as exc:
-        return ["the command exited with %r before propagating the census failure" % exc.code]
-    else:
-        return ["the census failure did not propagate"]
-    if not reset:
-        return ["the census failed before any settings reset"]
+        code = exc.code
+    out = []
+    if code == 0:
+        out.append("unreadable setting exited 0")
+    if reset:
+        out.append("unreadable setting still ran Settings('reset')")
+    if writes:
+        out.append("unreadable setting wrote settings: %r" % (writes,))
     leaked = sorted(f for f in fields if values[f] != priors[f])
-    return ["settings left changed after the census threw: %s" % ", ".join(leaked)] if leaked else []
+    if leaked:
+        out.append("unreadable setting left fields changed: %s" % ", ".join(leaked))
+    return out
 
 
 SPP_TEXT = read(SPP)
 
 got = spp_throw_problems(SPP_TEXT)
 check("storeroom: a throw after reset restores every saved setting", not got, "; ".join(got))
+unreadable_got = spp_unreadable_problems(SPP_TEXT)
+check("storeroom: an unreadable field exits without changing any setting", not unreadable_got, "; ".join(unreadable_got))
 check("storeroom_pit_proof's settings waiver holds when run", not spp_problems(SPP_TEXT), "; ".join(spp_problems(SPP_TEXT)))
+spp_waiver_got = waiver_problems(SPP, SPP_TEXT)
+check("waivers in %s are the audited ones" % os.path.basename(SPP), not spp_waiver_got, "; ".join(spp_waiver_got))
+SPP_TAIL_RESET = (
+    '        load()  # leave the scene as saved, defaults restored\n'
+    '        # restore-check: ok -- the run snapshots every saved setting before its first reset and restore_player_settings puts each back in its finally\n'
+    '        c("jawa/static_call", type=KP, method="Settings", args="reset")\n'
+)
 for name, audit, old, new in (
         ("a failed write swallowed", spp_problems, "            bad.append(f)\n", "            pass\n"),
         ("an unreadable field skipped", spp_problems, "            return None\n        snap[f]",
          "            continue\n        snap[f]"),
         ("the finally skips restoring settings", spp_throw_problems,
-         "unset = restore_player_settings(PLAYER)", "unset = []")):
+         "unset = restore_player_settings(PLAYER)", "unset = []"),
+        ("a reset before try leaks on throw", spp_throw_problems,
+         "PLAYER = player_settings()\n",
+         'PLAYER = player_settings()\nc("jawa/static_call", type=KP, method="Settings", args="reset")\n'),
+        ("an unreadable snapshot still resets settings", spp_unreadable_problems,
+         "try:\n    if PLAYER is not None:\n", "try:\n    if True:\n"),
+        ("a waived reset after finally", lambda t: waiver_problems(SPP, t),
+         "sys.exit(0 if rows",
+         '# restore-check: ok copied\nc("jawa/static_call", type=KP, method="Settings", args="reset")\nsys.exit(0 if rows'),
+        ("a second write tacked onto a waived reset", lambda t: waiver_problems(SPP, t),
+         SPP_TAIL_RESET,
+         SPP_TAIL_RESET.rstrip("\n") + '; c("jawa/mod_settings_field", action="set", field="enabled", value="False")\n')):
     if SPP_TEXT.count(old) != 1:
         check("mutant storeroom: %s applies" % name, False, "%d matches of %r" % (SPP_TEXT.count(old), old))
         continue
