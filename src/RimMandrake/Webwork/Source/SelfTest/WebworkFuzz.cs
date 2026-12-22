@@ -257,7 +257,7 @@ namespace RimMandrake.Webwork.SelfTest
         }
 
         // ════════════════════════ webnet (WEBWORK_TERRAIN_WEATHER_PASS_1) ════════════════════════
-        public static long NetSites, NetCables, NetCarpet, NetCramped;
+        public static long NetSites, NetEdges, NetCables, NetCarpet, NetCramped;
 
         /// <summary>Random map sizes, nests and blocked-cell masks through RM_WebNetKernel, checked against restated rules: sites
         /// inside the margin, spaced, accepted by the mask, nest first; the spanning tree joins every site with n-1 edges and is no
@@ -310,6 +310,7 @@ namespace RimMandrake.Webwork.SelfTest
                     }
                     // spanning tree
                     var edges = RM_WebNetKernel.SpanningEdges(sites);
+                    NetEdges += edges.Count;
                     Check(edges.Count == Math.Max(0, sites.Count - 1), "spanning tree has " + edges.Count + " edges for " + sites.Count + " sites");
                     var parent = Enumerable.Range(0, sites.Count).ToArray();
                     int Find(int a) { while (parent[a] != a) a = parent[a] = parent[parent[a]]; return a; }
@@ -411,7 +412,8 @@ namespace RimMandrake.Webwork.SelfTest
                 if (!strip && got) fails.Add("stocked with the strip off");
                 int lim = rng.Next(1, 100), rolled = rng.Next(-5, 300);
                 int c = RM_ThrixweaveResaleKernel.Count(rolled, lim);
-                if (c < 0 || c > lim || (rolled >= 0 && rolled <= lim && c != rolled)) fails.Add($"Count({rolled},{lim}) = {c}");
+                int wantCount = rolled < 0 ? 0 : rolled > lim ? lim : rolled;
+                if (c != wantCount) fails.Add($"Count({rolled},{lim}) = {c}, want {wantCount}");
             }
             return fails;
         }
@@ -524,8 +526,8 @@ namespace RimMandrake.Webwork.SelfTest
             }
             if (only == null || only == "webnet")
             {
-                Console.WriteLine($"webnet reached: sites {NetSites}, cable cells {NetCables}, carpet cells {NetCarpet}, cramped maps {NetCramped}");
-                if (!oneSeed.HasValue && scale >= 1 && (NetSites == 0 || NetCables == 0 || NetCarpet == 0 || NetCramped == 0)) { Console.WriteLine("FAIL webnet fuzz never reached a path (blind)"); ok = false; }
+                Console.WriteLine($"webnet reached: sites {NetSites}, edges {NetEdges}, cable cells {NetCables}, carpet cells {NetCarpet}, cramped maps {NetCramped}");
+                if (!oneSeed.HasValue && scale >= 1 && (NetSites == 0 || NetEdges == 0 || NetCables == 0 || NetCarpet == 0 || NetCramped == 0)) { Console.WriteLine("FAIL webnet fuzz never reached a path (blind)"); ok = false; }
             }
             if (only == null || only == "resale")
             {
