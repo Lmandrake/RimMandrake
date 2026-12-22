@@ -17681,3 +17681,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-22T21:03:26Z","tsn":1797973406696727458}
 {"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"broken","detail":"Ops alarm SEAT_CLONE_DIRT: src/RimMandrake/MandrakePatches/Assemblies/RimMandrakePatches.dll.srchash -- disk.seat_dirt = 2 paths dirty in the seat and role clon","ts":"2026-12-22T21:15:10Z","tsn":1797974110880152553}
 {"seat":"RUNNER","event":"raise","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-22T21:15:19Z","tsn":1797974119903659927}
+{"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-22T21:18:26Z","tsn":1797974306494875829}
