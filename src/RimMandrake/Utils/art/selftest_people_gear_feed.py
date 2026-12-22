@@ -4,6 +4,8 @@ rows, and the fit of one drawing to a body outline. Offline, no queue, no model.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import subprocess
 import sys
@@ -256,6 +258,47 @@ def main() -> int:
             check("a picture changed after its verdict is refused", False)
         except ValueError:
             check("a picture changed after its verdict is refused", True)
+
+    # a pack ships as one picture for all bodies, as headgear does, but it is worn on the back
+    packs = [x for x in gear if "backpack" in x["worn"] or "Jetpacks" in x["worn"]]
+    check("a backpack is described, previewed and judged as a pack, never as headgear", len(packs) == 6 and all(
+        x["slot"].startswith("pack_") and "headgear" not in W.prompt_for(x) and "no straps" in W.prompt_for(x)
+        and W.module_of(x) == "partial" for x in packs), [(x["slot"], W.module_of(x)) for x in packs])
+
+    with tempfile.TemporaryDirectory() as td:
+        for f in D.FACINGS:
+            (Path(td) / f"{f}.png").write_bytes(f.encode())
+        plan = W.install_plan(packs[0], dict(images=dict(south=str(Path(td) / "south.png")), pictures={f"{f}.png": D.sha(Path(td) / f"{f}.png") for f in D.FACINGS}))
+        check("a pack's icon shows its outer side", dict(plan).get(packs[0]["icons"][0] + ".png") == Path(td) / "north.png", plan)
+
+    # one set that cannot be fitted stops nobody else, and is no refusal: its drawing is not made again
+    with tempfile.TemporaryDirectory() as td:
+        (Path(td) / "renders").mkdir()
+        bodies = [x for x in gear if x["kind"] == "body"][:3]
+        for x in bodies:
+            for f in D.FACINGS:
+                (Path(td) / "renders" / f"{W.job_base(x, 1)}_{f}.png").write_bytes(b"x")
+
+        def crash(slot, rnd):
+            if slot is bodies[0]:
+                raise ValueError("a 512 x 511 picture")
+            d = Path(td) / "fit" / slot["slot"] / f"v{rnd}"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "coverage.json").write_text(json.dumps({"Male_south": 0.5 if slot is bodies[1] else 1.0}))
+        said = io.StringIO()
+        with (patch.object(W, "data", return_value=Path(td)), patch.object(W, "by_name", lambda names: bodies), patch.object(W, "fit_slot", crash),
+              patch.object(W, "spec_for", lambda s, r: dict(subject=f"wgear_{s['slot']}", candidate=f"r{r}")),
+              patch.object(W, "module_of", lambda s: "garment"), contextlib.redirect_stdout(said)):
+            rc = W.main(["spec", "--round", "1"])
+        names = [f"wgear_{x['slot']}" for x in bodies]
+        check("a set that crashes the fit leaves the others their specs", rc == 1 and (Path(td) / "specs" / f"{names[2]}.spec.json").is_file(), said.getvalue())
+        kind = R.Kind("worn", "x.py", None, None, None, lambda: Path(td))
+        with patch.object(R, "_run_tool", return_value=(1, said.getvalue())), contextlib.redirect_stdout(io.StringIO()) as out:
+            got = R.spec(kind, [(n, 1) for n in names])
+        check("only the set that the size gate refused counts as refused; the crash is named", got == ([(names[2], 1)], [(names[1], 1)])
+              and names[0] in out.getvalue(), (got, out.getvalue()))
+    odd = W.squared(np.ones((511, 512, 4), np.float32))
+    check("a shipped picture that is a pixel off square is made square", odd.shape == (512, 512, 4), odd.shape)
 
     # the storage folder is looked up once per run: a lookup starts a program, and the feeder asked 324 times
     D.data.cache_clear()

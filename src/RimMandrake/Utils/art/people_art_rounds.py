@@ -167,17 +167,22 @@ def tool(kind: Kind, *args) -> str:
 
 
 def spec(kind: Kind, todo: list) -> tuple[list, list]:
-    """Fit the sets; (subjects with a fresh spec, subjects whose fit the code gate refused)."""
+    """Fit the sets; (subjects with a fresh spec, subjects whose fit the code gate refused). A set the tool failed on is in
+    neither: it is named, and its drawing is not made again for a fault of ours."""
     good, refused = [], []
     for n in sorted({n for _, n in todo}):
         mine = [s for s, k in todo if k == n]
-        tool(kind, "spec", "--round", n, *[kind.arg(s) for s in mine])
+        rc, said = _run_tool(kind, "spec", "--round", n, *[kind.arg(s) for s in mine])
         for s in mine:
             p = kind.folder() / "specs" / f"{s}.spec.json"
             fresh = p.is_file() and json.loads(p.read_text())["candidate"] == f"r{n}"
             if fresh:
                 (kind.folder() / "specs" / f"{s}.r{n}.refused").unlink(missing_ok=True)
-            (good if fresh else refused).append((s, n))
+                good.append((s, n))
+            elif rc == 0 or re.search(rf"^{re.escape(kind.arg(s))}\b.*NOT SENT", said, re.M):
+                refused.append((s, n))
+            else:
+                print(f"  {kind.name} {s} r{n} NOT FITTED (a fault of the tool): {said.strip()[-300:]}")
     return good, refused
 
 

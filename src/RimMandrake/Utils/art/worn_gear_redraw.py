@@ -60,7 +60,8 @@ BODY = ("A RimWorld worn-clothing texture for the game's apparel layer: {what}. 
         "an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at "
         "the shoulders, about as wide as three quarters of its height, its outline one simple smooth closed shape. "
         "Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the "
-        "game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows.")
+        "game. The garment ends at the shoulder seams and at the hips. From the front and the side the "
+        "dark inside of the collar shows at the neck; from behind the collar is a closed band that shows only its outer face.")
 OPEN = ("A RimWorld worn-gear texture for the game's apparel layer: {what}. It is shown exactly as the game wears it, "
         "empty, hanging in its worn shape as if on an invisible torso from the shoulders to the hips. Every gap in it is "
         "empty transparent background, and so is everything that is a person: the game draws the wearer underneath.")
@@ -68,6 +69,21 @@ HEAD = ("A RimWorld worn-headgear texture for the game's headgear layer: {what}.
         "it, empty, in its worn shape as if on an invisible head. Everything that is a person is empty transparent "
         "background: any opening for the face shows clean through, with no face, no hair and no neck; the game draws "
         "the wearer underneath.")
+
+PACK = ("A RimWorld worn-gear texture for the game's utility layer: {what}. It is the pack alone, one compact closed shape with "
+        "no straps, no harness and no loops, as it sits on the back of an invisible wearer. Seen from the wearer's front only "
+        "the plain flat inner side of the pack shows, darker and without pockets; from behind its outer side with all its "
+        "detail; from the side its slim upright profile, the flat inner side at the right. Everything else is empty "
+        "transparent background.")
+PACKS = ("Accessories/backpacks", "Jetpacks/")     # one picture for every body, drawn on the wearer's back
+
+
+def is_pack(s: dict) -> bool:
+    return any(x in s["worn"] for x in PACKS)
+
+
+def on_head(s: dict) -> bool:
+    return s["kind"] == "head" and not is_pack(s)
 
 
 def key_of(worn: str) -> str:
@@ -104,7 +120,7 @@ def slots() -> list[dict]:
     res = sorted(out.values(), key=lambda s: (-s["reach"], s["worn"]))
     for s in res:
         s["key"] = key_of(s["worn"])
-        s["slot"] = re.sub(r"\W+", "_", s["key"])
+        s["slot"] = re.sub(r"\W+", "_", f"pack/{s['key'].split('/')[-1]}" if is_pack(s) else s["key"])
     names = [s["slot"] for s in res]
     if len(set(names)) != len(names):
         raise SystemExit(f"two worn sets share a slot name: {sorted({n for n in names if names.count(n) > 1})}")
@@ -148,6 +164,17 @@ def _rgba(p):
     import numpy as np
     from PIL import Image
     return np.asarray(Image.open(p).convert("RGBA"), dtype=np.float32) / 255.0
+
+
+def squared(im):
+    """`im` on a square canvas: a shipped picture of 512 x 511 has no body picture of its size."""
+    import numpy as np
+    from PIL import Image
+    n, m = im.shape[:2]
+    if n == m:
+        return im
+    k = max(n, m)
+    return np.asarray(Image.fromarray((im * 255 + 0.5).astype(np.uint8)).resize((k, k)), dtype=np.float32) / 255.0
 
 
 def spans(alpha, thr=0.12):
@@ -365,7 +392,7 @@ def job_base(s: dict, rnd: int) -> str:
 
 def prompt_for(s: dict) -> str:
     what = TEXT.get(s["key"]) or f"{s['label']}: {s['desc']}".rstrip(". ")
-    frame = HEAD if s["kind"] == "head" else OPEN if is_open(s) else BODY
+    frame = PACK if is_pack(s) else HEAD if s["kind"] == "head" else OPEN if is_open(s) else BODY
     return " ".join((frame.format(what=what), COLOUR if coloured(s) else GREY, STYLE))
 
 
@@ -476,9 +503,9 @@ def fit_slot(s: dict, rnd: int) -> dict:
     closed = solid and not is_open(s)
     res, cover = {}, {}
     for (b, f), p in pictures(s).items():
-        donor = _rgba(outline_of(p))
+        donor = squared(_rgba(outline_of(p)))
         body = vanilla(f"Bodies/Naked_{b}_{f}.png", donor.shape[0])[..., 3] if closed and b else None
-        im = fit_picture(src[f], donor, solid, s["kind"] == "head", f != "east", body)
+        im = fit_picture(src[f], donor, solid, on_head(s), f != "east", body)
         cover[f"{b}{'_' if b else ''}{f}"] = round(coverage(im, donor), 3)
         q = out / f"{b}{'_' if b else ''}{f}.png"
         Image.fromarray((im * 255 + 0.5).astype(np.uint8)).save(q)
@@ -532,7 +559,11 @@ def worn_preview(s: dict, files: dict, out: Path) -> Path:
     for i, b in enumerate(bodies):
         for j, f in enumerate(FACINGS):
             scene = np.ones((CANVAS, CANVAS, 4), np.float32) * np.array([0.47, 0.42, 0.33, 1], np.float32)
-            down = -45 if s["kind"] == "body" else 70
+            down = 70 if on_head(s) else -45
+            if is_pack(s) and f != "north" and ("", f) in files:       # behind the wearer
+                pack = _rgba(files[("", f)])
+                pack[..., :3] *= tint
+                scene = _over(scene, _shift(pack, 0, 60 + down))
             scene = _over(scene, _shift(vanilla(f"Bodies/Naked_{b}_{f}.png"), 0, 60 + down))
             if (b if s["kind"] == "body" else "", f) not in files:
                 continue
@@ -542,7 +573,9 @@ def worn_preview(s: dict, files: dict, out: Path) -> Path:
                                   f"_Average_Normal_{f}.png"), dx, dy)
             worn = _rgba(files[(b if s["kind"] == "body" else "", f)])
             worn[..., :3] *= tint
-            if s["kind"] == "body":
+            if is_pack(s):
+                layers = (head, _shift(worn, 0, 60 + down)) if f == "north" else (head,)
+            elif s["kind"] == "body":
                 worn = _shift(worn, 0, 60 + down)
                 layers = (head, worn) if f == "north" else (worn, head)
             else:
@@ -583,6 +616,8 @@ def cmd_fit(a) -> int:
 # ------------------------------------------------------------------------------------------------- judge and install
 def module_of(s: dict) -> str:
     """garment (hides the body), partial (plates, straps, open vests: the body or its clothing shows), headgear."""
+    if is_pack(s):
+        return "partial"
     if s["kind"] == "head":
         return "headgear"
     body = vanilla("Bodies/Naked_Male_south.png")
@@ -609,11 +644,17 @@ def spec_for(s: dict, rnd: int) -> dict:
 def cmd_spec(a) -> int:
     out = data() / "specs"
     out.mkdir(exist_ok=True)
-    n = 0
+    n = failed = 0
     for s in by_name(a.slots):
         if not all(p.is_file() for p in renders(s, a.round).values()):
             continue
-        fit_slot(s, a.round)
+        try:
+            fit_slot(s, a.round)
+        except (ValueError, OSError) as e:      # one picture that cannot be read or fitted holds back only its own set
+            print(f"NOT FITTED {s['slot']}: {type(e).__name__}: {e}")
+            (out / f"wgear_{s['slot']}.spec.json").unlink(missing_ok=True)
+            failed = 1
+            continue
         sp = spec_for(s, a.round)
         cover = json.loads((data() / "fit" / s["slot"] / f"v{a.round}" / "coverage.json").read_text())
         if min(cover.values()) < COVER_MIN and module_of(s) == "garment":
@@ -624,7 +665,7 @@ def cmd_spec(a) -> int:
         print(sp["subject"])
         n += 1
     print(f"{n} spec(s) written", file=sys.stderr)
-    return 0
+    return failed
 
 
 def cmd_judge(a) -> int:
@@ -639,7 +680,7 @@ def cmd_judge(a) -> int:
 
 def install_plan(s: dict, sp: dict) -> list[tuple]:
     """[(texture path under Textures, fitted file)]: every worn picture, and the inventory icons still on a donor's
-    bytes, which show the front view. Raises when a file is not the one the verdict judged."""
+    bytes, which show the front view (a pack: its outer side). Raises when a file is not the one the verdict judged."""
     d = Path(sp["images"]["south"]).parent
     plan = []
     for (b, f) in pictures(s):
@@ -648,9 +689,9 @@ def install_plan(s: dict, sp: dict) -> list[tuple]:
             raise ValueError(f"{name} changed after the verdict")
         plan.append((f"{s['worn']}{'_' + b if b else ''}_{f}.png", d / name))
     donor = donor_shas()
-    front = d / ("Male_south.png" if s["kind"] == "body" else "south.png")
+    front = d / ("Male_south.png" if s["kind"] == "body" else "north.png" if is_pack(s) else "south.png")
     for icon in s["icons"]:
-        if D.sha(REPO / s["mod"] / "Textures" / f"{icon}.png") in donor:
+        if is_pack(s) or D.sha(REPO / s["mod"] / "Textures" / f"{icon}.png") in donor:
             plan.append((f"{icon}.png", front))
     return plan
 
