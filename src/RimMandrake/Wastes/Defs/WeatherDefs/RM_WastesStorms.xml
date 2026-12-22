@@ -2,7 +2,7 @@
 <!--
   RM_WastesStorms.xml                  RimMandrake: Wasteland
 
-  WASTELAND_MECHANICS_BUILD_1 §4 — the three storms (wastes.md §4b).
+  WASTELAND_MECHANICS_BUILD_1 §4 — the two storms (wastes.md §4b).
   Effects ride RM_WeatherDoseExtension, read by RM_MapComponent_WastesStorms
   ONLY on a map whose biome carries RM_WastesStormBiomeExtension.
 
@@ -11,17 +11,15 @@
     skins as grey ash, drifts, buries and — on the wind shifts after — exhumes.
     That is the owner-ruled exhumation reuse; nothing here re-implements it.
     Also lays Biotech pollution and seeds the Cinderfelt on its fresh fall.
-  - Radiation halo: dose only, gentle, long.
   - Plasma storm: 🔴 TERMINATOR FAMILIES ONLY (sheet §6 ban 7). This def ships
     UNWIRED — it is deliberately absent from RM_Wastes's
     baseWeatherCommonalities, because one BiomeDef spans all three families and
     nothing yet tells a map it sits in a terminator pocket. How that gate is
     decided is an owed design call (item remaining list), not a guess made here.
 
-  Names (WASTELAND_GPT_ENRICHMENT_1 §1, owner-picked by question card 2026-09-30):
-  RM_WastesRadiationHalo is the DEADLIGHT HALO and RM_WastesPlasmaStorm the
-  CINDERWIRE STORM. defNames unchanged. Both run RM_WeatherWorker_NamedStorm and
-  carry RM_StormPhaseExtension: a quiet warning phase (Source/RM_NamedStorms.cs)
+  Name (WASTELAND_GPT_ENRICHMENT_1 §1, owner-picked by question card 2026-09-30):
+  RM_WastesPlasmaStorm is the CINDERWIRE STORM. It runs RM_WeatherWorker_NamedStorm
+  and carries RM_StormPhaseExtension: a quiet warning phase (Source/RM_NamedStorms.cs)
   holds the dose and fall, then hands off. The Cinderwire's lightning moved out of
   <eventMakers> into that controller so its warning is genuinely quiet.
 -->
@@ -79,68 +77,6 @@
         <fallCellsPerDay>900</fallCellsPerDay>
         <aftermathPlant>RM_Cinderfelt</aftermathPlant>
         <aftermathSeedFraction>0.35</aftermathSeedFraction>
-      </li>
-    </modExtensions>
-  </WeatherDef>
-
-  <WeatherDef>
-    <defName>RM_WastesRadiationHalo</defName>
-    <label>deadlight halo</label>
-    <description>It arrives quietly. Shadows deepen and double, dosimeters click faster and faster, and a sickly light rims every living thing under the open sky. Then the auroral glow settles over the ground, lit from inside by the fallout it stirs. Less violent than an ash storm, but the ambient dose is raised for as long as it lasts — anyone under open sky soaks it up.</description>
-    <workerClass>RimMandrake.Wastes.RM_WeatherWorker_NamedStorm</workerClass>
-    <durationRange>20000~50000</durationRange>
-    <temperatureRange>-999~999</temperatureRange>
-    <favorability>Bad</favorability>
-    <isBad>true</isBad>
-    <perceivePriority>1</perceivePriority>
-    <windSpeedFactor>0.8</windSpeedFactor>
-    <ambientSounds>
-      <li>Ambient_Wind_Fog</li>
-    </ambientSounds>
-    <overlayClasses>
-      <li>WeatherOverlay_Fallout</li>
-    </overlayClasses>
-    <skyColorsDay>
-      <sky>(0.72,0.86,0.70)</sky>
-      <shadow>(0.55,0.62,0.55)</shadow>
-      <overlay>(0.7,0.8,0.65)</overlay>
-      <saturation>0.9</saturation>
-    </skyColorsDay>
-    <skyColorsDusk>
-      <sky>(0.75,0.9,0.72)</sky>
-      <shadow>(0.55,0.62,0.55)</shadow>
-      <overlay>(0.6,0.72,0.58)</overlay>
-      <saturation>0.9</saturation>
-    </skyColorsDusk>
-    <skyColorsNightEdge>
-      <sky>(0.36,0.52,0.40)</sky>
-      <shadow>(0.55,0.62,0.55)</shadow>
-      <overlay>(0.5,0.62,0.5)</overlay>
-      <saturation>0.9</saturation>
-    </skyColorsNightEdge>
-    <skyColorsNightMid>
-      <sky>(0.32,0.48,0.38)</sky>
-      <shadow>(0.55,0.62,0.55)</shadow>
-      <overlay>(0.45,0.58,0.46)</overlay>
-      <saturation>0.9</saturation>
-    </skyColorsNightMid>
-    <modExtensions>
-      <li Class="RimMandrake.Wastes.RM_WeatherDoseExtension">
-        <airborneToxicFactor>0.6</airborneToxicFactor>
-      </li>
-      <li Class="RimMandrake.Wastes.RM_StormPhaseExtension">
-        <warningTicks>2500</warningTicks>
-        <warningMessage>Deadlight halo coming: the shadows are doubling, dosimeters are clicking faster, and a sickly light rims everyone outside. Get under a roof before it settles.</warningMessage>
-        <unleashedMessage>The deadlight halo has settled. Anyone under open sky is taking a dose until it lifts.</unleashedMessage>
-        <clickSound>RM_Storm_DosimeterClick</clickSound>
-        <clickIntervalStartTicks>240</clickIntervalStartTicks>
-        <clickIntervalEndTicks>12</clickIntervalEndTicks>
-        <clickIntervalStormTicks>45</clickIntervalStormTicks>
-        <rimFleck>RM_Fleck_DeadlightRim</rimFleck>
-        <rimColor>(0.62,0.95,0.35,0.55)</rimColor>
-        <rimScale>1.7</rimScale>
-        <rimIntervalTicks>90</rimIntervalTicks>
-        <rimWholeStorm>true</rimWholeStorm>
       </li>
     </modExtensions>
   </WeatherDef>

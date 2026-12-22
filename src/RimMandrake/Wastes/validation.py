@@ -12,11 +12,11 @@ the biome: drive `northstar_driver/cli.py run --mod Wasteland --plan <northstar_
 
 What the mod is for (every line is sourced; see the walk): About.xml's four ships.
   1. `RM_Wastes`, a hand-placed BiomeDef (generatesNaturally=false) with this mod's own worker, a
-     12-animal and 12-plant roster, no rain, the ash storm and the deadlight halo on its weather list and
+     12-animal and 12-plant roster, no rain, the ash storm on its weather list and
      the cinderwire storm deliberately OFF it, and the storm-layer opt-in extension.
   2. The brine-battery archetype: RM_WastesBrine* terrain, three mineable deposits, the items they
      yield, RM_BrineShock, and the three GenSteps registered on the biome by patch.
-  3. The storms (ash storm, Deadlight Halo, Cinderwire Storm: dose, fall, aftermath, warning phase), the
+  3. The storms (ash storm, Cinderwire Storm: dose, fall, aftermath, warning phase), the
      ambient-dose and radiothermal creatures, the processor animals, the gripper's theft, the Middenshell
      (20-cell body, crawl, wake, procession, trail, carcass).
   4. Waste: the waste cask, the sealed cask bay and the Rite of Tipping.
@@ -122,8 +122,8 @@ def _el(deftype, name):
 
 
 # The count at authoring (2026-10-01, 79 defs): a shrink must be a deliberate edit of this script.
-FLOORS = {"ThingDef": 38, "PawnKindDef": 12, "TerrainDef": 6, "WeatherDef": 3, "SoundDef": 5,
-          "GenStepDef": 3, "FleckDef": 2, "IncidentDef": 2, "JobDef": 2, "HediffDef": 1,
+FLOORS = {"ThingDef": 38, "PawnKindDef": 12, "TerrainDef": 6, "WeatherDef": 2, "SoundDef": 4,
+          "GenStepDef": 3, "FleckDef": 1, "IncidentDef": 2, "JobDef": 2, "HediffDef": 1,
           "QuestScriptDef": 1, "LetterDef": 1, "WorkGiverDef": 1, "ThinkTreeDef": 1, "BiomeDef": 1}
 
 _BIOME_EL = _el("BiomeDef", BIOME)
@@ -151,7 +151,6 @@ BIOME_SCALARS = dict((k, float(_BIOME_EL.findtext(k))) for k in ("animalDensity"
                      if _BIOME_EL is not None and _BIOME_EL.findtext(k))
 PLASMA = "RM_WastesPlasmaStorm"
 ASH = "RM_WastesAshStorm"
-HALO = "RM_WastesRadiationHalo"
 
 
 def _phase_text(weather, tag):
@@ -169,9 +168,8 @@ def _frag(text, n=34):
     return " ".join(text.split())[:n]
 
 
-WARN = {HALO: _frag(_phase_text(HALO, "warningMessage")), PLASMA: _frag(_phase_text(PLASMA, "warningMessage"))}
-UNLEASH = {HALO: _frag(_phase_text(HALO, "unleashedMessage")),
-           PLASMA: _frag(_phase_text(PLASMA, "unleashedMessage"))}
+WARN = {PLASMA: _frag(_phase_text(PLASMA, "warningMessage"))}
+UNLEASH = {PLASMA: _frag(_phase_text(PLASMA, "unleashedMessage"))}
 
 
 def _parse_settings():
@@ -842,8 +840,6 @@ def biome_roster(t):
                                "cannot be trusted either way" % (ASH, str(wl)[:200]))
             if _has(wl, PLASMA):
                 _fail("%s is on the biome's weather list; it is terminator-families-only (wastes.md sec 6)" % PLASMA)
-            if not _has(wl, HALO):
-                _fail("%s is not on the weather list" % HALO)
 
     with _comp(t, "no_rain_of_any_kind", independent=True):
         # owner 2026-09-30 by question card: Rain, RainyThunderstorm and ToxRain all weigh 0.
@@ -1098,13 +1094,12 @@ def _named_storm_chain(weather, label):
     return chain
 
 
-suite.chain("named_storm_halo")(_named_storm_chain(HALO, "halo"))
 suite.chain("named_storm_cinderwire")(_named_storm_chain(PLASMA, "cinderwire"))
 
 
 @suite.chain("named_storm_phases_off")
 def named_storm_phases_off(t):
-    """namedStormPhasesEnabled=false: the deadlight halo strikes at once, with no warning message and no hold."""
+    """namedStormPhasesEnabled=false: the cinderwire storm strikes at once, with no warning message and no hold."""
     _enter(t)
     box = {}
     try:
@@ -1112,21 +1107,21 @@ def named_storm_phases_off(t):
             _storm_site(t, box)
             _set(t, namedStormPhasesEnabled=False)
             box["before"] = _messages(t)
-            _weather(t, HALO)
+            _weather(t, PLASMA)
 
         with _comp(t, "no_warning_message_when_off", independent=True, toggle="namedStormPhasesEnabled"):
             t.wait_ticks(40)
             if _live(t):
                 blob = _messages(t)
-                if _msg_count(blob, WARN[HALO]) > _msg_count(box["before"], WARN[HALO]):
-                    _fail("a warning message %r appeared with namedStormPhasesEnabled=false" % WARN[HALO])
+                if _msg_count(blob, WARN[PLASMA]) > _msg_count(box["before"], WARN[PLASMA]):
+                    _fail("a warning message %r appeared with namedStormPhasesEnabled=false" % WARN[PLASMA])
 
         with _comp(t, "dose_starts_at_once_when_off", independent=True, toggle="namedStormPhasesEnabled"):
             _wait_dose(t, 420)
             if _live(t):
                 sev = _hed(t, box["c"], "ToxicBuildup")
                 if not sev > 0:
-                    _fail("no ToxicBuildup 460 ticks into the halo with namedStormPhasesEnabled=false: the warning "
+                    _fail("no ToxicBuildup 460 ticks into the storm with namedStormPhasesEnabled=false: the warning "
                           "hold is still holding the dose")
     finally:
         _restore(t, ["namedStormPhasesEnabled"])

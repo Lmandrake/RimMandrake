@@ -7,21 +7,19 @@ using Verse.Sound;
 namespace RimMandrake.Wastes
 {
     // ════════════════════════════════════════════════════════════════════
-    // WASTELAND_GPT_ENRICHMENT_1 §1 — the named storms. Gives the two ruled
-    // storms (RM_WastesRadiationHalo = the DEADLIGHT HALO,
-    // RM_WastesPlasmaStorm = the CINDERWIRE STORM) an arrival: a quiet
+    // WASTELAND_GPT_ENRICHMENT_1 §1 — the named storms. Gives the ruled
+    // storm (RM_WastesPlasmaStorm = the CINDERWIRE STORM) an arrival: a quiet
     // warning phase with readable cues, then a hand-off to the existing storm
     // mechanics (RM_MapComponent_WastesStorms' dose and fall, plus the
     // Cinderwire's EMP and lightning, which live here so the warning is quiet).
     //
     //   OnWeatherStart (RM_WeatherWorker_NamedStorm) -> BeginPhase.
     //   Warning: messages, accelerating instrument clicks, whine sustainer,
-    //            crawling static, levitating scraps, pawn rim-light. The storm
+    //            crawling static, levitating scraps. The storm
     //            layer's dose and fall are HELD (IsHolding) until it ends.
     //   Unleashed: message, then the Cinderwire's EMP pulses and lightning.
     //
-    // Not new storms: the WeatherDefs are the same two; only labels, sky and
-    // this controller change. The Cinderwire stays terminator-only by being
+    // The Cinderwire stays terminator-only by being
     // ABSENT from RM_Wastes's baseWeatherCommonalities (the terminator gate
     // itself is still an owed design call — see RM_WastesStorms.xml).
     // ════════════════════════════════════════════════════════════════════
@@ -42,8 +40,6 @@ namespace RimMandrake.Wastes
         public SoundDef clickSound;
         public int clickIntervalStartTicks = 240;
         public int clickIntervalEndTicks = 20;
-        /// <summary>Click interval once the storm is unleashed. 0 = silent afterwards.</summary>
-        public int clickIntervalStormTicks;
 
         /// <summary>Sustained sound played only during the warning (the deep whine).</summary>
         public SoundDef warningSustainer;
@@ -55,14 +51,6 @@ namespace RimMandrake.Wastes
         /// <summary>Fleck lifted off loose items during the warning (levitating scraps).</summary>
         public FleckDef scrapFleck;
         public int scrapPerSecond;
-
-        /// <summary>Rim-light on every unroofed pawn.</summary>
-        public FleckDef rimFleck;
-        public Color rimColor = Color.white;
-        public float rimScale = 1.6f;
-        public int rimIntervalTicks = 90;
-        /// <summary>False: rim only during the warning. True: for the whole storm.</summary>
-        public bool rimWholeStorm = true;
 
         // After the warning: EMP pulses and lightning, owned here so the warning is quiet.
         public float empRadius;
@@ -83,10 +71,6 @@ namespace RimMandrake.Wastes
             if (clickSound != null && (clickIntervalStartTicks <= 0 || clickIntervalEndTicks <= 0))
             {
                 yield return "click intervals must be > 0 when clickSound is set.";
-            }
-            if (rimFleck != null && rimIntervalTicks <= 0)
-            {
-                yield return "rimIntervalTicks must be > 0 when rimFleck is set.";
             }
             if (empRadius > 0f && empIntervalTicks.min <= 0)
             {
@@ -278,11 +262,6 @@ namespace RimMandrake.Wastes
             {
                 TickStorm(ext, now);
             }
-
-            if (ext.rimFleck != null && (ext.rimWholeStorm || !unleashed) && now % ext.rimIntervalTicks == 0)
-            {
-                RimPawns(ext);
-            }
         }
 
         // ── warning ────────────────────────────────────────────────────
@@ -375,35 +354,10 @@ namespace RimMandrake.Wastes
             }
         }
 
-        private void RimPawns(RM_StormPhaseExtension ext)
-        {
-            if (map != Find.CurrentMap)
-            {
-                return;
-            }
-            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
-            for (int i = 0; i < pawns.Count; i++)
-            {
-                Pawn p = pawns[i];
-                if (p.Position.Roofed(map) || p.Position.Fogged(map))
-                {
-                    continue;
-                }
-                FleckCreationData data = FleckMaker.GetDataStatic(p.DrawPos, map, ext.rimFleck, ext.rimScale * p.BodySize.Clamp01OrMin(0.6f));
-                data.instanceColor = ext.rimColor;
-                map.flecks.CreateFleck(data);
-            }
-        }
-
         // ── storm (after the hand-off) ─────────────────────────────────
 
         private void TickStorm(RM_StormPhaseExtension ext, int now)
         {
-            if (ext.clickSound != null && ext.clickIntervalStormTicks > 0 && now >= nextClickTick)
-            {
-                PlayClick(ext);
-                nextClickTick = now + Mathf.RoundToInt(ext.clickIntervalStormTicks * Rand.Range(0.6f, 1.4f));
-            }
             if (nextEmpTick >= 0 && now >= nextEmpTick)
             {
                 if (RM_WastesSettings.cinderwireEmpEnabled)

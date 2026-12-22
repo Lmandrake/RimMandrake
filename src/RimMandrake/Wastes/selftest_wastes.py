@@ -157,7 +157,7 @@ class WLGame(MockGame):
         w = p.get("weather")
         self.cur_weather = w
         self.storm = None
-        if w in (V.HALO, V.PLASMA):
+        if w == V.PLASMA:
             self.storm = {"w": w, "start": self.ticks, "unleashed": not self.set["namedStormPhasesEnabled"]}
             if self.on("namedStormPhasesEnabled"):
                 self.msg(V._phase_text(w, "warningMessage"))
@@ -625,7 +625,7 @@ class WLGame(MockGame):
             holding = not self.storm["unleashed"] and "hold_broken" not in self.brk
         # -- the storm layer (biome-gated)
         if wasteland and "storm_inert" not in self.brk:
-            factor = {V.ASH: 1.0, V.HALO: 0.6, V.PLASMA: 2.5}.get(w)
+            factor = {V.ASH: 1.0, V.PLASMA: 2.5}.get(w)
             if factor and not holding and crossed(old, new, 150) and self.on("stormDoseEnabled"):
                 for q in living:
                     if self.unroofed(q):
@@ -887,12 +887,11 @@ def main():
         ("no_flight", {"flyer_state.grimewing_can_ever_fly"}),
         ("walker_flies", {"flyer_state.ground_creature_cannot_fly_control"}),
         ("storm_inert", {"storm_ash_on.ash_storm_doses_an_unroofed_pawn", "storm_ash_on.ash_fall_pollutes_the_ground",
-                         "storm_ash_on.ash_storm_end_germinates_cinderfelt", "named_storm_halo.dose_begins_after_the_warning",
-                         "named_storm_cinderwire.dose_begins_after_the_warning", "named_storm_phases_off.dose_starts_at_once_when_off"}),
+                         "storm_ash_on.ash_storm_end_germinates_cinderfelt", "named_storm_cinderwire.dose_begins_after_the_warning", "named_storm_phases_off.dose_starts_at_once_when_off"}),
         ("no_fall", {"storm_ash_on.ash_fall_pollutes_the_ground"}),
         ("no_germination", {"storm_ash_on.ash_storm_end_germinates_cinderfelt"}),
         ("germinates_when_off", {"storm_ash_off.germination_off_means_no_cinderfelt"}),
-        ("hold_broken", {"named_storm_halo.dose_is_held_during_the_warning", "named_storm_cinderwire.dose_is_held_during_the_warning"}),
+        ("hold_broken", {"named_storm_cinderwire.dose_is_held_during_the_warning"}),
         ("dose_leaks", {"smolderback_room.dose_stays_in_its_room"}),
         ("no_heat", {"smolderback_room.smolderback_heats_its_own_room"}),
         ("dose_ignores_toggle", {"smolderback_room.dose_off_stops_dosing", "smolderback_room.master_switch_off_stops_dosing"}),
@@ -935,7 +934,7 @@ def main():
         check("break %-26s reddens exactly %s" % (brk, sorted(want)), set(got) == want, "got %s" % got)
 
     # a break that cannot be measured is UNMEASURED, never PASS and never FAIL
-    for brk, want in (("not_wasteland", {"storm_ash_on", "storm_ash_off", "named_storm_halo", "named_storm_cinderwire",
+    for brk, want in (("not_wasteland", {"storm_ash_on", "storm_ash_off", "named_storm_cinderwire",
                                          "named_storm_phases_off", "middenshell_body", "middenshell_procession", "rite_of_tipping"}),):
         res = run((brk,))
         wrong = [k for k, (v, _) in res.items() if v == "PASS" and k.split(".")[0] in want and k.endswith(("site_ready_ash", "site_ready_ash_off"))]

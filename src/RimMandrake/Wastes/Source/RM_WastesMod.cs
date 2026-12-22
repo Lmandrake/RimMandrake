@@ -183,7 +183,7 @@ namespace RimMandrake.Wastes
 
             if (Group(list, "Storms", RimMandrake.Shared.SettingScope.Now, new[] { "stormDoseEnabled", "stormDoseMultiplier", "ashFallPollutionEnabled", "cinderfeltGerminationEnabled", "namedStormPhasesEnabled", "namedStormWarningFactor", "cinderwireEmpEnabled" }))
             {
-                list.Label("Storms (ash storm, deadlight halo, cinderwire storm). The weathers still occur "
+                list.Label("Storms (ash storm, cinderwire storm). The weathers still occur "
                          + "when these are off; only their effects stop. Not worldgen-affecting.");
                 list.CheckboxLabeled("Storm dose", ref stormDoseEnabled,
                     "While a Wasteland storm runs, unroofed pawns build toxic buildup (the vanilla "
@@ -195,11 +195,10 @@ namespace RimMandrake.Wastes
                 list.CheckboxLabeled("Cinderfelt germination", ref cinderfeltGerminationEnabled,
                     "When an ash storm ends, cinderfelt grows on part of its fresh fall and dies "
                   + "in about eight days. Off: cinderfelt appears only at its token wild weight.");
-                list.CheckboxLabeled("Named storm warnings", ref namedStormPhasesEnabled,
-                    "The deadlight halo and the cinderwire storm arrive with a quiet warning (doubled "
-                  + "shadows, quickening dosimeter clicks, a sickly rim-light; crawling static, "
-                  + "levitating scraps and a rising whine) before their dose, fall, EMP and lightning "
-                  + "begin. Off: they strike at once and the cues are skipped.");
+                list.CheckboxLabeled("Cinderwire storm warning", ref namedStormPhasesEnabled,
+                    "The cinderwire storm arrives with a quiet warning (crawling static, "
+                  + "levitating scraps and a rising whine) before its dose, fall, EMP and lightning "
+                  + "begin. Off: it strikes at once and the cues are skipped.");
                 list.Label("Storm warning length: " + namedStormWarningFactor.ToStringPercent()
                          + " (100% = about one in-game hour)");
                 namedStormWarningFactor = list.Slider(namedStormWarningFactor, 0.25f, 3f);

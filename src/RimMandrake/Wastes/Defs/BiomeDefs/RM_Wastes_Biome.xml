@@ -117,13 +117,12 @@
       <ToxRain MayRequire="Ludeon.RimWorld.Biotech">0</ToxRain>  <!-- owner 2026-09-30 by question card: no rain of any kind here, toxic included -->
       <Rain>0</Rain>
       <RainyThunderstorm>0</RainyThunderstorm>
-      <!-- WASTELAND_MECHANICS_BUILD_1 §4 (wastes.md §4b): ash storms and
-           deadlight halos (RM_WastesRadiationHalo) everywhere in the biome.
+      <!-- WASTELAND_MECHANICS_BUILD_1 §4 (wastes.md §4b): ash storms
+           everywhere in the biome.
            RM_WastesPlasmaStorm (the cinderwire storm) is
            deliberately NOT listed — terminator families only (§6 ban 7), and
            that gate is still an owed design call. -->
       <RM_WastesAshStorm>3</RM_WastesAshStorm>
-      <RM_WastesRadiationHalo>2</RM_WastesRadiationHalo>
     </baseWeatherCommonalities>
 
     <!-- WASTELAND_RULED_CONTENT_1 — full RM_ donor replacement (cast bible

@@ -309,8 +309,7 @@ Each can happen inside the visit. Each says what is on screen.
   on the far side of a siege camp has aimed a twenty-cell animal at it, and nobody can call that an attack.
 - *0.2.0:* **the Cinderwire** (terminator pockets only) stuns powered buildings in pulses and strikes lightning.
   The Empire's cordon is powered.
-- *0.2.0:* **the Deadlight Halo**, a quieter storm that raises the dose on everything outside for as long as it
-  glows.
+- **The Deadlight Halo** is switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`); never build it.
 - *Later, and the campaign's:* **the waste run.** A ship whose cask bays hold the planet's worst waste has five
   places to put it, and the sheet's first is *"Drop it on the Empire — an act of war dressed as sanitation."*
 
@@ -465,10 +464,9 @@ see); each line goes back by one move:*
 *Already here before that answer:*
 - The Middenshell's lure toward waste stockpiles and its tentacle that eats things near it. (built, never seen
   live)
-- The Deadlight Halo (*"shadows double, instrument clicks accelerate, and a sickly light rims every pawn"*) and
-  the Cinderwire storm (*"crawling static, levitating scraps and a deep electrical whine"*), with their staged
-  warnings. (built; the dose-after-warning check failed live. The Halo is on the biome's weather list today, so
-  holding it for 0.2.0 means taking it off.)
+- The Cinderwire storm (*"crawling static, levitating scraps and a deep electrical whine"*), with its staged
+  warning. (built; the dose-after-warning check failed live. The Deadlight Halo that stood beside it is removed:
+  switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).)
 - The smolderback: heat and dose in one animal. (built, never measured)
 - Waste casks, the cask bay, the launch refusal, herd-assisted processing aboard, reburial; the Rite of Tipping
   with its paid deliveries, evidence requests, containment grant and discovery. (built; the core passed live)
