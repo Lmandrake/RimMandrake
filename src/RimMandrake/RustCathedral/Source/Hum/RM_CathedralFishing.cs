@@ -68,6 +68,23 @@ namespace RimMandrake.RustCathedral.Hum
 
 		private static readonly Dictionary<int, int> goodwillWindowAnchorTick = new Dictionary<int, int>();
 
+		private static System.WeakReference<Game> lastGame;
+
+		// Clear session-local caches whenever a save is loaded or a new game starts, so stale
+		// job IDs and catch-window anchors from another save never carry into the new Game.
+		private static void ResetIfGameChanged()
+		{
+			Game current = Current.Game;
+			if (lastGame != null && lastGame.TryGetTarget(out Game prev) && ReferenceEquals(prev, current))
+			{
+				return;
+			}
+			lastGame = current != null ? new System.WeakReference<Game>(current) : null;
+			chargedFishingJobs.Clear();
+			catchesTowardGoodwill.Clear();
+			goodwillWindowAnchorTick.Clear();
+		}
+
 		/// <summary>
 		/// The line-in tell. Called by RM_MapComponent_BiomeAttitude on its own
 		/// check interval, on a map already known to have an attitude def.
@@ -82,6 +99,7 @@ namespace RimMandrake.RustCathedral.Hum
 			{
 				return;
 			}
+			ResetIfGameChanged();
 
 			IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
 			for (int i = 0; i < pawns.Count; i++)
@@ -120,6 +138,8 @@ namespace RimMandrake.RustCathedral.Hum
 			{
 				return;
 			}
+			ResetIfGameChanged();
+
 			// Vanilla's Notify_Fished takes a float (the stack count taken).
 			// Round down, floored at one, so a catch always costs something.
 			int count = Mathf.Max(1, Mathf.FloorToInt(amount));
@@ -136,7 +156,7 @@ namespace RimMandrake.RustCathedral.Hum
 			int mapId = map.uniqueID;
 			int nowTick = Find.TickManager.TicksGame;
 			int anchor;
-			if (!goodwillWindowAnchorTick.TryGetValue(mapId, out anchor) || nowTick - anchor >= GenDate.TicksPerDay)
+			if (!goodwillWindowAnchorTick.TryGetValue(mapId, out anchor) || nowTick < anchor || nowTick - anchor >= GenDate.TicksPerDay)
 			{
 				goodwillWindowAnchorTick[mapId] = nowTick;
 				catchesTowardGoodwill[mapId] = 0;

@@ -35,6 +35,7 @@ namespace RimMandrake.RustCathedral.Hum
             RM_MapComponent_BiomeAttitude comp = Bind(map, out string refusal);
             if (comp == null) return refusal;
             RM_BiomeAttitudeDef def = DefDatabase<RM_BiomeAttitudeDef>.GetNamed(AttitudeDefName);
+            float beforeIrr = comp.ProofIrritation;
             bool was = RustCathedralHumSettings.humMechanicEnabled;
             try
             {
@@ -61,8 +62,9 @@ namespace RimMandrake.RustCathedral.Hum
             }
             finally
             {
-                RustCathedralHumSettings.humMechanicEnabled = was;
                 if (map.Biome?.defName != def.targetBiome) comp.ProofReset();
+                else comp.ProofBandAt(beforeIrr);
+                RustCathedralHumSettings.humMechanicEnabled = was;
             }
         }
 
@@ -101,6 +103,8 @@ namespace RimMandrake.RustCathedral.Hum
             if (boltKind == null) return "REFUSED: living bolt def missing";
             RM_MapComponent_BiomeAttitude comp = Bind(map, out string refusal);
             if (comp == null) return refusal;
+            RM_BiomeAttitudeDef def = DefDatabase<RM_BiomeAttitudeDef>.GetNamed(AttitudeDefName);
+            float beforeIrr = comp.ProofIrritation;
             bool enabled = (args ?? "true").Trim().ToLowerInvariant() != "false";
             bool wasHum = RustCathedralHumSettings.humMechanicEnabled, wasWatch = RustCathedralHumSettings.boltWatchedPricingEnabled;
             var made = new List<Thing>();
@@ -123,14 +127,15 @@ namespace RimMandrake.RustCathedral.Hum
             }
             finally
             {
-                RustCathedralHumSettings.humMechanicEnabled = wasHum;
-                RustCathedralHumSettings.boltWatchedPricingEnabled = wasWatch;
                 foreach (Thing t in made)
                 {
                     if (t is Pawn p && p.Corpse != null && !p.Corpse.Destroyed) p.Corpse.Destroy();
                     if (!t.Destroyed && t.Spawned) t.Destroy();
                 }
-                if (map.Biome?.defName != DefDatabase<RM_BiomeAttitudeDef>.GetNamed(AttitudeDefName).targetBiome) comp.ProofReset();
+                if (map.Biome?.defName != def.targetBiome) comp.ProofReset();
+                else comp.ProofBandAt(beforeIrr);
+                RustCathedralHumSettings.humMechanicEnabled = wasHum;
+                RustCathedralHumSettings.boltWatchedPricingEnabled = wasWatch;
             }
         }
     }
