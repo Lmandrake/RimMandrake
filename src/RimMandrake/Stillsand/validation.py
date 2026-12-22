@@ -43,8 +43,7 @@ KNOWN PAST BUGS GUARDED (each is a component that would have gone red):
 NOT DRIVEN HERE (walk lines say UNCOVERED, with the reason): the leviathan incident toggles and odds
 (private dictionaries, no tool reads them), the gale's own carry dice (a rare, random event on a crest: the
 carry rows force one drag and one carry-off through RM_GaleTakenProof, STILLSAND_DUNE_GALE_LIVE_1), the mirage and chasing-water states (CreatureBehaviors'
-own script), the acoustic payload (needs mandrake.rm.acousticscanner), the Return ritual's own lord job (its
-outcome runs through RM_WaterLedgerProof.ProofReturnOutcome; the ledger rows read UNMEASURED on the RM tier), the horizon plume mote and the bone harp sound (visual/audio), flight in the air
+own script), the acoustic payload (needs mandrake.rm.acousticscanner), the horizon plume mote and the bone harp sound (visual/audio), flight in the air
 (never live-tested unattended, CLAUDE.md), and appearance of any kind.
 
 Settings fields are `public static` (or instance, for RM_StillsandSettings); `jawa/mod_settings_field`
@@ -83,14 +82,11 @@ SETTINGS = {
                                  "dustSettledLetterEnabled": True},
     NS + "RM_StillsandEventsSettings": {"mirrorBeamEnabled": True, "hornEnabled": True,
                                         "hornAnswerChance": 0.15, "denQuestEnabled": True},
-    NS + "RM_StillsandWaterSettings": {"bloomOnPour": True, "drawReturnLine": True, "ledgerEnabled": True,
-                                       "ledgerIncidentWeighting": True},
     NS + "RM_GlassChainSettings": {"sunFurnaceEnabled": True, "lensBenchEnabled": True,
                                    "solarOvenEnabled": True, "sunWorkSpeedMultiplier": 1.0,
                                    "sieveEnabled": True, "sieveYieldMultiplier": 1.0,
-                                   "solarStillEnabled": True, "stillRateMultiplier": 1.0, "brineDippingEnabled": True,
+                                   "solarStillEnabled": True, "stillRateMultiplier": 1.0,
                                    "wringingStillEnabled": True, "sunLanceEnabled": True,
-                                   "geophoneEnabled": True, "geophoneRadius": 20.0,
                                    "kraytLensEnabled": True, "glassGogglesEnabled": True},
     NS + "RM_SandSwimRemSettings": {"thumperEnabled": True, "thumperRadius": 40.0,
                                     "sandFishingWakeEnabled": True, "sandFishingWakeChance": 0.15,
@@ -707,12 +703,10 @@ def defs_chain(t):
                 _fail("sieveYieldMultiplier is not at its shipped default 1.0")
 
     with _comp(t, "solar_still_defs"):
-        # STILLSAND_SOLAR_STILL_1: both stills, the water + brine items and the witness thought must
+        # STILLSAND_SOLAR_STILL_1: both stills, the water item and the witness thought must
         # resolve live (a missing compClass or thoughtClass discards the def silently).
         need = ["ThingDef/RM_SolarStill", "ThingDef/RM_WringingStill", "ThingDef/RM_StilledWater",
-                "ThingDef/RM_Brine", "ThoughtDef/RM_Thought_DeadDistilled",
-                # the brine source (2026-10-11): a dipping spot beside a brine pool and its bill
-                "ThingDef/RM_BrineDippingSpot", "RecipeDef/RM_DipBrine", "WorkGiverDef/RM_DoBillsDipBrine"]
+                "ThoughtDef/RM_Thought_DeadDistilled"]
         for d in need:
             if d not in SHIPPED:
                 _fail("%s is not parsed from this mod's Defs/ (parser or def missing)" % d)
@@ -725,8 +719,6 @@ def defs_chain(t):
                 _fail("stillRateMultiplier is not at its shipped default 1.0")
             if not _same(_get_setting(t, "solarStillEnabled"), True):
                 _fail("solarStillEnabled is not at its shipped default True")
-            if not _same(_get_setting(t, "brineDippingEnabled"), True):
-                _fail("brineDippingEnabled is not at its shipped default True")
 
     with _comp(t, "sun_lance_defs"):
         # STILLSAND_SUN_LANCE_1: the turret, its gun and the shared mirror-beam verb must resolve live.
@@ -750,24 +742,6 @@ def defs_chain(t):
                 _fail("sun lance def(s) did not resolve live: %s" % r.get("notFound"))
             if not _same(_get_setting(t, "sunLanceEnabled"), True):
                 _fail("sunLanceEnabled is not at its shipped default True")
-
-    with _comp(t, "geophone_defs"):
-        # STILLSAND_GEOPHONE_1: the geophone and its comp must resolve live; it must read the sand-swim
-        # kit's query (not a private copy) and show only a bearing and a size class.
-        if "ThingDef/RM_Geophone" not in SHIPPED:
-            _fail("ThingDef/RM_Geophone is not parsed from this mod's Defs/ (parser or def missing)")
-        src = open(os.path.join(HERE, "Source", "RM_Geophone.cs"), encoding="utf-8").read()
-        if "RM_CompSandSwim" not in src or ".Submerged" not in src:
-            _fail("RM_Geophone.cs does not read the sand-swim kit's Submerged query")
-        if not os.path.isfile(os.path.join(HERE, "Textures", "Things", "Building", "Production", "RM_Geophone.png")):
-            _fail("RM_Geophone.png is missing")
-        if _live(t):
-            r = t.bridge_call("jawa/get_defs", defs="ThingDef/RM_Geophone", fields="defName", limit=5)
-            _ok(r, "get_defs(geophone)")
-            if r.get("notFound"):
-                _fail("geophone def did not resolve live: %s" % r.get("notFound"))
-            if not _same(_get_setting(t, "geophoneRadius"), 20.0):
-                _fail("geophoneRadius is not at its shipped default 20")
 
     with _comp(t, "sand_swim_remainder"):
         # STILLSAND_SAND_SWIM_REMAINDER_1 (offline half): the thumper, drift depth, sand fishing and the
@@ -937,16 +911,6 @@ def defs_chain(t):
                 _fail("giant(s) without RM_SkeletonRemainsExtension (the wiring patch matched nothing): %s"
                       % bad)
 
-    with _comp(t, "water_egg_patched"):
-        if _live(t):
-            f, _ = _get_defs(t, "ThingDef/RM_GuzzkaEggUnfertilized", "comps")
-            comps = (f.get("RM_GuzzkaEggUnfertilized") or {}).get("comps")
-            if not isinstance(comps, list) or not comps:
-                _unmeasured(t, "the egg's comps are unreadable: %r" % (comps,))
-            if not any(str(c).endswith("RM_CompProperties_WaterVolume") for c in comps):
-                _fail("the unfertilized guzzka egg carries no water-volume comp (the canteen-egg patch "
-                      "matched nothing): %s" % comps)
-
     with _comp(t, "eruption_biome_gate"):
         if _live(t):
             f, _ = _get_defs(t, "IncidentDef/RM_SandBusterEruption", "allowedBiomes")
@@ -980,8 +944,7 @@ def settings_chain(t):
 
     # Toggles whose EFFECT this suite cannot drive (see the module docstring): the field must exist,
     # read its shipped default and be writable, restored afterwards.
-    for field in ("yardangShapingEnabled", "torEnabled", "boneHarpEnabled", "ledgerEnabled",
-                  "ledgerIncidentWeighting", "sieveEnabled", "solarStillEnabled", "wringingStillEnabled", "brineDippingEnabled", "sunLanceEnabled", "geophoneEnabled", "thumperEnabled", "sandFishingWakeEnabled", "driftSwimEnabled",
+    for field in ("yardangShapingEnabled", "torEnabled", "boneHarpEnabled", "sieveEnabled", "solarStillEnabled", "wringingStillEnabled", "sunLanceEnabled", "thumperEnabled", "sandFishingWakeEnabled", "driftSwimEnabled",
                   "listeningHissEnabled", "listeningSingingEnabled", "listeningWarningEnabled", "listeningRumbleEnabled", "carryEnabled",
                   "seedingEnabled", "hornEnabled", "denQuestEnabled"):
         with _comp(t, "%s_roundtrip" % field, toggle=field):
@@ -2089,33 +2052,18 @@ def _glass_live_rows(t, ids):
 # ----------------------------------------------------------------------------- chain: water
 
 SAC = "RM_DuummaWaterSac"
-SAC_LITRES = 6.0
+EGG = "RM_GuzzkaEggUnfertilized"
 
 
-def sac_static_defect(sac_xml=None, fillout_xml=None):
-    """STILLSAND_RETURN_REMAINDER_1 spec 4 (offline): the duumma water sac is a debt source. Its ThingDef must carry
-    RM_CompProperties_WaterVolume with litres=6 (that comp is what books the drink: RM_CompWaterVolume.PostIngested),
-    and a duumma must butcher into 3 of them. Returns a defect string, or None. Texts may be passed (the selftest's
-    mutants); by default the shipped XML is read."""
-    rd = lambda *p: open(os.path.join(HERE, "Defs", *p), encoding="utf-8").read()
+def sac_static_defect(fillout_xml=None):
+    """The duumma water sac's one source (offline): a duumma must butcher into 3 of them. Returns a defect string, or
+    None. The text may be passed (the selftest's mutant); by default the shipped XML is read."""
     try:
-        root = ET.fromstring(sac_xml if sac_xml is not None else rd("ThingDefs_Items", "RM_DuummaWaterSac.xml"))
-        fill = ET.fromstring(fillout_xml if fillout_xml is not None else rd("ThingDefs_Races", "RM_Stillsand_Fillout.xml"))
+        fill = ET.fromstring(fillout_xml if fillout_xml is not None else
+                             open(os.path.join(HERE, "Defs", "ThingDefs_Races", "RM_Stillsand_Fillout.xml"),
+                                  encoding="utf-8").read())
     except (OSError, ET.ParseError) as ex:
-        return "the duumma water sac's XML is unreadable: %s" % ex
-    defs = [d for d in root.iter("ThingDef") if (d.findtext("defName") or "").strip() == SAC]
-    if len(defs) != 1:
-        return "RM_DuummaWaterSac.xml holds %d ThingDef %s (want 1)" % (len(defs), SAC)
-    vols = [li for li in defs[0].findall("comps/li")
-            if (li.get("Class") or "").strip() == "RimMandrake.Stillsand.RM_CompProperties_WaterVolume"]
-    if len(vols) != 1:
-        return "%s carries %d RM_CompProperties_WaterVolume comps (want 1): drinking it books no debt" % (SAC, len(vols))
-    try:
-        litres = float((vols[0].findtext("litres") or "").strip())
-    except ValueError:
-        return "%s's water-volume comp has no numeric <litres>" % SAC
-    if abs(litres - SAC_LITRES) > 1e-6:
-        return "%s's water-volume comp holds %g L (want %g)" % (SAC, litres, SAC_LITRES)
+        return "RM_Stillsand_Fillout.xml is unreadable: %s" % ex
     yields = [(d.findtext("defName") or "").strip() for d in fill.iter("ThingDef")
               if (d.findtext("butcherProducts/%s" % SAC) or "").strip() == "3"]
     if not any("Duumma" in n for n in yields):
@@ -2127,288 +2075,38 @@ def sac_static_defect(sac_xml=None, fillout_xml=None):
 def water_chain(t):
     _prep(t, "water")
     x, z = t.anchor
-    EGG = "RM_GuzzkaEggUnfertilized"
 
-    def pour(terrain):
-        """One colonist pours one egg on `terrain`; returns (egg_left, hourbloom_count)."""
-        t.bridge_call("jawa/set_terrain_batch", ops="%s:%d,%d,22,22" % (terrain, x - 11, z - 11),
-                      layer="top")
-        t.bridge_call("jawa/destroy_batch", rects=_rs(_rect(t, 22)), categories="Plant,Item,Filth")
-        t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d" % (EGG, x, z))
-        egg = _things(t, EGG, _rs(_rect(t)))
-        if not egg:
-            _unmeasured(t, "the water egg did not stand after spawn_batch")
-        col = _colonist(t, x - 3, z)
-        t.bridge_call("jawa/ordered_job", pawnId=col, jobDef="RM_PourWaterIntoSand", targetAId=egg[0]["id"],
-                      waitTicks=60)
-        t.wait_ticks(1200)
-        return _count(t, EGG, _rs(_rect(t))), _count(t, "RM_Hourbloom", _rs(_rect(t)))
-
-    with _comp(t, "pour_blooms_on_sand", toggle="bloomOnPour"):
-        if _live(t):
-            left, bloom = pour("Sand")
-            _note(t, "after a pour on sand: eggs left / hourbloom", [left, bloom])
-            _STATE["pour_ok"] = (not left) and bloom >= 1
-            if left:
-                _unmeasured(t, "the colonist never poured the egg (job refused or unreachable)")
-            if bloom < 1:
-                _fail("water poured onto Stillsand sand sowed no RM_Hourbloom (the sand does not remember "
-                      "water: RM_SandRemembersWaterExtension missing or the job did nothing)")
-
-    with _comp(t, "pour_toggle_off_no_bloom", toggle="bloomOnPour"):
-        if _live(t):
-            if _STATE.get("pour_ok") is False:
-                _unmeasured(t, "the sand pour sowed nothing with the toggle on")
-            with _setting(t, "bloomOnPour", False):
-                left, bloom = pour("Sand")
-            _note(t, "after a pour with bloomOnPour off: eggs left / hourbloom", [left, bloom])
-            if left:
-                _unmeasured(t, "the colonist never poured the egg")
-            if bloom:
-                _fail("bloomOnPour is off and %d hourbloom were sown anyway" % bloom)
-
-    with _comp(t, "pour_on_gravel_no_bloom"):
-        if _live(t):
-            left, bloom = pour("Gravel")
-            _note(t, "after a pour on gravel: eggs left / hourbloom", [left, bloom])
-            if left:
-                _unmeasured(t, "the colonist never poured the egg")
-            if bloom:
-                _fail("water poured on gravel sowed %d hourbloom: only remembering sand may bloom" % bloom)
-
-    with _comp(t, "still_water_charged_once"):
-        # WATER_LEDGER_DOUBLE_CHARGE_1 A1: one still cycle raises the water ledger by exactly the litres it made, and the
-        # flask's own drink hook (RM_CompWaterVolume.PostIngested) raises it by nothing more (bookedAtSource). Proof calls
-        # are RM_WaterLedgerProof (the cycle runs outright; no 6,000 sunlit ticks). The ledger exists only where a tier
-        # ships a RM_WaterLedgerDef (Utinni's RUT_SunDebt, needs Ideology): elsewhere this reads UNMEASURED.
-        if _live(t):
-            P = NS + "RM_WaterLedgerProof"
-
-            def sc(method, arg="-"):
-                r = t.bridge_call("jawa/static_call", type=P, method=method, args=arg)
-                res = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
-                if not isinstance(r, dict) or r.get("success") is False or not res:
-                    _unmeasured(t, "static_call %s.%s did not answer: %s" % (P, method, str(r)[:200]))
-                return res
-
-            def debt():
-                res = sc("ProofLedger")
-                kv = dict(tok.split("=", 1) for tok in res.split() if "=" in tok)
-                if kv.get("live") != "True" or kv.get("countsHere") != "True":
-                    _unmeasured(t, "the water ledger is not live on this map (%s): this tier ships no RM_WaterLedgerDef "
-                                   "or the map's biome is not one it counts" % res)
-                return float(kv["debt"]), res
-
-            sx, sz = x + 6, z + 6
-            t.bridge_call("jawa/destroy_batch", rects="%d,%d,6,6" % (sx - 2, sz - 2), categories="Plant,Item,Filth,Building")
-            t.bridge_call("jawa/spawn_batch", ops="RM_SolarStill:%d,%d" % (sx, sz))
-            still = _things(t, "RM_SolarStill", "%d,%d,4,4" % (sx - 1, sz - 1))
-            if not still:
-                _unmeasured(t, "the solar still did not stand after spawn_batch")
-            t.bridge_call("jawa/spawn_batch", ops="RM_Brine:%d,%d" % (still[0]["x"], still[0]["z"]))
-            d0, l0 = debt()
-            cyc = sc("ProofStillCycle", "%d,%d" % (still[0]["x"], still[0]["z"]))
-            kv = dict(tok.split("=", 1) for tok in cyc.split() if "=" in tok)
-            if kv.get("ran") != "True":
-                _unmeasured(t, "the still found no feed (the brine is not on its cells?): %s" % cyc)
-            d1, l1 = debt()
-            litres = float(kv.get("litres", "nan"))
-            _note(t, "still cycle: ledger before / cycle / after", [l0, cyc, l1])
-            if abs((d1 - d0) - litres) > 1e-3:
-                _fail("one still cycle made %s litres but moved the ledger by %.3f (want exactly the litres made)"
-                      % (kv.get("litres"), d1 - d0))
-            if kv.get("water") != "RM_StilledWater":
-                _unmeasured(t, "the still made %s (Dubs Bad Hygiene's bottle): the flask's drink hook is not ours to "
-                               "measure here" % kv.get("water"))
-            flask = _things(t, "RM_StilledWater", "%d,%d,8,8" % (sx - 3, sz - 3))
-            if not flask:
-                _unmeasured(t, "the still's flask is not on the map near the still")
-            dr = sc("ProofDrinkHook", "%d,%d" % (flask[0]["x"], flask[0]["z"]))
-            d2, l2 = debt()
-            _note(t, "flask drink hook: hook / ledger after", [dr, l2])
-            if "bookedAtSource=True" not in dr:
-                _fail("RM_StilledWater does not carry bookedAtSource=True: %s" % dr)
-            if abs(d2 - d1) > 1e-3:
-                _fail("drinking the still's flask moved the ledger by %.3f litres: the water is charged twice" % (d2 - d1))
-
-
-    # ---- STILLSAND_RETURN_REMAINDER_1 (prove_stillsand_return.py): the Return line, the Sun-Debt colony, the RM tier.
-    P = NS + "RM_WaterLedgerProof"
-
-    def scall(method, arg="-"):
-        r = t.bridge_call("jawa/static_call", type=P, method=method, args=arg)
-        res = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
-        if not isinstance(r, dict) or r.get("success") is False or not res:
-            _unmeasured(t, "static_call %s.%s did not answer: %s" % (P, method, str(r)[:200]))
-        return res, dict(tok.split("=", 1) for tok in res.split() if "=" in tok)
-
-    def gale(on, ticks=300):
-        t.bridge_call("jawa/weather_set", weather="RM_DuneGale" if on else "Clear", lockWeather=True)
-        t.wait_ticks(ticks)
-        if on and _weather_now(t) != "RM_DuneGale":
-            _unmeasured(t, "the gale weather did not take (weather reads %r)" % _weather_now(t))
-
-    def frames():
-        """Show the pad and let the renderer draw a few frames."""
-        t.bridge_call("rimworld/jump_camera_to_cell", x=x, z=z)
-        t.wait_ticks(30)
-        time.sleep(1.5)      # real frames: MapComponentUpdate runs per frame, not per tick
-        t.wait_ticks(30)
-
-    with _comp(t, "wet_line_drawn_then_gale_wipes", toggle="drawReturnLine"):
-        # A3: a pour leaves a drawn stain on every wet cell; the toggle off draws none; a gale wipes the cells and the
-        # stain with them. RM_MapComponent_WetSand.MapComponentUpdate counts what it drew (ProofWetSand drawn=).
-        if _live(t):
-            gale(True)
-            gale(False)
-            _, w0 = scall("ProofWetSand")
-            if w0.get("cells") != "0":
-                _fail("a dune gale left %s wet cells (it must wipe the sand)" % w0.get("cells"))
-            left, bloom = pour("Sand")
-            if left:
-                _unmeasured(t, "the colonist never poured the egg")
-            frames()
-            r1, w1 = scall("ProofWetSand")
-            _note(t, "after a pour: wet sand", r1)
-            if int(w1.get("inView", 0)) < 3:
-                _fail("a 6 L pour on sand left %s live wet cells in view (want the line and its halo)" % w1.get("inView"))
-            if int(w1.get("drawn", 0)) < int(w1.get("inView", 0)):
-                _fail("the renderer drew %s stains for %s live wet cells on screen: the Return line is not drawn"
-                      % (w1.get("drawn"), w1.get("inView")))
-            with _setting(t, "drawReturnLine", False):
-                frames()
-                r2, w2 = scall("ProofWetSand")
-            _note(t, "drawReturnLine off: wet sand", r2)
-            if w2.get("drawn") != "0" or int(w2.get("cells", 0)) < 3:
-                _fail("with drawReturnLine off: drawn=%s cells=%s (want 0 drawn, the cells still wet)"
-                      % (w2.get("drawn"), w2.get("cells")))
-            gale(True)
-            frames()
-            r3, w3 = scall("ProofWetSand")
-            gale(False)
-            _note(t, "after the gale: wet sand", r3)
-            if w3.get("cells") != "0" or w3.get("drawn") != "0":
-                _fail("after a dune gale: cells=%s drawn=%s (the gale must wipe the line)" % (w3.get("cells"), w3.get("drawn")))
-
-    with _comp(t, "rm_tier_has_no_ledger"):
-        # A2 (with pour_blooms_on_sand): without the Utinni layer no ledger def loads, so no debt row is drawn in
-        # settings (RM_StillsandMod gates every ledger row on RM_WaterLedger.ActiveDef) and nothing counts.
-        if _live(t):
-            res, kv = scall("ProofLedger")
-            _note(t, "ledger on this tier", res)
-            if kv.get("def") != "none":
-                _unmeasured(t, "a ledger def is loaded (%s): this is the Utinni tier; the RM-tier clause reads only "
-                               "without the Utinni layer" % kv.get("def"))
-            if kv.get("live") != "False":
-                _fail("no ledger def, yet the ledger reads live: %s" % res)
-
-    with _comp(t, "return_sun_debt_gale_opens_good_outcome_pays"):
-        # A1: a colony whose ideo holds the Return precept accrues debt from drinking water (the canteen egg's drink
-        # hook), the Return opens when a dune gale ends (serial up, the ritual holds an obligation), and a good
-        # outcome at a debt stone lowers the debt and blooms the ring there. Spec 4's duumma water sac is a second
-        # source: its def is read offline (sac_static_defect) and its drink hook must book its own 6 L live.
+    with _comp(t, "duumma_butchers_into_water_sacs"):
         sac_bad = sac_static_defect()
         if sac_bad:
             _fail(sac_bad)
-        if _live(t):
-            res, kv = scall("ProofLedger")
-            if kv.get("live") != "True" or kv.get("countsHere") != "True":
-                _unmeasured(t, "the water ledger is not live on this map (%s): needs the Utinni layer and Ideology" % res)
-            rb, kb = scall("ProofBelieve")
-            _note(t, "believe", rb)
-            if kb.get("ritual") != "True":
-                _fail("the player's ideo does not hold the Return ritual after ProofBelieve: %s" % rb)
-            t.wait_ticks(600)   # the obligation trigger's first sight (250-tick cadence) records the serial
-            # the drink: one canteen egg's hook books its 6 L
-            bx, bz = x + 5, z - 5
-            t.bridge_call("jawa/destroy_batch", rects="%d,%d,9,9" % (bx - 4, bz - 4), categories="Plant,Item,Filth,Building")
-            t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d" % (EGG, bx, bz))
-            egg = _things(t, EGG, "%d,%d,3,3" % (bx - 1, bz - 1))
-            if not egg:
-                _unmeasured(t, "the water egg did not stand after spawn_batch")
-            d0 = float(scall("ProofLedger")[1]["debt"])
-            dr, _ = scall("ProofDrinkHook", "%d,%d" % (egg[0]["x"], egg[0]["z"]))
-            d1 = float(scall("ProofLedger")[1]["debt"])
-            _note(t, "drink: debt before / hook / after", [d0, dr, d1])
-            if abs((d1 - d0) - 6.0) > 1e-3:
-                _fail("drinking a canteen egg moved the debt by %.3f (want 6 L)" % (d1 - d0))
-            # the duumma water sac: a second debt source, the same hook, its own 6 L
-            t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d" % (SAC, bx + 3, bz))
-            sac = _things(t, SAC, "%d,%d,1,1" % (bx + 3, bz))
-            if not sac:
-                _unmeasured(t, "the duumma water sac did not stand after spawn_batch")
-            sr, sk = scall("ProofDrinkHook", "%d,%d" % (sac[0]["x"], sac[0]["z"]))
-            d2 = float(scall("ProofLedger")[1]["debt"])
-            _note(t, "sac drink: hook / after", [sr, d2])
-            if sk.get("item") != SAC:
-                _fail("the drink hook did not run on the duumma water sac (no water-volume comp on it?): %s" % sr)
-            if abs((d2 - d1) - SAC_LITRES) > 1e-3:
-                _fail("drinking a duumma water sac moved the debt by %.3f (want 6 L)" % (d2 - d1))
-            # the gale, after the opening gap has passed
-            rs, ks = scall("ProofReturnState")
-            since, gap = int(ks.get("sinceOpen", 0)), int(ks.get("gap", 0))
-            if since < gap:
-                clk = _ok(t.bridge_call("jawa/time_clock"), "time_clock")
-                t.bridge_call("jawa/time_set_ticks", ticks=int(clk["ticksGame"]) + gap - since + 500, timeException=True)
-                rs, ks = scall("ProofReturnState")
-            gale(True)
-            gale(False, 600)
-            ra, ka = scall("ProofReturnState")
-            _note(t, "return state before / after the gale", [rs, ra])
-            if int(ka.get("serial", -1)) <= int(ks.get("serial", -1)):
-                _fail("the dune gale ended and the Return did not open: %s -> %s" % (rs, ra))
-            if int(ka.get("obligations", 0)) < 1:
-                _fail("the Return opened but the ritual holds no obligation: %s" % ra)
-            # the good outcome at a stone with water beside it
-            t.bridge_call("jawa/spawn_batch", ops="RUT_DebtStone:%d,%d;%s:%d,%d" % (bx, bz, EGG, bx + 1, bz))
-            stone = _things(t, "RUT_DebtStone", "%d,%d,3,3" % (bx - 1, bz - 1))
-            if not stone:
-                _unmeasured(t, "the debt stone did not stand after spawn_batch")
-            ro, ko = scall("ProofReturnOutcome", "%d,%d,1" % (stone[0]["x"], stone[0]["z"]))
-            _note(t, "good outcome", ro)
-            if not float(ko.get("debt1", 0)) < float(ko.get("debt0", 0)):
-                _fail("a good Return did not lower the debt: %s" % ro)
-            if not int(ko.get("bloom1", 0)) > int(ko.get("bloom0", 0)):
-                _fail("a good Return bloomed no ring at the stone: %s" % ro)
 
-    with _comp(t, "dbh_thirst_drink_books_debt"):
-        # A4: the REAL drink. A1 books its drink by running the egg's hook by hand; here a colonist made thirsty
-        # drinks a canteen egg through Dubs Bad Hygiene's own JobGiver_DrinkWater (decompiled 1.6: an Ingest job,
-        # and DBH only postfixes Thing.Ingested), and the ledger must move by the egg's 6 L when the egg is gone.
+    with _comp(t, "wringing_still_makes_water"):
+        # One wringing-still cycle on an egg (RM_SolarStillProof runs it outright; no 6,000 sunlit ticks) consumes the
+        # egg and leaves the litres it names on the ground beside the still.
         if _live(t):
-            res, kv = scall("ProofLedger")
-            if kv.get("live") != "True" or kv.get("countsHere") != "True":
-                _unmeasured(t, "the water ledger is not live on this map (%s): needs the Utinni layer and Ideology" % res)
-            scall("ProofBelieve")
-            bx, bz = x - 5, z - 5
-            # A1's eggs (and any other water item) leave the pad first: with DBH's thirst, another colonist could
-            # drink one during the wait below and add its litres to the delta
-            t.bridge_call("jawa/destroy_batch", rects="%d,%d,41,41" % (x - 20, z - 20), categories="Item")
-            t.bridge_call("jawa/destroy_batch", rects="%d,%d,5,5" % (bx - 2, bz - 2), categories="Plant,Item,Filth,Building")
-            t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d" % (EGG, bx, bz))
-            egg = _things(t, EGG, "%d,%d,3,3" % (bx - 1, bz - 1))
-            if not egg:
-                _unmeasured(t, "the water egg did not stand after spawn_batch")
-            d0 = float(scall("ProofLedger")[1]["debt"])
-            rj, kj = scall("ProofThirstJob", "%d,%d" % (egg[0]["x"], egg[0]["z"]))
-            _note(t, "thirst job", rj)
-            if kj.get("dbh") != "True":
-                _unmeasured(t, "Dubs Bad Hygiene's thirst need or giver is not loaded on this tier: %s" % rj)
-            if kj.get("job") != "Ingest" or kj.get("target") != EGG:
-                _fail("DBH's thirst giver did not choose to drink the canteen egg in the pawn's pack: %s" % rj)
-            rd = ""
-            for _ in range(12):            # the egg's ingest is well under 3,000 ticks
-                t.wait_ticks(250)
-                rd, kd = scall("ProofThirstDone", kj.get("pawn", "-"))
-                if kd.get("held") == "0" and kd.get("job") != "Ingest":
-                    break
-            d1 = float(scall("ProofLedger")[1]["debt"])
-            _note(t, "drink: debt before / after, pawn", [d0, d1, rd])
-            if not rd.startswith("THIRSTDONE") or rd.split("held=")[1].split()[0] != "0":
-                _unmeasured(t, "the pawn never finished drinking the egg: %s" % rd)
-            if abs((d1 - d0) - 6.0) > 1e-3:
-                _fail("a pawn drank a canteen egg through DBH's thirst job and the debt moved by %.3f (want 6 L): "
-                      "that path does not reach PostIngested" % (d1 - d0))
+            t.bridge_call("jawa/destroy_batch", rects="%d,%d,12,12" % (x - 6, z - 6), categories="Plant,Item,Filth,Building")
+            t.bridge_call("jawa/spawn_batch", ops="RM_WringingStill:%d,%d" % (x, z))
+            still = _things(t, "RM_WringingStill", "%d,%d,6,6" % (x - 3, z - 3))
+            if not still:
+                _unmeasured(t, "the wringing still did not stand after spawn_batch")
+            sx, sz = still[0]["x"], still[0]["z"]
+            t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d" % (EGG, sx, sz))
+            r = t.bridge_call("jawa/static_call", type=NS + "RM_SolarStillProof", method="ProofStillCycle",
+                              args="%d,%d" % (sx, sz))
+            res = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
+            if not isinstance(r, dict) or r.get("success") is False or not res:
+                _unmeasured(t, "RM_SolarStillProof.ProofStillCycle did not answer: %s" % str(r)[:200])
+            _note(t, "still cycle", res)
+            kv = dict(tok.split("=", 1) for tok in res.split() if "=" in tok)
+            if kv.get("ran") != "True":
+                _fail("the wringing still found no feed with an unfertilized egg in it: %s" % res)
+            made = sum(int(w.get("stackCount") or 1)
+                       for w in _things(t, kv.get("water", "RM_StilledWater"), "%d,%d,16,16" % (sx - 8, sz - 8)))
+            if made != int(kv.get("litres", "-1")):
+                _fail("one still cycle should leave %s litres beside the still, the map holds %d: %s"
+                      % (kv.get("litres"), made, res))
+
 
 # ----------------------------------------------------------------------------- chain: skeletons
 

@@ -30,10 +30,7 @@ namespace RimMandrake.Stillsand
         public static bool solarStillEnabled = true;
         public static float stillRateMultiplier = 1f;
         public static bool wringingStillEnabled = true;
-        public static bool brineDippingEnabled = true;
         public static bool sunLanceEnabled = true;
-        public static bool geophoneEnabled = true;
-        public static float geophoneRadius = 20f;
         public static bool kraytLensEnabled = true;
         public static bool glassGogglesEnabled = true;
 
@@ -42,7 +39,6 @@ namespace RimMandrake.Stillsand
         {
             if (defName == "RSW_GrindKraytLens") return !kraytLensEnabled;
             if (defName == "RM_SunGogglesGlass") return !glassGogglesEnabled;
-            if (defName == "RM_DipBrine") return !brineDippingEnabled;
             return false;
         }
 
@@ -70,10 +66,7 @@ namespace RimMandrake.Stillsand
             Scribe_Values.Look(ref solarStillEnabled, "solarStillEnabled", true);
             Scribe_Values.Look(ref stillRateMultiplier, "stillRateMultiplier", 1f);
             Scribe_Values.Look(ref wringingStillEnabled, "wringingStillEnabled", true);
-            Scribe_Values.Look(ref brineDippingEnabled, "brineDippingEnabled", true);
             Scribe_Values.Look(ref sunLanceEnabled, "sunLanceEnabled", true);
-            Scribe_Values.Look(ref geophoneEnabled, "geophoneEnabled", true);
-            Scribe_Values.Look(ref geophoneRadius, "geophoneRadius", 20f);
             Scribe_Values.Look(ref kraytLensEnabled, "kraytLensEnabled", true);
             Scribe_Values.Look(ref glassGogglesEnabled, "glassGogglesEnabled", true);
         }
@@ -166,16 +159,14 @@ namespace RimMandrake.Stillsand
                 list.GapLine();
             }
 
-            if (Group(list, "Solar and wringing stills", RimMandrake.Shared.SettingScope.Now, new[] { "solarStillEnabled", "wringingStillEnabled", "stillRateMultiplier", "brineDippingEnabled" }))
+            if (Group(list, "Solar and wringing stills", RimMandrake.Shared.SettingScope.Now, new[] { "solarStillEnabled", "wringingStillEnabled", "stillRateMultiplier" }))
             {
                 list.CheckboxLabeled("Solar still", ref solarStillEnabled,
-                    "A glazed lens condenser distils water from brine, eggs and raw meat in open sun. Off: stills stand idle.");
+                    "A glazed lens condenser distils water from eggs and raw meat in open sun. Off: stills stand idle.");
                 list.CheckboxLabeled("Wringing still", ref wringingStillEnabled,
                     "The wringing still also distils corpses, and onlookers dislike it. Off: it stands idle.");
                 list.Label("Still rate: x" + stillRateMultiplier.ToString("0.00"));
                 stillRateMultiplier = list.Slider(stillRateMultiplier, 0.25f, 3f);
-                list.CheckboxLabeled("Brine dipping", ref brineDippingEnabled,
-                    "A brine dipping spot beside a brine pool lets pawns dip brine for the stills and the salt pan. Off: the dip-brine bill is hidden.");
                 list.GapLine();
             }
 
@@ -183,15 +174,6 @@ namespace RimMandrake.Stillsand
             {
                 list.CheckboxLabeled("Sun lance", ref sunLanceEnabled,
                     "The heliostat turret focuses the fixed sun on one target. It heats and never ignites, scales with the sun's elevation, and does nothing in shade, under a roof or in a sand gale. Off: it stands idle.");
-                list.GapLine();
-            }
-
-            if (Group(list, "Geophone", RimMandrake.Shared.SettingScope.Now, new[] { "geophoneEnabled", "geophoneRadius" }))
-            {
-                list.CheckboxLabeled("Geophone", ref geophoneEnabled,
-                    "A staked biosilica resonator turns rumbles under the sand into a rough bearing and size class. It cannot tell a lure's drumming from a real swimmer. Off: it hears nothing.");
-                list.Label("Geophone radius: " + Mathf.RoundToInt(geophoneRadius) + " cells");
-                geophoneRadius = Mathf.Round(list.Slider(geophoneRadius, 8f, 40f));
                 list.GapLine();
             }
 

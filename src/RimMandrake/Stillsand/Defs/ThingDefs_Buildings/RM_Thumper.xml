@@ -2,7 +2,7 @@
 <!--
   RM_Thumper.xml                       RimMandrake — STILLSAND_SAND_SWIM_REMAINDER_1 §4
   The thumper (ground-caller): a staked drum. A water charge (RM_StilledWater, via CompRefuelable so
-  vanilla refuel jobs do the hauling) is spent each beat; a beat wets a small radius and calls every
+  vanilla refuel jobs do the hauling) is spent each beat; a beat calls every
   submerged sand swimmer within radius with a Goto (Source/RM_Thumper.cs). Uncharged it is silent.
   Mod Settings: RM_SandSwimRemSettings.thumperEnabled / thumperRadius. Art: artpipe RM_Thumper (done).
 -->
@@ -10,7 +10,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_Thumper</defName>
     <label>thumper</label>
-    <description>A heavy drum on a stake, struck by a sprung hammer that is cocked with a flask of water. Each beat wets the sand around it and sends a thud down through the dune, which the things that swim under the sand take for something fat and wounded. Bait one away from your walls, or call one to hunt it. It beats only while charged with stilled water.</description>
+    <description>A heavy drum on a stake, struck by a sprung hammer that is cocked with a flask of water. Each beat sends a thud down through the dune, which the things that swim under the sand take for something fat and wounded. Bait one away from your walls, or call one to hunt it. It beats only while charged with stilled water.</description>
     <graphicData>
       <texPath>Things/Building/Production/RM_Thumper</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -54,8 +54,6 @@
       </li>
       <li Class="RimMandrake.Stillsand.RM_CompProperties_Thumper">
         <beatIntervalTicks>600</beatIntervalTicks>
-        <wetCellRadius>2</wetCellRadius>
-        <wetTicks>15000</wetTicks>
         <maxCallsPerBeat>4</maxCallsPerBeat>
         <arriveRadius>3</arriveRadius>
       </li>

@@ -9,10 +9,8 @@
   ollim and hourbloom/glasscrust renders as ruled 2026-09-27).
 
   Wiring: RM_KneelOllim and RM_Glasscrust are in RM_Stillsand's wildPlants. The
-  hourbloom is NEVER map-resident: it exists only as the output of a bloom
-  incident (RM_IncidentWorker_BloomBurst's bloomPlant). Its seeds are
-  "already everywhere"; the incident def that names it is owned by the
-  ExplosiveGrowth wiring, not this mod.
+  hourbloom is NEVER map-resident: a dune gale's end sows it around open water
+  (RM_DuneGale.xml bloomPlant). Its seeds are "already everywhere".
 -->
 <Defs>
 

@@ -11,9 +11,9 @@ namespace RimMandrake.Stillsand
     // ════════════════════════════════════════════════════════════════════
     // STILLSAND_SAND_SWIM_REMAINDER_1 §4 — the thumper (the ground-caller). A staked drum that holds a
     // water charge (a CompRefuelable fed RM_StilledWater, so vanilla refuel jobs and the auto-refuel
-    // toggle do the hauling) and, every beat, spends one flask, wets a small radius of sand, and calls
+    // toggle do the hauling) and, every beat, spends one flask and calls
     // every SUBMERGED sand swimmer within radius (RM_CompSandSwim.Submerged, CreatureBehaviors) with a
-    // Goto toward it. Uncharged it does nothing: no wets, no calls. The swimmer's own comp surfaces it
+    // Goto toward it. Uncharged it does nothing. The swimmer's own comp surfaces it
     // at hard ground; its wake is the ordinary submerged wake along the way.
     // Hostile or wild swimmers only: a player-faction (tamed) swimmer is never summoned.
     // Settings: RM_SandSwimRemSettings.thumperEnabled / thumperRadius.
@@ -80,8 +80,6 @@ namespace RimMandrake.Stillsand
     public class RM_CompProperties_Thumper : CompProperties
     {
         public int beatIntervalTicks = 600;
-        public int wetCellRadius = 2;
-        public int wetTicks = 15000;
         public int maxCallsPerBeat = 4;
         public int arriveRadius = 3;
 
@@ -123,16 +121,6 @@ namespace RimMandrake.Stillsand
             fuel.ConsumeFuel(1f);
             beatsTotal++;
             Map map = parent.Map;
-            RM_MapComponent_WetSand wet = RM_MapComponent_WetSand.For(map);
-            if (wet != null)
-            {
-                int r = Props.wetCellRadius;
-                foreach (IntVec3 c in GenRadial.RadialCellsAround(parent.Position, r, true))
-                {
-                    if (c.InBounds(map)) wet.MarkWet(c, Props.wetTicks);
-                }
-                wet.NotePour(parent.Position, 600);
-            }
             FleckMaker.ThrowDustPuffThick(parent.DrawPos, map, 1.4f, new Color(0.78f, 0.69f, 0.52f, 0.9f));
             lastCalled = CallSwimmers();
         }

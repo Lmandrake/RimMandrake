@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
 using static RimMandrake.Stillsand.RM_PreciousCaveSettings;
-using static RimMandrake.Stillsand.RM_StillsandWaterSettings;
 using static RimMandrake.Stillsand.RM_SandSwimRemSettings;
 using static RimMandrake.Stillsand.RM_DuneTrackEraserSettings;
 using RimWorld;
@@ -42,17 +41,16 @@ namespace RimMandrake.Stillsand
             Scribe_Values.Look(ref zuurrikBloodThreshold, "zuurrikBloodThreshold", 8);
             Scribe_Values.Look(ref zuurrikGrowByFeeding, "zuurrikGrowByFeeding", true);
             RM_PreciousCaveSettings.Expose(); // STILLSAND_PRECIOUS_CAVES_1
-            RM_StillsandWaterSettings.Expose(); // STILLSAND_RETURN_RITUAL_1
             RM_SandSwimRemSettings.Expose(); // STILLSAND_SAND_SWIM_REMAINDER_1
             RM_DuneTrackEraserSettings.Expose(); // FOOTPRINT_TRACK_GRID_1
         }
 
         // MOD_OPTIONS_RETROFIT_1: shipped value of every public static bool/float/int setting, read from the field initialisers.
         // MUST stay the LAST public static field initialiser in this class (C# runs them in textual order). The screen also
-        // draws the settings of the four static helper classes below, so their fields are snapshotted and reset here too.
+        // draws the settings of the three static helper classes below, so their fields are snapshotted and reset here too.
         private static readonly System.Type[] settingTypes =
         {
-            typeof(RM_StillsandSettings), typeof(RM_PreciousCaveSettings), typeof(RM_StillsandWaterSettings),
+            typeof(RM_StillsandSettings), typeof(RM_PreciousCaveSettings),
             typeof(RM_SandSwimRemSettings), typeof(RM_DuneTrackEraserSettings)
         };
 
@@ -89,8 +87,8 @@ namespace RimMandrake.Stillsand
 
         /// <summary>Section header (click to collapse), a scope tag line, and a per-section reset. Returns whether the controls
         /// should draw. Scope AUDITED per setting against its read site (2026-10-10): map-generation steps (cave carving, yardang,
-        /// tor, wall ring, cave-row rolls) are NewMapsOnly; the debt-weighted incident roll is NextPulse; the rest
-        /// (zuurrik, cave preservation, water bloom and ledger, thumper, swimmers, listening, track eraser) are read per tick or call.</summary>
+        /// tor, wall ring, cave-row rolls) are NewMapsOnly; the rest
+        /// (zuurrik, cave preservation, thumper, swimmers, listening, track eraser) are read per tick or call.</summary>
         private static bool Group(Listing_Standard list, string title, RimMandrake.Shared.SettingScope scope, string[] names, string tagOverride = null)
         {
             bool searching = !string.IsNullOrWhiteSpace(searchQuery);
@@ -111,7 +109,6 @@ namespace RimMandrake.Stillsand
             list.Label((tagOverride ?? RimMandrake.Shared.SettingsKitCore.ScopeTag(scope)) + (tagOverride != null
                 ? " changes take effect the next time the game starts"
                 : scope == RimMandrake.Shared.SettingScope.NewMapsOnly ? " changes only affect maps or worlds generated afterwards"
-                : scope == RimMandrake.Shared.SettingScope.NextPulse ? " changes apply the next time it is rolled or opened"
                 : " changes apply to what is on the map now"));
             RimMandrake.Shared.SettingsKitDrawer.ResetButton(list, () => ResetFields(names));
             return true;
@@ -181,45 +178,10 @@ namespace RimMandrake.Stillsand
                 list.GapLine();
             }
 
-            if (Group(list, "Water on the sand", RimMandrake.Shared.SettingScope.Now, new[] { "bloomOnPour", "drawReturnLine", "ledgerEnabled" }))
-            {
-                list.CheckboxLabeled("Poured water blooms", ref bloomOnPour,
-                    "Water poured onto Stillsand sand sows a short-lived bloom along the pour. Off: the sand only gets wet "
-                    + "(a fresh pour still draws the swimmers).");
-                list.CheckboxLabeled("Wet sand shows a darker stain", ref drawReturnLine,
-                    "Every poured cell is drawn darker until it dries (48 hours, fading over the last 12) or a dune gale "
-                    + "wipes it: the Return's line in the sand. Off: the sand is still wet, just not drawn.");
-                // The ledger rows exist only when a tier above ships a ledger def: the RM
-                // tier has no debt and shows no debt UI.
-                RM_WaterLedgerDef ledger = RM_WaterLedger.ActiveDef;
-                if (ledger != null)
-                {
-                    list.CheckboxLabeled(ledger.LabelCap + ": count the water drawn", ref ledgerEnabled,
-                        "Off: drinking and drawing water on these maps adds nothing to " + ledger.label
-                        + ", its mood line and goodwill stop moving, and it never opens a ritual.");
-                }
-                list.GapLine();
-            }
-
-            if (Group(list, "Water debt weights the sand's events", RimMandrake.Shared.SettingScope.NextPulse, new[] { "ledgerIncidentWeighting" }))
-            {
-                RM_WaterLedgerDef ledger2 = RM_WaterLedger.ActiveDef;
-                if (ledger2 != null)
-                {
-                    list.CheckboxLabeled(ledger2.LabelCap + " weights the sand's events", ref ledgerIncidentWeighting,
-                        "Unpaid debt raises the odds of the biome's leviathans and sand-buster eruptions. Off: odds ignore the debt.");
-                }
-                else
-                {
-                    list.Label("Not shown on this tier: it has no water debt.");
-                }
-                list.GapLine();
-            }
-
             if (Group(list, "Under the sand: thumper, fishing and swimmers", RimMandrake.Shared.SettingScope.Now, new[] { "thumperEnabled", "thumperRadius", "sandFishingWakeEnabled", "sandFishingWakeChance", "driftSwimEnabled", "driftSwimDepth" }))
             {
                 list.CheckboxLabeled("Thumper calls swimmers", ref thumperEnabled,
-                    "A charged, beating thumper wets the sand around it and calls submerged sand swimmers within its radius toward it. Off: it never beats.");
+                    "A charged, beating thumper calls submerged sand swimmers within its radius toward it. Off: it never beats.");
                 list.Label("Thumper call radius: " + Mathf.RoundToInt(thumperRadius) + " cells");
                 thumperRadius = Mathf.Round(list.Slider(thumperRadius, 10f, 80f));
                 list.CheckboxLabeled("Sand fishing draws a stalker wake", ref sandFishingWakeEnabled,

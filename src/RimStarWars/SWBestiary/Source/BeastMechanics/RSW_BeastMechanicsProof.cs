@@ -117,10 +117,10 @@ namespace RimMandrake.StarWars.SWBestiary
             map = map ?? Find.CurrentMap;
             ThingDef tankDef = DefDatabase<ThingDef>.GetNamedSilentFail("RSW_TaozinBrineTank");
             PawnKindDef grubKind = DefDatabase<PawnKindDef>.GetNamedSilentFail("RSW_TaozinGrub");
-            ThingDef brineDef = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Brine");
+            ThingDef brineDef = DefDatabase<ThingDef>.GetNamedSilentFail("RM_RawSalt");
             if (map == null || tankDef == null || grubKind == null || brineDef == null)
             {
-                return "ERROR missing map/RSW_TaozinBrineTank/RSW_TaozinGrub/RM_Brine (tank needs mandrake.rsw.cuisine + Stillsand)";
+                return "ERROR missing map/RSW_TaozinBrineTank/RSW_TaozinGrub/RM_RawSalt (tank needs mandrake.rsw.cuisine + the common salt)";
             }
             ThingDef output = tankDef.GetModExtension<RSW_BrineTankExtension>()?.output;
             if (!CellFinder.TryFindRandomCellNear(map.Center, map, 40, c => GenSpawn.CanSpawnAt(tankDef, c, map) && c.Standable(map)

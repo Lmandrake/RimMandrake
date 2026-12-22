@@ -301,7 +301,6 @@
           <thingDefs>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-            <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
             <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
             <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
           </thingDefs>
@@ -313,7 +312,6 @@
       <thingDefs>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-        <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
         <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
         <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
       </thingDefs>
@@ -362,7 +360,6 @@
           <thingDefs>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-            <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
             <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
             <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
           </thingDefs>
@@ -374,7 +371,6 @@
       <thingDefs>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-        <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
         <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
         <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
       </thingDefs>
@@ -419,7 +415,6 @@
           <thingDefs>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-            <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
             <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
             <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
           </thingDefs>
@@ -432,7 +427,6 @@
         <li MayRequire="mandrake.rm.bluedesert">RM_QeshraRoe</li>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-        <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
         <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
         <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
       </thingDefs>
@@ -474,7 +468,6 @@
           <thingDefs>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-            <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
             <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
             <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
           </thingDefs>
@@ -486,7 +479,6 @@
       <thingDefs>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-        <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
         <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
         <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
       </thingDefs>
@@ -534,7 +526,6 @@
           <thingDefs>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
             <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-            <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
             <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
             <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
           </thingDefs>
@@ -546,7 +537,6 @@
       <thingDefs>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_Brine</li>
         <li MayRequire="mandrake.rm.flowworks">RM_Bottle_SaltWater</li>
-        <li MayRequire="mandrake.rm.stillsand">RM_Brine</li>
         <li MayRequire="VanillaExpanded.VCookE">VCE_Salt</li>
         <li MayRequire="mandrake.rm.terminalbiomes">RM_RawSalt</li>
       </thingDefs>

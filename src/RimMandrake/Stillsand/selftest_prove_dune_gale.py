@@ -6,7 +6,7 @@ prove_dune_gale.py: modcheck is faked (subprocess.call writes a results JSON the
 `refused` and/or `unmeasured`, the 2026-11-05 stale_load sheets) -> 2 for every clause, never 1. A fresh JSON holding all three gale rows is
 reused (no second gale); a stale one is not. It pins that modcheck is asked for exactly the three gale rows.
 
-Static: RM_CaravanWaterSkin carries RM_CompProperties_WaterVolume and sits in the mummifiedCaravan row; the eraser
+Static: RM_CaravanWaterSkin can be drunk and sits in the mummifiedCaravan row; the eraser
 subscribes TracksWiped and clears through TrackGrid.ClearCell; the probes validation.py calls exist in the proof class,
 and every row the proof judges is a _comp in validation.py.
 """
@@ -79,10 +79,7 @@ def static_checks(check):
     skin = ET.parse(os.path.join(defs, "ThingDefs_Items", "RM_CaravanWaterSkin.xml")).getroot()
     td = [d for d in skin.iter("ThingDef") if d.findtext("defName") == "RM_CaravanWaterSkin"]
     check("water skin ThingDef exists", len(td) == 1)
-    comps = [li.get("Class") for li in td[0].find("comps")] if td and td[0].find("comps") is not None else []
-    check("water skin carries RM_CompProperties_WaterVolume", "RimMandrake.Stillsand.RM_CompProperties_WaterVolume" in comps)
-    litres = td[0].findtext("comps/li/litres") if td else None
-    check("water skin has positive litres", litres is not None and float(litres) > 0)
+    check("water skin can be drunk", bool(td) and td[0].find("ingestible") is not None)
     gale = ET.parse(os.path.join(defs, "WeatherDefs", "RM_DuneGale.xml")).getroot()
     rows = [li for li in gale.iter("li") if li.findtext("key") == "mummifiedCaravan"]
     things = rows[0].find("things") if rows else None

@@ -17,8 +17,7 @@
   CreatureBehaviors are both composed into it, BAROQUE_BIOMES_COMPOSE_1, so their own ids do
   not exist at runtime) and the krayt's mod. Biome by defName in the extension. Toggle and
   odds: Mod Settings, "Stillsand: event creatures" (rows are built from every IncidentDef on
-  this worker). Weighted up by vibration (powered deep drills) and by unpaid water debt
-  (RUT_SunDebt in PreceptDefs/RUT_TheReturn.xml, STILLSAND_RETURN_RITUAL_1).
+  this worker). Weighted up by vibration (powered deep drills).
 -->
 <Defs>
 

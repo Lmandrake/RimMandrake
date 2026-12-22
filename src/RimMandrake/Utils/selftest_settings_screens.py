@@ -377,12 +377,10 @@ MODS = {
         "Precious cave: carving and set pieces (fixed at map generation)": "NewMapsOnly",
         "Precious cave: what it holds (fixed at map generation)": "NewMapsOnly",
         "Nothing rots in the cave": "Now",
-        "Water on the sand": "Now",
-        "Water debt weights the sand's events": "NextPulse",
         "Under the sand: thumper, fishing and swimmers": "Now",
         "The Listening": "Now",
         "Footprints in moving sand": "Now",
-    }, ("genStepEnabled", "yardangShapingEnabled", "torEnabled", "torChance", "wallRingEnabled", "rowEnabled", "rowWeight", "preservationEnabled", "bloomOnPour", "drawReturnLine", "ledgerEnabled", "ledgerIncidentWeighting", "thumperEnabled", "thumperRadius", "sandFishingWakeEnabled", "sandFishingWakeChance", "driftSwimEnabled", "driftSwimDepth", "listeningHissEnabled", "listeningSingingEnabled", "listeningWarningEnabled", "singingWarningCells", "listeningRumbleEnabled", "duneErasesTracks")),
+    }, ("genStepEnabled", "yardangShapingEnabled", "torEnabled", "torChance", "wallRingEnabled", "rowEnabled", "rowWeight", "preservationEnabled", "thumperEnabled", "thumperRadius", "sandFishingWakeEnabled", "sandFishingWakeChance", "driftSwimEnabled", "driftSwimDepth", "listeningHissEnabled", "listeningSingingEnabled", "listeningWarningEnabled", "singingWarningCells", "listeningRumbleEnabled", "duneErasesTracks")),
     "Stillsand#Skeletons": ("RM_SkeletonSettings.cs", "RM_Stillsand.csproj", {
         "Giant skeletons on new maps (fixed at map generation)": "NewMapsOnly",
         "Giant corpses become skeletons": "Now",
@@ -395,7 +393,6 @@ MODS = {
         "Sand sieve": "Now",
         "Solar and wringing stills": "Now",
         "Sun lance": "Now",
-        "Geophone": "Now",
         "Recipes": "Now",
     }, ()),
     "Stillsand#Events": ("RM_StillsandEventsMod.cs", "RM_Stillsand.csproj", {

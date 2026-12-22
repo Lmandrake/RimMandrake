@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   STILLSAND_RETURN_REMAINDER_1 spec 4: the duumma's prize, "drink you can carry" (stillsand_roster_fillout_2026-09-27.md
-  §duumma). A fresh duumma butchers into three of these (RM_Stillsand_Fillout.xml). Like the canteen egg it books the
-  water ledger when drunk (RM_CompWaterVolume.PostIngested), and it can be poured into the sand or set at a debt stone.
+  §duumma). A fresh duumma butchers into three of these (RM_Stillsand_Fillout.xml).
   Under Dubs Bad Hygiene a thirsty pawn seeks it (WaterExt, the egg's figure). Not a solar-still feed: it already is water.
   PLACEHOLDER ART: CreatureBehaviors' RM_DrainedFluids blob, tinted pale.
 -->
@@ -10,7 +9,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>RM_DuummaWaterSac</defName>
     <label>duumma water sac</label>
-    <description>A tough bladder cut from a duumma, still sloshing with the water it was ferrying between buried pockets. Six litres, a little warm and faintly earthy. Drink it, pour it into the sand, or carry it to a debt stone.</description>
+    <description>A tough bladder cut from a duumma, still sloshing with the water it was ferrying between buried pockets. Six litres, a little warm and faintly earthy. Drink it or sell it.</description>
     <graphicData>
       <texPath>Things/Item/Resource/RM_DrainedFluids/RM_DrainedFluids</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -41,10 +40,6 @@
       <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
     </ingestible>
     <comps>
-      <li Class="RimMandrake.Stillsand.RM_CompProperties_WaterVolume">
-        <litres>6</litres>
-        <drawnAs>duumma water sac</drawnAs>
-      </li>
       <li Class="CompProperties" MayRequire="Dubwise.DubsBadHygiene.Lite">
         <compClass>DubsBadHygiene.CompContamination</compClass>
       </li>

@@ -20,7 +20,7 @@ namespace RimMandrake.StarWars.SWBestiary
     // so the carrier picks up a standing (tame, calm) grub; nothing in Toils_Haul.StartCarryThing requires Downed.
     //
     //   Building_RSW_BrineTank   holds one grub, suspended (ISuspendableThingHolder: it neither eats nor ages - "it lies
-    //                            sedated"); brine (RM_Brine, Stillsand) is its CompRefuelable fuel; every finished jar
+    //                            sedated"); salt or bottled brine is its CompRefuelable fuel; every finished jar
     //                            spends brinePerJar and drops jarsPerCycle taozin brine (RSW_TaozinBrine, Cuisine) beside it.
     //   RSW_CompTaozinBrining    on the grub: its soak clock and the permanent white flag. The clock only runs while the
     //                            tank is actually working, so a dry tank does not whiten.

@@ -230,7 +230,7 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
                     W("stillsand-sun", f"{rel}: pearlLensDef {pl} is not a ThingDef in this repo (the lens bonus never applies)")
             if cls.endswith("RM_CompProperties_Thumper"):
                 n["thumper"] += 1
-                for f in ("beatIntervalTicks", "maxCallsPerBeat", "wetTicks"):
+                for f in ("beatIntervalTicks", "maxCallsPerBeat"):
                     v = _f(el, f)
                     if v is not None and v <= 0:
                         E("stillsand-sun", f"{rel}: thumper {f} = {v} <= 0")

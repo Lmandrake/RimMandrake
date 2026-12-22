@@ -34,7 +34,7 @@
   <ThingDef ParentName="RM_StillBase">
     <defName>RM_SolarStill</defName>
     <label>solar still</label>
-    <description>A shallow black-bottomed tray under a glazed lens, tilted to the sun. Brine, eggs and raw meat set in the tray give up their water, which runs down the glass and into a flask. It works only in open sun and stops under a roof, in shade and in a sand gale. A pearl lens laid in the tray doubles its rate.</description>
+    <description>A shallow black-bottomed tray under a glazed lens, tilted to the sun. Eggs and raw meat set in the tray give up their water, which runs down the glass and into a flask. It works only in open sun and stops under a roof, in shade and in a sand gale. A pearl lens laid in the tray doubles its rate.</description>
     <graphicData>
       <texPath>Things/Building/Production/RM_SolarStill</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -60,13 +60,13 @@
       <fixedStorageSettings>
         <filter>
           <categories><li>EggsFertilized</li><li>EggsUnfertilized</li><li>MeatRaw</li></categories>
-          <thingDefs><li>RM_PearlLens</li><li>RM_Brine</li></thingDefs>
+          <thingDefs><li>RM_PearlLens</li></thingDefs>
         </filter>
       </fixedStorageSettings>
       <defaultStorageSettings>
         <filter>
           <categories><li>EggsFertilized</li><li>EggsUnfertilized</li><li>MeatRaw</li></categories>
-          <thingDefs><li>RM_PearlLens</li><li>RM_Brine</li></thingDefs>
+          <thingDefs><li>RM_PearlLens</li></thingDefs>
         </filter>
       </defaultStorageSettings>
     </building>
@@ -79,7 +79,6 @@
       <li Class="RimMandrake.Stillsand.RM_CompProperties_SolarStill">
         <ticksPerCycle>6000</ticksPerCycle>
         <feeds>
-          <li><defName>RM_Brine</defName><perCycle>1</perCycle><litres>3</litres></li>
           <li><defName>EggsFertilized</defName><perCycle>1</perCycle><litres>2</litres></li>
           <li><defName>EggsUnfertilized</defName><perCycle>1</perCycle><litres>2</litres></li>
           <li><defName>MeatRaw</defName><perCycle>5</perCycle><litres>2</litres></li>
@@ -119,13 +118,13 @@
       <fixedStorageSettings>
         <filter>
           <categories><li>EggsFertilized</li><li>EggsUnfertilized</li><li>MeatRaw</li><li>Corpses</li></categories>
-          <thingDefs><li>RM_PearlLens</li><li>RM_Brine</li></thingDefs>
+          <thingDefs><li>RM_PearlLens</li></thingDefs>
         </filter>
       </fixedStorageSettings>
       <defaultStorageSettings>
         <filter>
           <categories><li>EggsFertilized</li><li>EggsUnfertilized</li><li>MeatRaw</li><li>Corpses</li></categories>
-          <thingDefs><li>RM_PearlLens</li><li>RM_Brine</li></thingDefs>
+          <thingDefs><li>RM_PearlLens</li></thingDefs>
         </filter>
       </defaultStorageSettings>
     </building>
@@ -139,7 +138,6 @@
         <ticksPerCycle>6000</ticksPerCycle>
         <allowCorpses>true</allowCorpses>
         <feeds>
-          <li><defName>RM_Brine</defName><perCycle>1</perCycle><litres>3</litres></li>
           <li><defName>EggsFertilized</defName><perCycle>1</perCycle><litres>2</litres></li>
           <li><defName>EggsUnfertilized</defName><perCycle>1</perCycle><litres>2</litres></li>
           <li><defName>MeatRaw</defName><perCycle>5</perCycle><litres>2</litres></li>

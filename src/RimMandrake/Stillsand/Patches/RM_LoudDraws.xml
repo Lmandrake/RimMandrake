@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   STILLSAND_EVENT_CREATURES_REMAINDER_1 section 4: a landing or landed shuttle is a draw for the
-  sand leviathans, after a charged thumper and before a fresh pour (RM_SandLeviathanUtility.LoudestCell).
+  sand leviathans, after a charged thumper (RM_SandLeviathanUtility.LoudestCell).
   Vanilla defs patched by PatchOperationAddModExtension on the def's own xpath; a def absent from the
   load matches nothing and is skipped (no MayRequire on the Operation: it is ignored there).
   Grav ships are NOT scored: their landing leaves no spawned marker this mod can test.

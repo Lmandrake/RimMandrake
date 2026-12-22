@@ -3,7 +3,7 @@ subject: src/RimMandrake/Stillsand  (dev source folder, own About.xml packageId 
 feature: biome-core
 deps: `brrainz.harmony`; the composed mod carries FlowWorks (`mandrake.rm.flowworks`), Creature Behaviors (`mandrake.rm.creaturebehaviors`), Environmental Hazards (`mandrake.rm.environmentalhazards`) and Moving Dunes; no Utinni layer (the canon cast is patch-added by `mandrake.rut.patches` and is NOT in this script)
 list: baroque_wave0 (modset_builder tier: the bridge + `mandrake.rm.biomes` and its dependency closure, all five DLCs). No new tier is needed. <!-- walklint-ok: mandrake.rm.biomes is the GENERATED composed packageId, not a folder under src/ -->
-status-hint: STILLSAND_RM_MOD_BUILD_1 and everything built on it — the Extreme Desert biome: a corrugated ochre plain under a pinned sun; the zuurrik blood-waker, the dune gale, giant skeletons, precious caves, the sun-fed glass chain, the water the sand remembers, sand-buster eruptions, the muurrok, glare-blind and sun goggles; script = `src/RimMandrake/Stillsand/validation.py`, plan = `northstar_plan.py`, selftest = `selftest_stillsand.py`
+status-hint: STILLSAND_RM_MOD_BUILD_1 and everything built on it — the Extreme Desert biome: a corrugated ochre plain under a pinned sun; the zuurrik blood-waker, the dune gale, giant skeletons, precious caves, the sun-fed glass chain, the stills, sand-buster eruptions, the muurrok, glare-blind and sun goggles; script = `src/RimMandrake/Stillsand/validation.py`, plan = `northstar_plan.py`, selftest = `selftest_stillsand.py`
 
 Sources for every line below: the mod's `About/About.xml` description, the C# headers under `src/RimMandrake/Stillsand/Source/`, the defs under `src/RimMandrake/Stillsand/Defs/` and `Patches/`, `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand turn3 development of 2026-09-30; deleted 2026-11-28), and the live-session records `Transient/LIVE_SESSION_2026-10-01.md` and `Transient/LIVE_SESSION_2_2026-10-01.md` (the site recipe and the live shapes are theirs).
 
@@ -21,10 +21,9 @@ The site
 Load and wiring
 - Every def this mod ships (things, 22 pawn kinds, plants, hediffs, weathers, the game condition, four incidents, recipes, the job, three gen steps, the sound, the body parts, the damage def, the biome) resolves in the live game; none is silently discarded for a bad field or a missing comp type (STILLSAND_LOAD_DEF_ERRORS_1: `RM_KneelOllim` was discarded for a bad TreeCategory). → defs.defs_resolve
 - The five precious-cave defs (this mod's own Def subclass) resolve. → defs.custom_defs_resolve
-- `RM_Stillsand` has `animalDensity` above 0 and carries the five extensions (sun heat, pinned sun, dune field, skeleton biome, sand-remembers-water) and the three extra gen steps its patches add. → defs.biome_row
+- `RM_Stillsand` has `animalDensity` above 0 and carries the four extensions (sun heat, pinned sun, dune field, skeleton biome) and the three extra gen steps its patches add. → defs.biome_row
 - Every row of the biome's inline roster (15 animals, 4 plants) resolves to a spawning wild animal or plant, and a name that is not in the biome reads `absent` (the sanity probe). → defs.biome_roster
 - The four giants (oommok, muurrok, guzzka, vozzik) carry `RM_SkeletonRemainsExtension`. → defs.giants_skeleton_wired
-- The unfertilized guzzka egg carries the water-volume comp (the canteen egg). → defs.water_egg_patched
 - The sand-buster eruption is confined to the Stillsand by its own `allowedBiomes`. → defs.eruption_biome_gate
 - The acoustic-scanner payload on `RM_Stillsand`. → UNCOVERED: guarded by `PatchOperationFindMod` on `mandrake.rm.acousticscanner`, which the baroque_wave0 tier does not carry
 - The canon cast (krayt, war wyrm, kreetle ...) and the five pack animals. → UNCOVERED: Star Wars IP, patch-added by `mandrake.rut.patches` (Q11a); not on this tier
@@ -68,12 +67,9 @@ The sun-fed glass chain
 - `solarOvenEnabled` off makes the solar oven read "Disabled in Mod Settings". → glass.solaroven_toggle_off_disabled
 - The four recipes (melt sun glass, melt lens glass, grind precision lens, grind pearl lens) produce what they say at a staffed bench in the sun. → UNCOVERED: the recipes are checked only to resolve (defs.defs_resolve); a staffed bench needs a crafter with skill and a sun that clears 30 percent
 
-The water the sand remembers
-- Water poured into Stillsand sand sows `RM_Hourbloom`. → water.pour_blooms_on_sand
-- With `bloomOnPour` off a pour sows nothing. → water.pour_toggle_off_no_bloom
-- A pour on gravel sows nothing (only remembering sand blooms). → water.pour_on_gravel_no_bloom
-- Wet sand draws the swimmers for `swimmerDrawHours`, and a gale wipes every wet cell. → UNCOVERED: `RM_MapComponent_WetSand` has no bridge reader
-- The Sun-Debt ledger, its mood line and its goodwill. → UNCOVERED: an RM tier ships no `RM_WaterLedgerDef` (the ledger rows are inert by design); the two ledger toggles are checked read/write only (settings.ledgerEnabled_roundtrip, settings.ledgerIncidentWeighting_roundtrip)
+Water
+- A wringing still with an egg in it makes the litres its feed names, beside the still. → water.wringing_still_makes_water
+- A duumma butchers into three water sacs. → water.duumma_butchers_into_water_sacs
 
 Skeletons and the horizon
 - A giant's corpse older than `corpseToSkeletonDays` becomes its skeleton where it fell. → skeleton.corpse_becomes_skeleton
@@ -108,7 +104,7 @@ Glare and heat gear
 - A Jawa never gains glare-blind. → UNCOVERED: `RM_GlareAdapted` is granted by `RSW_Jawa_GlareAdapted.xml` in the Star Wars layer, not on this tier
 - `RM_CoolingDraught` widens the comfortable temperature range by 8 degrees and removing it restores it. → cooling.cooling_draught_widens_comfort
 - Something gives the draught. → UNCOVERED: nothing does today (the still is owed: STILLSAND_SOLAR_STILL_1)
-- `genStepEnabled`, `skeletonPlacementEnabled`, `corpseToSkeletonEnabled`, `horizonWarningsEnabled`, `zuurrikEnabled`, `mirrorBeamEnabled`, `bloomOnPour`, `galeEnabled`, `emergenceEnabled`, `dustDevilsEnabled` and the three table toggles have driven effects (above); `yardangShapingEnabled`, `torEnabled`, `ledgerEnabled`, `ledgerIncidentWeighting` are checked read/write only. → settings.yardangShapingEnabled_roundtrip, settings.torEnabled_roundtrip, settings.ledgerEnabled_roundtrip, settings.ledgerIncidentWeighting_roundtrip
+- `genStepEnabled`, `skeletonPlacementEnabled`, `corpseToSkeletonEnabled`, `horizonWarningsEnabled`, `zuurrikEnabled`, `mirrorBeamEnabled`, `galeEnabled`, `emergenceEnabled`, `dustDevilsEnabled` and the three table toggles have driven effects (above); `yardangShapingEnabled`, `torEnabled` are checked read/write only. → settings.yardangShapingEnabled_roundtrip, settings.torEnabled_roundtrip
 - The biome reads as a corrugated ochre plain; the gale, skeletons and sun furnace read as the descriptions say. → UNCOVERED: visual; left to the judge pass (debug_process.md section 4)
 
 ## the walk
@@ -137,7 +133,6 @@ RULED OUT: "`BiomeDef.wildAnimals` is readable through `jawa/get_defs`" — it i
 RULED OUT: "`fire_incident dryRun` canFireNow tells whether an incident will fire" — it read false for both leviathan incidents before they fired, unexplained (LIVE_SESSION_2). The muurrok and the eruption are fired for real and read as state; the gale and the dust devil use dryRun only for a toggle pair whose ON arm is its own control (UNMEASURED if the ON arm is false).
 RULED OUT (STILLSAND_MUURROK_EMERGENCE_1): "one census at +2600 shows whether the muurrok came" — it arrives at +1500 and may already have gone down (fed, or >600 ticks off sand on the gravel pad: DeSpawn + PassToWorld, invisible to list_pawns) before +2600.
 RULED OUT: "a corpse of a killed pawn lingers `corpseToSkeletonDays` of real time" — the setting is set to 1 day and the clock is jumped with `jawa/time_set_ticks`, then one Long tick of play lets the scan run (it runs at `ticksGame % 2000 == 37`).
-RULED OUT: "the Return ledger is part of the RM tier" — `RM_WaterLedger` is inert without a `RM_WaterLedgerDef`, which only a tier above ships; the Mod Settings panel shows no debt rows at the RM tier.
 RULED OUT: "`jawa/mod_settings_field` reaches only static fields" — it reads both; `RM_StillsandSettings` is an instance class found through the assembly-matched Mod handle. The lookup tries every Mod handle in the assembly, so `Mod.GetSettings<T>` can log a settings-type error for the other handles; log_clean ignores lines that name `GetSettings`.
 RULED OUT: "the in-game log buffer keeps everything" — `jawa/drain_log` reads the newest 1000 entries and RimWorld stops logging at a message limit. `_log_lines` reads `Reached max messages limit` first and records UNMEASURED if it is there, so a missing cave line, error or gale-end line is never read as absence.
 RULED OUT: "`list_pawns` marks the player's pawns by faction name" — the row carries `faction` as the faction defName and a separate `isPlayer`; the suite uses `isPlayer`.
@@ -145,4 +140,4 @@ RULED OUT: "the funnel is placed by `FilthMaker` on sand" — it was not: Sand, 
 RULED OUT: "the zuurrik wakes on any blood" — it counts blood on SAND cells map-wide against the threshold (8) and clusters within 7.9 cells; the below-threshold control puts 3 cells, the wake test 12.
 ASSUMED (source comments, not measured here): the muurrok's `Burn` is the hediff of the `RM_MirrorGlare` damage def (the item text); beam_burns_target reads `Burn` on the target, and a different hediff name would read FAIL until the first run corrects the walk.
 UNPROVEN live shapes (the first run settles them; each reads UNMEASURED or FAIL with its reason, never PASS, when absent): `jawa/storyteller_fire` in the deployed companion (it sits behind a build flag), `jawa/get_defs` with a custom Def subclass type name (the five cave defs), `jawa/stat_cache_bust` reaching the work-table stat, `jawa/pawn_use_verb` `cast` against a non-hostile wild target, the "Dust on the horizon" letter label, `Corpse_<race>` as the corpse def name.
-Not driven because no cheap fixture: carry-and-return of gale-borne pawns, the ledger, wet sand drawing swimmers, the leviathan toggles, the staffed glass bills, the acoustic payload, the Jawa glare adaptation, every visual bar.
+Not driven because no cheap fixture: carry-and-return of gale-borne pawns, the leviathan toggles, the staffed glass bills, the acoustic payload, the Jawa glare adaptation, every visual bar.

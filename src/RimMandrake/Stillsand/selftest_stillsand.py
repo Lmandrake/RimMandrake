@@ -33,8 +33,7 @@ from suite import TestContext                     # noqa: E402
 SKELETON_DEFS = V.GIANT_SKELETONS
 STILLSAND = "RM_Stillsand"
 SAND_GLARE_FLOOR = V.sand_glare_floor()    # read from the biome def, as the harness reads it
-ROUNDTRIP_FIELDS = ("yardangShapingEnabled", "torEnabled", "boneHarpEnabled", "ledgerEnabled",
-                    "ledgerIncidentWeighting", "carryEnabled",
+ROUNDTRIP_FIELDS = ("yardangShapingEnabled", "torEnabled", "boneHarpEnabled", "carryEnabled",
                     "seedingEnabled")
 
 
@@ -69,7 +68,7 @@ class Fake(object):
         self.things, self.pawns = {}, {}
         self.terrain, self.roofs = [], []
         self.weather, self.locked = "Clear", False
-        self.wet, self.camera, self.serial, self.lastopen, self.oblig, self.believed = set(), None, 0, -999999, 0, False
+        self.camera = None
         self.letters, self.log = [], []
         self.cond, self.sched = None, []
         self.lev_visits, self.unforced_armed = [], False   # RM_MapComponent_SandLeviathans.visits
@@ -412,9 +411,6 @@ class Fake(object):
                 if "giant_unwired" in self.b and name == "RM_Oommok":
                     ext = []
                 f = {"modExtensions": ext}
-            elif (typ, name) == ("ThingDef", "RM_GuzzkaEggUnfertilized"):
-                f = {"comps": ["CompProperties_Hatcher"] +
-                     ([] if "egg_unpatched" in self.b else ["RM_CompProperties_WaterVolume"])}
             elif (typ, name) == ("ThingDef", "RM_SolarOven"):
                 f = {"comps": ["RimMandrake.Stillsand.RM_CompProperties_SunPowered"] +
                      (["CompProperties_Refuelable"] if "oven_fuel" in self.b else [])}
@@ -475,18 +471,8 @@ class Fake(object):
         if unlock:
             self.locked = False
         if weather:
-            was = self.weather
             self.weather = weather
             self.locked = bool(lockWeather)
-            # STILLSAND_RETURN_REMAINDER_1: the gale wipes the wet sand; its end opens the Return (ledger tier only)
-            if weather == "RM_DuneGale" and "gale_keeps_wet" not in self.b:
-                self.wet = set()
-            if was == "RM_DuneGale" and weather != "RM_DuneGale" and "rm_tier" not in self.b \
-                    and "gale_no_opening" not in self.b and self.ticks - self.lastopen >= 30000:
-                self.serial += 1
-                self.lastopen = self.ticks
-                if self.believed:
-                    self.oblig = 1
         return {"success": True}
 
     def t_jump_camera_to_cell(self, x=0, z=0, **k):
@@ -629,83 +615,15 @@ class Fake(object):
                     self.off_held = False
                     self.letter("Given back: Fake", "walked back in")
                 return {"success": True, "result": "GALERETURN returned=%d pawnBack=%s pendingGale=0" % (int(back), back)}
-        if type.endswith("RM_WaterLedgerProof"):     # WATER_LEDGER_DOUBLE_CHARGE_1's row
-            self.debt = getattr(self, "debt", 0.0)
-            rm = "rm_tier" in self.b
-            if method == "ProofLedger":
-                if rm:
-                    return {"success": True, "result": "LEDGER live=%s debt=none def=none enabled=True countsHere=False"
-                            % ("rm_ledger_live" in self.b)}
-                return {"success": True, "result": "LEDGER live=True debt=%.3f def=RUT_SunDebt enabled=True countsHere=True"
-                        % self.debt}
-            if method == "ProofWetSand":    # STILLSAND_RETURN_REMAINDER_1 A3
-                seen = self.camera is not None and "line_not_drawn" not in self.b
-                drawn = len(self.wet) if seen and (self.on("drawReturnLine") or "line_ignores_toggle" in self.b) else 0
-                return {"success": True, "result": "WET cells=%d live=%d inView=%d drawn=%d drawTick=%d now=%d setting=%s"
-                        % (len(self.wet), len(self.wet), len(self.wet) if self.camera else 0, drawn, self.ticks, self.ticks, self.on("drawReturnLine"))}
-            if rm:
-                return {"success": True, "result": "REFUSED: no ledger def with a believer precept (this tier ships none)"}
-            if method == "ProofBelieve":
-                added, self.believed = not self.believed, True
-                return {"success": True, "result": "BELIEVE added=%s ideo=Sun-Debt precept=RUT_Ritual_TheReturn ritual=True"
-                        % added}
-            if method == "ProofReturnState":
-                return {"success": True, "result": "RETURN serial=%d obligations=%d sinceOpen=%d gap=30000 debt=%.3f ritual=%s"
-                        % (self.serial, self.oblig, self.ticks - self.lastopen, self.debt, self.believed)}
-            if method == "ProofThirstDone":     # STILLSAND_RETURN_REMAINDER_1 A4: the pawn finishes the real drink
-                if getattr(self, "thirsty", False):
-                    self.thirsty = False
-                    self.debt += 0.0 if "dbh_drink_free" in self.b else 6.0
-                return {"success": True, "result": "THIRSTDONE held=0 job=Wait thirst=0.4"}
+        if type.endswith("RM_SolarStillProof"):
             x, z = [int(v) for v in str(args).split(",")[:2]]
-            if method == "ProofThirstJob":
-                if "no_dbh" in self.b:
-                    return {"success": True, "result": "THIRSTJOB dbh=False giver=False need=False"}
-                at = [i for i, t in self.things.items() if (t["x"], t["z"]) == (x, z)
-                      and t["def"] == "RM_GuzzkaEggUnfertilized"]
-                if not at:
-                    return {"success": True, "result": "NONE: no water item at %d,%d" % (x, z)}
-                del self.things[at[0]]
-                if "dbh_wrong_job" in self.b:
-                    return {"success": True, "result": "THIRSTJOB dbh=True job=DBHDrinkFromGround target=none "
-                            "item=RM_GuzzkaEggUnfertilized pawn=P1"}
-                self.thirsty = True
-                return {"success": True, "result": "THIRSTJOB dbh=True job=Ingest target=RM_GuzzkaEggUnfertilized "
-                        "item=RM_GuzzkaEggUnfertilized pawn=P1"}
-            if method == "ProofStillCycle":
-                brine = [i for i, t in self.things.items() if t["def"] == "RM_Brine" and (t["x"], t["z"]) == (x, z)]
-                if not brine:
-                    return {"success": True, "result": "CYCLE ran=False feed=none still=T0"}
-                del self.things[brine[0]]
-                self.debt += 2.0 if "still_books_wrong" in self.b else 3.0
-                self.new("RM_StilledWater", x + 1, z, stackCount=3)
-                return {"success": True, "result": "CYCLE ran=True feed=RM_Brine units=1 litres=3 water=RM_StilledWater still=T0"}
-            if method == "ProofReturnOutcome":
-                x, z = [int(v) for v in str(args).split(",")[:2]]
-                if not [t for t in self.things.values() if t["def"] == "RUT_DebtStone" and (t["x"], t["z"]) == (x, z)]:
-                    return {"success": True, "result": "NONE: no building at %d,%d" % (x, z)}
-                d0, b0 = self.debt, len(self.of("RM_Hourbloom"))
-                if "return_no_pay" not in self.b:
-                    self.debt = max(0.0, self.debt - 9.0)
-                if "return_no_ring" not in self.b:
-                    for i in range(8):
-                        self.new("RM_Hourbloom", x + 2, z + i - 4)
-                return {"success": True, "result": "OUTCOME debt0=%.3f debt1=%.3f bloom0=%d bloom1=%d stone=RUT_DebtStone"
-                        % (d0, self.debt, b0, len(self.of("RM_Hourbloom")))}
-            if method == "ProofDrinkHook":
-                at = [t for t in self.things.values() if (t["x"], t["z"]) == (x, z)]
-                if at and at[0]["def"] == "RM_GuzzkaEggUnfertilized":
-                    self.debt += 0.0 if "egg_drink_free" in self.b else 6.0
-                    return {"success": True, "result": "DRINK item=RM_GuzzkaEggUnfertilized bookedAtSource=False by=P1"}
-                if at and at[0]["def"] == "RM_DuummaWaterSac":
-                    if "sac_no_comp" in self.b:      # what the game answers when the sac's def lost its comp
-                        return {"success": True, "result": "NONE: no water item at %d,%d" % (x, z)}
-                    self.debt += 0.0 if "sac_drink_free" in self.b else 6.0
-                    return {"success": True, "result": "DRINK item=RM_DuummaWaterSac bookedAtSource=False by=P1"}
-                twice = "drink_double_charge" in self.b
-                if twice:
-                    self.debt += 1.0
-                return {"success": True, "result": "DRINK item=RM_StilledWater bookedAtSource=%s by=P1" % (not twice)}
+            egg = [i for i, t in self.things.items() if t["def"] == V.EGG and (t["x"], t["z"]) == (x, z)]
+            if not egg or "still_no_feed" in self.b:
+                return {"success": True, "result": "CYCLE ran=False feed=none still=T0"}
+            del self.things[egg[0]]
+            if "still_dry" not in self.b:
+                self.new("RM_StilledWater", x + 1, z, stackCount=2)
+            return {"success": True, "result": "CYCLE ran=True feed=%s units=1 litres=2 water=RM_StilledWater still=T0" % V.EGG}
         return {"success": False, "message": "fake: unknown static %s.%s" % (type, method)}
 
     def t_window_list_close(self, **k):
@@ -851,18 +769,6 @@ class Fake(object):
                     self.new("RM_Filth_DisturbedSand", c["x"], c["z"])
                 self.letter("Taken under: Pilot")
             self.sched.append((self.ticks + 300, strike))
-        elif jobDef == "RM_PourWaterIntoSand":
-            def pour(tgt=targetAId):
-                egg = self.things.pop(tgt, None)
-                if not egg:
-                    return
-                sand = self.terr(egg["x"], egg["z"]) == "Sand" or "bloom_on_gravel" in b
-                if sand:
-                    self.wet |= set((egg["x"] + i, egg["z"] + j) for i in range(-1, 3) for j in (-1, 0, 1))
-                if sand and "no_bloom" not in b and (self.on("bloomOnPour") or "bloom_ignores_toggle" in b):
-                    for i in range(3):
-                        self.new("RM_Hourbloom", egg["x"] + i, egg["z"])
-            self.sched.append((self.ticks + 400, pour))
         return {"success": True, "accepted": True}
 
     def t_pawn_use_verb(self, pawn=None, action=None, verb=None, targetId=None, **k):
@@ -1050,20 +956,8 @@ BREAKS = {
     "oven_in_shade": ["glass.oven_cooks_in_sun_not_shade"],
     "oven_fuel": ["glass.oven_cooks_in_sun_not_shade"],
     "drift_no_yield": ["glass.drift_clear_drops_glass_sand"],
-    # STILLSAND_RETURN_REMAINDER_1 live rows A1 and A3 (A2 is the rm_tier run in _main)
-    "line_not_drawn": ["water.wet_line_drawn_then_gale_wipes"],
-    "line_ignores_toggle": ["water.wet_line_drawn_then_gale_wipes"],
-    "gale_keeps_wet": ["water.wet_line_drawn_then_gale_wipes"],
-    "gale_no_opening": ["water.return_sun_debt_gale_opens_good_outcome_pays"],
-    "egg_drink_free": ["water.return_sun_debt_gale_opens_good_outcome_pays"],
-    "sac_drink_free": ["water.return_sun_debt_gale_opens_good_outcome_pays"],
-    "sac_no_comp": ["water.return_sun_debt_gale_opens_good_outcome_pays"],
-    "return_no_pay": ["water.return_sun_debt_gale_opens_good_outcome_pays"],
-    "return_no_ring": ["water.return_sun_debt_gale_opens_good_outcome_pays"],
-    "dbh_drink_free": ["water.dbh_thirst_drink_books_debt"],
-    "dbh_wrong_job": ["water.dbh_thirst_drink_books_debt"],
-    "still_books_wrong": ["water.still_water_charged_once"],
-    "drink_double_charge": ["water.still_water_charged_once"],
+    "still_no_feed": ["water.wringing_still_makes_water"],
+    "still_dry": ["water.wringing_still_makes_water"],
     "regen_keeps_biome": ["site.site_stillsand_map"],
     "no_cave_log": ["site.site_cave_logged", "caves.gen_toggles_off_no_cave_no_skeleton"][:1],
     "skeleton_overcap": ["site.skeleton_gen_within_cap"],
@@ -1075,7 +969,6 @@ BREAKS = {
     "roster_zeroed": ["defs.biome_roster"],
     "probe_blind": ["defs.biome_roster"],
     "giant_unwired": ["defs.giants_skeleton_wired"],
-    "egg_unpatched": ["defs.water_egg_patched"],
     "eruption_ungated": ["defs.eruption_biome_gate"],
     "setting_missing": ["settings.defaults"],
     "no_pinned": ["sun.sun_pinned_no_night"],
@@ -1118,9 +1011,6 @@ BREAKS = {
     "no_roof_check": ["glass.sun_table_roofed_idle"],
     "no_statpart": ["glass.furnace_work_speed_tracks_sun"],
     "mult_ignored": ["glass.sun_work_speed_multiplier_scales"],
-    "no_bloom": ["water.pour_blooms_on_sand"],
-    "bloom_ignores_toggle": ["water.pour_toggle_off_no_bloom"],
-    "bloom_on_gravel": ["water.pour_on_gravel_no_bloom"],
     "no_skeleton": ["skeleton.corpse_becomes_skeleton"],
     "skeleton_corpse_toggle_ignored": ["skeleton.corpse_stays_when_toggle_off"],
     "no_glare": ["glare.glare_blind_gained_in_open_sun"],
@@ -1270,33 +1160,21 @@ def trader_probe_points(bad):
 
 
 def sac_static_mutants(bad):
-    """STILLSAND_RETURN_REMAINDER_1 spec 4: the offline sac row must pass the shipped XML and go red on each mutant
-    (the water-volume comp deleted, the litres changed, the duumma's butcher yield deleted)."""
-    import re as _re
-    sac = open(os.path.join(V.HERE, "Defs", "ThingDefs_Items", "RM_DuummaWaterSac.xml"), encoding="utf-8").read()
+    """The offline sac row must pass the shipped XML and go red, through the row too, when the duumma's butcher yield is deleted."""
     fill = open(os.path.join(V.HERE, "Defs", "ThingDefs_Races", "RM_Stillsand_Fillout.xml"), encoding="utf-8").read()
-    if V.sac_static_defect() is not None:
-        bad.append("sac_static_defect on the shipped XML: %s" % V.sac_static_defect())
-    no_comp = _re.sub(r'<li Class="RimMandrake\.Stillsand\.RM_CompProperties_WaterVolume">.*?</li>', "", sac, flags=_re.S)
-    five = sac.replace("<litres>6</litres>", "<litres>5</litres>")
     no_yield = fill.replace("<RM_DuummaWaterSac>3</RM_DuummaWaterSac>", "")
-    for name, a, b in (("comp deleted", no_comp, fill), ("litres 5", five, fill), ("butcher yield deleted", sac, no_yield)):
-        if (a, b) == (sac, fill):
-            bad.append("sac mutant %r did not change the XML (the mutant's pattern is stale)" % name)
-        elif V.sac_static_defect(a, b) is None:
-            bad.append("sac mutant %r: sac_static_defect stayed clean" % name)
-    # through the ROW (blind check gen 7, mutant m1: deleting A1's own `if sac_bad: _fail(sac_bad)` stayed green, since
-    # the mutants above call sac_static_defect directly): with the comp deleted, A1's row must FAIL on the sac
-    row = "water.return_sun_debt_gale_opens_good_outcome_pays"
     real = V.sac_static_defect
-    V.sac_static_defect = lambda sac_xml=None, fillout_xml=None: real(no_comp, fill)
+    if real() is not None:
+        bad.append("sac_static_defect on the shipped XML: %s" % real())
+    if no_yield == fill or real(no_yield) is None:
+        bad.append("sac mutant 'butcher yield deleted': stale pattern, or sac_static_defect stayed clean")
+    V.sac_static_defect = lambda fillout_xml=None: real(no_yield)
     try:
-        got = run().get(row, ("MISSING", ""))
+        got = run().get("water.duumma_butchers_into_water_sacs", ("MISSING", ""))
     finally:
         V.sac_static_defect = real
     if got[0] != "FAIL":
-        bad.append("sac comp deleted, read through %s: %s, not FAIL (the row no longer runs the offline sac check)"
-                   % (row, got[0]))
+        bad.append("butcher yield deleted, read through the row: %s, not FAIL" % got[0])
 
 
 def loomma_hop_defect(fill=None, dash_src=None):
@@ -1358,9 +1236,7 @@ def _main(bad):
             # STILLSAND_EVENT_CREATURES_REMAINDER_1: RSW/RUT content, not on the driven tier
             "remainder.remainder_horn_routs_and_logs_roll",
             "remainder.remainder_seep_incident_refuses_other_maps_roots_at_seep",
-            "remainder.remainder_den_quest_generates", "remainder.remainder_charged_thumper_is_loudest",
-            # STILLSAND_RETURN_REMAINDER_1 A2 reads only without the Utinni layer: the rm_tier run below
-            "water.rm_tier_has_no_ledger")
+            "remainder.remainder_den_quest_generates", "remainder.remainder_charged_thumper_is_loudest")
     for k in owed:
         if healthy.get(k, ("",))[0] != "UNMEASURED":
             bad.append("%s should read UNMEASURED: %s" % (k, healthy.get(k)))
@@ -1369,13 +1245,6 @@ def _main(bad):
     n_comp = len(healthy)
     if notpass:
         bad.append("healthy run: %d of %d components not PASS: %s" % (len(notpass), n_comp, notpass))
-    rm = run(["rm_tier"])     # STILLSAND_RETURN_REMAINDER_1 A2: the RM tier (no Utinni layer) has no ledger
-    for k, want in (("water.rm_tier_has_no_ledger", "PASS"), ("water.pour_blooms_on_sand", "PASS"),
-                    ("water.return_sun_debt_gale_opens_good_outcome_pays", "UNMEASURED"),
-                    ("water.dbh_thirst_drink_books_debt", "UNMEASURED"),
-                    ("water.wet_line_drawn_then_gale_wipes", "PASS")):
-        if rm.get(k, ("",))[0] != want:
-            bad.append("rm_tier run: %s should read %s: %s" % (k, want, rm.get(k)))
     # STILLSAND_GLASS_CHAIN_REMAINDER_1: the two live-site causes of 2026-11-04 are healthy variants, not breaks
     for variant in ("campaign_glass", "oven_row_shaded"):
         res = run([variant])
@@ -1388,10 +1257,6 @@ def _main(bad):
         got = run([variant]).get("glass.drift_clear_drops_glass_sand", ("",))
         if got[0] != "UNMEASURED":
             bad.append("%s run: glass.drift_clear_drops_glass_sand should read UNMEASURED: %s" % (variant, got))
-    if run(["no_dbh"]).get("water.dbh_thirst_drink_books_debt", ("",))[0] != "UNMEASURED":   # A4 without DBH
-        bad.append("a tier without DBH's thirst did not read water.dbh_thirst_drink_books_debt UNMEASURED")
-    if run(["rm_tier", "rm_ledger_live"]).get("water.rm_tier_has_no_ledger", ("",))[0] != "FAIL":
-        bad.append("rm_tier run with a live ledger and no def did not turn water.rm_tier_has_no_ledger red")
     declared = len(V.suite.components_declared())
     if declared != n_comp:
         bad.append("declared %d components but the run produced %d" % (declared, n_comp))

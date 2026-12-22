@@ -326,12 +326,12 @@ source, named beside it.
 - **Ollim wood:** near-immune to heat and flame, *"helpless against sharp and blunt."*
 - **Glass pearls and dune crawlers** from fishing the deep sand.
 - **Giant hide, plate and bone,** if something vast died within reach.
-- **Karrask plate,** from a livestock animal that sheds it.
+- Karrask plate, from a livestock animal that sheds it: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 - **A cave the crew knows.** A second landing on the same tile starts with a harbour.
 - *0.2.0:* **the lens kit, the Stillsand's gift to the ship.** His instruction of 2026-09-24 for every biome:
   *"how can this biome uniquely add something to the ship?"* The answer on record (`BIOME_SHIP_CONTRIBUTIONS_1`;
   the lens chain is his typed ruling, choosing these two as the gift was an agent's pick) is *"the lens-glass
-  solar still and sun lance, fuel-free on an open deck"*. Both are built. The still makes water out of brine, wet
+  solar still and sun lance, fuel-free on an open deck"*. Both are built. The still makes water out of wet
   kills and eggs under the fixed sun; the lance is *"Archimedes' mirror in a biome where the sun never sets"*,
   and it heats and never ignites.
 
@@ -420,10 +420,10 @@ see); each line goes back by one move:*
 - The dune gale: herald, marching dunes, sun off, the carry and the return, one thing uncovered when it clears
   (the mummified caravan among them), and the search slowed one step while it blows. (built, except the last)
 - The muurrok and its mirror beam. (built)
-- The thumper, wet. The krayt horn, in the Star Wars layer. (built)
+- The thumper. The krayt horn, in the Star Wars layer. (built)
 - The busters' spreading brood mound. The zuurrik, the swarm that blood on sand wakes. (built)
-- The geophone; the swimmer that comes when someone starts fishing; the singing dunes that warn a dune is
-  marching on the camp. (built)
+- The swimmer that comes when someone starts fishing; the singing dunes that warn a dune is
+  marching on the camp. (built) The geophone was switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 - Glare that blinds everyone but the Jawa, and the goggles for it. (built)
 - The mirage, and the passenger who chases it. (built; the cleanse recommended retiring it)
 - The ship scanner's readings here. (built)
@@ -434,14 +434,12 @@ see); each line goes back by one move:*
 
 **Later (a crew that stays, or a colony)**
 - Learning to live here: glass sand to fine sand to sun glass and lenses, the sun furnace and lens bench, the solar
-  oven and still, brine dipping and salt, the pearl and crest upgrades. (built)
-- The water ledger: the Sun-Debt, the Return at a debt stone, the pour, the wet line, the hourbloom that answers
-  it, the wringing still. (built; campaign faith. The Return belongs to the Deep Desert Tribes: by a ruling of
-  2026-10-01 a Salvation colony cannot learn it.)
-- The two rites the Jawa's own faith can find here (ruled-kept 2026-10-02, *"Accept all rites for now."*; since
-  put under review by his word of 2026-10-23 that many rites are *"somewhat fluff"*): the Last Track, at a dead
-  crawler; and the Unspilled March, walking full water toward a mirage and drinking none: *"He is the pool that
-  walks away. Walk after him with full skins. Do not drink. He is watching the water."* (unbuilt)
+  oven and still, the pearl and crest upgrades. (built) Brine dipping and boiling brine to salt were
+  switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
+- The wringing still, and the hourbloom that a gale leaves around open water. (built) The Sun-Debt water ledger, the
+  Return at a debt stone, the pour and the wet line were switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
+- The two rites the Jawa's own faith could find here, the Last Track and the Unspilled March, never built:
+  switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 - Giants' corpses becoming skeleton landmarks over a season; special outdoor desiccation.
 - The den quest, the sarlacc that comes to root at the seep, the krayt-den, sarlacc and debt-shrine cave kinds:
   campaign layer.

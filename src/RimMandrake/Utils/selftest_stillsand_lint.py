@@ -40,7 +40,7 @@ PLANTS = [
     ("Scribe of a field the class does not declare", "Source/RM_Thumper.cs", 'Scribe_Values.Look(ref thumperRadius, "sw_thumperRadius", 40f);', 'Scribe_Values.Look(ref thumperRadiusX, "sw_thumperRadius", 40f);', "stillsand-settings"),
     ("a kernel file missing from the mod csproj", "Source/RM_Stillsand.csproj", '<Compile Include="Kernel\\RM_GaleKernel.cs" />', "", "compile-listed"),
     ("a kernel file missing from the fuzz project", "Source/SelfTest/Fuzz/RimMandrakeStillsand.Fuzz.csproj", '<Compile Include="..\\..\\Kernel\\RM_SunKernel.cs" />', "", "stillsand-kernel"),
-    ("an engine reference inside a kernel", "Source/Kernel/RM_LedgerKernel.cs", "using System;\n", "using System;\nusing Verse;\n", "stillsand-kernel"),
+    ("an engine reference inside a kernel", "Source/Kernel/RM_LeviathanKernel.cs", "using System;\n", "using System;\nusing Verse;\n", "stillsand-kernel"),
 ]
 
 if __name__ == "__main__":

@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- STILLSAND_CAVE_TIER_ROWS_1: the debt cave, an old Sun-Debt shrine in the Stillsand precious-cave table.
-     A worn debt stone (Return lines cut into it), a mummified priest, sealed water jars. The jars carry the
-     Return's pourable water comp, so they are the cave's water for the Debt. PLACEHOLDER ART: the worn stone
-     reuses RUT_DebtStone's texture; the jar has its own sprite (artpipe RM_SealedWaterJar). -->
+     A worn debt stone, a mummified priest, sealed water jars (trade goods). PLACEHOLDER ART: the worn stone
+     uses the RUT_DebtStone picture; the jar has its own sprite (artpipe RM_SealedWaterJar). -->
 <Defs>
   <ThingDef ParentName="BuildingBase" MayRequire="mandrake.rm.biomes">
     <defName>RUT_DebtStoneWorn</defName>
     <label>worn debt stone</label>
-    <description>An old standing stone, its grooves worn nearly smooth by the water of a hundred Returns. Whoever kept this shrine is long gone.</description>
+    <description>An old standing stone, its grooves worn nearly smooth by hands and water. Whoever kept this shrine is long gone.</description>
     <graphicData>
       <texPath>Things/Building/RUT_DebtStone/RUT_DebtStone</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -32,7 +31,7 @@
   <ThingDef MayRequire="mandrake.rm.biomes">
     <defName>RUT_SealedWaterJar</defName>
     <label>sealed water jar</label>
-    <description>A clay jar, waxed shut, still full. Water kept for the Return and never poured. Pour it into the sand to pay the Debt.</description>
+    <description>A clay jar, waxed shut, still full. Someone kept this water through a whole life in the deep desert and never drank it. A trader will pay for it.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <thingCategories>
@@ -54,12 +53,6 @@
     </statBases>
     <tickerType>Never</tickerType>
     <alwaysHaulable>true</alwaysHaulable>
-    <comps>
-      <li Class="RimMandrake.Stillsand.RM_CompProperties_WaterVolume">
-        <litres>8</litres>
-        <drawnAs>sealed water jar</drawnAs>
-      </li>
-    </comps>
   </ThingDef>
 
   <RimMandrake.Stillsand.RM_PreciousCaveDef MayRequire="mandrake.rm.biomes">

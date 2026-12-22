@@ -72,7 +72,6 @@ PW_SITE_BOUND = {
     "RimMandrake.EnvironmentalHazards.RM_PlaceWorker_OnRequiredVentComp": "needs a resource vent under it",
     "RimMandrake.EnvironmentalHazards.RM_PlaceWorker_RequiresTileMutator": "needs a tile mutator on THIS tile",
     "RimMandrake.Scarlands.PlaceWorker_NearReactionPool": "needs a reaction-pool rim",
-    "RimMandrake.Stillsand.RM_PlaceWorker_BesideTerrain": "needs a named terrain beside it",
     "RimMandrake.TerminalBiomes.RM_PlaceWorker_ChillFloorOnly": "Chill seabed only",
 }
 

@@ -59,9 +59,6 @@
     <!-- STILLSAND_CAVE_AS_PLACE_1: preservation, grown-biosilica wall ring -->
     <Compile Include="RM_CavePlace.cs" />
     <Compile Include="RM_CaveTierElements.cs" />
-    <!-- STILLSAND_RETURN_RITUAL_1: sand remembers water (RM) + the inert water-ledger engine -->
-    <Compile Include="RM_StillsandWater.cs" />
-    <Compile Include="RM_WaterLedger.cs" />
     <!-- STILLSAND_DUNE_GALE_1: the dune gale (condition, carry-and-return, settings) -->
     <Compile Include="RM_DuneGale.cs" />
     <Compile Include="RM_DuneGaleSettings.cs" />
@@ -78,11 +75,9 @@
     <Compile Include="RM_SandSieve.cs" />
     <!-- STILLSAND_SOLAR_STILL_1: solar still + wringing still -->
     <Compile Include="RM_SolarStill.cs" />
-    <Compile Include="RM_WaterLedgerProof.cs" />
+    <Compile Include="RM_SolarStillProof.cs" />
     <!-- HORIZON_CARAVAN_VANILLA_REFUSES_1: read-only trader-arrival probe (static_call) -->
     <Compile Include="RM_StillsandTraderProbe.cs" />
-    <!-- STILLSAND_GEOPHONE_1: biosilica geophone -->
-    <Compile Include="RM_Geophone.cs" />
     <!-- STILLSAND_SAND_SWIM_REMAINDER_1: thumper, drift depth, sand fishing, the Listening, settings -->
     <Compile Include="RM_Thumper.cs" />
     <Compile Include="RM_SandSwimRemainder.cs" />
@@ -91,7 +86,6 @@
     <Compile Include="RM_DuneTrackEraser.cs" />
     <!-- Verse-free kernels the fuzz (SelfTest/Fuzz) drives; the mod calls them with the same expressions -->
     <Compile Include="Kernel\RM_LeviathanKernel.cs" />
-    <Compile Include="Kernel\RM_LedgerKernel.cs" />
     <Compile Include="Kernel\RM_GaleKernel.cs" />
     <Compile Include="Kernel\RM_SunKernel.cs" />
     <Compile Include="Kernel\RM_HorizonMath.cs" />

@@ -10,7 +10,7 @@
   The precious table, RM tier. The other three rows of §2.6 belong to other
   tiers and arrive as RimMandrake.Stillsand.RM_PreciousCaveDef defs in their
   own mods: krayt den (RSW, STILLSAND_EVENT_CREATURES_1 §5), sarlacc seep (RSW,
-  RSW_DeepDesertSeep), debt cave (Utinni, STILLSAND_RETURN_RITUAL_1).
+  RSW_DeepDesertSeep), debt cave (Utinni, RUT_PreciousCave_DebtCave.xml).
 
   Weights are INVENTED-BUILD, ordered by the spec's own words: the seep cave
   "most common", "nothing, taken" "rare". Every weight is a Mod Settings slider.

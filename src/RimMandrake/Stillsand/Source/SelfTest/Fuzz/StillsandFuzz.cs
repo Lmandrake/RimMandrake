@@ -2,7 +2,6 @@
 //   leviathan  the sand-leviathan visit driven exactly as RM_MapComponent_SandLeviathans drives it (classify, rumble, arrival
 //              fallback, the fed / fire / bored / hard-ground dive state machine, hunt gates), plus the wettest-body
 //              appraisal, the entry-cell preference and the odds factor against brute-force specs
-//   ledger     the water-debt book (draw, pay, opening throttle, band goodwill) against an exact dyadic spec, and the incident weight
 //   gale       the dune-gale wind step, carry walk against a grid, exit / return edges, the walk back in, the carried-pawn book
 //              scans and the emergence filter
 //   sun        the sun factor of sun-fed tables, work speed, the solar still's progress clock, corpse yield, the thumper's beat
@@ -376,121 +375,6 @@ namespace RimMandrake.Stillsand.Fuzz
             return fails;
         }
 
-        // ════════════════════════ ledger ════════════════════════
-        private static readonly string[] LedNames = { "Draw", "Pay", "Open", "Advance", "Reload" };
-        public static long LedDraws, LedPays, LedOpensAccepted, LedOpensRefused, LedCrossings, LedThrottledCrossings, LedBandUps, LedBandDowns;
-
-        private static string RunLedger(int seed, List<Act> acts)
-        {
-            var r = new Random(seed * 31 + 5);
-            int nb = 2 + r.Next(5);
-            var bands = new List<float> { 0f };
-            for (int i = 1; i < nb; i++) bands.Add(bands[i - 1] + 8 + r.Next(60));
-            float threshold = 10 + r.Next(150);
-            int minGap = 100 + r.Next(40000);
-            int[] gws = { -4, 0, -1, 3, -10 };
-            int gw = gws[r.Next(gws.Length)];
-            float wph = r.Next(0, 9) / 4f, maxW = r.Next(0, 17) / 4f;
-            var book = new RM_LedgerBook();
-            double drawn = 0, paid = 0, debtSpec = 0; int lastBandSpec = 0; long goodwillSpec = 0, goodwillGot = 0;
-            int now = 0, acceptedSerial = 0, lastAccept = -999999; float prevFactor = 1f; double prevDebtForFactor = 0;
-            try
-            {
-                foreach (Act a in acts)
-                {
-                    Steps++;
-                    switch (a.kind)
-                    {
-                        case 0:
-                        {
-                            float l = (a.a % 400 + 1) / 4f;
-                            double before = debtSpec;
-                            RM_LedgerDraw d = book.Draw(l, bands, gw, threshold);
-                            debtSpec += l; drawn += l; LedDraws++;
-                            int b = SpecBand(bands, debtSpec);
-                            long ug = b > lastBandSpec ? (long)gw * (b - lastBandSpec) : 0; if (b > lastBandSpec) LedBandUps++;
-                            lastBandSpec = b; goodwillSpec += ug; goodwillGot += d.goodwillDelta;
-                            Check(d.goodwillDelta == ug, $"draw goodwill {d.goodwillDelta}, spec {ug}");
-                            bool cross = before < threshold && debtSpec >= threshold;
-                            Check(d.crossedOpening == cross, $"crossedOpening {d.crossedOpening}, spec {cross} ({before} -> {debtSpec}, threshold {threshold})");
-                            if (cross) { LedCrossings++; if (now - book.lastOpeningTick < minGap) LedThrottledCrossings++; }
-                            break;
-                        }
-                        case 1:
-                        {
-                            float l = (a.a % 400) / 4f;
-                            float p = book.Pay(l, bands, gw, out int pgw);
-                            double sp = Math.Min(l, debtSpec);
-                            debtSpec -= sp; paid += sp; LedPays++;
-                            Check(p == sp, $"paid {p}, spec {sp}");
-                            int b = SpecBand(bands, debtSpec);
-                            if (b < lastBandSpec) LedBandDowns++;
-                            long ug = b > lastBandSpec ? (long)gw * (b - lastBandSpec) : 0;
-                            lastBandSpec = b; goodwillSpec += ug; goodwillGot += pgw;
-                            Check(pgw == ug, $"pay goodwill {pgw}, spec {ug}");
-                            Check(pgw == 0, "paying a debt down cost goodwill");
-                            break;
-                        }
-                        case 2:
-                        {
-                            bool want = now - lastAccept >= minGap;
-                            bool got = book.TryOpen(now, minGap);
-                            Check(got == want, $"TryOpen at {now} gave {got}, spec {want}");
-                            if (want) { lastAccept = now; acceptedSerial++; LedOpensAccepted++; } else LedOpensRefused++;
-                            break;
-                        }
-                        case 3: now += a.a * 7 % 30000; break;
-                        case 4:
-                        {
-                            var copy = new RM_LedgerBook { debt = book.debt, drawnTotal = book.drawnTotal, paidTotal = book.paidTotal, openingSerial = book.openingSerial, lastOpeningTick = book.lastOpeningTick, lastBand = book.lastBand };
-                            book = copy; // Scribe round trip: the fields are the whole state
-                            break;
-                        }
-                    }
-                    Check(book.debt == debtSpec, $"debt {book.debt}, spec {debtSpec}");
-                    Check(book.drawnTotal == drawn && book.paidTotal == paid, "drawn / paid totals");
-                    Check(book.debt >= 0f, "negative debt");
-                    Check(book.paidTotal <= book.drawnTotal, "paid more than was ever drawn");
-                    Check(book.debt == book.drawnTotal - book.paidTotal, "debt != drawn - paid");
-                    Check(book.openingSerial == acceptedSerial, $"opening serial {book.openingSerial}, spec {acceptedSerial}");
-                    Check(book.lastBand == SpecBand(bands, debtSpec), $"lastBand {book.lastBand} out of step with the debt ({SpecBand(bands, debtSpec)})");
-                    Check(goodwillGot == goodwillSpec, "goodwill total drifted");
-                    float f = RM_LedgerBook.IncidentFactor(book.debt, wph, maxW);
-                    Check(f >= 1f && f <= Math.Max(1f, maxW), $"incident factor {f} outside 1..max({maxW})");
-                    Check(book.debt != 0f || f == 1f, "an unpaid-nothing ledger weights an incident");
-                    if (debtSpec >= prevDebtForFactor) Check(f >= prevFactor - 1e-6f, "more debt lowered the incident factor"); else Check(f <= prevFactor + 1e-6f, "less debt raised the incident factor");
-                    prevFactor = f; prevDebtForFactor = debtSpec;
-                }
-                return null;
-            }
-            catch (Exception e) { return e.Message; }
-        }
-
-        private static int SpecBand(List<float> bands, double debt)
-        {
-            int b = 0;
-            for (int i = 0; i < bands.Count; i++) if (debt >= bands[i]) b = i;
-            return b;
-        }
-
-        private static List<Act> GenLed(int seed)
-        {
-            var r = new Random(seed * 13 + 3);
-            var acts = new List<Act>();
-            int n = 30 + r.Next(170);
-            for (int i = 0; i < n; i++)
-            {
-                int k = r.Next(100);
-                acts.Add(new Act { kind = k < 40 ? 0 : k < 62 ? 1 : k < 76 ? 2 : k < 94 ? 3 : 4, a = r.Next(100000), b = 0, c = 0, names = LedNames });
-            }
-            return acts;
-        }
-
-        private static List<string> Ledger(int n, int seed)
-        {
-            return RunFamily("ledger", n, seed, GenLed, RunLedger);
-        }
-
         // ════════════════════════ gale ════════════════════════
         private static readonly string[] GaleNames = { "Add", "Ticks", "EndGale" };
         public static long WindSamples, CarryWalks, CarriedOff, CarryBlocked, CarryMoved, CarryFilth, WalkIns, DiagonalOffNorthSouth, Returned, ReturnedByGale, BookAdds;
@@ -742,10 +626,6 @@ namespace RimMandrake.Stillsand.Fuzz
                     int lit = RM_SunKernel.CorpseLitres(body, per);
                     Check(lit >= 1 && lit == Math.Max(1, (int)Math.Round((double)(body * per))), "CorpseLitres");
                     Check(RM_SunKernel.CorpseLitres(body + 1f, per) >= lit, "a bigger corpse gave less water");
-                    bool bel = r.Next(2) == 0, hb = r.Next(2) == 0, ho = r.Next(2) == 0;
-                    int wk = RM_SunKernel.WitnessKind(bel, hb, ho);
-                    Check(wk == (bel ? (hb ? 2 : 0) : (ho ? 1 : 0)), "WitnessKind");
-                    Check(!(bel && wk == 1), "a believer got the outsider's thought");
                 }
                 // thumper beat clock and call selection
                 for (int k = 0; k < Math.Max(1, n); k++)
@@ -857,21 +737,6 @@ namespace RimMandrake.Stillsand.Fuzz
                 Check(RM_LeviathanKernel.NeedsStrikeJob(false, true, true) && RM_LeviathanKernel.NeedsStrikeJob(true, false, true) && RM_LeviathanKernel.NeedsStrikeJob(true, true, false) && !RM_LeviathanKernel.NeedsStrikeJob(true, true, true), "NeedsStrikeJob");
                 // the player outranks any score, equals keep the first
                 Check(RM_LeviathanKernel.BeatsBest(true, false, 0.1f, 99f) && !RM_LeviathanKernel.BeatsBest(false, true, 99f, 0.1f) && !RM_LeviathanKernel.BeatsBest(false, false, 3f, 3f) && RM_LeviathanKernel.BeatsBest(false, false, 3.1f, 3f), "BeatsBest");
-                // the ledger's own table
-                var bands = new List<float> { 0f, 30f, 90f, 180f };
-                Check(RM_LedgerBook.BandFor(bands, 0f) == 0 && RM_LedgerBook.BandFor(bands, 29.99f) == 0 && RM_LedgerBook.BandFor(bands, 30f) == 1 && RM_LedgerBook.BandFor(bands, 180f) == 3 && RM_LedgerBook.BandFor(bands, 1e9f) == 3 && RM_LedgerBook.BandFor(new List<float>(), 50f) == 0, "BandFor boundaries");
-                var bk = new RM_LedgerBook();
-                RM_LedgerDraw d1 = bk.Draw(95f, bands, -4, 90f);
-                Check(d1.crossedOpening && d1.goodwillDelta == -8 && bk.lastBand == 2, "a 95 litre draw: crosses 90, two bands up, -8 goodwill");
-                RM_LedgerDraw d2 = bk.Draw(1f, bands, -4, 90f);
-                Check(!d2.crossedOpening && d2.goodwillDelta == 0, "a draw past the threshold does not cross it again");
-                Check(bk.Pay(500f, bands, -4, out int g) == 96f && g == 0 && bk.debt == 0f && bk.lastBand == 0, "paying more than the debt pays the debt");
-                RM_LedgerDraw d3 = bk.Draw(95f, bands, -4, 90f);
-                Check(d3.goodwillDelta == -8, "the same bands cost goodwill again after the debt was paid (by design: it is band-up, not first-time)");
-                Check(RM_LedgerBook.IncidentFactor(0f, 0.5f, 3f) == 1f && RM_LedgerBook.IncidentFactor(1e6f, 0.5f, 3f) == 3f && RM_LedgerBook.IncidentFactor(100f, 0.5f, 0.2f) == 1f && RM_LedgerBook.IncidentFactor(200f, 0.5f, 3f) == 2f, "IncidentFactor");
-                var bk2 = new RM_LedgerBook();
-                Check(bk2.TryOpen(0, 30000) && !bk2.TryOpen(29999 , 30000) && bk2.TryOpen(30000, 30000) && bk2.openingSerial == 2, "opening throttle boundary");
-                Check(!bk2.TryOpen(30001, 30000) && bk2.openingSerial == 2, "throttle measured from the last ACCEPTED opening");
                 Check(RM_SunKernel.StillStep(0.5f, true, 0f, 250, 1024, out bool ff) == 0.5f && !ff, "no rate holds the progress");
                 // DUNETRACK_ERASE_WIDEN_WEATHER_SAND: the eraser hooks both 1.6 SandGrid writers, and weather-sized steps bury a print
                 Check(Array.IndexOf(RM_DuneTrackKernel.SandWriters, "SetDepth") >= 0 && Array.IndexOf(RM_DuneTrackKernel.SandWriters, "AddDepth") >= 0, "eraser hooks SetDepth (dunes) AND AddDepth (weather)");
@@ -930,7 +795,6 @@ namespace RimMandrake.Stillsand.Fuzz
             var fam = new (string name, Func<List<string>> run)[]
             {
                 ("leviathan", () => Leviathan(N(2500), S(1))),
-                ("ledger", () => Ledger(N(4000), S(1))),
                 ("gale", () => Gale(N(2500), S(1))),
                 ("sun", () => Sun(N(2500), S(1))),
                 ("horizon", () => Horizon(N(8000), S(1))),
@@ -948,14 +812,12 @@ namespace RimMandrake.Stillsand.Fuzz
             if (only != null && !fam.Any(f => f.name == only)) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return false; }
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
             Console.WriteLine($"leviathan: visits {VisitsEnqueued}, arrived {VisitsArrived}, arrival failed {ArriveFailed}, fallback cells {ArriveFallback}, dives fed {DivesFed} / fire {DivesFire} / bored {DivesBored} / hard ground {DivesHard}, dived out {DivedOut}, killed or gone {KilledOrGone}, beams {BeamsStarted}, breaches {Breaches}, rumbles {Rumbles}, exact off-sand lifetimes {ExactOffSand}");
-            Console.WriteLine($"ledger: draws {LedDraws}, pays {LedPays}, openings accepted {LedOpensAccepted} / refused {LedOpensRefused}, threshold crossings {LedCrossings} (of which inside the opening throttle, so NO opening {LedThrottledCrossings}), band ups {LedBandUps}, downs {LedBandDowns}");
             Console.WriteLine($"gale: wind samples {WindSamples}, carry walks {CarryWalks} (off the map {CarriedOff}, blocked {CarryBlocked}, moved {CarryMoved}; diagonal off a north/south edge {DiagonalOffNorthSouth}), filth cells {CarryFilth}, walk-ins {WalkIns}, book adds {BookAdds}, returned by time {Returned} / by gale end {ReturnedByGale}");
             Console.WriteLine($"sun: factor cases {FactorCases} ({SunReasons} with a reason), still steps {StillStepsRun} (fired {StillFired}, no-feed resets {StillResets}, no-sun holds {StillHolds}), thumper beats due {ThumperBeats}, swimmers called {ThumperCallsMade}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
                 var blind = new List<string>();
                 if (VisitsArrived == 0 || ArriveFailed == 0 || ArriveFallback == 0 || DivesFed == 0 || DivesFire == 0 || DivesBored == 0 || DivesHard == 0 || DivedOut == 0 || KilledOrGone == 0 || BeamsStarted == 0 || Breaches == 0 || Rumbles == 0 || ExactOffSand == 0) blind.Add("leviathan never arrived/failed/fell back/dived (4 ways)/dived out/lost its pawn/beamed/breached/rumbled/lived off-sand");
-                if (LedDraws == 0 || LedPays == 0 || LedOpensAccepted == 0 || LedOpensRefused == 0 || LedCrossings == 0 || LedBandUps == 0 || LedBandDowns == 0) blind.Add("ledger never drew/paid/opened/refused/crossed/moved a band");
                 if (WindSamples == 0 || CarriedOff == 0 || CarryBlocked == 0 || CarryMoved == 0 || WalkIns == 0 || Returned == 0 || ReturnedByGale == 0) blind.Add("gale never sampled wind / carried off / blocked / moved / walked in / returned (time and gale end)");
                 if (StillFired == 0 || StillResets == 0 || StillHolds == 0 || ThumperBeats == 0 || ThumperCallsMade == 0 || SunReasons == 0) blind.Add("sun never fired a still / reset / held / beat / called / gave a reason");
                 foreach (var b in blind) { Console.WriteLine("FAIL fuzz is blind: " + b); ok = false; }
