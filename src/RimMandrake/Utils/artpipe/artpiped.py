@@ -111,8 +111,8 @@ def _baseline_for_mode(mode: str) -> float:
 # Owner ruling, 2026-09-23: this is the LAST weekly reset on the current
 # plan — he wants the account spent to the ceiling, not held at a
 # conservative margin. Raised from the original 80/90/97 (and 70/90 for the
-# 5h window); row 1 (hard_stop, a real TooManyRequests) is the actual
-# backstop and is unchanged — these are only how close the daemon gets
+# 5h window); row 1 (a real TooManyRequests) is the actual
+# backstop — these are only how close the daemon gets
 # before the real limit would ever answer.
 WEEKLY_WARN, WEEKLY_REFUSE, WEEKLY_STOP = 95.0, 99.0, 99.8
 FIVE_H_DROP_N1, FIVE_H_SLEEP = 90.0, 98.0
@@ -169,6 +169,15 @@ DEFAULT_TIMEOUT_GENERATE_S = 300  # measured 2026-09-10: solo edit runs 119-130s
 DEFAULT_TIMEOUT_EDIT_S = 420  # measured 2026-09-10: both codexcal attempts died at ~240s under -N 3; solo is ~130s
 WORKER_SUBPROCESS_GRACE_S = imagecall.GRACE_S  # on top of --timeout, so our own kill never
                                  # races the worker's own harvest-with-grace.
+
+# A throttle refusal (TooManyRequests) pauses the codex channel; it guards the account against a daemon that keeps
+# asking. The pause ends by itself, then ONE job at a time asks until a picture comes back, and each refusal in a row
+# doubles the pause. Until 2026-12-21 one refusal stopped the daemon until a restart: 613 jobs waited behind it at 27%
+# of the week. A refused job drew nothing, so it goes back to pending/; one refused RATE_LIMIT_REQUEUES times fails, or
+# a job whose own text draws the refusal would hold the head of the queue for ever.
+RATE_LIMIT_PAUSE_S = 300.0
+RATE_LIMIT_PAUSE_MAX_S = 3600.0
+RATE_LIMIT_REQUEUES = 3
 
 # Row 1 spec: one retry max on a failed request — never for an explicit
 # throttle refusal, which goes straight to the hard stop instead.
@@ -377,14 +386,14 @@ class Detector:
     RECOMPUTED from the CURRENT reading on each note_meters() call, so a
     weekly usage that climbed to 93% and then reset to 1% (a new week, or a
     stale one-off bad reading) clears refuse_new/n_override/sleep_until on
-    the very next healthy reading. Only `hard_stop` (row 1, an explicit
-    TooManyRequests) stays latched for the rest of this run — a real
-    throttle refusal is not something a later healthy meter reading should
-    be allowed to paper over.
+    the very next healthy reading. Row 1 (an explicit TooManyRequests) is a
+    timed pause (RATE_LIMIT_PAUSE_S): a healthy meter reading never ends it
+    early, and it never outlasts its own time.
     """
 
     def __init__(self):
-        self.hard_stop = False       # row 1: TooManyRequests — LATCHED, never clears
+        self.throttled_until = 0.0   # row 1: TooManyRequests — a pause to this time
+        self.refusals = 0            # row 1: refusals in a row, one per pause; 0 after a picture comes back
         self.refuse_new = False      # row 2 @ weekly >= 90 — recomputed each reading
         self.stop_all = False        # row 2 @ weekly >= 97 — recomputed each reading
         self.warn_logged = False     # row 2 @ weekly >= 80 — clears below 80 so it can re-fire
@@ -420,8 +429,26 @@ class Detector:
         self.last_slowdown_median_s: float | None = None  # its rolling median at that moment
         self.last_slowdown_baseline_s: float | None = None  # that mode's baseline
 
-    def note_rate_limited(self) -> None:
-        self.hard_stop = True
+    @property
+    def hard_stop(self) -> bool:
+        return self.throttled()
+
+    def throttled(self, now: float | None = None) -> bool:
+        return (time.time() if now is None else now) < self.throttled_until
+
+    def note_rate_limited(self, now: float | None = None) -> None:
+        """Start a pause, twice the last one when no picture came back since it. A refusal inside a pause is the same
+        burst: jobs that were already running when the first one was refused."""
+        now = time.time() if now is None else now
+        if self.throttled(now):
+            return
+        self.refusals += 1
+        self.throttled_until = now + min(RATE_LIMIT_PAUSE_MAX_S, RATE_LIMIT_PAUSE_S * 2 ** (self.refusals - 1))
+
+    def note_answered(self, now: float | None = None) -> None:
+        """A codex picture came back: after a pause that restores the full rate."""
+        if not self.throttled(now):
+            self.refusals = 0
 
     def note_meters(self, meters: dict | None, warn=None) -> None:
         """`meters` is codex_grumpiness.read_meters()'s own return shape —
@@ -562,6 +589,8 @@ class Detector:
             n = min(n, self.n_override)
         if self.effective_n is not None:
             n = min(n, self.effective_n)
+        if self.refusals:
+            n = 1
         return max(1, n)
 
 
@@ -581,6 +610,7 @@ def quota_state(detector: Detector, configured_n: int, *, slowdown: bool = False
         refuse_new=detector.refuse_new,
         stop_all=detector.stop_all,
         hard_stop=detector.hard_stop,
+        throttled_until=detector.throttled_until,
         admission_blocked=detector.admission_blocked(),
         current_n=detector.current_n(configured_n),
         slowdown_mode=detector.last_slowdown_mode if slowdown else None,
@@ -2359,8 +2389,8 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
     if worker_level_failed and _looks_rate_limited(text, prompt):
         result.update(status="failed", worker_status="rate_limited",
                        validator="not_run", detector_row=1,
-                       note="TooManyRequests / rate limited — hard stop, "
-                            "drain queue (row 1)")
+                       note="TooManyRequests / rate limited — the codex channel "
+                            "pauses (row 1)")
         return result
 
     if code != 0 or timed_out:
@@ -2758,6 +2788,8 @@ def finalize_job(job_path: Path, result: dict, done_dir: Path, failed_dir: Path,
         detector.note_rate_limited()
         if console_obj is not None:
             console_obj.quota(quota_state(detector, configured_n))
+    elif result.get("status") == "ok":
+        detector.note_answered()
     detector.note_meters(result.get("meter_after"),
                           warn=console_obj.warn if console_obj is not None else None)
     if console_obj is not None:
@@ -2779,6 +2811,22 @@ def finalize_job(job_path: Path, result: dict, done_dir: Path, failed_dir: Path,
 # --------------------------------------------------------------------------
 # main loop
 # --------------------------------------------------------------------------
+
+def requeue_refused(job_path: Path, pending_dir: Path) -> bool:
+    """Put a job that a throttle refused back in pending/, its refusals counted. False when the job was refused
+    RATE_LIMIT_REQUEUES times before, or cannot be moved: the caller then files it as failed."""
+    try:
+        job = json.loads(job_path.read_text())
+        n = int(job.get("rate_limit_requeues") or 0)
+        dest = pending_dir / job_path.name
+        if n >= RATE_LIMIT_REQUEUES or dest.exists():
+            return False
+        common.atomic_write_json(job_path, {**job, "rate_limit_requeues": n + 1})
+        os.rename(job_path, dest)
+        return True
+    except (OSError, ValueError, AttributeError):
+        return False
+
 
 def _mock_canon_vision(reply_file: Path):
     """$ARTPIPE_CANON_VISION_MOCK: a JSON file {"first": <reply>} — the grader's reply. Tests only."""
@@ -3420,6 +3468,11 @@ def main(argv=None) -> int:
                             codex_ok = False
                             last_preflight = time.monotonic()
                             console_obj.mark_codex_channel_disabled()
+                    if result.get("detector_row") == 1 and requeue_refused(job_path, args.pending_dir):
+                        detector.note_rate_limited()
+                        console_obj.job_requeued(job_path.stem)
+                        console_obj.quota(quota_state(detector, args.workers))
+                        continue
                     finalize_job(job_path, result, args.done_dir, args.failed_dir,
                                  args.active_dir, args.throughput_log, detector,
                                  gemini_budget, args.workers, reserved_usd,

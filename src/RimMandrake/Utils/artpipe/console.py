@@ -188,6 +188,7 @@ class QuotaState:
     slowdown_mode: str | None = None
     slowdown_median_s: float | None = None
     slowdown_baseline_s: float | None = None
+    throttled_until: float = 0.0        # with hard_stop: when the throttle pause ends
 
 
 @dataclass
@@ -227,8 +228,8 @@ def _quota_diff_lines(prev: QuotaState, new: QuotaState) -> list[tuple[str, str]
     if new.stop_all and not prev.stop_all:
         out.append(("33", f"weekly {_pct(new.weekly_pct)} → stopping all claims "
                           f"until {_reset_text(new.weekly_resets_at)}"))
-    if new.hard_stop and not prev.hard_stop:
-        out.append(("31", "TooManyRequests → hard stop for the rest of this run"))
+    if new.hard_stop and new.throttled_until != prev.throttled_until or new.hard_stop and not prev.hard_stop:
+        out.append(("31", f"TooManyRequests → paused until {hhmm(new.throttled_until)}, then one job at a time"))
 
     # Row 3 concurrency drop: diffed at a note_meters()-derived snapshot
     # (slowdown_mode is None there — see quota_state()), so a current_n
@@ -261,7 +262,7 @@ def _quota_diff_lines(prev: QuotaState, new: QuotaState) -> list[tuple[str, str]
 
 def _blocked_reason(quota: QuotaState) -> str | None:
     if quota.hard_stop:
-        return "hard stop (TooManyRequests)"
+        return f"TooManyRequests, paused until {hhmm(quota.throttled_until)}"
     if quota.stop_all:
         return (f"weekly {_pct(quota.weekly_pct)} ≥ {_pct(_WEEKLY_STOP_DISPLAY)} stop"
                 f" — admits again {_reset_text(quota.weekly_resets_at)}"

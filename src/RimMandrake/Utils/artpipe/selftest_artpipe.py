@@ -106,10 +106,12 @@ def job_dict(job_id: str, reference: Path | str | None, priority: int = 100,
 
 def make_job(pending_dir: Path, job_id: str, reference: Path | None,
              priority: int = 100, prompt: str | None = None,
-             channel: str = "codex") -> Path:
+             channel: str = "codex", refusals: int = 0) -> Path:
     job = job_dict(job_id, reference, priority,
                    prompt or "a small weathered supply crate, top-down game sprite",
                    channel)
+    if refusals:
+        job["rate_limit_requeues"] = refusals
     dest = pending_dir / f"{job_id}.json"
     common.atomic_write_json(dest, job)
     return dest
@@ -271,7 +273,7 @@ def test_row5_no_manifest_fails_request_not_account():
 def test_row1_rate_limit_hard_stop():
     with tempfile.TemporaryDirectory() as td:
         q = Queue(Path(td))
-        make_job(q.pending, "ratelimited1", q.reference, priority=1)
+        make_job(q.pending, "ratelimited1", q.reference, priority=1, refusals=artpiped.RATE_LIMIT_REQUEUES)
         make_job(q.pending, "after1", q.reference, priority=2)
         make_job(q.pending, "after2", q.reference, priority=3)
         # workers=1 forces strict ordering: ratelimited1 must finish (and set
@@ -298,6 +300,47 @@ def test_row1_rate_limit_hard_stop():
         ok("row1: hard stop blocked after2 — still pending, untouched",
            (q.pending / "after2.json").is_file())
         ok("row1: nothing claimed into active/ afterward", not any(q.active.glob("*.json")))
+
+
+def test_row1_refusal_is_a_pause_that_ends():
+    """ONE refusal stopped the daemon for good at 11:45 PM on 2026-12-21 with 613 jobs waiting and 27% of the week
+    used. The refusal guards the account from being hammered: a pause that doubles does that, and it ends."""
+    d = artpiped.Detector()
+    base = artpiped.RATE_LIMIT_PAUSE_S
+    d.note_rate_limited(now=1000.0)
+    d.note_rate_limited(now=1010.0)          # the other jobs of the same burst
+    ok("pause: a burst of refusals is one pause", d.throttled_until == 1000.0 + base, d.throttled_until)
+    ok("pause: nothing is claimed while it lasts", d.throttled(now=1000.0 + base - 1))
+    ok("pause: it ends by itself", not d.throttled(now=1000.0 + base))
+    ok("pause: one job at a time until a picture comes back", d.current_n(5) == 1)
+    d.note_answered(now=1020.0)              # a job that was already running when the refusal came
+    ok("pause: a job from before the refusal proves nothing", d.current_n(5) == 1)
+    t = 1000.0 + base
+    d.note_rate_limited(now=t)
+    ok("pause: refused again, it doubles", d.throttled_until == t + 2 * base, d.throttled_until)
+    for _ in range(12):
+        t = d.throttled_until
+        d.note_rate_limited(now=t)
+    ok("pause: never longer than the cap", d.throttled_until == t + artpiped.RATE_LIMIT_PAUSE_MAX_S)
+    d.note_answered(now=d.throttled_until + 60)
+    ok("pause: a picture after the pause restores the full rate", d.current_n(5) == 5)
+    d.note_rate_limited(now=1e6)
+    ok("pause: and the next refusal starts from the short pause", d.throttled_until == 1e6 + base)
+
+
+def test_row1_refused_job_goes_back_to_the_queue():
+    """The refused job drew nothing: it waits with the others, and only a job refused RATE_LIMIT_REQUEUES times fails."""
+    with tempfile.TemporaryDirectory() as td:
+        q = Queue(Path(td))
+        make_job(q.pending, "refused1", q.reference, priority=1)
+        proc = q.run({"refused1": "rate_limited"}, "--once", "--workers", "1")
+        back = q.pending / "refused1.json"
+        ok("requeue: the refused job is pending again", back.is_file() and not (q.failed / "refused1.json").exists(),
+           proc.stdout + proc.stderr)
+        ok("requeue: its refusals are counted", back.is_file()
+           and json.loads(back.read_text()).get("rate_limit_requeues") == 1)
+        ok("requeue: nothing is left in active/", not any(q.active.glob("*.json")))
+        ok("requeue: the pause is named", "paused until" in proc.stdout, proc.stdout)
 
 
 def test_prompt_echo_does_not_cause_false_hard_stop():
@@ -1543,7 +1586,7 @@ def test_worker_self_report_folded_into_manifest_and_detects_row1():
     with tempfile.TemporaryDirectory() as td:
         q = Queue(Path(td))
         job_id = "refusedinmanifest"
-        make_job(q.pending, job_id, q.reference)
+        make_job(q.pending, job_id, q.reference, refusals=artpiped.RATE_LIMIT_REQUEUES)
         proc = q.run({job_id: "refused_rate_limit_in_manifest"}, "--once", "--workers", "1")
         # Finding 5: this hard-stops the codex Detector, but nothing else
         # was queued behind it — pending/ drains clean, so the daemon
@@ -1573,7 +1616,7 @@ def test_detector_deescalates_after_fresh_healthy_reading():
     """Finding: one refuse-band weekly reading used to wedge
     refuse_new/n_override FOREVER, even after the window resets. Every
     threshold must be RECOMPUTED from the current reading — only row 1's
-    hard_stop stays latched."""
+    pause outlasts a healthy reading."""
     d = artpiped.Detector()
     # A reading just above WEEKLY_STOP is the stop_all band, distinct from
     # the WEEKLY_REFUSE..WEEKLY_STOP refuse_new band a different assertion
@@ -1607,8 +1650,7 @@ def test_detector_deescalates_after_fresh_healthy_reading():
     d3.note_rate_limited()
     ok("deescalate: hard_stop is set", d3.hard_stop)
     d3.note_meters({"ok": True, "secondary_used_percent": 1.0, "primary_used_percent": 1.0})
-    ok("deescalate: hard_stop STAYS latched even after a healthy reading — "
-       "only row 1's state never clears", d3.hard_stop and d3.admission_blocked())
+    ok("deescalate: a healthy meter reading does not end row 1's pause", d3.hard_stop and d3.admission_blocked())
 
 
 def test_detector_resets_at_coercion_never_crashes():
@@ -1832,7 +1874,7 @@ def test_codex_retry_never_applied_to_rate_limited():
     with tempfile.TemporaryDirectory() as td:
         q = Queue(Path(td))
         job_id = "noretryratelimit"
-        make_job(q.pending, job_id, q.reference)
+        make_job(q.pending, job_id, q.reference, refusals=artpiped.RATE_LIMIT_REQUEUES)
         proc = q.run({job_id: "rate_limited"}, "--once", "--workers", "1")
         # Finding 5: exit code tracks remaining PENDING work, not merely a
         # wedge — a single job hard-stopping with nothing queued behind it
@@ -2153,7 +2195,8 @@ def test_mixed_channel_queue_codex_wedge_does_not_block_gemini():
     queue, and vice versa — claim_next()'s channel_blocked filtering."""
     with tempfile.TemporaryDirectory() as td:
         q = Queue(Path(td))
-        make_job(q.pending, "codexratelimited", q.reference, priority=1, channel="codex")
+        make_job(q.pending, "codexratelimited", q.reference, priority=1, channel="codex",
+                 refusals=artpiped.RATE_LIMIT_REQUEUES)
         make_job(q.pending, "geminihealthy", q.reference, priority=2, channel="gemini")
         proc = q.run({"codexratelimited": "rate_limited", "geminihealthy": "ok"},
                      "--once", "--workers", "1", "--gemini-budget-usd", "10")
@@ -2396,7 +2439,7 @@ def test_retry_decision_reads_last_message_note_before_retrying():
     with tempfile.TemporaryDirectory() as td:
         q = Queue(Path(td))
         job_id = "noteonlythrottle"
-        make_job(q.pending, job_id, q.reference)
+        make_job(q.pending, job_id, q.reference, refusals=artpiped.RATE_LIMIT_REQUEUES)
         proc = q.run({job_id: "rate_limited_note_only_nonzero_exit"}, "--once", "--workers", "1")
         ok("note-retry: daemon exits 0 (a lone hard-stopped job, nothing pending after)",
            proc.returncode == 0, proc.stdout + proc.stderr)
@@ -3975,6 +4018,8 @@ def main() -> int:
         test_claim_next_stamps_fresh_mtime_not_filing_time,
         test_row5_no_manifest_fails_request_not_account,
         test_row1_rate_limit_hard_stop,
+        test_row1_refusal_is_a_pause_that_ends,
+        test_row1_refused_job_goes_back_to_the_queue,
         test_prompt_echo_does_not_cause_false_hard_stop,
         test_stale_output_never_accepted_after_worker_failure,
         test_nonzero_exit_never_trusted_even_with_a_fresh_looking_image,
