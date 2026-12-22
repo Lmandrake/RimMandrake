@@ -1,8 +1,8 @@
 // Approach B for Watchers: seeded fuzz over the Verse-free kernel the mod calls (../Kernel/RM_WatcherKernel.cs):
-//   step    the watch job simulated tick by tick against random worlds (creatures drifting in and out of the flinch circle, geophone pings,
+//   step    the watch job simulated tick by tick against random worlds (creatures drifting in and out of the flinch circle,
 //           hunt orders, neighbour alarms, hunger, losing the medium): sign iff hidden, a hunt order never sends it under and never survives
 //           a step that leaves it hidden, a hungry hidden watcher emerges and ends the same step, a quiet watcher always finishes, hiding lasts
-//           at least its roll, only a body or the geophone raises an alarm; plus every StepIn combination against a nested-predicate table
+//           at least its roll, only a body raises an alarm; plus every StepIn combination against a nested-predicate table
 //   scan    nearest-creature scan against brute force (ties, the watch edge, the flinch edge, radius metamorphics)
 //   gates   every think-tree gate (watch giver, seek-medium backstop) exhaustively against an independent restatement,
 //           plus the cross-gate property that the giver never starts a watch that the first step would end for hunger
@@ -33,17 +33,17 @@ namespace RimMandrake.Watchers.SelfTest
         {
             // nested-predicate restatement of the ruled behaviour
             if (!(s.watchersEnabled && s.onMedium)) return StepFlags.EndInterrupted;
-            bool flinched = s.hideAndFlinch && (s.inFlinch || s.geophone || s.cue || s.alarmed);
+            bool flinched = s.hideAndFlinch && (s.inFlinch || s.cue || s.alarmed);
             if (!s.hidden)
             {
-                if (flinched) return StepFlags.Hide | (s.huntMarked ? StepFlags.DropHunt : 0) | (s.inFlinch || s.geophone ? StepFlags.RaiseAlarm : 0);
+                if (flinched) return StepFlags.Hide | (s.huntMarked ? StepFlags.DropHunt : 0) | (s.inFlinch ? StepFlags.RaiseAlarm : 0);
                 StepFlags f = 0;
                 if (s.turnToFace && s.hasNearest) f |= StepFlags.Face;
                 if (s.now - s.watchStart >= s.maxWatchTicks) f |= StepFlags.EndSucceeded;
                 return f;
             }
             StepFlags g = s.signMissing ? StepFlags.RestoreSign : 0;
-            bool calm = s.now >= s.hiddenUntil && !s.inFlinch && !s.geophone && !s.cue && !s.alarmed;
+            bool calm = s.now >= s.hiddenUntil && !s.inFlinch && !s.cue && !s.alarmed;
             bool up = s.hungry || !s.hideAndFlinch || calm;
             if (up)
             {
@@ -66,7 +66,7 @@ namespace RimMandrake.Watchers.SelfTest
                         var s = new StepIn
                         {
                             watchersEnabled = (m & 1) != 0, onMedium = (m & 2) != 0, hidden = (m & 4) != 0, hideAndFlinch = (m & 8) != 0,
-                            turnToFace = (m & 16) != 0, hasNearest = (m & 32) != 0, inFlinch = (m & 64) != 0, geophone = (m & 128) != 0,
+                            turnToFace = (m & 16) != 0, hasNearest = (m & 32) != 0, inFlinch = (m & 64) != 0,
                             huntMarked = (m & 256) != 0, signMissing = (m & 512) != 0, hungry = (m & 1024) != 0, cue = (m & 2048) != 0,
                             alarmed = (m & 4096) != 0,
                             now = 10000, hiddenUntil = tc == 0 ? 9999 : tc == 1 ? 10000 : 10001, watchStart = tc == 3 ? 10000 - 2500 : 10000 - 2499, maxWatchTicks = 2500,
@@ -91,13 +91,12 @@ namespace RimMandrake.Watchers.SelfTest
                     int hiddenSince = -1, rolled = 0; bool ended = false;
                     double hunger = F(r, 0f, 1f); float below = F(r, 0.1f, 0.5f);
                     // the world: a creature that wanders in and out of the flinch circle
-                    double nearDist = F(r, 0f, 30f); bool geoPending = false; int quietFor = 0; int cueRun = 0; int alarmRun = 0;
+                    double nearDist = F(r, 0f, 30f); int quietFor = 0; int cueRun = 0; int alarmRun = 0;
                     for (int t = 0; t < 400 && !ended; t++)
                     {
                         Steps++; now += RM_WatcherKernel.StepInterval;
                         nearDist = Math.Max(0, nearDist + F(r, -3f, 3f));
                         bool hasNearest = nearDist <= 14.0; bool inFlinch = nearDist <= 6.0;
-                        geoPending = r.Next(40) == 0;
                         bool cuePending = cueRun > 0 ? (--cueRun > 0) : (r.Next(120) == 0 && (cueRun = 1 + r.Next(40)) > 0);   // a cue that holds for a while (sun, a fire)
                         bool alarmPending = alarmRun > 0 ? (--alarmRun > 0) : (r.Next(90) == 0 && (alarmRun = 1 + r.Next(10)) > 0);   // a neighbour's alarm hold
                         if (r.Next(hidden ? 400 : 60) == 0) { hunted = true; }   // the player marks a visible one; rarely a mark lands on a hidden one (another mod)
@@ -110,7 +109,7 @@ namespace RimMandrake.Watchers.SelfTest
                         var s = new StepIn
                         {
                             watchersEnabled = enabled, onMedium = onMedium, hidden = hidden, hideAndFlinch = hideAndFlinch, turnToFace = turn,
-                            hasNearest = hasNearest, inFlinch = inFlinch, geophone = geoPending, cue = cuePending, alarmed = alarmPending, huntMarked = hunted, signMissing = signMissing, hungry = hungry,
+                            hasNearest = hasNearest, inFlinch = inFlinch, cue = cuePending, alarmed = alarmPending, huntMarked = hunted, signMissing = signMissing, hungry = hungry,
                             now = now, hiddenUntil = hiddenUntil, watchStart = watchStart, maxWatchTicks = maxWatch,
                         };
                         StepFlags f = RM_WatcherKernel.DecideStep(s);
@@ -128,11 +127,11 @@ namespace RimMandrake.Watchers.SelfTest
                         Check(!((f & StepFlags.DropHunt) != 0 && !hunted), "dropped a hunt order that was not there");
                         if ((f & StepFlags.Hide) != 0)
                         {
-                            Check(hideAndFlinch && (inFlinch || geoPending || cuePending || alarmPending), "hid without a reason (a hunt order is not one)");
-                            Check(((f & StepFlags.RaiseAlarm) != 0) == (inFlinch || geoPending), "an alarm raised by a cue/alarm, or a body/geophone hide that raised none");
+                            Check(hideAndFlinch && (inFlinch || cuePending || alarmPending), "hid without a reason (a hunt order is not one)");
+                            Check(((f & StepFlags.RaiseAlarm) != 0) == inFlinch, "an alarm raised by a cue/alarm, or a body hide that raised none");
                             if ((f & StepFlags.RaiseAlarm) != 0) AlarmRaises++;
-                            if (cuePending && !inFlinch && !geoPending && !alarmPending) CueHides++;
-                            if (alarmPending && !inFlinch && !geoPending && !cuePending) AlarmHides++;
+                            if (cuePending && !inFlinch && !alarmPending) CueHides++;
+                            if (alarmPending && !inFlinch && !cuePending) AlarmHides++;
                             hidden = true; signThere = true; hiddenSince = now; rolled = hideMin + r.Next(hideMax - hideMin + 1);
                             hiddenUntil = RM_WatcherKernel.HiddenUntil(now, rolled, scale); Hides++;
                             if ((f & StepFlags.DropHunt) != 0) { hunted = false; HuntSinks++; }
@@ -147,7 +146,6 @@ namespace RimMandrake.Watchers.SelfTest
                             bool early = now < hiddenUntil;
                             if (early) Check(hungry || !hideAndFlinch, $"emerged {hiddenUntil - now} ticks early without hunger or the setting off");
                             Check(!(inFlinch && hideAndFlinch && !hungry), "emerged while a creature stood in the flinch circle");
-                            Check(!(geoPending && hideAndFlinch && !hungry), "emerged while the geophone was pinging");
                             Check(!(cuePending && hideAndFlinch && !hungry), "emerged while a cue still held");
                             Check(!(alarmPending && hideAndFlinch && !hungry), "emerged while a neighbour's alarm still held");
                             hidden = false; signThere = false; watchStart = now; Emerges++;
@@ -163,7 +161,7 @@ namespace RimMandrake.Watchers.SelfTest
                         if ((f & StepFlags.EndSucceeded) != 0) { Succeeded++; ended = true; }
                         quietFor++;
                     }
-                    // liveness: a world with no creature and no geophone ends the job within maxWatch + one step (setting on or off)
+                    // liveness: a world with no creature ends the job within maxWatch + one step (setting on or off)
                     {
                         bool done = false; int tt = 0; int ws = 5000; int n2 = 5000; bool en = true;
                         for (; tt < 200 && !done; tt++)
@@ -194,7 +192,7 @@ namespace RimMandrake.Watchers.SelfTest
 
         private static string Describe(StepIn s)
         {
-            return $"en={s.watchersEnabled} med={s.onMedium} hid={s.hidden} hf={s.hideAndFlinch} face={s.turnToFace} near={s.hasNearest} flinch={s.inFlinch} geo={s.geophone} cue={s.cue} alarm={s.alarmed} hunt={s.huntMarked} nosign={s.signMissing} hungry={s.hungry} until={s.hiddenUntil} start={s.watchStart}";
+            return $"en={s.watchersEnabled} med={s.onMedium} hid={s.hidden} hf={s.hideAndFlinch} face={s.turnToFace} near={s.hasNearest} flinch={s.inFlinch} cue={s.cue} alarm={s.alarmed} hunt={s.huntMarked} nosign={s.signMissing} hungry={s.hungry} until={s.hiddenUntil} start={s.watchStart}";
         }
 
         // ---------------------------------------------------------------- scan
@@ -302,8 +300,8 @@ namespace RimMandrake.Watchers.SelfTest
         }
 
         // ---------------------------------------------------------------- config
-        private static List<string> CE(bool hh, bool sd, bool sc, float fl, float wr, int hmin, int hmax, int mw, float wc, float em, float geo, float ml)
-            => RM_WatcherKernel.ConfigErrors(hh, sd, sc, fl, wr, hmin, hmax, mw, wc, em, geo, ml);
+        private static List<string> CE(bool hh, bool sd, bool sc, float fl, float wr, int hmin, int hmax, int mw, float wc, float em, float ml)
+            => RM_WatcherKernel.ConfigErrors(hh, sd, sc, fl, wr, hmin, hmax, mw, wc, em, ml);
 
         private static List<string> Config(int cases, int seed0)
         {
@@ -314,11 +312,11 @@ namespace RimMandrake.Watchers.SelfTest
                 try
                 {
                     // the shipped piinnok must be sound
-                    Check(CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 2.5f, 5f).Count == 0, "the shipped piinnok values are rejected");
+                    Check(CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 5f).Count == 0, "the shipped piinnok values are rejected");
                     bool hh = r.Next(8) != 0, sd = r.Next(8) != 0, sc = r.Next(8) != 0;
-                    float fl = F(r, -2f, 20f), wr = F(r, -2f, 30f), wc = F(r, -0.5f, 1.5f), em = F(r, -0.5f, 1.5f), geo = F(r, -1f, 5f), ml = F(r, -2f, 10f);
+                    float fl = F(r, -2f, 20f), wr = F(r, -2f, 30f), wc = F(r, -0.5f, 1.5f), em = F(r, -0.5f, 1.5f), ml = F(r, -2f, 10f);
                     int hmin = r.Next(-100, 8000), hmax = hmin + r.Next(-500, 8000), mw = r.Next(-100, 5000);
-                    var got = CE(hh, sd, sc, fl, wr, hmin, hmax, mw, wc, em, geo, ml);
+                    var got = CE(hh, sd, sc, fl, wr, hmin, hmax, mw, wc, em, ml);
                     int want = 0;
                     if (!hh) want++;
                     if (!sd) want++; else if (!sc) want++;
@@ -327,31 +325,29 @@ namespace RimMandrake.Watchers.SelfTest
                     if (mw <= 0) want++;
                     if (wc < 0f || wc > 1f) want++;
                     if (em < 0f || em > 1f) want++;
-                    if (geo < 0f) want++;
                     if (!(ml > 0f)) want++;
                     Check(got.Count == want, $"ConfigErrors reported {got.Count} for a def that has {want} faults: {string.Join(" | ", got)}");
                     // each single break of the good def is reported exactly once
                     var breaks = new (string name, Func<List<string>> run)[]
                     {
-                        ("no hediff", () => CE(false, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 2.5f, 5f)),
-                        ("no sign", () => CE(true, false, false, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 2.5f, 5f)),
-                        ("wrong sign class", () => CE(true, true, false, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 2.5f, 5f)),
-                        ("flinch beyond watch", () => CE(true, true, true, 15f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 2.5f, 5f)),
-                        ("flinch zero", () => CE(true, true, true, 0f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 2.5f, 5f)),
-                        ("hide range reversed", () => CE(true, true, true, 6f, 14f, 7500, 2500, 2500, 0.1f, 0.25f, 2.5f, 5f)),
-                        ("hide min zero", () => CE(true, true, true, 6f, 14f, 0, 7500, 2500, 0.1f, 0.25f, 2.5f, 5f)),
-                        ("no watch time", () => CE(true, true, true, 6f, 14f, 2500, 7500, 0, 0.1f, 0.25f, 2.5f, 5f)),
-                        ("wander above 1", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 1.2f, 0.25f, 2.5f, 5f)),
-                        ("wander negative", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, -0.1f, 0.25f, 2.5f, 5f)),
-                        ("emerge threshold above 1", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 1.5f, 2.5f, 5f)),
-                        ("geophone negative", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, -1f, 5f)),
-                        ("fragility ceiling zero", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 2.5f, 0f)),
-                        ("fragility ceiling NaN", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 2.5f, float.NaN)),
+                        ("no hediff", () => CE(false, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 5f)),
+                        ("no sign", () => CE(true, false, false, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 5f)),
+                        ("wrong sign class", () => CE(true, true, false, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 5f)),
+                        ("flinch beyond watch", () => CE(true, true, true, 15f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 5f)),
+                        ("flinch zero", () => CE(true, true, true, 0f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 5f)),
+                        ("hide range reversed", () => CE(true, true, true, 6f, 14f, 7500, 2500, 2500, 0.1f, 0.25f, 5f)),
+                        ("hide min zero", () => CE(true, true, true, 6f, 14f, 0, 7500, 2500, 0.1f, 0.25f, 5f)),
+                        ("no watch time", () => CE(true, true, true, 6f, 14f, 2500, 7500, 0, 0.1f, 0.25f, 5f)),
+                        ("wander above 1", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 1.2f, 0.25f, 5f)),
+                        ("wander negative", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, -0.1f, 0.25f, 5f)),
+                        ("emerge threshold above 1", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 1.5f, 5f)),
+                        ("fragility ceiling zero", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, 0f)),
+                        ("fragility ceiling NaN", () => CE(true, true, true, 6f, 14f, 2500, 7500, 2500, 0.1f, 0.25f, float.NaN)),
                     };
                     foreach (var b in breaks) Check(b.run().Count == 1, $"single break '{b.name}' reported {b.run().Count} errors");
                     // edges that must stay valid
-                    Check(CE(true, true, true, 14f, 14f, 1, 1, 1, 0f, 0f, 0f, 0.001f).Count == 0, "boundary values rejected");
-                    Check(CE(true, true, true, 14f, 14f, 1, 1, 1, 1f, 1f, 0f, 1000f).Count == 0, "boundary values (1.0) rejected");
+                    Check(CE(true, true, true, 14f, 14f, 1, 1, 1, 0f, 0f, 0.001f).Count == 0, "boundary values rejected");
+                    Check(CE(true, true, true, 14f, 14f, 1, 1, 1, 1f, 1f, 1000f).Count == 0, "boundary values (1.0) rejected");
                 }
                 catch (Exception e) { fails.Add($"config seed {seed}: {e.Message}"); }
             }

@@ -9,6 +9,10 @@ its own standalone mod; Q9 answered by typing: check whether a creature can look
 medium, and bind each watcher to one medium, the Stillsand members to its fine sand). This doc
 does not repeat the pitch's 29-row member census; it narrows to the kit and the piinnok.
 
+
+**The geophone cue (lenses sink for a buried giant), named in several tables below, was switched off by the owner on
+2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`) and is removed from the mod.**
+
 ## 1. What already exists (measured, with paths)
 
 **The headline: the engine already switches an animal's sprite by state, with no code.** Read on

@@ -18,7 +18,7 @@ namespace RimMandrake.Watchers
         /// <summary>A pawn that is not its own kind this close makes it hide (ruled flinch cue).</summary>
         public float flinchRadius = 6f;
 
-        /// <summary>How far it looks for a pawn to turn and face, and the geophone's reach.</summary>
+        /// <summary>How far it looks for a pawn to turn and face.</summary>
         public float watchRadius = 14f;
 
         /// <summary>How long it stays under once hidden, before it may peek out again.</summary>
@@ -30,10 +30,6 @@ namespace RimMandrake.Watchers
 
         /// <summary>The Thing left on its cell while hidden (an RM_WatcherSign).</summary>
         public ThingDef signDef;
-
-        /// <summary>Above 0: a submerged sand swimmer of at least this body size within watchRadius
-        /// sends it under (needs CreatureBehaviors' sand-swim kit loaded). 0 = no geophone.</summary>
-        public float geophoneMinBodySize;
 
         /// <summary>A watch bout ends after this long so the think tree can re-decide (eat, sleep).</summary>
         public int maxWatchTicks = 2500;
@@ -62,7 +58,7 @@ namespace RimMandrake.Watchers
         public float puffScale = 0.6f;
 
         /// <summary>The optional non-body flinch cues (gas, heat, fire, steam, shade, buried, light), owner ruling 2026-10-08.
-        /// Null or an absent node = the member flinches from bodies (and the geophone) only. See RM_WatcherCues.</summary>
+        /// Null or an absent node = the member flinches from bodies only. See RM_WatcherCues.</summary>
         public RM_WatcherCues cues;
 
         public bool HasMedium => !mediumTerrains.NullOrEmpty();
@@ -80,7 +76,7 @@ namespace RimMandrake.Watchers
             }
             foreach (string err in RM_WatcherKernel.ConfigErrors(hiddenHediff != null, signDef != null,
                 signDef != null && typeof(RM_WatcherSign).IsAssignableFrom(signDef.thingClass), flinchRadius, watchRadius,
-                hideTicks.min, hideTicks.max, maxWatchTicks, wanderChance, emergeWhenFoodBelow, geophoneMinBodySize, maxLethalDamage))
+                hideTicks.min, hideTicks.max, maxWatchTicks, wanderChance, emergeWhenFoodBelow, maxLethalDamage))
             {
                 yield return "RM_WatcherExtension: " + err;
             }

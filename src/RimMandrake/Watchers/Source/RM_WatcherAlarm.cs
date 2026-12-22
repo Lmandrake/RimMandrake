@@ -7,7 +7,7 @@ namespace RimMandrake.Watchers
     /// WATCHER_CREATURES_MOD_1, the alarm ripple (owner ruling 2026-10-08, by question card: yes, bounded: a short local wave of about 5
     /// creatures, with delays, hop count/age/distance limits, expiring event ids so it cannot loop, its own Mod Settings toggle).
     ///
-    /// A watcher that goes under for a body or the geophone (StepFlags.RaiseAlarm), or that dies (RM_DeathActionWorker_Watcher), starts an
+    /// A watcher that goes under for a body (StepFlags.RaiseAlarm), or that dies (RM_DeathActionWorker_Watcher), starts an
     /// event. Each pass reaches the nearest eligible watchers (awake, visible, in the watch job) chosen by RM_WatcherKernel.AlarmPick; each
     /// lands after a rolled delay (AlarmDeliverTick), holds that watcher under for holdTicks (RM_CompWatcher.alarmUntilTick, read by the
     /// watch step as StepIn.alarmed), and passes the event on. A watcher hiding because of an alarm never starts a new event.
@@ -47,7 +47,7 @@ namespace RimMandrake.Watchers
         {
         }
 
-        /// <summary>A live watcher went under for a body or the geophone.</summary>
+        /// <summary>A live watcher went under for a body.</summary>
         public static void Raise(Pawn source, Map map)
         {
             if (source != null && map != null)

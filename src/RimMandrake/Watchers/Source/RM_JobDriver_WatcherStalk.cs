@@ -108,11 +108,10 @@ namespace RimMandrake.Watchers
             Pawn nearest = null;
             if (full || stalk.phase != StalkPhase.Retracting)
             {
-                bool inFlinch = false, geo = false, cue = false, alarmed = false;
+                bool inFlinch = false, cue = false, alarmed = false;
                 if (enabled && onMedium)
                 {
                     nearest = RM_WatcherUtility.NearestOther(pawn, ext, out inFlinch);
-                    geo = RM_WatcherUtility.GeophoneFires(pawn, ext);
                     cue = RM_WatcherCueUtility.CuesNow(pawn, ext) != CueKind.None;
                     RM_CompWatcher comp = pawn.GetComp<RM_CompWatcher>();
                     alarmed = RM_WatchersSettings.alarmRipple && comp != null && comp.Alarmed;
@@ -121,7 +120,7 @@ namespace RimMandrake.Watchers
                 {
                     watchersEnabled = enabled, onMedium = onMedium, hidden = hidden,
                     hideAndFlinch = RM_WatchersSettings.hideAndFlinch, turnToFace = RM_WatchersSettings.turnToFace,
-                    hasNearest = nearest != null, inFlinch = inFlinch, geophone = geo, cue = cue, huntMarked = false, alarmed = alarmed,
+                    hasNearest = nearest != null, inFlinch = inFlinch, cue = cue, huntMarked = false, alarmed = alarmed,
                     signMissing = hidden && (sign == null || sign.Destroyed), hungry = false,
                     now = now, hiddenUntil = hiddenUntilTick, watchStart = watchStartTick, maxWatchTicks = ext.maxWatchTicks,
                 });

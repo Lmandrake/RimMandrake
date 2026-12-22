@@ -10,14 +10,14 @@ namespace RimMandrake.Watchers
     ///   Watching: stands still, so the engine draws the stationary sprite (the peek pose;
     ///             Pawn.DrawNonHumanlikeStationaryGraphic, the hermit-crab rule) and turns to face
     ///             the nearest pawn that is not its own kind.
-    ///   Flinch:   a non-own-kind pawn within the flinch radius, the geophone, any optional cue the
+    ///   Flinch:   a non-own-kind pawn within the flinch radius, any optional cue the
     ///             member carries (RM_WatcherCues: gas, heat, fire, steam, shade, buried, light), or a
     ///             neighbour's alarm ripple (RM_WatcherAlarm) -> puff, hidden hediff on, sign on the cell. A body
-    ///             or the geophone also starts a new ripple. A Hunt order on it comes off as it goes under:
+    ///             also starts a new ripple. A Hunt order on it comes off as it goes under:
     ///             a hidden watcher cannot be targeted (owner ruling 2026-10-08, no flushing); area damage
     ///             (fire, explosions, acid) still reaches it, because the hediff hides it without despawning it.
     ///   Hidden:   comes back up after the hide delay once nothing is inside the flinch radius
-    ///             and the geophone, every cue and any alarm are quiet; or at once if hungry (then the job ends so it can feed).
+    ///             and every cue and any alarm are quiet; or at once if hungry (then the job ends so it can feed).
     /// The job also ends when it is off its medium, after maxWatchTicks of watching, or when the
     /// settings switch it off. The toil's finish action removes the hediff and the sign on EVERY
     /// exit (end, interrupt, damage, capture, death), so the hidden state never outlives the job
@@ -107,11 +107,10 @@ namespace RimMandrake.Watchers
             bool onMedium = RM_WatcherUtility.OnMedium(pawn, ext);
             // Short-circuit order kept: the scans only run once the watch is known to continue.
             Pawn nearest = null;
-            bool inFlinch = false, geo = false, cue = false, huntMarked = false, hungry = false, alarmed = false;
+            bool inFlinch = false, cue = false, huntMarked = false, hungry = false, alarmed = false;
             if (RM_WatchersSettings.watchersEnabled && onMedium)
             {
                 nearest = RM_WatcherUtility.NearestOther(pawn, ext, out inFlinch);
-                geo = RM_WatcherUtility.GeophoneFires(pawn, ext);
                 cue = RM_WatcherCueUtility.CuesNow(pawn, ext) != CueKind.None;
                 huntMarked = map.designationManager.DesignationOn(pawn, DesignationDefOf.Hunt) != null;
                 hungry = pawn.needs?.food != null && pawn.needs.food.CurLevelPercentage < ext.emergeWhenFoodBelow;
@@ -122,7 +121,7 @@ namespace RimMandrake.Watchers
             {
                 watchersEnabled = RM_WatchersSettings.watchersEnabled, onMedium = onMedium, hidden = hidden,
                 hideAndFlinch = RM_WatchersSettings.hideAndFlinch, turnToFace = RM_WatchersSettings.turnToFace,
-                hasNearest = nearest != null, inFlinch = inFlinch, geophone = geo, cue = cue, huntMarked = huntMarked, alarmed = alarmed,
+                hasNearest = nearest != null, inFlinch = inFlinch, cue = cue, huntMarked = huntMarked, alarmed = alarmed,
                 signMissing = hidden && (sign == null || sign.Destroyed), hungry = hungry,
                 now = now, hiddenUntil = hiddenUntilTick, watchStart = watchStartTick, maxWatchTicks = ext.maxWatchTicks,
             });

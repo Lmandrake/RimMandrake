@@ -23,20 +23,20 @@ namespace RimMandrake.Watchers
         Emerge = 32,
         ResetWatchClock = 64,
         Face = 128,
-        /// <summary>This hide was caused by a body or the geophone (not a cue, not a neighbour's alarm): start a new alarm ripple.</summary>
+        /// <summary>This hide was caused by a body (not a cue, not a neighbour's alarm): start a new alarm ripple.</summary>
         RaiseAlarm = 256,
     }
 
     public struct StepIn
     {
-        public bool watchersEnabled, onMedium, hidden, hideAndFlinch, turnToFace, hasNearest, inFlinch, geophone, signMissing, hungry;
+        public bool watchersEnabled, onMedium, hidden, hideAndFlinch, turnToFace, hasNearest, inFlinch, signMissing, hungry;
         /// <summary>A Hunt designation is on it. It never sends it under (a visible watcher is an ordinary target, owner ruling 2026-10-08);
         /// it is dropped the moment the watcher is under, because a hidden watcher cannot be targeted.</summary>
         public bool huntMarked;
         /// <summary>A neighbour's alarm ripple reached it and has not lapsed: it goes under and stays under like a cue.</summary>
         public bool alarmed;
         /// <summary>Any of the member's optional non-body cues holds (RM_WatcherKernel.Cues != None): it sends it under and keeps it
-        /// under, exactly like the geophone.</summary>
+        /// under, but raises no alarm.</summary>
         public bool cue;
         public int now, hiddenUntil, watchStart, maxWatchTicks;
     }
@@ -54,11 +54,11 @@ namespace RimMandrake.Watchers
             StepFlags f = StepFlags.None;
             if (!s.hidden)
             {
-                if (s.hideAndFlinch && (s.inFlinch || s.geophone || s.cue || s.alarmed))
+                if (s.hideAndFlinch && (s.inFlinch || s.cue || s.alarmed))
                 {
                     f |= StepFlags.Hide;
                     if (s.huntMarked) f |= StepFlags.DropHunt;
-                    if (s.inFlinch || s.geophone) f |= StepFlags.RaiseAlarm;
+                    if (s.inFlinch) f |= StepFlags.RaiseAlarm;
                     return f;
                 }
                 if (s.turnToFace && s.hasNearest) f |= StepFlags.Face;
@@ -66,7 +66,7 @@ namespace RimMandrake.Watchers
                 return f;
             }
             if (s.signMissing) f |= StepFlags.RestoreSign;
-            if (!s.hideAndFlinch || s.hungry || (s.now >= s.hiddenUntil && !s.inFlinch && !s.geophone && !s.cue && !s.alarmed))
+            if (!s.hideAndFlinch || s.hungry || (s.now >= s.hiddenUntil && !s.inFlinch && !s.cue && !s.alarmed))
             {
                 f |= StepFlags.Emerge | StepFlags.ResetWatchClock;
                 if (s.hungry) f |= StepFlags.EndSucceeded;
@@ -146,7 +146,7 @@ namespace RimMandrake.Watchers
 
         /// <summary>Config errors of an RM_WatcherExtension (empty list = sound).</summary>
         public static List<string> ConfigErrors(bool hasHiddenHediff, bool hasSignDef, bool signClassOk, float flinchRadius, float watchRadius,
-            int hideMin, int hideMax, int maxWatchTicks, float wanderChance, float emergeWhenFoodBelow, float geophoneMinBodySize, float maxLethalDamage)
+            int hideMin, int hideMax, int maxWatchTicks, float wanderChance, float emergeWhenFoodBelow, float maxLethalDamage)
         {
             var e = new List<string>();
             if (!hasHiddenHediff) e.Add("hiddenHediff is null (it could never hide)");
@@ -157,7 +157,6 @@ namespace RimMandrake.Watchers
             if (maxWatchTicks <= 0) e.Add("maxWatchTicks must be positive");
             if (wanderChance < 0f || wanderChance > 1f) e.Add("wanderChance must be a probability in 0..1");
             if (emergeWhenFoodBelow < 0f || emergeWhenFoodBelow > 1f) e.Add("emergeWhenFoodBelow must be a food fraction in 0..1 (above 1 it would never watch at all)");
-            if (geophoneMinBodySize < 0f) e.Add("geophoneMinBodySize must not be negative (0 turns the geophone off)");
             if (!(maxLethalDamage > 0f)) e.Add("maxLethalDamage must be positive (it is the fragility ceiling every member is audited against)");
             return e;
         }
@@ -194,7 +193,7 @@ namespace RimMandrake.Watchers
         }
 
         // ------------------------------------------------------------------ the alarm ripple (owner ruling 2026-10-08: yes, bounded)
-        // A watcher that goes under for a body or the geophone, or dies, starts an alarm event. The event reaches at most maxCount others in
+        // A watcher that goes under for a body, or dies, starts an alarm event. The event reaches at most maxCount others in
         // total, each a short delay after the one that passed it on, at most maxHops passes from the origin, only within hopRadius of the one
         // passing it on and maxDistFromOrigin of where it began, and never after maxAgeTicks. Each event id is new; a watcher reached by an
         // event is never reached by it again, and a watcher going under because of an alarm never starts a new event. So it cannot loop.

@@ -17,8 +17,7 @@ Ships:
   1. The kit. RM_WatcherExtension on a race opts it in; the comp is injected at startup, so a
      member writes XML only. Hidden -> peeks out -> watches (turns to face the nearest pawn) ->
      flinches and hides when a non-own-kind pawn comes within its flinch radius, a neighbour's
-     alarm reaches it, one of its own cues holds, or (optional geophone) something large swims
-     under the sand nearby -> re-emerges after a delay. A hidden watcher always leaves a sign on
+     alarm reaches it, or one of its own cues holds -> re-emerges after a delay. A hidden watcher always leaves a sign on
      its cell: no animal vanishes without a readable sign.
   2. Medium lock: a watcher wanders only on its medium terrain and walks back to it when found
      off it; it only ever hides on its medium.
@@ -28,10 +27,9 @@ Ships:
   4. Alarm ripple: when one ducks from something close, or dies, a few neighbours duck too, in a
      short wave that cannot loop.
   5. First member: the piinnok of the Stillsand, the watching glass, locked to deep sand.
-  6. Mod Settings: master, hide and flinch, turn to face, stay on medium, geophone, alarm ripple,
+  6. Mod Settings: master, hide and flinch, turn to face, stay on medium, alarm ripple,
      one toggle per cue, flinch radius, re-emerge delay, max active watchers per map.
 
 Works alone. With RimMandrake: FlowWorks the piinnok's medium (deep sand) exists; with
-RimMandrake: Baroque Biomes it filter-feeds the sand and its lenses sink
-for submerged sand swimmers.</description>
+RimMandrake: Baroque Biomes it filter-feeds the sand.</description>
 </ModMetaData>

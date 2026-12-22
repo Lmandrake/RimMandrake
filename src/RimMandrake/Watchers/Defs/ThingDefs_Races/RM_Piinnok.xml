@@ -28,7 +28,7 @@
   dome + sand rim, iris direction readable N/E/S), the whole-body move sprite, dessicated.
 
   Numbers marked PROVISIONAL are invented for this build; design §7 fixed only bodySize ~0.15,
-  group 2-4, geophone >= ~2.5 within 14, flinch 6.
+  group 2-4, flinch 6.
 -->
 <Defs>
 
@@ -37,7 +37,7 @@
     <label>piinnok</label>
     <description>Half the glassy nubs poking out of a deep-sand field are not plants. They are the lenses of piinnok: sessile burrowers whose one exposed organ is a water-clear dome. In a land where nothing tracks the sun, the piinnok is the one thing that tracks anything, and what it tracks is you. Walk past a field and a few glints turn to follow; walk too close and they are gone, leaving only a neat dimple in the sand. They are harmless, and so fragile that almost anything kills them.
 
-Their real value is as living geophones. When every lens in a field sinks at once and nothing is walking nearby, something large is moving under that sand.
+Their real value is as living sentries. When every lens in a field sinks at once, something has walked up to it.
 
 A piinnok lives only in deep sand and will not stay anywhere else. Nothing can aim at one while it hides, but fire, a blast or acid over its dimple kills it outright. All it leaves is a small clouded lens.</description>
     <statBases>
@@ -70,7 +70,6 @@ A piinnok lives only in deep sand and will not stay anywhere else. Nothing can a
         <hideTicks>2500~7500</hideTicks>
         <hiddenHediff>RM_WatcherHidden</hiddenHediff>
         <signDef>RM_WatcherSign_SandDimple</signDef>
-        <geophoneMinBodySize>2.5</geophoneMinBodySize>
         <maxWatchTicks>2500</maxWatchTicks>     <!-- PROVISIONAL -->
         <wanderChance>0.1</wanderChance>        <!-- PROVISIONAL: sessile, it rarely moves -->
         <maxLethalDamage>5</maxLethalDamage>    <!-- owner 2026-10-08: almost no damage destroys it -->

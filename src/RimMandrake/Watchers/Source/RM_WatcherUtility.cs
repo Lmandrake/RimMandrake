@@ -45,49 +45,6 @@ namespace RimMandrake.Watchers
             return best < 0 ? null : others[best];
         }
 
-        // CreatureBehaviors' RM_SandSwimUtility.SubmergedSwimmersNear(Map, IntVec3, float, float, List<Pawn>)
-        // (src/RimMandrake/CreatureBehaviors/Source/RM_CompSandSwim.cs, "§8, the piinnok hook"), bound by
-        // reflection: that assembly ships inside mandrake.rm.biomes and this mod is standalone.
-        private static bool geophoneResolved;
-        private static Func<Map, IntVec3, float, float, List<Pawn>, int> geophoneQuery;
-
-        public static bool GeophoneAvailable
-        {
-            get
-            {
-                ResolveGeophone();
-                return geophoneQuery != null;
-            }
-        }
-
-        private static void ResolveGeophone()
-        {
-            if (geophoneResolved)
-            {
-                return;
-            }
-            geophoneResolved = true;
-            Type t = GenTypes.GetTypeInAnyAssembly("RimMandrake.CreatureBehaviors.RM_SandSwimUtility");
-            MethodInfo m = t?.GetMethod("SubmergedSwimmersNear", BindingFlags.Public | BindingFlags.Static, null,
-                new[] { typeof(Map), typeof(IntVec3), typeof(float), typeof(float), typeof(List<Pawn>) }, null);
-            if (m != null && m.ReturnType == typeof(int))
-            {
-                geophoneQuery = (Func<Map, IntVec3, float, float, List<Pawn>, int>)
-                    Delegate.CreateDelegate(typeof(Func<Map, IntVec3, float, float, List<Pawn>, int>), m);
-            }
-        }
-
-        public static bool GeophoneFires(Pawn watcher, RM_WatcherExtension ext)
-        {
-            if (!RM_WatchersSettings.geophone || ext.geophoneMinBodySize <= 0f || watcher.Map == null)
-            {
-                return false;
-            }
-            ResolveGeophone();
-            return geophoneQuery != null
-                && geophoneQuery(watcher.Map, watcher.Position, ext.watchRadius, ext.geophoneMinBodySize, null) > 0;
-        }
-
         public static bool OnMedium(Pawn p, RM_WatcherExtension ext)
         {
             return p.Map != null && ext.IsMedium(p.Position.GetTerrain(p.Map));

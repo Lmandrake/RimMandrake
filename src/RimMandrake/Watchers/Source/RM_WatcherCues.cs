@@ -9,7 +9,7 @@ namespace RimMandrake.Watchers
     /// <summary>
     /// WATCHER_CREATURES_MOD_1, owner ruling 2026-10-08 ("Full set"): the optional non-body flinch cues, built once for every member.
     /// A member lists only the cues it has, under RM_WatcherExtension.cues; an absent node = it ignores that cue. Each kind has its own
-    /// Mod Settings toggle. While any cue holds it goes under and stays under (the geophone rule). Example:
+    /// Mod Settings toggle. While any cue holds it goes under and stays under, and raises no alarm. Example:
     ///   <cues>
     ///     <gas><gasTypes><li>ToxGas</li></gasTypes><minPercent>0.1</minPercent></gas>
     ///     <heat><aboveC>-120</aboveC></heat>
@@ -20,7 +20,7 @@ namespace RimMandrake.Watchers
     ///     <light><minGlow>0.5</minGlow></light>
     ///   </cues>
     /// Reused detection: vanilla GasGrid.DensityPercentAt, GridsUtility.GetTemperature, the Fire lister, GlowGrid.GroundGlowAt;
-    /// CreatureBehaviors' RM_MapComponent_ShadeGrid.ShadeAt (by reflection, the geophone pattern: this mod is standalone);
+    /// CreatureBehaviors' RM_MapComponent_ShadeGrid.ShadeAt (by reflection: this mod is standalone);
     /// the murrek's own RM_MurrekBuried hediff (BlueDesert's RM_MurrekDrift.Bury) named as data, so no assembly reference.
     /// </summary>
     public class RM_WatcherCues

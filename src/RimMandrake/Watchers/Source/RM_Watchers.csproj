@@ -3,8 +3,8 @@
     WATCHER_CREATURES_MOD_1. Same recipe as src/RimMandrake/Wreckage/Source/RM_Wreckage.csproj.
     Build from an ext4 clone: python3 src/RimMandrake/Utils/winbuild.py Watchers
     Output lands in ../Assemblies/.
-    No Harmony and no compile-time reference to another of our assemblies: the geophone reaches
-    CreatureBehaviors' RM_SandSwimUtility by reflection, because that assembly ships inside
+    No Harmony and no compile-time reference to another of our assemblies: the shade cue reaches
+    CreatureBehaviors' RM_MapComponent_ShadeGrid by reflection, because that assembly ships inside
     mandrake.rm.biomes and this mod is standalone (owner ruling 2026-09-30).
     EnableDefaultCompileItems is false: every .cs needs a Compile line.
   -->

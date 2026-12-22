@@ -2,7 +2,7 @@
 ruling 2026-09-30: its own mod, not folded into a biome mod; so no Biomes.compose.json entry).
 
 WATCHER_CREATURES_MOD_1: the kit core (extension, injected comp, hidden hediff, sign, watch job,
-medium lock, geophone hook, death action + remains, alarm ripple, settings) and the first member,
+medium lock, death action + remains, alarm ripple, settings) and the first member,
 the piinnok (design
 design/RimMandrake/watcher_creatures_kit_design_2026-10-02.md §2-§9; owner card rulings 2026-10-03).
 Run:
@@ -17,7 +17,7 @@ is an ordinary target; almost no damage kills one, and area damage (fire, explos
 hidden one because the hidden hediff never despawns it; death leaves small sad remains; a bounded
 alarm ripple spreads to about 5 neighbours (its own toggle).
 Not proven here (no bridge run yet; each live component says what it needs): the hide/sign cycle,
-the facing, the geophone, area death while hidden, the remains, the ripple, save/load repair. Every
+the facing, area death while hidden, the remains, the ripple, save/load repair. Every
 one is provable by a STATE read (hediff on the pawn, sign Thing on the cell, pawn.Rotation,
 CurJobDef, Dead, things on the cell), never by screenshot.
 """
@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, ".."))
 NS = "RimMandrake.Watchers."
 suite = Suite("Watchers")
-suite.toggles = ["watchersEnabled", "hideAndFlinch", "turnToFace", "stayOnMedium", "geophone", "alarmRipple",
+suite.toggles = ["watchersEnabled", "hideAndFlinch", "turnToFace", "stayOnMedium", "alarmRipple",
                  "flinchRadiusScale", "emergeDelayScale", "maxActivePerMap",
                  "cueGas", "cueHeat", "cueFire", "cueSteam", "cueShade", "cueBuried", "cueLight"]
 # The optional non-body cues (owner ruling 2026-10-08, "Full set"): kind -> (toggle, what a live proof needs).
@@ -91,9 +91,6 @@ def behaviour(t):
             ("never_hides_off_medium", "stayOnMedium",
              "needs a piinnok spawned on plain Sand: no RM_WatcherWatch job ever; with stayOnMedium on it walks "
              "(RM_WatcherRelocate) onto RM_DeepSand"),
-            ("geophone_sinks_field", "geophone",
-             "needs a submerged sand swimmer of body size >= 2.5 moved within 14 of a watching piinnok: it hides "
-             "with no pawn inside 6 (needs mandrake.rm.biomes for the swimmer and RM_SandSwimUtility)"),
             ("hunt_order_dropped_when_it_hides", None,
              "needs a watching piinnok given a Hunt designation and a hunter: while visible the hunter may shoot it; a colonist "
              "stepping inside 6 sends it under and the Hunt designation is gone the same step (the hunt job fails)"),
@@ -280,12 +277,6 @@ def static_checks():
         if len(homes) > 1:
             bad.append("%s wired into more than one biome file %s (animals belong to ONE biome)" % (race, sorted(homes)))
 
-    # The geophone binds CreatureBehaviors by reflection: the signature must still match.
-    cb = os.path.join(SRC, "CreatureBehaviors", "Source", "RM_CompSandSwim.cs")
-    if not re.search(r"public static class RM_SandSwimUtility", open(cb, encoding="utf-8").read()) or not re.search(
-            r"public static int SubmergedSwimmersNear\(Map map, IntVec3 cell, float radius, float minBodySize, List<Pawn> results = null\)",
-            open(cb, encoding="utf-8").read()):
-        bad.append("CreatureBehaviors RM_SandSwimUtility.SubmergedSwimmersNear signature changed: the geophone reflection binds nothing")
     # The shade cue binds CreatureBehaviors' shade grid by reflection: ShadeAt(IntVec3) -> float and SunHeatActive.
     sg = open(os.path.join(SRC, "CreatureBehaviors", "Source", "RM_MapComponent_ShadeGrid.cs"), encoding="utf-8").read()
     if not re.search(r"public float ShadeAt\(IntVec3 cell\)", sg) or not re.search(r"public bool SunHeatActive\b", sg) \
@@ -298,9 +289,6 @@ def static_checks():
     for kind, (tog, _why) in CUES.items():
         if "c.%s != null && RM_WatchersSettings.%s" % (kind, tog) not in cues_src:
             bad.append("cue %s is not gated by its toggle %s" % (kind, tog))
-    util = _src("RM_WatcherUtility.cs")
-    if '"RimMandrake.CreatureBehaviors.RM_SandSwimUtility"' not in util:
-        bad.append("geophone reflection target string missing from RM_WatcherUtility.cs")
 
     src_dir = os.path.join(HERE, "Source")
     proj = open(os.path.join(src_dir, "RM_Watchers.csproj"), encoding="utf-8").read()

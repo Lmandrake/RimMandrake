@@ -15,7 +15,6 @@ namespace RimMandrake.Watchers
         public static bool hideAndFlinch = true;
         public static bool turnToFace = true;
         public static bool stayOnMedium = true;
-        public static bool geophone = true;
         public static bool alarmRipple = true;       // owner ruling 2026-10-08: the bounded alarm ripple has its own toggle
         public static float flinchRadiusScale = 1f;   // PROVISIONAL range 0.5-2 (design §6 gives 3-12 cells around 6)
         public static float emergeDelayScale = 1f;    // PROVISIONAL range 0.25-3 (design §6: "1-3 h, slider")
@@ -42,7 +41,6 @@ namespace RimMandrake.Watchers
             Scribe_Values.Look(ref hideAndFlinch, "hideAndFlinch", true);
             Scribe_Values.Look(ref turnToFace, "turnToFace", true);
             Scribe_Values.Look(ref stayOnMedium, "stayOnMedium", true);
-            Scribe_Values.Look(ref geophone, "geophone", true);
             Scribe_Values.Look(ref alarmRipple, "alarmRipple", true);
             Scribe_Values.Look(ref watcherStalkEnabled, "watcherStalkEnabled", true);
             Scribe_Values.Look(ref watcherStalkAnimation, "watcherStalkAnimation", true);
@@ -128,7 +126,7 @@ namespace RimMandrake.Watchers
                 list.GapLine();
             }
 
-            if (Group(list, "Watcher behaviour", RimMandrake.Shared.SettingScope.Now, new[] { "hideAndFlinch", "turnToFace", "stayOnMedium", "geophone", "alarmRipple" }))
+            if (Group(list, "Watcher behaviour", RimMandrake.Shared.SettingScope.Now, new[] { "hideAndFlinch", "turnToFace", "stayOnMedium", "alarmRipple" }))
             {
                 list.CheckboxLabeled("RM_Watchers_Setting_Hide".Translate(), ref hideAndFlinch,
                     "RM_Watchers_Setting_Hide_Tip".Translate());
@@ -136,8 +134,6 @@ namespace RimMandrake.Watchers
                     "RM_Watchers_Setting_Face_Tip".Translate());
                 list.CheckboxLabeled("RM_Watchers_Setting_Medium".Translate(), ref stayOnMedium,
                     "RM_Watchers_Setting_Medium_Tip".Translate());
-                list.CheckboxLabeled("RM_Watchers_Setting_Geophone".Translate(), ref geophone,
-                    "RM_Watchers_Setting_Geophone_Tip".Translate());
                 list.CheckboxLabeled("RM_Watchers_Setting_Alarm".Translate(), ref alarmRipple,
                     "RM_Watchers_Setting_Alarm_Tip".Translate());
                 list.GapLine();

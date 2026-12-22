@@ -71,7 +71,7 @@ def main(argv):
                 fl, wr = float(f("flinchRadius", "6")), float(f("watchRadius", "14"))
                 hmin, hmax = [int(x) for x in f("hideTicks", "2500~7500").split("~")]
                 mw, ml = int(f("maxWatchTicks", "2500")), float(f("maxLethalDamage", "5"))
-                wc, em, geo = float(f("wanderChance", "0.15")), float(f("emergeWhenFoodBelow", "0.25")), float(f("geophoneMinBodySize", "0"))
+                wc, em = float(f("wanderChance", "0.15")), float(f("emergeWhenFoodBelow", "0.25"))
             except ValueError as e:
                 E("wk-extension", f"{dn}: unparsable number in the watcher extension: {e}")
                 continue
@@ -101,8 +101,6 @@ def main(argv):
                 E("wk-extension", f"{dn}: wanderChance {wc} is not a probability")
             if not 0 <= em <= 1:
                 E("wk-extension", f"{dn}: emergeWhenFoodBelow {em} is not a food fraction (above 1 it would never watch)")
-            if geo < 0:
-                E("wk-extension", f"{dn}: geophoneMinBodySize {geo} is negative")
             hh, sd = f("hiddenHediff", ""), f("signDef", "")
             if hh not in defs:
                 E("wk-extension", f"{dn}: hiddenHediff {hh!r} is not defined by this mod")
