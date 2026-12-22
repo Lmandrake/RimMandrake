@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 21.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3953116
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_rebel_camo2",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'DESC_MISS']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "4f87a21141ecae064c58fa945f7faea743c30e97742dc5166e45575f5650ac2a",
+  "east.png": "36d0c0f84a5b4bdaec3b0e0f183e82b93507bf4cb7b1d727769785d800281654",
+  "north.png": "15508607c8555c3f4cef049ed8c8e910e85fee7e17d3ef44dcfd211565349149",
+  "assembled_1.png": "da9cfb4db67aaf428814fdff8c6da1e57f6a675ef0050b6ae26cd153a8de2bd3",
+  "facings.png": "0e94cf5575bb7fc642a329e4dc9288c20db16b798ce8b9cc344cf700577a2ea7"
+ },
+ "source_sha256": {
+  "south": "4f87a21141ecae064c58fa945f7faea743c30e97742dc5166e45575f5650ac2a",
+  "east": "36d0c0f84a5b4bdaec3b0e0f183e82b93507bf4cb7b1d727769785d800281654",
+  "north": "15508607c8555c3f4cef049ed8c8e910e85fee7e17d3ef44dcfd211565349149",
+  "assembled_1": "da9cfb4db67aaf428814fdff8c6da1e57f6a675ef0050b6ae26cd153a8de2bd3"
+ }
+}

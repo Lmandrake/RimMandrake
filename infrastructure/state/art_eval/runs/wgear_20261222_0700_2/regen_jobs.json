@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Undersuits_rebel_camo2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_rebel_camo2",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a round-necked field shirt over pale trousers with a leather belt, the cloth mottled in small leafy camouflage patches. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. In the side view facing east (the right of the picture), the front of the shirt runs in one full, continuous, gently convex line from the chest down to the belt buckle. The cloth between chest and belt is filled out generously forward, at least as far forward as the chest above it, and meets the front of the belt flush, roomy enough to wrap the whole front of the broadest, heaviest wearer. From the front and the side the dark inside of the collar shows at the neck; from behind the collar is a closed band that shows only its outer face. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges with value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0700_2",
+  "module": "partial",
+  "target_texpath": "SWApparel/Undersuits/rebel_camo2/Apparel"
+ }
+]

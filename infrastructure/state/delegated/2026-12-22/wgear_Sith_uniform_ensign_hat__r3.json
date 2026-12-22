@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39058960000000004
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Sith_uniform_ensign_hat",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "3f9aa9cba476eecded8e508283477aa59d04e6a276e0ec1c20518049c93c9958",
+  "east.png": "c0f88acf8cfaf12606a382981766d52701d6baf56d8a03ae9e6a6e5c3c80ad56",
+  "north.png": "7b049a3c3395e25fdcda669586d5edc70aebfca768d543f61342707213c46b5b",
+  "assembled_1.png": "9aabdd8bd7cda5edf5038d7b9d8e276f3194a9d25d4f8ffeda6b78ae622219bb",
+  "facings.png": "aa98690e4d5663ed8a3e0705bbd7b51eb8354ae04c909b59f0e002211aedb27f"
+ },
+ "source_sha256": {
+  "south": "3f9aa9cba476eecded8e508283477aa59d04e6a276e0ec1c20518049c93c9958",
+  "east": "c0f88acf8cfaf12606a382981766d52701d6baf56d8a03ae9e6a6e5c3c80ad56",
+  "north": "7b049a3c3395e25fdcda669586d5edc70aebfca768d543f61342707213c46b5b",
+  "assembled_1": "9aabdd8bd7cda5edf5038d7b9d8e276f3194a9d25d4f8ffeda6b78ae622219bb"
+ }
+}

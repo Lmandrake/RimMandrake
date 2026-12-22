@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Undersuits_onderonhat_hat",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Undersuits_onderonhat_hat_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Undersuits_onderonhat_hat.json",
+ "pictures": {
+  "east.png": "dd548ce517eba42c3d528fe060962984b4ae1a044e203fcace885c4940970cc9",
+  "north.png": "1f2238e3b1d702178aab150482cce6a63344640c858315f3788cc2aade34ed8e",
+  "south.png": "b0007edc027b06eb33f6435532872fe0d86ab0c5781a12dcaf160005c7cf24a3"
+ }
+}

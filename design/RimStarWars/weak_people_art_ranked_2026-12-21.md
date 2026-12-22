@@ -5,7 +5,7 @@ clothing tags that can put the thing on screen), used to order the work, not a s
 references and the beast art: every head and droid was a flat shape with a thick black outline, the worst class; clothing was outlined and flat; weapons
 were outlined but readable. So heads come first, then droids, then clothing, then weapons; inside a class, the most met first.
 
-State read 2026-12-22 07:11 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
+State read 2026-12-22 07:34 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
 
 ## The ten worst at the start
 
@@ -18,8 +18,8 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 |---|---|---|---|---|---|---|---|
 | heads | 61 | 61 | 0 | 0 | 0 | 0 | 0 |
 | droids | 47 | 39 | 0 | 0 | 0 | 8 | 0 |
-| worn | 149 | 136 | 0 | 10 | 0 | 3 | 0 |
-| weapons | 170 | 159 | 4 | 2 | 1 | 4 | 0 |
+| worn | 149 | 146 | 0 | 0 | 0 | 3 | 0 |
+| weapons | 170 | 166 | 0 | 0 | 0 | 4 | 0 |
 
 ## Heads
 
@@ -202,7 +202,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | Civic Security Helmet (`Republic_trooper_TSF_Helmet`) | ours |
 | 0.0 | Czerka employee uniform (`Undersuits_czerka`) | ours |
 | 0.0 | Czerka laborer worksuit (`Undersuits_worker_czerka`) | ours |
-| 0.0 | Czerka officer uniform (`Undersuits_czerkaofficer`) | round 2 drawn, being judged |
+| 0.0 | Czerka officer uniform (`Undersuits_czerkaofficer`) | ours |
 | 0.0 | Darth Malak's Armored Cape (`CharacterOutfits_Immortalus_SithLords_Capes_Malak`) | kept old by ruling |
 | 0.0 | Darth Malak's Armored Tunic (`CharacterOutfits_Immortalus_SithLords_Malak`) | ours |
 | 0.0 | Darth Malgus' breath mask (`CharacterOutfits_Immortalus_SithLords_Malgus_Mask`) | ours |
@@ -236,12 +236,12 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | Sith Assassin tunic (`Sith_assassin`) | ours |
 | 0.0 | Sith Commando Armor (`Sith_commando_dulled`) | ours |
 | 0.0 | Sith Commando Armor (polished) (`Sith_commando`) | ours |
-| 0.0 | Sith Commando Helmet (`Sith_commando_dulled_Helmet`) | round 3 drawn, being judged |
+| 0.0 | Sith Commando Helmet (`Sith_commando_dulled_Helmet`) | ours |
 | 0.0 | Sith Commando Helmet (polished) (`Sith_commando_Helmet`) | ours |
 | 0.0 | Sith Marauder armor (`Sith_marauder_bandon`) | ours |
 | 0.0 | Sith Marauder armor (polished) (`Sith_marauder`) | ours |
 | 0.0 | Sith Marauder neck guard (polished) (`Sith_marauder_neck`) | ours |
-| 0.0 | Sith Officer cap (`Sith_uniform_hat`) | round 3 drawn, being judged |
+| 0.0 | Sith Officer cap (`Sith_uniform_hat`) | ours |
 | 0.0 | Sith Officer uniform (`Sith_uniform`) | ours |
 | 0.0 | Sith Trooper Armor (`Sith_trooper_dulled`) | ours |
 | 0.0 | Sith Trooper Armor (polished) (`Sith_trooper`) | ours |
@@ -262,24 +262,24 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | backpack, heavy (`pack_backpack_big`) | ours |
 | 0.0 | backpack, light (`pack_backpack_small`) | ours |
 | 0.0 | backpack, recon (`pack_bedrollbackpack`) | ours |
-| 0.0 | clothing, cosmopolitan (`Undersuits_cosmopolitan`) | round 2 drawn, being judged |
-| 0.0 | clothing, fatigues (`Undersuits_rebel_camo2`) | round 2 drawn, being judged |
+| 0.0 | clothing, cosmopolitan (`Undersuits_cosmopolitan`) | ours |
+| 0.0 | clothing, fatigues (`Undersuits_rebel_camo2`) | ours |
 | 0.0 | clothing, fatigues (`Undersuits_rebel_camo`) | ours |
 | 0.0 | clothing, light (`Undersuits_light`) | ours |
 | 0.0 | clothing, plain (`Undersuits_civilian`) | ours |
 | 0.0 | clothing, plain (`Undersuits_rebel`) | ours |
-| 0.0 | clothing, trendy (`Undersuits_trendy`) | round 2 drawn, being judged |
+| 0.0 | clothing, trendy (`Undersuits_trendy`) | ours |
 | 0.0 | combat suit (`CombatSuit`) | ours |
 | 0.0 | engineer's cap (`RebelEngineer_hat`) | ours |
 | 0.0 | flak hat (`Rebel_PaoHat`) | ours |
 | 0.0 | flak hat, goggles (`Rebel_PaoHat_PaoHat_Goggles`) | ours |
 | 0.0 | flight suit compressor (`RebelPilot`) | ours |
 | 0.0 | flight vest (`FlightVest`) | ours |
-| 0.0 | headwrap, masked (`headwrap_maskedheadwrap`) | round 2 drawn, being judged |
-| 0.0 | headwrap, open (`headwrap_openheadwrap`) | round 1 drawn, being judged |
+| 0.0 | headwrap, masked (`headwrap_maskedheadwrap`) | ours |
+| 0.0 | headwrap, open (`headwrap_openheadwrap`) | ours |
 | 0.0 | jacket, scoundrel's (`Accessories_jacket_smuggler`) | ours |
 | 0.0 | jetpack, heavy (`pack_jetpack_heavy`) | ours |
-| 0.0 | masked cap (`Undersuits_onderonhat_hat`) | round 2 drawn, being judged |
+| 0.0 | masked cap (`Undersuits_onderonhat_hat`) | ours |
 | 0.0 | overcoat, Exchange agent's (`Robes_trenchcoat`) | ours |
 | 0.0 | robes, armored (`Robes_gand`) | ours |
 | 0.0 | suspenders, engineer's (`Accessories_suspenders_engi`) | ours |
@@ -288,7 +288,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | throwing knife bandolier (`Accessories_bandolier_knife`) | kept old by ruling |
 | 0.0 | traveler's bag (`Accessories_bandolier_traveler`) | ours |
 | 0.0 | uniform cap (`GenericMilitaryFatigues_hat`) | ours |
-| 0.0 | uniform cap (`Sith_uniform_ensign_hat`) | round 3 drawn, being judged |
+| 0.0 | uniform cap (`Sith_uniform_ensign_hat`) | ours |
 | 0.0 | uniform, fatigues (`GenericMilitaryFatigues`) | ours |
 | 0.0 | vest, trendy (`Accessories_vest_mission`) | ours |
 | 0.0 | worker's helmet (`ImperialWorker_helmet`) | ours |
@@ -426,14 +426,14 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | DC-15x Sniper Rifle (`jdsa_DC_15x_Sniper_Rifle`) | ours |
 | 0.0 | DC-17 Blaster Pistol (`jdsa_DC_17_Blaster_Pistol`) | ours |
 | 0.0 | DC-17M Blaster Rifle (`jdsa_DC_17M_Blaster`) | ours |
-| 0.0 | DC-17S Blaster Pistol (`jdsa_DC_17S_Blaster_Pistol`) | round 3 queued |
+| 0.0 | DC-17S Blaster Pistol (`jdsa_DC_17S_Blaster_Pistol`) | ours |
 | 0.0 | E-5C Blaster Rifle (`jdsa_E_5C_Blaster_Rifle`) | ours |
 | 0.0 | E-60R Missile Launcher (`jdsa_E_60R_Missile_Launcher`) | kept old by ruling |
 | 0.0 | ECD Grenade (`jdsa_ECD_Grenade`) | ours |
-| 0.0 | EE-3 Carbine Rifle (`jdsa_EE_3_Carbine_Rifle`) | round 3 queued |
+| 0.0 | EE-3 Carbine Rifle (`jdsa_EE_3_Carbine_Rifle`) | ours |
 | 0.0 | Echani Vibroblade (`vibroblade_echani`) | ours |
 | 0.0 | Exchange Poison Blade (`vibrosword_exchange`) | ours |
-| 0.0 | Gand Shockstaff (`shockstaff_gand`) | round 2 queued |
+| 0.0 | Gand Shockstaff (`shockstaff_gand`) | ours |
 | 0.0 | Gand Silencer (`stunbaton_gand`) | ours |
 | 0.0 | Geonosian Electrostaff (`shockstaff_geonosian`) | ours |
 | 0.0 | Jawa Ion Striker (`kotorholdout_jawa`) | ours |
@@ -443,7 +443,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | M-56 Heavy Blaster Cannon (`jdsa_M_56_Heavy_Blaster_Cannon`) | ours |
 | 0.0 | M60 (`jdsa_eWeb`) | ours |
 | 0.0 | Mandalorian Ripper (`kotordispistol_ripper`) | ours |
-| 0.0 | Mercenary Bowcaster (`kotorbowcaster_chuundar`) | round 2 drawn, being judged |
+| 0.0 | Mercenary Bowcaster (`kotorbowcaster_chuundar`) | ours |
 | 0.0 | Mission's Vibroblade (`vibroblade_vao`) | ours |
 | 0.0 | Rakatan Battle Wand (`stunbaton_rakatan`) | ours |
 | 0.0 | Sanasiki's Blade (`vibroblade_sanasiki`) | ours |
@@ -459,14 +459,14 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | Vibroblade (`jdsa_Vibroblade`) | ours |
 | 0.0 | Vibrosword (`jdsa_Vibrosword`) | ours |
 | 0.0 | Westar-33 Blaster Pistol (`jdsa_Westar_33_Blaster_Pistol`) | ours |
-| 0.0 | Westar-34 Blaster Pistol (`jdsa_Westar_34_Blaster_Pistol`) | round 2 drawn, being judged |
+| 0.0 | Westar-34 Blaster Pistol (`jdsa_Westar_34_Blaster_Pistol`) | ours |
 | 0.0 | Westar-35 Blaster Pistol (`jdsa_Westar_35_Pistol`) | ours |
 | 0.0 | Westar-44 Heavy Blaster Pistol (`jdsa_Westar_44_Heavy_Blaster_Pistol`) | ours |
 | 0.0 | Westar-M5 Blaster Rifle (`jdsa_Westar_M5_Blaster`) | ours |
 | 0.0 | Yusanis' Brand (`vibrodoubleblade_yusanis`) | ours |
 | 0.0 | Z6 Rotary Blaster Cannon (`jdsa_Z6_Rotary_Blaster_Cannon`) | ours |
-| 0.0 | paralysis needler (`droidweapon_dartstun`) | round 3 sent back |
-| 0.0 | toxic needler (`droidweapon_darttox`) | round 3 queued |
+| 0.0 | paralysis needler (`droidweapon_dartstun`) | ours |
+| 0.0 | toxic needler (`droidweapon_darttox`) | ours |
 
 ## Borrowed people art that no driver draws yet
 
@@ -474,17 +474,12 @@ Icons, implants, furniture and effects; the feeder names them on every tick (`un
 
 | pictures | where |
 |---|---|
-| 54 | `Armoury/Items/Bionics` |
 | 53 | `Armoury/Weapons/Projectiles` |
 | 48 | `Droidworks/OuterRim/Building/DroidBay` |
-| 34 | `Armoury/Items` |
-| 27 | `Droidworks/Items/droidtech` |
-| 26 | `Droidworks/KotOR/UI` |
 | 24 | `Armoury/Buildings/Doors` |
 | 24 | `Armoury/Items/Upgrades/Ranged` |
-| 23 | `Armoury/Items/Upgrades/Lightsaber` |
 | 22 | `Armoury/UI` |
-| 21 | `Droidworks/Items/droidarmor` |
+| 18 | `Droidworks/KotOR/UI` |
 | 16 | `Armoury/Buildings/Walls` |
 | 16 | `Armoury/SWApparel/LightBattleArmor/bronzium` |
 | 15 | `Armoury/Items/Upgrades/Armor` |
@@ -493,85 +488,52 @@ Icons, implants, furniture and effects; the feeder names them on every tick (`un
 | 12 | `Armoury/recreation/holo_entertainment` |
 | 11 | `Armoury/Buildings/Floors` |
 | 11 | `Armoury/ResourceSys_Rhydonium` |
-| 11 | `Armoury/SWApparel/Headbands` |
-| 10 | `Droidworks/OuterRim/Items` |
+| 9 | `Armoury/Items/Bionics` |
 | 9 | `Armoury/Weapons/Projectiles/Grenades` |
-| 8 | `Armoury/Items/droidweapon` |
 | 8 | `Armoury/Things/Projectile` |
 | 7 | `Armoury/Buildings/DecorativeTerminals` |
-| 7 | `Armoury/SWApparel/Jetpacks` |
-| 7 | `Armoury/Weapons/GrenadeBelts` |
 | 7 | `Droidworks/OuterRim/Items/DroidProgram` |
 | 6 | `Armoury/Buildings/Crystal_Formations/colored` |
-| 6 | `Armoury/Items/Credits` |
+| 6 | `Armoury/Items/droidweapon` |
 | 6 | `Armoury/SWApparel/CharacterOutfits/Immortalus_SithLords/Malak` |
 | 6 | `Droidworks/KotOR/Droid/gonk` |
 | 6 | `Droidworks/OuterRim/Droid/Blank/Head` |
 | 6 | `StarWarsRaces/Things/Pawn/Humanlike/Heads` |
 | 5 | `Armoury/ResourceSys_Rhydonium/NewRhydoniumReactor` |
+| 5 | `Armoury/SWApparel/Jetpacks` |
 | 4 | `Armoury/` |
 | 4 | `Armoury/Buildings/Czerkatech_DrugsBench` |
 | 4 | `Armoury/Buildings/Floors/SecretFloorPanels` |
 | 4 | `Armoury/Buildings/Workbench` |
 | 4 | `Armoury/Buildings/gonk` |
 | 4 | `Armoury/ResourceSys_Rhydonium/Fuel_Refinery` |
-| 4 | `Armoury/raw_resources` |
 | 4 | `Armoury/recreation/instruments` |
 | 4 | `JawaRules/SWApparel/Robes/jawa` |
 | 4 | `StarWarsRaces/Things/Pawn/Humanlike/Eyes` |
 | 3 | `Armoury/Buildings/shipchunk_blank` |
 | 3 | `Armoury/Furniture/Sovereign_ImperialDecor/Banner` |
 | 3 | `Armoury/Furniture/Sovereign_ImperialDecor/Carpet` |
-| 3 | `Armoury/Items/Armorweave` |
-| 3 | `Armoury/Items/Consumables/Deathsticks` |
-| 3 | `Armoury/Items/Consumables/Medpacs/medpac` |
-| 3 | `Armoury/Items/Consumables/Medpacs/medpac_adv` |
-| 3 | `Armoury/Items/Consumables/Medpacs/medpac_antidote` |
-| 3 | `Armoury/Items/Consumables/Medpacs/medpac_life` |
-| 3 | `Armoury/Items/Consumables/Stimulants/hyperstim_blue` |
-| 3 | `Armoury/Items/Consumables/Stimulants/hyperstim_green` |
-| 3 | `Armoury/Items/Consumables/Stimulants/hyperstim_red` |
-| 3 | `Armoury/Items/Consumables/Stimulants/hyperstim_yellow` |
-| 3 | `Armoury/Items/Consumables/Stimulants/stim_blue` |
-| 3 | `Armoury/Items/Consumables/Stimulants/stim_echani` |
-| 3 | `Armoury/Items/Consumables/Stimulants/stim_green` |
-| 3 | `Armoury/Items/Consumables/Stimulants/stim_red` |
-| 3 | `Armoury/Items/Consumables/Stimulants/stim_yellow` |
-| 3 | `Armoury/Items/Consumables/Water` |
-| 3 | `Armoury/Items/Medkits` |
-| 3 | `Armoury/Items/Rockets/rocket_buster` |
-| 3 | `Armoury/Items/Rockets/rocket_ex` |
-| 3 | `Armoury/Items/Rockets/rocket_ion` |
-| 3 | `Armoury/Items/Rockets/rocket_plasma` |
 | 3 | `Armoury/OPArchotechTurret` |
 | 3 | `Armoury/Projectiles/kolto` |
-| 3 | `Armoury/ResourceSys_Kolto/kolto` |
-| 3 | `Armoury/ResourceSys_Plasma/Tibanna` |
-| 3 | `Armoury/ResourceSys_Rhydonium/RawRhydonium` |
-| 3 | `Armoury/ResourceSys_Rhydonium/RhydoniumFuel` |
 | 3 | `Armoury/SWApparel/CharacterOutfits/Immortalus_SithLords/Traya` |
 | 3 | `Armoury/SWApparel/CharacterOutfits/Juhani` |
 | 3 | `Armoury/Things/Building/Linked` |
-| 3 | `Armoury/raw_resources/Sovereign_spice` |
-| 3 | `Armoury/raw_resources/plasteel_blank` |
 | 3 | `Armoury/raw_resources/slag_blank` |
-| 3 | `Armoury/raw_resources/stygium` |
-| 3 | `Armoury/raw_resources/uranium_blank` |
-| 3 | `Droidworks/OuterRim/Items/DroidParts` |
 | 3 | `Droidworks/OuterRim/Items/DroidRepairKit` |
-| 3 | `Droidworks/OuterRim/Items/RestraintBolt` |
 | 3 | `StarWarsRaces/Things/UI` |
 | 2 | `Armoury/BiomeTerrain` |
 | 2 | `Armoury/Buildings/MoistureVaporators` |
 | 2 | `Armoury/Filth/kolto` |
 | 2 | `Armoury/Gravships/Dynamic` |
 | 2 | `Armoury/Gravships/KT400` |
+| 2 | `Armoury/Items` |
 | 2 | `Armoury/ResourceSys_Kolto` |
-| 2 | `Armoury/ResourceSys_Plasma/BlasterPack` |
 | 2 | `Armoury/Things/Building/CrystalFormation` |
 | 2 | `Armoury/Things/Building/Security/eWeb` |
+| 2 | `Armoury/raw_resources` |
 | 2 | `Armoury/recreation` |
 | 2 | `Droidworks/JDS/Things` |
+| 2 | `Droidworks/OuterRim/Items` |
 | 2 | `Droidworks/OuterRim/UI/Cultures` |
 | 1 | `Armoury/Buildings` |
 | 1 | `Armoury/Furniture/Sovereign_ImperialDecor/Light` |

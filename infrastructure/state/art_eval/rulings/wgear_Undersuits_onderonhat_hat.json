@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Undersuits_onderonhat_hat",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"It reads as a military masked cap at RimWorld size, with a full crown and solid rear coverage despite the imperfect side mask hem.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3906626
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_headwrap_openheadwrap",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'DESC_MISS']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "3bd5af0ee55d83f5892e266a09d712d1d789b06255def8a16c0476e95c0551fc",
+  "east.png": "00704ff4cbd341ab787ae5da7fb3619402c1961c9cc8a80b8d087672ca97b77a",
+  "north.png": "4be776c924c6f9fc9b2dc8dbe6fe8a3960cdbd8f57ff842f7899749af35ddf11",
+  "assembled_1.png": "359010753d93e3a37236363f292678579f7298f761d61245b82c4e10441faedf",
+  "facings.png": "925fb8bf0338f4f5af87e9091a9cc226da359c376ec352d95a2219b75c3d413d"
+ },
+ "source_sha256": {
+  "south": "3bd5af0ee55d83f5892e266a09d712d1d789b06255def8a16c0476e95c0551fc",
+  "east": "00704ff4cbd341ab787ae5da7fb3619402c1961c9cc8a80b8d087672ca97b77a",
+  "north": "4be776c924c6f9fc9b2dc8dbe6fe8a3960cdbd8f57ff842f7899749af35ddf11",
+  "assembled_1": "359010753d93e3a37236363f292678579f7298f761d61245b82c4e10441faedf"
+ }
+}

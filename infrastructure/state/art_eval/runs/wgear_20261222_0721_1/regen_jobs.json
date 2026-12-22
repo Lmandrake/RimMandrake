@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Undersuits_onderonhat_hat_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_onderonhat_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a dark officer's cap with a small diamond badge, and a cloth mask covering the nose and mouth, worn below the eyes. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. Only the cap and the cloth are painted; everything around them is empty transparent background, and the game draws the wearer underneath.\n\nFront view, eyes toward the viewer: the cap with its diamond badge and visor, and the mask below. The eye area is a clear, transparent open band between the visor and the mask's smooth upper edge. The mask is solid, opaque cloth below that edge.\n\nSide view, seen in profile: the mask is one unbroken, solid piece of cloth. Its smooth upper edge runs in a single line from the ear, below the eye, to the bridge of the nose, and the cloth is fully opaque everywhere beneath that edge. The whole eye area sits in one clear open band between the visor above and the mask's upper edge below.\n\nRear view, seen from behind: the back of the cap, with the mask's cloth wrapped flat and smooth around the back of the head and tied in a small knot at the nape. The cloth rises to meet and tuck under the cap band, so the whole back is one continuous opaque surface from cap crown to nape.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and seams, simplified detail that reads at small size, soft painted edges where value contrast carries the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEARER_UNCOVERED, F_NORTH_FACE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0721_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Undersuits/onderonhat/hat"
+ }
+]

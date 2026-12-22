@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.41041079999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 28.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_czerkaofficer",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'STYLE_OFF']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f37b37f89f0f27f7730792e6d1e21b9f36693038d55ec06e957d88a6571f61d6",
+  "east.png": "068620d6684d4695a406d404c6aecabebd0fd33fb24fe7af5c85d7f48740de0e",
+  "north.png": "cc2499042ce78d4c25a9299772a2169afcbf9a43d71b5fd8ee2af5fe0202f1e8",
+  "assembled_1.png": "d015728fba9ce9420ddb194ab2d03e54fbe6edea4c6be7cafd7c86e31b1d0279",
+  "facings.png": "b7ca283d3f7049c04a05255624d36d07daefcde2bb9ec184f7d3b7f8f4fa499f"
+ },
+ "source_sha256": {
+  "south": "f37b37f89f0f27f7730792e6d1e21b9f36693038d55ec06e957d88a6571f61d6",
+  "east": "068620d6684d4695a406d404c6aecabebd0fd33fb24fe7af5c85d7f48740de0e",
+  "north": "cc2499042ce78d4c25a9299772a2169afcbf9a43d71b5fd8ee2af5fe0202f1e8",
+  "assembled_1": "d015728fba9ce9420ddb194ab2d03e54fbe6edea4c6be7cafd7c86e31b1d0279"
+ }
+}

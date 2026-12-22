@@ -1,0 +1,9 @@
+{
+ "subject": "weap_droidweapon_darttox",
+ "decision": "RULED",
+ "artpipe_job": "weap_droidweapon_darttox_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/weap_droidweapon_darttox.json",
+ "pictures": {
+  "single.png": "1501fe976b50f71206f377fc08ef8389d09eff7ac5a004ef519a389a1ea3d938"
+ }
+}

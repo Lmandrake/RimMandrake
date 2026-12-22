@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Undersuits_onderonhat_hat_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_onderonhat_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a dark officer's cap design with a small diamond badge, and a cloth mask over the nose and mouth, open at the eyes. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. Only the cap, the badge and the cloth mask are painted. Everything else is empty transparent background, including the whole opening for the eyes, because the game draws the wearer underneath. In the side view, seen in profile, the back of the crown is full, high and rounded, so the cap generously encloses the whole top and back of the skull. In the same side view, the mask is one whole piece of cloth that fully covers the nose, mouth, cheek and chin. Its top edge is one continuous, smooth, gently curved and crisply painted cloth hem that runs from the ear, passes just below the eye and ends over the bridge of the nose. Between the cap's brim and this hem is a wide, clean, empty transparent band, open toward the front, where the wearer's whole eye shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, FOOTPRINT, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0700_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Undersuits/onderonhat/hat"
+ }
+]

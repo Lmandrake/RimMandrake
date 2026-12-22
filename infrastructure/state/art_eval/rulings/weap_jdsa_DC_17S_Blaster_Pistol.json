@@ -1,0 +1,6 @@
+{
+ "subject": "weap_jdsa_DC_17S_Blaster_Pistol",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"It reads clearly as a DC-17S at RimWorld size, with a smooth dark receiver, slim level barrel, low rear sight and raked grip, improving substantially on the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

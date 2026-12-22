@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_Stimulants_stim_blue_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Stimulants_stim_blue",
+  "prompt": "A RimWorld item icon: a Star Wars adrenal stimulant injector with three parts in a row: a slim metal needle barrel, a short coloured cylinder of serum and a three-pronged grip end, finished in steel blue and near-white. The injector lies diagonally, with the needle tip at the lower left and the grip end at the upper right. The grip end is a three-pronged claw: exactly three thick curved prongs spread evenly from one round hub, the first curving up and to the left, the second curving down and to the right, and the third curving forward toward the viewer between them. The grip end is turned three-quarters toward the viewer, so all three prongs and all three rounded tips show separately, with clear transparent gaps between them. The prongs are large and chunky, so that the count of three reads at small size. The object alone as it lies on the ground, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0730_1",
+  "module": "pile",
+  "target_texpath": "Items/Consumables/Stimulants/stim_blue/stim_blue_a"
+ }
+]

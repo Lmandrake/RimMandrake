@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4014336
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 19.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_trendy",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'WEARER_UNCOVERED', 'STYLE_OFF']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "6154a5e8ea60edcc6b429eb89f02ad83a58fdfc8ae67eea0ae7fe8cba92afd5e",
+  "east.png": "7dbc49d1c00464f76263bc5532cb29539470e6b86e2e0467b8956519d7f83fe9",
+  "north.png": "7d609d8b76fdf544bb3e0ce131bdbee28b58269cc142183a321622dc7974732d",
+  "assembled_1.png": "103e435c01808705ab4de5b47dd22367bb341fef44a78319366f576d48eb5656",
+  "facings.png": "f171956ac83fb5b1fc6cd4c953501be8c60078e8cd008ba98f4e21d49808f093"
+ },
+ "source_sha256": {
+  "south": "6154a5e8ea60edcc6b429eb89f02ad83a58fdfc8ae67eea0ae7fe8cba92afd5e",
+  "east": "7dbc49d1c00464f76263bc5532cb29539470e6b86e2e0467b8956519d7f83fe9",
+  "north": "7d609d8b76fdf544bb3e0ce131bdbee28b58269cc142183a321622dc7974732d",
+  "assembled_1": "103e435c01808705ab4de5b47dd22367bb341fef44a78319366f576d48eb5656"
+ }
+}

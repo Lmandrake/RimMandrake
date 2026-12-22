@@ -1,0 +1,6 @@
+{
+ "subject": "weap_droidweapon_dartstun",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Its ringed rear mount, shallow cranked dark tube, and cyan firing lip at the extreme right clearly read as an arm-mounted dart launcher and improve on the old art despite the slight axis offset.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

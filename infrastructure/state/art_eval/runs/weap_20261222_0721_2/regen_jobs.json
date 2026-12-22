@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_jdsa_DC_17S_Blaster_Pistol_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_jdsa_DC_17S_Blaster_Pistol",
+  "prompt": "A RimWorld weapon sprite: a DC-17S clone trooper blaster pistol with a smooth black receiver, a long slim barrel, a low rear sight and a raked grip, finished in dark gunmetal. The whole weapon alone, in a flat, straight-on side view, with the muzzle pointing straight to the right and the grip at the left. The pistol is aimed dead ahead and lies exactly level: the top edge of the receiver and the barrel run perfectly horizontal, parallel to the bottom edge of the canvas. The barrel's centre axis stays at one constant height from the receiver to the muzzle, so the muzzle tip sits exactly as high as the rear of the barrel. The grip angles down and back from under the receiver and is the one slanted part of the weapon. Take the design, colours and painting style from the reference image, and turn the whole pistol so that its barrel is perfectly horizontal. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: realistic, broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEAPON_AIM, WEAPON_AIM; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0721_2",
+  "module": "ranged",
+  "target_texpath": "Things/Weapons/DC-17S_Blaster_Pistol"
+ }
+]

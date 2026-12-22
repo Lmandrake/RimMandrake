@@ -1,0 +1,6 @@
+{
+ "subject": "weap_droidweapon_darttox",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"Its substantial ring mount, angular cranked tube, and square green muzzle port read clearly as a droid dart launcher at RimWorld size and improve on the old art despite the slight vertical offset.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

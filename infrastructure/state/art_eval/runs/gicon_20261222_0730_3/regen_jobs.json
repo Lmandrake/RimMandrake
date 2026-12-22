@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_UI_Icon_T3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_UI_Icon_T3",
+  "prompt": "A RimWorld item icon: the severed head of a droid, an original machine design, salvaged, with torn wires at the neck. The head is a low, wide, flat disc, shaped like a thick saucer or a squat round tin, about three times as wide as it is tall. Its top is broad and nearly flat, and its side wall is a short upright band. It is seen from the front and slightly above, so the flat top reads as a wide shallow ellipse with the short side wall below it. One round blue glass lens is set in the front of the side wall. A few small, stubby sensors stick out from the rim and the top. A ragged bundle of torn wires and a broken neck socket spill out from underneath the lower edge. The whole shell is bare, worn grey steel with dark gunmetal panels and trim, in muted neutral metal tones, and the lens glass is the one spot of blue. The mid-grey steel top contrasts clearly with the dark gunmetal side wall and trim. The object alone as it lies on the ground, filling most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0730_3",
+  "module": "single",
+  "target_texpath": "KotOR/UI/Icon_T3"
+ }
+]

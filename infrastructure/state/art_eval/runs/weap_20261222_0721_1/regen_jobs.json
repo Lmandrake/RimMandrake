@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_weap_droidweapon_darttox_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "weap_droidweapon_darttox",
+  "prompt": "A RimWorld weapon sprite: a droid's arm-mounted dart launcher, a cranked dark metal tube with a ringed mount at the rear and a square lit dart port at the muzzle, finished in dark gunmetal and grey steel. The whole weapon alone, seen exactly from its side, with the ring mount at the left and the square muzzle block facing the right edge of the canvas. The launcher is held perfectly level and aimed straight to the right: the centre of the ring mount and the centre of the muzzle block sit at the same height, on one horizontal centreline, and the long front barrel runs parallel to the bottom edge of the picture. The tube is visibly cranked, like a crank handle: just ahead of the ring mount it angles sharply down, runs a short level stretch, then angles sharply back up into the long level barrel. This bold angular dip is the main feature of the silhouette, deep enough to read clearly at small size, with thick, sturdy tubing through every bend. The barrel ends in a chunky square muzzle block with a brightly lit square dart port. It fills most of the width of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: WEAPON_AIM, DESC_MISS, WEAPON_AIM, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "weap_20261222_0721_1",
+  "module": "ranged",
+  "target_texpath": "Items/droidweapon/droidweapon_darttox"
+ }
+]

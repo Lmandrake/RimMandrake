@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_Lightsaber_crystal_1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Lightsaber_crystal_1",
+  "prompt": "A RimWorld item icon: a lightsaber focusing crystal, one long faceted shard with a pointed tip, made of clear, colourless, translucent crystal like cut glass, in pale neutral greys with bright faces and darker edges. The crystal is see-through: the far facet edges on the back of the shard show faintly through the front faces as soft-edged grey shapes inside the body, offset from the front facets, giving clear depth. The broad central faces are smooth, clean and glassy, each an even grey with a gentle gradient from light to mid-dark, so the inside looks clear and deep. A few small, sharp, near-white glints sit inside the body, and crisp narrow highlights run along the front facet ridges. The shard itself is fully painted and solid to the eye, its clearness shown through these painted values. The object alone as it lies on the ground, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad, smooth, glossy painted value planes with soft visible brushstrokes, polished crystal with clean facets, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left. Painted only in neutral greys from near-white to dark: the game multiplies its colour in.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0730_2",
+  "module": "single",
+  "target_texpath": "Items/Upgrades/Lightsaber/crystal_1"
+ }
+]

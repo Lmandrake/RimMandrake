@@ -1,0 +1,9 @@
+{
+ "subject": "weap_jdsa_DC_17S_Blaster_Pistol",
+ "decision": "RULED",
+ "artpipe_job": "weap_jdsa_DC_17S_Blaster_Pistol_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/weap_jdsa_DC_17S_Blaster_Pistol.json",
+ "pictures": {
+  "single.png": "80f64bf48f9f29ec8881f3cdabc16a10216dd90db6d90b7818d106175e62e869"
+ }
+}
