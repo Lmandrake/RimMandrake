@@ -1,0 +1,2 @@
+Any code edit in coverage_judge.py moves the coverage brief's hash, not only the listed text symbols: brief_text.reached_lines from RULES_TEXT..MODEL reaches 1844 lines of the file (settle_look included, measured 2026-12-21 at c41a8fd44597). Check RC.stale(CJ.CONTRACT_FAMILY) before and after such an edit; put look/charge policy in control.py where a fix can live outside the brief.
+home: infrastructure/state/facts/tool_traps.md
