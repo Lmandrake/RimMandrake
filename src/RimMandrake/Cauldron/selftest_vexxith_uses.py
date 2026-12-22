@@ -173,9 +173,11 @@ def suit():
 
 def settings():
     mod = text(HERE, "Source/RM_CauldronMod.cs")
+    expose, _, window = mod.partition("void DoWindowContents(")
     for f in ("acidAirEnabled", "acidAirHullEnabled", "acidAirFactor", "vexxithGearEnabled"):
-        drawn = "ref %s" % f in mod or "list.Slider(%s" % f in mod
-        check("\"%s\"" % f in mod and drawn, "setting %s saved and drawn" % f)
+        saved = re.search(r'Scribe_Values\.Look\(\s*ref\s+%s\s*,\s*"%s"' % (f, f), expose) is not None
+        drawn = "ref %s" % f in window or "list.Slider(%s" % f in window
+        check(saved and drawn, "setting %s saved and drawn" % f)
     gate = text(HERE, "Source/RM_AcidAir.cs")
     for n in ("RM_VentGasTapLined", "RM_HullLinerRig", "RM_Make_Barrel_Vexxith", "Make_RM_VexxithSuit"):
         check('"%s"' % n in gate, "gear gate covers %s" % n)
