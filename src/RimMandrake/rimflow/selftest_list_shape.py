@@ -377,7 +377,18 @@ def t_an_owed_ticket_is_never_due():
         % (LS().facts(x) if x else None))
     import work_bundle as WB
     chk(lambda: x is not None and not WB.is_old(x), "an owed ticket is never an old ticket of an onboarding run")
+    failing = "RIMMANDRAKE_TEST_SHAPE_OWED_TICKET_WITH_A_FAILING_CHECK"
+    page("sh/owed.md", "nothing yet\n")
+    rc, out = cli("file", failing, "--for", "BENCH", "--kind", "owed", "--effect", "path-has:sh/owed.md::NEVER",
+                  "--title", "t " + failing, "--why", "selftest")
+    chk(lambda: rc == 0, "file the owed ticket with a failing check: %s" % out[-300:])
     g = gather({"items": {}})
+    g["pool"] = None    # this machine's clone pool is not this test's: the lane's row is what is read
+    rows, launches = LD().decide(dict(CFG, max_live=99), {"items": {}}, g, NOW)
+    r = {row["item"]: row for row in rows}.get(failing) or {}
+    chk(lambda: r.get("decision") == "owed" and failing not in launches,
+        "the lane reads an owed ticket with a failing check as owed and launches nothing (%s: %s)"
+        % (r.get("decision"), r.get("why")))
     d = (g["items"] or {}).get(iid) or {}
     chk(lambda: not d.get("shape_due"), "gather: the owed ticket is not due (%s)" % d.get("shape_why"))
     ob = g.get("onboard") or {}
@@ -403,7 +414,13 @@ def t_his_own_job_is_never_the_lanes():
     for iid, needs in ids.items():
         rc, out = cli("file", iid, "--for", "OWNER", "--needs", needs, "--title", "t " + iid, "--why", "selftest")
         chk(lambda rc=rc, out=out: rc == 0, "file %s: %s" % (needs, out[-300:]))
+    checked = "RIMMANDRAKE_TEST_SHAPE_HIS_OWN_JOB_WITH_A_FAILING_CHECK"     # a ticket with no check gets no lane row
+    page("sh/his.md", "nothing yet\n")
+    rc, out = cli("file", checked, "--for", "OWNER", "--needs", "owner", "--effect", "path-has:sh/his.md::NEVER",
+                  "--title", "t " + checked, "--why", "selftest")
+    chk(lambda: rc == 0, "file his own job with a failing check: %s" % out[-300:])
     g = gather({"items": {}})
+    g["pool"] = None    # this machine's clone pool (its disk floor) is not this test's: a full pool launches nothing
     rows, launches = LD().decide(dict(CFG, max_live=99), {"items": {}}, g, time.time())
     by = {r["item"]: r for r in rows}
 
@@ -412,6 +429,8 @@ def t_his_own_job_is_never_the_lanes():
             iid in ((r.get("bundle") or {}).get("members") or []) for r in rows)
     own, work = ids
     chk(lambda: not worked(own), "the lane starts no run on his own job (%s)" % by.get(own))
+    chk(lambda: by.get(checked, {}).get("decision") == "owed" and not worked(checked),
+        "the lane reads his own job with a failing check as owed and starts no run on it (%s)" % by.get(checked))
     chk(lambda: worked(work), "control: the lane works a ticket for OWNER that needs offline (%s)" % by.get(work))
 
 
