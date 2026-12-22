@@ -1052,7 +1052,7 @@ def _named_storm_chain(weather, label):
                 _storm_site(t, box)
                 if _live(t) and not (WARN[weather] and UNLEASH[weather]):
                     _fail("source parse found no warning/unleashed message on %s" % weather)
-                _set(t, namedStormWarningFactor=0.25)           # 2500 -> 625 ticks of warning
+                _set(t, namedStormWarningFactor=1.6)            # 2500 -> 4000 ticks (> 3451 + 120 ToxicUtility.CheckInterval)
                 box["before"] = _messages(t)
                 _weather(t, weather)
 
@@ -1064,15 +1064,15 @@ def _named_storm_chain(weather, label):
                         _fail("no new warning message starting %r after the storm began" % WARN[weather])
 
             with _comp(t, "dose_is_held_during_the_warning", independent=True, toggle="namedStormPhasesEnabled"):
-                t.wait_ticks(420)                                # tick ~460, inside the 625-tick warning
+                _wait_dose(t, 3451 + 120)                        # tick ~3611: past one 3451-tick dose cadence, still inside the 4000-tick warning
                 if _live(t):
                     sev = _hed(t, box["c"], "ToxicBuildup")
                     if sev > 0:
-                        _fail("ToxicBuildup %.3f at tick ~460, inside the warning: IsHolding is not holding the storm "
-                              "layer's dose" % sev)
+                        _fail("ToxicBuildup %.3f at tick ~3611, inside the 4000-tick warning: IsHolding is not holding "
+                              "the storm layer's dose" % sev)
 
             with _comp(t, "unleashed_message_arrives", independent=True, toggle="namedStormPhasesEnabled"):
-                t.wait_ticks(200)                                # tick ~660, past 625
+                t.wait_ticks(450)                                # tick ~4061, past 4000
                 if _live(t):
                     blob = _messages(t)
                     if _msg_count(blob, UNLEASH[weather]) <= _msg_count(box["before"], UNLEASH[weather]):
@@ -1083,14 +1083,14 @@ def _named_storm_chain(weather, label):
                 if _live(t):
                     sev = _hed(t, box["c"], "ToxicBuildup")
                     if not sev > 0:
-                        _fail("no ToxicBuildup 1100 ticks into %s, 475 after the warning ended" % weather)
+                        _fail("no ToxicBuildup after one 3451-tick dose cadence following the warning end in %s" % weather)
         finally:
             _restore(t, ["namedStormWarningFactor"])
             _weather_reset(t)
             _teardown(t)
     chain.__doc__ = ("%s: a quiet warning phase (message), the storm layer's dose held until it ends, then the "
-                     "unleashed message and the dose (RM_MapComponent_StormPhases). Warning shortened to 25%% by "
-                     "namedStormWarningFactor, restored in finally." % weather)
+                     "unleashed message and the dose (RM_MapComponent_StormPhases). Warning set to 160%% (4000 ticks, "
+                     "past one 3451-tick toxic cadence) by namedStormWarningFactor, restored in finally." % weather)
     return chain
 
 
@@ -1105,7 +1105,9 @@ def named_storm_phases_off(t):
     try:
         with _comp(t, "site_ready_phases_off"):
             _storm_site(t, box)
-            _set(t, namedStormPhasesEnabled=False)
+            # Warning stretched to 4000 ticks so the 40 + 3571 = 3611 tick check finishes strictly inside the warning
+            # window: a broken IsHolding that ignored namedStormPhasesEnabled=false cannot expire before the read.
+            _set(t, namedStormPhasesEnabled=False, namedStormWarningFactor=1.6)
             box["before"] = _messages(t)
             _weather(t, PLASMA)
 
@@ -1121,10 +1123,10 @@ def named_storm_phases_off(t):
             if _live(t):
                 sev = _hed(t, box["c"], "ToxicBuildup")
                 if not sev > 0:
-                    _fail("no ToxicBuildup 460 ticks into the storm with namedStormPhasesEnabled=false: the warning "
-                          "hold is still holding the dose")
+                    _fail("no ToxicBuildup after one 3451-tick dose cadence (inside the 4000-tick warning window) "
+                          "with namedStormPhasesEnabled=false: the warning hold is still holding the dose")
     finally:
-        _restore(t, ["namedStormPhasesEnabled"])
+        _restore(t, ["namedStormPhasesEnabled", "namedStormWarningFactor"])
         _weather_reset(t)
         _teardown(t)
 

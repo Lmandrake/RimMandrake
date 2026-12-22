@@ -61,21 +61,23 @@ namespace RimMandrake.Wastes
         }
 
         // ---- the phase machine ------------------------------------------------------------------
-        public static bool IsHolding(bool enabled, bool hasWeather, PhaseState s, int weather)
+        public static bool IsHolding(bool wastesOn, bool phasesOn, bool hasWeather, PhaseState s, int weather)
         {
-            return enabled && hasWeather && weather == s.weather && !s.unleashed;
+            return wastesOn && phasesOn && hasWeather && weather == s.weather && !s.unleashed;
         }
 
         public static int WarningTicks(int extWarningTicks, float factor) { return RoundToInt(extWarningTicks * factor); }
         private static int RoundToInt(float f) { return (int)Math.Round(f); }
 
         // Start a storm's warning (or, for a weather with no phase script, end any phase).
-        public static PhaseEvent Begin(ref PhaseState s, int weather, bool hasExt, bool enabled, int warnTicks, int now)
+        // wastesOn = master switch (off disables warning and storm effects alike);
+        // phasesOn = warning-phase switch (off skips the warning/cues and strikes at once).
+        public static PhaseEvent Begin(ref PhaseState s, int weather, bool hasExt, bool wastesOn, bool phasesOn, int warnTicks, int now)
         {
             if (!hasExt) { return End(ref s); }
             s.weather = weather;
             s.startTick = now;
-            s.unleashed = !enabled || warnTicks <= 0;
+            s.unleashed = !wastesOn || !phasesOn || warnTicks <= 0;
             PhaseEvent e = PhaseEvent.Began;
             if (s.unleashed) e |= PhaseEvent.Unleash;
             return e;
@@ -88,7 +90,9 @@ namespace RimMandrake.Wastes
         }
 
         // One MapComponentTick. cur = current weather id (-1 none), curHasExt = it carries the phase script.
-        public static PhaseEvent Tick(ref PhaseState s, int cur, bool curHasExt, bool enabled, int warnTicks, int now, out float progress)
+        // wastesOn=false emits Disabled and skips both Warn and Storm; wastesOn=true with phasesOn=false
+        // skips the warning hold/cues (effective warning = 0) and runs Storm (EMP/lightning) immediately.
+        public static PhaseEvent Tick(ref PhaseState s, int cur, bool curHasExt, bool wastesOn, bool phasesOn, int warnTicks, int now, out float progress)
         {
             progress = 0f;
             PhaseEvent e = PhaseEvent.None;
@@ -97,11 +101,12 @@ namespace RimMandrake.Wastes
                 if (s.weather != -1) e = End(ref s);
                 return e;
             }
-            if (cur != s.weather) e |= Begin(ref s, cur, true, enabled, warnTicks, now);
-            if (!enabled) return e | PhaseEvent.Disabled;
+            if (cur != s.weather) e |= Begin(ref s, cur, true, wastesOn, phasesOn, warnTicks, now);
+            if (!wastesOn) return e | PhaseEvent.Disabled;
+            int effectiveWarn = phasesOn ? warnTicks : 0;
             if (!s.unleashed)
             {
-                if (now - s.startTick >= warnTicks)
+                if (now - s.startTick >= effectiveWarn)
                 {
                     s.unleashed = true;
                     e |= PhaseEvent.Unleash;
@@ -109,7 +114,7 @@ namespace RimMandrake.Wastes
                 else
                 {
                     e |= PhaseEvent.Warn;
-                    progress = (now - s.startTick) / (float)Math.Max(1, warnTicks);
+                    progress = (now - s.startTick) / (float)Math.Max(1, effectiveWarn);
                 }
             }
             if (s.unleashed) e |= PhaseEvent.Storm;

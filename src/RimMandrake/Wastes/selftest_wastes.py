@@ -63,9 +63,11 @@ def _inside(x, z, r):
 
 class WLGame(MockGame):
     SIZE = 150
+    TOXIC_INTERVAL = 3451          # RimWorld ToxicUtility.CheckInterval (RM_MapComponent_WastesStorms + RM_CompAmbientDose)
 
-    def __init__(self, brk=()):
+    def __init__(self, brk=(), start_ticks=0):
         MockGame.__init__(self, sizex=self.SIZE, sizez=self.SIZE)
+        self.ticks = int(start_ticks)
         self.brk = set(brk)
         self.set = dict(V.DEFAULTS)
         self.n = 0
@@ -158,7 +160,8 @@ class WLGame(MockGame):
         self.cur_weather = w
         self.storm = None
         if w == V.PLASMA:
-            self.storm = {"w": w, "start": self.ticks, "unleashed": not self.set["namedStormPhasesEnabled"]}
+            unleashed = (not self.set["namedStormPhasesEnabled"]) and ("hold_ignores_phases_off" not in self.brk)
+            self.storm = {"w": w, "start": self.ticks, "unleashed": unleashed}
             if self.on("namedStormPhasesEnabled"):
                 self.msg(V._phase_text(w, "warningMessage"))
         return {"success": True}
@@ -617,16 +620,17 @@ class WLGame(MockGame):
         wasteland = self.biome() == "RM_Wastes"
         # -- named-storm phase
         holding = False
-        if self.storm and self.on("namedStormPhasesEnabled"):
+        if self.storm and (self.on("namedStormPhasesEnabled") or "hold_ignores_phases_off" in self.brk):
             warn = round(2500 * self.set["namedStormWarningFactor"])
             if not self.storm["unleashed"] and new - self.storm["start"] >= warn:
                 self.storm["unleashed"] = True
-                self.msg(V._phase_text(self.storm["w"], "unleashedMessage"))
+                if self.on("namedStormPhasesEnabled"):
+                    self.msg(V._phase_text(self.storm["w"], "unleashedMessage"))
             holding = not self.storm["unleashed"] and "hold_broken" not in self.brk
         # -- the storm layer (biome-gated)
         if wasteland and "storm_inert" not in self.brk:
             factor = {V.ASH: 1.0, V.PLASMA: 2.5}.get(w)
-            if factor and not holding and crossed(old, new, 150) and self.on("stormDoseEnabled"):
+            if factor and not holding and crossed(old, new, self.TOXIC_INTERVAL) and self.on("stormDoseEnabled"):
                 for q in living:
                     if self.unroofed(q):
                         self.dose(q, 0.03 * factor * self.set["stormDoseMultiplier"])
@@ -652,7 +656,7 @@ class WLGame(MockGame):
             elif crossed(old, new, 250):
                 self.tracked_weather = w
         # -- smolderbacks: dose their room, heat their room
-        if crossed(old, new, 150):
+        if crossed(old, new, self.TOXIC_INTERVAL):
             for sb in [q for q in living if q["kindDef"] == "RM_Smolderback"]:
                 if not self.on("ambientDoseEnabled") and "dose_ignores_toggle" not in self.brk:
                     continue
@@ -729,7 +733,7 @@ class WLGame(MockGame):
                     if "no_trail" not in self.brk:
                         self.add_thing("RM_Filth_MiddenshellFootprint", x0 + 1, z0, 1)
                         self.add_thing("RM_Filth_MiddenshellFlakes", x1 - 1, z0, 1)
-            if crossed(old, new, 150) and self.on("ambientDoseEnabled") and "no_aura" not in self.brk:
+            if crossed(old, new, self.TOXIC_INTERVAL) and self.on("ambientDoseEnabled") and "no_aura" not in self.brk:
                 x0, z0, x1, z1 = self.footprint(sh)
                 for q in living:
                     if x0 - 8 <= q["x"] <= x1 + 8 and z0 - 8 <= q["z"] <= z1 + 8:
@@ -748,7 +752,7 @@ class WLGame(MockGame):
                 s2.update({"steps": 0, "eaten": 0, "proc": "no_procession_state" not in self.brk, "alive": True})
 
 
-def run(brk=(), log_lines=()):
+def run(brk=(), log_lines=(), start_ticks=0):
     fd, path = tempfile.mkstemp(suffix=".log")
     os.close(fd)
     with open(path, "w", encoding="utf-8") as fh:
@@ -758,7 +762,7 @@ def run(brk=(), log_lines=()):
     quiet, real_err = open(os.devnull, "w"), sys.stderr
     sys.stderr = quiet                      # the suite echoes every component to stderr; the selftest reports its own lines
     try:
-        game = WLGame(brk)
+        game = WLGame(brk, start_ticks=start_ticks)
         s = FastSession(transport=MockTransport(game), strict=False)
         with s:
             res = runner.run_suite(V.suite, s, anchor=None, mod=None)
@@ -892,6 +896,7 @@ def main():
         ("no_germination", {"storm_ash_on.ash_storm_end_germinates_cinderfelt"}),
         ("germinates_when_off", {"storm_ash_off.germination_off_means_no_cinderfelt"}),
         ("hold_broken", {"named_storm_cinderwire.dose_is_held_during_the_warning"}),
+        ("hold_ignores_phases_off", {"named_storm_phases_off.dose_starts_at_once_when_off"}),
         ("dose_leaks", {"smolderback_room.dose_stays_in_its_room"}),
         ("no_heat", {"smolderback_room.smolderback_heats_its_own_room"}),
         ("dose_ignores_toggle", {"smolderback_room.dose_off_stops_dosing", "smolderback_room.master_switch_off_stops_dosing"}),
@@ -932,6 +937,14 @@ def main():
     for brk, want in cases:
         got = reds(run((brk,)))
         check("break %-26s reddens exactly %s" % (brk, sorted(want)), set(got) == want, "got %s" % got)
+
+    # Cinderwire hold tests must catch both hold faults regardless of where the 3451-tick ToxicUtility.CheckInterval phase sits
+    for offset in (0, 1150, 2300):
+        for brk, want in (("hold_broken", {"named_storm_cinderwire.dose_is_held_during_the_warning"}),
+                          ("hold_ignores_phases_off", {"named_storm_phases_off.dose_starts_at_once_when_off"})):
+            got = reds(run((brk,), start_ticks=offset))
+            check("break %-26s (tick phase +%d) reddens exactly %s" % (brk, offset, sorted(want)),
+                  set(got) == want, "got %s" % got)
 
     # a break that cannot be measured is UNMEASURED, never PASS and never FAIL
     for brk, want in (("not_wasteland", {"storm_ash_on", "storm_ash_off", "named_storm_cinderwire",

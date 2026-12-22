@@ -120,7 +120,9 @@ namespace RimMandrake.Wastes
         public bool Unleashed => unleashed;
         public int PhaseStartTick => phaseStartTick;
 
-        private static bool Enabled =>
+        private static bool WastesEnabled => RM_WastesSettings.wastesEnabled;
+
+        private static bool PhasesEnabled =>
             RM_WastesSettings.wastesEnabled && RM_WastesSettings.namedStormPhasesEnabled;
 
         /// <summary>
@@ -129,7 +131,8 @@ namespace RimMandrake.Wastes
         /// </summary>
         public bool IsHolding(WeatherDef weather)
         {
-            return RM_StormKernel.IsHolding(Enabled, weather != null, State, Id(weather));
+            return RM_StormKernel.IsHolding(WastesEnabled, RM_WastesSettings.namedStormPhasesEnabled,
+                weather != null, State, Id(weather));
         }
 
         private static int Id(WeatherDef w) { return w == null ? -1 : w.index; }
@@ -169,8 +172,8 @@ namespace RimMandrake.Wastes
         {
             RM_StormPhaseExtension ext = ExtOf(weather);
             PhaseState st = State;
-            PhaseEvent e = RM_StormKernel.Begin(ref st, Id(weather), ext != null, Enabled,
-                ext != null ? WarningTicksFor(ext) : 0, Find.TickManager.TicksGame);
+            PhaseEvent e = RM_StormKernel.Begin(ref st, Id(weather), ext != null, WastesEnabled,
+                RM_WastesSettings.namedStormPhasesEnabled, ext != null ? WarningTicksFor(ext) : 0, Find.TickManager.TicksGame);
             Apply(st, weather);
             OnEvents(e, ext);
         }
@@ -189,7 +192,7 @@ namespace RimMandrake.Wastes
                 nextEmpTick = -1;
                 nextStrikeTick = -1;
                 nextFlashTick = -1;
-                if (Enabled && !ext.warningMessage.NullOrEmpty())
+                if (PhasesEnabled && !ext.warningMessage.NullOrEmpty())
                 {
                     Messages.Message(ext.warningMessage, new LookTargets(map.Center, map),
                         MessageTypeDefOf.ThreatSmall, historical: true);
@@ -226,7 +229,7 @@ namespace RimMandrake.Wastes
             {
                 nextFlashTick = now + RM_StormKernel.HandoffDelay(ext.lightningFlashIntervalTicks.RandomInRange);
             }
-            if (Enabled && !ext.unleashedMessage.NullOrEmpty())
+            if (PhasesEnabled && !ext.unleashedMessage.NullOrEmpty())
             {
                 Messages.Message(ext.unleashedMessage, new LookTargets(map.Center, map),
                     MessageTypeDefOf.ThreatBig, historical: true);
@@ -240,8 +243,8 @@ namespace RimMandrake.Wastes
             RM_StormPhaseExtension ext = ExtOf(cur);
             int now = Find.TickManager.TicksGame;
             PhaseState st = State;
-            PhaseEvent e = RM_StormKernel.Tick(ref st, Id(cur), ext != null, Enabled,
-                ext != null ? WarningTicksFor(ext) : 0, now, out float progress);
+            PhaseEvent e = RM_StormKernel.Tick(ref st, Id(cur), ext != null, WastesEnabled,
+                RM_WastesSettings.namedStormPhasesEnabled, ext != null ? WarningTicksFor(ext) : 0, now, out float progress);
             Apply(st, cur);
             // Began covers a save made before this controller existed, or a weather set without OnWeatherStart.
             OnEvents(e, ext);
@@ -358,6 +361,10 @@ namespace RimMandrake.Wastes
 
         private void TickStorm(RM_StormPhaseExtension ext, int now)
         {
+            if (!WastesEnabled)
+            {
+                return;
+            }
             if (nextEmpTick >= 0 && now >= nextEmpTick)
             {
                 if (RM_WastesSettings.cinderwireEmpEnabled)

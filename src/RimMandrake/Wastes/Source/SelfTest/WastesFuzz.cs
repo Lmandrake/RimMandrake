@@ -349,9 +349,9 @@ namespace RimMandrake.Wastes.SelfTest
                         case 0: cur = a.a % 6 - 1; break;
                         case 3: // OnWeatherStart: BeginPhase for the new weather
                             {
-                                var e = RM_StormKernel.Begin(ref s, cur, HasPhase(cur), enabled, warnTicks(cur), now);
+                                var e = RM_StormKernel.Begin(ref s, cur, HasPhase(cur), wasteland, enabled, warnTicks(cur), now);
                                 if (!HasPhase(cur)) { oW = -1; oStart = -1; oUn = false; Check((e & PhaseEvent.Ended) != 0, "Begin with no script must end the phase"); }
-                                else { oW = cur; oStart = now; oUn = !enabled || warnTicks(cur) <= 0; Check((e & PhaseEvent.Began) != 0, "Begin did not report Began"); Check(((e & PhaseEvent.Unleash) != 0) == oUn, "Begin Unleash flag disagrees with !enabled || warn<=0"); }
+                                else { oW = cur; oStart = now; oUn = !wasteland || !enabled || warnTicks(cur) <= 0; Check((e & PhaseEvent.Began) != 0, "Begin did not report Began"); Check(((e & PhaseEvent.Unleash) != 0) == oUn, "Begin Unleash flag disagrees with !wasteland || !enabled || warn<=0"); }
                                 break;
                             }
                         case 2: if (a.a % 2 == 0) enabled = !enabled; else wasteland = !wasteland; break;
@@ -360,37 +360,39 @@ namespace RimMandrake.Wastes.SelfTest
                             {
                                 now += 1 + (a.a % 4 == 0 ? a.b % 50 : 0);
                                 int wt = warnTicks(cur);
-                                var e = RM_StormKernel.Tick(ref s, cur, HasPhase(cur), enabled, wt, now, out float progress);
+                                var e = RM_StormKernel.Tick(ref s, cur, HasPhase(cur), wasteland, enabled, wt, now, out float progress);
                                 // spec
                                 if (!HasPhase(cur)) { oW = -1; oStart = -1; oUn = false; }
                                 else
                                 {
-                                    if (cur != oW) { oW = cur; oStart = now; oUn = !enabled || wt <= 0; }
-                                    if (enabled && !oUn && now - oStart >= wt) oUn = true;
+                                    if (cur != oW) { oW = cur; oStart = now; oUn = !wasteland || !enabled || wt <= 0; }
+                                    int effWt = enabled ? wt : 0;
+                                    if (wasteland && !oUn && now - oStart >= effWt) oUn = true;
                                 }
                                 Check(s.weather == oW && s.startTick == oStart && s.unleashed == oUn, $"phase state ({s.weather},{s.startTick},{s.unleashed}) != spec ({oW},{oStart},{oUn})");
                                 Check(s.weather == (HasPhase(cur) ? cur : -1), "phase weather does not follow the current weather");
                                 if (!HasPhase(cur)) Check(e == PhaseEvent.None || e == PhaseEvent.Ended, "events with no phase script: " + e);
                                 else
                                 {
-                                    Check(((e & PhaseEvent.Disabled) != 0) == !enabled, "Disabled flag disagrees with the setting");
-                                    if (enabled)
+                                    Check(((e & PhaseEvent.Disabled) != 0) == !wasteland, "Disabled flag disagrees with wastesEnabled");
+                                    if (wasteland)
                                     {
+                                        int effWt = enabled ? wt : 0;
                                         Check(((e & PhaseEvent.Storm) != 0) == s.unleashed, "Storm event while not unleashed (or missing once unleashed)");
                                         Check(((e & PhaseEvent.Warn) != 0) == !s.unleashed, "Warn event after the hand-off (or missing before it)");
                                         Check(progress >= 0f && progress < 1f || s.unleashed, "warning progress outside [0,1)");
-                                        if ((e & PhaseEvent.Unleash) != 0) { Unleashes++; Check(now - s.startTick >= wt || wt <= 0 || s.startTick == now, "unleashed before the warning elapsed"); }
+                                        if ((e & PhaseEvent.Unleash) != 0) { Unleashes++; Check(now - s.startTick >= effWt || effWt <= 0 || s.startTick == now, "unleashed before the warning elapsed"); }
                                     }
-                                    else Check((e & (PhaseEvent.Storm | PhaseEvent.Warn)) == 0, "storm or warning events while the phases are switched off");
+                                    else Check((e & (PhaseEvent.Storm | PhaseEvent.Warn)) == 0, "storm or warning events while wastesEnabled is off");
                                 }
                                 // the storm layer gate: dose and fall never run during a named storm's warning
-                                bool holding = RM_StormKernel.IsHolding(enabled, cur >= 0, s, cur);
-                                bool specHolding = enabled && cur >= 0 && s.weather == cur && !s.unleashed;
+                                bool holding = RM_StormKernel.IsHolding(wasteland, enabled, cur >= 0, s, cur);
+                                bool specHolding = wasteland && enabled && cur >= 0 && s.weather == cur && !s.unleashed;
                                 Check(holding == specHolding, $"IsHolding kernel={holding} spec={specHolding}");
                                 bool runs = RM_StormKernel.LayerRuns(optedIn, wasteland, HasDose(cur), holding);
                                 bool specRuns = optedIn && wasteland && HasDose(cur) && !(HasPhase(cur) && enabled && !oUn);
                                 Check(runs == specRuns, $"LayerRuns kernel={runs} spec={specRuns} (optedIn {optedIn} dose {HasDose(cur)} holding {holding})");
-                                if (HasPhase(cur) && enabled && !s.unleashed) Check(!runs, "the storm layer dosed or dropped fall during a named storm's quiet warning");
+                                if (HasPhase(cur) && wasteland && enabled && !s.unleashed) Check(!runs, "the storm layer dosed or dropped fall during a named storm's quiet warning");
                                 if (holding) Holdings++;
                                 if (runs) DoseRuns++;
                                 break;
@@ -402,8 +404,8 @@ namespace RimMandrake.Wastes.SelfTest
                 {
                     if (wt <= 0) continue;
                     var st = PhaseState.Idle; int t0 = 5000; int ev = 0;
-                    RM_StormKernel.Begin(ref st, 2, true, true, wt, t0);
-                    for (int t = t0; t <= t0 + wt + 1; t++) { RM_StormKernel.Tick(ref st, 2, true, true, wt, t, out float _); Steps++; if (st.unleashed && ev == 0) ev = t; }
+                    RM_StormKernel.Begin(ref st, 2, true, true, true, wt, t0);
+                    for (int t = t0; t <= t0 + wt + 1; t++) { RM_StormKernel.Tick(ref st, 2, true, true, true, wt, t, out float _); Steps++; if (st.unleashed && ev == 0) ev = t; }
                     Check(ev == t0 + wt, $"a {wt}-tick warning unleashed at +{ev - t0}");
                 }
                 return null;
@@ -471,6 +473,31 @@ namespace RimMandrake.Wastes.SelfTest
             }
             Check(RM_StormKernel.ClickInterval(240, 20, 0f) == 240 && RM_StormKernel.ClickInterval(240, 20, 1f) == 20 && RM_StormKernel.ClickInterval(240, 20, 7f) == 20, "click interval endpoints");
             Check(RM_StormKernel.HandoffDelay(900) == 300 && RM_StormKernel.HandoffDelay(1800) == 600 && RM_StormKernel.HandoffDelay(2) == 0, "HandoffDelay");
+            // Regression: wastesEnabled=true with namedStormPhasesEnabled=false must skip warning/hold AND emit Storm (EMP/lightning),
+            // whereas wastesEnabled=false must emit Disabled and never Warn or Storm; toggling phases off mid-warning must unleash at once.
+            {
+                var st = PhaseState.Idle;
+                var b = RM_StormKernel.Begin(ref st, 2, true, wastesOn: true, phasesOn: false, 2500, 1000);
+                Check((b & PhaseEvent.Began) != 0 && (b & PhaseEvent.Unleash) != 0 && st.unleashed, $"wastesOn=true, phasesOn=false Begin must unleash immediately; got {b}");
+                Check(!RM_StormKernel.IsHolding(true, false, true, st, 2), "wastesOn=true, phasesOn=false must not hold");
+                var ev = RM_StormKernel.Tick(ref st, 2, true, wastesOn: true, phasesOn: false, 2500, 1001, out float _);
+                Check((ev & PhaseEvent.Storm) != 0 && (ev & (PhaseEvent.Disabled | PhaseEvent.Warn)) == 0,
+                    $"wastesOn=true, phasesOn=false must run Storm (EMP/lightning) without Disabled/Warn; got {ev}");
+
+                var stOff = PhaseState.Idle;
+                RM_StormKernel.Begin(ref stOff, 2, true, wastesOn: false, phasesOn: true, 2500, 1000);
+                var evOff = RM_StormKernel.Tick(ref stOff, 2, true, wastesOn: false, phasesOn: true, 2500, 1001, out float _);
+                Check((evOff & PhaseEvent.Disabled) != 0 && (evOff & (PhaseEvent.Storm | PhaseEvent.Warn)) == 0,
+                    $"wastesOn=false must emit Disabled without Storm/Warn; got {evOff}");
+
+                var stMid = PhaseState.Idle;
+                RM_StormKernel.Begin(ref stMid, 2, true, wastesOn: true, phasesOn: true, 2500, 1000);
+                var evWarn = RM_StormKernel.Tick(ref stMid, 2, true, wastesOn: true, phasesOn: true, 2500, 1010, out float _);
+                Check((evWarn & PhaseEvent.Warn) != 0 && RM_StormKernel.IsHolding(true, true, true, stMid, 2), "mid-warning must hold and warn");
+                var evFlip = RM_StormKernel.Tick(ref stMid, 2, true, wastesOn: true, phasesOn: false, 2500, 1011, out float _);
+                Check((evFlip & PhaseEvent.Unleash) != 0 && (evFlip & PhaseEvent.Storm) != 0 && (evFlip & (PhaseEvent.Disabled | PhaseEvent.Warn)) == 0,
+                    $"toggling phasesOn=false mid-warning must unleash and emit Storm; got {evFlip}");
+            }
             return null;
         }
 
