@@ -28,7 +28,8 @@ Off means that the element leaves the biome and its art is kept. An element on a
 ## The Abyss
 - **Off:** the five darkness rites; a stolen egg calls storms; chemistry seeps that explode; fuel from gill ash; learning the lamp from warm air (the lamp becomes ordinary research).
 - **Stays:** raising the stolen giant's egg; wreck fittings mend your ship.
-- **Not settled:** the unseen visitors' signs (rumour sites, empty clear pocket, dream, tales). He did not tick them and typed: "There IS a junk sorter beast here already actually!" The junk sorter stays. Ask before anything here is cut.
+- **Off (his later word, 8:20 AM PST, "drop visitors keep beast"):** the unseen visitors and all their signs (rumour sites, empty clear pocket, dream, tales).
+- **Stays:** the junk sorter beast.
 - **Stays, with no tick on either question:** olumetha; moravatha; sesserith; ysvaltha; sickly mushroom and spores; poisonous glow globe; etchcap; nevarithia's own Dark.
 
 ## The Cracked Lands
@@ -118,9 +119,9 @@ Off means that the element leaves the biome and its art is kept. An element on a
 - **Stays, with no tick on the other two questions:** tollok ticks; harrok; skiralim's roost and drop attack; the young sarlacc's road; gloomcast dung; midden heaps and the vrekka that build them; sun graves.
 
 ## The Wastes
-- **Off:** the deadlight halo.
+- **Off:** the deadlight halo; the Inherited Wreck, Salted Keeping and Storm's Receipt rites (his later word, 8:20 AM PST: "remove waste rites").
 - **Stays:** brine mineral beds with sparkcrab and brineleech; the cinderwire storm; roots that hold old poison.
-- **Stays, with no tick on the other three questions:** waste casks, paid tipping with its paperwork, the powered cask rack, secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab; the dead Middenshell as a quarry; kroffa milk and frethik eggs; the Inherited Wreck, Salted Keeping and Storm's Receipt rites (the rites went off on the other biomes' cards, so confirm this with the user before building one); dead sarlacc throats (an idea); Junker toll gates (an idea); waste caravans (an idea).
+- **Stays, with no tick on the other three questions:** waste casks, paid tipping with its paperwork, the powered cask rack, secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab; the dead Middenshell as a quarry; kroffa milk and frethik eggs; dead sarlacc throats (an idea); Junker toll gates (an idea); waste caravans (an idea).
 
 ## The Leaning Scrub
 - **Off:** scent carried downwind and wind-based hiding (upwind scent, ribbonwhip wind concealment); better-burning dead cane and the felt comfort bonus (cane and felt stay as plain goods); the Calling-pyre with its beliefs, and the Stall-Hold rite (any big fire still calls the giants); Sweetline pilgrims, camps, tokens, and the register of visitors (animals still rub the tree).
@@ -132,4 +133,4 @@ Off means that the element leaves the biome and its art is kept. An element on a
 - Form of a card: one `AskUserQuestion` call for each biome, 4 multi-select questions, 4 options each, a tick means OFF, one "(Recommended)" in each question. The first question opens with the biome's place (n of 23) and names what stays. Each option says what it is, then "Off:" and "Lost:". Put `[owner-asked]` in each question, end each question with `?`, keep each header to 12 characters or fewer, and print the local time above the card.
 - Source of the elements: `Transient/biome_worth_2026-12-21.decisions.json`, the rows with `decision` = `cut`. Leave out rows the user already dropped, rows marked removed, and plumbing. Check in `src/RimMandrake/<Mod>/Defs` and `Source` what is built.
 - The user keeps many odd things that the sheet proposed to cut, and cuts rites and duplicates most often. On the Cauldron card, say that the slick's burning slime trail moves there.
-- After the last card: enact the ticks in the mods and design files, and settle the two open points above (the Abyss visitors' signs, a home for the Miasma's bones bed). Direct line: RIMMANDRAKE_BIOME_ODD_ELEMENT_CARDS_ONE_CARD_FOR_EACH_OF.
+- After the last card: enact the ticks in the mods and design files, and settle the open point above (a home for the Miasma's bones bed). Direct line: RIMMANDRAKE_BIOME_ODD_ELEMENT_CARDS_ONE_CARD_FOR_EACH_OF.
