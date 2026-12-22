@@ -765,17 +765,43 @@ def t_the_shared_wsl_relay_is_no_ones_process_tree():
             check(D.owner_pid() == 555, "an orphan under %s never makes it the holder" % comm, D.owner_pid())
 
 
-TESTS = [v for k, v in list(globals().items()) if k.startswith("t_")]
-
-
 def main():
     """With names as arguments, only those tests: split the file over a few processes and they run side by side."""
     want = sys.argv[1:]
-    unknown = [n for n in want if n not in [t.__name__ for t in TESTS]]
+    tests = (
+        t_claim_any_takes_the_first_free_game_and_says_which,
+        t_a_full_list_caller_is_offered_only_the_full_list_game,
+        t_claim_any_reaches_a_game_of_the_other_machine,
+        t_the_holder_of_a_far_game_refreshes_and_releases_it_from_here,
+        t_a_far_machine_that_cannot_be_reached_is_could_not_look_never_free,
+        t_wait_returns_the_moment_a_game_is_free,
+        t_the_queue_is_first_come_first_served,
+        t_a_waiter_whose_ticket_is_removed_writes_it_again_in_its_place,
+        t_wait_json_prints_one_answer_when_it_claims,
+        t_a_dead_waiter_is_skipped,
+        t_a_waiter_that_is_stopped_leaves_no_ticket,
+        t_wait_takes_a_game_of_the_other_machine_when_this_machines_are_held,
+        t_wait_ends_at_once_when_it_can_look_at_nothing,
+        t_wait_takes_a_flyers_flight_like_any_work,
+        t_take_back_passes_the_queue,
+        t_the_ticket_names_who_waits,
+        t_a_waiter_that_ends_keeps_its_place_for_the_same_job,
+        t_an_absent_waiter_never_blocks_the_next_in_line,
+        t_a_place_is_dropped_after_its_grace,
+        t_a_kept_place_is_only_its_own_jobs,
+        t_a_killed_waiter_keeps_its_place_too,
+        t_a_waiter_of_the_old_code_works_beside_the_new_code,
+        t_a_job_that_gets_one_game_leaves_the_other_queue,
+        t_a_waiter_that_can_claim_nothing_gives_the_front_of_the_line_up,
+        t_a_stopped_wait_never_leaves_a_claim,
+        t_a_stopped_wait_with_no_reader_never_exits_0,
+        t_the_shared_wsl_relay_is_no_ones_process_tree,
+    )
+    unknown = [n for n in want if n not in [t.__name__ for t in tests]]
     if unknown:
         print("no such test: %s" % ", ".join(unknown))
         return 2
-    for t in TESTS:
+    for t in tests:
         if not want or t.__name__ in want:
             t()
     for p in SG.SLEEPERS + WAITERS:
