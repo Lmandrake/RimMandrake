@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_droidtech_droidsoftware_A_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_droidtech_droidsoftware_A",
+  "prompt": "A RimWorld item icon: a small droid data module: a flat square circuit cassette with two round spools at one corner and coloured contact strips, finished in grey steel and brass yellow. The object alone as it lies on the ground, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. The picture holds exactly one solid shape, the cassette itself. Every pixel around it is completely transparent, clean and empty right up to its crisp metal edge, with the area above and left of the upper left corner perfectly clear. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft light from the upper left. All scuffs, wear and paint texture sit on the cassette's own surface. Brushwork is blended softly inside the silhouette and meets the empty background in a clean, firm, fully opaque edge; value and colour contrast carry the silhouette. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0838_4",
+  "module": "single",
+  "target_texpath": "Items/droidtech/droidsoftware_A"
+ }
+]

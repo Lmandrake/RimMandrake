@@ -1,0 +1,73 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 15.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3370024
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 27.6
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 7.1,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1269208
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "gicon_droidtech_droidsoftware_A",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['ALPHA_HALO']; polish ['SCALE_WRONG']",
+  "gpt regen: unsettled ['K1'], own blocking ['ALPHA_HALO']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "item@v1",
+   "sha": "2076c952a889"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "ee47d3999453a5da1b9a2207bf486a183a8c87a516fc335998e07acf39771c7f",
+  "scale.png": "a6c3fee888c7ab2d057a597c5e9ec7ebef93ce66548751db30d7d8060a993a21"
+ },
+ "source_sha256": {
+  "single": "ee47d3999453a5da1b9a2207bf486a183a8c87a516fc335998e07acf39771c7f",
+  "scale": "a6c3fee888c7ab2d057a597c5e9ec7ebef93ce66548751db30d7d8060a993a21"
+ }
+}

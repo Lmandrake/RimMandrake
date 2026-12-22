@@ -1,0 +1,12 @@
+{
+ "run_id": "gicon_20261222_0838_5",
+ "test": false,
+ "started": "2026-12-22T08:39:56-08:00",
+ "subjects": [
+  "gicon_droidtech_droidsoftware_HK",
+  "gicon_droidtech_droidsoftware_J",
+  "gicon_droidtech_droidsoftware_K",
+  "gicon_UI_Icon_GE3PD"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v11#0786d1+creature@v6#ad07ca"
+}

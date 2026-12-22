@@ -1,0 +1,9 @@
+{
+ "subject": "gicon_Items_belt_medic",
+ "decision": "RULED",
+ "artpipe_job": "gicon_Items_belt_medic_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/gicon_Items_belt_medic.json",
+ "pictures": {
+  "p0.png": "d558c75004a351296be45cff39f9611bc5b38969709327d64f95e4342c0ec9cd"
+ }
+}

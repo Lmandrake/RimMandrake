@@ -1,0 +1,6 @@
+{
+ "subject": "gicon_Items_belt_medic",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its crowded near-white pouches, vials, and two blue-lit instruments clearly read as a Star Wars medic belt and improve on the old art, despite the fastened buckle.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

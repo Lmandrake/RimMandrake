@@ -5,7 +5,7 @@ clothing tags that can put the thing on screen), used to order the work, not a s
 references and the beast art: every head and droid was a flat shape with a thick black outline, the worst class; clothing was outlined and flat; weapons
 were outlined but readable. So heads come first, then droids, then clothing, then weapons, then item icons; inside a class, the most met first.
 
-State read 2026-12-22 08:37 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
+State read 2026-12-22 08:45 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
 
 ## The ten worst at the start
 
@@ -20,7 +20,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | droids | 47 | 39 | 0 | 0 | 0 | 8 | 0 |
 | worn | 149 | 146 | 0 | 0 | 0 | 3 | 0 |
 | weapons | 170 | 166 | 0 | 0 | 0 | 4 | 0 |
-| items | 223 | 184 | 0 | 37 | 0 | 2 | 0 |
+| items | 223 | 213 | 0 | 7 | 1 | 2 | 0 |
 
 ## Heads
 
@@ -580,44 +580,44 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | cortosis gauntlet (`Items_armband_cortosis`) | ours |
 | 0.0 | credits (`Items_Credits`) | ours |
 | 0.0 | cyber reaction system (`Bionics_ImplantSystem_G`) | ours |
-| 0.0 | data spike (Imperial) (`Items_DataSpike`) | round 1 drawn, being judged |
+| 0.0 | data spike (Imperial) (`Items_DataSpike`) | ours |
 | 0.0 | demolitions visor (`Headbands_demovisorItem`) | ours |
-| 0.0 | droid Exchange interface (`droidtech_droidsoftware_K`) | round 1 drawn, being judged |
+| 0.0 | droid Exchange interface (`droidtech_droidsoftware_K`) | ours |
 | 0.0 | droid agility upgrade (`droidtech_droidhardware_D`) | ours |
-| 0.0 | droid anatomy library (`droidtech_droidsoftware_HK`) | round 1 drawn, being judged |
-| 0.0 | droid assassination module (`droidtech_droidsensor_hk`) | round 1 drawn, being judged |
-| 0.0 | droid battle upgrade (`droidtech_droidsensor_J`) | round 1 drawn, being judged |
-| 0.0 | droid computer probe (`droidtech_droidsoftware_E`) | round 1 drawn, being judged |
+| 0.0 | droid anatomy library (`droidtech_droidsoftware_HK`) | ours |
+| 0.0 | droid assassination module (`droidtech_droidsensor_hk`) | ours |
+| 0.0 | droid battle upgrade (`droidtech_droidsensor_J`) | ours |
+| 0.0 | droid computer probe (`droidtech_droidsoftware_E`) | ours |
 | 0.0 | droid databank (`Items_DroidMemoryModule`) | round 1 drawn, being judged |
 | 0.0 | droid durability upgrade (`droidtech_droidhardware_B`) | ours |
-| 0.0 | droid fighting upgrade (`droidtech_droidsensor_E`) | round 1 drawn, being judged |
+| 0.0 | droid fighting upgrade (`droidtech_droidsensor_E`) | ours |
 | 0.0 | droid frame (`DroidParts_DroidParts_c`) | round 1 drawn, being judged |
 | 0.0 | droid leg actuator (`Items_DroidBodyPart_Standard`) | round 1 drawn, being judged |
-| 0.0 | droid lockout bypass (`droidtech_droidsoftware_B`) | round 1 drawn, being judged |
-| 0.0 | droid machine interface (`droidtech_droidsoftware_A`) | round 1 drawn, being judged |
-| 0.0 | droid manipulator arm (`Items_DroidBodyPart_Advanced`) | round 1 drawn, being judged |
-| 0.0 | droid memory upgrade (`droidtech_droidsensor_K`) | round 1 drawn, being judged |
-| 0.0 | droid micro-optics (`droidtech_droidsensor_H`) | round 1 drawn, being judged |
-| 0.0 | droid motion tracker (`droidtech_droidsensor_A`) | round 1 drawn, being judged |
-| 0.0 | droid motivator (`Items_DroidBodyPart_Overclocked`) | round 1 drawn, being judged |
+| 0.0 | droid lockout bypass (`droidtech_droidsoftware_B`) | ours |
+| 0.0 | droid machine interface (`droidtech_droidsoftware_A`) | round 1 sent back |
+| 0.0 | droid manipulator arm (`Items_DroidBodyPart_Advanced`) | ours |
+| 0.0 | droid memory upgrade (`droidtech_droidsensor_K`) | ours |
+| 0.0 | droid micro-optics (`droidtech_droidsensor_H`) | ours |
+| 0.0 | droid motion tracker (`droidtech_droidsensor_A`) | ours |
+| 0.0 | droid motivator (`Items_DroidBodyPart_Overclocked`) | ours |
 | 0.0 | droid motivator booster (`droidtech_droidhardware_E`) | ours |
-| 0.0 | droid omniscience unit (`droidtech_droidsensor_goto`) | round 1 drawn, being judged |
+| 0.0 | droid omniscience unit (`droidtech_droidsensor_goto`) | ours |
 | 0.0 | droid parabolic guides (`droidtech_droidhardware_A`) | ours |
-| 0.0 | droid perception sensors (`droidtech_droidsensor_I`) | round 1 drawn, being judged |
+| 0.0 | droid perception sensors (`droidtech_droidsensor_I`) | ours |
 | 0.0 | droid power cell (`DroidParts_DroidParts_b`) | round 1 drawn, being judged |
 | 0.0 | droid processor (`Items_DroidBrain`) | ours |
-| 0.0 | droid reference database (`droidtech_droidsensor_L`) | round 1 drawn, being judged |
+| 0.0 | droid reference database (`droidtech_droidsensor_L`) | ours |
 | 0.0 | droid remote interface (`droidtech_droidhardware_I`) | ours |
 | 0.0 | droid scavenger upgrade (`droidtech_droidhardware_C`) | ours |
-| 0.0 | droid security interface tool (`droidtech_droidsoftware_J`) | round 1 drawn, being judged |
+| 0.0 | droid security interface tool (`droidtech_droidsoftware_J`) | ours |
 | 0.0 | droid self-sustaining unit (`droidtech_droidhardware_T3`) | ours |
-| 0.0 | droid sensor (`Items_DroidBodyPart_Makeshift`) | round 1 drawn, being judged |
-| 0.0 | droid servo (`DroidParts_DroidParts_a`) | round 1 drawn, being judged |
-| 0.0 | droid stabilization subroutine (`droidtech_droidsoftware_F`) | round 1 drawn, being judged |
-| 0.0 | droid surveillance upgrade (`droidtech_droidsensor_B`) | round 1 drawn, being judged |
-| 0.0 | droid system fortification (`droidtech_droidsensor_G`) | round 1 drawn, being judged |
+| 0.0 | droid sensor (`Items_DroidBodyPart_Makeshift`) | ours |
+| 0.0 | droid servo (`DroidParts_DroidParts_a`) | ours |
+| 0.0 | droid stabilization subroutine (`droidtech_droidsoftware_F`) | ours |
+| 0.0 | droid surveillance upgrade (`droidtech_droidsensor_B`) | ours |
+| 0.0 | droid system fortification (`droidtech_droidsensor_G`) | ours |
 | 0.0 | droid systems upgrade (`droidtech_droidhardware_F`) | ours |
-| 0.0 | droid warfare upgrade (`droidtech_droidsensor_F`) | round 1 drawn, being judged |
+| 0.0 | droid warfare upgrade (`droidtech_droidsensor_F`) | ours |
 | 0.0 | durability device (`Bionics_ImplantImplant_F`) | ours |
 | 0.0 | energy shield (`Items_shield`) | ours |
 | 0.0 | enhancement D-Package (`Bionics_ImplantDPackage_D`) | ours |
@@ -626,7 +626,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | fractured Kyber crystal (`Lightsaber_crystal_16`) | ours |
 | 0.0 | frag grenade belt (`GrenadeBelts_grenadebelt_frag`) | ours |
 | 0.0 | health package (`Bionics_ImplantPackage_J`) | ours |
-| 0.0 | heavy droid head (`UI_Icon_SentWD`) | round 1 drawn, being judged |
+| 0.0 | heavy droid head (`UI_Icon_SentWD`) | ours |
 | 0.0 | high-explosive missile (`Rockets_rocket_ex`) | ours |
 | 0.0 | hyper-adrenal alacrity (`Stimulants_hyperstim_yellow`) | ours |
 | 0.0 | hyper-adrenal stamina (`Stimulants_hyperstim_green`) | ours |
@@ -641,7 +641,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | ion missile (`Rockets_rocket_ion`) | kept old by ruling |
 | 0.0 | jetpack, launcher (`Jetpacks_jetpack_mid`) | ours |
 | 0.0 | jetpack, light (`Jetpacks_jetpack_light`) | ours |
-| 0.0 | labour droid head (`UI_Icon_KM1HMD`) | round 1 drawn, being judged |
+| 0.0 | labour droid head (`UI_Icon_KM1HMD`) | ours |
 | 0.0 | light-scan goggles (`Headbands_lightscangogglesItem`) | ours |
 | 0.0 | lightsaber emitter matrix (`Items_lightsaberpart_emitter`) | ours |
 | 0.0 | lightsaber lens fixture (`Items_lightsaberpart_lens`) | ours |
@@ -666,11 +666,11 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | plasma missile (`Rockets_rocket_plasma`) | ours |
 | 0.0 | poison grenade belt (`GrenadeBelts_grenadebelt_poison`) | ours |
 | 0.0 | power device (`Bionics_ImplantImplant_D`) | ours |
-| 0.0 | power droid head (`UI_Icon_gonk`) | round 1 drawn, being judged |
-| 0.0 | primitive droid head (`UI_Icon_GOTO`) | round 1 drawn, being judged |
-| 0.0 | probe droid head (`UI_Icon_KX12UPD`) | round 1 drawn, being judged |
+| 0.0 | power droid head (`UI_Icon_gonk`) | ours |
+| 0.0 | primitive droid head (`UI_Icon_GOTO`) | ours |
+| 0.0 | probe droid head (`UI_Icon_KX12UPD`) | ours |
 | 0.0 | programmer gloves (`Items_glove_programmer`) | ours |
-| 0.0 | protocol droid head (`UI_Icon_GE3PD`) | round 1 drawn, being judged |
+| 0.0 | protocol droid head (`UI_Icon_GE3PD`) | ours |
 | 0.0 | quickness D-Package (`Bionics_ImplantDPackage_B`) | ours |
 | 0.0 | rebreather mask (`Headbands_stabilizermaskItem`) | ours |
 | 0.0 | reflex package (`Bionics_ImplantPackage_C`) | ours |
@@ -729,15 +729,14 @@ Icons, implants, furniture and effects; the feeder names them on every tick (`un
 | 6 | `Droidworks/OuterRim/Droid/Blank/Head` |
 | 6 | `StarWarsRaces/Things/Pawn/Humanlike/Heads` |
 | 5 | `Armoury/ResourceSys_Rhydonium/NewRhydoniumReactor` |
-| 5 | `Armoury/SWApparel/Jetpacks` |
 | 4 | `Armoury/` |
 | 4 | `Armoury/Buildings/Czerkatech_DrugsBench` |
 | 4 | `Armoury/Buildings/Floors/SecretFloorPanels` |
 | 4 | `Armoury/Buildings/Workbench` |
 | 4 | `Armoury/Buildings/gonk` |
 | 4 | `Armoury/ResourceSys_Rhydonium/Fuel_Refinery` |
+| 4 | `Armoury/SWApparel/Jetpacks` |
 | 4 | `Armoury/recreation/instruments` |
-| 4 | `JawaRules/SWApparel/Robes/jawa` |
 | 4 | `StarWarsRaces/Things/Pawn/Humanlike/Eyes` |
 | 3 | `Armoury/Buildings/shipchunk_blank` |
 | 3 | `Armoury/Furniture/Sovereign_ImperialDecor/Banner` |
