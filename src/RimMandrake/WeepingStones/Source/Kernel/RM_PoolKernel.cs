@@ -1,5 +1,5 @@
 // Verse-free kernel of the stocked pools (RM_MapComponent_PoolStock / RM_PoolBody): the READ gauge, the feed clock and
-// the per-pulse mismanagement dice (starvation decay, vhorrin emergence, vizhik escape). The mod calls these with the
+// the per-pulse mismanagement dice (starvation decay, vhorrin emergence). The mod calls these with the
 // same expressions and the engine's Rand; SelfTest/WeepingStonesFuzz.cs compiles this file alone, so it must stay free
 // of Verse/RimWorld/UnityEngine.
 using System;
@@ -23,7 +23,6 @@ namespace RimMandrake.WeepingStones
 		public RM_PoolStockState state;
 		public int starveIdx;   // index into the non-vhorrin candidates, or -1
 		public int emergeIdx;   // index into the candidates of the one that turns vhorrin, or -1
-		public int escapeIdx;   // index into the vizhik list, or -1
 	}
 
 	public static class RM_PoolKernel
@@ -90,12 +89,12 @@ namespace RimMandrake.WeepingStones
 		}
 
 		// One pulse's decisions for one pen. value() is Rand.Value, range(n) is Rand.Range(0, n); the draws happen in the
-		// order and under the conditions the original loop used: starve, emerge, escape.
+		// order and under the conditions the original loop used: starve, emerge.
 		public static PoolPulse Decide(int population, int vhorrinCount, int cellCount, int unfedDays,
-									   int candidateCount, int vizhikCount, float oddsMultiplier, float vizhikEscapeChance,
+									   int candidateCount, float oddsMultiplier,
 									   Func<float> value, Func<int, int> range)
 		{
-			var p = new PoolPulse { starveIdx = -1, emergeIdx = -1, escapeIdx = -1 };
+			var p = new PoolPulse { starveIdx = -1, emergeIdx = -1 };
 			p.state = ClassifyState(population, vhorrinCount, cellCount, unfedDays);
 			if (unfedDays >= UnfedDecayDays && candidateCount > 0 && Chance(UnfedDeathChancePerPulse, value))
 			{
@@ -108,10 +107,6 @@ namespace RimMandrake.WeepingStones
 				{
 					p.emergeIdx = range(candidateCount);
 				}
-			}
-			if (vizhikCount > 0 && Chance(vizhikEscapeChance, value))
-			{
-				p.escapeIdx = range(vizhikCount);
 			}
 			return p;
 		}

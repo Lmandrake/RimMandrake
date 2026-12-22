@@ -1,5 +1,7 @@
 # Oasis-Maker Machines — spec (OASIS_MAKER_MACHINES_1)
 
+**OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). The mod `src/RimMandrake/OasisMaker` is deleted; build nothing from this page.**
+
 **Status: ⚖️ RULED 2026-09-24 (second card round).** Two rulings land on this spec:
 
 1. **Real water at the center** (decision taken by question card) — a finished

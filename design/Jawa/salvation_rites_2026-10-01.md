@@ -21,7 +21,9 @@ record in `design/Jawa/divine_satiation_engine.md` §2.0b; rites-as-invitation i
 
 > **Switched off by the user on 2026-12-22** (`design/RimMandrake/biome_switch_off_2026-12-22.md`): every rite marked `SWITCHED OFF 2026-12-22` below
 > (the five darkness rites of the Abyss; the Chime Vigil and the Mud Claim; the Filtered Cup, the Engine Hour and the
-> Capping; the Felled Noon; the Mending Weld and the Stranger's Overhaul; the Recall of the Written-Off). Do not build one.
+> Capping; the Felled Noon; the Mending Weld and the Stranger's Overhaul; the Recall of the Written-Off;
+> the Ceded Room; the Refused Toll; the Margin Bath; the Stall-Hold; the Shade Tithe and the Shadow Walk; the Last Track
+> and the Unspilled March). Do not build one.
 > The counts per god in this file were made before that day.
 
 ## (a) Where rites live
@@ -145,7 +147,7 @@ Unburdening, the Named Grief, the Dedication.
 | The Rite of Tipping | unassigned | unknown | Wasteland | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `design/concepts/Warscar/rewrite_choices.md` (old Warscar bedazzle review; deleted 2026-11-28) |
 | The Watch (stand a night facing outward) | — | — | Warscar | RULED OUT (turn 3) | `design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` |
 | The pilgrim camps (lore rungs, not a rite) | Rust Cathedral, "a god's deathbed" | — | Warscar | SPECCED (lore ladder caller) | same, §2.10 |
-| The pool rites | Mob'Unloo (resolved as the Refused Toll, B15) | feeding | Weeping Stones | RULED as B15 (owner, 2026-10-02, typed) | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) §4; `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones bedazzle review; deleted 2026-11-28) §6 R2, §8 |
+| The pool rites (SWITCHED OFF 2026-12-22) | Mob'Unloo (resolved as the Refused Toll, B15) | feeding | Weeping Stones | RULED as B15 (owner, 2026-10-02, typed) | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) §4; `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones bedazzle review; deleted 2026-11-28) §6 R2, §8 |
 | The rite of offering and forgetting | Deep Desert Tribes | settlement | sarlacc habitat | DRAFT | `design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` §3.1 |
 
 ### B7. Found rites of the other ten biomes (accepted 2026-10-02)
@@ -171,11 +173,11 @@ He switched off the three Wasteland rows on 2026-12-22 (*"remove waste rites"*; 
 | The Capping (SWITCHED OFF 2026-12-22) | Zizzik | starving | an uncapped vent; no flame in radius | Cauldron, a blown capping collar | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §5.3 |
 | The Anvil Gift | Sh'kaar | venting | a lava lake or crater; a weapon given | Forge, an obsidian slab on a crater lip | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §6.1 |
 | The Flawed Masterwork | Ozzik | feeding | a masterwork made at a vent forge | Forge, a tender's tool rack in a foundry tower | ruled-kept, pending `FLAWED_MASTERWORK_ENGINE_CHECK_1` | `biome_rites_pass_2026-10-01.md` §6.2 |
-| The Stall-Hold | Ishko | feeding | a Stall; everyone still in the open | Leaning Scrub, a sweetline tree's hide | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §7.2 |
-| The Shade Tithe | Sh'kaar | warding | golden hour; a new roof raised; no Searing | Long Shade, under Shipfall Commons' oldest roof | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §8.1 |
-| The Shadow Walk | Ta'Baa | feeding | a gloomcast crossing the map | Long Shade, a midden in a shadespire's lee | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §8.2 |
-| The Last Track | Ohm | consolation | a crawler tread ending at a dead crawler | Stillsand, the dead crawler's dash | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §9.1 |
-| The Unspilled March | Oomo | feeding | a mirage on the horizon | Stillsand, sealed jars on a glasscrust line | ruled-kept | `biome_rites_pass_2026-10-01.md` §9.2 |
+| The Stall-Hold (SWITCHED OFF 2026-12-22) | Ishko | feeding | a Stall; everyone still in the open | Leaning Scrub, a sweetline tree's hide | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §7.2 |
+| The Shade Tithe (SWITCHED OFF 2026-12-22) | Sh'kaar | warding | golden hour; a new roof raised; no Searing | Long Shade, under Shipfall Commons' oldest roof | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §8.1 |
+| The Shadow Walk (SWITCHED OFF 2026-12-22) | Ta'Baa | feeding | a gloomcast crossing the map | Long Shade, a midden in a shadespire's lee | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §8.2 |
+| The Last Track (SWITCHED OFF 2026-12-22) | Ohm | consolation | a crawler tread ending at a dead crawler | Stillsand, the dead crawler's dash | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §9.1 |
+| The Unspilled March (SWITCHED OFF 2026-12-22) | Oomo | feeding | a mirage on the horizon | Stillsand, sealed jars on a glasscrust line | ruled-kept | `biome_rites_pass_2026-10-01.md` §9.2 |
 | The Deserter's Welcome | Ohm | feeding | a hospice waking (day 7+) | Warscar, a campaign-tier old-tongue chassis plate | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §10.1 |
 | The Vindication Walk | Ta'Baa | consolation | a Settling; ends when wind lifts the prints | Warscar, chalk inside a firing slit | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §10.2 |
 | The Cold Ledger | Mob'Unloo | consolation | a frozen dead man's debt, a ledger tablet calved from the ice | Nightside Ice, a calved body carrying a tablet | ruled-kept (owner, 2026-10-01, question card) | `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice bedazzle review; deleted 2026-11-28) §6 R1 |
@@ -208,7 +210,7 @@ yet. Likely one with open sight lines."* The Open Boast's home, decision taken b
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Ceded Room | Ozzik | venting | a finished room built outside the ship, above an impressiveness floor, ceded with everything in it: doors held open, cooling off, wild seed sown; nothing reclaimed for a season; works better the better the room | Greentide, a grown-through mud dome with a lintel scratched *we were proud of this* | RULED (owner, 2026-10-02, typed); build `GREENTIDE_CEDED_ROOM_RITE_1` | `design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28) §6 R1 |
+| The Ceded Room (SWITCHED OFF 2026-12-22) | Ozzik | venting | a finished room built outside the ship, above an impressiveness floor, ceded with everything in it: doors held open, cooling off, wild seed sown; nothing reclaimed for a season; works better the better the room | Greentide, a grown-through mud dome with a lintel scratched *we were proud of this* | RULED (owner, 2026-10-02, typed); build `GREENTIDE_CEDED_ROOM_RITE_1` | `design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28) §6 R1 |
 | The Open Boast | Ozzik | feeding | each participant declares an ambition and the congregation answers with the colony's name; days later a warned hostile challenge may arrive; once per colony | Warscar, a broken reviewing rostrum on a slag terrace with long sight lines, its rail gouged with names | RULED (owner, 2026-10-02, typed; home by question card); build `WARSCAR_OPEN_BOAST_RITE_1` | `design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28) §5 idea 4 |
 
 Ozzik carries four found rites (the Lightless Burial, B2; the Flawed Masterwork, B7, ruled-kept; the Ceded Room
@@ -261,7 +263,7 @@ of debt and trade* (Mob'Unloo). The Open Water (Oomo) was not chosen. (Oomo's co
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Refused Toll | Mob'Unloo | feeding | water metered by someone who does not live on it (an Imperial metering station, a new campaign site): draw in the open, in sight of the meter, and walk away without paying; the toll-keeper answers, and a participant who strikes first at that water turns the truce's wild herds on the clan | Weeping Stones, an oasis outside an Imperial garrison: a water meter torn off its post, face-down in the pool's ring, dial jammed at zero, scratched *nothing owed* | RULED (owner, 2026-10-02, typed); build `WEEPINGSTONES_REFUSED_TOLL_RITE_1` | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones bedazzle review; deleted 2026-11-28) §6 R2, §8 |
+| The Refused Toll (SWITCHED OFF 2026-12-22) | Mob'Unloo | feeding | water metered by someone who does not live on it (an Imperial metering station, a new campaign site): draw in the open, in sight of the meter, and walk away without paying; the toll-keeper answers, and a participant who strikes first at that water turns the truce's wild herds on the clan | Weeping Stones, an oasis outside an Imperial garrison: a water meter torn off its post, face-down in the pool's ring, dial jammed at zero, scratched *nothing owed* | RULED (owner, 2026-10-02, typed); build `WEEPINGSTONES_REFUSED_TOLL_RITE_1` | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones bedazzle review; deleted 2026-11-28) §6 R2, §8 |
 
 Mob'Unloo carries four found rites (the Blind Offering, B2; the Cold Ledger, B7, ruled-kept; Mob'Unloo's Price, B14;
 the Refused Toll, B15): one under the cap. The Storm's Receipt (B7) is switched off. B6's "pool rites" row resolves to this.
@@ -296,7 +298,7 @@ Sitting Q4 (b), 2026-10-02 (decision taken by question card): a bathing rite for
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Margin Bath | Ta'Baa (Oomo is at the cap) | consolation | three or more unarmored participants in the Scald's cool margin cove; arrivals by recent launch raise the outcome | the Scald, a pilgrim's bathing-stone at the cove edge | OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`); item `SCALD_BATHING_RITE_1` | `design/Jawa/worldbuilding/biomes/the_scald_margin_bath_rite_2026-10-03.md` |
+| The Margin Bath (SWITCHED OFF 2026-12-22) | Ta'Baa (Oomo is at the cap) | consolation | three or more unarmored participants in the Scald's cool margin cove; arrivals by recent launch raise the outcome | the Scald, a pilgrim's bathing-stone at the cove edge | OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`); item `SCALD_BATHING_RITE_1` | `design/Jawa/worldbuilding/biomes/the_scald_margin_bath_rite_2026-10-03.md` |
 
 **Count (by hand from the tables above, not an instrument): 111 rows.** The three Wasteland rows of B7, switched
 off on 2026-12-22, are not counted; rites of other biomes that the same record switches off still are. B1 5 + B2 5 + B3 23 +

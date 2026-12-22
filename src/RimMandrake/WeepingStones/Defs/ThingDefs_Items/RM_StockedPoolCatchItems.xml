@@ -100,7 +100,7 @@
   <ThingDef ParentName="FishBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RM_VizhikCatch</defName>
     <label>fan eel</label>
-    <description>Picked off wet stone after an escape, gloved — not caught in the pool, caught traveling.</description>
+    <description>A wrist-thin eel off the line, still fanning its gills. Handled gloved: the bite goes septic.</description>
     <graphicData>
       <texPath>Things/Item/Fish/RM_VizhikCatch</texPath>
       <graphicClass>Graphic_Single</graphicClass>

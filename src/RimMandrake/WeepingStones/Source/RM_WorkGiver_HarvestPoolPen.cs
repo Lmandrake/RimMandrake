@@ -11,8 +11,7 @@ namespace RimMandrake.WeepingStones
 	/// any live, stockable pool-fauna pawn ALREADY STANDING IN a player's own
 	/// <see cref="RM_Zone_PoolPen"/> — the opposite condition from
 	/// <see cref="RM_WorkGiver_NetPoolBreeder"/>, which only wants pawns
-	/// OUTSIDE a pen. RM_Vizhik is excluded (§2c: never caught in the pool,
-	/// only traveling — RECAPTURE's job, which reuses NET); RM_Vhorrin is
+	/// OUTSIDE a pen. RM_Vhorrin is
 	/// excluded (its own set-piece, <see cref="RM_WorkGiver_CullVhorrin"/>).
 	///
 	/// Deliberately unthrottled below what NeedsFeed/population already
@@ -26,16 +25,17 @@ namespace RimMandrake.WeepingStones
 	{
 		/// <summary>Species harvestable by a plain catch-and-butcher job.
 		/// Murrin/loomu/huldu/ivvol carry no handling risk (§2's own table);
-		/// skarrin/karrek do, same weights as netting them wild.</summary>
+		/// skarrin/karrek/vizhik do, same weights as netting them wild.</summary>
 		public static readonly Dictionary<string, float> InjuryChancePerSpecies = new Dictionary<string, float>
 		{
 			{ "RM_Skarrin", 0.12f },
 			{ "RM_Karrek", 0.15f },
+			{ "RM_Vizhik", 0.08f },
 		};
 
 		private static readonly HashSet<string> HarvestableDefNames = new HashSet<string>
 		{
-			"RM_Murrin", "RM_Skarrin", "RM_Karrek", "RM_Loomu", "RM_Huldu", "RM_Ivvol",
+			"RM_Murrin", "RM_Skarrin", "RM_Karrek", "RM_Vizhik", "RM_Loomu", "RM_Huldu", "RM_Ivvol",
 		};
 
 		public override PathEndMode PathEndMode => PathEndMode.Touch;

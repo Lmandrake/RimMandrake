@@ -26,7 +26,7 @@ floors (FLOORS) stop a parse failure from reading as "nothing to check".
 NOT measurable with the existing bridge tools (named in the walk, never faked here):
   * the pen's READ gauge (Healthy/Thin/Silent/Vhorrin) -- only `RM_Zone_PoolPen.GetInspectString`
     shows it and no tool reads a Zone's inspect string;
-  * the three pulse mechanics (unfed-days death, vhorrin emergence, vizhik escape): per-pulse random
+  * the two pulse mechanics (unfed-days death, vhorrin emergence): per-pulse random
     chances, statistical (debug_process.md section 4), and the toggle's tick gate with them;
   * `RM_WorkGiver_*` autonomous offering (forced jobs bypass the scanner), `RM_BiomeWorker_*.GetScore`
     (inert by generatesNaturally=false), flyers (kirruk/mirrik flight: state read only, never live).
@@ -50,8 +50,8 @@ import xml.etree.ElementTree as ET
 from modcheck import Suite, ExpectationFailed
 
 suite = Suite("WeepingStones")
-suite.toggles = ["oasisNativeFloraEnabled", "stockedPoolsEnabled", "vhorrinOddsMultiplier", "vizhikEscapeChance", "condenserSeasonDays", "waterTruceSuppressionEnabled", "dewsilkEnabled"]
-SLIDERS = {"vhorrinOddsMultiplier": (1.0, 0.0, 3.0), "vizhikEscapeChance": (0.05, 0.0, 0.25),
+suite.toggles = ["oasisNativeFloraEnabled", "stockedPoolsEnabled", "vhorrinOddsMultiplier", "condenserSeasonDays", "waterTruceSuppressionEnabled", "dewsilkEnabled"]
+SLIDERS = {"vhorrinOddsMultiplier": (1.0, 0.0, 3.0),
            "condenserSeasonDays": (15.0, 3.0, 30.0)}   # WEEPINGSTONES_WALKING_CONDENSER_1
 
 SETTINGS = "RimMandrake.WeepingStones.RM_WeepingStonesSettings"

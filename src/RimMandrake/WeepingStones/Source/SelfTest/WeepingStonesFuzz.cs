@@ -78,7 +78,7 @@ namespace RimMandrake.WeepingStones.SelfTest
 
         // ════════════════════════ pool ════════════════════════
         private static readonly string[] PoolNames = { "Pulse", "Feed", "Add", "Remove", "Time", "Cells", "Setting", "CullVhorrin" };
-        public static long PStarve, PEmerge, PEscape, PPulses, PVhorrinStates, PCrashed;
+        public static long PStarve, PEmerge, PPulses, PVhorrinStates, PCrashed;
 
         private static List<Act> GenPool(Random r)
         {
@@ -98,7 +98,7 @@ namespace RimMandrake.WeepingStones.SelfTest
             var rng = new Random(seed ^ 0x3131);
             int normals = rng.Next(0, 6), vizhik = rng.Next(0, 3), vhorrin = rng.Next(0, 2) == 0 ? 0 : 1, cells = 1 + rng.Next(8);
             int now = 100000, lastFed = now;
-            float odds = new[] { 1f, 0f, 3f, 100f }[rng.Next(4)], escape = new[] { 0.05f, 0f, 0.25f, 1f }[rng.Next(4)];
+            float odds = new[] { 1f, 0f, 3f, 100f }[rng.Next(4)];
             int pulseNo = 0;
             string where = "";
             try
@@ -114,7 +114,7 @@ namespace RimMandrake.WeepingStones.SelfTest
                         case 3: if (a.a % 3 == 0 && vizhik > 0) vizhik--; else if (normals > 0) normals--; break;
                         case 4: now += (a.a % 6 == 0 ? 250 : 1) * (1 + a.b % 70000); break;
                         case 5: cells = 1 + a.a % 12; break;
-                        case 6: if (a.a % 2 == 0) odds = new[] { 1f, 0f, 3f, 100f }[a.b % 4]; else escape = new[] { 0.05f, 0f, 0.25f, 1f }[a.b % 4]; break;
+                        case 6: odds = new[] { 1f, 0f, 3f, 100f }[a.b % 4]; break;
                         case 7: if (vhorrin > 0 && a.a % 2 == 0) vhorrin--; break;
                         case 0:
                             {
@@ -125,7 +125,7 @@ namespace RimMandrake.WeepingStones.SelfTest
                                 Check(unfed == specUnfed, $"UnfedDays {unfed} != spec {specUnfed}");
                                 Check(RM_PoolKernel.NeedsFeed(lastFed, now, Tpd) == (now - lastFed >= Tpd), "NeedsFeed disagrees with a full day since the last feed");
                                 int calls = 0; var drng = new Random(seed * 7919 + pulseNo);
-                                var p = RM_PoolKernel.Decide(population, vhorrin, cells, unfed, cand, vizhik, odds, escape, () => { calls++; return (float)drng.NextDouble(); }, n => drng.Next(n));
+                                var p = RM_PoolKernel.Decide(population, vhorrin, cells, unfed, cand, odds, () => { calls++; return (float)drng.NextDouble(); }, n => drng.Next(n));
                                 // ---- spec: the gauge ----
                                 RM_PoolStockState specState = vhorrin > 0 ? RM_PoolStockState.Vhorrin : population <= 0 ? RM_PoolStockState.Silent
                                     : (unfed >= 2 || population * 2 < cells) ? RM_PoolStockState.Thin : RM_PoolStockState.Healthy;
@@ -137,11 +137,9 @@ namespace RimMandrake.WeepingStones.SelfTest
                                 if (unfed >= 3 && cand > 0) expectCalls++;                       // 0.03: always a roll
                                 float ec = (crowded ? 0.02f : crashed ? 0.01f : 0f) * odds;
                                 if (vhorrin <= 0 && cand > 0 && ec > 0f && ec < 1f) expectCalls++;
-                                if (vizhik > 0 && escape > 0f && escape < 1f) expectCalls++;
                                 Check(calls == expectCalls, $"dice consumed {calls} rolls, spec {expectCalls} (a roll is spent only for a chance strictly between 0 and 1)");
                                 if (p.starveIdx >= 0) { PStarve++; Check(unfed >= 3 && p.starveIdx < cand, $"starvation idx {p.starveIdx} with unfed {unfed}, candidates {cand}"); }
                                 if (p.emergeIdx >= 0) { PEmerge++; Check(vhorrin == 0 && cand > 0 && p.emergeIdx < cand && ec > 0f && (crowded || crashed) && odds > 0f, $"emergence at idx {p.emergeIdx} (vhorrin {vhorrin}, crowded {crowded}, crashed {crashed}, odds {odds})"); }
-                                if (p.escapeIdx >= 0) { PEscape++; Check(vizhik > 0 && p.escapeIdx < vizhik && escape > 0f, "escape of a nonexistent vizhik"); }
                                 if (unfed < 3 && !crowded) Check(p.starveIdx < 0 && p.emergeIdx < 0, "a fed, uncrowded pen decayed or bred a vhorrin");
                                 if (crashed) PCrashed++;
                                 // ---- apply, as the mod does (candidates are [normals..., vizhiks...]) ----
@@ -155,7 +153,6 @@ namespace RimMandrake.WeepingStones.SelfTest
                                     vhorrin++;
                                 }
                                 Check(vhorrin - vBefore <= 1, "more than one vhorrin in one pulse");
-                                if (p.escapeIdx >= 0 && vizhik > 0) { vizhik--; }
                                 Check(normals >= 0 && vizhik >= 0 && vhorrin >= 0, "negative population");
                                 break;
                             }
@@ -185,13 +182,13 @@ namespace RimMandrake.WeepingStones.SelfTest
             Check(RM_PoolKernel.Chance(0.5f, () => 0.4999f) && !RM_PoolKernel.Chance(0.5f, () => 0.5f), "Chance is strictly below");
             // empirical rates (seeded): the stated per-pulse chances are what the dice deliver
             var r = new Random(seed);
-            int N = 200000, starve = 0, emergeCrowd = 0, emergeCrash = 0, escapes = 0;
+            int N = 200000, starve = 0, emergeCrowd = 0, emergeCrash = 0;
             for (int i = 0; i < N; i++)
             {
                 Steps++;
-                var pc = RM_PoolKernel.Decide(4, 0, 4, 4, 4, 1, 1f, 0.05f, () => (float)r.NextDouble(), n => r.Next(n));        // crowded AND crashed -> crowded wins (0.02)
-                if (pc.starveIdx >= 0) starve++; if (pc.emergeIdx >= 0) emergeCrowd++; if (pc.escapeIdx >= 0) escapes++;
-                var pk = RM_PoolKernel.Decide(2, 0, 8, 4, 2, 0, 1f, 0.05f, () => (float)r.NextDouble(), n => r.Next(n));         // crashed only -> 0.01
+                var pc = RM_PoolKernel.Decide(4, 0, 4, 4, 4, 1f, () => (float)r.NextDouble(), n => r.Next(n));        // crowded AND crashed -> crowded wins (0.02)
+                if (pc.starveIdx >= 0) starve++; if (pc.emergeIdx >= 0) emergeCrowd++;
+                var pk = RM_PoolKernel.Decide(2, 0, 8, 4, 2, 1f, () => (float)r.NextDouble(), n => r.Next(n));         // crashed only -> 0.01
                 if (pk.emergeIdx >= 0) emergeCrash++;
             }
             void Rate(string what, int hits, double p)
@@ -199,7 +196,7 @@ namespace RimMandrake.WeepingStones.SelfTest
                 double sd = Math.Sqrt(N * p * (1 - p)), mean = N * p;
                 Check(Math.Abs(hits - mean) <= 5 * sd, $"{what}: {hits} of {N} (expected {mean:F0} +-{5 * sd:F0})");
             }
-            Rate("starvation 0.03", starve, 0.03); Rate("crowded emergence 0.02", emergeCrowd, 0.02); Rate("crashed emergence 0.01", emergeCrash, 0.01); Rate("vizhik escape 0.05", escapes, 0.05);
+            Rate("starvation 0.03", starve, 0.03); Rate("crowded emergence 0.02", emergeCrowd, 0.02); Rate("crashed emergence 0.01", emergeCrash, 0.01);
             Check(RM_PoolKernel.EmergenceChance(true, true, 1f) == 0.02f && RM_PoolKernel.EmergenceChance(false, true, 1f) == 0.01f && RM_PoolKernel.EmergenceChance(false, false, 3f) == 0f && RM_PoolKernel.EmergenceChance(true, false, 3f) == 0.02f * 3f, "EmergenceChance table");
             Check(!RM_PoolKernel.Crowded(0, 5) && RM_PoolKernel.Crowded(3, 3) && !RM_PoolKernel.Crowded(3, 2), "Crowded");
             return null;
@@ -714,11 +711,11 @@ namespace RimMandrake.WeepingStones.SelfTest
             }
             if (only != null && !fam.Any(f => f.name == only)) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return false; }
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
-            Console.WriteLine($"reached: pool pulses {PPulses}, starvations {PStarve}, emergences {PEmerge}, escapes {PEscape}, vhorrin gauges {PVhorrinStates}; condenser waits {CWait}, walks {CWalk}, arrivals {CArrive}, no-site {CNoSite}, pools dried {CDried}, pools grown {CGrown}");
+            Console.WriteLine($"reached: pool pulses {PPulses}, starvations {PStarve}, emergences {PEmerge}, vhorrin gauges {PVhorrinStates}; condenser waits {CWait}, walks {CWalk}, arrivals {CArrive}, no-site {CNoSite}, pools dried {CDried}, pools grown {CGrown}");
             Console.WriteLine($"reached: claim offers {QOffers}, accepts {QAccepts}, withdrawn {QWithdrawn}, rival withdraws {QRivalWithdraws}, successes {QSuccess}; slot hits {SlotHits}, none {SlotNull}, preferred {SlotPreferred}; net caught {NCaught}, outran {NOutran}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
-                if (PStarve == 0 || PEmerge == 0 || PEscape == 0 || CWait == 0 || CWalk == 0 || CArrive == 0 || CNoSite == 0 || CDried == 0 || QAccepts == 0 || QWithdrawn == 0 || QSuccess == 0 || SlotHits == 0 || SlotNull == 0 || SlotPreferred == 0 || NCaught == 0 || NOutran == 0)
+                if (PStarve == 0 || PEmerge == 0 || CWait == 0 || CWalk == 0 || CArrive == 0 || CNoSite == 0 || CDried == 0 || QAccepts == 0 || QWithdrawn == 0 || QSuccess == 0 || SlotHits == 0 || SlotNull == 0 || SlotPreferred == 0 || NCaught == 0 || NOutran == 0)
                 { Console.WriteLine("FAIL a fuzz family never reached one of its key transitions (blind)"); ok = false; }
             }
             Console.WriteLine($"weepingstones fuzz: {Cases} cases, {Steps} steps, {sw.Elapsed.TotalSeconds:F2}s total -> {(ok ? "OK" : "FAILED")}");

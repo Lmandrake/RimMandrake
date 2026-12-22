@@ -151,7 +151,7 @@
       <RM_Murrin>0.8</RM_Murrin>  <!-- murrin - the gentle baseline, ring-maker; // INVENTED commonality, above skarrin/karrek -->
       <RM_Skarrin>0.6</RM_Skarrin>  <!-- skarrin - ring-breaker, common -->
       <RM_Karrek>0.6</RM_Karrek>  <!-- karrek - flenser swarm, common -->
-      <RM_Vizhik>0.25</RM_Vizhik>  <!-- vizhik - the walker, uncommon -->
+      <RM_Vizhik>0.25</RM_Vizhik>  <!-- vizhik - the fan eel, uncommon -->
       <RM_Loomu>0.2</RM_Loomu>  <!-- loomu - the caller, uncommon -->
       <RM_Huldu>0.2</RM_Huldu>  <!-- huldu - the warm one, uncommon -->
       <RM_Ivvol>0.05</RM_Ivvol>  <!-- ivvol - the tally, rare -->

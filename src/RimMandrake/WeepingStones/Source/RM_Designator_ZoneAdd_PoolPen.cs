@@ -23,9 +23,8 @@ namespace RimMandrake.WeepingStones
 		{
 			zoneTypeToPlace = typeof(RM_Zone_PoolPen);
 			defaultLabel = "Pool pen";
-			defaultDesc = "Designate a stocked-pool pen over open water. Nets breeding stock, "
-				+ "not a building — pen walls (ordinary low walls at the waterline) are placed "
-				+ "separately to raise the escape bar.";
+			defaultDesc = "Designate a stocked-pool pen over open water. Handlers stock it with "
+				+ "netted breeders, feed it and harvest it. It is not a building.";
 			icon = ContentFinder<Texture2D>.Get("UI/Designators/ZoneCreate_Fishing");
 			tutorTag = "ZoneAdd_RM_PoolPen";
 		}

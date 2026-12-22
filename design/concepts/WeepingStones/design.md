@@ -1,7 +1,7 @@
 # The Weeping Stones: the design, seen from the ship
 
 **Status:** the one design document for the Weeping Stones biome (`RM_WeepingStones`, source
-`src/RimMandrake/WeepingStones/`, with the companion `src/RimMandrake/OasisMaker/`), rewritten 2026-11-18 on the
+`src/RimMandrake/WeepingStones/`; its companion mod, the Oasis Maker, was switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`)), rewritten 2026-11-18 on the
 owner's instruction to see every biome "through the lens of Utinni". It replaces the frozen definition sheet, the
 two rosters, the "make it shine" options, the stocked-pool design, the bedazzle review and the cleanse proposal as
 the place to read; what happened to every idea in them is in `design/concepts/WeepingStones/rewrite_choices.md`.
@@ -186,8 +186,8 @@ middle of it, very small, being ignored.
 
 - *(0.2.0)* **Netting stock.** A wild pool holds a thin wild stock. A crew member with a net can take breeders: skarrin,
   *"a forearm-long pool fish that spends as much time above the water as in it"*; the iaala, *"a boiling crowd of
-  little armored fish that hit thrown feed like one animal and leave nothing"*; the fan eel, *"never where
-  you left it"*, which escapes. The net is thrown, and a fast fish can be out from under it before it lands. That
+  little armored fish that hit thrown feed like one animal and leave nothing"*; the fan eel, which
+  stays in the water. The net is thrown, and a fast fish can be out from under it before it lands. That
   is his ruling of 2026-10-07, not a defect: *"It's supposed to depend on how fast they are. Whether the net can
   hit the right place."*
 - *(0.2.0)* **A pen for the length of a stop.** A pen drawn over a stretch of pool beside the ship, stocked, fed and read.
@@ -232,8 +232,7 @@ Each can happen inside the visit. Each says what is on screen.
    perhaps two seconds to get that Jawa up the ramp.
 3. **The boil (0.2.0).** *On screen:* a handful of feed hits a stocked pen and the surface erupts; a handler pulls back
    an arm with rather less sleeve on it.
-4. **The escape (0.2.0).** *On screen:* a fan eel leaves the pen, crosses wet stone on its gills, and is in the next pool
-   before anyone has put down the bucket.
+4. **The escape (0.2.0).** OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). The fan eels stay in the water.
 5. **The one that says your name.** *On screen:* a loomu in the seep-warm water at the bank gives a Jawa's own
    trading cry back to it, in its own voice, and then again. *Why it is funny, and then not:* it is on the menu.
 6. **The one that holds on (0.2.0).** *On screen:* a huldu lifted for the pot grips the handler's arm and shivers, and
@@ -331,7 +330,7 @@ signature):
 | A pen is cared for without orders and harvested only on orders, with existing animal tools; breeders are not sold off by accident. | A stocked, fed pen through the days of a stop with a harvest order given once. | A pen left with no reserve set must not be emptied by helpful workers. Real births, not repeated wild captures, are what count as a farm. |
 | The pool's state can be read from the water before a loss: productive, thin, crowded, silent. | Four pens in the four states, looked at with the inspect pane closed (a joint sitting). | A fed, crowded pen must not look reassuring. |
 | A mismanaged pen breeds a vhorrin, which eats the stock in its pen and leaves remains; culling it ends that and yields meat; the pen can recover. | Crowd one pen and starve another; cull; restock. | Save and reload with a vhorrin mid-meal. A well-kept pen never breeds one. |
-| The fish are nasty: a pen bites the hand that feeds it, and one species escapes over wet stone by a route the player can see. | Feed a pen bare-handed; watch a fan eel pen. | The escaped eel is somewhere reachable, not gone. |
+| The fish are nasty: a pen bites the hand that feeds it, and none of them leaves it (the fan eel's escape is off, 2026-12-22). | Feed a pen bare-handed. | The bite wounds the handler who fed, by the species in the pen. |
 | Eating the ones that are not fish is remembered by the eater (built) and the cook (owed). | Two meals, one of murrin and one of huldu, served to the same pawns. | A callous eater does not mind. |
 
 Settings: one switch per major feature, defaults as shipped, everything off leaves a dry bright upland with pools
@@ -353,8 +352,8 @@ and a lot of animals (standing rule, every mod).
 **Merely active here:** the one sun from geometry, with overhang shade (featured in the deep desert and the Long
 Shade; here it is simply true); real flight; thirst and carried water; fishing; plants that follow wet ground
 (`ExplosiveGrowth`'s wet-native growth); the oasis landmark and its companion loadouts (campaign world state: 186
-pools placed and named by hand); the huge-things engine, for the gorrask as a landform; the oasis-maker machine
-(its own mod); bones; wreck salvage; the Empire's search and the visibility dial.
+pools placed and named by hand); the huge-things engine, for the gorrask as a landform;
+bones; wreck salvage; the Empire's search and the visibility dial.
 
 ## Scope
 
@@ -397,8 +396,8 @@ by one move:*
 - Netting live stock with a thrown net that a fast fish can escape, by his ruling. (built; the net job failed its
   last recorded live run, 2026-10-07, on another biome's map)
 - The stocked pen for the length of a stop: care without orders, harvest on orders, the readable water, the
-  nasty fish, the fan eel's escape. (built offline in part: the jobs exist, but harvest takes no orders and keeps
-  no reserve, nothing is drawn on the water, and the escape is a silent move to dry ground)
+  nasty fish. (built offline in part: the jobs exist, but harvest takes no orders and keeps
+  no reserve, and nothing is drawn on the water; the fan eel's escape is off)
 - The ones that are not fish, and the doubt. (built for the eater; the cook's memory is not)
 - The vhorrin, its cull and the pen's recovery. (built offline: it appears and can be culled; it does not yet eat
   the stock, and recovery is unproven)
@@ -419,7 +418,7 @@ by one move:*
 - The ship's acoustic scanner readings here. (built)
 
 **Later (a crew that stays, a colony, or the campaign layer)**
-- The oasis-maker: an ancient machine that grows a pool ring by ring beside shaded rock, *"a treasure type"*. His
+- OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the oasis-maker: an ancient machine that grows a pool ring by ring beside shaded rock, *"a treasure type"*. His
   own words when he asked for it: *"Unfortunately it's not very important for the Jawa utinni scenario but it's a
   nice mod component."* Later the same day he added that they are *"sold but very expensive. Same tech as moisture
   farming itself."*
@@ -429,9 +428,9 @@ by one move:*
 - The pen as a farm across seasons: retained breeders, repeated surplus, the annual lockout.
 - The faction faces at the water, the 186 named pools and their loadouts, the Hutt palaces, the Imperial metering
   station: campaign.
-- The Refused Toll (his words: *"This is pretty cool ... Gotta do it."*), deferred with all rites on 2026-10-23 and
+- OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the Refused Toll (his words: *"This is pretty cool ... Gotta do it."*), deferred with all rites on 2026-10-23 and
   blocked on a kind of site that does not exist yet.
-- Pilgrim and courtship choreography at the pools. Truce-stones and Oomo tokens.
+- Courtship choreography at the pools. (Pilgrims with gifts: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).) Truce-stones and Oomo tokens.
 - The four close misses of 2026-10-02 (the fish walk, the pilgrim passage through the ship, the dewsilk casket,
   the fish that lies), recorded by his ruling as *"close misses"*, not dead and not to be pitched again as new. The
   pilgrim passage, a ship idea, stays down by his answer of 2026-11-19; he can bring it back by name.
@@ -445,7 +444,7 @@ by one move:*
 - The truce as diplomacy or neutral ground (redirected into animal retribution the same day).
 - An ambush predator at the pool margin; a toll on unsettled water; any native without the comb; rain-fed
   ecology; snow (sheet bans).
-- The last caravan and the crab on the hatch (not chosen 2026-10-02). The Open Water rite (not chosen).
+- The last caravan and the crab on the hatch (not chosen 2026-10-02). The Open Water rite (switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`)).
 - Earth palms at our oases.
 - **Recommended for dropping, not yet his:** the ivvol's proposed immunity to the vhorrin (the cleanse's
   recommendation: it removes the consequence of bad husbandry).

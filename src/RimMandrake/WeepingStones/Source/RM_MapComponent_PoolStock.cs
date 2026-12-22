@@ -32,10 +32,7 @@ namespace RimMandrake.WeepingStones
 	/// named paths (§2d/§3 OVERDRAW) — a crowded, unculled pen (population at or
 	/// above the pen's own cell count) or a crashed one (unfed past the decay
 	/// threshold) each carry a small per-pulse chance of converting one resident
-	/// into a live RM_Vhorrin; and the vizhik ESCAPE event (§2c/§3 RECAPTURE) — a
-	/// pen holding vizhik has a per-pulse chance of one pouring itself out onto
-	/// nearby open ground, where <see cref="RM_WorkGiver_NetPoolBreeder"/> (NET)
-	/// already knows how to catch it, same as any other wild stockable pawn. Both
+	/// into a live RM_Vhorrin. Both
 	/// HARVEST and CULL ship as their own jobs this wave
 	/// (<see cref="RM_JobDriver_HarvestPoolPen"/>/<see cref="RM_JobDriver_CullVhorrin"/>).
 	/// Ring-density overlay ART is still owed — the gauge is exposed via the
@@ -225,16 +222,11 @@ namespace RimMandrake.WeepingStones
 			Pulse();
 		}
 
-		/// <summary>Wave 4, vizhik ESCAPE (spec §2c/§3 RECAPTURE): "When
-		/// a pen is overfull, a vizhik pours itself out of the pen." Fires per pulse
-		/// rather than per day; the chance is Mod Settings' vizhikEscapeChance. The
-		/// starvation / emergence numbers are in Kernel/RM_PoolKernel.cs.</summary>
-		private const int VizhikEscapeSearchRadius = 8;
-
 		/// <summary>One census pass over every spawned pawn, bucketed by which
 		/// pen (if any) it stands in — cheaper than one full-map scan per body,
 		/// and the same "one owner, one pass" reasoning RM_LiquidStock.Pulse
-		/// uses for recession/refill.</summary>
+		/// uses for recession/refill. The starvation / emergence numbers are in
+		/// Kernel/RM_PoolKernel.cs.</summary>
 		private void Pulse()
 		{
 			Dictionary<int, Zone> zoneById = new Dictionary<int, Zone>();
@@ -250,7 +242,6 @@ namespace RimMandrake.WeepingStones
 			Dictionary<int, int> populationByZone = new Dictionary<int, int>();
 			Dictionary<int, int> vhorrinByZone = new Dictionary<int, int>();
 			Dictionary<int, List<Pawn>> starveCandidatesByZone = new Dictionary<int, List<Pawn>>();
-			Dictionary<int, List<Pawn>> vizhikByZone = new Dictionary<int, List<Pawn>>();
 			IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
 			for (int i = 0; i < pawns.Count; i++)
 			{
@@ -278,15 +269,6 @@ namespace RimMandrake.WeepingStones
 					starveCandidatesByZone[zone.ID] = candidates;
 				}
 				candidates.Add(pawn);
-				if (pawn.def.defName == "RM_Vizhik")
-				{
-					if (!vizhikByZone.TryGetValue(zone.ID, out List<Pawn> vizhikList))
-					{
-						vizhikList = new List<Pawn>();
-						vizhikByZone[zone.ID] = vizhikList;
-					}
-					vizhikList.Add(pawn);
-				}
 			}
 
 			int currentTick = Find.TickManager.TicksGame;
@@ -301,11 +283,9 @@ namespace RimMandrake.WeepingStones
 				vhorrinByZone.TryGetValue(body.zoneId, out int vhorrinCount);
 				int unfedDays = body.UnfedDays(currentTick);
 				starveCandidatesByZone.TryGetValue(body.zoneId, out List<Pawn> candidates);
-				vizhikByZone.TryGetValue(body.zoneId, out List<Pawn> vizhikCandidates);
 
 				PoolPulse pulse = RM_PoolKernel.Decide(population, vhorrinCount, zone.CellCount, unfedDays,
-					candidates != null ? candidates.Count : 0, vizhikCandidates != null ? vizhikCandidates.Count : 0,
-					RM_WeepingStonesSettings.vhorrinOddsMultiplier, RM_WeepingStonesSettings.vizhikEscapeChance,
+					candidates != null ? candidates.Count : 0, RM_WeepingStonesSettings.vhorrinOddsMultiplier,
 					() => Rand.Value, n => Rand.Range(0, n));
 				body.population = population;
 				body.state = pulse.state;
@@ -322,11 +302,6 @@ namespace RimMandrake.WeepingStones
 				if (pulse.emergeIdx >= 0)
 				{
 					TrySpawnVhorrin(candidates[pulse.emergeIdx]);
-				}
-
-				if (pulse.escapeIdx >= 0)
-				{
-					TryEscapeVizhik(vizhikCandidates[pulse.escapeIdx]);
 				}
 			}
 		}
@@ -357,33 +332,6 @@ namespace RimMandrake.WeepingStones
 			if (Prefs.DevMode)
 			{
 				Log.Message("[RimMandrake.WeepingStones] a vhorrin has emerged at " + spot + " — the pool is turning nasty.");
-			}
-		}
-
-		/// <summary>Pours one vizhik out of its pen onto nearby open ground
-		/// (spec §2c: "crosses open rock on its gill-comb"). Despawn+respawn
-		/// is the vanilla-safe teleport idiom (no direct Position setter moves
-		/// a spawned pawn between map cells correctly). The destination is
-		/// deliberately allowed to be another RM_Zone_PoolPen — the spec's own
-		/// flavor text names "the next pool" as a legitimate destination.</summary>
-		private void TryEscapeVizhik(Pawn vizhik)
-		{
-			if (vizhik == null || !vizhik.Spawned)
-			{
-				return;
-			}
-			IntVec3 origin = vizhik.Position;
-			if (!CellFinder.TryFindRandomCellNear(origin, map, VizhikEscapeSearchRadius,
-				c => c.Standable(map) && !(map.zoneManager.ZoneAt(c) is RM_Zone_PoolPen) && c.Walkable(map),
-				out IntVec3 dest))
-			{
-				return;
-			}
-			vizhik.DeSpawn(DestroyMode.Vanish);
-			GenSpawn.Spawn(vizhik, dest, map);
-			if (Prefs.DevMode)
-			{
-				Log.Message("[RimMandrake.WeepingStones] a vizhik escaped its pen at " + origin + ", now traveling near " + dest + ".");
 			}
 		}
 

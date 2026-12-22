@@ -270,12 +270,6 @@ no sourced line found (visual surface: fang pendant on the RSW neck layer; no ow
 - [ ] `mirror_lights_shadow_patch` — a mirror's beam makes a lit patch inside an otherwise shaded area, reading as light inside a rendered shadow. (source: owner typed 2026-10-04 "I like this. Should be its own RimMandrake mod. Solar Mirrors." at `design/RimMandrake/solar_mirrors_mod_design_2026-10-04.md:5`, on N6 "They throw light into shadows", `design/concepts/LongShade/rewrite_choices.md (old Long Shade page longshade shade ideation of 2026-09-29; deleted 2026-11-28):292-293`; item `infrastructure/state/items/SOLAR_MIRRORS_BUILD_1.md:47` A8)
 - [ ] `mirror_field_frozen_array` — the ancient Long Shade field reads as an old array of sun-tracking mirrors frozen at the angle they last held. (source: ideation.md:292-293 as accepted by the owner's 2026-10-04 "I like this", chose the full puzzle-map W3)
 
-## RimMandrake/OasisMaker
-
-- [ ] `oasis_placement_green_red` — placing the machine shows a green/red area guide for valid ground (shaded terrain near rocks). (source: owner ruling typed 2026-09-24, `design/RimMandrake/oasis_maker_machines_spec.md:27-33`: "placed near shaded terrain near rocks ... green red area selections. Like placing water based generators.")
-- [ ] `oasis_grows_slowly_ring_by_ring` — converted ground spreads outward from the machine in rings over time, not all at once. (source: oasis_maker_machines_spec.md:27 "create oases slowly"; ring ladder in the same spec)
-- [ ] `oasis_heart_real_water` — a finished oasis has real shallow-water pool terrain at its heart. (source: oasis_maker_machines_spec.md:6-8, "decision taken by question card"; not his words)
-
 ## RimMandrake/ExplosiveGrowth
 
 - [ ] `burst_leaves_ring_of_sprouts` — a dry-biome plant that bursts at peak maturity is gone, with many sprouts surrounding where it stood. (source: OWNER.jsonl:829 ts 2026-10-16T16:21:16Z ownerSaid: "at peak maturity they sometimes burst/die, resulting in many additional sprouts surrounding them")

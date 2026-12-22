@@ -706,12 +706,6 @@ MODS = {
         "Claude CLI and timeout": "Now",
         "Gods budget": "Now",
     }, ()),
-    "OasisMaker": ("RM_OasisMakerSettings.cs", "RM_OasisMaker.csproj", {
-        "Oasis-maker enabled": "Now",
-        "Placement scoring": "Now",
-        "Growth timing": "Now",
-        "Radius caps (locked when an oasis-maker's quality locks)": "NextPulse",
-    }, ()),
     "MovingDunes": ("MovingDunesSettings.cs", "RimMandrake_MovingDunes.csproj", {
         "Dune drift": "Now",
         "Burial, plants and announcements": "Now",
@@ -812,7 +806,7 @@ MODS = {
     "WeepingStones": ("RM_WeepingStonesSettings.cs", "RM_WeepingStones.csproj", {
         "Stocked pools": "Now",
         "Netting breeders": "Now",   # net job reads netThrowRange/netMaxThrows at throw time
-        "Vhorrin and vizhik odds": "NextPulse",
+        "Vhorrin odds": "NextPulse",
         "Walking condenser": "Now",
         "Condenser season length": "NextPulse",
         "Condenser quests": "NextPulse",

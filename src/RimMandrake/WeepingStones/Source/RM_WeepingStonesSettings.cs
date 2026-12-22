@@ -11,9 +11,9 @@ namespace RimMandrake.WeepingStones
     //
     // MOD_OPTIONS_RETROFIT_1 doctrine (CLAUDE.md "Every mod ships superb Mod
     // Settings"): defaults = shipped behavior, all-off degrades gracefully.
-    // Wave 4 (STOCKED_POOL_BUILD_1) lands HARVEST, CULL, the vhorrin
-    // emergence trigger and the vizhik escape event — the husbandry loop
-    // (STOCK/FEED/HARVEST/OVERDRAW/CULL/RECAPTURE) is now playable end to
+    // Wave 4 (STOCKED_POOL_BUILD_1) lands HARVEST, CULL and the vhorrin
+    // emergence trigger — the husbandry loop
+    // (STOCK/FEED/HARVEST/OVERDRAW/CULL) is now playable end to
     // end, so the default flips to true per this file's own prior note.
     // ════════════════════════════════════════════════════════════════════
     public class RM_WeepingStonesSettings : ModSettings
@@ -22,9 +22,6 @@ namespace RimMandrake.WeepingStones
 
         // Multiplier on both vhorrin emergence chances (crowded 0.02, crashed 0.01 per pulse). 0-3.
         public static float vhorrinOddsMultiplier = 1f;
-
-        // Per-pulse chance that a stocked vizhik escapes its pen. Shipped 0.05. 0-0.25.
-        public static float vizhikEscapeChance = 0.05f;
 
         // WEEPINGSTONES_NET_TARGET_FLEES_1: the NET throw. Range (cells) a handler throws from, and throws per job before giving up.
         public static int netThrowRange = 6;
@@ -48,7 +45,6 @@ namespace RimMandrake.WeepingStones
             base.ExposeData();
             Scribe_Values.Look(ref stockedPoolsEnabled, "stockedPoolsEnabled", true);
             Scribe_Values.Look(ref vhorrinOddsMultiplier, "vhorrinOddsMultiplier", 1f);
-            Scribe_Values.Look(ref vizhikEscapeChance, "vizhikEscapeChance", 0.05f);
             Scribe_Values.Look(ref netThrowRange, "netThrowRange", 6);
             Scribe_Values.Look(ref netMaxThrows, "netMaxThrows", 4);
             Scribe_Values.Look(ref condenserEnabled, "condenserEnabled", true);
@@ -149,19 +145,13 @@ namespace RimMandrake.WeepingStones
                 list.GapLine();
             }
 
-            if (Group(list, "Vhorrin and vizhik odds", RimMandrake.Shared.SettingScope.NextPulse, new[] { "vhorrinOddsMultiplier", "vizhikEscapeChance" }))
+            if (Group(list, "Vhorrin odds", RimMandrake.Shared.SettingScope.NextPulse, new[] { "vhorrinOddsMultiplier" }))
             {
                 list.Label("Vhorrin odds: " + vhorrinOddsMultiplier.ToString("0.00") + "x (shipped 1.00x)",
                     -1f, (TipSignal?)("How likely a crowded or crashed pool is to breed a vhorrin. At 0 an "
                        + "overcrowded or starved pen never produces one; at 3 it is three times as "
                        + "likely each pulse. A pen is checked about every 2500 ticks."));
                 vhorrinOddsMultiplier = Mathf.Round(list.Slider(vhorrinOddsMultiplier, 0f, 3f) * 20f) / 20f;
-
-                list.Label("Vizhik escape chance: " + vizhikEscapeChance.ToString("0.000")
-                           + " per pulse (shipped 0.050)",
-                    -1f, (TipSignal?)("Chance each pulse that one stocked vizhik slips its pen and goes wild. "
-                       + "At 0 nothing ever escapes; at 0.25 a pen leaks constantly."));
-                vizhikEscapeChance = Mathf.Round(list.Slider(vizhikEscapeChance, 0f, 0.25f) * 200f) / 200f;
                 list.GapLine();
             }
 
