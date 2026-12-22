@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1797974525.9665577,
+ "last_act_at": 1797974776.9880576,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -141,10 +141,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1304,
+ "rev": 1305,
  "schema": 1,
- "sent_at": 1797974755.652692,
- "sent_at_utc": "2026-12-22T21:25:55Z",
+ "sent_at": 1797975655.8387778,
+ "sent_at_utc": "2026-12-22T21:40:55Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
