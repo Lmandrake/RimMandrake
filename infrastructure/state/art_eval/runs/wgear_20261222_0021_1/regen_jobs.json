@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Undersuits_gamorrean_hat_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_gamorrean_hat",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a rough leather cap-hood with a stitched centre ridge and long side flaps, open at the face. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The cap itself is the only thing painted. The face opening below the brow edge and all the space around the cap are clear transparent background, ready for the game to draw the wearer underneath.\n\nThe crown is roomy and generous, a little taller and wider than the head inside it, so it wraps fully over the top and front of the head on every view. All of the leather is one solid, fully opaque, continuous surface from the top of the crown to its stitched edges, with seams and stitching painted on top of the leather.\n\nFront view, the face opening toward the viewer: a broad, continuous leather brow band spans the whole forehead from side flap to side flap, joined smoothly to the centre ridge, with one unbroken stitched lower edge. The long side flaps hang down on both sides of the face opening.\n\nSide view, facing right: solid leather covers the whole crown and forehead in one unbroken surface down to the stitched brow edge, and the front of the cap reaches forward over the forehead. At the back, a full leather panel wraps the whole back of the head and nape, with the buckle tab lying flat on top of that panel.\n\nRear view, seen from behind: the full, rounded leather back of the hood with the stitched centre ridge running down it and the side flaps at either side.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface a pure neutral grey, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED, WEARER_UNCOVERED, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0021_1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Undersuits/gamorrean/hat"
+ },
+ {
+  "id": "arteval_wgear_Accessories_poncho_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_poncho",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a plain woven poncho of coarse handwoven wool draped over the shoulders, hanging in soft, heavy folds, its lower edge uneven. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its outline one simple closed shape, smooth at the shoulders and sides and gently wavy along the bottom. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows.\n\nThe cloth is thick, dry and completely matte, with a faint chunky basket weave visible across the whole surface, large enough to read as texture, and gentle signs of wear. The shoulders carry low, muted highlights. The folds are broad, soft value changes with the grain of the wool showing within them.\n\nThe lower edge is one continuous, solid cloth hem of even thickness, falling in soft, irregular, rounded waves from one side to the other, fully joined to the body of the poncho. It is slightly roughened and fuzzy, with the fraying held close within the edge. Short hanging folds run downward with the drape, and solid cloth fills both lower corners right up to the edge. The front view, side view and rear view all share this same compact, coherent hem.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, DESC_MISS, STYLE_OFF, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0021_1",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/poncho/Apparel"
+ }
+]

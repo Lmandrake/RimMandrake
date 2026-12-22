@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Selkath__Female",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Selkath__Female.json",
+ "artpipe_job": "sphead_Selkath_Female_v1",
+ "source_sha256": {
+  "south": "6d6dce57c6c745a72f3f453346a776ed98fcb5309a7e672ddd04bed74e4a4038",
+  "east": "a2b10319c314438fae7c33a0b0b87a279229ab0a2f8e87e7f3ed70a35c432dd1",
+  "north": "10d2150a06577d16c1fc2c1fac8e8bc3ebaa613db65896e257035423a1168e41"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

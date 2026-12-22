@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Robes_zuckuss_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Robes_zuckuss",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: heavy insulated robes crossed over the chest in thick quilted layers, a broad ribbed waist wrap, long straight skirts, the cloth stiff with dust. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape with crisp clean transparency all around. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. In the side view, seen from the side, each lapel fold flows continuously from the collar across the chest and tucks down into the waist wrap, and the front of the garment is one smooth, clean, unbroken curve from collar to belt, with every fold and painted pixel resting inside that curve. The waist wrap meets the chest layers flush, so chest, waist and hips read as one continuous solid form. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0035_1",
+  "module": "garment",
+  "target_texpath": "SWApparel/Robes/zuckuss/Apparel"
+ }
+]

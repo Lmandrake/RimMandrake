@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Abednedo__Normal",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Abednedo__Normal.json",
+ "artpipe_job": "sphead_Abednedo_Normal_v3",
+ "source_sha256": {
+  "south": "455ee103f3bad84869d5c3f0da54ce5052b4dbbd7db401d7a938d9346844e030",
+  "east": "a3e3c7789fb5d387f76c094e6dc6318f8c07e17b058a2806d10bf48a28bc216c",
+  "north": "b313d40cfa4a313be6e379bf9d598f46893fe3c82963b3f07ea5189f0a5b88fe"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

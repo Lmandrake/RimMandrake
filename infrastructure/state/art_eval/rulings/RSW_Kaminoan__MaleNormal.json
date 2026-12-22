@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Kaminoan__MaleNormal",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its bulbous skull, narrow chin, enormous dark almond eyes and crown fin clearly read as Kaminoan at RimWorld size and improve on the old art despite the missing small crown ridges.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

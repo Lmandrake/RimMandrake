@@ -428,7 +428,7 @@
  "RSW_Wraid__variant": 1,
  "RSW_YobshrimpJuv__variant": 1,
  "RSW_Zeer__young": 2,
- "RSW_Zygerrian__FemaleHead": 1,
+ "RSW_Zygerrian__FemaleHead": 2,
  "RSW_Zygerrian__MaleHead": 1,
  "RUT_BrineBattery": 3,
  "RUT_BrineBattery__young": 1,
@@ -439,9 +439,12 @@
  "weap_kotorbowcaster_war": 1,
  "weap_vibroglaive": 1,
  "wgear_Accessories_bandolier_double": 2,
- "wgear_HeavyBattleArmor_matrix": 2,
+ "wgear_Accessories_poncho": 1,
+ "wgear_HeavyBattleArmor_matrix": 3,
  "wgear_Jedi_cloak_1": 1,
  "wgear_Robes_jawa": 1,
- "wgear_Robes_jawa_hood": 1,
+ "wgear_Robes_jawa_hood": 3,
+ "wgear_Robes_zuckuss": 1,
+ "wgear_Undersuits_gamorrean_hat": 1,
  "wgear_Undersuits_worker": 1
 }

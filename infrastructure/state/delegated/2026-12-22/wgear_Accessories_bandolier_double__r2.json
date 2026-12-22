@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 26.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39968919999999997
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 39.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_bandolier_double",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['FOOTPRINT']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "8c87c3d663ac"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f4b74cc38c39919e1f5cab738953791b4df116c945dee35b8822b05a51a74c16",
+  "east.png": "ab93cd6bdcf03058a38863081269ed3a5669fceede8632026f76fe512672d44d",
+  "north.png": "73b2c7095ebc325eb28ba5fe8428fdd17c55a585bacb30e44e21fab5345acef8",
+  "assembled_1.png": "2ec29370e11fd53c14edc35d147810227f635d19b6c0b7b513f4143500eb786f",
+  "facings.png": "c991025e5e6bbe766d8696db2b59b2e2c0c3915bae346a0ee935a2668fbec473"
+ },
+ "source_sha256": {
+  "south": "f4b74cc38c39919e1f5cab738953791b4df116c945dee35b8822b05a51a74c16",
+  "east": "ab93cd6bdcf03058a38863081269ed3a5669fceede8632026f76fe512672d44d",
+  "north": "73b2c7095ebc325eb28ba5fe8428fdd17c55a585bacb30e44e21fab5345acef8",
+  "assembled_1": "2ec29370e11fd53c14edc35d147810227f635d19b6c0b7b513f4143500eb786f"
+ }
+}

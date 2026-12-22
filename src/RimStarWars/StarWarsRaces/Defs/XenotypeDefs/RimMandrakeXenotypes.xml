@@ -1627,7 +1627,6 @@
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_NamerSelkath</nameMaker>
     <genes>
-      <li>RSW_Beard_fishmouth</li>
       <li>RSW_Head_selkath</li>
       <li>RSW_BodySizeGene_small</li>
       <li>NakedSpeed</li>

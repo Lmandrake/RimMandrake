@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Selkath__Female",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"Its broad manta-like head, blunt snout, paired mouth lobes and pale plate pattern read clearly as a Selkath and improve on the old art despite a slightly exposed far lobe in profile.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

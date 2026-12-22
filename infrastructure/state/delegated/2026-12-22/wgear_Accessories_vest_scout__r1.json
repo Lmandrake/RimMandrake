@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 22.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39381940000000004
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 15.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_vest_scout",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "8c87c3d663ac"
+  }
+ },
+ "image_sha256": {
+  "south.png": "8a91ccfd2100f8a768f2bee1ea5b4ea30744cdada8dbed2b6500b4389dffc028",
+  "east.png": "7848220ff757c57245971ae058cc654dafc13fb42762daddec74bd84e4dd5ac2",
+  "north.png": "f963dcec3359198d6bdf23e1adab965d32fd3e9eb76295009d69fd0dac61f82d",
+  "assembled_1.png": "ea779b54de787b713a7dabab3009e34bb0fd0cf72d31c3ac625c820372227085",
+  "facings.png": "b8261b82a8d8e1f2ac4e42b601f9b45a53960278e7f6968a8220399972738fe6"
+ },
+ "source_sha256": {
+  "south": "8a91ccfd2100f8a768f2bee1ea5b4ea30744cdada8dbed2b6500b4389dffc028",
+  "east": "7848220ff757c57245971ae058cc654dafc13fb42762daddec74bd84e4dd5ac2",
+  "north": "f963dcec3359198d6bdf23e1adab965d32fd3e9eb76295009d69fd0dac61f82d",
+  "assembled_1": "ea779b54de787b713a7dabab3009e34bb0fd0cf72d31c3ac625c820372227085"
+ }
+}

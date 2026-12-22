@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Mirialan__Male1",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Mirialan__Male1.json",
+ "artpipe_job": "sphead_Mirialan_Male1_v1",
+ "source_sha256": {
+  "south": "6bb9df388ec03ff97c3002500ab266ce06fa82d49d9c79b60a42ee5e4a76e11c",
+  "east": "92867e1e78e41f4a87b67320fcde1292b33f0aefea857cc313404a88ea90f740",
+  "north": "d01910a8c6a110f5ac80386c8de3bb95c2643b8ec2154c5578e645399944a9ed"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

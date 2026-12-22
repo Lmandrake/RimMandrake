@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Mirialan__Male1",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"It clearly reads as a human Mirialan with dark lips and diamond tattoos, improves on the old head, and has consistently sized views despite the missing forehead cluster and chin lattice.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

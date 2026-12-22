@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Kaminoan__MaleNormal",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Kaminoan__MaleNormal.json",
+ "artpipe_job": "sphead_Kaminoan_MaleNormal_v3",
+ "source_sha256": {
+  "south": "b39cc9f4476fe47703adcdcbb75e1518acf65b17543c015afdb8a1439a8bf657",
+  "east": "6fbf79598297bb447f71e7d992c0384e537f3b0fe8e2cb8efd57ac96f15c080c",
+  "north": "9c183d5421acdc27ec8c6e048b1042755b15da88c548f20b0ccfbb50eee24fe9"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

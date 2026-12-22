@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Kaminoan__FemaleNormal",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Its bulbous skull, narrow chin and enormous black almond eyes with clear pale iris discs read best at RimWorld size and improve on the old art despite insufficient wrinkles.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

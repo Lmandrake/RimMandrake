@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 26.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.42048319999999995
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Helmets_LightBattleHelmet",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['RES_LOW']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v10",
+   "sha": "8c87c3d663ac"
+  }
+ },
+ "image_sha256": {
+  "south.png": "124d53fa01cdec463addd01a3facae38471f07573cc92ed3f7d73935eedc39f5",
+  "east.png": "b2b606d5940088e126c44957ca34ee744239eec05533b88b711b495c2c91cdf5",
+  "north.png": "6776a4bba3d0ff6eb9da2d51d8376025955eae2049a2c1d754b30196e5df6566",
+  "assembled_1.png": "62395add8cd7dc0f4673281d61b26fef5e000e09bd99650615b84afe0ff0247c",
+  "facings.png": "d75858987181d8e7a2a333042c36c4c3f276b778ced39844854c7a20fcbfe364"
+ },
+ "source_sha256": {
+  "south": "124d53fa01cdec463addd01a3facae38471f07573cc92ed3f7d73935eedc39f5",
+  "east": "b2b606d5940088e126c44957ca34ee744239eec05533b88b711b495c2c91cdf5",
+  "north": "6776a4bba3d0ff6eb9da2d51d8376025955eae2049a2c1d754b30196e5df6566",
+  "assembled_1": "62395add8cd7dc0f4673281d61b26fef5e000e09bd99650615b84afe0ff0247c"
+ }
+}

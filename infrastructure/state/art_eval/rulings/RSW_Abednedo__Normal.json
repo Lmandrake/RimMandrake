@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Abednedo__Normal",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its mottled bald head, long blunt snout and paired tendrils read as Abednedo, and the three views match well enough despite the understated eye bulges.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

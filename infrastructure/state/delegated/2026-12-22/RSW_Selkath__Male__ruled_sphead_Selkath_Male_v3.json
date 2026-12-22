@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Selkath__Male",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Selkath__Male.json",
+ "artpipe_job": "sphead_Selkath_Male_v3",
+ "source_sha256": {
+  "south": "209cd16d606cc09b2fba56534f65ad47f8b36c53d9ef24751636ed8a6df52628",
+  "east": "2d0389679f3799f49e4c5a2bf5fb6e70d12052a788b5a4757ab21b534bf5dc5d",
+  "north": "f1bb2f1a9ed776005f529036f0bb0202216d143c2fd76e1223e6a3427642cdf9"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

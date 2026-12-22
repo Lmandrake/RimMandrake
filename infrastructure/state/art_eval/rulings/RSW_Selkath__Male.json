@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Selkath__Male",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"The broad domed head, blunt snout, plated skin and hanging lobes read clearly as Selkath at RimWorld size and improve on the old art despite overly frontal eyes and an oversized rear view.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

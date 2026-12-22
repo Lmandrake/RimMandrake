@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Zygerrian__FemaleHead_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Zygerrian__FemaleHead",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the breadth and texture of the rest of the head. The head of a Zygerrian, a lean feline people unlike the lion-like Cathar: an angular, near-human face with hollow cheeks, a heavy furrowed brow, a short flat feline nose and long fangs that show at the lips; two enormous broad upright cupped ears, each about as tall as the face, with ridged cartilage inside the cup and a dark horn spur on the leading edge; pale bare skin on the face with short darker fur at the temples and the back of the skull. A female: finer, narrower features.\n\nThe two ears are a matching pair in every view: the same enormous size, the same broad cupped shape, rooted at the same height on the skull, with both tips reaching the same level high above the crown. Front view and rear view: the two ears stand side by side at equal height. Side view, seen in profile facing right: the near ear stands full and tall, and the far ear rises just forward of it to exactly the same height, partly overlapped by the near ear, its broad upper half clearly visible above the forehead as a full tall cupped ear with its own rim, shaded inner cup and dark horn spur, painted in the same greys and brushwork as the near ear. Both ears grow from one skull with a natural, coherent overlap.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261222_0035_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Zygerrian/Female_Head"
+ }
+]

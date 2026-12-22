@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Robes_jawa_hood_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Robes_jawa_hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a deep pointed hood of coarse homespun wool with a thick rolled edge round a wide open oval for the face, gathered under the chin. It is shown exactly as the game wears it, in its worn shape, fitted snugly round an invisible head. Only the hood itself is painted. The face opening and everything around the hood are clear transparent background, and the game draws the wearer underneath.\n\nFit of the side profile view, facing right: the hood sits well back on the head, centred over the whole skull. From the point, the back of the hood drops nearly straight down to the nape in a full, deep, rounded wall of cloth that reaches far enough back to enclose the entire rear of the skull with room to spare. The thick rolled rim sits back at the front of the head and hugs the face from brow to cheek to chin, so that the wearer's face fills the oval opening completely, with cloth meeting the edge of the face all round. The front of the rim stays close to the face, level with the brow, and the depth of the hood lies behind the face, over the back of the head.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0021_2",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Robes/jawa/hood"
+ },
+ {
+  "id": "arteval_wgear_HeavyBattleArmor_matrix_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_HeavyBattleArmor_matrix",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: elegant heavy plate armour made of a sculpted chest plate over dark ribbed padding, rounded shoulder plates, etched curving lines, a pale waist plate and a pointed groin guard. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, forming one simple, smooth, closed silhouette. Seen from the front or from behind it is about three quarters as wide as it is tall; seen from the side it is narrower. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows.\n\nEvery view shows one and the same suit of armour, with a single pale waist band that sits at the same height and has the same thickness in all views. The waist band is one solid, continuous piece of painted metal, joined firmly to the armour above it.\n\nFront view, chest toward the viewer: the sculpted chest plate, the two rounded shoulder plates, the smooth oval waist band, and from the centre of the band a narrow groin guard shaped like the bottom of a heater shield, its two sides converging steadily to a sharp, clearly visible V-shaped point that is the lowest spot of the garment.\n\nSide view, seen in profile facing the right of the picture: the same chest plate curving along the front, one rounded shoulder plate, the same waist band running level around the hip in one smooth piece, and the narrow pointed groin guard seen edge-on, hanging close at the front, on the right.\n\nRear view, seen from behind: a solid back plate with matching rounded shoulder plates and etched curving lines, and the same waist band running as one unbroken level piece across the back, closing the lower edge of the armour.\n\nThe waist and hip plates in every view are sharply focused solid metal, each ending cleanly at its own smooth rounded rim, with completely clear, fully transparent pixels all around the armour.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: ALPHA_HALO, F_INCONSISTENT, DESC_MISS, ALPHA_HALO, F_INCONSISTENT, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0021_2",
+  "module": "partial",
+  "target_texpath": "SWApparel/HeavyBattleArmor/matrix/Apparel"
+ }
+]
