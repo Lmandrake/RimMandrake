@@ -13,9 +13,9 @@ the reason for the cuts. Land the five changes independently.
   commands exit successfully and stay quiet. Historical ledger events still replay.
 - Run end is quiet only for a successful run that closed its own ticket. Failure, stop,
   LEFT OPEN, an owner's act and work that needs a human still reach the Conductor.
-- The Conductor wake is at most 8192 UTF-8 bytes. It puts new owner words first, followed
-  by owed counts and the five oldest entries, then one line for each live job. The wake
-  names a command for the full view. The measured 56 KB wake took about seven minutes
+- The Conductor wake is at most `WAKE_BYTES` (6000) UTF-8 bytes beside his unanswered messages,
+  which are never cut. Its order is on the page `design/specs/2026-11-26-wake-reads-once/boundary.md`.
+  The wake names a command for the full view. The measured 56 KB wake took about seven minutes
   to reach the first answer.
 - Close infers a live promise when the changed timer or hook identifies one unambiguously.
   A refusal gives the current run its next action. The watcher reopens on two consecutive

@@ -822,6 +822,27 @@ def wake_lines(now=None):
     return out
 
 
+def wake_count_lines(now=None):
+    """The short wake's block (RIMMANDRAKE_MAKE_THE_CONDUCTOR_WINDOW_SMALLER_FEWER_TOOLS_AND): one count line that names
+    the command of the whole list, then one line for each UNBOUND entry, oldest first: nothing holds that order yet, so
+    the fresh window binds it or releases it. An OPEN or WAITING entry has its work, so it is counted. Binding OFF: no block."""
+    on, unread = binding_on()
+    if not on:
+        return [unread] if unread else []
+    try:
+        rows = [r for r in entry_rows(now=now) if r["state"] in OPEN_STATES]
+    except Exception as e:  # noqa: BLE001 - the wake must reach its last line
+        return ["== HIS WORDS STILL OPEN: UNMEASURED (%s: %s): run `rimflow said list`" % (type(e).__name__, e)]
+    if not rows:
+        return ["== HIS WORDS STILL OPEN: none (rimflow said list)"]
+    loose = [r for r in rows if r["state"] == "UNBOUND"]
+    out = ["== HIS WORDS STILL OPEN: %d (%s). Whole list: python3 src/RimMandrake/rimflow/cli.py said list%s" % (
+        len(rows), ", ".join("%s %d" % (s, sum(1 for r in rows if r["state"] == s)) for s in OPEN_STATES),
+        ". Bind each UNBOUND one to its work or release it; the list prints the command" if loose else "")]
+    return out + ["  UNBOUND %s %s \"%s\"" % (r["key"], pacific(r["entry"].get("at")), clip(r["entry"].get("words"), 120))
+                  for r in loose]
+
+
 # ------------------------------------------------------------------ the verbs
 
 def resolve(prefix, st):

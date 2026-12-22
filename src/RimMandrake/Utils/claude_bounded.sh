@@ -174,6 +174,26 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 if [ -f "$HERE/claude_routed.sh" ]; then
   . "$HERE/claude_routed.sh"
 fi
+# The Conductor window alone starts with fewer tools, a short skill list and a cap on one command's output (owner 2026-12-22:
+# "how can we reduce the starting context size of Conductor?"; design/specs/2026-12-22-conductor-window-small/boundary.md).
+# Every door to that window ends here: the tile, the in-tile relaunch and the fleet launcher. After the account is chosen,
+# because the skills are read from its folder. No settings file: the window starts as before, and says so.
+if [ "$SEAT" = BENCH ] && [ -z "${RM_ROLE_UNIT:-}" ]; then
+  _window=""
+  _prev=""
+  for _a in "$@"; do
+    [ "$_prev" = --name ] && [ "$_a" = CONDUCTOR ] && _window=1
+    case "$_a" in --settings|--settings=*) _window=""; break ;; esac
+    _prev="$_a"
+  done
+  if [ -n "$_window" ]; then
+    if _settings="$(python3 "$HERE/../rimflow/conductor_window.py" settings)" && [ -f "$_settings" ]; then
+      set -- --settings "$_settings" "$@"
+    else
+      red "!!! claude_bounded: conductor_window.py wrote no settings: this window starts with every tool and skill."
+    fi
+  fi
+fi
 # Seat temp dir on ext4 (header §2), set up before the scope probe so even an
 # unbounded seat keeps its temp off tmpfs. Failure is loud, never fatal. fd 9
 # holds the shared flock that keeps tmpfiles away from a live seat's files.

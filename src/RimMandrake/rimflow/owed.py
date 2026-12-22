@@ -366,6 +366,27 @@ def direct_row_text(row):
     return head + title[:max(0, DIRECT_ROW_MAX - len(head))]
 
 
+def _direct_head(rows, runs):
+    """-> (the head text up to the run state) shared by the block and the count line."""
+    nlive = sum(1 for r in rows if r[2] == "RUN LIVE")
+    state = ("run state: could not look (%s)" % runs[1]
+             if runs is not None and runs[0] is None else
+             "run state not read" if runs is None else "%d with a run live now, %d with none" % (nlive, len(rows) - nlive))
+    return "%s (%d), yours until you close each (`rimflow direct close <ID> <sha | evidence>`)" % (DIRECT_HEAD, len(rows)), state
+
+
+def direct_count_line(world, seat="BENCH", now=None, runs=None):
+    """-> [one line] for the short wake: the count, the oldest line's age, the run state and the commands that list the
+    lines and work them down. Empty when none are open."""
+    now = model.epoch_now() if now is None else now
+    rows = direct_rows(world, seat, now, runs)
+    if not rows:
+        return []
+    head, state = _direct_head(rows, runs)
+    return ["%s; oldest %s; %s; list them: python3 src/RimMandrake/rimflow/cli.py queue CONDUCTOR --owed; work them "
+            "down: %s" % (head, rows[0][1], state, TRIAGE_CMD)]
+
+
 def direct_block(world, seat="BENCH", now=None, runs=None, full_path=None):
     """-> [line]: the open direct lines, oldest first, for a wake or the owed view. Empty when none are open (nothing to
     say). More than DIRECT_FULL_AT: the oldest DIRECT_FULL_AT and every line of the last day, and the whole list goes to
@@ -375,12 +396,8 @@ def direct_block(world, seat="BENCH", now=None, runs=None, full_path=None):
     if not rows:
         return []
     shown, cut = direct_selected(rows, now)
-    nlive = sum(1 for r in rows if r[2] == "RUN LIVE")
-    state = ("run state: could not look (%s)" % runs[1]
-             if runs is not None and runs[0] is None else
-             "run state not read" if runs is None else "%d with a run live now, %d with none" % (nlive, len(rows) - nlive))
-    out = ["%s (%d), yours until you close each (`rimflow direct close <ID> <sha | evidence>`), oldest first; %s; %s"
-           % (DIRECT_HEAD, len(rows), state, "work them down: " + TRIAGE_CMD)]
+    head, state = _direct_head(rows, runs)
+    out = ["%s, oldest first; %s; %s" % (head, state, "work them down: " + TRIAGE_CMD)]
     out += [direct_row_text(r) for r in shown]
     if cut:
         where = ""

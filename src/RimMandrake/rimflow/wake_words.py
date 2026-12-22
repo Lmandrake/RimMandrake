@@ -568,8 +568,9 @@ class Wake(object):
     def _since_text(self):
         return "since %s, %s" % (pac(self.since), self.since_how)
 
-    def word_blocks(self):
-        """Whole owner messages for the bounded wake. Each block fits or stays in the full view."""
+    def word_blocks(self, short=False):
+        """Whole owner messages for the bounded wake. Each block fits or stays in the full view. short: a section with
+        nothing in it is one plain line, without the text on how it was looked for."""
         if self.since is None or self.ledger is None:
             return self._his_words() + self._homeless()
         events = self.ledger.his_words(self.since)
@@ -578,7 +579,10 @@ class Wake(object):
         for event in events:
             head = "- %s %s (%s)" % (pac(event["_ts"]), event.get("id") or "(no item)", event_ref(event))
             blocks.append("\n".join([head] + words_lines(event)))
-        return blocks + self._homeless()
+        homeless = self._homeless()
+        if short and len(homeless) == 1 and homeless[0].endswith("looked: none)"):
+            homeless = ["== HIS TYPED MESSAGES WITH NO HOME: none (looked)"]
+        return blocks + homeless
 
     def _his_words(self):
         head = "\n== HIS WORDS SINCE THE PREVIOUS WAKE"

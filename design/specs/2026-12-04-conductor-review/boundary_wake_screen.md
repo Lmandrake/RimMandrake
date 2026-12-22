@@ -51,7 +51,7 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 - **compact-wake-carries-the-newest-records.** The compact wake (`seat_restart.py wake --seat CONDUCTOR`, which the
   prompt of every fresh window runs) shows the five newest records after his words and before the owed counts, each
   cut at `WAKE_RECORD_N` with the command that prints it whole, and the command of the whole wake screen, inside
-  `WAKE_BYTES`. No record reads `none (looked)`.
+  `WAKE_BYTES`. The full wake prints the same block. No record reads `none (looked)`.
 - **door-words-are-whole.** His unread door words are shown byte for byte, never cut. None unread says so. A door that
   cannot be read says `COULD NOT LOOK`.
 

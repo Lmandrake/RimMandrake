@@ -253,22 +253,34 @@ def t_the_installed_launch_prompt_is_not_his_message():
     assert SR._is_human_input(typed, []) is True
 
 
-# ---- the wake prints the list, outside the cap -------------------------------------------------------------------------
+# ---- the short wake prints the count and the command ------------------------------------------------------------------
 
-def t_the_short_wake_prints_every_open_line_beside_cut_words():
+def t_the_short_wake_prints_the_count_and_the_command_beside_cut_words():
     import selftest_wake_reads_once as W
     from unittest.mock import patch
     import seat_restart as SR
     import wake_words as WW
-    rows = ["  %dd    no run   LINE_%02d  title %s" % (n, n, "x" * 100) for n in range(60)]
+    from rimflow import model as LM
+    real = SR._wake_direct
+    w = world(*[line("COUNTED_LINE_%02d" % n) for n in range(60)])
     W.fixture()
-    with W.window("W-direct"), patch.object(SR, "_wake_direct", lambda seat: ["OPEN DIRECT LINES (60)"] + rows), \
-            patch.object(WW.Wake, "word_blocks", return_value=["WORDS " + "w" * 9000]):
+    with W.window("W-direct"), patch.object(SR, "_wake_direct", real), patch.object(LM, "read", return_value=[]), \
+            patch.object(LM, "replay", return_value=w), \
+            patch.object(O, "read_live_runs", return_value=({"COUNTED_LINE_07": ["rm-detached-x"]}, None)), \
+            patch.object(WW.Wake, "word_blocks", lambda self, short=False: ["WORDS " + "w" * 9000]):
         out = W.restart_wake()
-    assert all(r in out for r in rows) and "OPEN DIRECT LINES (60)" in out, "every line is printed past the 8 KiB cap"
+    got = [x for x in out.splitlines() if x.startswith("OPEN DIRECT LINES")]
+    assert len(got) == 1 and "(60)" in got[0] and "1 with a run live now, 59 with none" in got[0], out
+    assert "queue CONDUCTOR --owed" in got[0] and O.TRIAGE_CMD in got[0], "the count line names the list and its triage"
+    assert "COUNTED_LINE_03" not in out, "no row of the list on the short page"
     assert "More entries in the full wake." in out, "the cap still cuts the words"
-    with W.window("W-direct-2"), patch.object(SR, "_wake_direct", lambda seat: []):
+    with W.window("W-direct-2"), patch.object(SR, "_wake_direct", real), patch.object(LM, "read", return_value=[]), \
+            patch.object(LM, "replay", return_value=world()), patch.object(O, "read_live_runs", return_value=({}, None)):
         assert "OPEN DIRECT LINES" not in W.restart_wake(), "no open line: nothing printed"
+    with W.window("W-direct-3"), patch.object(SR, "_wake_direct", real), patch.object(LM, "read", side_effect=OSError("x")):
+        assert "OPEN DIRECT LINES: COULD NOT LOOK (OSError" in W.restart_wake(), "an unread ledger is no empty list"
+    blind = O.direct_count_line(w, "BENCH", runs=(None, "folder gone"))[0]
+    assert "could not look (folder gone)" in blind and "with none" not in blind, blind
 
 
 def t_full_wake_lists_a_line_until_closed():
@@ -307,7 +319,7 @@ def main():
          t_triage_never_closes_a_live_run_a_run_not_done_or_a_line_with_no_run,
          t_triage_dry_run_closes_nothing_and_a_failed_close_stays_open,
          t_run_facts_read_status_and_shas_from_the_result, t_the_installed_launch_prompt_is_not_his_message,
-         t_the_short_wake_prints_every_open_line_beside_cut_words, t_full_wake_lists_a_line_until_closed):
+         t_the_short_wake_prints_the_count_and_the_command_beside_cut_words, t_full_wake_lists_a_line_until_closed):
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 t()

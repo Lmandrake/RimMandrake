@@ -67,7 +67,7 @@ def window(session):
     put(SR, "hard_stop_reason", lambda: None)
     put(SR, "_compact_owed", lambda seat: [OWED])
     put(SR, "_wake_direct", lambda seat: [])     # the open direct lines read the live ledger: selftest_open_direct_lines.py
-    put(SR, "_wake_said_lines", lambda: [])
+    put(SR, "_wake_said_lines", lambda full=True: [])
     put(SR, "_live_jobs", lambda: ["LIVE_JOB_MARK"])
     put(handoff, "_seat_restart", lambda: SR)
     put(handoff, "seat", lambda: "BENCH")
@@ -124,14 +124,91 @@ def t_cut_words_print_once():
     wake and handoff.py --wake in one call. His words overflowed the byte budget, so no stamp was written, and the
     second wake printed the same cut words again (about 8,000 characters twice)."""
     blocks = ["WORD_MARK %d " % i + "x" * 600 for i in range(30)]
-    with window("W-cut"), patch.object(WW.Wake, "word_blocks", lambda self: blocks):
+    with window("W-cut"), patch.object(WW.Wake, "word_blocks", lambda self, short=False: blocks):
         a, b = restart_wake(), handoff_wake()
     check("WORD_MARK 0" in a and "More entries" in a, "the first wake prints the words that fit and says more exist", a)
     check("WORD_MARK" not in b and "wake --seat BENCH --full" in b and "seat_restart.py words --seat BENCH" in b,
           "the second wake prints no cut words again, and names the full wake and the words command", b)
-    with window("W-cut-other"), patch.object(WW.Wake, "word_blocks", lambda self: blocks):
+    with window("W-cut-other"), patch.object(WW.Wake, "word_blocks", lambda self, short=False: blocks):
         c = restart_wake()
     check("WORD_MARK 0" in c, "another window still gets the words", c)
+
+
+def _wake_of_his(messages, session, words=("WORD_MARK",), **patches):
+    """One short wake of a window that a context restart made: `messages` are what he typed to the old window."""
+    real = _REAL_WAKE_CONDUCTOR
+    d = os.path.join(TMP, session)
+    os.makedirs(d, exist_ok=True)
+    old = os.path.join(d, "old.jsonl")
+    with open(old, "w", encoding="utf-8") as f:
+        for n, text in enumerate(messages):
+            f.write(json.dumps({"type": "user", "origin": {"kind": "human"}, "promptSource": "typed", "uuid": "u%d" % n,
+                                "timestamp": "2026-12-22T17:0%d:00Z" % n, "message": {"role": "user", "content": text}}) + "\n")
+    rec = {"seat": "BENCH", "gen": "g-his", "session_id": "old", "tx_path": old, "tx_offset": 0,
+           "killed_at": 1797958894.0, "ticket": SR.CONTEXT_TICKET}
+    with window(session), patch.object(SR, "_wake_conductor", real), patch.object(SR, "_rewrite_own_killed", return_value=True), \
+            patch.object(SR, "_read_json", return_value=rec), patch.object(SR, "answered", return_value=False), \
+            patch.object(WW.Wake, "word_blocks", lambda self, short=False: list(words)), (
+                patch.multiple(SR, **patches) if patches else contextlib.nullcontext()):
+        return restart_wake()
+
+
+_REAL_WAKE_CONDUCTOR = SR._wake_conductor
+
+
+def t_his_unanswered_messages_are_whole_in_the_short_wake():
+    """The page has a byte budget. His messages to the old window stand outside it: none is cut and none is left for the
+    full wake. A message too long for one command's output goes to a file that the page orders read."""
+    long_one = "FIRST_START " + "word " * 1800 + "FIRST_END"          # 9,000 characters: past WAKE_BYTES alone
+    out = _wake_of_his([long_one, "SECOND_MESSAGE stop the run"], "W-his-long")
+    check(long_one in out and "SECOND_MESSAGE stop the run" in out, "each message is whole past the page's budget", out)
+    check(OWED in out and "LIVE JOBS: LIVE_JOB_MARK 1" in out, "the count lines still print beside his long message", out)
+    huge = "HUGE_START " + "word " * 8000 + "HUGE_END"
+    out = _wake_of_his([huge, "SECOND_MESSAGE stop the run"], "W-his-huge")
+    path = next((w for line in out.splitlines() if line.startswith("READ THIS FILE WHOLE NOW") for w in line.split()
+                 if w.startswith("/")), None)
+    check(path and huge in open(path, encoding="utf-8").read() and "SECOND_MESSAGE stop the run" in out
+          and len(out) < 30000, "a message past one command's output is whole in the file the page names", out[:600])
+    with patch.object(SR, "_his_message_file", return_value=None):
+        check(huge in _wake_of_his([huge], "W-his-nofile"), "a file that cannot be written: the message itself prints")
+
+
+def t_the_count_lines_print_whatever_is_cut():
+    """A count line names a list and its command; a list that hid one would read as nothing to do."""
+    said = ["== HIS WORDS STILL OPEN: 90 (cmd said list)"] + ["  UNBOUND S%03d %s" % (n, "u" * 100) for n in range(90)]
+    owed_l = ["OWED 40 (cmd queue)"] + ["  STOP, you decide: %d %s" % (n, "s" * 100) for n in range(40)]
+    direct = ["OPEN DIRECT LINES (87) (cmd queue)"]
+    logs = ["LOG_LINE %d %s" % (n, "l" * 300) for n in range(40)]
+    out = _wake_of_his(["his short message"], "W-counts", _wake_said_lines=lambda full=True: said,
+                       _compact_owed=lambda seat: owed_l, _wake_direct=lambda seat: direct,
+                       _wake_conductor_log_lines=lambda *a: ("== CONDUCTOR LOG (40 line(s))", logs, None),
+                       _wake_records=lambda n=5: ["== YOUR RECORDS"] + ["r" * 390] * 5)
+    for head in (said[0], owed_l[0], direct[0], "== CONDUCTOR LOG (40", "== LIVE JOBS: LIVE_JOB_MARK 1", "WORD_MARK",
+                 "his short message", "More entries in the full wake."):
+        check(head in out, "the page keeps its line `%s` beside long lists" % head[:40], out)
+    check(len(out.encode("utf-8")) <= SR.WAKE_BYTES, "the page stays in its budget (%d bytes)" % len(out.encode("utf-8")))
+    out = _wake_of_his(["his short message"], "W-counts-words", words=["w" * 20] * 400, _wake_said_lines=lambda full=True: said,
+                       _compact_owed=lambda seat: owed_l, _wake_direct=lambda seat: direct, _wake_records=lambda n=5: [])
+    check(all(h in out for h in (said[0], owed_l[0], direct[0], "== LIVE JOBS: LIVE_JOB_MARK 1")),
+          "a long list of his recorded words hides no count line", out)
+    few = _wake_of_his(["his short message"], "W-few", _wake_said_lines=lambda full=True: said[:3],
+                       _compact_owed=lambda seat: owed_l[:3], _wake_records=lambda n=5: [])
+    check(all(x in few for x in said[1:3] + owed_l[1:3]) and "More entries" not in few,
+          "a short list prints each act line and says nothing was cut", few)
+
+
+def t_full_wake_holds_what_the_short_page_counts():
+    """The short page gives counts. The full wake prints each list: his open words, the records, the live jobs."""
+    seen = []
+
+    def said(full=True):
+        seen.append(full)
+        return ["SAID_WHOLE_LIST"] if full else ["SAID_COUNT"]
+    with window("W-full-lists"), patch.multiple(SR, _wake_said_lines=said, _wake_records=lambda n=5: ["RECORD_MARK"]):
+        short, full = restart_wake(), restart_wake(full=True)
+    check("SAID_COUNT" in short and "SAID_WHOLE_LIST" not in short and "RECORD_MARK" in short, "the short page counts", short)
+    check("SAID_WHOLE_LIST" in full and "RECORD_MARK" in full and "LIVE_JOB_MARK" in full,
+          "the full wake prints his open words, the records and each live job", full)
 
 
 def t_full_context_is_available_after_the_short_wake():
@@ -309,6 +386,9 @@ def main():
     fixture()
     guarded(t_short_wakes_print_once_in_either_order)
     guarded(t_cut_words_print_once)
+    guarded(t_his_unanswered_messages_are_whole_in_the_short_wake)
+    guarded(t_the_count_lines_print_whatever_is_cut)
+    guarded(t_full_wake_holds_what_the_short_page_counts)
     guarded(t_full_context_is_available_after_the_short_wake)
     guarded(t_full_wake_prints_the_handoff_after_either_short_wake)
     guarded(t_full_context_uses_the_requested_seat)

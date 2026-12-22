@@ -50,7 +50,11 @@ The restart publishes this window's ledger shard.
 ## The wake of a fresh window
 - A fresh window runs `python3 src/RimMandrake/rimflow/seat_restart.py wake --seat CONDUCTOR` once, with `--gen <id>`
   when its prompt carries a restart id. The wake lists, whole, each message the user sent after the old window's last
-  answer, until a window answers it.
+  answer, until a window answers it. Below them the wake prints a count for each list and one line for each act that is
+  due now; each count line names the command that prints its list.
+- This window starts with fewer tools and skills than a worker, and a command's output past 8,000 characters shows its
+  start, its end and the path of the whole (`design/specs/2026-12-22-conductor-window-small/boundary.md`). A skill that
+  is not in the list still reads by its path under `skills/`.
 - The window runs `python3 src/RimMandrake/rimflow/wake_screen.py` for door words, records, owed, incidents, runs, games and accounts.
   Answer a waiting user message first. Else write one line and end the turn.
 - When the user's screen lost the old window's last reply, read it with `seat_restart.py wake --seat CONDUCTOR --full`, and

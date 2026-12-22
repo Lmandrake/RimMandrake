@@ -51,6 +51,7 @@ Every step is journalled (dispatcher journal.jsonl); failures alarm and note the
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
 import argparse
+import collections
 import contextlib
 import datetime
 import fcntl
@@ -3777,13 +3778,13 @@ def _wake_owed():
         print("\n== OWED view did not run (%s: %s): run `rimflow queue CONDUCTOR --owed` yourself" % (type(e).__name__, e))
 
 
-def _wake_said_lines():
-    """Every entry of his words still UNBOUND, OPEN or WAITING, oldest first, with its bound work read now (said.py;
-    design/specs/2026-12-14-his-words-stay-open/boundary.md), also one that the old window never bound. It never stops
-    the wake."""
+def _wake_said_lines(full=True):
+    """full: every entry of his words still UNBOUND, OPEN or WAITING, oldest first, with its bound work read now (said.py;
+    design/specs/2026-12-14-his-words-stay-open/boundary.md), also one that the old window never bound. Else (the short
+    wake): the count line, then one line for each UNBOUND entry. It never stops the wake."""
     try:
         import said
-        return said.wake_lines()
+        return said.wake_lines() if full else said.wake_count_lines()
     except Exception as e:                                     # noqa: BLE001 - the wake must reach its last line
         return ["== HIS WORDS STILL OPEN: the reader did not run (%s: %s): run `rimflow said list`" % (type(e).__name__, e)]
 
@@ -4177,38 +4178,55 @@ def cmd_release_words(args):
     return 0
 
 
-# budget: danger=the wake's first reply waits on its size (a 56 KB brief took about seven minutes); evidence=measured at WAKE_BYTES' landing.
-# The open direct lines print outside this cap (_wake_direct): the cap cut them with the run ends and records (26 of 44
-# wakes overflowed), and a cut line is a promise lost. They are bounded by owed.DIRECT_FULL_AT and the last day's lines.
-WAKE_BYTES = 8192  # the 56 KB brief took about seven minutes before the window's first reply
+# budget: danger=the wake's first reply waits on its size (a 56 KB brief took about seven minutes), and every later call of
+# the window carries the page again; evidence=measured at WAKE_BYTES' landing, and 2026-12-22: a page of 14,000 to 15,300
+# characters added about 12,000 tokens to each of the last 14 windows.
+# The page is his messages to the old window, whole and outside this cap, then one count and one line for each act that is
+# due now. A long list prints its count and the command that prints it (owner 2026-12-22 9:01 AM PST: "how can we reduce the
+# starting context size of Conductor?").
+WAKE_BYTES = 6000
+WAKE_REST_BYTES = 3000       # what the counts and act lines keep when his messages alone fill WAKE_BYTES
+# One command shows at most 30,000 characters in the window (Claude Code's own ceiling for a Bash result; past it only a
+# 2 KB preview shows). His messages past this many characters go to a file that the page orders read whole.
+WAKE_HIS_INLINE = 20000
+WAKE_ACT_LINE_N = 170        # one act line's width; the command on its header line prints the whole
 
 
 def _wake_direct(seat):
-    """-> the wake's lines of the seat's open direct lines marked mine (owed.direct_block): every one at each wake until
-    it is closed. A view that cannot be read says so; the wake goes on."""
+    """-> the short wake's one line of the seat's open direct lines marked mine: the count, the run state and the command
+    that lists them (owed.direct_count_line). A view that cannot be read says so; the wake goes on."""
     try:
         import owed
         from rimflow import model
-        world = model.replay(model.read())
-        return owed.direct_block(world, seat, runs=owed.read_live_runs(), full_path=owed.direct_full_path(seat))
+        return owed.direct_count_line(model.replay(model.read()), seat, runs=owed.read_live_runs())
     except Exception as e:  # noqa: BLE001 - said, never silent: a list that did not run must not read as no lines
         return ["OPEN DIRECT LINES: COULD NOT LOOK (%s: %s): run `rimflow queue CONDUCTOR --owed`" % (type(e).__name__, e)]
 
 
+def _act_line(text):
+    text = "  " + " ".join(str(text).split())
+    return text if len(text) <= WAKE_ACT_LINE_N else text[:WAKE_ACT_LINE_N - 1] + "…"
+
+
 def _compact_owed(seat):
+    """-> [the count line] + one line for each stop no program ends and each lane ask nobody has read: the owed acts that
+    are due now. The command on the count line prints the whole owed view."""
     try:
         import conductor_stops
         import owed
         from rimflow import model
         events = model.read()
         world = model.replay(events)
-        act, wait = owed.split(world, seat)
-        oldest = sorted(act + wait, key=lambda item: (item.created_at or "", item.id))[:5]
-        counts = [owed.banner(world, seat)]
+        counts, acts = [owed.banner(world, seat)], []
         for name, (rows, _) in (("stops", conductor_stops.load()), ("asks", conductor_stops.asks(events, world))):
             counts.append("%s: %s" % (name, len(rows) if rows is not None else "could not look"))
-        return [" | ".join(counts)] + ["  %s %s" % (
-            item.id, " ".join((item.title or "").split())[:80]) for item in oldest]
+            for r in rows or []:
+                if name == "stops":
+                    acts.append(_act_line("STOP, you decide: %s %s%s: %s" % (
+                        r["age"], r["items"][0], " (+%d)" % (len(r["items"]) - 1) if len(r["items"]) > 1 else "", r["why"])))
+                else:
+                    acts.append(_act_line("ASK TO READ: %s %s: %s" % (r.get("age") or "age?", r["item"], r["q"])))
+        return [" | ".join(counts) + " | whole view: python3 src/RimMandrake/rimflow/cli.py queue CONDUCTOR --owed"] + acts
     except Exception as e:  # a failed ledger reading must remain visible in the wake
         return ["OWED could not be read (%s)" % type(e).__name__]
 
@@ -4249,6 +4267,19 @@ def _live_jobs():
     return lines
 
 
+def _live_jobs_line(rows):
+    """-> the short wake's lines of the live jobs: one count for each machine, and each machine that could not be read by
+    name (never a count). A live job needs no act, so its name is in the full wake."""
+    by, blind = collections.Counter(), []
+    for row in rows:
+        if row.endswith("could not be read"):
+            blind.append(row)
+        else:
+            by[row.partition(" rm-")[0]] += 1
+    said = ", ".join("%s %d" % kv for kv in by.items()) or ("" if blind else "none (looked)")
+    return ["== LIVE JOBS: " + "; ".join(([said] if said else []) + blind)]
+
+
 def _wake_conductor_log_lines(seat, cfg, rec):
     """RIMMANDRAKE_SEAT_RESTART_PY_WAKE_PRINT_EVERY_CONDUCTOR_LOG: return (header_line, detail_lines, cursor_meta) for
     every watched Conductor log line since the old window's goodbye (or COULD NOT LOOK on unreadable/missing log, never
@@ -4275,12 +4306,30 @@ def _advance_wake_log_cursor(cursor_meta, root=None):
         pass
 
 
+def _his_message_file(seat, n, block):
+    """Write one long block of his messages to a file the window reads with the Read tool. -> the line that orders the
+    read, or None when the file could not be written (the caller then prints the block)."""
+    path = os.path.join(restart_dir(), "%s.his_message_%d.txt" % (seat, n))
+    try:
+        os.makedirs(restart_dir(), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(block + "\n")
+    except OSError:
+        return None
+    return ("READ THIS FILE WHOLE NOW, with the Read tool, before anything else. It holds his message, %d characters, too "
+            "long for one command's output: %s" % (len(block), path))
+
+
 def _compact_conductor_wake(seat, cfg, rec, args):
+    """The short wake (design/specs/2026-11-26-wake-reads-once/boundary.md, §The page): his unanswered messages and the old
+    window's gaps whole, then his words since the last wake, the newest records, and a count with one line for each act
+    that is due now. Every count line is printed whatever is cut."""
     full = "Full wake: python3 src/RimMandrake/rimflow/seat_restart.py wake --seat %s --full" % seat
     overflow = "More entries in the full wake."
     no_stamp = "The wake stamp could not be written."
     used = len((overflow + "\n" + full + "\n" + no_stamp + "\n").encode("utf-8"))
     omitted = False
+    his_chars = his_files = 0
 
     def add(block, reserve=0):
         nonlocal used, omitted
@@ -4292,7 +4341,18 @@ def _compact_conductor_wake(seat, cfg, rec, args):
         used += size
         return True
 
-    # Keep the owed summary visible when the owner's words are long.
+    def his(block):
+        """His messages to the old window: never cut and never left out."""
+        nonlocal his_chars, his_files
+        if his_chars + len(block) > WAKE_HIS_INLINE:
+            order = _his_message_file(seat, his_files + 1, block)
+            if order:
+                his_files += 1
+                block = order
+        print(block, flush=True)
+        his_chars += len(block) + 1
+        return True
+
     again = getattr(args, "again", False)
     ww = _wake_words(seat, cfg, rec, add)
     pid = doorbell.claude_ancestor()
@@ -4307,52 +4367,44 @@ def _compact_conductor_wake(seat, cfg, rec, args):
             print("Its words were cut at %s. All his words: python3 src/RimMandrake/rimflow/seat_restart.py words "
                   "--seat %s" % (cut_at, seat))
         return 0
+    if rec:
+        _wake_conductor(seat, cfg, rec, gen=args.gen, me=me, emit=his)
+        used += min(his_chars, max(0, WAKE_BYTES - WAKE_REST_BYTES))
     log_head, log_lines, log_cursor_meta = _wake_conductor_log_lines(seat, cfg, rec)
-    log_head_bytes = len((log_head + "\n").encode("utf-8"))
-    summary = _compact_owed(seat) + ["== LIVE JOBS"]
     reason = hard_stop_reason()
-    account = "Account status: " + reason if reason else ""
-    account_bytes = len((account + "\n").encode("utf-8")) if account else 0
     # Unlanded scratch work is owed work: its rows keep room, or a long list of his words hides them (publish
     # incident publish-20261215005511, 41 open said rows).
-    clone_rows = ["Scratch clone with unlanded work: " + row for row in (_wake_clone_rows(rec) if rec else ())]
-    clone_bytes = sum(len((row + "\n").encode("utf-8")) for row in clone_rows)
-    reserve = (sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes + log_head_bytes
-               + clone_bytes)
-    if rec:
-        _wake_conductor(seat, cfg, rec, gen=args.gen, me=me,
-                        emit=lambda block: add(block, reserve))
+    tail = (_live_jobs_line(_live_jobs())
+            + ["Scratch clone with unlanded work: " + row for row in (_wake_clone_rows(rec) if rec else ())]
+            + (["Account status: " + reason] if reason else []))
+    said_lines, owed_lines = _wake_said_lines(full=False), _compact_owed(seat)
+    # In print order: (the count lines, the act lines below them). The count lines are held back in the budget, so a long
+    # list of his words, log lines or records never hides one.
+    sections = [([log_head], log_lines),         # what called for an act since the old window's goodbye
+                ([], _wake_records()),           # the judgment the old window wrote during its work (step 5)
+                (said_lines[:1], said_lines[1:]),            # his words still open, any window's (said.py)
+                (_wake_direct(seat), []),
+                (owed_lines[:1], owed_lines[1:]),
+                (tail, [])]
+
+    def held(n):
+        """The room of the count lines of the sections from n on."""
+        return sum(len((line + "\n").encode("utf-8")) for head, _ in sections[n:] for line in head)
+
     if ww is not None and (not ww.repeat or again):
         try:
-            blocks = ww.word_blocks()
+            blocks = ww.word_blocks(short=True)
         except Exception as e:  # an unread section must not hide owed work
-            add("HIS WORDS could not be read (%s)" % type(e).__name__, reserve)
+            add("HIS WORDS could not be read (%s)" % type(e).__name__, held(0))
             ww = None
         else:
             for block in blocks:
-                add(block, reserve)
+                add(block, held(0))
     words_complete = not omitted
-    rest_reserve = sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes + clone_bytes
-    for row in _wake_said_lines():               # his words still open, any window's (said.py)
-        add(row, rest_reserve)
-    log_all_printed = add(log_head, rest_reserve)
-    for row in log_lines:
-        if not add(row, rest_reserve):
-            log_all_printed = False
-    if log_all_printed:
-        _advance_wake_log_cursor(log_cursor_meta)
-    for row in _wake_records():                  # the judgment the old window wrote during its work (step 5)
-        add(row, rest_reserve)
-    for line in _wake_direct(seat):             # outside the cap: see _wake_direct
-        print(line, flush=True)
-    for line in summary:
-        add(line, account_bytes + clone_bytes)
-    for row in _live_jobs():
-        add(row, account_bytes + clone_bytes)
-    for row in clone_rows:
-        add(row, account_bytes)
-    if account:
-        add(account)
+    for n, (head, acts) in enumerate(sections):
+        whole = all([add(row, held(n + 1)) for row in head + acts])
+        if n == 0 and whole:                     # a cut log line stays with the standing watcher, which prints it next
+            _advance_wake_log_cursor(log_cursor_meta)
     if omitted:
         print(overflow)
     print(full, flush=True)
@@ -4483,6 +4535,7 @@ def cmd_wake(args):
         _wake_owed()
         _wake_idle()
         _wake_conductor(seat, cfg, rec, gen=args.gen, me=session_file(pid) if pid else None)
+        print("\n" + "\n".join(_wake_records()))
         log_head, log_lines, log_cursor_meta = _wake_conductor_log_lines(seat, cfg, rec)
         print("\n" + log_head)
         for row in log_lines:

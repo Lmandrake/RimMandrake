@@ -1,6 +1,6 @@
 # BOUNDARY: a Conductor window prints its wake once
 
-Code: `src/RimMandrake/rimflow/seat_restart.py` (`cmd_wake`, `cmd_last_reply`, `_wake_log_tail`, `_wake_last_reply`, `reply_to_his_last`) and
+Code: `src/RimMandrake/rimflow/seat_restart.py` (`cmd_wake`, `_compact_conductor_wake`, `_compact_owed`, `_live_jobs_line`, `cmd_last_reply`, `_wake_log_tail`, `_wake_last_reply`, `reply_to_his_last`) and
 `src/RimMandrake/Utils/handoff.py` (`wake`, `show_last_reply`, `owed_shown`).
 Item: `RIMMANDRAKE_SLIM_RUN_END_WAKES_WINDOW_HIT_400K_IN_TWO_HOURS`. Tests: `src/RimMandrake/rimflow/selftest_wake_reads_once.py`;
 the promise `his-reply-shows-when-a-machine-reply-covers-it` is tested there too.
@@ -12,6 +12,18 @@ twice, the owed list twice (12,020 characters the second time), and the last rep
 log tail of 2026-11-26 (18,563 characters) and an owed list of that size, the first-turn reads take 66,238 characters on
 the parent code and 33,761 on this code `[measured 2026-11-26]`.
 
+## The page
+
+Changed 2026-12-22 on the Conductor's order. The user, 9:01 AM PST: "how can we reduce the starting context size of
+Conductor? It's ridiculous! 300k often?!" A page of 15,284 characters added 8,529 tokens to the window, and each later
+call of the window carried those tokens again. The same readings make a page of about 6,000 characters now.
+
+The short wake prints, in this order: his messages to the old window and the gaps of its close-out; his recorded words
+since the last wake; the Conductor log lines since the goodbye; the five newest records of `conductor_record.py`; the count of his open words and
+one line for each UNBOUND one (no work item holds it); the count of the open direct lines; the owed counts with one line for each stop and each
+ask; the count of live jobs on each machine; the scratch clones with unlanded work; the account status line, when an
+account is stopped.
+
 ## ACCEPTS
 
 - **a-conductor-window.** A window whose seat is a `conductor` kind in the restart schedule, with a session id.
@@ -20,8 +32,19 @@ the parent code and 33,761 on this code `[measured 2026-11-26]`.
 
 - **a-window-with-no-session.** With no session id the stamp is not written, so a second read prints all again.
 - **a-frozen-prompt.** A fleet prompt frozen in a Windows Terminal profile before this code still asks for the log tail.
+- **an-act-line-past-the-budget.** An act line is every line below a count line. When the act lines are longer than the page's
+  budget, the last ones are left out. The page then says `More entries in the full wake.`, and each count line names the
+  command that prints its list.
 
 ## PROMISES
+
+- **his-unanswered-messages-are-whole-in-the-short-wake.** His messages to the old window stand outside the page's
+  budget: none is cut, and none is left for the full wake. A message that takes his messages past `WAKE_HIS_INLINE`
+  characters goes whole to a file, and the page orders that file read. When the file cannot be written, the message prints.
+- **the-count-lines-print-whatever-is-cut.** Five lines keep their room in the budget. The five lines count his open words,
+  the direct lines, the owed acts, the log lines and the live jobs. Danger: a list that hides a count reads as nothing to do.
+- **full-wake-holds-what-the-short-page-counts.** `--full` prints his open words, the owed view with the direct lines, the
+  records and each live job.
 
 - **short-wakes-print-once-in-either-order.** Both wake commands call the same short view.
   The first prints the owner's words, the owed summary and live jobs. The second points

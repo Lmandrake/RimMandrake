@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-22-conductor-window-small/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_conductor_window.py"
+}

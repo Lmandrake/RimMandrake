@@ -510,13 +510,17 @@ def t_a_wake_prints_every_open_entry_of_any_window():
             LM.EVENTS, LM.ITEMS, LM.CLOSED = (box.ledger, os.path.join(box.d, "ledger", "items"),
                                               os.path.join(box.d, "ledger", "items", "closed"))
             lines = "\n".join(SR._wake_said_lines())
+            short = SR._wake_said_lines(full=False)
         finally:
             LM.EVENTS, LM.ITEMS, LM.CLOSED = keep
         pos = [lines.find(k) for k in (old["key"], opn["key"], wait["key"])]
         good = (all(p >= 0 for p in pos) and pos[0] < pos[1] < pos[2]
                 and "RIMMANDRAKE_WAKE_OPEN_DIRECT" in lines and "RIMMANDRAKE_WAKE_WAIT_TICKET" in lines
                 and fin["key"] not in lines and rel["key"] not in lines)
-        return good, (pos, lines)
+        # the short page: the count by state and the command, then only the entry that nothing holds
+        good = (good and len(short) == 2 and "STILL OPEN: 3 (UNBOUND 1, OPEN 1, WAITING 1)" in short[0]
+                and "cli.py said list" in short[0] and old["key"] in short[1] and "First order the old window" in short[1])
+        return good, (pos, lines, short)
 
 
 def t_the_list_for_him_is_plain_words():
@@ -623,7 +627,7 @@ def t_the_switch_off_holds_nothing_and_prints_nothing():
         import seat_restart as SR
         wake = S.wake_lines()
         good = (out == "" and all(x.returncode == 0 for x in (r1, s1, s2, s3, r2)) and wake == []
-                and SR._wake_said_lines() == [])
+                and SR._wake_said_lines() == [] and SR._wake_said_lines(full=False) == [])
         return good, (out, wake)
 
 

@@ -113,13 +113,13 @@ def test_compact_wake_orders_whole_words_owed_and_jobs_under_8_kib():
     very_long = "longer than the screen " + "世界" * 5000
     section = ["== HIS WORDS", "- one\n" + words, "- two\n" + very_long]
     ww = SimpleNamespace(repeat=None, _his_words=lambda: section, _homeless=lambda: [],
-                         first=lambda: [], sections=lambda: section, word_blocks=lambda: section, stamp=lambda: None)
+                         first=lambda: [], sections=lambda: section, word_blocks=lambda **k: section, stamp=lambda: None)
     with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
                         hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
                         _read_json=lambda path: {}, _wake_owed=lambda: print("OWED " + "x" * 6000)), \
             patch.object(SR, "_compact_owed", return_value=["OWED 8", "OLDEST_ITEM"], create=True), \
             patch.object(SR, "_wake_direct", return_value=[], create=True), \
-            patch.object(SR, "_live_jobs", return_value=["UNIT_ONE", "UNIT_TWO"], create=True), \
+            patch.object(SR, "_live_jobs", return_value=["Archmagi rm-detached-one", "Guardian rm-role-two"], create=True), \
             contextlib.redirect_stdout(io.StringIO()) as out:
         SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
     printed = out.getvalue()
@@ -127,13 +127,13 @@ def test_compact_wake_orders_whole_words_owed_and_jobs_under_8_kib():
     check(words in printed and very_long not in printed and "longer than the screen" not in printed,
           "owner words are printed only in whole messages")
     check(0 <= printed.find(words) < printed.find("OWED 8") < printed.find("OLDEST_ITEM") <
-          printed.find("UNIT_ONE") < printed.find("UNIT_TWO"), "owner words, owed counts and live units are in order")
+          printed.find("LIVE JOBS: Archmagi 1, Guardian 1"), "owner words, owed counts and live job counts are in order")
     check("wake --seat BENCH --full" in printed, "wake names the full view command")
 
 
 def test_wake_does_not_mark_words_shown_if_output_fails():
     stamps = []
-    ww = SimpleNamespace(repeat=None, word_blocks=lambda: ["owner words"], stamp=lambda: stamps.append(True))
+    ww = SimpleNamespace(repeat=None, word_blocks=lambda **k: ["owner words"], stamp=lambda: stamps.append(True))
 
     class BrokenOutput(io.StringIO):
         def write(self, text):
@@ -152,16 +152,18 @@ def test_wake_does_not_mark_words_shown_if_output_fails():
 
 def test_owner_words_cannot_be_displaced_by_live_jobs():
     word = "The owner ordered a stop."
-    ww = SimpleNamespace(repeat=None, word_blocks=lambda: [word], stamp=lambda: None)
-    jobs = ["LIVE_UNIT_%03d " % n + "x" * 100 for n in range(100)]
+    ww = SimpleNamespace(repeat=None, word_blocks=lambda **k: [word], stamp=lambda: None)
+    jobs = ["Archmagi rm-detached-%03d " % n + "x" * 100 for n in range(100)] + ["Guardian: live jobs could not be read"]
     with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
                         hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
                         _read_json=lambda path: {}, _wake_direct=lambda seat: [], _compact_owed=lambda seat: ["OWED 1"],
                         _live_jobs=lambda: jobs), contextlib.redirect_stdout(io.StringIO()) as out:
         SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
     printed = out.getvalue()
-    check(printed.startswith(word) and "OWED 1" in printed and "More entries" in printed,
+    check(printed.startswith(word) and "OWED 1" in printed and "x" * 100 not in printed,
           "the owner words and counts survive a large live job list")
+    check("LIVE JOBS: Archmagi 100; Guardian: live jobs could not be read" in printed,
+          "live jobs are one count for each machine, and an unread machine is named, never counted as none")
     check(len(printed.encode("utf-8")) <= 8192, "the overflow still obeys the byte budget")
 
 
@@ -170,7 +172,7 @@ def test_compact_goodbye_keeps_send_again():
     SR.write_killed("BENCH", {"seat": "BENCH", "gen": "g1", "tx_path": old,
                              "tx_offset": os.path.getsize(old), "killed_at": 1e6})
     word = "a" * (SR.WAKE_BYTES - 220)
-    ww = SimpleNamespace(repeat=None, word_blocks=lambda: [word], stamp=lambda: None)
+    ww = SimpleNamespace(repeat=None, word_blocks=lambda **k: [word], stamp=lambda: None)
     try:
         with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
                             hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
