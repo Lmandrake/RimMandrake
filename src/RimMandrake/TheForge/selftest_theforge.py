@@ -874,6 +874,72 @@ def main():
           set(V.suite.toggles) <= set(c["toggle"] for c in decl if c["toggle"]),
           sorted(set(V.suite.toggles) - set(c["toggle"] for c in decl if c["toggle"])))
 
+    # Regression: the offline declaration probe (t.session is None) must walk every chain cleanly with no harness
+    # TypeError (e.g. _inspect joining None pawn ids from _spawn_wild).
+    from suite import _DeclarationProbe, TestContext as _TestContext
+    probe = _DeclarationProbe()
+    probe_bad = []
+    for ch_name, ch_fn in V.suite.chains:
+        probe.upstream_failed = False
+        probe.latch_kind = None
+        probe.latched_by = None
+        ch_fn(probe)
+        for c in probe.components:
+            if c.verdict != "PASS":
+                probe_bad.append("%s.%s: %s (%s)" % (ch_name, c.name, c.verdict, c.detail))
+        probe.components = []
+    check("offline declaration probe walks every chain cleanly (no harness error)", not probe_bad, probe_bad[:5])
+
+    # Regression: upstream failures in dormancy (partial spawn in fresh_natives_seal) and dhoggur_swell (_reset_pad
+    # failure before yx/yz are bound) must not raise KeyError/TypeError/UnboundLocalError in downstream components.
+    class _SpyCtx(_TestContext):
+        def __init__(self, session, anchor=(75, 75)):
+            super(_SpyCtx, self).__init__(session, anchor=anchor)
+            self.leaked = []
+
+        def component(self, name, **kw):
+            inner = super(_SpyCtx, self).component(name, **kw)
+            spy = self
+
+            class _Wrap(object):
+                def __enter__(self):
+                    return inner.__enter__()
+
+                def __exit__(self, exc_type, exc, tb):
+                    if exc_type is not None and spy.upstream_failed and issubclass(
+                            exc_type, (TypeError, KeyError, UnboundLocalError)):
+                        spy.leaked.append("%s: %s: %s" % (name, exc_type.__name__, exc))
+                    return inner.__exit__(exc_type, exc, tb)
+            return _Wrap()
+
+    dorm_fn = dict(V.suite.chains)["dormancy"]
+    g_dorm = FGame()
+    orig_spawn = g_dorm.t_jawa_spawn_pawn
+    spawn_n = [0]
+
+    def fail_fourth_spawn(p):
+        spawn_n[0] += 1
+        if spawn_n[0] == 4:
+            return {"success": False, "message": "injected spawn failure in fresh_natives_seal"}
+        return orig_spawn(p)
+    g_dorm.t_jawa_spawn_pawn = fail_fourth_spawn
+    V._ACTIONS.clear()
+    with FastSession(transport=MockTransport(g_dorm), strict=False) as s_dorm:
+        ctx_dorm = _SpyCtx(s_dorm)
+        dorm_fn(ctx_dorm)
+    check("dormancy downstream components raise no KeyError/TypeError after partial fresh_natives_seal failure",
+          not ctx_dorm.leaked, ctx_dorm.leaked)
+
+    dhog_fn = dict(V.suite.chains)["dhoggur_swell"]
+    g_dhog = FGame()
+    g_dhog.temp[(105, 105)] = "RM_BasaltShingle"   # forces _reset_pad precondition FAIL inside site_ready_dhoggur
+    V._ACTIONS.clear()
+    with FastSession(transport=MockTransport(g_dhog), strict=False) as s_dhog:
+        ctx_dhog = _SpyCtx(s_dhog)
+        dhog_fn(ctx_dhog)
+    check("dhoggur_swell downstream components raise no UnboundLocalError after _reset_pad failure",
+          not ctx_dhog.leaked, ctx_dhog.leaked)
+
     # -- healthy world: every component passes --------------------------------------------------
     healthy = run()
     check("healthy: %d components all PASS" % len(healthy),

@@ -806,9 +806,9 @@ def _letters(t):
 
 def _inspect(t, ids):
     """{thingId: [inspect lines]} for the given thing ids; a thing missing from the answer FAILS."""
-    r = t.bridge_call("jawa/inspect_string", thingIds=",".join(ids), limit=len(ids) + 5)
     if not _live(t):
         return {}
+    r = t.bridge_call("jawa/inspect_string", thingIds=",".join(ids), limit=len(ids) + 5)
     _ok(r, "inspect_string")
     rows = dict((x.get("id"), x) for x in (r.get("things") or []))
     out = {}
@@ -1617,7 +1617,7 @@ def dormancy(t):
                     box["rain_tick"] = _ticks(t)
 
             with _comp(t, "dhuvvox_clock_shows_countdown_and_slows", toggle="dhuvvoxClockEnabled"):
-                dv = box["B"]["RM_Dhuvvox"]
+                dv = box["B"].get("RM_Dhuvvox")
                 ins = _inspect(t, [dv])
                 if _live(t) and not _has(ins[dv], RUN_PHRASE):
                     _fail("an awake dhuvvox shows no countdown: %s" % ins[dv])
@@ -1640,7 +1640,7 @@ def dormancy(t):
                         _fail("inspect string lacks the 'Slowing.' line: %s" % ins[dv])
 
             with _comp(t, "clock_off_removes_slowing", toggle="dhuvvoxClockEnabled"):
-                dv = box["B"]["RM_Dhuvvox"]
+                dv = box["B"].get("RM_Dhuvvox")
                 with _settings(t, dhuvvoxClockEnabled=False):
                     t.wait_ticks(300)
                     ins = _inspect(t, [dv])
@@ -2228,6 +2228,7 @@ def dhoggur_swell(t):
             # A fresh, unhurt dhoggur for the attack arms: the scald and fire above leave wounds, and wounds taken
             # before a swell can kill it on the shrink (owner card 2026-10-16: "Keep it, it is the price of the swell").
             with _comp(t, "fresh_dhoggur_for_attacks"):
+                yx, yz, _, _ = _yard(t)
                 if t.session is not None and box.get("id"):
                     t.session.call("jawa/pawn_force_incapacitate", pawn=box["id"], action="vanish")
                 box["id"] = _spawn_wild(t, DHOGGUR, yx + 3, yz + 3)
