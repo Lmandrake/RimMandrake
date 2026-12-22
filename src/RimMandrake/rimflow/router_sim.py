@@ -260,7 +260,8 @@ class Simulation:
                           if self.tickets[iid].get(k) is not None})
                   for iid in candidates if iid in by_item]
         cx = Counter(a.provider for a in self.attempts.values() if a.state in LIVE)
-        return dict(schema=1, at=self.now, accounts=accounts, machines=machines, offers=offers, waits=waits,
+        # codex_stop: the simulation holds no Codex stop; without the key work_router.codex_stop_of reads the live store
+        return dict(schema=1, at=self.now, codex_stop=None, accounts=accounts, machines=machines, offers=offers, waits=waits,
                     burn_mode=AP.burn_mode(self.policy, frame),
                     runs=[], errors=errors, lanes={
                         "Codex": {"slots": {"build": max(0, CL.lane_cfg(self.cfg)["max_live"] - cx["Codex"])},

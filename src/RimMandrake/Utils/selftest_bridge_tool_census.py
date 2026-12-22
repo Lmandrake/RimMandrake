@@ -79,9 +79,11 @@ b.call("jawa/map_info", check=False)
 n0 = len(rows())
 p = subprocess.run([sys.executable, "-c", child], capture_output=True, text=True, timeout=120, env=os.environ)
 new = rows()[n0:]
+import scene_telemetry as ST  # noqa: E402
 case("an unclosed session writes its row at exit, marked unclosed",
-     len(new) == 1 and new[0].get("unclosed") is True and new[0].get("tools") == {"jawa/map_info": 1},
-     (p.returncode, p.stderr[-300:], new))
+     len(new) == 1 and new[0].get("unclosed") is True and {t: n for t, n in (new[0].get("tools") or {}).items()
+                                                             if t != ST.MODS_TOOL} == {"jawa/map_info": 1},     # scene telemetry reads the mod list once a run
+     (p.returncode, new and new[0].get("tools"), p.stderr[-300:], new))
 
 # the census
 try:
