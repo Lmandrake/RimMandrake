@@ -107,6 +107,9 @@ class PayloadProtocol(unittest.TestCase):
         self.assertEqual(Q.visual_faults(packet,{'Tree':'Tree'},{'Tree':'GREEN'}),[])
         for field,value in [('originals',{}),('captures',{'Tree':[]}),('textures',{'Tree':'BadTex'})]:
             bad=copy.deepcopy(packet);bad[field]=value;self.assertTrue(Q.visual_faults(bad,{'Tree':'Tree'},{'Tree':'GREEN'}),field)
+        # Both native capture scales are required: one scale alone, or the normal scale twice under two paths, refuses.
+        for label,shots in [('normal scale only',[dict(path='native-normal.png',appliedRootSize=24)]),('normal scale twice',[dict(path='native-normal.png',appliedRootSize=24),dict(path='native-second.png',appliedRootSize=24)])]:
+            bad=copy.deepcopy(packet);bad['captures']={'Tree':shots};self.assertTrue(Q.visual_faults(bad,{'Tree':'Tree'},{'Tree':'GREEN'}),label)
         self.assertTrue(Q.visual_faults(packet,{}, {'Tree':'GREEN'}))
         self.assertTrue(Q.visual_faults(packet,{'Tree':'Tree'}, {}))
     def test_split_timer_stops_on_original_cancellation_without_hiding_it(self):

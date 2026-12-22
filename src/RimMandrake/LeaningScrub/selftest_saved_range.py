@@ -269,6 +269,13 @@ class SavedRange(unittest.TestCase):
             mutate()
             with self.assertRaises((ValueError,R.FLIGHTS.Unmeasured),msg=label):R.family_flight_check(staged)(session,until=until,limit=6000,speed='Normal')
             capture.clear();capture.update(copy.deepcopy(original_capture));frame=capture['frame'];global_read.clear();global_read.update(copy.deepcopy(original_global))
+        for label,version,mvid in [('foreign assembly','1.7.5028','00000000-0000-0000-0000-000000000000'),('unlisted game version','1.7.9999','6f7d697f-4f6a-4a0f-8b3d-f49f2df13554')]:
+            frame.update(game_version=version,game_assembly_mvid=mvid)
+            with self.assertRaises(ValueError,msg=label):R.family_flight_check(staged)(session,until=until,limit=6000,speed='Normal')
+            capture.clear();capture.update(copy.deepcopy(original_capture));frame=capture['frame']
+        for field,value in [('removed_from_main',False),('capture_stopped',False),('save',''),('sha','')]:
+            unsealed=copy.deepcopy(staged);unsealed['parts']['stall']['manifest']['hunter_variant'][field]=value
+            with self.assertRaises(ValueError,msg='unsealed sidecar: '+field):R.family_flight_check(unsealed)(session,until=until,limit=6000,speed='Normal')
         for request in [dict(until=1,limit=1),dict(until=guard & (c.game.tick>10),limit=6000),dict(until=~guard,limit=6000),dict(until=until,limit=6001),dict(until=until,limit=6000,speed='Fast')]:
             with self.assertRaises(ValueError):R.family_flight_check(staged)(session,**request)
         with self.assertRaises(R.FLIGHTS.Unmeasured):R.family_flight_check(dict(scene='weather_plain'))(session,until=until,limit=6000)
