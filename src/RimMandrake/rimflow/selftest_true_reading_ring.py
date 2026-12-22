@@ -325,12 +325,18 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
     check(r["decision"] == "closed_by_check" and closes[-1] == "true-reading" and not needs,
           "after ops_watch's cleared note (even after a sweep's kept) the lane closes it --ring-class true-reading "
           "(%s, %s, lines %d)" % (r["decision"], closes, len(needs)))
-    # Re-ring after true-reading close (2 h later): stale close_refused from the prior outage must not trigger stopped
+    # Re-ring after true-reading close (2 h later): stale close_refused from the prior outage must not trigger stopped,
+    # and the ring, not yet clear, gets no close (a-settled-ring-not-yet-clear-gets-no-plain-close)
     evs.extend([PASS3, TRUE, BROKEN])
+    n = len(closes)
     r = tick(st, t0 + 7200)
-    check(r["decision"] == "closed_by_check" and closes[-1] is None and not needs,
-          "a repeat ring of a true-reading-settled alarm closes plain with no stale refusal stop (%s, %s, lines %d)"
+    check(r["decision"] == "alarm_clear_wait" and len(closes) == n and not needs,
+          "a repeat ring of a true-reading-settled alarm waits for its clear with no stale refusal stop (%s, %s, lines %d)"
           % (r["decision"], closes, len(needs)))
+    evs.append(CLEARED)
+    r = tick(st, t0 + 7800)
+    check(r["decision"] == "closed_by_check" and closes[n:] == ["true-reading"] and not needs,
+          "the repeat ring closes on its own clear reading (%s, %s, lines %d)" % (r["decision"], closes, len(needs)))
     evs[:] = list(DIED)
     # Hand-closed with a fix that then dies on a new ring 2 h later: stale close_refused must not immediately stop
     st, closes[:], needs[:] = fresh(), [], []
@@ -388,13 +394,13 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
     launched.clear()
     stale_guard = True
     r = tick(st, t0)
-    check(r["decision"] == "close_refused" and closes == [None], "the repeat ring's plain close meets a stale guard")
+    check(r["decision"] == "alarm_clear_wait" and not closes, "the repeat ring sends no plain close (%s)" % r["decision"])
     r = tick(st, t0 + 600)
-    check(r["decision"] == "alarm_clear_wait" and closes == [None] and not needs and not launched,
+    check(r["decision"] == "alarm_clear_wait" and not closes and not needs and not launched,
           "a stale guard on a reading-settled alarm waits silently (%s)" % r["decision"])
     evs.append(CLEARED)
     r = tick(st, t0 + 1200)
-    check(r["decision"] == "closed_by_check" and closes == [None, "true-reading"]
+    check(r["decision"] == "closed_by_check" and closes == ["true-reading"]
           and CLEARED["text"] in close_texts[-1] and not needs and not launched,
           "after the stale guard, the clear note earns a true-reading close with its evidence (%s)" % r["decision"])
     import list_effect as LE
@@ -430,6 +436,68 @@ def t_a_sweep_ring_clears_on_the_sweeps_kept():
     _acceptance_group("a-sweep-ring-clears-on-the-sweeps-kept")
 
 
+def t_a_settled_ring_not_yet_clear_gets_no_plain_close():
+    """OPS_MATURATION_MOD_PAUSED_FYEB_TQUY, 2026-12-21: its check (a selftest of the alarm's line) held while the alarm
+    rang, and a true-reading close had settled it, so no guard refused the plain close: closed and rung again 22 times in
+    4 h. The two ticks (list_dispatch, list_effect) now wait for the clear reading. Real decide, execute and tick; fake
+    close, need and launch."""
+    from unittest import mock
+    import list_dispatch as LD
+    import list_effect as LE
+    cfg = {"enabled": True, "max_live": 2, "max_chain_depth": 2, "max_runs_per_item": 2, "max_never_started": 2,
+           "sonnet_cap_usd": 5, "opus_cap_usd": 12, "seat": "BENCH"}
+    t0 = 1_800_000_000.0
+    evs = [*DIED, CLEARED, PASS3, TRUE, BROKEN]
+    x = item(*evs)
+    check(x.state != "done" and x.reading_settled and not model.guard_owed(x),
+          "fixture: a settled alarm item rang again and owes no guard (%s)" % x.state)
+    closes, needs, launched = [], [], []
+
+    def fake_close(iid, text, why, publish=True, ring_class=None, live=None):
+        closes.append(ring_class)
+        return 0, "closed"
+
+    def lane(st, now):
+        x = item(*evs)
+        f = {"state": x.state, "blocked": False, "effect": "cmd:x", "verdict": "holds", "depth": 0, "waits_on": [],
+             "out": "holds", "title": "Ops alarm", "events": len(x.history), **LD.alarm_facts(x)}
+        facts = {"items": {ID: f}, "runs": {ID: {"ended": ["u-fix"]}}, "other_live": 0}
+        rows, launches = LD.decide(dict(cfg), st, facts, now)
+        LD.execute(dict(cfg), st, rows, launches, facts, now, fx={
+            "close": fake_close, "need": lambda text, now: needs.append(text) or "log",
+            "launch": lambda *a, **k: launched.append(a[0]) or (0, "", "u-new")})
+        return rows[0]
+
+    def effect():
+        w = world(*evs)
+        w.items[ID].effect = "cmd:x"
+        fx = {"pause": lambda now: None, "blocked": lambda i: None, "live_runs": lambda i: [], "bundle_of": lambda i: None,
+              "need": lambda text, now: needs.append(text) or "log", "events": lambda: [], "close": fake_close,
+              "run_many": lambda effs, root, world=None, write=None: ({e: ("holds", "holds") for e in effs}, {})}
+        with mock.patch.object(LE, "_world", lambda: w), mock.patch.object(LE, "close_handoff", lambda *a, **k: None), \
+                mock.patch.dict(os.environ, {"RM_LIST_EFFECT_DIR": os.path.join(TMP, "le")}):
+            return LE.tick(apply=True, publish=False, root=TMP, fx=fx, now=t0)["items"][ID]
+
+    st = {"items": {}}
+    for dt in (0, 600, 4200):
+        r = lane(st, t0 + dt)
+        check(r["decision"] == "alarm_clear_wait" and not closes and not needs and not launched,
+              "+%d s: list_dispatch sends no close, run or line while the alarm rings (%s, closes %s)"
+              % (dt, r["decision"], closes))
+    r = effect()
+    check(r["decision"] == "alarm_clear_wait" and not closes and not needs,
+          "list_effect sends no close while the alarm rings (%s, closes %s)" % (r["decision"], closes))
+    evs.append(CLEARED)
+    r = effect()
+    check(r["decision"] == "closed_by_check" and len(closes) == 1,
+          "list_effect closes it once the alarm reads clear (%s, closes %s)" % (r["decision"], closes))
+    closes.clear()
+    r = lane(st, t0 + 4800)
+    check(r["decision"] == "closed_by_check" and closes == ["true-reading"] and not needs,
+          "list_dispatch closes it --ring-class true-reading once the alarm reads clear (%s, closes %s)"
+          % (r["decision"], closes))
+
+
 def main():
     try:
         for fn in (t_a_true_reading_close_after_a_clear_reading_counts_no_death,
@@ -441,6 +509,7 @@ def main():
                    t_an_unknown_ring_class_is_refused,
                    t_the_cli_close_takes_the_class_and_carries_its_evidence,
                    t_the_lane_closes_a_true_alarm_once_ops_watch_clears,
+                   t_a_settled_ring_not_yet_clear_gets_no_plain_close,
                    t_the_lane_closes_a_no_check_alarm_once_it_reads_clear,
                    t_a_sweep_ring_clears_on_the_sweeps_kept):
             try:

@@ -363,8 +363,11 @@ def t_reading_settled_alarm_with_stale_guard_refusal_waits_and_closes_not_stops(
     st = {"items": {ID: {"attempts": [{"at": t0 - 86400, "unit": "u-old-fix", "model": "sonnet", "cap": 50.0,
                                        "kind": "close_fix", "failed": None}]}}}
     r1, l1 = step(st, t0)
-    check(r1["decision"] == "close_refused" and not needs and not launched,
-          "first tick tries plain close and records stale-guard refusal (%s)" % r1["decision"])
+    check(r1["decision"] == "alarm_clear_wait" and not closes and not needs and not launched,
+          "first tick sends no plain close while the settled alarm rings (%s)" % r1["decision"])
+    # A stale-guard refusal that another closer (list_effect, a run) left on record waits the same.
+    st["items"][ID]["close_refused"] = {"fp": ["cmd:python3 x.py", len(build_item(*evs).history)], "at": t0,
+                                        "why": STALE_GUARD_REFUSAL}
 
     r2, l2 = step(st, t0 + 600)
     check(r2["decision"] == "alarm_clear_wait" and not needs and not launched and not l2,
@@ -451,9 +454,9 @@ def t_after_auto_clear_a_later_ring_does_not_inherit_old_close_fix_stop():
         **LD.alarm_facts(x_new),
     }
     rows, launches = LD.decide(dict(CFG), st, {"items": {ID: f_new}, "runs": {}, "other_live": 0}, t0 + 3600)
-    check(rows[0]["decision"] == "close" and not rows[0].get("need") and not launches
+    check(rows[0]["decision"] == "alarm_clear_wait" and not rows[0].get("need") and not launches
           and st["items"][ID].get("attempts") == [] and "close_refused" not in st["items"][ID],
-          "later ring after auto-clear starts fresh with plain close and no inherited stop (%s, %s)"
+          "later ring after auto-clear waits for its own clear with no inherited stop (%s, %s)"
           % (rows[0]["decision"], st["items"][ID]))
 
 

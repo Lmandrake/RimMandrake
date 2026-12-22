@@ -1,4 +1,4 @@
-# BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.5.0
+# BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.6.0
 
 Code: `src/RimMandrake/rimflow/model.py` (`guard_owed`, `ring_unclear`, `_take_back_true_rings`, `as_true_reading`, the
 `ringClass` field of `close`, `SWEEP_RING`, and the `ring_clear`, `ring_clear_note`, `ring_kept`, `ring_other`,
@@ -36,6 +36,9 @@ outcome check and no split, so the lane gave it no row; `OPS_DESIGNER_UNSTICK_RE
 reading), its check held, and the sweep wrote `kept` 2026-12-13T11:18Z, but the lane waited for an ops_watch note that
 ops_watch never writes for a sweep ring, and read `stopped`. The lane now closes a no-check alarm item on its clear
 reading, and the live sweep names itself on its readings (`live --by sweep`), so its `kept` clears its own ring.
+Version 0.6.0, written 2026-12-21: `OPS_MATURATION_MOD_PAUSED_FYEB_TQUY` was settled by its reading, so no guard gate
+refused a plain close, and its outcome check (a selftest of the alarm's line) held while the alarm rang. `list_effect`
+and `list_dispatch` closed it 22 times in 4 h, and ops_watch rang it again each time. Both now wait for the clear reading.
 Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_true_reading_ring.py`. The fold half folds
 events into a `model.World`; the cli half writes a temp ledger through the real cli.
 This page covers only the ring class; the rest of `model.py` and `cli.py` has its own pages.
@@ -78,7 +81,7 @@ This page covers only the ring class; the rest of `model.py` and `cli.py` has it
   close that reached done, his word or the Conductor's act included) stays counted and owes nothing new.
 - **a-condition-alarm-closed-by-its-reading-reopens-and-closes-on-its-reading.** A ring of an item that a true-reading
   close settled reopens it, counts one outage and no death, and owes no guard. The sweep's `kept` puts it back to done,
-  and a close with no ring class closes it (the lane's `close --no-code` when its check holds). Each later ring does
+  and a close with no ring class closes it (the lane's `close --no-code` when its check holds and the alarm read clear). Each later ring does
   the same while no fix has closed the item.
 - **a-fix-that-died-still-needs-its-guard.** A ring after a close with no ring class or with `tool-fault`, or after
   `implemented` or a pass reached done, is a death of that fix and owes a guard, as before; so is a ring after a fix
@@ -99,6 +102,10 @@ This page covers only the ring class; the rest of `model.py` and `cli.py` has it
   the alarm has not read clear. A true-reading close that the gate refused is not sent again unchanged; any other
   refusal keeps the lane's close-fix route. A sweep's `kept` alone is not this clear reading, except for an outage that
   only the live sweep rang (a-sweep-ring-clears-on-the-sweeps-kept).
+- **a-settled-ring-not-yet-clear-gets-no-plain-close.** An open alarm item that a true-reading close settled, whose
+  check holds and whose newest ring has no clear reading, gets no close from `list_dispatch` or `list_effect`: the row
+  reads `alarm_clear_wait`, with no run and no Needs Conductor line (`settled_ring_waits`; the alarm's own incident tells
+  a reader). Once the alarm reads clear, `list_dispatch` closes it `--ring-class true-reading`.
 - **the-lane-closes-a-no-check-alarm-once-it-reads-clear.** An open alarm item with no outcome check whose alarm read
   clear since its newest ring gets a lane row (`listed`), past any route left on it. When no run holds it, the lane
   closes it `--ring-class true-reading` once, with the clear reading in its `--no-code` evidence, and with the live line

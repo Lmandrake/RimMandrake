@@ -25,6 +25,8 @@ Per open item that carries a check, one decision:
     pipeline_paused | off | blind   the pause, a `pipe off` (all, family:list_effect, item:<ID>), or an unreadable store
     work            the check fails (step 2 launches one helper; this step does nothing)
     blind           the check could not be run: nothing
+    alarm_clear_wait the check holds, but the item's alarm still rings (list_dispatch.settled_ring_waits): no close until
+                    it reads clear
     run_live        the check holds, but a run holds the item (run_hold: its live unit, its live bundle or its lease): no
                     close until that run ends; could not look whether a run holds it: blind
     closed_by_check the check holds: `rimflow close --no-code` with the check, head sha and output (seat BENCH,
@@ -855,6 +857,11 @@ def _tick(apply, publish, root, fx, now, d):
             continue
         if held:
             put("run_live", "the check holds and %s%s" % (held, HOLD_TAIL))
+            continue
+        import list_dispatch as LD
+        waits = LD.settled_ring_waits(LD.alarm_facts(it))
+        if waits:
+            put("alarm_clear_wait", waits)
             continue
         if not apply:
             put("would_close", "the check holds: %s" % _one(out, 200))

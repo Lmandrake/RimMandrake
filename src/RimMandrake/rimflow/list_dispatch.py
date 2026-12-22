@@ -2482,6 +2482,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                         row["settle_close"] = (iid, "alarm did not clear within %d min; escalated to Conductor"
                                                % (ALARM_CLEAR_TELL_S // 60))
                     continue
+            waits = None if close_handoff else settled_ring_waits(it)
+            if waits and hold_kind not in ("live", "in_bundle", "blind"):
+                put("alarm_clear_wait", waits)
+                continue
             if not close_handoff and ref.get("fp") != [it.get("effect"), it.get("events")]:
                 # a run that still works the item closes it, or this tick does after that run ends (item
                 # RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES: two closes under a live run on 2026-12-01)
@@ -2491,6 +2495,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 if hold_kind == "blind":
                     put("blind", "the check holds, but whether a run holds it is unknown (%s), so no close" % hold_why)
                     continue
+                if it.get("alarm") and it.get("reading_settled"):   # it read clear (settled_ring_waits): its reading closes it
+                    row["ring_class"] = "true-reading"
                 put("close", "the check holds: the work is done (%s)" % _one(it.get("out"), 160))
                 continue
             if hold_kind == "blind":
@@ -5523,6 +5529,16 @@ def alarm_facts(x):
             "reading_settled": bool(getattr(x, "reading_settled", False)),
             "live_line": bool(getattr(x, "live", None)),
             **({"clear_note": clear_text} if clear_text else {})}
+
+
+def settled_ring_waits(facts):
+    """-> why an alarm item (`alarm_facts`) that a true-reading close settled gets no close yet, else None. Its newest ring
+    has no clear reading, and it owes no guard, so no gate would refuse the plain close: the check would close it and the
+    alarm ring it again each beat (OPS_MATURATION_MOD_PAUSED_FYEB_TQUY, 22 closes in 4 h, 2026-12-21)."""
+    if facts.get("alarm") and facts.get("reading_settled") and not facts.get("ring_clear"):
+        return ("the check holds, but its alarm has not read clear since its newest ring, so the close waits for the "
+                "clear reading")
+    return None
 
 
 def _alarm_clear_close(it, s, row, run, done, runs_blind, claimed, facts, put, stop):
