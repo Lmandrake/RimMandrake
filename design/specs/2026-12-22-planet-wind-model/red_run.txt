@@ -1,0 +1,15 @@
+FAIL  bearing toward the sun point  NotImplementedError: not built yet
+FAIL  sunward speed shape: zero at both poles of the sun axis, one peak on the inner dayside  NotImplementedError: not built yet
+FAIL  ground mass flux obeys continuity  NotImplementedError: not built yet
+FAIL  game scale meets the Beaufort anchors of the Windswept ladder  NotImplementedError: not built yet
+FAIL  Rice distribution limits (Rayleigh, step)  NotImplementedError: not built yet
+FAIL  Coriolis on a 60-day locked world is weaker than Earth's at 4.5 deg  NotImplementedError: not built yet
+FAIL  wet-bulb solver closes its energy balance  NotImplementedError: not built yet
+FAIL  gravity current speed matches Benjamin's form and real haboobs  NotImplementedError: not built yet
+FAIL  map: flat inland ground wind points at the sun  NotImplementedError: not built yet
+FAIL  map: deep night is much stiller than the inner day  NotImplementedError: not built yet
+FAIL  map: no Haboobs on the night side  NotImplementedError: not built yet
+FAIL  map: rung shares sum to one  NotImplementedError: not built yet
+FAIL  outputs written with one row per tile  NotImplementedError: not built yet
+RESULT: RED 0/13 pass
+FAIL  map: cold slopes drain downhill  0 cold sloping tiles carry a downhill drainage over 3 m/s   (added after the first red run; seen red here with the drainage switched off, KAT_INVERSION_K = 0, in a scratch copy)

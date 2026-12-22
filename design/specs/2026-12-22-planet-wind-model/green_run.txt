@@ -1,0 +1,15 @@
+PASS  bearing toward the sun point  got [270.0, 90.0, 180.0, 0.0, 234.736]
+PASS  sunward speed shape: zero at both poles of the sun axis, one peak on the inner dayside  s(0)=0.0 s(180)=0.0 peak at arc 20.0
+PASS  ground mass flux obeys continuity  worst relative residual 1.10e-08
+PASS  game scale meets the Beaufort anchors of the Windswept ladder  anchors True monotonic True inverse True
+PASS  Rice distribution limits (Rayleigh, step)  rayleigh 0.675348 vs 0.675348; step 0.0e+00 1.000000
+PASS  Coriolis on a 60-day locked world is weaker than Earth's at 4.5 deg  f_pole=2.42e-06 < Earth f(4.5deg)=1.14e-05; turn(60N)=11.9deg; Ro(500km,20m/s,60N)=19.1
+PASS  wet-bulb solver closes its energy balance  Tw(30C,100%)=30.000; Tw(40C,10%)=18.52
+PASS  gravity current speed matches Benjamin's form and real haboobs  u=18.08 m/s (haboob range 9.7-27.8 m/s)
+PASS  map: flat inland ground wind points at the sun  9678/9687 flat inland tiles blow within 25deg of the sun bearing (0.999)
+PASS  map: flat deep night is much stiller than the inner day  inner dayside mean 0.76 vs deep night 0.15 (game units)
+PASS  map: no Haboobs on the night side  night max 0.000/yr, day max 24.00/yr
+PASS  map: rung shares sum to one  worst |sum of rung shares - 1| = 1.1e-16
+PASS  map: cold slopes drain downhill  1124 cold sloping tiles carry a downhill drainage over 3 m/s
+PASS  outputs written with one row per tile  files ['planet_wind_tiles.csv', 'planet_wind_biomes.csv', 'planet_wind_latitude.csv']; tile rows 21872
+RESULT: GREEN 14/14 pass
