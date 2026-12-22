@@ -19,9 +19,8 @@ namespace RimMandrake.TheRot
     //             hwelgrue that checks (non-carriers re-check hourly) may claim it, at the integrity it had.
     //   ping      every N hours (setting) while a grav engine stands on the carrier's map: RM_CorePing from the
     //             giant (pitch falls with integrity), RM_CoreChirp from each pilot console, a glow on the giant;
-    //             the first ping on a world sends the Narrator's letter. The landing-hook ping and the dead ship's
-    //             log + salvage sites are part B (ROT_NAVIGATOR_LOG_SITES_1); RM_WorldComponent_SwallowedCore.pings
-    //             is the count that log will read.
+    //             the first ping on a world sends the Narrator's letter. A grav engine appearing on the carrier's map (a
+    //             landing) pings at once.
     //   integrity 0-100. Damage whose instigator is a Building standing on a grav engine's valid substructure
     //             (the ship's own guns) lowers it by damage x setting; any other source does nothing.
     //   drop      on death: a minified RM_SwallowedDriveCore carrying the integrity, or RM_RuinedDriveCore below
@@ -41,12 +40,7 @@ namespace RimMandrake.TheRot
     {
         public string carrierId;
         public bool spent;
-        public int pings;
         public bool firstPingLettered;
-        // ROT_NAVIGATOR_LOG_SITES_1
-        public int entriesRead;
-        public int sitesRevealed;
-        public bool logCut;
         // ROTCORE_RECLAIM_FIX_FINDERS_KEEPERS: the core's integrity as last recorded on a carrier (a re-claimed core keeps its cracks)
         public float coreIntegrity = 100f;
 
@@ -61,11 +55,7 @@ namespace RimMandrake.TheRot
             base.ExposeData();
             Scribe_Values.Look(ref carrierId, "carrierId");
             Scribe_Values.Look(ref spent, "spent", false);
-            Scribe_Values.Look(ref pings, "pings", 0);
             Scribe_Values.Look(ref firstPingLettered, "firstPingLettered", false);
-            Scribe_Values.Look(ref entriesRead, "entriesRead", 0);
-            Scribe_Values.Look(ref sitesRevealed, "sitesRevealed", 0);
-            Scribe_Values.Look(ref logCut, "logCut", false);
             Scribe_Values.Look(ref coreIntegrity, "coreIntegrity", 100f);
         }
     }
@@ -85,7 +75,7 @@ namespace RimMandrake.TheRot
         public float integrity = 100f;
         private bool claimChecked;
         private int nextPingTick = -1;
-        private bool engineSeen; // ROT_NAVIGATOR_LOG_SITES_1: an engine appearing = a landing -> ping at once
+        private bool engineSeen; // an engine appearing = a landing -> ping at once
 
         private Pawn Self => parent as Pawn;
 
@@ -170,8 +160,6 @@ namespace RimMandrake.TheRot
             Map map = p.Map;
             if (EngineOn(map) == null) return false;
             RM_WorldComponent_SwallowedCore w = RM_WorldComponent_SwallowedCore.Get;
-            if (w != null) w.pings++;
-            RM_NavigatorLog.Notify_Ping(w, map);
             SoundInfo info = SoundInfo.InMap(new TargetInfo(p.Position, map));
             info.pitchFactor = Mathf.Lerp(0.6f, 1f, integrity / 100f);
             RM_HwelgrueDefOf.RM_CorePing?.PlayOneShot(info);
@@ -224,7 +212,6 @@ namespace RimMandrake.TheRot
                 return;
             }
             if (w != null) w.spent = true;
-            RM_NavigatorLog.Notify_CarrierDied(w);
             carrier = false;
             Thing drop = MakeDrop(integrity);
             if (drop != null)
@@ -329,7 +316,7 @@ namespace RimMandrake.TheRot
     public static class RM_SwallowedCoreProof
     {
         /// <summary>Spawns <paramref name="count"/> hwelgrue (cap lifted for the call), runs each one's claim, and
-        /// reports carriers. "CORE carriers k of n | world carrier ID spent B pings p".</summary>
+        /// reports carriers. "CORE carriers k of n | world carrier ID spent B lettered B".</summary>
         public static string ProofClaim(int count)
         {
             Map map = Find.CurrentMap;
@@ -354,7 +341,7 @@ namespace RimMandrake.TheRot
             var all = map.mapPawns.AllPawnsSpawned.Where(p => p.def == RM_HwelgrueDefOf.RM_Hwelgrue && !p.Dead).ToList();
             int carriers = all.Count(p => p.TryGetComp<RM_CompSwallowedCore>()?.carrier == true);
             RM_WorldComponent_SwallowedCore w = RM_WorldComponent_SwallowedCore.Get;
-            return "CORE carriers " + carriers + " of " + all.Count + " | world carrier " + (w?.carrierId ?? "none") + " spent " + (w?.spent ?? false) + " pings " + (w?.pings ?? 0);
+            return "CORE carriers " + carriers + " of " + all.Count + " | world carrier " + (w?.carrierId ?? "none") + " spent " + (w?.spent ?? false) + " lettered " + (w?.firstPingLettered ?? false);
         }
 
         /// <summary>Reads a grav engine's range with and without the linked core's part. "RANGE with W without O ratio R".</summary>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static cross-check of The Rot: XML defs <-> C# classes/fields (including the two custom Def types written as <RimMandrake.TheRot.X> tags),
+"""Static cross-check of The Rot: XML defs <-> C# classes/fields,
 csproj <-> source files, string lookups, Scribe labels, the Mod Settings class, the by-name reflection, plus The Rot-specific agreements.
 No game, no build. Generic machinery: moddefs_lint.py.
 
@@ -8,9 +8,7 @@ No game, no build. Generic machinery: moddefs_lint.py.
 The Rot extras:
   - RM_TheRotKernel.cs stays free of Verse/UnityEngine (the TheRotFuzz project compiles it on plain net8.0)
   - the swallow clock's Scribe labels are the ones saves already use (renaming one silently resets a belly mid-digestion)
-  - RM_NavigatorLog: every siteEntries index names an entry (1..entries), entries are non-empty, and the log has at least one site entry
-  - RM_UnjoiningTargets: every RM_ hediff it names exists; the organs it names are body-part defNames the C# can match
-  - the defs the components look up by name exist (sheen casting, drive cores, husk, gut-mother vat, quest script, ...)
+  - the defs the components look up by name exist (sheen casting, drive cores, gut-mother vat, ...)
   - every setting with a slider is read by something other than its own screen (a setting nothing reads is a lie in the UI)
 Then it PLANTS a break of each kind into the in-memory inputs and proves each is caught.
 """
@@ -28,24 +26,12 @@ MOD = os.path.join(ml.SRC, "RimMandrake", "TheRot")
 SWALLOW_LABELS = {"ticksInside": "ticksInside", "ticksToDigest": "ticksToDigest", "damageSinceSwallow": "damageSinceSwallow", "nextKnockTick": "nextKnockTick"}
 NAMED_DEFS = ["RM_Hwelgrue", "RM_SheenCasting", "RM_SwallowedDriveCore", "RM_RuinedDriveCore", "RM_GutMotherSac", "RM_GutMotherStarter", "RM_GutMotherVat", "RM_GutMotherCulture",
               "RM_SplitGutMother", "RM_SheenCoating", "RM_GutKnocking", "RM_GutKnocking_Weak", "RM_GutKnocking_Failing", "RM_GutScrabbling", "RM_CorePing", "RM_CoreChirp",
-              "RM_GutGraze", "RM_GutSwallow", "RM_SymbiontHusk", "RM_UnjoiningPurge", "RM_UnjoiningDraught", "RM_NavigatorSalvageSite", "RM_NavigatorLog", "RM_UnjoiningTargets"]
-# body parts the C# matches by defName string through the targets def (vanilla names; checked only for shape)
-VANILLA_HEDIFFS = {"MuscleParasites", "GutWorms"}
+              "RM_GutGraze", "RM_GutSwallow"]
 
 
 def _kids(el, name):
     child = el.find(name)
     return list(child) if child is not None else []
-
-
-def _tag_nodes(ctx, tag):
-    for p, t in ctx.inp.xml.items():
-        try:
-            root = ET.fromstring(t.encode("utf-8"))
-        except ET.ParseError:
-            continue
-        for el in root.iter(tag):
-            yield p, el
 
 
 def extra(ctx, findings, counts):
@@ -68,45 +54,6 @@ def extra(ctx, findings, counts):
         if not re.search(r'Scribe_Values\.Look\(\s*ref\s+sw\.%s\s*,\s*"%s"' % (field, label), body):
             findings.append(("SWALLOW_SCRIBE", cp or MOD, 0, 'the swallow comp does not Scribe sw.%s under the label "%s" (saves would silently reset it)' % (field, label)))
     counts["swallow scribe fields"] = n
-    # 3. navigator log def
-    log_nodes = list(_tag_nodes(ctx, "RimMandrake.TheRot.RM_NavigatorLogDef"))
-    for p, el in log_nodes:
-        entries = [li.text for li in _kids(el, "entries")]
-        sites = []
-        for li in _kids(el, "siteEntries"):
-            try:
-                sites.append(int((li.text or "").strip()))
-            except ValueError:
-                findings.append(("NAV_LOG", p, 0, "siteEntries item %r is not an integer" % li.text))
-        if not entries or any(not (e or "").strip() for e in entries):
-            findings.append(("NAV_LOG", p, 0, "the log has no entries or an empty one"))
-        for s in sites:
-            if s < 1 or s > len(entries):
-                findings.append(("NAV_LOG", p, 0, "siteEntries names entry %d of %d" % (s, len(entries))))
-        if not sites:
-            findings.append(("NAV_LOG", p, 0, "the log reveals no site at all"))
-        if len(set(sites)) != len(sites):
-            findings.append(("NAV_LOG", p, 0, "siteEntries lists an entry twice"))
-        counts["log entries"] = len(entries)
-        counts["log site entries"] = len(sites)
-    counts["navigator log defs"] = len(log_nodes)
-    # 4. unjoining targets
-    tgt = list(_tag_nodes(ctx, "RimMandrake.TheRot.RM_UnjoiningTargetsDef"))
-    n_h = 0
-    for p, el in tgt:
-        for group in ("parasites", "symbionts"):
-            for li in _kids(el, group):
-                name = (li.text or "").strip()
-                n_h += 1
-                if name.startswith(("RM_", "RUT_", "RSW_")):
-                    if name not in inp.defnames:
-                        findings.append(("UNJOIN_TARGET", p, 0, "%s names hediff %s, which no def defines" % (group, name)))
-                elif name not in VANILLA_HEDIFFS:
-                    findings.append(("UNJOIN_TARGET", p, 0, "%s names %s, which is neither ours nor a recorded vanilla hediff" % (group, name)))
-        both = {(li.text or "").strip() for li in _kids(el, "parasites")} & {(li.text or "").strip() for li in _kids(el, "symbionts")}
-        if both:
-            findings.append(("UNJOIN_TARGET", p, 0, "%s is both a parasite and a symbiont" % ", ".join(sorted(both))))
-    counts["unjoin targets"] = n_h
     # 5. defs looked up by name
     for needed in NAMED_DEFS:
         if needed not in inp.defnames:
@@ -152,7 +99,7 @@ def config():
         "TheRot", MOD, ["RimMandrake.TheRot"],
         [(os.path.join(MOD, "Source"), os.path.join(MOD, "Source", "RM_TheRot.csproj"))],
         settings_classes=["RM_TheRotSettings"],
-        min_probe={"classes": 30, "xml class refs": 15, "Class= nodes": 8, "settings fields": 30, "Scribe labels": 20, "navigator log defs": 1, "slider settings": 15},
+        min_probe={"classes": 30, "xml class refs": 15, "Class= nodes": 8, "settings fields": 30, "Scribe labels": 20, "slider settings": 15},
         extra=extra)
 
 
@@ -191,17 +138,13 @@ def planted(cfg, inp):
         return m
 
     trial("misspelt Class", "UNRESOLVED_CLASS", xml_has('Class="RimMandrake.TheRot.CompProperties_RM_GutSwallow"', "RimMandrake.TheRot.CompProperties_RM_GutSwallow", "RimMandrake.TheRot.CompProperties_RM_GutSwalow"))
-    trial("misspelt Def type tag", "UNRESOLVED_CLASS", lambda i2: i2.xml.update({p: x.replace("RimMandrake.TheRot.RM_NavigatorLogDef>", "RimMandrake.TheRot.RM_NavigatorLogDeff>") for p, x in i2.xml.items()}))
     trial("misspelt field child", "UNKNOWN_FIELD", _field_sub())
-    trial("non-numeric site entry", "BAD_VALUE", xml_has("RM_NavigatorLogDef", "<li>4</li>", "<li>four</li>"))
-    trial("site entry past the log", "NAV_LOG", xml_has("RM_NavigatorLogDef", "<li>8</li>\n    </siteEntries>", "<li>9</li>\n    </siteEntries>"))
     trial("csproj drops the kernel", "CSPROJ_MISSING", lambda i2: i2.csproj.update({p: t.replace('<Compile Include="RM_TheRotKernel.cs" />', "", 1) for p, t in i2.csproj.items()}))
-    trial("bogus def literal", "STRING_LITERAL", sub("cs", "RM_Unjoining.cs", '"RM_SymbiontHusk"', '"RM_SymbiontHuskk"'))
+    trial("bogus def literal", "STRING_LITERAL", sub("cs", "RM_SwallowedCore.cs", 'GetNamedSilentFail("RM_Hwelgrue")', 'GetNamedSilentFail("RM_Hwelgruee")'))
     trial("duplicate Scribe label", "SCRIBE_DUP", sub("cs", "RM_SwallowedCore.cs", 'Scribe_Values.Look(ref carrier, "carrier", false);', 'Scribe_Values.Look(ref carrier, "carrier", false); Scribe_Values.Look(ref carrier, "carrier", false);'))
     trial("settings default drift", "SETTINGS_DRIFT", sub("cs", "RM_TheRotMod.cs", 'Scribe_Values.Look(ref hwelgrueCastingDays, "hwelgrueCastingDays", 2f);', 'Scribe_Values.Look(ref hwelgrueCastingDays, "hwelgrueCastingDays", 4f);'))
     trial("swallow label renamed", "SWALLOW_SCRIBE", sub("cs", "RM_HwelgrueSwallow.cs", '"ticksToDigest"', '"digestLength"'))
     trial("kernel imports Unity", "KERNEL_PURE", sub("cs", "RM_TheRotKernel.cs", "using System;", "using System;\nusing UnityEngine;"))
-    trial("unjoin target gone", "UNJOIN_TARGET", xml_has("RM_UnjoiningTargetsDef", "<li>RM_Sym_Mycoid</li>", "<li>RM_Sym_Mycoidd</li>"))
     trial("def looked up by name gone", "LOOKUP_DEF", lambda i2: i2.defnames.discard("RM_SheenCasting"))
     trial("slider setting unread", "SETTING_UNREAD", _unread())
     trial("claim ticks before the cap kill", "COMP_ORDER", lambda i2: i2.xml.update({p: x.replace("CompProperties_RM_GutDigest", "CompProperties_TMP").replace("CompProperties_RM_SwallowedCore", "CompProperties_RM_GutDigest").replace("CompProperties_TMP", "CompProperties_RM_SwallowedCore") if "<defName>RM_Hwelgrue</defName>" in x else x for p, x in i2.xml.items()}))

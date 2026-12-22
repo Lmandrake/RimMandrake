@@ -1,5 +1,5 @@
 // TheRot pure kernel: the living mat root's clocks and heat step, the hwelgrue's gut and swallow timers, the gut-mother vat's digest clock, the swallowed drive core (who carries it,
-// when it pings, how it breaks), the navigator's log, the unjoining draught's sorting, and the biome score. Each used to be an inline
+// when it pings, how it breaks), and the biome score. Each used to be an inline
 // expression in a comp, a world component or a recipe tangled with Verse/Unity calls; they live here so an offline fuzz (Source/TheRotFuzz)
 // can drive the SAME code the game runs. NO `using Verse;` / `using UnityEngine;` may ever land in this file: the fuzz project compiles it on
 // plain net8.0 and the build breaks - the guard rail working. Mathf.RoundToInt / Lerp / Clamp01 are restated with their Unity definitions
@@ -262,48 +262,6 @@ namespace RimMandrake.TheRot
 
         /// <summary>Gravship range multiplier of a linked core: 1 + bonus x integrity%, and 1 with the option off.</summary>
         public static float RangeFactor(bool enabled, float bonus, float integrity) { return enabled ? 1f + bonus * integrity / 100f : 1f; }
-
-        // ================================================================= the navigator's log
-
-        /// <summary>Entries earned by now: one per `perEntry` pings (at least 1), no more than the log holds.</summary>
-        public static int EntriesDue(int pings, int perEntry, int entryCount) { return Math.Min(entryCount, pings / Math.Max(1, perEntry)); }
-
-        /// <summary>The log reads on a ping only while the core is unspent and the log uncut.</summary>
-        public static bool LogReads(bool haveWorld, bool haveDef, bool spent, bool logCut) { return haveWorld && haveDef && !spent && !logCut; }
-
-        /// <summary>
-        /// The carrier died: the rest of the log is cut (if any was left); a letter says so only if the player ever heard an entry. Returns
-        /// true when the letter should be sent.
-        /// </summary>
-        public static bool CutLogOnDeath(ref bool logCut, int entriesRead, int entryCount)
-        {
-            if (logCut || entriesRead >= entryCount) return false;
-            logCut = true;
-            return entriesRead > 0;
-        }
-
-        /// <summary>Which campaign tile the next revealed site takes: the one at index sitesRevealed, or -1 to let the quest choose.</summary>
-        public static int CampaignTileIndex(int sitesRevealed, int tileCount) { return tileCount > 0 && sitesRevealed < tileCount ? sitesRevealed : -1; }
-
-        // ================================================================= the unjoining draught
-
-        public struct Sorting { public bool removed, husk; }
-
-        /// <summary>
-        /// A hediff the draught meets: a symbiont (named in the targets list or marked) is removed and leaves a husk; a parasite (named, or
-        /// carrying the marker at all) is removed; anything else stays.
-        /// </summary>
-        public static Sorting Sort(bool inParasites, bool inSymbionts, bool hasMarker, bool markerIsSymbiont)
-        {
-            bool symbiont = inSymbionts || (hasMarker && markerIsSymbiont);
-            bool parasite = inParasites || hasMarker;
-            return new Sorting { removed = symbiont || parasite, husk = symbiont };
-        }
-
-        public static int PurgeTicks(float hours) { return Math.Max(2500, (int)Math.Round(hours * TicksPerHour)); }
-
-        /// <summary>The organ scar's severity: the def's, but never enough to destroy the part (health - 1). A non-positive result means no scar.</summary>
-        public static float ScarSeverity(float defSeverity, float partHealth) { return Math.Min(defSeverity, partHealth - 1f); }
 
         // ================================================================= the biome worker
 

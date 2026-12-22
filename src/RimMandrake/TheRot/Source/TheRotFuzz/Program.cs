@@ -1,5 +1,5 @@
 // TheRot offline fuzz entry. Knobs (forwarded by selftest_therot_fuzz.py): --fuzz-scale F (multiplies every case count, 0 skips),
-// --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (gut|swallow|vat|core|log|unjoin|units).
+// --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (gut|swallow|vat|core|mat|units).
 using System;
 
 namespace RimMandrake.TheRot.Fuzz

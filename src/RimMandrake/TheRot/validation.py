@@ -12,18 +12,13 @@ CHAINS
   biome_wiring       RM_TheRot's animalDensity and plantDensity are > 0 and its workerClass names RM_BiomeWorker_TheRot.
   gut_mother         ROT_GUT_MOTHER_VAT_1: studied sac unlocks the research; a fed vat returns a bionic arm, rifle and parka
                      and consumes the body; an unfed vat does not progress; the starter keeps, trades, and a split makes one.
-  navigator_log      ROT_NAVIGATOR_LOG_SITES_1: 4 pings read one log entry, 8 read two and reveal one salvage site; after the
-                     carrier dies, pings do not move the log. Landing ping UNMEASURED (needs a gravship landing).
-  unjoining          ROT_UNJOINING_DRAUGHT_1: the draught purges parasites + a symbiont (one husk, one scar, purge), only purges
-                     a clean patient, and forces a metalhorror implant to emerge.
   dustveil           DUSTVEIL_FLIGHT_BUILD_A_MOTH_THAT_WALKED: MaxFlightTime > 0 live and the silk defs resolve; A2 is a
                      Pawn_FlightTracker STATE read (jawa/pawn_flight action=report) on a moth spawned while PAUSED and
                      destroyed before any tick, against a non-flier control; the flip-book cycle is UNMEASURED (flight is
                      seen only with the owner present).
   living_mat_root    ROT_WARM_MAT_BUILD_WORKS_FOR_FOOD: a fed root spreads and eats, its room warms toward
                      min(outdoor+18, 21 C) and never past 21, a starved root dies back, a well-fed root buds up to the
-                     map's cap and never past it (RM_LivingMatRootProof), and the last-camp quest's stash holds a minified
-                     root (RM_NavigatorLogProof.ProofLastCamp).
+                     map's cap and never past it (RM_LivingMatRootProof).
   wound_link         ROT_WOUNDLINK_FIX_DROPPED_AT_THE_DOOR A2/A3: RM_Chittik (and RM_Durrok/RM_Mullgoth, when
                      mandrake.rsw.swbestiary loads) carry CompProperties_WoundLink live, a control reads notFound; a Cut
                      on one chittik's carapace mirrors to kin 2 cells away with woundLinkEnabled ON and not with it OFF.
@@ -48,8 +43,8 @@ STATIC (also): core_reclaim_checks -- ROTCORE_RECLAIM_FIX_FINDERS_KEEPERS (owner
 
 STATIC (also): mat_root_checks -- ROT_WARM_MAT_BUILD_WORKS_FOR_FOOD (owner by card 2026-10-22): budding is wired to the
                      kernel's MatBudStep with the cap counting minified roots, the 21 C cap stays a def constant, the root
-                     keeps the mat-square art (no new texPath), and the log's last site entry reveals RM_NavigatorLastCamp,
-                     whose stash node adds RM_LivingMatRoot; --planted turns it red on six planted defects.
+                     keeps the mat-square art (no new texPath), and an ordinary quest reward can hold it (RewardStandardMidFreq);
+                     --planted turns it red on four planted defects.
 STATIC (also): health_toggle_checks -- ROT_HEALTHTOGGLE_FIX_WEEVIL_UNSTRIPPED: Health sharing off strips every race whose
                      RM_WoundLinkExtension tag starts "Rot" (by tag, never a defName list, so a race another tier wires is
                      covered), and the tooltip names who mends; --planted turns it red on four planted defects.
@@ -323,10 +318,6 @@ def static_checks():
         bad.append("RM_GutMotherStarter must never rot or lose viability (ROT_GUT_MOTHER_VAT_1 ruled exception)")
     if "RM_GutMother.DropSac" not in open(os.path.join(HERE, "Source", "RM_Hwelgrue.cs"), encoding="utf-8").read():
         bad.append("a dead hwelgrue must drop the gut-mother sac (RM_CompGutDigest.Notify_Killed)")
-    nl = open(os.path.join(HERE, "Defs", "Misc", "RM_NavigatorLog.xml"), encoding="utf-8").read()
-    n_entries = nl.split("<entries>", 1)[1].split("</entries>", 1)[0].count("<li>") if "<entries>" in nl else 0
-    if n_entries != 8 or "RM_NavigatorSalvageSite" not in nl:
-        bad.append("RM_NavigatorLog must carry 8 entries and the RM_NavigatorSalvageSite quest (ROT_NAVIGATOR_LOG_SITES_1), found %d" % n_entries)
     # ROT_WARM_MAT_BUILD_WORKS_FOR_FOOD: the portable mat root (owner ruling 2026-10-22).
     mr = re.sub(r"<!--.*?-->", "", open(os.path.join(HERE, "Defs", "ThingDefs_Buildings", "RM_LivingMatRoot.xml"),
                                           encoding="utf-8").read(), flags=re.S)
@@ -349,15 +340,8 @@ def static_checks():
     eh = open(os.path.join(HERE, "..", "EnvironmentalHazards", "Source", "RM_MapComponent_WarmGround.cs"), encoding="utf-8").read()
     if "ThermalPowerDivisor = 36f" not in eh:
         bad.append("RM_MapComponent_WarmGround's ramp moved: re-derive RM_LivingMatRoot's copy of ThermalPowerDivisor")
-    core = open(os.path.join(HERE, "Source", "RM_SwallowedCore.cs"), encoding="utf-8").read()
-    for need in ("RM_NavigatorLog.Notify_Ping", "RM_NavigatorLog.Notify_CarrierDied", "engineSeen"):
-        if need not in core:
-            bad.append("RM_SwallowedCore.cs lacks %s (ROT_NAVIGATOR_LOG_SITES_1)" % need)
-    uj = open(os.path.join(HERE, "Defs", "Drugs", "RM_UnjoiningDraught.xml"), encoding="utf-8").read()
-    for need in ("RM_UnjoiningPurge", "RM_SymbiontHusk", "RM_Make_UnjoiningDraught", "IngestionOutcomeDoer_RM_Unjoining",
-                 "CompProperties_Drug", "<li>MuscleParasites</li>", "<li>GutWorms</li>", "<li>RM_SheenSymbiosis</li>"):
-        if need not in uj:
-            bad.append("RM_UnjoiningDraught.xml lacks %s (ROT_UNJOINING_DRAUGHT_1)" % need)
+    if "engineSeen" not in open(os.path.join(HERE, "Source", "RM_SwallowedCore.cs"), encoding="utf-8").read():
+        bad.append("RM_SwallowedCore.cs lacks engineSeen (a landing pings at once)")
     bad += cast_checks()
     bad += ambrosyx_checks()
     bad += dustveil_checks()
@@ -606,19 +590,15 @@ def core_reclaim_checks(cs=None, fuzz=None):
 
 MATROOT_FILE = os.path.join(HERE, "Source", "RM_LivingMatRoot.cs")
 MATROOT_XML = os.path.join(HERE, "Defs", "ThingDefs_Buildings", "RM_LivingMatRoot.xml")
-NAVLOG_FILE = os.path.join(HERE, "Source", "RM_NavigatorLog.cs")
-NAVLOG_XML = os.path.join(HERE, "Defs", "Misc", "RM_NavigatorLog.xml")
 KERNEL_FILE = os.path.join(HERE, "Source", "RM_TheRotKernel.cs")
 
 
-def mat_root_checks(cs=None, xml=None, navcs=None, navxml=None, kernel=None):
+def mat_root_checks(cs=None, xml=None, kernel=None):
     """ROT_WARM_MAT_BUILD_WORKS_FOR_FOOD, owner by card 2026-10-22 ("quest reward, raw food, buds, keep floor-tile art"), offline.
     Texts may be passed in to plant a defect."""
     rd = lambda p: open(p, encoding="utf-8").read()
     cs = cs if cs is not None else rd(MATROOT_FILE)
     xml = re.sub(r"<!--.*?-->", "", xml if xml is not None else rd(MATROOT_XML), flags=re.S)
-    navcs = navcs if navcs is not None else rd(NAVLOG_FILE)
-    navxml = re.sub(r"<!--.*?-->", "", navxml if navxml is not None else rd(NAVLOG_XML), flags=re.S)
     kernel = kernel if kernel is not None else rd(KERNEL_FILE)
     bad = []
     # budding: the kernel decides, the comp counts installed AND minified roots against the settings cap
@@ -635,34 +615,21 @@ def mat_root_checks(cs=None, xml=None, navcs=None, navxml=None, kernel=None):
     tex = re.findall(r"<texPath>([^<]+)</texPath>", xml)
     if tex != ["RotSporeKit/Terrains/MycelialMatting"]:
         bad.append("RM_LivingMatRoot's art must stay the mat-square texture RotSporeKit/Terrains/MycelialMatting (owner 2026-10-22), found %s" % tex)
-    # obtained as a quest reward: the log's last site entry reveals the last camp, whose stash node adds the root
-    m = re.search(r"<lastCampEntry>(\d+)</lastCampEntry>", navxml)
-    sites = re.search(r"<siteEntries>([\s\S]*?)</siteEntries>", navxml)
-    site_n = [int(x) for x in re.findall(r"<li>(\d+)</li>", sites.group(1))] if sites else []
-    if not m or not site_n or int(m.group(1)) != max(site_n) or "<lastCampQuest>RM_NavigatorLastCamp</lastCampQuest>" not in navxml:
-        bad.append("RM_NavigatorLog must name lastCampEntry = its last siteEntry and lastCampQuest RM_NavigatorLastCamp")
-    camp = re.search(r"<defName>RM_NavigatorLastCamp</defName>([\s\S]*?)</QuestScriptDef>", navxml)
-    body = camp.group(1) if camp else ""
-    if not re.search(r'Class="RimMandrake\.TheRot\.RM_QuestNode_AddMinifiedToStash">\s*<thingDef>RM_LivingMatRoot</thingDef>', body):
-        bad.append("RM_NavigatorLastCamp does not add RM_LivingMatRoot to its stash")
-    elif body.find("RM_QuestNode_AddMinifiedToStash") > body.find("QuestNode_AddItemsReward") or body.find("RM_QuestNode_AddMinifiedToStash") < body.find("Util_GenerateSite"):
-        bad.append("RM_NavigatorLastCamp: the root must be added after Util_GenerateSite and before QuestNode_AddItemsReward")
-    if "TryRevealSite(w, def, map, SiteScriptFor(def, n))" not in navcs or "entry == def.lastCampEntry" not in navcs:
-        bad.append("RM_NavigatorLog.cs: ReadEntry does not reveal the last camp for lastCampEntry (the quest would never fire)")
+    # obtained as a quest reward: vanilla's reward maker picks it by tag (the dead crew's log was switched off 2026-12-22)
+    if not re.search(r"<thingSetMakerTags>\s*<li>RewardStandardMidFreq</li>\s*</thingSetMakerTags>", xml):
+        bad.append("RM_LivingMatRoot carries no RewardStandardMidFreq tag: nothing in the game gives the root")
     return bad
 
 
 def planted_mat_root():
     """[(name, red?)]: each planted defect must turn mat_root_checks red; 'mat clean' must be green."""
     rd = lambda p: open(p, encoding="utf-8").read()
-    cs, xml, navcs, navxml, k = rd(MATROOT_FILE), rd(MATROOT_XML), rd(NAVLOG_FILE), rd(NAVLOG_XML), rd(KERNEL_FILE)
-    out = [("mat clean", not mat_root_checks(cs, xml, navcs, navxml, k))]
-    out.append(("mat cap gone", bool(mat_root_checks(cs, xml, navcs, navxml, k.replace("if (rootsOnMap >= cap) return false;", "", 1)))))
-    out.append(("mat minified free", bool(mat_root_checks(cs.replace("ThingRequestGroup.MinifiedThing", "ThingRequestGroup.Nothing", 1), xml, navcs, navxml, k))))
-    out.append(("mat new sprite", bool(mat_root_checks(cs, xml.replace("<texPath>RotSporeKit/Terrains/MycelialMatting</texPath>", "<texPath>TheRot/Things/LivingMatRoot</texPath>", 1), navcs, navxml, k))))
-    out.append(("mat no reward", bool(mat_root_checks(cs, xml, navcs, navxml.replace("<thingDef>RM_LivingMatRoot</thingDef>", "<thingDef>RM_SwallowedDriveCore</thingDef>", 1), k))))
-    out.append(("mat camp unfired", bool(mat_root_checks(cs, xml, navcs.replace("SiteScriptFor(def, n)", "null", 1), navxml, k))))
-    out.append(("mat camp not last", bool(mat_root_checks(cs, xml, navcs, navxml.replace("<lastCampEntry>8</lastCampEntry>", "<lastCampEntry>2</lastCampEntry>", 1), k))))
+    cs, xml, k = rd(MATROOT_FILE), rd(MATROOT_XML), rd(KERNEL_FILE)
+    out = [("mat clean", not mat_root_checks(cs, xml, k))]
+    out.append(("mat cap gone", bool(mat_root_checks(cs, xml, k.replace("if (rootsOnMap >= cap) return false;", "", 1)))))
+    out.append(("mat minified free", bool(mat_root_checks(cs.replace("ThingRequestGroup.MinifiedThing", "ThingRequestGroup.Nothing", 1), xml, k))))
+    out.append(("mat new sprite", bool(mat_root_checks(cs, xml.replace("<texPath>RotSporeKit/Terrains/MycelialMatting</texPath>", "<texPath>TheRot/Things/LivingMatRoot</texPath>", 1), k))))
+    out.append(("mat no reward", bool(mat_root_checks(cs, xml.replace("<li>RewardStandardMidFreq</li>", "", 1), k))))
     return out
 
 
@@ -1067,59 +1034,11 @@ def _build_suite():
             if _live(t) and not ("rottable False" in text and "viability False" in text and "tradeable True" in text and "split makes 1" in text):
                 raise ExpectationFailed("the starter rots, cannot trade, or the split is not exactly one: %s" % text)
 
-    @suite.chain("navigator_log")
-    def navigator_log(t):
-        """ROT_NAVIGATOR_LOG_SITES_1. Needs a FRESH world (or one whose RM_WorldComponent_SwallowedCore has 0 pings) and a
-        player home map: pings are added straight to the world component (no engine). The landing ping is not proven
-        here -- first poke: stand a carrier on a map, land a gravship there, read ProofClaim's pings before/after."""
-        with t.component("entry_every_n_pings", toggle="navigatorPingsPerEntry"):
-            # The log is WORLD state and ProofPings ADDS pings, so a second TheRot run in the same game read 'pings 20 |
-            # entries 2' and FAILED a working mechanic (load 14): a non-empty log is a precondition, not a verdict.
-            r0 = t.bridge_call("jawa/static_call", type="RimMandrake.TheRot.RM_NavigatorLogProof", method="ProofPings", args="0")
-            t0 = str((r0 or {}).get("result", "")) if isinstance(r0, dict) else ""
-            import re as _re
-            m0 = _re.search(r"pings (\d+)", t0)
-            if _live(t) and (not m0 or int(m0.group(1)) != 0):
-                _unmeasured(t, "precondition: the world's navigator log already holds pings (%s); needs a fresh world or a game "
-                               "with no earlier TheRot run" % (t0 or "unreadable"))
-            r = t.bridge_call("jawa/static_call", type="RimMandrake.TheRot.RM_NavigatorLogProof", method="ProofPings", args="4")
-            text = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
-            if _live(t) and "entries 1 " not in text + " ":
-                raise ExpectationFailed("4 pings did not read exactly one entry: %s" % text)
-            r = t.bridge_call("jawa/static_call", type="RimMandrake.TheRot.RM_NavigatorLogProof", method="ProofPings", args="4")
-            text = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
-            if _live(t) and not ("entries 2 " in text + " " and "sites 1 " in text + " " and "quests 1" in text):
-                raise ExpectationFailed("8 pings did not read 2 entries and reveal one salvage site: %s" % text)
-        with t.component("carrier_death_cuts_log", toggle="navigatorCore"):
-            r = t.bridge_call("jawa/static_call", type="RimMandrake.TheRot.RM_NavigatorLogProof", method="ProofKillThenPing", args="8")
-            text = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
-            if _live(t) and not ("entries 2 -> 2" in text and "cut True" in text):
-                raise ExpectationFailed("pings after the carrier died moved the log: %s" % text)
+    @suite.chain("swallowed_core")
+    def swallowed_core(t):
         with t.component("landing_pings_at_once", toggle="navigatorCore"):
             if _live(t):
-                _unmeasured(t, "needs a living carrier on a map and a gravship landing there; RM_SwallowedCoreProof.ProofClaim pings 0 -> 1, and 0 with no carrier")
-
-    @suite.chain("unjoining")
-    def unjoining(t):
-        """ROT_UNJOINING_DRAUGHT_1. Any map. Each call generates a fresh player colonist and runs the draught's outcome
-        doer on it. Not proven here: the drug-lab bill, the metalhorror actually bursting out (vanilla emergence delay),
-        the campaign rite finishing the research -- first poke: ProofDraught horror, then step ~2,500 ticks and count
-        Metalhorror pawns."""
-        def _uj(mode):
-            r = t.bridge_call("jawa/static_call", type="RimMandrake.TheRot.RM_UnjoiningProof", method="ProofDraught", args=mode)
-            return str((r or {}).get("result", "")) if isinstance(r, dict) else ""
-        with t.component("purges_parasites_and_symbionts", toggle="unjoiningDraught"):
-            text = _uj("parasites")
-            if _live(t) and not ("left 0 " in text and "purge True" in text and "husks 1 " in text and "scars 1 " in text):
-                raise ExpectationFailed("the draught did not purge 3, drop one husk and leave one scar: %s" % text)
-        with t.component("clean_patient_only_purges", toggle="unjoiningOrganDamage"):
-            text = _uj("none")
-            if _live(t) and not ("purge True" in text and "husks 0 " in text):
-                raise ExpectationFailed("a clean patient got more than the purge: %s" % text)
-        with t.component("forces_metalhorror_out", toggle="unjoiningPurgeHours"):
-            text = _uj("horror")
-            if _live(t) and "horror emerging True" not in text:
-                raise ExpectationFailed("the metalhorror implant was not forced to emerge: %s" % text)
+                _unmeasured(t, "needs a living carrier on a map and a gravship landing there; RM_SwallowedCoreProof.ProofClaim lettered False -> True, and False with no carrier")
 
     @suite.chain("living_mat_root")
     def living_mat_root(t):
@@ -1190,14 +1109,6 @@ def _build_suite():
                     raise ExpectationFailed("8 well-fed, hurried bud sweeps did not fill the map to its cap: %s" % text)
                 if roots[0] >= cap[0]:
                     _unmeasured(t, "the map already held its cap of roots before budding: %s" % text)
-        with t.component("quest_reward_holds_the_root", toggle="portableWarmMat"):
-            r = t.bridge_call("jawa/static_call", type="RimMandrake.TheRot.RM_NavigatorLogProof", method="ProofLastCamp")
-            text = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
-            if _live(t):
-                if text.startswith("REFUSED"):
-                    _unmeasured(t, "ProofLastCamp could not generate the quest here: %s" % text)
-                elif not ("quest RM_NavigatorLastCamp" in text and "site True" in text and "root True" in text):
-                    raise ExpectationFailed("the last-camp quest's stash does not hold a living mat root: %s" % text)
         with t.component("rot_root_eats_nothing", toggle="portableWarmMat"):
             if _live(t):
                 _unmeasured(t, "needs an RM_TheRot map; first poke: ProofStage then ProofSweeps 5|fed there, food must not move")
@@ -1446,8 +1357,7 @@ class _MockRotSession(object):
     master switch off), grounded (moth canEverFly false),
     ctrlflies (the non-flier control reads true), ticking (the clock runs while the moth is spawned), nospread
     (5 fed sweeps lay 4 cells), hot (the mat room passes 21 C), nodieback (a starved root keeps its cells),
-    rotmap (staged on an RM_TheRot map), nobudcap (budding passes the cap), nobud (a well-fed root never buds),
-    noreward (the last-camp stash lacks the root)."""
+    rotmap (staged on an RM_TheRot map), nobudcap (budding passes the cap), nobud (a well-fed root never buds)."""
 
     def __init__(self, broken=None):
         self.broken, self.calls, self.ticks, self.n = broken, [], 1000, 0
@@ -1523,8 +1433,6 @@ class _MockRotSession(object):
             fly = p is not None and ((p["kind"] == "RM_Dustveil" and b != "grounded") or b == "ctrlflies")
             return {"success": True, "pawns": [{"id": kw.get("pawn"), "hasTracker": True, "canEverFly": fly,
                                                 "flying": False, "flightState": "Grounded", "maxFlightTimeStat": 6 if fly else 0}]}
-        if tool == "jawa/static_call" and kw.get("type") == "RimMandrake.TheRot.RM_NavigatorLogProof" and kw.get("method") == "ProofLastCamp":
-            return {"success": True, "result": "CAMP quest RM_NavigatorLastCamp | site True | stash 4 | root %s" % (b != "noreward")}
         if tool == "jawa/static_call" and kw.get("type") == "RimMandrake.TheRot.RM_LivingMatRootProof":
             m, a = kw.get("method"), (kw.get("args") or "").split("|")
             if m == "ProofStage":
@@ -1580,7 +1488,7 @@ MOCK_EXPECT = {
            "dustveil/flight_tracker_state_read": "PASS", "dustveil/flip_book_frames_cycle": "UNMEASURED",
            "living_mat_root/fed_root_spreads_and_eats": "PASS", "living_mat_root/mat_room_warms_to_cap": "PASS",
            "living_mat_root/starved_root_dies_back": "PASS", "living_mat_root/well_fed_root_buds_to_cap": "PASS",
-           "living_mat_root/quest_reward_holds_the_root": "PASS", "living_mat_root/rot_root_eats_nothing": "UNMEASURED"},
+           "living_mat_root/rot_root_eats_nothing": "UNMEASURED"},
     "nocomp": {"wound_link/chittik_carries_wound_link": "FAIL"},
     "noshare": {"wound_link/chittik_carries_wound_link": "PASS", "wound_link/wound_shared_with_kin_when_on": "FAIL"},
     "offleaks": {"wound_link/wound_shared_with_kin_when_on": "PASS", "wound_link/no_share_when_off": "FAIL"},
@@ -1600,7 +1508,6 @@ MOCK_EXPECT = {
     "rotmap": {"living_mat_root/fed_root_spreads_and_eats": "UNMEASURED"},
     "nobudcap": {"living_mat_root/starved_root_dies_back": "PASS", "living_mat_root/well_fed_root_buds_to_cap": "FAIL"},
     "nobud": {"living_mat_root/starved_root_dies_back": "PASS", "living_mat_root/well_fed_root_buds_to_cap": "FAIL"},
-    "noreward": {"living_mat_root/well_fed_root_buds_to_cap": "PASS", "living_mat_root/quest_reward_holds_the_root": "FAIL"},
 }
 MOCK_CHAINS = ("wound_link", "dustveil", "living_mat_root")
 

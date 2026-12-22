@@ -152,7 +152,6 @@ MUTATOR = {
     "RM_LocustPlagues": "Places a locust swarm on a new map and more wander in over time — a standing threat to grazing and crops.",
     "RM_OllathrixNest": "Places a wild ollathrix group on a new map and more wander in over time — aggressive predators that will come for colonists.",
     "RM_SwarmHiveNests": "Places 3–4 insect hives on the map — persistent hostile swarm spawners (stand-in for the retired bumbledrone hives).",
-    "RM_AgariluxPrimeSprout": "Spawns an Agarilux Prime that releases spores DESTROYING EVERYTHING around it.",
     "RM_AncientFreezingVent": "Periodically vents freezing air across the map — recurring cold shocks.",
     "RM_AncientGrayPallVent": "Periodically vents smoke that plunges the map into DARKNESS — solar and plant growth stop.",
     "RM_AncientBloodRainVent": "Periodically vents vaporised blood that condenses into blood rain over the map.",

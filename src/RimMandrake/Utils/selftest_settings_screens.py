@@ -243,7 +243,7 @@ MODS = {
         "Giant: the hwelgrue": "Now",
         "Ship: the swallowed navigator": "Now",
         "Ship: the portable warm mat": "Now",
-        "Technology: the gut-mother and the unjoining draught": "Now",
+        "Technology: the gut-mother": "Now",
         "Cross-biome opt-in": "Now",
     }, ()),
     "TheForge": ("RM_TheForgeMod.cs", "RM_TheForge.csproj", {

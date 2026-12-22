@@ -208,9 +208,7 @@ Each can happen inside the visit. Each says what is on screen.
 - **The residents,** as animals do: a mantis that ambushes, wasps that defend a nest, predators that hunt small
   things. Nothing here raids.
 - **The giant** attacks nobody and is the most dangerous thing on the map to anyone lying down.
-- **The Wildsteam** hold sacred groves here: *"the wild's partisans finally somewhere they are not preaching to
-  deaf ears"*, with *"pilgrim paths worn through Hanging Wood."* They are the campaign layer's. Whether they would
-  fight the Empire or shelter a ship is `UNSETTLED`.
+- **The Wildsteam** held sacred groves here in earlier drafts. The user switched the groves off on 2026-12-22.
 - **The old war** fell here once and was composted. *"Nature won here."* There are *"digestion sites — where
   Assailant material fell and was tamed"*; they are ruins, *"quietly warm"*, and nothing in them is a weapon any
   more.
@@ -399,7 +397,8 @@ see); each line goes back by one move:*
 - The guarded groves: the ageless cap's gas, the veil that calls defenders, the false fruit that traps; the brewing
   vessel and the two great cups, age given back and old wounds healed. (built)
 - The three symbionts, each a bargain: fast healing for hunger, no sleep for a little madness, Sheen immunity for
-  the sun's enmity. The unjoining draught that drives them out. (built)
+  the sun's enmity. (The unjoining draught that drove them out was
+  switched off by the user on 2026-12-22: `design/RimMandrake/biome_switch_off_2026-12-22.md`.)
 - The gut-mother: the sac, the vat, implants back from the dead, starters to sell. (built)
 - The thrown spore weapon. The ambrosyx. (built)
 
@@ -408,11 +407,13 @@ see); each line goes back by one move:*
   heat.
 - The gourmet line. Exports for the Slime. The conscience about selling marked treasures. Industrial medicine.
 - The regional spore cloud, which by its own rule never falls on the Rot itself. Outdoor filth thinning.
-- The Unjoining as a rite; sacred-grove wiring; found shrines, pilgrim paths, digestion-site ruins: campaign layer,
-  and rites are a second version by his ruling of 2026-10-23.
-- A wayward Prime on an authored tile elsewhere. A colony of forty.
+- Found shrines, pilgrim paths, digestion-site ruins: campaign layer.
+- A colony of forty.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the Unjoining rite and its draught; the
+  Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom (a wayward Prime)
+  on a far tile. The living mat root, which the log gave, is now an ordinary quest reward.
 - The sheened hull, the ground's heartbeat, Unseaming (*"none of these hit the mark"*, 2026-10-02). The sheened
   hull stays down by his answer of 2026-11-19.
 - The launch siege for the joined; the joined ear (pitched 2026-10-02, not chosen). The launch siege stays down by

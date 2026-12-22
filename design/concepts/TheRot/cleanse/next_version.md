@@ -178,7 +178,7 @@ Designer decision. Ship weapon damage and engine-range reward are a second trans
 
 ### Engine-presence ping and saved schedule; fixed authored log advances at pings-per-entry, reveals salvage quests, last camp can reward a minified mat root, carrier death ends unread log.
 
-Next version, switched off. navigator_log_sites is the census entry.
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). navigator_log_sites is the census entry.
 
 Designer decision. The log, salvage itinerary and last-camp reward are quests beyond ordinary land and life. Work is T30.
 
@@ -202,7 +202,7 @@ Designer decision. Starter splitting/trading adds a portable production economy.
 
 ### Drug-lab research/recipe, list/extension-driven parasite and symbiont purge, husks, sickness and optional organ scar; forces vanilla metalhorror emergence.
 
-Next version, switched off. unjoining_draught is the census entry.
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). unjoining_draught is the census entry.
 
 Designer decision. Parasite purge, metalhorror emergence and organ scars are a separate medical interaction. No deferred symbiont is needed by the retained signature. Work is T34.
 
@@ -268,7 +268,7 @@ Designer decision. Recommend retiring decorative loot with no confirmed local so
 
 ### Wayward Prime sprout on authored non-Rot tile
 
-Next version, switched off. prime_outlier is the census entry.
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). prime_outlier is the census entry.
 
 Designer decision. An out-of-biome special encounter is independent of living in Rot. Automatic planetary chance is permanently forbidden and has its own retirement ticket. Work is T45.
 
@@ -292,7 +292,7 @@ Designer decision. Already explicitly deferred by kit. A biological gene heat so
 
 ### Unjoining discovery/ritual and Wildsteam sacred-grove faction wiring
 
-Next version, switched off. ritual_groves is the census entry.
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). ritual_groves is the census entry.
 
 Designer decision. Rituals are already tabled by owner. Sacred faction hooks and pilgrimage dressing are extras. Preserve that deferral. Work is T72.
 

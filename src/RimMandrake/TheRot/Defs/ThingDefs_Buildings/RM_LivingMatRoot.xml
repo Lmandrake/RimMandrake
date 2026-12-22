@@ -3,8 +3,9 @@
   ROT_WARM_MAT_BUILD_WORKS_FOR_FOOD. The Rot's warm mat, portable: a root of living mat that works anywhere, gravship
   included (owner ruling 2026-10-22, card write-in). Spec: design/RimMandrake/rot_warm_mat_portable_2026-10-22.md.
   Mechanism: Source/RM_LivingMatRoot.cs. No designator and no cost: it is a reward, never built. Owner by card
-  2026-10-22: won as a QUEST REWARD (RM_NavigatorLastCamp, Defs/Misc/RM_NavigatorLog.xml), eats raw food, and a
-  well-fed root buds a second one now and then (capped per map, Mod Settings).
+  2026-10-22: won as a QUEST REWARD, eats raw food, and a well-fed root buds a second one now and then (capped per map,
+  Mod Settings). The dead crew's log that gave it was switched off on 2026-12-22, so ordinary quest rewards give it
+  (thingSetMakerTags RewardStandardMidFreq).
   Art: owner 2026-10-22, "It is a floor tile. A living floor tile." The mat's own terrain texture
   (RotSporeKit/Terrains/MycelialMatting) drawn 1x1 IS the art; no sprite is queued.
   Numbers marked PROVISIONAL are first-guess tuning (FOUNDRY provisional-numbers rule, 2026-10-03).
@@ -84,6 +85,9 @@
         <budMinSpacing>2</budMinSpacing>  <!-- PROVISIONAL: a bud sprouts at least 2 cells from every root (3 would fit no bud in a 5x5 room) -->
       </li>
     </comps>
+    <thingSetMakerTags>
+      <li>RewardStandardMidFreq</li>
+    </thingSetMakerTags>
     <tradeability>None</tradeability>
     <genericMarketSellable>false</genericMarketSellable>
   </ThingDef>

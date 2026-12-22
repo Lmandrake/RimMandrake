@@ -73,6 +73,9 @@ cross-biome because of this.
 
 ### How it is won: the crew's last camp (quest reward)
 
+- **Changed 2026-12-22:** the user switched the dead crew's log and its salvage sites off (`design/RimMandrake/biome_switch_off_2026-12-22.md`). The root is now an
+  ordinary quest reward (`thingSetMakerTags` `RewardStandardMidFreq` on `RM_LivingMatRoot`). The lines below about the log and
+  the last camp are history.
 - The dead ship's log (`RM_NavigatorLog`, ROT_NAVIGATOR_LOG_SITES_1) reveals a salvage site at entries 2, 4, 6 and 8.
   Its **last** site entry (`lastCampEntry` 8) now reveals **`RM_NavigatorLastCamp`** instead: the camp past the third
   ridge where the crew stopped walking. The warm mat took them in, gently and completely, and where they lay a root

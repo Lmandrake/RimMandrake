@@ -4,8 +4,6 @@
 //   vat     - the gut-mother vat's clock: fuel, dormancy, splits, accepting bodies
 //   core    - the world's one swallowed drive core: who carries it (a carrier that leaves the world releases it to the next hwelgrue
 //             that checks, ROTCORE_RECLAIM_FIX_FINDERS_KEEPERS), the ping clock, integrity
-//   log     - the navigator's log cadence and its cut
-//   unjoin  - the unjoining draught's sorting
 //   mat     - the living mat root: food, spread and die-back clocks, the Rot exemption, the heat step and its 21 C cap
 //   units   - tables, boundaries, the biome score
 // The model (reference counters, double-precision oracles) is this file's own; every number under test comes from the production kernel.
@@ -494,77 +492,6 @@ namespace RimMandrake.TheRot.Fuzz
                 Check(RM_TheRotKernel.ReleaseStale(false, w.carrierId, "Hother", false) == null, "a carrier that left the world is never released");
         }
 
-        // ===================================================================== log: the navigator's log
-
-        private sealed class LogWorld
-        {
-            public int pings, entriesRead, sitesRevealed, entryCount = 8, perEntry = 4;
-            public bool spent, logCut;
-            public int[] siteEntries = { 3, 6 };
-            public int[] campaignTiles = { 11, 22 };
-            public int lettersOnDeath;
-            public List<int> readOrder = new List<int>();
-            public List<int> tilesUsed = new List<int>();
-        }
-
-        private static void LogStep(LogWorld w, Act a)
-        {
-            switch (a.kind)
-            {
-                case 0: // a ping (the caller bumps pings, then Notify_Ping)
-                {
-                    w.pings++;
-                    if (!RM_TheRotKernel.LogReads(true, true, w.spent, w.logCut)) break;
-                    int due = RM_TheRotKernel.EntriesDue(w.pings, w.perEntry, w.entryCount);
-                    int expectRead = Math.Max(w.entriesRead, due);      // reads only ever catch up: a slower setting later never un-reads
-                    while (w.entriesRead < due)
-                    {
-                        int n = ++w.entriesRead;
-                        w.readOrder.Add(n);
-                        if (w.siteEntries.Contains(n))
-                        {
-                            int idx = RM_TheRotKernel.CampaignTileIndex(w.sitesRevealed, w.campaignTiles.Length);
-                            Check(idx == (w.sitesRevealed < w.campaignTiles.Length ? w.sitesRevealed : -1), "campaign tile index " + idx + " for site #" + (w.sitesRevealed + 1));
-                            if (idx >= 0) { Check(!w.tilesUsed.Contains(w.campaignTiles[idx]), "a campaign tile was used twice"); w.tilesUsed.Add(w.campaignTiles[idx]); }
-                            w.sitesRevealed++;
-                            Hit("log.site");
-                        }
-                        Hit("log.entry");
-                    }
-                    Check(w.entriesRead == expectRead, "after a ping " + w.entriesRead + " entries are read, expected " + expectRead);
-                    break;
-                }
-                case 1: // the carrier dies
-                {
-                    int readBefore = w.entriesRead; bool cutBefore = w.logCut;
-                    w.spent = true;
-                    bool letter = RM_TheRotKernel.CutLogOnDeath(ref w.logCut, w.entriesRead, w.entryCount);
-                    if (cutBefore || readBefore >= w.entryCount) Check(!letter && w.logCut == cutBefore, "a finished or already cut log was cut again");
-                    else Check(w.logCut && letter == (readBefore > 0), "cut=" + w.logCut + " letter=" + letter + " after " + readBefore + " entries");
-                    if (letter) { w.lettersOnDeath++; Hit("log.cutLetter"); }
-                    break;
-                }
-                case 2: w.perEntry = new[] { 0, 1, 4, 12 }[a.a % 4]; break;
-            }
-            Check(w.entriesRead <= w.entryCount, "read " + w.entriesRead + " of " + w.entryCount + " entries");
-            Check(w.readOrder.SequenceEqual(Enumerable.Range(1, w.readOrder.Count)), "entries read out of order");
-            Check(w.sitesRevealed <= w.siteEntries.Count(e => e <= w.entriesRead), "more sites than site entries read");
-            Check(w.lettersOnDeath <= 1, "two cut letters");
-        }
-
-        // ===================================================================== unjoin
-
-        private static void UnjoinStep(object _, Act a)
-        {
-            bool inP = (a.a & 1) != 0, inS = (a.a & 2) != 0, hasM = (a.a & 4) != 0, mS = (a.a & 8) != 0;
-            var s = RM_TheRotKernel.Sort(inP, inS, hasM, mS);
-            bool symbiont = inS || (hasM && mS), parasite = inP || hasM;
-            Check(s.removed == (symbiont || parasite) && s.husk == symbiont, "Sort(" + inP + "," + inS + "," + hasM + "," + mS + ") = removed " + s.removed + " husk " + s.husk);
-            if (!inP && !inS && !hasM) Check(!s.removed, "an ordinary hediff was purged");
-            if (s.husk) Check(s.removed, "a husk without a removal");
-            if (s.removed) Hit("unjoin.removed"); if (s.husk) Hit("unjoin.husk");
-        }
-
         // ===================================================================== units
 
         public static List<string> Units(int n, int baseSeed)
@@ -575,16 +502,12 @@ namespace RimMandrake.TheRot.Fuzz
 
             Cases++;
             {
-                Steps += 12;
+                Steps += 8;
                 if (RM_TheRotKernel.CastingIntervalTicks(2f) != 120000 || RM_TheRotKernel.CastingIntervalTicks(0.5f) != 30000 || RM_TheRotKernel.CastingIntervalTicks(0.001f) != 2500) bad("casting interval table");
                 if (RM_TheRotKernel.PingIntervalTicks(12f) != 30000 || RM_TheRotKernel.PingIntervalTicks(0.01f) != 2500) bad("ping interval table");
-                if (RM_TheRotKernel.PurgeTicks(24f) != 60000 || RM_TheRotKernel.PurgeTicks(0f) != 2500) bad("purge length table");
                 if (RM_TheRotKernel.GutMotherDigestTicks(24f) != 60000 || RM_TheRotKernel.GutMotherDigestTicks(0f) != 1) bad("vat digest table");
                 if (RM_TheRotKernel.DigestTicksFor(3f, 24f, 1f) != 60000 || RM_TheRotKernel.DigestTicksFor(3f, 24f, 0.05f) != 7500) bad("swallow digest table (3 h minimum, 24 h per body size)");
                 if (RM_TheRotKernel.EarnedAcid(1f) != 5f || RM_TheRotKernel.EarnedAcid(0f) != 60f || RM_TheRotKernel.EarnedAcid(2f) != 5f) bad("acid burn ends");
-                if (RM_TheRotKernel.EntriesDue(7, 4, 8) != 1 || RM_TheRotKernel.EntriesDue(8, 4, 8) != 2 || RM_TheRotKernel.EntriesDue(1000, 4, 8) != 8 || RM_TheRotKernel.EntriesDue(5, 0, 8) != 5) bad("entries due table");
-                if (RM_TheRotKernel.CampaignTileIndex(0, 0) != -1 || RM_TheRotKernel.CampaignTileIndex(1, 2) != 1 || RM_TheRotKernel.CampaignTileIndex(2, 2) != -1) bad("campaign tile index table");
-                if (RM_TheRotKernel.ScarSeverity(4f, 3f) != 2f || RM_TheRotKernel.ScarSeverity(4f, 100f) != 4f || RM_TheRotKernel.ScarSeverity(4f, 1f) > 0f) bad("scar severity (never enough to kill the part)");
                 if (RM_TheRotKernel.Lerp(60f, 5f, -1f) != 60f || RM_TheRotKernel.Lerp(60f, 5f, 9f) != 5f) bad("lerp clamp");
             }
 
@@ -626,8 +549,6 @@ namespace RimMandrake.TheRot.Fuzz
                 if (Math.Abs(RM_TheRotKernel.KnockVolume(0f, 1f) - 0.25f) > 1e-6f || Math.Abs(RM_TheRotKernel.KnockVolume(1f, 1f) - 1f) > 1e-6f || Math.Abs(RM_TheRotKernel.KnockVolume(0.5f, 2f) - 1.25f) > 1e-6f) bad("knock volume table (quiet at the end, scaled by loudness)");
                 // tile 0 is a real campaign tile: a hwelgrue on any other tile must not claim the core
                 if (RM_TheRotKernel.Claim(true, false, false, null, "me", false, 0, 1) != RM_TheRotKernel.ClaimResult.No || RM_TheRotKernel.Claim(true, false, false, null, "me", false, 0, 0) != RM_TheRotKernel.ClaimResult.New || RM_TheRotKernel.Claim(true, false, false, null, "me", false, -1, 9) != RM_TheRotKernel.ClaimResult.New) bad("campaign tile gate (0 is a valid tile, -1 means none set)");
-                foreach (bool hw in new[] { false, true }) foreach (bool hd in new[] { false, true }) foreach (bool sp in new[] { false, true }) foreach (bool cut in new[] { false, true })
-                    if (RM_TheRotKernel.LogReads(hw, hd, sp, cut) != (hw && hd && !sp && !cut)) bad("LogReads(" + hw + "," + hd + "," + sp + "," + cut + ")");
                 var edge = new RM_TheRotKernel.BiomeRanges { tempMin = -40f, tempMax = 15f, rainMin = 0f, rainMax = 1600f, elevMin = 0f, elevMax = 1200f, baseScore = 30f, degreeWeight = 1.2f, rainfallDivisor = 0f };
                 if (!(RM_TheRotKernel.BiomeScore(false, false, false, 15f, 100f, 100f, edge) >= 30f) || !(RM_TheRotKernel.BiomeScore(false, false, false, -40f, 100f, 100f, edge) >= 30f)) bad("temperature range edges are inclusive");
                 if (!(RM_TheRotKernel.BiomeScore(false, false, false, 0f, 100f, 100f, edge) < 1e6f) || float.IsNaN(RM_TheRotKernel.BiomeScore(false, false, false, 0f, 100f, 100f, edge))) bad("a zero rainfall divisor must not blow the score up");
@@ -785,8 +706,6 @@ namespace RimMandrake.TheRot.Fuzz
                 ("swallow", () => RunFamily("swallow", N(1500), S(1), 104729, new[] { "Swallow", "Ticks", "Hurt", "Dies", "Stranger", "Setting" }, new[] { 4, 8, 4, 1, 2, 2 }, 40, seed => new SwallowWorld { rng = new Random(seed) }, SwallowStepFn, 2000, 100, 10)),
                 ("vat", () => RunFamily("vat", N(3000), S(1), 6007, new[] { "Offer", "Ticks", "Refuel", "Split", "Toggle", "Hours" }, new[] { 4, 10, 3, 2, 1, 2 }, 100, seed => new VatWorld(), VatStep, 200, 10, 10)),
                 ("core", () => RunFamily("core", N(3000), S(1), 30011, new[] { "Spawn", "Claim", "Die", "Tame", "Engine", "Pings", "ShipHit", "CampaignTile", "Drop", "SpendNoCarrier", "Leave", "DieOffMap", "Return", "FreshClaim" }, new[] { 6, 8, 2, 1, 2, 6, 3, 1, 2, 1, 2, 1, 1, 2 }, 100, seed => new CoreWorld(), CoreStep, 200, 100, 100)),
-                ("log", () => RunFamily("log", N(3000), S(1), 15485863, new[] { "Ping", "CarrierDies", "PerEntry" }, new[] { 20, 1, 1 }, 80, seed => new LogWorld(), LogStep, 10, 10, 10)),
-                ("unjoin", () => RunFamily("unjoin", N(2000), S(1), 32452843, new[] { "Sort" }, new[] { 1 }, 20, seed => (object)null, UnjoinStep, 16, 10, 10)),
                 ("mat", () => RunFamily("mat", N(3000), S(1), 49979687, new[] { "Sweep", "Feed", "Rot", "Settings", "Appetite", "Heat", "Uproot", "BudSettings" }, new[] { 40, 3, 1, 1, 1, 4, 1, 1 }, 900, seed => new MatWorld(), MatStep, 100, 100, 100)),
                 ("units", () => Units(N(1000), S(1))),
             };
@@ -804,7 +723,7 @@ namespace RimMandrake.TheRot.Fuzz
             if (only == null && !oneSeed.HasValue && scale >= 1)
             {
                 string[] mustSee = { "gut.casting", "gut.overCap", "swallow.begin", "swallow.finish", "swallow.knock", "swallow.release", "swallow.stranger", "vat.accepted", "vat.finished", "vat.dormant", "vat.split",
-                    "core.claimed", "core.carrierDied", "core.ping", "core.engineAppeared", "core.released", "core.reclaimed", "core.carrierLeft", "core.carrierDiedOffMap", "core.staleDemoted", "log.entry", "log.site", "log.cutLetter", "unjoin.removed", "unjoin.husk", "mat.spread", "mat.starving", "mat.dieBack", "mat.rotFree", "mat.heat", "mat.bud", "mat.budCapped" };
+                    "core.claimed", "core.carrierDied", "core.ping", "core.engineAppeared", "core.released", "core.reclaimed", "core.carrierLeft", "core.carrierDiedOffMap", "core.staleDemoted", "mat.spread", "mat.starving", "mat.dieBack", "mat.rotFree", "mat.heat", "mat.bud", "mat.budCapped" };
                 var missing = mustSee.Where(k => !Stats.ContainsKey(k)).ToList();
                 Console.WriteLine("coverage: " + string.Join(" ", mustSee.Select(k => k + "=" + (Stats.TryGetValue(k, out long v) ? v : 0))));
                 if (missing.Count > 0) { Console.WriteLine("FAIL the fuzz never reached: " + string.Join(", ", missing)); ok = false; }

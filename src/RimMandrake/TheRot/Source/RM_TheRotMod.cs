@@ -73,16 +73,11 @@ namespace RimMandrake.TheRot
         public static float navigatorRangeBonus = 0.25f;
         public static float navigatorShipDamageFactor = 0.5f;
         public static float navigatorRuinThreshold = 25f;
-        public static int navigatorPingsPerEntry = 4;
         // ROT_GUT_MOTHER_VAT_1 (Technology section)
         public static bool gutMother = true;
         public static float gutMotherDigestHours = 24f;
         public static float gutMotherRecoveryChance = 1f;
         public static float gutMotherStarterValue = 900f;
-        // ROT_UNJOINING_DRAUGHT_1 (Technology section)
-        public static bool unjoiningDraught = true;
-        public static bool unjoiningOrganDamage = true;
-        public static float unjoiningPurgeHours = 24f;
         // ROT_WARM_MAT_BUILD_WORKS_FOR_FOOD (Ship section 2: the portable warm mat, RM_LivingMatRoot.cs)
         public static bool portableWarmMat = true;
         public static float portableWarmMatWarmth = 1f;
@@ -138,14 +133,10 @@ namespace RimMandrake.TheRot
             Scribe_Values.Look(ref navigatorRangeBonus, "navigatorRangeBonus", 0.25f);
             Scribe_Values.Look(ref navigatorShipDamageFactor, "navigatorShipDamageFactor", 0.5f);
             Scribe_Values.Look(ref navigatorRuinThreshold, "navigatorRuinThreshold", 25f);
-            Scribe_Values.Look(ref navigatorPingsPerEntry, "navigatorPingsPerEntry", 4);
             Scribe_Values.Look(ref gutMother, "gutMother", true);
             Scribe_Values.Look(ref gutMotherDigestHours, "gutMotherDigestHours", 24f);
             Scribe_Values.Look(ref gutMotherRecoveryChance, "gutMotherRecoveryChance", 1f);
             Scribe_Values.Look(ref gutMotherStarterValue, "gutMotherStarterValue", 900f);
-            Scribe_Values.Look(ref unjoiningDraught, "unjoiningDraught", true);
-            Scribe_Values.Look(ref unjoiningOrganDamage, "unjoiningOrganDamage", true);
-            Scribe_Values.Look(ref unjoiningPurgeHours, "unjoiningPurgeHours", 24f);
             Scribe_Values.Look(ref portableWarmMat, "portableWarmMat", true);
             Scribe_Values.Look(ref portableWarmMatWarmth, "portableWarmMatWarmth", 1f);
             Scribe_Values.Look(ref portableWarmMatAppetite, "portableWarmMatAppetite", 1f);
@@ -342,7 +333,7 @@ namespace RimMandrake.TheRot
                 list.GapLine();
             }
 
-            if (Group(list, "Ship: the swallowed navigator", RimMandrake.Shared.SettingScope.Now, new[] { "navigatorCore", "navigatorPingHours", "navigatorRangeBonus", "navigatorShipDamageFactor", "navigatorRuinThreshold", "navigatorPingsPerEntry" }))
+            if (Group(list, "Ship: the swallowed navigator", RimMandrake.Shared.SettingScope.Now, new[] { "navigatorCore", "navigatorPingHours", "navigatorRangeBonus", "navigatorShipDamageFactor", "navigatorRuinThreshold" }))
             {
                 list.CheckboxLabeled("One hwelgrue per world carries an old drive core", ref navigatorCore,
                     "It pings your gravship while it lives; cut out, the core is a facility that multiplies the grav engine's "
@@ -355,8 +346,6 @@ namespace RimMandrake.TheRot
                 navigatorShipDamageFactor = list.Slider(navigatorShipDamageFactor, 0f, 2f);
                 list.Label("  Integrity below which the core comes out ruined: " + navigatorRuinThreshold.ToString("0"));
                 navigatorRuinThreshold = list.Slider(navigatorRuinThreshold, 0f, 90f);
-                list.Label("  Pings per entry of the dead ship's log: " + navigatorPingsPerEntry);
-                navigatorPingsPerEntry = Mathf.RoundToInt(list.Slider(navigatorPingsPerEntry, 1f, 12f));
                 list.GapLine();
             }
 
@@ -387,7 +376,7 @@ namespace RimMandrake.TheRot
                 list.GapLine();
             }
 
-            if (Group(list, "Technology: the gut-mother and the unjoining draught", RimMandrake.Shared.SettingScope.Now, new[] { "gutMother", "gutMotherDigestHours", "gutMotherRecoveryChance", "gutMotherStarterValue", "unjoiningDraught", "unjoiningOrganDamage", "unjoiningPurgeHours" }))
+            if (Group(list, "Technology: the gut-mother", RimMandrake.Shared.SettingScope.Now, new[] { "gutMother", "gutMotherDigestHours", "gutMotherRecoveryChance", "gutMotherStarterValue" }))
             {
                 list.CheckboxLabeled("Gut-mother vat", ref gutMother,
                     "A dead hwelgrue leaves its digesting sac; studied and researched, it grows a vat anywhere that digests "
@@ -398,13 +387,6 @@ namespace RimMandrake.TheRot
                 gutMotherRecoveryChance = list.Slider(gutMotherRecoveryChance, 0f, 1f);
                 list.Label("  Starter culture market value: " + gutMotherStarterValue.ToString("0"));
                 gutMotherStarterValue = list.Slider(gutMotherStarterValue, 50f, 3000f);
-                list.CheckboxLabeled("Unjoining draught", ref unjoiningDraught,
-                    "A brutal purge brewed at a drug lab: drives out parasites, Rot symbionts and any hidden metalhorror. "
-                  + "Off: drinking it does nothing and new bills for it are not offered.");
-                list.CheckboxLabeled("  Leaves a scar on a liver or kidney", ref unjoiningOrganDamage,
-                    "Off: the purge still makes the patient sick, but no permanent organ scar.");
-                list.Label("  Purge sickness length: " + unjoiningPurgeHours.ToString("0") + " hours");
-                unjoiningPurgeHours = list.Slider(unjoiningPurgeHours, 1f, 72f);
                 list.GapLine();
             }
 
