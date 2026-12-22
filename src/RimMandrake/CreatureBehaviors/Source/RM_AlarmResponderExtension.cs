@@ -29,4 +29,21 @@ namespace RimMandrake.CreatureBehaviors
         // alarm, no matter what tag a comp asks for.
         public string tag;
     }
+
+    // The tag match RM_CompPlantAlarm has always used, lifted out so the
+    // general path and the migrated alarm cannot drift apart: a race with no
+    // RM_AlarmResponderExtension (or a blank tag) never answers; a blank
+    // event tag matches any responder; otherwise tags must be identical.
+    public static class RM_ReactionResponders
+    {
+        public static bool Answers(Pawn p, string eventTag)
+        {
+            RM_AlarmResponderExtension ext = p?.def?.GetModExtension<RM_AlarmResponderExtension>();
+            if (ext == null || ext.tag.NullOrEmpty())
+            {
+                return false;
+            }
+            return eventTag.NullOrEmpty() || ext.tag == eventTag;
+        }
+    }
 }

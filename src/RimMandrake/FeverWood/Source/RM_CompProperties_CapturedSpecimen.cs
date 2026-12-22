@@ -94,8 +94,8 @@ namespace RimMandrake.FeverWood
         // free the young ("Free the young"), and breaching it frees the young
         // too. Either way the young is RELEASED (walks home, buys
         // giftRolls gifts at a Fever Wood pool), the owning faction loses
-        // goodwill (Mod Settings: broodDisplayTankGoodwillLoss) and the
-        // settlement keeps one young fewer in the world's tally.
+        // goodwill (Mod Settings: broodDisplayTankGoodwillLoss) and that
+        // settlement never gets another display tank.
         public bool displayTank = false;
         // When set, the occupant is whatever that tank ThingDef holds (so a
         // display tank follows the Star Wars dianoga swap of RM_SekkulaathTank).

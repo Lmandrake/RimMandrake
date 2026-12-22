@@ -11,51 +11,22 @@ namespace RimMandrake.FeverWood
     // ════════════════════════════════════════════════════════════════════
     // FEVERWOOD_BROOD_RANSOM_1 — the ransom of its young (decision taken by
     // question card 2026-10-02). The young kept in prison tanks are the
-    // sekkulaath's own; the more of them the world holds, the bolder the pools
-    // get; returning one to a Fever Wood pool makes the deep set down one great
-    // gift from the very bottom.
+    // sekkulaath's own; returning one to a Fever Wood pool makes the deep set
+    // down one great gift from the very bottom.
     //
     // Free-tier mechanism only. The campaign names who and where in
     // src/RimUtinni/UtinniPatches/Patches/RUT_BroodRansom_Campaign.xml:
     // Sporefall's display tank (RM_GenStep_DisplayTank + a displayTank
     // RM_CompProperties_CapturedSpecimen with giftRolls 2), the Wildsteam's
-    // young-cask stock (RM_StockGenerator_DeepYoung.onlyFactions), Sporefall's
-    // place in the tally (RM_DeepYoungKeeperExtension.onlySettlementNames), and
-    // the deep's lines (RM_CompProperties_DeepYoungLines).
+    // young-cask stock (RM_StockGenerator_DeepYoung.onlyFactions), and the
+    // deep's lines (RM_CompProperties_DeepYoungLines).
     // ════════════════════════════════════════════════════════════════════
 
-    /// <summary>Flags every settlement of a FactionDef as keeping this many of
-    /// the deep's young in a tank. Free tier: no FactionDef carries it (tally
-    /// contribution 0); the campaign flags its prison towns.</summary>
-    public class RM_DeepYoungKeeperExtension : DefModExtension
-    {
-        public int youngPerSettlement = 1;
-        // Empty: every settlement of the faction keeps young. Otherwise only
-        // the settlements with these names (campaign: Sporefall).
-        public List<string> onlySettlementNames = new List<string>();
-
-        public int YoungFor(Settlement settlement)
-        {
-            bool hasFilter = onlySettlementNames != null && onlySettlementNames.Count > 0;
-            return RM_BroodKernel.KeeperYoung(settlement != null, youngPerSettlement, hasFilter,
-                hasFilter && settlement != null && onlySettlementNames.Contains(settlement.Name));
-        }
-    }
-
-    /// <summary>The world's tally of the deep's young, recomputed on a long
-    /// interval (never per tick) and on the player's own release acts.</summary>
+    /// <summary>Remembers which settlements' display tanks were freed, so a
+    /// tank is not regenerated on the next visit (settlement maps are rebuilt).</summary>
     public class RM_WorldComponent_DeepYoung : WorldComponent
     {
-        public const int RecomputeIntervalTicks = RM_BroodKernel.RecomputeIntervalTicks; // 6 in-game hours
-
-        // INVENTED thresholds: the letter the player gets as the tally rises.
-        private static readonly int[] Thresholds = RM_BroodKernel.Thresholds;
-
-        private int tally;
-        private int lastComputedTick = -999999;
-        private int announcedLevel;
-        private Dictionary<int, int> settlementYoungOverride = new Dictionary<int, int>();
-        private HashSet<int> freedDisplayTanks = new HashSet<int>(); // settlement IDs whose display tank was freed
+        private HashSet<int> freedDisplayTanks = new HashSet<int>(); // settlement IDs
 
         public RM_WorldComponent_DeepYoung(World world) : base(world)
         {
@@ -63,85 +34,12 @@ namespace RimMandrake.FeverWood
 
         public static RM_WorldComponent_DeepYoung Get => Find.World?.GetComponent<RM_WorldComponent_DeepYoung>();
 
-        public int Tally
-        {
-            get
-            {
-                if (Find.TickManager.TicksGame - lastComputedTick >= RecomputeIntervalTicks)
-                {
-                    Recompute();
-                }
-                return tally;
-            }
-        }
-
-        /// <summary>1 when the brood ransom is off; otherwise
-        /// min(cap, 1 + perYoung * tally).</summary>
-        public static float BoldnessMultiplier
-        {
-            get
-            {
-                bool on = RM_FeverWoodSettings.broodRansomEnabled;
-                int t = on ? (Get?.Tally ?? 0) : 0;
-                return RM_BroodKernel.Boldness(on, RM_FeverWoodSettings.broodBoldnessPerYoung, RM_FeverWoodSettings.broodBoldnessCap, t);
-            }
-        }
-
-        private static readonly string[] MoodLines =
-        {
-            "the pools are quiet", "the pools are uneasy", "the pools are restless", "the pools are bold", "the pools are savage"
-        };
-
-        public static string RestlessnessLine()
-        {
-            if (!RM_FeverWoodSettings.broodRansomEnabled || Get == null)
-            {
-                return null;
-            }
-            int t = Get.Tally;
-            string mood = MoodLines[RM_BroodKernel.MoodIndex(t)];
-            return "Young of the deep held in the world: " + t + " (" + mood + ", tentacles x"
-                + BoldnessMultiplier.ToString("0.00") + ")";
-        }
-
-        public void SetSettlementYoung(Settlement settlement, int count)
-        {
-            if (settlement == null)
-            {
-                return;
-            }
-            settlementYoungOverride[settlement.ID] = RM_BroodKernel.OverrideFor(count);
-            Recompute();
-        }
-
-        /// <summary>How many young this settlement keeps: its override, else
-        /// its faction's RM_DeepYoungKeeperExtension, else 0.</summary>
-        public int SettlementYoung(Settlement settlement)
-        {
-            if (settlement == null)
-            {
-                return 0;
-            }
-            bool hasOverride = settlementYoungOverride.TryGetValue(settlement.ID, out int ov);
-            RM_DeepYoungKeeperExtension ext = hasOverride ? null : settlement.Faction?.def?.GetModExtension<RM_DeepYoungKeeperExtension>();
-            return RM_BroodKernel.SettlementYoung(hasOverride, ov, ext != null, ext != null ? ext.YoungFor(settlement) : 0);
-        }
-
-        /// <summary>FEVERWOOD_BROOD_RANSOM_1 §5: the settlement's display tank
-        /// was freed. Remembered so the tank is not regenerated on the next
-        /// visit (settlement maps are rebuilt), and the town keeps one young
-        /// fewer in the tally.</summary>
         public void Notify_DisplayTankFreed(Settlement settlement)
         {
-            if (settlement == null)
+            if (settlement != null)
             {
-                return;
+                freedDisplayTanks.Add(settlement.ID);
             }
-            if (RM_BroodKernel.FreedTankLowersYoung(!freedDisplayTanks.Add(settlement.ID)))
-            {
-                settlementYoungOverride[settlement.ID] = RM_BroodKernel.YoungAfterFreedTank(SettlementYoung(settlement));
-            }
-            Recompute();
         }
 
         public bool DisplayTankFreed(Settlement settlement)
@@ -149,122 +47,13 @@ namespace RimMandrake.FeverWood
             return settlement != null && freedDisplayTanks.Contains(settlement.ID);
         }
 
-        public override void WorldComponentTick()
-        {
-            base.WorldComponentTick();
-            if (Find.TickManager.TicksGame % RecomputeIntervalTicks == 0)
-            {
-                Recompute();
-            }
-        }
-
-        public int Recompute()
-        {
-            lastComputedTick = Find.TickManager.TicksGame;
-            int onMaps = 0, tanks = 0, inCaravans = 0;
-            long settlementTotal = 0;
-            ThingDef cask = DefDatabase<ThingDef>.GetNamedSilentFail("RM_SekkulaathYoungCask");
-
-            List<Map> maps = Find.Maps;
-            for (int m = 0; m < maps.Count; m++)
-            {
-                Map map = maps[m];
-                if (!map.IsPlayerHome)
-                {
-                    continue;
-                }
-                List<Building> buildings = map.listerBuildings.allBuildingsColonist;
-                for (int i = 0; i < buildings.Count; i++)
-                {
-                    RM_CompCapturedSpecimen spec = buildings[i].TryGetComp<RM_CompCapturedSpecimen>();
-                    if (spec != null && RM_TankKernel.CountsInTally(spec.Occupied))
-                    {
-                        tanks++;
-                    }
-                }
-                if (cask != null)
-                {
-                    List<Thing> casks = map.listerThings.ThingsOfDef(cask);
-                    for (int i = 0; i < casks.Count; i++)
-                    {
-                        onMaps += casks[i].stackCount;
-                    }
-                }
-            }
-
-            if (cask != null)
-            {
-                List<Caravan> caravans = Find.WorldObjects.Caravans;
-                for (int c = 0; c < caravans.Count; c++)
-                {
-                    if (!caravans[c].IsPlayerControlled)
-                    {
-                        continue;
-                    }
-                    List<Thing> items = CaravanInventoryUtility.AllInventoryItems(caravans[c]);
-                    for (int i = 0; i < items.Count; i++)
-                    {
-                        if (items[i].def == cask)
-                        {
-                            inCaravans += items[i].stackCount;
-                        }
-                    }
-                }
-            }
-
-            List<Settlement> settlements = Find.WorldObjects.Settlements;
-            for (int s = 0; s < settlements.Count; s++)
-            {
-                settlementTotal += SettlementYoung(settlements[s]);
-            }
-
-            tally = RM_BroodKernel.Tally(tanks, onMaps, inCaravans, settlementTotal);
-            Announce();
-            return tally;
-        }
-
-        private void Announce()
-        {
-            if (!RM_FeverWoodSettings.broodRansomEnabled)
-            {
-                return;
-            }
-            // quiet step down when the tally falls; the next rise announces again
-            if (!RM_BroodKernel.AnnounceStep(true, ref announcedLevel, tally))
-            {
-                return;
-            }
-            Map home = RimMandrake.EnvironmentalHazards.RM_SurfaceHome.AnyPlayerSurfaceHomeMap;
-            string date = home != null
-                ? GenDate.DateFullStringAt(GenTicks.TicksAbs, Find.WorldGrid.LongLatOf(home.Tile))
-                : "the last few days";
-            Find.LetterStack.ReceiveLetter(
-                "The pools grow bold",
-                "The pools of the Fever Wood have been restless since " + date + ". The world now holds "
-                + tally + " of the deep's young in tanks and casks, and the thing below knows it: tentacles rise "
-                + "more often, and the snares and lashes come first.\n\nReturn its young to a Fever Wood pool and "
-                + "the deep quiets, and pays.",
-                LetterDefOf.NegativeEvent);
-        }
-
         public override void ExposeData()
         {
             base.ExposeData();
-            Scribe_Values.Look(ref tally, "tally", 0);
-            Scribe_Values.Look(ref announcedLevel, "announcedLevel", 0);
-            Scribe_Collections.Look(ref settlementYoungOverride, "settlementYoungOverride", LookMode.Value, LookMode.Value);
-            if (settlementYoungOverride == null)
-            {
-                settlementYoungOverride = new Dictionary<int, int>();
-            }
             Scribe_Collections.Look(ref freedDisplayTanks, "freedDisplayTanks", LookMode.Value);
             if (freedDisplayTanks == null)
             {
                 freedDisplayTanks = new HashSet<int>();
-            }
-            if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            {
-                lastComputedTick = -999999; // recompute on first read after load
             }
         }
     }
@@ -514,11 +303,6 @@ namespace RimMandrake.FeverWood
             young.GetComp<RM_CompEscapedCaptive>()?.Notify_ReleasedToDeep();
             Messages.Message("The cask is unsealed and the young slides out, making for the water.",
                 young, MessageTypeDefOf.NeutralEvent);
-        }
-
-        public override string CompInspectStringExtra()
-        {
-            return RM_WorldComponent_DeepYoung.RestlessnessLine();
         }
     }
 

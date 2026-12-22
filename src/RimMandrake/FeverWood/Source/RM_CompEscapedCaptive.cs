@@ -305,7 +305,6 @@ namespace RimMandrake.FeverWood
             {
                 pawn.Destroy(DestroyMode.Vanish);
             }
-            RM_WorldComponent_DeepYoung.Get?.Recompute();
         }
 
         public override void PostExposeData()

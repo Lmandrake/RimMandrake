@@ -7,8 +7,7 @@ namespace RimMandrake.CreatureBehaviors
     // bounded group" (RM_ReactionResponseRule_SpawnPawns, this pass); a later
     // step needs "wake existing responders to Manhunter" (the shipped
     // RM_CompPlantAlarm's own behaviour: RM_ReactionResponseRule_WakeResponders,
-    // step 4) and "rally responders inward without berserking" (the ant hive:
-    // RM_ReactionResponseRule_Rally, step 3).
+    // step 4).
     // Abstract class for the same XML-polymorphism reason as
     // RM_ReactionPropagationRule.
     public abstract class RM_ReactionResponseRule

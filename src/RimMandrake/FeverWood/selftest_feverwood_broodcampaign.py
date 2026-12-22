@@ -65,7 +65,6 @@ BEHAVIOURS = [
     ("RM_BroodRansom.cs", "the stock generator honours onlyFactions",
      r"StocksCask\(RM_FeverWoodSettings\.broodRansomEnabled, StocksFor\(faction\)\)"),
     ("RM_BroodKernel.cs", "the stock generator honours onlyFactions (kernel rule)", r"StocksCask\(bool ransomOn, bool stocksFor\) \{ return ransomOn && stocksFor; \}"),
-    ("RM_BroodRansom.cs", "the keeper extension counts only named settlements", r"onlySettlementNames\.Contains\(settlement\.Name\)"),
     ("RM_FeverWoodMod.cs", "the goodwill loss setting is saved",
      r'Scribe_Values\.Look\(ref broodDisplayTankGoodwillLoss, "broodDisplayTankGoodwillLoss", 50\)'),
     ("RM_FeverWoodMod.cs", "the goodwill loss setting has a slider", r"broodDisplayTankGoodwillLoss = Mathf\.RoundToInt\(list\.Slider"),

@@ -127,7 +127,7 @@ list. The postfix reads a persisted set of settlement IDs in `GameComponent_Sekk
 **The tank.** Sporefall's young is the one thing the rage has a reason for.
 
 - If the young is still held, the deep takes it. The worker calls `Notify_DisplayTankFreed`, so the
-  tally drops by one and the tank is not regenerated. That call records state only. The goodwill
+  tank is not regenerated. That call records state only. The goodwill
   break and the gift both live in the player's freeing action, so neither happens here, and the
   letter's young line reads *"The tank is gone. So is what was in it."* If Sporefall's map is loaded
   at that moment, the worker also destroys `RUT_SporefallDisplayTank` on it, so the tank is gone from
@@ -200,10 +200,10 @@ designed to read. The rising is one flat multiplier, fired once and meant for al
 F12's `RaidThreatPointsNow` will bypass this method at the four raid call sites, so it must apply the
 factor itself. The factor is one public read on `GameComponent_SekkulaathRising`.
 
-**Inside the region, the pools stay savage.** `BoldnessMultiplier` returns the cap for good once the
-deep has risen, whatever the tally, and `RestlessnessLine` reads *the pools are savage*. This is the
-rising's one lasting effect on the living biome, and it is confined to Fever Wood maps. Emptying the
-world of young afterwards buys no peace.
+**Inside the region, the pools stay savage.** A new factor on the ambient emergence chance of
+`RM_MapComponent_TentacleWatch` rises for good once the deep has risen. (The count of captive young that this
+note once read for it was switched off by the user on 2026-12-22.) This is the rising's one lasting effect
+on the living biome, and it is confined to Fever Wood maps. Emptying the world of young afterwards buys no peace.
 
 **The scanner line changes.** The acoustic `quietText` *"Nothing under the pools is awake."* is false
 after the rising. After the flag, it reads *"Mud and root and still water. Whatever was under the
@@ -288,8 +288,7 @@ Tenant", per the item's own rule.
   `Ignited`. Early or late changes nothing here, and the garrison note says the same from its side.
 - **The Reclamation.** Independent, either order (card 12). Nothing here counts toward it.
 - **The strike or the dive.** Both come after the blast, so neither fires this event again.
-- **The Brood Ransom.** Unchanged before the blast. After it, the tally still works and only the
-  boldness is pinned to the cap.
+- **The Brood Ransom.** Unchanged: a young returned to a pool is still paid for.
 - **A conquered, renamed or destroyed Sporefall or Steamreach** matches nothing, so it is skipped with
   the warning and the letter drops its sentences. The worker builds the letter from what was actually
   hit, including the list of closed sites.
@@ -315,7 +314,7 @@ Filed as `SEKKULAATH_RISING_BUILD_THE_LAMPS_GO_OUT`. It ships with its slice of 
    sentences apply. Selftests cover each case in §3, §4 and §8.
 2. `RM_SunkenGround`, `RUT_SekkulaathRising`, `IncidentWorker_SekkulaathRising`,
    `GameComponent_SekkulaathRising`, `RUT_Trader_WildsteamRuined`, the `Commit()` change and settings.
-3. The two postfixes and `BoldnessMultiplier`.
+3. The two postfixes and the pools' emergence factor.
 4. Live emergence: `RUT_TenantEmergedMass`, its spawner ThingDef and art. It may land last.
 5. Live proof on a test map, by state reads: `Ignite()` once → the five tiles read `RM_SunkenGround`,
    a path to each is refused, settling is refused, both settlements report `RUT_Trader_WildsteamRuined`,

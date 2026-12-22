@@ -18,8 +18,7 @@ namespace RimMandrake.CreatureBehaviors
 	/// step 4 it runs on the same event + RM_ReactionResponseRule_WakeResponders.
 	///
 	/// Consumers: RM_SkerrelGall (spawn), RM_Gallowroot (same-kind
-	/// propagation + activate-self), RM_Kurreth hive (proximity detection +
-	/// responder propagation + rally, step 3). Every trigger, propagation hop
+	/// propagation + activate-self). Every trigger, propagation hop
 	/// and response respects RM_ReactionSuppression (step 5).
 	/// </summary>
 	public class RM_CompReactionSource : ThingComp
@@ -71,12 +70,6 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				Note("suppressed");
 				return; // step 5: a source standing in suppression does not ring
-			}
-
-			if (instigator != null && RM_ReactionResponders.IsUnseenBy(instigator, Props.tag))
-			{
-				Note("unseen_by_network");
-				return; // the network cannot perceive this one (a tolerated parasite)
 			}
 
 			int now = Find.TickManager.TicksGame;
@@ -180,89 +173,6 @@ namespace RimMandrake.CreatureBehaviors
 		public bool HasHandled(RM_ReactionEvent evt)
 		{
 			return evt.HasActivated(parent);
-		}
-
-		/// <summary>
-		/// REACTION_MECHANISM_GENERALISE_1 step 3: the proximity trigger.
-		/// Off unless Props.detectRadius &gt; 0. A sentry that sees an
-		/// intruder rings exactly as if it had been hit, with the intruder as
-		/// the event's instigator — so the rally response has someone to hunt.
-		/// </summary>
-		public override void CompTickInterval(int delta)
-		{
-			base.CompTickInterval(delta);
-			if (Props.detectRadius <= 0f || !RM_CreatureBehaviorsSettings.reactionDetectionEnabled)
-			{
-				return;
-			}
-
-			if (!parent.Spawned || !parent.IsHashIntervalTick(Props.detectIntervalTicks, delta))
-			{
-				return;
-			}
-
-			Pawn self = parent as Pawn;
-			if (self != null && (self.Dead || self.Downed || self.InMentalState || self.Faction != null
-			                     || (Props.detectRequiresAwake && !self.Awake())))
-			{
-				return; // asleep, down, already answering, or a faction pawn (raiders of the same race answer their lord)
-			}
-
-			if (Find.TickManager.TicksGame - lastTriggerTick < Props.cooldownTicks)
-			{
-				return; // cheap early-out: TriggerReaction would refuse anyway
-			}
-
-			Pawn intruder = FindIntruder();
-			if (intruder != null)
-			{
-				TriggerReaction(intruder);
-			}
-		}
-
-		/// <summary>
-		/// An intruder is any pawn with a faction or a humanlike mind
-		/// (colonists, their animals, raiders, visitors) that does not itself
-		/// answer this source's tag. Wild faction-less animals — the hive's own
-		/// farmed livestock among them — are never intruders.
-		/// </summary>
-		private Pawn FindIntruder()
-		{
-			Map map = parent.Map;
-			float radiusSq = Props.detectRadius * Props.detectRadius;
-			IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
-			for (int i = 0; i < pawns.Count; i++)
-			{
-				Pawn p = pawns[i];
-				if (p == null || p == parent || p.Dead || !p.Spawned)
-				{
-					continue;
-				}
-
-				if ((p.Position - parent.Position).LengthHorizontalSquared > radiusSq)
-				{
-					continue;
-				}
-
-				if (p.Faction == null && !p.RaceProps.Humanlike)
-				{
-					continue;
-				}
-
-				if (RM_ReactionResponders.Answers(p, Props.tag) || p.def == parent.def
-				    || RM_ReactionResponders.IsUnseenBy(p, Props.tag))
-				{
-					continue; // kin never trip their own alarm; the unseen are never noticed
-				}
-
-				if (Props.detectRequiresLineOfSight && !GenSight.LineOfSight(parent.Position, p.Position, map))
-				{
-					continue;
-				}
-
-				return p;
-			}
-			return null;
 		}
 
 		public override void PostExposeData()

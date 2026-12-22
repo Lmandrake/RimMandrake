@@ -87,8 +87,6 @@ namespace RimMandrake.FeverWood
             return true;
         }
 
-        public static bool CountsInTally(bool occupied) { return occupied; }
-
         public static int GiftRolls(int rolls) { return Math.Max(1, rolls); }
 
         // Escape: a foreign display tank under the brood ransom breaks open and frees its young (no hostile escapee).

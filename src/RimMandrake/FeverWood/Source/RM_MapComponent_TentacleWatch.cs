@@ -164,11 +164,9 @@ namespace RimMandrake.FeverWood
             SpawnEncounter(pools);
         }
 
-        /// <summary>FEVERWOOD_BROOD_RANSOM_1: the ordinary ambient MTB divided
-        /// by the world's boldness multiplier (1 when the brood ransom is off,
-        /// so this is exactly the shipped MTB then).</summary>
+        /// <summary>The ordinary ambient MTB from Mod Settings, floored so a zero cannot divide.</summary>
         public float EffectiveAmbientMtbHours =>
-            RM_BroodKernel.EffectiveAmbientMtbHours(RM_FeverWoodSettings.tentacleAmbientMtbHours, RM_WorldComponent_DeepYoung.BoldnessMultiplier);
+            RM_BroodKernel.EffectiveAmbientMtbHours(RM_FeverWoodSettings.tentacleAmbientMtbHours);
 
         /// <summary>The computed per-check chance Rand.MTBEventOccurs uses for
         /// the ordinary emergence (checkDuration / (mtb * mtbUnit), capped at
@@ -401,7 +399,7 @@ namespace RimMandrake.FeverWood
             for (int i = 0; i < AmbientTable.Length; i++)
             {
                 skipped[i] = porterAngeredForever && AmbientTable[i].defName == "RM_Sekkulaath_Porter";
-                weights[i] = WeightOf(i);
+                weights[i] = AmbientTable[i].weight;
             }
             float total = 0f;
             for (int i = 0; i < weights.Length; i++)
@@ -418,15 +416,6 @@ namespace RimMandrake.FeverWood
 
             int pick = RM_BroodKernel.PickLimb(weights, skipped, Rand.Range(0f, total));
             return pick < 0 ? null : DefDatabase<ThingDef>.GetNamedSilentFail(AmbientTable[pick].defName);
-        }
-
-        /// <summary>FEVERWOOD_BROOD_RANSOM_1: the snare and lash weigh more
-        /// the more young the world holds ("the snares grow bolder").</summary>
-        private static float WeightOf(int i)
-        {
-            string d = AmbientTable[i].defName;
-            bool grows = d == "RM_Sekkulaath_Snare" || d == "RM_Sekkulaath_Lash";
-            return RM_BroodKernel.AmbientWeight(grows, AmbientTable[i].weight, grows ? RM_WorldComponent_DeepYoung.BoldnessMultiplier : 1f);
         }
 
         private List<IntVec3> PoolCells()

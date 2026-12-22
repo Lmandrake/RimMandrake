@@ -1,5 +1,5 @@
 // FeverWood offline fuzz entry. Knobs (forwarded by selftest_feverwood_fuzz.py): --fuzz-scale F (multiplies every case
-// count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (tally|tank|pool|weights|hive|units|lure).
+// count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (tank|pool|weights|units).
 using System;
 
 namespace RimMandrake.FeverWood.SelfTest

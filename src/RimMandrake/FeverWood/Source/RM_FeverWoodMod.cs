@@ -131,97 +131,6 @@ namespace RimMandrake.FeverWood
         /// Default 1.0 — matches shipped behavior.</summary>
         public static float sekkulaathEscapeRiskMultiplier = 1f;
 
-        /// <summary>FEVERWOOD_ANT_HIVE_DUNGEON_1 master toggle. Off: the
-        /// procedural ant hive never generates on any Fever Wood map — a
-        /// WORLDGEN-AFFECTING switch, since it changes what a freshly
-        /// generated map can contain. Default ON — matches shipped
-        /// behavior. The hive's reaction (notice/alarm/rally) is
-        /// CreatureBehaviors' own reaction switches, not this one.</summary>
-        public static bool antHiveDungeonEnabled = true;
-
-        /// <summary>Chamber 1 of 3, the farm. Off: a new hive carries no
-        /// thornbug herd (WORLDGEN-AFFECTING), and an existing herd stops
-        /// being herded back to its room. Default ON.</summary>
-        public static bool antHiveFarmChamberEnabled = true;
-
-        /// <summary>Chamber 3 of 3, FEVERWOOD_HIVE_GUARD_CHAMBER_1. Off: a new
-        /// hive carries no guard (WORLDGEN-AFFECTING), and an existing guard is
-        /// no longer fed. Default ON.</summary>
-        public static bool antHiveGuardChamberEnabled = true;
-
-        /// <summary>FEVERWOOD_HIVE_SEALED_PASSAGES_1. Off: a hive alarm never
-        /// plugs the corridor behind the intruder. Default ON.</summary>
-        public static bool antHiveSealingEnabled = true;
-
-        /// <summary>Multiplies RM_AntHiveBiomeExtension.hiveChance. INVENTED
-        /// default 1.0 (matches shipped behavior); exposed because the base
-        /// chance itself is an invented placeholder a play-test should be
-        /// able to retune without a rebuild.</summary>
-        public static float antHiveChanceMultiplier = 1f;
-
-        /// <summary>FEVERWOOD_TWO_FRONT_LURE_1 master toggle. Off: the lure
-        /// stake can still be built and a pawn can still be staked to it
-        /// (the designator/WorkGiver chain is unaffected), but
-        /// RM_MapComponent_TwoFrontLure never rolls an arrival for any
-        /// staked lure on this map — an inert prop, not a working feature,
-        /// same "all-off degrades gracefully" posture as this mod's other
-        /// toggles. Default ON.</summary>
-        public static bool twoFrontLureEnabled = true;
-
-        /// <summary>Mean hours between first-wave rolls while at least one
-        /// RM_LureStake on the map carries live bait (Rand.MTBEventOccurs
-        /// unit: days, converted in RM_MapComponent_TwoFrontLure). INVENTED
-        /// default: 6 — no number is given in the design sheet for how long
-        /// a staked lure takes to be found.</summary>
-        public static float twoFrontLureRaidMtbHours = 6f;
-
-        /// <summary>Chance, once a first wave has arrived, that a second
-        /// wave also comes. INVENTED default: 0.5 — the design sheet's own
-        /// "if only ONE arrives, that is bad" (§5) rules out both 0 and 1;
-        /// a coin flip is the simplest number that keeps both outcomes real.</summary>
-        public static float twoFrontLureSecondWaveChance = 0.5f;
-        /// <summary>TWO_FRONT_BAIT_TARGETING_1: raiders first run at the staked bait, and the second wave enters
-        /// opposite the first wave's ACTUAL entry. Off: plain assault from the stake-derived edges.</summary>
-        public static bool twoFrontLureTrueFronts = true;
-
-        /// <summary>Delay range (hours) from the first wave's arrival to the
-        /// second wave's, so the two can never land on the same tick —
-        /// "Shouldn't both come precisely at the same time... maybe the
-        /// other arrives too" (owner, §5). INVENTED default: 2-8 hours.</summary>
-        public static float twoFrontLureSecondWaveMinHours = 2f;
-        public static float twoFrontLureSecondWaveMaxHours = 8f;
-
-        /// <summary>FEVERWOOD_TWO_FRONT_LURE_TUNING_1 point 3: the raid's
-        /// threat-points formula (`Mathf.Max(minThreatPoints,
-        /// DefaultThreatPointsNow(map) * multiplier)`) was hardcoded and
-        /// invented — "check it against a real colony's threat points once
-        /// one exists to stake a lure with." Exposed here instead of
-        /// re-guessed, so that check can happen live, in Mod Settings,
-        /// without a rebuild. INVENTED defaults unchanged from the original
-        /// hardcoded values: multiplier 0.6, floor 80.</summary>
-        public static float twoFrontLureThreatPointsMultiplier = 0.6f;
-        public static float twoFrontLureMinThreatPoints = 80f;
-
-        /// <summary>FEVERWOOD_TWO_FRONT_LURE_TUNING_1 spec 5: once THIS stake has drawn a raid, "Release lure" is
-        /// disabled - the design sheet's "you are hoping the second column shows up" (§5) is a wager you live
-        /// inside, not one you can cash out the moment the first column appears. Delegated design call 2026-11-03,
-        /// default ON (v1 shipped it off). Off: release at any time.</summary>
-        public static bool twoFrontLureLockOnceTriggered = true;
-
-        /// <summary>FEVERWOOD_TWO_FRONT_LURE_TUNING_1 spec 1 (§6l, "the lure must care about the quality of the
-        /// prey"): bait worth (race base market value x life-stage factor, never its wounds) under
-        /// twoFrontLureMinBaitValue draws no raid, and above it the first-wave MTB is divided by
-        /// worth / twoFrontLureFullDrawBaitValue (capped at 1). Kernel: RM_LureKernel. Delegated design call
-        /// 2026-11-03; INVENTED numbers 150 / 500 silver (no vanilla animal cheaper than a capybara draws; a muffalo
-        /// draws at 0.6, a prisoner at full). Off: any living bait draws at the full rate (v1).</summary>
-        public static bool twoFrontLurePreyQualityGate = true;
-        public static float twoFrontLureMinBaitValue = 150f;
-        public static float twoFrontLureFullDrawBaitValue = 500f;
-
-        /// <summary>ANT_HIVE_REAL_GEOMETRY_1 (worldgen): hive rooms keep real water clearance, never overlap, are dug out of
-        /// natural rock and walled on open ground. Off: the old centre-cell water test, overlapping hops, roof paint.</summary>
-        public static bool antHiveRealGeometry = true;
-
         /// <summary>FEVERWOOD_OIL_BOIL_WEATHER_1: hot still days boil the seep oil into a flammable haze.</summary>
         public static bool oilBoilEnabled = true;
         public static float oilBoilMinTempC = 35f;
@@ -248,18 +157,10 @@ namespace RimMandrake.FeverWood
         /// animal. Default ON.</summary>
         public static bool brathekBoresWood = true;
 
-        /// <summary>FEVERWOOD_BROOD_RANSOM_1 master toggle. Off: the world's
-        /// tally still counts but changes nothing (boldness x1, no letters),
-        /// the tank has no "Return to the deep" gizmo, a young-cask cannot be
-        /// opened, no gift is ever set down and traders neither stock nor buy
-        /// young-casks — today's behaviour. Default ON.</summary>
+        /// <summary>FEVERWOOD_BROOD_RANSOM_1 master toggle. Off: the tank has no
+        /// "Return to the deep" gizmo, a young-cask cannot be opened, no gift is
+        /// ever set down and traders neither stock nor buy young-casks. Default ON.</summary>
         public static bool broodRansomEnabled = true;
-
-        /// <summary>Boldness gained per young the world holds: the ordinary
-        /// emergence chance and the snare/lash weights are multiplied by
-        /// min(cap, 1 + this x tally). INVENTED defaults 0.1 and 2.0.</summary>
-        public static float broodBoldnessPerYoung = 0.1f;
-        public static float broodBoldnessCap = 2f;
 
         /// <summary>Chance an exotic trader carries one young-cask. INVENTED
         /// default 0.1 ("rarely").</summary>
@@ -293,27 +194,9 @@ namespace RimMandrake.FeverWood
             Scribe_Values.Look(ref tentacleUraniumSuppressionDurationDays, "tentacleUraniumSuppressionDurationDays", 5f);
             Scribe_Values.Look(ref sekkulaathTankEnabled, "sekkulaathTankEnabled", true);
             Scribe_Values.Look(ref sekkulaathEscapeRiskMultiplier, "sekkulaathEscapeRiskMultiplier", 1f);
-            Scribe_Values.Look(ref antHiveDungeonEnabled, "antHiveDungeonEnabled", true);
-            Scribe_Values.Look(ref antHiveChanceMultiplier, "antHiveChanceMultiplier", 1f);
-            Scribe_Values.Look(ref antHiveFarmChamberEnabled, "antHiveFarmChamberEnabled", true);
-            Scribe_Values.Look(ref antHiveGuardChamberEnabled, "antHiveGuardChamberEnabled", true);
-            Scribe_Values.Look(ref antHiveSealingEnabled, "antHiveSealingEnabled", true);
-            Scribe_Values.Look(ref twoFrontLureEnabled, "twoFrontLureEnabled", true);
-            Scribe_Values.Look(ref twoFrontLureRaidMtbHours, "twoFrontLureRaidMtbHours", 6f);
-            Scribe_Values.Look(ref twoFrontLureSecondWaveChance, "twoFrontLureSecondWaveChance", 0.5f);
-            Scribe_Values.Look(ref twoFrontLureTrueFronts, "twoFrontLureTrueFronts", true);
-            Scribe_Values.Look(ref twoFrontLureSecondWaveMinHours, "twoFrontLureSecondWaveMinHours", 2f);
-            Scribe_Values.Look(ref twoFrontLureSecondWaveMaxHours, "twoFrontLureSecondWaveMaxHours", 8f);
-            Scribe_Values.Look(ref twoFrontLureThreatPointsMultiplier, "twoFrontLureThreatPointsMultiplier", 0.6f);
-            Scribe_Values.Look(ref twoFrontLureMinThreatPoints, "twoFrontLureMinThreatPoints", 80f);
-            Scribe_Values.Look(ref twoFrontLureLockOnceTriggered, "twoFrontLureLockOnceTriggered", true);
-            Scribe_Values.Look(ref twoFrontLurePreyQualityGate, "twoFrontLurePreyQualityGate", true);
-            Scribe_Values.Look(ref twoFrontLureMinBaitValue, "twoFrontLureMinBaitValue", 150f);
-            Scribe_Values.Look(ref twoFrontLureFullDrawBaitValue, "twoFrontLureFullDrawBaitValue", 500f);
             Scribe_Values.Look(ref sapSuckerMishandleRefusalEnabled, "sapSuckerMishandleRefusalEnabled", true);
             Scribe_Values.Look(ref sillochAmbushEnabled, "sillochAmbushEnabled", true);
             Scribe_Values.Look(ref brathekBoresWood, "brathekBoresWood", true);
-            Scribe_Values.Look(ref antHiveRealGeometry, "antHiveRealGeometry", true);
             Scribe_Values.Look(ref oilBoilEnabled, "oilBoilEnabled", true);
             Scribe_Values.Look(ref oilBoilMinTempC, "oilBoilMinTempC", 35f);
             Scribe_Values.Look(ref oilBoilCommonalityMultiplier, "oilBoilCommonalityMultiplier", 1f);
@@ -321,8 +204,6 @@ namespace RimMandrake.FeverWood
             Scribe_Values.Look(ref oilBoilFlashRadius, "oilBoilFlashRadius", 8f);
             Scribe_Values.Look(ref oilBoilWakesDeep, "oilBoilWakesDeep", true);
             Scribe_Values.Look(ref broodRansomEnabled, "broodRansomEnabled", true);
-            Scribe_Values.Look(ref broodBoldnessPerYoung, "broodBoldnessPerYoung", 0.1f);
-            Scribe_Values.Look(ref broodBoldnessCap, "broodBoldnessCap", 2f);
             Scribe_Values.Look(ref broodCaskTraderStockChance, "broodCaskTraderStockChance", 0.1f);
             Scribe_Values.Look(ref broodDisplayTankGoodwillLoss, "broodDisplayTankGoodwillLoss", 50);
             Scribe_Collections.Look(ref broodGiftWeightMultipliers, "broodGiftWeightMultipliers", LookMode.Value, LookMode.Value);
@@ -419,83 +300,6 @@ namespace RimMandrake.FeverWood
                 list.GapLine();
             }
 
-            if (Group(list, "Ant hive dungeons (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "antHiveDungeonEnabled", "antHiveChanceMultiplier", "antHiveRealGeometry", "antHiveFarmChamberEnabled", "antHiveGuardChamberEnabled" }))
-            {
-                list.CheckboxLabeled("Ant hive dungeons", ref antHiveDungeonEnabled,
-                    "A rare, procedurally-laid-out chain of dug tunnels and rooms, populated with kurreth "
-                  + "workers and a queen in the deepest room. The hive notices you, raises the alarm and "
-                  + "rallies after you (Creature Behaviors' reaction settings govern that). Off: no hive ever "
-                  + "generates on a new map; an already-generated one is unaffected.");
-                list.Label("Hive frequency multiplier (lower = rarer): " + antHiveChanceMultiplier.ToString("0.00"));
-                antHiveChanceMultiplier = list.Slider(antHiveChanceMultiplier, 0f, 3f);
-                list.CheckboxLabeled("Ant hives are really dug (worldgen)", ref antHiveRealGeometry,
-                    "On: a new hive keeps its whole footprint well clear of the pools, never stacks one room on another, digs its rooms "
-                  + "and tunnels out of any rock they cross, walls them with resin on open ground and leaves one mouth open. "
-                  + "Off: the old layout, roof patches with no walls that could paint a hive under solid rock. "
-                  + "Affects new maps only.");
-                list.CheckboxLabeled("Ant hive farm chamber (worldgen)", ref antHiveFarmChamberEnabled,
-                    "The shallowest hive room keeps a herd of thornbugs the kurreth tend and herd back when "
-                  + "they stray: the hive is a farm. Off: new hives carry no herd and an existing herd is no "
-                  + "longer herded.");
-                list.CheckboxLabeled("Ant hive guard chamber (worldgen)", ref antHiveGuardChamberEnabled,
-                    "A bostrach, a huge blind creature the kurreth feed, sits at the narrowest point of the deep "
-                  + "tunnels and answers the hive's alarm. Off: new hives carry no guard and an existing "
-                  + "guard is no longer fed.");
-                list.GapLine();
-            }
-
-            if (Group(list, "Ant hive alarm sealing", RimMandrake.Shared.SettingScope.NextPulse, new[] { "antHiveSealingEnabled" }))
-            {
-                list.CheckboxLabeled("Ant hive seals passages", ref antHiveSealingEnabled,
-                    "When the hive raises its alarm it plugs the tunnel behind the intruder with resin "
-                  + "(one tunnel per alarm; the plugs crumble after a few hours or can be broken). Off: "
-                  + "the way out stays open.");
-                list.GapLine();
-            }
-
-            if (Group(list, "Two-front lure: stake and rolls", RimMandrake.Shared.SettingScope.Now, new[] { "twoFrontLureEnabled", "twoFrontLureRaidMtbHours", "twoFrontLureLockOnceTriggered", "twoFrontLurePreyQualityGate", "twoFrontLureMinBaitValue", "twoFrontLureFullDrawBaitValue" }))
-            {
-                list.CheckboxLabeled("Two-front lure raids", ref twoFrontLureEnabled,
-                    "A buildable stake for staking a tamed animal or prisoner as living bait. While bait is "
-                  + "staked, the Fever Wood's two raiders (the kurreth swarm, and the skreth brood from the "
-                  + "webbed side of the wood) may converge on it one "
-                  + "after the other, never both at once. Off: the stake and staking still work, but no "
-                  + "raid is ever rolled.");
-                list.Label("Mean hours until a first wave answers a staked lure: " + twoFrontLureRaidMtbHours.ToString("0.0"));
-                twoFrontLureRaidMtbHours = list.Slider(twoFrontLureRaidMtbHours, 1f, 24f);
-                list.CheckboxLabeled("Lock the wager in once a raid is drawn", ref twoFrontLureLockOnceTriggered,
-                    "On (default): once THIS stake has drawn a raid, 'Release lure' is disabled until the bait "
-                  + "dies, leaves the stake or the stake is destroyed - you are living inside the wager. Off: a "
-                  + "staked pawn can be released at any time, even with a raid inbound.");
-                list.CheckboxLabeled("Raiders care about the quality of the bait", ref twoFrontLurePreyQualityGate,
-                    "On (default): bait worth less than the floor below (its kind's market value, scaled down "
-                  + "for the young; never its wounds) draws no raid at all, and cheaper bait draws more slowly. "
-                  + "Off: any living bait draws at the full rate.");
-                list.Label("Bait worth that draws nothing below it (silver): " + twoFrontLureMinBaitValue.ToString("0"));
-                twoFrontLureMinBaitValue = list.Slider(twoFrontLureMinBaitValue, 0f, 1000f);
-                list.Label("Bait worth that draws at the full rate (silver): " + twoFrontLureFullDrawBaitValue.ToString("0"));
-                twoFrontLureFullDrawBaitValue = list.Slider(twoFrontLureFullDrawBaitValue, 50f, 2000f);
-                list.GapLine();
-            }
-
-            if (Group(list, "Two-front lure: the waves", RimMandrake.Shared.SettingScope.NextPulse, new[] { "twoFrontLureSecondWaveChance", "twoFrontLureTrueFronts", "twoFrontLureSecondWaveMinHours", "twoFrontLureSecondWaveMaxHours", "twoFrontLureThreatPointsMultiplier", "twoFrontLureMinThreatPoints" }))
-            {
-                list.Label("Chance a second wave follows the first: " + twoFrontLureSecondWaveChance.ToString("0.00"));
-                twoFrontLureSecondWaveChance = list.Slider(twoFrontLureSecondWaveChance, 0f, 1f);
-                list.CheckboxLabeled("Lure raiders go for the bait from two real fronts", ref twoFrontLureTrueFronts,
-                    "On: each wave first runs at the staked bait, and a second wave enters from the side opposite where the "
-                  + "first actually came in. Off: they assault the colony directly, from edges worked out from the stake.");
-                list.Label("Second-wave delay range (hours): " + twoFrontLureSecondWaveMinHours.ToString("0.0")
-                    + " - " + twoFrontLureSecondWaveMaxHours.ToString("0.0"));
-                twoFrontLureSecondWaveMinHours = list.Slider(twoFrontLureSecondWaveMinHours, 0.5f, 12f);
-                twoFrontLureSecondWaveMaxHours = list.Slider(twoFrontLureSecondWaveMaxHours, 0.5f, 24f);
-                list.Label("Raid strength: max(" + twoFrontLureMinThreatPoints.ToString("0") + ", colony threat points x "
-                    + twoFrontLureThreatPointsMultiplier.ToString("0.00") + ")");
-                twoFrontLureMinThreatPoints = list.Slider(twoFrontLureMinThreatPoints, 20f, 300f);
-                twoFrontLureThreatPointsMultiplier = list.Slider(twoFrontLureThreatPointsMultiplier, 0.1f, 2f);
-                list.GapLine();
-            }
-
             if (Group(list, "Sap-suckers, silloch and brathek", RimMandrake.Shared.SettingScope.Now, new[] { "sapSuckerMishandleRefusalEnabled", "sillochAmbushEnabled", "brathekBoresWood" }))
             {
                 list.CheckboxLabeled("Sap-suckers refuse a failed taming attempt", ref sapSuckerMishandleRefusalEnabled,
@@ -538,19 +342,13 @@ namespace RimMandrake.FeverWood
                 list.GapLine();
             }
 
-            if (Group(list, "Brood ransom", RimMandrake.Shared.SettingScope.Now, new[] { "broodRansomEnabled", "broodBoldnessPerYoung", "broodBoldnessCap" }))
+            if (Group(list, "Brood ransom", RimMandrake.Shared.SettingScope.Now, new[] { "broodRansomEnabled" }))
             {
                 list.CheckboxLabeled("The ransom of its young", ref broodRansomEnabled,
-                    "The small tentacled things kept in prison tanks are the deep's own young. The more of them the world "
-                  + "holds (occupied tanks and young-casks on your maps and in your caravans, plus any town that keeps one), "
-                  + "the more often tentacles rise and the more often they are snares and lashes; a letter says when the pools "
-                  + "grow bolder. Return a young to a Fever Wood pool (the tank's 'Return to the deep', or open a young-cask "
-                  + "at the water's edge) and within the hour the deep sets down one great gift from the very bottom. Any "
-                  + "other water: it settles in and nothing answers. Off: none of this happens.");
-                list.Label("Boldness per young held: +" + broodBoldnessPerYoung.ToString("0.00")
-                    + "  (cap x" + broodBoldnessCap.ToString("0.0") + ")");
-                broodBoldnessPerYoung = list.Slider(broodBoldnessPerYoung, 0f, 0.5f);
-                broodBoldnessCap = list.Slider(broodBoldnessCap, 1f, 5f);
+                    "The small tentacled things kept in prison tanks are the deep's own young. Return one to a Fever Wood "
+                  + "pool (the tank's 'Return to the deep', or open a young-cask at the water's edge) and within the hour "
+                  + "the deep sets down one great gift from the very bottom. Any other water: it settles in and nothing "
+                  + "answers. Off: none of this happens.");
                 list.GapLine();
             }
 
@@ -610,11 +408,10 @@ namespace RimMandrake.FeverWood
         private static readonly HashSet<string> collapsedSections = new HashSet<string>();
 
         /// <summary>Section header (click to collapse), a scope tag line, and a per-section reset. Returns whether the controls
-        /// should draw. Scope AUDITED per setting against its read site (2026-10-10): ambient limb rolls, tank, stake rolls, sap-sucker
-        /// and silloch comps and the yield/flash hooks are read by a tick, comp, job or patch, so [now]; the Great Emergence, the lure
-        /// waves and the brood gifts and trader stock are read when the roll, raid or quest fires, so [next pulse];
-        /// the oil boil weather table is rebuilt when the window closes and bites at the next weather change, so [next pulse]; the
-        /// hive settings are read by the map generation step (the farm switch also by later ticks), so new maps only.</summary>
+        /// should draw. Scope AUDITED per setting against its read site (2026-10-10): ambient limb rolls, tank, sap-sucker
+        /// and silloch comps and the yield/flash hooks are read by a tick, comp, job or patch, so [now]; the Great Emergence
+        /// and the brood gifts and trader stock are read when the roll, raid or quest fires, so [next pulse];
+        /// the oil boil weather table is rebuilt when the window closes and bites at the next weather change, so [next pulse].</summary>
         private static bool Group(Listing_Standard list, string title, RimMandrake.Shared.SettingScope scope, string[] names, string tagOverride = null)
         {
             bool searching = !string.IsNullOrWhiteSpace(searchQuery);
@@ -652,8 +449,6 @@ namespace RimMandrake.FeverWood
             // FEVERWOOD_SAP_SUCKER_MISHANDLE_HOOK_1 — this mod's only Harmony
             // patch so far (RM_Patch_SapSuckerMishandle).
             RimMandrake.Shared.PatchApplier.Apply(new HarmonyLib.Harmony("mandrake.rm.feverwood"), typeof(RM_FeverWoodMod).Assembly, "RimMandrake.FeverWood");
-            // FEVERWOOD_HIVE_SEALED_PASSAGES_1: the hive answers its own alarms.
-            RimMandrake.CreatureBehaviors.RM_ReactionEvents.AlarmAnnounced += RM_HiveSealing.OnAlarm;
         }
 
         public override void WriteSettings()

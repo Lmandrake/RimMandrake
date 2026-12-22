@@ -3,12 +3,12 @@
 
 `FWGame` below is a small in-memory Fever Wood: the mod's own parsed Defs answer jawa/get_defs and
 jawa/biome_probe, a settings table answers jawa/mod_settings_field, and the limbs, the porter, the lash, the
-tank, the suppressant job, the sap-suckers, the lure stake, the flora harvest and the swarm raid change its
+tank, the suppressant job, the sap-suckers and the flora harvest change its
 world the way the C# does. It proves two things the first live run cannot prove on its own:
 
   1. a HEALTHY world passes every component (the suite's checks are not vacuously red), and
   2. each deliberate BREAK of the mod (a patch that matched nothing, a limb that never severs, a tank that
-     ignores its toggle, a refusal that is a roll, a raid that ignores its toggle ...) turns exactly the
+     ignores its toggle, a refusal that is a roll ...) turns exactly the
      component that exists for it red, so the checks can fail for the reason they are named for.
 
 This is evidence about the SUITE, not about the game: the mock encodes the response shapes the suite ASSUMES
@@ -36,7 +36,6 @@ from northstar_driver.session import FastSession               # noqa: E402
 from northstar_driver.transport import MockGame, MockTransport  # noqa: E402
 
 FAILS = []
-SWARM = "RM_FactionDef_KurrethSwarm"
 PHRASE = "The pool's water %s - no tentacles" % V.SUPPRESSED_PHRASE
 
 
@@ -69,100 +68,6 @@ def flash_chance_on_bare_ground(cs_path):
     return pts[-1][1]
 
 
-def plug_spawns_move_items_aside(cs_path):
-    """True when every GenSpawn.Spawn in RM_HiveSealing passes WipeMode.VanishOrMoveAside. The default
-    (WipeMode.Vanish) deletes any Item under the Impassable plug (GenSpawn.SpawningWipes, 1.6). None = no spawn found."""
-    import re
-    calls = re.findall(r"GenSpawn\.Spawn\(([^;]*)\);", open(cs_path, encoding="utf-8").read())
-    if not calls:
-        return None
-    return all("WipeMode.VanishOrMoveAside" in c for c in calls)
-
-
-LURE_MOD_CS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "RM_FeverWoodMod.cs")
-LURE_MAP_CS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "RM_MapComponent_TwoFrontLure.cs")
-LURE_STAKE_CS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "RM_CompLureStake.cs")
-
-
-def lure_lock_defaults(mod_cs):
-    """FEVERWOOD_TWO_FRONT_LURE_TUNING_1 spec 5: (field default, Scribe default) of twoFrontLureLockOnceTriggered,
-    each 'true'/'false' or None when not found. Both must be true: the wager is locked in by default."""
-    import re
-    src = open(mod_cs, encoding="utf-8").read()
-    f = re.search(r"public\s+static\s+bool\s+twoFrontLureLockOnceTriggered\s*=\s*(true|false)\s*;", src)
-    sc = re.search(r"Scribe_Values\.Look\(\s*ref\s+twoFrontLureLockOnceTriggered\s*,\s*\"twoFrontLureLockOnceTriggered\""
-                   r"\s*,\s*(true|false)\s*\)", src)
-    return (f.group(1) if f else None, sc.group(1) if sc else None)
-
-
-def _method_body(src, signature):
-    """The brace-matched body of the first method whose header contains `signature`, or None."""
-    i = src.find(signature)
-    if i < 0:
-        return None
-    j = src.find("{", i)
-    depth = 0
-    for k in range(j, len(src)):
-        if src[k] == "{":
-            depth += 1
-        elif src[k] == "}":
-            depth -= 1
-            if depth == 0:
-                return src[j:k + 1]
-    return None
-
-
-def lure_wiring_problems(map_cs, stake_cs):
-    """FEVERWOOD_TWO_FRONT_LURE_TUNING_1 spec 1 in the mod itself, not only the kernel: the first-wave roll in
-    RM_MapComponent_TwoFrontLure.MapComponentTick picks the BEST bait by lure.BaitDraw, takes its MTB from
-    RM_LureKernel.EffectiveMtbDays(base, bestDraw), returns when no bait draws (origin null) or the MTB is
-    infinite, and launches from that best bait; and RM_CompLureStake.BaitDraw comes from RM_LureKernel.Draw
-    under the gate setting. Returns the list of broken links ([] = wired)."""
-    import re
-    body = _method_body(open(map_cs, encoding="utf-8").read(), "void MapComponentTick(")
-    if body is None:
-        return ["MapComponentTick not found"]
-    code = re.sub(r"//[^\n]*", "", body)
-    out = []
-    loop = re.search(r"foreach\s*\(\s*RM_CompLureStake\s+(\w+)\s+in\s+activeLures\s*\)\s*\{(.*?)\n\s*\}", code, re.S)
-    if not loop:
-        out.append("no foreach over activeLures")
-    else:
-        v, lb = loop.group(1), loop.group(2)
-        d = re.search(r"float\s+(\w+)\s*=\s*" + v + r"\.BaitDraw\s*;", lb)
-        if not d:
-            out.append("loop does not read %s.BaitDraw" % v)
-        elif not (re.search(r"if\s*\(\s*" + d.group(1) + r"\s*>\s*bestDraw\s*\)", lb)
-                  and re.search(r"bestDraw\s*=\s*" + d.group(1) + r"\s*;", lb)
-                  and re.search(r"origin\s*=\s*" + v + r"\s*;", lb)):
-            out.append("loop does not keep the best bait as origin")
-    if not re.search(r"float\s+bestDraw\s*=\s*0f\s*;", code):
-        out.append("bestDraw does not start at 0")
-    if not re.search(r"if\s*\(\s*origin\s*==\s*null\s*\)\s*\{?\s*return\s*;", code):
-        out.append("no return when no bait draws (origin == null)")
-    m = re.search(r"float\s+(\w+)\s*=\s*RM_LureKernel\.EffectiveMtbDays\(\s*RM_FeverWoodSettings\.twoFrontLureRaidMtbHours"
-                  r"\s*,\s*bestDraw\s*\)\s*;", code)
-    if not m:
-        out.append("MTB not RM_LureKernel.EffectiveMtbDays(twoFrontLureRaidMtbHours, bestDraw)")
-    else:
-        mv = m.group(1)
-        g = re.search(r"if\s*\(\s*float\.Is(?:Positive)?Infinity\(\s*" + mv + r"\s*\)\s*\|\|\s*!Rand\.MTBEventOccurs\(\s*" + mv
-                      + r"\b[^)]*\)\s*\)\s*\{?\s*return\s*;", code)
-        if not g:
-            out.append("no return on an infinite MTB before the roll")
-    if "RandomElement" in code:
-        out.append("origin picked at random")
-    launches = re.findall(r"LaunchFirstWave\(\s*(\w+)\s*\)", code)
-    if launches != ["origin"]:
-        out.append("first wave not launched from origin: %s" % launches)
-    stake = re.sub(r"//[^\n]*", "", open(stake_cs, encoding="utf-8").read())
-    if not re.search(r"public\s+float\s+BaitDraw\s*=>\s*RM_LureKernel\.Draw\(\s*RM_FeverWoodSettings\.twoFrontLurePreyQualityGate"
-                     r"\s*,\s*BaitValue\s*,\s*RM_FeverWoodSettings\.twoFrontLureMinBaitValue\s*,"
-                     r"\s*RM_FeverWoodSettings\.twoFrontLureFullDrawBaitValue\s*\)", stake):
-        out.append("BaitDraw not RM_LureKernel.Draw(gate, BaitValue, min, full)")
-    return out
-
-
 def check(name, cond, detail=""):
     print("%s  %s %s" % ("ok  " if cond else "FAIL", name, ("" if cond else detail)))
     if not cond:
@@ -181,9 +86,8 @@ class FWGame(MockGame):
         self.msgs = []
         self.n = 0
         self.sett = dict((k, _fmt(d)) for k, (_, d) in V.SETTING_FIELDS.items())
-        self.sett["reactionDetectionEnabled"] = "True"     # CreatureBehaviors' field, same mock table
         if "settings_drift" in self.brk:
-            self.sett["twoFrontLureRaidMtbHours"] = "7"
+            self.sett["tentacleAmbientMtbHours"] = "7"
         self.known = {}                   # (DefType, name) -> packageId
         for group, deftype, names, _ in V.GROUPS:
             for n in names:
@@ -199,7 +103,7 @@ class FWGame(MockGame):
         if "donor_shadow" in self.brk:
             self.known[("ThingDef", next(n for g, _, ns, _ in V.GROUPS if g == "plants_ThingDef" for n in ns))] = "some.donor.mod"
         if "name_missing" in self.brk:
-            del self.known[("HediffDef", "RM_LureStaked")]
+            del self.known[("HediffDef", "RM_CaptivityMemory")]
 
     # ----------------------------------------------------------------- helpers
     def _id(self):
@@ -280,13 +184,13 @@ class FWGame(MockGame):
     def _fields(self, typ, name, want):
         allf = {}
         if typ == "BiomeDef":
-            exts = [c for c in V.EXT_CLASSES if not ("no_ext" in self.brk and c == "RM_AntHiveBiomeExtension")]
+            exts = [c for c in V.EXT_CLASSES if not ("no_ext" in self.brk and c == "RM_GroundRefusalBiomeExtension")]
             allf = {"modExtensions": [dict({"Class": "RimMandrake.X." + c},
                                            **({"heatKind": "ambient"} if c == "RM_SunHeatExtension" else {}))
                                       for c in exts]}
         elif typ == "MapGeneratorDef":
             allf = {"genSteps": [n for n, _ in V.GENSTEPS_REGISTERED
-                                 if not ("genstep_unregistered" in self.brk and n == "RM_GenStep_AntHiveDungeon")] + ["Terrain"]}
+                                 if not ("genstep_unregistered" in self.brk and n == "RM_GenStep_ScatterPools")] + ["Terrain"]}
         elif name == "TableMachining":
             allf = {"recipes": ["Make_ComponentIndustrial"] + ([] if "no_recipe" in self.brk else ["RM_MakeRadioactiveSuppressant"])}
         elif name == "RM_BoughSoil":
@@ -320,7 +224,7 @@ class FWGame(MockGame):
         f = p.get("field")
         if f not in self.sett:
             return {"success": False, "message": "no such field"}
-        if p.get("action") == "set" and not ("toggle_stuck" in self.brk and f == "antHiveDungeonEnabled"):
+        if p.get("action") == "set" and not ("toggle_stuck" in self.brk and f == "oilBoilEnabled"):
             self.sett[f] = str(p.get("value"))
         return {"success": True, "value": self.sett[f]}
 
@@ -330,7 +234,7 @@ class FWGame(MockGame):
     def t_rimworld_list_architect_designators(self, p):
         ds = [{"id": "d-hunt", "label": "Hunt"}]
         if "no_orders_designator" not in self.brk:
-            ds += [{"id": "d-foul", "label": "Foul pool with suppressant"}, {"id": "d-stake", "label": "Stake as lure"}]
+            ds += [{"id": "d-foul", "label": "Foul pool with suppressant"}]
         return {"success": True, "designators": ds}
 
     def t_jawa_harmony_patches(self, p):
@@ -411,20 +315,8 @@ class FWGame(MockGame):
         r = self._rect({"rect": p["rects"]})
         if "Pawn" in str(p.get("categories")):    # live: refused; and no category ever removes a pawn
             return {"success": False, "message": "destroy_batch never removes pawns (DESTROY_BATCH_NEVER_KILLS_PAWNS_1)"}
-        keep = []
-        for o in self.objs:
-            if self._in(r, o["x"], o["z"]):
-                self._on_destroyed(o)
-            else:
-                keep.append(o)
-        self.objs = keep
+        self.objs = [o for o in self.objs if not self._in(r, o["x"], o["z"])]
         return {"success": True}
-
-    def _on_destroyed(self, o):
-        if o["def"] == "RM_LureStake" and o.get("bait") and "stake_leaves_hediff" not in self.brk:
-            q = self._pawn(o["bait"])
-            if q:
-                q["hediffs"].pop(V.LURE_STAKED, None)
 
     # ------------------------------------------------------------------- health / pawns
     def t_jawa_pawn_health(self, p):
@@ -449,15 +341,8 @@ class FWGame(MockGame):
         o = self._obj(str(p.get("thingIds")))
         if o is None:
             return {"success": True, "things": []}
-        if o["def"] == "RM_LureStake":
-            bait = o.get("bait")
-            line = "Baited with Colonist - raiders may be drawn to it." if bait else \
-                   ("Baited with nobody." if "stake_empty_wrong" in self.brk else "No bait staked.")
-        elif o["def"] == "RM_SekkulaathTank":
+        if o["def"] == "RM_SekkulaathTank":
             line = "Occupant fed - producing while stock lasts."
-        elif o["def"] == "RM_SekkulaathYoungCask":
-            on = self.sett.get("broodRansomEnabled") == "True" or "brood_ignores_toggle" in self.brk
-            line = "Young of the deep held in the world: 1 (the pools are uneasy, tentacles x1.10)" if on else ""
         else:
             line = ""
         return {"success": True, "things": [{"id": o["id"], "inspect": [line]}]}
@@ -551,12 +436,6 @@ class FWGame(MockGame):
             announce = self.sb("tentacleUraniumSuppressionEnabled") or "foul_message_ignores_toggle" in self.brk
             if announce and "foul_no_message" not in self.brk:
                 self.msgs.append({"text": PHRASE, "reads": 0})
-        elif job == "RM_HaulToStake":
-            bait, stake = self._pawn(a), self._obj(p.get("targetBId"))
-            if bait is not None and bait["downed"] and stake is not None and "stake_no_chain" not in self.brk:
-                bait["hediffs"][V.LURE_STAKED] = 1.0
-                stake["bait"] = bait["id"]
-                stake["staked_at"] = self.ticks
         elif job == "Harvest" and "flora_noop" not in self.brk:
             o = self._obj(a)
             prod = next(prod for pl, prod, _ in V.FLORA_PRODUCTS if pl == o["def"])
@@ -571,7 +450,6 @@ class FWGame(MockGame):
         return r
 
     def _sim(self):
-        self._sim_hive()
         for o in list(self.objs):
             d = o["def"]
             if d.startswith("RM_Sekkulaath_") and o["first_hit"] is not None and d != "RM_Sekkulaath_Porter":
@@ -593,41 +471,6 @@ class FWGame(MockGame):
                         if not q["downed"] and math.hypot(q["x"] - o["x"], q["z"] - o["z"]) <= rng:
                             q["hediffs"]["Cut"] = 1.0
                             break
-            elif d == "RM_LureStake" and o.get("bait") and not o.get("raided"):
-                if self.ticks - o["staked_at"] >= 5000 and "raid_never" not in self.brk \
-                        and (self.sb("twoFrontLureEnabled") or "raid_ignores_toggle" in self.brk):
-                    o["raided"] = True
-                    self.pawns.append({"id": "Pawn%d" % self._id(), "kindDef": "RM_Kurreth", "x": 5, "z": 5,
-                                       "faction": "Hostile", "factionDef": SWARM, "hediffs": {}, "downed": False,
-                                       "last_refusal": None, "refusals": 0})
-
-    def _sim_hive(self):
-        """RM_CompReactionSource detection (7, LOS assumed on the flat pad) + responder propagation (9 per hop)
-        + rally, as the C# does: wild kurreth only, the intruder is the event's instigator."""
-        if not (self.sb("reactionDetectionEnabled") or "hive_ignores_toggle" in self.brk) or "hive_blind" in self.brk:
-            return
-        hive = ["RM_Kurreth"] + ([V.GUARD] if "guard_deaf" not in self.brk else [])
-        wild = [q for q in self.pawns if q["kindDef"] in hive and q["faction"] is None]
-        intruders = [q for q in self.pawns if q["kindDef"] not in hive and q["faction"] is not None]
-        for a in wild:
-            if a.get("mental"):
-                continue
-            col = next((c for c in intruders if math.hypot(c["x"] - a["x"], c["z"] - a["z"]) <= 7), None)
-            if col is None:
-                continue
-            reached, frontier = [a], [a]
-            while frontier and "hive_no_hop" not in self.brk:
-                cur = frontier.pop()
-                for b in wild:
-                    if b not in reached and not b.get("mental") and math.hypot(b["x"] - cur["x"], b["z"] - cur["z"]) <= 9:
-                        reached.append(b)
-                        frontier.append(b)
-            for b in reached[:11]:
-                b["mental"] = {"def": V.HIVE_RALLY, "causedByPawn": col["id"]}
-            if "hive_silent" not in self.brk:
-                self.msgs.append({"text": "The kurreth hive has noticed you. The alarm is spreading.", "reads": 0})
-
-
 
 
 def run(brk=(), log_lines=()):
@@ -657,7 +500,7 @@ def reds(result):
 
 
 CLEAN_FACTION = ("<Defs><FactionDef Name=\"BaseHidden\" Abstract=\"True\"><fixedName>the base</fixedName></FactionDef>"
-                 "<FactionDef><defName>RM_FactionDef_KurrethSwarm</defName><fixedName>the swarm</fixedName><hidden>true</hidden></FactionDef>"
+                 "<FactionDef><defName>RM_FactionDef_Sample</defName><fixedName>the swarm</fixedName><hidden>true</hidden></FactionDef>"
                  "<FactionDef ParentName=\"BaseHidden\"><defName>Inherits</defName><hidden>true</hidden></FactionDef></Defs>")
 
 
@@ -687,7 +530,7 @@ def guards_with(extra_files, leak_text=None, faction=CLEAN_FACTION):
         with open(os.path.join(mod, "Defs", "BiomeDefs", "RM_FeverWood.xml"), "w") as fh:
             fh.write("<Defs><BiomeDef><defName>RM_FeverWood</defName><preventGenSteps><li>ScatterShrines</li></preventGenSteps></BiomeDef></Defs>")
         os.makedirs(os.path.join(mod, "Defs", "FactionDefs"))
-        with open(os.path.join(mod, "Defs", "FactionDefs", "RM_FactionDef_KurrethSwarm.xml"), "w") as fh:
+        with open(os.path.join(mod, "Defs", "FactionDefs", "RM_FactionDef_Sample.xml"), "w") as fh:
             fh.write(faction)
         os.makedirs(os.path.join(mod, "Defs", "ThingDefs"))
         with open(os.path.join(mod, "Defs", "ThingDefs", "Things.xml"), "w") as fh:
@@ -712,62 +555,17 @@ def guards_with(extra_files, leak_text=None, faction=CLEAN_FACTION):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def guard_wiring_breaks():
-    """Each break, on a copy of the sources, reddens hive_guard_wiring with its own line."""
-    files = ["Defs/ThingDefs_Races/RM_Bostrach_Race.xml", "Defs/ThingDefs_Races/RM_Kurreth_Race.xml",
-             "Defs/BiomeDefs/RM_FeverWood.xml", "Source/RM_GenStep_AntHiveDungeon.cs",
-             "Source/RM_MapComponent_AntHive.cs"]
-    race, gen, comp, biome = files[0], files[3], files[4], files[2]
-    breaks = [
-        (race, "<baseBodySize>3<", "<baseBodySize>1<", "not larger"),
-        (race, "<tetherRadius>2<", "<tetherRadius>20<", "no tight"),
-        (race, "<tag>KurrethHive</tag>\n        <eventBudget>", "<tag>Other</tag>\n        <eventBudget>", "hive's tag"),
-        (race, "<eventBudget>10<", "<eventBudget>40<", "eventBudget"),
-        (race, "<mentalState>RM_HiveRally<", "<mentalState>Manhunter<", "does not answer"),
-        (race, "<tag>KurrethHive</tag>\n      </li>", "<tag>Other</tag>\n      </li>", "RM_AlarmResponderExtension"),
-        (biome, "<guardKind>RM_Bostrach</guardKind>", "", "no guardKind"),
-        (gen, "PlaceGuards(map, ext, rooms);", "", "measured choke"),
-        (gen, "ext.guardKind == null || !RM_FeverWoodSettings.antHiveGuardChamberEnabled", "ext.guardKind == null", "does not gate"),
-        (comp, "needs.food.CurLevelPercentage = 1f", "needs.food.CurLevelPercentage = 0f", "does not feed"),
-        (comp, 'Scribe_Collections.Look(ref guards, "guards", LookMode.Reference);', "", "not saved"),
-    ]
-    tmp = tempfile.mkdtemp()
-    try:
-        for f in files:
-            os.makedirs(os.path.dirname(os.path.join(tmp, f)), exist_ok=True)
-            shutil.copy(os.path.join(V._HERE, f), os.path.join(tmp, f))
-        check("hive guard wiring is clean on the real sources", V.hive_guard_wiring() == [], V.hive_guard_wiring())
-        check("hive guard wiring is clean on the copy", V.hive_guard_wiring(tmp) == [], V.hive_guard_wiring(tmp))
-        for f, old, new, word in breaks:
-            path = os.path.join(tmp, f)
-            with open(path, encoding="utf-8", newline="") as fh:
-                text = fh.read()
-            broken = text.replace(old.replace("\n", "\r\n") if "\r\n" in text else old, new, 1)
-            check("break %r changes the source" % old, broken != text, f)
-            with open(path, "w", encoding="utf-8", newline="") as fh:
-                fh.write(broken)
-            got = V.hive_guard_wiring(tmp)
-            check("break %r reddens exactly its line" % old, len(got) == 1 and word in got[0], got)
-            with open(path, "w", encoding="utf-8", newline="") as fh:
-                fh.write(text)
-        missing = os.path.join(tmp, "nope.csv")
-        check("break no art row reddens its line", V.hive_guard_wiring(tmp, missing) == ["no art list row queues the guard's art"])
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
-
-
 def main():
-    guard_wiring_breaks()
     # -- the instrument itself ------------------------------------------------------------------
     check("source parse is clean", not V._ERRORS, V._ERRORS)
     for group, _, names, floor in V.GROUPS:
         check("floor met: %s (%d >= %d)" % (group, len(names), floor), len(names) >= floor)
     check("settings parsed (%d fields, %d toggles)" % (len(V.SETTING_FIELDS), len(V.BOOL_TOGGLES)),
-          len(V.SETTING_FIELDS) >= 24 and len(V.BOOL_TOGGLES) == 22, V.BOOL_TOGGLES)  # +twoFrontLurePreyQualityGate (FEVERWOOD_TWO_FRONT_LURE_TUNING_1); +antHiveGuardChamberEnabled; 2026-10-23 fluff cuts: -antHiveParasiteChamberEnabled, -antTheftEnabled, -kurrethColumnEnabled, -kurrethTheftPerColumn, -kurrethLossFinalize; +sillochAmbushEnabled, brathekBoresWood (cast pass 2), +broodRansomEnabled, +tentacleLimbLingerEnabled (FV-1); 2026-10-09: -naturalPlacementEnabled, +foulingWithdrawsLimbs, +kurrethTheftPerColumn, +twoFrontLureTrueFronts, +tentaclePoolsAreClusters, +kurrethLossFinalize, +antHiveRealGeometry
+          len(V.SETTING_FIELDS) >= 24 and len(V.BOOL_TOGGLES) == 13, V.BOOL_TOGGLES)
     check("sap-sucker kinds derived", [k for k, _, _, _ in V.SAP_KINDS] == ["RM_Vaulm", "RM_Drommath"], V.SAP_KINDS)
     check("harvest flora derived", len(V.FLORA_PRODUCTS) == 6, V.FLORA_PRODUCTS)  # +RM_Crimmelroot, +RM_LumbrelTree (PLANT_TIERS_RECONCILE_MOST_ARE_BAROQUE 2026-10-16)
     check("crown plants derived", len(V.CROWN_PLANTS) >= 5, V.CROWN_PLANTS)
-    check("genstep registrations derived", len(V.GENSTEPS_REGISTERED) == 3, V.GENSTEPS_REGISTERED)
+    check("genstep registrations derived", len(V.GENSTEPS_REGISTERED) == 2, V.GENSTEPS_REGISTERED)
     check("limb and tank numbers derived", V.LIMB_FEELER["hp"] > 0 and V.TANK_HP > 0 and V.TANK_OCCUPANT)
     decl = V.suite.components_declared()
     declared_toggles = set(c["toggle"] for c in decl if c["toggle"])
@@ -787,13 +585,13 @@ def main():
         ("natural_gen", {"biome_roster.biome_flags_and_densities"}),
         ("zero_density", {"biome_roster.biome_flags_and_densities"}),
         ("roster_zero_commonality", {"biome_roster.wild_animals_wired"}),
-        ("no_ext", {"biome_roster.hazard_and_hive_extensions_present"}),
+        ("no_ext", {"biome_roster.hazard_extensions_present"}),
         ("genstep_unregistered", {"registrations.gensteps_registered_on_their_map_generator"}),
         ("no_orders_designator", {"registrations.orders_designators_listed"}),
         ("no_recipe", {"registrations.suppressant_recipe_on_the_machining_table"}),
         ("no_harmony", {"registrations.failed_tame_hook_is_patched_in"}),
         ("settings_drift", {"settings.all_fields_at_shipped_defaults_and_assembly_loaded"}),
-        ("toggle_stuck", {"settings.toggle_roundtrip_antHiveDungeonEnabled"}),
+        ("toggle_stuck", {"settings.toggle_roundtrip_oilBoilEnabled"}),
         ("bough_infertile", {"bough_soil.bough_soil_fertile_for_every_crown_plant"}),
         ("bough_heavy", {"bough_soil.bough_soil_fertile_for_every_crown_plant"}),
         ("ticker_never", {"rottable_items_tick.rottable_items_tick"}),
@@ -808,7 +606,6 @@ def main():
         ("porter_hit_still_deposits", {"tentacle_porter.a_hit_porter_vanishes_and_brings_nothing"}),
         ("lash_dead", {"tentacle_lash.lash_cuts_a_pawn_inside_its_range"}),
         ("lash_range_infinite", {"tentacle_lash.lash_spares_a_pawn_outside_its_range"}),
-        ("brood_ignores_toggle", {"brood_ransom.with_the_brood_toggle_off_the_cask_says_nothing"}),
         ("tank_unbreakable", {"tank.a_heavy_hit_breaches_the_tank_and_the_juvenile_escapes_remembering"}),
         ("tank_no_memory", {"tank.a_heavy_hit_breaches_the_tank_and_the_juvenile_escapes_remembering"}),
         ("tank_light_breaks", {"tank.a_hit_below_the_threshold_keeps_the_tank_shut"}),
@@ -822,17 +619,7 @@ def main():
                              "sap_RM_Drommath.RM_Drommath_refusal_is_cooldown_gated_not_a_roll"}),
         ("sap_one_shot", {"sap_RM_Vaulm.RM_Vaulm_refusal_is_cooldown_gated_not_a_roll",
                           "sap_RM_Drommath.RM_Drommath_refusal_is_cooldown_gated_not_a_roll"}),
-        ("stake_no_chain", {"lure_stake.haul_to_stake_chains_the_downed_bait"}),
-        ("stake_empty_wrong", {"lure_stake.an_empty_stake_reads_no_bait"}),
-        ("stake_leaves_hediff", {"lure_stake.destroying_the_stake_frees_the_bait"}),
         ("flora_noop", {"flora_harvest.every_flora_yields_its_harvest_item"}),
-        ("raid_ignores_toggle", {"lure_raid.with_the_lure_toggle_off_no_raid_comes"}),
-        ("raid_never", {"lure_raid.a_staked_lure_draws_the_swarm"}),
-        ("hive_blind", {"hive_rally.a_seen_intruder_rallies_the_whole_line", "hive_guard.the_alarm_rallies_the_guard_at_the_intruder"}),
-        ("hive_no_hop", {"hive_rally.a_seen_intruder_rallies_the_whole_line", "hive_guard.the_alarm_rallies_the_guard_at_the_intruder"}),
-        ("hive_silent", {"hive_rally.a_seen_intruder_rallies_the_whole_line"}),
-        ("hive_ignores_toggle", {"hive_rally.with_detection_off_the_same_layout_rallies_nobody"}),
-        ("guard_deaf", {"hive_guard.the_alarm_rallies_the_guard_at_the_intruder"}),
         ("gate_stuck", {"oil_boil.gate_follows_the_temperature_setting"}),
         ("yield_flat", {"oil_boil.seepril_yield_doubles_while_boiling"}),
         ("haze_inert", {"oil_boil.a_spark_in_the_haze_flashes_and_burns_it_off"}),
@@ -842,8 +629,8 @@ def main():
         check("break %-28s reddens exactly %s" % (brk, sorted(want)), set(got) == want, "got %s" % got)
 
     # the log chain: an error line naming our content fails it; an unrelated game-wide error does not
-    bad = run(log_lines=["Config error in RM_LureStake: bad comp"])
-    check("break log error naming RM_LureStake reddens the log component",
+    bad = run(log_lines=["Config error in RM_SekkulaathTank: bad comp"])
+    check("break log error naming RM_SekkulaathTank reddens the log component",
           reds(bad) == ["log_clean.player_log_names_no_feverwood_error"], reds(bad))
     other = run(log_lines=["Config error in SomeOtherMod_Thing: unrelated"])
     check("an error naming only another mod does not", not reds(other), reds(other))
@@ -860,18 +647,6 @@ def main():
         check("break %s -> bare ground never catches" % label, flash_chance_on_bare_ground(tf.name) == 0,
               flash_chance_on_bare_ground(tf.name))
         os.unlink(tf.name)
-
-    # HiveSealing: the resin plug is Impassable, so a default-WipeMode spawn vanishes items/corpses under it
-    # (GenSpawn.SpawningWipes). Every plug spawn must pass WipeMode.VanishOrMoveAside.
-    sealing_cs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "RM_HiveSealing.cs")
-    check("hive plugs move items aside instead of vanishing them", plug_spawns_move_items_aside(sealing_cs),
-          plug_spawns_move_items_aside(sealing_cs))
-    old = open(sealing_cs, encoding="utf-8").read().replace(", WipeMode.VanishOrMoveAside)", ")")
-    with tempfile.NamedTemporaryFile("w", suffix=".cs", delete=False, encoding="utf-8") as tf:
-        tf.write(old)
-    check("break default-WipeMode plug spawn -> caught", plug_spawns_move_items_aside(tf.name) is False,
-          plug_spawns_move_items_aside(tf.name))
-    os.unlink(tf.name)
 
     # the two source guards, over a synthetic tree
     clean = guards_with({})
@@ -894,52 +669,7 @@ def main():
     check("break an inherited name source removed from the abstract parent reddens its guard only",
           [k for k, v in orphan.items() if v == "FAIL"] == ["source_guards.hidden_raider_factions_have_a_name_source"], orphan)
     found, bad = V.hidden_faction_findings([os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")])
-    check("every shipped hidden FactionDef under src/ has a name source (%d found)" % found, found >= 5 and not bad, bad)
-
-    # FEVERWOOD_TWO_FRONT_LURE_TUNING_1: the wager lock defaults ON (spec 5) and the map component, not only the
-    # kernel, gates the first wave on the best bait's draw (spec 1). Each mutant below must redden its check.
-    def _mut(path, old, new):
-        text = open(path, encoding="utf-8").read()
-        assert old in text, "mutant anchor gone: %r" % old
-        tf = tempfile.NamedTemporaryFile("w", suffix=".cs", delete=False, encoding="utf-8")
-        tf.write(text.replace(old, new, 1))
-        tf.close()
-        return tf.name
-    check("wager lock defaults on (field and Scribe)", lure_lock_defaults(LURE_MOD_CS) == ("true", "true"),
-          lure_lock_defaults(LURE_MOD_CS))
-    for label, old, new in [
-            ("field default false", "public static bool twoFrontLureLockOnceTriggered = true;",
-             "public static bool twoFrontLureLockOnceTriggered = false;"),
-            ("Scribe default false", '"twoFrontLureLockOnceTriggered", true);', '"twoFrontLureLockOnceTriggered", false);')]:
-        t = _mut(LURE_MOD_CS, old, new)
-        check("break lock %s -> caught" % label, lure_lock_defaults(t) != ("true", "true"), lure_lock_defaults(t))
-        os.unlink(t)
-    check("lure first wave rolls on the best bait's draw", lure_wiring_problems(LURE_MAP_CS, LURE_STAKE_CS) == [],
-          lure_wiring_problems(LURE_MAP_CS, LURE_STAKE_CS))
-    map_mutants = [
-        ("MTB at full draw (pre-gate)", "twoFrontLureRaidMtbHours, bestDraw)", "twoFrontLureRaidMtbHours, 1f)"),
-        ("origin picked at random", "LaunchFirstWave(origin);", "origin = activeLures.RandomElement();\n            LaunchFirstWave(origin);"),
-        ("pre-commit roll (full draw + random origin)", "twoFrontLureRaidMtbHours, bestDraw)", None),
-        ("no infinite-MTB return", "float.IsInfinity(mtbDays) || ", ""),
-        ("no-draw return dropped", "if (origin == null)\n            {\n                return;\n            }\n", ""),
-        ("first bait not best", "if (d > bestDraw)", "if (origin == null)"),
-        ("bait draw ignored", "float d = lure.BaitDraw;", "float d = 1f;"),
-    ]
-    for label, old, new in map_mutants:
-        if new is None:
-            t1 = _mut(LURE_MAP_CS, old, "twoFrontLureRaidMtbHours, 1f)")
-            t = _mut(t1, "LaunchFirstWave(origin);", "LaunchFirstWave(activeLures.RandomElement());")
-            os.unlink(t1)
-        else:
-            t = _mut(LURE_MAP_CS, old, new)
-        got = lure_wiring_problems(t, LURE_STAKE_CS)
-        check("break %s -> caught" % label, got != [], got)
-        os.unlink(t)
-    t = _mut(LURE_STAKE_CS, "public float BaitDraw => RM_LureKernel.Draw(RM_FeverWoodSettings.twoFrontLurePreyQualityGate,",
-             "public float BaitDraw => RM_LureKernel.Draw(false,")
-    got = lure_wiring_problems(LURE_MAP_CS, t)
-    check("break BaitDraw ignores the gate setting -> caught", got != [], got)
-    os.unlink(t)
+    check("every shipped hidden FactionDef under src/ has a name source (%d found)" % found, found >= 3 and not bad, bad)
 
     print()
     if FAILS:

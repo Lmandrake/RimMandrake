@@ -203,9 +203,6 @@ namespace RimMandrake.CreatureBehaviors
     //      the experience" shape as breedRateMultiplier. No new setting is
     //      owed for the plant swarm specifically: it shares this exact dial
     //      because it shares the exact mechanism.
-    //  34b. reactionDetectionEnabled — RM_CompReactionSource's proximity
-    //      trigger (REACTION_MECHANISM_GENERALISE_1 step 3, the ant hive). Off:
-    //      a sentry never rings on SIGHT, only when damaged.
     //  34c. reactionSuppressionEnabled / reactionSuppressionDurationMultiplier
     //      — RM_ReactionSuppression (step 5). Off: no zone is laid and every
     //      IsSuppressed reads false. The dial scales how long a zone lasts
@@ -427,7 +424,6 @@ namespace RimMandrake.CreatureBehaviors
         public static bool reactionSourceSpawnEnabled = true;
         public static bool alarmOriginRespondsFirst = true;
         public static float reactionSourceBudgetMultiplier = 1f;
-        public static bool reactionDetectionEnabled = true;
         public static bool reactionSuppressionEnabled = true;
         public static float reactionSuppressionDurationMultiplier = 1f;
         public static bool homeTetherEnabled = true;
@@ -693,7 +689,6 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref reactionSourceSpawnEnabled, "reactionSourceSpawnEnabled", true);
             Scribe_Values.Look(ref alarmOriginRespondsFirst, "alarmOriginRespondsFirst", true);
             Scribe_Values.Look(ref reactionSourceBudgetMultiplier, "reactionSourceBudgetMultiplier", 1f);
-            Scribe_Values.Look(ref reactionDetectionEnabled, "reactionDetectionEnabled", true);
             Scribe_Values.Look(ref reactionSuppressionEnabled, "reactionSuppressionEnabled", true);
             Scribe_Values.Look(ref reactionSuppressionDurationMultiplier, "reactionSuppressionDurationMultiplier", 1f);
             Scribe_Values.Look(ref homeTetherEnabled, "homeTetherEnabled", true);
@@ -1026,9 +1021,9 @@ namespace RimMandrake.CreatureBehaviors
                 speciesSpacingCookDamageMultiplier = list.Slider(speciesSpacingCookDamageMultiplier, 0f, 3f);
                 list.GapLine();
             }
-            if (Group(list, "Reaction sources", new[] { "reactionSourceSpawnEnabled", "reactionSourceBudgetMultiplier", "alarmOriginRespondsFirst", "reactionDetectionEnabled", "reactionSuppressionEnabled", "reactionSuppressionDurationMultiplier", "homeTetherEnabled" }, new[] { "ReactionSource", "ReactionUnseen", "HomeTether" }))
+            if (Group(list, "Reaction sources", new[] { "reactionSourceSpawnEnabled", "reactionSourceBudgetMultiplier", "alarmOriginRespondsFirst", "reactionSuppressionEnabled", "reactionSuppressionDurationMultiplier", "homeTetherEnabled" }, new[] { "ReactionSource", "HomeTether" }))
             {
-                list.CheckboxLabeled("Reaction sources (hive/gall spawn, plant swarm)", ref reactionSourceSpawnEnabled,
+                list.CheckboxLabeled("Reaction sources (gall spawn, plant swarm)", ref reactionSourceSpawnEnabled,
                     "On: disturbing a reaction source (a skerrel gall, a gallowroot, and any future consumer "
                   + "wired the same way) spawns a bounded batch of hostile creatures nearby and/or wakes its "
                   + "own kind within range. Off: disturbing it does nothing at all — no spawn, no swarm, no "
@@ -1038,20 +1033,15 @@ namespace RimMandrake.CreatureBehaviors
                 list.CheckboxLabeled("Disturbed creature answers its own alarm first", ref alarmOriginRespondsFirst,
                     "On: the creature that was actually disturbed takes its share of the alarm budget before "
                   + "the neighbours it wakes, so a big colony cannot use it all up (CB-1). Off: the old order.");
-                list.CheckboxLabeled("Hive sentries notice intruders", ref reactionDetectionEnabled,
-                    "On: a reaction source built to watch (an ant hive's sentries) rings its alarm when it "
-                  + "SEES an intruder nearby — a colonist, a tamed animal, a raider — and the hive rallies "
-                  + "after them. Off: it only rings when hurt, so you can walk a hive until you strike first.");
                 list.CheckboxLabeled("Reaction suppression (stench smoke)", ref reactionSuppressionEnabled,
                     "On: a suppressing counter-tool (the stench grenade) marks an area where no reaction "
-                  + "source rings, no alarm spreads, no responder answers, and swarming or rallied creatures "
+                  + "source rings, no alarm spreads, no responder answers, and swarming creatures "
                   + "give up. Off: the smoke still does whatever else it does, but reactions ignore it.");
                 list.Label("Suppression duration: " + reactionSuppressionDurationMultiplier.ToString("0.00") + "x");
                 reactionSuppressionDurationMultiplier = list.Slider(reactionSuppressionDurationMultiplier, 0f, 3f);
-                list.CheckboxLabeled("Hive residents stay home", ref homeTetherEnabled,
-                    "On: a calm creature tethered to a home (an ant hive's residents) drifts back when it "
-                  + "wanders too far, so a hive is still occupied when you find it. Off: they wander the "
-                  + "map like any wild animal.");
+                list.CheckboxLabeled("Creatures with a home stay near it", ref homeTetherEnabled,
+                    "On: a calm creature tethered to a home (a den, a grove tree) drifts back when it "
+                  + "wanders too far. Off: it wanders the map like any wild animal.");
                 list.GapLine();
             }
             if (Group(list, "Adhesive slick", new[] { "adhesiveSlickEnabled", "adhesiveSlickSeverityMultiplier" }, new[] { "AdhesiveSlick" }))

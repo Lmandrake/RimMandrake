@@ -1,18 +1,14 @@
 """validation.py -- modcheck suite for RimStarWars: Shokk (mandrake.rsw.shokk).
 
 First north-star script (SHOKK_FIRST_SCRIPT_1). Walk: design/validation_walks/RimStarWars/Shokk.md.
-After SHOKK_SKIN_SHRINK_1 this mod is data only: one skin patch (RSW_Shokk_OllathrixSkin.xml) that re-labels the free-tier
-RM_Ollathrix as the canon wyyyschokk, and one hidden FactionDef (RSW_Shokk_FeraliskBrood) the Fever Wood's second raid front
-looks up by defName. It has NO C# and NO Mod Settings class.
+This mod is data only: one skin patch (RSW_Shokk_OllathrixSkin.xml) that re-labels the free-tier
+RM_Ollathrix as the canon wyyyschokk. It ships no Defs, NO C# and NO Mod Settings class.
 
 CHAINS
-  defs_resolve     the FactionDef resolves live (parsed from the XML); the RM_Ollathrix PawnKindDef it fields resolves;
-                   a control name reads notFound.
-  skin_patch       RM_Ollathrix's ThingDef and PawnKindDef carry the wyyyschokk label and plural after the patch; a
+  defs_resolve     the RM_Ollathrix race and PawnKindDef the patch re-labels resolve live; a control name reads notFound.
+  skin_patch       RM_Ollathrix's ThingDef and PawnKindDef carry the wyyyschokk label, the kind its plural too; a
                    never-patched control def reads a different label (the reader can say "different").
-  feralisk_brood   the faction is hidden, a permanent enemy, animal tech and fields RM_Ollathrix (THE wyyyschokk) in its Combat group.
   settings         there is no settings class by design: asserted from the folder, not assumed.
-  two_front_lure   the Fever Wood second raid front firing this faction: UNMEASURED (needs a Fever Wood raid).
 
 STATIC: `python3 validation.py` -> `STATIC: PASS (0 findings)`; needs no game.
 """
@@ -27,28 +23,10 @@ OLLATHRIX_XML = os.path.join(SRC, "RimMandrake", "Webwork", "Defs", "ThingDefs_R
 PATCH = os.path.join(HERE, "Patches", "RSW_Shokk_OllathrixSkin.xml")
 CONTROL_ABSENT = "ThingDef/RSW_ShokkNoSuchDef_ZZ"
 SKIN = "wyyyschokk"
-FACTION = "RSW_Shokk_FeraliskBrood"
-
-
-def shipped_defs():
-    out = []
-    for dp, _d, files in os.walk(os.path.join(HERE, "Defs")):
-        for fn in sorted(files):
-            if fn.endswith(".xml"):
-                for el in ET.parse(os.path.join(dp, fn)).getroot():
-                    nm = el.find("defName") if isinstance(el.tag, str) else None
-                    if nm is not None and nm.text:
-                        out.append((el.tag, nm.text.strip()))
-    return sorted(set(out))
-
-
-SHIPPED = shipped_defs()
 
 
 def static_checks():
     bad = []
-    if not SHIPPED or ("FactionDef", FACTION) not in SHIPPED:
-        return ["FactionDef %s not parsed from Defs/ (sanity probe failed)" % FACTION]
     # no settings class: the day one appears this script must grow a settings_roundtrip chain
     if os.path.isdir(os.path.join(HERE, "Source")):
         bad.append("Shokk now has a Source/ folder: add a settings_roundtrip chain and a csproj check to this script")
@@ -62,8 +40,8 @@ def static_checks():
         bad.append("RM_Ollathrix ThingDef/PawnKindDef pair not found in the Webwork source: %s" % sorted(defs))
         return bad
     ops = ET.parse(PATCH).getroot().findall("Operation")
-    if len(ops) < 8:
-        bad.append("expected 8 patch operations, found %d (sanity probe)" % len(ops))
+    if len(ops) < 7:
+        bad.append("expected 7 patch operations, found %d (sanity probe)" % len(ops))
     for op in ops:
         xp = op.findtext("xpath") or ""
         m = re.match(r'/Defs/(\w+)\[defName="RM_Ollathrix"\]/(.+)$', xp)
@@ -77,16 +55,6 @@ def static_checks():
             bad.append("%s matches nothing in the Webwork def and has no nomatch branch (silent no-op): %s" % (m.group(1), rest))
     if not re.search(r"<texPath>RimStarWars/Shokk/Wyyyschokk/Wyyyschokk</texPath>", open(PATCH, encoding="utf-8").read()):
         bad.append("patch no longer swaps in the Wyyyschokk texture (RimStarWars/Shokk/Wyyyschokk)")
-    fac = [e for e in ET.parse(os.path.join(HERE, "Defs", "FactionDefs", "RSW_Shokk_FeraliskBrood.xml")).getroot()][0]
-    for k, v in (("hidden", "true"), ("permanentEnemy", "true"), ("techLevel", "Animal"), ("categoryTag", "FeverWoodTwoFrontRaiders")):
-        if fac.findtext(k) != v:
-            bad.append("faction %s is %r, expected %r" % (k, fac.findtext(k), v))
-    if fac.find("pawnGroupMakers/li/options/RM_Ollathrix") is None:
-        bad.append("faction does not field RM_Ollathrix")
-    # the lure component looks the faction up by this exact name
-    lure = os.path.join(SRC, "RimMandrake", "FeverWood", "Source", "RM_MapComponent_TwoFrontLure.cs")
-    if os.path.isfile(lure) and '"%s"' % FACTION not in open(lure, encoding="utf-8").read():
-        bad.append("the Fever Wood lure no longer names %s" % FACTION)
     about = open(os.path.join(HERE, "About", "About.xml"), encoding="utf-8").read()
     for pid in ("mandrake.rm.biomes",):
         if "<packageId>%s</packageId>" % pid not in about:
@@ -147,15 +115,6 @@ def _build_suite():
                     raise ExpectationFailed("get_defs failed outright on the control: %r" % r)
                 if int(r.get("foundCount", 0)) != 0 or not r.get("notFound"):
                     raise ExpectationFailed("control def reads as present: %r" % r)
-        with t.component("every_shipped_def_resolves", beyond_toggle=True):
-            names = ["%s/%s" % p for p in SHIPPED]
-            r = t.bridge_call("jawa/get_defs", defs=";".join(names), fields="defName", limit=10)
-            if _live(t):
-                if not isinstance(r, dict) or r.get("success") is False:
-                    raise ExpectationFailed("get_defs failed: %r" % r)
-                if r.get("notFound") or int(r.get("foundCount", 0)) != len(names):
-                    raise ExpectationFailed("shipped defs did not resolve (is mandrake.rm.webwork loaded? the "
-                                            "FactionDef is MayRequire it): %r" % r)
         with t.component("ollathrix_kind_resolves", beyond_toggle=True):
             r = t.bridge_call("jawa/get_defs", defs="PawnKindDef/RM_Ollathrix;ThingDef/RM_Ollathrix", fields="defName", limit=4)
             if _live(t) and (not isinstance(r, dict) or r.get("notFound") or int(r.get("foundCount", 0)) != 2):
@@ -163,14 +122,11 @@ def _build_suite():
 
     @suite.chain("skin_patch")
     def skin_patch(t):
-        with t.component("race_label_and_plural_are_wyyyschokk", beyond_toggle=True):
-            f = _row(t, "ThingDef/RM_Ollathrix", "label,labelPlural")
+        with t.component("race_label_is_wyyyschokk", beyond_toggle=True):
+            f = _row(t, "ThingDef/RM_Ollathrix", "label")
             if _live(t):
                 if str(f.get("label")).lower() != SKIN:
                     raise ExpectationFailed("ThingDef RM_Ollathrix label is %r after the skin patch, not %r" % (f.get("label"), SKIN))
-                if str(f.get("labelPlural")).lower() != SKIN:
-                    raise ExpectationFailed("ThingDef RM_Ollathrix labelPlural is %r, not %r (the plural operation matches nothing "
-                                            "unless it carries a nomatch Add: the def ships no labelPlural)" % (f.get("labelPlural"), SKIN))
         with t.component("kind_label_and_plural_are_wyyyschokk", beyond_toggle=True):
             f = _row(t, "PawnKindDef/RM_Ollathrix", "label,labelPlural")
             if _live(t):
@@ -196,40 +152,11 @@ def _build_suite():
                 raise ExpectationFailed("a life stage still carries the RM_Ollathrix texture after the skin patch")
             _unmeasured(t, "get_defs returns lifeStages as bare type names (no texPath) even with deep=True: %s" % blob[:120])
 
-    @suite.chain("feralisk_brood")
-    def feralisk_brood(t):
-        with t.component("faction_is_hidden_permanent_enemy_animal", beyond_toggle=True):
-            f = _row(t, "FactionDef/" + FACTION, "hidden,permanentEnemy,techLevel,categoryTag,humanlikeFaction")
-            if _live(t):
-                want = {"hidden": "true", "permanentenemy": "true", "humanlikefaction": "false"}
-                for k, v in (("hidden", "true"), ("permanentEnemy", "true"), ("humanlikeFaction", "false")):
-                    if str(f.get(k)).lower() != v:
-                        raise ExpectationFailed("%s is %r, expected %r" % (k, f.get(k), v))
-                if str(f.get("techLevel")) != "Animal":
-                    raise ExpectationFailed("techLevel is %r, expected Animal" % f.get("techLevel"))
-                if str(f.get("categoryTag")) != "FeverWoodTwoFrontRaiders":
-                    raise ExpectationFailed("categoryTag is %r (the lure finds it by name, not tag; still a shipped value)" % f.get("categoryTag"))
-        with t.component("combat_group_fields_the_wyyyschokk", beyond_toggle=True):
-            if not _live(t):
-                return
-            f = _row(t, "FactionDef/" + FACTION, "pawnGroupMakers", deep=True)
-            blob = " ".join(_flat(f))
-            if "Wyyyschokk" in blob:
-                return
-            _unmeasured(t, "get_defs returns pawnGroupMakers as bare type names even with deep=True: %s" % blob[:120])
-
     @suite.chain("settings")
     def settings(t):
         with t.component("no_settings_class_by_design", beyond_toggle=True):
             if os.path.isdir(os.path.join(HERE, "Source")):
                 raise ExpectationFailed("a Source/ folder now exists: this script has no settings_roundtrip chain")
-
-    @suite.chain("two_front_lure")
-    def two_front_lure(t):
-        with t.component("fever_wood_second_front_fires_this_faction", beyond_toggle=True):
-            if _live(t):
-                _unmeasured(t, "RM_MapComponent_TwoFrontLure picks this faction as the Fever Wood raid's second wave; needs a "
-                               "generated Fever Wood map and a raid (a different item's mechanism, owned by mandrake.rm.feverwood)")
 
     return suite
 

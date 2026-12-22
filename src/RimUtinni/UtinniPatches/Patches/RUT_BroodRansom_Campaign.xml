@@ -12,7 +12,6 @@
     breaking the tank. The young walks for water; at a Fever Wood pool the deep sets down the
     doubled "greatest gift" (giftRolls 2). The Wildsteam lose goodwill (Mod Settings, default
     50, INVENTED). A freed tank is never regenerated on a later visit.
-  - The world's tally counts Sporefall's young (one) until it is freed.
   - Wildsteam traders (settlement and bulk caravans) stock a young-cask at a fixed chance
     (0.6, INVENTED) and sell it Expensive (x2).
   - The deep's lines on buying, selling and returning a young (campaign wording).
@@ -85,19 +84,6 @@
           </value>
         </li>
 
-        <!-- The tally counts Sporefall's one young until it is freed. -->
-        <li Class="PatchOperationAddModExtension">
-          <xpath>/Defs/FactionDef[defName="RUT_Jawa_WildsteamClan"]</xpath>
-          <value>
-            <li Class="RimMandrake.FeverWood.RM_DeepYoungKeeperExtension">
-              <youngPerSettlement>1</youngPerSettlement>
-              <onlySettlementNames>
-                <li>Sporefall</li>
-              </onlySettlementNames>
-            </li>
-          </value>
-        </li>
-
         <!-- Wildsteam traders sell young-casks, dear. Base_Outlander_Standard / Caravan_Outlander_BulkGoods
              are what RUT_Jawa_WildsteamClan inherits from OutlanderFactionBase (Core Factions_Misc.xml);
              onlyFactions keeps every other outlander from stocking one. -->
@@ -119,8 +105,8 @@
           <xpath>/Defs/ThingDef[defName="RM_SekkulaathYoungCask"]/comps</xpath>
           <value>
             <li Class="RimMandrake.FeverWood.RM_CompProperties_DeepYoungLines">
-              <boughtLine>You have bought a child of the deep in a barrel. Somewhere under the Fever Wood, something counts one more.</boughtLine>
-              <soldLine>You have sold a child of the deep on to the next pair of hands. The pools do not forgive a trade; they only keep count.</soldLine>
+              <boughtLine>You have bought a child of the deep in a barrel. Somewhere under the Fever Wood, something wants it back.</boughtLine>
+              <soldLine>You have sold a child of the deep on to the next pair of hands. The pools pay for a child brought home, never for a trade.</soldLine>
               <returnedLine>The deep has its child back. Whatever it thinks of the clan that carried it home, it pays its debts.</returnedLine>
             </li>
           </value>

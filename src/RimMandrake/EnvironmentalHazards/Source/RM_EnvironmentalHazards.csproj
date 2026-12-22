@@ -97,9 +97,6 @@
     <Compile Include="RM_CompUseEffect_RevealHazards.cs" />
     <Compile Include="RM_TenantEmergenceSpawner.cs" />
     <Compile Include="RM_CompGatherableCalmGated.cs" />
-    <Compile Include="RM_HaulPawnAndExit.cs" />
-    <Compile Include="RM_HaulVictimAIUtility.cs" />
-    <Compile Include="RM_JobDriver_StunVictim.cs" />
     <Compile Include="RM_CompResourceCondenser.cs" />
     <Compile Include="RM_IncidentWorker_WalkerSurfacing.cs" />
     <Compile Include="RM_LotteryTableDef.cs" />

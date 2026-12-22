@@ -47,10 +47,6 @@ namespace RimMandrake.FeverWood
 
         private CompRefuelable Fuel => parent.GetComp<CompRefuelable>();
 
-        /// <summary>FEVERWOOD_BROOD_RANSOM_1: counted in the world's tally of
-        /// the deep's young while true.</summary>
-        public bool Occupied => occupied;
-
         /// <summary>The occupant kind (resolved live so the Star Wars swap
         /// patch applies). With no tank to ask, reads the RM_SekkulaathTank
         /// def's own comp props.</summary>
@@ -308,11 +304,6 @@ namespace RimMandrake.FeverWood
                     ? "Occupant fed — producing while stock lasts."
                     : "Occupant unfed — containment risk rising.";
             }
-            string restless = RM_WorldComponent_DeepYoung.RestlessnessLine();
-            if (restless != null)
-            {
-                line = line == null ? restless : line + "\n" + restless;
-            }
             return line;
         }
 
@@ -436,10 +427,6 @@ namespace RimMandrake.FeverWood
             {
                 RM_WorldComponent_DeepYoung.Get?.Notify_DisplayTankFreed(settlement);
             }
-            else
-            {
-                RM_WorldComponent_DeepYoung.Get?.Recompute();
-            }
             string label = Props.freedLetterLabel ?? "The young is loose";
             string text = Props.freedLetterText
                 ?? ((breached ? "The tank is broken open" : "The tank is opened") + " and its young slides out, making for the water. "
@@ -469,7 +456,6 @@ namespace RimMandrake.FeverWood
                 Messages.Message("The tank is opened. The young slides out and makes for the water.",
                     young, MessageTypeDefOf.NeutralEvent);
             }
-            RM_WorldComponent_DeepYoung.Get?.Recompute();
         }
 
         public override void PostDestroy(DestroyMode mode, Map previousMap)
@@ -487,11 +473,9 @@ namespace RimMandrake.FeverWood
                     break;
                 case RM_TankKernel.DestroyRoute.Escape:
                     SpawnEscapee(previousMap, parent.Position, "destroyed", breachInjury: true);
-                    RM_WorldComponent_DeepYoung.Get?.Recompute();
                     break;
                 case RM_TankKernel.DestroyRoute.Release:
                     ReleaseOnDestroy(previousMap, parent.Position);
-                    RM_WorldComponent_DeepYoung.Get?.Recompute();
                     break;
             }
         }

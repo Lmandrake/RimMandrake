@@ -5,15 +5,11 @@ using Verse.AI;
 
 namespace RimMandrake.CreatureBehaviors
 {
-    // REACTION_MECHANISM_GENERALISE_1 step 3 support (FEVERWOOD_ANT_HIVE_DUNGEON_1).
-    // A reacting hive's residents must be AT HOME when the player arrives:
-    // before this, hive ants were spawned already Manhunter (nothing to
-    // notice — they came looking), and a calm wild animal drifts across the
-    // whole map on vanilla wander. This keeps a calm pawn near a home cell:
+    // A calm wild animal drifts across the whole map on vanilla wander. This keeps a calm pawn near a home cell:
     // every `checkIntervalTicks`, if it is idle-wandering farther than
     // `tetherRadius` from home, it walks back to a cell near home.
     //
-    // It never interrupts a mental state (a rally/hunt goes wherever it
+    // It never interrupts a mental state (a hunt goes wherever it
     // goes, and ScopedAggression's own disengage ends it), a downed or
     // sleeping pawn, or a non-wander job (eating, fleeing, fighting). Home is
     // the spawn cell unless a generator calls SetHome. Content-blind.
@@ -84,7 +80,7 @@ namespace RimMandrake.CreatureBehaviors
             if (pawn == null || pawn.Dead || pawn.Downed || pawn.InMentalState || !pawn.Awake()
                 || pawn.Faction != null || pawn.jobs == null)
             {
-                return; // tamed/recruited pawns are the player's, not the hive's
+                return; // tamed/recruited pawns are the player's, not the home's
             }
 
             if ((pawn.Position - home).LengthHorizontalSquared <= Props.tetherRadius * Props.tetherRadius)

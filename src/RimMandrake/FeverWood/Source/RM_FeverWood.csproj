@@ -51,7 +51,6 @@
     <Compile Include="..\..\_Shared\HarmonyResilience\PatchApplier.cs" Link="Shared\PatchApplier.cs" />
     <Compile Include="RM_BiomeWorker_FeverWood.cs" />
     <Compile Include="RM_FeverWoodMod.cs" />
-    <Compile Include="RM_HiveSealing.cs" />
     <Compile Include="RM_TentacleRole.cs" />
     <Compile Include="RM_CompProperties_TentacleLimb.cs" />
     <Compile Include="RM_CompTentacleLimb.cs" />
@@ -64,20 +63,9 @@
     <Compile Include="RM_CompCapturedSpecimen.cs" />
     <Compile Include="RM_CompProperties_EscapedCaptive.cs" />
     <Compile Include="RM_CompEscapedCaptive.cs" />
-    <Compile Include="RM_AntHiveBiomeExtension.cs" />
-    <Compile Include="RM_MapComponent_AntHive.cs" />
-    <Compile Include="RM_GenStep_AntHiveDungeon.cs" />
     <Compile Include="RM_CompProperties_SapSuckerRefusal.cs" />
     <Compile Include="RM_CompSapSuckerRefusal.cs" />
     <Compile Include="RM_Patch_SapSuckerMishandle.cs" />
-    <Compile Include="RM_TwoFrontLureDefOf.cs" />
-    <Compile Include="RM_CompProperties_LureStake.cs" />
-    <Compile Include="RM_CompLureStake.cs" />
-    <Compile Include="RM_MapComponent_TwoFrontLure.cs" />
-    <Compile Include="RM_Designator_StakeLure.cs" />
-    <Compile Include="RM_WorkGiver_StunForStaking.cs" />
-    <Compile Include="RM_WorkGiver_HaulToStake.cs" />
-    <Compile Include="RM_JobDriver_HaulToStake.cs" />
     <Compile Include="RM_SuppressionDefOf.cs" />
     <Compile Include="RM_Designator_FoulPool.cs" />
     <Compile Include="RM_WorkGiver_FoulPool.cs" />
@@ -89,8 +77,6 @@
     <Compile Include="Kernel\RM_BroodKernel.cs" />
     <Compile Include="Kernel\RM_TankKernel.cs" />
     <Compile Include="Kernel\RM_PoolKernel.cs" />
-    <Compile Include="Kernel\RM_HiveLayoutKernel.cs" />
-    <Compile Include="Kernel\RM_LureKernel.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
   </ItemGroup>

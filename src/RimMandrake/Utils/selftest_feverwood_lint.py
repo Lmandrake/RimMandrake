@@ -18,7 +18,7 @@ PLANTS = [
     ("gift weight negative", "Defs/Misc/RM_DeepGiftLoot.xml", "<weight>30</weight>", "<weight>-30</weight>", "feverwood-gift"),
     ("gift thing listed twice", "Defs/Misc/RM_DeepGiftLoot.xml", "<thing>AIPersonaCore</thing>", "<thing>ShipChunk</thing>", "listed twice"),
     ("gift names an undefined RM_ thing", "Defs/Misc/RM_DeepGiftLoot.xml", "<thing>ShipChunk</thing>", "<thing>RM_NoSuchRelic</thing>", "defined by no RimMandrake mod"),
-    ("foul job driver swapped", "Defs/JobDefs/RM_FoulPool.xml", "RM_JobDriver_FoulPool", "RM_JobDriver_HaulToStake", "feverwood-foul"),
+    ("foul job driver swapped", "Defs/JobDefs/RM_FoulPool.xml", "RM_JobDriver_FoulPool", "RM_JobDriver_NoSuch", "feverwood-foul"),
     ("trader stockChance of 3", "Patches/RM_FeverWood_YoungCaskTraders.xml", '<li Class="RimMandrake.FeverWood.RM_StockGenerator_DeepYoung" />', '<li Class="RimMandrake.FeverWood.RM_StockGenerator_DeepYoung"><stockChance>3</stockChance></li>', "feverwood-trader"),
     ("settings key differs from field", "Source/RM_FeverWoodMod.cs", 'Scribe_Values.Look(ref tentacleAmbientMtbHours, "tentacleAmbientMtbHours"', 'Scribe_Values.Look(ref tentacleAmbientMtbHours, "tentacleAmbientMtb"', "settings-scribed"),
     ("settings default differs from initialiser", "Source/RM_FeverWoodMod.cs", '"tentacleAmbientMtbHours", 6f)', '"tentacleAmbientMtbHours", 8f)', "settings-scribed"),

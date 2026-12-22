@@ -11,8 +11,7 @@ namespace RimMandrake.FeverWood
     /// designated pool cell, consumes up to
     /// RM_FeverWoodSettings.tentacleUraniumSuppressantAmountPerUse of it,
     /// and calls RM_MapComponent_TentacleWatch.
-    /// SuppressPoolWithRadioactiveMaterial. Toil shape cribbed from
-    /// RM_JobDriver_HaulToStake (goto/StartCarryThing/goto/finish), with
+    /// SuppressPoolWithRadioactiveMaterial. The toils: goto, carry, goto, finish, with
     /// the destination a bare cell instead of a Thing.</summary>
     public class RM_JobDriver_FoulPool : JobDriver
     {

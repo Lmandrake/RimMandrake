@@ -19,8 +19,7 @@ namespace RimMandrake.Webwork
 	/// flower-ring/mite-trail rows (owed to WEBWORK_WEB_STRUCTURES_1/
 	/// WEBWORK_MECHANICS_1, not required for the mechanic).
 	///
-	/// Placement is a plain rejection-sampling search, same idiom as
-	/// RM_GenStep_AntHiveDungeon.TryFindAnchor (FeverWood) rather than
+	/// Placement is a plain rejection-sampling search rather than
 	/// ScattererValidator machinery: prefers the map's richest fertility
 	/// ground first (§3a: "the richest ground on the map — the mother
 	/// irrigates it"), then falls back to any standable non-edge cell so the

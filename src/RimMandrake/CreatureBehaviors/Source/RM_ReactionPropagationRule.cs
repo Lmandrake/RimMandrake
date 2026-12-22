@@ -6,8 +6,7 @@ namespace RimMandrake.CreatureBehaviors
     // pluggable parts (design/RimMandrake/reaction_mechanism_spec.md): what an
     // event PROPAGATES to before its response runs. Wired straight into
     // RM_CompReactionSource so a real rule (same-kind-within-radius for the
-    // plant swarm, step 2; responder-converges-inward for the ant hive, step 3)
-    // slots in later without touching the comp.
+    // plant swarm, step 2) slots in later without touching the comp.
     //
     // Abstract class rather than an interface — same reason CompProperties is a
     // class in this engine: XML polymorphism via Class= needs a base type, and

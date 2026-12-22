@@ -257,16 +257,11 @@ Each of these can happen inside the visit. Each says what is on screen.
 9. **The ship is sinking.** *On screen:* one corner of the hull visibly lower than it was yesterday, and three
    hooded figures under it with a jack made of salvage, arguing. *Why it is funny:* the footings going in under the
    hull are the cargo.
-10. **Mopping up** (0.2.0). *On screen:* ants from one edge, spiders from the other, the crew behind a shut
-   ramp; then hooded figures walking the churned ground between two heaps of dead raiders, picking it clean.
-   The sheet's words: *"the two-front war's leavings: stand back, let them, mop up."* The owner's design for the
-   wait in between: one comes, *"there's tension, then maybe the other arrives too"*, so the crew ends up
-   *"hoping the second column shows up, which is a genuinely novel thing to want during a raid"*.
-11. **The gift from the bottom** (0.2.0). *On screen:* a young one tipped from its cask into black water, and
+10. **The gift from the bottom** (0.2.0). *On screen:* a young one tipped from its cask into black water, and
    within the hour something old and heavy set down at the margin. The built table can give a ship chunk, a
    sealed ancient crate, an archite capsule, a persona core or a **gravcore**. *Why it lands:* the monster pays
    its ransom in the one thing a gravship crew wants most.
-12. **Paying for fuel with bait** (0.2.0, campaign layer). *On screen:* a crew member counting gear the water laid out (a helmet, a rifle,
+11. **Paying for fuel with bait** (0.2.0, campaign layer). *On screen:* a crew member counting gear the water laid out (a helmet, a rifle,
    somebody's boots) into a trader's hands for drums of fuel. *Why it lands:* the monster fishes with scrap, and the
    Jawa have found a way to spend it.
 
@@ -287,21 +282,12 @@ learn the rules the Empire has not.
 - **The eye is no ally.** A crew that has killed the eye has also removed the pools' help against the Empire. That
   trade is real and the design keeps it.
 - *0.2.0 adds the floor.* Sink-mud catches by weight (*"heavy things sink"*), so armoured troopers bog down where
-  light, small Jawa cross. *"The floor is the wall."* And it adds the lure (next section).
+  light, small Jawa cross. *"The floor is the wall."*
 
 ## Who else attacks; who hates the Empire
 
-- **Two raiders, from opposite directions, who hate each other more than anyone:** the kurreth (a wild ant swarm,
-  never a faction) and the skreth (the free-tier face of the Webwork's spider brood; the campaign patches the canon
-  spider over it). Both are permanent enemies of everyone, each other and the Empire included. They arrive from
-  off the map; neither lives here.
-- **The lure (0.2.0).** *"Both enemies like helpless prey chained down and wounded."* Staking live bait spares the
-  crew and raises the chance a raid comes at all, and *"if only one comes, that's not so good... they might look
-  around."* They never arrive together: *"One comes, there's tension, then maybe the other arrives too."* Seen from
-  The bait has to be worth eating: since 2026-11-03 the built stake draws nothing for a rat or a chicken and
-  draws fully for a horse or a prisoner, and once a raid is drawn the bait cannot be untied. Seen from
-  the ship this is the crew's best trick against a strike team: the oldest rule here is *"when both come at once,
-  open the gates between them and stand back"*, and it does not say who the two have to be.
+- **No raider belongs to this biome.** The ant and spider raids and the live-bait lure were switched off by the user on
+  2026-12-22 (see Dropped). Whoever raids here is whoever would raid the crew anywhere.
 - **Nobody here fights *for* the crew.** The Wildsteam's treetop town of Sporefall is campaign lore, placed by the
   campaign layer and not by this biome; they are friendly at home and the sources do not say they fight the Empire.
   `UNSETTLED`, and not this document's to invent.
@@ -413,8 +399,8 @@ Every feature is in one bucket. "Built" is the 2026-11-17 census, not a pass.
 the landing, raises a standing limb, sets its victims' gear out as bait, seizes whoever comes near with a rescue
 clock, and is driven off by withdrawing, severing or the eye's death. *Why a normal stop is sure to see it:* the
 landing itself is heard below, so the hush and a standing limb at the nearest pool come on arrival, and every
-harvest stands inside some pool's reach. *Runner-up:* the reactive ant hive (the cleanse's runner-up), a separate
-expedition.
+harvest stands inside some pool's reach. The cleanse's runner-up, the reactive ant hive, was switched off by the user on
+2026-12-22.
 
 **0.1.0, the stop**
 - The land: solid mineable trunks that cannot fall; static living-wood routes and bough-soil; marsh that refuses
@@ -452,7 +438,6 @@ see); each line goes back by one move:*
 *Already here before that answer:*
 - Sink-mud that catches by weight and never harms by itself, and the too-even green skin that hides it (*"firm
   ground — which is the lie"*). (unbuilt)
-- The lure: live bait worth eating, staggered raiders, the two fronts, and what they leave. (built)
 - The oil boil. (built; owner's card of 2026-10-02)
 - Fuel on sale at Sporefall. (unbuilt; campaign layer)
 - The mirror list: a dated note of which pools *"moved lately"*, bought from Sporefall's traders, stale by the
@@ -463,8 +448,7 @@ see); each line goes back by one move:*
 - The ollareth, which *"screams, and the crown comes"*: its alarm, once what answers it is defined.
 - The thieving bird (the skellick: *"This creature is a thief."*), where the Property mod is loaded.
 - Summoning the eye on purpose with noise or an offering, so a prepared crew can pick its moment.
-- Broken ant hives at the mirrors (*"the ants tried the water, and it took them"*) as day-one evidence and loot;
-  the indicator spike (corvath, *"a grave marker"*) standing at pools that have fed, placed when the map is made.
+- The indicator spike (corvath, *"a grave marker"*) standing at pools that have fed, placed when the map is made.
 - The Fever Wood's wreck field and the acoustic sounder's readings here.
 - The crown's only safe water, the cistrel cup, once the thirst service it needs is in the build.
 - The fever: a fungal sickness from the wood's own spore load, which a crew catches within days and which the
@@ -479,14 +463,16 @@ see); each line goes back by one move:*
   young one can only ever be tamed by letting it out *"on a map without such pools"*, where it *"will escape and
   simply wander wild"*; near pools it *"plops down into them and installs itself as a new tentacled horror"*.
   Only a crew that carries the tank to another stop can do that. *"It remembers the tank..."*
-- The reactive ant-hive dungeon, its farm, guards and sealing corridors. (*"You decide how deep to go, and then
-  you decide too late."*)
 - Borers that extend their galleries through a trunk someone lives in; trunks that regrow and crush; sealant.
 - Routes that slowly move; plennith that makes the crown's soil; corvath that appears only after a feeding.
 - Ranching the four sap-drinkers; nests worth raiding; the doomed-herd incident.
 - The mirror-break incident; a bespoke arrival letter; the grolth's acid trail.
 
 **Dropped (already cut or declined by the owner; listed so nobody revives them by accident)**
+- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the whole ant hive
+  dungeon with its guards, bug farm and alarm; the resin doors; broken ant hives by the pools; ants against spiders,
+  with the live-bait stake and its two raid fronts; the world's anger over captive young. A young returned to a pool
+  still earns its gift.
 - The Mooring (a tentacle that holds a hull edge, the section torn off at launch), the rented trunk-top landing pad
   at Sporefall and the steel saddle across two trunks: passed over on his card of 2026-10-02; they stay down by his
   answer of 2026-11-19, and he can bring them back by name.
@@ -497,7 +483,6 @@ see); each line goes back by one move:*
 - A Fever Wood heat kind (the one-sun ruling of 2026-10-19 replaced the "ambient" reading of 2026-10-02).
 - The lommerel, thavrik, nemmel, gorrameth and the arch-throwing tree (cut from this roster 2026-10-08, *"no longer
   needed"*).
-- A lure that takes any animal at all (closed 2026-11-03: poor bait draws nothing).
 
 **Outside the biome's versions**
 - The whole animal rising. It is the campaign's, spent once, in the crater event

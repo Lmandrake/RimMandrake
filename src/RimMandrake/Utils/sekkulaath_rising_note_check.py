@@ -22,8 +22,8 @@ CLOSED = {"Vhelloth": 12631, "Fevrakesh": 18373, "Octopus Silted Creek": 12630,
           "Elephant Sealshoulder Standing Channel": 3468, "Minonlanen Town": 11922}
 REGION = "Fever Wood"
 EXISTING = ["WarLabCraterMutation", "GameComponent_WarLabCrater", "RM_ChillCrater", "RM_WorldComponent_DeepYoung",
-            "Notify_DisplayTankFreed", "DisplayTankFreed", "RM_GenStep_DisplayTank", "BoldnessMultiplier",
-            "RestlessnessLine", "RM_TenantEmergenceSpawner", "RM_MapComponent_TentacleWatch",
+            "Notify_DisplayTankFreed", "DisplayTankFreed", "RM_GenStep_DisplayTank",
+            "RM_TenantEmergenceSpawner", "RM_MapComponent_TentacleWatch",
             "RM_MapComponent_TheTenant", "RM_FeverWoodMirrorPool", "RM_FeverWoodSettings", "EmpireLadder",
             "RuthlessPursuingMechanoids", "RM_FeverWood", "warLabCraterEnabled"]
 NEW = {"RUT_SekkulaathRising", "IncidentWorker_SekkulaathRising", "SekkulaathRisingExtension", "RM_SunkenGround",

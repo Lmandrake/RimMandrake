@@ -44,14 +44,6 @@
               </thingDefs>
             </li>
             <li>
-              <label>kurreth tunnels</label>
-              <reading>Packed, resin-hard plugs in the ground, and empty runs between them.</reading>
-              <color>(0.95, 0.75, 0.4)</color>
-              <thingDefs>
-                <li>RM_KurrethResinPlug</li>
-              </thingDefs>
-            </li>
-            <li>
               <label>overgrown wreck</label>
               <reading>Metal under the roots, wrapped tight and ringing dull.</reading>
               <color>(0.8, 0.8, 0.85)</color>

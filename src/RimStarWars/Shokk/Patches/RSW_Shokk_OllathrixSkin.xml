@@ -35,8 +35,7 @@
   spit, loom-bound and sun-scald mechanisms inline in mandrake.rm.webwork
   (RM_Ollathrix.xml), and this mod's own former RSW_Shokk_Wyyyschokk.xml
   (the patch that put them on the third-party donor) is retired. This file
-  is now the WHOLE of this mod's mechanical content besides
-  RSW_Shokk_FeraliskBrood.xml (a different item's content, untouched).
+  is now the WHOLE of this mod's content.
 
   RM_Ollathrix is THE wyyyschokk (owner ruling 2026-10-03,
   WYYYSCHOKK_IDENTITY_COLLISION_1); no second wyyyschokk def exists.

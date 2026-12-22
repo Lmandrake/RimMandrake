@@ -12,15 +12,14 @@ wraps the whole launch).
 
 What the mod is for (every line sourced; see the walk):
   * `RM_FeverWood`, a hand-placed (generatesNaturally=false) swamp BiomeDef: vanilla + 8 invented fauna rows
-    and 19 invented flora rows inline, five hazard/hive modExtensions, its own BiomeWorker.
+    and 19 invented flora rows inline, the hazard modExtensions, its own BiomeWorker.
   * the Sekkulaath (dianoga) tentacle bestiary: six limb buildings with a drive-off ladder (retreat / sever),
     a porter that deposits loot, a lash that strikes, and the uranium free-tier pool suppression
     (designator + work giver + RM_FoulPool job + RM_RadioactiveSuppressant + its machining recipe).
   * the Sekkulaath prison tank: feeds on meat, can breach on damage and release the juvenile.
-  * the two-front lure: a stake that takes a downed bait pawn, then draws a staggered raid.
   * the sap-sucker guild whose refusal is a deterministic, cooldown-gated hediff, plus the Harmony hook that
     runs it on a failed tame.
-  * bough-soil (fertile crown terrain), the procedural ant-hive genstep and the birds.
+  * bough-soil (fertile crown terrain) and the birds.
 
 Derived from the mod's own `Defs/*.xml` and `Source/RM_FeverWoodMod.cs` at import (never a hand list): the def
 groups, the biome roster, the settings fields and their shipped defaults, the numbers each mechanic's check is
@@ -28,7 +27,7 @@ sized from. Pinned floors (FLOORS) stop a parse failure from reading as "nothing
 
 NOT measurable with the existing bridge tools (named in the walk, never faked here):
   * everything that needs a REAL Fever Wood map (registered pool water: ambient limb spawns, the Great
-    Emergence, the sentinel's chorus hush, the snare's rescue window, the ant-hive genstep, GetScore): no
+    Emergence, the sentinel's chorus hush, the snare's rescue window, GetScore): no
     quicktest map carries the biome and there is no tool that makes one (worldgen is out by design);
   * statistical mechanics (tank production MTB, neglect escape MTB): no Boolean check (debug_process.md s4);
   * the porter's "angered forever" flag and the pool cooldown clock (private MapComponent state).
@@ -43,7 +42,6 @@ stack-size key on list_things rows. A component that cannot read a shape it need
 (`_unmeasured`), never PASS.
 """
 import contextlib
-import csv
 import json
 import math
 import os
@@ -68,7 +66,6 @@ PAD = 29                    # the fixture pad: PAD x PAD cells around the chain'
 PAD_OFFSET = 45             # the pad sits this far from the map centre, clear of the start colonists
 SUPPRESSED_PHRASE = "clouds and stills"          # RM_MapComponent_TentacleWatch.SuppressPoolWithRadioactiveMaterial
 CAPTIVITY_MEMORY = "RM_CaptivityMemory"
-LURE_STAKED = "RM_LureStaked"
 
 # ----------------------------------------------------------------------- source parse (import time)
 
@@ -119,20 +116,20 @@ def _defs_in(subdir):
     return rows
 
 
-_SUBDIRS = ("BiomeDefs", "DesignationDefs", "FactionDefs", "HediffDefs", "IncidentDefs", "JobDefs",
+_SUBDIRS = ("BiomeDefs", "DesignationDefs", "HediffDefs", "IncidentDefs", "JobDefs",
             "MapGeneration", "TerrainDefs", "ThingDefs_Buildings", "ThingDefs_Items", "ThingDefs_Plants",
             "ThingDefs_Races", "WorkGiverDefs")
 _BY_DIR = dict((d, _defs_in(d)) for d in _SUBDIRS)
 
 # (group, directory, DefType, names, floor). The floor is the count at authoring (2026-10-01): a shrink must
 # be a deliberate edit of this script, never a silent pass.
-_FLOORS = {("BiomeDefs", "BiomeDef"): 1, ("DesignationDefs", "DesignationDef"): 2,
-           ("FactionDefs", "FactionDef"): 1, ("HediffDefs", "HediffDef"): 4, ("IncidentDefs", "IncidentDef"): 1,
-           ("JobDefs", "JobDef"): 3, ("MapGeneration", "GenStepDef"): 3, ("TerrainDefs", "TerrainDef"): 4,
+_FLOORS = {("BiomeDefs", "BiomeDef"): 1, ("DesignationDefs", "DesignationDef"): 1,
+           ("HediffDefs", "HediffDef"): 3, ("IncidentDefs", "IncidentDef"): 1,
+           ("JobDefs", "JobDef"): 1, ("MapGeneration", "GenStepDef"): 3, ("TerrainDefs", "TerrainDef"): 4,
            ("ThingDefs_Buildings", "ThingDef"): 10, ("ThingDefs_Items", "ThingDef"): 11,
            ("ThingDefs_Items", "RecipeDef"): 1, ("ThingDefs_Plants", "ThingDef"): 22,
            ("ThingDefs_Races", "ThingDef"): 11, ("ThingDefs_Races", "PawnKindDef"): 11,
-           ("WorkGiverDefs", "WorkGiverDef"): 3}
+           ("WorkGiverDefs", "WorkGiverDef"): 1}
 GROUPS = []
 for _d in _SUBDIRS:
     for _t in sorted(set(t for t, _, _ in _BY_DIR[_d])):
@@ -276,13 +273,10 @@ for _fn in sorted(os.listdir(_PATCH_DIR)) if os.path.isdir(_PATCH_DIR) else []:
             GENSTEPS_REGISTERED.append((_li, _tgt.group(1) if _tgt else None))
 
 # ---- by-name lookups the C# does with a silent-fail: a renamed def makes the mechanic do nothing, quietly
-BY_NAME = [("HediffDef", "RM_CaptivityMemory"), ("HediffDef", "RM_LureStaked"),
+BY_NAME = [("HediffDef", "RM_CaptivityMemory"),
            ("ThingDef", "RM_Sekkulaath_Bloom"), ("PawnKindDef", "RM_Sekkulaath_Juvenile"),
-           ("FactionDef", "RM_FactionDef_KurrethSwarm"), ("PawnKindDef", "RM_Kurreth"),
-           ("PawnKindDef", "RM_KurrethQueen"), ("PawnKindDef", "RM_Bostrach"), ("JobDef", "RM_FoulPool"), ("JobDef", "RM_StunForStaking"),
-           ("JobDef", "RM_HaulToStake"), ("DesignationDef", "RM_Designation_FoulPool"),
-           ("DesignationDef", "RM_Designation_StakeLure"), ("ThingDef", "RM_RadioactiveSuppressant"),
-           ("ThingDef", "RM_LureStake"), ("ThingDef", "RM_SeveredTentacleFlesh"),
+           ("JobDef", "RM_FoulPool"), ("DesignationDef", "RM_Designation_FoulPool"),
+           ("ThingDef", "RM_RadioactiveSuppressant"), ("ThingDef", "RM_SeveredTentacleFlesh"),
            # FEVERWOOD_BROOD_RANSOM_1 (RM_BroodRansom.cs looks these up by name)
            ("ThingDef", "RM_SekkulaathYoungCask"), ("ThingDef", "RM_SekkulaathTank"),
            ("LetterDef", "RM_DeepGiftLetter"), ("TerrainDef", "RM_FeverWoodMirrorPool")]
@@ -609,8 +603,8 @@ def hidden_faction_findings(roots):
 @suite.chain("log_clean")
 def log_clean(t):
     """The whole load, one read: no config error, unresolved cross-reference, missing type or exception
-    naming this mod's content. Guards the 2026-09-30 load defects (FactionDef ConfigErrors on the two raider
-    factions, bad field names, invalid PlantPurpose, a wrong class name that crashed the full-list load, a
+    naming this mod's content. Guards the 2026-09-30 load defects (FactionDef ConfigErrors,
+    bad field names, invalid PlantPurpose, a wrong class name that crashed the full-list load, a
     CompRottable tickerType)."""
     with _comp(t, "player_log_names_no_feverwood_error", independent=True):
         if _live(t):
@@ -624,7 +618,7 @@ def log_clean(t):
             if "Bridge token" not in text and "RimBridge" not in text:
                 _unmeasured(t, "Player.log (%d lines) does not look like a bridged live session" % len(lines))
             names = re.compile("|".join(re.escape(n) for n in sorted(ALL_DEFNAMES | set(
-                ["FeverWood", BIOME, "RM_AntHiveBiomeExtension", "RM_BiomeWorker_FeverWood"] + EXT_CLASSES))))
+                ["FeverWood", BIOME, "RM_BiomeWorker_FeverWood"] + EXT_CLASSES))))
             bad_kind = ("Config error", "Could not resolve cross-reference", "Could not find type named",
                         "Exception", "rror in")
             hits = [ln.strip() for ln in lines if names.search(ln) and any(k in ln for k in bad_kind)]
@@ -644,8 +638,7 @@ def source_guards(t):
     from this mod's own XML; needs no bridge, so it also runs offline."""
     with _comp(t, "hidden_raider_factions_have_a_name_source", independent=True):
         # FactionGenerator.NewGeneratedFaction -> NameGenerator.GenerateName NREs on a FactionDef with neither a
-        # factionNameMaker nor a fixedName. The lure creates its hidden factions lazily, so the first raid threw in the
-        # real game (found live by ProofRaid, load 14 -- 'NullReferenceException' hid for two loads behind the proof).
+        # factionNameMaker nor a fixedName: a hidden faction created lazily throws at its first raid in the real game.
         # Every hidden FactionDef we ship, not only ours: this mod's own tree plus (when it sits in the repo layout) all of src/.
         roots = [_HERE]
         src_root = os.path.abspath(os.path.join(_HERE, "..", ".."))
@@ -653,10 +646,8 @@ def source_guards(t):
         if in_repo:
             roots = [src_root]
         found, bad = hidden_faction_findings(roots)
-        if in_repo and found < 5:
-            _fail("sanity probe: only %d hidden FactionDefs found under src/ (expected the 5 shipped): parse failure" % found)
-        if t.session is not None and not os.path.isfile(os.path.join(_HERE, "Defs", "FactionDefs", "RM_FactionDef_KurrethSwarm.xml")):
-            _fail("Defs/FactionDefs/RM_FactionDef_KurrethSwarm.xml missing")
+        if in_repo and found < 3:
+            _fail("sanity probe: only %d hidden FactionDefs found under src/ (expected the 3 shipped): parse failure" % found)
         if bad:
             _fail("hidden FactionDef with no fixedName/factionNameMaker (the lazily created faction NREs in NameGenerator): %s" % bad)
 
@@ -807,7 +798,7 @@ def defs_resolve(t):
 
     with _comp(t, "defs_named_in_code_exist", independent=True):
         # the C# looks these up by name with a silent-fail (DefOf fields, GetNamedSilentFail): a renamed def
-        # makes the mechanic do nothing and say nothing (RM_CompLureStake, RM_CompCapturedSpecimen, ...)
+        # makes the mechanic do nothing and say nothing (RM_CompCapturedSpecimen, ...)
         rows, missing = _get_defs(t, ["%s/%s" % bn for bn in BY_NAME])
         if _live(t) and missing:
             _fail("the code looks these defs up by name and they do not exist: %s" % missing)
@@ -877,14 +868,14 @@ def biome_roster(t):
             if f.get("RM_Chellow") != "spawning" or f.get("RM_NoSuchCreatureControl") != "absent":
                 _fail("biome_probe's find states are not trustworthy: %r" % f)
 
-    with _comp(t, "hazard_and_hive_extensions_present", independent=True):
-        # the biome carries 5 modExtensions: the three EnvironmentalHazards ones, the ground-refusal marsh, and
-        # this mod's ant hive. A stale hazards dll once discarded a whole BiomeDef over one unknown class.
+    with _comp(t, "hazard_extensions_present", independent=True):
+        # the biome's modExtensions: the hazard ones, the ground refusal and the arrival letter.
+        # A stale hazards dll once discarded a whole BiomeDef over one unknown class.
         rows, missing = _get_defs(t, ["BiomeDef/%s" % BIOME], fields="modExtensions", deep=True)
         if _live(t):
             _need_parse(t)
-            if len(EXT_CLASSES) < 5:
-                _fail("source parse found %d modExtensions, expected 5: %s" % (len(EXT_CLASSES), EXT_CLASSES))
+            if len(EXT_CLASSES) < 6:
+                _fail("source parse found %d modExtensions, expected 6: %s" % (len(EXT_CLASSES), EXT_CLASSES))
             if missing or not rows:
                 _fail("BiomeDef %s not resolvable: %r" % (BIOME, missing))
             ext = _fields_of(rows, BIOME).get("modExtensions")
@@ -932,8 +923,8 @@ def registrations(t):
     with _comp(t, "gensteps_registered_on_their_map_generator", independent=True):
         if _live(t):
             _need_parse(t)
-            if len(GENSTEPS_REGISTERED) < 3:
-                _fail("source parse found %d genstep registrations, expected 3: %s" % (len(GENSTEPS_REGISTERED), GENSTEPS_REGISTERED))
+            if len(GENSTEPS_REGISTERED) < 2:
+                _fail("source parse found %d genstep registrations, expected 2: %s" % (len(GENSTEPS_REGISTERED), GENSTEPS_REGISTERED))
         targets = sorted(set(m for _, m in GENSTEPS_REGISTERED if m))
         got = {}
         for mg in targets:
@@ -965,7 +956,7 @@ def registrations(t):
             if "hunt" not in text:
                 _unmeasured(t, "the vanilla Hunt designator is not in the Orders listing, so the listing "
                                "is not trustworthy: %s" % text[:300])
-            lacking = [n for n in ("foul pool", "stake as lure") if n not in text]
+            lacking = [n for n in ("foul pool",) if n not in text]
             if lacking:
                 _fail("Orders lacks %s (the specialDesignatorClasses patch matched nothing)" % lacking)
 
@@ -1338,49 +1329,6 @@ def tank(t):
         _teardown(t)
 
 
-@suite.chain("brood_ransom")
-def brood_ransom(t):
-    """FEVERWOOD_BROOD_RANSOM_1, the parts readable without a Fever Wood pool: a young-cask on a player map
-    reads the deep's restlessness (the world tally line) while the brood ransom is on, and says nothing with it
-    off. UNCOVERED here, owed a JawaBench [Tool] read: the tally count itself (2 tanks + 1 cask = 3, then 2
-    after a release reaches a pool), RM_MapComponent_TentacleWatch.EffectiveEmergenceChancePerCheck at tally 0
-    vs past the first threshold, and the gift (one RM_DeepGiftLoot thing within 6 cells + RM_DeepGiftLetter
-    within 2,500 ticks of a released young entering a Fever Wood pool; none for other water or an escapee)."""
-    _enter(t)
-    try:
-        with _comp(t, "site_ready_brood"):
-            _reset_pad(t)
-
-        with _comp(t, "a_young_cask_reads_the_deeps_restlessness", independent=True, toggle="broodRansomEnabled"):
-            x, z = t.anchor
-            t.bridge_call("jawa/destroy_batch", rects=_pad_rect(t), categories="All")
-            _spawn_stack(t, "RM_SekkulaathYoungCask", x, z, 1)
-            found = _things(t, "RM_SekkulaathYoungCask", "%d,%d,4,4" % (x, z)) if _live(t) else []
-            if _live(t):
-                if len(found) != 1:
-                    _fail("expected one RM_SekkulaathYoungCask after spawn, found %d" % len(found))
-                r = t.bridge_call("jawa/inspect_string", thingIds=found[0].get("id"))
-                text = " | ".join(_flat(_ok(r, "inspect_string")))
-                if "Young of the deep held in the world" not in text:
-                    _fail("the young-cask does not read the world tally with the brood ransom on: %s" % text[:200])
-
-        with _comp(t, "with_the_brood_toggle_off_the_cask_says_nothing", independent=True, toggle="broodRansomEnabled"):
-            x, z = t.anchor
-            t.bridge_call("jawa/destroy_batch", rects=_pad_rect(t), categories="All")
-            _spawn_stack(t, "RM_SekkulaathYoungCask", x, z, 1)
-            with _settings(t, broodRansomEnabled=False):
-                if _live(t):
-                    found = _things(t, "RM_SekkulaathYoungCask", "%d,%d,4,4" % (x, z))
-                    if len(found) != 1:
-                        _fail("expected one RM_SekkulaathYoungCask after spawn, found %d" % len(found))
-                    r = t.bridge_call("jawa/inspect_string", thingIds=found[0].get("id"))
-                    text = " | ".join(_flat(_ok(r, "inspect_string")))
-                    if "Young of the deep" in text:
-                        _fail("with broodRansomEnabled=false the cask still reads the tally (the toggle gates nothing)")
-    finally:
-        _teardown(t)
-
-
 # ------------------------------------------------------------------------- uranium suppression
 
 @suite.chain("foul_pool")
@@ -1520,78 +1468,6 @@ for _kind, _hd, _sev, _cd in SAP_KINDS:
     suite.chain("sap_%s" % _kind)(_sap_chain(_kind, _hd, _sev, _cd))
 
 
-# ------------------------------------------------------------------------- the two-front lure
-
-@suite.chain("lure_stake")
-def lure_stake(t):
-    """The lure stake: empty it reads 'No bait staked.'; a handler hauling a DOWNED pawn to it (RM_HaulToStake)
-    chains the bait (RM_LureStaked), the stake reads 'Baited with ...', and destroying the stake frees the
-    bait (the hediff goes)."""
-    _enter(t)
-    box = {}
-    try:
-        with _comp(t, "site_ready_stake"):
-            _reset_pad(t)
-            x, z = t.anchor
-            box["stake"] = _spawn_building(t, "RM_LureStake", x, z)
-            box["handler"] = _spawn(t, "Colonist", x + 8, z, "player")
-            box["bait"] = _spawn(t, "Colonist", x + 5, z + 5, "none")
-            if _live(t):
-                t.bridge_call("jawa/pawn_need", pawn=box["handler"], action="need", need="Food", level=1.0)
-                t.bridge_call("jawa/pawn_need", pawn=box["handler"], action="need", need="Rest", level=1.0)
-                t.bridge_call("jawa/set_draft", pawnId=box["handler"], drafted=False)
-                _need_parse(t)
-
-        with _comp(t, "an_empty_stake_reads_no_bait", independent=True):
-            r = t.bridge_call("jawa/inspect_string", thingIds=box["stake"])
-            if _live(t):
-                text = " | ".join(_flat(_ok(r, "inspect_string")))
-                if "bait" not in text.lower():
-                    _unmeasured(t, "inspect_string carries no bait sentence for the stake: %s" % text[:200])
-                if "No bait staked" not in text:
-                    _fail("an empty stake does not read 'No bait staked.': %s" % text[:200])
-
-        with _comp(t, "haul_to_stake_chains_the_downed_bait"):
-            r = t.bridge_call("jawa/pawn_force_incapacitate", pawn=box["bait"], action="downed", allowBleedingWounds=False)
-            if _live(t) and not _ok(r, "pawn_force_incapacitate").get("downedAfter"):
-                _unmeasured(t, "could not down the bait pawn: %s" % str(r)[:200])
-            r = t.bridge_call("jawa/ordered_job", pawnId=box["handler"], jobDef="RM_HaulToStake",
-                              targetAId=box["bait"], targetBId=box["stake"], waitTicks=60, timeoutSeconds=25)
-            if _live(t) and not (bool((r or {}).get("accepted")) and bool((r or {}).get("nowRunningRequested"))):
-                _fail("jawa/ordered_job RM_HaulToStake was not accepted and running: %r" % r)
-
-            def staked():
-                blob = _blob(t, box["bait"], _pad_rect(t))
-                return blob is not None and LURE_STAKED in blob
-            _wait_until(t, staked, 2400, chunk=200)
-            if _live(t):
-                blob = _blob(t, box["bait"], _pad_rect(t))
-                if blob is None:
-                    _unmeasured(t, "the bait left the pad")
-                if LURE_STAKED not in blob:
-                    _fail("the bait was hauled for 2400 ticks and never gained %s" % LURE_STAKED)
-
-        with _comp(t, "a_baited_stake_reads_baited", independent=True):
-            r = t.bridge_call("jawa/inspect_string", thingIds=box["stake"])
-            if _live(t):
-                text = " | ".join(_flat(_ok(r, "inspect_string")))
-                if "Baited with" not in text:
-                    _fail("a stake holding live bait does not read 'Baited with ...': %s" % text[:200])
-
-        with _comp(t, "destroying_the_stake_frees_the_bait", independent=True):
-            t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % t.anchor, categories="All")
-            if _live(t):
-                if _alive(t, box["stake"], _pad_rect(t), "RM_LureStake"):
-                    _unmeasured(t, "could not remove the stake with destroy_batch")
-                blob = _blob(t, box["bait"], _pad_rect(t))
-                if blob is None:
-                    _unmeasured(t, "the bait left the pad")
-                if LURE_STAKED in blob:
-                    _fail("the stake is gone and the bait still carries %s (it would stay immobile forever)" % LURE_STAKED)
-    finally:
-        _teardown(t)
-
-
 @suite.chain("flora_harvest")
 def flora_harvest(t):
     """The four flora that name one of this mod's own harvest items (ossagrel sap, potter's clay, seep oil,
@@ -1633,258 +1509,6 @@ def flora_harvest(t):
                 missing = [(p, prod) for p, prod, _ in FLORA_PRODUCTS if not _things(t, prod, _pad_rect(t))]
                 if missing:
                     _fail("harvest yielded nothing for %s (harvestedThingDef is wired; the yield never arrived)" % missing)
-    finally:
-        _teardown(t)
-
-
-# ----------------------------------------------------------------------- the raid (slowest, runs last)
-
-@suite.chain("lure_raid")
-def lure_raid(t):
-    """The staked bait draws a raid of the hidden Kurreth swarm: with twoFrontLureEnabled OFF no swarm pawn
-    appears over the whole window; with it ON (raid MTB forced to the floor, ~1.2 h) one does. A statistical
-    mechanic made near-certain by a long window (about 6 hourly rolls at ~0.56 each: a ~0.7% false-RED chance,
-    named in the walk) -- the OFF arm runs FIRST so the later raid cannot contaminate it."""
-    _enter(t)
-    box = {}
-    window = 15000
-    swarm = "RM_FactionDef_KurrethSwarm"
-
-    def arm(t):
-        x, z = t.anchor
-        t.bridge_call("jawa/destroy_batch", rects=_pad_rect(t), categories="All")
-        _remove_pawns_in(t.bridge_call, _pad_rect(t))
-        stake = _spawn_building(t, "RM_LureStake", x, z)
-        bait = _spawn(t, "Colonist", x + 5, z + 5, "none")
-        handler = _spawn(t, "Colonist", x + 8, z, "player")
-        t.bridge_call("jawa/pawn_need", pawn=handler, action="need", need="Food", level=1.0)
-        t.bridge_call("jawa/pawn_need", pawn=handler, action="need", need="Rest", level=1.0)
-        t.bridge_call("jawa/pawn_force_incapacitate", pawn=bait, action="downed", allowBleedingWounds=False)
-        t.bridge_call("jawa/ordered_job", pawnId=handler, jobDef="RM_HaulToStake", targetAId=bait,
-                      targetBId=stake, waitTicks=60, timeoutSeconds=25)
-
-        def staked():
-            blob = _blob(t, bait, _pad_rect(t))
-            return blob is not None and LURE_STAKED in blob
-        _wait_until(t, staked, 2400, chunk=200)
-        if _live(t) and not staked():
-            _unmeasured(t, "could not stake a bait for the raid arm")
-
-    def swarm_pawns(t):
-        r = t.bridge_call("jawa/list_pawns", faction=swarm, limit=200)
-        if not _live(t):
-            return []
-        return list(_ok(r, "list_pawns(%s)" % swarm).get("pawns") or [])
-
-    try:
-        with _comp(t, "site_ready_raid"):
-            _reset_pad(t)
-            if _live(t):
-                _need_parse(t)
-                if swarm_pawns(t):
-                    _unmeasured(t, "precondition: %d %s pawn(s) already on the map" % (len(swarm_pawns(t)), swarm))
-
-        with _comp(t, "with_the_lure_toggle_off_no_raid_comes", independent=True, toggle="twoFrontLureEnabled"):
-            with _settings(t, twoFrontLureEnabled=False, twoFrontLureRaidMtbHours=1):
-                arm(t)
-                t.wait_ticks(window)
-                if _live(t) and swarm_pawns(t):
-                    _fail("twoFrontLureEnabled=false and a swarm raid still came (%d pawns)" % len(swarm_pawns(t)))
-
-        with _comp(t, "a_staked_lure_draws_the_swarm", independent=True, toggle="twoFrontLureEnabled"):
-            with _settings(t, twoFrontLureEnabled=True, twoFrontLureRaidMtbHours=1, twoFrontLureSecondWaveChance=0):
-                # LIVE 2026-10-06: the swarm this component waits for read as hostile_pawns SURPRISE on arrival and
-                # ended the component UNMEASURED. Its arrival is the subject, so it is declared.
-                t.expect("hostile", lambda p: p.get("faction") == swarm)
-                arm(t)
-                _wait_until(t, lambda: bool(swarm_pawns(t)), window, chunk=1000)
-                if _live(t):
-                    got = swarm_pawns(t)
-                    _note(t, "swarm pawns", [(p.get("kindDef"), p.get("faction")) for p in got[:6]])
-                    if not got:
-                        _fail("no %s pawn appeared in %d ticks with live bait staked and the raid MTB at its floor "
-                              "(a ~0.7%% chance it is just unlucky: rerun once before believing it)" % (swarm, window))
-    finally:
-        if t.session is not None:
-            try:
-                for p in (t.session.call("jawa/list_pawns", faction=swarm, limit=200) or {}).get("pawns") or []:
-                    t.session.call("jawa/damage", damageDef="Bullet", amount=9999.0, thingId=p.get("id"),
-                                   armorPenetration=1.0, allowColonists=False)
-            except Exception as ex:
-                print("[fw] raid teardown failed: %s" % ex, file=sys.stderr, flush=True)
-        _teardown(t)
-
-
-# ------------------------------------------------------------------------- hive rally
-
-CB_SETTINGS = "RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings"
-HIVE_RALLY = "RM_HiveRally"
-
-
-def _census(t, ids):
-    r = t.bridge_call("jawa/pawn_census", ids=",".join(i for i in ids if i))
-    if not _live(t):
-        return {}
-    return {p.get("id"): p for p in (_ok(r, "pawn_census").get("pawns") or [])}
-
-
-@suite.chain("hive_rally")
-def hive_rally(t):
-    """REACTION_MECHANISM_GENERALISE_1 step 3: three wild kurreth in a line 6 cells apart (one hop each, the
-    hop reach is 9) and a colonist 4 cells from the first, in its sight. The first notices, rings, and the
-    alarm hops down the line: all three end in RM_HiveRally aimed at that colonist, and the alarm message is
-    posted. With CreatureBehaviors' reactionDetectionEnabled OFF the same layout rallies nobody. Asleep
-    sentries notice nothing BY DESIGN, so an all-asleep line reads UNMEASURED, never FAIL."""
-    _enter(t)
-
-    def layout(t):
-        _reset_pad(t)
-        x, z = t.anchor
-        ants = [_spawn(t, "RM_Kurreth", x + dx, z, "none") for dx in (0, 6, 12)]
-        col = _spawn(t, "Colonist", x - 4, z, "player")
-        return ants, col
-
-    try:
-        with _comp(t, "a_seen_intruder_rallies_the_whole_line"):
-            ants, col = layout(t)
-            t.wait_ticks(400)
-            if _live(t):
-                rows = _census(t, ants)
-                states = [((rows.get(a) or {}).get("mentalState") or {}) for a in ants]
-                _note(t, "hive states", states)
-                if not any(s.get("def") == HIVE_RALLY for s in states):
-                    jobs = [(((rows.get(a) or {}).get("job") or {}).get("def")) for a in ants]
-                    if all(j == "LayDown" for j in jobs):
-                        _unmeasured(t, "every kurreth was asleep (a sleeping sentry notices nothing by design)")
-                    _fail("no kurreth rallied with a colonist 4 cells from the first sentry: %r jobs=%r" % (states, jobs))
-                bad = [s for s in states if s.get("def") != HIVE_RALLY]
-                if bad:
-                    _fail("the alarm did not hop down the line (6-cell gaps, 9-cell reach): %r" % states)
-                if any(str(s.get("causedByPawn") or "").replace("Thing_", "") != str(col).replace("Thing_", "")
-                       for s in states):
-                    _fail("a rallied kurreth is not aimed at the intruder %s: %r" % (col, states))
-                if "kurreth hive has noticed" not in _messages(t):
-                    _fail("no alarm message posted (the hive must telegraph)")
-
-        with _comp(t, "with_detection_off_the_same_layout_rallies_nobody", independent=True):
-            t.set_setting(CB_SETTINGS, {"reactionDetectionEnabled": False})
-            try:
-                ants, col = layout(t)
-                t.wait_ticks(400)
-                if _live(t):
-                    rows = _census(t, ants)
-                    rallied = [a for a in ants if ((rows.get(a) or {}).get("mentalState") or {}).get("def") == HIVE_RALLY]
-                    if rallied:
-                        _fail("reactionDetectionEnabled=false and %d kurreth still rallied on sight" % len(rallied))
-            finally:
-                if t.session is not None:
-                    t.session.call("jawa/mod_settings_field", typeName=CB_SETTINGS, action="set",
-                                   field="reactionDetectionEnabled", value="True")
-    finally:
-        _teardown(t)
-
-
-# ------------------------------------------------------------------------- hive guard
-
-GUARD = "RM_Bostrach"
-GUARD_RALLY_TAG = "KurrethHive"
-GUARD_ART_LIST = os.path.join(_HERE, "..", "..", "..", "infrastructure", "artpipe", "art_lists",
-                              "feverwood_bostrach_2026-10-31.csv")
-
-
-def hive_guard_wiring(here=None, art_list=None):
-    """FEVERWOOD_HIVE_GUARD_CHAMBER_1, the source half. A list of what is wrong, empty when wired: the race is
-    larger than the queen, tethered tight, a reaction source and responder on the hive's tag with the workers'
-    budget; the biome names it; the GenStep places it at a measured choke and the hive feeds it; the setting
-    gates both; its art is queued. The selftest breaks each on a copy to prove every line can go red."""
-    here = here or _HERE
-    art_list = art_list or GUARD_ART_LIST
-    bad = []
-    races = os.path.join(here, "Defs", "ThingDefs_Races")
-    guard = ET.parse(os.path.join(races, "RM_Bostrach_Race.xml")).getroot()
-    kurreth = ET.parse(os.path.join(races, "RM_Kurreth_Race.xml")).getroot()
-    g = guard.find("ThingDef[defName='%s']" % GUARD)
-    if g is None or guard.find("PawnKindDef[defName='%s']" % GUARD) is None:
-        return ["no %s ThingDef + PawnKindDef" % GUARD]
-    queen = kurreth.find("ThingDef[defName='RM_KurrethQueen']")
-    if float(g.findtext("race/baseBodySize", "0")) <= float(queen.findtext("race/baseBodySize")):
-        bad.append("guard body is not larger than the queen's")
-    props = {(li.get("Class") or "").rsplit(".", 1)[-1]: li for li in g.findall("comps/li")}
-    tether = props.get("RM_CompProperties_HomeTether")
-    if tether is None or float(tether.findtext("tetherRadius", "99")) > 3:
-        bad.append("guard has no tight RM_CompHomeTether")
-    src = props.get("RM_CompProperties_ReactionSource")
-    worker = next(li for li in kurreth.find("ThingDef[defName='RM_Kurreth']").findall("comps/li")
-                  if (li.get("Class") or "").endswith("RM_CompProperties_ReactionSource"))
-    if src is None or src.findtext("tag") != GUARD_RALLY_TAG:
-        bad.append("guard's reaction source does not carry the hive's tag")
-    else:
-        if src.findtext("eventBudget") != worker.findtext("eventBudget"):
-            bad.append("guard's eventBudget differs from the workers': the stated rally total no longer holds")
-        if src.findtext("response/mentalState") != HIVE_RALLY:
-            bad.append("guard does not answer with %s" % HIVE_RALLY)
-    tags = [li.findtext("tag") for li in g.findall("modExtensions/li")
-            if (li.get("Class") or "").endswith("RM_AlarmResponderExtension")]
-    if tags != [GUARD_RALLY_TAG]:
-        bad.append("guard has no RM_AlarmResponderExtension on the hive's tag")
-    with open(os.path.join(here, "Defs", "BiomeDefs", "RM_FeverWood.xml"), encoding="utf-8") as fh:
-        if "<guardKind>%s</guardKind>" % GUARD not in fh.read():
-            bad.append("RM_FeverWood's hive extension names no guardKind")
-    with open(os.path.join(here, "Source", "RM_GenStep_AntHiveDungeon.cs"), encoding="utf-8") as fh:
-        gen = fh.read()
-    if "PlaceGuards(map, ext, rooms);" not in gen or "TryFindChoke(map, rooms[i - 1], rooms[i]" not in gen:
-        bad.append("the GenStep does not station guards on a corridor's measured choke")
-    if "ext.guardKind == null || !RM_FeverWoodSettings.antHiveGuardChamberEnabled" not in gen:
-        bad.append("the setting does not gate guard placement")
-    with open(os.path.join(here, "Source", "RM_MapComponent_AntHive.cs"), encoding="utf-8") as fh:
-        comp = fh.read()
-    if "needs.food.CurLevelPercentage = 1f" not in comp or "!HasWildFeeder()" not in comp:
-        bad.append("the hive does not feed its guards from living workers")
-    if not ('Scribe_Collections.Look(ref guards, "guards", LookMode.Reference)' in comp
-            and 'Scribe_Defs.Look(ref guardFeederRace' in comp):
-        bad.append("guards or their feeder are not saved")
-    if not os.path.isfile(art_list):
-        bad.append("no art list row queues the guard's art")
-    else:
-        with open(art_list, encoding="utf-8") as fh:
-            if not any(r.get("id") == GUARD for r in csv.DictReader(fh)):
-                bad.append("no art list row queues the guard's art")
-    return bad
-
-
-@suite.chain("hive_guard")
-def hive_guard(t):
-    """FEVERWOOD_HIVE_GUARD_CHAMBER_1. Source: hive_guard_wiring. Live: a wild worker in sight of a colonist with a
-    guard one hop behind it; the alarm reaches the guard and it rallies at the same intruder. A hive generated on a
-    real Fever Wood map is NOT reached by a quicktest pad: first look on one, RM_FeverWoodProof.ProofHive."""
-    with _comp(t, "guard_is_wired", independent=True):
-        if t.session is not None:
-            bad = hive_guard_wiring()
-            if bad:
-                _fail("; ".join(bad))
-
-    _enter(t)
-    try:
-        with _comp(t, "the_alarm_rallies_the_guard_at_the_intruder"):
-            _reset_pad(t)
-            x, z = t.anchor
-            ant = _spawn(t, "RM_Kurreth", x, z, "none")
-            guard = _spawn(t, GUARD, x + 6, z, "none")
-            col = _spawn(t, "Colonist", x - 4, z, "player")
-            t.wait_ticks(400)
-            if _live(t):
-                rows = _census(t, [ant, guard])
-                states = [((rows.get(a) or {}).get("mentalState") or {}) for a in (ant, guard)]
-                _note(t, "hive states", states)
-                if states[0].get("def") != HIVE_RALLY:
-                    jobs = [(((rows.get(a) or {}).get("job") or {}).get("def")) for a in (ant, guard)]
-                    if jobs[0] == "LayDown":
-                        _unmeasured(t, "the sentry was asleep (a sleeping sentry notices nothing by design)")
-                    _fail("the sentry never rang: %r jobs=%r" % (states, jobs))
-                if states[1].get("def") != HIVE_RALLY:
-                    _fail("the alarm reached the worker but the guard did not rally: %r" % states)
-                if str(states[1].get("causedByPawn") or "").replace("Thing_", "") != str(col).replace("Thing_", ""):
-                    _fail("the guard is not aimed at the intruder %s: %r" % (col, states))
     finally:
         _teardown(t)
 

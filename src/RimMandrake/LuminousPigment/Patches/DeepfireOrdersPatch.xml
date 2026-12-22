@@ -3,7 +3,7 @@
   DeepfireOrdersPatch.xml                LuminousPigment · DEEPFIRE_PAINT_LIVE_VERIFY_1
   Registers the two Deepfire designators in the vanilla "Orders" toolbar —
   same xpath/shape as this repo's own precedent (Graffiti_OrdersPatch.xml,
-  FlowWorks_OrdersPatch.xml, RM_FeverWood_StakeLureOrdersPatch.xml): a
+  FlowWorks_OrdersPatch.xml, RM_FeverWood_SuppressionOrdersPatch.xml): a
   Designator with no entry here never reaches the Architect/Orders menu at
   all (DesignationCategoryDef.ResolveDesignators builds resolvedDesignators
   only from specialDesignatorClasses).

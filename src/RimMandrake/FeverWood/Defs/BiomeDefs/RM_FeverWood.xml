@@ -168,16 +168,6 @@
           <li>SoilRich</li>
         </convertFromTerrains>
       </li>
-      <!-- FEVERWOOD_ANT_HIVE_DUNGEON_1: procedural layout, kurreth workers +
-           queen that react (the race's own reaction source), and chamber 1 of
-           3, the thornbug farm (the glomvar parasite chamber was cut 2026-10-23). The guard
-           chamber is FEVERWOOD_HIVE_GUARD_CHAMBER_1. -->
-      <li Class="RimMandrake.FeverWood.RM_AntHiveBiomeExtension">
-        <workerKind>RM_Kurreth</workerKind>
-        <queenKind>RM_KurrethQueen</queenKind>
-        <farmKind>RM_Thornbug</farmKind>
-        <guardKind>RM_Bostrach</guardKind>
-      </li>
       <!-- FEVERWOOD_CROWN_SOUND_HEAT_1 / SOLAR_HEAT_EXPOSURE_1: sun heat kind "ambient" - still, shadeless
            heat under the crown: shade does nothing, only insulation or leaving helps. Vanilla temperature
            only, no hediff. heatOffsetC is an INVENTED first value for the owner-watched sitting, same
@@ -191,7 +181,7 @@
            (infrastructure/state/items/BIOME_ARRIVAL_LETTERS_ALL_1.md). RM tier: plain reads, no narrator. Heat line follows heatKind. -->
       <li Class="RimMandrake.EnvironmentalHazards.RM_BiomeArrivalLetterExtension" MayRequire="mandrake.rm.biomes">
         <letterLabel>The Fever Wood</letterLabel>
-        <letterText>Read the water before you read anything else. The still black pools are one creature, not many: whatever rises from one has come from all of them. A tentacle that sets down a gift and goes is no danger until you hit it; hit it and the pools remember. The kurreth carry off anything they can lift, so leave nothing light outside. When the oil-boil haze hangs over the water, one spark flashes it. The heat here is in the wet air itself: shade does nothing, so dress against it or stay in a closed room.</letterText>
+        <letterText>Read the water before you read anything else. The still black pools are one creature, not many: whatever rises from one has come from all of them. A tentacle that sets down a gift and goes is no danger until you hit it; hit it and the pools remember. When the oil-boil haze hangs over the water, one spark flashes it. The heat here is in the wet air itself: shade does nothing, so dress against it or stay in a closed room.</letterText>
       </li>
     </modExtensions>
     <baseWeatherCommonalities>

@@ -31,7 +31,7 @@
       on the bite (RM_Damage_OllathrixVenom, additionalHediffs ->
       RM_OllathrixVenom, same shape as RM_Damages_ContactVenom.xml).
     - untameable: wildness 1.0 + trainability None (ban 1: no tamed, traded
-      or negotiated Ollathrix), same convention as RM_Kurreth/RM_DustHusk.
+      or negotiated Ollathrix), same convention as RM_DustHusk.
     - ambush burst: CompProperties_CanBeDormant/CompProperties_WakeUpDormant
       on the race ThingDef itself (RM_DustHusk precedent, RimWorld/
       CompWakeUpDormant.cs already read in full by that item) — wakes on
@@ -66,7 +66,7 @@
       any SenseWeb registration, on purpose (see RM_CompEggClutchRelay.cs's
       own header).
 
-  Body: BeetleLikeWithClaw (same body RM_Kurreth/RM_Quarrok already use in
+  Body: BeetleLikeWithClaw (same body RM_Quarrok already uses in
   this repo) — six InsectLeg parts plus a HeadClaw group on the head part,
   which the leg-blade tool links to (the same body's only clawed attack
   group; "leg-blade" is the tool's flavour name, not a claim that
@@ -97,8 +97,8 @@
       <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
       <!-- Ban 1 (no tamed, traded or negotiated Ollathrix): wildness 1.0
            alone makes taming chance effectively zero; trainability None
-           below closes the rest, same paired convention RM_Kurreth and
-           RM_DustHusk already use in this repo. -->
+           below closes the rest, same paired convention
+           RM_DustHusk already uses in this repo. -->
       <Wildness>1.0</Wildness>
     </statBases>
     <tools>

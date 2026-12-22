@@ -1,13 +1,8 @@
 // Approach B for FeverWood: seeded fuzz over the Verse-free kernels the mod calls (../Kernel/*.cs):
-//   tally    the brood-ransom world tally, boldness multiplier, emergence chance and letter hysteresis, driven by
-//            action sequences against a literal spec ledger
 //   tank     the prison / display tank: check gate, neglect clock, both escape rolls, occupied flag, breach routing
 //   pool     the pool's ambient clock (block respites, Uranium suppression, pressure, Great Emergence), the pending-gift
 //            queue and the sentinel counter
 //   weights  the ambient limb table and the deep's gift roll (weighted picks, retry-on-no-footprint)
-//   hive     RM_HiveLayoutKernel on open, rocky, pooled and cluttered grids: every plan judged here by its own brute-force
-//            checks of the footprint, the walls, the mouth and the chain, not by the planner's Validate
-//   lure     the lure stake's prey-quality gate (worth floor, draw, effective MTB) against a literal spec
 //   units    exhaustive truth tables for the small decisions (trader gates, display-tank gates, charges, ticks)
 // A failing action sequence is shrunk (delta debugging) and printed as `family seed N: message | actions`.
 using System;
@@ -22,162 +17,6 @@ namespace RimMandrake.FeverWood.SelfTest
         public static long Cases, Steps;
         private static void Check(bool ok, string msg) { if (!ok) throw new Exception(msg); }
 
-        // ------------------------------------------------------------------ hive
-        private static long HivePlans, HiveOpenPlans, HiveDugPlans, HiveWalledPlans, HivePooledPlans, HiveNoPlan, HiveFullChains;
-
-        private static HiveGrid HiveScene(Random r, int kind)
-        {
-            int size = r.Next(4) == 0 ? 250 : r.Next(70, 130);
-            var g = new HiveGrid(size, size);
-            for (int i = 0; i < g.Passable.Length; i++) g.Passable[i] = kind != 1;
-            Action<int, int, int, Action<int>> blob = (cx, cz, rad, act) =>
-            {
-                for (int dz = -rad; dz <= rad; dz++)
-                    for (int dx = -rad; dx <= rad; dx++)
-                        if (dx * dx + dz * dz <= rad * rad && g.InBounds(cx + dx, cz + dz)) act(cx + dx + (cz + dz) * size);
-            };
-            int Coord() => r.Next(size);
-            if (kind == 1) // mountain with a walkable rim
-            {
-                for (int i = 0; i < g.Passable.Length; i++)
-                {
-                    int x = i % size, z = i / size;
-                    if (Math.Min(Math.Min(x, z), Math.Min(size - 1 - x, size - 1 - z)) < 14) g.Passable[i] = true;
-                }
-                for (int n = r.Next(2, 8); n > 0; n--) blob(Coord(), Coord(), r.Next(4, 14), c => g.Passable[c] = true);
-            }
-            if (kind == 2 || kind == 4) for (int n = r.Next(3, 25); n > 0; n--) blob(Coord(), Coord(), r.Next(3, 16), c => g.Passable[c] = false);
-            if (kind == 3 || kind == 4) for (int n = r.Next(1, 8); n > 0; n--) blob(Coord(), Coord(), r.Next(2, 7), c => { g.Water[c] = true; g.Forbidden[c] = true; });
-            if (kind == 4) for (int n = r.Next(5, 60); n > 0; n--) blob(Coord(), Coord(), r.Next(0, 3), c => { g.Forbidden[c] = true; g.Passable[c] = false; });
-            if (kind == 5) for (int i = 0; i < g.Forbidden.Length; i++) g.Forbidden[i] = true; // nothing fits
-            return g;
-        }
-
-        // 4-connected flood over the built hive: stricter than the game's 8-step rule, and shares no code with the kernel.
-        private static bool[] HiveFlood(HiveGrid g, Func<int, bool> walk, IEnumerable<int> seeds)
-        {
-            var seen = new bool[g.Width * g.Height];
-            var open = new Stack<int>();
-            foreach (int c in seeds) if (walk(c) && !seen[c]) { seen[c] = true; open.Push(c); }
-            int[] dx = { 1, -1, 0, 0 }, dz = { 0, 0, 1, -1 };
-            while (open.Count > 0)
-            {
-                int c = open.Pop();
-                for (int k = 0; k < 4; k++)
-                {
-                    int x = c % g.Width + dx[k], z = c / g.Width + dz[k];
-                    if (!g.InBounds(x, z)) continue;
-                    int n = x + z * g.Width;
-                    if (!seen[n] && walk(n)) { seen[n] = true; open.Push(n); }
-                }
-            }
-            return seen;
-        }
-
-        private static string HiveJudge(HiveGrid g, HivePlanParams p, HiveLayout h)
-        {
-            int w = g.Width;
-            if (h.Rooms.Count < 2 || h.Rooms.Count > p.TargetRooms) return $"room count {h.Rooms.Count}";
-            if (h.Mouth.Count == 0) return "no mouth";
-            if (h.Wall.Overlaps(h.Floor)) return "a wall stands on the floor";
-            if (!h.Mouth.IsSubsetOf(h.Floor)) return "mouth is not floor";
-
-            var pools = new List<int>();
-            for (int c = 0; c < g.Water.Length; c++) if (g.Water[c]) pools.Add(c);
-            foreach (int c in h.Floor.Concat(h.Wall))
-            {
-                if (g.Forbidden[c]) return "footprint on a forbidden cell";
-                foreach (int q in pools)
-                {
-                    int ax = c % w - q % w, az = c / w - q / w;
-                    if (ax * ax + az * az <= p.WaterClearance * p.WaterClearance) return "footprint inside the water clearance";
-                }
-            }
-
-            for (int i = 0; i < h.Rooms.Count; i++)
-            {
-                var a = h.Rooms[i];
-                if (a.Radius < p.RadiusMin || a.Radius > p.RadiusMax) return "room radius out of range";
-                foreach (int c in RM_HiveLayoutKernel.Disc(g, a.X, a.Z, a.Radius)) if (!h.Floor.Contains(c)) return $"room {i} is not all floor";
-                for (int j = i + 1; j < h.Rooms.Count; j++)
-                {
-                    var b = h.Rooms[j];
-                    double gap = Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Z - b.Z) * (a.Z - b.Z)) - a.Radius - b.Radius;
-                    if (gap < 2) return $"rooms {i} and {j} leave no wall between them ({gap:F2})";
-                }
-            }
-
-            foreach (int c in h.Floor)
-            {
-                if (h.Mouth.Contains(c)) continue;
-                for (int dz = -1; dz <= 1; dz++)
-                    for (int dx = -1; dx <= 1; dx++)
-                    {
-                        int x = c % w + dx, z = c / w + dz;
-                        if (!g.InBounds(x, z)) return "floor on the map edge";
-                        int n = x + z * w;
-                        if (!h.Floor.Contains(n) && !h.Wall.Contains(n) && g.Passable[n]) return "open ground touches the hive beyond its mouth";
-                    }
-            }
-
-            var edge = new List<int>();
-            for (int i = 0; i < w; i++) { edge.Add(i); edge.Add(i + (g.Height - 1) * w); edge.Add(i * w); edge.Add(w - 1 + i * w); }
-            Func<int, bool> built = c => h.Floor.Contains(c) || (g.Passable[c] && !h.Wall.Contains(c));
-            bool[] reach = HiveFlood(g, built, edge);
-            foreach (int c in h.Floor) if (!reach[c]) return "a floor cell cannot be reached from the map edge";
-            bool[] before = HiveFlood(g, c => g.Passable[c], edge);
-            for (int c = 0; c < before.Length; c++) if (before[c] && !reach[c] && !h.Wall.Contains(c)) return "the hive shut off outdoor ground";
-            bool[] shut = HiveFlood(g, c => built(c) && !h.Mouth.Contains(c), edge);
-            foreach (int c in h.Floor) if (!h.Mouth.Contains(c) && shut[c]) return "there is a second way in";
-
-            // A chain: stop any middle room and the rooms past it fall out of reach from the entrance.
-            for (int i = 1; i < h.Rooms.Count - 1; i++)
-            {
-                var stop = RM_HiveLayoutKernel.Disc(g, h.Rooms[i].X, h.Rooms[i].Z, h.Rooms[i].Radius);
-                var first = h.Rooms[0];
-                bool[] inner = HiveFlood(g, c => h.Floor.Contains(c) && !stop.Contains(c), new[] { first.X + first.Z * w });
-                for (int j = i + 1; j < h.Rooms.Count; j++)
-                    if (inner[h.Rooms[j].X + h.Rooms[j].Z * w]) return $"room {j} is reached around room {i}: tunnels cross";
-            }
-            return null;
-        }
-
-        private static List<string> Hive(int cases, int? oneSeed)
-        {
-            var fails = new List<string>();
-            for (int seed = 0; seed < cases; seed++)
-            {
-                if (oneSeed.HasValue && seed != oneSeed.Value) continue;
-                var r = new Random(unchecked(seed * 7919 + 31));
-                int kind = seed % 6;
-                HiveGrid g = HiveScene(r, kind);
-                bool shipped = seed % 2 == 0;
-                var p = new HivePlanParams
-                {
-                    TargetRooms = r.Next(4, 8), EdgeMargin = 10, Attempts = 60, CorridorRadius = shipped ? 1 : r.Next(1, 3),
-                    RadiusMin = 2.5f, RadiusMax = shipped ? 4f : 5f, HopMin = 6f, HopMax = 11f, WaterClearance = shipped ? 12f : r.Next(0, 15),
-                };
-                HiveLayout h = RM_HiveLayoutKernel.TryPlan(g, p, (a, b) => a + (float)r.NextDouble() * (b - a), r.Next);
-                Cases++; Steps += p.TargetRooms;
-                if (h == null)
-                {
-                    HiveNoPlan++;
-                    if (kind == 0) fails.Add($"hive seed {seed}: no plan on bare open ground");
-                    continue;
-                }
-                if (kind == 5) fails.Add($"hive seed {seed}: planned on a map where nothing fits");
-                string bad = HiveJudge(g, p, h);
-                if (bad != null) fails.Add($"hive seed {seed} kind {kind}: {bad}");
-                HivePlans++;
-                if (kind == 0) HiveOpenPlans++;
-                if (h.Wall.Count > 0) HiveWalledPlans++;
-                if (h.Floor.Any(c => !g.Passable[c])) HiveDugPlans++;
-                if (g.Water.Any(b => b)) HivePooledPlans++;
-                if (h.Rooms.Count == p.TargetRooms) HiveFullChains++;
-                if (fails.Count > 5) break;
-            }
-            return fails;
-        }
         private static bool Near(double a, double b, double tol = 1e-5) { return Math.Abs(a - b) <= tol; }
 
         internal static List<T> Shrink<T>(List<T> acts, Func<List<T>, bool> fails)
@@ -205,172 +44,6 @@ namespace RimMandrake.FeverWood.SelfTest
             public int kind, a, b, c;
             public string[] names;
             public override string ToString() { return names[kind] + "(" + a + "," + b + "," + c + ")"; }
-        }
-
-        // ════════════════════════ tally ════════════════════════
-        private static readonly string[] TallyNames = { "SetYoung", "FreeDisplayTank", "ReleaseOwnTank", "CasksOnMaps", "CasksInCaravan", "ToggleRansom", "Recompute", "AddOwnTank" };
-        public static long LettersFired, TankFrees, BoldnessCapped;
-
-        private static string RunTally(int seed, List<Act> acts, out string digest)
-        {
-            var r = new Random(seed);
-            int nS = 1 + r.Next(5);
-            bool[] hasExt = new bool[nS], hasFilter = new bool[nS], listed = new bool[nS];
-            int[] per = new int[nS];
-            for (int i = 0; i < nS; i++) { hasExt[i] = r.Next(3) != 0; per[i] = r.Next(-1, 4); hasFilter[i] = r.Next(2) == 0; listed[i] = r.Next(2) == 0; }
-            float perYoung = r.Next(0, 11) * 0.05f, cap = new[] { 0.5f, 1f, 1.5f, 2f, 3f, 5f }[r.Next(6)];
-            float mtbSetting = new[] { 1f, 6f, 12f, 24f, 0.5f }[r.Next(5)];
-
-            var ov = new Dictionary<int, int>(); var freed = new HashSet<int>();
-            var dispOcc = Enumerable.Repeat(true, nS).ToArray();
-            var own = new List<bool>(); int casksMap = 0, casksCar = 0; bool ransom = true; int level = 0; int tally = 0; long letters = 0;
-            // spec ledger
-            var sOv = new Dictionary<int, int>(); var sFreed = new HashSet<int>();
-            var sDisp = Enumerable.Repeat(true, nS).ToArray(); var sOwn = new List<bool>(); int sCaskMap = 0, sCaskCar = 0; int sLevel = 0; long sLetters = 0;
-            Func<int, int> sYoung = s =>
-            {
-                if (sOv.TryGetValue(s, out int v)) return v;
-                if (!hasExt[s]) return 0;
-                if (hasFilter[s] && !listed[s]) return 0;
-                return per[s] < 0 ? 0 : per[s];
-            };
-            Func<int, int> kYoung = s =>
-            {
-                bool has = ov.TryGetValue(s, out int v);
-                bool ext = !has && hasExt[s];
-                return RM_BroodKernel.SettlementYoung(has, v, ext, ext ? RM_BroodKernel.KeeperYoung(true, per[s], hasFilter[s], listed[s]) : 0);
-            };
-            Func<int> sTally = () => sOwn.Count(x => x) + sCaskMap + sCaskCar + Enumerable.Range(0, nS).Sum(sYoung);
-            int step = 0; string err = null;
-            try
-            {
-                foreach (var a in acts)
-                {
-                    step++; Steps++;
-                    int s = a.a % nS;
-                    int before = sTally();
-                    bool recompute = true;
-                    switch (a.kind)
-                    {
-                        case 0:
-                            ov[s] = RM_BroodKernel.OverrideFor(a.b - 3); sOv[s] = Math.Max(0, a.b - 3);
-                            break;
-                        case 1:
-                            if (RM_TankKernel.TryFreeDisplay(ref dispOcc[s], true))
-                            {
-                                TankFrees++;
-                                if (RM_BroodKernel.FreedTankLowersYoung(!freed.Add(s))) ov[s] = RM_BroodKernel.YoungAfterFreedTank(kYoung(s));
-                            }
-                            if (sDisp[s])
-                            {
-                                sDisp[s] = false;
-                                if (sFreed.Add(s)) sOv[s] = Math.Max(0, sYoung(s) - 1);
-                            }
-                            Check(sTally() <= before, "freeing a display tank raised the spec tally");
-                            break;
-                        case 2:
-                            if (own.Count > 0)
-                            {
-                                int t = a.a % own.Count; bool o = own[t];
-                                if (RM_TankKernel.TryRelease(ref o, true)) own[t] = o;
-                                if (sOwn[t]) sOwn[t] = false;
-                            }
-                            break;
-                        case 3: casksMap = Math.Max(0, casksMap + a.b - 3); sCaskMap = Math.Max(0, sCaskMap + a.b - 3); break;
-                        case 4: casksCar = Math.Max(0, casksCar + a.b - 3); sCaskCar = Math.Max(0, sCaskCar + a.b - 3); break;
-                        case 5: ransom = !ransom; break;
-                        case 6: break;
-                        case 7: own.Add(true); sOwn.Add(true); break;
-                    }
-                    if (recompute)
-                    {
-                        // production Recompute: every occupied tank, casks, then every settlement
-                        int tanks = 0; foreach (bool o in own) if (RM_TankKernel.CountsInTally(o)) tanks++;
-                        long settle = 0; for (int i = 0; i < nS; i++) settle += kYoung(i);
-                        tally = RM_BroodKernel.Tally(tanks, casksMap, casksCar, settle);
-                        int oldLevel = level;
-                        bool fired = RM_BroodKernel.AnnounceStep(ransom, ref level, tally);
-                        if (fired) { letters++; LettersFired++; }
-                        int spec = sTally();
-                        Check(tally == spec, $"tally {tally} != spec {spec}");
-                        Check(tally >= 0, "negative tally");
-                        // spec level: the number of thresholds <= tally, letter iff it exceeds the previous level
-                        int cnt = new[] { 1, 3, 6, 10 }.Count(th => th <= spec);
-                        if (ransom) { Check(level == cnt, $"announced level {level} but {cnt} thresholds are cleared at tally {spec}"); Check(fired == (cnt > oldLevel), $"letter {fired} but level {oldLevel}->{cnt}"); }
-                        else { Check(level == oldLevel && !fired, "announce ran while the brood ransom is off"); }
-                        sLevel = level;
-                        // boldness / emergence
-                        float b = RM_BroodKernel.Boldness(ransom, perYoung, cap, tally);
-                        float b2 = RM_BroodKernel.Boldness(ransom, perYoung, cap, tally + 1);
-                        double specB = ransom ? Math.Min(Math.Max(1.0, cap), 1.0 + perYoung * (double)tally) : 1.0;
-                        Check(Near(b, specB), $"boldness {b} != spec {specB} (tally {tally} per {perYoung} cap {cap})");
-                        Check(b >= 1f && b <= Math.Max(1f, cap) + 1e-6f, "boldness outside [1, cap]");
-                        Check(b2 >= b, "boldness fell as the tally rose");
-                        if (!ransom || tally == 0) Check(b == 1f, "boldness is not 1 with ransom off or no young");
-                        if (ransom && perYoung * tally >= cap - 1f && cap >= 1f && perYoung * tally > 0) { BoldnessCapped++; }
-                        float mtb = RM_BroodKernel.EffectiveAmbientMtbHours(mtbSetting, b);
-                        float ch = RM_BroodKernel.EmergenceChancePerCheck(mtb);
-                        double specMtb = Math.Max(0.1, mtbSetting) / Math.Max(1.0, b);
-                        Check(Near(mtb, specMtb, 1e-4), $"effective mtb {mtb} != {specMtb}");
-                        Check(ch > 0f && ch <= 1f, "emergence chance outside (0,1]");
-                        double specCh = Math.Min(1.0, 1.0 / specMtb);
-                        Check(Near(ch, specCh, 1e-4), $"emergence chance {ch} != 1/mtb {specCh}");
-                        float chBase = RM_BroodKernel.EmergenceChancePerCheck(RM_BroodKernel.EffectiveAmbientMtbHours(mtbSetting, 1f));
-                        Check(ch >= chBase - 1e-6f, "boldness lowered the emergence chance");
-                        Check(!(mtb > Math.Max(0.1f, mtbSetting) + 1e-6f), "boldness lengthened the MTB");
-                        // mood is monotone and agrees with the thresholds
-                        int mood = RM_BroodKernel.MoodIndex(tally);
-                        Check(mood >= 0 && mood <= 4 && mood <= RM_BroodKernel.MoodIndex(tally + 1), "mood not monotone");
-                        Check(mood == (spec == 0 ? 0 : spec < 3 ? 1 : spec < 6 ? 2 : spec < 10 ? 3 : 4), "mood differs from the threshold table");
-                    }
-                    // state agreement
-                    for (int i = 0; i < nS; i++)
-                    {
-                        Check(dispOcc[i] == sDisp[i], "display tank occupancy drifted");
-                        Check(kYoung(i) == sYoung(i), $"settlement {i} young {kYoung(i)} != spec {sYoung(i)}");
-                    }
-                    Check(freed.SetEquals(sFreed), "freed-tank set drifted");
-                    Check(own.SequenceEqual(sOwn), "own tank occupancy drifted");
-                }
-                Check(letters >= 0 && sLetters == 0, "ledger");
-            }
-            catch (Exception e) { err = $"step {step}: {e.Message}"; }
-            digest = $"{tally}/{level}/{letters}/{string.Join(",", Enumerable.Range(0, nS).Select(i => kYoung(i)))}";
-            return err;
-        }
-
-        private static List<Act> GenTally(Random r, int len)
-        {
-            var l = new List<Act>(len);
-            for (int i = 0; i < len; i++)
-            {
-                int k = r.Next(24);
-                int kind = k < 5 ? 0 : k < 9 ? 1 : k < 11 ? 2 : k < 14 ? 3 : k < 16 ? 4 : k < 17 ? 5 : k < 21 ? 6 : 7;
-                l.Add(new Act { kind = kind, a = r.Next(8), b = r.Next(0, 9), c = 0, names = TallyNames });
-            }
-            return l;
-        }
-
-        public static List<string> Tally(int n, int baseSeed)
-        {
-            var fails = new List<string>();
-            for (int k = 0; k < n && fails.Count < 5; k++)
-            {
-                int seed = baseSeed + k;
-                var r = new Random(seed * 7919 + 3);
-                var acts = GenTally(r, r.Next(4, 80));
-                Cases++;
-                string err = RunTally(seed, acts, out string d1);
-                if (err == null)
-                {
-                    RunTally(seed, acts, out string d2);
-                    if (d1 != d2) fails.Add($"tally seed {seed}: two replays diverged");
-                    continue;
-                }
-                var min = Shrink(acts, t => RunTally(seed, t, out _) != null);
-                fails.Add($"tally seed {seed}: {RunTally(seed, min, out _)} | {string.Join(" ", min)}");
-            }
-            return fails;
         }
 
         // ════════════════════════ tank ════════════════════════
@@ -525,7 +198,6 @@ namespace RimMandrake.FeverWood.SelfTest
                     Check(destroyed == sDestroyed, "destroyed flag drifted");
                     Check(escapedPawns == sEscaped && freedYoung == sFreed && released == sReleased, "release/escape/free counters drifted");
                     Check(escapedPawns + freedYoung + released <= 1 + 0, $"occupant left the tank {escapedPawns + freedYoung + released} times");
-                    Check(RM_TankKernel.CountsInTally(occupied) == sOccupied, "tally membership != occupied");
                     if (destroyed) Check(escapedPawns <= 1, "two escapees from one tank");
                     Check(RM_TankKernel.GiftRolls(a.c) >= 1, "gift rolls below 1");
                 }
@@ -781,12 +453,11 @@ namespace RimMandrake.FeverWood.SelfTest
         private static void WeightCase(int seed)
         {
             var r = new Random(seed);
-            // ---- the ambient limb table: 5 rows, porter may be skipped, snare/lash scaled by boldness ----
+            // ---- the ambient limb table: 5 rows of random weight, porter may be skipped ----
             float[] baseW = { 40f, 25f, 20f, 10f, 8f };
-            float bold = 1f + r.Next(0, 9) * 0.25f;
             bool porterAnger = r.Next(2) == 0;
             var w = new float[5]; var skip = new bool[5];
-            for (int i = 0; i < 5; i++) { w[i] = RM_BroodKernel.AmbientWeight(i == 1 || i == 2, baseW[i], bold); skip[i] = porterAnger && i == 3; }
+            for (int i = 0; i < 5; i++) { w[i] = baseW[i] * (1f + r.Next(0, 9) * 0.25f); skip[i] = porterAnger && i == 3; }
             double total = 0; for (int i = 0; i < 5; i++) if (!skip[i]) total += w[i];
             const int N = 4096;
             var hits = new int[5];
@@ -805,10 +476,6 @@ namespace RimMandrake.FeverWood.SelfTest
                 Check(Math.Abs(hits[i] / (double)N - want) < 2.0 / N + 1e-9, $"limb {i} frequency {hits[i] / (double)N:F4} != weight share {want:F4}");
             }
             if (porterAnger) Check(hits[3] == 0, "the angered porter was still rolled");
-            // boldness only moves weight toward snare and lash
-            double shareLow = (25 + 20) / (double)(40 + 25 + 20 + (porterAnger ? 0 : 10) + 8);
-            double shareNow = (w[1] + w[2]) / total;
-            Check(shareNow >= shareLow - 1e-9, "boldness lowered the snare/lash share");
             Check(RM_BroodKernel.PickLimb(w, Enumerable.Repeat(true, 5).ToArray(), 1f) == -1, "all rows skipped must pick nothing");
             Check(RM_BroodKernel.PickLimb(new float[] { 0f, 0f }, null, 0f) == -1, "all-zero table must pick nothing");
             // a zero row is never picked, even on a roll of exactly 0
@@ -860,34 +527,9 @@ namespace RimMandrake.FeverWood.SelfTest
             Cases++;
             try
             {
-                // KeeperYoung / SettlementYoung
-                for (int m = 0; m < 16; m++)
-                {
-                    bool exists = (m & 1) != 0, filt = (m & 2) != 0, listed = (m & 4) != 0; int per = (m & 8) != 0 ? -2 : 3;
-                    int want = !exists ? 0 : (filt && !listed) ? 0 : Math.Max(0, per);
-                    Check(RM_BroodKernel.KeeperYoung(exists, per, filt, listed) == want, $"KeeperYoung row {m}"); Steps++;
-                }
-                Check(RM_BroodKernel.SettlementYoung(true, 0, true, 9) == 0 && RM_BroodKernel.SettlementYoung(false, 0, true, 9) == 9 && RM_BroodKernel.SettlementYoung(false, 5, false, 9) == 0, "SettlementYoung precedence: an override of 0 beats the extension");
-                Check(RM_BroodKernel.Tally(1, 2, 3, 4) == 10 && RM_BroodKernel.Tally(0, 0, 0, 0) == 0 && RM_BroodKernel.Tally(int.MaxValue, 5, 5, 5) == int.MaxValue, "Tally sum / saturation");
-                Check(RM_BroodKernel.FreedTankLowersYoung(false) && !RM_BroodKernel.FreedTankLowersYoung(true), "a tank freed twice lowers the town once");
-                Check(RM_BroodKernel.YoungAfterFreedTank(0) == 0 && RM_BroodKernel.YoungAfterFreedTank(3) == 2, "YoungAfterFreedTank");
-                // Boldness table
-                Check(RM_BroodKernel.Boldness(false, 0.5f, 5f, 99) == 1f && RM_BroodKernel.Boldness(true, 0.1f, 2f, 0) == 1f, "Boldness off / zero young");
-                Check(Near(RM_BroodKernel.Boldness(true, 0.1f, 2f, 4), 1.4) && RM_BroodKernel.Boldness(true, 0.1f, 2f, 50) == 2f, "Boldness slope / cap");
-                Check(RM_BroodKernel.Boldness(true, 0.1f, 0.2f, 50) == 1f, "a cap below 1 must still be 1");
-                Check(RM_BroodKernel.Boldness(true, -1f, 3f, 5) == 1f, "a negative slope must not lower boldness below 1");
-                // mood and thresholds, announce closed form exhaustively
-                int[] th = { 1, 3, 6, 10 };
-                for (int L = 0; L <= 4; L++) for (int t = 0; t <= 14; t++)
-                {
-                    int lv = L; bool fired = RM_BroodKernel.AnnounceStep(true, ref lv, t);
-                    int cnt = th.Count(x => x <= t);
-                    Check(lv == cnt && fired == (cnt > L), $"AnnounceStep level {L} tally {t} -> {lv} fired {fired} (want {cnt}, {cnt > L})"); Steps++;
-                    int lv2 = L; Check(!RM_BroodKernel.AnnounceStep(false, ref lv2, t) && lv2 == L, "AnnounceStep ran while disabled");
-                }
                 // emergence chance boundary: mtb 1 hour is certain, 2 hours is one half, 0.05 h clamps to 1
                 Check(RM_BroodKernel.EmergenceChancePerCheck(1f) == 1f && Near(RM_BroodKernel.EmergenceChancePerCheck(2f), 0.5) && RM_BroodKernel.EmergenceChancePerCheck(0.05f) == 1f && Near(RM_BroodKernel.EmergenceChancePerCheck(6f), 1 / 6.0), "EmergenceChancePerCheck");
-                Check(RM_BroodKernel.EffectiveAmbientMtbHours(6f, 2f) == 3f && RM_BroodKernel.EffectiveAmbientMtbHours(6f, 0.5f) == 6f && RM_BroodKernel.EffectiveAmbientMtbHours(0f, 1f) == 0.1f, "EffectiveAmbientMtbHours (boldness below 1 must not stretch it)");
+                Check(RM_BroodKernel.EffectiveAmbientMtbHours(6f) == 6f && RM_BroodKernel.EffectiveAmbientMtbHours(0f) == 0.1f, "EffectiveAmbientMtbHours floor");
                 // trader gates
                 Check(RM_BroodKernel.StockChance(-1f, 0.3f) == 0.3f && RM_BroodKernel.StockChance(0.8f, 0.3f) == 0.8f && RM_BroodKernel.StockChance(0f, 0.3f) == 0f && RM_BroodKernel.StockChance(7f, 0f) == 1f && RM_BroodKernel.StockChance(-1f, -3f) == 0f, "StockChance fixed/setting/clamp (a fixed 0 is fixed, not 'use settings')");
                 Check(RM_BroodKernel.StocksFor(0, false, false) && RM_BroodKernel.StocksFor(0, true, false) && !RM_BroodKernel.StocksFor(2, false, false) && !RM_BroodKernel.StocksFor(2, true, false) && RM_BroodKernel.StocksFor(2, true, true), "StocksFor");
@@ -939,58 +581,6 @@ namespace RimMandrake.FeverWood.SelfTest
             return fails;
         }
 
-        // ------------------------------------------------------------------ lure
-        // FEVERWOOD_TWO_FRONT_LURE_TUNING_1 spec 1: the prey-quality gate against a literal spec, plus the vanilla anchors
-        // (Core ThingDefs_Races MarketValue, LifeStages marketValueFactor, read 2026-11-03) the shipped numbers were chosen
-        // against: nothing cheaper than a capybara draws, a muffalo draws at 0.6, a prisoner at full.
-        private static long LureNoDraw, LurePartial, LureFull;
-        private static List<string> Lure(int n, int seed)
-        {
-            var fails = new List<string>();
-            try
-            {
-                const float F = 150f, Full = 500f, Base = 6f;
-                Func<float, float> d = v => RM_LureKernel.Draw(true, v, F, Full);
-                Check(d(35f) == 0f && d(50f) == 0f && d(60f) == 0f && d(90f) == 0f && d(100f) == 0f, "rat/chicken/duck/goose/cat must draw nothing");
-                Check(d(RM_LureKernel.BaitValue(300f, 0.4f)) == 0f, "a newborn muffalo (x0.4) must draw nothing");
-                Check(Math.Abs(d(150f) - 0.3f) < 1e-6f, "capybara (150) draws 0.3: " + d(150f));
-                Check(Math.Abs(d(300f) - 0.6f) < 1e-6f, "muffalo (300) draws 0.6: " + d(300f));
-                Check(d(1750f) == 1f && d(500f) == 1f && d(4000f) == 1f, "prisoner / full / thrumbo draw 1");
-                Check(RM_LureKernel.Draw(false, 0f, F, Full) == 1f && RM_LureKernel.Draw(false, float.NaN, F, Full) == 1f, "gate off draws full whatever the bait");
-                Check(d(float.NaN) == 0f && RM_LureKernel.BaitValue(float.NaN, 1f) == 0f && RM_LureKernel.BaitValue(-5f, 1f) == 0f, "NaN / negative worth draws nothing");
-                Check(Math.Abs(RM_LureKernel.EffectiveMtbDays(Base, 1f) - 0.25f) < 1e-6f, "full draw = base MTB");
-                Check(Math.Abs(RM_LureKernel.EffectiveMtbDays(Base, 0.6f) - 0.25f / 0.6f) < 1e-6f, "muffalo MTB = base / 0.6");
-                Check(float.IsPositiveInfinity(RM_LureKernel.EffectiveMtbDays(Base, 0f)), "no draw = never");
-                Check(Math.Abs(RM_LureKernel.EffectiveMtbDays(0f, 1f) - 0.05f) < 1e-6f, "MTB keeps its 0.05-day floor");
-                Check(RM_LureKernel.BestDraw(new[] { 0f, 0.3f, 0.6f, 0f }) == 0.6f && RM_LureKernel.BestDraw(new float[0]) == 0f && RM_LureKernel.BestDraw(null) == 0f, "BestDraw: two chickens are not a muffalo");
-                Check(RM_LureKernel.Draw(true, 100f, 200f, 50f) == 0f && RM_LureKernel.Draw(true, 200f, 200f, 50f) == 1f, "full below floor is lifted to the floor");
-                Check(RM_LureKernel.Draw(true, 0f, 0f, 0f) == 1f, "zero floor and zero full: everything draws fully");
-
-                var r = new Random(seed);
-                for (int i = 0; i < n; i++)
-                {
-                    Cases++;
-                    float floor = (float)(r.NextDouble() * 1000), full = (float)(r.NextDouble() * 2000), v = (float)(r.NextDouble() * 3000);
-                    float v2 = v + (float)(r.NextDouble() * 500);
-                    bool gate = r.Next(5) != 0;
-                    float a = RM_LureKernel.Draw(gate, v, floor, full), b = RM_LureKernel.Draw(gate, v2, floor, full);
-                    Steps += 2;
-                    // literal spec
-                    float fl = Math.Max(0f, floor), fu = Math.Max(full, fl);
-                    float want = !gate ? 1f : v < fl ? 0f : fu <= 0f ? 1f : Math.Max(RM_LureKernel.MinDraw, Math.Min(1f, v / fu));
-                    Check(a == want, $"seed {seed} case {i}: Draw({gate},{v},{floor},{full}) = {a}, spec {want}");
-                    Check(a >= 0f && a <= 1f, "draw out of [0,1]");
-                    Check(b >= a, $"draw not monotone in worth: {v}->{a}, {v2}->{b}");
-                    Check(a == 0f || a >= RM_LureKernel.MinDraw, "a nonzero draw under MinDraw");
-                    float m1 = RM_LureKernel.EffectiveMtbDays(Base, a), m2 = RM_LureKernel.EffectiveMtbDays(Base, b);
-                    Check(m2 <= m1, "better bait must never draw more slowly");
-                    if (a == 0f) LureNoDraw++; else if (a < 1f) LurePartial++; else LureFull++;
-                }
-            }
-            catch (Exception e) { fails.Add("lure: " + e.Message); }
-            return fails;
-        }
-
         public static bool Run(double scale, int? oneSeed, string only)
         {
             var sw = Stopwatch.StartNew();
@@ -999,13 +589,10 @@ namespace RimMandrake.FeverWood.SelfTest
             int S(int baseSeed) { return oneSeed ?? baseSeed; }
             var fam = new (string name, Func<List<string>> run)[]
             {
-                ("tally", () => Tally(N(4000), S(1))),
                 ("tank", () => Tank(N(4000), S(1))),
                 ("pool", () => Pool(N(4000), S(1))),
                 ("weights", () => Weights(N(300), S(1))),
-                ("hive", () => Hive(oneSeed.HasValue ? oneSeed.Value + 1 : N(1500), oneSeed)),
                 ("units", () => Units()),
-                ("lure", () => Lure(N(20000), S(1))),
             };
             foreach (var f in fam)
             {
@@ -1018,18 +605,11 @@ namespace RimMandrake.FeverWood.SelfTest
             }
             if (only != null && !fam.Any(f => f.name == only)) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return false; }
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
-            Console.WriteLine($"hive: plans {HivePlans} (open ground {HiveOpenPlans}, dug rock {HiveDugPlans}, walled {HiveWalledPlans}, pooled {HivePooledPlans}), no footprint {HiveNoPlan}, rooms at target {HiveFullChains}");
-            Console.WriteLine($"tally: letters fired {LettersFired}, display tanks freed {TankFrees}, boldness at cap {BoldnessCapped}");
             Console.WriteLine($"tank: neglect rolls due {NeglectRolls}, neglect escapes {NeglectEscapes}, damage escapes {DamageEscapes}, display breaches {DisplayBreaches}, tanks destroyed {TankDestroyed} (occupant breached out {DestroyEscapes}, let out {DestroyReleases})");
             Console.WriteLine($"pool: ordinary {Ordinary}, great {Great}, forced {Forced}, suppressions {Suppressions}, gifts delivered {GiftsDelivered}, hushes {Hushes}, restores {Restores}; weighted picks {Picks}, gift retries {Retries}");
-            Console.WriteLine($"lure: no draw {LureNoDraw}, partial draw {LurePartial}, full draw {LureFull}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
                 var blind = new List<string>();
-                if (LureNoDraw == 0 || LurePartial == 0 || LureFull == 0) blind.Add("lure never saw no/partial/full draw");
-                if (HiveOpenPlans == 0 || HiveDugPlans == 0 || HiveWalledPlans == 0 || HivePooledPlans == 0 || HiveNoPlan == 0 || HiveFullChains == 0) blind.Add("hive never saw every kind of ground");
-                if (LettersFired == 0) blind.Add("tally never fired a letter");
-                if (TankFrees == 0) blind.Add("tally never freed a display tank");
                 if (NeglectRolls == 0 || NeglectEscapes == 0 || DamageEscapes == 0 || DisplayBreaches == 0) blind.Add("tank never reached a neglect/damage/display escape");
                 if (DestroyEscapes == 0 || DestroyReleases == 0) blind.Add("tank never destroyed an occupied tank both ways (breach-out and let-out)");
                 if (Great == 0 || Ordinary == 0 || Suppressions == 0 || GiftsDelivered == 0 || Hushes == 0 || Restores == 0) blind.Add("pool never reached great/ordinary/suppression/gift/hush/restore");

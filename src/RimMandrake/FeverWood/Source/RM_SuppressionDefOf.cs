@@ -3,8 +3,7 @@ using Verse;
 
 namespace RimMandrake.FeverWood
 {
-    // FEVERWOOD_TENTACLE_SETPIECE_TUNING_1. Same [DefOf] shape as
-    // RM_TwoFrontLureDefOf — resolved once by DefOfHelper after Defs load.
+    // FEVERWOOD_TENTACLE_SETPIECE_TUNING_1. Resolved once by DefOfHelper after Defs load.
     [DefOf]
     public static class RM_SuppressionDefOf
     {
