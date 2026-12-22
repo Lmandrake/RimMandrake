@@ -1221,12 +1221,23 @@ def _hold_per_window_faults(cs):
     if "LeftAlone(h)" not in _cs_body(cs, "His"):
         bad.append("His does not include a held game's window opened after guard start")
     left = _cs_body(cs, "LeftAlone")
+    m_empty = re.search(r"Count\s*==\s*0\s*\)\s*return\s+false\s*;", left)
+    m_unk = re.search(r'l\s*==\s*"\?"', left)
+    if not m_empty or (m_unk and m_empty.start() > m_unk.start()):
+        bad.append("LeftAlone does not return false when no hold stands before checking unknown game windows")
     if not re.search(r'Contains\("\*"\)\s*\)\s*return\s+true\s*;', left):
         bad.append("LeftAlone does not leave every window alone when the hold file could not be read")
     if ".Contains(l)" not in left:
         bad.append("LeftAlone does not leave a held game's window alone")
     if 'l == "?"' not in left:
         bad.append("a game window that cannot be told apart is not left alone during a hold")
+    if "Letter(h)" not in left:
+        bad.append("LeftAlone does not identify the window's game via Letter(h)")
+    letter = _cs_body(cs, "Letter")
+    if not re.search(r'"steam"[^\n]*\)\s*return\s+""\s*;', letter):
+        bad.append('Letter does not return "" for Steam windows (they would be left alone during a hold)')
+    if "ImagePath(" not in letter or "gameDirs" not in letter:
+        bad.append("Letter does not match the process image path against the games install-folder map")
     return bad
 
 
@@ -1255,7 +1266,14 @@ def t_a_hold_is_per_game_window():
             ("held_letter_ignored", 'return s.Contains(l) || l == "?";', 'return l == "?";'),
             ("readhold_empty_on_unreadable", 'if (got.Count == 0) got.Add("*");', ""),
             ("checkhold_free_on_unreadable", 'now.Add("*");', ""),
-            ("unknown_game_pushed", ' || l == "?"', "")):
+            ("unknown_game_pushed", ' || l == "?"', ""),
+            ("no_hold_drops_early_return", "    if (s.Count == 0) return false;\n", ""),
+            ("steam_treated_as_unknown",
+             'if (Name(pid).StartsWith("steam", StringComparison.OrdinalIgnoreCase)) return "";',
+             'if (Name(pid).StartsWith("steam", StringComparison.OrdinalIgnoreCase)) return "?";'),
+            ("letter_ignores_game_dirs",
+             "foreach (KeyValuePair<string, string> g in gameDirs) if (path.StartsWith(g.Key, StringComparison.OrdinalIgnoreCase)) l = g.Value;",
+             "")):
         planted = cs.replace(old, new, 1)
         red = _hold_per_window_faults(planted) if planted != cs else []
         check("per_window_planted_red:" + what, bool(red), "; ".join(red) or "the plant did not apply or went undetected")
@@ -1363,10 +1381,53 @@ def t_the_window_check_can_read_red():
     check("a_test_window_is_no_game", refused, "RimWorld.exe refused: %s" % refused)
 
 
+def _test_folder_pause_ok(mine, list_fn="list_guards", change_fn="_change"):
+    """True when default list_guards() and pause('b') (with d omitted) see and pause a stand-in guard placed in `mine`."""
+    import json
+    import time
+    L = launch_behind
+    stem = "guard_20261222_test"
+    ready = os.path.join(mine, stem + ".ready")
+    log = os.path.join(mine, stem + ".jsonl")
+    hold = os.path.join(mine, stem + ".hold")
+    lock = os.path.join(mine, "guards.lock")
+    t = time.time()
+    now = [1000.0]
+    acked = [False]
+    real_lg, real_ch = L.list_guards, L._change
+
+    def sleep(s):
+        now[0] += s
+        if os.path.exists(hold) and not acked[0]:
+            acked[0] = True
+            with open(log, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"k": "pause", "games": ["b"]}) + "\n")
+
+    try:
+        with open(ready, "w", encoding="utf-8"):
+            pass
+        os.utime(ready, (t, t))
+        with open(log, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"k": "ready", "pid": 7099}) + "\n")
+        L.list_guards = getattr(L, list_fn)
+        L._change = getattr(L, change_fn)
+        listed = [g["stamp"] for g in L.list_guards()]
+        r = L.pause("b", look=lambda pid: "alive" if pid == 7099 else "gone", sleep=sleep, clock=lambda: now[0])
+        return listed == [stem] and r["off"] and "1 paused" in r["line"] and os.path.exists(hold), (listed, r)
+    finally:
+        L.list_guards, L._change = real_lg, real_ch
+        for p in (ready, log, hold, lock):
+            try:
+                os.remove(p)
+            except FileNotFoundError:
+                pass
+
+
 def t_a_test_never_reaches_a_live_guard():
     """MEASURED 2026-12-22: six selftests that hold a game in a store or lock of their own (`pipe off game:b`, an OWNER
     claim) paused the REAL guards through the hooks, at each landing, for both games; test games then came up over his
     windows with no game held. In a test the guard folder is a folder of the test."""
+    import shutil
     rim = os.path.join(HERE, "..", "rimflow")
     if rim not in sys.path:
         sys.path.insert(0, rim)
@@ -1380,6 +1441,22 @@ def t_a_test_never_reaches_a_live_guard():
           and real.endswith(os.path.join("scratch", "launch_behind")), "a test's folder %s, the real one %s" % (mine, real))
     r = L.pause("b")
     check("a_tests_pause_finds_no_guard", r["off"] and "0 paused" in r["line"], r["line"])
+    ok, detail = _test_folder_pause_ok(mine)
+    check("a_tests_default_pause_uses_test_folder", ok, "%s" % (detail,))
+    other = tempfile.mkdtemp(prefix="lb_other_")
+    try:
+        for name, fn in (("_lg_bypasses_storage", "list_guards"), ("_ch_bypasses_storage", "_change")):
+            try:
+                _planted(name, fn, "d = d or _storage()", "d = d or %r" % other)
+                kw = {"list_fn": name} if fn == "list_guards" else {"change_fn": name}
+                rok, rdetail = _test_folder_pause_ok(mine, **kw)
+            except AssertionError as e:
+                rok, rdetail = True, "plant not planted: %s" % e
+            finally:
+                L.__dict__.pop(name, None)
+            check("test_folder_planted_red:" + name, not rok, "%s" % (rdetail,))
+    finally:
+        shutil.rmtree(other, ignore_errors=True)
 
 
 def main():
