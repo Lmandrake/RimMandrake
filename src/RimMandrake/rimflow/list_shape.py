@@ -78,10 +78,11 @@ OWED = "owed"      # owed.KIND: an owed act is its filer's own (owed.py); the la
 
 def filer_owns(x):
     """-> why the lane leaves a ticket to its filer, or None. x: a model.Item, a facts() dict or a lane row dict. A ticket
-    of kind `owed` is its filer's own act (boundary an-owed-ticket-is-never-due). This is the state guard that replaced
+    of kind `owed` is its filer's own act (boundary an-owed-ticket-is-never-due), and a job that the user does himself is
+    his (his_own_job). This is the state guard that replaced
     the 24-hour wait before a ticket with no check (removed 2026-11-29 on the owner's order: "No pauses on crap like
     that."); a live lease, a live run, a wait, a block, a route and `pipe off` are the lane's other guards."""
-    own = own_by_kind(x)
+    own = own_by_kind(x) or his_own_job(x)
     if own:
         return own
     claimed = x.get("window_claim") if isinstance(x, dict) else getattr(x, "window_claim", False)
@@ -89,6 +90,18 @@ def filer_owns(x):
     if claimed and state in ("ready", "doing"):
         return ("the Conductor window claimed it (no run's unit on the claim): he works it, so no lane launches a "
                 "second worker on it")
+    return None
+
+
+def his_own_job(x):
+    """-> why a ticket is a job that the user does himself, or None: it is filed for OWNER and it needs owner (boundary
+    his-own-job-is-never-the-lanes). One field alone is not the mark: an agent works a ticket for OWNER that needs
+    offline, and it prepares a ticket for BENCH that needs owner. A direct line keeps its own mark."""
+    def g(name):
+        return x.get(name) if isinstance(x, dict) else getattr(x, name, None)
+    if g("owner") == "OWNER" and g("needs") == "owner" and not _direct_mark(x, g("kind")):
+        return ("it is the user's own job (filed for OWNER, needs owner): the user does it, so the lane shapes, bundles "
+                "and launches nothing on it until `rimflow needs <ID> --to offline` hands it to an agent")
     return None
 
 
@@ -207,7 +220,8 @@ def facts(item):
             "shape_at": LM.epoch(sh["at"]) if sh.get("at") else None, "shape_unit": sh.get("unit"),
             "guard_return": guard_return(item), "kind": getattr(item, "kind", None),
             "direct": getattr(item, "direct", None), "window_claim": getattr(item, "window_claim", False),
-            "state": getattr(item, "state", None)}
+            "state": getattr(item, "state", None),
+            "owner": getattr(item, "owner", None), "needs": getattr(item, "needs", None)}
 
 
 def guard_return(item):

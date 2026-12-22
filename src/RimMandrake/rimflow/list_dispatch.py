@@ -19,8 +19,8 @@ oldest item that another waits on, then oldest filing, one decision:
   blind | no_effect  the check is unmeasured | the item has no check
   adopt           no check, but its ## verify names an existing *_accept.py: attached as `cmd:python3 <path>` (seen
                   failing by the step-1 gate); nothing launches on that tick
-  owed            a ticket of kind owed is its filer's own act (list_shape.filer_owns): nothing is shaped, adopted,
-                  closed, bundled or launched on it, with or without a check
+  owed            a ticket of kind owed, or a job the user does himself, is its filer's own act (list_shape.filer_owns):
+                  nothing is shaped, adopted, closed, bundled or launched on it, with or without a check
   no check       a due unshaped ticket starts Work. The worker filters it against current code, records the split
                  and does the work it can. A refused or heavy acceptance script may need a new check in that run.
   routed          a part routed to owner, conductor or review and not yet answered (with or without a check):
@@ -4733,7 +4733,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         d.update(kf, state=x.state)
         d.update({"effect": x.effect, "events": len(x.history), "title": x.title, "kind": x.kind,
              "filed": LM.epoch(x.created_at) if x.created_at else None, "blocks_others": iid in waited_on,
-             "caused_by": x.caused_by, "needs": getattr(x, "needs", None), "home": (getattr(x, "home", None) or {}).get("home"), "group": (getattr(x, "home", None) or {}).get("group"), "mod_work": mw, "lane_cause": lane_cause, "shape_due": sdue, "shape_why": swhy, "route": sf["route"],
+             "caused_by": x.caused_by, "needs": getattr(x, "needs", None), "owner": x.owner, "home": (getattr(x, "home", None) or {}).get("home"), "group": (getattr(x, "home", None) or {}).get("group"), "mod_work": mw, "lane_cause": lane_cause, "shape_due": sdue, "shape_why": swhy, "route": sf["route"],
              "shape_size": sf["size"], "shape_at": sf["shape_at"], "shape_unit": sf["shape_unit"],
              "raised": LM.raise_key(x) if x.raised is not None else None, "block_stale": stale,
              "live_promise": bool(getattr(x, "live", None) or getattr(x, "live_broken", None)),

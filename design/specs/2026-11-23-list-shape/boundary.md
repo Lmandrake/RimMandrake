@@ -87,6 +87,12 @@ The size field remains readable for existing splits and run history. See the
   never admitted through the old-home path, never a member of a bundle, and the lane launches no run on it: its row reads
   `owed`. Why: the Conductor files an owed act to do it himself, and a lane run on it is the spent run that the old
   wait guarded.
+- **his-own-job-is-never-the-lanes.** A ticket filed for OWNER that needs `owner` is a job that the user does himself
+  (`list_shape.his_own_job`). It is never due for Shape, never a member of a bundle, and the lane launches no run on it:
+  its row reads `owed`. One of the two fields alone holds nothing, and a direct line keeps its own mark. `rimflow needs
+  <ID> --to offline` hands the job to an agent. Why: on 2026-12-22 the user said of
+  RIMMANDRAKE_BUILD_PLANET_WIND_MODEL_BY_HIS_OWN_HAND that he does it himself and that it is only to be ticketed, and
+  the lane launched a work bundle on it at its first tick. Test: `t_his_own_job_is_never_the_lanes`.
 - **a-kept-promise-that-owes-a-guard-enters-shape.** An item that an outage reopened from a close (`live_from`), whose
   live promise holds again (no `live_broken`), and that stays open only because it owes a guard (`model.guard_owed`;
   `kept` leaves such a fix open), is due for Work intake at once, whatever its filing time, while it is `ready` or `proposed`

@@ -383,6 +383,36 @@ def t_an_owed_ticket_is_never_due():
     chk(lambda: iid not in mem, "gather: the owed ticket is in no onboarding home (%s)" % mem)
 
 
+def t_his_own_job_is_never_the_lanes():
+    """On 2026-12-22 the owner said of a ticket "I can do that offline wind modeling myself ... just ticket it". It was
+    filed for OWNER with needs owner, and the lane launched a work bundle on it at its first tick
+    (RIMMANDRAKE_BUILD_PLANET_WIND_MODEL_BY_HIS_OWN_HAND)."""
+    import time
+    cfg = {"shape_from": NOW - 86400}
+    his = {"effect": None, "route": None, "parts": None, "named": None, "filed": NOW - 300, "kind": "task",
+           "owner": "OWNER", "needs": "owner"}
+    got = LS().due(his, cfg, NOW)
+    chk(lambda: got[0] is False and "own job" in got[1], "his own job filed 5 minutes ago is not due (%s)" % (got,))
+    for word, other in (("needs offline", dict(his, needs="offline")), ("for BENCH", dict(his, owner="BENCH")),
+                        ("an open direct line", dict(his, kind="direct", direct="open"))):
+        chk(lambda other=other: LS().due(other, cfg, NOW)[0] is True, "control: the same ticket, %s, is the lane's" % word)
+    ids = {"RIMMANDRAKE_TEST_SHAPE_HIS_OWN_JOB_STAYS_HIS": "owner",
+           "RIMMANDRAKE_TEST_SHAPE_HIS_FILING_AGENTS_WORK_IT": "offline"}
+    for iid, needs in ids.items():
+        rc, out = cli("file", iid, "--for", "OWNER", "--needs", needs, "--title", "t " + iid, "--why", "selftest")
+        chk(lambda rc=rc, out=out: rc == 0, "file %s: %s" % (needs, out[-300:]))
+    g = gather({"items": {}})
+    rows, launches = LD().decide(dict(CFG, max_live=99), {"items": {}}, g, time.time())
+    by = {r["item"]: r for r in rows}
+
+    def worked(iid):
+        return iid in launches or by.get(iid, {}).get("decision") in ("launch", "bundled") or any(
+            iid in ((r.get("bundle") or {}).get("members") or []) for r in rows)
+    own, work = ids
+    chk(lambda: not worked(own), "the lane starts no run on his own job (%s)" % by.get(own))
+    chk(lambda: worked(work), "control: the lane works a ticket for OWNER that needs offline (%s)" % by.get(work))
+
+
 def t_a_kept_promise_that_owes_a_guard_enters_shape():
     """Item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING: three closed live-promise items
     (OPS_SCRATCH_EXPIRY_RESTORE_YAQA, OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP, RIMMANDRAKE_FILL_BOTH_STEVEDESKTOP_GAMES_
@@ -786,7 +816,7 @@ def main():
                   t_holds_keeps_fails_apart_from_could_not_look,
                   t_the_ledger_carries_the_shape,
                   t_old_items_enter_only_when_named, t_a_new_ticket_is_due_at_the_first_tick,
-                  t_an_owed_ticket_is_never_due, t_a_kept_promise_that_owes_a_guard_enters_shape,
+                  t_an_owed_ticket_is_never_due, t_his_own_job_is_never_the_lanes, t_a_kept_promise_that_owes_a_guard_enters_shape,
                   t_a_naming_can_be_taken_off,
                   t_enter_names_a_checked_item_for_its_second_look,
                   t_the_lane_launches_a_shape_run_through_every_gate,
