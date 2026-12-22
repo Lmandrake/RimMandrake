@@ -127,9 +127,9 @@ def main():
         plan = os.path.join(root, "src", "RimUtinni", "Rites", "northstar_plan.py")
         # The five Ninefold chains (folded in 2026-10) read the live game's DevMode log lines and drive pawns, walls
         # and pregnancies; the plan's mock models only the research gate, shipped defs and Ishko's landmarks, so
-        # those chains (and worn_bit_gods, the Worn Bit arc's nine-god read, and sinking, the Sinking rite's live timers) are live-only and are skipped here (they would die on "mock: unknown tool").
+        # those chains (and worn_bit_gods, the Worn Bit arc's nine-god read) are live-only and are skipped here (they would die on "mock: unknown tool").
         live_only = ("research_completed,mental_break_started,building_repaired_and_deconstructed,"
-                     "birth_outcome,mood_walk_tick,worn_bit_gods,sinking")
+                     "birth_outcome,mood_walk_tick,worn_bit_gods")
         rc = cli.main(["run", "--mock", "--mod", "Rites", "--plan", plan,
                        "--skip-chains", live_only,
                        "--out", os.path.join(tmp, "rites_mock.json")])

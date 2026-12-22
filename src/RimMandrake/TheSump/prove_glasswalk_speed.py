@@ -27,7 +27,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from scenes import scenelib as S  # noqa: E402
 
 TILE = 114502
-ST = "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings"
 PATH_COST = 3
 STEP = 2            # ticks per exact step
 TOL = 0.75          # ticks/cell
@@ -213,25 +212,24 @@ def main():
         S.call("jawa/pawn_need", pawn=pid, action="need", need="Mood", level=1.0)
         res = {"TileGranite": [], "RM_Glasswalk": []}
         speeds = []
-        with S.setting(ST, glasswalkSlipEnabled="False"):
-            for rep in range(2):
-                for terr in ("TileGranite", "RM_Glasswalk"):
-                    sc.floor(terr, (1, 1, 18, 1))
-                    S.call("jawa/map_commit", full=True)
-                    dark = lane_dark(sc)
-                    if dark is not None:
-                        print("RESULT SUMP_GLASSWALK_SPEED_RATIO_1/A1 UNMEASURED lane went dark before walk %d %s: %s"
-                              % (rep, terr, dark))
-                        return 1
-                    ms = move_speed(pid)
-                    speeds.append(ms)
-                    w = walk_exact(sc, pid)
-                    speeds.append(move_speed(pid))  # after the walk too: a change during it reaches the drift gate
-                    res[terr].append(w)
-                    print(rep, terr, "ticks/12 cells =", w, "MoveSpeed =", ms, flush=True)
-                    if w is None:
-                        print("RESULT SUMP_GLASSWALK_SPEED_RATIO_1/A1 UNMEASURED walk %d %s: %s" % (rep, terr, WHY["walk"]))
-                        return 1
+        for rep in range(2):
+            for terr in ("TileGranite", "RM_Glasswalk"):
+                sc.floor(terr, (1, 1, 18, 1))
+                S.call("jawa/map_commit", full=True)
+                dark = lane_dark(sc)
+                if dark is not None:
+                    print("RESULT SUMP_GLASSWALK_SPEED_RATIO_1/A1 UNMEASURED lane went dark before walk %d %s: %s"
+                          % (rep, terr, dark))
+                    return 1
+                ms = move_speed(pid)
+                speeds.append(ms)
+                w = walk_exact(sc, pid)
+                speeds.append(move_speed(pid))  # after the walk too: a change during it reaches the drift gate
+                res[terr].append(w)
+                print(rep, terr, "ticks/12 cells =", w, "MoveSpeed =", ms, flush=True)
+                if w is None:
+                    print("RESULT SUMP_GLASSWALK_SPEED_RATIO_1/A1 UNMEASURED walk %d %s: %s" % (rep, terr, WHY["walk"]))
+                    return 1
         g = [w / float(X1 - X0) for w in res["TileGranite"] if w]
         s = [w / float(X1 - X0) for w in res["RM_Glasswalk"] if w]
         verdict, line = judge(g, s, speeds)

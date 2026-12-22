@@ -224,7 +224,7 @@ def static_checks():
         bad.append("RM_DigStratumTable never yields RM_PreservedDrawJoint")
     # SUMP_FREE_TIER_MOVE_BUILD_1: the tar kit ships in this free mod, never in the campaign tier
     moved = ("RM_Tarred", "RM_TarredThought", "RM_WeakTarSolvent", "RM_StrongTarSolvent", "RM_ThrummelSeepwax",
-             "RM_TarRuinedGoods", "RM_TarVault", "RM_GaslightLamp", "RM_TarGas", "RM_Duckboards", "RM_Glasswalk",
+             "RM_TarRuinedGoods", "RM_TarVault", "RM_GaslightLamp", "RM_TarGas", "RM_Glasswalk",
              "RM_GaslightChemistry", "RM_TarRendering", "RM_ScrubTarred", "RM_Bitumen")
     for need in moved:
         if need not in names:
@@ -239,7 +239,7 @@ def static_checks():
             if f.endswith(".xml"):
                 alltext += open(os.path.join(dp, f), encoding="utf-8").read()
     body = re.sub(r"<from>\w+</from>", "", re.sub(r"<!--.*?-->", "", alltext, flags=re.S))
-    for leak in sorted(set(re.findall(r">(RUT_(?:Tarred|Sumpgas|TarVault|GaslightLamp|Duckboards|Glasswalk|Bitumen|\w*TarSolvent|ThrummelSeepwax|TarRuinedGoods|GaslightChemistry|TarRendering|ScrubTarred)\w*)<", body))):
+    for leak in sorted(set(re.findall(r">(RUT_(?:Tarred|Sumpgas|TarVault|GaslightLamp|Glasswalk|Bitumen|\w*TarSolvent|ThrummelSeepwax|TarRuinedGoods|GaslightChemistry|TarRendering|ScrubTarred)\w*)<", body))):
         bad.append("free mod still references campaign def %s" % leak)
     if re.search(r'MayRequire="mandrake\.rut', body):
         bad.append("free mod carries a campaign-tier MayRequire")
@@ -262,7 +262,7 @@ def static_checks():
         bad.append("back-compat alias def missing")
     else:
         al = open(alias, encoding="utf-8").read()
-        for old in ("RUT_Tarred", "RUT_TarVault", "RUT_GaslightLamp", "RUT_Sumpgas", "RUT_Glasswalk", "RUT_Duckboards", "RUT_Bitumen"):
+        for old in ("RUT_Tarred", "RUT_TarVault", "RUT_GaslightLamp", "RUT_Sumpgas", "RUT_Glasswalk", "RUT_Bitumen"):
             if "<from>%s</from>" % old not in al:
                 bad.append("no back-compat alias from %s" % old)
     if not os.path.isfile(os.path.join(HERE, "..", "..", "..", "design", "validation_walks", "RimMandrake", MOD + ".md")):

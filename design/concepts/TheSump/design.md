@@ -375,10 +375,7 @@ willingly, and it can be lit into a terrible smoky horror nothing can cross."*
 - Tar between the ship and anything walking toward it.
 - Nothing here grows over the ship, floods it or freezes it. A careful crew that stays out of the deep strata can
   sit in the dark for as long as its water lasts.
-- *Later:* the Sinking. His ruling of 2026-10-02: one thing of value thrown into the tar *"pushes the next Imperial
-  probe or raid away x5"*, and other parties' ownership claims on what the crew keeps go down with it. It is the
-  most direct answer any biome has to "what helps them stay", and it is a rite, and he tabled the rites on
-  2026-10-03. It stays tabled (`Answered on 2026-11-19` 1).
+- The Sinking rite, which would have held the Empire off, was switched off by the user on 2026-12-22.
 
 ## What the crew takes away
 
@@ -447,8 +444,7 @@ ground (standing rule, every mod).
 cooled front is the glasswalk); the weather lock and the dusk (`EnvironmentalHazards`, with the sun's angle coming
 from the tile's place on the planet: the one sun from geometry, which here is simply below the horizon); thirst and
 carried water (`FlowWorks`); the tether pull the capstan shares with the Webwork's traction lance
-(`CreatureBehaviors`); real flight; bones from butchery; wreck salvage; ownership claims (`RimProperty`, which the
-Sinking would use); flame statues (`FlameStatues`); the acoustic scanner's readings; the Empire's search and the
+(`CreatureBehaviors`); real flight; bones from butchery; wreck salvage; ownership claims (`RimProperty`); flame statues (`FlameStatues`); the acoustic scanner's readings; the Empire's search and the
 visibility dial.
 
 ## Scope
@@ -523,28 +519,23 @@ see); each line goes back by one move:*
 - The solvent wake as a weapon. (built)
 - The thrummel mound that defends a radius. (not built)
 - The tar vault, with solvent-gated extraction, on the ground and as a larder aboard. (built)
-- Gaslight: tar and acid make green gas, the warbling lamp, natural seep flames that teach it, flame statues.
-  (lamp and gas built; a live run found the scrub making no gas; the natural flames are not built)
+- Gaslight: tar and acid make green gas, the warbling lamp, flame statues. The craft is ordinary research.
+  (lamp and gas built; a live run found the scrub making no gas)
 - The dredgel parking on dug ground as a prospecting hint. (not built)
 - The ship's acoustic scanner readings here. (built)
 
 **Later (a crew that stays, a colony, or the campaign layer)**
-- The two tar rites, the Sinking and Mob'Unloo's Price, with their offerings (the beast sleeps a season, the
-  ancient traps fizzle). Tabled with all rites by the owner on 2026-10-03.
 - Dorvel as a farmed food crop in tar-beds: slow by his ruling (*"due to the inclination of the sun it wouldn't
   grow very fast"*), so a stop never sees a harvest.
-- Duckboards as their own floor (ordinary wood flooring already does their job).
 - Junker stations, the ruins of tar expeditions, failed refineries, miserable moisture farmers, the weighted
   factions: the inhabited pass and the campaign layer.
-- Re-paving the Ashfall Road (his words: *"this one is about the ship"*).
-- Going under. The tar-pits proposal's showcase, which he moved to the first version on 2026-09-02: a held pawn
-  that visibly sinks, a rescue that can drag the rescuer in (*"the two-pawn-down trap"*), machines that sink faster
-  and corrode. Today deep tar is simply a wall and shallow tar a toll, and the false floor is the only thing that
-  holds anyone. Nothing in the later Sump sittings picks this up or drops it; it is listed so it is not lost.
 - Tar-sealed and pitch-aged food (with Cold Storage). Built.
 - The soundscape the sheet wrote. It is the cheapest large gain in the biome and nothing has built it.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): natural flames that teach the
+  tar gas craft; random slips on tar glass; duckboards; two Jawa stuck in one hole ("Going under"; the simple false
+  floor stays); the rites Mob'Unloo's Price and the Sinking; re-paving the Ashfall Road.
 - A fightable tar beast, or one on any raid list (sheet ban; the solvent wake's manhunter state is his one ruled
   exception and is a weapon the player chooses).
 - Whole Assailants or Rakatans in the tar; live creatures preserved in it (*"Only truly ancient machines or
@@ -565,7 +556,7 @@ see); each line goes back by one move:*
 None open. Every entry is answered (next section).
 
 No ship idea that he declined or cut was found in the Sump's sources. The nearest things are not ship ideas:
-re-paving the Ashfall Road, tar rain, and the mess-lover trait, each listed under Dropped with his words.
+re-paving the Ashfall Road, tar rain, and the mess-lover trait, each listed under Dropped.
 
 Two questions the cleanse put on its owner pages are answered here by scope instead of asked again, and each is a
 line under "Scope moves" in `rewrite_choices.md`: the playable "hides all" (the dig), which his card of 2026-11-20
@@ -581,7 +572,7 @@ call** means the Conductor took the obvious answer (`RIMMANDRAKE_ENACT_CONDUCTOR
 can undo any one by name.
 
 1. (scope) **The Sinking, for a ship on the run.** *His ruling:* he tabled every rite, and his ruling of 2026-11-17
-   moves rituals *"to the next version if not retired outright"*. Leave it tabled.
+   moves rituals *"to the next version if not retired outright"*. The user switched the rite off on 2026-12-22.
 2. (hull) **Does the beast swallow the ship?** It goes for the yard and the ship alike, and the ship can always lift
    first (the design's default). This keeps his shield ruling of 2026-09-02: *"no environment is immediately lethal"*.
    Whether a ship set down within twenty cells wakes the bulge is still `UNSETTLED`. *Delegated call.*

@@ -494,9 +494,8 @@ def _build_suite():
              "and a Greentide map"),
             ("stranding_pools_and_gradient_axis", "strandingPoolsEnabled",
              "missing instrument: a static_call proof hook on RM_MapComponent_StrandingPools (recede/surge on a synthetic clock) and a Miasma map"),
-            ("tar_coating_belch_and_glasswalk_slip", "tarCoatingEnabled",
-             "missing instrument: a static_call proof hook for tar-coat/belch and a pawn-speed reader on slippery terrain "
-             "(get_terrain_batch reads the floor, nothing reads the slip)"),
+            ("tar_coating_and_belch", "tarCoatingEnabled",
+             "missing instrument: a static_call proof hook for tar-coat/belch"),
             ("accelerated_rot_warm_ground_living_produce", "acceleratedRotEnabled",
              "missing instrument: a static_call proof hook on RM_MapComponent_AcceleratedRot returning the rot multiplier for a cell; "
              "jawa/comp_read could read CompRottable progress but needs a Rot map and days of ticks"),

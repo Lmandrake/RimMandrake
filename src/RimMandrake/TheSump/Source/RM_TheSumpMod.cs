@@ -20,7 +20,7 @@ namespace RimMandrake.TheSump
     // wick-garden crop, and the permanent-dusk weather lock — are all
     // implemented by classes in the SHARED mandrake.rm.environmentalhazards
     // assembly. Of those, tarCoatingEnabled/tarredHediffEnabled/
-    // glasswalkSlipEnabled/warblingGlowEnabled/biomeGlowMultiplierEnabled
+    // warblingGlowEnabled/biomeGlowMultiplierEnabled
     // already live on THAT mod's own settings screen (RM_EnvironmentalHazardsSettings)
     // and are shared with other biomes (Greentide, Miasma) reading the same
     // switches — duplicating a Sump-only copy here would either do nothing
@@ -260,7 +260,7 @@ namespace RimMandrake.TheSump
 
             list.Label("This biome's own mechanics (the poured tar moat and fuse-post ignition, the dig-shaft stratum lottery, the dormant "
                       + "tar-beast set-piece, sump-mouse filth-trail telegraphy, the wick-garden crop, and the permanent-dusk weather lock) "
-                      + "are not toggled here. The tar-coating, tarred-hediff, glasswalk-slip, warbling-gaslight and glow-multiplier switches "
+                      + "are not toggled here. The tar-coating, tarred-hediff, warbling-gaslight and glow-multiplier switches "
                       + "live on the shared \"RimMandrake: Environmental Hazards Kit\" mod's own settings screen (Greentide and Miasma read the "
                       + "same switches); the moat-ignition, dig-lottery, beast-bulge dread and mouse filth-trail mechanics have no toggle "
                       + "anywhere yet and are always on wherever their content is deployed.");

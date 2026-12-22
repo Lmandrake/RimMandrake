@@ -249,15 +249,6 @@ namespace RimMandrake.EnvironmentalHazards
     //      only moves what threading one costs the creatures that can. At 0
     //      a barrier is free to walk through for anything not outright
     //      blocked.
-    //  42. glasswalkSlipEnabled — RM_MapComponent_GlasswalkSlip
-    //      (SUMP_WALKWAYS_1). Off: a floor tagged RM_SlipperyWalkway (the
-    //      Sump's RM_Glasswalk) never stuns a hurrying/hauling pawn; the
-    //      terrain's own permanent speed cap (its pathCost) is untouched
-    //      either way — that half needs no toggle since it is a plain
-    //      TerrainDef field, not a mechanism this kit runs.
-    //  43. glasswalkSlipChancePerSweep — the SAME mechanism's chance dial,
-    //      rolled once per eligible pawn every 60-tick sweep. At 0, behaves
-    //      identically to the toggle above being off.
     //  44. tarCoatingEnabled — RM_Comp_TarCoatingSource (SUMP_TAR_NASTINESS_1
     //      §1). Off: a Thing built to splash a tar filth coating around
     //      itself (belch events, a surfacing beast) stops splashing; tar
@@ -444,8 +435,6 @@ namespace RimMandrake.EnvironmentalHazards
         public static bool contactVenomLethal = true;
         public static bool bodySizeBarrierEnabled = true;
         public static float bodySizeBarrierThreadCostMultiplier = 1f;
-        public static bool glasswalkSlipEnabled = true;
-        public static float glasswalkSlipChancePerSweep = 0.02f;
         public static bool tarCoatingEnabled = true;
         public static bool tarredHediffEnabled = true;
         public static bool warblingGlowEnabled = true;
@@ -615,8 +604,6 @@ namespace RimMandrake.EnvironmentalHazards
             Scribe_Values.Look(ref contactVenomLethal, "contactVenomLethal", true);
             Scribe_Values.Look(ref bodySizeBarrierEnabled, "bodySizeBarrierEnabled", true);
             Scribe_Values.Look(ref bodySizeBarrierThreadCostMultiplier, "bodySizeBarrierThreadCostMultiplier", 1f);
-            Scribe_Values.Look(ref glasswalkSlipEnabled, "glasswalkSlipEnabled", true);
-            Scribe_Values.Look(ref glasswalkSlipChancePerSweep, "glasswalkSlipChancePerSweep", 0.02f);
             Scribe_Values.Look(ref tarCoatingEnabled, "tarCoatingEnabled", true);
             Scribe_Values.Look(ref tarredHediffEnabled, "tarredHediffEnabled", true);
             Scribe_Values.Look(ref warblingGlowEnabled, "warblingGlowEnabled", true);
@@ -820,7 +807,7 @@ namespace RimMandrake.EnvironmentalHazards
                 dryAirBlowerPowerWatts = Mathf.Round(list.Slider(dryAirBlowerPowerWatts, 0f, 600f) / 10f) * 10f;
                 list.GapLine();
             }
-            if (Group(list, "Tar and the Sump", RimMandrake.Shared.SettingScope.Now, new[] { "tarBeastEnabled", "tarSolventPourEnabled", "tarSolventManhunter", "tarSolventStrongRequired", "tarBeastPace", "tarBeastMaxBuildings", "tarBeastPumpWakeFactor", "tarSolventMinCount", "tarSolventGodDeltaShkaar", "tarSolventGodDeltaZizzik", "tarCoatingEnabled", "tarredHediffEnabled", "tarBelchEnabled", "tarBelchRadius", "sumpLivingMapEnabled", "sumpLivingMapPace", "glasswalkSlipEnabled", "glasswalkSlipChancePerSweep" }))
+            if (Group(list, "Tar and the Sump", RimMandrake.Shared.SettingScope.Now, new[] { "tarBeastEnabled", "tarSolventPourEnabled", "tarSolventManhunter", "tarSolventStrongRequired", "tarBeastPace", "tarBeastMaxBuildings", "tarBeastPumpWakeFactor", "tarSolventMinCount", "tarSolventGodDeltaShkaar", "tarSolventGodDeltaZizzik", "tarCoatingEnabled", "tarredHediffEnabled", "tarBelchEnabled", "tarBelchRadius", "sumpLivingMapEnabled", "sumpLivingMapPace" }))
             {
                 list.CheckboxLabeled("Tar beast eats the colony's buildings", ref tarBeastEnabled,
                     "A woken tar beast crawls to the densest cluster of your buildings, swallows them, lays tar "
@@ -874,15 +861,6 @@ namespace RimMandrake.EnvironmentalHazards
                          + "day after a seep, mice re-route in 6 hours, mirrelin reaches new glass after 2 days and fresh "
                          + "crust sets in 6. Higher is faster.");
                 sumpLivingMapPace = list.Slider(sumpLivingMapPace, 0.25f, 4f);
-                list.CheckboxLabeled("Glasswalk slip-and-fall", ref glasswalkSlipEnabled,
-                    "A floor built slick (the Sump's glasswalk) stops rarely staggering a pawn who is "
-                  + "hurrying or hauling across it. No damage either way — the floor's own permanent "
-                  + "speed cap is untouched by this toggle.");
-                list.Label("Glasswalk slip chance: " + (glasswalkSlipChancePerSweep * 100f).ToString("0.0") + "% per second while hurrying/hauling on it");
-                list.Label("How often a fast-moving or hauling pawn briefly staggers on a slick floor. "
-                         + "At 0, nobody ever slips.");
-                glasswalkSlipChancePerSweep = list.Slider(glasswalkSlipChancePerSweep, 0f, 0.2f);
-
                 list.GapLine();
             }
             RM_WitnessSettings.Draw(list);

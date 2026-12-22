@@ -40,13 +40,6 @@
   never player-designated, only ever written by code, so it needs no build
   recipe.
 
-  tags carries RM_SlipperyWalkway, the SAME literal tag string
-  RM_SumpWalkways.xml's own header names as the generic hook
-  RM_MapComponent_GlasswalkSlip (mandrake.rm.environmentalhazards) already
-  watches on ANY terrain — a string tag, not a hard reference, so a cooled
-  glass front gets the existing rare-pratfall mechanic for free when that kit
-  is active and simply does not when it is absent (no MayRequire needed on a
-  tag with no cross-def resolution at all).
   ============================================================================
 -->
 <Defs>
@@ -71,9 +64,6 @@
     <filthAcceptanceMask>
       <li>None</li>
     </filthAcceptanceMask>
-    <tags>
-      <li>RM_SlipperyWalkway</li>
-    </tags>
     <statBases>
       <Flammability>0</Flammability>
       <Beauty>1</Beauty>

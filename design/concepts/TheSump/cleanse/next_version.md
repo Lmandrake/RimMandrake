@@ -33,14 +33,10 @@ Why: Designer decision (delegated): A special incident rewrites familiar routes 
 Ticket: T6
 
 ### duckboards — recommended retirement
-What: Cheap fast clean wood floor, flammable and slow when tar filth accumulates; Brindeth no longer yields WoodLog despite old comments.
-Why: Designer decision (delegated): Recommend retiring the separate duckboard buildable: vanilla wood flooring already supplies its fast-when-clean, foulable, flammable route behaviour. Until the owner decides, park it switched off as next-version content; preserve its ruled behaviour if restored.
-Ticket: T7
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). duckboards is the census entry.
 
 ### glasswalk slips
-What: Shared slippery-walkway watcher applies damage-free stun to moving/hauling pawns, with toggle and chance.
-Why: Designer decision (delegated): Random harmless falls add an independent interruption beyond the permanent route travel cost; deletion leaves the route tradeoff readable.
-Ticket: T8
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). glasswalk_slips is the census entry.
 
 ### vault seal
 What: Normal-ticking shelf scans held things, disables rot, forbids items and scribes its seal ledger.
@@ -168,9 +164,7 @@ Why: Designer decision (delegated): The warning is indispensable WHEN the beast 
 Ticket: T33
 
 ### natural flame discovery
-What: Natural seep flames plus first-flame/geyser encounter discovery and first-tar technology trigger not located; current gaslight/rendering are ordinary research rows.
-Why: Designer decision (delegated): Discovery-triggered technology and seep flames are a progression system. Existing manual research covers retained rendering.
-Ticket: T34
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). natural_flame_discovery is the census entry.
 
 ### special archive finds
 What: Lore-specific bones/hides/casings and live ancient-machine/Assailant dig-wake outcomes not authored in current Sump lottery; existing draw-joint is real.
@@ -193,9 +187,7 @@ Why: Designer decision (delegated): Already cut on the owner sheet per current b
 Ticket: none; already removed historical content, no current producer found.
 
 ### nine rites v2
-What: The Sinking and Mob'Unloo effigy rite are deferred outside v1 by explicit owner retarget; no current Sump effect implementation found.
-Why: Designer decision (delegated): The Sinking and effigy rite were already moved by the owner. This is an acknowledgement, never a renewed request or waiver.
-Ticket: T37
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). nine_rites_v2 is the census entry.
 
 ### inhabited future
 What: Campaign faction weighting, expedition ruins, attempted refineries and moisture farmers belong to the Inhabited pass; no installed Sump-specific injection chain verified.

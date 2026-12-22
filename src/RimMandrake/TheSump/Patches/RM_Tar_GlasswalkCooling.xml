@@ -21,8 +21,7 @@
   deferred "crossing the liquid tar itself" to this item — this patch is that
   deferred half landing: a belch flood that cools naturally now hardens its
   own edge into the SAME terrain a player can build by hand, complete with
-  that terrain's RM_SlipperyWalkway tag (the generic pratfall hook) and its
-  filth-proof surface. RM_Glasswalk is not <temporary>, so
+  its filth-proof surface. RM_Glasswalk is not <temporary>, so
   FluidDef.ConfigErrors' own coolsToGlassEdge check (this same pass) is
   satisfied.
   ============================================================================

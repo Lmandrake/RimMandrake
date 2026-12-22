@@ -750,7 +750,6 @@ MODS = {
         "Event impact and mood": "Now",
         "Favour tilts the odds": "NextPulse",
         "Offerings (Nine Faults, the Left Behind)": "Now",
-        "The Sinking (Ishko, at the tar)": "Now",   # SinkingGlue/SinkingPatches read every field at the rite or the raid roll, never at map or world creation
     }, ()),
     "Antiquities": ("AntiquitiesMod.cs", "RimMandrake.Utinni.Antiquities.csproj", {
         "Reading the antiquities": "Now",

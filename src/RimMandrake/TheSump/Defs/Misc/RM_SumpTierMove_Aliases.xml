@@ -21,7 +21,6 @@
       <li><from>RUT_TarVault</from><to>RM_TarVault</to></li>
       <li><from>RUT_GaslightLamp</from><to>RM_GaslightLamp</to></li>
       <li><from>RUT_Sumpgas</from><to>RM_TarGas</to></li>
-      <li><from>RUT_Duckboards</from><to>RM_Duckboards</to></li>
       <li><from>RUT_Glasswalk</from><to>RM_Glasswalk</to></li>
       <li><from>RUT_GaslightChemistry</from><to>RM_GaslightChemistry</to></li>
       <li><from>RUT_TarRendering</from><to>RM_TarRendering</to></li>

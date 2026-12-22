@@ -85,7 +85,8 @@ proves that much needs no code. The real piece is the **entrapment hediff**:
   contrast.
 - **Rescue is a real verb.** A stuck ally can be hauled out (rope/chain job on
   vanilla's rescue-haul skeleton), gated by a strength check that can fail and
-  drag the rescuer in too — the two-pawn-down trap.
+  drag the rescuer in too — the two-pawn-down trap. (Two Jawa stuck in one hole: switched off by the user on
+  2026-12-22, `design/RimMandrake/biome_switch_off_2026-12-22.md`; the simple false floor stays.)
 
 **Mechanics sketch:** two `TerrainDef`s (`pathCost`, `extraDeteriorationFactor`);
 `HediffDef RUT_TarStuck` with a per-tick severity comp and `JobDriver_EscapeTar`
