@@ -92,7 +92,8 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
 - **a-waiter-that-is-stopped-leaves-no-ticket.**
 - **wait-takes-a-game-of-the-other-machine-when-this-machines-are-held.**
 - **wait-ends-at-once-when-it-can-look-at-nothing.** Exit 2 by name on the first look; nothing to wait for.
-- **wait-refuses-a-flyers-flight-at-once.** Exit 3: a flight purpose is never claimed, so it is never waited for.
+- **wait-takes-a-flyers-flight-like-any-work.** A flight purpose waits for a game and claims it (the user lifted the human-only
+  live flight test on 2026-12-19).
 - **take-back-passes-the-queue.**
 - **the-ticket-names-who-waits.** The ticket holds purpose, seat and the wait process's identity; `query` shows it.
 - A query of a game nobody waits for imports and reads nothing more than before (`selftest_game_lock.py`, the query-work case).
