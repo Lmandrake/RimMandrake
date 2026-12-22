@@ -1,0 +1,1 @@
+The image service words a rate limit in several ways: 'http 429 Too Many Requests', 'rate_limit_exceeded', 'Rate limit reached for'. Test artpiped.py RATE_LIMIT_MARKERS with the drawer's own note, not only with stderr.

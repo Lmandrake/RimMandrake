@@ -3,26 +3,39 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 28.8,
+    "seconds": 29.3,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.41120360000000006
+    "cost_usd": 0.41038939999999996
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 31.7
+    "seconds": 5.8,
+    "error": " \"image_seen\": \"<one line: what the attached images show, so a wrong attachment is caught>\",\n  \"concerns\": [{\"id\": \"K1\", \"answer\": \"confirmed|refuted|unclear\", \"evidence\": \"<what in the picture>\"}],\n  \"findings\": [{\"code\": \"<code>\", \"where\": \"<image/facing>\", \"seen\": \"<what>\", \"quote\": \"<rule>\",\n                \"confidence\": 0.0, \"model_severity\": \"blocking|polish\", \"fix\": \"<one positive sentence>\"}],\n  \"verdict\": \"strong_accept|regen|unsure\"\n}\n\n\n\n[consult] VERDICT=NO_ANSWER_UNCLASSIFIED exit=1\n"
+   },
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 40.5
    }
-  ]
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 14.3,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1277848
+  }
  },
  "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
  "subject": "wgear_Accessories_poncho",
- "decision": "ACCEPT",
+ "decision": "REGEN",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
-  "gpt strong_accept: unsettled [], own blocking []"
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'DESC_MISS']; polish ['GARMENT_DRIFT']",
+  "gpt regen: unsettled ['K1', 'K2'], own blocking ['STYLE_OFF', 'DESC_MISS']"
  ],
  "prompt_versions": {
   "preamble": {
@@ -50,21 +63,21 @@
    "sha": "ade4e15d1fb1"
   },
   "severity": {
-   "tag": "severity@v10",
-   "sha": "8c87c3d663ac"
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
   }
  },
  "image_sha256": {
-  "south.png": "ce1e8d990319f228580b76df228e080e366e7643167b2ed6807139505517915d",
-  "east.png": "1e683541e9cacc19fab89ce838d9c0ebfef44a4c79bcfbd59fee86ef069f1266",
-  "north.png": "b2573bb436dfbad677a0858174c7e60c9a7569ef8892dfbecd64469581cbd444",
-  "assembled_1.png": "64b701f3b853a600e3faf25325d980828e704ca97f58186698ce37fe4920dcbb",
-  "facings.png": "932be395d3e994b1bd44326027afe62786c93bd207c9b45cea0b73106f4c77ad"
+  "south.png": "8919e6ebe9ef6c1cb55429d119d1830db8952ee48c555605258e78150c40693f",
+  "east.png": "2f368953a67d8eb528bceb0c4df1b6889ae5cc3164d746bd63907e38073b6015",
+  "north.png": "b726e795e7c8074a7a108d106546097a01067611c205afdf76dd5a8c04189239",
+  "assembled_1.png": "8a1915eeddb166af8e6acc35b0278363b98875b7bb311054c5d7e4b543c3ad88",
+  "facings.png": "5890d8393b0daae099088c2fef9f9460275c596443a4ff274c3480e6e6976911"
  },
  "source_sha256": {
-  "south": "ce1e8d990319f228580b76df228e080e366e7643167b2ed6807139505517915d",
-  "east": "1e683541e9cacc19fab89ce838d9c0ebfef44a4c79bcfbd59fee86ef069f1266",
-  "north": "b2573bb436dfbad677a0858174c7e60c9a7569ef8892dfbecd64469581cbd444",
-  "assembled_1": "64b701f3b853a600e3faf25325d980828e704ca97f58186698ce37fe4920dcbb"
+  "south": "8919e6ebe9ef6c1cb55429d119d1830db8952ee48c555605258e78150c40693f",
+  "east": "2f368953a67d8eb528bceb0c4df1b6889ae5cc3164d746bd63907e38073b6015",
+  "north": "b726e795e7c8074a7a108d106546097a01067611c205afdf76dd5a8c04189239",
+  "assembled_1": "8a1915eeddb166af8e6acc35b0278363b98875b7bb311054c5d7e4b543c3ad88"
  }
 }

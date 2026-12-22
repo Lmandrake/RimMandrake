@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_swdroid_or_GNK_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_GNK",
+  "prompt": "A RimWorld droid sprite: a GNK power droid, a walking crate of a robot. Its whole body is one boxy stack of rectangular blocks with a flat top, wider at the bottom, covered in knobs, dials and bolt rows, resting directly on two short ribbed bellows legs with big flat angular feet. Weathered sun-bleached grey-tan plating, darker grey feet, one worn yellow stripe across the middle. One small lamp panel with tiny red and green lamps is mounted high on the front face of the top block.\n\nEach view is a flat, straight-on orthographic view at eye level, showing one side of the robot. Front view: the front face points at the viewer, with the lamp panel and both lamps fully visible high on it. Side view: a true flat profile facing right, seen exactly side-on. The top block, lower body, legs and feet all present the same single flat side, and their front faces point straight to the right, forming the right-hand edge of the silhouette. The lamp panel is seen edge-on, only as a thin raised frame strip protruding slightly from the right edge of the top block, its lamps facing forward and out of sight. The broad side of the top block is a flat plate with its own knobs, dials and bolt rows. Rear view, seen from behind: the flat back plating with bolt rows and the yellow stripe.\n\nThe whole robot alone, from its flat top to the soles of its feet, standing still. Compact RimWorld pawn proportions: a stout body, short thick legs, and a few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_EAST_NOT_PROFILE, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0154_4",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/GNK"
+ }
+]

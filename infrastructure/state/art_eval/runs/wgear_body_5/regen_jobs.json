@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_Accessories_poncho_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_poncho",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a plain poncho of thin, coarse woven cloth draped over the shoulders, its lower edge uneven. It is shown exactly as the game wears it, an empty garment that keeps its worn shape, covering the torso from the shoulders to the hips, about three quarters as wide as it is tall. The cloth hangs loose and free from gently sloped shoulders, each side falling in one straight, gently widening line to a broad uneven hem that is the widest part of the garment. The shoulders are nearly as wide as the hem, and the sides carry only shallow folds. The front, side and rear views all show this same loose hanging poncho silhouette. The hem and neckline are thin single layers of fabric with short frayed threads. The folds are few, long and hanging, painted as flat value planes with crisp, irregular, softly broken edges, lying close to the surface of the thin fabric. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. At the neck the dark inside of the opening shows. Painted in neutral greyscale values only, the cloth pale and near-white with soft mid-grey shading, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes, visible dry brushstrokes and a hint of rough weave that follow the fall of the cloth, simplified detail that reads at small size, soft painted edges with value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_OFF, DESC_MISS, STYLE_OFF, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_body_5",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/poncho/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Undersuits_gamorrean_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_gamorrean",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer, on a transparent background: crude hide leathers, made of a thick overlapped leather jerkin, a studded strap slung across the torso, a wide belt, and a rough leather apron coming to a point. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one broad, compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as four fifths of its height, its silhouette one simple smooth closed shape. The sides run full and broad from the chest straight down through the belt to the hips. The waist, the wide belt and the leather beside it are as wide as the chest or slightly wider, cut generously for a heavy, thick-bellied wearer. The studded strap keeps to the same shoulder of the wearer from every side. In the front view, facing the viewer, the strap runs from the shoulder on the upper right of the picture diagonally down to the belt at the lower left. In the rear view, seen from behind, the garment shows its back, and the strap runs from the shoulder on the upper left of the picture diagonally down to the belt at the lower right, the mirror of its front slant. In the side view the back edge of the waist runs full and gently rounded from the shoulders to the hips, and the belt wraps the whole width of the waist. The garment ends at the shoulder seams and at the hips. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main leather pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and overlapping hide, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: F_INCONSISTENT, WEARER_UNCOVERED, F_INCONSISTENT, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_body_5",
+  "module": "garment",
+  "target_texpath": "SWApparel/Undersuits/gamorrean/Apparel"
+ },
+ {
+  "id": "arteval_wgear_MidBattleArmor_powersuit_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_MidBattleArmor_powersuit",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: powered battle armour: a rounded chest plate, exposed hydraulic pistons at the shoulders, segmented abdomen plates, a dark belt, plated skirts. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, full-bodied torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. The waist is broad and barrel-shaped: the segmented abdomen plates are as wide as the dark belt all the way down to it, with overlapping side plates filling both flanks just above the belt, so each side of the torso runs as one full, straight or gently outward-curving edge from the chest through the waist into the belt and on into the plated skirts. In the side view, seen in profile, the abdomen is as deep as the belt, its belly edge and back edge running full and straight from the chest plate and back plate down into the belt, with side plates covering the whole waist. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: WEARER_UNCOVERED, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_body_5",
+  "module": "garment",
+  "target_texpath": "SWApparel/MidBattleArmor/powersuit/Apparel"
+ }
+]

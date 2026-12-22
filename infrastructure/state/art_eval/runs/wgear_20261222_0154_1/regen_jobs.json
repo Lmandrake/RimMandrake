@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Sith_apprentice_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_apprentice",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: an apprentice's severe dark tunic with a high collar, pale side panels, black shoulder rolls, a broad leather belt and long front panels. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. The tunic is predominantly dark in every view: its main cloth is deep charcoal grey, and pale near-white cloth is confined to a narrow panel down each side of the torso. Front view: the high collar and the long front panels are dark charcoal, framed by the pale side panels. Rear view, seen from behind: one broad dark charcoal back panel runs unbroken from the collar to the hem and fills the central two thirds of the back, with a narrow pale strip down the left side and another down the right side, matching the front view; the dark collar, black shoulder rolls and broad leather belt carry around the back. Side view: dark charcoal cloth at the chest and back edges, with one pale side panel running down the flank. The shoulder rolls are the darkest value, near-black, and the broad leather belt is a distinct dark grey that separates from the cloth by a soft lighter top edge. Painted in neutral greyscale values only, with soft grey shading that keeps the folds readable within the dark cloth, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast between the dark cloth and the pale side panels carrying the shape, soft light from the upper left, on a transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261222_0154_1",
+  "module": "garment",
+  "target_texpath": "SWApparel/Sith/apprentice/Apparel"
+ }
+]

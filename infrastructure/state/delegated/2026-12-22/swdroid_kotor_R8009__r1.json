@@ -1,0 +1,80 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 32.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4196097999999999
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 21.9
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 16.7,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1316108
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_kotor_R8009",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'F_INCONSISTENT']; polish ['DROID_DRIFT', 'DROID_DRIFT']",
+  "gpt regen: unsettled ['K1', 'K2'], own blocking ['CANON_MISS', 'F_INCONSISTENT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f938726ba8471c07a6bc7c87e6cbb94b9bc5666af28ae7fdbbf577d4dff9d782",
+  "east.png": "6979c93b905d70976759486effab5c4e38c487498d8e506180ef653aed218a21",
+  "north.png": "ba0ada06d37cdfc6410218d98cbd0f689c30d401e2acbd8fc80d794583ebb800",
+  "assembled_1.png": "95f13f658dd785173bd3e37d1efd7769a4d0d5458085e8b2b8c05bd691794f7c",
+  "canon_pictures.png": "47fde124234d0530bec632fd359c3d7a32403ad7816f04a29094ba549665b61e",
+  "facings.png": "30b43988b486003d02423d2296984f75397a9e239e8dfd186cec900d6db63d44"
+ },
+ "source_sha256": {
+  "south": "f938726ba8471c07a6bc7c87e6cbb94b9bc5666af28ae7fdbbf577d4dff9d782",
+  "east": "6979c93b905d70976759486effab5c4e38c487498d8e506180ef653aed218a21",
+  "north": "ba0ada06d37cdfc6410218d98cbd0f689c30d401e2acbd8fc80d794583ebb800",
+  "assembled_1": "95f13f658dd785173bd3e37d1efd7769a4d0d5458085e8b2b8c05bd691794f7c",
+  "canon_pictures_wookieepedia_r8009_infobox": "766ca9c3d33629c9a500e0c60429603b4d8c440b817248c3ad42c2504c05326a"
+ }
+}

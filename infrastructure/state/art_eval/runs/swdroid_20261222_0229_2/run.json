@@ -1,0 +1,12 @@
+{
+ "run_id": "swdroid_20261222_0229_2",
+ "test": false,
+ "started": "2026-12-22T02:29:42-08:00",
+ "subjects": [
+  "swdroid_jds_Droideka_Sharpshooter_Droid",
+  "swdroid_jds_IG_100_MagnaGuards",
+  "swdroid_jds_LR_57_Combat_Droid",
+  "swdroid_jds_Pistoeka_Sotage_Droid"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v11#0786d1+creature@v6#ad07ca"
+}

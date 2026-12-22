@@ -2221,8 +2221,6 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerZygerrian</nameMaker>
     <genes>
-      <li>RSW_Ears_BigCat</li>
-      <li>RSW_Beard_chinspines</li>
       <li>RSW_statgene_predator</li>
       <li>Turn_Gene_Certain</li>
       <li>Aggression_Aggressive</li>

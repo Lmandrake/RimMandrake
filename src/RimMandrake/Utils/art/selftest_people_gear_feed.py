@@ -206,6 +206,31 @@ def main() -> int:
     left = [int(np.argmax(r > 0.5)) for r in W.lay(shell, kinked[..., 3], True)[60:240, :, 3]]
     check("a narrow kink of the shipped outline does not bend our garment", max(abs(np.diff(left))) <= 2 and max(left) - min(left) <= 12,
           (max(abs(np.diff(left))), max(left) - min(left)))
+    def middles(im):        # the middle line of what was fitted, per row
+        _, _, le, ri = W.spans(im[..., 3])
+        return (le + ri) / 2
+    hilt = shell.copy()
+    hilt[250:262, 195:215] = hilt[262:290, 205:225] = 1        # a hilt that hangs from one side of the shipped jacket
+    for y, name in ((True, "front"), (False, "side")):
+        got = W.fit_picture(shell, hilt, True, False, level=y)
+        check(f"a hilt that hangs from the shipped jacket does not draw ours into a tail ({name} view)",
+              np.ptp(middles(got)) <= 12 and W.spans(got[..., 3])[1] <= 255, (np.ptp(middles(got)), W.spans(got[..., 3])[1]))
+    bent = np.zeros((300, 300, 4), np.float32)
+    bent[50:120, 90:210] = bent[120:220, 160:210] = bent[220:250, 60:210] = 1      # a plate, a strap at its back, a loose belt
+    got = W.fit_picture(shell, bent, True, False)
+    wide = np.subtract(*W.spans(got[..., 3])[:1:-1])
+    mid = middles(got)
+    off = float(np.abs(mid - np.polyval(np.polyfit(np.arange(len(mid)), mid, 1), np.arange(len(mid)))).max())
+    check("a shipped side view in loose parts does not bend ours into an S", off <= 12, off)
+    check("nor squeeze its waist to a stalk", wide.min() > 0.6 * wide.max(), (wide.min(), wide.max()))
+    wearer = disc(300, 150, 170, 70, 90)
+    plates = np.zeros((300, 300, 4), np.float32)
+    plates[90:160, 80:220] = 1                  # the shipped plates stop at the ribs
+    got = W.fit_picture(shell, plates, True, False, True, wearer[..., 3])
+    below = np.zeros_like(wearer)
+    below[90:] = wearer[90:]
+    check("a closed garment covers its wearer from the collar down", W.coverage(got, below) > 0.99, W.coverage(got, below))
+    check("and starts where the shipped collar starts", abs(W.spans(got[..., 3])[0] - 90) <= 1, W.spans(got[..., 3])[0])
     check("Sith lords are drawn in colour, cloth that the game tints is not",
           W.coloured(next(s for s in gear if "Immortalus" in s["worn"])) and not W.coloured(gear[0]))
 

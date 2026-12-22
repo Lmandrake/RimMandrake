@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39444559999999995
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 23.9
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_kotor_KM1MD",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'STYLE_OFF']; polish ['DROID_DRIFT']; unreadable ['CANON (n/a on an unconditional item)']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "0920dc5a6805c53b174def00c1fcfff8a29743ba79098bf68c22b393288bd8ae",
+  "east.png": "9cbf7ed8fe26a2047f7f64078606e5bd5ca7dd357406d5888cf0cf7d45994f7a",
+  "north.png": "3675317d76b97fde2e9a4f37f619e1a7ae979469eb50ff92df9e6328d73a0885",
+  "assembled_1.png": "28a46306577c83dda8029f116f58dace974490efddc99d2e8c5f3cbc41a493a8",
+  "facings.png": "a0bef7027aa07c243718d29751b74797c65280580d4b5b3734a010ba329d31f3"
+ },
+ "source_sha256": {
+  "south": "0920dc5a6805c53b174def00c1fcfff8a29743ba79098bf68c22b393288bd8ae",
+  "east": "9cbf7ed8fe26a2047f7f64078606e5bd5ca7dd357406d5888cf0cf7d45994f7a",
+  "north": "3675317d76b97fde2e9a4f37f619e1a7ae979469eb50ff92df9e6328d73a0885",
+  "assembled_1": "28a46306577c83dda8029f116f58dace974490efddc99d2e8c5f3cbc41a493a8"
+ }
+}

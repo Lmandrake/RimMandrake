@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3993053999999999
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 18.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_worker",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "bc831c65c79dc5622f09c32ae834b9605d1c3bfaa310ec96ab1f328df38fb7a1",
+  "east.png": "0a6f5b68745d1a407ed3d2ea1330b89427d4831a1e0cb79e0a6c648a38d30a79",
+  "north.png": "6c94de8141d878a3f75dffddc6877633193a27eae313469b8881273a54353a19",
+  "assembled_1.png": "61c75519380c208824aa460508234cb02fff1ab6500411514f241b491529ee98",
+  "facings.png": "f19f1506808ba41b3506de83fd5aaecb4c76406b4ae8f3a3188a4ac0a25adf42"
+ },
+ "source_sha256": {
+  "south": "bc831c65c79dc5622f09c32ae834b9605d1c3bfaa310ec96ab1f328df38fb7a1",
+  "east": "0a6f5b68745d1a407ed3d2ea1330b89427d4831a1e0cb79e0a6c648a38d30a79",
+  "north": "6c94de8141d878a3f75dffddc6877633193a27eae313469b8881273a54353a19",
+  "assembled_1": "61c75519380c208824aa460508234cb02fff1ab6500411514f241b491529ee98"
+ }
+}

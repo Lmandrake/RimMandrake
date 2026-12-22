@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Robes_jawa_hood",
+ "pick": "r1",
+ "ruling": "{\"pick\":\"r1\",\"why\":\"It reads clearly as a thick weather hood with consistent coverage across views, and its broad side opening is less distracting than the later rounds\u2019 distorted shapes and cut edges.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

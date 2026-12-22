@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Robes_jawa_hood",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Robes_jawa_hood_v1",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Robes_jawa_hood.json",
+ "pictures": {
+  "east.png": "7610811c2f5d134c7b8ccb5795b2eb72316e4a7b0259957cce800a595062c5d3",
+  "north.png": "e4cb1e444b729cd3e4339a0de0dc949bfab0c46659064306e1ed1c519b7a3adb",
+  "south.png": "6dba1412a20a7baa3720d67e41baa02c90046658fcd0f0db99f7b0692770d9a5"
+ }
+}

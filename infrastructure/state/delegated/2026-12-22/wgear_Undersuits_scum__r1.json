@@ -3,17 +3,17 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 27.1,
+    "seconds": 21.3,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.4026956
+    "cost_usd": 0.3901814
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 36.3
+    "seconds": 16.2
    }
   ]
  },
@@ -21,7 +21,7 @@
  "subject": "wgear_Undersuits_scum",
  "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'ALPHA_HALO']; polish ['GARMENT_DRIFT']",
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED']; polish ['GARMENT_DRIFT']",
   "gpt strong_accept: unsettled [], own blocking []"
  ],
  "prompt_versions": {
@@ -50,21 +50,21 @@
    "sha": "ade4e15d1fb1"
   },
   "severity": {
-   "tag": "severity@v10",
-   "sha": "8c87c3d663ac"
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
   }
  },
  "image_sha256": {
-  "south.png": "a754c7000f523178dc5ab9e9259b1c2e7d76fc352bf39ce7c19c8db5afd2568c",
-  "east.png": "c111ade85702500579acc43786855a0d0405a118f9b20163bc86974186aaf2f2",
-  "north.png": "7406c0d99778dc235cc02f15ed02a9a921cae03a14bf4e034ef60f57c9c9a46b",
-  "assembled_1.png": "966d5b96ed6226c04da90772d0482c585ed1334e6604a2f31ab404ffb0034d4a",
-  "facings.png": "dbd11e9bd2e26519f6fbeabefa6e180bf27a0dd22ad7075df219762bb788b8b0"
+  "south.png": "5f3f2bd12ed940d1cf20ac9ac49a2c33fb07b22d135d90d3b133f678933447c3",
+  "east.png": "2c0b156b35f0f43f403477b64e926ef87515885ec4c0aaa129ac9d5925cffee7",
+  "north.png": "7e1fd419c4dff2c815d53be5ea1a22556e8a7f5338857b450a4d2b6df647c4da",
+  "assembled_1.png": "c11ea084443c2aa2b54bd830fe4d719fa0da067cc830e14a21ba009d8d8ae7f2",
+  "facings.png": "676a6efc1ce2868e1c986760da3358785fdf943f0ab280a16c4db6486c6d847a"
  },
  "source_sha256": {
-  "south": "a754c7000f523178dc5ab9e9259b1c2e7d76fc352bf39ce7c19c8db5afd2568c",
-  "east": "c111ade85702500579acc43786855a0d0405a118f9b20163bc86974186aaf2f2",
-  "north": "7406c0d99778dc235cc02f15ed02a9a921cae03a14bf4e034ef60f57c9c9a46b",
-  "assembled_1": "966d5b96ed6226c04da90772d0482c585ed1334e6604a2f31ab404ffb0034d4a"
+  "south": "5f3f2bd12ed940d1cf20ac9ac49a2c33fb07b22d135d90d3b133f678933447c3",
+  "east": "2c0b156b35f0f43f403477b64e926ef87515885ec4c0aaa129ac9d5925cffee7",
+  "north": "7e1fd419c4dff2c815d53be5ea1a22556e8a7f5338857b450a4d2b6df647c4da",
+  "assembled_1": "c11ea084443c2aa2b54bd830fe4d719fa0da067cc830e14a21ba009d8d8ae7f2"
  }
 }

@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_Undersuits_gamorrean_hat",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its solid crown, continuous brow band, and matching ear flaps read as a coherent leather hood in all three views, with a clearer finished silhouette than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

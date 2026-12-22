@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_swdroid_jds_AQ_Battle_Droid_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_jds_AQ_Battle_Droid",
+  "prompt": "A RimWorld droid sprite: an AQ-series aquatic battle droid: a tall lean two-legged robot with a wide swept shoulder yoke like a manta's fins reaching well past its body on both sides, a small angular head recessed between the shoulders with a glowing red visor slit, a narrow tapering segmented torso, thin arms, and long legs with large splayed fin feet, in pale grey-white plating with teal blue-green accent panels and trim, dark gunmetal joints. The two arms are clearly different at the wrist, and this asymmetry is a key feature of the design. The droid's own right wrist carries its one small cannon: a single short, thick dark gunmetal barrel that projects plainly from the forearm and reads at small size. The droid's own left wrist is a plain smooth pale forearm cuff leading into a simple slim mechanical hand. The cannon stays on the droid's right arm in every view: seen from the front, it is on the arm at the left side of the picture, and the plain cuff is on the arm at the right side of the picture; seen from behind, the cannon is on the arm at the right side of the picture, and the plain cuff is on the arm at the left side of the picture; in a side view facing the right of the picture, the cannon is on the near arm; in a side view facing the left of the picture, the near arm shows the plain smooth cuff and the cannon belongs to the far arm. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: whatever head it has is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0215_1",
+  "module": "droid",
+  "target_texpath": "JDS/Things/AQ_Battle_Droid"
+ },
+ {
+  "id": "arteval_swdroid_or_KX_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_KX",
+  "prompt": "A RimWorld droid sprite of an original security droid: a lanky humanoid robot built around one huge shoulder carapace. The carapace is a single broad, high, smooth shell with a raised ridge along its centre line. It covers the upper back and shoulders, is about twice as wide as the narrow ribbed skeletal torso and slim waist beneath it, and is the largest and heaviest shape on the body. The arms emerge from under its outer rim. A thin gold arc curves across the carapace, with a crisp, large, pale-grey emblem of two stacked upward chevrons inside a hexagon. A low, wide, hexagonal head sits on a thin neck, with one horizontal amber visor bar across its front and a short blunt sensor fin on top. Very long arms reach down to the knees and end in long thin fingers. The legs are thin, with ringed joints and flat feet. The plating is matte charcoal-black with grey scuffs.\n\nThe design stays the same in every facing. Front view: the visor faces the viewer, and the front rim of the carapace arches wide above the narrow torso, with the emblem on one shoulder. Rear view, seen from behind: the full ridged back of the carapace fills the upper body, above the slim spine and waist, and the back of the head is plain plating. Side view: the carapace forms a high rounded hump over the upper back, overhanging a thin torso.\n\nThe whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and empty hands. It has the compact proportions of a RimWorld pawn, with a large head and carapace, short legs, and few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges where value and colour contrast carry the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0215_1",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/KX/Body/Naked_Male"
+ }
+]

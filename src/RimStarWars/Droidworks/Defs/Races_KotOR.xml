@@ -4,47 +4,6 @@
      Do not hand-edit; re-run the generator. -->
 <Defs>
 
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_guy762_DroidRace_HKseries</defName>
-    <graphicPath>KotOR/Droid/HK/HK_head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_guy762_DroidRace_HK50series</defName>
-    <graphicPath>KotOR/Droid/HK/HK_head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_guy762_DroidRace_HK51series</defName>
-    <graphicPath>KotOR/Droid/HK/HK_head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_guy762_DroidRace_GE3PD</defName>
-    <graphicPath>KotOR/Droid/GE3/GE3_head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_guy762_DroidRace_GE3LD</defName>
-    <graphicPath>KotOR/Droid/GE3/GE3_head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_guy762_DroidRace_DevWD</defName>
-    <graphicPath>KotOR/Droid/DevWD/DevWD_head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_guy762_DroidRace_DevAD</defName>
-    <graphicPath>KotOR/Droid/DevWD/DevWD_head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-  <HeadTypeDef>
-    <defName>RSW_DW_HeadType_guy762_DroidRace_SentWD</defName>
-    <graphicPath>KotOR/Droid/SentWD/SentWD_head</graphicPath>
-    <gender>None</gender>
-  </HeadTypeDef>
-
   <AlienRace.ThingDef_AlienRace ParentName="DW_Family_Battle">
     <defName>RSW_DW_Race_guy762_DroidRace_HKseries</defName>
     <label>HK-series protocol droid</label>
@@ -62,14 +21,11 @@
         <body>
           <path>KotOR/Droid/HK/HK_body</path>
         </body>
-        <head>
-          <path>KotOR/Droid/HK/HK_head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_guy762_DroidRace_HKseries</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Female</li>
@@ -117,14 +73,11 @@
         <body>
           <path>KotOR/Droid/HK/HK_body</path>
         </body>
-        <head>
-          <path>KotOR/Droid/HK/HK_head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_guy762_DroidRace_HK50series</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Female</li>
@@ -172,14 +125,11 @@
         <body>
           <path>KotOR/Droid/HK/HK_body</path>
         </body>
-        <head>
-          <path>KotOR/Droid/HK/HK_head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_guy762_DroidRace_HK51series</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Female</li>
@@ -226,14 +176,11 @@
         <body>
           <path>KotOR/Droid/GE3/GE3_body</path>
         </body>
-        <head>
-          <path>KotOR/Droid/GE3/GE3_head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_guy762_DroidRace_GE3PD</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Female</li>
@@ -268,14 +215,11 @@
         <body>
           <path>KotOR/Droid/GE3/GE3_body</path>
         </body>
-        <head>
-          <path>KotOR/Droid/GE3/GE3_head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_guy762_DroidRace_GE3LD</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Female</li>
@@ -605,19 +549,11 @@
               <first Class="ColorGenerator_Options">
                 <options>
                   <li>
-                    <weight>50</weight>
-                    <only>RGBA(180,190,185,255)</only>
+                    <weight>100</weight>
+                    <only>RGBA(255,255,255,255)</only>
                   </li>
                 </options>
               </first>
-              <second Class="ColorGenerator_Options">
-                <options>
-                  <li>
-                    <weight>100</weight>
-                    <only>RGBA(0,255,255,255)</only>
-                  </li>
-                </options>
-              </second>
             </li>
           </colorChannels>
         </alienPartGenerator>
@@ -821,14 +757,11 @@
         <body>
           <path>KotOR/Droid/DevWD/DevWD_body</path>
         </body>
-        <head>
-          <path>KotOR/Droid/DevWD/DevWD_head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_guy762_DroidRace_DevWD</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Female</li>
@@ -874,14 +807,11 @@
         <body>
           <path>KotOR/Droid/DevWD/DevWD_body</path>
         </body>
-        <head>
-          <path>KotOR/Droid/DevWD/DevWD_head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_guy762_DroidRace_DevAD</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Female</li>
@@ -927,14 +857,11 @@
         <body>
           <path>KotOR/Droid/SentWD/SentWD_body</path>
         </body>
-        <head>
-          <path>KotOR/Droid/SentWD/SentWD_head</path>
-        </head>
       </graphicPaths>
       <generalSettings>
         <alienPartGenerator>
           <headTypes Inherit="False">
-            <li>RSW_DW_HeadType_guy762_DroidRace_SentWD</li>
+            <li>RSW_DW_HeadType_Blank</li>
           </headTypes>
           <bodyTypes Inherit="False">
             <li>Female</li>

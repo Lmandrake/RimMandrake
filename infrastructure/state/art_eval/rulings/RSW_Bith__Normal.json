@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Bith__Normal",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"Its oversized lobed cranium, glossy black eyes and folded midface clearly read as a Bith at RimWorld size, with coherent views and substantially better detail than the old art despite the exaggerated crown split and brow.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

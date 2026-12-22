@@ -3,34 +3,34 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 32.0,
+    "seconds": 27.1,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.4185462
+    "cost_usd": 0.4041926
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 33.0
+    "seconds": 30.3
    }
   ],
   "regen": {
    "model_requested": "claude-sonnet-5-6",
-   "seconds": 17.3,
+   "seconds": 16.9,
    "models_reported": [
     "claude-sonnet-5-6"
    ],
-   "cost_usd": 0.13317479999999998
+   "cost_usd": 0.1319708
   }
  },
  "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
  "subject": "wgear_HeavyBattleArmor_durasteel",
  "decision": "REGEN",
  "reasons": [
-  "opus band WEAK (model said really_bad); blocking ['F_INCONSISTENT', 'WEARER_UNCOVERED']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
-  "gpt regen: unsettled ['K1', 'K2'], own blocking ['F_INCONSISTENT']"
+  "opus band WEAK (model said good); blocking ['LAYER_ORDER']; polish ['GARMENT_DRIFT']",
+  "gpt regen: unsettled ['K1'], own blocking ['LAYER_ORDER']"
  ],
  "prompt_versions": {
   "preamble": {
@@ -63,16 +63,16 @@
   }
  },
  "image_sha256": {
-  "south.png": "2182d526fad4dd69412ab266939e0ccd0e09cb3e63ffee9263376a2e8ee9513e",
-  "east.png": "b8acc2c590912de20d21c09a8b76a856a72426faf512fd0e847cece2c95b2dc0",
-  "north.png": "112cad053854651be3dbc01a2b455e3f5f3dfc05d87fc748b4bc5449be6c2bd1",
-  "assembled_1.png": "78ecb7caffecf698f65d4d29434051144fe2774017c5098be50cc3b37ac7bfa6",
-  "facings.png": "d9e26ebe230486f2e7f7b709996a79e5c7854fc88669d570b2e416f1ec819643"
+  "south.png": "1b268faa2e8b65aa6756164888fa6f851156c0526376df12a36f061b75d23bce",
+  "east.png": "5d943241b2340dc009fa51e83e67a75805d400e51eeddf1079515ca0a5ea2971",
+  "north.png": "f87b1e5c73db35d6f626116336f5ca1996e14cf052c253b6dfdbb6767487a2b0",
+  "assembled_1.png": "2f13609140ecdcde524129e0ecec804f4ab591374d69afa34e27bd6a66b5c2e8",
+  "facings.png": "b3a4b6f70516038a9460756bacbcf69e932d2aef1db7a24acdc6b07d1f2de742"
  },
  "source_sha256": {
-  "south": "2182d526fad4dd69412ab266939e0ccd0e09cb3e63ffee9263376a2e8ee9513e",
-  "east": "b8acc2c590912de20d21c09a8b76a856a72426faf512fd0e847cece2c95b2dc0",
-  "north": "112cad053854651be3dbc01a2b455e3f5f3dfc05d87fc748b4bc5449be6c2bd1",
-  "assembled_1": "78ecb7caffecf698f65d4d29434051144fe2774017c5098be50cc3b37ac7bfa6"
+  "south": "1b268faa2e8b65aa6756164888fa6f851156c0526376df12a36f061b75d23bce",
+  "east": "5d943241b2340dc009fa51e83e67a75805d400e51eeddf1079515ca0a5ea2971",
+  "north": "f87b1e5c73db35d6f626116336f5ca1996e14cf052c253b6dfdbb6767487a2b0",
+  "assembled_1": "2f13609140ecdcde524129e0ecec804f4ab591374d69afa34e27bd6a66b5c2e8"
  }
 }

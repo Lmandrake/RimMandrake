@@ -1,0 +1,72 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 26.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.420488
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 19.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_kotor_HK",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS']; polish ['DROID_DRIFT', 'DROID_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "bad27b03d730816bc6d58e4c7a14e5bbd0467d09e8d6485db08712771fc7d069",
+  "east.png": "e0ee12a82e975655c8f4d667beffd7902cddc1d4cbe6723b2483520a39803a3e",
+  "north.png": "66d630a084191f20d7d534d8c8669a93f9045205071f3152a4e08ee299b67be9",
+  "assembled_1.png": "5be2bb08a361c72e8247d606eb807f4532e40fe6c6526335fd20c2b6fb0cfb83",
+  "canon_pictures.png": "8a256f73d58c6558d958c7ad03310cfeae227c1ecaf4bd4b29e94b76725976be",
+  "facings.png": "50667255d4ae3c3a3adf309dbeaa13ec32030d32ad59f2fe32051b67188c7959"
+ },
+ "source_sha256": {
+  "south": "bad27b03d730816bc6d58e4c7a14e5bbd0467d09e8d6485db08712771fc7d069",
+  "east": "e0ee12a82e975655c8f4d667beffd7902cddc1d4cbe6723b2483520a39803a3e",
+  "north": "66d630a084191f20d7d534d8c8669a93f9045205071f3152a4e08ee299b67be9",
+  "assembled_1": "5be2bb08a361c72e8247d606eb807f4532e40fe6c6526335fd20c2b6fb0cfb83",
+  "canon_pictures_wookieepedia_hk01_prototype": "0397e8dfa9236476fce741aaca3000dc0dd261ad165c11c91f2e9b1fa7afae5f"
+ }
+}

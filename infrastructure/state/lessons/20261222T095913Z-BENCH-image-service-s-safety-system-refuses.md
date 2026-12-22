@@ -1,0 +1,1 @@
+The image service's safety system refuses some famous droids (B1 battle droid, R2 astromech). The refusal stands: never reword the prompt to get past it. Name the slot in the driver's REFUSED set and keep the old picture.

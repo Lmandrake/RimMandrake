@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_swdroid_kotor_T3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_T3",
+  "prompt": "A RimWorld droid sprite: a T3-series utility droid, a knee-high robot with a wide low round disc of a head, one large glowing blue lens at its front and two smaller lamps, a thin hooked antenna at the back, a small blocky body of exposed struts, and four splayed stout legs that end in heavy wedge feet with wheels. A round leg hub is fixed to the left side of the body and another to the right side. Each front leg comes down from the hub on its own side, and the rear legs attach at the rear corners of the body. The hubs and legs keep the same places and height on the body in every view. At the top centre of the chest, just below the head, is an open recessed bay. A short, thick, dark grey manipulator arm reaches forward out of this bay: an upper segment, a clearly bent round elbow joint, a forearm and a small open, empty gripper. In the front view, seen head-on with the lens toward the viewer, the two side hubs sit at the left and right edges of the body, one front leg drops from each with clear space between them, and the open chest bay is in the centre with the jointed arm coming forward out of it. In the side view, the near hub is seen face-on on the side of the body, and the arm starts inside the chest bay, bends at its elbow and extends in front of the body, its joint and gripper standing clear as distinct shapes. In the rear view, seen from behind, the back of the head, the hooked antenna and the back of the chassis face the viewer, the two hubs show at the outer left and right edges, and the chest bay and lens are on the far side, hidden. The whole robot alone, from the top of its head to its feet, standing still. It has the compact proportions of a RimWorld pawn: the head is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate a pure neutral grey, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, CANON_MISS, F_INCONSISTENT, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0154_2",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/T3/T3"
+ },
+ {
+  "id": "arteval_swdroid_kotor_R8009_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_R8009",
+  "prompt": "A RimWorld droid sprite: an R-8009 utility droid. It is a squat, straight-sided drum of a robot under a low domed lid. The orange barrel is a nearly straight-walled tub like an upright oil drum: its top edge under the dome is about as wide as its base, its broad upper shoulder matches its lower rim, and its two side walls run almost vertically. Two thin whip antennae rise from the lid. One large dark barrel-shaped lens sits at the front rim with a small round light beside it. Below the barrel is a chunky lower block, with two wide cone-shaped feet splayed to the droid's own left and right sides. Colours: warm ochre rust-orange barrel and feet, slate blue-grey lid, lower block and foot caps, a black lens. When the view is from the front, the lens faces the viewer and the two feet spread evenly to left and right. When the view is from the side, the whole droid is in true profile facing right: the lens points right, the lower block is seen from its side and turned to face right, the near foot sits in front of the middle of the lower block, and the far foot is mostly hidden behind the near foot, so only a small sliver of it shows. When the view is from behind, it shows the rear of the drum, lid, antennae, lower block and both feet. The whole robot alone, from the tips of its antennae to the soles of its feet, standing still and upright. It has the compact proportions of a RimWorld pawn: the domed top is large, the body is stout and the legs and feet are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_INCONSISTENT, CANON_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0154_2",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/R8009/R8009"
+ }
+]

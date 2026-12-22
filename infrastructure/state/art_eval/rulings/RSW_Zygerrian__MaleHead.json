@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Zygerrian__MaleHead",
+ "pick": "r3",
+ "ruling": "{\"pick\":\"r3\",\"why\":\"The enormous cupped ears, angular face, heavy brow, visible fangs and darker skull fur clearly read as Zygerrian at RimWorld size and improve substantially on the old head despite the missing chin spurs.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

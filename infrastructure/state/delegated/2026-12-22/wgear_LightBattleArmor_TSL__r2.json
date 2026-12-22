@@ -3,17 +3,17 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 24.2,
+    "seconds": 29.4,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.3994744
+    "cost_usd": 0.4100684
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 13.6
+    "seconds": 23.7
    }
   ]
  },
@@ -21,7 +21,7 @@
  "subject": "wgear_LightBattleArmor_TSL",
  "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "opus band WEAK (model said good); blocking ['LAYER_ORDER', 'STYLE_OFF']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
   "gpt strong_accept: unsettled [], own blocking []"
  ],
  "prompt_versions": {
@@ -55,16 +55,16 @@
   }
  },
  "image_sha256": {
-  "south.png": "a3c4700c391517e578c457a566887dcffb001c6dfa601ae8910401bf30076f06",
-  "east.png": "006962ddd121d43ff01c50d3d712b22a1d69fa8480327ea83b6aef915a5ca634",
-  "north.png": "5238d2ccb559cfaf9dc9b057f525589bfa4e9f25cabbcd27855c50d66a796fc8",
-  "assembled_1.png": "47af0af49c5ed15b6043d5559e275ca43caf90f1cfdfbc3e282a957ad559c678",
-  "facings.png": "3dd3d73fce179955d7e4c1c64be446d5bfc388bd708e81adcade5ff236118a61"
+  "south.png": "3ebe02e93c0b9319d98e32ab9ce5df9266caef200d69ce5d2a76ea73fe362fa0",
+  "east.png": "236e5e08c6e872962f6e826d416d90a8d5fffa1c6ec28930feea16491a20bfb8",
+  "north.png": "cd9ea302b11787e8ebecb8262da052ac19ccd3370e1e04f69a1f332a8bb575e3",
+  "assembled_1.png": "6c3e49a7752720c0c112476d327f79fa302ea70002e1b2ab255df17beb066c3e",
+  "facings.png": "a6d334675595b05c6f198a51c1c39c83bedb63a92fbf2cccea5af8378c90a626"
  },
  "source_sha256": {
-  "south": "a3c4700c391517e578c457a566887dcffb001c6dfa601ae8910401bf30076f06",
-  "east": "006962ddd121d43ff01c50d3d712b22a1d69fa8480327ea83b6aef915a5ca634",
-  "north": "5238d2ccb559cfaf9dc9b057f525589bfa4e9f25cabbcd27855c50d66a796fc8",
-  "assembled_1": "47af0af49c5ed15b6043d5559e275ca43caf90f1cfdfbc3e282a957ad559c678"
+  "south": "3ebe02e93c0b9319d98e32ab9ce5df9266caef200d69ce5d2a76ea73fe362fa0",
+  "east": "236e5e08c6e872962f6e826d416d90a8d5fffa1c6ec28930feea16491a20bfb8",
+  "north": "cd9ea302b11787e8ebecb8262da052ac19ccd3370e1e04f69a1f332a8bb575e3",
+  "assembled_1": "6c3e49a7752720c0c112476d327f79fa302ea70002e1b2ab255df17beb066c3e"
  }
 }

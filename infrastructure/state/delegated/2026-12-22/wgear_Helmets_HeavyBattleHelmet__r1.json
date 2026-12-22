@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 18.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3771372
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Helmets_HeavyBattleHelmet",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "4fbd0e96799f2834104df449bbefc485793c4cb78d8f7410376844dcaec3fa40",
+  "east.png": "57ff63622ae5957af8e3c50b121b9896c57fcf0ef686b4c2903dced5e68282eb",
+  "north.png": "db818bf4df4f864160eecc16633b976c10858c7b3290e81866c0e09cd01edf5f",
+  "assembled_1.png": "b3302b39a87932a40808ac83a078ade912c8172429d739023d4447abd2542698",
+  "facings.png": "f77cb572d6cdaa6026fa7e638454d9f6cfbc425092bce5df1566f80fde840ab1"
+ },
+ "source_sha256": {
+  "south": "4fbd0e96799f2834104df449bbefc485793c4cb78d8f7410376844dcaec3fa40",
+  "east": "57ff63622ae5957af8e3c50b121b9896c57fcf0ef686b4c2903dced5e68282eb",
+  "north": "db818bf4df4f864160eecc16633b976c10858c7b3290e81866c0e09cd01edf5f",
+  "assembled_1": "b3302b39a87932a40808ac83a078ade912c8172429d739023d4447abd2542698"
+ }
+}

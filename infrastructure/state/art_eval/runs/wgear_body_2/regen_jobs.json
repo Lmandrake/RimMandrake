@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_HeavyBattleArmor_durasteel_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_HeavyBattleArmor_durasteel",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: massive heavy battle armour of raw cast metal: a riveted chest plate over ribbed padding, rounded shoulder plates, a waist plate, casting marks and dents. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. The collar depends on the view. Front view and side view: the dark inside of the collar shows at the neck. Rear view, seen from behind: the collar is a closed raised back rim of solid riveted metal, its pale outer face turned to the viewer and filling the whole neck area right up to the top edge of the garment. In this rear view the top of the armour is one continuous solid metal surface, a gently arched collar rim that meets the base of the wearer's head, joined smoothly to the solid back plate and the shoulder plates, painted in the same pale metal and soft mid-grey shading as the rest of the back. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: LAYER_ORDER, LAYER_ORDER; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_body_2",
+  "module": "partial",
+  "target_texpath": "SWApparel/HeavyBattleArmor/durasteel/Apparel"
+ }
+]

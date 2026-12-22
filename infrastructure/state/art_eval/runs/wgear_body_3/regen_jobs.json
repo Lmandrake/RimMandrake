@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Sith_apprentice_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_apprentice",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: an apprentice's severe dark tunic with a high collar, pale side panels, black shoulder rolls, a broad leather belt and long front panels. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its outline one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. The garment reads at a glance as a DARK tunic: its main cloth is deep charcoal grey, and pale near-white cloth appears only in the side panels. Front view, seen from the front: dark charcoal chest and long dark front panels down the middle, with a narrow pale panel down each side. Rear view, seen from behind: one broad dark charcoal back panel fills the centre in an unbroken run from the high collar down to the hem, taking about two thirds of the back's width, with a narrow pale strip down each side edge; the broad belt crosses the dark back and the black shoulder rolls cap it. Side view: the pale side panel runs down the flank, framed by dark charcoal cloth toward the chest and toward the back. Painted in neutral greyscale values only, every surface free of hue, because the game multiplies the picture by the material's colour: main cloth deep charcoal with soft mid-grey highlights that keep the folds readable, side panels pale near-white with soft grey shading, collar, shoulder rolls and leather belt near-black with soft grey highlights. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_body_3",
+  "module": "garment",
+  "target_texpath": "SWApparel/Sith/apprentice/Apparel"
+ }
+]

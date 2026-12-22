@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Bith__Normal",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Bith__Normal.json",
+ "artpipe_job": "sphead_Bith_Normal_v3",
+ "source_sha256": {
+  "south": "0fb63b9ec7464a60f415238f4fba5efbcf581da1aba5fd21ffb28cd9ec450673",
+  "east": "4e228aa6d02dd70053e9d541e85e64f0777f9848750f76b6a46814906c2edf9c",
+  "north": "3aecb3dbc9a37b10f9001ea6600f7221166694c4ef08359a4661f14b85b15c53"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_swdroid_kotor_KX12_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_kotor_KX12",
+  "prompt": "A RimWorld droid sprite: a K-X12 probe droid, a hovering legless robot. Its body is a slim upside-down cone with the point end downward: the broad top rim is the widest part of the whole body, about three times as wide as the bottom, and the sides run steadily inward, each section of plating narrower than the one above, down to a short narrow barrel at the bottom tip. The silhouette is clearly top-heavy, with the bulk high up and the lower body lean. A cluster of small glowing red lenses sits low on the narrow part of the body. Exactly four long thin jointed arms rise from the top rim, sweep outward and hang down, each ending in its own pointed grasper. The front view shows the four arms as two symmetric pairs, two on the left and two on the right. The side view, facing right, shows two arms arching to the rear and two arching to the front, with the far arm of each pair visible just behind and slightly above the near one, so that all four arms and all four graspers can be counted. The rear view, seen from behind, shows the same top-heavy cone and four arms in two symmetric pairs. The whole droid alone, floating in the air with open space beneath its bottom barrel, its graspers empty. It is built from a few big simple shapes that read at small size, with the arms thick enough to stay visible. It is centred, every part inside the frame, on a fully transparent background. A realistic hand-painted oil illustration in the manner of vanilla RimWorld art: broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, soft painted edges, soft light from the upper left, value and colour contrast carrying the silhouette. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate free of hue, because the game multiplies the picture by the droid's colour; only its glowing lights keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0154_1",
+  "module": "droid",
+  "target_texpath": "KotOR/Droid/KX12/KX12"
+ }
+]

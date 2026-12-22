@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Mandalorian_Supercommando_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Mandalorian_Supercommando",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a mercenary warrior's armour: separate hard chest plates with a central diamond, squared shoulder plates, a heavy belt, dents and scored paint. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one full-length torso shell reaching from the shoulders all the way down to the hips, rounded at the shoulders, its outline one simple smooth closed shape. In the front view and rear view the shell is about as wide as three quarters of its height; the side view is narrower from front to back and exactly as tall. All three views share one garment length: the front view, side view and rear view each stand exactly as tall as one another, with the collar top on the same top line and the bottom edge on the same bottom line. The heavy belt sits low on the hips, at the same height in all three views, and forms the lowest band of the garment. The front view, eyes-toward-the-viewer side of the body, shows the chest plates with the central diamond above a long abdomen section and the belt at the hips. The side view, seen in profile, shows the squared shoulder plate, the edges of the chest and back plates, the same long torso running down past the waist, and the belt wrapping the hips. The rear view, seen from behind, shows the squared shoulder plates and a long hard back plate section continuing down over the lower back to the belt at the hips. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_refit_3",
+  "module": "partial",
+  "target_texpath": "SWApparel/Mandalorian/Supercommando/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Sith_apprentice_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Sith_apprentice",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: an apprentice's severe dark tunic with a high collar, pale side panels, black shoulder rolls, a broad leather belt and long front panels. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its outline one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. It is a dark tunic in every view: the main cloth is dark charcoal grey with soft mid-grey light on its folds, and pale near-white cloth forms only two distinct side panels, one down the left side and one down the right side. The front view shows the high collar, dark long front panels in the middle, and the pale side panels flanking them. The side view shows dark cloth at the chest and back edges with the pale side panel running down the flank. The rear view, seen from behind, shows one broad dark charcoal-grey central back panel running from the collar, under the belt, down to the hem, the same dark value above and below the belt, filling the middle half of the garment's width, with a narrow pale side panel along the left edge and another along the right edge. The shoulder rolls are near-black and the broad leather belt is very dark grey, each set apart from the charcoal cloth by soft lit upper edges. Painted in neutral greyscale values only, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette and the panels, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_refit_3",
+  "module": "garment",
+  "target_texpath": "SWApparel/Sith/apprentice/Apparel"
+ }
+]

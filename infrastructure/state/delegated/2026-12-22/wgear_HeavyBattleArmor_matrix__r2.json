@@ -3,34 +3,27 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 33.7,
+    "seconds": 30.0,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.4198298
+    "cost_usd": 0.4141248
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 30.0
+    "seconds": 28.9
    }
-  ],
-  "regen": {
-   "model_requested": "claude-sonnet-5-6",
-   "seconds": 18.1,
-   "models_reported": [
-    "claude-sonnet-5-6"
-   ],
-   "cost_usd": 0.1360808
-  }
+  ]
  },
  "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
  "subject": "wgear_HeavyBattleArmor_matrix",
- "decision": "REGEN",
+ "decision": "ESCALATE",
  "reasons": [
-  "opus band WEAK (model said really_bad); blocking ['ALPHA_HALO', 'F_INCONSISTENT', 'DESC_MISS', 'STYLE_OFF']; polish []",
-  "gpt regen: unsettled ['K1', 'K2', 'K3'], own blocking ['ALPHA_HALO', 'F_INCONSISTENT', 'DESC_MISS']"
+  "opus band WEAK (model said weak); blocking ['F_INCONSISTENT', 'F_SIZE_JUMP', 'WEARER_UNCOVERED', 'STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt regen: unsettled ['K1', 'K2'], own blocking ['F_INCONSISTENT', 'F_SIZE_JUMP']",
+  "still failing after 3 regen rounds \u2014 one line to the owner"
  ],
  "prompt_versions": {
   "preamble": {
@@ -58,21 +51,21 @@
    "sha": "ade4e15d1fb1"
   },
   "severity": {
-   "tag": "severity@v10",
-   "sha": "8c87c3d663ac"
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
   }
  },
  "image_sha256": {
-  "south.png": "34ec1c3a2fe2e1d0c9a13d0550690075f77dbe0068356c59fe69f6f1607c2671",
-  "east.png": "9d9792762db4f6b7bc48ba0132d4804e3c5262cbe6ee743168f58a1dd66f2f44",
-  "north.png": "f16f59ba53f2a0b641d4f5bcf15273f482071a976f468e77f7560edd70623493",
-  "assembled_1.png": "50523d80f09740f82dc7996393745ea5c9a06b2e4546b63cd37302527b4c85f6",
-  "facings.png": "0e704b0817bf40d0417ef59a5bd4da2238c479e89415843f6cae022dc01a9f9a"
+  "south.png": "34c643ab052fe13708b86299a4b2f96da10a7fd1f7c659beeb12b08cbeaba846",
+  "east.png": "dc713806e79a82245162cfd6afac507815a898e9678790e305f6c540024e8505",
+  "north.png": "2f44e6e4448a62b20abecebcb4ee2701a176024ac3b87d79cb5dc0d919e5d10b",
+  "assembled_1.png": "a95752df2dcb0c2aac564f033d95c098e771518e47d4a06792ac25fdf5bb45a6",
+  "facings.png": "aa8043c843ee712f7a2c88674501f0b303acb17ce9ed312c26ae6936073a11ff"
  },
  "source_sha256": {
-  "south": "34ec1c3a2fe2e1d0c9a13d0550690075f77dbe0068356c59fe69f6f1607c2671",
-  "east": "9d9792762db4f6b7bc48ba0132d4804e3c5262cbe6ee743168f58a1dd66f2f44",
-  "north": "f16f59ba53f2a0b641d4f5bcf15273f482071a976f468e77f7560edd70623493",
-  "assembled_1": "50523d80f09740f82dc7996393745ea5c9a06b2e4546b63cd37302527b4c85f6"
+  "south": "34c643ab052fe13708b86299a4b2f96da10a7fd1f7c659beeb12b08cbeaba846",
+  "east": "dc713806e79a82245162cfd6afac507815a898e9678790e305f6c540024e8505",
+  "north": "2f44e6e4448a62b20abecebcb4ee2701a176024ac3b87d79cb5dc0d919e5d10b",
+  "assembled_1": "a95752df2dcb0c2aac564f033d95c098e771518e47d4a06792ac25fdf5bb45a6"
  }
 }

@@ -3,17 +3,17 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 24.1,
+    "seconds": 23.2,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.3978104
+    "cost_usd": 0.3954844
    }
   ],
   "gpt": [
    {
     "model_reported": "UNMEASURED",
-    "seconds": 13.4
+    "seconds": 12.4
    }
   ]
  },
@@ -55,16 +55,16 @@
   }
  },
  "image_sha256": {
-  "south.png": "4bb3a8300ac9336349761393176c2f8780c76aee4d75c47c5afdda8c67f834e1",
-  "east.png": "66257fa0710e4a630b1ae1ccc008cabf3ed1cf914bdc5770a792345f77496c90",
-  "north.png": "124b2cbfc877c8436684cd523eb1b6fd1509cbc1fd1630678c22f05cb4fb2bee",
-  "assembled_1.png": "b2373bf83b4fb0a7b256016d3d773a23d7efa92a81ea2fef74a90f5f57dd16d7",
-  "facings.png": "72750941b375ab0c810fff59a5e1840293781d97ad50c1b172de10e5ee84ddf3"
+  "south.png": "1023b1a1509d7aa6ff0c9f9c0a9773ffa7d311f04ff4154a1ba0ebef31bec638",
+  "east.png": "03067dd122e125622815d9eeecd2c251bcdb4e1cdcb92d8038a28a77d15b358e",
+  "north.png": "225a98050e2631059d05a7e944d4ab4713e95ff5c5beb5e4eee112781fe073a2",
+  "assembled_1.png": "e5d5f60eb6017a92c90d79c5bbc216b4da4d4c0ae85b0483ab66369de7a67868",
+  "facings.png": "6817bce2a5b484504f32b97d9e247e278810033c1fe12769b9f65e6c614b906d"
  },
  "source_sha256": {
-  "south": "4bb3a8300ac9336349761393176c2f8780c76aee4d75c47c5afdda8c67f834e1",
-  "east": "66257fa0710e4a630b1ae1ccc008cabf3ed1cf914bdc5770a792345f77496c90",
-  "north": "124b2cbfc877c8436684cd523eb1b6fd1509cbc1fd1630678c22f05cb4fb2bee",
-  "assembled_1": "b2373bf83b4fb0a7b256016d3d773a23d7efa92a81ea2fef74a90f5f57dd16d7"
+  "south": "1023b1a1509d7aa6ff0c9f9c0a9773ffa7d311f04ff4154a1ba0ebef31bec638",
+  "east": "03067dd122e125622815d9eeecd2c251bcdb4e1cdcb92d8038a28a77d15b358e",
+  "north": "225a98050e2631059d05a7e944d4ab4713e95ff5c5beb5e4eee112781fe073a2",
+  "assembled_1": "e5d5f60eb6017a92c90d79c5bbc216b4da4d4c0ae85b0483ab66369de7a67868"
  }
 }

@@ -1,0 +1,6 @@
+{
+ "subject": "wgear_HeavyBattleArmor_matrix",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Its clear plated torso, compact pauldrons, and ribbed sides read as mobile heavy armor at RimWorld size, with sufficiently consistent views and a cleaner finish than the old art.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

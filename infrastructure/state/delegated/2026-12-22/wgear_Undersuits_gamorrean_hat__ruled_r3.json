@@ -1,0 +1,11 @@
+{
+ "subject": "wgear_Undersuits_gamorrean_hat",
+ "decision": "RULED",
+ "artpipe_job": "wgear_Undersuits_gamorrean_hat_v3",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_Undersuits_gamorrean_hat.json",
+ "pictures": {
+  "east.png": "e63d43d0a525c45b14eb1364468d42bb6b8ad2ce08c1195f36a4192043379beb",
+  "north.png": "59f3e6ab5d1ff56486937079ea2b975e5b70ae0f3effbbd0945ec6e5306e1c3b",
+  "south.png": "b32a0b2f4127666fde861da8f4138433d1bc3e367f4960884f97fa785cb044f4"
+ }
+}

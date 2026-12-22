@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Zygerrian__MaleHead",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Zygerrian__MaleHead.json",
+ "artpipe_job": "sphead_Zygerrian_MaleHead_v3",
+ "source_sha256": {
+  "south": "87638be881f09002767f2842680900ed92e88f0c008be142318307bc8b0de041",
+  "east": "7ebcf89b8a86c47e4445fada4c3fedce0c0ffbbda9461dc8178cc57e4667a9a7",
+  "north": "0963403b928b8dd4dc7fc41a69b666f33b396d1dd51fb5c8555af1374b91db7d"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

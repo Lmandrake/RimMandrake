@@ -43,7 +43,9 @@ CHROMA_COLOUR = 0.06    # a donor picture above it is painted in colour and draw
 CANVAS = 512
 EDGE = 5                # px wider on each side than the shipped outline, so no sliver of the wearer shows past a soft edge
 KINK, BEND = 0.08, 0.14  # parts of an outline's height: a shorter bump is no body shape; the line is smoothed over this much
-STRETCH = 1.25          # no row is stretched more than this times the usual row
+STRETCH = 1.25          # no row is stretched, or squeezed, more than this times the usual row
+HANGING = 0.35          # parts of the usual width: a narrower piece with nothing opposite it hangs from the garment
+LEAN = 0.05             # parts of the width: how far the garment's middle line may bend away from a straight one
 COVER_MIN = 0.85        # below it the wearer's outline shows past the redraw where the shipped picture hid it
 GARMENT_COVERS = 0.90   # the shipped picture hides this much of a bare body: clothing, not plates or straps
 
@@ -212,13 +214,50 @@ def broad(edge, outward):
     return _smooth(_smooth(edge, w), w)
 
 
-def lay(src, donor_alpha, solid: bool):
+def garment_only(alpha):
+    """`alpha` without what hangs from one side of the garment: a hilt on a strap drew the whole jacket out into a tail
+    towards it. Row by row, a run narrower than HANGING of the usual width goes when nothing stands opposite it."""
+    import numpy as np
+    top, bottom, left, right = spans(alpha)
+    usual, twice = np.median(right - left), int(round(np.median(left + right)))
+    out, n = alpha.copy(), alpha.shape[1]
+    for y in range(top, bottom + 1):
+        there = np.pad(alpha[y] > 0.03, 1).astype(np.int8)
+        edges = np.flatnonzero(np.diff(there)).reshape(-1, 2)
+        for a, b in edges:
+            across = there[1:-1][max(twice - b + 1, 0):max(min(twice - a + 1, n), 0)]
+            if b - a < HANGING * usual and not across.any():
+                out[y, a:b] = 0
+    return out if (out > 0.12).any() else alpha
+
+
+def unbent(left, right, have, middle):
+    """The shipped outline (left, right) without the bends that a drawing of width `have` and middle line `middle` per row
+    cannot follow: a shipped side view with a loose belt turned a breastplate into an S."""
+    import numpy as np
+    wide, at = right - left, np.arange(len(left))
+    usual = np.median(wide / np.maximum(have, 1))
+    off = (left + right) / 2 - middle * usual
+    bend = off - np.polyval(np.polyfit(at, off, 1), at) if len(at) > 2 else off * 0
+    most = LEAN * np.median(wide)
+    centre = (left + right) / 2 - (bend - np.clip(bend, -most, most))
+    wide = np.maximum(wide, have * usual / STRETCH)
+    return centre - wide / 2, centre + wide / 2
+
+
+def lay(src, donor_alpha, solid: bool, level: bool = False):
     """`src` (RGBA 0..1) resampled onto the outline of `donor_alpha`: its box, and for a solid garment the body's broad shape.
-    Only the broad lines of the two outlines are matched: followed row by row, the shipped belt and collar pinched ours."""
+    Only the broad lines of the two outlines are matched: followed row by row, the shipped belt and collar pinched ours.
+    level: a front or back view, whose two sides are alike; what sticks out on one side only is not followed."""
     import numpy as np
     n_out, m_out = donor_alpha.shape
+    if solid:
+        donor_alpha = garment_only(donor_alpha)
     st, sb, sl, sr = spans(src[..., 3])
     dt, db, dl, dr = spans(donor_alpha)
+    if solid and level:
+        twice, slack = np.median(dl + dr), LEAN * np.median(dr - dl)
+        dl, dr = np.maximum(dl, twice - dr - slack), np.minimum(dr, twice - dl + slack)
     pre = src.copy()
     pre[..., :3] *= pre[..., 3:]
     out = np.zeros((n_out, m_out, 4), np.float32)
@@ -228,6 +267,7 @@ def lay(src, donor_alpha, solid: bool):
         # no row is stretched far past the others: a tattered hem would smear to a spike
         ours, theirs = np.linspace(0, 1, len(sl)), np.linspace(0, 1, len(dl))
         have = np.interp(theirs, ours, sr - sl)
+        dl, dr = unbent(dl, dr, have, np.interp(theirs, ours, (sl + sr) / 2))
         spare = np.maximum((dr - dl) / (STRETCH * np.median((dr - dl) / np.maximum(have, 1))) - have, 0) / 2
         spare = np.interp(ours, theirs, spare)
         sl, sr = sl - spare, sr + spare
@@ -293,8 +333,20 @@ def face_hole(donor_alpha):
     return np.asarray(im, dtype=np.float32) / 255.0
 
 
-def fit_picture(src, donor, solid: bool, head: bool):
-    out = lay(src, donor[..., 3], solid)
+def over_body(garment, body):
+    """The outline a closed garment is drawn to: the shipped one, and from its collar down all of the wearer. The shipped
+    plates left hips and belly bare, which a whole suit of ours must not."""
+    import numpy as np
+    garment = garment_only(garment)
+    top = spans(garment)[0]
+    out = garment.copy()
+    out[top:] = np.maximum(garment[top:], body[top:])
+    return out
+
+
+def fit_picture(src, donor, solid: bool, head: bool, level: bool = False, body=None):
+    """body: the bare wearer's alpha, for a closed garment."""
+    out = lay(src, donor[..., 3] if body is None else over_body(donor[..., 3], body), solid, level)
     if head:
         out[..., 3] *= 1 - face_hole(donor[..., 3])
     return out
@@ -421,10 +473,12 @@ def fit_slot(s: dict, rnd: int) -> dict:
             D.grey(p, raw[f], gain)
     src = {f: without_crumbs(_rgba(p)) for f, p in raw.items()}
     solid = s["kind"] == "body" and not any(h in s["worn"] for h in HARNESS)
+    closed = solid and not is_open(s)
     res, cover = {}, {}
     for (b, f), p in pictures(s).items():
         donor = _rgba(outline_of(p))
-        im = fit_picture(src[f], donor, solid, s["kind"] == "head")
+        body = vanilla(f"Bodies/Naked_{b}_{f}.png", donor.shape[0])[..., 3] if closed and b else None
+        im = fit_picture(src[f], donor, solid, s["kind"] == "head", f != "east", body)
         cover[f"{b}{'_' if b else ''}{f}"] = round(coverage(im, donor), 3)
         q = out / f"{b}{'_' if b else ''}{f}.png"
         Image.fromarray((im * 255 + 0.5).astype(np.uint8)).save(q)
@@ -454,13 +508,13 @@ def _shift(im, dx, dy):
     return out
 
 
-def vanilla(rel: str):
+def vanilla(rel: str, size: int = CANVAS):
     import numpy as np
     from PIL import Image
     sys.path.insert(0, str(HERE.parent))
     import vanilla_art
     p = Path(vanilla_art.bundle_root()) / "ludeon.rimworld.core/textures/Things/Pawn/Humanlike" / rel
-    im = Image.open(p).convert("RGBA").resize((CANVAS, CANVAS), Image.LANCZOS)
+    im = Image.open(p).convert("RGBA").resize((size, size), Image.LANCZOS)
     a = np.asarray(im, dtype=np.float32) / 255.0
     a[..., :3] *= SKIN
     return a

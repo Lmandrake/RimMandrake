@@ -1,0 +1,23 @@
+{
+ "subject": "wgear_HeavyBattleArmor_matrix",
+ "decision": "RULED",
+ "artpipe_job": "wgear_HeavyBattleArmor_matrix_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/wgear_HeavyBattleArmor_matrix.json",
+ "pictures": {
+  "Fat_east.png": "e276bfe7a66bfbf8a74cb6596aee4890453cd772d08fce0853981e7ab985851c",
+  "Fat_north.png": "b9b8b362e04665c74ad30dce12be5f66dda9229327d667d2e02ff9b6daa67260",
+  "Fat_south.png": "432094e5dd03b585f7871752c255ac606a3530afd1bb7358eff0156405572514",
+  "Female_east.png": "f888acdd7fa8ba298b0f5a03c65e12d291d718295ffd793a9f0895b72935a1e8",
+  "Female_north.png": "6e0695092716ab7bca457524f89d5aa5c8bed0ad36454121b288d853b43d0aac",
+  "Female_south.png": "e8e99debc35f1f2457f94ac36746b101fafc054b0734a7ac2ef6676e38e318f6",
+  "Hulk_east.png": "bddd5bc4ace67a81248f35f7e31f789db1597205081b1562bb103b837b2c3510",
+  "Hulk_north.png": "45c8f5af095cab017f3da2e1e969aaa3a2ac241f8977d168bcf191704425075d",
+  "Hulk_south.png": "d20639426a170cf4ec013dc6bfbdbed8a507cea3cc2be1c8894502fde0c08308",
+  "Male_east.png": "0aa4bbe0cb5db0f09d834c3dd48e3ffee1d7e6bc444620bfcf123ad67ab33d4c",
+  "Male_north.png": "2f44e6e4448a62b20abecebcb4ee2701a176024ac3b87d79cb5dc0d919e5d10b",
+  "Male_south.png": "2115c704bcf8a057ec9eba106135fe0206db36f222ce3a4dc8e97d15f1b3dbc7",
+  "Thin_east.png": "d5f5dfdfbd757d497ff452da471c67e9372b82a0cac17e551d30d7baccd123de",
+  "Thin_north.png": "8436c03ed7506e1d533f48829bda8b520f7e074154bbfca2ceefd5aefe7f3648",
+  "Thin_south.png": "16aa430a7c8ec0db0425940d67378450481b0c3937d530267757975ea540b208"
+ }
+}

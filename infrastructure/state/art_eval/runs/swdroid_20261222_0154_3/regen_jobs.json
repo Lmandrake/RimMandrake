@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_swdroid_or_ImperialLabor_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_ImperialLabor",
+  "prompt": "A RimWorld droid sprite: an Imperial labour droid: a bulky humanoid worker robot with a tall narrow box of a head, one small red glowing camera eye in a dark vertical slot, a short antenna on the head, wide square padded shoulders, thick arms with heavy gripper hands, a ribbed waist and short stout legs. Its plating is a cool neutral charcoal grey, a blue-leaning slate black with mid-grey highlights and grey-black shadows, the same on head, chest, arms, hips, shins and boots. Worn brass-yellow is confined to the painted stripes and bands on the shoulders, standing out clearly against the grey. The whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and empty hands. It has the compact proportions of a RimWorld pawn: its head is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad flat matte value planes, loosely blended, with clearly visible brush strokes and mottled, patchy tonal variation across each plate. Edge wear is uneven and broken: a few short irregular scrapes and grey chips on selected corners of the head, chest, shins and boots, with the remaining edges quiet and matte. Scuffed, dusty grey metal, simplified detail, soft painted edges, value and colour contrast carrying the silhouette, soft diffuse light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, DESC_MISS, STYLE_OFF, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0154_3",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/ImperialLabor/Body/Naked_Male"
+ },
+ {
+  "id": "arteval_swdroid_or_SuperTactical_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "swdroid_or_SuperTactical",
+  "prompt": "A RimWorld droid sprite: a super tactical droid, a tall athletic armoured humanoid robot with high shoulder plates, big domed shoulder joints, a broad flat chest plate, a narrow waist, jointed limbs and flat feet.\n\nHead: a compact rounded skull with smooth close-fitting sides, a short angular brow hood jutting over the face, and a narrow pale vertical faceplate made of a few flat facets. The head is seated low between the raised shoulder plates. A pair of thick bare piston struts, clearly visible with gaps of shadow around them, connects the underside of the head to the upper torso.\n\nEyes: three small glowing amber eyes in an upright triangle. Two are set wide apart and low on the faceplate, and the third is centred above and between them on the brow. They keep these positions from every angle where the face is in sight; seen from the side, one amber eye shows high on the brow and one lower down.\n\nTorso: the central section of the broad flat chest plate carries bold vertical sternum ribs. Below the chest plate, the breastbone is a row of four thick upright parallel metal cylinders, standing side by side like organ pipes and running straight down to the narrow waist. The ribs and cylinders line up, so the whole centre of the torso reads as vertical stripes of metal. From the side, the front of the torso shows the same upright cylinder running from chest to waist.\n\nThe whole robot alone, from the top of its head to its feet, standing still with its arms at its sides and its hands empty. It has the compact proportions of a RimWorld pawn: the head is large, about a quarter of its whole height, the body is stout and the legs are short and thick, with few big simple shapes that read at small size. It is centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes, scuffed and dusty worn metal, simplified detail, softly blended painted edges, soft light from the upper left. Value contrast carries the silhouette and separates the head, struts and torso cylinders. Painted in neutral greyscale values, the plating pale and near-white with soft mid-grey shading and its joints darker grey, every plate free of hue, because the game multiplies the picture by the droid's colour; only its glowing amber eyes keep a colour.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "swdroid_20261222_0154_3",
+  "module": "droid",
+  "target_texpath": "OuterRim/Droid/SuperTactical/Body/Naked_Male"
+ }
+]

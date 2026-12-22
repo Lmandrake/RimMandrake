@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3991464
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Robes_jawa",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "8b8b21e277d22870ec803a1303f42b400a091541bad9841e81aa87f45c61cf31",
+  "east.png": "e74f0023a9537a825b2794e3151af5cb0c580522df636304572bbe7d5486685f",
+  "north.png": "e234011eb4d32b697dc00e817d8abb71d6b6b17d5a9ab07335575facf7a01cf2",
+  "assembled_1.png": "8ec9cfe14424009f6d14f334f983ed6562d17831a09beb7ea81b20dd5224b27e",
+  "facings.png": "d4ff4faf032080d64de9f1257b4501623c959e39b472288251d11a508ea13bc7"
+ },
+ "source_sha256": {
+  "south": "8b8b21e277d22870ec803a1303f42b400a091541bad9841e81aa87f45c61cf31",
+  "east": "e74f0023a9537a825b2794e3151af5cb0c580522df636304572bbe7d5486685f",
+  "north": "e234011eb4d32b697dc00e817d8abb71d6b6b17d5a9ab07335575facf7a01cf2",
+  "assembled_1": "8ec9cfe14424009f6d14f334f983ed6562d17831a09beb7ea81b20dd5224b27e"
+ }
+}

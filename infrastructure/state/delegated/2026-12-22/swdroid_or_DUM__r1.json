@@ -1,0 +1,65 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.7,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40186700000000003
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "swdroid_or_DUM",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['DROID_DRIFT', 'DROID_DRIFT', 'DROID_DRIFT', 'DROID_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "droid@v1",
+   "sha": "653a4cf77834"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "cbe88de730cf9cd10f2d8509cbf68bf3432aee82b004577d3696a70757b06121",
+  "east.png": "db2c903b0723eecc08d3346b7673281ff1114989d46e9c2ebecc346596224a74",
+  "north.png": "69cd33a02488a08fdc0c7dc30ef72a0f62a08499bca6caa449f0578725564c50",
+  "assembled_1.png": "f8694f9743ebd80c689f9aec6146e1bc6e34a2d99a1c9ad962549645b731f5f2",
+  "canon_pictures.png": "87dc63fcc44ce8b904e8db199e3fc837622ea5b26d31b88509a5508f7f56fdac",
+  "facings.png": "c1784814ccd834cafe233940e41e900844da6a249c39b560eeaeffe2f16a614f"
+ },
+ "source_sha256": {
+  "south": "cbe88de730cf9cd10f2d8509cbf68bf3432aee82b004577d3696a70757b06121",
+  "east": "db2c903b0723eecc08d3346b7673281ff1114989d46e9c2ebecc346596224a74",
+  "north": "69cd33a02488a08fdc0c7dc30ef72a0f62a08499bca6caa449f0578725564c50",
+  "assembled_1": "f8694f9743ebd80c689f9aec6146e1bc6e34a2d99a1c9ad962549645b731f5f2",
+  "canon_pictures_wookieepedia_infobox": "c85521a79d5efa21330c7275839bf2ca263dbc16156dfa9fd55e5d3f326fee62"
+ }
+}

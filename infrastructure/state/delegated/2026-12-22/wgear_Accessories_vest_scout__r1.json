@@ -3,17 +3,11 @@
   "opus": [
    {
     "model_requested": "claude-opus-5-6",
-    "seconds": 22.6,
+    "seconds": 18.7,
     "models_reported": [
      "claude-opus-5-6"
     ],
-    "cost_usd": 0.39381940000000004
-   }
-  ],
-  "gpt": [
-   {
-    "model_reported": "UNMEASURED",
-    "seconds": 15.3
+    "cost_usd": 0.3858452
    }
   ]
  },
@@ -21,8 +15,7 @@
  "subject": "wgear_Accessories_vest_scout",
  "decision": "ACCEPT",
  "reasons": [
-  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT']",
-  "gpt strong_accept: unsettled [], own blocking []"
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT']"
  ],
  "prompt_versions": {
   "preamble": {
@@ -50,21 +43,21 @@
    "sha": "ade4e15d1fb1"
   },
   "severity": {
-   "tag": "severity@v10",
-   "sha": "8c87c3d663ac"
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
   }
  },
  "image_sha256": {
-  "south.png": "8a91ccfd2100f8a768f2bee1ea5b4ea30744cdada8dbed2b6500b4389dffc028",
-  "east.png": "7848220ff757c57245971ae058cc654dafc13fb42762daddec74bd84e4dd5ac2",
-  "north.png": "f963dcec3359198d6bdf23e1adab965d32fd3e9eb76295009d69fd0dac61f82d",
-  "assembled_1.png": "ea779b54de787b713a7dabab3009e34bb0fd0cf72d31c3ac625c820372227085",
-  "facings.png": "b8261b82a8d8e1f2ac4e42b601f9b45a53960278e7f6968a8220399972738fe6"
+  "south.png": "0fafee8a8b06453956b9cc692cb52cf0160c8f0a43f08debfa2ab4d71fe59a35",
+  "east.png": "b3adcc03eb8330bb92440846279b30b1cd68c5566f9f39d91ff6c82f4ea5a5e4",
+  "north.png": "3c82e2010b4f66ca36c4e6f728490939723df3b4d21ccc1d10280b19f34b45f1",
+  "assembled_1.png": "077cd8e5a3da8dd7c74f8ff1cc4b93ae239086493eaff2cb945b68b7023c3614",
+  "facings.png": "4ddabe0d34543d312b68fabc05ba5b307ec8316d4994dc31248dee85686f688f"
  },
  "source_sha256": {
-  "south": "8a91ccfd2100f8a768f2bee1ea5b4ea30744cdada8dbed2b6500b4389dffc028",
-  "east": "7848220ff757c57245971ae058cc654dafc13fb42762daddec74bd84e4dd5ac2",
-  "north": "f963dcec3359198d6bdf23e1adab965d32fd3e9eb76295009d69fd0dac61f82d",
-  "assembled_1": "ea779b54de787b713a7dabab3009e34bb0fd0cf72d31c3ac625c820372227085"
+  "south": "0fafee8a8b06453956b9cc692cb52cf0160c8f0a43f08debfa2ab4d71fe59a35",
+  "east": "b3adcc03eb8330bb92440846279b30b1cd68c5566f9f39d91ff6c82f4ea5a5e4",
+  "north": "3c82e2010b4f66ca36c4e6f728490939723df3b4d21ccc1d10280b19f34b45f1",
+  "assembled_1": "077cd8e5a3da8dd7c74f8ff1cc4b93ae239086493eaff2cb945b68b7023c3614"
  }
 }

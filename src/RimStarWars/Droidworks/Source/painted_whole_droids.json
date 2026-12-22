@@ -1,1 +1,14 @@
-{}
+{
+ "JDS/Things/Droideka_Droid": "colour",
+ "KotOR/Droid/AssaultMk1/AssaultMk1": "tinted",
+ "KotOR/Droid/AssaultMk4/AssaultMk4": "tinted",
+ "KotOR/Droid/DevWD/DevWD_body": "tinted",
+ "KotOR/Droid/GE3/GE3_body": "tinted",
+ "KotOR/Droid/HK/HK_body": "tinted",
+ "KotOR/Droid/KM1MD/KM1MD": "tinted",
+ "KotOR/Droid/MPDMk1/MPDMk1": "colour",
+ "KotOR/Droid/SentWD/SentWD_body": "colour",
+ "OuterRim/Droid/DUM": "colour",
+ "OuterRim/Droid/MSE": "colour",
+ "OuterRim/Droid/Protocol/Body/Naked_Male": "tinted"
+}
