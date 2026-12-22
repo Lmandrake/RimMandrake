@@ -101,6 +101,8 @@ as before."
   old `use`. The plan reads that machine's account as its route account when the route there can carry a process, else
   as its login. Each pass also runs the route guard there (`guard_machine`); its switch is recorded from a read-back
   (design/specs/2026-11-24-account-plan-one-file/boundary.md, a_switch_is_recorded_only_after_its_login_is_read_back).
+  A route-only switch that leaves the login on an account at its end line also moves the Fleet windows there
+  (the same page, the_fleet_windows_leave_an_account_at_its_end_line).
 
 ## LIMITS
 

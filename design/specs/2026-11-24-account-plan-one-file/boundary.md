@@ -262,6 +262,15 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   names the login that stays; a read-back that failed says NOT READ BACK; a read-back with neither on X is a failed
   switch, asked again. Red (2026-12-21, 14:00 PST): the record and `./acct status` said "switched to lukas" for
   SteveDesktop while its login and both Fleet windows stayed on system at 1% left.
+- **the_fleet_windows_leave_an_account_at_its_end_line.** When the last switch of another machine moved only its route
+  and the login read back there stays on an account at its end line (machine_notice's `account_end` for that login),
+  `account_plan.fleet_step` moves the Fleet windows too, which start with no route and run on the login: the
+  switcher's `use` verb there (`account_plan_machines.fleet_machine`, stdin /dev/null), drained first as a switch at
+  the line (save order, write-now stop at `machine_bound_s`), and recorded as the switch only when the login reads back
+  on the new account; a move whose login stays old is a failed switch, asked again. A route-only switch off an account
+  above its line moves no window (the user's ruling of 2026-12-20 against whole-machine switches). The Conductor's
+  decision of 2026-12-21; red: on 2026-12-21 from 14:00 PST SteveDesktop's route was on lukas while its login and both
+  Fleet windows stayed on system at 1% left for about 3 h, and no pass moved them.
 - **status_on_a_following_machine_says_its_notice.** On a machine that follows another (`follows.json` beside its
   notice), `./acct status` prints the launch gate's answer from that notice as its NOW line; its own decision from its
   own readings follows as a HERE line that says it is not the plan's decision. Red (2026-12-14, 10:35 AM PST):

@@ -3567,6 +3567,112 @@ def t_a_switch_is_recorded_only_after_its_login_is_read_back():
               status)
 
 
+def t_the_fleet_windows_leave_an_account_at_its_end_line():
+    """RIMMANDRAKE_MOVE_FLEET_WINDOWS_OFF_AN_ACCOUNT_AT_ITS_END: on 2026-12-21 at 14:00 PST the plan switched
+    SteveDesktop by its route only; its login and both Fleet windows (SteveDesktop-Server, SteveDesktop-Runner, which
+    start with no route) stayed on system at 1% left for about 3 h. The Conductor's decision: when the plan leaves an
+    account because it is at its end line, every Fleet window still on that login moves too (`claude-account use`),
+    and the move is done only when the login reads back on the new account; a route-only switch for another reason
+    moves no window. Red (the old code): no Fleet act at all (push_machines has no `fleet` seam)."""
+    n = "the_fleet_windows_leave_an_account_at_its_end_line"
+    end = {"steven": R(5, 20), "system": R(80, 110), "lukas": R(18, 120)}
+
+    def world(login, runs=0, takes=True):
+        w = {"login": login, "route": None, "fleet": [], "runs": runs}
+
+        def switch(a, nm, acct):
+            w["route"] = acct
+            return True, "route: new Claude processes on box2 start on %s" % acct
+
+        def fleet(a, nm, acct):
+            w["fleet"].append(acct)
+            if takes:
+                w["login"] = acct
+            return True, "claude-account use %s: Fleet relaunched" % acct
+        w["seams"] = dict(send=lambda a, nt: (True, ""), runs_of=lambda a: (w["runs"], None), switch=switch,
+                          fleet=fleet, readback=lambda a: ({"login": w["login"], "route": w["route"], "usable": True},
+                                                           None),
+                          order=lambda a, u, t: (True, "ordered"), stop=lambda a, u, why: (True, "stopped"))
+        return w
+
+    def push(pm, w, account, t=NOW, rows=None):
+        try:
+            return AP.push_machines(pm, F("lukas", rows or end), t, account_of=lambda a: (account, None), **w["seams"])
+        except TypeError as e:
+            return {"box2": {"line": "TypeError: %s" % e}}
+
+    def rec():
+        return AP.read_json(AP.plan_dir() / "machine.box2.json", {})
+
+    def new_world():
+        pm = NEW()
+        pm["machines"] = {"box2": {"ssh": "box2-wsl"}}
+        fresh(pm)
+        return pm
+
+    # a route-only switch off steven at its end line: the Fleet windows on the steven login move in the same pass
+    pm, w = new_world(), world("steven")
+    out = push(pm, w, "steven")
+    r = rec()
+    nxt = (r.get("switch") or {}).get("to")
+    check(n + ": a route-only switch off an account at its end line moves the Fleet windows to the route account",
+          bool(nxt) and w["fleet"] == [nxt] and w["route"] == nxt, (w["fleet"], w["route"], out["box2"]))
+    check(n + ": the move is recorded as the switch only once the login reads back on " + str(nxt),
+          bool(nxt) and r["switch"].get("login") == nxt and r["switch"].get("ok") is True
+          and ("switched to %s" % nxt) in (r["switch"].get("line") or "") and not r.get("fleet"), r)
+    status = "\n".join(AP.machine_lines(pm, NOW + 60))
+    check(n + ": the status line says the Fleet windows moved", "the Fleet windows: switched to %s" % nxt in status,
+          status)
+
+    # the incident's shape: a pass after a route-only switch, the machine read as its route account, the login stays on
+    # steven at its end line
+    pm = new_world()
+    w = world("steven")
+    w["route"] = "lukas"
+    AP.write_atomic(AP.plan_dir() / "machine.box2.json", {"switch": {
+        "to": "lukas", "at": AP.iso(NOW - 3 * 3600), "ok": True, "end": None, "fails": 0, "login": "steven",
+        "route": "lukas", "line": "route set to lukas (read back): ... the login stays steven"}})
+    out = push(pm, w, "lukas")
+    check(n + ": a pass after a route-only switch moves the Fleet windows still on an account at its end line",
+          w["fleet"] == ["lukas"] and (rec().get("switch") or {}).get("login") == "lukas", (w["fleet"], out["box2"]))
+    out = push(pm, w, "lukas", NOW + 600)
+    check(n + ": the next pass moves nothing more", w["fleet"] == ["lukas"], (w["fleet"], out["box2"]))
+
+    # a route-only switch whose old login is not at its end line: no window moves (the 2026-12-20 ruling)
+    pm = new_world()
+    w = world("system")
+    w["route"] = "lukas"
+    AP.write_atomic(AP.plan_dir() / "machine.box2.json", {"switch": {
+        "to": "lukas", "at": AP.iso(NOW - 3600), "ok": True, "end": None, "fails": 0, "login": "system",
+        "route": "lukas", "line": "route set to lukas (read back): ... the login stays system"}})
+    out = push(pm, w, "lukas", rows={"steven": R(90, 100), "system": R(80, 110), "lukas": R(60, 120)})
+    check(n + ": a route-only switch off an account above its line moves no window", w["fleet"] == []
+          and "fleet" not in out["box2"], (w["fleet"], out["box2"]))
+
+    # the act answers but the login reads back on the old account: no switch recorded, asked again as a failed switch
+    pm, w = new_world(), world("steven", takes=False)
+    out = push(pm, w, "steven")
+    r = rec()
+    nxt = (r.get("switch") or {}).get("to")
+    fr = (r.get("fleet") or {}).get("switch") or {}
+    check(n + ": a Fleet move whose login stays old is a failed move, never \"switched\"",
+          bool(nxt) and w["fleet"] == [nxt] and fr.get("ok") is False and "did not take" in (fr.get("line") or "")
+          and ("switched to %s" % nxt) not in (r["switch"].get("line") or ""), (r, out["box2"]))
+    push(pm, w, "lukas", NOW + 600)
+    check(n + ": a failed Fleet move is asked again at the next pass", w["fleet"] == [nxt, nxt], w["fleet"])
+
+    # live helper runs there after the route switch: the move waits (save order first), as a switch at the line did
+    pm = new_world()
+    w = world("steven", runs=["rm-detached-x"])
+    w["route"] = "lukas"
+    AP.write_atomic(AP.plan_dir() / "machine.box2.json", {"switch": {
+        "to": "lukas", "at": AP.iso(NOW - 600), "ok": True, "end": None, "fails": 0, "login": "steven",
+        "route": "lukas", "line": "route set to lukas (read back): ... the login stays steven"}})
+    out = push(pm, w, "lukas")
+    check(n + ": with live runs there the Fleet move waits for them", w["fleet"] == []
+          and "waits" in (out["box2"].get("fleet") or ""), (w["fleet"], out["box2"]))
+
+
 def t_status_on_a_following_machine_says_its_notice():
     """RIMMANDRAKE_AFTER_AN_ACCOUNT_SWITCH_THE_OTHER_MACHINE_AND_AN: on 2026-12-14 at 10:35 AM PST SteveDesktop's
     notice from Archmagi read state none (steven at 97%) and `./acct can-use` there said yes, while `./acct status` there
@@ -3678,7 +3784,7 @@ def t_a_cached_codex_reading_is_aged_when_read():
 
 
 def main():
-    for t in (t_a_switch_is_recorded_only_after_its_login_is_read_back, t_scan_flush_ledger_isolates_progress_write_error, t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_a_switch_is_recorded_only_after_its_login_is_read_back, t_the_fleet_windows_leave_an_account_at_its_end_line, t_scan_flush_ledger_isolates_progress_write_error, t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,

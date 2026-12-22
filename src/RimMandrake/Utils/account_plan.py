@@ -2457,12 +2457,13 @@ def machine_bound_s(plan, d):
         g(h) if is_num(h) else "null", g(cfg["save_need_min"])))
 
 
-def switch_record(nxt, now, ok, words, fails, live, stopped, end, readback):
+def switch_record(nxt, now, ok, words, fails, live, stopped, end, readback, need_login=False):
     """-> the record of a switch act to `nxt` that answered (ok, words), from its read-back (`readback`: (dict, None) or
     (None, why), account_plan_machines.machine_readback). The line says "switched to X" only when the machine login
     read back is X; a switch that moved only the route says so and names the login that stays; a read-back that failed
     says NOT READ BACK. A switch whose read-back shows neither the login nor a usable route on X did not take (ok False,
-    asked again as a failed switch). Pure."""
+    asked again as a failed switch). With `need_login` (the Fleet move, fleet_step) only the login on X is a switch that
+    took. Pure."""
     if not ok:
         return {"to": nxt, "at": iso(now), "ok": False, "end": end, "fails": fails + 1,
                 "line": "the switch to %s failed: %s" % (nxt, words)}
@@ -2476,7 +2477,7 @@ def switch_record(nxt, now, ok, words, fails, live, stopped, end, readback):
     rec.update(login=login, route=route, read_at=iso(now))
     if login == nxt:
         return dict(rec, line="switched to %s (login read back: %s)%s" % (nxt, login, after))
-    if route == nxt:
+    if route == nxt and not need_login:
         return dict(rec, line="route set to %s (read back): new Claude processes start on %s; the login stays %s "
                               "(read back), so every process that started before, and each Fleet window, stays on %s%s"
                               % (nxt, nxt, login, login, after))
@@ -2486,7 +2487,7 @@ def switch_record(nxt, now, ok, words, fails, live, stopped, end, readback):
 
 
 def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order=None, stop=None, d=None,
-                   readback=None):
+                   readback=None, need_login=False):
     """RIMMANDRAKE_AUTOMATE_STEVEDESKTOP_ACCOUNT_SWITCH_PLAN_SAYS_NEVER: a machine whose notice says its account is at
     its end is switched to the plan's next account when it lists no live helper run (the switch closes every Claude
     window there). Its account is at its end at its line (the notice's `account_end`), or above it when no step uses
@@ -2554,7 +2555,30 @@ def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, ord
                 "line": "%d live run(s) there; the switch to %s waits; %s" % (live, nxt, "; ".join(said))}
     ok, words = switch(m["ssh"], name, nxt)
     rb = (readback or (lambda alias: (None, "no read-back given")))(m["ssh"]) if ok else None
-    return switch_record(nxt, now, bool(ok), words, fails, live, stopped, end, rb)
+    return switch_record(nxt, now, bool(ok), words, fails, live, stopped, end, rb, need_login)
+
+
+def fleet_step(plan, f, now, name, m, sw, prev, runs_of, fleet, order=None, stop=None, readback=None):
+    """RIMMANDRAKE_MOVE_FLEET_WINDOWS_OFF_AN_ACCOUNT_AT_ITS_END (the Conductor's decision, 2026-12-21): when the plan's
+    switch of a machine (`sw`, its last switch record) moved only the route there and the login read back stays on an
+    account at its end line (machine_notice's `account_end` for that login), the Fleet windows, which start with no
+    route and run on the login, move too: the switcher's own `use` verb there (`fleet`,
+    account_plan_machines.fleet_machine), drained
+    first by machine_switch as a switch at the line was before (save order, write-now stop at machine_bound_s), and
+    recorded as done only when the login reads back on <to>. A route-only switch made for another reason moves no
+    window (the user's ruling of 2026-12-20 against whole-machine switches). 2026-12-21 14:00 PST: SteveDesktop's
+    route went to lukas, and its login and both Fleet windows stayed on system at 1% left for about 3 h.
+    -> the record of the move, or None when no window waits on an account at its end. Pure but for the seams."""
+    if not (isinstance(sw, dict) and sw.get("ok") and sw.get("to") and sw.get("login")
+            and sw["login"] != sw["to"]):
+        return None
+    old = sw["login"]
+    d = decide(plan, machine_facts(f, old))
+    n = machine_notice(plan, f, old, now, name, None, None, d=d)
+    if not n.get("account_end"):
+        return None
+    return machine_switch(plan, f, now, name, m, old, n, prev if isinstance(prev, dict) else {}, runs_of, fleet,
+                          order, stop, d=dict(d, to=sw["to"]), readback=readback, need_login=True)
 
 
 def dur(s):
@@ -2563,7 +2587,7 @@ def dur(s):
 
 
 def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch=None, order=None, stop=None,
-                  kick=None, carry=True, guard=None, readback=None) -> dict:
+                  kick=None, carry=True, guard=None, readback=None, fleet=None) -> dict:
     """Each machine of the plan gets the plan's decision for the account that it is on, from the readings of this pass.
     -> {machine: {ok, account, state, line}}. Never raises: a machine that could not be reached is said, and its own
     gate refuses new runs once its notice is older than NOTICE_FRESH_S. With `carry` (the pass that drives, as this
@@ -2574,10 +2598,10 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
     if send is not None:        # test seams for the notice: an act with no seam of its own does nothing
         none = lambda *a: (False, "no seam given")  # noqa: E731
         runs_of = runs_of or (lambda alias: (None, "no runs reader given"))
-        order, stop, kick, guard = order or none, stop or none, kick or none, guard or none
+        order, stop, kick, guard, fleet = order or none, stop or none, kick or none, guard or none, fleet or none
         readback = readback or (lambda alias: (None, "no read-back given"))
     runs_of, switch = runs_of or MS.machine_runs, switch or MS.switch_machine
-    readback = readback or MS.machine_readback
+    readback, fleet = readback or MS.machine_readback, fleet or MS.fleet_machine
     guard = guard or MS.guard_machine
     order, kick = order or MS.order_machine, kick or MS.kick_machine
     stop = stop or (lambda alias, units, why: MS.stop_machine_runs(
@@ -2593,6 +2617,7 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
             ok, err = (send or MS.send_notice)(m["ssh"], n)
             sw = machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order, stop, d=d,
                                 readback=readback) if ok else None
+            fl = None
             if ok:
                 rec = dict(n)
                 if sw and sw.get("at"):
@@ -2601,14 +2626,25 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
                     rec["switch"] = prev["switch"]
                 if sw and sw.get("end"):
                     rec["end"] = sw["end"]
-                if sw:
-                    rec["step"] = sw["line"]
+                fl = fleet_step(plan, f, now, name, m, rec.get("switch"), prev.get("fleet"), runs_of, fleet, order,
+                                stop, readback)
+                if fl and fl.get("ok") and fl.get("login") == fl.get("to"):
+                    rec["switch"] = {k: v for k, v in fl.items() if k != "end"}     # the login moved: one switch
+                elif fl:
+                    last = prev.get("fleet") if isinstance(prev.get("fleet"), dict) else {}
+                    rec["fleet"] = {"switch": {k: v for k, v in fl.items() if k != "end"} if fl.get("at") else
+                                    last.get("switch"), "end": fl.get("end")}
+                steps = [sw["line"] if sw else None, ("the Fleet windows: " + fl["line"]) if fl else None]
+                if any(steps):
+                    rec["step"] = "; ".join(x for x in steps if x)
                 write_atomic(keep, rec)
             out[name] = {"ok": bool(ok), "account": account, "state": n["state"], "drain": n["drain"],
                          "line": ("sent: " + (n["message"] or "nothing is refused")) if ok else
                          "COULD NOT LOOK: the notice did not reach %s (%s)" % (name, err)}
             if sw:
                 out[name]["switch"] = sw["line"]
+            if fl:
+                out[name]["fleet"] = fl["line"]
             if ok and account:      # the end of an account there, per process: only that account's runs stop
                 gok, gsaid = guard(m["ssh"], ((plan.get("numbers") or {}).get("account_end") or {}).get(
                     "emergency_pct", 1))

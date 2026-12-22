@@ -210,9 +210,18 @@ def switch_machine(alias, name, account, step=None):
                                             "why": "the account plan's switch of %s" % name}, SSH_DEADLINE_S)
     if ok:
         return True, "route: new Claude processes on %s start on %s; no window stopped" % (name, account)
+    return fleet_machine(alias, name, account)
+
+
+def fleet_machine(alias, name, account):
+    """`claude-account use <account> --confirm <name>` on the machine behind `alias`: the switcher's own
+    non-interactive verb. It closes every Claude window there, moves the machine login to `account` and relaunches its
+    Fleet (the Fleet windows start with no route and run on the login). stdin is /dev/null: on 2026-12-21 the
+    interactive switcher over ssh hung waiting for the machine name to be typed. -> (ok, its words)."""
     cmd = "PATH=$HOME/.local/bin:$PATH claude-account use %s --confirm %s" % (shlex.quote(account), shlex.quote(name))
     try:
-        r = subprocess.run(SSH + [alias, cmd], capture_output=True, text=True, timeout=1800)  # budget: class=call
+        r = subprocess.run(SSH + [alias, cmd], stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                           timeout=1800)  # budget: class=call
     except (OSError, subprocess.SubprocessError) as e:
         return False, "%s: %s" % (type(e).__name__, e)
     return r.returncode == 0, (fulltext.fit((r.stdout + r.stderr).strip(), 300, tail=True) or "exit %d" % r.returncode)
