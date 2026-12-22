@@ -192,6 +192,26 @@ def main() -> int:
         check("head_reference is a {label: file} composite of every facing",
               isinstance(hr, dict) and len(hr) == len(D.FACINGS) and all(Path(v).is_file() for v in hr.values()), hr)
 
+    # --- tone: a set is lifted to the vanilla skin's near-white by ONE gain (a darker head does not match its body), and
+    # the faint haze left by background removal is cleared
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        raw = {}
+        for f, v in zip(D.FACINGS, (200, 190, 180)):
+            raw[f] = td / f"{f}.png"
+            head_png(raw[f], fill=(v, v, v))
+        im = Image.open(raw["south"])
+        im.putpixel((3, 3), (90, 90, 90, 6))
+        im.save(raw["south"])
+        gain = D.level_gain(raw.values())
+        for f, p in raw.items():
+            D.grey(p, td / f"g_{f}.png", gain)
+        tone = {f: Image.open(td / f"g_{f}.png").getpixel((256, 256))[0] for f in D.FACINGS}
+        check("the lit skin of a set reaches the vanilla near-white, its views keep their ratio",
+              abs(tone["south"] - D.SKIN_WHITE) <= 2 and abs(tone["north"] / tone["south"] - 0.9) < 0.02
+              or abs(tone["east"] / tone["south"] - 0.95) < 0.02 and tone["south"] >= D.SKIN_WHITE - 2, (gain, tone))
+        check("haze below the visible alpha is cleared", Image.open(td / "g_south.png").getpixel((3, 3))[3] == 0)
+
     # --- pick_renders: a head never mixes rounds (its facings derive from one east master); an attachment may
     with tempfile.TemporaryDirectory() as td:
         rend = Path(td)

@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_HeavyBattleArmor_matrix_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_HeavyBattleArmor_matrix",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: elegant heavy plate armour with a sculpted chest plate over dark ribbed padding, rounded shoulder plates, etched curving engravings, a broad solid back plate, a pale waist plate and a pointed groin guard. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, solid torso shell from the shoulders to the hips, rounded at the shoulders, with the groin guard hanging below the belt. Seen from the front or the rear, the torso shell is about as wide as three quarters of its height. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment's sleeves end at the shoulder seams. At the neck the dark inside of the collar shows.\n\nFront view: the sculpted chest plate, the rounded shoulder plates, the pale waist plate, and the groin guard below the belt. The groin guard is a single plate, widest at the belt, tapering smoothly and continuously to one sharp downward point, like the tip of a kite shield.\n\nSide view, facing screen right: a full, solid side profile of the torso. The chest plate forms the front right edge. The broad back plate shows in profile as a continuous band of pale armour down the left side, running from the rear shoulder plate all the way to the belt. Dark ribbed padding completely fills the flank between the back plate and the chest plate, so armour is opaque from the back edge to the front edge at every height between shoulder and belt. The pointed groin guard shows in profile at the front right edge, hanging below the belt to the same depth as in the front view and ending in a downward point.\n\nRear view, seen from behind: a wide solid back plate covering the back from the shoulders down to the belt, with the rounded shoulder plates on either side.\n\nThe silhouette is smooth and clean, especially at the collar, the shoulder edges and the tip of the groin guard, with even antialiased edges against the transparent background.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT, DESC_MISS, ALPHA_HALO, F_INCONSISTENT, F_INCONSISTENT, DESC_MISS, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261221_p2",
+  "module": "partial",
+  "target_texpath": "SWApparel/HeavyBattleArmor/matrix/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Accessories_bandolier_double_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_bandolier_double",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: two crossed leather bandoliers carrying metal ammunition boxes, and that is the whole item. It is shown exactly as the game wears it, empty, holding its worn shape as if on an invisible torso from the shoulders to the hips. Transparent background fills every gap and everything around the straps and boxes. Both straps are broad and keep their full width up to the shoulder line, where each ends in a short, blunt, squared fold lying flat on the torso. The strap tops follow the slope of the shoulders closely and stay inside the torso's outline on every body type, with their returning ends hidden behind the torso. The front view shows the two straps crossing on the chest in a clean X. The side view shows the same continuous pair of crossing straps: the front strap wraps smoothly around the chest and passes behind the crossing strap with a clean edge, and the junction below the lowest ammunition box is compact and closed. The rear view, seen from behind, shows the two straps starting at the shoulder line, their top ends set wide apart, one on each shoulder, with a broad clear gap between them; the whole picture above the shoulder line is empty transparent background. The ammunition boxes are rigid metal: flat hard walls, crisp square edges, a hinged lid with a defined seam, a small latch, and scuffed bright edge highlights, clearly harder and shinier than the leather they are mounted on. Painted in neutral greyscale values only: the leather straps pale and near-white with soft mid-grey shading, the metal boxes and fittings darker grey with restrained pale metallic highlights, every surface free of hue, because the game multiplies the picture by the material's colour. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes on the leather with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: FOOTPRINT, LAYER_ORDER, F_INCONSISTENT, DESC_MISS, FOOTPRINT, LAYER_ORDER, F_INCONSISTENT, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261221_p2",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/bandolier_double/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Undersuits_worker_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Undersuits_worker",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a dock worker's one-piece fatigues of heavy canvas, zipped up the middle of the front, with one slanted chest pocket on the wearer's left chest, seam piping down the sides and a webbing belt, worn and grease-stained. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows.\n\nThe garment is the same physical object in every view. Front view: the zip runs down the middle, and the single slanted pocket sits on the wearer's left chest, on the right half of the picture, with plain canvas on the other half of the chest. Side view, showing the wearer's right flank with the front of the body toward the right of the picture: the right chest is plain worn canvas, the zip runs along the front edge, side piping and belt are visible, and the pocket sits out of sight on the far side of the body. Rear view, seen from behind: a plain canvas back with its seams, side piping and the back of the webbing belt.\n\nThe canvas is thick and stiff. It has a few irregular creases of differing length and direction, placed where the cloth is under strain: short pulls at the shoulders and armpits, a few folds along the side seams, and bunching where the belt compresses the waist. Between these folds lie broad, smooth, flat areas of worn cloth, especially across the middle of the back and chest. Grease stains are a few uneven, soft darker grey patches.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and seams, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, STYLE_OFF, F_INCONSISTENT, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261221_p2",
+  "module": "garment",
+  "target_texpath": "SWApparel/Undersuits/worker/Apparel"
+ }
+]

@@ -1,0 +1,78 @@
+[
+ {
+  "id": "arteval_RSW_Nikto__Head_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Nikto__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the handling of the rest of the head. The head of a Nikto: a bald crown covered in large hard overlapping plates like a close-fitting segmented helmet; two prominent pale tusk-like horns curving up and inward from the cheeks past eye level; a flat, deeply creased face with furrows radiating from the eyes and mouth; small dark deep-set eyes, two slit nostrils, a wide downturned mouth with a heavy lower lip.\n\nThe crown carries one fixed plate layout, the same solid object in every view: one large crown plate on top of the skull, overlapping a large high rear plate that is split into a left segment and a right segment by a centre seam, with a column of small stepped plates running down each side of the skull. The front, side and rear views are this one carapace turned in space: each plate keeps the same size, shape, height on the skull and seam position from view to view.\n\nFront view, eyes toward the viewer: the front of the crown plate over the brow, the small stepped plates descending down both sides of the head, the horns and creased face in full.\n\nSide view, seen in profile: the large crown plate overlapping the separate large rear plate high on the back of the skull, with the smaller stepped plates below.\n\nRear view, seen from behind: the back of the same skull. The large crown plate sits at the top and overlaps the large left and right rear plates, which meet at a vertical centre seam high on the back of the head. The small stepped plates run down both side edges at the same heights as in the front and side views, ending in the rounded base of the skull. The face is turned away, and at most the pale horn tips show just past the side edges.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Nikto/Nikto"
+ },
+ {
+  "id": "arteval_RSW_Hutt__Male_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Hutt__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface a pure neutral grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. One wide brush paints the whole head, face included. The head of an adult Hutt: a broad, flat, neckless head, wider than tall, with heavy jowl and chin folds stacked under the jaw; an enormous thin-lipped downturned mouth spanning the whole width of the head; a broad flat nose with two slit nostrils; two eyes set high and wide under heavy shelf-like brows. THE PUPILS ARE HORIZONTAL: each eye has a pupil shaped like a thick dash or minus sign, one dark bar lying side to side across the middle of a pale grey iris, about three times as wide as it is tall, parallel to the eyelids and to the mouth line, with open pale iris above and below the bar, like the eye of a toad or a goat. Every view that shows an eye, front or side, shows this same level, sideways bar. The eyes, lids and nostrils are bold, simple, soft shapes with the same visible brush texture as the skull: each eye is a heavy upper lid fold, a pale grey iris patch, one thick dark pupil bar and a soft lower lid fold, each laid down in one or two broad matte strokes; each nostril is one short soft-edged dab of mid-dark grey; the lips are broad soft value planes like the jowls. Thick hide with deep horizontal furrows, darker on the crown and paler on the jaw. A male: a broader jaw and heavier brow.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/hutt/Male_FatHead"
+ },
+ {
+  "id": "arteval_RSW_Hutt__Female_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Hutt__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of detail as the rest of the head. The head of an adult Hutt: a broad, flat, neckless head, wider than tall, with heavy jowl and chin folds stacked under the jaw; an enormous thin-lipped downturned mouth spanning the whole width of the head; a broad flat nose with two slit nostrils; two eyes set high and wide under heavy shelf-like brows. THE EYES, an essential feature: each eye is a broad half-lidded almond, wider than it is tall, with a pale grey iris and a HORIZONTAL pupil: a level, dark, bar-shaped dash lying flat across the middle of the eye, running from the inner side toward the outer side, about three times as wide as it is tall, with pale iris showing above it and below it. Each pupil runs parallel to the line of the mouth. The eyes are open enough under the brows for this level dash to read clearly at small size. The front view shows two matching level pupils; the side view shows the one visible eye with the same level, horizontal pupil. Thick wet hide with deep horizontal furrows, darker on the crown and paler on the jaw. A female: finer, more delicate brows, lips and jowls, on the same broad Hutt head.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/hutt/Female_FatHead"
+ },
+ {
+  "id": "arteval_RSW_Gand__Head_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Gand__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, from near-white through soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nThe bare head of a Gand, an alien insect being: a smooth chitinous skull sweeping backward, with heavy folded plating, and hard wrinkled chitin with seams. Two enormous domed compound eyes are mounted on the SIDES of the skull, far apart, standing proud of it and bulging well past the head outline, so that the two domes are a major part of the silhouette. Between them is a narrow plated face of stacked chitin plates, with small faceted mandible-like mouthparts of hard chitin low in the middle.\n\nFront view: the plated central face is toward the viewer, about half the head width. One eye dome sits on the far left side of the skull and one on the far right side. Each dome faces outward to its own side, so it is seen foreshortened, as a tall curved half-dome that projects beyond the side plates, with its oblique inner surface curving away around the central face.\n\nSide view: the head in full profile, the skull sweeping back, one huge eye dome on the near side of the skull seen broadside and bulging above the plating, the small mandible-like mouthparts at the leading edge of the face.\n\nRear view, seen from behind: the back of the swept skull with its folded plating and seams, the outer curve of one eye dome showing at the left edge and one at the right edge.\n\nThe eye domes are the lightest values on the whole head: pale silver-grey to near-white, clear and glassy, with fine subtle facets, smooth curved shading, and one soft broad natural-light highlight from the upper left that shows their rounded volume. The chitin around them is a clear step darker, in light to mid greys with an even matte finish, so the pale domes stand out strongly against it.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the chitin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, face plates and jaw, with simplified detail and softly blended painted edges. The eyes and mouthparts are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the handling of the rest of the head. Soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/gand/gand"
+ }
+]

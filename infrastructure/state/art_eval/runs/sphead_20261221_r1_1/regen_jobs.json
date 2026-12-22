@@ -1,0 +1,78 @@
+[
+ {
+  "id": "arteval_RSW_Rakatan__Normal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Rakatan__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure grey, because the game multiplies the picture by the pawn's skin colour.\n\nThe head of a Rakata, an alien with STALKED EYES. Its most striking feature is two short thick eye stalks that extend horizontally, straight out to the left and right, from the sides of the skull just above the cheeks. Each stalk is a sturdy cylinder of skin, slightly narrower than the eyeball it carries, with a clearly visible bare length, at least as long as one eyeball is wide, between the side of the skull and the eye. Each eye is a rounded bulb capping the outer end of its stalk, turned to face forward toward the viewer, with a visible iris and lid. Seen from the front, both eyeballs sit completely out beyond the width of the skull, held well apart from the face, with empty transparent background above and below each stalk, so the head reads as a tall narrow shape crossed by a wide horizontal bar ending in two eyes. In every view each eye stays at the far end of its own stalk.\n\nThe central skull is a slim, narrow vertical wedge of a face under a tall, backswept, blade-like cranial crest that rises to a point. The face between the two stalk roots is smooth narrow skin, carrying small nostril slits and a small low downturned mouth. Hairless moist amphibian skin with fine darker speckling.\n\nThe head is centred in the square canvas, and skull, crest, stalks and eyes together fill about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, stalks, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes and the same level of simplification as the skull, as a few simplified shapes each. Value contrast carries the silhouette. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Rakatan/Normal"
+ },
+ {
+  "id": "arteval_RSW_Geonosian__Normal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Geonosian__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare alien head of hard chitin, gaunt, narrow and elongated, complete at its lower edge, which is a slim tapered jawline ending in a small softly rounded chin and a compact base of the skull; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light chitin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and its height fills about the middle half of it, like a vanilla RimWorld head, while its width is clearly narrower than its height; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the surface is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. The eyes, lids, snout and mouthparts are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the brushwork of the rest of the head. The head of a Geonosian warrior: a gaunt, skeletal, elongated skull of hard chitin jutting forward into a long down-curved snout; small dark narrow eyes set deep under hooded brow folds; paired outer and inner mandibles held close together at the mouth; ridged, plated cheeks and a bony swept-back crown; mottled chitin with darker seams. Shape of the skull: tall, lean and angular, like a long narrow wedge. The heavy plated brow is the widest part. Beneath it the cheeks are deeply sunken hollows in darker grey, the thin cheek plates lie flat and close against the face, and the sides of the face draw steadily inward to a slim, narrow jaw. Seen from the front, eyes toward the viewer: the head is about two thirds as wide as it is tall, the crown rises as a slim ridged crest above the brow, the long snout hangs down the middle of the face, and the outline runs long and tapering from crown tip to chin, with open transparent background on both sides of the lower face. Seen from the side: the crown sweeps back and the long snout juts forward and curves down, over a lean, shallow jaw. Seen from behind: the same tall, narrow skull and slim ridged crest, tapering toward its base.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Geonosian/Normal"
+ },
+ {
+  "id": "arteval_RSW_MonCalamari__Normal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_MonCalamari__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail, soft painted edges and an even matte finish; value contrast carries the silhouette. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same coarseness as the rest of the head.\n\nThe head of a Mon Calamari: a tall, narrow, smooth rounded dome swept back above the eye line; two large round goggle-like eyes on rounded bulging housings at the sides of the head, each eye with a mid-grey iris, a big dark pupil and a pale rim; two small nostril slits on a short ridge; a very wide thin downturned mouth above a pale, wrinkled pendulous chin sac with short barbels; wet wrinkled hide with darker mottling over the dome.\n\nOne solid head, identical in proportions from every direction: the dome keeps the same height and the same narrow width in all views, narrower than the span across the two eye bulges, and the eye bulges sit at the same height in all views.\n\nFront view, eyes toward the viewer: the tall narrow dome rises between the two eye bulges, which project clearly beyond the sides of the skull.\n\nRear view, seen from behind: the back of the same tall narrow dome, with the rounded backs of the two eye housings standing out as full, solid, projecting knobs at the left and right at eye height, each as large as the eye bulge in the front view and shaded as a ball-like form. Smooth mottled hide covers the whole back of the skull down to its rounded base.\n\nSide view, a pure right-facing profile at exactly ninety degrees: the snout tip is a single clean contour, one eye bulge and one nostril slit show on the near side of the head, and the far eye and far nostril are completely hidden behind the head and snout ridge.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_EAST_NOT_PROFILE, F_INCONSISTENT, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/MonCalamari/Normal"
+ },
+ {
+  "id": "arteval_RSW_Quarren__Normal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Quarren__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure neutral grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nPainting style: a realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art, made with one large, textured brush across the whole head. The forms are built from a few broad, flat, dry matte value planes with clearly visible brushstrokes that follow the shape of the skull, cheeks, jaw, brow and tentacles. Detail is bold and simplified, readable at very small size. The crown, face and tentacles share exactly the same coarse brushwork and the same level of detail. Soft painted edges; value contrast carries the silhouette.\n\nThe head of a Quarren: a smooth-shaped bald cranium rising to a rounded peak; two wide leaf-shaped fins standing out sideways from the head; small close-set eyes high on the face, each painted as a few simple dabs and framed by one or two wide folds; a brow made of one or two large value planes; four thick fleshy tentacles hanging from under the mouth like a curling beard, ending a short way below the jaw, each tentacle painted in two or three stepped values (light, mid, shadow) with visible strokes running along its length; mottled amphibian skin painted as large soft-edged dabs over the whole head, slightly darker in the few main folds.\n\nKeep the reference image's silhouette, proportions, fins, eye placement and tentacle arrangement, and repaint the surface in this broad, visibly brushed manner.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Quarren/Normal"
+ }
+]

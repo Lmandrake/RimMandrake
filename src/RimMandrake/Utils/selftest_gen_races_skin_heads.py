@@ -21,6 +21,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gen_races_mod as g  # noqa: E402
 
+# which heads are redrawn is read from the installed pictures, and it grows; the test pins it
+_driver = g._species_heads_redraw()
+_sets = [s for s in _driver.sets() if s["species"] not in ("Nikto", "Bith")] + [
+    dict(target_def="RSW_Planted", tex="x", module="head", species="Planted")]
+_driver.redrawn_sets = lambda: _sets
+
 fails = 0
 
 
@@ -65,7 +71,10 @@ nikto = head_base("RSW_Nikto")
 g.apply_overrides({"HeadTypeDef": [nikto]}, set())
 check("a head kept off the skin shader (RSW_Nikto) keeps both tags",
       tags(nikto) == [("useSkinShader", "false"), ("shaderType", "CutoutComplex")], tags(nikto))
-other = head_base("RimMandrake_TwilekHeadBase")
+planted = head_base("RSW_Planted")
+g.apply_overrides({"HeadTypeDef": [planted]}, set())
+check("a head of ours takes the skin shader without a hand-kept list", tags(planted) == [], tags(planted))
+other = head_base("RimMandrake_NoSuchHeadBase")
 g.apply_overrides({"HeadTypeDef": [other]}, set())
 check("another head base keeps its shaderType (only useSkinShader false goes)",
       tags(other) == [("shaderType", "CutoutComplex")], tags(other))

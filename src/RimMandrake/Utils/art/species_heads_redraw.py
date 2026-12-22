@@ -360,6 +360,33 @@ def unscoped() -> list[str]:
                   if HEAD_SLOT.match(h.findtext("graphicPath") or "") and h.findtext("defName") in drawn - have)
 
 
+def redrawn_sets() -> list[dict]:
+    """The sets whose installed pictures are all ours: none is a donor's bytes."""
+    donor = donor_shas()
+    return [s for s in sets() if all((p := TEX / f"{s['tex']}_{f}.png").is_file() and sha(p) not in donor for f in FACINGS)]
+
+
+SKIN_OFF = re.compile(r"\s*<(useSkinShader)>false</\1>|\s*<(shaderType)>CutoutComplex</\2>")
+HEAD_BLOCK = re.compile(r"<HeadTypeDef\b[^>]*>.*?</HeadTypeDef>", re.S)
+
+
+def head_names(block: str) -> list[str]:
+    """The defName and the Name of one HeadTypeDef block."""
+    return re.findall(r"<defName>\s*(\w+)", block) + re.findall(r'^<HeadTypeDef[^>]*?\bName="(\w+)"', block)
+
+
+def skin_defs(heads: str, redrawn: set | None = None) -> set:
+    """Names of the head defs that must draw with the skin shader: every redrawn head (it is greyscale and has no colour
+    mask), and an abstract base when every head built on it is redrawn. SKIN_BASES are always in."""
+    redrawn = {s["target_def"] for s in redrawn_sets() if s["module"] == "head"} if redrawn is None else redrawn
+    children = {}
+    for b in HEAD_BLOCK.findall(heads):
+        parent = re.match(r'<HeadTypeDef[^>]*ParentName="(\w+)"', b)
+        for n in re.findall(r"<defName>\s*(\w+)", b):
+            children.setdefault(parent.group(1) if parent else "", set()).add(n)
+    return set(SKIN_BASES) | redrawn | {p for p, c in children.items() if p and c <= redrawn}
+
+
 def by_subject(names) -> list[dict]:
     allv = sets()
     if not names:
@@ -480,9 +507,10 @@ def check_rows() -> list[dict]:
                          measured=grey))
     # the shader: a redrawn Togruta/Dathomirian head and the montrals take the body's skin colour
     heads = HEADS_XML.read_text()
-    for base in SKIN_BASES:
-        m = re.search(r'<HeadTypeDef Name="%s".*?</HeadTypeDef>' % base, heads, re.S)
-        bad = m is None or "<useSkinShader>false</useSkinShader>" in m.group(0) or "CutoutComplex" in m.group(0)
+    blocks = {n: b for b in HEAD_BLOCK.findall(heads) for n in head_names(b)}
+    wanted = skin_defs(heads)
+    for base in [*SKIN_BASES, *sorted(n for n in wanted - set(SKIN_BASES) if SKIN_OFF.search(blocks.get(n, "")))]:
+        bad = base not in blocks or bool(SKIN_OFF.search(blocks[base]))
         rows.append(dict(subject=base, state="UNMET" if bad else "MET",
                          why="skin shader still overridden (useSkinShader false / CutoutComplex)" if bad else ""))
     genes = GENES_XML.read_text()
@@ -726,12 +754,39 @@ def cmd_fetch(a) -> int:
 
 
 # ---------------------------------------------------------------------------------------------------------- spec
-def grey(src: Path, dst: Path) -> None:
-    """Flatten to neutral grey (luminance), alpha kept: the skin shader multiplies hue into every skin tone."""
+SKIN_WHITE = 245        # the 97th percentile of the vanilla Core heads and bodies (MEASURED 2026-12-21)
+HAZE = 10               # alpha at or below it is what background removal left behind, invisible in play
+
+
+def peak(paths) -> float:
+    """The lit tone of a set: the 97th percentile of luminance over its opaque pixels, all views together."""
+    from PIL import Image
+    hist = [0] * 256
+    for p in paths:
+        im = Image.open(p).convert("RGBA")
+        solid = im.getchannel("A").point(lambda a: 255 if a > 200 else 0)
+        hist = [a + b for a, b in zip(hist, im.convert("L").histogram(solid))]
+    need, seen = 0.97 * sum(hist), 0
+    for v, n in enumerate(hist):
+        seen += n
+        if n and seen >= need:
+            return float(v)
+    raise ValueError("a set with no opaque pixel has no tone")
+
+
+def level_gain(paths, white: float = SKIN_WHITE) -> float:
+    """One gain for a whole set, so its views keep their tone to each other. A head painted darker than the vanilla
+    near-white takes the skin colour darker than the body under it."""
+    return min(max(white / max(peak(paths), 1.0), 0.6), 1.6)
+
+
+def grey(src: Path, dst: Path, gain: float = 1.0) -> None:
+    """Flatten to neutral grey (luminance) times `gain`: the skin shader multiplies hue into every skin tone. Alpha is
+    kept, except the haze."""
     from PIL import Image
     im = Image.open(src).convert("RGBA")
-    l = im.convert("L")
-    out = Image.merge("RGBA", (l, l, l, im.getchannel("A")))
+    l = im.convert("L").point(lambda v: min(255, round(v * gain)))
+    out = Image.merge("RGBA", (l, l, l, im.getchannel("A").point(lambda a: 0 if a <= HAZE else a)))
     out.save(dst)
 
 
@@ -849,7 +904,7 @@ def fit_set(s: dict, files: dict, out: Path) -> dict:
             im.save(q)
             res[f] = str(q)
         return res
-    cmd = [sys.executable, str(HERE / "fit_head_canvas.py"), "fit", "--stem", stem, "--out", str(out),
+    cmd = [sys.executable, str(HERE / "fit_head_canvas.py"), "fit", "--stem", stem, "--species", s["species"], "--out", str(out),
            str(files["south"]), str(files["east"]), str(files["north"])]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)   # hang guard: a fit is ~2 s
     viol = re.findall(r"^\s*! (.+)$", r.stdout, re.M)
@@ -978,10 +1033,10 @@ def cmd_spec(a) -> int:
             continue
         g = d / "grey" / s["subject"] / f"r{a.round}"
         g.mkdir(parents=True, exist_ok=True)
-        gf = {}
+        gf, gain = {}, level_gain(raw.values())
         for f, p in raw.items():
             gf[f] = g / f"{s['subject']}_{f}.png"
-            grey(p, gf[f])
+            grey(p, gf[f], gain)
         try:
             imgs = fit_set(s, gf, specs / "fitted" / s["subject"])
         except SystemExit as e:
@@ -1134,17 +1189,22 @@ def cmd_install(a) -> int:
 
 
 # ---------------------------------------------------------------------------------------------------------- wire
-def wire_defs(heads: str, genes: str) -> tuple[str, str, list]:
-    """(heads, genes, notes): the Togruta and Dathomirian head bases without their skin-shader override, and the montrals
-    drawn in the skin colour with the skin shader. Idempotent. Raises when a def is not found."""
-    notes = []
-    for base in SKIN_BASES:
-        m = re.search(r'(<HeadTypeDef Name="%s".*?</HeadTypeDef>)' % base, heads, re.S)
-        if m is None:
-            raise SystemExit(f"head base {base} not found: nothing wired")
-        new = re.sub(r"\s*<useSkinShader>false</useSkinShader>\s*<shaderType>CutoutComplex</shaderType>", "", m.group(1))
-        heads = heads.replace(m.group(1), new)
-        notes.append(f"{base}: " + ("skin shader" if new != m.group(1) else "already on the skin shader"))
+def wire_defs(heads: str, genes: str, redrawn: set | None = None) -> tuple[str, str, list]:
+    """(heads, genes, notes): every redrawn head (skin_defs) without its skin-shader override, and the montrals drawn in
+    the skin colour with the skin shader. Idempotent. Raises when a def is not found."""
+    notes, want = [], skin_defs(heads, redrawn)
+    known = {n for b in HEAD_BLOCK.findall(heads) for n in head_names(b)}
+    if missing := sorted(want - known - {"AverageBase", "NarrowBase"}):
+        raise SystemExit(f"head def(s) not found: {missing}: nothing wired")
+
+    def one(m):
+        names = [n for n in head_names(m.group(0)) if n in want]
+        if not names:
+            return m.group(0)
+        new = SKIN_OFF.sub("", m.group(0))
+        notes.append(f"{names[0]}: " + ("skin shader" if new != m.group(0) else "already on the skin shader"))
+        return new
+    heads = HEAD_BLOCK.sub(one, heads)
     m = re.search(r"(<defName>RSW_TogrutaMontrals</defName>.*?</GeneDef>)", genes, re.S)
     if m is None:
         raise SystemExit("RSW_TogrutaMontrals not found: nothing wired")
@@ -1157,11 +1217,11 @@ def wire_defs(heads: str, genes: str) -> tuple[str, str, list]:
 
 
 def cmd_wire(a) -> int:
-    """Draw the Togruta and Dathomirian heads and the montrals with the skin shader and retire their colour masks.
+    """Draw every redrawn head and the montrals with the skin shader and retire their colour masks.
     Independent of the redraws: donor and redrawn pictures are both greyscale, and the masks serve only CutoutComplex."""
     heads, genes, notes = wire_defs(HEADS_XML.read_text(), GENES_XML.read_text())
-    print("\n".join(notes))
-    masks = [p for s in sets() if s["species"] in ("Togruta", "Dathomirian")
+    print("\n".join(n for n in notes if "already" not in n) or "every redrawn head already draws with the skin shader")
+    masks = [p for s in redrawn_sets()
              for f in FACINGS if (p := TEX / f"{s['tex']}_{f}m.png").is_file()]
     if a.dry_run:
         print("dry run; would retire", len(masks), "colour masks")

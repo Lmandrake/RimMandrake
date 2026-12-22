@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4004612
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Undersuits_worker",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED']; polish ['GARMENT_DRIFT', 'MATERIAL_PAINT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "2e154945301d"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d6e4655b788903fa3551c3640659c3f93fdff37c24e2248070346bcb388a712d",
+  "east.png": "9b36112a1616f2473b792a2b8fe70410138d0c7c7de11f3014e24221dad19672",
+  "north.png": "f1201c8161b253d38d3d39ca356e7cf6589269627e96da8acc769565e36326f4",
+  "assembled_1.png": "67e579753b6c37195fc5c533962448a3112b2b790afa9a741b65ee0511365c14",
+  "facings.png": "d5303be558dc8f803f3e82b521bc93d33d2e0fc71f4dabbfc913ca7f1d8e420b"
+ },
+ "source_sha256": {
+  "south": "d6e4655b788903fa3551c3640659c3f93fdff37c24e2248070346bcb388a712d",
+  "east": "9b36112a1616f2473b792a2b8fe70410138d0c7c7de11f3014e24221dad19672",
+  "north": "f1201c8161b253d38d3d39ca356e7cf6589269627e96da8acc769565e36326f4",
+  "assembled_1": "67e579753b6c37195fc5c533962448a3112b2b790afa9a741b65ee0511365c14"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.395979
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Jedi_cloak_1",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "2e154945301d"
+  }
+ },
+ "image_sha256": {
+  "south.png": "220e3383db9fbb7432cfec2880a1943efcc994dc04942d2e0de65eddbe983af8",
+  "east.png": "11949239ac9721a011e20c876bf7438933e30dda262054e87cb63abe48f99b82",
+  "north.png": "09de180b73647eca821fd814330e5e08abb094a7aae48edc41901746c0617382",
+  "assembled_1.png": "617f2394d5799ac0affcc808374d365009a067d69c0265a1819e1506aa5c9359",
+  "facings.png": "32e7e8a30df4ee25fdff5f7ad81795131e7162b9e1d3eb8b6da2f5685cdb142d"
+ },
+ "source_sha256": {
+  "south": "220e3383db9fbb7432cfec2880a1943efcc994dc04942d2e0de65eddbe983af8",
+  "east": "11949239ac9721a011e20c876bf7438933e30dda262054e87cb63abe48f99b82",
+  "north": "09de180b73647eca821fd814330e5e08abb094a7aae48edc41901746c0617382",
+  "assembled_1": "617f2394d5799ac0affcc808374d365009a067d69c0265a1819e1506aa5c9359"
+ }
+}

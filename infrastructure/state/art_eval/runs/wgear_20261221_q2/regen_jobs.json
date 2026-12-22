@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_HeavyBattleArmor_matrix_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_HeavyBattleArmor_matrix",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: elegant heavy plate armour with a sculpted chest plate over dark ribbed padding, rounded shoulder plates, a solid back plate, etched curving lines, a pale waist band and a pointed groin guard. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, in the front view about as wide as three quarters of its height, its silhouette one simple smooth closed shape. It is one and the same suit of armour in every view, with each plate at the same height and of the same size.\n\nWaist band: all three views carry the same pale waist band at the hips, at the same level, with the same height and the same slight, close-fitting flare, its lower edge level all the way round.\n\nGroin guard: one single solid plate, broad where it meets the front centre of the waist band, hanging below it, with two straight sides that taper evenly to a clean, sharp, V-shaped downward point. In the front view this point is the lowest spot of the whole garment, with clear transparent background on both sides of it.\n\nFront view, chest toward the viewer: the sculpted chest plate, both rounded shoulder plates, dark ribbed padding below and beside the chest plate, the waist band, and the pointed groin guard at the centre.\n\nSide view, facing screen-right: one continuous solid rear plate runs down the left edge, connecting the shoulder plate to the waist band. The sculpted chest plate forms the right edge. Dark ribbed padding fills the whole side between the rear plate and the chest plate, so the torso is fully covered from shoulder to waist. The waist band wraps straight across the bottom. The groin guard shows in profile as a narrow tapering plate hanging from the band at the screen-right front, as long as in the front view, ending in a point.\n\nRear view, seen from behind: the solid back plate covers the back from the shoulders down to the waist band, with the rounded shoulder plates on both sides and the same waist band below.\n\nEverything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams at the sides, and at the waist band at the hips, with only the groin guard reaching lower. At the neck the dark inside of the collar shows. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT, DESC_MISS, F_INCONSISTENT, F_INCONSISTENT, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261221_q2",
+  "module": "partial",
+  "target_texpath": "SWApparel/HeavyBattleArmor/matrix/Apparel"
+ }
+]

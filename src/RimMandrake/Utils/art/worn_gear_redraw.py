@@ -16,6 +16,8 @@ Tusken gear is excluded: another line owns it."""
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import re
 import subprocess
@@ -34,9 +36,14 @@ BODIES = ("Male", "Female", "Thin", "Fat", "Hulk")
 ITEM = "RIMMANDRAKE_FEED_ART_QUEUE_WITH_WEAK_PEOPLE_AND_GEAR"
 PROVENANCE = HERE / "people_gear_provenance.json"
 NOT_OURS = ("usken",)
-SOLID_MIN = 0.80        # below it a garment is a harness (straps, an open vest): its rows have no one span to stretch
+SOLID_MIN = 0.80        # a front view below it shows the wearer through the garment (an open cloak, a vest, straps)
+# straps: their rows have no one span to stretch, so they are fitted by box. Everything else is fitted row by row
+HARNESS = ("Accessories/bandolier", "Accessories/suspenders", "RebelPilot", "Immortalus_SithLords/Sion")
 CHROMA_COLOUR = 0.06    # a donor picture above it is painted in colour and drawn untinted
 CANVAS = 512
+EDGE = 3                # px wider on each side than the shipped outline, so no sliver of the wearer shows past a soft edge
+COVER_MIN = 0.85        # below it the wearer's outline shows past the redraw where the shipped picture hid it
+GARMENT_COVERS = 0.90   # the shipped picture hides this much of a bare body: clothing, not plates or straps
 
 STYLE = ("A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes "
          "with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, "
@@ -101,10 +108,10 @@ def slots() -> list[dict]:
 
 
 def pictures(s: dict) -> dict:
-    """{(body or '', facing): path} of the slot's installed worn pictures."""
+    """{(body or '', facing): path} of the slot's installed worn pictures (some donor sets have no north)."""
     tex = REPO / s["mod"] / "Textures"
-    return {(b, f): tex / f"{s['worn']}{'_' + b if b else ''}_{f}.png"
-            for b in (BODIES if s["kind"] == "body" else ("",)) for f in FACINGS}
+    return {(b, f): p for b in (BODIES if s["kind"] == "body" else ("",)) for f in FACINGS
+            if (p := tex / f"{s['worn']}{'_' + b if b else ''}_{f}.png").is_file()}
 
 
 def donor_shas() -> set:
@@ -113,7 +120,7 @@ def donor_shas() -> set:
 
 def worn_donor(s: dict, donor: set) -> bool:
     """True while a picture the slot shows is still a donor's byte for byte."""
-    return any(p.is_file() and D.sha(p) in donor for p in pictures(s).values())
+    return any(D.sha(p) in donor for p in pictures(s).values())
 
 
 def owed(donor: set | None = None) -> list[dict]:
@@ -198,6 +205,7 @@ def lay(src, donor_alpha, solid: bool):
     out = np.zeros((n_out, m_out, 4), np.float32)
     if solid:
         sl, sr, dl, dr = (_smooth(v, 9) for v in (sl, sr, dl, dr))
+        dl, dr = np.maximum(dl - EDGE, 0), np.minimum(dr + EDGE, m_out - 1)
     else:
         sl[:], sr[:], dl[:], dr[:] = sl.min(), sr.max(), dl.min(), dr.max()
     xs = np.arange(m_out, dtype=np.float32)
@@ -215,6 +223,30 @@ def lay(src, donor_alpha, solid: bool):
     al = np.clip(out[..., 3:], 0, 1)
     out[..., :3] = np.where(al > 1e-4, out[..., :3] / np.maximum(al, 1e-4), 0)
     return np.clip(out, 0, 1)
+
+
+def without_crumbs(im):
+    """`im` without its detached specks (frayed threads cut loose): what does not hold a 7 px block and touches nothing
+    that does. The mask is eroded, then grown back inside itself until it stops growing."""
+    import numpy as np
+    mask = im[..., 3] > 0.03
+
+    def near(m, fn):
+        p = np.pad(m, 1)
+        return fn.reduce([p[1 + dy:p.shape[0] - 1 + dy, 1 + dx:p.shape[1] - 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)])
+    keep = mask
+    for _ in range(3):
+        keep = near(keep, np.logical_and)
+    if not keep.any():          # nothing but thin straps: no block to grow from
+        return im
+    while True:
+        grown = near(keep, np.logical_or) & mask
+        if (grown == keep).all():
+            break
+        keep = grown
+    im = im.copy()
+    im[mask & ~keep] = 0
+    return im
 
 
 def face_hole(donor_alpha):
@@ -279,7 +311,19 @@ def cmd_list(a) -> int:
 
 
 def cmd_file(a) -> int:
-    rows = [row_for(s, a.round, a.fix or "", a.priority) for s in by_name(a.slots)[:a.cap]]
+    """File drawing jobs; with --from-run, one per REGEN of that art-eval run, carrying the judge's own edits."""
+    if a.from_run:
+        last = {}
+        for line in (D.RUNS / a.from_run / "decisions.jsonl").read_text().splitlines():
+            r = json.loads(line)
+            last[r["subject"]] = r["decision"]
+        a.slots = a.slots or [k.removeprefix("wgear_") for k, v in last.items() if v == "REGEN"]
+        if not a.slots:
+            print("no REGEN in", a.from_run)
+            return 0
+    # five sets share a step, so the queue draws what players meet most first
+    fix = lambda s: a.fix or (D.judge_fix(a.from_run, f"wgear_{s['slot']}") if a.from_run else "")  # noqa: E731
+    rows = [row_for(s, a.round, fix(s), min(a.priority + i // 5, 90)) for i, s in enumerate(by_name(a.slots)[:a.cap])]
     name = f"worn_v{a.round}_{len(rows)}.json"
     r = D.remote(f"mkdir -p {D.REMOTE_ROWS} && cat > {D.REMOTE_ROWS}/{name}", json.dumps(rows))
     if r.returncode:
@@ -325,23 +369,99 @@ def fit_slot(s: dict, rnd: int) -> dict:
     """{(body, facing): fitted file} plus the icon, under <data>/fit/<slot>/v<rnd>/. Raises when a drawing is missing."""
     import numpy as np
     from PIL import Image
-    src = {f: _rgba(p) for f, p in renders(s, rnd).items()}
     out = data() / "fit" / s["slot"] / f"v{rnd}"
     out.mkdir(parents=True, exist_ok=True)
-    solid = s["kind"] == "body" and not is_open(s)
+    raw = renders(s, rnd)
+    if not coloured(s):     # greyscale at the lit tone of the shipped set: the material's colour multiplies it
+        gain = D.level_gain(raw.values(), min(D.peak(outline_of(p) for p in pictures(s).values()), D.SKIN_WHITE))
+        (out / "tone").mkdir(exist_ok=True)
+        for f, p in list(raw.items()):
+            raw[f] = out / "tone" / f"{f}.png"
+            D.grey(p, raw[f], gain)
+    src = {f: without_crumbs(_rgba(p)) for f, p in raw.items()}
+    solid = s["kind"] == "body" and not any(h in s["worn"] for h in HARNESS)
     res, cover = {}, {}
     for (b, f), p in pictures(s).items():
-        donor = _rgba(D_SOURCE(p))
+        donor = _rgba(outline_of(p))
         im = fit_picture(src[f], donor, solid, s["kind"] == "head")
         cover[f"{b}{'_' if b else ''}{f}"] = round(coverage(im, donor), 3)
         q = out / f"{b}{'_' if b else ''}{f}.png"
         Image.fromarray((im * 255 + 0.5).astype(np.uint8)).save(q)
         res[(b, f)] = q
     (out / "coverage.json").write_text(json.dumps(cover))
+    worn_preview(s, res, out)
     return res
 
 
-def D_SOURCE(p: Path) -> Path:
+# BodyTypeDef.headOffset (x for a side view, z), in cells, vanilla Core; a pawn texture's canvas is 1.5 cells
+HEAD_OFFSET = {"Male": (0.04, 0.34), "Female": (0.10, 0.34), "Thin": (0.09, 0.34), "Fat": (0.09, 0.34), "Hulk": (0.10, 0.34)}
+SKIN, CLOTH = (0.80, 0.62, 0.47), (0.52, 0.40, 0.28)
+
+
+def _over(base, top):
+    a = top[..., 3:]
+    out = base.copy()
+    out[..., :3] = top[..., :3] * a + base[..., :3] * (1 - a)
+    return out
+
+
+def _shift(im, dx, dy):
+    import numpy as np
+    out = np.zeros_like(im)
+    n, m = im.shape[:2]
+    out[max(dy, 0):n + min(dy, 0), max(dx, 0):m + min(dx, 0)] = im[max(-dy, 0):n - max(dy, 0), max(-dx, 0):m - max(dx, 0)]
+    return out
+
+
+def vanilla(rel: str):
+    import numpy as np
+    from PIL import Image
+    sys.path.insert(0, str(HERE.parent))
+    import vanilla_art
+    p = Path(vanilla_art.bundle_root()) / "ludeon.rimworld.core/textures/Things/Pawn/Humanlike" / rel
+    im = Image.open(p).convert("RGBA").resize((CANVAS, CANVAS), Image.LANCZOS)
+    a = np.asarray(im, dtype=np.float32) / 255.0
+    a[..., :3] *= SKIN
+    return a
+
+
+def worn_preview(s: dict, files: dict, out: Path) -> Path:
+    """The pictures as the game layers them, on a vanilla person of every body type (rows: south, east, north), tinted
+    like brown cloth where the game tints them."""
+    import numpy as np
+    from PIL import Image
+    tint = (1, 1, 1) if coloured(s) else CLOTH
+    bodies = BODIES if s["kind"] == "body" else ("Male",)
+    cell = 300 if s["kind"] == "body" else 420
+    sheet = Image.new("RGB", (cell * len(bodies) * (1 if s["kind"] == "body" else 3), cell * (3 if s["kind"] == "body" else 1)))
+    for i, b in enumerate(bodies):
+        for j, f in enumerate(FACINGS):
+            scene = np.ones((CANVAS, CANVAS, 4), np.float32) * np.array([0.47, 0.42, 0.33, 1], np.float32)
+            down = -45 if s["kind"] == "body" else 70
+            scene = _over(scene, _shift(vanilla(f"Bodies/Naked_{b}_{f}.png"), 0, 60 + down))
+            if (b if s["kind"] == "body" else "", f) not in files:
+                continue
+            dx = round(HEAD_OFFSET[b][0] / 1.5 * CANVAS) if f == "east" else 0
+            dy = 60 + down - round(HEAD_OFFSET[b][1] / 1.5 * CANVAS)
+            head = _shift(vanilla(f"Heads/{'Female' if b == 'Female' else 'Male'}/{'Female' if b == 'Female' else 'Male'}"
+                                  f"_Average_Normal_{f}.png"), dx, dy)
+            worn = _rgba(files[(b if s["kind"] == "body" else "", f)])
+            worn[..., :3] *= tint
+            if s["kind"] == "body":
+                worn = _shift(worn, 0, 60 + down)
+                layers = (head, worn) if f == "north" else (worn, head)
+            else:
+                layers = (head, _shift(worn, dx, dy))
+            for x in layers:
+                scene = _over(scene, x)
+            im = Image.fromarray((np.clip(scene[..., :3], 0, 1) * 255).astype(np.uint8)).resize((cell, cell), Image.LANCZOS)
+            sheet.paste(im, (i * cell, j * cell) if s["kind"] == "body" else (j * cell, 0))
+    q = out / "worn.png"
+    sheet.save(q)
+    return q
+
+
+def outline_of(p: Path) -> Path:
     """The outline to fit to: the shipped picture as the repo first carried it (kept beside the fits, because an install
     replaces the file and a second round must still fit the original outline)."""
     keep = data() / "outline" / p.relative_to(REPO)
@@ -365,19 +485,145 @@ def cmd_fit(a) -> int:
     return 0
 
 
+# ------------------------------------------------------------------------------------------------- judge and install
+def module_of(s: dict) -> str:
+    """garment (hides the body), partial (plates, straps, open vests: the body or its clothing shows), headgear."""
+    if s["kind"] == "head":
+        return "headgear"
+    body = vanilla("Bodies/Naked_Male_south.png")
+    return "garment" if coverage(_rgba(outline_of(pictures(s)[("Male", "south")])), body) >= GARMENT_COVERS else "partial"
+
+
+def spec_for(s: dict, rnd: int) -> dict:
+    """The art-eval spec of a fitted set; `pictures` pins every file an ACCEPT will install."""
+    d = data() / "fit" / s["slot"] / f"v{rnd}"
+    b = "Male_" if s["kind"] == "body" else ""
+    imgs = {f: str(d / f"{b}{f}.png") for f in FACINGS if (d / f"{b}{f}.png").is_file()}
+    cover = json.loads((d / "coverage.json").read_text())
+    return dict(template="apparel", module=module_of(s), subject=f"wgear_{s['slot']}", candidate=f"r{rnd}",
+                label=s["label"], tinted=not coloured(s), owner_kept=False, kept_install=[],
+                description=(TEXT.get(s["key"]) or f"{s['label']}: {s['desc']}")
+                + f". Code measured that it covers at least {min(cover.values()):.0%} of the outline the game's shipped "
+                  "set has on every body type.",
+                images=dict(imgs, assembled=[str(d / "worn.png")]), artpipe_job=job_base(s, rnd),
+                target_texpath=s["worn"], previous_prompt=prompt_for(s),
+                pictures={p.name: D.sha(p) for p in sorted(d.glob("*.png")) if p.name != "worn.png"},
+                provenance=f"{ITEM}: our drawing, artpipe job {job_base(s, rnd)}, fitted by worn_gear_redraw.py")
+
+
+def cmd_spec(a) -> int:
+    out = data() / "specs"
+    out.mkdir(exist_ok=True)
+    n = 0
+    for s in by_name(a.slots):
+        if not all(p.is_file() for p in renders(s, a.round).values()):
+            continue
+        fit_slot(s, a.round)
+        sp = spec_for(s, a.round)
+        cover = json.loads((data() / "fit" / s["slot"] / f"v{a.round}" / "coverage.json").read_text())
+        if min(cover.values()) < COVER_MIN and module_of(s) == "garment":
+            print(s["slot"], "NOT SENT: covers", min(cover.values()), "of the shipped outline; refile it")
+            continue
+        (out / f"{sp['subject']}.spec.json").write_text(json.dumps(sp, indent=1))
+        print(sp["subject"])
+        n += 1
+    print(f"{n} spec(s) written", file=sys.stderr)
+    return 0
+
+
+def cmd_judge(a) -> int:
+    specs = [str(data() / "specs" / f"wgear_{s['slot']}.spec.json") for s in by_name(a.slots)]
+    specs = [p for p in specs if Path(p).is_file()]
+    if not specs:
+        print("no specs")
+        return 2
+    return subprocess.run([sys.executable, "runner.py", "run", "--spec", *specs, "--run-id", a.run_id, "--record"],
+                          cwd=D.ART_EVAL, timeout=6 * 3600).returncode     # hang guard: 1-3 min per set
+
+
+def install_plan(s: dict, sp: dict) -> list[tuple]:
+    """[(texture path under Textures, fitted file)]: every worn picture, and the inventory icons still on a donor's
+    bytes, which show the front view. Raises when a file is not the one the verdict judged."""
+    d = Path(sp["images"]["south"]).parent
+    plan = []
+    for (b, f) in pictures(s):
+        name = f"{b}{'_' if b else ''}{f}.png"
+        if D.sha(d / name) != sp["pictures"].get(name):
+            raise ValueError(f"{name} changed after the verdict")
+        plan.append((f"{s['worn']}{'_' + b if b else ''}_{f}.png", d / name))
+    donor = donor_shas()
+    front = d / ("Male_south.png" if s["kind"] == "body" else "south.png")
+    for icon in s["icons"]:
+        if D.sha(REPO / s["mod"] / "Textures" / f"{icon}.png") in donor:
+            plan.append((f"{icon}.png", front))
+    return plan
+
+
+def cmd_install(a) -> int:
+    """Install every ACCEPT of the runs through art.py's own install, one process for all (its index loads once)."""
+    sys.path.insert(0, str(HERE.parent))
+    import art
+    known = {f"wgear_{s['slot']}": s for s in slots()}
+    bad = done = 0
+    for run in a.runs:
+        last = {}
+        for line in (D.RUNS / run / "decisions.jsonl").read_text().splitlines():
+            r = json.loads(line)
+            last[r["subject"]] = r
+        for subj, r in sorted(last.items()):
+            if r["decision"] != "ACCEPT" or subj not in known:
+                continue
+            s = known[subj]
+            vf = sorted(D.DELEGATED.glob(f"*/{subj}__{r['candidate']}.json"))
+            sp = json.loads((data() / "specs" / f"{subj}.spec.json").read_text())
+            judged = r.get("source_sha256") or {}
+            if not vf or sp["candidate"] != r["candidate"] or any(
+                    judged.get(f) != D.sha(p) for f, p in sp["images"].items() if f in FACINGS):
+                print(subj, "NOT INSTALLED: no verdict file, or the pictures are not the ones judged")
+                bad += 1
+                continue
+            try:
+                plan = install_plan(s, sp)
+            except ValueError as e:
+                print(subj, "NOT INSTALLED:", e)
+                bad += 1
+                continue
+            why = f"delegated: art {vf[-1].relative_to(REPO)}"
+            rcs = []
+            for rel, f in plan:         # art.py takes a picture from inside this clone only
+                stage = REPO / "Transient" / "worn_stage" / f"{subj}_{f.name}"
+                stage.parent.mkdir(parents=True, exist_ok=True)
+                stage.write_bytes(f.read_bytes())
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    rcs.append(art.main(["install", s["mod"].split("/")[-1], rel, "--file", str(stage), "--why", why]
+                                        + (["--dry-run"] if a.dry_run else [])))
+                stage.unlink()
+                if rcs[-1]:
+                    print("  " + said.getvalue().strip()[-300:])
+            print(subj, f"{sum(rc == 0 for rc in rcs)} of {len(rcs)} pictures installed")
+            bad += any(rcs)
+            done += not any(rcs)
+    print(f"{done} set(s) installed, {bad} not")
+    return 1 if bad else 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("list"); p.add_argument("--all", action="store_true"); p.set_defaults(fn=cmd_list)
-    for name, fn in (("file", cmd_file), ("fetch", cmd_fetch), ("fit", cmd_fit)):
+    for name, fn in (("file", cmd_file), ("fetch", cmd_fetch), ("fit", cmd_fit), ("spec", cmd_spec)):
         p = sub.add_parser(name)
         p.add_argument("--round", type=int, required=True)
         p.add_argument("slots", nargs="*")
         p.set_defaults(fn=fn)
         if name == "file":
-            p.add_argument("--fix"); p.add_argument("--dry-run", action="store_true")
+            p.add_argument("--fix"); p.add_argument("--from-run", help="refile this run's REGENs"); p.add_argument("--dry-run", action="store_true")
             p.add_argument("--cap", type=int, default=None, help="file only the first N")
             p.add_argument("--priority", type=int, default=35, help="lower is drawn sooner (heads are 30)")
+    p = sub.add_parser("judge"); p.add_argument("--run-id", required=True); p.add_argument("slots", nargs="+")
+    p.set_defaults(fn=cmd_judge)
+    p = sub.add_parser("install"); p.add_argument("--dry-run", action="store_true"); p.add_argument("runs", nargs="+")
+    p.set_defaults(fn=cmd_install)
     a = ap.parse_args(argv)
     return a.fn(a)
 

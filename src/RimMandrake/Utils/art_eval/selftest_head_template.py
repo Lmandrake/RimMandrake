@@ -129,7 +129,7 @@ def run_checks(td: Path):
         def gpt(self, prompt, images, work):
             raise AssertionError("no GPT call expected")
 
-    settings = dict(P.DEFAULT_SETTINGS)
+    settings = dict(P.DEFAULT_SETTINGS, max_regen_rounds=3)
     scale = head_pngs(td, "scale")["south"]
     ref = head_pngs(td, "ref")
     r_col = RN.evaluate(dict(base, subject="RSW_Togruta__Orange",

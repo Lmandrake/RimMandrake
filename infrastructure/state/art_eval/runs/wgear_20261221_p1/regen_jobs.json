@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_wgear_Robes_jawa_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Robes_jawa",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a scavenger's thick hooded-robe body of coarse homespun wool, patched and dust-stained, heavy folds falling from the shoulders, a dark inner tunic at the throat, a wide cloth sash tied round the middle, the hem frayed. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips. At the neck the dark inside of the collar shows. The hem is frayed into short, thick, blunt tufts, each one joined solidly to the cloth at its root, so the whole garment with its fringe is one single connected piece in every view; the fraying reads mainly as light and dark brushwork inside the bottom of the cloth. All paint sits on the garment itself; directly below the hem and beside its lower corners the background is perfectly clean, completely transparent empty space, and the dust shows only as stains within the weave. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: broad matte painted value planes with soft visible brushstrokes that follow the folds and stay within the cloth, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261221_p1",
+  "module": "garment",
+  "target_texpath": "SWApparel/Robes/jawa/Apparel"
+ },
+ {
+  "id": "arteval_wgear_Jedi_cloak_1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Jedi_cloak_1",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: a simple open-fronted travelling cloak of soft heavy wool, hanging from the shoulders in deep vertical folds on both sides, its front edges apart. It is shown exactly as the game wears it, empty, hanging in its worn shape as if on an invisible torso from the shoulders to the hips. Every gap in it is empty transparent background, and so is everything that is a person: the game draws the wearer underneath. The cloak is at rest in still air, and its weight pulls every panel straight down, in the front view, the side view and the rear view alike. Front view: two broad front panels fall from the shoulders to the hem, parted down the middle. Side view, with the front of the body toward the right of the picture: a broad front panel of heavy wool falls in deep vertical folds from the clasp at the collar to the hem, its open front edge running almost straight down and lining up with the opening seen in the front view; the back of the cloak falls just as plumb, so the side view shows the same wide, weighty cloth from shoulder to hem as the other views. Rear view, seen from behind: one broad sheet of wool hanging from the shoulders in deep vertical folds. The hem in every view is a thick, continuous, softly worn wool edge with broad rounded fold ends and the same gentle, shallow unevenness all the way round, ending at a matching height in all views. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, DESC_MISS, F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261221_p1",
+  "module": "partial",
+  "target_texpath": "SWApparel/Jedi/cloak_1/Apparel"
+ }
+]

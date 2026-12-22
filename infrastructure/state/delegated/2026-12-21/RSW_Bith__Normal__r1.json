@@ -1,0 +1,78 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 31.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.44030919999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 25.8
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 17.5,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1351108
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Bith__Normal",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['CANON_MISS', 'F_INCONSISTENT', 'ALPHA_HALO']; polish []",
+  "gpt regen: unsettled ['K1', 'K2', 'K3'], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "2fd31be98ea9"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "1d8e36690d323edb7fe21963a1230e535447e606418accccf5ca0292ddc1a4e6",
+  "east.png": "d667211b0f2ba143fe8b7d1d92bc583b8653e65ce0b930e37e73193e01208005",
+  "north.png": "125c8217a2cf01b70f6ef4bb85af0b869008675d89f0b862e02e2b61cfe144e3",
+  "scale.png": "230085caca5f2b8965d1a0772a673fa7f5e081fc57bd07e50b801e91172472ab",
+  "facings.png": "306897116a40b5bf5a80aa6f177444f25a34e49417e9216f775144bd83e79776"
+ },
+ "source_sha256": {
+  "south": "1d8e36690d323edb7fe21963a1230e535447e606418accccf5ca0292ddc1a4e6",
+  "east": "d667211b0f2ba143fe8b7d1d92bc583b8653e65ce0b930e37e73193e01208005",
+  "north": "125c8217a2cf01b70f6ef4bb85af0b869008675d89f0b862e02e2b61cfe144e3",
+  "scale": "230085caca5f2b8965d1a0772a673fa7f5e081fc57bd07e50b801e91172472ab"
+ }
+}

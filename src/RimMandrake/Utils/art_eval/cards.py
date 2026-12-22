@@ -326,6 +326,8 @@ def card_md(card: dict) -> str:
     if g.get("duplicates"):
         L.append(f"- byte-identical pictures: {g['duplicates']}")
     L.append(f"- real alpha present: {g.get('alpha')}")
+    if card.get("template") == "apparel":
+        L.append(f"- tinted: {'yes — the game multiplies this picture by the material colour; it is grey by design' if card.get('tinted') else 'no — drawn in its own colours'}")
     if card.get("template") == "head":
         L.append(f"- skin_tint: {'yes — the game multiplies this picture by the skin colour' if card.get('skin_tint', True) else 'no — drawn untinted'}")
         ht = g.get("head_truth") or {}

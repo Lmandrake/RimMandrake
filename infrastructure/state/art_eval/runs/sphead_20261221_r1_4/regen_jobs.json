@@ -1,0 +1,97 @@
+[
+ {
+  "id": "arteval_RSW_Cathar__FemaleHead_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Cathar__FemaleHead",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a head on its own, covered in very short, close-lying fur, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light fur as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nThe head of an adult Cathar woman, a graceful feline humanoid people, with a clearly feminine face on a human-shaped skull. A narrow oval head with slim, smooth cheeks. A light, smooth, gently rounded brow. Large, calm almond eyes with round pupils and a relaxed, gentle expression. A short, shallow feline muzzle set close into a flat, human-like facial plane, with a small dark nose pad, two small soft whisker pads and the small tips of fangs. A slender jaw and a small tapered chin. Tufted, pointed, backswept ears on the upper sides of the head. In front view the face tapers steadily from the forehead to the small chin. In side view the profile is nearly upright: a smooth forehead, a small muzzle projecting only slightly past the eyes, and a fine, shallow jaw.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail, softly blended painted edges and an even matte finish. One broad, simple level of detail covers the whole head. The short fur is a smooth surface whose direction is shown by a handful of wide strokes on the forehead, cheeks and ears. Each eye is a simple almond shape with a round pupil and one soft lid shape. The nose, lips and each whisker pad are a few plain, softly rounded value shapes. Each ear tuft is one simple pointed shape.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, STYLE_OFF, CANON_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Cathar/Female_Head"
+ },
+ {
+  "id": "arteval_RSW_Sith__Female_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Sith__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the whole head, face and skull alike, is built from large, flat, matte painted value planes with thick, clearly visible brushstrokes that follow the forms of the skull, brow, cheeks, nose and jaw, with simplified detail, softly blended painted edges and an even matte finish. The face in the front view is painted exactly as broadly and roughly as the side of the skull, with distinct brush facets across brow, cheeks, nose and chin. The eyes, lids and lips are a few simple painted shapes each: each eye is a small dark shape under one heavy lid plane with a single light dab, and the lips are two broad matte value shapes, all laid in with brushstrokes the same size as those on the skull.\n\nThe head of a Sith of the ancient species, clearly alien: a bald, high-domed cranium with heavy vertical bony ridges on the forehead and cheeks, a heavy brow, small bright eyes, a long bony chin, and a pair of short fleshy tendrils hanging from the cheekbones to the jaw line. The nose is very broad and flat: a low, wide, flattened bridge lying close to the face, a wide blunt tip and widely spread nostrils, the whole nose wider than the gap between the eyes. In the front view, eyes toward the viewer, the nose reads as a wide, low, spreading shape across the middle of the face. In the side view the nose is short and low, rising only slightly from the face and ending in a blunt rounded tip that sits well behind the front of the heavy brow and the long chin.\n\nA female: a finely built, narrow jaw, slender chin and lighter brow ridges, together with the same very broad, flat nose.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, STYLE_OFF, CANON_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/Sov_sith/Female_Bone_Normal"
+ },
+ {
+  "id": "arteval_RSW_Muun__Female_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Muun__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, pure neutral grey on every surface, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nStyle: a loose, hand-painted oil sketch in the manner of vanilla RimWorld pawn art, realistic, with one uniform handling from crown to chin. The skin is built from broad, flat, matte value planes laid with a wide brush, the brushstrokes soft and clearly visible, following the forms of the skull, cheeks and jaw. The face is painted exactly as loosely as the skull: each eyelid, the nose, the lips and each cheek fold is a few simplified matte shapes made with the same broad bristled strokes, at the same size, as the strokes on the cranium. Creases are a few wide, soft, short strokes of mid grey. Simplified detail, soft painted edges; value and colour contrast carry the silhouette.\n\nThe head of a female Muun, with fine, narrow features: a very tall, narrow, smooth hairless cranium sweeping up and back, filling the upper two thirds of the head's height; a compact gaunt face held entirely within the lower third. The brow line sits two thirds of the way down from the crown, and the eyes, nose and mouth are set low and close together beneath it. Small dark deep-set eyes under heavy hooded lids; a shallow nose with a nearly flat bridge; a small thin-lipped downturned mouth; a small flat ear disc low and far back on each side; vertical creases in the cheeks, horizontal creases across the brow, irregular darker freckles over the cranium.\n\nFront view: face toward the viewer, a tall smooth dome above, the small features gathered in the lower third. Side view in profile: the forehead runs in one smooth, continuous, flush line from the crown down through the brow into the shallow nose; the eye sits set back inside that line, sheltered by its heavy hooded lid alone. Rear view, seen from behind: the tall smooth back of the cranium with its freckles and the two low ear discs.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, CANON_MISS, CANON_MISS, STYLE_OFF, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/SWX/Pawn/HeadType/quarren/Female_Egghead"
+ },
+ {
+  "id": "arteval_RSW_Cerean__MaleNormal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Cerean__MaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nThe head of a Cerean: an ordinary human face with human eyes, nose, ears and mouth under a tall, bald, side-flattened skull that rises from the temples, about as tall again as the face. A male: a broader jaw and heavier brow.\n\nShape of the tall skull: just above the temples it pinches clearly inward from both sides, forming a visible waist in the silhouette, then rises as a slim, laterally flattened wedge to a blunt rounded apex. Its thin dimension is left to right and its deep dimension is front to back. In the front view (face toward the viewer, eyes toward the viewer) the tall skull is narrow and slim, clearly narrower than the face at the cheekbones, only about 60 percent as wide as it is deep in the side view. In the rear view (seen from behind: back of the skull and backs of the ears) it has the same slim, pinched, narrow silhouette. In the side view (profile) it is broad and deep from brow to back of skull, tapering gently to the blunt rounded top. Soft horizontal creases cross it, painted as a few broad strokes.\n\nValues: painted in neutral greyscale only, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The skin is very pale. The lit planes of face and tall skull are near-white, about 235 to 250 of 255, as light as the face of a vanilla RimWorld pawn, and they cover most of the head. Half-tones are light grey. Soft mid-grey shading is kept to the narrow edges and undersides where the forms turn away from the light. Front, side and rear views share this same high, light value.\n\nPaint handling: a hand-painted oil illustration in the manner of vanilla RimWorld pawn art. Large, loose, clearly visible matte brushstrokes are laid as distinct broad value planes that follow the forms of the skull, cheeks and jaw, with a dry hand-brushed texture visible on every part of the head, front, side and back alike. Detail is very simple and chunky, readable at small game size: each eye is a simple painted dab under one broad lid stroke, the nose is a single wedge of two value planes, the lips are two short broad strokes, and the ear is a few bold shapes. Soft painted edges; value and colour contrast carry the silhouette. An even matte finish.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_OFF, CANON_MISS, STYLE_OFF, STYLE_OFF, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Cerean/Male_Normal"
+ },
+ {
+  "id": "arteval_RSW_Cerean__FemaleNormal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Cerean__FemaleNormal",
+  "prompt": "A loose, matte oil painting in the manner of vanilla RimWorld pawn art, realistic in shape and simplified in detail. Broad, clearly visible bristle strokes cover every part of the head, each stroke about a tenth of the head's width. The forms are built from three or four distinct grey value planes, laid in flat patches with softly broken, hand-brushed edges between them. The finish is dry, flat matte paint with a lively, uneven brush texture.\n\nSubject: a RimWorld humanlike HEAD texture for the game's head layer. It is a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside. Below and around the head is empty transparent background (the game draws the neck, body, hair, hats and clothing). The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head, with soft light from the upper left.\n\nPaint in pure neutral greyscale: light skin as near-white and shading as soft mid greys, because the game multiplies the picture by the pawn's skin colour. Value contrast carries the silhouette, with soft painted edges.\n\nThe head of a female Cerean: an ordinary human face with finer, narrower features and human eyes, nose, ears and mouth, under a tall, narrow, bald cone of a skull. The cone rises straight up from the temples, is about as tall again as the face, is pinched at the sides, and tapers to a blunt rounded top. A few soft horizontal creases cross it.\n\nThe face is painted as boldly and simply as the rest of the head, at a small game-sprite level of detail: each eye is a simple dark almond with one broad lid stroke above it, the nose is one light plane and one shadow plane, and the lips are two soft shapes. The same wide brush paints the eyes, nose, lips, ears, cheeks, jaw and cone.\n\nThe tall cone and the back of the skull are richly brushed: strokes follow their curve, patches of slightly lighter and darker grey break up the surface, and each crease is one broad, irregular painted stroke.\n\nThe front view (eyes toward the viewer), the side view (profile) and the rear view (seen from behind: the back of the tall cone, the rounded base of the skull and the backs of the ears, all painted skin) share one brush size, one set of value planes and one matte painted finish.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Cerean/Female_Normal"
+ }
+]

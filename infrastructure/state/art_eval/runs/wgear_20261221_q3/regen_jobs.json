@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Accessories_bandolier_double_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Accessories_bandolier_double",
+  "prompt": "A RimWorld worn-gear texture for the game's apparel layer: two crossed leather bandoliers with metal ammunition pouches, nothing else. It is shown exactly as the game wears it, empty, holding its worn shape snugly around an invisible torso from the shoulders to the hips. The two straps cross in a broad X, and each is a continuous closed sash of one even, generous width along its whole length, fitted tight to the body. At the top, each strap lies flat over its shoulder, follows the shoulder's downward slope and turns out of sight behind the body, finishing exactly at the torso's silhouette with a blunt, full-width edge. At the bottom, each strap rests against the hip and wraps around the flank, finishing flush with the torso's silhouette in the same blunt, full-width edge, as if it carries on around the back. The whole garment sits compactly inside the outline of the torso, with a low, smooth top along the shoulder line, in front, rear and side views. Seen from the side, the straps hug the profile of the chest and back. The ammunition pouches sit flat and close against the straps. Every gap in the garment is empty transparent background, including the space beside and behind the neck, and so is everything that is a person: the game draws the wearer underneath. Painted in neutral greyscale values only, the leather pale and near-white with soft mid-grey shading and the metal pouches and fittings darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: FOOTPRINT, FOOTPRINT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261221_q3",
+  "module": "partial",
+  "target_texpath": "SWApparel/Accessories/bandolier_double/Apparel"
+ }
+]

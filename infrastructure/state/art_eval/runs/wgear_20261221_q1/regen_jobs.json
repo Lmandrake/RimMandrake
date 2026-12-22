@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_Robes_jawa_hood_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Robes_jawa_hood",
+  "prompt": "A RimWorld worn-headgear texture for the game's headgear layer: a deep pointed hood of coarse homespun wool with a thick rolled edge round the face opening, gathered under the chin. It is shown exactly as the game wears it, empty, in its worn shape as if on an invisible head. The picture contains the hood alone on a transparent background, and the face opening shows clean through to that transparency; the game draws the wearer underneath. Front view, opening toward the viewer: a wide open oval for the face, framed all round by the thick rolled edge and gathered under the chin. Side view: a true right-facing profile, seen exactly side-on, matching a head that looks straight to the right. The face opening is turned fully sideways and reads as a narrow upright oval, a slim sliver at the right edge of the hood. The near edge of the rolled rim lines up exactly over the far edge, so the rim reads as one thick curved band running from the brow down to under the chin, sitting close against the front of the face. The broad near side of the hood covers the side of the head right up to that band, and the deep point trails toward the back, at the left. Rear view, seen from behind: the closed back of the hood, a continuous fall of wool with its pointed crown and soft folds. Painted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading and its fittings darker grey, pure grey on every surface, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_EAST_NOT_PROFILE, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261221_q1",
+  "module": "headgear",
+  "target_texpath": "SWApparel/Robes/jawa/hood"
+ }
+]

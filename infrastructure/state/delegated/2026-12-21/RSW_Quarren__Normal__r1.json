@@ -1,0 +1,78 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 23.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40176300000000004
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 37.7
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 13.6,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1279548
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Quarren__Normal",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'F_SIZE_JUMP']; polish []",
+  "gpt regen: unsettled ['K1'], own blocking ['STYLE_OFF']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "2fd31be98ea9"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "efd193d3714d"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d6adc350535ccd8282975e849d41706862b237f1787e77244d045798b319f007",
+  "east.png": "b3fbc24e0c44117ceff3b465104a56a3e1b4797bd428c08e641fe4a5696c4077",
+  "north.png": "82e794f2de464e9eea11b45a35ec7f544dc77dee3b69241982909236444465bd",
+  "scale.png": "a081a82b63151b2caf03c27c219232f5c5e324bb7e3194ba39764c5adfe21c8f",
+  "facings.png": "971b125d517efe6edd72bd20c5e150523314f49f5bf720ab8803d3332e32e315"
+ },
+ "source_sha256": {
+  "south": "d6adc350535ccd8282975e849d41706862b237f1787e77244d045798b319f007",
+  "east": "b3fbc24e0c44117ceff3b465104a56a3e1b4797bd428c08e641fe4a5696c4077",
+  "north": "82e794f2de464e9eea11b45a35ec7f544dc77dee3b69241982909236444465bd",
+  "scale": "a081a82b63151b2caf03c27c219232f5c5e324bb7e3194ba39764c5adfe21c8f"
+ }
+}

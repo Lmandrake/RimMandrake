@@ -1,0 +1,78 @@
+[
+ {
+  "id": "arteval_RSW_Kaminoan__MaleNormal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kaminoan__MaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the head of a Kaminoan, a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside. Below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing).\n\nTHE EYES are the signature feature. Each enormous almond eye, upswept at the outer corner, is a solid field of glossy black paint from upper lid to lower lid and from inner corner to outer corner. In the middle of that black sits one large, plain, flat pale grey-white disc, a little over half the height of the eye, ringed on all sides by a broad band of black. Read from a distance, each eye is a big black almond with a big pale circle at its centre. The pale disc is the single light shape inside the eye, one even tone all the way across. The front view shows two matching eyes of this kind, the discs centred and looking straight at the viewer. The side view shows one eye of the same kind: a black almond with a large, clearly readable pale disc at its centre.\n\nHEAD SHAPE: an oblong hairless head, bulbous behind and tapering down to a narrow rounded chin, with smooth earless sides. A male: a broader jaw and heavier brow. A low fin crest runs front to back along the crown. A small keeled nose with two nostrils; a small closed mouth with full lips a little darker than the skin. Pale, finely wrinkled skin, brightest on the crown. The rear view, seen from behind, shows the back of the bulbous skull, the fin crest and the rounded base of the skull, all plain wrinkled skin.\n\nCOLOUR: neutral greyscale values only, light skin as near-white and shading as soft mid greys, the eyes deep black with their pale grey-white discs, every surface free of hue, because the game multiplies the picture by the pawn's skin colour.\n\nSTYLE: a hand-painted oil illustration in the manner of vanilla RimWorld pawn art. The skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, with simplified detail, softly blended painted edges and an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of finish as the rest of the head. Soft light from the upper left.\n\nFRAMING: the head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head. The background is completely transparent. In every view, the rear view included, the paint ends cleanly at the edge of the skull and every pixel beyond it is fully transparent, with an alpha of zero.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, ALPHA_HALO, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Kaminoan/Male_Normal"
+ },
+ {
+  "id": "arteval_RSW_Bith__Normal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Bith__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, with simplified detail, soft painted edges and an even matte finish; value contrast carries the silhouette. The eyes, lids, mouth and facial folds are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the coarseness and texture of the rest of the head.\n\nThe head of a Bith: a huge, hairless, tall rounded cranial dome, at least as tall as it is wide, swelling up and backward past the face. The crown is one full, high, egg-like curve. A shallow vertical furrow runs down the middle of the crown, with a gentle soft swelling on each side of it, all painted as subtle mid-grey shading inside the dome. Two very large round glossy lidless black eyes are set low and wide, each with a highlight. The skin of the face and the sides of the head is smooth and plain where other species have a nose and ears. Two vertical wrinkled fleshy folds run from between the eyes down to a small thin-lipped closed mouth. Pale waxy skin.\n\nFront view, eyes toward the viewer: the silhouette of the cranium is one smooth, continuous, convex curve, highest at the centre, with full rounded sides that flow evenly down to the jaw; the dome is taller than it is wide.\n\nSide view, in profile facing right: one near-side cranial lobe forms a single broad, evenly shaded surface, bounded by a smooth unbroken curve from the forehead over the crown to the back of the skull; the midline furrow lies along the very top of the head.\n\nRear view, seen from behind: the back of the same tall rounded dome, with a smooth, continuous, convex top, the midline furrow as soft shading down its centre, the eyes and face hidden on the far side.\n\nIn every view the area around the head is completely empty and fully transparent, with alpha zero right up to the soft painted edge of the skull.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_INCONSISTENT, ALPHA_HALO; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Bith/Normal"
+ },
+ {
+  "id": "arteval_RSW_Abednedo__Normal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Abednedo__Normal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. The eye bulges, lids, snout and wrinkles are painted as a few broad matte value shapes with visible brushwork, exactly as broad and simple as the brushwork on the skull.\n\nThe head of an Abednedo, an alien with eyes set out to the sides on two raised knobs. The skull is a smooth, bald, elongated dome, tall and narrow, taller than it is wide, with smooth unbroken sides. Two distinct rounded bulges rise near the top of the head, one at the upper left and one at the upper right, each standing clearly proud of the skull, with smooth skin between them and a soft shadow round its base. Each bulge carries one small, round, wide-open dark eye on its outward-facing side, so that the two eyes look away from each other, out to the left and out to the right. One or two wide soft creases ring each eye. Below and between the bulges a smooth broad bridge runs down into a long downward-tapering snout that hangs a little below the jaw line and ends in a blunt fleshy tip, with two or three broad creases at its base. Two long thin tendrils hang from the underside of the snout. The skin is mottled with fine darker speckles.\n\nThe head is the same solid object in every view, with the same height, the same placement on the canvas and the bulges at the same height near the crown. Front view, facing the viewer: the two bulges sit at the upper left and upper right of the dome, each eye set on the outer edge of its bulge and seen partly from the side, looking outward; the snout hangs down the middle. Side view, in profile: the near bulge stands up near the crown with its small dark eye on the side facing the viewer, and the snout and tendrils project forward and downward. Rear view, seen from behind: the back of the tall narrow dome with exactly the same width and side contours as in the front view, the two bulges showing as smooth rounded backs at the upper left and upper right, the eyes, snout and tendrils hidden on the far side.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_SIZE_JUMP, STYLE_OFF, CANON_MISS, F_SIZE_JUMP, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Abednedo/Normal"
+ },
+ {
+  "id": "arteval_RSW_Cathar__MaleHead_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Cathar__MaleHead",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the furred, maned head of a male Cathar, a lion-like person. The head is complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hats and clothing). The mane is part of this head texture.\n\nTHE MANE, the strongest feature of the silhouette: a heavy mane of thick rope-like locks, like long dreadlocks, painted in a distinctly darker grey than the face fur. The locks grow from the brow line and the cheeks and sweep back off the skull, forming a thick ruff around the face and a full, ridged, ropy outer shape around the crown and the back of the head. Each lock is a chunky, clearly separate painted rope, few and large enough to read at small size. The lock tips finish level with the jawline and the base of the skull, so the chin and lower edge stay clean and rounded.\n\nFACE: short dense fur in light grey with visible direction, a true feline muzzle with a dark nose pad, whisker pads and the tips of fangs, eyes with round pupils under a heavy shelf brow, a broad male jaw.\n\nEARS: two tufted, pointed, backswept ears set on the upper sides of the head, rising clear of the mane, their tips angled upward and back and staying close to the line of the skull. The ears are one fixed pair seen from different sides: the same placement, height, upright angle and tip-to-tip width in the front view and the rear view.\n\nVIEWS: front view, eyes toward the viewer: the darker mane frames the whole face from brow to cheeks. Side view, in profile: the muzzle projects forward, the locks start at the brow and cheek, sweep back and trail behind the ear over the back of the skull. Rear view, seen from behind: the back of the head is covered by the swept-back ropes falling from crown to skull base, with the two ears at the same span and height as in the front view.\n\nPAINT AND VALUES: neutral greyscale values only, the light face fur near-white with soft mid-grey shading and the mane a clearly darker grey, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head with its mane is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head, the mane kept compact and close to the skull; soft light from the upper left. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks, jaw and locks, simplified detail, softly blended painted edges, an even matte finish. Value contrast between the pale face and the darker mane carries the shape. The eyes, lids, nose and mouth are painted as a few simplified shapes each, with the same broad brushstrokes and the same coarseness as the rest of the head.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_INCONSISTENT, CANON_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261221_r1_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Cathar/Male_Head"
+ }
+]
