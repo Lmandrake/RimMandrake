@@ -149,10 +149,16 @@ def main() -> int:
             (Path(td) / f"{n}.png").write_bytes(n.encode())
         sp = dict(images=dict(single=str(Path(td) / "p0.png")), pictures={f"p{i}.png": D.sha(Path(td) / f"p{i}.png") for i in range(3)})
         now = {t: D.sha(I.picture(medpac, t)) for t in medpac["pics"]}
-        with patch.object(W, "donor_shas", lambda: {now[t] for t in medpac["pics"][1:]}):
+        with patch.object(W, "donor_shas", lambda: {now[t] for t in medpac["pics"][1:]}), patch.object(I, "data", lambda: Path(td)):
             plan = I.install_plan(medpac, sp)
         check("each donor picture gets the pile of its count; a picture that is no donor's stays",
               plan == [(f"{t}.png", Path(td) / f"p{i + 1}.png") for i, t in enumerate(medpac["pics"][1:])], plan)
+        old = Path(td) / "fit" / medpac["slot"] / "v1"
+        old.mkdir(parents=True)
+        (old / "p0.png").write_bytes(I.picture(medpac, medpac["pics"][0]).read_bytes())
+        with patch.object(W, "donor_shas", lambda: set()), patch.object(I, "data", lambda: Path(td)):
+            plan = I.install_plan(medpac, sp)
+        check("a later round replaces the picture that an earlier round of ours put there", plan == [(f"{medpac['pics'][0]}.png", Path(td) / "p0.png")], plan)
         (Path(td) / "p2.png").write_bytes(b"changed")
         try:
             I.install_plan(medpac, sp)

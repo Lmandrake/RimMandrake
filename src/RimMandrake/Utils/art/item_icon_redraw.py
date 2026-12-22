@@ -238,11 +238,12 @@ def cmd_judge(a) -> int:
 
 
 def install_plan(s: dict, sp: dict) -> list[tuple]:
-    """Each picture of the item that is still a donor's gets the judged picture of its count; any other stays as it is."""
-    d, donor = Path(sp["images"]["single"]).parent, W.donor_shas()
+    """Each picture of the item that is still a donor's, or that an earlier round of this driver put there, gets the judged
+    picture of its count; any other stays as it is."""
+    d, old = Path(sp["images"]["single"]).parent, W.donor_shas() | {D.sha(p) for p in (data() / "fit" / s["slot"]).glob("v*/p*.png")}
     if any(D.sha(d / n) != sha for n, sha in sp["pictures"].items()):
         raise ValueError("a picture changed after the verdict")
-    return [(f"{t}.png", d / f"p{i}.png") for i, t in enumerate(s["pics"]) if D.sha(picture(s, t)) in donor]
+    return [(f"{t}.png", d / f"p{i}.png") for i, t in enumerate(s["pics"]) if D.sha(picture(s, t)) in old]
 
 
 def cmd_install(a) -> int:
