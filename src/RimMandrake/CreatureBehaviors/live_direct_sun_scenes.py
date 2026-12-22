@@ -1054,7 +1054,7 @@ if Suite is not None:
     QUIET_ROWS = ["renderedCrownShadows", "canopyGroundTint", "shadeOverlayButton", "sunLoadBarEnabled", "shadeHopEnabled",
                   "sunPathingEnabled", "dashRingEnabled", "glareBlindEnabled", "mirageEnabled", "parasolShadeEnabled",
                   "shadeTentEnabled", "sunShieldEnabled", "movingShadeEnabled"]
-    OFF_AS_SHIPPED = ["decoyShadeEnabled", "smokeHazeEffectsEnabled"]
+    OFF_AS_SHIPPED = ["decoyShadeEnabled"]
 
     def growth_line(s, thing_id):
         """-> the crop's inspect line that starts 'Growth rate' (the reasons it rests, whole), or None."""
@@ -1201,8 +1201,8 @@ if Suite is not None:
             t._record("rows at start", vals)
             need(not wrong, "rows not at their shipped default at the start: %s" % wrong)
         # independent: restores the decoy row and god mode before it fails; reads no earlier row's state
-        with t.component("off_as_shipped_decoy_and_haze", independent=True):
-            # the decoy and the smoke haze read off as shipped (start_defaults) and the tarp is not in the build menu;
+        with t.component("off_as_shipped_decoy", independent=True):
+            # the decoy reads off as shipped (start_defaults) and the tarp is not in the build menu;
             # god mode shows every designator whatever the research, so only the row hides it (Designator_Build.Visible)
             call(s, "rimworld/set_god_mode", enabled=True)
             off = call(s, "jawa/architect_designator_visible", defName="RM_DecoyShadeTarp")

@@ -820,7 +820,7 @@ namespace RimMandrake.CreatureBehaviors
 
         /// <summary>The vector the game draws every shadow along (the shader's _CastVect) when the shade grid casts along
         /// a fixed sun: the grid's own shadow direction (unit, map x and z), times the grid's cells of shadow per unit
-        /// of height (cot E, haze included), clamped to [PinnedShadowMinLength, PinnedShadowMaxLength]. So every
+        /// of height (cot E), clamped to [PinnedShadowMinLength, PinnedShadowMaxLength]. So every
         /// shadow the game draws points where the grid casts. False (and a zero vector) with no direction.</summary>
         public static bool PinnedShadowVector(float dirX, float dirZ, float lengthPerHeight, out float vx, out float vz)
         {

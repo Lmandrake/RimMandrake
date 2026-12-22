@@ -149,8 +149,6 @@ namespace RimMandrake.CreatureBehaviors
 		private bool directional;
 		private Vector2 sunShadowDir;
 		private float sunLengthPerHeight;
-		// LONGSHADE_BEDAZZLE_MECHANICS_1 haze: the factor folded into the last recompute.
-		private float lastHazeFactor = 1f;
 
 		// STILLSAND_SUN_FROM_LATITUDE_1: the map's sun elevation (NaN when
 		// unknown — no pin, no heat extension, no planet tile), and the sand
@@ -389,10 +387,6 @@ namespace RimMandrake.CreatureBehaviors
 					recomputeRequested = true; // a Direct Sun setting moved
 				}
 			}
-			if (now % 250 == 7 && RM_ShadeHaze.ShadowLengthFactor(map) != lastHazeFactor)
-			{
-				recomputeRequested = true; // a haze front arrived or cleared
-			}
 			if (plantRecomputeRequested && now - lastRecomputeTick >= PlantRecomputeMinTicks)
 			{
 				Recompute();
@@ -555,7 +549,7 @@ namespace RimMandrake.CreatureBehaviors
 			}
 		}
 
-		/// <summary>Cells of shadow per unit of caster height from the last sun resolve (cot E, haze included); 0 with
+		/// <summary>Cells of shadow per unit of caster height from the last sun resolve (cot E); 0 with
 		/// no sun direction.</summary>
 		public float SunLengthPerHeight => directional ? sunLengthPerHeight : 0f;
 
@@ -1005,7 +999,6 @@ namespace RimMandrake.CreatureBehaviors
 				h = h * 31 + (RM_CreatureBehaviorsSettings.parasolShadeEnabled ? 1 : 0);
 				h = h * 31 + (RM_CreatureBehaviorsSettings.shadeTentEnabled ? 1 : 0);
 				h = h * 31 + (RM_CreatureBehaviorsSettings.sunShieldEnabled ? 1 : 0);
-				h = h * 31 + (RM_CreatureBehaviorsSettings.smokeHazeEffectsEnabled ? 1 : 0);
 				h = h * 31 + RM_CreatureBehaviorsSettings.mountainShadeSteepness.GetHashCode();
 				h = h * 31 + RM_CreatureBehaviorsSettings.mountainShadePeak.GetHashCode();
 				h = h * 31 + RM_CreatureBehaviorsSettings.canopyShadeStrength.GetHashCode();
@@ -1038,11 +1031,6 @@ namespace RimMandrake.CreatureBehaviors
 			workTintCrowns.Clear();
 			workDrawnSolids.Clear();
 			ResolveSun();
-			lastHazeFactor = RM_ShadeHaze.ShadowLengthFactor(map);
-			if (directional)
-			{
-				sunLengthPerHeight *= lastHazeFactor;
-			}
 			spreadSlice = 0;
 			spreadActive = true;
 		}
@@ -1155,11 +1143,6 @@ namespace RimMandrake.CreatureBehaviors
 			tintCrowns.Clear();
 			drawnSolids.Clear();
 			ResolveSun();
-			lastHazeFactor = RM_ShadeHaze.ShadowLengthFactor(map);
-			if (directional)
-			{
-				sunLengthPerHeight *= lastHazeFactor;
-			}
 			int width = map.Size.x;
 			int height = map.Size.z;
 			foreach (IntVec3 cell in map.AllCells)

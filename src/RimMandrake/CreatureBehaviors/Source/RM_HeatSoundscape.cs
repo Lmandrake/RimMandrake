@@ -22,8 +22,6 @@ namespace RimMandrake.CreatureBehaviors
     //     pause toil calls TryHerdCall) — the animal's own vanilla call;
     //   • a giant's footfalls carry further than it can be seen
     //     (RM_CompFootfalls on the gloomcast).
-    // "Haze muffles everything" waits on the smoke calendar, which is not
-    // built (LONGSHADE_BEDAZZLE_MECHANICS_1); it is a follow-up, not here.
     //
     // Sustainers are OnCamera / PerTick and MAINTAINED every tick here: an
     // unmaintained PerTick sustainer ends itself two ticks later (decompiled
@@ -110,7 +108,7 @@ namespace RimMandrake.CreatureBehaviors
                 return;
             }
             SoundDef want = Wanted(out RM_HeatSoundscapeExtension ext);
-            float vol = RM_CreatureBehaviorsSettings.heatSoundscapeVolume * RM_ShadeHaze.SoundVolumeFactor(map);
+            float vol = RM_CreatureBehaviorsSettings.heatSoundscapeVolume;
             if (want == playing && sustainer != null && !sustainer.Ended && vol == playingVolume)
             {
                 return;

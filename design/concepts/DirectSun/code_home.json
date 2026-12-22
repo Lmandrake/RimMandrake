@@ -27,7 +27,6 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_SeekShadeExtension.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHop.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadePatchGraph.cs",

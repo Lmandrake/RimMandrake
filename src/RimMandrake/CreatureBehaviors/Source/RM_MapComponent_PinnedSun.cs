@@ -39,9 +39,9 @@ namespace RimMandrake.CreatureBehaviors
     /// its own formula, not away from the substellar point.
     ///
     /// PUBLIC CONTRACT for the directional shade grid (SOLAR_HEAT_EXPOSURE_1
-    /// spec 3), the smoke calendar's haze, and anything else that needs the
-    /// sun: For(map), IsActive, ShadowDirection, SunElevationDegrees,
-    /// ShadowLengthPerHeight, and the settable ShadowLengthFactor.
+    /// spec 3) and anything else that needs the
+    /// sun: For(map), IsActive, ShadowDirection, SunElevationDegrees and
+    /// ShadowLengthPerHeight.
     /// </summary>
     public class RM_MapComponent_PinnedSun : MapComponent
     {
@@ -52,12 +52,6 @@ namespace RimMandrake.CreatureBehaviors
         private bool geometryResolved;
         private Vector2 shadowDirection = new Vector2(0f, -1f);
         private float elevationDegrees = 45f;
-
-        /// <summary>Multiplier on every shadow's length, 1 by default. Not
-        /// saved: whatever lengthens the shadows (the ruled smoke calendar's
-        /// haze act, §3.3 "haze … lengthens the vector") re-asserts it while
-        /// it runs and sets it back to 1 when it ends.</summary>
-        public float ShadowLengthFactor = 1f;
 
         public RM_MapComponent_PinnedSun(Map map) : base(map)
         {
@@ -108,7 +102,7 @@ namespace RimMandrake.CreatureBehaviors
         }
 
         /// <summary>Cells of ground shadow per unit of caster height:
-        /// cot(elevation) × ShadowLengthFactor. True geometry — the rendered
+        /// cot(elevation). True geometry — the rendered
         /// vector is scaled separately for looks (renderLengthScale).</summary>
         public float ShadowLengthPerHeight
         {
@@ -116,7 +110,7 @@ namespace RimMandrake.CreatureBehaviors
             {
                 ResolveGeometry();
                 float elev = Mathf.Max(0.5f, elevationDegrees) * Mathf.Deg2Rad;
-                return Mathf.Cos(elev) / Mathf.Sin(elev) * Mathf.Max(0f, ShadowLengthFactor);
+                return Mathf.Cos(elev) / Mathf.Sin(elev);
             }
         }
 
@@ -269,7 +263,7 @@ namespace RimMandrake.CreatureBehaviors
         /// <summary>
         /// ext.lerpFactor × the Mod Settings strength, yielding to any active
         /// GameCondition that paints its own sky (eclipse, aurora, toxic
-        /// fallout, unnatural darkness, and later the smoke calendar's haze):
+        /// fallout, unnatural darkness):
         /// the pinned sky gives way by exactly that condition's own lerp
         /// factor, so those events still read on a golden-hour map instead of
         /// being painted over.

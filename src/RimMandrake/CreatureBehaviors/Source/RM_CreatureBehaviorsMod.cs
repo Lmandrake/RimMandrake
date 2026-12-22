@@ -394,9 +394,6 @@ namespace RimMandrake.CreatureBehaviors
         public static float soulchimeShardArmorRateMultiplier = 1f;
         public static bool soulchimeTameSootheEnabled = true;
         public static bool shadeGridEnabled = true;
-        // DirectSun 0.1.0 (RIMMANDRAKE_SWITCH_OFF_SMOKE_HAZE_SHADOWS_STAY_GEOMETRY): off as shipped until it is ruled on; the
-        // haze lengthened every cast shadow by a condition, against 'shade is a pure function of geometry'.
-        public static bool smokeHazeEffectsEnabled = false;
         public static bool shadeSeekingWanderEnabled = true;
         public static bool heatDrivenBurstEnabled = true;
         public static float heatDrivenBurstDecayMultiplier = 1f;
@@ -663,7 +660,6 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref soulchimeShardArmorRateMultiplier, "soulchimeShardArmorRateMultiplier", 1f);
             Scribe_Values.Look(ref soulchimeTameSootheEnabled, "soulchimeTameSootheEnabled", true);
             Scribe_Values.Look(ref shadeGridEnabled, "shadeGridEnabled", true);
-            Scribe_Values.Look(ref smokeHazeEffectsEnabled, "smokeHazeEffectsEnabled", false);
             Scribe_Values.Look(ref shadeSeekingWanderEnabled, "shadeSeekingWanderEnabled", true);
             Scribe_Values.Look(ref heatDrivenBurstEnabled, "heatDrivenBurstEnabled", true);
             Scribe_Values.Look(ref heatDrivenBurstDecayMultiplier, "heatDrivenBurstDecayMultiplier", 1f);
@@ -902,15 +898,11 @@ namespace RimMandrake.CreatureBehaviors
                     "A tamed Soulchime stops handing out its soothing calm to nearby colonists.");
                 list.GapLine();
             }
-            if (Group(list, "Shade grid and weather effects", new[] { "shadeGridEnabled", "smokeHazeEffectsEnabled", "shadeSeekingWanderEnabled", "heatDrivenBurstEnabled", "heatDrivenBurstDecayMultiplier" }, new[] { "ShadeHaze", "ShadeSeekingWander", "ShadeDrivenSeverity" }))
+            if (Group(list, "Shade grid and weather effects", new[] { "shadeGridEnabled", "shadeSeekingWanderEnabled", "heatDrivenBurstEnabled", "heatDrivenBurstDecayMultiplier" }, new[] { "ShadeSeekingWander", "ShadeDrivenSeverity" }))
             {
                 list.CheckboxLabeled("Shade grid", ref shadeGridEnabled,
                     "The per-cell shade grid stops computing entirely; every shade-reading behavior "
                   + "below acts as if the whole map were in full sun.");
-                list.CheckboxLabeled("Smoke-haze shade effects (off until it is ruled on)", ref smokeHazeEffectsEnabled,
-                    "Off as shipped, until it is ruled on: shade is the sun's geometry alone. On: a smoke-haze weather "
-                  + "condition (Long Shade) lengthens cast shadows and muffles the heat bed. Off: neither; the condition "
-                  + "itself still runs.");
                 list.CheckboxLabeled("Shade-seeking wander", ref shadeSeekingWanderEnabled,
                     "A shade-wander-tagged animal stops steering its idle wandering toward shaded cells.");
                 list.CheckboxLabeled("Heat-driven burst/retreat hediff", ref heatDrivenBurstEnabled,

@@ -395,7 +395,7 @@ class Fake:
             # the crowns scene expects the cause '<label> canopy'; this toy names every crown 'tree canopy'
             return {'success': True, 'defs': [{'defName': kw['defs'].split('/', 1)[1], 'found': True, 'label': 'tree'}]}
         if tool == 'jawa/mod_settings_fields':
-            return {'success': True, 'values': {f: s.set.get(f, 'False' if f in ('decoyShadeEnabled', 'smokeHazeEffectsEnabled') else 'True') for f in kw['fields'].split(',')}}
+            return {'success': True, 'values': {f: s.set.get(f, 'False' if f == 'decoyShadeEnabled' else 'True') for f in kw['fields'].split(',')}}
         if tool == 'rimbridge/list_logs': return {'success': True, 'logs': [{'Sequence': 1}]}
         if tool == 'jawa/list_things':
             dn = kw.get('defName')

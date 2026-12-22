@@ -1471,7 +1471,7 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 }
                 // Direct Sun's rows outside its group: the shade gear (plan.md structure) and the shade grid's switches
                 foreach (string other in new[] { "parasolShadeEnabled", "shadeTentEnabled", "decoyShadeEnabled", "sunShieldEnabled",
-                                                 "shadeGridEnabled", "smokeHazeEffectsEnabled", "movingShadeEnabled" })
+                                                 "shadeGridEnabled", "movingShadeEnabled" })
                 {
                     if (!rows.Contains(other)) rows.Add(other);
                 }
@@ -1502,12 +1502,9 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     }
                 }
                 Assert(FieldInit(src, "decoyShadeEnabled") == "false", "the decoy tarp ships on (next version: off as shipped)");
-                Assert(FieldInit(src, "smokeHazeEffectsEnabled") == "false", "the smoke haze ships on (off until it is ruled on)");
                 Assert(FieldInit(src, "mountainShadeEnabled") == "true", "mountain shade ships off (R_new_rows: default on)");
                 Assert(FieldInit(src, "shadeTakesLightEnabled") == "true", "shade taking light ships off (R_new_rows: default on)");
                 Assert(RowText(src, "decoyShadeEnabled", labelOnly: true).Contains("(next version)"), "the decoy row's label does not say next version");
-                Assert(RowText(src, "smokeHazeEffectsEnabled").Contains("until it is ruled on"),
-                       "the smoke-haze row's label does not say it is off until it is ruled on");
                 Assert(RowText(src, "mountainShadeEnabled").Contains("next rebuild"),
                        "the mountain row does not say it acts on a loaded map at its next rebuild (R_new_rows)");
                 Console.WriteLine("  C_settings_defaults READ: " + rows.Count + " Direct Sun rows, field = Scribe default and a screen row each");
@@ -1515,31 +1512,18 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
 
             Case("C_no_condition_lengthens", () =>
             {
-                string mod = ReadShipped("CreatureBehaviors", "Source", "RM_CreatureBehaviorsMod.cs");
-                string haze = ReadShipped("CreatureBehaviors", "Source", "RM_ShadeHaze.cs");
                 string grid = ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_ShadeGrid.cs");
-                Assert(FieldInit(mod, "smokeHazeEffectsEnabled") == "false" && ScribeDefault(mod, "smokeHazeEffectsEnabled") == "false",
-                       "smokeHazeEffectsEnabled is not off as shipped (field and Scribe default)");
-                Assert(System.Text.RegularExpressions.Regex.IsMatch(haze,
-                       @"if \(map == null \|\| !RM_CreatureBehaviorsSettings\.smokeHazeEffectsEnabled\)\s*\{\s*return 1f;"),
-                       "RM_ShadeHaze does not read 1 when smokeHazeEffectsEnabled is off");
-                // every write of the length per height: the geometry, or the haze factor (1 at the shipped default)
+                // every write of the length per height: the geometry alone
                 int writes = 0;
                 foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(grid,
                          @"\bsunLengthPerHeight\s*([*/+-]?=)(?!=)\s*([^;]+);"))
                 {
                     string w = m.Groups[1].Value + " " + m.Groups[2].Value.Trim();
-                    Assert(w == "= RM_SunHeatMath.ShadowLengthPerHeight(sunElevationDeg)" || w == "*= lastHazeFactor",
+                    Assert(w == "= RM_SunHeatMath.ShadowLengthPerHeight(sunElevationDeg)",
                            "the shadow length per height is written by something other than the sun's height: sunLengthPerHeight " + w);
                     writes++;
                 }
                 Assert(writes > 0, "no write of sunLengthPerHeight found in RM_MapComponent_ShadeGrid.cs (renamed? read the file)");
-                foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(grid,
-                         @"\blastHazeFactor\s*=(?!=)\s*([^;]+);"))
-                {
-                    string v = m.Groups[1].Value.Trim();
-                    Assert(v == "RM_ShadeHaze.ShadowLengthFactor(map)" || v == "1f", "lastHazeFactor is set from " + v);
-                }
                 // Every way a shipped shadow's length is fed (blind look LOOK-DirectSun-blind_round-1-63b88a: a rain factor
                 // put on the length-per-height ARGUMENT of a ShadowLength call passed the write check above). In every shipped
                 // C# file of the mod (the kernels' own bodies left out: they pass their parameters on), each length-per-height
@@ -1584,7 +1568,7 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                                  @"\bsunLengthPerHeight\s*([*/+-]?=)(?!=)\s*([^;]+);"))
                         {
                             string w = m.Groups[1].Value + " " + System.Text.RegularExpressions.Regex.Replace(m.Groups[2].Value.Trim(), @"\s+", " ");
-                            Assert(w == "= RM_SunHeatMath.ShadowLengthPerHeight(sunElevationDeg)" || w == "*= lastHazeFactor",
+                            Assert(w == "= RM_SunHeatMath.ShadowLengthPerHeight(sunElevationDeg)",
                                    name + ": the shadow length per height is written by something other than the sun's height: sunLengthPerHeight " + w);
                         }
                         if (!casts) continue;
@@ -1621,7 +1605,7 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     Assert(Math.Abs(RM_SunHeatMath.ShadowLengthPerHeight(e) - cot) < 1e-3 * Math.Max(1.0, cot),
                            "ShadowLengthPerHeight(" + e + ") = " + RM_SunHeatMath.ShadowLengthPerHeight(e) + ", cot E = " + cot);
                 }
-                Console.WriteLine("  C_no_condition_lengthens READ: " + writes + " writes of the length per height, each the geometry or the haze factor (off as shipped)");
+                Console.WriteLine("  C_no_condition_lengthens READ: " + writes + " writes of the length per height, each the geometry");
             });
 
 
