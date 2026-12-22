@@ -17656,3 +17656,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-22T05:31:39Z","tsn":1797917499570292824}
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","result":"broken","detail":"Ops alarm MATURATION_PAUSED: maturation.paused = 1 mods (MEASURED), line > 0","ts":"2026-12-22T05:42:41Z","tsn":1797918161554756151}
 {"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-22T05:42:49Z","tsn":1797918169861688238}
+{"seat":"RUNNER","event":"note","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","text":"ops_watch: cleared at 2026-12-22T06:23:48Z (maturation.paused now 0)","ts":"2026-12-22T06:24:05Z","tsn":1797920645925826338}
