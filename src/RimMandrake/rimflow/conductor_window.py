@@ -8,6 +8,7 @@
 
 Boundary: design/specs/2026-12-22-conductor-window-small/boundary.md. Nothing is deleted: a skill that is not in
 KEEP_SKILLS still runs when the user types its /name, and its SKILL.md still reads by path."""
+import argparse
 import json
 import os
 import re
@@ -148,21 +149,19 @@ def cap(event, folder=None):
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
-    if argv == ["settings"]:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("verb", choices=("settings", "cap"))
+    if ap.parse_args(argv).verb == "settings":
         print(write_settings())
         return 0
-    if argv == ["cap"]:
-        try:
-            got = cap(json.load(sys.stdin))
-        except Exception as e:  # noqa: BLE001 - a hook never costs the window a result: said on stderr, the result stands
-            sys.stderr.write("conductor_window cap: %s: %s\n" % (type(e).__name__, e))
-            return 0
-        if got:
-            print(json.dumps(got))
+    try:
+        got = cap(json.load(sys.stdin))
+    except Exception as e:  # noqa: BLE001 - a hook never costs the window a result: said on stderr, the result stands
+        sys.stderr.write("conductor_window cap: %s: %s\n" % (type(e).__name__, e))
         return 0
-    sys.stderr.write(__doc__ + "\n")
-    return 2
+    if got:
+        print(json.dumps(got))
+    return 0
 
 
 if __name__ == "__main__":
