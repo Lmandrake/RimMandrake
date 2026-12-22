@@ -26,7 +26,9 @@ What it asserts
 Needs the donor mods and the def dump on the Windows drive; without them it prints
 the UNMEASURED phrase rather than passing.
 """
+import contextlib
 import hashlib
+import io
 import os
 import shutil
 import subprocess
@@ -108,6 +110,18 @@ def main():
             print("PASS refused run wrote nothing (%d files unchanged)" % len(before))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+    # 3. verify() against the real mod (catches dangling texture paths such as trailing-slash texRoot)
+    import gen_races_mod
+    gen_races_mod.OUT = MOD
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        ok = gen_races_mod.verify()
+    if not ok:
+        tail = buf.getvalue().strip().splitlines()[-12:]
+        fails.append("gen_races_mod.verify() failed on committed mod:\n    %s" % "\n    ".join(tail))
+    else:
+        print("PASS gen_races_mod.verify() passed on committed mod")
 
     for f in fails:
         print("FAIL " + f)

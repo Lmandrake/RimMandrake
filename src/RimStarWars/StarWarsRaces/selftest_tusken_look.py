@@ -19,6 +19,22 @@ def names(node):
     return ["Body_Child", "Body_Baby"] + ["Wraps_" + b for b in ("Male", "Female", "Thin", "Fat", "Hulk")] + ["Shroud_" + b for b in ("Female", "Thin", "Fat", "Hulk")]
 
 
+def class_errors(nodes, src):
+    """Every Class and nodeClass on the render nodes must match namespace + class in RSW_TuskenLook.cs."""
+    m = re.search(r"\bnamespace\s+([A-Za-z0-9_.]+)", src)
+    ns = m.group(1) if m else ""
+    errs = []
+    for n in nodes:
+        for cls in (n.get("Class"), n.findtext("nodeClass")):
+            if not cls:
+                errs.append("render node missing Class or nodeClass")
+                continue
+            short = cls.rsplit(".", 1)[-1]
+            if (ns and cls != f"{ns}.{short}") or not re.search(r"class %s\b" % re.escape(short), src):
+                errs.append(f"{cls}: no such class in RSW_TuskenLook.cs")
+    return errs
+
+
 def main():
     bad = []; seen = 0
     src = (MOD / "Source/RSW_TuskenLook.cs").read_text(encoding="utf-8")
@@ -26,10 +42,8 @@ def main():
     nodes = gene.findall("renderNodeProperties/li")
     if sorted(n.findtext("head") == "true" for n in nodes) != [False, True]:
         bad.append("the gene needs one body node and one head node")
+    bad.extend(class_errors(nodes, src))
     for n in nodes:
-        for cls in (n.get("Class"), n.findtext("nodeClass")):
-            if not re.search(r"class %s\b" % cls.rsplit(".", 1)[-1], src):
-                bad.append(f"{cls}: no such class in RSW_TuskenLook.cs")
         for name in names(n):
             if name.split("_")[0] + "_" not in src:
                 bad.append(f"{name}: the C# no longer builds this name; correct names() here")

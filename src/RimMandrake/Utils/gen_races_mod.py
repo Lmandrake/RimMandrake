@@ -2333,7 +2333,7 @@ def verify():
                             io.open(fp, encoding="utf-8").read()):
             lp = p.lower()
             if any(lp + s in have for s in SUFFIXES) or \
-                    any(k.startswith(lp + "/") for k in have):
+                    any(k.startswith(lp.rstrip("/") + "/") for k in have):
                 continue
             dangling.add(p)
 
