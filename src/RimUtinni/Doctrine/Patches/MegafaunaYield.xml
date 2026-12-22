@@ -5409,12 +5409,6 @@
       </operations>
     </Operation>
 
-  <!-- THEY_MOD_REPLICATION_1, 2026-09-25: They! (Giant Ants)'s MeatAmount/
-       RM_BoneAmount block removed — GiantAnt_Race is retired, and its
-       replacement RM_GreentideAntRace (src/RimMandrake/Greentide)
-       states the same computed values (280/100) directly in its own
-       statBases, so no patch is needed for it. -->
-
   <!-- DONOR_GATES_REWIRE_DEAD_SINCE_RETIREMENT, 2026-10-26: this block sat under a
        PatchOperationFindMod on "Vanilla Animals Expanded — Waste Animals". That donor is
        retired, so the gate never matched and nothing in it ran. VAEWaste_Megatardi is our

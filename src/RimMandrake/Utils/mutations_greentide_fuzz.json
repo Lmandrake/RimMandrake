@@ -138,12 +138,6 @@
   "new": "applied = severity * multiplier;"
  },
  {
-  "name": "rules: a marked pawn earns the mark again",
-  "file": "src/RimMandrake/Greentide/Source/Kernel/RM_RulesKernel.cs",
-  "old": "&& !pawnDeadOrNoHealth && !alreadyMarked;",
-  "new": "&& !pawnDeadOrNoHealth;"
- },
- {
   "name": "rules: seedlings grow without water",
   "file": "src/RimMandrake/Greentide/Source/Kernel/RM_RulesKernel.cs",
   "old": "if (!hasWater) return 0f;",

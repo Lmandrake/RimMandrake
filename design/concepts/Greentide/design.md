@@ -266,15 +266,15 @@ There is no truce here and the Empire does not get one.
   fire themselves, just take damage."* A flame weapon here leaves a scorched hole, not a burning jungle.
 - **The clearing takes the cover away.** If the steam lifts during a fight, both sides can suddenly shoot.
 - *0.2.0:* a provoked herd shoulders walls the way it shoulders trees, and a siege camp is a wall; steam devils
-  wander through both lines; giant ants raid whoever is there; and plants that grab, spit and burst stand in the
+  wander through both lines; and plants that grab, spit and burst stand in the
   way of anything that pushes through them, with one that is not a plant at all waiting among them.
 
 ## Who else attacks; who hates the Empire
 
 - **Everything.** The biome's law is that nothing here keeps a peace. Predators hunt whatever is near; disturbed
   insects sting whoever disturbed them.
-- **Giant ants (0.2.0),** the jungle's own raiders, ours and franchise-free since the owner's card of 2026-10-22: a
-  hidden hostile faction that assaults directly.
+- **Giant ants raiding** are switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`), with their carapace leather
+  and wall; never build them again.
 - **Nobody here is on the crew's side by design.** The Wildsteam hold two seats on this river in the campaign's world,
   their capital among them (his freeze ruling R10; *"safe harbor for the player"*, the sheet says), placed by the
   campaign layer and not by this biome. Whether they fight the Empire is `UNSETTLED`. Their faith forbids *"cutting
@@ -428,9 +428,8 @@ see); each line goes back by one move:*
   waiting for you." (the shared kit exists; no creature is wired here, and its home biome was never ruled)
 - The thurrock shouldering walls when provoked; steam devils; the zrrik, which heals itself by stabbing. (built;
   the zrrik has no place on the Greentide's animal list yet)
-- Giant ant raids. (built)
-- The fever mark and immunity for survivors; taking the Frenzy on purpose as a dose, to work at fever speed before
-  a deadline and pay for it afterwards. (built)
+- Taking the Frenzy on purpose as a dose, to work at fever speed before a deadline and pay for it afterwards. (built)
+  A survivor can catch it again: the lifelong fever mark and its immunity are switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 - Finding the lace by studying a self-sealing branch from a felled tree. (built)
 - The yearning fruit's seed passing through and sprouting where it lands. (built)
 - The stench grenade, the one tool that turns the jungle's animals. (built)
@@ -445,11 +444,7 @@ see); each line goes back by one move:*
 - The bottled growth extract. The cuisine system. The further reward ideas of 2026-09-22 that were never ruled
   (medicines by the hour, live bloodstock, a desert cultivar, the field station, concealment, grown building, sole
   supplier).
-- Ant carapace as a building stock; seeding and toxin weapons; branch travel for the canopy swinger.
-- The Ceded Room rite. He wrote it with the ship in it (typed, 2026-10-02): *"Build it outside the ship and let it
-  be taken. Works better the better the room."* Then, on 2026-10-23, every such rite went to a second version:
-  *"All 'rituals' to interact with the Nine that are based on unique Baroque Biome content are hereby documented
-  and deferred to v2."* Not revived here.
+- Seeding and toxin weapons; branch travel for the canopy swinger.
 - Wildsteam domes, droid enclaves at the river graves, wild greatboles as dungeons: campaign layer.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
@@ -463,8 +458,9 @@ see); each line goes back by one move:*
 - A Frenzy that can only be caught at the plant, with nothing to carry (declined 2026-09-22: the dose is an item).
 - Plant names in a Jawa register (ruled 2026-09-22: the names stay alien and organic, nobody's language).
 - An insect nest to find and rob (not chosen 2026-09-25).
-- The moulting giant, working between the crashes, the Uprooting rite (not chosen 2026-10-02). The hull rasp was
+- The moulting giant, working between the crashes (not chosen 2026-10-02). The hull rasp was
   on this line and is back in 0.1.0 by his ruling of 2026-11-18.
+- The Ceded Room rite and the Uprooting rite: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 - Churnmud seeded on other biomes (kept off and labelled unsupported, by the 2026-10-15 ruling).
 - **Recommended for dropping, not yet his:** the unused sugar-famewort plant; the old natural-placement scoring.
 
@@ -495,8 +491,7 @@ can undo any one by name.
 5. **[scope] The shoal's blast-only hide in 0.1.0?** *His ruling:* his typed words define the creature by its
    blast-only hide, it is built, and the move card of 2026-11-18 (*"Move it, list every move"*). 0.1.0; the
    first-version size question can still move it.
-6. **[scope] The Ceded Room.** *His ruling:* his deferral of 2026-10-23: *"All 'rituals' to interact with the Nine
-   that are based on unique Baroque Biome content are hereby documented and deferred to v2."* It stays later.
+6. **[scope] The Ceded Room.** Answered: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 7. **[other] Is the rooted ambusher the Greentide's?** Here, at 0.2.0. Its sitting confirms it (the design's default).
    *Delegated call.*
 8. **[other] Does felling a living giant cost standing with the Wildsteam?** No: felling an ordinary greatbole costs

@@ -1,5 +1,5 @@
 // Verse-free kernel of Greentide's small rules: biome score, cross-biome opt-in, greatbole seedling growth, the Roil toggle,
-// the thurrock tuning, fever mark / frenzy dose, stellock branch. SelfTest/GreentideFuzz.cs compiles this file alone.
+// the thurrock tuning, the Frenzy dose, stellock branch. SelfTest/GreentideFuzz.cs compiles this file alone.
 using System;
 using System.Collections.Generic;
 
@@ -82,21 +82,14 @@ namespace RimMandrake.Greentide
         }
         public static float Gated(bool enabled, float shipped) { return enabled ? shipped : 0f; }
 
-        // ── fever ──
-        public static bool GateReached(bool reached, int curStageIndex, int gateStage) { return reached || curStageIndex >= gateStage; }
-        public static bool EarnsMark(bool settingOn, bool hasMarkHediffDef, bool reachedGate, bool pawnDeadOrNoHealth, bool alreadyMarked)
-        {
-            return settingOn && hasMarkHediffDef && reachedGate && !pawnDeadOrNoHealth && !alreadyMarked;
-        }
-        public static bool FrenzyCandidate(bool immunityOn, bool hasMark) { return !immunityOn || !hasMark; }
-        // The dose: 0 = nothing happens, 1 = wasted on a marked pawn, 2 = applies at the returned severity.
-        public static int FrenzyDose(bool enabled, bool immunityOn, bool hasMark, float severity, float multiplier, out float applied)
+        // ── the Frenzy dose ──
+        // False: the switch is off and nothing happens. True: the dose applies at the returned severity.
+        public static bool FrenzyDose(bool enabled, float severity, float multiplier, out float applied)
         {
             applied = severity;
-            if (!enabled) return 0;
-            if (immunityOn && hasMark) return 1;
+            if (!enabled) return false;
             if (severity > 0f) applied = severity * multiplier;
-            return 2;
+            return true;
         }
 
         // ── stellock ──

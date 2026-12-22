@@ -6186,11 +6186,6 @@
       </operations>
     </Operation>
 
-  <!-- THEY_MOD_REPLICATION_1, 2026-09-25: They_AntCarapace armour boost
-       removed — the def is retired. Its replacement, RM_GreentideAntCarapace
-       (src/RimMandrake/Greentide), states the same statFactors directly,
-       so no patch is needed for it. -->
-
   <Operation Class="PatchOperationConditional">
     <xpath>/Defs/ThingDef[defName="VAEWaste_ToxicLeather"]</xpath>
     <match Class="PatchOperationSequence">

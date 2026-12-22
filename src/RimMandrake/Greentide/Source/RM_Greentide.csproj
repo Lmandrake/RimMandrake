@@ -59,7 +59,6 @@
     <Compile Include="RM_WeatherOverlay_GreentideRoil.cs" />
     <Compile Include="RM_IncidentWorker_FrenzyDisease.cs" />
     <Compile Include="RM_IngestionOutcomeDoer_FrenzyDose.cs" />
-    <Compile Include="RM_HediffComp_MarksFeverSurvivor.cs" />
     <Compile Include="RM_Proj_GrenadeStenchSmoke.cs" />
     <Compile Include="RM_CompBankAmbusher.cs" />
     <Compile Include="RM_CompShoalHide.cs" />
@@ -70,7 +69,6 @@
     <Compile Include="RM_Plant_Greatbole.cs" />
     <Compile Include="RM_GreatboleServants.cs" />
     <Compile Include="RM_PatchOperationGreentideSettingGate.cs" />
-    <Compile Include="RM_GreentideAntRaidApplier.cs" />
     <Compile Include="RM_DamageWorker_Bloodlust.cs" />
     <Compile Include="Kernel\RM_SwallowKernel.cs" />
     <Compile Include="Kernel\RM_MireKernel.cs" />

@@ -3,8 +3,8 @@
 '|'-separated args as the C# method it names takes.
 
 Why: JawaBench's StaticCall (JawaBenchCompanionProbeTools.cs) reads args="" as ZERO parameters, so a call with
-args="" to `ProofApply(string unused)` is refused ("No public static ProofApply with 0 params.") and the row FAILs
-for a harness reason on every run (giant_ants/raids_off_blocks_every_strategy, SteveDesktop 2026-11-25). Offline:
+args="" to `ProofAliases(string unused)` is refused ("No public static ProofAliases with 0 params.") and the row
+FAILs for a harness reason on every run (seen on SteveDesktop, 2026-11-25). Offline:
 it reads the two source files and never runs the game. Planted break: an args="" call to a 1-param method -> red.
 """
 import os
@@ -64,10 +64,10 @@ def mismatches(text):
 def main():
     text = open(os.path.join(HERE, "validation.py"), encoding="utf-8").read()
     found = calls(text)
-    check("instrument sees the static calls", len(found) >= 3, found)
+    check("instrument sees the static calls", len(found) >= 1, found)
     check("every static_call arity matches its C# method", mismatches(text) == [], mismatches(text))
-    planted = ('"jawa/static_call", type="RimMandrake.Greentide.RM_GreentideAntRaidApplier",\n'
-               '                          method="ProofApply", args="")')
+    planted = ('"jawa/static_call", type="RimMandrake.EnvironmentalHazards.RM_DefAliasProof",\n'
+               '                          method="ProofAliases", args="")')
     check("planted args=\"\" to a 1-param method goes red", len(mismatches(planted)) == 1, mismatches(planted))
     good = planted.replace('args="")', 'args="proof")')
     check("the same call with one arg stays green", mismatches(good) == [], mismatches(good))

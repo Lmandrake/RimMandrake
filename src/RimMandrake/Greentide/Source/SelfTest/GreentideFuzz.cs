@@ -402,7 +402,7 @@ namespace RimMandrake.Greentide.SelfTest
         }
 
         // ════════════════════════ rules ════════════════════════
-        public static long Scores, RoilFlips, Marks, Drops, Parsed, Feeds, PartialFeeds;
+        public static long Scores, RoilFlips, Drops, Parsed, Feeds, PartialFeeds;
 
         private static string RulesCase(int seed)
         {
@@ -482,26 +482,12 @@ namespace RimMandrake.Greentide.SelfTest
             Check(RM_RulesKernel.ThurrockInterval(shipped, 1f) == shipped, "pace 1 changed the shipped interval");
             Check(RM_RulesKernel.ThurrockInterval(shipped, 2f) <= shipped && RM_RulesKernel.ThurrockInterval(shipped, 0.5f) >= shipped, "pace does not scale the interval inversely");
             Check(RM_RulesKernel.Gated(true, 3f) == 3f && RM_RulesKernel.Gated(false, 3f) == 0f, "gated");
-            // fever
-            for (int m = 0; m < 32; m++)
-            {
-                bool on = (m & 1) != 0, def = (m & 2) != 0, reached = (m & 4) != 0, dead = (m & 8) != 0, marked = (m & 16) != 0;
-                bool earn = RM_RulesKernel.EarnsMark(on, def, reached, dead, marked);
-                Check(earn == (on && def && reached && !dead && !marked), "EarnsMark truth");
-                if (earn) Marks++;
-            }
-            Check(RM_RulesKernel.GateReached(true, 0, 2) && RM_RulesKernel.GateReached(false, 2, 2) && !RM_RulesKernel.GateReached(false, 1, 2), "gate stage");
-            for (int m = 0; m < 4; m++)
-            {
-                bool imm = (m & 1) != 0, mark = (m & 2) != 0;
-                Check(RM_RulesKernel.FrenzyCandidate(imm, mark) == !(imm && mark), "frenzy candidate");
-                float applied;
-                int d = RM_RulesKernel.FrenzyDose(true, imm, mark, 0.4f, 2f, out applied);
-                Check(d == (imm && mark ? 1 : 2) && (d != 2 || Near(applied, 0.8f, 1e-6)), "frenzy dose with the setting on");
-                Check(RM_RulesKernel.FrenzyDose(false, imm, mark, 0.4f, 2f, out applied) == 0, "a disabled frenzy still dosed");
-                Check(RM_RulesKernel.FrenzyDose(true, false, false, -0.2f, 2f, out applied) == 2 && applied == -0.2f, "a negative (healing) severity must not be scaled");
-                Check(RM_RulesKernel.FrenzyDose(true, false, false, 0f, 2f, out applied) == 2 && applied == 0f, "zero severity scaled");
-            }
+            // the Frenzy dose
+            float applied;
+            Check(RM_RulesKernel.FrenzyDose(true, 0.4f, 2f, out applied) && Near(applied, 0.8f, 1e-6), "frenzy dose with the setting on");
+            Check(!RM_RulesKernel.FrenzyDose(false, 0.4f, 2f, out applied), "a disabled frenzy still dosed");
+            Check(RM_RulesKernel.FrenzyDose(true, -0.2f, 2f, out applied) && applied == -0.2f, "a negative (healing) severity must not be scaled");
+            Check(RM_RulesKernel.FrenzyDose(true, 0f, 2f, out applied) && applied == 0f, "zero severity scaled");
             // stellock
             bool fel = RM_RulesKernel.Felled(r.Next(2) == 0, r.Next(2) == 0);
             float ch = new[] { 0f, 0.3f, 1f }[r.Next(3)], roll = (float)r.NextDouble();
@@ -569,11 +555,11 @@ namespace RimMandrake.Greentide.SelfTest
             if (only != null && !fam.Any(f => f.name == only)) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return false; }
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
             Console.WriteLine($"reached: swallow scans {Scans}, buried {Buried}, merged {Merged}, dug chunks {DugChunks}, partial digs {PartialDigs}, partial merges {PartialMerges}; mire adds {MireAdds}, removes {MireRemoves}, struggles {MireStruggles} (stuck {StuckStruggles}), saturated {MireMax}");
-            Console.WriteLine($"reached: ladder shakes {Shakes}, heals {Heals}, catastrophes {Catastrophes}, rearms {Rearmed}; vurrak strikes {Strikes}, reveals {Reveals}, quiets {Quiets}, lies {Lies}; rules scores {Scores}, roil flips {RoilFlips}, marks {Marks}, branch drops {Drops}, parsed {Parsed}, feeds {Feeds} (partial {PartialFeeds})");
+            Console.WriteLine($"reached: ladder shakes {Shakes}, heals {Heals}, catastrophes {Catastrophes}, rearms {Rearmed}; vurrak strikes {Strikes}, reveals {Reveals}, quiets {Quiets}, lies {Lies}; rules scores {Scores}, roil flips {RoilFlips}, branch drops {Drops}, parsed {Parsed}, feeds {Feeds} (partial {PartialFeeds})");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
                 if (Buried == 0 || Merged == 0 || DugChunks == 0 || PartialDigs == 0 || PartialMerges == 0 || MireAdds == 0 || MireRemoves == 0 || MireStruggles == 0 || StuckStruggles == 0 || MireMax == 0
-                    || Shakes == 0 || Heals == 0 || Catastrophes == 0 || Rearmed == 0 || Strikes == 0 || Reveals == 0 || Quiets == 0 || Lies == 0 || Scores == 0 || Marks == 0 || Drops == 0 || Parsed == 0 || Feeds == 0 || PartialFeeds == 0)
+                    || Shakes == 0 || Heals == 0 || Catastrophes == 0 || Rearmed == 0 || Strikes == 0 || Reveals == 0 || Quiets == 0 || Lies == 0 || Scores == 0 || Drops == 0 || Parsed == 0 || Feeds == 0 || PartialFeeds == 0)
                 { Console.WriteLine("FAIL a fuzz family never reached one of its key transitions (blind)"); ok = false; }
             }
             Console.WriteLine($"greentide fuzz: {Cases} cases, {Steps} steps, {sw.Elapsed.TotalSeconds:F2}s total -> {(ok ? "OK" : "FAILED")}");

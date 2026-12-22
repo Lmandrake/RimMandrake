@@ -15,16 +15,9 @@ namespace RimMandrake.Greentide
     {
         protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
         {
-            int dose = RM_RulesKernel.FrenzyDose(RM_GreentideSettings.frenzyEnabled, RM_GreentideSettings.feverMarkGrantsImmunity,
-                pawn.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(RM_DefOf.RM_FeverMark), severity,
-                RM_GreentideSettings.frenzySeverityMultiplier, out float applied);
-            if (dose == 0)
+            if (!RM_RulesKernel.FrenzyDose(RM_GreentideSettings.frenzyEnabled, severity,
+                RM_GreentideSettings.frenzySeverityMultiplier, out float applied))
             {
-                return;
-            }
-            if (dose == 1)
-            {
-                Messages.Message("RM_Greentide_FrenzyDoseWasted".Translate(pawn.Named("PAWN")), pawn, MessageTypeDefOf.NeutralEvent);
                 return;
             }
             float configuredSeverity = severity;

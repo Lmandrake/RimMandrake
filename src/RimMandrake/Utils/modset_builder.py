@@ -700,19 +700,6 @@ TIERS["baroque_wave0"] = {
 # own load-proving, and it can never run again: those standalone Mods/
 # folders are deleted and deploy_custom_mods.py refuses to redeploy them.
 
-# THEY_MOD_REPLICATION_1 / GREENTIDE_ANTS_MIGRATE_NO_ANT_LEFT_BEHIND: do the Greentide's giant ants (RM_GreentideAntRace,
-# both pawn kinds, the hidden RM_GreentideAntFaction, the carapace leather/wall and RM_ThinkTree_GreentideAnt with
-# RM_JobGiver_DirectedAssault) load and resolve clean WITHOUT Sapiently.TheyAtomicMonsters -- the donor is simply
-# not in this want list, which is the retirement test. Since Biome card 8 (2026-10-22) the ants ship inside the
-# free Greentide mod, composed into mandrake.rm.biomes; mandrake.rut.greentideraidant is retired.
-TIERS["greentideant"] = {
-    "why": "THEY_MOD_REPLICATION_1: prove the Greentide's giant ants (race, 2 pawnkinds, hidden raid faction, "
-           "carapace leather/wall, RM_ThinkTree_GreentideAnt) load and resolve with no missing-def / "
-           "cross-reference errors, on a list that does NOT include Sapiently.TheyAtomicMonsters at all.",
-    "want": [BRIDGE, "mandrake.rm.biomes"],
-    "dlc": True,
-}
-
 # PYRELANDS_GREEN_MINIMAL_1 / Pyrelands_trial_plan.md §3.1. Pyrelands ships COMPOSED in
 # mandrake.rm.biomes, so that (never mandrake.rm.pyrelands) is what loads. swbestiary is
 # load-bearing: WildAnimals_Pyrelands.xml adds seven RSW_ keys under a MayRequire on a

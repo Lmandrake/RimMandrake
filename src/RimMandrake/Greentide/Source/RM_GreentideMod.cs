@@ -62,19 +62,6 @@ namespace RimMandrake.Greentide
         public static bool frenzyEnabled = true;
         public static float frenzySeverityMultiplier = 1f;
 
-        // GREENTIDE_FEVER_SPECIALISTS_1. R1 "immunological capital" — the
-        // permanent RM_FeverMark badge on a colonist who survives the Frenzy
-        // (reaches the collapse stage and is tended out of it alive) and the
-        // resistance-on-re-exposure gate that makes it a real qualification.
-        // feverMarkEnabled is the master switch (off: RM_Frenzy behaves exactly
-        // as GREENTIDE_FRENZY_DISEASE_1 shipped it, no mark ever applied).
-        // feverMarkGrantsImmunity is a separate sub-toggle so a player can keep
-        // the cosmetic badge (health-tab bragging rights) without the gameplay
-        // gate, or turn the gate off while the badge still applies — both read
-        // false with feverMarkEnabled off regardless of their own state.
-        public static bool feverMarkEnabled = true;
-        public static bool feverMarkGrantsImmunity = true;
-
         // GREENTIDE_GRENADE_WEAPONS_1. The stench smoke grenade — the only
         // one of the jungle's three named grenades this item builds (the
         // seeding grenade and both toxin routes stay designed-but-unbuilt,
@@ -156,12 +143,6 @@ namespace RimMandrake.Greentide
         public static bool greatboleSeedPlantingEnabled = true;
         public static bool greatboleServantsEnabled = false;
 
-        // GREENTIDE_ANTS_MIGRATE_NO_ANT_LEFT_BEHIND — the giant ants' raids, written onto the live faction and kind defs by
-        // RM_GreentideAntRaidApplier (startup and on window close). Off: the ant faction is never picked for a raid.
-        // Strength multiplies how many ants a raid's points buy (1.0 = shipped).
-        public static bool antRaidsEnabled = true;
-        public static float antRaidStrength = 1f;
-
         // DIRECT_SUN_UNIFY_GEOMETRY_ALONE_DECIDES spec 6 / DIRECT_SUN_SETTINGS_WIRE_FEWER_KNOBS: the hot fog is hotter AIR,
         // the vanilla condition RM_GreentideAirHeat (12 C: WETBULB_FOLD_INTO_HEAT_1, card 2026-10-08). Applied at startup
         // and when the window closes (RM_GreentideAirHeatApplier); maps follow within an in-game hour.
@@ -186,8 +167,6 @@ namespace RimMandrake.Greentide
             Scribe_Values.Look(ref crossBiomeCoverage, "crossBiomeCoverage", 1f);
             Scribe_Values.Look(ref frenzyEnabled, "frenzyEnabled", true);
             Scribe_Values.Look(ref frenzySeverityMultiplier, "frenzySeverityMultiplier", 1f);
-            Scribe_Values.Look(ref feverMarkEnabled, "feverMarkEnabled", true);
-            Scribe_Values.Look(ref feverMarkGrantsImmunity, "feverMarkGrantsImmunity", true);
             Scribe_Values.Look(ref stenchGrenadeEnabled, "stenchGrenadeEnabled", true);
             Scribe_Values.Look(ref stenchGrenadeRadiusMultiplier, "stenchGrenadeRadiusMultiplier", 1f);
             Scribe_Values.Look(ref canopySwarmEnabled, "canopySwarmEnabled", true);
@@ -210,8 +189,6 @@ namespace RimMandrake.Greentide
             Scribe_Values.Look(ref greatboleCatastropheEnabled, "greatboleCatastropheEnabled", true);
             Scribe_Values.Look(ref greatboleSeedPlantingEnabled, "greatboleSeedPlantingEnabled", true);
             Scribe_Values.Look(ref greatboleServantsEnabled, "greatboleServantsEnabled", false);
-            Scribe_Values.Look(ref antRaidsEnabled, "antRaidsEnabled", true);
-            Scribe_Values.Look(ref antRaidStrength, "antRaidStrength", 1f);
             Scribe_Values.Look(ref airHeatEnabled, "airHeatEnabled", true);
             Scribe_Values.Look(ref airHeatC, "airHeatC", 12f);
         }
@@ -249,16 +226,13 @@ namespace RimMandrake.Greentide
         /// each sub-switch now greys the controls it used to hide, values kept (the pairs are the old hide-when-off blocks).
         /// Read against each read site: each dependent number is read only on a path its master's flag gates (the mire
         /// hediff, the cross-biome churnmud, the Frenzy dose, the stench projectile, the stellock branch drop, the illisk and
-        /// vurrak comps, the thurrock aura, the greatbole catastrophe, the air-heat and ant-raid appliers). One corner: the
-        /// fever mark reads only its own switch, so a pawn who already carries the Frenzy when it is switched off can still
-        /// earn the mark. Greentide has no whole-mod switch.
+        /// vurrak comps, the thurrock aura, the greatbole catastrophe, the air-heat applier). Greentide has no whole-mod switch.
         /// Independent: switches with no dependents and numbers read whatever any switch says (the lace's bleed hours apply to
         /// laces already made; the shaking and healing thresholds have no switch of their own).</summary>
         internal static readonly RimMandrake.Shared.SettingDependencies Masters = new RimMandrake.Shared.SettingDependencies()
             .Declare("mireEnabled", "mireSeverityMultiplier")
             .Declare("crossBiomeEnabled", "crossBiomeEverywhere", "crossBiomeBiomeList", "crossBiomeCoverage")
-            .Declare("frenzyEnabled", "frenzySeverityMultiplier", "feverMarkEnabled")
-            .Declare("feverMarkEnabled", "feverMarkGrantsImmunity")
+            .Declare("frenzyEnabled", "frenzySeverityMultiplier")
             .Declare("stenchGrenadeEnabled", "stenchGrenadeRadiusMultiplier")
             .Declare("stellockLaceEnabled", "stellockBranchChance")
             .Declare("shoalHideEnabled", "shoalNonBlastFactor")
@@ -266,16 +240,15 @@ namespace RimMandrake.Greentide
             .Declare("thurrockFellingEnabled", "thurrockFellingPace")
             .Declare("greatboleCatastropheEnabled", "greatboleCatastropheThreshold")
             .Declare("airHeatEnabled", "airHeatC")
-            .Declare("antRaidsEnabled", "antRaidStrength")
             .Independent("buriedCacheEnabled", "plantDensity", "movementDifficulty", "canopySwarmEnabled", "stellockLaceHours",
                          "thurrockProvokedWallDamage", "roilEnabled", "fruitfallEnabled", "greatboleShakingThreshold",
                          "greatboleHealingThreshold", "greatboleSeedPlantingEnabled", "greatboleServantsEnabled")
             .Name("mireEnabled", "Mire hazard enabled").Name("crossBiomeEnabled", "Enable outside the Greentide biome")
-            .Name("frenzyEnabled", "The Frenzy enabled").Name("feverMarkEnabled", "Survivors become specialists")
+            .Name("frenzyEnabled", "The Frenzy enabled")
             .Name("stenchGrenadeEnabled", "Stench smoke grenades enabled").Name("stellockLaceEnabled", "Stellock branches and the lace research")
             .Name("shoalHideEnabled", "Illisk hide").Name("vurrakAmbushEnabled", "Vurrak ambush")
             .Name("thurrockFellingEnabled", "Thurrock fells trees").Name("greatboleCatastropheEnabled", "The catastrophe can happen")
-            .Name("airHeatEnabled", "Hot air").Name("antRaidsEnabled", "Giant ant raids");
+            .Name("airHeatEnabled", "Hot air");
 
         private static object GetField(string n) => typeof(RM_GreentideSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
         private static void SetField(string n, object v) => typeof(RM_GreentideSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.SetValue(null, v);
@@ -395,29 +368,16 @@ namespace RimMandrake.Greentide
                 list.GapLine();
             }
 
-            if (Group(list, "The Frenzy", RimMandrake.Shared.SettingScope.Now, new[] { "frenzyEnabled", "feverMarkEnabled", "feverMarkGrantsImmunity", "frenzySeverityMultiplier" }))
+            if (Group(list, "The Frenzy", RimMandrake.Shared.SettingScope.Now, new[] { "frenzyEnabled", "frenzySeverityMultiplier" }))
             {
                 list.CheckboxLabeled("The Frenzy enabled", ref frenzyEnabled,
                     "Covers both routes: the jungle handing it out on its own as an ambient disease, "
                   + "and a colonist taking a harvested RM_FrenzyDose on purpose. Off: neither ever "
                   + "applies the hediff.");
-                using (Dependent(list, "frenzySeverityMultiplier", "feverMarkEnabled", "feverMarkGrantsImmunity"))
+                using (Dependent(list, "frenzySeverityMultiplier"))
                 {
                     list.Label("  Dose strength: " + frenzySeverityMultiplier.ToString("0.00") + "x");
                     frenzySeverityMultiplier = list.Slider(frenzySeverityMultiplier, 0.5f, 2f);
-                    list.CheckboxLabeled("  Survivors become specialists", ref feverMarkEnabled,
-                        "A colonist who lives through the Frenzy's coma keeps a permanent, visible "
-                      + "RM_FeverMark in their health tab — earned only by reaching the coma stage and "
-                      + "being tended out of it alive, never by an early cure. Off: the Frenzy behaves "
-                      + "exactly as before, no mark is ever applied.");
-                    using (Dependent(list, "feverMarkGrantsImmunity"))
-                    {
-                        list.CheckboxLabeled("    Marked colonists are resistant to catching it again", ref feverMarkGrantsImmunity,
-                            "The qualification half of the reward: a fever-marked colonist is dropped from "
-                          + "the ambient Frenzy incident's victim pool, and a harvested dose is wasted on "
-                          + "one rather than re-applying. Off: the badge is purely cosmetic — a marked "
-                          + "colonist can still catch or be dosed with the Frenzy like anyone else.");
-                    }
                 }
                 list.GapLine();
             }
@@ -570,19 +530,6 @@ namespace RimMandrake.Greentide
                 list.GapLine();
             }
 
-            if (Group(list, "Giant ant raids", RimMandrake.Shared.SettingScope.Now, new[] { "antRaidsEnabled", "antRaidStrength" }))
-            {
-                list.CheckboxLabeled("Giant ant raids", ref antRaidsEnabled,
-                    "On: the hidden giant ant colony can be chosen for raids like any hostile faction, and its ants charge "
-                  + "straight at your colony. Off: it is never chosen for a raid; ants already on a map stay.");
-                using (Dependent(list, "antRaidStrength"))
-                {
-                    list.Label("  Raid strength: " + antRaidStrength.ToString("0.00")
-                             + "x (how many ants a raid of the same size sends; 1.00 is the shipped number)");
-                    antRaidStrength = list.Slider(antRaidStrength, 0.25f, 3f);
-                }
-                list.GapLine();
-            }
             list.Label("Breaklight, the dry-air blower's field, living greatbole placement and "
               + "root causeways are switched in the Environmental Hazards Kit's settings.");
 
@@ -663,7 +610,6 @@ namespace RimMandrake.Greentide
             // immediately rather than waiting on the next game load.
             RM_GreentideDensityApplier.Apply();
             RM_ThurrockAuraApplier.Apply();
-            RM_GreentideAntRaidApplier.Apply();
             RM_GreentideAirHeatApplier.Apply();
         }
     }

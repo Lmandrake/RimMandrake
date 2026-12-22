@@ -148,7 +148,6 @@ MODS = {
         "Greatbole fruitfall and harvest ladder": "Now",
         "Greatbole seeds and servants": "NextGameStart",
         "Hot fog (air heat)": "Now",   # RM_GreentideAirHeatApplier on window close; maps follow hourly, 2026-11-26
-        "Giant ant raids": "Now",   # RM_GreentideAntRaidApplier on window close, 2026-10-22
     }, ()),
     "Miasma": ("RM_MiasmaMod.cs", "RM_Miasma.csproj", {
         "Biome rarity (WORLDGEN-AFFECTING)": "NewMapsOnly",
