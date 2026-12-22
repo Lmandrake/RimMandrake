@@ -36,6 +36,8 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[2] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.append(os.path.dirname(HERE))
+import time_budget  # noqa: E402
 CLI = os.path.join(REPO, "src", "RimMandrake", "rimflow", "cli.py")
 STEWARD_ITEM = "STEVE_STEWARD_BUILD_NO_LLM_OWNER"
 FAILS = []
@@ -442,7 +444,7 @@ def t_an_already_imported_testq_stops_the_run_before_it_deletes():
             f.write("{}")
         code = ("import sys; sys.path.insert(0, %r); import testq, selftest_testq_steward as ST; sys.exit(ST.main())"
                 % HERE)
-        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=600,
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=time_budget.CALL_S,
                            env=dict(os.environ, TESTQ_QUEUE=decoy, RM_STEWARD_SELFTEST_CHILD="1"))
         check(os.path.exists(kept) and r.returncode != 0 and "not the temp one" in r.stderr,
               "testq imported first: the run stops and the other queue keeps its record (rc %s, kept %s)"
