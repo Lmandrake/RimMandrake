@@ -53,6 +53,45 @@ def boom(*a, **k):
     raise AssertionError("asked")
 
 
+def _check_gemini_room():
+    import account_plan as AP
+    with mock.patch.object(agy_transport, "local_agy", return_value=None), \
+            mock.patch.dict(os.environ, {"RM_FRESH_READER_AGY_HOST": "u@agyhost"}):
+        lines = {"yes: agy has 89% left": True, "NO: agy is under its line": False, "COULD NOT LOOK: x": None}
+        try:
+            for rc, text, want in ((AP.OK, "yes: local ok", True), (AP.NO, "NO: local line", False)):
+                PJ._room.clear()
+                with mock.patch.object(AP, "meter_answer", return_value=(rc, text)):
+                    got = PJ.gemini_room(runner=boom)
+                check("room-from-the-agy-host: gemini_room maps local %s to %s without ssh" % (rc, want),
+                      got == (want, text), got)
+            for line, want in lines.items():
+                PJ._room.clear()
+                called = []
+
+                def host_runner(argv, line=line, **k):
+                    called.append(argv)
+                    return subprocess.CompletedProcess(argv, 0, line + "\n", "")
+
+                with mock.patch.object(AP, "meter_answer", return_value=(AP.COULD_NOT_LOOK, "COULD NOT LOOK: no local")):
+                    got = PJ.gemini_room(runner=host_runner)
+                check("room-from-the-agy-host: gemini_room falls back to ssh when local_agy is absent (%r -> %s)"
+                      % (line, want),
+                      got[0] is want and len(called) == 1 and "u@agyhost" in called[0]
+                      and "./acct can-use agy" in called[0][-1], (got, called))
+            PJ._room.clear()
+            with mock.patch.object(agy_transport, "local_agy", return_value="/x/agy"), \
+                    mock.patch.object(AP, "meter_answer", return_value=(AP.COULD_NOT_LOOK, "COULD NOT LOOK: local")):
+                got = PJ.gemini_room(runner=boom)
+            check("room-from-the-agy-host: gemini_room does not ssh when local_agy is present",
+                  got == (None, "COULD NOT LOOK: local"), got)
+        finally:
+            PJ._room.clear()
+
+
+_check_gemini_room()
+
+
 def done(argv, rc=0, out="", err=""):
     return subprocess.CompletedProcess(argv, rc, out, err)
 
