@@ -134,12 +134,15 @@ def main() -> int:
                              source_sha256={f: D.sha(tex / f"{x2['tex']}_{f}.png") for f in D.FACINGS}))
             (runs / "r1" / "decisions.jsonl").write_text("\n".join(json.dumps(r) for r in recs) + "\n")
             rows4 = {r["subject"]: r for r in D.check_rows()}
-            check("a coloured head -> UNMET (not greyscale)", "greyscale" in rows4[x2["subject"]]["why"],
+            check("a coloured head -> UNMET (not greyscale)",
+                  rows4[x2["subject"]]["state"] == "UNMET" and "greyscale" in rows4[x2["subject"]]["why"],
                   rows4[x2["subject"]])
             # a mask left beside a redrawn head
             (tex / f"{s[0]['tex']}_southm.png").write_bytes(b"x")
             rows5 = {r["subject"]: r for r in D.check_rows()}
-            check("a colour mask left beside it -> UNMET", "mask" in rows5[s[0]["subject"]]["why"])
+            check("a colour mask left beside it -> UNMET",
+                  rows5[s[0]["subject"]]["state"] == "UNMET" and "mask" in rows5[s[0]["subject"]]["why"],
+                  rows5[s[0]["subject"]])
             # a judge's ruling (escalation) installed through install --ruled: the art ledger's live event cites it
             x4, x5 = s[4], s[5]
             (runs / "r1" / "decisions.jsonl").write_text("\n".join(
@@ -354,7 +357,9 @@ def main() -> int:
             v = json.loads(vf.read_text()) if vf and vf.is_file() else {}
             check("install --ruled installs every facing, citing a verdict file in the repo that records the ruling "
                   "(art_guard admits a delegated install only by its verdict file)",
-                  ruled_rc == 0 and installer.call_count == len(D.FACINGS) and v.get("decision") == D.RULED_DECISION
+                  ruled_rc == 0 and installer.call_count == len(D.FACINGS)
+                  and all(w.startswith(D.DELEGATED_ART) for w in whys)
+                  and v.get("decision") == D.RULED_DECISION
                   and v.get("ruling") == "note X" and v.get("artpipe_job") == ruled_job
                   and v.get("source_sha256") == {f: D.sha(p) for f, p in files.items()},
                   (ruled_rc, installer.call_count, whys, v))
