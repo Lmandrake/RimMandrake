@@ -426,11 +426,21 @@ def t_a_question_for_the_conductor_is_its_own_block():
     s["lane"]["items"][q["id"]] = {"decision": "routed", "why": "a part is routed to conductor: rule it"}
     x = sec(s)
     assert [r["id"] for r in x["asked"]] == [q["id"]], x["asked"]
+    assert x["asked"][0]["words"] == "rule it", x["asked"]
     assert q["id"] not in [r["id"] for r in x["escalated"]] and len(x["escalated"]) == len(sec()["escalated"])
     svg = N.panel(x)
     a, b = svg.index("stuck, needs a hand"), svg.index("a question for the Conductor")
-    assert b > a and svg.index("May the program advance a mod") > b, "the question stands under its own head"
+    title_at = svg.index("May the program advance a mod", b)
+    ask_at = svg.index("rule it", title_at)
+    waits_at = svg.index("What the", b)
+    assert b > a and b < title_at < ask_at < waits_at, "the question and its ask stand under its own head"
     assert "a question for the Conductor" not in N.panel(sec()), "no question: no head"
+    md = "\n".join(N.markdown(x))
+    mh = md.index("**Questions for the Conductor (1)**")
+    me = md.index("**Ready for his review", mh)
+    block = md[mh:me]
+    assert "May the program advance a mod" in block and "rule it" in block, block
+    assert "**Questions for the Conductor (0)**" in "\n".join(N.markdown(sec()))
     assert dict(x["waits"])["a ruling of the Conductor"] == 1, x["waits"]
 
 
