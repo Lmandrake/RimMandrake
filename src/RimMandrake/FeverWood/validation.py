@@ -582,18 +582,21 @@ def hidden_faction_findings(roots):
                         defs[node.get("Name")] = rec
                     order.append(rec)
 
-    def named(node, depth=0):
-        if node.findtext("fixedName") or node.find("factionNameMaker") is not None:
-            return True
+    def _field(node, tag, depth=0):
+        el = node.find(tag)
+        if el is not None:
+            if el.get("IsNull", "").lower() == "true":
+                return ""
+            return (el.text or "").strip()
         parent = defs.get(node.get("ParentName") or "")
-        return bool(parent) and depth < 10 and named(parent[0], depth + 1)
+        return _field(parent[0], tag, depth + 1) if (parent and depth < 10) else ""
 
     found, bad = 0, []
     for node, fn in order:
-        if node.get("Abstract", "").lower() == "true" or (node.findtext("hidden") or "").strip().lower() != "true":
+        if node.get("Abstract", "").lower() == "true" or _field(node, "hidden").lower() != "true":
             continue
         found += 1
-        if not named(node):
+        if not (_field(node, "fixedName") or _field(node, "factionNameMaker")):
             bad.append("%s:%s" % (fn, node.findtext("defName")))
     return found, bad
 
@@ -640,16 +643,17 @@ def source_guards(t):
         # FactionGenerator.NewGeneratedFaction -> NameGenerator.GenerateName NREs on a FactionDef with neither a
         # factionNameMaker nor a fixedName: a hidden faction created lazily throws at its first raid in the real game.
         # Every hidden FactionDef we ship, not only ours: this mod's own tree plus (when it sits in the repo layout) all of src/.
-        roots = [_HERE]
-        src_root = os.path.abspath(os.path.join(_HERE, "..", ".."))
-        in_repo = all(os.path.isdir(os.path.join(src_root, d)) for d in ("RimMandrake", "RimStarWars", "RimUtinni"))
-        if in_repo:
-            roots = [src_root]
-        found, bad = hidden_faction_findings(roots)
-        if in_repo and found < 1:
-            _fail("sanity probe: no hidden FactionDef found under src/ (the Rot and the night horrors ship one each): parse failure")
-        if bad:
-            _fail("hidden FactionDef with no fixedName/factionNameMaker (the lazily created faction NREs in NameGenerator): %s" % bad)
+        if t.session is not None:
+            roots = [_HERE]
+            src_root = os.path.abspath(os.path.join(_HERE, "..", ".."))
+            in_repo = all(os.path.isdir(os.path.join(src_root, d)) for d in ("RimMandrake", "RimStarWars", "RimUtinni"))
+            if in_repo:
+                roots = [src_root]
+            found, bad = hidden_faction_findings(roots)
+            if in_repo and found < 1:
+                _fail("sanity probe: no hidden FactionDef found under src/ (the Rot and the night horrors ship one each): parse failure")
+            if bad:
+                _fail("hidden FactionDef with no fixedName/factionNameMaker (the lazily created faction NREs in NameGenerator): %s" % bad)
 
     with _comp(t, "no_mayrequire_names_a_folded_standalone_mod", independent=True):
         if t.session is not None:

@@ -500,8 +500,10 @@ def reds(result):
 
 
 CLEAN_FACTION = ("<Defs><FactionDef Name=\"BaseHidden\" Abstract=\"True\"><fixedName>the base</fixedName></FactionDef>"
+                 "<FactionDef Name=\"BaseNamedMaker\" Abstract=\"True\"><factionNameMaker>RM_NamerSample</factionNameMaker><hidden>true</hidden></FactionDef>"
                  "<FactionDef><defName>RM_FactionDef_Sample</defName><fixedName>the swarm</fixedName><hidden>true</hidden></FactionDef>"
-                 "<FactionDef ParentName=\"BaseHidden\"><defName>Inherits</defName><hidden>true</hidden></FactionDef></Defs>")
+                 "<FactionDef ParentName=\"BaseHidden\"><defName>Inherits</defName><hidden>true</hidden></FactionDef>"
+                 "<FactionDef ParentName=\"BaseNamedMaker\"><defName>InheritsMakerAndHidden</defName></FactionDef></Defs>")
 
 
 def guards_with(extra_files, leak_text=None, faction=CLEAN_FACTION):
@@ -567,7 +569,14 @@ def main():
     check("crown plants derived", len(V.CROWN_PLANTS) >= 5, V.CROWN_PLANTS)
     check("genstep registrations derived", len(V.GENSTEPS_REGISTERED) == 2, V.GENSTEPS_REGISTERED)
     check("limb and tank numbers derived", V.LIMB_FEELER["hp"] > 0 and V.TANK_HP > 0 and V.TANK_OCCUPANT)
-    decl = V.suite.components_declared()
+    orig_hff = V.hidden_faction_findings
+    hff_calls = []
+    V.hidden_faction_findings = lambda roots: (hff_calls.append(roots), orig_hff(roots))[1]
+    try:
+        decl = V.suite.components_declared()
+    finally:
+        V.hidden_faction_findings = orig_hff
+    check("components_declared does not run hidden_faction_findings", not hff_calls, hff_calls)
     declared_toggles = set(c["toggle"] for c in decl if c["toggle"])
     check("the Mod Settings toggle floor is met", set(V.BOOL_TOGGLES) <= declared_toggles, sorted(set(V.BOOL_TOGGLES) - declared_toggles))
 
@@ -668,6 +677,24 @@ def main():
     orphan = guards_with({}, faction=CLEAN_FACTION.replace('<fixedName>the base</fixedName>', ""))
     check("break an inherited name source removed from the abstract parent reddens its guard only",
           [k for k, v in orphan.items() if v == "FAIL"] == ["source_guards.hidden_raider_factions_have_a_name_source"], orphan)
+    inherited_hidden = guards_with({}, faction=CLEAN_FACTION.replace("<factionNameMaker>RM_NamerSample</factionNameMaker>", ""))
+    check("break a nameless faction inheriting hidden=true from its parent reddens its guard only",
+          [k for k, v in inherited_hidden.items() if v == "FAIL"] == ["source_guards.hidden_raider_factions_have_a_name_source"],
+          inherited_hidden)
+    empty_maker = guards_with({}, faction=CLEAN_FACTION.replace("<fixedName>the swarm</fixedName>", "<factionNameMaker/>"))
+    check("break an empty <factionNameMaker/> on a hidden faction reddens its guard only",
+          [k for k, v in empty_maker.items() if v == "FAIL"] == ["source_guards.hidden_raider_factions_have_a_name_source"],
+          empty_maker)
+    null_maker = guards_with({}, faction=CLEAN_FACTION.replace(
+        "<defName>InheritsMakerAndHidden</defName>",
+        "<defName>InheritsMakerAndHidden</defName><factionNameMaker IsNull=\"True\"/>"))
+    check("break <factionNameMaker IsNull=\"True\"/> clearing an inherited maker reddens its guard only",
+          [k for k, v in null_maker.items() if v == "FAIL"] == ["source_guards.hidden_raider_factions_have_a_name_source"],
+          null_maker)
+    blank_fixed = guards_with({}, faction=CLEAN_FACTION.replace("<fixedName>the swarm</fixedName>", "<fixedName>   </fixedName>"))
+    check("break whitespace-only <fixedName> on a hidden faction reddens its guard only",
+          [k for k, v in blank_fixed.items() if v == "FAIL"] == ["source_guards.hidden_raider_factions_have_a_name_source"],
+          blank_fixed)
     found, bad = V.hidden_faction_findings([os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")])
     check("every shipped hidden FactionDef under src/ has a name source (%d found)" % found, found >= 1 and not bad, bad)
 
