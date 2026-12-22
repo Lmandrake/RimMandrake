@@ -1,6 +1,7 @@
 // Verse-free kernel of the brood ransom (FEVERWOOD_BROOD_RANSOM_1) and the ambient limb roll: the emergence chance, the
-// ambient limb table, the gift roll, the young-cask trader gates and the display-tank gates. RM_BroodRansom.cs and RM_MapComponent_TentacleWatch.cs call these with the same
-// expressions; SelfTest/FeverWoodFuzz.cs compiles this file alone, so it must stay free of Verse/RimWorld/UnityEngine.
+// ambient limb table, the gift roll, the young-cask trader gates, the display-tank gates and the released young's
+// water-walk search. RM_BroodRansom.cs, RM_CompEscapedCaptive.cs and RM_MapComponent_TentacleWatch.cs call these with
+// the same expressions; SelfTest/FeverWoodFuzz.cs compiles this file alone, so it must stay free of Verse/RimWorld/UnityEngine.
 // (Math.Min/Max/Round here match Mathf.Min/Max/RoundToInt for every non-NaN input; no setting can be NaN.)
 using System;
 using System.Collections.Generic;
@@ -145,6 +146,127 @@ namespace RimMandrake.FeverWood
             {
                 rolls = new List<int>();
                 for (int i = 0; i < ticks.Count; i++) rolls.Add(1);
+            }
+        }
+
+        // ---- released young walk-target search (RM_CompEscapedCaptive) -------------------------------
+        public struct WaterCell : IEquatable<WaterCell>
+        {
+            public readonly int X;
+            public readonly int Z;
+            public WaterCell(int x, int z) { X = x; Z = z; }
+            public bool Equals(WaterCell other) { return X == other.X && Z == other.Z; }
+            public override bool Equals(object obj) { return obj is WaterCell other && Equals(other); }
+            public override int GetHashCode() { unchecked { return (X * 397) ^ Z; } }
+        }
+
+        public const int MaxWalkCandidates = 24;
+        public const int MaxFloodCells = 4000;
+
+        private static readonly int[] CardDx = { 0, 1, 0, -1 };
+        private static readonly int[] CardDz = { 1, 0, -1, 0 };
+        private static readonly int[] Adj8Dx = { 0, 1, 1, 1, 0, -1, -1, -1 };
+        private static readonly int[] Adj8Dz = { 1, 1, 0, -1, -1, -1, 0, 1 };
+
+        // A diagonal neighbour only counts when both orthogonal corner cells are walkable (matches a pawn's diagonal step).
+        public static bool CellsTouch(int fromX, int fromZ, int toX, int toZ, Func<int, int, bool> isWalkable)
+        {
+            if (fromX == toX || fromZ == toZ) return true;
+            return isWalkable(toX, fromZ) && isWalkable(fromX, toZ);
+        }
+
+        // Nearest reachable standable cell on or beside water, Fever Wood pools first. Returns true with out dest when found.
+        public static bool FindWaterWalkTarget(
+            WaterCell from,
+            List<WaterCell> pools,
+            List<WaterCell> others,
+            Func<int, int, bool> inBounds,
+            Func<int, int, bool> isWater,
+            Func<int, int, bool> isStandable,
+            Func<int, int, bool> isWalkable,
+            Func<int, int, bool> canReach,
+            out WaterCell dest)
+        {
+            foreach (List<WaterCell> list in new[] { pools, others })
+            {
+                list.Sort((a, b) =>
+                {
+                    long da = (long)(a.X - from.X) * (a.X - from.X) + (long)(a.Z - from.Z) * (a.Z - from.Z);
+                    long db = (long)(b.X - from.X) * (b.X - from.X) + (long)(b.Z - from.Z) * (b.Z - from.Z);
+                    return da.CompareTo(db);
+                });
+                var ruledOut = new HashSet<WaterCell>();
+                int tried = 0;
+                for (int i = 0; i < list.Count && tried < MaxWalkCandidates; i++)
+                {
+                    WaterCell target = list[i];
+                    if (ruledOut.Contains(target))
+                    {
+                        continue;
+                    }
+                    bool targetStandable = isStandable(target.X, target.Z);
+                    bool tested = false;
+                    if (targetStandable)
+                    {
+                        tested = true;
+                        if (canReach(target.X, target.Z))
+                        {
+                            dest = target;
+                            return true;
+                        }
+                    }
+                    for (int d = 0; d < 8; d++)
+                    {
+                        int cx = target.X + Adj8Dx[d];
+                        int cz = target.Z + Adj8Dz[d];
+                        if (inBounds(cx, cz) && isStandable(cx, cz) && CellsTouch(cx, cz, target.X, target.Z, isWalkable))
+                        {
+                            tested = true;
+                            if (canReach(cx, cz))
+                            {
+                                dest = new WaterCell(cx, cz);
+                                return true;
+                            }
+                        }
+                    }
+                    if (!tested)
+                    {
+                        continue; // unstandable water with no standable touching neighbour (walled or interior deep water)
+                    }
+                    tried++;
+                    // Only flood-exclude across standable water: reachability is equivalent only across passable cells,
+                    // so unstandable deep water or an impassable barrier must never rule out reachable shores beyond it.
+                    if (targetStandable)
+                    {
+                        FloodStandableWater(target, inBounds, isWater, isStandable, ruledOut);
+                    }
+                }
+            }
+            dest = default(WaterCell);
+            return false;
+        }
+
+        private static void FloodStandableWater(WaterCell start, Func<int, int, bool> inBounds,
+            Func<int, int, bool> isWater, Func<int, int, bool> isStandable, HashSet<WaterCell> into)
+        {
+            var queue = new Queue<WaterCell>();
+            if (into.Add(start))
+            {
+                queue.Enqueue(start);
+            }
+            while (queue.Count > 0 && into.Count < MaxFloodCells)
+            {
+                WaterCell c = queue.Dequeue();
+                for (int d = 0; d < 4; d++)
+                {
+                    int nx = c.X + CardDx[d];
+                    int nz = c.Z + CardDz[d];
+                    var n = new WaterCell(nx, nz);
+                    if (inBounds(nx, nz) && isWater(nx, nz) && isStandable(nx, nz) && into.Add(n))
+                    {
+                        queue.Enqueue(n);
+                    }
+                }
             }
         }
     }

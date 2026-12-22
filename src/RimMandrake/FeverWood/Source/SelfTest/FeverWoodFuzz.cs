@@ -576,9 +576,135 @@ namespace RimMandrake.FeverWood.SelfTest
                 Check(RM_PoolKernel.SpawnBudget(0, 6, 2) == 2 && RM_PoolKernel.SpawnBudget(5, 6, 2) == 1 && RM_PoolKernel.SpawnBudget(6, 6, 2) == 0 && RM_PoolKernel.SpawnBudget(9, 6, 2) == 0 && RM_PoolKernel.SpawnBudget(99, 0, 2) == 2 && RM_PoolKernel.SpawnBudget(0, 6, 0) == 0 && RM_PoolKernel.SpawnBudget(-3, 1, 2) == 1, "SpawnBudget: cap, over-cap, no cap, nothing wanted");
                 Check(RM_PoolKernel.LingerTicks(12f) == 30000 && RM_PoolKernel.LingerTicks(0f) == 0 && RM_PoolKernel.LingerTicks(-1f) == 0 && RM_PoolKernel.LingerTicks(1e9f) == int.MaxValue, "LingerTicks hours->ticks saturates");
                 Check(RM_PoolKernel.PressureAfter(5, AmbientKind.Ordinary) == 6 && RM_PoolKernel.PressureAfter(5, AmbientKind.Great) == 0 && RM_PoolKernel.PressureAfterForced(5) == 7, "pressure transitions");
+                WaterWalkUnits();
             }
             catch (Exception e) { fails.Add("units: " + e.Message); }
             return fails;
+        }
+
+        // Regression tests for RM_CompEscapedCaptive.WalkTarget (RM_BroodKernel.FindWaterWalkTarget).
+        private static void WaterWalkUnits()
+        {
+            // Helper: build a small 2D grid with walls ('#'), shallow water ('w'), Fever Wood pool ('p'),
+            // deep water ('D'), impassable water/edifice ('X'), and compute real 8-way open-corner reachability from start.
+            Func<int, int, Func<int, int, char>, RM_BroodKernel.WaterCell, HashSet<RM_BroodKernel.WaterCell>> reachFrom = (w, h, cell, start) =>
+            {
+                Func<int, int, bool> inB = (x, z) => x >= 0 && z >= 0 && x < w && z < h;
+                Func<int, int, bool> stand = (x, z) => inB(x, z) && (cell(x, z) == '.' || cell(x, z) == 'w' || cell(x, z) == 'p');
+                var seen = new HashSet<RM_BroodKernel.WaterCell>();
+                var q = new Queue<RM_BroodKernel.WaterCell>();
+                if (stand(start.X, start.Z) && seen.Add(start)) q.Enqueue(start);
+                int[] dx = { 0, 1, 1, 1, 0, -1, -1, -1 };
+                int[] dz = { 1, 1, 0, -1, -1, -1, 0, 1 };
+                while (q.Count > 0)
+                {
+                    var cur = q.Dequeue();
+                    for (int d = 0; d < 8; d++)
+                    {
+                        int nx = cur.X + dx[d], nz = cur.Z + dz[d];
+                        var nc = new RM_BroodKernel.WaterCell(nx, nz);
+                        if (stand(nx, nz) && RM_BroodKernel.CellsTouch(cur.X, cur.Z, nx, nz, stand) && seen.Add(nc))
+                            q.Enqueue(nc);
+                    }
+                }
+                return seen;
+            };
+
+            Func<int, int, Func<int, int, char>, RM_BroodKernel.WaterCell, (bool ok, RM_BroodKernel.WaterCell dest)> solve = (w, h, cell, start) =>
+            {
+                Func<int, int, bool> inB = (x, z) => x >= 0 && z >= 0 && x < w && z < h;
+                Func<int, int, bool> isW = (x, z) => inB(x, z) && (cell(x, z) == 'w' || cell(x, z) == 'p' || cell(x, z) == 'D' || cell(x, z) == 'X');
+                Func<int, int, bool> stand = (x, z) => inB(x, z) && (cell(x, z) == '.' || cell(x, z) == 'w' || cell(x, z) == 'p');
+                var pools = new List<RM_BroodKernel.WaterCell>();
+                var others = new List<RM_BroodKernel.WaterCell>();
+                for (int x = 0; x < w; x++)
+                    for (int z = 0; z < h; z++)
+                    {
+                        char ch = cell(x, z);
+                        if (ch == 'p') pools.Add(new RM_BroodKernel.WaterCell(x, z));
+                        else if (ch == 'w' || ch == 'D' || ch == 'X') others.Add(new RM_BroodKernel.WaterCell(x, z));
+                    }
+                var reached = reachFrom(w, h, cell, start);
+                bool ok = RM_BroodKernel.FindWaterWalkTarget(start, pools, others, inB, isW, stand, stand, (x, z) => reached.Contains(new RM_BroodKernel.WaterCell(x, z)), out var dest);
+                return (ok, dest);
+            };
+
+            // 1. Concrete regression: pawn at (10,10), wall at (8..11,12) and (8,13..14), deep water at (9..11,13..14), open shore at (12,13).
+            // The nearest cell (10,13) is deep water behind the wall; flooding across unstandable water must NOT rule out (11,13)'s open shore (12,13).
+            {
+                var res = solve(20, 20, (x, z) =>
+                {
+                    if ((z == 12 && x >= 8 && x <= 11) || (x == 8 && (z == 13 || z == 14))) return '#';
+                    if (x >= 9 && x <= 11 && (z == 13 || z == 14)) return 'D';
+                    return '.';
+                }, new RM_BroodKernel.WaterCell(10, 10));
+                Check(res.ok && res.dest.X == 12 && res.dest.Z == 13,
+                    $"deep water behind a partial wall stranded the young (got ok={res.ok} dest=({res.dest.X},{res.dest.Z}), want (12,13))");
+                Steps++;
+            }
+
+            // 2. Large deep water body (> MaxWalkCandidates walled/interior cells before an open shore):
+            // walled/interior deep-water cells with no standable touching neighbor must NOT exhaust MaxWalkCandidates.
+            {
+                var res = solve(30, 30, (x, z) =>
+                {
+                    if (z == 4 && x >= 1 && x <= 26) return '#';
+                    if (x >= 1 && x <= 26 && z >= 5 && z <= 7) return 'D';
+                    if (x == 0 && z >= 4 && z <= 8) return '#';
+                    if (z == 8 && x >= 0 && x <= 26) return '#';
+                    return '.'; // x == 27 is open shore next to (26,5..7)
+                }, new RM_BroodKernel.WaterCell(13, 2));
+                Check(res.ok && res.dest.X == 27 && res.dest.Z >= 5 && res.dest.Z <= 7,
+                    $"walled/interior deep water exhausted MaxWalkCandidates before reaching open shore (got ok={res.ok} dest=({res.dest.X},{res.dest.Z}))");
+                Steps++;
+            }
+
+            // 3. Shallow pool split by an impassable water cell ('X', e.g., an edifice on water) with the near half enclosed:
+            // flooding the enclosed shallow half must stop at the impassable water cell and find the reachable far half.
+            {
+                var res = solve(20, 20, (x, z) =>
+                {
+                    // Enclosed room around (5..7, 10..12) containing shallow water at (6, 11) and (7, 11)
+                    if (x == 5 && z >= 10 && z <= 12) return '#';
+                    if ((z == 10 || z == 12) && x >= 5 && x <= 8) return '#';
+                    if (x == 8 && z == 11) return 'X'; // impassable water neck dividing enclosed west side from open east side
+                    if ((x == 6 || x == 7) && z == 11) return 'w';
+                    if (x == 9 && z == 11) return 'w'; // open reachable shallow water on the east side
+                    return '.';
+                }, new RM_BroodKernel.WaterCell(6, 8));
+                Check(res.ok && res.dest.X == 9 && res.dest.Z == 11,
+                    $"flooding crossed an impassable barrier into reachable shallow water (got ok={res.ok} dest=({res.dest.X},{res.dest.Z}), want (9,11))");
+                Steps++;
+            }
+
+            // 4. Enclosed shallow pool (30 cells inside walls) + reachable second pool: enclosed pool is ruled out in 1 candidate,
+            // so the second pool is still found well within MaxWalkCandidates.
+            {
+                var res = solve(30, 30, (x, z) =>
+                {
+                    if ((z == 5 || z == 9) && x >= 2 && x <= 13) return '#';
+                    if ((x == 2 || x == 13) && z >= 5 && z <= 9) return '#';
+                    if (x >= 3 && x <= 12 && z >= 6 && z <= 8) return 'p'; // 30 enclosed pool cells
+                    if (x == 20 && z == 20) return 'p'; // reachable Fever Wood pool
+                    return '.';
+                }, new RM_BroodKernel.WaterCell(7, 2));
+                Check(res.ok && res.dest.X == 20 && res.dest.Z == 20,
+                    $"enclosed shallow pool was not flooded out as one body (got ok={res.ok} dest=({res.dest.X},{res.dest.Z}), want (20,20))");
+                Steps++;
+            }
+
+            // 5. Diagonal corner blocked by walls does not count as touching (water behind a corner pinch).
+            {
+                var res = solve(10, 10, (x, z) =>
+                {
+                    if ((x == 4 && z == 5) || (x == 5 && z == 4)) return '#';
+                    if (x == 5 && z == 5) return 'D';
+                    if ((x == 6 && z == 5) || (x == 5 && z == 6)) return '#';
+                    return '.';
+                }, new RM_BroodKernel.WaterCell(4, 4));
+                Check(!res.ok, $"diagonal corner pinch falsely counted as touching (got dest=({res.dest.X},{res.dest.Z}))");
+                Steps++;
+            }
         }
 
         public static bool Run(double scale, int? oneSeed, string only)

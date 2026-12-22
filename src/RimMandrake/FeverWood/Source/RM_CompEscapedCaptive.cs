@@ -197,24 +197,17 @@ namespace RimMandrake.FeverWood
         /// open, the same rule a pawn's own diagonal step obeys, so it never "arrives" at water through a wall.</summary>
         private static bool Touches(IntVec3 from, IntVec3 to, Map map)
         {
-            if (from.x == to.x || from.z == to.z)
-            {
-                return true;
-            }
-            return new IntVec3(to.x, 0, from.z).Walkable(map) && new IntVec3(from.x, 0, to.z).Walkable(map);
+            return RM_BroodKernel.CellsTouch(from.x, from.z, to.x, to.z, (x, z) => new IntVec3(x, 0, z).Walkable(map));
         }
 
-        private const int MaxWalkCandidates = 24;
-        private const int MaxFloodCells = 4000;
-
         /// <summary>Nearest reachable standable cell on or beside water, Fever Wood pools first.
-        /// FEVERWOOD_WATER_TOPOLOGY_SERVICE_1: when the nearest body of water is enclosed, its whole connected
-        /// water is ruled out and the next-nearest BODY is tried, instead of stranding the creature on one pick.</summary>
+        /// FEVERWOOD_WATER_TOPOLOGY_SERVICE_1: when the nearest body of water is enclosed, its reachable-water
+        /// component is ruled out and the next body is tried, instead of stranding the creature on one pick.</summary>
         private static IntVec3 WalkTarget(Pawn pawn)
         {
             Map map = pawn.Map;
-            var pools = new List<IntVec3>();
-            var others = new List<IntVec3>();
+            var pools = new List<RM_BroodKernel.WaterCell>();
+            var others = new List<RM_BroodKernel.WaterCell>();
             foreach (IntVec3 c in map.AllCells)
             {
                 TerrainDef t = c.GetTerrain(map);
@@ -222,58 +215,22 @@ namespace RimMandrake.FeverWood
                 {
                     continue;
                 }
-                (RM_DeepGift.IsFeverWoodPool(c, map) ? pools : others).Add(c);
+                (RM_DeepGift.IsFeverWoodPool(c, map) ? pools : others).Add(new RM_BroodKernel.WaterCell(c.x, c.z));
             }
-            IntVec3 from = pawn.Position;
-            foreach (List<IntVec3> list in new[] { pools, others })
+            if (RM_BroodKernel.FindWaterWalkTarget(
+                new RM_BroodKernel.WaterCell(pawn.Position.x, pawn.Position.z),
+                pools,
+                others,
+                (x, z) => new IntVec3(x, 0, z).InBounds(map),
+                (x, z) => new IntVec3(x, 0, z).GetTerrain(map)?.IsWater == true,
+                (x, z) => new IntVec3(x, 0, z).Standable(map),
+                (x, z) => new IntVec3(x, 0, z).Walkable(map),
+                (x, z) => pawn.CanReach(new IntVec3(x, 0, z), PathEndMode.OnCell, Danger.Deadly),
+                out RM_BroodKernel.WaterCell dest))
             {
-                list.Sort((a, b) => (a - from).LengthHorizontalSquared.CompareTo((b - from).LengthHorizontalSquared));
-                var ruledOut = new HashSet<IntVec3>();
-                int tried = 0;
-                for (int i = 0; i < list.Count && tried < MaxWalkCandidates; i++)
-                {
-                    IntVec3 target = list[i];
-                    if (ruledOut.Contains(target))
-                    {
-                        continue;
-                    }
-                    tried++;
-                    if (target.Standable(map) && pawn.CanReach(target, PathEndMode.OnCell, Danger.Deadly))
-                    {
-                        return target;
-                    }
-                    foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(new TargetInfo(target, map)))
-                    {
-                        if (c.InBounds(map) && c.Standable(map) && Touches(c, target, map) && pawn.CanReach(c, PathEndMode.OnCell, Danger.Deadly))
-                        {
-                            return c;
-                        }
-                    }
-                    FloodWater(target, map, ruledOut); // this body is enclosed from here: skip the rest of it
-                }
+                return new IntVec3(dest.X, 0, dest.Z);
             }
             return IntVec3.Invalid;
-        }
-
-        private static void FloodWater(IntVec3 start, Map map, HashSet<IntVec3> into)
-        {
-            var queue = new Queue<IntVec3>();
-            if (into.Add(start))
-            {
-                queue.Enqueue(start);
-            }
-            while (queue.Count > 0 && into.Count < MaxFloodCells)
-            {
-                IntVec3 c = queue.Dequeue();
-                for (int d = 0; d < 4; d++)
-                {
-                    IntVec3 n = c + GenAdj.CardinalDirections[d];
-                    if (n.InBounds(map) && n.GetTerrain(map)?.IsWater == true && into.Add(n))
-                    {
-                        queue.Enqueue(n);
-                    }
-                }
-            }
         }
 
         private void ArriveReleased(Pawn pawn, IntVec3 water)
