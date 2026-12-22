@@ -218,7 +218,7 @@
       <RM_Harrok>0.04</RM_Harrok>
       <!-- LONGSHADE_BEDAZZLE_CONTENT_1 point 8: the four owner-kept animal fills
            (RM_LongShade_Fills.xml). Weights are first values: rare ambusher, common
-           small scavenger/rim-grazer, ash-answerer. -->
+           small scavenger/rim-grazer, armoured grazer. -->
       <RM_Skiralim>0.05</RM_Skiralim>
       <RM_Vrekka>0.4</RM_Vrekka>
       <RM_Sippra>0.5</RM_Sippra>

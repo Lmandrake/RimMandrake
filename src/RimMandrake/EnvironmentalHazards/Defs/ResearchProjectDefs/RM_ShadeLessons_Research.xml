@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SHADE_LESSONS_BUILD_WATCH_THE_HERD_CROSS. Design: design/RimMandrake/shadecraft_lessons_design_2026-10-31.md.
+  Shade gear learned by study. Design: design/RimMandrake/shadecraft_lessons_design_2026-10-31.md.
   Code: Source/RM_ShadeLessons.cs. Sources: Patches/RM_ShadeLessons_Sources.xml.
 
   Two gear projects, always visible: the plain route (owner card 2026-10-03, "plain research always unlocks").
-  Three idea projects, hidden until studied (RM_FoundTechStudy, the Forge spunstone pattern). Each piece needs two
+  Three idea projects: dew off and deep cloth are hidden until studied (RM_FoundTechStudy, the Forge spunstone
+  pattern); portable shade is ordinary research. Each piece needs two
   ideas (card 2026-10-09): parasol = portable shade + deep cloth, tent = portable shade + dew off. Whichever idea of
   a pair finishes second raises that piece's gear project to 75% (RM_ResearchMod_RaiseProject lists both ideas, so
   one idea alone buys nothing). All costs and the 75% are PROVISIONAL (design §2).
@@ -54,7 +55,7 @@
   <ResearchProjectDef>
     <defName>RM_ShadeIdea_PortableShade</defName>
     <label>portable shade</label>
-    <description>Watching animals dash from one patch of shade to the next teaches the plain idea behind it: shade is something you can bring with you. It takes much of the work out of both parasols and shade tents, paired with a second idea.</description>
+    <description>Shade is not a place. It can be carried: a canopy that travels with whoever stands under it. This takes much of the work out of both parasols and shade tents, paired with a second idea.</description>
     <baseCost>100</baseCost>
     <techLevel>Neolithic</techLevel>
     <researchViewX>0.00</researchViewX>
@@ -77,16 +78,6 @@
         <fraction>0.75</fraction>
       </li>
     </researchMods>
-    <modExtensions>
-      <!-- No ThingDef carries this project (crossings reveal it), so it registers itself as found-tech here. -->
-      <li Class="RimMandrake.EnvironmentalHazards.RM_FoundTechProjectExtension">
-        <gateKey>EnvironmentalHazards.ShadeLessons</gateKey>
-        <!-- PROVISIONAL: 12 crossings seen (design §2). -->
-        <knowledgeToReveal>12</knowledgeToReveal>
-        <letterLabel>Portable shade</letterLabel>
-        <letterText>{STUDIER} has watched the animals cross the open sun enough times to see what they are doing: never walking, always running from one shade to the next. Shade is not a place. It can be carried.</letterText>
-      </li>
-    </modExtensions>
   </ResearchProjectDef>
 
   <ResearchProjectDef>

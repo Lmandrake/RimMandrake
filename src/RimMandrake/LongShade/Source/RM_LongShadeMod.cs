@@ -78,9 +78,6 @@ namespace RimMandrake.LongShade
         /// <summary>LONGSHADE_STAMPEDE_ROOF_1: the overheated-herd stampede incident.</summary>
         public static bool stampedeEnabled = true;
 
-        /// <summary>LONGSHADE_BEDAZZLE_MECHANICS_1 smoke calendar, haze act: smoke-haze fronts may arrive (shadows lengthen, sun dims).</summary>
-        public static bool smokeHazeFrontEnabled = true;
-
         /// <summary>LONGSHADE_HARROK_STILT_1): the harrok's ambush from its own shadow.</summary>
         public static bool harrokEnabled = true;
 
@@ -95,7 +92,6 @@ namespace RimMandrake.LongShade
             Scribe_Values.Look(ref tollokTicksEnabled, "tollokTicksEnabled", true);
             Scribe_Values.Look(ref lureAwningEnabled, "lureAwningEnabled", true);
             Scribe_Values.Look(ref stampedeEnabled, "stampedeEnabled", true);
-            Scribe_Values.Look(ref smokeHazeFrontEnabled, "smokeHazeFrontEnabled", true);
             Scribe_Values.Look(ref modEnabled, "modEnabled", true);
             Scribe_Values.Look(ref dewfringeShadeLineGateEnabled, "dewfringeShadeLineGateEnabled", true);
             Scribe_Values.Look(ref crawlerRoadEnabled, "crawlerRoadEnabled", true);
@@ -178,7 +174,7 @@ namespace RimMandrake.LongShade
                   + "The biome def, its native creatures and its native flora are plain "
                   + "content either way. Off: also switches off every scripted mechanic below "
                   + "(the dewfringe rim gate, map-generation extras, middens, tollok ticks, the lure awning, "
-                  + "the harrok ambush and the incidents, the smoke haze among them).");
+                  + "the harrok ambush and the incidents).");
                 list.CheckboxLabeled("Dewfringe confined to the shade line", ref dewfringeShadeLineGateEnabled,
                     "The dewfringe (a new native plant, LONGSHADE_RULED_CONTENT_1 Q6) only ever "
                   + "grows on shade-boundary cells — the rim, not the area — enforced by a small "
@@ -252,15 +248,11 @@ namespace RimMandrake.LongShade
                 list.GapLine();
             }
 
-            if (Group(list, "Incidents: stampede, haze fronts and the clan's return", RimMandrake.Shared.SettingScope.NextPulse, new[] { "stampedeEnabled", "smokeHazeFrontEnabled", "jawaReturnEnabled" }))
+            if (Group(list, "Incidents: stampede and the clan's return", RimMandrake.Shared.SettingScope.NextPulse, new[] { "stampedeEnabled", "jawaReturnEnabled" }))
             {
                 list.CheckboxLabeled("Stampede for your roof", ref stampedeEnabled,
                     "A herd caught out in the heat with every patch full may bolt for the roofed part of your home area "
                   + "and stay until it has cooled. Off: the incident never fires.");
-                list.CheckboxLabeled("Smoke-haze fronts", ref smokeHazeFrontEnabled,
-                    "Fires beyond the horizon send a smoke front: for a few days the sun dims, every shadow "
-                  + "lengthens and the heat bed fades. Off: the incident never fires (the shade-grid effect itself is "
-                  + "toggled in Creature Behaviors).");
                 list.CheckboxLabeled("A clan returns for the dead crawler", ref jawaReturnEnabled,
                     "Once the dead sandcrawler at the end of the Crawler Road has been cleared and looted, a clan of scavengers "
                   + "may walk in and tow the whole hull away, taking the biggest shadow on the map with it. Needs the campaign "

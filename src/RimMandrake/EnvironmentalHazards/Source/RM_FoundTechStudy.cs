@@ -239,14 +239,6 @@ namespace RimMandrake.EnvironmentalHazards
 
         public void Add(ResearchProjectDef project, float amount, Pawn studier, CompProperties_FoundTechStudy props)
         {
-            Add(project, amount, studier, props != null ? props.knowledgeToReveal : 12f, props?.letterLabel, props?.letterText);
-        }
-
-        // The same credit for a project with no studiable thing (a herd
-        // crossing watched, SHADE_LESSONS_BUILD_WATCH_THE_HERD_CROSS): its
-        // threshold and letter come from RM_FoundTechProjectExtension.
-        public void Add(ResearchProjectDef project, float amount, Pawn studier, float knowledgeToReveal, string letterLabel, string letterText)
-        {
             RM_FoundTechRecord r = Find(project, true);
             if (r == null || r.revealed)
             {
@@ -257,9 +249,9 @@ namespace RimMandrake.EnvironmentalHazards
             {
                 r.studiers.Add(studier.LabelShort);
             }
-            if (r.points >= knowledgeToReveal)
+            if (r.points >= (props != null ? props.knowledgeToReveal : 12f))
             {
-                Reveal(project, studier, letterLabel, letterText);
+                Reveal(project, studier, props);
             }
         }
 
@@ -343,9 +335,7 @@ namespace RimMandrake.EnvironmentalHazards
     }
 
     // Projects revealed by found-tech study, with the gate each answers to.
-    // Built once from every ThingDef's comps, plus every ResearchProjectDef
-    // carrying RM_FoundTechProjectExtension (a project with no studiable
-    // thing, e.g. RM_ShadeIdea_PortableShade), since all defs are loaded
+    // Built once from every ThingDef's comps, since all defs are loaded
     // before any game can ask IsHidden.
     public static class RM_FoundTechRegistry
     {
@@ -375,14 +365,6 @@ namespace RimMandrake.EnvironmentalHazards
                     {
                         projects.Add(p.project, p.gateKey);
                     }
-                }
-            }
-            foreach (ResearchProjectDef proj in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
-            {
-                RM_FoundTechProjectExtension ext = proj.GetModExtension<RM_FoundTechProjectExtension>();
-                if (ext != null && !projects.ContainsKey(proj))
-                {
-                    projects.Add(proj, ext.gateKey);
                 }
             }
         }

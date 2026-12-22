@@ -1,35 +1,28 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using RimMandrake.CreatureBehaviors;
 using RimWorld;
 using Verse;
 using Verse.AI;
 
 namespace RimMandrake.EnvironmentalHazards
 {
-    /// <summary>static_call probe for SHADE_LESSONS_BUILD_WATCH_THE_HERD_CROSS criterion A7 (driven by
-    /// EnvironmentalHazards/prove_shade_lessons.py): on Find.CurrentMap, a colonist studies dewfringe and a herd crossing
-    /// is counted. Each method returns ONE line of key=value pairs.
+    /// <summary>static_call probe for the shade lessons (driven by
+    /// EnvironmentalHazards/prove_shade_lessons.py): on Find.CurrentMap, a colonist studies dewfringe. Each method returns ONE line of key=value pairs.
     ///   Toggle("true|false")  sets RM_EnvironmentalHazardsSettings.shadeLessonsEnabled: "TOGGLE was=B now=B"
     ///   Stage("")             resets (Cleanup), then: a studier colonist on an open cell near the map centre, sent to study
-    ///                         the nearest RM_Dewfringe (one is spawned grown when none is within 40 cells); a drafted watcher
-    ///                         colonist, a landing cell 5 cells from it in line of sight, and a wild Hare 6 cells beyond
-    ///                         sent on RM_ShadeDash to that landing cell. Records the colony points of both ideas first.
-    ///                         "STAGED plant=x,z spawnedPlant=B wg=B studier=x,z watcher=x,z landing=x,z hare=x,z dew0=F ps0=F"
+    ///                         the nearest RM_Dewfringe (one is spawned grown when none is within 40 cells).
+    ///                         Records the colony points of the idea first.
+    ///                         "STAGED plant=x,z spawnedPlant=B wg=B studier=x,z dew0=F"
     ///                         (wg = the vanilla study WorkGiver would take the plant unforced)
-    ///   Read("")              "READ dew0=F dew=F ps0=F ps=F lastStudied=N interactions=N hareEvents=N events=N hareAt=B gate=B"
-    ///   Cleanup("")           despawns what Stage spawned and drops the probe's event listener.
+    ///   Read("")              "READ dew0=F dew=F lastStudied=N interactions=N gate=B"
+    ///   Cleanup("")           despawns what Stage spawned.
     /// Nothing here changes the mechanism; it stages the scene and reads it.</summary>
     public static class RM_ShadeLessonsProof
     {
         private static readonly List<Thing> spawned = new List<Thing>();
-        private static Pawn hare;
         private static Thing plant;
-        private static IntVec3 landing = IntVec3.Invalid;
-        private static float dew0, ps0;
-        private static int events, hareEvents;
-        private static bool listening;
+        private static float dew0;
 
         private static string Xz(IntVec3 c) => c.x + "," + c.z;
 
@@ -52,22 +45,15 @@ namespace RimMandrake.EnvironmentalHazards
             return "TOGGLE was=" + was + " now=" + RM_EnvironmentalHazardsSettings.shadeLessonsEnabled;
         }
 
-        private static void OnCrossing(Pawn p, IntVec3 at)
-        {
-            events++;
-            if (p != null && p == hare && at == landing) hareEvents++;
-        }
-
         private static bool Open(IntVec3 c, Map map)
         {
             return c.InBounds(map) && c.Standable(map) && !c.Roofed(map) && c.GetFirstPawn(map) == null && !c.Fogged(map);
         }
 
-        private static Pawn Colonist(IntVec3 at, Map map, bool drafted)
+        private static Pawn Colonist(IntVec3 at, Map map)
         {
             Pawn p = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
             GenSpawn.Spawn(p, at, map);
-            if (drafted && p.drafter != null) p.drafter.Drafted = true;
             spawned.Add(p);
             return p;
         }
@@ -77,9 +63,9 @@ namespace RimMandrake.EnvironmentalHazards
             Cleanup("");
             Map map = Find.CurrentMap;
             if (map == null) return "REFUSED: no current map";
-            ResearchProjectDef dew = Def("RM_ShadeIdea_DewOff"), ps = Def("RM_ShadeIdea_PortableShade");
+            ResearchProjectDef dew = Def("RM_ShadeIdea_DewOff");
             ThingDef dewfringe = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Dewfringe");
-            if (dew == null || ps == null || dewfringe == null) return "REFUSED: shade lesson defs missing";
+            if (dew == null || dewfringe == null) return "REFUSED: shade lesson defs missing";
             if (RM_FoundTechKnowledge.Get() == null) return "REFUSED: no RM_FoundTechKnowledge component";
             IntVec3 centre = map.Center;
             IntVec3 s = CellFinder.RandomClosewalkCellNear(centre, map, 8, c => Open(c, map));
@@ -99,9 +85,8 @@ namespace RimMandrake.EnvironmentalHazards
             }
 
             dew0 = Points("RM_ShadeIdea_DewOff");
-            ps0 = Points("RM_ShadeIdea_PortableShade");
 
-            Pawn studier = Colonist(s, map, false);
+            Pawn studier = Colonist(s, map);
             bool wg = false;
             foreach (WorkGiverDef w in DefDatabase<WorkGiverDef>.AllDefsListForReading)
             {
@@ -111,42 +96,8 @@ namespace RimMandrake.EnvironmentalHazards
                 }
             }
             studier.jobs.StartJob(JobMaker.MakeJob(JobDefOf.StudyInteract, plant), JobCondition.InterruptForced);
-
-            // the crossing: a watcher, a landing cell in its sight, and a wild hare that dashes there
-            IntVec3 w0 = CellFinder.RandomClosewalkCellNear(centre + new IntVec3(18, 0, 0), map, 8, c => Open(c, map));
-            IntVec3 l = IntVec3.Invalid, a = IntVec3.Invalid;
-            foreach (IntVec3 c in GenRadial.RadialCellsAround(w0, 7f, false))
-            {
-                if (c.DistanceTo(w0) < 4f || !Open(c, map) || !GenSight.LineOfSight(w0, c, map, skipFirstCell: true)) continue;
-                IntVec3 dir = c - w0;
-                IntVec3 far = c + new IntVec3(Math.Sign(dir.x) * 6, 0, Math.Sign(dir.z) * 6);
-                IntVec3 from = CellFinder.RandomClosewalkCellNear(far, map, 3, x => Open(x, map) && x.DistanceTo(w0) > 8f);
-                if (Open(from, map) && map.reachability.CanReach(from, c, PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors)))
-                {
-                    l = c;
-                    a = from;
-                    break;
-                }
-            }
-            if (!l.IsValid) return "REFUSED: no landing cell in a watcher's sight";
-            Pawn watcher = Colonist(w0, map, true);
-            landing = l;
-            PawnKindDef hareKind = DefDatabase<PawnKindDef>.GetNamedSilentFail("Hare");
-            if (hareKind == null) return "REFUSED: no Hare pawnkind";
-            hare = PawnGenerator.GeneratePawn(hareKind, null);
-            GenSpawn.Spawn(hare, a, map);
-            spawned.Add(hare);
-            events = 0;
-            hareEvents = 0;
-            if (!listening)
-            {
-                RM_ShadeHop.CrossingLanded += OnCrossing;
-                listening = true;
-            }
-            hare.jobs.StartJob(RM_ShadeHop.MakeDash(a, l, 0), JobCondition.InterruptForced);
             return "STAGED plant=" + Xz(plant.Position) + " spawnedPlant=" + spawnedPlant + " wg=" + wg
-                + " studier=" + Xz(studier.Position) + " watcher=" + Xz(watcher.Position) + " landing=" + Xz(l)
-                + " hare=" + Xz(a) + " dew0=" + dew0.ToString("0.###") + " ps0=" + ps0.ToString("0.###");
+                + " studier=" + Xz(studier.Position) + " dew0=" + dew0.ToString("0.###");
         }
 
         public static string Read(string _)
@@ -154,10 +105,8 @@ namespace RimMandrake.EnvironmentalHazards
             RM_CompFoundTechStudy comp = plant?.TryGetComp<RM_CompFoundTechStudy>();
             int last = comp != null ? comp.lastStudiedTick : -2;
             int inJob = comp != null ? comp.studyInteractions : -1;
-            bool hareAt = hare != null && hare.Spawned && hare.Position == landing;
             return "READ dew0=" + dew0.ToString("0.###") + " dew=" + Points("RM_ShadeIdea_DewOff").ToString("0.###")
-                + " ps0=" + ps0.ToString("0.###") + " ps=" + Points("RM_ShadeIdea_PortableShade").ToString("0.###")
-                + " lastStudied=" + last + " interactions=" + inJob + " hareEvents=" + hareEvents + " events=" + events + " hareAt=" + hareAt
+                + " lastStudied=" + last + " interactions=" + inJob
                 + " gate=" + RM_MechanicGates.Enabled(RM_ShadeLessons.GateKey);
         }
 
@@ -173,14 +122,7 @@ namespace RimMandrake.EnvironmentalHazards
                 }
             }
             spawned.Clear();
-            if (listening)
-            {
-                RM_ShadeHop.CrossingLanded -= OnCrossing;
-                listening = false;
-            }
-            hare = null;
             plant = null;
-            landing = IntVec3.Invalid;
             return "CLEANED n=" + n;
         }
     }

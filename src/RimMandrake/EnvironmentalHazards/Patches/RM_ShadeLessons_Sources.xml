@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SHADE_LESSONS_BUILD_WATCH_THE_HERD_CROSS: one local shade lesson per hot biome (design §4,
+  Shade gear learned by study: one local shade lesson per hot biome (design §4,
   design/RimMandrake/shadecraft_lessons_design_2026-10-31.md). Each source gets a found-tech study comp for its idea.
   The picks are delegated agent taste, each from the thing's own description; any can be swapped.
 
@@ -10,8 +10,7 @@
   parent's list).
 
   RUT_ twin rows: added only where the twin's cast holds no source above (measured from the twins' wildPlants,
-  2026-11-05). the deleted TheScald twin and the deleted RustCathedral twin have no plant cast and get no row; crossings still teach portable
-  shade there. frequencyTicks 15000 and knowledgeToReveal 12 are PROVISIONAL, the Stellock/Spunstone scale.
+  2026-11-05). the deleted TheScald twin and the deleted RustCathedral twin have no plant cast and get no row. frequencyTicks 15000 and knowledgeToReveal 12 are PROVISIONAL, the Stellock/Spunstone scale.
 -->
 <Patch>
 

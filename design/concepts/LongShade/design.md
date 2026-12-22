@@ -94,9 +94,7 @@ stay here exactly as long as it dares.
 **None.** No canopy, no steam, no fog, a sky that is clear and gold for ever, and long sight lines across open
 pavement. Shade is not cover: a hull in a shadow is still a hull. A sandstorm blows through now and then and is
 not on his list of what slows the search either. This is the price of the easiest living on the day side.
-(*0.2.0:* the smoke haze that drifts in from the Pyrelands' fires dims the sun over the whole map; it is the
-natural candidate for one step of cover while it lasts, and that is `Answered on 2026-11-19` 3, not assumed. His card of
-2026-11-17 on the Pyrelands' own smoke weather was *"Next version"*.)
+(The smoke haze is OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).)
 
 ---
 
@@ -208,7 +206,7 @@ Each can happen inside the visit. Each says what is on screen.
 
 *0.2.0 adds:* the road of dead machines across the widest gap, each one stride from the next, and the dead
 sandcrawler at its end with the whole country sheltering in its shadow; the rival Jawa clan that comes back for that hull, to be paid, traded with or argued with;
-the fruit that looks safe; a herd stampeding for the roof; the sky going orange with other people's smoke; and
+the fruit that looks safe; a herd stampeding for the roof; and
 **the swimmer's road**. One young sarlacc comes up out of the deep desert *"following water"*, a wake under the
 soft sand moving rim to rim, and it is heading for the largest ring of dew on the map, which is the one round the
 biggest shadow, which is the ship. *"You have days. You can see the route."* The sources' three answers are all a
@@ -229,8 +227,7 @@ them."*
 - **A false shadow does not check uniforms.** A mirrak takes whatever commits to it.
 - **The ship's own tenants are in the way of both sides.** A fight at the ramp is a fight through a herd. A whale
   in the shade is the largest piece of cover on the field and nobody's.
-- *0.2.0:* a stampede for the roof goes through whatever is between the herd and the shade, a siege camp included;
-  and the haze, when it comes, lets everything cross everywhere at once.
+- *0.2.0:* a stampede for the roof goes through whatever is between the herd and the shade, a siege camp included.
 
 ## Who else attacks; who hates the Empire
 
@@ -415,7 +412,8 @@ see); each line goes back by one move:*
 - The vorrel: the fruit that kills and aims the body at shade, and the prepared dish. (built)
 - The stampede for the roof; the harrok's strike from a strip of shade; tollok ticks caught by resting in
   wild shade and never in shade the crew made. (built)
-- The smoke haze from fires beyond the horizon. (built; its ash act was cut)
+- OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the smoke haze from fires beyond the horizon and its ash act. The tazzok no longer waits for
+  ash: it is an ordinary wild animal of the biome.
 - Dung that feeds plants and seeds young life; plants bound to dung and to hardpan; the dew-fringe bound to the
   shadow's rim. (part built)
 - Leachmoss and venomvine defending a patch. (built)
@@ -425,7 +423,7 @@ see); each line goes back by one move:*
 - The young sarlacc's road. (built at the campaign tier)
 
 **Later (a crew that stays, a colony, or the campaign)**
-- Lessons from study, and the overlay showing how far a person can go and return.
+- Lessons from study (learning shade gear by watching animals is OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`)), and the overlay showing how far a person can go and return.
 - The harbour ladder for a built base; thin buildings farming the dew line; living off the rim.
 - Named wide gaps (*"named at the repaint window, with the owner — not before"*); known routes as something to
   map; settlements, herder camps and tribe holdings as places.
@@ -435,7 +433,7 @@ see); each line goes back by one move:*
   bead water, the dry vaporator stands, shade debt, the skellok carpet, the noon stone, reading and mimicking the
   herds' calls.
 - A hardpan terrain of our own, and the dew condenser as something learned.
-- The sun god's precepts and the two found rites, the Shade Tithe and the Shadow Walk (parked or tabled by him).
+- The sun god's precepts; the two found rites, the Shade Tithe and the Shadow Walk, are OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 - The ship's shade awning, pavement flooring and vorrel galley.
 - Walking with the giant across the world map (the Stillsand's by an earlier boundary).
 
@@ -473,8 +471,7 @@ call** means the Conductor took the obvious answer (`RIMMANDRAKE_ENACT_CONDUCTOR
 can undo any one by name.
 
 2. **[other] Is this the crew's home ground?** Home ground (the design's default). *Delegated call.*
-3. **[cover] Does the smoke haze hide the ship?** No cover in 0.1.0; one step under haze when the haze arrives in
-   0.2.0 (the design's default). *Delegated call.*
+3. **[cover] Does the smoke haze hide the ship?** No longer asked: the haze is off (2026-12-22).
 4. **[hull] Does the ship keep its mast?** Keep the mast as the ship's gift (the design's default). The closest call
    of the 83: the rule says shade gear is parasols and roofs, and a sail on a mast is a parasol on a pole. *Delegated
    call.* His card of 2026-11-22 made the mast part of the 0.1.0 draw (entry 7).

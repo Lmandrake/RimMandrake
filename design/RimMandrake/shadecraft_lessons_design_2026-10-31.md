@@ -1,5 +1,8 @@
 # Shade gear learned by study: the design (2026-10-31)
 
+**Watching animals (section 3, the herd crossing) is OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
+Portable shade is ordinary visible research; studying a biome's plant or hide for the other two ideas stays.**
+
 Item `SHADECRAFT_LESSONS_DESIGN_1`. Build item: `SHADE_LESSONS_BUILD_WATCH_THE_HERD_CROSS`.
 Every question was answered by the owner on the ledger; this page joins those answers and fills in
 what they left to agents. Only section 1 is his. Sections 2 onward are agent decisions.

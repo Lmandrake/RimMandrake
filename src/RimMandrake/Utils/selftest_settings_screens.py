@@ -640,7 +640,7 @@ MODS = {
         "Shipfall Commons (the ship as a refuge)": "Now",
         "Lee-side middens": "Now",
         "Shade extras": "Now",
-        "Incidents: stampede, haze fronts and the clan's return": "NextPulse",
+        "Incidents: stampede and the clan's return": "NextPulse",
     }, ()),
     "SleepingIce": ("RM_SleepingIceMod.cs", "RM_SleepingIce.csproj", {
         "Nightside Ice enabled": "Now",

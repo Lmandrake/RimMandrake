@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Shade gear lessons (SHADE_LESSONS_BUILD_WATCH_THE_HERD_CROSS), offline.
+"""Shade gear lessons (shade gear learned by study), offline.
 
 Design: design/RimMandrake/shadecraft_lessons_design_2026-10-31.md. Code: EnvironmentalHazards
-Source/RM_ShadeLessons.cs, RM_FoundTechStudy.cs; CreatureBehaviors Source/RM_ShadeHop.cs. Defs:
+Source/RM_ShadeLessons.cs, RM_FoundTechStudy.cs. Defs:
 EnvironmentalHazards Defs/ResearchProjectDefs/RM_ShadeLessons_Research.xml, Patches/RM_ShadeLessons_Sources.xml.
 
 What is REAL here:
-  - the two pure functions RM_ShadeLessonMath.RaiseAmount and CrossingPoints are lifted from the C# source and
+  - the pure function RM_ShadeLessonMath.RaiseAmount is lifted from the C# source and
     transliterated to Python (a tiny, strict translator: it refuses any statement shape it does not know), then
     driven through the research model the shipped researchMods describe. Vanilla's side of that model is
     transcribed from decompiled 1.6 (ResearchManager.AddProgress clamps to Cost; FinishProject and game load run
@@ -15,8 +15,8 @@ What is REAL here:
   - the patch is applied (PatchOperationConditional / PatchOperationAdd, the two ops it uses) over the combined
     Defs of every mod composed into mandrake.rm.biomes (Biomes.compose.json), and every source row of the
     design's own biome table is then read back from the patched tree.
-  - the settings, the gate and the crossing watcher are read as source structure (no game here).
-NOT covered: anything needing a live map (a colonist studying, a dash landing). That is the item's quicktest
+  - the settings and the gate are read as source structure (no game here).
+NOT covered: anything needing a live map (a colonist studying). That is the item's quicktest
 criterion, in infrastructure/state/live_proofs/SHADE_LESSONS_BUILD_WATCH_THE_HERD_CROSS.txt.
 """
 from __future__ import annotations
@@ -33,7 +33,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 RM = os.path.join(REPO, "src", "RimMandrake")
 EH = os.path.join(RM, "EnvironmentalHazards")
-CB = os.path.join(RM, "CreatureBehaviors")
 DESIGN = os.path.join(REPO, "design", "RimMandrake", "shadecraft_lessons_design_2026-10-31.md")
 RESEARCH_XML = os.path.join(EH, "Defs", "ResearchProjectDefs", "RM_ShadeLessons_Research.xml")
 GEAR_XML = os.path.join(EH, "Defs", "ThingDefs_Buildings", "RM_ShadeGear.xml")
@@ -42,7 +41,6 @@ LESSONS_CS = os.path.join(EH, "Source", "RM_ShadeLessons.cs")
 FOUNDTECH_CS = os.path.join(EH, "Source", "RM_FoundTechStudy.cs")
 SETTINGS_CS = os.path.join(EH, "Source", "RM_EnvironmentalHazardsMod.cs")
 CSPROJ = os.path.join(EH, "Source", "RM_EnvironmentalHazards.csproj")
-SHADEHOP_CS = os.path.join(CB, "Source", "RM_ShadeHop.cs")
 COMPOSE = os.path.join(RM, "Biomes.compose.json")
 
 GATE = "EnvironmentalHazards.ShadeLessons"
@@ -51,7 +49,6 @@ IDEAS = ("RM_ShadeIdea_DewOff", "RM_ShadeIdea_PortableShade", "RM_ShadeIdea_Deep
 IDEA_WORDS = {"dew off": "RM_ShadeIdea_DewOff", "deep cloth": "RM_ShadeIdea_DeepCloth"}
 FT_CLASS = "RimMandrake.EnvironmentalHazards.CompProperties_FoundTechStudy"
 RAISE_CLASS = "RimMandrake.EnvironmentalHazards.RM_ResearchMod_RaiseProject"
-EXT_CLASS = "RimMandrake.EnvironmentalHazards.RM_FoundTechProjectExtension"
 
 FAILS: list[str] = []
 
@@ -68,7 +65,7 @@ def read(p):
         return f.read()
 
 
-# ── C# → Python, for two pure functions only ─────────────────────────────
+# ── C# → Python, for one pure function only ─────────────────────────────
 
 def cs_method_body(src, name):
     m = re.search(r"public static float %s\(([^)]*)\)\s*\{" % re.escape(name), src)
@@ -231,7 +228,6 @@ def main():
 
     # 2. The discount, from the shipped researchMods and the C# RaiseAmount.
     raise_amount = cs_to_py(*cs_method_body(lessons, "RaiseAmount"), "RaiseAmount")
-    crossing_points = cs_to_py(*cs_method_body(lessons, "CrossingPoints"), "CrossingPoints")
 
     def pair_case(fn, factor, label, chk=check):
         ok = True
@@ -270,7 +266,7 @@ def main():
     check(caught, "the idempotency case catches a credit that adds instead of raising")
 
     # Apply's own guard, as written: every `requires` finished, else return; and no gate check (off keeps the discount)
-    apply_src = lessons[lessons.index("class RM_ResearchMod_RaiseProject"):lessons.index("class RM_ShadeCrossingWatch")]
+    apply_src = lessons[lessons.index("class RM_ResearchMod_RaiseProject"):]
     # the guard's body too: a `continue` there would let one finished idea of a pair raise the project to 75%
     guard = re.compile(r"if \(requires\[i\] == null \|\| !requires\[i\]\.IsFinished\)\s*\{\s*return;\s*\}")
     check(bool(guard.search(apply_src)) and "RM_ShadeLessonMath.RaiseAmount(project.ProgressReal, project.Cost, fraction)" in apply_src,
@@ -279,41 +275,10 @@ def main():
           "the guard check catches a planted continue-for-return (one idea alone must not raise the project)")
     check("MechanicGates" not in apply_src, "the 75% credit is not gated (design §6: off, the discount still works)")
 
-    # 3. Crossings.
-    check(crossing_points(0) == 0, "an unseen crossing adds no point")
-    check(crossing_points(1) == 1, "a seen crossing adds one point")
-    check(crossing_points(2) == 1, "two watchers still add one point")
-    watch = lessons[lessons.index("class RM_ShadeCrossingWatch"):]
-    on = watch[watch.index("public static void OnCrossing"):]
-    loop_end = on.index("float points = RM_ShadeLessonMath.CrossingPoints(watchers);")
-    check(on.count("k.Add(") == 1 and on.index("k.Add(") > loop_end,
-          "OnCrossing credits once, after counting watchers (never once per watcher)")
-    can = watch[watch.index("public static bool CanWatch"):watch.index("public static void OnCrossing")]
-    for need in ("p.Downed", "p.InMentalState", "p.Awake()", "RM_ShadeLessonMath.WatchRadius", "GenSight.LineOfSight("):
-        check(need in can, "a watcher must pass %s" % need)
-    check(re.search(r"WatchRadius\s*=\s*20f", lessons) is not None, "the watch radius is 20 cells (design §3)")
-    check("animal.Faction != null" in on and "RaceProps.Animal" in on, "any wild animal counts, no herdAnimal filter")
-    check("race.herdAnimal" not in on and "herdAnimal" not in on, "no herdAnimal filter")
-    check("RM_ShadeHop.CrossingLanded += OnCrossing" in watch, "EnvironmentalHazards subscribes to the CreatureBehaviors event")
-    hop = read(SHADEHOP_CS)
-    check("public static event Action<Pawn, IntVec3> CrossingLanded;" in hop, "RM_ShadeHop raises a CrossingLanded event")
-    drv = hop[hop.index("class RM_JobDriver_ShadeDash"):hop.index("class RM_DashRing")]
-    check(drv.index("RM_ShadeHop.RaiseCrossingLanded(") > drv.index("yield return sprint;")
-          and "pawn.Position == job.targetB.Cell" in drv,
-          "the dash raises a crossing only after the sprint, and only on the landing cell")
-    check(re.search(r"RimMandrake\.EnvironmentalHazards", hop) is None,
-          "CreatureBehaviors never references EnvironmentalHazards (assembly direction)")
-
-    # 4. Portable shade hides with no ThingDef carrying it.
+    # 3. Portable shade is ordinary research (watching animals was switched off 2026-12-22); the two studied ideas hide.
     ps = [x for x in research.iter("ResearchProjectDef") if x.findtext("defName") == "RM_ShadeIdea_PortableShade"][0]
-    ext = [li for li in ps.findall("modExtensions/li") if li.get("Class") == EXT_CLASS]
-    check(len(ext) == 1 and ext[0].findtext("gateKey") == GATE and float(ext[0].findtext("knowledgeToReveal")) == 12,
-          "RM_ShadeIdea_PortableShade registers itself (gate %s, 12 crossings)" % GATE)
+    check(ps.find("modExtensions") is None, "RM_ShadeIdea_PortableShade is ordinary visible research")
     ft = read(FOUNDTECH_CS)
-    build = ft[ft.index("private static void Build()"):ft.index("class RM_Patch_FoundTechHidden")]
-    check("DefDatabase<ResearchProjectDef>.AllDefsListForReading" in build and "GetModExtension<RM_FoundTechProjectExtension>()" in build
-          and "projects.Add(proj, ext.gateKey)" in build,
-          "RM_FoundTechRegistry also registers projects that carry RM_FoundTechProjectExtension")
     post = ft[ft.index("public static void Postfix"):]
     check("RM_FoundTechRegistry.TryGetGate(__instance" in post and "__result = !RM_FoundTechKnowledge.IsRevealed(__instance)" in post,
           "IsHidden is true for a registered project until revealed")
@@ -372,7 +337,6 @@ def main():
           "off: sources are not studiable and a study adds nothing")
     check("!RM_MechanicGates.Enabled(gateKey) || __instance.IsFinished" in post,
           "off: idea projects are ordinary visible research")
-    check("!RM_MechanicGates.Enabled(RM_ShadeLessons.GateKey)" in on, "off: crossings add nothing")
     for li in patch.iter("li"):
         if li.get("Class") == FT_CLASS:
             if li.findtext("gateKey") != GATE:

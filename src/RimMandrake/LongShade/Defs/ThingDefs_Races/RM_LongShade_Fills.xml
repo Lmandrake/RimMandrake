@@ -9,7 +9,7 @@
   Art: tazzok and skarrok use the ruled "_b" sets; vrekka and sippra their single sets.
   Bodies are vanilla (the free tier cannot carry a cross-mod BodyDef). All stats are first
   values, tuned by looking. Mechanics the roles describe (skarrok's scarp-drop strike,
-  vrekka's corpse-following, sippra's shade-line gate, tazzok's ash-keyed dormancy) are
+  vrekka's corpse-following, sippra's shade-line gate) are
   NOT built here: spec point 8 is defs and art; the mechanics are owed.
 -->
 <Defs>
@@ -368,7 +368,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Tazzok</defName>
     <label>tazzok</label>
-    <description>A low, armoured grazer shingled in overlapping rust-red plates crusted with grains of sand. It lies dormant under the sand for seasons and surfaces only when ash falls, to graze the ash-fertilised flush before the wind unpacks the sand and it is gone again.</description>
+    <description>A low, armoured grazer shingled in overlapping rust-red plates crusted with grains of sand. It lies half buried at the edge of a shadow through the worst of the glare, looking like one more rusted plate in the sand, then digs itself out to graze.</description>
     <statBases>
       <MoveSpeed>2.4</MoveSpeed>
       <MarketValue>85</MarketValue>
