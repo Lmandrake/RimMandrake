@@ -67,8 +67,8 @@ as before."
   `claude_bounded.sh` (the judges, calibrations, the test-queue steward's wake, the fresh reader, judge_beside, whose
   env carries no `CLAUDE_CONFIG_DIR`) runs `claude_routed.sh`, which exports the route's vault the same way, also from a
   bare env; `claude auth` and `--version` read the login. 2026-12-21 on Archmagi [measured]: route lukas (48% left),
-  login system (1% left), 21 such launch lines ran on system from timers. Checks of this name and
-  `every-direct-launcher-routes` in `src/RimMandrake/Utils/selftest_claude_routed.py`.
+  login system (1% left), 21 such launch lines ran on system from timers. `every-direct-launcher-routes`
+  in `src/RimMandrake/Utils/selftest_claude_routed.py` finds a launch line that bypasses it.
 - **the-login-account-gets-no-config-dir.** With the route on the login account, or no route, `dir` prints nothing and
   the launch is the old launch.
 - **a-caller-config-dir-is-kept.** A launch that already has `CLAUDE_CONFIG_DIR` (HanSolo, a test) is never rerouted.

@@ -91,6 +91,24 @@ def t_a_new_process_gets_the_route_account():
           and got.get("RM_CLAUDE_ACCOUNT_ROUTED") == "lukas", (rc, got))
 
 
+def t_a_direct_launch_gets_the_route_account():
+    """claude_routed.sh, run by every launcher that does not go through claude_bounded.sh, from a bare env too."""
+    n = "a-direct-launch-gets-the-route-account"
+    world()
+    AR.write_route("lukas", "test")
+    fake = TMP / "fake_claude_direct"
+    fake.write_text('#!/bin/bash\necho "${CLAUDE_CONFIG_DIR:-}|$*"\n')
+    fake.chmod(0o755)
+    bare = {k: os.environ[k] for k in ("RM_SWITCH_PLAN_DIR", "RM_ACCOUNTS_DIR", "RM_CLAUDE_HOME", "RM_CLAUDE_JSON")}
+    for label, extra, args, want in (
+            ("a bare env runs on lukas's vault", {}, ["-p", "x"], "%s|-p x" % (ACC / "lukas")),
+            ("auth reads the login", {}, ["auth", "status"], "|auth status"),
+            ("a caller's CLAUDE_CONFIG_DIR is kept", {"CLAUDE_CONFIG_DIR": "/own"}, ["-p", "x"], "/own|-p x")):
+        r = subprocess.run([str(HERE / "claude_routed.sh"), *args], capture_output=True, text=True, timeout=60,
+                           env=dict(bare, RM_REAL_CLAUDE=str(fake), **extra))
+        check(n + ": " + label, r.returncode == 0 and r.stdout.strip() == want, (r.returncode, r.stdout, r.stderr))
+
+
 def t_the_login_account_gets_no_config_dir():
     n = "the-login-account-gets-no-config-dir"
     world()
@@ -553,6 +571,7 @@ def bounded(extra):
 
 def main():
     t_a_new_process_gets_the_route_account()
+    t_a_direct_launch_gets_the_route_account()
     t_the_login_account_gets_no_config_dir()
     t_a_caller_config_dir_is_kept()
     t_an_unusable_vault_falls_back_to_the_login()
