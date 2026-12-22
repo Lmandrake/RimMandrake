@@ -9,7 +9,7 @@
     "settlement": "Utinni landing (Rust Cathedral plates)",
     "trader_present": false,
     "kyber": {"Force_KyberCrystal": 6, "RUT_Mindstone": 0},
-    "anomaly": {"RM_BoltShedCuriosity": 0, "RM_CoolantEelCatch": 0},
+    "anomaly": {"RM_CoolantEelCatch": 0},
     "factions": {
       "Mechanoid": {"goodwill": 0, "hostile": false},
       "RUT_Jawa_HuttCartel": {"goodwill": 0, "hostile": false}

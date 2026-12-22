@@ -155,13 +155,6 @@
        the landing applies at most the settings cap, 60). PROVISIONAL. A Sell def with no <things> would match every
        sale, so every Sell def names its things. -->
   <RimMandrake.RustCathedral.Hum.RM_CathedralWitnessDef>
-    <defName>RM_Witness_SellCuriosity</defName>
-    <label>sold a shed curiosity</label>
-    <kind>Sell</kind>
-    <things><li>RM_BoltShedCuriosity</li></things>
-    <weight>4</weight>
-  </RimMandrake.RustCathedral.Hum.RM_CathedralWitnessDef>
-  <RimMandrake.RustCathedral.Hum.RM_CathedralWitnessDef>
     <defName>RM_Witness_SellEelCatch</defName>
     <label>sold a coolant eel</label>
     <kind>Sell</kind>

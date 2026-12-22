@@ -226,7 +226,7 @@ Each can happen inside the visit. Each says what is on screen.
 and every animal and machine standing still until it passes while the crew, who are not held, stand there
 feeling it (see `Answered on 2026-11-19` 6: this is built, he picked it by card on 2026-10-02, and it asks nothing of the
 player); the hull bolts all stopping at once and turning to face a crew member who is selling something of the
-Cathedral's, on another world; a crew member who has listened long enough to read the tones, and writes it down to sell;
+Cathedral's, on another world;
 the worn bit unbolted and hauled to a Junker yard to be haggled over; the hull bolts' cold little marks, and what
 the crew sold while they were watching; what the eels do to the one who eats them.
 
@@ -289,7 +289,7 @@ the crew sold while they were watching; what the eels do to the one who eats the
   a blow can still kill one.
 - **Roach shell,** which sells and which nobody is watching.
 - **A standing with the Free Droid Enclaves** that goes with the ship to every other stop, for better or worse.
-- *0.2.0:* shed bolt curiosities; a written primer on reading the hum; a refurbished bit and the choice it buys;
+- *0.2.0:* a refurbished bit and the choice it buys;
   and **the pattern hull,** this biome's gift on his ship register (an agent's pick of 2026-11-11): hull plate
   cut from dead smartsteel, each section seeded with one ingot of live metal, on which *"dents creep shut,
   cracks close, and a holed section is whole again in a few days."*
@@ -417,7 +417,7 @@ see); each line goes back by one move:*
 *Already here before that answer:*
 - The line-cycle: machinery turning over under the plate, and every animal and machine standing still while the
   crew, who are not held, feel it. (built; in the batch he picked by card on 2026-10-02; `Answered on 2026-11-19` 6)
-- Hum reading and the written primer; the droids' muttered commentary. (built)
+- The droids' muttered commentary. (built)
 - Hull bolts as witnesses: the ledger of what the crew sold or broke in their sight, the cold marks, the uneasy
   hum on return, the revealed dilemma of prying them off, the small comfort of having them. (built)
 - The Worn Bit: taking the bit off, the truce yard and its haggling, the long restoration, and keeping the giant
@@ -428,24 +428,25 @@ see); each line goes back by one move:*
   as he asked on 2026-10-05 (*"more like a little button that flits around on walls and other surfaces"*). One
   job-giver and a draw offset; option A of `RUSTCATHEDRAL_LIVINGBOLT_WALL_FLIT_1`. (unbuilt; delegated call of
   2026-11-19, `Answered on 2026-11-19` 7)
-- Shed curiosities and the charge for picking one up; the coolant in the eater's blood; the shock from the canal;
+- The coolant in the eater's blood; the shock from the canal;
   standing that bleeds while the hum is at its worst; the giant frozen with the mood. (built)
 
 **Later (a crew that stays, a colony, or the campaign)**
 - The hiding mind and its long arc with the crew: stages, regard, offers, the survey, the descent and what is
   revealed. Campaign layer, and gated.
-- The two rites he shaped on 2026-10-02, the Mending Weld (*"restoring an old creation. Very sacred."*) and the
-  Stranger's Overhaul (rites are tabled).
 - The interlock doors: paired factory doors the line-cycle swings, where bracing one seals the other for good.
   Held for a second turn in October and never shown to him.
 - The campaign's price for bringing the Empire here, its going dark, and his ending in which it *"fights the
   Empire and slowly falls"* and *"the ship mourns."*
 - The pass, which the mind *"can also grant... to the player jawas if it chooses."*
-- Gravtech boons; hum-literacy as a trade.
+- Gravtech boons.
 - The rarer wall tiers between dead smartsteel and the deep metal.
 - The enclave seats, shrines and roads as places.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the hum reader trait and
+  its primer book (everyone reads the hum by the bolts and the tone); shed bolt curiosities and the charge for
+  picking one up; the two rites, the Mending Weld and the Stranger's Overhaul.
 - True acid terrain; hunting or raiding guardians; ordinary wildlife or anything green; organic settlement here.
 - Any text that explains the mind, the droids' mercy or the deep response.
 - A heat kind of the Cathedral's own (retired for every biome by the one-sun unification).

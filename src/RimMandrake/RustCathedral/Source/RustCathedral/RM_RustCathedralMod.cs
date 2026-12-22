@@ -167,7 +167,6 @@ namespace RimMandrake.RustCathedral
             Scribe_Values.Look(ref RustCathedralHumSettings.goodwillDrainEnabled, "hum_goodwillDrainEnabled", true);
             Scribe_Values.Look(ref RustCathedralHumSettings.irritationDecayRateMultiplier, "hum_irritationDecayRateMultiplier", 1f);
             Scribe_Values.Look(ref RustCathedralHumSettings.boltDanceEnabled, "hum_boltDanceEnabled", true);
-            Scribe_Values.Look(ref RustCathedralHumSettings.boltShedEnabled, "hum_boltShedEnabled", true);
             Scribe_Values.Look(ref RustCathedralHumSettings.boltWatchedPricingEnabled, "hum_boltWatchedPricingEnabled", true);
             Scribe_Values.Look(ref RustCathedralHumSettings.fishingPricingEnabled, "hum_fishingPricingEnabled", true);
             Scribe_Values.Look(ref RustCathedralHumSettings.drillResponseEnabled, "hum_drillResponseEnabled", true);
@@ -175,8 +174,6 @@ namespace RimMandrake.RustCathedral
             Scribe_Values.Look(ref RustCathedralHumSettings.lineCycleMtbDays, "hum_lineCycleMtbDays", 8f);
             Scribe_Values.Look(ref RustCathedralHumSettings.lineCycleMinSeconds, "hum_lineCycleMinSeconds", 60f);
             Scribe_Values.Look(ref RustCathedralHumSettings.lineCycleMaxSeconds, "hum_lineCycleMaxSeconds", 120f);
-            Scribe_Values.Look(ref RustCathedralHumSettings.humReadingEnabled, "hum_humReadingEnabled", true);
-            Scribe_Values.Look(ref RustCathedralHumSettings.humReaderThresholdDays, "hum_humReaderThresholdDays", 5f);
             Scribe_Values.Look(ref RustCathedralHumSettings.hullBoltsEnabled, "hum_hullBoltsEnabled", true);
             Scribe_Values.Look(ref RustCathedralHumSettings.hullBoltBoardMin, "hum_hullBoltBoardMin", 1);
             Scribe_Values.Look(ref RustCathedralHumSettings.hullBoltBoardMax, "hum_hullBoltBoardMax", 3);

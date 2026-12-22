@@ -22,23 +22,21 @@ namespace RimMandrake.RustCathedral.Hum
 		public static bool goodwillDrainEnabled = true;
 		public static float irritationDecayRateMultiplier = 1f;
 
-		// RUST_CATHEDRAL_MECHANICS_1 §3 (the living bolts). Three separable
-		// mechanics, same pattern as the three above: default = shipped
+		// RUST_CATHEDRAL_MECHANICS_1 §3 (the living bolts). Two separable
+		// mechanics, same pattern as the ones above: default = shipped
 		// behavior, each off degrades gracefully rather than erroring, and
 		// none of them is worldgen-affecting (the bolts' presence on a map is
 		// roster/spawn wiring, which this mod does not own -- turning these
 		// off changes what a bolt DOES, never whether one exists).
 		public static bool boltDanceEnabled = true;
-		public static bool boltShedEnabled = true;
 		public static bool boltWatchedPricingEnabled = true;
 
 		// The bolts are the hum's display organ, so every bolt mechanic also
 		// rides the master hum toggle: with the hum off there is no band to
-		// display and nothing to irritate. These three properties are the
+		// display and nothing to irritate. These two properties are the
 		// only thing the §3 code reads, so that coupling lives in one place.
 		public static bool BoltDisplayActive => humMechanicEnabled && boltDanceEnabled;
 
-		public static bool BoltShedActive => humMechanicEnabled && boltShedEnabled;
 
 		public static bool BoltWatchedPricingActive => humMechanicEnabled && boltWatchedPricingEnabled;
 
@@ -71,15 +69,12 @@ namespace RimMandrake.RustCathedral.Hum
 		// plain vanilla behavior rather than a map where nothing can happen.
 		public static bool DrillResponseActive => drillResponseEnabled;
 
-		// RUSTCATHEDRAL_BASE_FINISH_BUILD_1 part 1 (the line-cycle) and part 2 (hum reading). Live play only.
+		// RUSTCATHEDRAL_BASE_FINISH_BUILD_1 part 1 (the line-cycle). Live play only.
 		// lineCycleMtbDays 8 is the item's "about once per 8 days"; 60..120 s is its own duration range.
-		// humReaderThresholdDays 5 is the item's default; all PROVISIONAL until a live sitting tunes them.
 		public static bool lineCycleEnabled = true;
 		public static float lineCycleMtbDays = 8f;
 		public static float lineCycleMinSeconds = 60f;
 		public static float lineCycleMaxSeconds = 120f;
-		public static bool humReadingEnabled = true;
-		public static float humReaderThresholdDays = 5f;
 
 		// RUSTCATHEDRAL_HULL_BOLTS_BUILD_1: hull bolts. All numbers PROVISIONAL.
 		public static bool hullBoltsEnabled = true;
@@ -107,7 +102,6 @@ namespace RimMandrake.RustCathedral.Hum
 			Scribe_Values.Look(ref goodwillDrainEnabled, "goodwillDrainEnabled", true);
 			Scribe_Values.Look(ref irritationDecayRateMultiplier, "irritationDecayRateMultiplier", 1f);
 			Scribe_Values.Look(ref boltDanceEnabled, "boltDanceEnabled", true);
-			Scribe_Values.Look(ref boltShedEnabled, "boltShedEnabled", true);
 			Scribe_Values.Look(ref boltWatchedPricingEnabled, "boltWatchedPricingEnabled", true);
 			Scribe_Values.Look(ref fishingPricingEnabled, "fishingPricingEnabled", true);
 			Scribe_Values.Look(ref drillResponseEnabled, "drillResponseEnabled", true);
@@ -115,8 +109,6 @@ namespace RimMandrake.RustCathedral.Hum
 			Scribe_Values.Look(ref lineCycleMtbDays, "lineCycleMtbDays", 8f);
 			Scribe_Values.Look(ref lineCycleMinSeconds, "lineCycleMinSeconds", 60f);
 			Scribe_Values.Look(ref lineCycleMaxSeconds, "lineCycleMaxSeconds", 120f);
-			Scribe_Values.Look(ref humReadingEnabled, "humReadingEnabled", true);
-			Scribe_Values.Look(ref humReaderThresholdDays, "humReaderThresholdDays", 5f);
 			Scribe_Values.Look(ref hullBoltsEnabled, "hullBoltsEnabled", true);
 			Scribe_Values.Look(ref hullBoltBoardMin, "hullBoltBoardMin", 1);
 			Scribe_Values.Look(ref hullBoltBoardMax, "hullBoltBoardMax", 3);
@@ -220,14 +212,12 @@ namespace RimMandrake.RustCathedral.Hum
                 list.GapLine();
             }
 
-            if (Group(list, "Living bolts", RimMandrake.Shared.SettingScope.Now, new[] { "boltDanceEnabled", "boltShedEnabled", "boltWatchedPricingEnabled" }))
+            if (Group(list, "Living bolts", RimMandrake.Shared.SettingScope.Now, new[] { "boltDanceEnabled", "boltWatchedPricingEnabled" }))
             {
                 list.CheckboxLabeled("Bolts dance and freeze", ref boltDanceEnabled,
                     "Off: living bolts wander like ordinary small mechanoids and never form figures or stop dead. Nothing else about them changes.");
-                list.CheckboxLabeled("Bolts shed curiosities", ref boltShedEnabled,
-                    "Off: living bolts stop leaving shed curiosities on the ground. Curiosities already dropped are unaffected.");
                 list.CheckboxLabeled("The Cathedral minds what you do to its bolts", ref boltWatchedPricingEnabled,
-                    "Off: taking a shed curiosity or killing a living bolt stops feeding the Cathedral's mood. The hum still runs on everything else.");
+                    "Off: killing a living bolt stops feeding the Cathedral's mood. The hum still runs on everything else.");
                 list.GapLine();
             }
 
@@ -245,16 +235,12 @@ namespace RimMandrake.RustCathedral.Hum
                 list.GapLine();
             }
 
-            if (Group(list, "Under the plate", RimMandrake.Shared.SettingScope.Now, new[] { "lineCycleEnabled", "lineCycleMtbDays", "humReadingEnabled", "humReaderThresholdDays" }))
+            if (Group(list, "Under the plate", RimMandrake.Shared.SettingScope.Now, new[] { "lineCycleEnabled", "lineCycleMtbDays" }))
             {
                 list.CheckboxLabeled("Something turns over under the plate", ref lineCycleEnabled,
                     "Off: the slow roll under the deck plate never comes, and nothing on the plateau stops for it.");
                 list.Label("It comes roughly every " + lineCycleMtbDays.ToString("0.0") + " days");
                 lineCycleMtbDays = list.Slider(lineCycleMtbDays, 1f, 30f);
-                list.CheckboxLabeled("Colonists learn to read the hum", ref humReadingEnabled,
-                    "Off: nobody learns to read the hum by listening and nothing new is shown. Primers already written still teach.");
-                list.Label("Days of listening on calm ground before it comes: " + humReaderThresholdDays.ToString("0.0"));
-                humReaderThresholdDays = list.Slider(humReaderThresholdDays, 0.5f, 30f);
                 list.GapLine();
             }
 

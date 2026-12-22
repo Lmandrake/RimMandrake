@@ -56,13 +56,6 @@ def main():
             "<category>Misc</category>", "<category>ThreatBig</category>", "category is not Misc")
     planted("storyteller can pick it", j("Defs", "IncidentDefs", "RM_LineCycle.xml"),
             "<baseChance>0</baseChance>", "<baseChance>1</baseChance>", "baseChance is not 0")
-    planted("trait rolls at generation", j("Defs", "TraitDefs", "RM_HumReader.xml"),
-            "<commonality>0</commonality>", "<commonality>1</commonality>", "commonality is not 0")
-    planted("trait grows a stat", j("Defs", "TraitDefs", "RM_HumReader.xml"),
-            "</description>", "</description><statOffsets><ShootingAccuracyPawn>1</ShootingAccuracyPawn></statOffsets>",
-            "carries a stat")
-    planted("recipe ungated", j("Defs", "RecipeDefs", "RM_WriteHumPrimer.xml"),
-            "<trait>RM_HumReader</trait>", "<trait>Nimble</trait>", "not gated on RM_HumReader")
     planted("eel tameable", j("Defs", "ThingDefs_Races", "RM_CoolantEel.xml"),
             "<trainability>None</trainability>", "<trainability>Simple</trainability>", "trainability is not None")
     planted("eel loses the backstop", j("Defs", "ThingDefs_Races", "RM_CoolantEel.xml"),
@@ -73,8 +66,6 @@ def main():
     planted("biome sun number", j("Defs", "BiomeDefs", "RM_RustCathedral_Biome.xml"),
             "<modExtensions>", '<modExtensions><li Class="RimMandrake.CreatureBehaviors.RM_SunHeatExtension"><heatKind>overhead</heatKind></li>',
             "per-biome Direct Sun field")
-    planted("bolt loses readout", j("Defs", "ThingDefs_Races", "RM_LivingBolt.xml"),
-            "CompProperties_HumReadout", "CompProperties_Nothing", "hum readout comp")
     planted("strays never run", j("Patches", "RM_CathedralFinish_MapGenPatch.xml"),
             "<li>RM_CathedralStrays</li>", "", "RM_CathedralStrays is not added to MapCommonBase")
     planted("eel step ungated", j("Source", "RustCathedral", "RM_CathedralFinish.cs"),
@@ -85,8 +76,6 @@ def main():
             "if (RM_RustCathedralSettings.strayCount <= 0)", "RM_GenStep_CathedralStrays ignores its toggle")
     planted("line-cycle stops colonists", j("Source", "Hum", "RM_LineCycle.cs"),
             "p.IsColonist || ", "", "exempts colonists")
-    planted("primer gate removed", j("Source", "Hum", "RM_HumReading.cs"),
-            "nameof(Bill.PawnAllowedToStartAnew)", '"Other"', "the primer's trait gate")
     planted("mynock patch inert MayRequire", "WildAnimals_RustCathedral.xml",
             '<Operation Class="PatchOperationFindMod">',
             '<Operation Class="PatchOperationFindMod" MayRequire="mandrake.rsw.swbestiary">', "MayRequire", in_utinni=True)
@@ -95,7 +84,7 @@ def main():
     planted("warscar note dropped", "WildAnimals_Warscar.xml", "(WildAnimals_RustCathedral.xml,", "(elsewhere,",
             "multi-homing note", in_utinni=True)
 
-    print("%d/%d checks passed" % (20 - len(FAILS), 20))
+    print("%d/%d checks passed" % (15 - len(FAILS), 15))
     sys.exit(1 if FAILS else 0)
 
 

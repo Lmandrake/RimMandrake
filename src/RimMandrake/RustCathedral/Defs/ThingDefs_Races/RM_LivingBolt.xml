@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   RUST_CATHEDRAL_MECHANICS_1 §3 — "living bolts as mechanical wildlife".
-  v1 scope per the kit spec's own line: def + dance/freeze + shed + watched
+  v1 scope per the kit spec's own line: def + dance/freeze + watched
   pricing. Deferred there and NOT built here: dance choreography variety
   passes, synchronized multi-bolt figures, fleck/sound garnish per dance.
 
@@ -49,17 +49,8 @@
   mechanoid-tree pawn at all. A dedicated tree is the only way a
   mechanoid-fleshed race gets custom idle behaviour.
 
-  SHED: vanilla CompSpawner (RimWorld/CompSpawner.cs), reused directly, no
-  new comp — verified this pass that it ticks on a Pawn (ThingWithComps.Tick
-  runs comps[i].CompTick and Pawn.Tick calls base.Tick) and that its
-  CompCanBeDormant gate passes, because CompProperties_CanBeDormant defaults
-  startsDormant=false and PostPostMake calls WakeUp().
-
-  INVENTED parameters, all from the kit spec's own "INVENTED parameters"
-  line for §3: shed interval 4-8 days (240000-480000 ticks), curiosity value
-  ~40 (on the item def). The spec's "6-10 bolts per map" is a spawn-density
-  number and belongs to whoever wires the roster — it is not expressible on
-  a ThingDef and is not attempted here.
+  The spec's "6-10 bolts per map" is a spawn-density number and belongs to
+  whoever wires the roster: it is not expressible on a ThingDef.
 
   REGISTER: the <description> is the ban-1-audited prose already ruled in
   design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md §6c,
@@ -270,23 +261,6 @@
            meat, by construction - there is no meat on a mechanoid. -->
       <Steel>2</Steel>
     </butcherProducts>
-    <comps>
-      <!-- Vanilla CompSpawner, reused verbatim per the kit spec ("Reuse:
-           vanilla CompSpawner; no RC comp"). 240000-480000 ticks = 4-8
-           in-game days, the spec's own invented interval. spawnMaxAdjacent
-           stops a long-undisturbed bolt from carpeting its own cell. -->
-      <li Class="CompProperties_Spawner">
-        <thingToSpawn>RM_BoltShedCuriosity</thingToSpawn>
-        <spawnCount>1</spawnCount>
-        <spawnIntervalRange>240000~480000</spawnIntervalRange>
-        <spawnMaxAdjacent>3</spawnMaxAdjacent>
-        <spawnForbidden>false</spawnForbidden>
-        <writeTimeLeftToSpawn>false</writeTimeLeftToSpawn>
-      </li>
-      <!-- RUSTCATHEDRAL_BASE_FINISH_BUILD_1 part 2: a hum reader sees the plain-words band and figure line here
-           (RM_HumReading.ReadoutFor); everyone else sees nothing new. -->
-      <li Class="RimMandrake.RustCathedral.Hum.CompProperties_HumReadout" />
-    </comps>
   </ThingDef>
 
   <PawnKindDef ParentName="BaseMechanoidKind">

@@ -540,7 +540,7 @@ CLUSTER_OVERRIDES = {
     **{d: "trophy/relic/curio" for d in (
         "RM_FossilImpression", "RM_FossilDeepStratum", "RM_FossilSkeleton", "RM_SaltCameo",
         "RM_SweetlineToken", "RM_SeepStone", "RM_ElderSealedRelic", "RM_FungalMantisClaw",
-        "RSW_FungalMantisClaw", "RM_GreatboleGrubSpines", "RM_CrestPlate", "RM_BoltShedCuriosity",
+        "RSW_FungalMantisClaw", "RM_GreatboleGrubSpines", "RM_CrestPlate",
         "RM_WatcherRemains_Piinnok", "RM_WombpodSac", "RM_TarRuinedGoods", "RM_GreatboleSeed")},
     **{d: O for d in (
         "RM_CapturedTetchik", "RM_Shell_Thump", "RSW_Shell_BrainWormEgg", "RSW_Skewer", "RM_CargoFloat",

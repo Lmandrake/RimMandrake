@@ -42,7 +42,7 @@
   </PropertyGroup>
 
   <!-- §3 (living bolts) added one small Harmony patch file for watched
-       pricing and the shed's mod-option gate, so this mod now needs 0Harmony
+       pricing, so this mod now needs 0Harmony
        too. Same HintPath convention as
        src/RimMandrake/RustCathedral/Source/Walls/RimMandrake.RustCathedral.Walls.csproj. -->
   <PropertyGroup Condition="'$(HarmonyDll)' == ''">
@@ -64,7 +64,6 @@
     <Compile Include="RustCathedralHumSettings.cs" />
     <Compile Include="RM_RustCathedralHumProof.cs" />
     <Compile Include="RM_LineCycle.cs" />
-    <Compile Include="RM_HumReading.cs" />
     <Compile Include="RM_HullBolts.cs" />
   </ItemGroup>
 

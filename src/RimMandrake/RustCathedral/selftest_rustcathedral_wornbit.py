@@ -33,7 +33,7 @@ GOOD = {
                          "yardCarries True pirateCarries True campaign False stage AwaitingHead",
     ("ProofYard", ""): "YARD fee 1500 timer 600000 days 10 staged Refurbishing after Failed quest EndedFailed yard gone",
     ("ProofRestoreGate", ""): "GATE all:null order:offered | " + " | ".join("%s:missing x (0/1) order:refused named:True" % p for p in (
-        "RM_RefurbishedDrillHead", "RM_DeadSmartsteel", "ComponentSpacer", "RM_BoltShedCuriosity", "RM_CoolantEelCatch", "PowerfocusChip")),
+        "RM_RefurbishedDrillHead", "RM_DeadSmartsteel", "ComponentSpacer", "ComponentIndustrial", "RM_CoolantEelCatch", "PowerfocusChip")),
     ("ProofBranch", "true"): "BRANCH goodwillDelta 0 droids none faction PlayerColony state Restored colonyMech True controllable False "
                              "gizmos 3 floats 1 draftable True irritationDelta 30 mayDigAfter5d False hostile False",
     ("ProofBranch", "false"): "BRANCH goodwillDelta 0 droids none faction null state Restored colonyMech False controllable False "

@@ -91,15 +91,14 @@ namespace RimMandrake.RustCathedral.Hum
             }
         }
 
-        /// <summary>"enabled": boltWatchedPricingEnabled for the call. A player colonist picks up a shed curiosity
-        /// twice and kills a living bolt. "WATCHED pickup +A | again +B | kill +C".</summary>
+        /// <summary>"enabled": boltWatchedPricingEnabled for the call. A player colonist kills a living bolt.
+        /// "WATCHED kill +A".</summary>
         public static string ProofWatched(string args)
         {
             Map map = Find.CurrentMap;
             // Checked before Bind: a refusal after it would leave a non-Cathedral map bound to the attitude def.
-            ThingDef curio = DefDatabase<ThingDef>.GetNamedSilentFail(RM_WatchedBolts.CuriosityDefName);
             PawnKindDef boltKind = DefDatabase<PawnKindDef>.GetNamedSilentFail(RM_WatchedBolts.LivingBoltDefName);
-            if (curio == null || boltKind == null) return "REFUSED: curiosity or living bolt def missing";
+            if (boltKind == null) return "REFUSED: living bolt def missing";
             RM_MapComponent_BiomeAttitude comp = Bind(map, out string refusal);
             if (comp == null) return refusal;
             bool enabled = (args ?? "true").Trim().ToLowerInvariant() != "false";
@@ -116,23 +115,11 @@ namespace RimMandrake.RustCathedral.Hum
                 made.Add(colonist);
                 comp.ProofBandAt(0f);
                 float i0 = comp.ProofIrritation;
-                Thing item = GenSpawn.Spawn(ThingMaker.MakeThing(curio), at, map);
-                made.Add(item);
-                colonist.carryTracker.TryStartCarry(item);
-                float i1 = comp.ProofIrritation;
-                if (colonist.carryTracker.CarriedThing != null)
-                {
-                    colonist.carryTracker.TryDropCarriedThing(at, ThingPlaceMode.Near, out Thing dropped);
-                    if (dropped != null) { made.Add(dropped); colonist.carryTracker.TryStartCarry(dropped); }
-                }
-                float i2 = comp.ProofIrritation;
                 Pawn bolt = (Pawn)GenSpawn.Spawn(PawnGenerator.GeneratePawn(boltKind), CellFinder.RandomClosewalkCellNear(at, map, 4), map);
                 made.Add(bolt);
                 bolt.Kill(new DamageInfo(DamageDefOf.Cut, 9999f, 0f, -1f, colonist));
-                float i3 = comp.ProofIrritation;
-                return "WATCHED pickup +" + (i1 - i0).ToString("0.0", CultureInfo.InvariantCulture)
-                    + " | again +" + (i2 - i1).ToString("0.0", CultureInfo.InvariantCulture)
-                    + " | kill +" + (i3 - i2).ToString("0.0", CultureInfo.InvariantCulture);
+                float i1 = comp.ProofIrritation;
+                return "WATCHED kill +" + (i1 - i0).ToString("0.0", CultureInfo.InvariantCulture);
             }
             finally
             {
@@ -141,7 +128,6 @@ namespace RimMandrake.RustCathedral.Hum
                 foreach (Thing t in made)
                 {
                     if (t is Pawn p && p.Corpse != null && !p.Corpse.Destroyed) p.Corpse.Destroy();
-                    if (t is Pawn cp && cp.carryTracker?.CarriedThing != null) cp.carryTracker.DestroyCarriedThing();
                     if (!t.Destroyed && t.Spawned) t.Destroy();
                 }
                 if (map.Biome?.defName != DefDatabase<RM_BiomeAttitudeDef>.GetNamed(AttitudeDefName).targetBiome) comp.ProofReset();

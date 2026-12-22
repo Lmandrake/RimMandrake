@@ -12,7 +12,7 @@
       <RM_RefurbishedDrillHead>1</RM_RefurbishedDrillHead>
       <RM_DeadSmartsteel>12</RM_DeadSmartsteel>
       <ComponentSpacer>6</ComponentSpacer>
-      <RM_BoltShedCuriosity>3</RM_BoltShedCuriosity>
+      <ComponentIndustrial>3</ComponentIndustrial>
       <RM_CoolantEelCatch>2</RM_CoolantEelCatch>
       <PowerfocusChip>1</PowerfocusChip>
     </ingredients>

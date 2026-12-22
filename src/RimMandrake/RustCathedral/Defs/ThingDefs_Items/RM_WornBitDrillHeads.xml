@@ -4,7 +4,7 @@
   (35 kg of capacity), a pack animal, a vehicle or the gravship can. A pod carries 150, so no pod lifts it, and the
   yard offers pods no way in. Untradeable and unspoiling: losing one is the player's act, never the weather's.
   ART: the texPath is the mod's stand-in until art install lands RM_WornDrillHead / RM_RefurbishedDrillHead
-  (infrastructure/artpipe/art_lists/rustcathedral_turn1_2026-10-02.csv), the same stand-in RM_BoltShedCuriosity uses.
+  (infrastructure/artpipe/art_lists/rustcathedral_turn1_2026-10-02.csv).
 -->
 <Defs>
   <ThingDef ParentName="ResourceBase" Name="RM_DrillHeadBase" Abstract="True">

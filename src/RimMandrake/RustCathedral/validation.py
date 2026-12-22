@@ -4,7 +4,7 @@ First north-star script (RUST_CATHEDRAL_FIRST_SCRIPT_1). Walk: design/validation
 (`## must be true`, agent-owned, not hashed). Process: design/RimMandrake/debug_process.md section 2.
 
 The mod: a mechanoid-garrisoned plateau biome (RM_RustCathedral) that absorbed two former kits, the Hum
-(attitude value voiced as hum layers, living bolts, bolt-shed curiosities, coolant-eel fishing consequences, the
+(attitude value voiced as hum layers, living bolts, coolant-eel fishing consequences, the
 deep-drill response) and the Walls (deck plate, dead smartsteel, sacred wall, live pattern metal), plus the
 cathedral roaches. Fold-aware: when folded into mandrake.rm.biomes the mod is active under the composed name
 'RimMandrake: Baroque Biomes'; every read here is by def name / Harmony id / settings type, never by mod name.
@@ -20,7 +20,7 @@ CHAINS
   harmony_gates       the Walls deep-scan gate and the Hum watched-bolt / fishing / infestation hooks are installed.
   roach_gate          the roach think tree carries the cleaning toggle node ahead of the eat-cleanable node.
   worn_bit            RUSTCATHEDRAL_WORN_BIT_ARC_1: each criterion a case, read through RM_WornBitProof on the current map.
-  map_mechanics       bolt dance and freeze, curiosity pricing, eel fishing consequence, drill response, wall tiers
+  map_mechanics       bolt dance and freeze, eel fishing consequence, drill response, wall tiers
                       at mapgen: UNMEASURED, each says what it needs (a generated RM_RustCathedral map, game time).
 
 STATIC: `python3 validation.py` -> `STATIC: PASS (0 findings)`; needs no game.
@@ -47,10 +47,8 @@ _FIELD = re.compile(r"public\s+static\s+(bool|int|float|string)\s+(\w+)\s*=(?!>)
 HARMONY = (
     ("CompDeepScanner", "ChooseLumpThingDef", "mandrake.rut.rustcathedralwalls", "live pattern metal only from the cathedral's deep scans"),
     ("Pawn", "Kill", "mandrake.rut.rustcathedralhum", "killing a living bolt irritates the hum"),
-    ("CompSpawner", "TryDoSpawn", "mandrake.rut.rustcathedralhum", "bolt shed curiosity gated by its toggle"),
     ("WaterBodyTracker", "Notify_Fished", "mandrake.rut.rustcathedralhum", "coolant eel catch consequences"),
     ("IncidentWorker_DeepDrillInfestation", "CanFireNowSub", "mandrake.rut.rustcathedralhum", "vanilla infestation replaced by the cathedral response"),
-    ("Bill", "PawnAllowedToStartAnew", "mandrake.rut.rustcathedralhum", "only a hum reader writes a hum primer"),
     ("Corpse", "ButcherProducts", "mandrake.rut.rustcathedralhum", "butchering a living coolant eel counts as a catch"),
 )
 
@@ -306,10 +304,9 @@ def borehulk_problems(mod_root=None, src_root=None, vanilla_data=None):
 
 # ---- the base finish (RUSTCATHEDRAL_BASE_FINISH_BUILD_1), L0 half of its criteria -------------------------------
 BASEFINISH_DEFS = (("IncidentDef", "RM_LineCycle"), ("SoundDef", "RM_LineCycleRoll"), ("JobDef", "RM_Job_LineCycleStill"),
-                   ("ThoughtDef", "RM_FeltTheGroundTurn"), ("TraitDef", "RM_HumReader"), ("ThingDef", "RM_HumPrimer"),
+                   ("ThoughtDef", "RM_FeltTheGroundTurn"),
                    ("ThingDef", "RM_CoolantEel"), ("PawnKindDef", "RM_CoolantEel"), ("GenStepDef", "RM_CathedralStrays"),
-                   ("GenStepDef", "RM_CoolantEelSpawn"), ("RecipeDef", "RM_WriteHumPrimer"),
-                   ("ThinkTreeDef", "RM_ThinkTree_CoolantEel"))
+                   ("GenStepDef", "RM_CoolantEelSpawn"), ("ThinkTreeDef", "RM_ThinkTree_CoolantEel"))
 UTINNI_PATCHES = os.path.join(SRC_ROOT, "RimUtinni", "UtinniPatches", "Patches")
 BESTIARY_NAME = "RimMandrake: SW \u2014 Bestiary"
 
@@ -337,9 +334,9 @@ def _class_body(srcs, cls):
 
 
 def basefinish_problems(mod_root=None, utinni_patches=None):
-    """(problems, unmeasured). Static reads of the base-finish build: the twelve defs, the line-cycle's gates, the
-    trait with no stat, the primer and its trait-gated recipe, the canal-locked eel and its placement, the sun kind,
-    the strays' gate, the readout comp on the bolts, and the campaign mynock patch's guard. Arguments exist so the
+    """(problems, unmeasured). Static reads of the base-finish build: the defs, the line-cycle's gates, the
+    canal-locked eel and its placement, the sun kind,
+    the strays' gate, and the campaign mynock patch's guard. Arguments exist so the
     selftest can plant breaks in a temp copy."""
     mod_root = mod_root or HERE
     utinni_patches = utinni_patches or UTINNI_PATCHES
@@ -360,23 +357,6 @@ def basefinish_problems(mod_root=None, utinni_patches=None):
             bad.append("basefinish: RM_LineCycle baseChance is not 0 (the storyteller would fire it besides the MTB roll)")
         if not (inc.findtext("workerClass") or "").endswith("RM_IncidentWorker_LineCycle"):
             bad.append("basefinish: RM_LineCycle does not use RM_IncidentWorker_LineCycle")
-    trait = defs.get(("TraitDef", "RM_HumReader"))
-    if trait is not None:
-        if (trait.findtext("commonality") or "").strip() not in ("0", "0.0"):
-            bad.append("basefinish: RM_HumReader commonality is not 0 (it would roll at pawn generation)")
-        if trait.find(".//statOffsets") is not None or trait.find(".//statFactors") is not None:
-            bad.append("basefinish: RM_HumReader carries a stat (the item: no stat buff anywhere)")
-    primer = defs.get(("ThingDef", "RM_HumPrimer"))
-    if primer is not None and not any((li.get("Class") or "").endswith("BookOutcomeProperties_HumPrimer")
-                                      for li in primer.iter("li")):
-        bad.append("basefinish: RM_HumPrimer has no BookOutcomeProperties_HumPrimer doer (reading it teaches nothing)")
-    rec = defs.get(("RecipeDef", "RM_WriteHumPrimer"))
-    if rec is not None:
-        ext = [li for li in rec.findall("modExtensions/li") if (li.get("Class") or "").endswith("RM_RecipeRequiresTraitExtension")]
-        if not ext or ext[0].findtext("trait") != "RM_HumReader":
-            bad.append("basefinish: RM_WriteHumPrimer is not gated on RM_HumReader")
-        if rec.find("products/RM_HumPrimer") is None:
-            bad.append("basefinish: RM_WriteHumPrimer does not make RM_HumPrimer")
     eel = defs.get(("ThingDef", "RM_CoolantEel"))
     if eel is not None:
         race = eel.find("race")
@@ -413,9 +393,6 @@ def basefinish_problems(mod_root=None, utinni_patches=None):
                                         "overheadAboveElevationDegrees", "minElevationDegrees", "maxElevationDegrees")]
         if sun:
             bad.append("basefinish: %s carries a per-biome Direct Sun field %s (the sun is the planet's)" % (BIOME, sun))
-    bolt = defs.get(("ThingDef", "RM_LivingBolt"))
-    if bolt is not None and not any((li.get("Class") or "").endswith("CompProperties_HumReadout") for li in bolt.findall("comps/li")):
-        bad.append("basefinish: the living bolt lost the hum readout comp (a hum reader sees nothing)")
     patched = set()
     for f in _xml_files(os.path.join(mod_root, "Patches")):
         for op in ET.parse(f).getroot():
@@ -429,7 +406,6 @@ def basefinish_problems(mod_root=None, utinni_patches=None):
         "RM_GenStep_CoolantEels": ("coolantEelsEnabled", "CathedralBiomeDefName"),
         "RM_GenStep_CathedralStrays": ("straysEnabled", "CathedralBiomeDefName"),
         "RM_IncidentWorker_LineCycle": ("lineCycleEnabled", "TargetBiomeDefName"),
-        "RM_GameComponent_HumExposure": ("humReadingEnabled", "CathedralBiomeDefName"),
     }
     for cls, (toggle, gate) in gates.items():
         body = _class_body(srcs, cls)
@@ -438,14 +414,13 @@ def basefinish_problems(mod_root=None, utinni_patches=None):
             continue
         if toggle not in body:
             bad.append("basefinish: %s ignores its toggle %s" % (cls, toggle))
-        if not re.search(r"defName\s*!=\s*(RM_HumReading\.)?%s" % gate, body):
+        if not re.search(r"defName\s*!=\s*%s" % gate, body):
             bad.append("basefinish: %s no longer self-gates to %s" % (cls, BIOME))
     stops = _class_body(srcs, "RM_MapComponent_LineCycle")
     if stops and ("IsColonist" not in stops or "IsMechanoid" not in stops):
         bad.append("basefinish: the line-cycle no longer exempts colonists and hostile mechanoids")
     allsrc = "\n".join(srcs.values())
-    for needle, why in (("nameof(Bill.PawnAllowedToStartAnew)", "the primer's trait gate"),
-                        ("nameof(Corpse.ButcherProducts)", "the butchered-eel catch"),
+    for needle, why in (("nameof(Corpse.ButcherProducts)", "the butchered-eel catch"),
                         ("SetLineCycleDrop", "the hum's one-band drop")):
         if needle not in allsrc:
             bad.append("basefinish: %s is gone (%s)" % (needle, why))
@@ -525,7 +500,7 @@ def hullbolts_problems(mod_root=None):
         if not any((li.get("Class") or "").endswith("CompProperties_HullBound") for li in hb.findall("comps/li")):
             bad.append("hullbolts: RM_HullBolt lost CompProperties_HullBound (nothing keeps it on the hull)")
         if any((li.get("Class") or "") == "CompProperties_Spawner" for li in hb.findall("comps/li")):
-            bad.append("hullbolts: RM_HullBolt sheds curiosities (it would litter the ship)")
+            bad.append("hullbolts: RM_HullBolt spawns things (it would litter the ship)")
     tree = defs.get(("ThinkTreeDef", "RM_ThinkTree_HullBolt"))
     if tree is not None:
         classes = [n.get("Class", "") for n in tree.iter() if n.get("Class")]
@@ -557,8 +532,7 @@ def hullbolts_problems(mod_root=None):
                         ("RM_WitnessKind.Butcher", "hearing a bolt broken down"),
                         ("RM_WitnessKind.DestroyHullBolt", "hearing a hull bolt destroyed"),
                         ("RM_HullBolts.ShipEdgeAnchor", "the plateau bolts drifting to the ship's edge"),
-                        ("AddIrritation(m, applied)", "the ledger applied on landing"),
-                        ("ArrivedUneasy", "the hum reader's arrival line")):
+                        ("AddIrritation(m, applied)", "the ledger applied on landing")):
         if needle not in allsrc:
             bad.append("hullbolts: %s is gone (%s)" % (needle, why))
     if not re.search(r"void Witness\([^)]*\)\s*\{[^}]*hullBoltWitnessEnabled", allsrc):
@@ -606,7 +580,7 @@ WORNBIT_DEFS = (("ThingDef", "RM_WornDrillHead"), ("ThingDef", "RM_RefurbishedDr
                 ("QuestScriptDef", "RM_WornBitRefurbishment"), ("WorldObjectDef", "RM_RefurbishYard"),
                 ("RimMandrake.RustCathedral.RM_BorehulkRestorationDef", "RM_BorehulkRestoration"),
                 ("HistoryEventDef", "RM_WornBitChoiceMade"))
-WORNBIT_PARTS = ("RM_RefurbishedDrillHead", "RM_DeadSmartsteel", "ComponentSpacer", "RM_BoltShedCuriosity",
+WORNBIT_PARTS = ("RM_RefurbishedDrillHead", "RM_DeadSmartsteel", "ComponentSpacer", "ComponentIndustrial",
                  "RM_CoolantEelCatch", "PowerfocusChip")
 WORNBIT_TOGGLES = ("wornBitEnabled", "wornBitMaintenanceEnabled", "wornBitPoliticsEnabled", "wornBitLandingBandEnabled",
                    "wornBitFavoursEnabled", "wornBitFreeBoreEnabled")
@@ -644,7 +618,7 @@ def wornbit_problems(mod_root=None, rut_patch=None, rites_hook=None):
         rows = {c.tag: c.text for c in (rest.find("ingredients") if rest.find("ingredients") is not None else [])}
         if set(rows) != set(WORNBIT_PARTS):
             bad.append("worn bit: restoration parts %s differ from the item's %s" % (sorted(rows), sorted(WORNBIT_PARTS)))
-        for k, v in (("RM_DeadSmartsteel", "12"), ("ComponentSpacer", "6"), ("RM_BoltShedCuriosity", "3"), ("RM_CoolantEelCatch", "2")):
+        for k, v in (("RM_DeadSmartsteel", "12"), ("ComponentSpacer", "6"), ("ComponentIndustrial", "3"), ("RM_CoolantEelCatch", "2")):
             if rows.get(k) != v:
                 bad.append("worn bit: restoration wants %s of %s, the item says %s" % (rows.get(k), k, v))
     hulk = defs.get(("ThingDef", "RM_Borehulk"))
@@ -1217,10 +1191,10 @@ def _build_suite():
             if _live(t):
                 if not text.startswith("WATCHED"):
                     _unmeasured(t, "ProofWatched gave no answer: %r" % text[:160]); raise RowDone
-                if not ("pickup +3.0" in text and "again +0.0" in text and "kill +15.0" in text):
-                    raise ExpectationFailed("pickup +3 once, kill +15 expected (RM_WatchedBolts): %s" % text)
+                if "kill +15.0" not in text:
+                    raise ExpectationFailed("kill +15 expected (RM_WatchedBolts): %s" % text)
             off = _hum(t, "ProofWatched", "false")
-            if _live(t) and not ("pickup +0.0" in off and "kill +0.0" in off):
+            if _live(t) and "kill +0.0" not in off:
                 raise ExpectationFailed("boltWatchedPricingEnabled off still raised irritation: %s" % off)
         with t.component("hum_value_ladder_and_hysteresis", beyond_toggle=True):
             text = _hum(t, "ProofLadder", None)

@@ -56,7 +56,7 @@ BASE = {
     "polls": 60, "tick_step": 15000, "start_tick": 0,
     "state": {"mapBiome": "RM_RustCathedral", "tile": 678, "settlement": "Utinni landing", "trader_present": False,
               "kyber": {"Force_KyberCrystal": 6, "RUT_Mindstone": 0},
-              "anomaly": {"RM_BoltShedCuriosity": 0, "RM_CoolantEelCatch": 0},
+              "anomaly": {"RM_CoolantEelCatch": 0},
               "factions": {"Mechanoid": {"goodwill": 0, "hostile": False},
                            "RUT_Jawa_HuttCartel": {"goodwill": 0, "hostile": False}}},
     "changes": {},

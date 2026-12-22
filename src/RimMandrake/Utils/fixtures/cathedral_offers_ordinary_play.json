@@ -1,5 +1,5 @@
 {
-  "about": "CATHEDRAL_MISSION_BOON_OFFERS_1 ordinary play: a clan parked on Rust Cathedral ground from campaign start, quarter-day polls (75 days). Mines clean and sells nothing for weeks (one bolt-shed curiosity to a passing trader); answers most requests it gets, ignores two and loses one; once vouched for, sells two kyber crystals to a trader, and two more four days later; then an Imperial pursuit ends on Cathedral ground (the synthetic pursuit hook, with the go-dark threshold lowered so one pursuit is enough).",
+  "about": "CATHEDRAL_MISSION_BOON_OFFERS_1 ordinary play: a clan parked on Rust Cathedral ground from campaign start, quarter-day polls (75 days). Mines clean and sells nothing for weeks (one coolant eel to a passing trader); answers most requests it gets, ignores two and loses one; once vouched for, sells two kyber crystals to a trader, and two more four days later; then an Imperial pursuit ends on Cathedral ground (the synthetic pursuit hook, with the go-dark threshold lowered so one pursuit is enough).",
   "polls": 300,
   "tick_step": 15000,
   "start_tick": 0,
@@ -17,8 +17,7 @@
       "RUT_Mindstone": 0
     },
     "anomaly": {
-      "RM_BoltShedCuriosity": 3,
-      "RM_CoolantEelCatch": 0
+      "RM_CoolantEelCatch": 3
     },
     "factions": {
       "Mechanoid": {
@@ -34,7 +33,7 @@
   "changes": {
     "30": {
       "anomaly": {
-        "RM_BoltShedCuriosity": 2
+        "RM_CoolantEelCatch": 2
       },
       "trader_present": true
     },

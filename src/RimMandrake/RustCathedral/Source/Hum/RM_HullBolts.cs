@@ -21,8 +21,8 @@ namespace RimMandrake.RustCathedral.Hum
 	// Cathedral ground starts the hum with min(ledger, cap) irritation and clears the ledger.
 	//
 	// Realisation / reveal / dilemma: after N days aboard a hull bolt's cells carry a cold-blue mark and its
-	// inspect pane says "The hull is cold under it."; M days later the next tell a hum reader sees sends the
-	// dilemma letter, after which a colonist can pry a hull bolt off (curiosity + large irritation).
+	// inspect pane says "The hull is cold under it."; M days later the next tell with a colonist of yours on the
+	// same map sends the dilemma letter, after which a colonist can pry a hull bolt off (its scrap steel + large irritation).
 	//
 	// Free tier only. Campaign owed (item): Ishko voicing the reveal, Regard posting. OnWitnessed is the hook.
 	// All numbers PROVISIONAL (RustCathedralHumSettings, hull-bolt block).
@@ -60,7 +60,7 @@ namespace RimMandrake.RustCathedral.Hum
 	{
 		public const string HullBoltDefName = "RM_HullBolt";
 		public const string LivingBoltDefName = "RM_LivingBolt";
-		public const string CuriosityDefName = "RM_BoltShedCuriosity";
+		public const string CathedralBiomeDefName = "RM_RustCathedral";
 		public const float BoardRadius = 4f;
 
 		/// <summary>Campaign hook: (witness def name, weight) as each act is heard. The free tier only logs.</summary>
@@ -80,7 +80,7 @@ namespace RimMandrake.RustCathedral.Hum
 
 		public static bool IsAnyBolt(ThingDef d) => d != null && (d.defName == HullBoltDefName || d.defName == LivingBoltDefName);
 
-		public static bool IsCathedral(Map map) => map?.Biome != null && map.Biome.defName == RM_HumReading.CathedralBiomeDefName;
+		public static bool IsCathedral(Map map) => map?.Biome != null && map.Biome.defName == CathedralBiomeDefName;
 
 		public static Building_GravEngine EngineOn(Map map)
 		{
@@ -378,7 +378,7 @@ namespace RimMandrake.RustCathedral.Hum
 			{
 				return;
 			}
-			bool readerSaw = false;
+			bool colonistSaw = false;
 			foreach (Map m in Find.Maps)
 			{
 				List<Pawn> bolts = HullBoltsOn(m);
@@ -401,9 +401,9 @@ namespace RimMandrake.RustCathedral.Hum
 					b.jobs.ClearQueuedJobs();
 					b.jobs.StartJob(job, JobCondition.InterruptForced);
 				}
-				readerSaw |= RM_HumReading.AnyReaderOn(m);
+				colonistSaw |= m.mapPawns.FreeColonistsSpawnedCount > 0;
 			}
-			RM_GameComponent_HullBoltWitness.Get()?.Notify_Tell(readerSaw);
+			RM_GameComponent_HullBoltWitness.Get()?.Notify_Tell(colonistSaw);
 		}
 
 		// ---- part 5: prying ----
@@ -418,11 +418,13 @@ namespace RimMandrake.RustCathedral.Hum
 			}
 			Map map = bolt.MapHeld;
 			IntVec3 at = bolt.PositionHeld;
-			ThingDef cur = DefDatabase<ThingDef>.GetNamedSilentFail(CuriosityDefName);
+			List<ThingDefCountClass> scrap = bolt.def.butcherProducts;
 			bolt.Destroy(DestroyMode.Vanish);
-			if (cur != null && map != null)
+			for (int i = 0; scrap != null && map != null && i < scrap.Count; i++)
 			{
-				GenPlace.TryPlaceThing(ThingMaker.MakeThing(cur), at, map, ThingPlaceMode.Near);
+				Thing piece = ThingMaker.MakeThing(scrap[i].thingDef);
+				piece.stackCount = scrap[i].count;
+				GenPlace.TryPlaceThing(piece, at, map, ThingPlaceMode.Near);
 			}
 			// Recorded even if it was the last one: the ledger is the Cathedral's memory, not the bolts'.
 			if (Active && RustCathedralHumSettings.hullBoltWitnessEnabled)
@@ -459,7 +461,6 @@ namespace RimMandrake.RustCathedral.Hum
 	public class RM_CompHullBound : ThingComp
 	{
 		public int boardedTick = -1;
-		public string lastFigure;
 		public readonly List<IntVec3> recentCells = new List<IntVec3>();
 		private const int RecentMax = 8;
 
@@ -482,7 +483,6 @@ namespace RimMandrake.RustCathedral.Hum
 		{
 			base.PostExposeData();
 			Scribe_Values.Look(ref boardedTick, "boardedTick", -1);
-			Scribe_Values.Look(ref lastFigure, "lastFigure");
 		}
 
 		public override void CompTickRare()
@@ -531,10 +531,6 @@ namespace RimMandrake.RustCathedral.Hum
 			{
 				lines.Add("The hull is cold under it.");
 			}
-			if (!lastFigure.NullOrEmpty() && RustCathedralHumSettings.humMechanicEnabled && RM_HumReading.AnyReaderOn(parent.MapHeld))
-			{
-				lines.Add("Its figure: " + lastFigure + ".");
-			}
 			return lines.Count == 0 ? null : string.Join("\n", lines);
 		}
 	}
@@ -547,7 +543,6 @@ namespace RimMandrake.RustCathedral.Hum
 		public float radius = 3f;
 		public int steps = 5;
 
-		private static readonly string[] FigureNames = { "a slow loop", "a lobed figure, petal by petal", "a straight line paced out and back" };
 
 		public override ThinkNode DeepCopy(bool resolve = true)
 		{
@@ -592,11 +587,6 @@ namespace RimMandrake.RustCathedral.Hum
 			if (cells.Count == 0)
 			{
 				return null;
-			}
-			RM_CompHullBound comp = pawn.TryGetComp<RM_CompHullBound>();
-			if (comp != null)
-			{
-				comp.lastFigure = FigureNames[shape];
 			}
 			for (int i = 1; i < cells.Count; i++)
 			{
@@ -662,7 +652,7 @@ namespace RimMandrake.RustCathedral.Hum
 		}
 	}
 
-	/// <summary>Pry a hull bolt off: walk to it, work at it, it comes away as a shed curiosity.</summary>
+	/// <summary>Pry a hull bolt off: walk to it, work at it, it comes away as its scrap steel.</summary>
 	public class JobDriver_PryHullBolt : JobDriver
 	{
 		public const int WorkTicks = 300;
@@ -756,8 +746,6 @@ namespace RimMandrake.RustCathedral.Hum
 		public int markSinceTick = -1;
 		public bool revealSent;
 		public int choice; // 0 none, 1 remove, 2 leave
-		public int lastArrivalTick = -999999;
-		public int lastArrivalMapId = -1;
 		private List<int> appliedMaps = new List<int>();
 
 		public RM_GameComponent_HullBoltWitness(Game game)
@@ -775,8 +763,6 @@ namespace RimMandrake.RustCathedral.Hum
 			Scribe_Values.Look(ref markSinceTick, "markSinceTick", -1);
 			Scribe_Values.Look(ref revealSent, "revealSent", false);
 			Scribe_Values.Look(ref choice, "choice", 0);
-			Scribe_Values.Look(ref lastArrivalTick, "lastArrivalTick", -999999);
-			Scribe_Values.Look(ref lastArrivalMapId, "lastArrivalMapId", -1);
 			Scribe_Collections.Look(ref appliedMaps, "appliedMaps", LookMode.Value);
 			if (Scribe.mode == LoadSaveMode.PostLoadInit)
 			{
@@ -806,9 +792,9 @@ namespace RimMandrake.RustCathedral.Hum
 			}
 		}
 
-		public void Notify_Tell(bool readerSaw)
+		public void Notify_Tell(bool colonistSaw)
 		{
-			if (revealSent || !readerSaw || markSinceTick < 0 || !RM_HullBolts.Active)
+			if (revealSent || !colonistSaw || markSinceTick < 0 || !RM_HullBolts.Active)
 			{
 				return;
 			}
@@ -869,11 +855,11 @@ namespace RimMandrake.RustCathedral.Hum
 					continue;
 				}
 				appliedMaps.Add(m.uniqueID);
-				ApplyArrival(m, now);
+				ApplyArrival(m);
 			}
 		}
 
-		public float ApplyArrival(Map m, int now)
+		public float ApplyArrival(Map m)
 		{
 			if (total <= 0f || !RustCathedralHumSettings.humMechanicEnabled)
 			{
@@ -884,14 +870,9 @@ namespace RimMandrake.RustCathedral.Hum
 			total = 0f;
 			entries = 0;
 			log.Clear();
-			lastArrivalTick = now;
-			lastArrivalMapId = m.uniqueID;
 			Find.LetterStack.ReceiveLetter("Uneasy hum", "The hum is already uneasy.", LetterDefOf.NeutralEvent, new LookTargets(RM_HullBolts.EngineOn(m)));
 			return applied;
 		}
-
-		/// <summary>For the hum reader's readout: within a day of an uneasy arrival on this map.</summary>
-		public bool ArrivedUneasy(Map m) => m != null && m.uniqueID == lastArrivalMapId && Find.TickManager.TicksGame - lastArrivalTick < GenDate.TicksPerDay;
 
 		private void PetMemories()
 		{

@@ -74,7 +74,7 @@ Inputs (cross-checked against the specs that consume this blackboard):
   - Cathedral (faction 13) goodwill design/Jawa/cathedral_concealment_arc_spec.md §2
   - Cathedral-ground presence       cathedral_concealment_arc_spec.md §1/§2
   - dark-tile biome                 design/Jawa/build_plan.md §2/§4 ("the dark-tile pause")
-  - anomaly (bolt-shed/eel) sales   cathedral_concealment_arc_spec.md §2 (card A5, by volume)
+  - anomaly (eel-catch) sales   cathedral_concealment_arc_spec.md §2 (card A5, by volume)
   - trader-pawn presence            corroborating evidence only (see _sale_heat's
                                      sold-vs-crafted caveat, restated below)
   - Cathedral mission quests        jawa/quest_lifecycle action=list (ended
@@ -185,11 +185,10 @@ DARK_BIOMES = {
 }
 
 # CATHEDRAL_REGARD_BLACKBOARD_1 -- the "anomaly" sold by volume, not buyer
-# (cathedral spec §2 card A5): bolt-shed curiosities + eel-catch, both
-# "salable, both watched" (kit spec, the_rust_cathedral.md §"watched"; the
-# eel ThingDef confirmed at design/concepts/RustCathedral/rewrite_choices.md (old Rust Cathedral kit spec; deleted 2026-11-28) §RM_CoolantEelCatch /
-# RM_BoltShedCuriosity).
-ANOMALY_DEFNAMES = ["RM_BoltShedCuriosity", "RM_CoolantEelCatch"]
+# (cathedral spec §2 card A5): the eel-catch,
+# salable and watched (kit spec, the_rust_cathedral.md §"watched"; the
+# eel ThingDef confirmed at design/concepts/RustCathedral/rewrite_choices.md (old Rust Cathedral kit spec; deleted 2026-11-28) §RM_CoolantEelCatch).
+ANOMALY_DEFNAMES = ["RM_CoolantEelCatch"]
 
 # GM tuning constants -- placeholders for shadow-mode observation only.
 # Exact constants are explicitly "M4 GM-layer tuning" per kyber spec §3;
@@ -1259,7 +1258,7 @@ class ShadowBlackboard:
         cathedral_ground = "cathedral" in settlement_label.lower() or "cathedral" in str(biome).lower()
         cathedral_ground_confidence = "heuristic-label-match" if cathedral_ground else "no-marker-found"
 
-        # --- CATHEDRAL_REGARD_BLACKBOARD_1: anomaly (bolt-shed/eel) counts,
+        # --- CATHEDRAL_REGARD_BLACKBOARD_1: anomaly (eel-catch) counts,
         # same delta-lost trick as kyber, same sold-vs-crafted caveat (a drop
         # could be a sale OR a crafting/consumption event -- no bridge tool
         # distinguishes them, per the kyber spec's own build note, §2).
@@ -1383,7 +1382,7 @@ class ShadowBlackboard:
         # M4's own territory, untouched.
         # =====================================================================
 
-        # --- anomaly (bolt-shed/eel) volume, cumulative and monotonic --
+        # --- anomaly (eel-catch) volume, cumulative and monotonic --
         # A5: "occasional curiosities are safe with any buyer; selling IN
         # BULK is what draws eyes" -- so this is a running total that only
         # ever grows, and only CROSSING a bulk threshold moves Regard/
@@ -1614,7 +1613,7 @@ class FixtureBridge:
       {"about": "...", "polls": 200, "tick_step": 15000, "start_tick": 0,
        "state":   {"mapBiome": "...", "tile": 678, "settlement": "...", "trader_present": false,
                    "kyber": {"Force_KyberCrystal": 4, "RUT_Mindstone": 0},
-                   "anomaly": {"RM_BoltShedCuriosity": 0, "RM_CoolantEelCatch": 0},
+                   "anomaly": {"RM_CoolantEelCatch": 0},
                    "factions": {"Mechanoid": {"goodwill": 0, "hostile": false},
                                 "RUT_Jawa_HuttCartel": {"goodwill": 0, "hostile": false}}},
        "changes": {"<poll>": {<any state keys, merged from that poll on>}},

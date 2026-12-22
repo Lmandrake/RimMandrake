@@ -55,8 +55,7 @@ namespace RimMandrake.RustCathedral.Hum
 		// job is charged again -- which is the intent ("every time, before
 		// anything else happens").
 		//
-		// Session-local on purpose, same trade §3's curiosity debounce makes and
-		// for the same reason: persisting it would mean adding save fields to
+		// Session-local on purpose: persisting it would mean adding save fields to
 		// §1's MapComponent from §4. The cost is bounded and small -- a fishing
 		// job still running across a save/load is charged once more when the
 		// scan next sees it. Flagged rather than hidden.
@@ -184,6 +183,23 @@ namespace RimMandrake.RustCathedral.Hum
 		public static void Postfix(Map ___map, float amount)
 		{
 			RM_CathedralFishing.NoteCatch(___map, amount);
+		}
+	}
+
+	// ---- part 3's tie-in: butchering a living coolant eel is a catch, priced exactly as a fished one ----
+
+	[HarmonyPatch(typeof(Corpse), nameof(Corpse.ButcherProducts))]
+	public static class HarmonyPatch_CoolantEel_ButcherIsACatch
+	{
+		public const string EelRaceDefName = "RM_CoolantEel";
+
+		public static void Prefix(Corpse __instance, Pawn butcher)
+		{
+			if (__instance?.InnerPawn?.def?.defName != EelRaceDefName)
+			{
+				return;
+			}
+			RM_CathedralFishing.NoteCatch(butcher?.MapHeld ?? __instance.MapHeld, 1f);
 		}
 	}
 }
