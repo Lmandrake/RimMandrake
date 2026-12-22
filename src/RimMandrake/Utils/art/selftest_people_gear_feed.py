@@ -80,6 +80,19 @@ def main() -> int:
     said = {("b", 1): row("REGEN"), ("c", 1): row("REGEN"), ("d", 1): row("ACCEPT"), ("e", 1): row("REGEN"),
             ("f", 3): row("ESCALATE"), ("g", 3): row("REGEN")}
     drawn = {"a_v1", "b_v1", "c_v1", "d_v1", "d_v2", "e_v1", "e_v2", "f_v3", "g_v3"}
+    with tempfile.TemporaryDirectory() as td:
+        q = Path(td)
+        for d in ("pending", "failed", "_requeued_manifests"):
+            (q / d).mkdir()
+        for j, why in (("cut", "worker_error"), ("again", "worker_error"), ("ban", "banned_output")):
+            (q / "failed" / f"{j}.json").write_text("{}")
+            (q / "failed" / f"{j}.manifest.json").write_text(json.dumps({"worker_status": why}))
+        (q / "_requeued_manifests" / "again.manifest.json").write_text("{}")
+        out = subprocess.run([sys.executable, "-c", R.REQUEUE, td, "cut", "again", "ban", "gone"], capture_output=True, text=True)
+        check("a drawing that failed without a picture is asked for once more, never twice, never over a ban",
+              out.stdout.split() == ["cut"] and [x.name for x in (q / "pending").iterdir()] == ["cut.json"]
+              and (q / "_requeued_manifests" / "cut.manifest.json").is_file()
+              and (q / "failed" / "again.json").is_file() and (q / "failed" / "ban.json").is_file(), out)
     got = R.plan(ids, said, drawn, drawn | {"c_v2"})
     check("rounds: judge the new drawings, refile the refused once, list the escalated",
           got[:3] == ([("a", 1), ("e", 2)], [("b", 2, "run1")], ["f"]), got)

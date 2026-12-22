@@ -39,6 +39,22 @@ GARMENT_FIX = ("Draw one full, continuous empty garment from shoulders to hips w
 REFUSAL_FIX = {"heads": LEVEL_FIX, "worn": GARMENT_FIX}
 
 
+# Runs on the queue's machine: one more try for a job that ended without a picture (a stopped daemon, a door error), or its
+# set would wait for that one view for ever. _requeued_manifests/ is the record that a job had its second try.
+REQUEUE = """import json, os, sys
+q, ids = sys.argv[1], sys.argv[2:]
+for i in ids:
+    f, m, kept = (os.path.join(q, d, i + e) for d, e in (("failed", ".json"), ("failed", ".manifest.json"),
+                                                         ("_requeued_manifests", ".manifest.json")))
+    if not (os.path.isfile(f) and os.path.isfile(m)) or os.path.exists(kept):
+        continue
+    if json.load(open(m)).get("worker_status") in ("worker_error", "rate_limited", "worker_reported_fail"):
+        os.rename(m, kept)
+        os.rename(f, os.path.join(q, "pending", i + ".json"))
+        print(i)
+"""
+
+
 class Kind:
     def __init__(self, name, tool, sets, subject, ids, folder):
         self.name, self.tool, self.sets, self.subject, self.ids, self.folder = name, HERE / tool, sets, subject, ids, folder
@@ -105,6 +121,9 @@ def ready(kind: Kind) -> tuple[list, list, list, list]:
     states = {}
     for k in range(0, len(every), 1000):        # the ids travel on one ssh command line
         states.update(D.queue_states(every[k:k + 1000]))
+    if lost := [j for j, st in states.items() if st == "failed"]:
+        r = D.remote("python3 - " + " ".join([D.REMOTE_QUEUE, *lost]), REQUEUE)
+        print(f"  {kind.name}: {len(lost)} failed drawing(s), asked for again: {r.stdout.split() or r.stderr.strip()[-200:]}")
     here = {p.stem for p in (kind.folder() / "renders").glob("*.png")}
     for n in ROUNDS:
         if any(states[j] == "done" and j not in here for r in subjects.values() for j in r[n]):

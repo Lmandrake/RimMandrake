@@ -22,6 +22,9 @@ ExecStart=/bin/bash -lc 'exec python3 src/RimMandrake/Utils/artpipe/artpiped.py'
 # what it leaves in its clone is published from there however it stops (role_clones.py land)
 ExecStopPost=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/roles/artpiped/src/RimMandrake/rimflow/role_clones.py land --clone /home/mandrake/rm/roles/artpiped --seat BENCH
 KillSignal=SIGINT
+# The stop signal goes to the daemon alone: it waits for the pictures being drawn. Sent to the whole group (the default),
+# it ended the drawing processes too, and each restart filed up to five jobs as failed (2 of them on 2026-12-22).
+KillMode=mixed
 TimeoutStopSec=15min
 Restart=on-failure
 RestartSec=30
