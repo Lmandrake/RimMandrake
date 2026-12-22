@@ -144,6 +144,21 @@ def main():
     pasc = code_only(pas)
     check("EGROWTH_DISABLE_FIX_BLOATED_PLANTS_STAY: (code) dropped charges are dirtied right before the clear",
           "foreach (IntVec3 c in ledger.charges.Keys) Dirty(c); ledger.charges.Clear();" in pasc)
+    # IRM_OwnGrowthTop early return in RM_TopResolver.Fire: a plant that owns its top (e.g. RM_Plant_TalusClasp)
+    # stays spawned after GrowthTop() returns true, while StepSweep already removed its charge and skipped OnDirty.
+    # Fire must capture IntVec3 c = plant.Position before GrowthTop() and call comp.Dirty(c) before returning, or
+    # the standing plant stays baked swollen/tinted on the map mesh.
+    fire = method_body(tr, "public static void Fire(")
+    check("sanity: RM_TopResolver.Fire found", bool(fire))
+    firec = code_only(fire)
+    own_idx = firec.find("if (plant is IRM_OwnGrowthTop")
+    pos_idx = firec.find("IntVec3 c = plant.Position;")
+    own_block = method_body(firec, "if (plant is IRM_OwnGrowthTop")
+    check("EGROWTH_OWN_TOP_DIRTY: IntVec3 c captured before IRM_OwnGrowthTop check",
+          0 < pos_idx < own_idx, (pos_idx, own_idx))
+    check("EGROWTH_OWN_TOP_DIRTY: IRM_OwnGrowthTop branch consumes water at c and dirties c before return",
+          "RM_WetSources.Consume(comp, c, prof.liquids, Find.TickManager.TicksGame);" in own_block
+          and 0 < own_block.find("comp.Dirty(c);") < own_block.find("return;"), own_block)
     if fails:
         print("FAIL: %d failed" % len(fails))
         return 1
