@@ -47,7 +47,7 @@ BUSY = {"ArchBig": [r for d in range(7) for r in (row(24 * (7 - d) - 1, "take"),
         "ArchSmall": [r for d in range(7) for r in (row(24 * (7 - d) - 8, "take"), row(24 * (7 - d) - 13, "release"))]}
 RULES = {"process_regex": "^design/"}
 TARGETS = json.loads((HERE.parent / "rimflow/fixtures/settings/Utils/ops_watch_rules.json").read_text())
-reads = []
+reads, calls = [], []
 
 
 class FakeModel:
@@ -60,10 +60,11 @@ class FakeModel:
 def process(got):
     """c_process over the histories `got` (a pair as bridge_hours.lock_histories gives, or an exception to raise)."""
     def histories(now, span_s):
+        calls.append((now, span_s))
         if isinstance(got, Exception):
             raise got
         return got
-    del reads[:]
+    del reads[:], calls[:]
     with patch.object(OW, "git_window", lambda since, rx, now=None: [[NOW - 60, 2, True]]), \
             patch.object(ops_ledger, "_model", lambda: FakeModel), patch.object(bridge_hours, "lock_histories", histories):
         return OW.c_process(NOW, RULES, {})
@@ -75,13 +76,15 @@ def low(points):
 
 quiet = process((ROWS, None))
 check("history: no ledger is read", reads == [], reads)
+check("history: lock_histories is asked for the 7-day window at NOW", calls == [(NOW, 7 * 86400)], calls)
 check("history: bridge hours are 3 over 24 h, by game 2 and 1",
       quiet["process.bridge_h_24h"]["v"] == quiet["process.bridge_h_7d"]["v"] == 3.0
       and quiet["process.bridge_h_24h"]["x"]["by_game"] == {"ArchBig": 2.0, "ArchSmall": 1.0}, quiet)
 check("history: a week under the line raises BRIDGE_LANE_LOW", len(low(quiet)) == 1, low(quiet))
 busy = process((BUSY, None))
-check("history: 10 h a day over two games reads 70 h and raises no flag",
-      busy["process.bridge_h_7d"]["v"] == 70.0 and not low(busy), (busy, low(busy)))
+check("history: 10 h a day over two games reads 10 h in 24 h and 70 h in 7 d and raises no flag",
+      busy["process.bridge_h_24h"]["v"] == 10.0 and busy["process.bridge_h_7d"]["v"] == 70.0 and not low(busy),
+      (busy, low(busy)))
 
 for name, got in (("unread", ({}, "ArchSmall's cannot be read")), ("raises", OSError("ArchSmall lock path"))):
     failed = process(got)
@@ -97,5 +100,10 @@ with patch.object(OW, "git_window", lambda since, rx, now=None: [[NOW - 60, 2, T
     dg = OW.run(now=NOW, rules=dict(RULES, series_days=8, targets=[], alarm={"clone": "x", "parent": "y"}),
                 families=["flow", "process"], compose=True)
 check("run: a flow-then-process pass reads no ledger for process", reads == [], reads)
+st = json.loads((TMP / "ops" / "status.json").read_text())["points"]
+check("run: process records the bridge hours from lock histories even when flow sets ctx['events']",
+      all(st["process." + k].get("m") == "MEASURED" and st["process." + k].get("v") == 3.0
+          for k in ("bridge_h_24h", "bridge_h_7d")),
+      {k: st.get("process." + k) for k in ("bridge_h_24h", "bridge_h_7d")})
 print("\n%d failed" % len(FAILS))
 sys.exit(1 if FAILS else 0)

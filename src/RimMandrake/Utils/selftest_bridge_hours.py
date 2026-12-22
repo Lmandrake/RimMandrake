@@ -43,7 +43,7 @@ check("a hold is capped", one(ev(20, "take"), ev(1, "release")), 6.0)
 check("an open hold is capped", one(ev(20, "take")), 6.0)
 check("clipped at the window start", one(ev(25, "take"), ev(23, "release")), 1.0)
 check("wholly before the window", one(ev(30, "take"), ev(28, "release")), 0.0)
-check("take during a hold ends it", one(ev(5, "take"), ev(4, "take"), ev(3, "release")), 2.0)
+check("take during a hold ends it", one(ev(12, "take"), ev(4, "take"), ev(2, "release")), 8.0)
 check("stray release", one(ev(5, "release")), 0.0)
 check("two games held at once count once", BH.held_hours(
     [[ev(5, "take"), ev(3, "release")], [ev(4, "take"), ev(2, "release")]], NOW, DAY), 3.0)
