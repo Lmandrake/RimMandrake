@@ -3566,6 +3566,36 @@ def t_a_switch_is_recorded_only_after_its_login_is_read_back():
               (said in status) == (want == "login") and all(p in status for p in phrases),
               status)
 
+    # account_plan_machines.machine_readback: reads remote login + route (and reports login read failure)
+    import account_live as AL
+    import account_plan_machines as MS
+    import probe_result as PR
+    seen_targets = []
+    with patch.object(AL, "read", side_effect=lambda target=None, timeout=None: (
+            seen_targets.append(target) or PR.value({"live": "steven"}))), \
+         patch.object(MS.subprocess, "run", return_value=subprocess.CompletedProcess(
+             ["ssh"], 0, 'REMOTE_STEP {"ok": true, "route": {"account": "lukas"}, "usable": true}\n', "")):
+        rb_ok, rb_why = MS.machine_readback("box2-wsl")
+    check(n + ": machine_readback reads remote login, route, and usable flag",
+          seen_targets == ["box2-wsl"] and rb_why is None
+          and rb_ok == {"login": "steven", "route": "lukas", "usable": True}, (seen_targets, rb_ok, rb_why))
+    with patch.object(AL, "read", return_value=PR.value({"live": "steven"})), \
+         patch.object(MS.subprocess, "run", return_value=subprocess.CompletedProcess(
+             ["ssh"], 0, 'REMOTE_STEP {"ok": true, "route": {"account": "lukas"}, "usable": false}\n', "")):
+        rb_un, rb_why_un = MS.machine_readback("box2-wsl")
+    check(n + ": machine_readback marks an unusable route usable=False",
+          rb_why_un is None and rb_un == {"login": "steven", "route": "lukas", "usable": False}, (rb_un, rb_why_un))
+    with patch.object(AL, "read", return_value=PR.value({"live": "steven"})), \
+         patch.object(MS.subprocess, "run", return_value=subprocess.CompletedProcess(
+             ["ssh"], 0, "not a remote step\n", "")):
+        rb_bad, rb_why_bad = MS.machine_readback("box2-wsl")
+    check(n + ": machine_readback falls back to route=None when the remote route step fails",
+          rb_why_bad is None and rb_bad == {"login": "steven", "route": None, "usable": False}, (rb_bad, rb_why_bad))
+    with patch.object(AL, "read", return_value=PR.could_not_look("ssh: timed out")):
+        rb_fail, rb_why_fail = MS.machine_readback("box2-wsl")
+    check(n + ": machine_readback reports a failed login read",
+          rb_fail is None and "timed out" in (rb_why_fail or ""), (rb_fail, rb_why_fail))
+
 
 def t_the_fleet_windows_leave_an_account_at_its_end_line():
     """RIMMANDRAKE_MOVE_FLEET_WINDOWS_OFF_AN_ACCOUNT_AT_ITS_END: on 2026-12-21 at 14:00 PST the plan switched
@@ -3578,7 +3608,7 @@ def t_the_fleet_windows_leave_an_account_at_its_end_line():
     end = {"steven": R(5, 20), "system": R(80, 110), "lukas": R(18, 120)}
 
     def world(login, runs=0, takes=True):
-        w = {"login": login, "route": None, "fleet": [], "runs": runs}
+        w = {"login": login, "route": None, "fleet": [], "orders": [], "stops": [], "runs": runs}
 
         def switch(a, nm, acct):
             w["route"] = acct
@@ -3589,10 +3619,19 @@ def t_the_fleet_windows_leave_an_account_at_its_end_line():
             if takes:
                 w["login"] = acct
             return True, "claude-account use %s: Fleet relaunched" % acct
+
+        def order(a, u, t):
+            w["orders"].append((list(u or []), t))
+            return True, "ordered"
+
+        def stop(a, u, why):
+            w["stops"].append((list(u or []), why))
+            return True, "stopped"
+
         w["seams"] = dict(send=lambda a, nt: (True, ""), runs_of=lambda a: (w["runs"], None), switch=switch,
                           fleet=fleet, readback=lambda a: ({"login": w["login"], "route": w["route"], "usable": True},
                                                            None),
-                          order=lambda a, u, t: (True, "ordered"), stop=lambda a, u, why: (True, "stopped"))
+                          order=order, stop=stop)
         return w
 
     def push(pm, w, account, t=NOW, rows=None):
@@ -3649,6 +3688,20 @@ def t_the_fleet_windows_leave_an_account_at_its_end_line():
     check(n + ": a route-only switch off an account above its line moves no window", w["fleet"] == []
           and "fleet" not in out["box2"], (w["fleet"], out["box2"]))
 
+    # a route-only switch off a draining account ABOVE its leave line (past its when window: drain=True, account_end=False)
+    pm_win = copy.deepcopy(BASE)
+    pm_win["machines"] = {"box2": {"ssh": "box2-wsl"}}
+    fresh(pm_win)
+    w = world("steven")
+    past = {"steven": R(70, 100), "system": R(80, 110), "lukas": R(60, 120)}
+    nt_past = AP.machine_notice(pm_win, F("lukas", past), "steven", NOW, "box2")
+    out = push(pm_win, w, "steven", rows=past)
+    check(n + ": a route-only switch past a when window (drain=True, above leave line) moves no Fleet window",
+          nt_past.get("drain") is True and not nt_past.get("account_end")
+          and w["route"] not in (None, "steven") and w["login"] == "steven"
+          and w["fleet"] == [] and "fleet" not in out["box2"],
+          (nt_past, w["route"], w["login"], w["fleet"], out["box2"]))
+
     # the act answers but the login reads back on the old account: no switch recorded, asked again as a failed switch
     pm, w = new_world(), world("steven", takes=False)
     out = push(pm, w, "steven")
@@ -3661,16 +3714,62 @@ def t_the_fleet_windows_leave_an_account_at_its_end_line():
     push(pm, w, "lukas", NOW + 600)
     check(n + ": a failed Fleet move is asked again at the next pass", w["fleet"] == [nxt, nxt], w["fleet"])
 
-    # live helper runs there after the route switch: the move waits (save order first), as a switch at the line did
+    # live helper runs there after the route switch: save order first, write-now stop at machine_bound_s, then move after grace
     pm = new_world()
     w = world("steven", runs=["rm-detached-x"])
     w["route"] = "lukas"
     AP.write_atomic(AP.plan_dir() / "machine.box2.json", {"switch": {
         "to": "lukas", "at": AP.iso(NOW - 600), "ok": True, "end": None, "fails": 0, "login": "steven",
         "route": "lukas", "line": "route set to lukas (read back): ... the login stays steven"}})
-    out = push(pm, w, "lukas")
-    check(n + ": with live runs there the Fleet move waits for them", w["fleet"] == []
-          and "waits" in (out["box2"].get("fleet") or ""), (w["fleet"], out["box2"]))
+    rows_at = lambda t: {"steven": R(5, 20, now=t), "system": R(80, 110, now=t), "lukas": R(18, 120, now=t)}  # noqa: E731
+    out = push(pm, w, "lukas", t=NOW, rows=rows_at(NOW))
+    check(n + ": with live runs there the Fleet move waits and sends one save order",
+          w["fleet"] == [] and "waits" in (out["box2"].get("fleet") or "")
+          and len(w["orders"]) == 1 and w["orders"][0][0] == ["rm-detached-x"]
+          and "ACCOUNT END" in w["orders"][0][1] and w["stops"] == [],
+          (w["fleet"], w["orders"], w["stops"], out["box2"]))
+    bound = pm["numbers"]["rescue"]["drain_h"] * 3600
+    t_stop = NOW + bound
+    out_stop = push(pm, w, "lukas", t=t_stop, rows=rows_at(t_stop))
+    check(n + ": at machine_bound_s a run still live gets one write-now stop before the Fleet move",
+          len(w["orders"]) == 1 and len(w["stops"]) == 1 and w["stops"][0][0] == ["rm-detached-x"]
+          and "steven" in w["stops"][0][1] and w["fleet"] == [],
+          (w["orders"], w["stops"], w["fleet"], out_stop["box2"]))
+    t_move = t_stop + AP.stop_grace_s()
+    out_move = push(pm, w, "lukas", t=t_move, rows=rows_at(t_move))
+    r_move = rec()
+    check(n + ": after stop_grace_s() the Fleet move runs once and records the login read-back",
+          w["fleet"] == ["lukas"] and len(w["stops"]) == 1
+          and (r_move.get("switch") or {}).get("login") == "lukas"
+          and (r_move.get("switch") or {}).get("ok") is True
+          and "switched to lukas" in ((r_move.get("switch") or {}).get("line") or "")
+          and not r_move.get("fleet"),
+          (w["fleet"], r_move, out_move["box2"]))
+
+    # account_plan_machines.fleet_machine: calls `claude-account use <acct> --confirm <name>` with stdin=DEVNULL
+    import account_plan_machines as MS
+    seen_fleet = []
+
+    def fake_fleet_run(argv, **kw):
+        seen_fleet.append((argv, kw))
+        return subprocess.CompletedProcess(argv, 0, "Fleet relaunched\n", "")
+
+    with patch.object(MS.subprocess, "run", side_effect=fake_fleet_run):
+        ok_fl, words_fl = MS.fleet_machine("box2-wsl", "box2", "lukas")
+    check(n + ": fleet_machine runs `claude-account use <acct> --confirm <name>` with stdin=DEVNULL",
+          ok_fl is True and words_fl == "Fleet relaunched" and len(seen_fleet) == 1
+          and seen_fleet[0][0][-2] == "box2-wsl"
+          and "claude-account use lukas --confirm box2" in seen_fleet[0][0][-1]
+          and seen_fleet[0][1].get("stdin") == subprocess.DEVNULL,
+          (ok_fl, words_fl, seen_fleet))
+    with patch.object(MS.subprocess, "run", return_value=subprocess.CompletedProcess(["ssh"], 1, "", "could not stop pids\n")):
+        ok_fl_err, words_fl_err = MS.fleet_machine("box2-wsl", "box2", "lukas")
+    check(n + ": fleet_machine reports failure on non-zero exit",
+          ok_fl_err is False and "could not stop pids" in words_fl_err, (ok_fl_err, words_fl_err))
+    with patch.object(MS.subprocess, "run", side_effect=OSError("no route")):
+        ok_fl_exc, words_fl_exc = MS.fleet_machine("box2-wsl", "box2", "lukas")
+    check(n + ": fleet_machine catches subprocess errors and returns False with the cause",
+          ok_fl_exc is False and "OSError: no route" in words_fl_exc, (ok_fl_exc, words_fl_exc))
 
 
 def t_status_on_a_following_machine_says_its_notice():
