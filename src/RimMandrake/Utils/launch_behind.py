@@ -34,6 +34,10 @@ his in the last second or in the 400 ms after a new watched window hid:
     then a thread attach; nothing waits on the game's own thread);
   - a new window above one of his windows: it goes to the bottom (asynchronous HWND_BOTTOM), and each of his windows
     below it is lifted to just above it, in their own order.
+A HELD GAME IS HIS WINDOW. While a game is held for him, the guard never pushes that game's window, never takes the
+foreground from it, and lifts it with his other windows above a new game: a hold is per game window, and the guard keeps
+working on every other game and on Steam (the owner, 2026-12-22: "[Please make testing non-walk games be in the
+background again, they're appearing over my windows]"; before, one hold turned every guard off).
 A foreground change to any other window (his own click) becomes the new "previous" window. The game is never minimised:
 "behind" answers his words, and a game behind his windows was measured to draw (a bridge screenshot after the map load,
 taken behind, has content). Run in background (Prefs.xml runInBackground, game_instance._seed_prefs, and the bridge's
@@ -54,6 +58,7 @@ AN EXPLICIT FLAG. A launch for a named reason that must come to the front (an ow
 The guard's log is a JSON-lines file under the agent storage root: scratch/launch_behind/guard_<stamp>.jsonl. Each act
 is one line; its last line says why it ended.
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -78,6 +83,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 
 public static class RmWin {
@@ -179,6 +185,47 @@ public static class RmWin {
     foreach (string w in watch) if (string.Equals(n, w, StringComparison.OrdinalIgnoreCase)) return true;
     return Title(h).StartsWith("RimWorld by Ludeon", StringComparison.OrdinalIgnoreCase);
   }
+  // ---- which game a window is of ----
+  [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(uint access, bool inherit, uint pid);
+  [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+  [DllImport("kernel32.dll", CharSet=CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr p, uint flags, StringBuilder s, ref uint n);
+  [DllImport("user32.dll")] static extern IntPtr HungWindowFromGhostWindow(IntPtr h);
+  static List<KeyValuePair<string, string>> gameDirs = new List<KeyValuePair<string, string>>();   // install folder -> letter
+  static Dictionary<uint, string> letters = new Dictionary<uint, string>();
+  // "a=C:\...\RimWorld|b=D:\...\b\game": the install folder of each game of this machine.
+  public static void SetGames(string map) {
+    foreach (string part in (map ?? "").Split('|')) {
+      int eq = part.IndexOf('=');
+      if (eq > 0) gameDirs.Add(new KeyValuePair<string, string>(part.Substring(eq + 1).TrimEnd('\\') + "\\", part.Substring(0, eq)));
+    }
+  }
+  static string ImagePath(uint pid) {
+    IntPtr p = OpenProcess(0x1000, false, pid);      // PROCESS_QUERY_LIMITED_INFORMATION
+    if (p == IntPtr.Zero) return null;
+    try { StringBuilder s = new StringBuilder(1024); uint n = 1024; return QueryFullProcessImageName(p, 0, s, ref n) ? s.ToString() : null; }
+    finally { CloseHandle(p); }
+  }
+  // The letter of the game that a watched window is of: "" for a window of no game (Steam's), "?" for a game's window
+  // whose game could not be told (no path, or a folder of no known game). A hung game's ghost window is dwm's; the
+  // window behind it names the game.
+  public static string Letter(IntPtr h) {
+    uint pid = Pid(h);
+    if (Name(pid).StartsWith("steam", StringComparison.OrdinalIgnoreCase)) return "";
+    if (string.Equals(Name(pid), "dwm", StringComparison.OrdinalIgnoreCase)) {
+      IntPtr real = IntPtr.Zero;
+      try { real = HungWindowFromGhostWindow(h); } catch (EntryPointNotFoundException) { }
+      if (real == IntPtr.Zero) return "?";
+      pid = Pid(real);
+    }
+    string l;
+    lock (letters) { if (letters.TryGetValue(pid, out l)) return l; }
+    string path = ImagePath(pid);
+    if (path == null) return "?";
+    l = "?";
+    foreach (KeyValuePair<string, string> g in gameDirs) if (path.StartsWith(g.Key, StringComparison.OrdinalIgnoreCase)) l = g.Value;
+    lock (letters) letters[pid] = l;
+    return l;
+  }
   public static string Win(IntPtr h) {
     uint p = Pid(h);
     return "{\"h\":" + h.ToInt64() + ",\"pid\":" + p + ",\"name\":\"" + Esc(Name(p)) + "\",\"title\":\"" + Esc(Title(h)) + "\"}";
@@ -279,24 +326,62 @@ public static class RmWin {
   static long hideUntil = 0;                                // the 400 ms after a new watched window hid
   static string[] gwatch;
   static int restores = 0, pushes = 0;
-  // HOLD: while his hold file exists the guard acts on nothing (he is looking at a game, or an owner hold stands). It
-  // only keeps `prev` current, so the window to put back on resume is a window of his. Each change is a log line (the
-  // acknowledgement that the Python side reads back).
-  static volatile bool paused = false;
+  // HOLD, per game window. His hold file names the games that are held for him (he is looking at them). The window of a
+  // held game is one of his windows: never pushed, never made to give the foreground back, and lifted with the others
+  // above a new game. The guard goes on keeping every other game and Steam's windows behind. "*" holds everything: a hold
+  // file that is there and could not be read. Each change is a log line that names the held games (the acknowledgement
+  // that the Python side reads back).
+  static volatile HashSet<string> held = new HashSet<string>();
   static string holdPath = "";
-  static void CheckHold() {
+  static int badReads = 0;
+  // -> the games in the hold file; "*" alone when it holds no readable list; null when it is not there or not readable now.
+  static HashSet<string> ReadHold() {
+    string text;
+    try {
+      using (FileStream fs = new FileStream(holdPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+        text = new StreamReader(fs).ReadToEnd();
+    } catch (IOException) { return null; } catch (UnauthorizedAccessException) { return null; }
+    HashSet<string> got = new HashSet<string>();
+    Match m = Regex.Match(text, "\"games\"\\s*:\\s*\\[([^\\]]*)\\]");
+    foreach (Match g in Regex.Matches(m.Success ? m.Groups[1].Value : "", "\"([^\"]+)\"")) got.Add(g.Groups[1].Value);
+    if (got.Count == 0) got.Add("*");
+    return got;
+  }
+  static void CheckHold(bool first) {
     if (holdPath.Length == 0) return;
-    bool now = File.Exists(holdPath);
-    if (now == paused) return;
+    HashSet<string> now = new HashSet<string>();
+    if (File.Exists(holdPath)) {
+      now = ReadHold();
+      // A file that is being replaced reads as nothing for a moment: the set stays for four more polls (about 0.3 s).
+      if (now == null) { if (!first && ++badReads < 5) return; now = new HashSet<string>(); now.Add("*"); }
+      else badReads = 0;
+    } else badReads = 0;
+    if (now.SetEquals(held)) return;
     IntPtr f = GetForegroundWindow();
     lock (gate) {
-      paused = now;
-      if (!now && f != IntPtr.Zero && !Watched(f, gwatch)) prev = f;
+      held = now;
+      if (f != IntPtr.Zero && (!Watched(f, gwatch) || LeftAlone(f))) prev = f;
     }
-    G(now ? "pause" : "resume", "\"fg\":" + Win(f));
+    StringBuilder b = new StringBuilder();
+    foreach (string g in now) { if (b.Length > 0) b.Append(','); b.Append("\"" + Esc(g) + "\""); }
+    G(now.Count > 0 ? "pause" : "resume", "\"games\":[" + b + "],\"fg\":" + Win(f));
+  }
+  // The window of a game that is held for him. A game window that cannot be told apart is left alone while any hold
+  // stands: "could not look" is never "not his".
+  static bool LeftAlone(IntPtr h) {
+    HashSet<string> s = held;
+    if (s.Count == 0) return false;
+    if (s.Contains("*")) return true;
+    if (!Watched(h, gwatch)) return false;
+    string l = Letter(h);
+    return s.Contains(l) || l == "?";
+  }
+  // His windows: those on screen when the guard started, and the window of a held game, whenever it came.
+  static bool His(IntPtr h) {
+    return startOn.Contains(h.ToInt64()) || (held.Count > 0 && IsWindowVisible(h) && Watched(h, gwatch) && LeftAlone(h));
   }
 
-  static bool IsNewWatched(IntPtr h) { return h != IntPtr.Zero && !startWins.Contains(h.ToInt64()) && Watched(h, gwatch); }
+  static bool IsNewWatched(IntPtr h) { return h != IntPtr.Zero && !startWins.Contains(h.ToInt64()) && Watched(h, gwatch) && !LeftAlone(h); }
 
   // Puts the previous window back in front and the thief at the bottom. Nothing here waits on the thief's thread: a
   // loading game does not pump messages, and a synchronous SetWindowPos or AttachThreadInput on it blocked the guard
@@ -341,7 +426,7 @@ public static class RmWin {
     int lifted = 0;
     for (int j = gi + 1; j < z.Count; j++) {
       IntPtr w = z[j];
-      if (!startOn.Contains(w.ToInt64()) || !OnScreen(w) || IsHungAppWindow(w) || IsTopmost(w)) continue;
+      if (!His(w) || !OnScreen(w) || IsHungAppWindow(w) || IsTopmost(w)) continue;
       SetWindowPos(w, after, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010);
       if (IsTopmost(w)) SetWindowPos(w, new IntPtr(-2), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010);
       after = IsTopmost(w) ? IntPtr.Zero : w;
@@ -353,6 +438,7 @@ public static class RmWin {
   [StructLayout(LayoutKind.Sequential)] public struct LASTINPUTINFO { public uint cbSize; public uint dwTime; }
   [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref LASTINPUTINFO li);
   // Milliseconds since his last key or mouse input (system-wide), or a large number when it cannot be read.
+  public static long Idle() { return SinceInput(); }
   static long SinceInput() {
     LASTINPUTINFO li = new LASTINPUTINFO(); li.cbSize = (uint)Marshal.SizeOf(li);
     if (!GetLastInputInfo(ref li)) return long.MaxValue;
@@ -363,10 +449,9 @@ public static class RmWin {
   // waits on it (a hook that waited on a 50 to 100 ms scan acted 90 ms late, MEASURED 2026-11-27). It reads only his
   // windows' state (a dozen or so), so it is cheap enough to run every 10 ms.
   static void ZCheck() {
-    if (paused) return;
     List<IntPtr> z = ZOrder();
     int lowest = -1;
-    for (int i = 0; i < z.Count; i++) if (startOn.Contains(z[i].ToInt64()) && OnScreen(z[i])) lowest = i;
+    for (int i = 0; i < z.Count; i++) if (His(z[i]) && OnScreen(z[i])) lowest = i;
     for (int i = 0; i < lowest; i++) {
       if (IsNewWatched(z[i]) && IsWindowVisible(z[i])) { Sink(z[i], "poll"); return; }
     }
@@ -374,12 +459,12 @@ public static class RmWin {
 
   static void OnFg(IntPtr h, string how) {
     if (h == IntPtr.Zero || h == prev) return;
-    if (paused) { if (!Watched(h, gwatch)) prev = h; return; }
     // A game or Steam window that was open before the launch, brought forward in the 400 ms after a new watched
     // window hid, or with no input of his in the last second, is the launch's doing too: MEASURED 2026-11-27, when
     // Steam's "Launching..." closed, Windows handed the foreground to the other game (ArchSmall), and the guard then
     // kept it as his window.
-    bool thief = IsNewWatched(h) || (Watched(h, gwatch) && (Now() < hideUntil || SinceInput() > 1000));
+    // The window of a held game is never a thief.
+    bool thief = !LeftAlone(h) && (IsNewWatched(h) || (Watched(h, gwatch) && (Now() < hideUntil || SinceInput() > 1000)));
     if (thief) {
       long t = Now(); string route = PutBack(h); restores++;
       G("restore", "\"how\":\"" + how + "\",\"thief\":" + Win(h) + ",\"prev\":" + Win(prev) + ",\"route\":\"" + route +
@@ -390,17 +475,18 @@ public static class RmWin {
     }
   }
 
-  public static int Guard(string logPath, string playerLog, string marker, int graceS, int noGameS, int boundS, string watchCsv, string readyPath, string holdFile) {
+  public static int Guard(string logPath, string playerLog, string marker, int graceS, int noGameS, int boundS, string watchCsv, string readyPath, string holdFile, string games) {
     gwatch = watchCsv.Split(',');
     holdPath = holdFile ?? "";
+    SetGames(games);
     glog = new StreamWriter(logPath, true, new UTF8Encoding(false)); glog.AutoFlush = true;
     prev = GetForegroundWindow();
     foreach (IntPtr h in ZOrder()) { startWins.Add(h.ToInt64()); if (OnScreen(h)) startOn.Add(h.ToInt64()); }
     HashSet<int> startPids = new HashSet<int>();
     foreach (Process p in GameProcs()) startPids.Add(p.Id);
     DateTime startUtc = DateTime.UtcNow;
-    CheckHold();                      // a guard that starts on a game held for him starts paused (the file is made before it)
-    G("ready", "\"prev\":" + Win(prev) + ",\"windows\":" + startWins.Count + ",\"pid\":" + Process.GetCurrentProcess().Id);
+    CheckHold(true);                  // the hold file is made before the guard, so its first act already leaves a held game alone
+    G("ready", "\"prev\":" + Win(prev) + ",\"games\":\"" + Esc(games) + "\",\"windows\":" + startWins.Count + ",\"pid\":" + Process.GetCurrentProcess().Id);
     // The hooks live on their own thread, which does nothing but run them, so an event is acted on the moment it
     // comes. On the polling thread the window scan held events back: the guard acted 88 to 118 ms after a new game
     // window showed (MEASURED 2026-11-27). Both threads take `gate` before they touch the shared state.
@@ -444,7 +530,7 @@ public static class RmWin {
     File.WriteAllText(readyPath, "READY");
     long t0 = Now(), doneAt = -1, lastLogCheck = 0, firstSeen = -1; HashSet<int> seen = new HashSet<int>(); string why = "bound";
     while (true) {
-      CheckHold();
+      CheckHold(false);
       lock (gate) OnFg(GetForegroundWindow(), "poll");
       ZCheck();
       long now = Now();
@@ -473,7 +559,7 @@ public static class RmWin {
       // Between scans the foreground is read every 10 ms: a steal can come with no foreground event (MEASURED
       // 2026-11-27: when Steam's "Launching..." window closed, the game took the foreground and no hook saw it; the
       // 100 ms scan put it back after 55 to 160 ms).
-      for (int k = 0; k < 10; k++) { Thread.Sleep(10); if (k == 5) CheckHold(); lock (gate) OnFg(GetForegroundWindow(), "poll"); ZCheck(); }
+      for (int k = 0; k < 10; k++) { Thread.Sleep(10); if (k == 5) CheckHold(false); lock (gate) OnFg(GetForegroundWindow(), "poll"); ZCheck(); }
     }
     PostThreadMessage(hookTid, 0x0012, IntPtr.Zero, IntPtr.Zero);   // WM_QUIT: the hook thread unhooks and ends
     hookThread.Join(5000);
@@ -486,11 +572,11 @@ public static class RmWin {
 '''
 
 PS1 = r'''
-param([string]$Mode, [string]$A1, [string]$A2, [string]$A3, [string]$A4, [string]$A5, [string]$A6, [string]$A7, [string]$A8, [string]$A9)
+param([string]$Mode, [string]$A1, [string]$A2, [string]$A3, [string]$A4, [string]$A5, [string]$A6, [string]$A7, [string]$A8, [string]$A9, [string]$A10)
 $ErrorActionPreference = 'Stop'
-Add-Type -TypeDefinition (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'rmwin.cs'))
+Add-Type -TypeDefinition (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '@CS@'))
 if ($Mode -eq 'probe') { [void][RmWin]::Probe($A1, [int]$A2, [int]$A3, $A4, $A5) }
-elseif ($Mode -eq 'guard') { [void][RmWin]::Guard($A1, $A2, $A3, [int]$A4, [int]$A5, [int]$A6, $A7, $A9, $A8) }
+elseif ($Mode -eq 'guard') { [void][RmWin]::Guard($A1, $A2, $A3, [int]$A4, [int]$A5, [int]$A6, $A7, $A10, $A9, $A8) }
 '''
 
 
@@ -517,26 +603,34 @@ def _exe(name):
 
 
 def scripts():
-    """Write rmwin.cs and rmwin.ps1 into the scratch folder (derived files) -> that folder."""
+    """Write the guard's C# and its PowerShell into the scratch folder (derived files) -> (that folder, the .ps1's name).
+
+    The names carry the text's hash. Danger: every clone and every frozen tools snapshot writes this one folder, so with
+    one name another build overwrites the file between this write and the start, and the guard runs the other code."""
     d = _storage()
     os.makedirs(d, exist_ok=True)
-    for fn, text in (("rmwin.cs", CS), ("rmwin.ps1", PS1)):
+    tag = hashlib.sha256((CS + PS1).encode("utf-8")).hexdigest()[:12]
+    cs, ps1 = "rmwin_%s.cs" % tag, "rmwin_%s.ps1" % tag
+    for fn, text in ((cs, CS), (ps1, PS1.replace("@CS@", cs))):
         p = os.path.join(d, fn)
         try:
             with open(p, encoding="utf-8") as f:
                 if f.read() == text:
+                    os.utime(p)         # in use: the 30-day expiry of scratch reads the file's time
                     continue
         except OSError:
             pass
-        with open(p, "w", encoding="utf-8") as f:
+        tmp = "%s.%d.tmp" % (p, os.getpid())
+        with open(tmp, "w", encoding="utf-8") as f:
             f.write(text)
-    return d
+        os.replace(tmp, p)
+    return d, ps1
 
 
 def ps_argv(mode, *args):
-    d = scripts()
+    d, ps1 = scripts()
     return [_exe("powershell.exe"), "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File",
-            win_path(os.path.join(d, "rmwin.ps1")), mode] + [str(a) for a in args]
+            win_path(os.path.join(d, ps1)), mode] + [str(a) for a in args]
 
 
 def _spawn_hidden(argv):
@@ -592,6 +686,15 @@ def start_script(exe, cwd, args, env_set=(), env_remove=(), front=None, show=Non
                show, " + ' ' + ".join(words), q(cwd)))
 
 
+def test_window_script(exe, args):
+    """start_script for a test window of our own (focus_probe.py windows); a game's exe is refused: every start of a game
+    goes through guarded."""
+    name = os.path.basename(exe.replace("\\", "/")).lower()
+    if name[:-4] in [w.lower() for w in WATCH]:
+        raise ValueError("%s is a game or Steam, not a test window" % exe)
+    return start_script(exe, exe.rsplit("\\", 1)[0], args)
+
+
 def _local_games(game=None):
     """-> ordered unique letters of every game on this machine (a guard watches all of them), plus `game` if given."""
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow")
@@ -614,9 +717,23 @@ def _hold_state(game, hold_state=None):
     return (hold_state or hold_state_of)(game)
 
 
+def _game_map(game=None):
+    """-> "a=<install folder>|b=<install folder>" (Windows paths) of this machine's games: how the guard tells whose
+    window it sees. A game whose folder cannot be named is left out; the guard then reads its window as "could not tell"
+    and leaves it alone while any hold stands."""
+    import game_instance
+    out = []
+    for g in _local_games(game):
+        try:
+            out.append("%s=%s" % (g, win_path(game_instance.game_dir(g))))
+        except Exception:       # noqa: BLE001
+            continue
+    return "|".join(out)
+
+
 def _held_games(game=None, hold_state=None):
-    """-> (held_letters, unknown_letters) across all local games on this machine. Because a guard watches every game's
-    windows (RimWorldWin64, RimWorld, steam, steamwebhelper), a hold on ANY local game must keep every guard off."""
+    """-> (held_letters, unknown_letters) across all local games on this machine. A guard watches every game's windows
+    (RimWorldWin64, RimWorld, steam, steamwebhelper), so it must know each game that is held, not only its own."""
     held, unknown = [], []
     for g in _local_games(game):
         hs = _hold_state(g, hold_state)
@@ -629,11 +746,11 @@ def _held_games(game=None, hold_state=None):
 
 def start_guard(player_log, sleep=time.sleep, clock=time.time, game=None, hold_state=None):
     """Start the guard and wait for its READY -> (ok, text). Never raises: a launch never fails on its guard.
-    A guard watches every game on this machine, so when any local game is held for him (hold_state == "held"), its hold
-    file is made before it (so it starts paused) and any already-running live guards are paused for those games. A hold
-    that cannot be read leaves the guard ON (unless another local game is held) and says COULD NOT LOOK."""
+    A guard watches every game on this machine. The games held for him (hold_state == "held") are in its hold file before
+    it starts, and in the file of each live guard: it leaves their windows alone and keeps every other game behind. A
+    hold that cannot be read is not in the file, and the note says COULD NOT LOOK."""
     try:
-        d = scripts()
+        d = scripts()[0]
         stamp = time.strftime("%Y%m%dT%H%M%S") + "_%d" % os.getpid()
         log = os.path.join(d, "guard_%s.jsonl" % stamp)
         ready = os.path.join(d, "guard_%s.ready" % stamp)
@@ -645,12 +762,16 @@ def start_guard(player_log, sleep=time.sleep, clock=time.time, game=None, hold_s
                 for hg in held:
                     pause(hg, d=d)
                 _write_hold(hold, set(held))
-                held_note = "; guard OFF: %s is held for him, it resumes at the release" % ", ".join(_show(g) for g in held)
+                names = ", ".join(_show(g) for g in held)
+                if _letter(game) in held:
+                    held_note = "; guard OFF for %s: held for him, it resumes at the release" % names
+                else:
+                    held_note = "; guard ON for %s, and it leaves %s alone: held for him" % (_show(game), names)
             if unknown:
-                held_note += "; COULD NOT LOOK at the hold on %s: the guard is %s" % (
-                    ", ".join(_show(g) for g in unknown), "OFF for %s" % ", ".join(_show(g) for g in held) if held else "ON")
+                held_note += "; COULD NOT LOOK at the hold on %s: the guard is ON for it" % ", ".join(
+                    _show(g) for g in unknown)
         pid = _spawn_hidden(ps_argv("guard", win_path(log), win_path(player_log) if player_log else "", DONE_MARKER,
-                                    GRACE_S, NO_GAME_S, BOUND_S, ",".join(WATCH), win_path(hold), win_path(ready)))
+                                    GRACE_S, NO_GAME_S, BOUND_S, ",".join(WATCH), _game_map(game), win_path(hold), win_path(ready)))
         if pid is None:
             return False, "guard: COULD NOT START (no pid from the hidden start)"
         t0 = clock()
@@ -663,21 +784,22 @@ def start_guard(player_log, sleep=time.sleep, clock=time.time, game=None, hold_s
         return False, "guard: COULD NOT START (%s: %s)" % (type(e).__name__, e)
 
 
-# ---- the hold: a guard is OFF while a game is held for him, and back when the game is released ---------------------
+# ---- the hold: a guard leaves a game alone while it is held for him, and is back when the game is released ----------
 # The owner, 2026-12-05, at his walk of ArchBig and ArchSmall (two guards kept both windows behind for 47 min): "I like
 # that you made the background guard. Just please update the machinery to understand a human walk review needs it off,
 # and it should resume once the walk is complete and the game is released, ok?"
 #
-# A guard's hold file (guard_<stamp>.hold, JSON {"games": [letters]}) means "paused": the guard polls for the file's
-# existence (about every 60 to 100 ms) and logs one `pause` or `resume` line per change. That line is the proof that
-# the guard is off, read back by guard_state; a file with no line behind it is a pause that is still pending.
-# The set holds every game whose hold pauses the guard, so two held games need two releases.
+# A guard's hold file (guard_<stamp>.hold, JSON {"games": [letters]}) names the games it leaves alone. The guard reads it
+# about every 60 to 100 ms and logs one line per change of the set: `pause` with the held games, `resume` when none is
+# left. That line is the proof, read back by guard_state; a file whose set no line names is a pause still pending.
+# A guard of a build before 2026-12-22 (a frozen tools snapshot runs one) logs no "games": it is off for every game
+# while the file is there. Both kinds lie in one folder, and each build reads the other's files and lines.
 #   pause(game)    walk_stage, for his game: every live guard (a guard watches both games' windows, so a guard of the
-#                  other game pins his window too: seen 2026-12-05) gets the game in its set.
+#                  other game sees his window too: seen 2026-12-05) gets the game in its set.
 #   resume(game)   `pipe on game:<g>` (control.switch) and the release of his OWNER lock (driver_lock.release): the game
 #                  leaves every set only when hold_state(game) reads "free"; "held" and "unknown" change nothing.
 # What a reading may say: guard_state is one of ended (its own end line), gone (its process is not there, read with
-# tasklist), paused (hold file and `pause` line), running, unknown (the log or the process could not be read).
+# tasklist), paused (hold file and a `pause` line for its set), running, unknown (the log or the process could not be read).
 # "unknown" is never "gone" and never "paused"; hold_state "unknown" is never "free" and never "held".
 HOLD_ACK_S = 5          # the guard polls its hold file every 60 to 100 ms; 5 s is 50 polls. Danger: a guard that is slow to
 #                         answer reads "running" and the walk says NOT READY (a fault shown, not hidden).
@@ -786,7 +908,8 @@ def list_guards(d=None, now=None):
 
 
 def guard_state(g, look=proc_state):
-    """-> (state, detail) of one guard from list_guards: ended, gone, paused (hold file AND the guard's `pause` line),
+    """-> (state, detail) of one guard from list_guards: ended, gone, paused (hold file AND the guard's `pause` line for
+    the games in it; the guard still keeps every other game behind, unless it is of an older build),
     running (no file, and no `pause` line left unanswered), pausing / resuming (the file and the guard's last line
     disagree: it has not answered yet) or unknown. Only the guard's own line says it is off or on again."""
     try:
@@ -811,12 +934,16 @@ def guard_state(g, look=proc_state):
         return "gone", "pid %d is not a running guard" % pid
     if alive != "alive":
         return "unknown", "pid %d could not be looked at" % pid
-    acks = [r["k"] for r in recs if r.get("k") in ("pause", "resume")]
+    acks = [r for r in recs if r.get("k") in ("pause", "resume")]
     try:
-        has_file = _read_hold(g["hold"]) is not None
+        want = _read_hold(g["hold"])
     except ValueError:
         return "unknown", "its hold file does not read"
-    acked_pause = bool(acks) and acks[-1] == "pause"
+    has_file = want is not None
+    acked_pause = bool(acks) and acks[-1]["k"] == "pause"
+    if has_file and acked_pause and "games" in acks[-1] and set(acks[-1]["games"]) != want:
+        return "pausing", "pid %d answered for %s, its hold file names %s" % (
+            pid, ",".join(sorted(acks[-1]["games"])), ",".join(sorted(want)))
     if has_file and acked_pause:
         return "paused", "pid %d" % pid
     if has_file:
@@ -826,9 +953,21 @@ def guard_state(g, look=proc_state):
     return "running", "pid %d" % pid
 
 
+def _back_for(g, game):
+    """True when a paused guard of this build answered a hold that `game` is no longer in: it keeps game behind again."""
+    try:
+        with open(g["log"], encoding="utf-8") as f:
+            acks = [ln for ln in f if '"k":"pause"' in ln.replace(" ", "") or '"k":"resume"' in ln.replace(" ", "")]
+        games = json.loads(acks[-1]).get("games")
+    except (OSError, ValueError, IndexError):
+        return False
+    return games is not None and game not in games and "*" not in games
+
+
 def _change(game, add, d=None, look=proc_state, sleep=time.sleep, clock=time.time, ack_s=HOLD_ACK_S):
     """Add (or take out) `game` in the hold set of each live guard, then wait for each guard's answer -> list of
-    (stamp, state, detail), or raises OSError when the guard folder cannot be read."""
+    (stamp, state, detail), or raises OSError when the guard folder cannot be read. A guard that is back for `game` and
+    still leaves another held game alone reads "running" at a release."""
     import fcntl
     d = d or _storage()
     gs = list_guards(d)
@@ -847,6 +986,8 @@ def _change(game, add, d=None, look=proc_state, sleep=time.sleep, clock=time.tim
         rows = []
         for g in gs:
             st, why = guard_state(g, look)
+            if st == "paused" and not add and _back_for(g, game):
+                st, why = "running", why + ", another game is still held"
             rows.append((g["stamp"], st, why))
         want = "paused" if add else "running"
         settled = all(st in ("ended", "gone", want) or (st == "paused" and not add and _still_held(g))
@@ -864,8 +1005,9 @@ def _still_held(g):
 
 
 def pause(game, d=None, look=proc_state, sleep=time.sleep, clock=time.time, ack_s=HOLD_ACK_S):
-    """The guards go OFF for game (a walk staged for him) -> {"off": bool, "unknown": bool, "line": str}. off is True only
-    when every guard read is paused, ended or gone, each by the guard's own line or a looked-at process."""
+    """The guards go OFF for game (a walk staged for him; they go on keeping every other game behind)
+    -> {"off": bool, "unknown": bool, "line": str}. off is True only when every guard read is paused, ended or gone, each
+    by the guard's own line or a looked-at process."""
     try:
         g = _letter(game)
         rows = _change(g, True, d, look, sleep, clock, ack_s)
@@ -921,7 +1063,8 @@ def guarded(fire, player_log=None, front=None, game=None, hold_state=None):
     With no front reason, the guard is up before fire() runs, so the game's first window already meets it. With
     front="<reason>" (or RM_LAUNCH_FRONT), no guard starts and the note names the reason. When `game` itself is held
     for his look (`pipe off game:<g>` or his OWNER hold), no new guard starts and every already-running live guard is
-    paused for `game` (walk.md: a held game has no background launch guard)."""
+    paused for `game` (walk.md: a held game has no background launch guard). When only ANOTHER game is held, the guard
+    starts and keeps `game` behind, and leaves the held one alone (start_guard)."""
     why = front_reason(front)
     if why:
         return fire(), "in front on purpose: %s" % why
@@ -933,4 +1076,4 @@ def guarded(fire, player_log=None, front=None, game=None, hold_state=None):
 
 
 if __name__ == "__main__":
-    print(json.dumps({"scripts": scripts(), "front": front_reason()}))
+    print(json.dumps({"scripts": scripts()[0], "front": front_reason()}))

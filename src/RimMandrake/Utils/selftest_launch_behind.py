@@ -449,19 +449,19 @@ def t_the_guard_watches_a_one_seven_game():
 # ---- the hold: the guard is OFF while a game is held for him, and back at the release (owner, 2026-12-05) ------------
 class _World:
     """A stand-in guard folder with live guards. Each `sleep` lets every simulated guard answer its hold file the way the
-    C# does (one `pause` line when the file appears, one `resume` line when it goes; a deaf guard never answers: an
-    older guard). `look` is the tasklist reading per pid: alive, gone or unknown."""
+    C# of an older build does (one `pause` line when the file appears, one `resume` line when it goes), or with
+    per_game as this build does (a line per change of the held set, naming the set); a deaf guard never answers. `look` is the tasklist reading per pid: alive, gone or unknown."""
 
-    def __init__(self, n=1, deaf=(), procs=None):
+    def __init__(self, n=1, deaf=(), procs=None, per_game=False):
         import json
         import time
         self.json, self.d, self.now = json, tempfile.mkdtemp(prefix="lb_hold_"), 1000.0
-        self.deaf, self.procs, self.guards = set(deaf), dict(procs or {}), []
+        self.deaf, self.procs, self.guards, self.per_game = set(deaf), dict(procs or {}), [], per_game
         t = time.time()
         for i in range(n):
             stem = "guard_2026120%d_%d" % (i, i)
             pid = 7000 + i
-            self.guards.append({"stem": stem, "pid": pid, "paused": False})
+            self.guards.append({"stem": stem, "pid": pid, "paused": False, "games": []})
             self.procs.setdefault(pid, "alive")
             with open(os.path.join(self.d, stem + ".ready"), "w"):
                 pass
@@ -477,8 +477,14 @@ class _World:
         for g in self.guards:
             if g["pid"] in self.deaf:
                 continue
-            on = os.path.exists(os.path.join(self.d, g["stem"] + ".hold"))
-            if on != g["paused"]:
+            hold = os.path.join(self.d, g["stem"] + ".hold")
+            on = os.path.exists(hold)
+            if self.per_game:           # a guard of this build: one line per change of the set, with the set
+                games = sorted(launch_behind._read_hold(hold) or ())
+                if games != g["games"]:
+                    g.update(games=games, paused=on)
+                    self.line(g["stem"], {"k": "pause" if on else "resume", "games": games})
+            elif on != g["paused"]:
                 g["paused"] = on
                 self.line(g["stem"], {"k": "pause" if on else "resume"})
 
@@ -1001,8 +1007,8 @@ def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", swi
             setattr(L, k, v)
         w.done()
 
-    # Case 2: launching the OTHER game (`a` free while `b` is held) starts the new guard PAUSED with `b` in its hold
-    # file AND pauses any already-running live guard (2026-12-06: ArchBig launched at 09:48 and 09:57 while ArchSmall
+    # Case 2: launching the OTHER game (`a` free while `b` is held) starts the new guard with `b` in its hold file (it
+    # leaves b's window alone and keeps a behind) AND reaches any already-running live guard (2026-12-06: ArchBig launched at 09:48 and 09:57 while ArchSmall
     # was held under pipe off game:ArchSmall, and both unpaused guards sank ArchSmall).
     w = _World(n=1)
     saved = {k: getattr(L, k) for k in seams if hasattr(L, k)}
@@ -1026,12 +1032,13 @@ def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", swi
         L._spawn_hidden = spawn_b_held
         hs = lambda g: "held" if str(g).lower().endswith("b") else "free"
         ok, note = SG("L", sleep=lambda s: None, clock=lambda: 0.0, game="a", hold_state=hs)
-        case("other game launch while b is held starts paused and pauses live guards",
+        case("other game launch while b is held hands the guard b's hold and reaches live guards",
              ok and seen.get("hold_exists") is True and seen.get("hold_games") == {"b"}
-             and w.guards[0]["paused"] and "guard OFF" in note and launch_behind._show("b") in note,
+             and w.guards[0]["paused"] and "guard OFF" not in note
+             and "leaves %s alone" % launch_behind._show("b") in note,
              {"ok": ok, "seen": seen, "live_paused": w.guards[0]["paused"], "note": note})
     except Exception as e:      # noqa: BLE001
-        case("other game launch while b is held starts paused and pauses live guards", False, "raised %s: %s" % (type(e).__name__, e))
+        case("other game launch while b is held hands the guard b's hold and reaches live guards", False, "raised %s: %s" % (type(e).__name__, e))
     finally:
         for k, v in saved.items():
             setattr(L, k, v)
@@ -1114,9 +1121,10 @@ def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", swi
     return n, bad
 
 
-def t_a_launch_under_a_hold_leaves_every_guard_off():
+def t_a_launch_under_a_hold_spares_the_held_game():
     """RIMMANDRAKE_HUNT_WHAT_PINNED_HIS_TERMINAL_ALWAYS_ON_TOP: a launch of a held game starts no guard and pauses
-    already-running live guards; a launch of the other game while one is held starts paused and pauses live guards;
+    already-running live guards; a launch of the other game while one is held starts a guard that leaves the held one
+    alone, and every live guard hears of the hold;
     `pipe off game:<g>` and an OWNER lock acquire pause live guards immediately. Planted faults must turn red."""
     rim = os.path.join(HERE, "..", "rimflow")
     if rim not in sys.path:
@@ -1147,7 +1155,167 @@ def t_a_launch_under_a_hold_leaves_every_guard_off():
             len(red[1]), red[0], "; ".join(b.split(":")[0] for b in red[1][:3])))
 
 
+def _world_b_launched(held, start_guard_name="start_guard", world=None):
+    """start_guard for ArchBig (`a`) with the games of `held` held for him -> what the guard was handed: its arguments
+    (by the page's order: ... watch, games, hold, ready), the hold file at its start, and the note."""
+    L = launch_behind
+    w = world or _World(n=0)
+    seams = ("_storage", "win_path", "_exe", "_spawn_hidden", "pause", "_letter", "_local_games")
+    saved = {k: getattr(L, k) for k in seams}
+    seen = {}
+    try:
+        L._storage = lambda: w.d
+        L.win_path = lambda p: p
+        L._exe = lambda name: name
+        L._letter = lambda g: str(g).lower()[-1]
+        L._local_games = lambda game=None: ["a", "b"]
+        real_pause = saved["pause"]
+        L.pause = lambda g, **k: real_pause(g, **w.kw())
+
+        def spawn(argv):
+            seen["games"] = argv[-3]
+            seen["hold"] = L._read_hold(argv[-2])
+            seen["script"] = argv[argv.index("-File") + 1]
+            open(argv[-1], "w").close()
+            return 4300
+        L._spawn_hidden = spawn
+        ok, note = getattr(L, start_guard_name)("L", sleep=lambda s: None, clock=lambda: 0.0, game="a",
+                                                hold_state=lambda g: "held" if g in held else "free")
+        return dict(seen, ok=ok, note=note)
+    finally:
+        for k, v in saved.items():
+            setattr(L, k, v)
+        if world is None:
+            w.done()
+
+
+def _cs_body(cs, name):
+    """-> the body of a method of RmWin (its text to the closing brace at two spaces), or ""."""
+    m = re.search(r"static\s+[\w<>]+\s+%s\s*\([^{]*\{(?:\n(.*?)\n  \}|([^\n]*)\}\n)" % name, cs, re.S)
+    return (m.group(1) or m.group(2)) if m else ""
+
+
+def _hold_per_window_faults(cs):
+    """-> [why] where the C# guard could stay off for a game that is not held, or act on the window of one that is."""
+    bad = []
+    if re.search(r"if\s*\(\s*paused\s*\)", cs):
+        bad.append("one `paused` switch turns the guard off for every game")
+    check_hold = _cs_body(cs, "CheckHold")
+    if "ReadHold(" not in check_hold or '\\"games\\":' not in check_hold:
+        bad.append("CheckHold does not read the games in the hold file and log them")
+    if "!LeftAlone(h)" not in _cs_body(cs, "IsNewWatched"):
+        bad.append("IsNewWatched counts the window of a held game as one to push")
+    if "!LeftAlone(h)" not in _cs_body(cs, "OnFg"):
+        bad.append("OnFg takes the foreground from the window of a held game")
+    for fn in ("ZCheck", "Sink"):
+        if "His(" not in _cs_body(cs, fn):
+            bad.append("%s does not count a held game's window as one of his" % fn)
+    left = _cs_body(cs, "LeftAlone")
+    if 'l == "?"' not in left:
+        bad.append("a game window that cannot be told apart is not left alone during a hold")
+    return bad
+
+
+def t_a_hold_is_per_game_window():
+    """The owner, 2026-12-22: "[Please make testing non-walk games be in the background again, they're appearing over my
+    windows]". ArchSmall was held for his walk, and the guard of each test launch of ArchBig started off. A held, B
+    launched: the guard is on for B and leaves A alone. Planted faults must turn it red."""
+    one = _world_b_launched({"b"})
+    games = dict(x.split("=", 1) for x in (one.get("games") or "").split("|") if "=" in x)
+    check("a_held_b_launched_the_guard_is_on_for_b_and_leaves_a_alone",
+          one["ok"] and one.get("hold") == {"b"} and set(games) == {"a", "b"} and "guard OFF" not in one["note"]
+          and "guard ON for" in one["note"] and "leaves" in one["note"], "%s" % one)
+    both = _world_b_launched({"a", "b"})
+    check("both_held_neither_is_pushed", both["ok"] and both.get("hold") == {"a", "b"} and "guard OFF" in both["note"],
+          "%s" % both)
+    cs = launch_behind.CS
+    bad = _hold_per_window_faults(cs)
+    check("the_guard_acts_per_window", not bad, "; ".join(bad) or "each act asks LeftAlone, and a held game's window is his")
+    for what, old, new in (
+            ("held_game_pushed", "Watched(h, gwatch) && !LeftAlone(h); }", "Watched(h, gwatch); }"),
+            ("held_game_loses_focus", "bool thief = !LeftAlone(h) && ", "bool thief = "),
+            ("off_for_every_game", "  static void ZCheck() {\n", "  static void ZCheck() {\n    if (paused) return;\n"),
+            ("held_game_not_his", "if (His(z[i]) && OnScreen(z[i])) lowest", "if (OnScreen(z[i])) lowest"),
+            ("unknown_game_pushed", ' || l == "?"', "")):
+        planted = cs.replace(old, new, 1)
+        red = _hold_per_window_faults(planted) if planted != cs else []
+        check("per_window_planted_red:" + what, bool(red), "; ".join(red) or "the plant did not apply or went undetected")
+
+
+def t_a_per_game_guard_answers_for_its_games():
+    """A guard of this build names its held games in its `pause` line. pause(b) is answered only when the line holds b;
+    resume(a) while b stays held turns the guard back on for a. A guard of an older build names no games: it is off for
+    every game, and stays read as that."""
+    L = launch_behind
+    bad = []
+    w = _World(per_game=True)
+    r1 = L.pause("b", **w.kw())
+    r2 = L.pause("a", **w.kw())
+    r3 = L.resume("a", hold_state=lambda g: "free", **w.kw())
+    if not (r1["off"] and r2["off"] and r3["resumed"] and w.guards[0]["games"] == ["b"]):
+        bad.append("pause b, pause a, resume a: %s %s %s %s" % (r1, r2, r3, w.guards))
+    w.deaf.add(7000)
+    r4 = L.pause("a", **w.kw())         # the file holds a and b, the guard's last line holds b only
+    if r4["off"]:
+        bad.append("a guard that answered for b only reads off for a: %s" % r4)
+    r5 = L.resume("a", hold_state=lambda g: "free", **w.kw())
+    if not r5["resumed"]:
+        bad.append("back to the answered set: %s" % r5)
+    w.done()
+    check("a_per_game_guard_answers_for_its_games", not bad, "; ".join(bad) or "5 acts read")
+
+
+def t_builds_never_share_a_script():
+    """The guard's scripts lie in one folder that every clone and every frozen snapshot writes. Two builds with one file
+    name overwrite each other between the write and the start, and a guard then runs the other build's code."""
+    L = launch_behind
+    tmp = tempfile.mkdtemp(prefix="lb_scripts_")
+    saved = {k: getattr(L, k) for k in ("_storage", "CS", "win_path", "_exe")}
+    try:
+        L._storage, L.win_path, L._exe = (lambda: tmp), (lambda p: p), (lambda n: n)
+        mine = L.ps_argv("guard")
+        L.CS = L.CS + "\n// another build"
+        other = L.ps_argv("guard")
+        f1, f2 = mine[mine.index("-File") + 1], other[other.index("-File") + 1]
+        named = [re.search(r"'(rmwin[^']*\.cs)'", open(f, encoding="utf-8").read()).group(1) for f in (f1, f2)]
+        ok = f1 != f2 and named[0] != named[1] and open(os.path.join(tmp, named[1]), encoding="utf-8").read() == L.CS \
+            and open(os.path.join(tmp, named[0]), encoding="utf-8").read() == saved["CS"]
+        check("builds_never_share_a_script", ok, "%s reads %s, %s reads %s" % (
+            os.path.basename(f1), named[0], os.path.basename(f2), named[1]))
+    finally:
+        for k, v in saved.items():
+            setattr(L, k, v)
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_the_window_check_can_read_red():
+    """focus_probe.judge_windows, the reading behind the live check of the hold: green only on what the case must read, and
+    never a verdict from a record with too few samples. A test window start refuses a game's exe."""
+    import focus_probe
+    his_ok = {"top": "a", "b_fg": False}
+
+    def rows(za, zb, fg, below=0, n=20):
+        return [{"k": "s", "t": 100 * i, "fg": {"title": fg}, "watched": [
+            {"title": "RmTest a", "z": za, "start_below": 0}, {"title": "RmTest b", "z": zb, "start_below": below}]}
+            for i in range(n)]
+    got = [focus_probe.judge_windows(r, his_ok)[0] for r in (
+        rows(1, 9, "his page"), rows(9, 1, "his page"), rows(1, 9, "RmTest b"), rows(1, 9, "his page", below=2),
+        rows(1, 9, "his page", n=2), [])]
+    check("window_check_reads", got == [True, False, False, False, None, None], "%s" % got)
+    try:
+        launch_behind.test_window_script("C:\\G\\RimWorld.exe", [])
+        refused = False
+    except ValueError:
+        refused = True
+    check("a_test_window_is_no_game", refused, "RimWorld.exe refused: %s" % refused)
+
+
 def main():
+    t_the_window_check_can_read_red()
+    t_a_hold_is_per_game_window()
+    t_a_per_game_guard_answers_for_its_games()
+    t_builds_never_share_a_script()
     t_the_guard_watches_a_one_seven_game()
     t_every_start_goes_through_guarded()
     t_the_guard_is_up_before_the_launch_fires()
@@ -1162,7 +1330,7 @@ def main():
     t_the_hold_hooks_fire_at_the_release()
     t_a_walk_is_not_ready_while_the_guard_is_on()
     t_lifting_his_windows_never_sets_topmost()
-    t_a_launch_under_a_hold_leaves_every_guard_off()
+    t_a_launch_under_a_hold_spares_the_held_game()
     print("selftest_launch_behind: %s" % ("ALL PASS" if not FAILS else "FAILED: " + ", ".join(FAILS)))
     return 1 if FAILS else 0
 

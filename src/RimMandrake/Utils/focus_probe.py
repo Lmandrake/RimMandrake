@@ -13,6 +13,11 @@ after one map load:
         map, take one screenshot through the bridge, stop the probe, judge.
     python3 src/RimMandrake/Utils/focus_probe.py judge <probe.jsonl> [--marks marks.json]   judge a record again
 
+    python3 src/RimMandrake/Utils/focus_probe.py windows [--idle-s 60] [--wait-s 1800]
+        no game: the guard's hold, tried on small test windows that push themselves forward (WINDOW_CASES says what each
+        case must read). It waits until he has given no input for --idle-s, because a case takes the foreground for a
+        moment; about 40 s in all. For a day when every game is held.
+
 Take the game first: game_lock.py run <game> --for "<what>" -- python3 .../focus_probe.py run --game <game>
 
 The verdict, the last line:
@@ -331,6 +336,133 @@ def run(game, out_dir, do_map=True):
     return res
 
 
+# ---- the hold per window, on test windows (no game) -----------------------------------------------------------------
+# A window of 170 x 60 in the corner of the screen, from RmTestWin.exe in a folder of its own per stand-in game. "push":
+# from 0.5 s to 2.5 s after it shows it brings itself to the front four times a second (an Alt tap gives it the right).
+TEST_EXE = "RmTestWin"
+TEST_CS = r"""
+using System; using System.Drawing; using System.Runtime.InteropServices; using System.Windows.Forms;
+public class RmTestWin : Form {
+  [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
+  protected override bool ShowWithoutActivation { get { return true; } }
+  [STAThread] static void Main(string[] a) {
+    RmTestWin f = new RmTestWin(); f.Text = a[0]; bool push = a[1] == "push"; int life = int.Parse(a[2]), n = 0;
+    f.FormBorderStyle = FormBorderStyle.FixedToolWindow; f.StartPosition = FormStartPosition.Manual; f.Size = new Size(170, 60);
+    Rectangle s = Screen.PrimaryScreen.WorkingArea; f.Location = new Point(s.Right - 180, s.Bottom - 70);
+    Timer t = new Timer(); t.Interval = 250;
+    t.Tick += delegate {
+      n++;
+      if (push && n >= 2 && n <= 10) {
+        keybd_event(0x12, 0, 0, UIntPtr.Zero); keybd_event(0x12, 0, 2, UIntPtr.Zero);
+        f.BringToFront(); SetForegroundWindow(f.Handle);
+      }
+      if (n * 250 > life * 1000) f.Close();
+    };
+    t.Start(); Application.Run(f);
+  }
+}
+"""
+# (name, the hold file's games, windows in order: (game, "push"/"still", "before"/"after" the guard's start), what the last
+# second must read: the front one of the two test windows, and whether that window may have the foreground)
+WINDOW_CASES = (
+    ("guard off (control: the test window does come forward)", ["*"], (("a", "still", "before"), ("b", "push", "after")),
+     {"top": "b", "b_fg": True}),
+    ("a held, b launched: b stays behind a and his windows", ["a"], (("a", "still", "before"), ("b", "push", "after")),
+     {"top": "a", "b_fg": False}),
+    ("a held and opened after the guard of b: a is never pushed", ["a"], (("b", "still", "after"), ("a", "push", "after")),
+     {"top": "a", "a_fg": True}),
+    ("both held: neither is pushed", ["a", "b"], (("a", "still", "before"), ("b", "push", "after")),
+     {"top": "b", "b_fg": True}),
+    ("none held: b stays behind", [], (("a", "still", "before"), ("b", "push", "after")), {"top": "a", "b_fg": False}),
+)
+
+
+def judge_windows(rows, want):
+    """-> (ok, reading) of one case from the probe's rows: the samples of the last second in which both windows show."""
+    both = [r for r in rows if r.get("k") == "s" and len({w["title"] for w in r["watched"]} & {"RmTest a", "RmTest b"}) == 2]
+    last = [r for r in both if r["t"] > both[-1]["t"] - 1000] if both else []
+    if len(last) < 3:
+        return None, "only %d samples show both windows" % len(last)
+    z = lambda r, g: next(w for w in r["watched"] if w["title"] == "RmTest " + g)   # noqa: E731
+    tops = {"a" if z(r, "a")["z"] < z(r, "b")["z"] else "b" for r in last}
+    got = {"top": tops.pop() if len(tops) == 1 else "mixed"}
+    for g in ("a", "b"):
+        n = sum(1 for r in last if r["fg"]["title"] == "RmTest " + g)
+        got[g + "_fg"] = True if n == len(last) else (False if n == 0 else "mixed")
+    got["his_windows_below_b"] = max(z(r, "b")["start_below"] for r in last)
+    ok = all(got[k] == v for k, v in want.items()) and (want["top"] == "b" or got["his_windows_below_b"] == 0)
+    return ok, "%s over %d samples" % (json.dumps(got), len(last))
+
+
+def windows_check(idle_s, wait_s):
+    import subprocess
+    lb = launch_behind
+    d = os.path.join(lb._storage(), "windows_check")
+    ps = lb._exe("powershell.exe")
+
+    def psrun(script):
+        return subprocess.run([ps, "-NoProfile", "-NonInteractive", "-Command", script], capture_output=True, text=True,
+                              timeout=120, stdin=subprocess.DEVNULL)
+    exe = {}
+    for g in ("a", "b"):
+        os.makedirs(os.path.join(d, g), exist_ok=True)
+        exe[g] = os.path.join(d, g, TEST_EXE + ".exe")
+    src = os.path.join(d, TEST_EXE + ".cs")
+    with open(src, "w", encoding="utf-8") as f:
+        f.write(TEST_CS)
+    for g in exe:
+        if not os.path.exists(exe[g]):
+            r = psrun("Add-Type -TypeDefinition (Get-Content -Raw -LiteralPath '%s') -ReferencedAssemblies System.Windows.Forms,"
+                      "System.Drawing -OutputType WindowsApplication -OutputAssembly '%s'" % (lb.win_path(src), lb.win_path(exe[g])))
+            if not os.path.exists(exe[g]):
+                return {"verdict": "COULD NOT LOOK", "why": "the test window did not compile: %s" % (r.stderr or r.stdout)}
+    idle_ps = ("Add-Type -TypeDefinition (Get-Content -Raw -LiteralPath '%s'); $e = (Get-Date).AddSeconds(%d); "
+               "while ((Get-Date) -lt $e) { $i = [RmWin]::Idle(); if ($i -gt %d) { 'IDLE ' + $i; exit }; Start-Sleep 2 }"
+               % (lb.win_path(os.path.join(lb._storage(), lb.scripts()[1][:-4] + ".cs")), wait_s, idle_s * 1000))
+    r = subprocess.run([ps, "-NoProfile", "-NonInteractive", "-Command", idle_ps], capture_output=True, text=True,
+                       timeout=wait_s + 120, stdin=subprocess.DEVNULL)
+    if "IDLE" not in (r.stdout or ""):
+        return {"verdict": "COULD NOT LOOK", "why": "he gave input all the time for %d s: %s" % (wait_s, (r.stderr or "").strip()[:300])}  # cut-ok: an error's first line
+    life = 9
+    start = lambda g, how: psrun(lb.test_window_script(lb.win_path(exe[g]),   # noqa: E731
+                                                       ["RmTest " + g, how, str(life)]))
+    gmap = "|".join("%s=%s" % (g, lb.win_path(os.path.dirname(exe[g]))) for g in exe)
+    out = []
+    for i, (name, held, wins, want) in enumerate(WINDOW_CASES):
+        base = os.path.join(d, "%s_%d" % (time.strftime("%Y%m%dT%H%M%S"), i))
+        for g, how, when in wins:
+            if when == "before":
+                start(g, how)
+        if held:
+            lb._write_hold(base + ".hold", set(held))
+        lb._spawn_hidden(lb.ps_argv("guard", lb.win_path(base + ".guard.jsonl"), "", "none", 1, 60, 8, TEST_EXE, gmap,
+                                    lb.win_path(base + ".hold"), lb.win_path(base + ".ready")))
+        lb._spawn_hidden(lb.ps_argv("probe", lb.win_path(base + ".probe.jsonl"), 8, PERIOD_MS, lb.win_path(base + ".stop"),
+                                    TEST_EXE))
+        for _ in range(100):
+            if os.path.exists(base + ".ready") and _read(base + ".probe.jsonl"):
+                break
+            time.sleep(0.1)
+        for g, how, when in wins:
+            if when == "after":
+                start(g, how)
+        for _ in range(150):
+            if any(r.get("k") == "end" for r in _read(base + ".probe.jsonl")):
+                break
+            time.sleep(0.1)
+        ok, got = judge_windows(_read(base + ".probe.jsonl"), want)
+        acts = [r["k"] for r in _read(base + ".guard.jsonl")]
+        out.append({"case": name, "ok": ok, "read": got, "want": want, "guard": {k: acts.count(k) for k in dict.fromkeys(acts)},
+                    "record": base})
+        print("%s %s: %s; guard %s" % ({True: "PASS", False: "FAIL", None: "COULD NOT LOOK"}[ok], name, got, out[-1]["guard"]),
+              flush=True)
+        time.sleep(max(0, life - 7))      # the test windows close themselves before the next case
+    bad = [c for c in out if not c["ok"]]
+    v = "GREEN" if not bad else ("COULD NOT LOOK" if any(c["ok"] is None for c in bad) else "RED")
+    return {"verdict": v, "why": "%d of %d window cases read as they must" % (len(out) - len(bad), len(out)), "cases": out}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -343,11 +475,16 @@ def main(argv=None):
     j = sub.add_parser("judge")
     j.add_argument("record")
     j.add_argument("--marks", default=None)
+    wi = sub.add_parser("windows")
+    wi.add_argument("--idle-s", type=int, default=60)
+    wi.add_argument("--wait-s", type=int, default=1800)
     a = ap.parse_args(argv)
     if a.cmd == "bridge-steps":
         print("STEPS " + json.dumps(bridge_steps(not a.no_map)))
         return 0
-    if a.cmd == "run":
+    if a.cmd == "windows":
+        res = windows_check(a.idle_s, a.wait_s)
+    elif a.cmd == "run":
         res = run(a.game, a.out or os.path.join(launch_behind._storage(), "probe"), not a.no_map)
     else:
         m = {}

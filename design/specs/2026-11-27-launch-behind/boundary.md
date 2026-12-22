@@ -1,6 +1,6 @@
 # BOUNDARY: a game that we launch opens behind his windows and takes no focus, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/launch_behind.py` (all of it); `src/RimMandrake/Utils/game_instance.py` (`fire_a`,
+Code: `src/RimMandrake/Utils/launch_behind.py` (all of it); `src/RimMandrake/Utils/focus_probe.py` (`windows_check`, `judge_windows`); `src/RimMandrake/Utils/game_instance.py` (`fire_a`,
 `_fire_a`, `_launch_a`, `launch`, `_launch_named`, and `--front` in `main`); `src/RimMandrake/Utils/walk_stage.py` (`guard_off` and the READY line);
 `src/RimMandrake/rimflow/control.py` (`_guard_resume`, `_guard_pause`, and the guard lines of `switch`);
 `src/RimMandrake/rimflow/driver_lock.py` (`_owner_acquired`, `_owner_released`, `acquire`, and `release`); `src/RimMandrake/rimflow/game_lock.py`
@@ -22,7 +22,8 @@ promise on planted faults and fails unless each fault turns it red. The live beh
 - **a-hold-on-a-game.** `./pipe off game:<name>` and `./pipe on game:<name>`, the release of an OWNER bridge lock
   (`driver_lock.release`), and the READY step of `walk_stage.py`. Owner, 2026-12-05: "I like that you made the background
   guard. Just please update the machinery to understand a human walk review needs it off, and it should resume once the
-  walk is complete and the game is released."
+  walk is complete and the game is released." A hold is per game window. Owner, 2026-12-22, while ArchSmall was held for
+  his walk: "[Please make testing non-walk games be in the background again, they're appearing over my windows]".
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -38,6 +39,8 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   back like a steal, and so is a click on the other game that he makes with no input in the second before it (a click
   is input, so this does not happen in practice). He can bring the game forward after the guard ends, or launch with a
   front reason.
+- **a-steam-window-that-he-opens-while-a-guard-runs.** A new Steam window is put behind like a game's, also while a game
+  is held for him.
 - **another-run-launching-at-the-same-time.** While a guard runs, a game window that another run's launch opens is a
   new watched window too, and is put back. A Steam start of ArchBig at the moment another run starts ArchSmall can be
   taken by Steam as ArchSmall's start (seen once, 2026-11-27: "no ArchBig process 120 s after the launch"); that is the
@@ -51,8 +54,10 @@ promise on planted faults and fails unless each fault turns it red. The live beh
 - **the-window-is-sunk-again-at-the-resume.** At the resume the guard takes the window in front as its "previous window",
   unless that is the game's own. A game window that is in front at the resume can be put back at the guard's next
   foreground event of the game, and a new window of the game is sunk again. Not tested live.
-- **the-live-guard-is-untested.** The C# of the hold (`CheckHold`) is compiled by the selftest's check and read in a
-  stand-in world, not run against a live game.
+- **a-hold-that-hands-the-held-game-the-focus.** When Steam's "Launching..." window closes and Windows hands the
+  foreground to the game that is held for him, the guard leaves it there: it never takes the foreground from that window.
+- **a-guard-of-an-older-build.** A frozen tools snapshot of before 2026-12-22 starts a guard that a hold on any game turns
+  off for every game. The two builds read each other's hold files and lines, and their scripts have different names.
 - **the-bridge-marker-of-one-seven.** The 1.7 bridge writes no `STARTUP_TIMING phase=bridge-start.total` line, so a guard
   that no hold ends runs to its bound (`BOUND_S` 3600 s). Unfixed here.
 - **a-windows-that-refuses-the-restore.** When Windows refuses the plain call, the Alt tap and the thread attach, the
@@ -75,13 +80,23 @@ promise on planted faults and fails unless each fault turns it red. The live beh
 - **a-guard-that-cannot-start-never-stops-the-launch.** When the guard cannot start or gives no READY, the launch still
   runs, and the note says `COULD NOT START` or `no READY`.
 
+- **a-hold-is-per-game-window.** While game A is held for him, a guard keeps every other game, and Steam's new windows,
+  behind his windows. A's window is one of his windows: the guard never pushes it, never takes the foreground from it, and
+  lifts it with his others above a new game, also when A opens after the guard started. With both games held, neither is
+  pushed. The guard tells a window's game by the install folder of its process; a game window that it cannot tell apart is
+  left alone while any hold stands, and so is every window when the hold file does not read.
 - **the-guard-is-off-while-held-and-back-at-the-release.** While a game is held for him (`pipe off game:<name>`, his OWNER
-  hold) its guard is paused: it undoes no steal and sinks no new window, and it logs one `pause` line as the
-  acknowledgement. At `pipe on game:<name>` or the release of his OWNER hold, when the game still runs and no other hold
-  keeps it, the guard resumes and logs a `resume` line. A guard that has ended or is gone is not resumed.
-- **a-guard-started-on-a-held-game-starts-off.** `start_guard` checks all local games on this machine (a guard watches
-  every game's windows), writes the hold file before the spawn when any local game is held, and pauses any
-  already-running live guards, so the guard starts paused and does not push his window back; the note says so.
+  hold) each guard is off for that game: it undoes no steal of it and sinks no window of it, and it logs one `pause` line
+  that names the held games as the acknowledgement. At `pipe on game:<name>` or the release of his OWNER hold, when the
+  game still runs and no other hold keeps it, the guard is back for that game and logs a line without it (`resume` when
+  no game is held). A guard that has ended or is gone is not resumed.
+- **a-per-game-guard-answers-for-its-games.** `pause` of a game reads OFF only when the guard's last line names that game;
+  a release of one of two held games is back for that one alone.
+- **a-guard-started-on-a-held-game-starts-off.** `start_guard` reads the hold of each local game, writes the held ones into
+  the hold file before the spawn, and adds them to the file of each live guard; the note says which game the guard is on
+  for and which it leaves alone.
+- **builds-never-share-a-script.** The guard's C# and PowerShell files carry the hash of their text in their names, so
+  another clone or snapshot never swaps the code between the write and the start.
 - **the-hold-readings-never-turn-unknown-into-an-answer.** A hold, a guard or a process that could not be read is
   `unknown`, never `free`, `paused` or `gone`: no resume, no READY, and the note says `COULD NOT LOOK`.
 - **the-hold-hooks-fire-at-the-release.** `control.switch` on `pipe on game:<name>` and `driver_lock.release` of an OWNER
@@ -91,9 +106,9 @@ promise on planted faults and fails unless each fault turns it red. The live beh
 - **lifting-his-windows-never-sets-topmost.** `RmWin.Sink` skips `WS_EX_TOPMOST` windows when choosing `hWndInsertAfter`
   (`LiftAnchor`, falling back to `HWND_TOP`), skips already-topmost windows when lifting, and clears accidental topmost
   with `HWND_NOTOPMOST`, so lifting his windows never pins his terminal or any other window always-on-top.
-- **a-launch-under-a-hold-leaves-every-guard-off.** `guarded` for a game that is held for his look starts no new guard
-  and pauses every already-running live guard; launching the other local game while one is held starts its guard paused
-  and pauses live guards; `pipe off game:<name>` (`control.switch`) and an OWNER lock acquire (`driver_lock.acquire`)
+- **a-launch-under-a-hold-spares-the-held-game.** `guarded` for a game that is held for his look starts no new guard
+  and pauses every already-running live guard for it; launching the other local game while one is held starts a guard that
+  keeps the launched game behind and leaves the held one alone, and tells the live guards; `pipe off game:<name>` (`control.switch`) and an OWNER lock acquire (`driver_lock.acquire`)
   pause live guards immediately without failing the act when a guard errors.
 
 ## LIVE (tested by `focus_probe.py run --game <game>`, not by the selftest)
@@ -103,6 +118,8 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   flicker, counted beside the verdict; a sample that lands inside a measured flicker is that flicker.
 - No new game window sits above a window that was on screen at the start, at any sample, except inside a measured
   flicker: a show of the new window and a reading with nothing above his windows, both within 50 ms.
+- The hold per window, with no game (`focus_probe.py windows`): five cases on two small test windows that push themselves
+  forward (guard off, one held, the held one opened after the guard, both held, none held).
 - The game still draws: a bridge screenshot after the map load, taken while the game is behind, has content.
 
 Later lists beside this page: `polish.md`.
