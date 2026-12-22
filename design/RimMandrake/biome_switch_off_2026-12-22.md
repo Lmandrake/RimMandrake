@@ -101,8 +101,14 @@ Off means that the element leaves the biome and its art is kept. An element on a
 - **Stays, with no tick on the question:** solar ovens; the glass workshop; the sun lance; the solar still.
 - **Check when enacting:** the wringing still and the hourbloom may depend on the water ledger; keep both working without it.
 
+## The Cauldron
+- **Off:** the Filter-Works, its cartridge, research and study, its vexxith-lined version, and the corroded filter-rig ruin; flower rings that show a vent's state; the Capping, Engine Hour and Filtered Cup rites and Oomo's shrine; the Engine Below.
+- **Arrives:** the slick's burning slime trail, from the Lantern Deeps.
+- **Stays:** gas taps, plain and lined, and vexxiss that pry them open; vexxith suit, helmet and door; ossrith crystal into uranium; sessarix; fexxil and kissaveth poison; dew beads and dew colours; vexxith bottle, bucket and barrel; vexxiss poisoning the water it wades.
+- **Stays, with no tick on the question:** bedbug and its paralysis; Sikka Sikka; rhossak binding, seeding and galls; zisska fire-spit.
+
 ## Where the cards stand (delete this section when the last card is answered)
-- Answered: 18 of 23, the Lantern Deeps to the Stillsand. NEXT: card 19, the Cauldron. Then the Weeping Stones, the Long Shade, the Wastes, the Leaning Scrub.
+- Answered: 19 of 23, the Lantern Deeps to the Cauldron. NEXT: card 20, the Weeping Stones. Then the Long Shade, the Wastes, the Leaning Scrub.
 - Form of a card: one `AskUserQuestion` call for each biome, 4 multi-select questions, 4 options each, a tick means OFF, one "(Recommended)" in each question. The first question opens with the biome's place (n of 23) and names what stays. Each option says what it is, then "Off:" and "Lost:". Put `[owner-asked]` in each question, end each question with `?`, keep each header to 12 characters or fewer, and print the local time above the card.
 - Source of the elements: `Transient/biome_worth_2026-12-21.decisions.json`, the rows with `decision` = `cut`. Leave out rows the user already dropped, rows marked removed, and plumbing. Check in `src/RimMandrake/<Mod>/Defs` and `Source` what is built.
 - The user keeps many odd things that the sheet proposed to cut, and cuts rites and duplicates most often. On the Cauldron card, say that the slick's burning slime trail moves there.
