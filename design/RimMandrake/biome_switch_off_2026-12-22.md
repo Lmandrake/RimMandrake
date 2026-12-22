@@ -1,0 +1,59 @@
+# What the user switched off in each biome (cards of 2026-12-22)
+
+The user's order, 2026-12-22 6:21 AM PST: "We're just going to quickly filter out any of the "why did we even put this in here?" items I mentioned before. So, for each biome, write me a question card that allows me to switch off some of the smaller, stranger elements of each biome." No biome is merged or retired by these cards.
+Off means that the element leaves the biome and its art is kept. An element on a card that was not ticked stays. An element that was on no card is not ruled here. These answers beat the proposals in `Transient/biome_worth_2026-12-21.decisions.json`.
+
+## The Lantern Deeps
+- **Off:** sipper dims lamps; shoal shared wounds ("already present in the Rot biome, so this is duplicative here"); knocker drums before a cave-in; sowable blue stone; aurora night; crystals that bud new hunters; Nine Faults ceremony; cave-in as a weapon (natural cave-ins stay).
+- **Move:** the slick's burning slime trail goes to the Cauldron ("Move Burning slime trail trick to Cauldron").
+- **Stays:** pooler smothers fires; tapper drains batteries; soulchime; hunter poisoned by bad blood; the Creep over sleepers; droids stop and listen; skill and lore for studying the suit.
+- **His correction:** "This is a biome that cannot have the ship fly to it: it's underground". Never reason about this biome from a ship that lands in it.
+
+## The Fever Wood
+- **Off:** the whole ant hive dungeon (guards, bug farm, alarm); resin doors; broken ant hives by the pools; ants against spiders (the live-bait stake's two fronts); world anger over captive young.
+- **Stays:** tank for a captive young; gift for returning a young; the charge that quiets a pool.
+- **Stays, with no tick on either question:** plennith soil-making; corvath grave-marker; cistrel safe water; skimmel over mud; mirror list and pool ripple; grolth acid trail; thieving skellick; trunks that regrow and crush.
+
+## The Rust Cathedral
+- **Off:** the hum reader trait and its primer book; bolts dropping trinkets (with the watched pick-up); the Mending Weld and Stranger's Overhaul rites.
+- **Stays:** drains at the worst mood; paying silver for sacrilege; coolant in the eel eater's blood; shock from the canal; interlock doors.
+- **Stays, with no tick on either question:** politics of keeping or freeing the giant; the Junker yard step; servicing the giant; giant freezes at the worst hum; mood bonus for hull bolts; bolts spy on sales; prying them off; cold blue hull marks.
+
+## The Miasma
+- **Off:** special buyers who come for a baby; map-wide rage when a mother dies; tame babies that work; power from rotting food (the decay cell, its research, and the bed a spent cell becomes); the five strange traits; the Recall rite.
+- **Falls with the decay cell:** marsh fungus for cooking. He left it unticked, but the card said that it needs the rot power.
+- **Stays:** mother never forgives a sale; perfume still, balm and glaze; karrobel compost; fever that changes you; fever from the swarm (an idea, not built); siezer and lockjaw; lastvine acid spit; sharpshrimp healing.
+- **Stays, needs a new home:** the bed that turns bodies to bones and a named skull. He left it unticked, but its bed came from the spent decay cell.
+
+## The Abyss
+- **Off:** the five darkness rites; a stolen egg calls storms; chemistry seeps that explode; fuel from gill ash; learning the lamp from warm air (the lamp becomes ordinary research).
+- **Stays:** raising the stolen giant's egg; wreck fittings mend your ship.
+- **Not settled:** the unseen visitors' signs (rumour sites, empty clear pocket, dream, tales). He did not tick them and typed: "There IS a junk sorter beast here already actually!" The junk sorter stays. Ask before anything here is cut.
+- **Stays, with no tick on either question:** olumetha; moravatha; sesserith; ysvaltha; sickly mushroom and spores; poisonous glow globe; etchcap; nevarithia's own Dark.
+
+## The Cracked Lands
+- **Off:** muttavaq dams the water (the animal stays); wax suit; the Chime Vigil and Mud Claim rites; ledge carvings; hidden water survey and cistern; named one-off fossils (fossils become plain cargo); prices shift after a bloom; Hutt toll gate.
+- **Change:** "The talus plant should have explosive growth to help mining in shorter times when exposed to water". Use the shared explosive growth mod.
+- **Stays:** steel from giant lithops; uttaqar's stone bite; ruqqal reed and cloth; zennaq filament; fossil display case; roads with travellers; giants passing through.
+
+## The Webwork
+- **Off:** herding beetles through webs (beetles still make gaps on their own); falling silk spoils aim; dulloth shade-cloth lesson; reading the giant bones; the skeleton that collapses; the Felled Noon rite; silk gutters that carry water; learning the lance from a gutter junction (the lance needs another way to be learned); the Webwork's spiders on other biomes' maps.
+- **Stays:** sivvern circles above nests; spider siege of a home; tavrosk moonshine as fuel.
+- **Stays, with no tick on the question:** sorrivel bait-bell; norrveth needles; kessaroth and glasmaw snap-traps; pellareth web-reading flowers.
+
+## The Rot
+- **Off:** the Unjoining rite with its purging draught, and the Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom on a far tile.
+- **Stays:** guilt for selling Rot treasures.
+- **Stays, with no tick on the other three questions:** the three symbionts; gut-mother study and implant vat; ageless cup; regenerant cup with its grove and alarm; pekk false fruit; the pale tree; chittik implanting bite; thrumbungus; Rot genes; fungus growing basin; spore allergy; spore cloud in other places.
+
+## The Sump
+- **Off:** natural flames that teach the tar gas craft (normal research only); random slips on tar glass; duckboards; two Jawa stuck in one hole (the simple false floor stays); the rites Mob'Unloo's Price and the Sinking; re-paving the Ashfall Road.
+- **Stays:** food sealed in tar; tar gas and its chemistry; warbling lamp; solvent wakes the beast; extra animal habits; visiting giant.
+- **Stays, with no tick on the question:** tar moat with fuse post; capstan turret and its joint study; salvage winch; capstan rescue tow.
+
+## Where the cards stand (delete this section when the last card is answered)
+- Answered: 9 of 23, the Lantern Deeps to the Sump. NEXT: card 10, the Sleeping Ice (its first card was refused for form and the user never saw it). Then the Forge, the Gelatinous Slime, the Blue Desert, Warscar, the Contagion, the Greentide, the four sea floors (`TerminalBiomes`), the Stillsand, the Cauldron, the Weeping Stones, the Long Shade, the Wastes, the Leaning Scrub.
+- Form of a card: one `AskUserQuestion` call for each biome, 4 multi-select questions, 4 options each, a tick means OFF, one "(Recommended)" in each question. The first question opens with the biome's place (n of 23) and names what stays. Each option says what it is, then "Off:" and "Lost:". Put `[owner-asked]` in each question, end each question with `?`, keep each header to 12 characters or fewer, and print the local time above the card.
+- Source of the elements: `Transient/biome_worth_2026-12-21.decisions.json`, the rows with `decision` = `cut`. Leave out rows the user already dropped, rows marked removed, and plumbing. Check in `src/RimMandrake/<Mod>/Defs` and `Source` what is built.
+- The user keeps many odd things that the sheet proposed to cut, and cuts rites and duplicates most often. On the Cauldron card, say that the slick's burning slime trail moves there.
+- After the last card: enact the ticks in the mods and design files, and settle the two open points above (the Abyss visitors' signs, a home for the Miasma's bones bed). Direct line: RIMMANDRAKE_BIOME_ODD_ELEMENT_CARDS_ONE_CARD_FOR_EACH_OF.
