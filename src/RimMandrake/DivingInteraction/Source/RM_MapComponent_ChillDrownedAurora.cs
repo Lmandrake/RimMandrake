@@ -202,7 +202,7 @@ namespace RimMandrake.DivingInteraction
         public float CurrentAuroraIntensity => Sensing ? currentIntensity : 0f;
 
         /// <summary>The floor-light read: CurrentAuroraIntensity, or 0 while the light toggle is off.</summary>
-        public float LightIntensity => RM_DivingSettings.chillDrownedAuroraEnabled ? CurrentAuroraIntensity : 0f;
+        public float LightIntensity => RM_DivingSettings.masterEnabled && RM_DivingSettings.chillDrownedAuroraEnabled ? CurrentAuroraIntensity : 0f;
 
         /// <summary>
         /// Patch_ChillDrownedAurora's own read: the violet-teal SkyTarget

@@ -466,9 +466,9 @@ def toggle_gates(t):
     t.clear_area(size=8)
     for field, files, cname in TOGGLE_GATES:
         with t.component(cname, toggle=field):
-            sites = sum(_gated_source(here, f, field) for f in files)
-            if sites < len(files):
-                raise ExpectationFailed("%s: expected a gate in each of %s, found %d site(s)" % (field, files, sites))
+            missing = [f for f in files if _gated_source(here, f, field) == 0]
+            if missing:
+                raise ExpectationFailed("%s: expected a gate in each of %s, missing in %s" % (field, files, missing))
             if _live(t):
                 t.set_setting(SETTINGS_TYPE, {field: "False"})
                 t.set_setting(SETTINGS_TYPE, {field: "True"})

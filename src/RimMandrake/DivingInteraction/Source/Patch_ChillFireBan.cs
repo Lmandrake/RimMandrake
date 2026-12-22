@@ -177,8 +177,9 @@ namespace RimMandrake.DivingInteraction
     [HarmonyPatch(typeof(Fire), "TickInterval")]
     public static class Patch_Fire_TickInterval
     {
-        public static bool Prefix(Fire __instance)
+        public static bool Prefix(Fire __instance, out bool __state)
         {
+            __state = true;
             RM_ChillFireGate.insideBurningFire++;
             if (Patch_Fire_SpawnSetup.ungated.Count > 0 && Patch_Fire_SpawnSetup.ungated.Remove(__instance))
             {
@@ -191,9 +192,12 @@ namespace RimMandrake.DivingInteraction
             return true;
         }
 
-        public static void Finalizer()
+        public static void Finalizer(bool __state)
         {
-            RM_ChillFireGate.insideBurningFire--;
+            if (__state)
+            {
+                RM_ChillFireGate.insideBurningFire--;
+            }
         }
     }
 
