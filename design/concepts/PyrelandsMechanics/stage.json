@@ -1,5 +1,6 @@
 {
  "aliases": [],
+ "blocked_on": "RIMMANDRAKE_SPARE_JUDGE_FIX_LOOK_FOR_FRESH_REPAIR_CHECK: the fresh coverage look that must check judge rm-coverage-judge-1797897492's own scenes.json fix; this concept's one granted look was charged on that judge-fixed verdict (control account base 1, charged 1, available 0), so no judge ran before this run",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -289,10 +290,17 @@
     "ref": "run rm-role-designer-1797898449",
     "stage": 4,
     "tokens": 163668
+   },
+   {
+    "at": "2026-12-22T00:26:50Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1797898632",
+    "stage": 5,
+    "tokens": 760402
    }
   ],
   "reserve": 60000,
-  "spent": 8288926
+  "spent": 9049328
  },
  "coverage_releases": [
   {
@@ -669,6 +677,24 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 21 scenarios"
+  },
+  {
+   "at": "2026-12-22T00:17:58Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "8288926 of 4000000 spent; run rm-role-designer-1797898632 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-22T00:17:58Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1797898632, stage 5, budget 4000000"
+  },
+  {
+   "at": "2026-12-22T00:26:50Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1797898632: stage 5 blocked"
   }
  ],
  "item": "PYRELANDSMECHANICS_DESIGN_FIRST_TOUCH",
@@ -977,12 +1003,34 @@
    "run": "rm-role-designer-1797898449",
    "stage": 4,
    "summary": "Retake after the coverage repair (designer_exam.md step 8). exam_retake.py plan: NONE_TOUCHED (the stage-3 reopen changed only scenes.json, edited by coverage judge rm-coverage-judge-1797897492; tree 59f7d01a and sheet 142ec079 unchanged), so zero scenarios re-run. Carried all 21 answers with exam_retake.py carry --fresh {} (inputs restamped to the current tree and sheet hashes); exam_reads.json re-recorded (21 scenarios over 11 leaves). Exam stands: 21/21 right, accept_where_reject_core 0. No helpers spawned."
+  },
+  {
+   "at": "2026-12-22T00:26:50Z",
+   "inputs": {
+    "exam": "1ff2f8c565be79c0e702e061f574ecebf0e2185ff32ef07bcd4b86194c2f8387",
+    "floor": "60ba07bafe2c726553880839556f4d7d94d37be6b414ad4e5c88d279fe8d83b7",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "f8e9e5988a2d1daf5805c000f884646cc598553bbd08aea9202ee82d7f0fb338",
+    "scenes": "6c9a6c8304f3cacbe3bdf4975eef1261ea887370c695fff0c6d4e726c19a039e",
+    "sheet": "142ec0794b234a59cdb7f4df25dea85616178e521298f4034af5727c24af9879",
+    "tree": "59f7d01a7911dfad777756660c3f408a321e5215cebc93f9d74e14a54c4da819"
+   },
+   "manifest": {
+    "designer.md": "7c70228e953a7d7cd6c6744a6f1e044f26c2df1a2df0c26aa3f0659dbec998d6",
+    "designer_lock.md": "8629f9a71240379c1789d95a75b15fb1d07e5556dcaebdf33e2007c2eb7891d3"
+   },
+   "on": "RIMMANDRAKE_SPARE_JUDGE_FIX_LOOK_FOR_FRESH_REPAIR_CHECK: the fresh coverage look that must check judge rm-coverage-judge-1797897492's own scenes.json fix; this concept's one granted look was charged on that judge-fixed verdict (control account base 1, charged 1, available 0), so no judge ran before this run",
+   "outcome": "blocked",
+   "owner_uncited": [],
+   "run": "rm-role-designer-1797898632",
+   "stage": 5,
+   "summary": "Nothing to lock and nothing for the Designer to fix. The verdict on file (rm-coverage-judge-1797897492, 2026-12-21T23:58Z, tree 59f7d01a, sheet 142ec079) is not_covered but advisory twice: the coverage brief's calibration is FAILED (contract advisory, counted false), and the judge fixed scenes.json itself for all 11 gaps (judge_fixed, stale_inputs [scenes.json]); its own note says the next look, a fresh judge, checks that fix as a repair. Stage 3 (rm-role-designer-1797898271) and stage 4 (rm-role-designer-1797898449) already re-accepted those scenes, so a return to stage 3 would redo nothing (designer_lock.md: do not redo or claim a judge_fixed fix). The fresh look could not run: settle_look had charged the release's one granted look on the judge-fixed verdict, so the pre-launch reserve refused and this model run started on the old verdict. Fixed in this run for every later concept: c41a8fd44597 (control.give_back; settle_look gives back a not_covered look that counts as no refusal; selftest_control t_coverage_look red before, green after; published). This concept's look was charged before the fix and stays charged. To move it: `coverage_judge.py release design/concepts/PyrelandsMechanics --why ...` grants the fresh look. Even a covered answer then cannot sign while the coverage brief reads FAILED (a covered verdict signs only under a CALIBRATED brief), so the lock needs a recalibrated brief or a certificate (`concept_tree.py certify --owner-event`) from the user or a Conductor act; the 11 gaps all returned to stage 3, with criteria found sound, and the judge itself fixed every one in scenes.json. gate: concept_tree.py gate refuses today only for the missing coverage signature."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready",
+ "status": "blocked",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
