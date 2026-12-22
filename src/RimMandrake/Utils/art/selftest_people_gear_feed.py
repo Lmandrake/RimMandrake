@@ -161,6 +161,16 @@ def main() -> int:
               (worn_dir / "specs" / "wgear_vest.r3.refused").is_file()
               and not any("vest" in str(a) for c in file_cmds for a in c),
               (list((worn_dir / "specs").iterdir()), file_cmds))
+        (worn_dir / "renders").mkdir()
+        for n in (1, 2, 3):
+            (worn_dir / "renders" / f"wgear_vest_v{n}.png").write_bytes(b"")
+        ready_kind = R.Kind("worn", "worn_gear_redraw.py", lambda: ["wgear_vest"], lambda s: s,
+                            lambda s, n: [f"{s}_v{n}"], lambda: worn_dir)
+        with (patch.object(R.D, "queue_states", lambda qids: {j: "done" for j in qids}),
+              patch.object(R.D, "RUNS", runs)):
+            got_ready = R.ready(ready_kind)
+        check("rounds: ready() reads the .r3.refused marker and escalates instead of re-judging",
+              got_ready[0] == [] and got_ready[2] == ["wgear_vest"], got_ready)
         fail_out = "wgear_cloak 0 of 15 pictures installed\n0 set(s) installed, 1 not\n"
         with patch.object(R.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, fail_out, "")):
             bad_n = R.install(worn_kind, ["wgear_run1"])
