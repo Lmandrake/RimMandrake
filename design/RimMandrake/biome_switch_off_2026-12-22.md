@@ -122,8 +122,13 @@ Off means that the element leaves the biome and its art is kept. An element on a
 - **Stays:** brine mineral beds with sparkcrab and brineleech; the cinderwire storm; roots that hold old poison.
 - **Stays, with no tick on the other three questions:** waste casks, paid tipping with its paperwork, the powered cask rack, secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab; the dead Middenshell as a quarry; kroffa milk and frethik eggs; the Inherited Wreck, Salted Keeping and Storm's Receipt rites (the rites went off on the other biomes' cards, so confirm this with the user before building one); dead sarlacc throats (an idea); Junker toll gates (an idea); waste caravans (an idea).
 
+## The Leaning Scrub
+- **Off:** scent carried downwind and wind-based hiding (upwind scent, ribbonwhip wind concealment); better-burning dead cane and the felt comfort bonus (cane and felt stay as plain goods); the Calling-pyre with its beliefs, and the Stall-Hold rite (any big fire still calls the giants); Sweetline pilgrims, camps, tokens, and the register of visitors (animals still rub the tree).
+- **Stays:** ripple hiding with a faint shimmer; fuzzviper and shokka ambushes; surrik under the crust; smother-blanket; wind vaporator; vissler's shed arm and its regrowth; dead farmsteads; scavenger camps.
+- **Stays, with no tick on the question:** quench, weeper, shedding and crown vines; twitcher, rearing and sleeper vines; lure vine; sworn hedge.
+
 ## Where the cards stand (delete this section when the last card is answered)
-- Answered: 22 of 23, the Lantern Deeps to the Wastes. NEXT: card 23, the Leaning Scrub.
+- All 23 cards are answered (2026-12-22, 6:21 to 8:13 AM PST). NEXT: enact the ticks.
 - Form of a card: one `AskUserQuestion` call for each biome, 4 multi-select questions, 4 options each, a tick means OFF, one "(Recommended)" in each question. The first question opens with the biome's place (n of 23) and names what stays. Each option says what it is, then "Off:" and "Lost:". Put `[owner-asked]` in each question, end each question with `?`, keep each header to 12 characters or fewer, and print the local time above the card.
 - Source of the elements: `Transient/biome_worth_2026-12-21.decisions.json`, the rows with `decision` = `cut`. Leave out rows the user already dropped, rows marked removed, and plumbing. Check in `src/RimMandrake/<Mod>/Defs` and `Source` what is built.
 - The user keeps many odd things that the sheet proposed to cut, and cuts rites and duplicates most often. On the Cauldron card, say that the slick's burning slime trail moves there.
