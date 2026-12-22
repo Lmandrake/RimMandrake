@@ -121,6 +121,10 @@ check((t, basis) == (2000, "v1_bound"), "V5 a v1 Fable record with no usage conv
 rec = {"tokens": fo, "token_unit": "weighted_v2", "model": OPUS}
 check(RL.tokens_v2(rec) == (fo, "v2"), "V5 a v2 record is returned as it is, not weighted again (%r)"
       % (RL.tokens_v2(rec),))
+rec_fable = {"tokens": ff, "token_unit": "weighted_v2", "model": FABLE}
+check(RL.tokens_v2(rec_fable) == (ff, "v2"),
+      "V5 a non-reference (Fable) v2 record is returned as it is, not weighted again (%r)"
+      % (RL.tokens_v2(rec_fable),))
 mu = {OPUS: {"inputTokens": 300, "outputTokens": 9000, "cacheReadInputTokens": 400000,
              "cacheCreationInputTokens": 5000, "cacheCreationEphemeral5mInputTokens": 1000,
              "cacheCreationEphemeral1hInputTokens": 4000}}
@@ -148,6 +152,10 @@ check(RL.run_tokens({"modelUsage": {OPUS: {"inputTokens": "x"}}}) is None, "V6 a
 # V7
 res = {"usage": dict(Z, input_tokens=300), "modelUsage": mu}
 check(RL.run_tokens(res, OPUS) == fo, "V7 modelUsage (whole process) is preferred over the main thread's usage")
+mu_both = {OPUS: mu[OPUS], FABLE: mu[OPUS]}
+check(RL.run_tokens({"modelUsage": mu_both}) == fo + ff,
+      "V7 multi-model modelUsage sums every model entry (got %r, want %d)"
+      % (RL.run_tokens({"modelUsage": mu_both}), fo + ff))
 
 print("%d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)
