@@ -1,0 +1,2 @@
+A mutant or probe harness that imports a module reading its queue or ledger path at import time (testq, via steward) BEFORE the selftest sets the temp env runs the selftest on LIVE data: 2026-12-22 a fresh reader's harness deleted every testq done record. Set TESTQ_QUEUE to a temp folder in the harness's own environment. Recovery: Guardian keeps job.json and result.json per attempt under /mnt/d/RimTest/testq*/attempts.
+home: infrastructure/state/facts/tool_traps.md
