@@ -347,7 +347,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - `maturation_dispatch.pick_game` chooses the game for in-game visits, Stage 6 holders, and spent offline road-back holders of game-only items (`design/specs/2026-11-20-per-game-hold-own-install/boundary.md`, `design/specs/2026-11-20-tick-game-only-exit/boundary.md`).
 - **A visit's model driver may hold Steve1 or Steve2** (`maturation_dispatch.json` `host_games`): when ArchBig and ArchSmall are held, the Dispatch tick starts the waiting visit's driver on Guardian with its game's deploy, mod list and bridge there; the host work switch that puts Guardian on pipeline work only (`python3 src/RimMandrake/rimflow/host_work_switch.py show`) keeps every visit driver off Guardian. A visit's check rows (`rows.json` of the visit) from a Guardian game count at the walk only when their game build and mod hash match the walk's, because the walk build is read on Archmagi (`build_match.py` `WALK_HOST`). Page: `design/specs/2026-11-23-tick-names-steve-games/boundary.md`.
 - Scope: all live game runs, bridge tools, tick routing, and status prose.
-- Checked by: `src/RimMandrake/rimflow/selftest_game_names.py` and `src/RimMandrake/rimflow/selftest_game_names_prose.py`.
+- Enforced by: `src/RimMandrake/rimflow/game_lock.py` (each claim), for one driver to each game, and `src/RimMandrake/rimflow/selftest_game_names.py` with `src/RimMandrake/rimflow/selftest_game_names_prose.py` (the publish door), for the game names.
 - Root line: `CLAUDE.md` §There are several live games.
 
 ## A saved test map stands until a reason changes it
@@ -547,6 +547,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 - The run that builds an item writes the item's offline test and the PASS and FAIL readings of its bar for the live plan's matrix; the dense live plan holds the scenarios (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 3; `design/specs/2026-12-03-live-plan-before-live-card/boundary.md`).
 - Record any live test that could not run as `UNRUN` with its exact command.
+- Enforcement: none, no program reads this section's requirements; the run that builds the item applies them.
 
 ### The build finishes, then the offline tests, then a dense live plan, then the live pass
 
