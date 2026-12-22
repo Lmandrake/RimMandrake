@@ -105,7 +105,7 @@ def main():
     os.replace(o.out + ".tmp", o.out)
     print("wrote %s; not placed: %s" % (o.out, ", ".join(lost) or "none"))
     if o.push:
-        r = subprocess.run(["rsync", "-t", "--chmod=F644", o.out, DEST], capture_output=True, text=True)
+        r = subprocess.run(["rsync", "-t", "--chmod=F644", o.out, DEST], capture_output=True, text=True, timeout=300)  # danger: a dead ssh never ends
         if r.returncode:
             print("COULD NOT PUSH: rsync exit %d %s" % (r.returncode, r.stderr.strip()))
             return 1
