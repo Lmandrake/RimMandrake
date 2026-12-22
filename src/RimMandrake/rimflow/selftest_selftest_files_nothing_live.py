@@ -100,7 +100,7 @@ def t_hand_run_import_of_a_selftest_is_a_test():
             os.environ.pop("RM_CONTROL_MODS", None)
             return TP.under_test(), os.environ.get(TP.MARK)
 
-    for argv0 in ("-c", "-", "python3 -m unittest"):
+    for argv0 in ("-c", "-", "", "python3 -m unittest"):
         got = ask(argv0, "selftest_planted")
         check(got == (True, "1"), "%r that imported a selftest_* module is a test, and marks its children" % argv0, got)
     got = ask("-c", "pkg.selftest_planted")
