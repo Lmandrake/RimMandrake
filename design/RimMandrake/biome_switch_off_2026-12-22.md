@@ -77,8 +77,13 @@ Off means that the element leaves the biome and its art is kept. An element on a
 - **Stays, needs a repair:** the aerosol screen burned the dielectric gel and the refitted turret was built with the etchant, so each needs another input; steps unlocked by reading panels need ordinary research or none.
 - **Stays, with no tick on the question:** scar roach; rimclaw; lacquered cloak; bileworm stench.
 
+## The Contagion
+- **Off:** bodyprints (corpses that become prints, and the last sample from one); Contagion mulch, mulched soil and seed-fist fertilizer (dead flesh leaves only a stain); tapping red water from a sloshbelly and cleaning it by sun; the Kept Mistake, the Sunning and the Unfinished Laid Down rites.
+- **Stays:** the five monster limbs; grown arms and legs; the Coalescence; the cloud repulsor, on the ground and on the ship; the Sunbeam's extra damage to natives; draftprint scans and Helix contracts; Helix traders and lookout posts; the Ashfall Research Base (an idea).
+- **Stays, with no tick on the question:** gnashling; the Unblinking (an idea for the Watchers mod); blisterfloat and crispling; bleedleaf, sapblister with its red sap, and the blighted halfmade tree.
+
 ## Where the cards stand (delete this section when the last card is answered)
-- Answered: 14 of 23, the Lantern Deeps to the Warscar. NEXT: card 15, the Contagion. Then the Greentide, the four sea floors (`TerminalBiomes`), the Stillsand, the Cauldron, the Weeping Stones, the Long Shade, the Wastes, the Leaning Scrub.
+- Answered: 15 of 23, the Lantern Deeps to the Contagion. NEXT: card 16, the Greentide. Then the four sea floors (`TerminalBiomes`), the Stillsand, the Cauldron, the Weeping Stones, the Long Shade, the Wastes, the Leaning Scrub.
 - Form of a card: one `AskUserQuestion` call for each biome, 4 multi-select questions, 4 options each, a tick means OFF, one "(Recommended)" in each question. The first question opens with the biome's place (n of 23) and names what stays. Each option says what it is, then "Off:" and "Lost:". Put `[owner-asked]` in each question, end each question with `?`, keep each header to 12 characters or fewer, and print the local time above the card.
 - Source of the elements: `Transient/biome_worth_2026-12-21.decisions.json`, the rows with `decision` = `cut`. Leave out rows the user already dropped, rows marked removed, and plumbing. Check in `src/RimMandrake/<Mod>/Defs` and `Source` what is built.
 - The user keeps many odd things that the sheet proposed to cut, and cuts rites and duplicates most often. On the Cauldron card, say that the slick's burning slime trail moves there.
