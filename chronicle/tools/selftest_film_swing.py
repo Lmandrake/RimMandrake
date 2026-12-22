@@ -28,18 +28,20 @@ assert F.start_of("2026-10-22-0212-aee88c33").strftime("%Y-%m-%d %H:%M") == "202
 
 with tempfile.TemporaryDirectory() as tmp:
     for n, r in enumerate([rating("2026-11-06-1800-a", "user_at_keyboard", 3, 2), rating("2026-11-06-1900-b", "user_away", 3, 0),
+                           rating("2026-11-07-0200-d", "user_at_keyboard", 1, 0),
                            rating("2026-11-08-1800-c", "user_by_phone", 0, 3)]):
         with open(os.path.join(tmp, f"{n}.json"), "w") as f:
             json.dump(r, f)
     rows = F.read_ratings(tmp)
-assert [r["record"][-1] for r in rows] == ["a", "c"], rows
+assert [r["record"][-1] for r in rows] == ["a", "d", "c"], rows
 days = F.by_day(rows, {dt.date(2026, 11, 7): 5})
 assert len(days) == 139
 day = {d["day"]: d for d in days}
 assert day["2026-11-07"] == {"day": "2026-11-07", "sessions": 0, "commits": 5}, day["2026-11-07"]
-assert day["2026-11-06"]["despair"] == 3 and day["2026-11-06"]["worst"] == 3
+d6 = day["2026-11-06"]
+assert (d6["sessions"], d6["despair"], d6["joy"], d6["worst"], d6["best"]) == (2, 2.0, 1.0, 3, 2), d6
 s = F.summary(rows, days)
-assert (s["sessions_with_him"], s["sessions_both"], s["days_both"], s["day_pairs_that_change_sign"]) == (2, 1, 1, 1), s
+assert (s["sessions_with_him"], s["sessions_both"], s["days_both"], s["day_pairs_that_change_sign"]) == (3, 1, 1, 1), s
 svg = F.strip({"days": days}, [{"date": "2026-11-06 19:04", "kind": "teardown", "short": "one & two"},
                                {"date": "2026-11-08 09:00", "kind": "stop", "short": "three"}])
 assert "one &amp; two" in svg and svg.count('opacity=".55"') == 4, svg.count('opacity=".55"')
