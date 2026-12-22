@@ -1202,7 +1202,7 @@ def default_fixer(prompt, timeout):
     """One fresh Opus run with the fixer's schema. -> its structured answer, or None."""
     import shutil
     import subprocess
-    claude = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
+    claude = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")
     p = subprocess.run([claude, "-p", prompt, "--model", "opus", "--output-format", "json",
                         "--json-schema", json.dumps(FIXER_SCHEMA, separators=(",", ":")),
                         *JT.title_args("Criteria fixer", "rewrite refused criteria to the contract"),

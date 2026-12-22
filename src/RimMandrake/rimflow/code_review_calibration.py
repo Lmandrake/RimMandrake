@@ -178,7 +178,7 @@ def _call_provider(provider, cal, out_path, model=None, runner=subprocess.run, c
             cwd = tmp
         elif provider == "claude":
             use_model = model or DEFAULT_MODELS["claude"]
-            exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
+            exe = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")
             cmd = [exe, "-p", inlined_prompt(cal), "--model", use_model, "--tools", "", "--setting-sources", "",
                    "--no-session-persistence", "--output-format", "text",
                    *JT.title_args("Code review calibration", "sort code review claims against boundary page"),

@@ -131,7 +131,7 @@ def launch(mode, hooked):
     ws, notes, pubs = workspace(mode)
     out, err = os.path.join(TMP, "out-%s.json" % mode), os.path.join(TMP, "err-%s.txt" % mode)
     scope = "claude-seat-%s-%s" % (SEAT, u)
-    claude = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
+    claude = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")
     cmd = [BOUNDED, "-p", BRIEF, "--model", "sonnet", "--output-format", "json", "--dangerously-skip-permissions"] \
         + EF.effort_args("sonnet") + JT.title_args("Control stop drill", "%s, %s" % (mode, "hooked" if hooked else "bare"))
     if hooked:

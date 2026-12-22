@@ -270,7 +270,7 @@ def mem_ok(r=None, path="/proc/meminfo"):
 
 def model_ok(model, claude=None, timeout=90):
     """The account check for ONE model: a one-turn `claude -p --model <m>` answers. -> (True|False|None, why)."""
-    exe = claude or shutil.which("claude")
+    exe = claude or os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")
     if not exe or not model:
         return None, "no claude binary or no model"
     cwd = tempfile.mkdtemp(prefix="raise-gate-")

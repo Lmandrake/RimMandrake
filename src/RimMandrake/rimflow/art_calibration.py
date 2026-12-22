@@ -63,7 +63,7 @@ BRIEF = "design/RimMandrake/art_judge_brief.md"
 CONFIG = os.path.join(HERE, "art_calibration.json")
 REGRESSION = "infrastructure/state/art_eval/regression.jsonl"
 FAMILY = "art_judge_brief"
-CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # systemd's PATH lacks ~/.local/bin
+CLAUDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")  # the plan's account route (claude_routed.sh)
 CALIBRATED_ROLE = "rm-judge"   # the production model this calibrates: ./pipe model rm-judge (role_models.py)
 
 

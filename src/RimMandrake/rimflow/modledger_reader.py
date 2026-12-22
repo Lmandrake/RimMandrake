@@ -170,7 +170,7 @@ def rec_hash(text, field="reading"):
 # budget: bound; agent transcripts, 14 days to 2026-11-24)
 def _call(prompt, model, timeout=600, system=None):
     """-> (answer dict, usd). One `claude -p` call, no tools, no settings, no MCP; run from /tmp (no project files)."""
-    claude = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")   # systemd's PATH lacks ~/.local/bin
+    claude = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")  # the plan's account route (claude_routed.sh)
     r = subprocess.run([claude, "-p", "--model", model, "--output-format", "json", "--strict-mcp-config", "--tools",
                         "", "--setting-sources", "", "--system-prompt", system or SYSTEM] + EF.effort_args(model)
                        + JT.title_args("Mod ledger reading", "one batch of ticket records"),

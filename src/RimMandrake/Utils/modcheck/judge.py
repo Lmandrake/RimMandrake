@@ -39,7 +39,7 @@ import effort as EF  # noqa: E402  the one effort table (RIMMANDRAKE_PASS_EFFORT
 import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import harness_run  # noqa: E402  (Utils/harness_run.py: runs claude -p in rm-harness.slice)
 
-CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # systemd's PATH lacks ~/.local/bin (OPS_TIMER_REPAIR_PRXC)
+CLAUDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "claude_routed.sh")  # the plan's account route (claude_routed.sh)
 
 YES = "YES"
 NO = "NO"

@@ -869,7 +869,7 @@ def provider_read(provider, packet):
         elif provider == "claude":
             import effort as EF
             import job_title as JT
-            claude = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")    # a unit's PATH lacks ~/.local/bin
+            claude = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")  # the plan's account route (claude_routed.sh)
             import role_models as RM
             cur = RM.read(CLAUDE_READER_ROLE)
             argv = [claude, "-p", "--model", cur["model"], "--tools", "",

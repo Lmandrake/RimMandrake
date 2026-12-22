@@ -53,7 +53,7 @@ def effort_args(model):
 
 def claude_exe():
     import detached_helper as DH
-    return DH.claude_bin()
+    return DH.claude_routed()
 
 
 def local_machine():

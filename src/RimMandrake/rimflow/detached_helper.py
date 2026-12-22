@@ -1117,6 +1117,16 @@ def claude_bin():
     return os.environ.get("RM_DISPATCHER_CLAUDE") or shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
 
 
+def claude_routed():
+    """-> the program a DIRECT claude launch runs (one that does not go through claude_bounded.sh): claude_routed.sh,
+    which runs claude on the account the plan routes new processes to; a test's RM_DISPATCHER_CLAUDE as it is.
+    claude_bin() stays the binary's place (a unit's PATH is built from its folder)."""
+    b = claude_bin()
+    if os.environ.get("RM_DISPATCHER_CLAUDE"):
+        return b
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")
+
+
 INGAME_ITEM = re.compile(r"IN_GAME_(ACCEPTANCE|VISIT)", re.I)     # maturation_dispatch._is_ingame_item's names
 
 

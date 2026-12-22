@@ -50,7 +50,7 @@ sys.path.insert(0, str(HERE))
 import cards as C  # noqa: E402
 import policy as P  # noqa: E402
 
-CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # systemd's PATH lacks ~/.local/bin (OPS_TIMER_REPAIR_PRXC)
+CLAUDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "claude_routed.sh")  # the plan's account route (claude_routed.sh)
 
 ROOT = P.ROOT
 STATE = ROOT / "infrastructure/state/art_eval"

@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 
-CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # systemd's PATH lacks ~/.local/bin
+CLAUDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")  # the plan's account route (claude_routed.sh)
 # budget: danger=a model call that never returns holds the calibration run; longest=unmeasured before the first run
 # budget: (the guiding-prose reader's like calls took 4 to 13 s, 2026-11-23), so this sits far above
 CALL_TIMEOUT_S = 300

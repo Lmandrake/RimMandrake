@@ -4537,7 +4537,7 @@ def _judge_process(argv, cwd, env, prompt, runner, *, limit=None, remote=None):
         argv = [sys.executable, os.path.join(HERE, "judge_remote.py"), "--machine", remote, "--room", cwd,
                 "--store", look_rooms(), "--kind", (env or {}).get("RM_JUDGE_KIND", ""), "--", *argv]
     else:
-        argv[0] = DH.claude_bin()
+        argv[0] = DH.claude_routed()     # the plan's account route: this env carries no CLAUDE_CONFIG_DIR
     env = dict(env, CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1")
     reply = runner(argv, cwd=cwd, env=env, input=prompt, capture_output=True, text=True,
                    timeout=limit or time_budget.CALL_S)  # budget: class=call

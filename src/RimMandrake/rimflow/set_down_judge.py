@@ -35,7 +35,7 @@ BRIEF = os.path.join(HERE, "roles", "set_down_judge.md")
 MODEL_ENV = "RM_SET_DOWN_JUDGE_MODEL"
 ROLE = "set-down-judge"     # its model and effort live in the control store (role_models.py)
 SWITCH_ENV = "RM_SET_DOWN_JUDGE"
-CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")   # systemd's PATH lacks ~/.local/bin
+CLAUDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")  # the plan's account route (claude_routed.sh)
 # A hang guard. Danger: a call that never returns holds the helper's `rimflow file` for good. Measured need: the
 # longest of the 25 calibration calls (judge_agreement.md beside the page).
 # budget: danger=a judge call that never returns holds the helper's rimflow file for good; evidence=the calibration run of

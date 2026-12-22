@@ -1,7 +1,8 @@
 # BOUNDARY: the Claude account is chosen per process, not per machine, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/account_route.py` (the route), `src/RimMandrake/Utils/claude_bounded.sh` (every launch
-reads it), `src/RimMandrake/Utils/account_actuator.py` (the plan's switch writes the route instead of
+Code: `src/RimMandrake/Utils/account_route.py` (the route), `src/RimMandrake/Utils/claude_routed.sh` (the launch
+glue: claude_bounded.sh sources it, every direct `claude` launcher runs it), `src/RimMandrake/Utils/claude_bounded.sh`
+(every seat and detached launch reads it), `src/RimMandrake/Utils/account_actuator.py` (the plan's switch writes the route instead of
 `claude-account use`), `src/RimMandrake/Utils/account_live.py` (local readers see the route account as `live`),
 `src/RimMandrake/Utils/account_plan_machines.py` and `account_plan.push_machines` (another machine: its switch
 writes its route, its account reads as its route, its guard runs there).
@@ -52,6 +53,9 @@ as before."
 - **a-file-rewritten-through-a-link.** Claude Code rewrites some top-level files by rename (measured 2026-12-20:
   `mcp-needs-auth-cache.json`), which turns the vault's link into the vault's own file. It stays the vault's own until
   the next merge with no process on the vault, where the newer of the two copies wins.
+- **a-plain-terminal-claude.** A `claude` typed in a terminal (no launcher) still starts on the machine login. Augur's
+  LIVE HERE tile names the route's account and draws the login apart with an alert while the two differ
+  (MandrakeWorkflows augur, config `account_route_cmd`).
 - **a-remote-reader.** A reader on another machine (`account_live.read(target=...)`) sees that machine's login, not
   its route.
 
@@ -59,6 +63,12 @@ as before."
 
 - **a-new-process-gets-the-route-account.** With the route on account A that is not the login, `account_route.py dir`
   prints A's vault; `claude_bounded.sh` exports it as `CLAUDE_CONFIG_DIR` before it runs claude.
+- **a-direct-launch-gets-the-route-account.** A launcher that runs claude itself rather than through
+  `claude_bounded.sh` (the judges, calibrations, the test-queue steward's wake, the fresh reader, judge_beside, whose
+  env carries no `CLAUDE_CONFIG_DIR`) runs `claude_routed.sh`, which exports the route's vault the same way, also from a
+  bare env; `claude auth` and `--version` read the login. 2026-12-21 on Archmagi [measured]: route lukas (48% left),
+  login system (1% left), 21 such launch lines ran on system from timers. Checks of this name and
+  `every-direct-launcher-routes` in `src/RimMandrake/Utils/selftest_claude_routed.py`.
 - **the-login-account-gets-no-config-dir.** With the route on the login account, or no route, `dir` prints nothing and
   the launch is the old launch.
 - **a-caller-config-dir-is-kept.** A launch that already has `CLAUDE_CONFIG_DIR` (HanSolo, a test) is never rerouted.

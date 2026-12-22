@@ -70,7 +70,7 @@ from northstar_driver import PASS, FAIL, UNMEASURED                       # noqa
 from northstar_driver import bars as B                                    # noqa: E402
 from northstar_driver.cli import to_wsl                                   # noqa: E402
 
-CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # systemd's PATH lacks ~/.local/bin (OPS_TIMER_REPAIR_PRXC)
+CLAUDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "claude_routed.sh")  # the plan's account route (claude_routed.sh)
 
 PROMPT_SHA256 = hashlib.sha256(judge._PROMPT.encode("utf-8")).hexdigest()
 

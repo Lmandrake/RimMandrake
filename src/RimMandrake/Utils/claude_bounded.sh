@@ -168,21 +168,12 @@ if effort_wanted "$@"; then
 fi
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
-# The account is chosen per process (design/specs/2026-12-20-per-process-accounts/boundary.md). A launch that names no
-# CLAUDE_CONFIG_DIR starts on the account the plan routes NEW processes to: account_route.py prints "<dir>\t<account>",
-# and an empty dir is the machine login (the old launch). A caller's own CLAUDE_CONFIG_DIR (HanSolo, a test) is kept.
-# A route that cannot be read is the old launch, never a failed one. RM_ACCOUNT_ROUTE=off skips it for one launch.
-case "${1:-}" in
-  auth|update|install|doctor|setup-token|--version|-v|--help|-h) ;;
-  *)
-    if [ -z "${CLAUDE_CONFIG_DIR:-}" ] && [ "${RM_ACCOUNT_ROUTE:-on}" != off ] && [ -f "$HERE/account_route.py" ]; then
-      ROUTE_OUT="$(python3 "$HERE/account_route.py" dir 2>/dev/null)" || ROUTE_OUT=""
-      ROUTE_DIR="${ROUTE_OUT%%$'\t'*}"
-      if [ -n "$ROUTE_DIR" ] && [ -d "$ROUTE_DIR" ]; then
-        export CLAUDE_CONFIG_DIR="$ROUTE_DIR" RM_CLAUDE_ACCOUNT_ROUTED="${ROUTE_OUT#*$'\t'}"
-      fi
-    fi ;;
-esac
+# The account is chosen per process (design/specs/2026-12-20-per-process-accounts/boundary.md): a launch that names no
+# CLAUDE_CONFIG_DIR starts on the account the plan routes NEW processes to. claude_routed.sh holds that glue for every
+# launcher (sourced here, it only exports CLAUDE_CONFIG_DIR from this script's own arguments).
+if [ -f "$HERE/claude_routed.sh" ]; then
+  . "$HERE/claude_routed.sh"
+fi
 # Seat temp dir on ext4 (header §2), set up before the scope probe so even an
 # unbounded seat keeps its temp off tmpfs. Failure is loud, never fatal. fd 9
 # holds the shared flock that keeps tmpfiles away from a live seat's files.

@@ -215,7 +215,7 @@ def t_codex_leave_line_falls_through_to_claude_when_gemini_is_at_its_line():
             with open(res_path, encoding="utf-8") as f:
                 got = json.load(f)
     check("codex leave line falls through to Claude when Gemini is at its line",
-          rc == 0 and seen == ["codex", "claude"] and got.get("provider") == "claude"
+          rc == 0 and seen == ["codex", "claude_routed.sh"] and got.get("provider") == "claude"
           and {r["id"] for r in got.get("cases", [])} == set(ids),
           (rc, seen, got.get("provider"), len(got.get("cases", []))))
 

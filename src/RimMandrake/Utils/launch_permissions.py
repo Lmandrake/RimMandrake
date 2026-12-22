@@ -57,12 +57,12 @@ SKIP_DIRS = ("design/", "conversations/", "Transient/", "infrastructure/state/",
              "skills/", ".git/")
 TESTY = re.compile(r"(^|/)(selftest_[^/]*|[^/]*_accept\.py|case_[^/]*|replay_[^/]*|[^/]*_mutants\.py)$|/(acceptance|tests)/")
 CLAUDEISH = re.compile(r"^(CLAUDE(_?BIN|_EXE)?|BOUNDED|SHARED_BOUNDED|claude_?(bin|exe)?)$", re.I)
-PROGRAM = re.compile(r"(^|/)(claude|claude\.exe|claude_bounded\.sh)$")
+PROGRAM = re.compile(r"(^|/)(claude|claude\.exe|claude_bounded\.sh|claude_routed\.sh)$")
 START = {"-p", "--print", "--bg", "--resume", "-r", "-c", "--continue", "remote-control", "--remote-control", FLAG,
          "--permission-mode", "--name"}
 NOT_SESSION = {"auth", "update", "mcp", "doctor", "--version", "setup-token", "/usage", "install", "plugin"}
 # a command, not a sentence about one: `claude -p timed out` is prose, `claude -p --model opus` and `claude -p "<brief>"` run
-PROG_RX = (r"(?:(?:%s|\{(?:script|bounded|claude|exe)\}|(?:[~\w./${}\\-]*/)?claude_bounded\.sh)[\"']?\s+"
+PROG_RX = (r"(?:(?:%s|\{(?:script|bounded|claude|exe)\}|(?:[~\w./${}\\-]*/)?claude_(?:bounded|routed)\.sh)[\"']?\s+"
            r"(?=-p\s+(?:--[a-z]|[\"'$<\\{%])|--[a-z]|remote-control\s+--)"
            r"|(?:[~\w./${}\\-]*/)?claude(?:\.exe)?[\"']?\s+"
            r"(?=-p\s+(?:--[a-z]|[\"'$<\\{%])|--(?:dangerously|bg|resume|continue|name|permission|remote)|remote-control\s+--)"
@@ -531,7 +531,7 @@ def _cs_sites(src):
             for m in re.finditer(r"\"-p --[^\"]*\"", src)]
 
 
-NAMES_PROGRAM = re.compile(r"which\([\"']claude[\"']\)|\.local/bin/claude\b(?!-)|claude_bounded\.sh[\"']|[\"']claude[\"'], *[\"']-")
+NAMES_PROGRAM = re.compile(r"which\([\"']claude[\"']\)|\.local/bin/claude\b(?!-)|claude_(?:bounded|routed)\.sh[\"']|[\"']claude[\"'], *[\"']-")
 
 
 def code_lines(path, src):
@@ -564,7 +564,7 @@ def wanted(p):
 # every form a launch can take names the program by one of these AND carries a starting token; a file with only one of
 # the two is not parsed (speed). Read on the raw text: a comment stripper would also strip a brief in a long string.
 TOKEN = re.compile(r"[\"' ]-p\b|--bg\b|--resume\b|--print\b|--continue\b|remote-control|--name\b|--dangerously|--permission|\"\$@\"")
-MAYBE = re.compile(r"claude[\"']|claude_bounded|claude_bin|claude_exe|CLAUDE\b|claude\s+(?:-|remote)|BOUNDED|\{script\}|\{claude\}"
+MAYBE = re.compile(r"claude[\"']|claude_bounded|claude_routed|claude_bin|claude_exe|CLAUDE\b|claude\s+(?:-|remote)|BOUNDED|\{script\}|\{claude\}"
                    r"|\bclaude\s*[,=]")
 # each form of MAYBE holds one of these words: a file with none is passed over by a substring test, before the regex
 # (the tree scan ran MAYBE on about 8,100 files: 3.7 s; item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)

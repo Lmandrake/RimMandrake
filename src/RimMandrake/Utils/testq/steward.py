@@ -643,7 +643,7 @@ def exit_path(log_path):
 def wake_login():
     """`claude auth status`, the Dispatcher's own probe -> (True | False | None, why); None = no reading, which holds
     nothing (login_watch alarms a blind probe)."""
-    exe = os.environ.get("TESTQ_WAKE_CLAUDE") or shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
+    exe = os.environ.get("TESTQ_WAKE_CLAUDE") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "claude_routed.sh")
     if RIMFLOW_DIR not in sys.path:
         sys.path.insert(0, RIMFLOW_DIR)
     try:
@@ -758,7 +758,7 @@ def wake_account(now):
 def launch_wake(clone, brief_path, log_path, budget, max_s):
     """Start the capped session in its own transient unit (it outlives this oneshot pass; systemd kills it at
     RuntimeMaxSec). -> (ok, text)."""
-    exe = os.environ.get("TESTQ_WAKE_CLAUDE") or shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
+    exe = os.environ.get("TESTQ_WAKE_CLAUDE") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "claude_routed.sh")
     sys.path.insert(0, RIMFLOW_DIR)
     import spend_watchdog
     # Record the watchdog's signed return code on fd 3, falling back to the shell status if Python fails.

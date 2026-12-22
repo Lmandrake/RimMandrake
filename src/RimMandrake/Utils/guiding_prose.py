@@ -67,7 +67,7 @@ MAX_DESCRIPTIVE_WORDS = 25
 GIT_TIMEOUT_S = 60          # a hang guard on local git reads (a stuck drvfs read), which take well under 1 s
 # budget: danger=a hung throwaway landing or launch holds the recheck; longest=5s (each took 2 to 5 s)
 DOOR_TIMEOUT_S = 180        # a hang guard on the recheck's throwaway landing and launch (each takes 2-5 s)
-CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # systemd's PATH lacks ~/.local/bin
+CLAUDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "claude_routed.sh")  # the plan's account route (claude_routed.sh)
 
 
 class CouldNotLook(Exception):

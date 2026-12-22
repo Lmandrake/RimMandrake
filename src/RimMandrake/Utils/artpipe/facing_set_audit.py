@@ -51,7 +51,7 @@ import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY
 
 from PIL import Image
 
-CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # systemd's PATH lacks ~/.local/bin (OPS_TIMER_REPAIR_PRXC)
+CLAUDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "claude_routed.sh")  # the plan's account route (claude_routed.sh)
 
 SIZE_SPREAD_FLAG = 15.0     # percent, major-axis across facings
 PALETTE_DIST_FLAG = 40.0    # mean-RGB euclidean distance between facings
