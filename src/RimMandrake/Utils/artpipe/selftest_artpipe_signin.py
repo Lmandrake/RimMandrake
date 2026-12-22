@@ -156,6 +156,46 @@ class TheCall(Base):
                 self.assertEqual(imagecall.ready(), (False, "DoorMissing: no door at /x"))
 
 
+class LeaveLineGate(Base):
+    def setUp(self):
+        super().setUp()
+        import copy
+        import account_plan as AP
+        self._env_patch = mock.patch.dict(os.environ, {
+            "RM_ACCOUNT_PLAN_DIR": str(self.t / "plan"),
+            "RM_ACCOUNT_PLAN_FRAME": str(self.t / "frame.json"),
+            "RM_OPS_WATCH_DIR": str(self.t / "ops"),
+        })
+        self._env_patch.start()
+        self.addCleanup(self._env_patch.stop)
+        plan = AP.first_plan()
+        self.line = next(s["leave"] for s in plan["steps"] if s["use"] == "codex")
+        AP.commit(lambda _old: copy.deepcopy(plan), {"why": "selftest", "create": True}, base=None)
+        self.frame = self.t / "frame.json"
+
+    def _plant(self, left, *, reset_h=100.0, state="MEASURED", ok_flag=True, why=""):
+        now = time.time()
+        self.frame.write_text(json.dumps({"now": now, "live": "lukas", "runs": [], "rows": {}, "codex": {
+            "left": left, "ok": ok_flag, "state": state, "reset": now + reset_h * 3600, "reset_passed": False,
+            "age_min": 1.0, "last_left": left, "why": why, "burn_h": 0.5}}))
+
+    def test_reset_day_lifts_the_leave_line(self):
+        import artpiped
+        self._plant(max(1, self.line - 5), reset_h=100.0)
+        self.assertTrue(artpiped.LeaveLine(say=lambda _: None).held())
+        self._plant(max(1, self.line - 5), reset_h=2.0)
+        self.assertFalse(artpiped.LeaveLine(say=lambda _: None).held())
+
+    def test_unreadable_meter_holds_nothing(self):
+        import artpiped
+        self.frame.unlink(missing_ok=True)
+        self.assertFalse(artpiped.LeaveLine(say=lambda _: None).held())
+        self.frame.write_text("{torn")
+        self.assertFalse(artpiped.LeaveLine(say=lambda _: None).held())
+        self._plant(None, state="UNMEASURED", ok_flag=False, why="meter unreachable")
+        self.assertFalse(artpiped.LeaveLine(say=lambda _: None).held())
+
+
 def _case(cls, name) -> None:
     r = unittest.TestResult()
     cls(name).run(r)
@@ -222,10 +262,12 @@ def t_the_call_is_typed():
 
 
 def t_no_new_picture_at_the_leave_line():
+    _case(LeaveLineGate, "test_reset_day_lifts_the_leave_line")
     _scene("test_no_new_picture_at_the_leave_line")
 
 
 def t_the_line_is_reread_without_a_restart():
+    _case(LeaveLineGate, "test_unreadable_meter_holds_nothing")
     _scene("test_the_line_is_reread_without_a_restart")
 
 

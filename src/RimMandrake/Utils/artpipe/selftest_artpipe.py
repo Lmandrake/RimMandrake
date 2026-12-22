@@ -4044,9 +4044,33 @@ def test_fill_queue_files_any_slot_kept_art_included_and_carries_provenance():
         fill_queue._WORLD = saved
 
 
+def _start_with_recheck(q: "Queue", control: dict, recheck_s: float, *extra: str, **env_extra):
+    (q.root / "control.json").write_text(json.dumps(control))
+    env = dict(os.environ, ARTPIPE_LEGIBILITY_THRESHOLDS="", ARTPIPE_MOCK_CONTROL=str(q.root / "control.json"),
+               ARTPIPE_HOUSEKEEPING_S="0.5", ARTPIPE_PREFLIGHT_RECHECK_S="0.5", **env_extra)
+    log = q.root / "daemon.out"
+    runner = ("import sys; sys.path.insert(0, sys.argv[1]); import artpiped; "
+              f"artpiped.LEAVE_LINE_RECHECK_S = {recheck_s!r}; sys.exit(artpiped.main(sys.argv[2:]))")
+    cmd = [sys.executable, "-c", runner, str(HERE), *q.daemon_args("--workers", "1", *extra)[2:]]
+    with open(log, "w") as fh:
+        proc = subprocess.Popen(cmd, stdout=fh, stderr=subprocess.STDOUT, text=True, env=env)
+    return proc, log
+
+
+def _plant_leave_frame(frame_path: Path, left, *, reset_h: float = 100.0,
+                       state: str = "MEASURED", ok_flag: bool = True, why: str = "") -> None:
+    now = time.time()
+    payload = {"now": now, "live": "lukas", "runs": [], "rows": {}, "codex": {
+        "left": left, "ok": ok_flag, "state": state, "reset": now + reset_h * 3600, "reset_passed": False,
+        "age_min": 1.0, "last_left": left, "why": why, "burn_h": 0.5}}
+    tmp = frame_path.with_name(frame_path.name + ".tmp")
+    tmp.write_text(json.dumps(payload))
+    os.replace(tmp, frame_path)
+
+
 def test_no_new_picture_at_the_leave_line():
-    """./acct plan's Codex leave line holds the daemon: at or under it no new codex job is claimed; over it the same
-    job renders. A plan and a meter reading in a temp dir; the live ones are never read."""
+    """./acct plan's Codex leave line holds the daemon: at or under it no new codex job is claimed; running jobs finish
+    while queued jobs wait in pending/; over the line or on Codex's reset day the job renders."""
     import copy
     import account_plan as AP
     keys = ("RM_ACCOUNT_PLAN_DIR", "RM_ACCOUNT_PLAN_FRAME", "RM_OPS_WATCH_DIR")
@@ -4056,28 +4080,49 @@ def test_no_new_picture_at_the_leave_line():
             tmp = Path(td)
             for k, name in zip(keys, ("plan", "frame.json", "ops")):
                 os.environ[k] = str(tmp / name)
+            frame = tmp / "frame.json"
             plan = AP.first_plan()
             line = next(s["leave"] for s in plan["steps"] if s["use"] == "codex")
             AP.commit(lambda _old: copy.deepcopy(plan), {"why": "selftest", "create": True}, base=None)
 
-            def plant(left):
-                now = time.time()
-                (tmp / "frame.json").write_text(json.dumps({"now": now, "live": "lukas", "runs": [], "rows": {}, "codex": {
-                    "left": left, "ok": True, "state": "MEASURED", "reset": now + 100 * 3600, "reset_passed": False,
-                    "age_min": 1.0, "last_left": left, "why": "", "burn_h": 0.5}}))
-
             q = Queue(tmp / "q")
             make_job(q.pending, "reserve", q.reference)
-            plant(line)
+            _plant_leave_frame(frame, line)
             proc = q.run({}, "--once", "--workers", "1")
             ok("leave line: at the line the codex job stays pending, never claimed",
                (q.pending / "reserve.json").is_file() and not (q.done / "reserve.json").exists()
                and not (q.failed / "reserve.json").exists(), proc.stdout + proc.stderr)
             ok("leave line: the daemon says why it holds", "leave line" in proc.stdout, proc.stdout)
-            plant(line + 30)
-            proc = q.run({}, "--once", "--workers", "1")
-            ok("leave line: over the line the same job renders", (q.done / "reserve.json").is_file(),
-               proc.stdout + proc.stderr)
+
+            # On Codex's reset day (within reset_day.hours), the plan lifts the line even under `line`.
+            _plant_leave_frame(frame, max(1, line - 5), reset_h=2.0)
+            proc_reset = q.run({}, "--once", "--workers", "1")
+            ok("leave line: on Codex's reset day the plan lifts the line and the job renders",
+               (q.done / "reserve.json").is_file(), proc_reset.stdout + proc_reset.stderr)
+
+            # Crossing under the line while a job is in flight lets the running job finish and holds the next job.
+            q2 = Queue(tmp / "q2")
+            _plant_leave_frame(frame, line + 30)
+            make_job(q2.pending, "inflight", q2.reference, priority=1)
+            live, log = _start_with_recheck(
+                q2, {"inflight": {"behavior": "ok", "sleep_s": 1.8}, "queued_after": "ok"},
+                0.3, "--workers", "2")
+            try:
+                ok("leave line: first job is claimed and running",
+                   _until(lambda: (q2.active / "inflight.json").is_file()), log.read_text())
+                _plant_leave_frame(frame, max(0, line - 5))
+                time.sleep(0.45)  # past recheck_s so the running daemon sees the drop before queued_after arrives
+                make_job(q2.pending, "queued_after", q2.reference, priority=2)
+                ok("leave line: the already-running job finishes cleanly after the line is crossed",
+                   _until(lambda: (q2.done / "inflight.json").is_file()), log.read_text())
+                time.sleep(0.6)
+                ok("leave line: the queued job waits in pending/ and is not claimed",
+                   (q2.pending / "queued_after.json").is_file()
+                   and not (q2.done / "queued_after.json").exists()
+                   and not (q2.failed / "queued_after.json").exists()
+                   and "codex held at its leave line" in log.read_text(), log.read_text())
+            finally:
+                _stop(live)
     finally:
         for k, v in before.items():
             os.environ.pop(k, None)
@@ -4087,7 +4132,9 @@ def test_no_new_picture_at_the_leave_line():
 
 def test_the_line_is_reread_without_a_restart():
     """A running daemon asks again after LEAVE_LINE_RECHECK_S, so a crossed or lifted line takes effect with no
-    restart; between two asks it does not read the meter again. UNMEASURED follows the gate: the job is sent."""
+    restart; between two asks it does not read the meter again. An unreadable meter holds nothing."""
+    import copy
+    import account_plan as AP
     now, asked, said = [1000.0], [], []
     state = ["OK"]
 
@@ -4108,6 +4155,56 @@ def test_the_line_is_reread_without_a_restart():
     state[0] = "UNMEASURED"
     now[0] += artpiped.LEAVE_LINE_RECHECK_S
     ok("leave line reread: an unread meter holds nothing", not gate.held())
+
+    keys = ("RM_ACCOUNT_PLAN_DIR", "RM_ACCOUNT_PLAN_FRAME", "RM_OPS_WATCH_DIR")
+    before = {k: os.environ.get(k) for k in keys}
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            for k, name in zip(keys, ("plan", "frame.json", "ops")):
+                os.environ[k] = str(tmp / name)
+            frame = tmp / "frame.json"
+            plan = AP.first_plan()
+            line = next(s["leave"] for s in plan["steps"] if s["use"] == "codex")
+            AP.commit(lambda _old: copy.deepcopy(plan), {"why": "selftest", "create": True}, base=None)
+
+            # Real running daemon: starts held at the line, then resumes and renders once frame.json rises, no restart.
+            q = Queue(tmp / "q")
+            _plant_leave_frame(frame, line)
+            make_job(q.pending, "waits", q.reference)
+            live, log = _start_with_recheck(q, {"waits": "ok"}, 0.3)
+            try:
+                ok("leave line reread e2e: running daemon holds at the leave line",
+                   _until(lambda: "codex held at its leave line" in log.read_text()), log.read_text())
+                time.sleep(0.5)
+                ok("leave line reread e2e: job stays waiting while at the line",
+                   (q.pending / "waits.json").is_file() and live.poll() is None, log.read_text())
+                _plant_leave_frame(frame, line + 30)
+                ok("leave line reread e2e: the same running daemon renders once the line lifts, no restart",
+                   _until(lambda: (q.done / "waits.json").is_file())
+                   and "codex leave line clear" in log.read_text() and live.poll() is None, log.read_text())
+            finally:
+                _stop(live)
+
+            # Real unreadable meter cases (absent, torn JSON, UNMEASURED): real daemon holds nothing and renders.
+            for kind in ("absent", "torn", "unmeasured"):
+                q2 = Queue(tmp / f"q_{kind}")
+                make_job(q2.pending, f"unread_{kind}", q2.reference)
+                if kind == "absent":
+                    frame.unlink(missing_ok=True)
+                elif kind == "torn":
+                    frame.write_text("{not valid json")
+                else:
+                    _plant_leave_frame(frame, None, state="UNMEASURED", ok_flag=False, why="meter unavailable")
+                proc = q2.run({}, "--once", "--workers", "1")
+                ok(f"leave line unread ({kind}): unreadable meter holds nothing, job renders",
+                   proc.returncode == 0 and (q2.done / f"unread_{kind}.json").is_file(),
+                   proc.stdout + proc.stderr)
+    finally:
+        for k, v in before.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
 
 
 def main() -> int:
