@@ -963,3 +963,4 @@
 {"at": "2026-12-22T06:06:28Z", "eid": "S20261222T060628Z-d2f7", "ev": "said", "host": "Archmagi", "key": "S20261222T060628Z-d2f7", "session": "8f57f7e6-bd4a-4a9b-afe6-8b7009197167", "source": "typed", "words": "Anything I need to walk right now, or are we done?"}
 {"at": "2026-12-22T06:07:41Z", "by": "BENCH", "eid": "S20261222T060628Z-d2f7-a", "ev": "answered", "key": "S20261222T060628Z-d2f7", "why": ""}
 {"at": "2026-12-22T06:10:48Z", "eid": "S20261222T061048Z-01e9", "ev": "said", "host": "Archmagi", "key": "S20261222T061048Z-01e9", "session": "672654b9-6dfe-4dce-86c7-0ae301d54694", "source": "typed", "words": "ok. Release Moving Dunes, walk done for now. I an stopping for the night, thank you for your help today. VERY productive."}
+{"at": "2026-12-22T06:12:15Z", "by": "BENCH", "eid": "S20261222T061048Z-01e9-b-4a18b0", "ev": "bind", "key": "S20261222T061048Z-01e9", "to": ["item:RIMMANDRAKE_WALKS_FOR_HIM_TONIGHT_HIS_WORDS_9_00_PM"]}
