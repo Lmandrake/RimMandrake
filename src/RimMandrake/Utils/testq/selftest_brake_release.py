@@ -4,11 +4,14 @@ counts, Operations' deterministic canary on a brake with recorded non-fault caus
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.dirname(HERE))
+import time_budget  # noqa: E402
 FAILS = []
 
 
@@ -18,8 +21,34 @@ def check(ok, msg):
         FAILS.append(msg)
 
 
+def t_an_already_imported_testq_stops_the_run_before_it_deletes():
+    """A harness that imports brake_release or steward (so testq) first leaves QHOME on ITS environment's queue, not the
+    temp one: wipe() then deletes every record in that queue (same class as the 2026-12-22 selftest_testq_steward wipe)."""
+    if os.environ.get("RM_BRAKE_SELFTEST_CHILD"):
+        return
+    with tempfile.TemporaryDirectory(prefix="rf_brake_decoy_") as decoy:
+        kept = os.path.join(decoy, "done", "J20260101T000000Z-aaaaaa.json")
+        os.makedirs(os.path.dirname(kept))
+        with open(kept, "w", encoding="utf-8") as f:
+            f.write("{}")
+        code = ("import sys; sys.path.insert(0, %r); import testq, selftest_brake_release as ST; sys.exit(ST.main())"
+                % HERE)
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=time_budget.CALL_S,
+                           env=dict(os.environ, TESTQ_QUEUE=decoy, RM_BRAKE_SELFTEST_CHILD="1"))
+        check(os.path.exists(kept) and r.returncode != 0 and "not the temp one" in r.stderr,
+              "testq imported first: the run stops and the other queue keeps its record (rc %s, kept %s)"
+              % (r.returncode, os.path.exists(kept)))
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="rf_brake_")
+    try:
+        return _run(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _run(tmp):
     # every door the steward can reach: this test must stay one bug away from nothing real, not one bug from the ledger
     led, items, pulse = os.path.join(tmp, "ledger", "events.jsonl"), os.path.join(tmp, "items"), os.path.join(tmp, "pulse")
     for d in (os.path.dirname(led), items, pulse):
@@ -34,14 +63,16 @@ def main():
     sys.path.insert(0, HERE)
     import schema as S
     import testq as T
+    if os.path.realpath(T.QHOME) != os.path.realpath(tmp):        # everything below writes and deletes in T.QHOME: stop, never a recorded FAIL
+        raise SystemExit("selftest stopped: testq was imported first and its queue %s is not the temp one" % T.QHOME)
     import brake_release as BR
     import steward as W
+    t_an_already_imported_testq_stops_the_run_before_it_deletes()
     W.tick_timer_state = lambda: "active"
     real_fill_rank = T.fill_rank        # the wiring section below asks it for a chain that exists today
     T.preview =lambda mod, sel: {"refusal": None, "rows": None, "drivers": [], "chains": None}
     T.fill_rank = lambda mod, n, now, today=None, exclude=(): {"verdict": "exhausted", "pick": [], "text": "x"}
     now = time.time()
-    check(T.QHOME == tmp, "the queue is the temp one")
     T.ensure_dirs()
 
     def iso(t):
@@ -374,7 +405,6 @@ def main():
     src = open(os.path.join(HERE, "brake_release.py"), encoding="utf-8").read()
     check("claude" not in src.lower().replace("no llm", "") and "gpt" not in src.lower(), "no LLM in the release pass")
     print(json.dumps({"fails": len(FAILS)}))
-    shutil.rmtree(tmp, ignore_errors=True)
     return 1 if FAILS else 0
 
 

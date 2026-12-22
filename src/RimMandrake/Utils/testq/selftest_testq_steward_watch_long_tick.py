@@ -18,10 +18,13 @@ Instance replay (`rimflow guard --instance`): `--instance` runs only the `runnin
 """
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.dirname(HERE))
+import time_budget  # noqa: E402
 FAILS = []
 
 
@@ -31,11 +34,32 @@ def check(ok, msg):
         FAILS.append(msg)
 
 
+def t_an_already_imported_testq_stops_the_run_before_it_writes():
+    """A harness that imports steward (so testq) first leaves QHOME on ITS environment's queue, not the temp one:
+    main() then overwrites steward.json and steward_watch.json in that queue."""
+    if os.environ.get("RM_STWATCH_SELFTEST_CHILD"):
+        return
+    with tempfile.TemporaryDirectory(prefix="rf_stwatch_decoy_") as decoy:
+        kept = os.path.join(decoy, "steward.json")
+        sentinel = '{"sentinel": true}\n'
+        with open(kept, "w", encoding="utf-8") as f:
+            f.write(sentinel)
+        code = ("import sys; sys.path.insert(0, %r); import testq, selftest_testq_steward_watch_long_tick as ST; "
+                "sys.exit(ST.main([]))" % HERE)
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=time_budget.CALL_S,
+                           env=dict(os.environ, TESTQ_QUEUE=decoy, RM_STWATCH_SELFTEST_CHILD="1"))
+        unchanged = os.path.exists(kept) and open(kept, encoding="utf-8").read() == sentinel
+        check(unchanged and r.returncode != 0 and "not the temp one" in r.stderr,
+              "testq imported first: the run stops and the other queue keeps steward.json (rc %s, unchanged %s)"
+              % (r.returncode, unchanged))
+
+
 def main(argv):
     only_instance = "--instance" in argv
     tmp = tempfile.mkdtemp(prefix="rf_stwatch_")
     try:
-        os.environ.update(TESTQ_QUEUE=os.path.join(tmp, "queue"), RIMFLOW_LEDGER=os.path.join(tmp, "ledger.jsonl"),
+        queue = os.path.join(tmp, "queue")
+        os.environ.update(TESTQ_QUEUE=queue, RIMFLOW_LEDGER=os.path.join(tmp, "ledger.jsonl"),
                           RIMFLOW_ITEMS=os.path.join(tmp, "items"), TESTQ_INGEST_PUSH="0",
                           RM_PULSE_STATE=os.path.join(tmp, "pulse"), RM_OPS_WATCH_DIR=os.path.join(tmp, "ops"))
         for d in ("queue", "items", "pulse", "ops"):
@@ -43,7 +67,11 @@ def main(argv):
         sys.path.insert(0, HERE)
         import schema as S
         import testq as T
+        if os.path.realpath(T.QHOME) != os.path.realpath(queue):        # everything below writes to T.QHOME: stop before touching it
+            raise SystemExit("selftest stopped: testq was imported first and its queue %s is not the temp one" % T.QHOME)
         import steward as W
+        if not only_instance:
+            t_an_already_imported_testq_stops_the_run_before_it_writes()
         restarts = []
         W.restart_tick = lambda: restarts.append(1) or "exit 0"
         W.flush_bench = lambda: None

@@ -60,6 +60,26 @@ def lay_out(rev, tmp):
     return os.path.join(root, REL)
 
 
+def t_an_already_imported_testq_stops_the_run_before_it_writes():
+    """A harness that imports steward (so testq) first leaves QHOME on ITS environment's queue, not the temp one:
+    main() then overwrites and deletes fill_seen.json in that queue."""
+    if os.environ.get("RM_UNSEEN_PICK_SELFTEST_CHILD"):
+        return
+    with tempfile.TemporaryDirectory(prefix="rf_unseen_decoy_") as decoy:
+        kept = os.path.join(decoy, "fill_seen.json")
+        sentinel = '{"sentinel": true}\n'
+        with open(kept, "w", encoding="utf-8") as f:
+            f.write(sentinel)
+        code = ("import sys; sys.path.insert(0, %r); import testq, selftest_steward_unseen_pick_guard as ST; "
+                "sys.exit(ST.main())" % HERE)
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=time_budget.CALL_S,
+                           env=dict(os.environ, TESTQ_QUEUE=decoy, RM_UNSEEN_PICK_SELFTEST_CHILD="1"))
+        unchanged = os.path.exists(kept) and open(kept, encoding="utf-8").read() == sentinel
+        check(unchanged and r.returncode != 0 and "not the temp one" in r.stderr,
+              "testq imported first: the run stops and the other queue keeps fill_seen.json (rc %s, unchanged %s)"
+              % (r.returncode, unchanged))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--at", help="replay the instance on the testq code of this git rev")
@@ -79,7 +99,11 @@ def main():
         sys.path.insert(0, code)
         import schema as S
         import testq as T
+        if os.path.realpath(T.QHOME) != os.path.realpath(queue):        # everything below writes and deletes in T.QHOME: stop before touching it
+            raise SystemExit("selftest stopped: testq was imported first and its queue %s is not the temp one" % T.QHOME)
         import steward as W
+        if not a.at:
+            t_an_already_imported_testq_stops_the_run_before_it_writes()
         check(os.path.dirname(os.path.abspath(W.__file__)) == os.path.abspath(code),
               "the steward under test is the one of %s: %s" % (a.at or "this checkout", W.__file__))
         W.tick_timer_state = lambda: "active"      # the real ones ask this machine's systemd
