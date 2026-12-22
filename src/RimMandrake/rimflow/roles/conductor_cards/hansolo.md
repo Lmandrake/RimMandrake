@@ -7,7 +7,7 @@ rules: `design/RimMandrake/maturation_context.md`). Add what each sitting teache
 
 - One model (Fable 5.2 or Opus 5.6) builds one mod alone. Its world is small: the game, the bridge, the tools, the
   concept (`VISION.md`, `BARS.md`, `WORDS.md`) and its own notes. Never copy RimMandrake rules or state into a run.
-- The user, 2026-12-18: "build any newly comissioned work out fully, THEN review for each".
+- Build new work out fully, then review it.
 
 ## Where things are
 
