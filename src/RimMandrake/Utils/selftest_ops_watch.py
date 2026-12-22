@@ -964,7 +964,7 @@ _saved = {m: sys.modules.get(m) for m in ("account_usage", "slot_allocator")}
 
 
 def _fake_accounts(accts):
-    sys.modules["account_usage"] = types.SimpleNamespace(read_now=lambda now: {"accounts": accts}, live_email=lambda: "o@x",
+    sys.modules["account_usage"] = types.SimpleNamespace(read_now=lambda now: {"accounts": accts}, new_process_account=lambda: "owned",
                                                          registry=lambda: {"owned": "o@x", "lent": "l@x"})
     sys.modules["slot_allocator"] = types.SimpleNamespace(slope=lambda *a: (None, 0, 0.0), lent_plan=lambda p=None: (
         {"accounts": {}}, None), lent_set=lambda p=None: set(), loan=None)
@@ -1020,7 +1020,7 @@ try:
                                      lent_set=_sa_real.lent_set, loan=_sa_real.loan)
     def _lent_pass(accts, slopes=None, email="o@x"):
         _fake_accounts(accts)
-        sys.modules["account_usage"].live_email = lambda: email
+        sys.modules["account_usage"].new_process_account = lambda: {"o@x": "owned", "l@x": "lent"}.get(email)
         sys.modules["slot_allocator"] = _fake_sa(_PLAN, lambda name, *a: (slopes or {}).get(name, (None, 0, 0.0)))
         return OW.c_accounts(NOW, RULES, {})
     _AL = {"targets": [t for t in RULES["targets"] if "accounts." in t["key"] and "runway" in t["key"]]}
@@ -1064,7 +1064,7 @@ try:
     # 8.3 h out, far past his 48 h window. The allowance gave 29 points, but the loan read 0 MEASURED ("this machine is on a
     # closed loan") and held a false RUNWAY_LOW on his rung for 12.8 h. Under a temporary line the window is that line's life.
     _fake_accounts({"lent": _acct(40.0, 20.0)})
-    sys.modules["account_usage"].live_email = lambda: "l@x"
+    sys.modules["account_usage"].new_process_account = lambda: "lent"
     _ex_until = __import__("datetime").datetime.fromtimestamp(NOW + 20 * 3600, __import__("datetime").timezone.utc).isoformat()
     _ex = dict(_PLAN, steps=[{"name": "EX", "use": "lent", "leave": 30, "from": _AP.iso(NOW - 3600), "ends": _ex_until}]
                + _PLAN["steps"])

@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_login_deadline.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/login_watch.py"
+  ],
+  "_why": "a login's fixed sign-in deadline is warned of, a login that only ~/.claude holds included"
+}

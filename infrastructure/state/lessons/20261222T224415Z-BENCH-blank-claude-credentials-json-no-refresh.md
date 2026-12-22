@@ -1,0 +1,1 @@
+A blank ~/.claude/.credentials.json (no refresh token) leaves the last account's email in ~/.claude.json, so a reader that takes the email names a login that is not there. Ask account_route.login() (None when blank), never the email alone.

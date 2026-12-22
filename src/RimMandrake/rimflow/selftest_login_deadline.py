@@ -226,6 +226,17 @@ def t_a_broken_deadline_check_never_stops_the_login_probe():
               any(x.get("kind") == "login:deadline:watch" for x in a), repr([x.get("kind") for x in a]))
 
 
+def t_a_login_in_dot_claude_is_read_from_its_backup():
+    """claude-account keeps no copy of the live login in a vault since 2026-12-22: its deadline stays watched."""
+    with tempfile.TemporaryDirectory() as d:
+        vault(d, {"steven": NOW + 20 * DAY, "tmp": NOW + DAY})
+        os.makedirs(os.path.join(d, ".backup"))
+        os.rename(os.path.join(d, "tmp", ".credentials.json"), os.path.join(d, ".backup", "lukas.json"))
+        r = LW.login_deadlines(d)
+        check("a-login-in-dot-claude-is-read-from-its-backup", sorted(k for k in r if k != "_live") == ["lukas", "steven"]
+              and r["lukas"]["deadline"] == NOW + DAY, repr(r))
+
+
 def t_the_dispatcher_wires_the_reader():
     if not have():
         return
@@ -291,7 +302,7 @@ def main():
               t_an_unreadable_deadline_is_unmeasured_not_quiet, t_the_deadline_check_never_reads_a_token,
               t_a_renewed_login_ends_the_warning, t_one_deadline_read_a_second_apart_is_one_alarm_kind,
               t_a_broken_deadline_check_never_stops_the_login_probe,
-              t_the_dispatcher_wires_the_reader, t_each_vault_host_warns_of_its_own_deadlines,
+              t_a_login_in_dot_claude_is_read_from_its_backup, t_the_dispatcher_wires_the_reader, t_each_vault_host_warns_of_its_own_deadlines,
               t_an_unreadable_host_names_its_cause):
         t()
     print("selftest_login_deadline: %s" % ("FAILED %d" % len(FAILS) if FAILS else "OK"))

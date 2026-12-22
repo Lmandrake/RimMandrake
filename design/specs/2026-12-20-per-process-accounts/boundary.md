@@ -29,6 +29,12 @@ as before."
   config dir, and every OTHER entry of it (sessions, projects, settings.json, CLAUDE.md, skills, hooks, plugins, ...)
   is a symlink to the same entry of `~/.claude`. Then every reader of `~/.claude/sessions` and `~/.claude/projects`
   (seat_restart, wrapup, the doorbell, the censuses: 29 files) sees a routed process as it sees any other.
+- **One login, one store** (2026-12-22). A refresh token stands in `~/.claude` or in its account's vault, never in both:
+  each store refreshes by itself, the second refresh of one token is refused, and the server then signs both out.
+  `claude-account` keeps the rule (MandrakeWorkflows, `skills/claude-remote-control/docs/2026-10-25-account-switching-design.md`
+  section 21): its capture writes the backup of the live login to `.backup/<acct>.json`, never into a vault. Two separate
+  sign-ins of one account are two logins, and both may stand. `~/.claude` may hold no login at all; then every process
+  runs on a vault.
 - **Kept per account**: `.credentials.json`, `.claude.json` (the account's own login record), `backups` (its
   `.claude.json` backups), `capture.json` (claude-account's).
 
@@ -45,8 +51,9 @@ as before."
 ## DOES NOT SURVIVE
 
 - **a-hand-claude-account-use.** `claude-account use <acct>` by hand still moves that account's grant out of its vault
-  and stops every Claude process. A process routed to that vault then has no credential file. The plan never calls it
-  while the route works.
+  and stops every Claude process. It refuses while a process runs on that vault. The plan never calls it while the
+  route works. The move of another machine's Fleet windows (`account_plan_machines.fleet_machine`) calls it, so that move
+  waits while runs there use the vault of the target account.
 - **a-state-dir-written-while-merged.** The merge of a vault's own state into `~/.claude` runs only when no Claude
   process uses that vault (read from `/proc/<pid>/environ`); a process that starts on the vault by another door
   (HanSolo) during the merge of the same second may write one file into the old folder.
@@ -95,6 +102,15 @@ as before."
   calls `claude-account use` as before.
 - **local-readers-see-the-route.** `account_live.read()` on this machine names the route account as `live` and keeps
   the login as `login`; a test world (`RM_CLAUDE_ACCOUNT` with no plan dir of its own) reads no live route.
+- **a-blank-login-is-no-login.** While `~/.claude` holds no refresh token, `login()` names nobody (its `.claude.json`
+  still names the last account), a route to that account goes to its vault, `account_live.read()` names the route's
+  account with `login` None, and `account_usage` reads the meter from the vault. 2026-12-22 on Archmagi: `~/.claude` was
+  blank and still named system, so system read "COULD NOT LOOK (live on archmagi: auth status failed)".
+- **the-stores-in-use-are-named.** `stores()` lists the login a new process starts on, then each other login that a live
+  Claude process runs on. `rimflow/login_watch.py` probes exactly those. The route's login, dead, holds the rings and the
+  role runs. Another one, dead, alarms by its name and holds nothing. The way back it names moves no login
+  (`account_route.py set`, then `claude-account enroll`). Checks: `rimflow/selftest_login_watch.py`
+  (`test_other_logins`, `test_the_dispatcher_probes_the_route_login`).
 - **a-process-is-counted-by-its-account.** `census()` puts each Claude process on the account of its
   `CLAUDE_CONFIG_DIR` vault, or on the login account when it has none.
 - **an-ending-account-stops-only-its-own.** At an account's emergency level, the pass stops only the detached runs on

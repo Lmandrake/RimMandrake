@@ -99,7 +99,7 @@ def test_gate_switch_alarm_and_ticket():
           "SWITCH: held, one alarm account:switch:b, written to the ledger")
     check(al[0]["ticket"] == "LEDGER_ITEM_Y" and ap[0]["ticket"] == "LEDGER_ITEM_Y",
           "SWITCH: the rule's ledger_item wins over the schedule's alarm_item (alarm and pick record)")
-    check("claude-account use b --confirm <machine>" in al[0]["why"]
+    check("./acct switch b --now" in al[0]["why"]
           and "held: role_launch, ring, recover)" in al[0]["why"], "SWITCH: the alarm names the command and the held kinds")
     _g, (go, p), acts, _s = run_gate(dict(T.PICK_RULE, hold=[]), low, "a", alarm_item="ALARM_ITEM_Z")
     al = [x for x in acts if x["do"] == "alarm"]

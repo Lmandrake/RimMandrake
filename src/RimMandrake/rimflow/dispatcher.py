@@ -43,7 +43,7 @@ ACCOUNT FIRST (account_pick.py; item DISPATCHER_BUILD_PICK_ACCOUNT_FIRST): befor
 Claude session — a role launch, a ring, a recover — the tick picks the account by the schedule's `account_pick` rule
 from the ops_watch reading, once per tick and only when something is about to be released. KEEP releases the work
 (the launch's ledger note names the account); SWITCH holds the kinds listed under `hold` and alarms with the account
-to switch to (recommend only: a switch is `claude-account use`, machine-wide); UNMEASURED keeps the current account
+to switch to (recommend only: a switch is `./acct switch`); UNMEASURED keeps the current account
 and alarms; HOLD (the machine is on a lent account under its limit and nothing else is fit) holds the `hold` kinds and
 alarms once per hold, again every HOLD_ALARM_EVERY_S. The pick reads ops_watch with the schedule's `ops_stale_s`.
 Each change of the pick is a ledger note on `ledger_item` (default the alarm item).
@@ -1379,8 +1379,8 @@ def account_gate(sch, st, obs, now, act):
             if p["state"] == "SWITCH":
                 act(do="alarm", kind="account:switch:%s" % p["to"], note=True,
                     ticket=rule.get("ledger_item") or sch.get("alarm_item"),
-                    why="switch the machine to account %s before more work is released (`claude-account use %s "
-                        "--confirm <machine>` closes every Claude window; held: %s): %s" % (
+                    why="point new runs at account %s before more work is released (`./acct switch %s --now`; no login "
+                        "moves; held: %s): %s" % (
                             p["to"], p["to"], ", ".join(rule.get("hold") or []) or "nothing", p["why"]))
             elif p["state"] == "UNMEASURED":
                 act(do="alarm", kind="account:unmeasured%s" % (":held" if p.get("hold") else ""), note=True,
@@ -2587,12 +2587,32 @@ def login_obs(sch):
             ro = role_obs(sch) or {}
             live = ro["account"]() if ro.get("account") else None
             live = live.get("account") if isinstance(live, dict) else live
+            live = live or (account_route().read_route() or {}).get("account")      # a dead route login reads as none
             rule = sch.get("account_pick") or {}
             lent = AP.load_lent(rule)[0]
             return live, AP.lent_set(lent) if lent is not None else None
         except Exception:  # noqa: BLE001 - the alarm says UNMEASURED; nothing may be picked on an unknown reading
             return None, None
-    return {"probe": lambda: LW.probe(claude_exe(), cfg["probe_timeout_s"]), "account": account,
+
+    def account_route():
+        utils = os.path.join(os.path.dirname(HERE), "Utils")
+        if utils not in sys.path:
+            sys.path.append(utils)
+        import account_route as AR
+        return AR
+    got = {}
+
+    def stores():
+        if "rows" not in got:
+            got["rows"] = account_route().stores()
+        return got["rows"]
+
+    def read(store):
+        return LW.probe(claude_exe(), cfg["probe_timeout_s"], store["dir"])
+
+    def others():
+        return [dict(s, account=s["account"] or "~/.claude", reading=read(s)) for s in stores() if not s["route"]]
+    return {"probe": lambda: read(stores()[0]), "others": others, "account": account,
             "deadlines": lambda: LW.login_deadlines(cfg["vault_root"]),
             "host_deadlines": LW.host_login_deadlines,
             "stranded": lambda sessions: LW.stranded(sch, cfg, sessions, time.time())}

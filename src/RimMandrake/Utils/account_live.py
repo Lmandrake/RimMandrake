@@ -91,9 +91,10 @@ def read(target=None, exe_path=None, run=None, timeout=DEADLINE_S):
     except OSError as e:
         return PR.could_not_look("claude-account could not run: %s" % e)
     ans = parse(rc, out)
-    if target or run is not None or ans.kind != "value":
+    if target or run is not None or ans.kind not in ("value", "empty"):
         return ans
-    return PR.value(routed(ans.value))
+    st = routed(ans.value if ans.kind == "value" else _status_object(out))
+    return PR.value(st) if isinstance(st.get("live"), str) and st["live"].strip() else ans
 
 
 def routed(status):

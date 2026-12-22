@@ -2484,7 +2484,7 @@ def switch_record(nxt, now, ok, words, fails, live, stopped, end, readback, need
     if route == nxt and not need_login:
         return dict(rec, line="route set to %s (read back): new Claude processes start on %s; the login stays %s "
                               "(read back), so every process that started before, and each Fleet window, stays on %s%s"
-                              % (nxt, nxt, login, login, after))
+                              % (nxt, nxt, login or "none (no login in ~/.claude there)", login or "no login", after))
     return dict(rec, ok=False, end=end, fails=fails + 1,
                 line="the switch to %s did not take: read back login %s, route %s (%s)" % (
                     nxt, login, rb.get("route") or "none", words))

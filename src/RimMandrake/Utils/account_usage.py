@@ -15,7 +15,7 @@ whose email is not the account's registry email is discarded, never filed under 
 Where each account is read, in order (the first that answers wins):
   1. live here     - the account this machine's own sessions use (default config dir, as they run it).
   2. live remote   - the account another machine's sessions use (ssh; remotes come from the config file).
-  3. vault here    - a dormant login's own config dir, ONLY while its access token is valid for 15 more
+  3. vault here    - the config dir of a login that ~/.claude does not hold (dormant, or in use by routed runs), ONLY while its access token is valid for 15 more
                      minutes, so the probe never refreshes (a refresh rotates the credential under the
                      account switcher, `claude-account`). Held under the switcher's own machine lock.
                      A token that does need one is refreshed with the switcher's own warm_one (one short model
@@ -31,7 +31,8 @@ Where each account is read, in order (the first that answers wins):
   4. ESTIMATE      - none answered: the last MEASURED reading carried forward while its window has not
                      reset. A lower bound (usage only rises inside a window); labelled, never "MEASURED".
   5. UNMEASURED    - nothing to carry (no reading yet, or the window reset since): every figure null.
-A live account's vault copy is never run: it is a stale backup and running it could reuse a rotated token.
+The vault of the account that ~/.claude holds a login of is never run here. A ~/.claude whose login is blank holds none
+(NOBODY): then every account is read from its vault.
 
 Account names (non-secret labels) and emails come from the switcher's registry
 (~/.claude-accounts/accounts.tsv); remotes from ~/.claude-accounts/account_usage.json
@@ -219,12 +220,32 @@ def machine_name() -> str:
         return os.uname().nodename
 
 
+NOBODY = "(no login)"   # read, and it holds no login: not None, which is "could not look"
+
+
 def live_email() -> str | None:
-    """The email this machine's own sessions are logged in as (default config dir); no secret is read."""
+    """The email this machine's own sessions are logged in as (default config dir); no secret is read. NOBODY when
+    ~/.claude holds no login (account_route.login_blank): its .claude.json still names the last one, whose good login
+    may stand in its vault (2026-12-22: system read "COULD NOT LOOK (live on archmagi: auth status failed)")."""
+    import account_route as AR
+    # a test that brings its own .claude.json and no ~/.claude of its own never reads the real one
+    if (os.environ.get("RM_CLAUDE_HOME") or not os.environ.get("RM_LIVE_CLAUDE_JSON")) and AR.login_blank():
+        return NOBODY
     try:
         return ((json.loads(LIVE_JSON.read_text()).get("oauthAccount") or {}).get("emailAddress") or "").lower() or None
     except (OSError, ValueError):
         return None
+
+
+def new_process_account() -> str | None:
+    """The registry label of the account a NEW process starts on: the route's, else the login that ~/.claude holds;
+    None when neither can be read. The account is chosen per process (account_route)."""
+    import account_route as AR
+    r = AR.read_route()
+    if r and not AR.vault_problem(r["account"]):
+        return r["account"]
+    email = live_email()
+    return next((label for label, mail in registry().items() if email and mail == email), None)
 
 
 def vault_token_valid_until(name: str) -> float | None:
@@ -381,6 +402,8 @@ def warm(name: str, email: str, now: float, remotes=()) -> str:
         ca = switcher_module()
         with ca.MachineLock(wait=LOCK_WAIT):
             live, live_mail = ca.live_account()
+            if not live and not live_mail and live_email() == NOBODY:
+                live = NOBODY
             if not live or live == name or (live_mail or "").lower() == email:
                 return (f"not warmed: under the switcher's lock the live login here is "
                         f"{'this account' if live == name or (live_mail or '').lower() == email else 'unknown'}")
@@ -412,11 +435,12 @@ def _ssh(target: str, script: str, timeout: int = 120) -> tuple[int, str]:
 
 def remote_live(target: str) -> tuple[str | None, str | None]:
     """(machine name, live account name) on a remote, from its switcher's status (non-secret; account_live, the one
-    reader). (None, None) when the remote cannot be read or names no live account."""
+    reader). The name is NOBODY when the remote answered and names no live account (its ~/.claude holds no login), and
+    None when the remote cannot be read."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import account_live as AL
     a = AL.read(target=target)
-    return AL.status_of(a).get("machine"), AL.name_of(a)
+    return AL.status_of(a).get("machine"), NOBODY if a.kind == "empty" else AL.name_of(a)
 
 
 def probe_remote(target: str, want_email: str, now: float) -> tuple[dict | None, str]:

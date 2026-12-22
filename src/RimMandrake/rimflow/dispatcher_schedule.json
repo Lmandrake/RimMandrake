@@ -26,7 +26,7 @@
   "usage_latest": "/mnt/d/ClaudeWork/rimmandrake/account_usage/latest.json",
   "armed_file": "/home/mandrake/.claude-accounts/ARMED_BY_OWNER",
   "machine_file": "/home/mandrake/.claude-accounts/machine.json",
-  "_doc": "rimflow/login_watch.py (LOGIN_LOSS_FIX_DEAD_SIGNALS): each tick probes the live login; dead -> Conductor log + ledger within 4 min, rings and role runs held, stranded windows restarted after it returns. auto_switch runs only when hold_file is gone: that file is the owner's, removed only on his word."
+  "_doc": "rimflow/login_watch.py (LOGIN_LOSS_FIX_DEAD_SIGNALS): each tick probes the login the account route names, and each other login a live run uses (dead: an alarm by name, nothing held); the route login dead -> Conductor log + ledger within 4 min, rings and role runs held, stranded windows restarted after it returns. auto_switch runs only when hold_file is gone: that file is the owner's, removed only on his word."
  },
  "token_notes_item": "OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE",
  "_token_notes_item_doc": "review U N2: a dispatcher note holding a token term (ops_watch_rules.json token_talk.terms) bound for an item a token-blind role reads (any role ledger_item but a token_aware role's) goes here instead; Operations has its own ledger_item.",

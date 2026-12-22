@@ -86,10 +86,29 @@ def email_in(path) -> str | None:
     return ((d.get("oauthAccount") or {}).get("emailAddress") or "").lower() or None
 
 
-def login() -> str | None:
-    """The machine's login account (the one ~/.claude holds), by its email in ~/.claude.json; None when unknown."""
+def login_name() -> str | None:
+    """The account that ~/.claude.json names, whether ~/.claude still holds its login or not; None when unknown."""
     email = email_in(claude_json())
     return next((n for n, e in registry().items() if e == email), None) if email else None
+
+
+def login_blank() -> bool:
+    """~/.claude was read and holds no login: no credential file, or one whose refresh token is empty (Claude Code
+    blanks a login it could not refresh and leaves the file and the email). A file that cannot be read is not blank."""
+    p = claude_home() / ".credentials.json"
+    try:
+        d = json.loads(p.read_text())
+    except FileNotFoundError:
+        return claude_home().is_dir()
+    except (OSError, ValueError):
+        return False
+    return isinstance(d, dict) and not (d.get("claudeAiOauth") or {}).get("refreshToken")
+
+
+def login() -> str | None:
+    """The machine's login account (the one ~/.claude holds a login of); None when unknown or when it holds none: no
+    process may be sent there (2026-12-22 on Archmagi: ~/.claude blank, its email still system's)."""
+    return None if login_blank() else login_name()
 
 
 def read_route() -> dict | None:
@@ -204,7 +223,7 @@ def census(pids_fn=_claude_pids, env_fn=_config_dir_of) -> dict:
         except OSError:
             pass
     home = os.path.realpath(claude_home())
-    lg = login() or "login-unknown"
+    lg = login_name() or "login-unknown"
     out = {}
     for pid in pids_fn():
         d, ok = env_fn(pid)
@@ -365,30 +384,57 @@ def share(account: str, users_fn=None) -> dict:
 def pick() -> dict:
     """-> {"account", "dir" ("" = the login's ~/.claude), "why"}: where a new process starts now."""
     lg = login()
+    said = lg or ("NONE (~/.claude holds no login: a process there cannot start)" if login_blank() else "UNKNOWN")
     r = read_route()
     if not r:
-        return {"account": lg, "dir": "", "why": "no route: the machine login %s" % (lg or "UNKNOWN")}
+        return {"account": lg, "dir": "", "why": "no route: the machine login %s" % said}
     want = r["account"]
     if want == lg:
         return {"account": lg, "dir": "", "why": "the route is the machine login %s" % lg}
     bad = vault_problem(want)
     if bad:
-        return {"account": lg, "dir": "", "why": "route %s not usable (%s): the machine login %s" % (want, bad, lg)}
+        return {"account": lg, "dir": "", "why": "route %s not usable (%s): the machine login %s" % (want, bad, said)}
     sh = share(want)
-    why = "route %s (machine login %s)" % (want, lg or "UNKNOWN")
+    why = "route %s (machine login %s)" % (want, said)
     if not sh["ok"]:
         why += "; vault not fully shared: " + sh["why"]
     return {"account": want, "dir": str(vault(want)), "why": why}
 
 
 def overlay(status: dict) -> dict:
-    """A claude-account status with `live` set to the account new processes start on, the login kept as `login`."""
-    if not isinstance(status, dict) or not status.get("live"):
+    """A claude-account status with `live` set to the account new processes start on, the login kept as `login`: None
+    when the switcher names no live account, as it does while ~/.claude holds no login."""
+    if not isinstance(status, dict) or "live" not in status:
         return status
     r = read_route()
     if not r or r["account"] == status["live"] or vault_problem(r["account"]):
         return status
-    return {**status, "login": status["live"], "live": r["account"], "routed": True}
+    return {**status, "login": status["live"] or None, "live": r["account"], "routed": True}
+
+
+def stores(procs_fn=None) -> list:
+    """-> [{"account", "dir" ("" = ~/.claude), "route": bool, "pids": [...]}]: each login store that something needs
+    now: the one a new process starts on (the route), first, then each other one that a live Claude process runs on. A
+    store that nothing uses is not listed: its login may be blank and nothing is lost by it."""
+    p = pick()
+    out = [{"account": p["account"] or login_name(), "dir": p["dir"], "route": True, "pids": []}]
+    by_dir = {os.path.realpath(vault(n)): (n, str(vault(n))) for n in registry()}
+    home = os.path.realpath(claude_home())
+    for pid, d in (procs_fn or _config_dirs)():
+        rd = os.path.realpath(os.path.expanduser(d)) if d else home
+        acct, sdir = (login_name(), "") if rd == home else by_dir.get(rd, (None, None))
+        if sdir is None:        # a config dir that is no vault of ours holds no login we know
+            continue
+        row = next((r for r in out if r["dir"] == sdir), None)
+        if row is None:
+            row = {"account": acct, "dir": sdir, "route": False, "pids": []}
+            out.append(row)
+        row["pids"].append(pid)
+    return out
+
+
+def _config_dirs():
+    return [(pid, d) for pid in _claude_pids() for d, ok in (_config_dir_of(pid),) if ok]
 
 
 def main(argv=None) -> int:
@@ -448,7 +494,7 @@ def main(argv=None) -> int:
         print(json.dumps(info, indent=1))
     else:
         print("new processes: %s (%s)" % (info["pick"]["account"], info["pick"]["why"]))
-        print("machine login: %s" % info["login"])
+        print("machine login: %s" % (info["login"] or ("none (~/.claude holds no login)" if login_blank() else "UNKNOWN")))
         print("processes by account: %s" % (", ".join("%s %d" % kv for kv in sorted(info["processes"].items())) or "none"))
     return 0
 

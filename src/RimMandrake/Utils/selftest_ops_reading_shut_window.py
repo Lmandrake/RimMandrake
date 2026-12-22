@@ -50,7 +50,7 @@ def accounts(rows, lent=None):
     saved = {m: sys.modules.get(m) for m in ("account_usage", "slot_allocator")}
     sys.modules["account_usage"] = types.SimpleNamespace(
         read_now=lambda now: {"accounts": {n: AU.derive_record(r, now) for n, r in rows.items()}},
-        live_email=lambda: "s@x", registry=lambda: {"system": "s@x"})
+        new_process_account=lambda: "system", registry=lambda: {"system": "s@x"})
     sys.modules["slot_allocator"] = types.SimpleNamespace(
         slope=lambda *a: (None, 0, 0.0), lent_plan=lambda plan=None: ({}, None),
         lent_set=lambda plan=None: set(lent or ()), loan=lambda plan, n, left, h, t: (30.0, "open loan", 24.0))

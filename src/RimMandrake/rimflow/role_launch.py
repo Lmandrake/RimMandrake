@@ -37,8 +37,8 @@ Gates, in order, each journaled (and each refusal an ALARM when it needs a human
      OPERATIONS_FIX_RUNS_BLIND_WHEN_STALE and the 2026-11-01 brief): it launches with a
      noted alarm, its message marking the reading UNMEASURED and saying to diagnose the watch first. Caps and the
      account gate still apply; only a role that sets it false is still refused.
-     The account is the switcher-registry label whose email is the one this machine is logged in as
-     (account_usage.registry()/live_email()): no account is named here.
+     The account is the switcher-registry label of the account a new process starts on
+     (account_usage.new_process_account()): no account is named here.
   3. caps: the run's budget = its cap; it is REFUSED (alarm) when today's spend plus that budget
      passes `daily_token_cap`. Today's spend = tokens of finished runs (measured from the transcript when the result
      is missing) + the full budget of runs still going. A role with `caps_advisory: true` (EVERY role by default
@@ -4722,19 +4722,15 @@ def read_ops(path):
 
 
 def resolve_account():
-    """The switcher-registry label of the account this machine's sessions are logged in as (account_usage)."""
+    """The switcher-registry label of the account this machine's new sessions start on (account_usage)."""
     utils = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")
     if utils not in sys.path:
         sys.path.append(utils)
     try:
         import account_usage as AU
-        email = AU.live_email()
-        for label, mail in AU.registry().items():
-            if email and mail == email:
-                return label
+        return AU.new_process_account()
     except Exception:  # noqa: BLE001
-        pass
-    return None
+        return None
 
 
 # budget: danger=a hung tick holds a hand command with no end; longest=97s (a real --apply tick, 2026-11-06)

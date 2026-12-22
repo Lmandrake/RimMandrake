@@ -5,8 +5,9 @@ description: Operate the multi-account Claude quota system - check each account'
 
 # rimflow-operations: accounts, levels and the account plan
 
-One machine uses ONE Claude account at a time. A switch closes every Claude window on that machine and relaunches the
-Fleet. The Fleet is the set of Claude windows that `~/.claude-accounts/machine.json` names. The accounts are in the
+The account is chosen per process: the route names the account that a new process starts on, and the plan's switch
+changes the route (`python3 src/RimMandrake/Utils/account_route.py show`). No login moves and no window closes. The hand
+verb `claude-account use` (§3) is the old machine-wide switch: it closes every Claude window and relaunches the Fleet. The Fleet is the set of Claude windows that `~/.claude-accounts/machine.json` names. The accounts are in the
 plan (`./acct plan`). One of them is lent (`references/accounts.md`).
 
 The plan decides which account burns. The meter (`account_usage.py`, which reads each account's `/usage` figures)
@@ -123,7 +124,10 @@ claude-account fleet-stop | fleet-start          # the two halves, e.g. a hard s
   while the machine is DISARMED. `fleet-stop` and `fleet-start` refuse in the same two cases.
 - The timed pass arms, switches and disarms in one pass. If the machine was armed before the pass, it stays armed.
 - From a script, prefer `systemd-run`. Never use a shell that a window owns.
-- Let nothing else call `use`. The one exception is `login_watch.py`, when a login dies.
+- Let nothing else call `use`. It moves a login out of its vault, and `use` refuses while a run uses that vault.
+- **A dead login:** point new runs at a good account with `python3 src/RimMandrake/Utils/account_route.py set <acct> --why
+  "..."`, then sign the dead one in again with `claude-account enroll <acct>`. Never copy a login file from one store to
+  another (`~/.claude`, `~/.claude-accounts/<acct>`): two stores with one refresh token sign each other out.
 - The plan owns the machine. To go to an account, ask the plan: `./acct switch <account> --now`. To stop it:
   `./acct hold --for 2h`. A switch made with `claude-account use` is a hand switch: the plan keeps that account until
   it is finished.

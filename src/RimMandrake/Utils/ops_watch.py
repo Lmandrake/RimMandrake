@@ -460,10 +460,9 @@ def loan_runway(name, reading, rate, how, src, loan, live, now):
 
 
 def live_label(au):
-    """The registry label this machine's sessions are logged in as, or None when that cannot be read."""
+    """The registry label of the account this machine's new sessions start on, or None when that cannot be read."""
     try:
-        email = au.live_email()
-        return next((label for label, mail in au.registry().items() if email and mail == email), None)
+        return au.new_process_account()
     except Exception:  # noqa: BLE001  an unknown login is None; the callers hold on it
         return None
 

@@ -9,8 +9,8 @@ A program, not a judgement: pick() applies the schedule's `account_pick` rule to
               `switch_when` line, or no other account is fit to take the work
   SWITCH      it is under the line and another account meets `target_min`: the pick names that account. `act` is
               "recommend": the work listed under `hold` (role_launch / ring / recover) is HELD and an alarm says
-              which account to switch to. Nothing here switches: a switch is `claude-account use` (one account per
-              machine, it closes every Claude window, and the machine ships DISARMED) — the owner's or a seat's call.
+              which account to switch to. Nothing here switches: a switch is `./acct switch` (it points new
+              processes at the account; no login moves) — the plan's, the owner's or a seat's call.
   HOLD        the machine is ON a lent account that is off-limits or under `lent_min_draw_pct` and no other
               account is fit: nothing listed under `hold` is released (never burn an off-limits account). The
               dispatcher must alarm it (account_gate alarms SWITCH/UNMEASURED today: item filed).

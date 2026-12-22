@@ -74,7 +74,8 @@ def test_dead_held():
         h, a = run(sch, st, obs(BAD), NOW + 120)
         al = [x for x in a if x["do"] == "alarm"]
         check("second failure alarms into log and ledger", len(al) == 1 and al[0]["note"] and al[0]["conductor_log"])
-        check("the alarm names the way back and the emptiest allowed login", "use b --confirm boxy" in al[0]["raise_first"])
+        check("the alarm names the way back and the emptiest allowed login", "account_route.py set b " in al[0]["raise_first"]
+              and "claude-account enroll livey" in al[0]["raise_first"] and "account use" not in al[0]["raise_first"])
         check("the alarm says the HOLD is why", "HOLD" in al[0]["why"])
         check("held", bool(h) and st["login"]["dead_since"] == NOW)
         check("HOLD: no switch", not [x for x in a if x["do"] == "login_switch"])
@@ -87,6 +88,77 @@ def test_dead_held():
         check("repeats after alarm_every_s", len(a) == 1 and a[0]["kind"] == "login:expired:%d" % NOW)
         h, a = run(sch, st, obs(GOOD), NOW + 21900)
         check("back: opens, alarms once", h is None and a[0]["kind"] == "login:back:%d" % NOW and "dead_since" not in st["login"])
+
+
+def test_other_logins():
+    """A login that live runs use beside the route's (2026-12-22: four HanSolo runs died on system, by no name)."""
+    row = {"account": "sys", "dir": "/v/sys", "route": False, "pids": [7, 8]}
+
+    def o(reading, rows=(row,)):
+        x = obs(GOOD)
+        x["login"]["others"] = lambda: [dict(r, reading=reading) for r in rows]
+        return x
+    with tempfile.TemporaryDirectory() as d:
+        sch, st = box(d), {}
+        h, a = run(sch, st, o(BAD), NOW)
+        check("other login: one failure is not an outage", h is None and not a)
+        h, a = run(sch, st, o(BAD), NOW + 120)
+        check("other login: dead, it alarms by its name and holds nothing", h is None and len(a) == 1
+              and a[0]["kind"] == "login:expired:sys:%d" % NOW and "7, 8" in a[0]["why"]
+              and "enroll sys" in a[0]["raise_first"])
+        h, a = run(sch, st, o((None, "timeout")), NOW + 240)
+        check("other login: no reading says nothing", h is None and not a and "sys" in st["login"]["others"])
+        h, a = run(sch, st, o(GOOD), NOW + 360)
+        check("other login: back is told once", [x["kind"] for x in a] == ["login:back:sys:%d" % NOW]
+              and not run(sch, st, o(GOOD), NOW + 480)[1])
+        run(sch, st, o(BAD), NOW + 600)
+        run(sch, st, o(BAD, ()), NOW + 720)
+        check("other login: nothing runs on it any more: forgotten", st["login"]["others"] == {})
+        x = o(GOOD)
+        x["login"]["others"] = lambda: 1 / 0
+        h, a = run(sch, st, x, NOW + 840)
+        check("other login: a broken check alarms and the route's probe still runs", h is None
+              and [y["kind"] for y in a] == ["login:others:watch"])
+
+
+def test_the_dispatcher_probes_the_route_login():
+    """The live case: ~/.claude blank, the route on lukas's vault, runs on system's vault."""
+    keep = {k: os.environ.get(k) for k in ("RM_ACCOUNTS_DIR", "RM_CLAUDE_HOME", "RM_CLAUDE_JSON", "RM_ACCOUNT_ROUTE_FILE")}
+    exe, cd = D.claude_exe, None
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            os.environ.update(RM_ACCOUNTS_DIR=d + "/acc", RM_CLAUDE_HOME=d + "/home", RM_CLAUDE_JSON=d + "/cj",
+                              RM_ACCOUNT_ROUTE_FILE=d + "/route.json")
+            for n in ("home", "acc/lukas", "acc/system"):
+                os.makedirs(os.path.join(d, n))
+            with open(d + "/acc/accounts.tsv", "w") as f:
+                f.write("lukas l@x.test\nsystem s@x.test\n")
+            for p, tok in (("home", ""), ("acc/lukas", "t"), ("acc/system", "t")):
+                with open(os.path.join(d, p, ".credentials.json"), "w") as f:
+                    json.dump({"claudeAiOauth": {"refreshToken": tok}}, f)
+            with open(d + "/cj", "w") as f:
+                json.dump({"oauthAccount": {"emailAddress": "s@x.test"}}, f)
+            with open(d + "/route.json", "w") as f:
+                json.dump({"account": "lukas"}, f)
+            fake = d + "/claude"
+            with open(fake, "w") as f:
+                f.write("#!/bin/sh\ncase \"$CLAUDE_CONFIG_DIR\" in */lukas) echo '{\"loggedIn\": true}';; "
+                        "*) echo '{\"loggedIn\": false}'; exit 1;; esac\n")
+            os.chmod(fake, 0o755)
+            D.claude_exe = lambda: fake
+            import account_route as AR
+            cd, AR._config_dirs = AR._config_dirs, lambda: [(5, d + "/acc/system")]
+            lo = D.login_obs({"login_watch": {"enabled": True}})
+            check("the route's login is probed, not a blank ~/.claude", lo["probe"]() == (True, ""))
+            got = lo["others"]()
+            check("the login that a live run uses is probed too", [(r["account"], r["reading"][0], r["pids"]) for r in got]
+                  == [("system", False, [5])])
+        finally:
+            D.claude_exe = exe
+            if cd:
+                AR._config_dirs = cd
+            for k, v in keep.items():
+                os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
 
 
 def test_blip():
@@ -121,8 +193,9 @@ def test_switch():
         h, a = run(sch, st, obs(BAD), NOW + 1300)
         check("that alarm stays up until the login is back (the Dispatcher rate-limits it)", a and "switch_failed" in a[0]["kind"])
         got = []
-        LW.run_switch({"epoch": NOW, "command": "ca", "account": "b", "machine": "boxy"}, got.append)
-        check("the command", got[0][-5:] == ["ca", "use", "b", "--confirm", "boxy"] and got[0][0] == "systemd-run")
+        LW.run_switch({"epoch": NOW, "account": "b", "machine": "boxy", "dead": "livey"}, got.append)
+        check("the command sets the route and moves no login", got[0][1:4] == [LW.ROUTE_TOOL, "set", "b"]
+              and os.path.isfile(LW.ROUTE_TOOL) and "use" not in got[0])
     for kw, o, name in ((dict(armed=False), obs(BAD), "unarmed"), (dict(others=False), obs(BAD), "no healthy login"),
                         (dict(), obs(BAD, paused="p"), "PAUSE"), (dict(), obs(BAD, lent=None), "lent unreadable"),
                         (dict(), obs(BAD, live=None), "live unknown")):
@@ -580,7 +653,7 @@ def test_phone_todoist_retired():
 
 def main():
     for t in (test_dead_held, test_blip, test_switch, test_stranded, test_stranded_reader, test_limit_reset, test_quiet_and_gate, test_slot_back, test_alarm_run_retried_after_login_heals,
-              test_probe, test_bad_usage_file, test_pick_and_way, test_give_back, test_release,
+              test_other_logins, test_the_dispatcher_probes_the_route_login, test_probe, test_bad_usage_file, test_pick_and_way, test_give_back, test_release,
               test_overnight_conductor_cloudflare, test_poke_release, test_poke_wire, test_cloudflare_role_runs, test_phone_todoist_retired):
         t()
     print("selftest_login_watch: %s" % ("FAILED %d" % len(FAILS) if FAILS else "OK"))

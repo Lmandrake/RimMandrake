@@ -42,7 +42,8 @@ registry.
   `live` name.
 - **not-ok-is-failed.** A status with `"ok": false` (the switcher's refusal) reads `failed`.
 - **no-live-account-is-empty.** A status that exits 0 with `live` null, empty or not a string reads `empty`: the
-  switcher answered, and it names no account. `name_of` gives None.
+  switcher answered, and it names no account. `name_of` gives None. On this machine a usable route still gives the name
+  (page `design/specs/2026-12-20-per-process-accounts/boundary.md`, a-blank-login-is-no-login).
 - **a-missing-or-hung-switcher-could-not-look.** A switcher that is not found, cannot run, or passes the deadline reads
   `could_not_look` with the cause (`not found`, `could not run`, `timed out after N s`).
 - **every-blind-answer-names-its-cause.** `why_of` is None on `value` and a non-empty cause on every other kind.

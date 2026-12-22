@@ -423,6 +423,8 @@ def route_guard(meter: dict, plan: dict, procs_fn=None, kill=None, move_seat=Non
     if AR.route_file() is None or not r:
         return None
     to = r["account"] if AR.usable(r["account"]) else AR.login()
+    if to is None:      # no account can carry a run on: stopping one, or moving a seat, would only lose it
+        return None
     em = plan["account_end"]["emergency_pct"]
     procs = (procs_fn or AR.processes)()
     names = set(AR.registry())

@@ -51,7 +51,7 @@ def world():
     (ACC / "accounts.tsv").write_text("# test\n" + "".join("%s %s\n" % kv for kv in EMAIL.items()))
     HOME.mkdir(parents=True)
     (HOME.parent / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL["system"]}}))
-    (HOME / ".credentials.json").write_text("{}")
+    (HOME / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"refreshToken": "login"}}))
     (HOME / "settings.json").write_text('{"hooks": {}}')
     (HOME / "CLAUDE.md").write_text("global rules")
     (HOME / "projects" / "slugA").mkdir(parents=True)
@@ -380,6 +380,54 @@ def t_local_readers_see_the_route():
                 os.environ[k] = v
 
 
+BLANK = {"claudeAiOauth": {"accessToken": "", "refreshToken": "", "expiresAt": 0}, "mcpOAuth": {}}
+
+
+def t_a_blank_login_is_no_login():
+    """2026-12-22 on Archmagi: ~/.claude's login was blank and ~/.claude.json still named system, whose good login was
+    in its vault: a route to system would have started every process on the blank login."""
+    n = "a-blank-login-is-no-login"
+    world()
+    v = ACC / "system"
+    v.mkdir(exist_ok=True)
+    (v / ".credentials.json").write_text((ACC / "lukas" / ".credentials.json").read_text())
+    (v / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL["system"]}}))
+    for label, body in (("blanked", BLANK), ("logged out (no claudeAiOauth)", {"mcpOAuth": {}}), ("no file", None)):
+        cred = HOME / ".credentials.json"
+        cred.unlink(missing_ok=True)
+        if body is not None:
+            cred.write_text(json.dumps(body))
+        check(n + ": %s: login() names nobody" % label, AR.login() is None and AR.login_blank(), AR.login())
+    AR.write_route("system", "test")
+    d, why, _rc = dir_cli()
+    check(n + ": a route to that account goes to its vault", d == str(v), (d, why))
+    check(n + ": an old process on ~/.claude is still counted by the name there",
+          AR.census(pids_fn=lambda: [1], env_fn=lambda p: (None, True)) == {"system": [1]})
+    (HOME / ".credentials.json").write_text("not json")
+    check(n + ": a file that cannot be read is not called blank", not AR.login_blank() and AR.login() == "system")
+    (HOME / ".credentials.json").write_text(json.dumps(BLANK))
+    fake_switcher("")
+    AR.write_route("lukas", "test")
+    ans = AL.read(exe_path=ACT.CA)
+    check(n + ": the switcher names no live account, the route does: live is the route's account",
+          AL.name_of(ans) == "lukas" and AL.status_of(ans).get("login") is None, ans)
+    AR.route_file().unlink()
+    check(n + ": no route either: empty, never a name", AL.read(exe_path=ACT.CA).kind == "empty")
+
+
+def t_the_stores_in_use_are_named():
+    n = "the-stores-in-use-are-named"
+    world()
+    AR.write_route("lukas", "test")
+    procs = lambda: [(1, None), (2, str(ACC / "lukas")), (3, "/elsewhere"), (4, str(ACC / "steven"))]
+    got = [(s["account"], s["dir"], s["route"], s["pids"]) for s in AR.stores(procs)]
+    check(n + ": the route's store first, then each that a process runs on", got == [
+        ("lukas", str(ACC / "lukas"), True, [2]), ("system", "", False, [1]),
+        ("steven", str(ACC / "steven"), False, [4])], got)
+    got = [(s["account"], s["dir"]) for s in AR.stores(lambda: [])]
+    check(n + ": a ~/.claude that nothing uses is not one of them", got == [("lukas", str(ACC / "lukas"))], got)
+
+
 def t_a_process_is_counted_by_its_account():
     n = "a-process-is-counted-by-its-account"
     world()
@@ -588,6 +636,8 @@ def main():
     t_the_old_switch_stays_the_fallback()
     t_a_route_switch_from_a_stopped_fleet_starts_it()
     t_local_readers_see_the_route()
+    t_a_blank_login_is_no_login()
+    t_the_stores_in_use_are_named()
     t_a_process_is_counted_by_its_account()
     t_an_ending_account_stops_only_its_own()
     t_one_seat_moves_at_a_time()

@@ -6,6 +6,11 @@ Why: on 2026-10-30 the live login expired at 05:57Z and nothing answered for 8.1
 `auth status failed` 31 times, the Dispatcher journal took 218 `unwakeable` alarms.
 
 Each tick (schedule key `login_watch`; off when absent or enabled false):
+  which      the login that the route names (Utils/account_route.stores: ~/.claude, or the route account's vault), and each
+             other login that a live Claude process runs on. The first is the one below. Another one that dies alarms by
+             name (login:expired:<account>:<epoch>) and holds nothing: only the runs on it are lost, and new runs start on
+             the route. A login that nothing uses is not probed: 2026-12-22, ~/.claude was blank on purpose, every run
+             was on lukas's vault, and the rings and role runs were held for ~/.claude.
   probe      `claude auth status`: loggedIn false, or a failed run that says the login is gone, is a failure; a crash or
              a timeout is no reading, and blind_alarm_n of those in a row alarm login:blind, so a changed CLI cannot
              hide an outage. confirm_n failures in a row are a dead login, so one bad process never holds the fleet.
@@ -14,11 +19,12 @@ Each tick (schedule key `login_watch`; off when absent or enabled false):
   dead       alarm login:expired:<epoch> (ledger note + Conductor log, per outage, again every alarm_every_s) naming the
              healthy logins and the exact way back; rings, recovers and role launches hold through the same gate an
              account switch uses, so dead runs stop eating the daily limits.
-  switch     one `claude-account use <account> --confirm <machine>`, detached, only when ALL of: auto_switch true, the
+  switch     one `account_route.py set <account>`: new processes start there. No login moves (a login moved or copied out
+             of a vault that runs use is refreshed twice and dies), no window closes. Only when ALL of: auto_switch true, the
              owner's hold file absent (his word: "Please disable any script that will auto log me out for awhile and
              stay on this account"), the machine armed, no PAUSE, and a healthy login that is not lent and is over the
              account_pick target_min week line exists; hold and PAUSE are read again at release. Not back after
-             switch_verify_s, or systemd-run refused: alarm login:switch_failed, every alarm_every_s until the login is
+             switch_verify_s, or the route was refused: alarm login:switch_failed, every alarm_every_s until the login is
              back, never a second try.
   back       alarm login:back:<epoch>; the gate opens by itself and held work goes.
   stranded   the login works but a seat window still sits on an API error (its turn ended on it, so its Stop hook never
@@ -60,7 +66,7 @@ import session_match as SM
 
 DEFAULTS = {
     "enabled": False, "confirm_n": 2, "blind_alarm_n": 5, "stranded_after_s": 300, "limit_wait_s": 5 * 3600, "rescue_wait_s": 2 * 3600, "poke_wait_s": 600, "rescues_per_day": 2, "probe_timeout_s": 30,
-    "auto_switch": False, "switch_verify_s": 900, "usage_stale_s": 3600, "account_cmd": "claude-account",
+    "auto_switch": False, "switch_verify_s": 900, "usage_stale_s": 3600,
     "hold_file": None, "usage_latest": None, "armed_file": None, "machine_file": None,
     # deadline_warn_s guards a login that dies mid-session at its fixed refreshTokenExpiresAt: on 2026-11-22 the lukas
     # login died 10:42 PST with no warning and the owner had to /login in the Conductor window. 3 days gives him several
@@ -85,12 +91,14 @@ def config(sch):
     return dict(DEFAULTS, **(sch.get("login_watch") or {}))
 
 
-def probe(claude, timeout=30):
-    """-> (True | False | None, why). None: no reading (a timeout, a missing binary), which proves nothing."""
+def probe(claude, timeout=30, config_dir=None):
+    """-> (True | False | None, why). None: no reading (a timeout, a missing binary), which proves nothing. config_dir:
+    the login's own store (an account's vault); None or "" is ~/.claude."""
     cwd = tempfile.mkdtemp(prefix="login-watch-")
     try:
         r = subprocess.run([claude, "auth", "status"], cwd=cwd, capture_output=True, text=True, timeout=timeout,
-                           env={k: v for k, v in os.environ.items() if k not in SCRUB_ENV})
+                           env=dict({k: v for k, v in os.environ.items() if k not in SCRUB_ENV},
+                                    **({"CLAUDE_CONFIG_DIR": str(config_dir)} if config_dir else {})))
     except (OSError, subprocess.TimeoutExpired) as e:
         return None, "auth status gave no reading: %s" % type(e).__name__
     finally:
@@ -284,11 +292,49 @@ def _stranded_step(cfg, sch, L, windows, now, act, iso, paused=None):
                 seat, w.get("error", "an API error"), iso(w["at"])))
 
 
-def way_back(good, box):
-    """Never /login in a window: every machine-wide Remote Control drop on record was one (~/.claude/CLAUDE.md)."""
-    if good and box:
-        return "`claude-account use %s --confirm %s` from a plain terminal" % (good[0], box)
-    return "`claude auth login` from a plain terminal, not /login in a window"
+ROUTE_TOOL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils", "account_route.py")
+
+
+def way_back(good, dead):
+    """Never /login in a window: every machine-wide Remote Control drop on record was one (~/.claude/CLAUDE.md). Never
+    `claude-account use`: it moves a login out of the vault that live runs use (2026-12-22, two stores, one token)."""
+    renew = "sign %s in again: `claude-account enroll %s` from a plain terminal, not /login in a window" % (
+        dead or "the account", dead or "<account>")
+    if good:
+        return "`python3 src/RimMandrake/Utils/account_route.py set %s --why \"the login of %s is dead\"` (new runs start on %s; no login moves); then %s" % (
+            good[0], dead or "the route", good[0], renew)
+    return renew
+
+
+def _others_step(cfg, L, others, now, act, iso):
+    """Each login that live runs use beside the route's: a dead one alarms by name and holds nothing."""
+    seen = L.setdefault("others", {})
+    rows = list(others())
+    for a in [a for a in seen if a not in {r["account"] for r in rows}]:
+        del seen[a]                                   # nothing runs on it any more
+    for r in rows:
+        a, (ok, why) = r["account"], r["reading"]
+        if ok is None:                                # no reading: what was known stands
+            continue
+        s = seen.get(a)
+        if ok:
+            if s and s.get("dead_since"):
+                act(do="alarm", kind="login:back:%s:%d" % (a, s["dead_since"]), note=True, conductor_log=True,
+                    why="the login of %s works again after %.1f h dead" % (a, (now - s["dead_since"]) / 3600.0),
+                    raise_first="Nothing to do: runs on %s can start again." % a)
+            seen.pop(a, None)
+            continue
+        s = seen.setdefault(a, {"fails": 0, "first_fail": now})
+        s["fails"] += 1
+        if s["fails"] < cfg["confirm_n"]:
+            continue
+        s.setdefault("dead_since", s["first_fail"])
+        act(do="alarm", kind="login:expired:%s:%d" % (a, s["dead_since"]), note=True, conductor_log=True,
+            why="the login of %s (%s) is dead since %s (%s). %d Claude process(es) run on it (pid %s) and lose their next "
+                "call. New runs start on another account; nothing else is held." % (
+                    a, r.get("dir") or "~/.claude", iso(s["dead_since"]), why, len(r.get("pids") or ()),
+                    ", ".join(map(str, (r.get("pids") or ())[:8]))),
+            raise_first="LOGIN of %s DEAD, only its own runs stop. Way back: %s." % (a, way_back([], a)))
 
 
 def give_back(st, a, spent=False):
@@ -307,7 +353,7 @@ def give_back(st, a, spent=False):
 
 
 def switch_failed(st):
-    """systemd-run refused: the switch will not come back, so the failed alarm need not wait out switch_verify_s."""
+    """The route was refused: the switch will not come back, so the failed alarm need not wait out switch_verify_s."""
     st.setdefault("login", {})["switch_at"] = 0
 
 
@@ -317,19 +363,25 @@ def _local(ts):
 
 def login_deadlines(root):
     """-> {account: {"deadline": epoch s | None, "why": str}} for each vault login under root (claude-account's
-    ~/.claude-accounts/<account>/.credentials.json), plus "_live": the account live.json names (or None); None when the
+    ~/.claude-accounts/<account>/.credentials.json, or .backup/<account>.json, its copy of a login that stands in
+    ~/.claude and in no vault), plus "_live": the account live.json names (or None); None when the
     vault cannot be listed at all (no reading, never an empty set). Only refreshTokenExpiresAt is kept: no token leaves
     this function. That field is the login's fixed deadline: the CLI merges a refresh as min(old, new), so no refresh
     moves it; only a new sign-in does."""
     root = os.path.expanduser(root)
     try:
-        names = sorted(n for n in os.listdir(root) if os.path.isfile(os.path.join(root, n, ".credentials.json")))
+        paths = {n: os.path.join(root, n, ".credentials.json") for n in os.listdir(root)}
     except OSError:
         return None
+    paths = {n: p for n, p in paths.items() if os.path.isfile(p)}
+    back = os.path.join(root, ".backup")
+    for f in (os.listdir(back) if os.path.isdir(back) else ()):
+        if f.endswith(".json"):
+            paths.setdefault(f[:-5], os.path.join(back, f))
     out = {}
-    for n in names:
+    for n in sorted(paths):
         try:
-            with open(os.path.join(root, n, ".credentials.json"), encoding="utf-8") as f:
+            with open(paths[n], encoding="utf-8") as f:
                 o = (json.load(f) or {}).get("claudeAiOauth") or {}
             v = o.get("refreshTokenExpiresAt")
             out[n] = ({"deadline": v / 1000.0, "why": ""} if isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -466,6 +518,13 @@ def step(sch, st, obs, now, act, iso):
         act(do="alarm", kind="login:deadline:watch", note=True, conductor_log=True,
             why="the login deadline check raised %s: %s" % (type(e).__name__, e),
             raise_first="The login deadline check is broken; a login near its deadline would go unwarned.")
+    if lo.get("others"):
+        try:
+            _others_step(cfg, L, lo["others"], now, act, iso)
+        except Exception as e:  # noqa: BLE001 - the other logins never stop the probe of the route's
+            act(do="alarm", kind="login:others:watch", note=True, conductor_log=True,
+                why="the check of the logins that live runs use raised %s: %s" % (type(e).__name__, e),
+                raise_first="A dead login of live runs would go unseen until this is fixed.")
     ok, why = lo["probe"]()
     if ok is None:                                    # blind: an outage stays one, a healthy login stays healthy
         L["blind"] = L.get("blind", 0) + 1
@@ -508,26 +567,26 @@ def step(sch, st, obs, now, act, iso):
         block = "no healthy login to move to" if not good else "machine name unreadable"
     if not block and "switch_at" not in L:            # by key: a refused switch is 0, tried and owed its alarm
         L["switch_at"], L["switched_to"] = now, good[0]
-        act(do="login_switch", account=good[0], machine=box, command=cfg["account_cmd"], note=True,
-            conductor_log=True, kind="login:switch", why="%s: switching the machine to %s by itself" % (L["hold"], good[0]),
-            raise_first="Automatic account switch running; every Claude window restarts.")
+        act(do="login_switch", account=good[0], machine=box, dead=live, note=True,
+            conductor_log=True, kind="login:switch", why="%s: new processes start on %s from now" % (L["hold"], good[0]),
+            raise_first="Automatic account route change; no window closes.")
     if "switch_at" in L:
         if now - L["switch_at"] > cfg["switch_verify_s"]:     # the Dispatcher repeats it every alarm_every_s
             act(do="alarm", kind="login:switch_failed:%d" % L["dead_since"], note=True, conductor_log=True,
                 why="%s: the automatic switch to %s did not bring it back" % (L["hold"], L.get("switched_to")),
-                raise_first="LOGIN DEAD, automatic switch failed. Way back: %s." % way_back(good, box))
+                raise_first="LOGIN DEAD, automatic switch failed. Way back: %s." % way_back(good, live))
         return L["hold"]
     act(do="alarm", kind="login:expired:%d" % L["dead_since"], note=True, conductor_log=True,   # rate-limited by kind
         why="%s; live account %s. No automatic way back: %s. Healthy logins: %s. Rings and role runs are held." % (
             L["hold"], live or "UNMEASURED", block, ", ".join(good) or "none measured"),
-        raise_first="LOGIN DEAD, fleet held. Way back: %s." % way_back(good, box))
+        raise_first="LOGIN DEAD, fleet held. Way back: %s." % way_back(good, live))
     return L["hold"]
 
 
 def run_switch(a, fx=None):
-    """Detached, because `use` closes every Claude window and may outlast the tick. -> the journal's result text."""
-    argv = ["systemd-run", "--user", "--collect", "--unit", "rm-login-switch-%d" % int(a["epoch"]), a["command"],
-            "use", a["account"], "--confirm", a["machine"]]
+    """Point new processes at a["account"]: one small file, so it is done inside the tick. -> the journal's result text."""
+    argv = [sys.executable, ROUTE_TOOL, "set", a["account"], "--why",
+            "login_watch: the login of %s is dead" % (a.get("dead") or "the route")]
     if fx:
         return fx(argv)
     try:

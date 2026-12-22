@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_login_watch.py",
+  "seconds": 25,
+  "inputs": [
+    "src/RimMandrake/rimflow/login_watch.py",
+    "src/RimMandrake/Utils/account_route.py"
+  ],
+  "_why": "a dead login holds only what uses it, and its way back moves no login between stores (system was signed out 2026-12-22)"
+}

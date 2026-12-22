@@ -1735,7 +1735,7 @@ def test_account_pick_dispatch():
     al = [x for x in a if x["do"] == "alarm" and x["kind"].startswith("account:")]
     check(len(ap) == 1 and ap[0]["note"] and ap[0]["to"] == "b" and ap[0]["ticket"] == "DISPATCHER_ALARMS_X",
           "SWITCH: one account_pick record, noted on the ledger (alarm item)")
-    check(len(al) == 1 and al[0]["kind"] == "account:switch:b" and "claude-account use b" in al[0]["why"],
+    check(len(al) == 1 and al[0]["kind"] == "account:switch:b" and "./acct switch b --now" in al[0]["why"],
           "SWITCH: alarm names the account to switch to")
     check(not st["roles"]["Conductor"]["done"], "SWITCH: the slot stays due (not marked)")
     a = D.decide(sch, st, pobs(now + 120, low), now + 120, True)

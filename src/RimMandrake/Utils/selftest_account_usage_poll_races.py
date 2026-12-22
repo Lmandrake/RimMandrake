@@ -100,6 +100,7 @@ class Switcher:
 SW = Switcher()
 au.switcher_module = lambda: SW
 au.clock = lambda: 0.0
+real_remote_live = au.remote_live
 au.remote_live = lambda t: ("there", "zz")  # a remote answers, on a login not in the registry
 real_probe_remote = au.probe_remote
 au.probe_remote = lambda t, e, n: (None, "not probed")
@@ -272,6 +273,49 @@ au.write({"one": older}, NOW)
 check("a late older poll leaves the newer reading in latest.json", au.read_latest()["accounts"]["one"] == newer)
 series = [json.loads(line) for line in (au.DATA_DIR / "series.jsonl").read_text().splitlines()]
 check("both overlapping polls are appended to the series", series[-2:] == [newer, older])
+
+# ---- a blank ~/.claude is no login: the account it names is read from its vault (2026-12-22, system on Archmagi)
+CONF.write_text(json.dumps({"remotes": ["r1"]}))
+HOMEDIR = ROOT / "dotclaude"
+HOMEDIR.mkdir(exist_ok=True)
+os.environ["RM_CLAUDE_HOME"] = str(HOMEDIR)
+T1 = NOW + 60000
+
+
+def blank_world(token):
+    reset(T1)
+    (HOMEDIR / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": 0, "refresh" + "Token": token}}))
+
+
+blank_world("")
+recs = au.poll(T1)
+check("blank login: the account that ~/.claude.json names is read from its vault, never from ~/.claude",
+      recs["one"]["source"] == "MEASURED" and "dormant" in recs["one"]["method"] and (None, "a@x.test") not in calls
+      and (str(acc / "one"), "a@x.test") in calls, (recs["one"], calls))
+SW.live_account = lambda: (None, None)
+T1 += 8000
+blank_world("")
+au.poll(T1)
+check("blank login: the switcher naming nobody does not stop a warm", SW.warmed == ["four"], SW.warmed)
+T1 += 8000
+blank_world("good")
+au.poll(T1)
+check("blank login control: a login that is there and that the switcher cannot name still stops a warm",
+      SW.warmed == [], SW.warmed)
+del SW.live_account
+T1 += 8000
+blank_world("good")
+au.poll(T1)
+check("blank login control: a login that is there is read from ~/.claude", (None, "a@x.test") in calls, calls)
+del os.environ["RM_CLAUDE_HOME"]
+import account_live as AL  # noqa: E402
+import probe_result as PR  # noqa: E402
+real_read = AL.read
+AL.read = lambda target=None: PR.empty()
+check("blank login: a remote that answers with no live account has answered", real_remote_live("r1")[1] == au.NOBODY)
+AL.read = lambda target=None: PR.failed("broke")
+check("blank login: a remote that broke has not", real_remote_live("r1")[1] is None)
+AL.read = real_read
 
 print(f"\n{len(FAILS)} failure(s)" if FAILS else "\nall passed")
 sys.exit(1 if FAILS else 0)

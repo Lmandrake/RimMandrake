@@ -2,11 +2,13 @@
 """selftest_bridge_hours: the bridge occupancy reading, on hand-made hold histories and on a real lock history written by
 driver_lock (a claim that writes no ledger event must count: BRIDGE_LANE_LOW rang falsely on 2026-12-19..22)."""
 import datetime as dt
+import os
 import sys
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+os.environ["RM_HOST"] = "archmagi"        # letters a and b read as ArchBig and ArchSmall on any host
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))

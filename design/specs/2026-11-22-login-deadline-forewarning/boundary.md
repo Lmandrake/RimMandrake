@@ -20,8 +20,8 @@ login after it dies. This page adds the warning before the deadline.
 ## ACCEPTS (the only inputs this is built for)
 
 - **a-vault.** claude-account's vault (`vault_root`, default `~/.claude-accounts`): one `<account>/.credentials.json`
-  per enrolled login, and `live.json` naming the live account. The capture timer keeps the live login's vault copy
-  current.
+  per enrolled login, and `live.json` naming the live account. A login that stands in `~/.claude` is in no vault;
+  the capture timer keeps its copy `.backup/<account>.json` current, and that copy is read.
 - **a-remote-vault.** SteveDesktop's `~/.claude-accounts`, read by `login_deadlines` itself over SSH. Only account
   names, the live name and deadline epochs come back, never a token. `health.json` there holds no deadline (read
   2026-11-24).
@@ -35,6 +35,7 @@ login after it dies. This page adds the warning before the deadline.
 
 ## PROMISES (each one is owed a check of the same name)
 
+- **a-login-in-dot-claude-is-read-from-its-backup.** A login that only `~/.claude` holds is warned of like a vault login.
 - **a-login-near-its-deadline-alarms.** A login whose deadline is within `deadline_warn_s` raises one alarm kind,
   `login:deadline:<host>:<account>:<deadline epoch>`, into the ledger and the Conductor log. The alarm gives the deadline in
   Pacific time and the way to renew. The Dispatcher repeats the kind every `alarm_every_s` until the login is renewed.
