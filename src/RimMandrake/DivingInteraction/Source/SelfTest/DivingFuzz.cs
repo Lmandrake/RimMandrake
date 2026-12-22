@@ -114,8 +114,8 @@ namespace RimMandrake.DivingInteraction.SelfTest
                         Check(w.s.agitationScore == 0f, "a firing agitation left a score");
                         w.lastAg = w.now;
                     }
-                    Check(w.s.offenseScore == before.offenseScore && w.s.tier1CooldownUntilTick == before.tier1CooldownUntilTick && w.s.tier2CooldownUntilTick == before.tier2CooldownUntilTick,
-                          "drilling touched the offense pool or the tier cooldowns (it must never be able to wake the Tarnn)");
+                    Check(w.s.offenseScore == before.offenseScore && w.s.escalationScore == before.escalationScore && w.s.tier1CooldownUntilTick == before.tier1CooldownUntilTick && w.s.tier2CooldownUntilTick == before.tier2CooldownUntilTick,
+                          "drilling touched the offense/escalation pool or the tier cooldowns (it must never be able to wake the Tarnn)");
                     break;
                 }
                 case 2: // save + load: Scribe writes floats as text
@@ -135,6 +135,7 @@ namespace RimMandrake.DivingInteraction.SelfTest
             }
             var x = w.s;
             Check(x.offenseScore >= 0f && !float.IsNaN(x.offenseScore) && !float.IsInfinity(x.offenseScore), "offense score " + x.offenseScore);
+            Check(x.escalationScore >= 0f && !float.IsNaN(x.escalationScore) && !float.IsInfinity(x.escalationScore), "escalation score " + x.escalationScore);
             Check(x.agitationScore >= 0f && !float.IsNaN(x.agitationScore) && !float.IsInfinity(x.agitationScore), "agitation score " + x.agitationScore);
             Check(x.tier1CooldownUntilTick >= before.tier1CooldownUntilTick && x.tier2CooldownUntilTick >= before.tier2CooldownUntilTick && x.agitationCooldownUntilTick >= before.agitationCooldownUntilTick,
                   "a cooldown moved backwards");

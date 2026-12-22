@@ -130,7 +130,7 @@ namespace RimMandrake.Miasma
 
         public Pawn MotherNow()
         {
-            if (motherPawn == null || motherPawn.Destroyed)
+            if (RM_MiasmaKernel.MotherNeedsLookup(motherPawn != null, motherPawn != null && motherPawn.Dead, motherPawn != null && motherPawn.Destroyed))
             {
                 motherPawn = FindNearestWardenMother();
             }
@@ -156,7 +156,7 @@ namespace RimMandrake.Miasma
                 return;
             }
 
-            if (motherPawn == null || motherPawn.Destroyed)
+            if (RM_MiasmaKernel.MotherNeedsLookup(motherPawn != null, motherPawn != null && motherPawn.Dead, motherPawn != null && motherPawn.Destroyed))
             {
                 motherPawn = FindNearestWardenMother();
             }

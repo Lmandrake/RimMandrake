@@ -32,6 +32,7 @@ MUTATIONS = [
     ("promotion forgets the heir", "if (chosen != null) heir = chosen;", ""),
     ("promotion takes the ineligible", "if (young[i] == null || !eligible(young[i])) continue;", "if (young[i] == null) continue;"),
     ("promotion takes nulls", "if (young[i] == null || !eligible(young[i])) continue;", "if (!eligible(young[i])) continue;"),
+    ("dead destroyed mother dropped before succession", "return !hasMother || (motherDestroyed && !motherDead);", "return !hasMother || motherDestroyed;"),
     ("reach default 0 is accepted", "read.HasValue && read.Value > 0f", "read.HasValue && read.Value >= 0f"),
     ("reach default changed", "public const float DefaultReach = 16f;", "public const float DefaultReach = 12f;"),
     ("return needs not be in water", "return inWater && distance <= reach;", "return distance <= reach;"),

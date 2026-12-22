@@ -97,6 +97,15 @@ namespace RimMandrake.Miasma
             }
         }
 
+        /// <summary>
+        /// Whether RM_CompCrecheYoungLedger must re-search for its cached warden mother.
+        /// A dead mother whose corpse was already destroyed before the poll must stay cached so Dead=true still triggers succession.
+        /// </summary>
+        public static bool MotherNeedsLookup(bool hasMother, bool motherDead, bool motherDestroyed)
+        {
+            return !hasMother || (motherDestroyed && !motherDead);
+        }
+
         // ================================================================= the mother's price
 
         public const float DefaultReach = 16f;

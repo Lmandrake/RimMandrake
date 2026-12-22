@@ -92,7 +92,7 @@ namespace RimMandrake.Miasma.Fuzz
             public RM_MiasmaKernel.CrecheLedger<Young> ledger = new RM_MiasmaKernel.CrecheLedger<Young>();
             public List<Young> all = new List<Young>();
             public List<Young> registered = new List<Young>();     // reference: registration order
-            public bool motherDead, setting = true;
+            public bool motherCached = true, motherDead, motherDestroyed, setting = true;
             public int promotions, nextId = 1, returned, nulls;
         }
 
@@ -133,10 +133,17 @@ namespace RimMandrake.Miasma.Fuzz
                     Hit("creche.returned");
                     break;
                 }
-                case 6: w.motherDead = true; break;
+                case 6: w.motherDead = true; if ((a.b & 1) == 0) w.motherDestroyed = true; break;
                 case 7: // the comp's poll
                 {
-                    if (!L.PollDue(w.setting) || !w.motherDead) break;
+                    if (!L.PollDue(w.setting)) break;
+                    if (RM_MiasmaKernel.MotherNeedsLookup(w.motherCached, w.motherDead, w.motherDestroyed))
+                        w.motherCached = !w.motherDead;
+                    if (!w.motherCached || !w.motherDead)
+                    {
+                        Check(!w.motherDead, "dead mother was dropped from cache before succession (corpse destroyed=" + w.motherDestroyed + ")");
+                        break;
+                    }
                     Young want = w.registered.FirstOrDefault(Eligible);
                     Young got = L.TryPromote(Eligible);
                     Check(got == want, "promoted " + got + ", the first eligible young in registration order is " + want);
@@ -331,6 +338,9 @@ namespace RimMandrake.Miasma.Fuzz
                 if (!RM_MiasmaKernel.ReturnInReach(true, 16f, 16f) || RM_MiasmaKernel.ReturnInReach(true, 16.01f, 16f) || RM_MiasmaKernel.ReturnInReach(false, 1f, 16f)) bad("return reach boundary");
                 if (RM_MiasmaKernel.SaleCounts(false, true) || RM_MiasmaKernel.SaleCounts(true, false) || !RM_MiasmaKernel.SaleCounts(true, true)) bad("sale gate");
                 if (!RM_MiasmaKernel.ReturnRefused(true) || RM_MiasmaKernel.ReturnRefused(false)) bad("betrayed mother must refuse");
+                if (!RM_MiasmaKernel.MotherNeedsLookup(false, false, false) || RM_MiasmaKernel.MotherNeedsLookup(true, false, false)
+                    || !RM_MiasmaKernel.MotherNeedsLookup(true, false, true) || RM_MiasmaKernel.MotherNeedsLookup(true, true, false)
+                    || RM_MiasmaKernel.MotherNeedsLookup(true, true, true)) bad("mother lookup gate");
                 if (!RM_MiasmaKernel.AttarBillBlocked(false, true) || RM_MiasmaKernel.AttarBillBlocked(true, true)
                     || RM_MiasmaKernel.AttarBillBlocked(false, false) || RM_MiasmaKernel.AttarBillBlocked(true, false)) bad("attar bill gate");
                 int q = RM_MiasmaKernel.RefusalQuietTicks;
