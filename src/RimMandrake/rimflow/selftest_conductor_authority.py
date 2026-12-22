@@ -398,6 +398,9 @@ OWNER_ONLY = {
                                               "dropped); authorizes nothing",
     "src/RimMandrake/rimflow/wake_words.py": "reads OWNER-shard events that carry his words from the ledger; "
                                              "authorizes nothing",
+    "src/RimMandrake/rimflow/list_shape.py": "his_own_job reads a ticket's owner field so that no lane launches a run on "
+                                             "a job he does himself (his words 2026-12-22); `rimflow needs` hands it to "
+                                             "an agent; it gates no act of the Conductor and authorizes nothing",
     "design/RimStarWars/canon_references/gpt_review/check_review_complete.py": "compares a review row's disposition "
                                                                               "'OWNER' (a work verdict), not a seat",
 }

@@ -35,7 +35,7 @@ RimSage); no donor C# was read or copied.
 
 | donor def | type | tiles | ours | mod | how | status |
 |---|---|---:|---|---|---|---|
-| `AB_AgariluxPrime_Mutator` | mutator | 10 | `RM_AgariluxPrimeSprout` | TheRot | one `RM_AgariluxPrime` (our earlier port) by GenStep_ScatterThings | new |
+| `AB_AgariluxPrime_Mutator` | mutator | 10 | none | - | **DROPPED by the user 2026-12-22 (`biome_switch_off_2026-12-22.md`): its tiles are stripped, not renamed** | dropped |
 | `AB_AmbientRadiation` | mutator | 104 | `RM_AmbientRadiation` | EnvironmentalHazards | permanent condition; a random colonist gains a random non-archite gene ~every 15 days | new |
 | `AB_AncientBloodRainVent` | mutator | 43 | `RM_AncientBloodRainVent` | EnvironmentalHazards | vanilla vent layout (5-9 vents) + vanilla `BloodRain` | new |
 | `AB_AncientDeathPallVent` | mutator | 33 | none | - | **DROPPED by owner 2026-10-19: no zombies in Utinni; its 33 tiles are stripped, not renamed** | dropped |
@@ -47,7 +47,7 @@ RimSage); no donor C# was read or copied.
 | `AB_DerelictClusters` | mutator | 171 | `RM_DerelictClusters` | RustCathedral | 4-6 clusters: a vanilla war-machine wreck ringed by mechanoid slag (steel); no plasteel/component salvage | partial |
 | `AB_DerelictKemeticTemple` | mutator | 5 | none | - | needs a temple layout (donor KCSG) | **not reproduced** |
 | `AB_EdibleAirborneMicrofungi` | mutator | 30 | `RM_EdibleAirborneMicrofungi` | TheRot | flag; `RM_MycoticCollector` (donor numbers: 75 raw fungus / 10 days) buildable only here | new |
-| `AB_FeraliskNest` | mutator | 70 | `RM_OllathrixNest` | Webwork | feralisk merged into `RM_Ollathrix` (owner 2026-09-10 / 10-03); a wild group on a new map, more wander in | new |
+| `AB_FeraliskNest` | mutator | 70 | none | - | **DROPPED by the user 2026-12-22 (`biome_switch_off_2026-12-22.md`): its tiles are stripped, not renamed** | dropped |
 | `AB_GeothermalHotspots` | mutator | 8 | `RM_GeothermalHotspots` | Pyrelands | flag; `RM_MagmaThermalGenerator` (donor numbers: 3960 W on a geyser) buildable only here | new |
 | `AB_GiantFossils` | mutator | 7 | `RM_GiantFossils` | Stillsand | Stillsand's own giant skeletons and skull, ~5-10 per map | new |
 | `AB_LocustPlagues` | mutator | 31 | `RM_LocustPlagues` | EnvironmentalHazards | vanilla Odyssey `Locust` (the donor used Alpha Animals' locusts) | new |

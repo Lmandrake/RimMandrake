@@ -220,7 +220,7 @@ The `BiomeDef` table below is the old-to-new biome list `BIOME_PAINT_ONCE_AT_THE
 
 | name | decision | successor | why |
 |---|---|---|---|
-| `AB_AgariluxPrime_Mutator` | PORTED | `RM_AgariluxPrimeSprout` | owner order 2026-10-19; retired_mutators_port_map.json |
+| `AB_AgariluxPrime_Mutator` | DROPPED | - | ported 2026-10-19 as RM_AgariluxPrimeSprout; the user switched it off on 2026-12-22 (biome_switch_off_2026-12-22.md) |
 | `AB_AmbientRadiation` | PORTED | `RM_AmbientRadiation` | owner order 2026-10-19; retired_mutators_port_map.json |
 | `AB_AncientBloodRainVent` | PORTED | `RM_AncientBloodRainVent` | owner order 2026-10-19; retired_mutators_port_map.json |
 | `AB_AncientDeathPallVent` | DROPPED | - | retired_mutators_port_map.json: status dropped |
@@ -254,7 +254,7 @@ The `BiomeDef` table below is the old-to-new biome list `BIOME_PAINT_ONCE_AT_THE
 | `AB_EdibleAirborneMicrofungi` | PORTED | `RM_EdibleAirborneMicrofungi` | owner order 2026-10-19; retired_mutators_port_map.json |
 | `AB_ExplodingAnimals` | DROPPED | - | on no tile of the canonical save, so owner note 2026-10-19 needs no decision |
 | `AB_ExtremeTemperatureFluctuations` | DROPPED | - | on no tile of the canonical save, so owner note 2026-10-19 needs no decision |
-| `AB_FeraliskNest` | PORTED | `RM_OllathrixNest` | owner order 2026-10-19; retired_mutators_port_map.json |
+| `AB_FeraliskNest` | DROPPED | - | ported 2026-10-19 as RM_OllathrixNest; the user switched it off on 2026-12-22 (biome_switch_off_2026-12-22.md) |
 | `AB_FleshTerrain` | DROPPED | - | on no tile of the canonical save, so owner note 2026-10-19 needs no decision |
 | `AB_FleshTrees` | DROPPED | - | on no tile of the canonical save, so owner note 2026-10-19 needs no decision |
 | `AB_GauranlenFlora` | DROPPED | - | on no tile of the canonical save, so owner note 2026-10-19 needs no decision |

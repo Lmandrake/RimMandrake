@@ -801,11 +801,8 @@
   },
   "TileMutatorDef": {
    "AB_AgariluxPrime_Mutator": {
-    "decision": "PORTED",
-    "to": [
-     "RM_AgariluxPrimeSprout"
-    ],
-    "why": "owner order 2026-10-19; retired_mutators_port_map.json"
+    "decision": "DROPPED",
+    "why": "ported 2026-10-19 as RM_AgariluxPrimeSprout; the user switched it off on 2026-12-22 (biome_switch_off_2026-12-22.md)"
    },
    "AB_AmbientRadiation": {
     "decision": "PORTED",
@@ -961,11 +958,8 @@
     "why": "on no tile of the canonical save, so owner note 2026-10-19 needs no decision"
    },
    "AB_FeraliskNest": {
-    "decision": "PORTED",
-    "to": [
-     "RM_OllathrixNest"
-    ],
-    "why": "owner order 2026-10-19; retired_mutators_port_map.json"
+    "decision": "DROPPED",
+    "why": "ported 2026-10-19 as RM_OllathrixNest; the user switched it off on 2026-12-22 (biome_switch_off_2026-12-22.md)"
    },
    "AB_FleshTerrain": {
     "decision": "DROPPED",
