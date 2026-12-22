@@ -8,7 +8,6 @@ compose plan (read-only, never --apply) and refuses on any drift in this mod's f
 depends on.
 
 Not checked here (the suite measures them itself and reads UNMEASURED when the site is wrong):
-  - whether spunstone is already revealed / researched in this game (the `spunstone` chain needs a FRESH game);
   - whether the pad's lava square already carries temp terrain from an earlier run (`_reset_pad` refuses);
   - whether RimWorld's 10,000-message log cap was reached (the log chain and the debug-action reads say so)."""
 import os
@@ -22,8 +21,7 @@ HAZ_SETTINGS = "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings
 DEFAULTS = {"modEnabled": True, "weatherPulseEnabled": True, "grandCycleEnabled": True, "gasWashEnabled": True,
             "cycleFloodingEnabled": True, "lavaFreezeEnabled": True, "meltBackDestroys": True,
             "floatstoneBloomEnabled": True, "cycleDormancyEnabled": True, "cycleTelegraphLetters": True,
-            "spunstoneStudyEnabled": True, "forgeVoicesEnabled": True,
-            "forgeVoicesVisualCues": False, "dhuvvoxClockEnabled": True}
+            "forgeVoicesEnabled": True, "forgeVoicesVisualCues": False, "dhuvvoxClockEnabled": True}
 HAZ_DEFAULTS = {"environmentalDamageEnabled": True, "weatherPulseEnabled": True}
 MIN_MAP = 160               # the pad sits 30 cells off the map centre and spans ~50 cells east of it
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))

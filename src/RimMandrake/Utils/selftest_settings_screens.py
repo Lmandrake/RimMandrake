@@ -249,7 +249,6 @@ MODS = {
         "The Forge enabled": "Now",
         "Volcanic air (air heat)": "Now",   # RM_TheForgeAirHeatApplier on window close; maps follow hourly, 2026-11-26
         "Weather pulse and grand cycle": "Now",
-        "Spunstone study": "Now",
         "Spunstone door and hull (restart)": "NextGameStart",
         "Voices and the dhuvvox": "Now",
         "White plume fronts": "Now",

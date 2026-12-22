@@ -6,8 +6,7 @@
   Branch: drops at the stump when a Greentide roster tree or the greatbole is felled on a
   Greentide map (RM_CompStellockBranchDrop, Source/RM_StellockLace.cs, attached to each tree by
   Patches/RM_StellockBranchDrop_Trees.xml). Studied through the shared kit's found-tech study
-  (RimMandrake.EnvironmentalHazards.CompProperties_FoundTechStudy, the same mechanism the Forge's
-  spunstone gardens use) until RM_Research_StellockLace appears. The study does not consume it;
+  (RimMandrake.EnvironmentalHazards.CompProperties_FoundTechStudy) until RM_Research_StellockLace appears. The study does not consume it;
   its own rot does.
 
   Lace: used like the vanilla healer mech serum / RSW_BactaPatch (CompUsable + UseItem for self,

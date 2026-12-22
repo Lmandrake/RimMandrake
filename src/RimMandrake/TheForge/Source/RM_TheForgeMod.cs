@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using HarmonyLib;
 using Verse;
 
 namespace RimMandrake.TheForge
@@ -49,9 +50,8 @@ namespace RimMandrake.TheForge
 
         // FORGE_GPT_ENRICHMENT_1 — the owner-picked enrichments. Each is read
         // live, so flipping one takes effect at once.
-        public static bool spunstoneStudyEnabled = true;
-        // FORGE_SPUNSTONE_SOURCES_1: the two floatstone-only builds spunstone bonding
-        // unlocks. Read once at startup (RM_SpunstonePartsGate), so restart to apply.
+        // FORGE_SPUNSTONE_SOURCES_1: the two floatstone-only builds.
+        // Read once at startup (RM_SpunstonePartsGate), so restart to apply.
         public static bool floatstoneDoorEnabled = true;
         public static bool spunstoneHullEnabled = true;
         public static bool forgeVoicesEnabled = true;
@@ -71,24 +71,14 @@ namespace RimMandrake.TheForge
 
         // FORGE_SKY_PASTURES_1 — the vapour-column pastures. Each is read live.
         public static bool skyAshSpiralsEnabled = true;
-        public static bool skyColumnHuntEnabled = true;
         public static bool jossurStoopEnabled = true;
         public static bool skyColumnHighlightEnabled = true;
         // Stage 5: wild sky creatures wander in the columns; the awake dhokkur walks vent to vent (owner card 2026-10-09).
         public static bool skyColumnWanderEnabled = true;
         public static bool dhokkurColumnsEnabled = true;
 
-        // FORGE_DHOKKUR_WAYS_1 — the dhokkur's ways. Each is read live.
-        // PROVISIONAL defaults; the item's two owner questions (how a shove
-        // treats a wall, whether tracks fade) are these settings' defaults.
+        // The dhokkur's wake show. Read live.
         public static bool dhokkurWakeEffectsEnabled = true;
-        public static bool dhokkurPathMemoryEnabled = true;
-        public static int dhokkurPassesToPolish = 3;
-        public static bool dhokkurTrailsFade = false;
-        public static float dhokkurTrailFadeDays = 60f;
-        public static bool dhokkurWallShoveEnabled = true;
-        public static int dhokkurShoveMode = 0;
-        public static float dhokkurShoveDamagePct = 0.25f;
 
         // DHOGGUR_USE_DECIDE_SNUFFLING_FOR_A_JOB — the dhoggur's chemical swell (RM_ForgeDhoggurSwell.cs). Read live.
         // Shipped values are the owner's (2026-10-16 + cards): 1/3 day = 8 h, one day of cooldown from the swell's end, x3.
@@ -107,16 +97,6 @@ namespace RimMandrake.TheForge
         // closes (RM_TheForgeAirHeatApplier); maps follow within an in-game hour. Off with the master.
         public static bool airHeatEnabled = true;
         public static float airHeatC = 15f;
-        // A cell gains at most one pass per half day, so only a path walked
-        // on separate rains wears in.
-        public const int DhokkurWearCooldownTicks = 30000;
-        private static readonly string[] ShoveModeLabels =
-        {
-            "moved one cell, intact",
-            "minified and dropped",
-            "damaged in place",
-        };
-
         // Master switch folded in: a feature is on only while the mod is.
         private static Vector2 scrollPos;
         private static float viewHeight = 900f;
@@ -147,7 +127,6 @@ namespace RimMandrake.TheForge
             Scribe_Values.Look(ref floatstoneBloomEnabled, "floatstoneBloomEnabled", true);
             Scribe_Values.Look(ref cycleDormancyEnabled, "cycleDormancyEnabled", true);
             Scribe_Values.Look(ref cycleTelegraphLetters, "cycleTelegraphLetters", true);
-            Scribe_Values.Look(ref spunstoneStudyEnabled, "spunstoneStudyEnabled", true);
             Scribe_Values.Look(ref floatstoneDoorEnabled, "floatstoneDoorEnabled", true);
             Scribe_Values.Look(ref spunstoneHullEnabled, "spunstoneHullEnabled", true);
             Scribe_Values.Look(ref forgeVoicesEnabled, "forgeVoicesEnabled", true);
@@ -162,19 +141,11 @@ namespace RimMandrake.TheForge
             Scribe_Values.Look(ref plumeAdaptedExempt, "plumeAdaptedExempt", true);
             Scribe_Values.Look(ref plumeStrength, "plumeStrength", 1f);
             Scribe_Values.Look(ref skyAshSpiralsEnabled, "skyAshSpiralsEnabled", true);
-            Scribe_Values.Look(ref skyColumnHuntEnabled, "skyColumnHuntEnabled", true);
             Scribe_Values.Look(ref jossurStoopEnabled, "jossurStoopEnabled", true);
             Scribe_Values.Look(ref skyColumnHighlightEnabled, "skyColumnHighlightEnabled", true);
             Scribe_Values.Look(ref skyColumnWanderEnabled, "skyColumnWanderEnabled", true);
             Scribe_Values.Look(ref dhokkurColumnsEnabled, "dhokkurColumnsEnabled", true);
             Scribe_Values.Look(ref dhokkurWakeEffectsEnabled, "dhokkurWakeEffectsEnabled", true);
-            Scribe_Values.Look(ref dhokkurPathMemoryEnabled, "dhokkurPathMemoryEnabled", true);
-            Scribe_Values.Look(ref dhokkurPassesToPolish, "dhokkurPassesToPolish", 3);
-            Scribe_Values.Look(ref dhokkurTrailsFade, "dhokkurTrailsFade", false);
-            Scribe_Values.Look(ref dhokkurTrailFadeDays, "dhokkurTrailFadeDays", 60f);
-            Scribe_Values.Look(ref dhokkurWallShoveEnabled, "dhokkurWallShoveEnabled", true);
-            Scribe_Values.Look(ref dhokkurShoveMode, "dhokkurShoveMode", 0);
-            Scribe_Values.Look(ref dhokkurShoveDamagePct, "dhokkurShoveDamagePct", 0.25f);
             Scribe_Values.Look(ref dhoggurSwellEnabled, "dhoggurSwellEnabled", true);
             Scribe_Values.Look(ref dhoggurSwellManhunts, "dhoggurSwellManhunts", true);
             Scribe_Values.Look(ref dhoggurSwellHours, "dhoggurSwellHours", 8f);
@@ -304,23 +275,14 @@ namespace RimMandrake.TheForge
                 list.GapLine();
             }
 
-            if (Group(list, "Spunstone study", RimMandrake.Shared.SettingScope.Now, new[] { "spunstoneStudyEnabled" }))
-            {
-                list.CheckboxLabeled("Spunstone bonding is learned in the Forge", ref spunstoneStudyEnabled,
-                    "The spunstone bonding research stays hidden until colonists have studied "
-                  + "enough mature floatstone gardens. Off: the project is visible and "
-                  + "researchable from the start, and gardens are not studied.");
-                list.GapLine();
-            }
-
             if (Group(list, "Spunstone door and hull (restart)", RimMandrake.Shared.SettingScope.Now, new[] { "floatstoneDoorEnabled", "spunstoneHullEnabled" }, "[next game start]"))
             {
                 list.CheckboxLabeled("  Floatstone door (restart to apply)", ref floatstoneDoorEnabled,
-                    "A fast, airtight door that can only be built from floatstone, unlocked by spunstone "
-                  + "bonding. Off: it leaves the architect menu on the next launch; doors already built stay.");
+                    "A fast, airtight door that can only be built from floatstone, and needs no research. "
+                  + "Off: it leaves the architect menu on the next launch; doors already built stay.");
                 list.CheckboxLabeled("  Spunstone hull (restart to apply)", ref spunstoneHullEnabled,
-                    "An airtight gravship hull wall that can only be built from floatstone, unlocked by "
-                  + "spunstone bonding. Off: it leaves the architect menu on the next launch; hull already "
+                    "An airtight gravship hull wall that can only be built from floatstone; it needs no "
+                  + "research. Off: it leaves the architect menu on the next launch; hull already "
                   + "built stays.");
                 list.GapLine();
             }
@@ -366,12 +328,10 @@ namespace RimMandrake.TheForge
                 list.GapLine();
             }
 
-            if (Group(list, "Vapour columns and sky creatures", RimMandrake.Shared.SettingScope.Now, new[] { "skyAshSpiralsEnabled", "skyColumnHuntEnabled", "jossurStoopEnabled", "skyColumnHighlightEnabled", "skyColumnWanderEnabled" }))
+            if (Group(list, "Vapour columns and sky creatures", RimMandrake.Shared.SettingScope.Now, new[] { "skyAshSpiralsEnabled", "jossurStoopEnabled", "skyColumnHighlightEnabled", "skyColumnWanderEnabled" }))
             {
                 list.CheckboxLabeled("Ash spirals in the vapour columns", ref skyAshSpiralsEnabled,
                     "Ash flecks wind upward inside the vapour column round a steam geyser, near the camera. Cosmetic only. Any map.");
-                list.CheckboxLabeled("Column-aware hunting", ref skyColumnHuntEnabled,
-                    "Predators that live in the columns prefer prey inside them and ignore prey far out on the open ash.");
                 list.CheckboxLabeled("Jossur stoops", ref jossurStoopEnabled,
                     "A hunting jossur takes to the air when its prey is a way off and closes in on the wing.");
                 list.CheckboxLabeled("Selecting a sky creature lights up its columns", ref skyColumnHighlightEnabled,
@@ -381,31 +341,14 @@ namespace RimMandrake.TheForge
                 list.GapLine();
             }
 
-            if (Group(list, "The dhokkur", RimMandrake.Shared.SettingScope.Now, new[] { "dhokkurWakeEffectsEnabled", "dhokkurPathMemoryEnabled", "dhokkurPassesToPolish", "dhokkurTrailsFade", "dhokkurTrailFadeDays", "dhokkurWallShoveEnabled", "dhokkurShoveMode", "dhokkurShoveDamagePct", "dhokkurColumnsEnabled" }))
+            if (Group(list, "The dhokkur", RimMandrake.Shared.SettingScope.Now, new[] { "dhokkurWakeEffectsEnabled", "dhokkurColumnsEnabled" }))
             {
                 list.CheckboxLabeled("Dhokkur wakes with a groan", ref dhokkurWakeEffectsEnabled,
                     "When the boiling rain wakes a dhokkur, the hill groans and water pours off its plates "
                   + "for a few seconds. Off: it stands up silently.");
                 list.CheckboxLabeled("Dhokkur walks vent to vent", ref dhokkurColumnsEnabled,
-                    "An awake wild dhokkur wanders between the vapour columns in the rain, drinking the scald where it is thickest, "
-                  + "so its worn tracks come to run between the vents. Off: it wanders like any animal.");
-                list.CheckboxLabeled("Dhokkur paths wear into the ground", ref dhokkurPathMemoryEnabled,
-                    "Ground a dhokkur walks on separate rains is polished to glass, and it seals in a worn "
-                  + "hollow at the end of its tracks. Off: no new wear (polished ground already laid stays).");
-                list.Label("  Rains to polish a track: " + dhokkurPassesToPolish);
-                dhokkurPassesToPolish = Mathf.RoundToInt(list.Slider(dhokkurPassesToPolish, 1f, 10f));
-                list.CheckboxLabeled("  Tracks fade when unwalked", ref dhokkurTrailsFade,
-                    "Off: polished tracks last forever. On: a track unwalked for the period below loses one "
-                  + "rain's wear, and goes back to bare ground once it drops under the polish count.");
-                list.Label("  Fade period: " + dhokkurTrailFadeDays.ToString("0") + " days");
-                dhokkurTrailFadeDays = list.Slider(dhokkurTrailFadeDays, 5f, 240f);
-                list.CheckboxLabeled("Dhokkur shoves walls off its path", ref dhokkurWallShoveEnabled,
-                    "A building standing on a dhokkur's polished track, next to it, is shoved aside rather "
-                  + "than destroyed. Off: it walks around, as any animal does.");
-                list.Label("  A shoved building is first: " + ShoveModeLabels[Mathf.Clamp(dhokkurShoveMode, 0, 2)]);
-                dhokkurShoveMode = Mathf.RoundToInt(list.Slider(dhokkurShoveMode, 0f, 2f));
-                list.Label("  Damage when it cannot be moved: " + dhokkurShoveDamagePct.ToStringPercent());
-                dhokkurShoveDamagePct = list.Slider(dhokkurShoveDamagePct, 0f, 1f);
+                    "An awake wild dhokkur wanders between the vapour columns in the rain, drinking the scald where it is thickest. "
+                  + "Off: it wanders like any animal.");
                 list.GapLine();
             }
 
@@ -477,11 +420,6 @@ namespace RimMandrake.TheForge
             RimMandrake.EnvironmentalHazards.RM_MechanicGates.Register(
                 "TheForge.Pulse",
                 () => RM_TheForgeSettings.Active(RM_TheForgeSettings.weatherPulseEnabled));
-            // Spunstone study runs on the kit's shared found-tech mechanism
-            // (RM_FoundTechStudy.cs); this makes its toggle real.
-            RimMandrake.EnvironmentalHazards.RM_MechanicGates.Register(
-                CompProperties_SpunstoneStudy.GateKey,
-                () => RM_TheForgeSettings.Active(RM_TheForgeSettings.spunstoneStudyEnabled));
         }
 
         public override string SettingsCategory()
@@ -514,6 +452,15 @@ namespace RimMandrake.TheForge
         public static void Apply()
         {
             RimMandrake.Shared.AirHeatSetting.Apply("RM_ForgeAirHeat", RM_TheForgeSettings.Active(RM_TheForgeSettings.airHeatEnabled), RM_TheForgeSettings.airHeatC);
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    public static class RM_TheForgeStartup
+    {
+        static RM_TheForgeStartup()
+        {
+            RimMandrake.Shared.PatchApplier.Apply(new Harmony("mandrake.rm.theforge"), typeof(RM_TheForgeStartup).Assembly, "RimMandrake.TheForge");
         }
     }
 }

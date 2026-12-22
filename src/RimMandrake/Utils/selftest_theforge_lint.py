@@ -26,8 +26,8 @@ PLANTS = [
     ("empty stoop band", N, "<stoopMinDistance>8</stoopMinDistance>", "<stoopMinDistance>40</stoopMinDistance>", "theforge-comps"),
     ("flash flora without the Forge pulse gate", "Defs/ThingDefs_Plants/RM_TheForge_Flora.xml", "<gateKey>TheForge.Pulse</gateKey>", "<gateKey>TheForge.Pulsee</gateKey>", "theforge-flash-gate"),
     ("settings key differs from field", "Source/RM_TheForgeMod.cs", 'Scribe_Values.Look(ref plumeStrength, "plumeStrength"', 'Scribe_Values.Look(ref plumeStrength, "plumeStr"', "settings-scribed"),
-    ("settings default differs from initialiser", "Source/RM_TheForgeMod.cs", '"dhokkurTrailFadeDays", 60f)', '"dhokkurTrailFadeDays", 6f)', "settings-scribed"),
-    ("slider range excludes the default", "Source/RM_TheForgeMod.cs", "list.Slider(dhokkurTrailFadeDays, 5f, 240f)", "list.Slider(dhokkurTrailFadeDays, 90f, 240f)", "settings-range"),
+    ("settings default differs from initialiser", "Source/RM_TheForgeMod.cs", '"plumeStrength", 1f)', '"plumeStrength", 6f)', "settings-scribed"),
+    ("slider range excludes the default", "Source/RM_TheForgeMod.cs", "list.Slider(plumeStrength, 0.25f, 2f)", "list.Slider(plumeStrength, 1.25f, 2f)", "settings-range"),
     ("a kernel file missing from the csproj", "Source/RM_TheForge.csproj", '<Compile Include="Kernel\\RM_CycleKernel.cs" />', "", "compile-listed"),
 ]
 

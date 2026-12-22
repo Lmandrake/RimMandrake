@@ -27,8 +27,7 @@
       RM_DhokkurDormant sprite, the dhuvvox the RM_DhuvvoxNodule sprite; the
       julmox has no sealed sprite and simply lies still.
   Still owed (later tranche): the dhuvvox eruption "by the hundred" at a
-  burst (today the ordinary wild population seals and hatches), and the
-  dhokkur's path memory.
+  burst (today the ordinary wild population seals and hatches).
 -->
 <Defs>
 
@@ -36,7 +35,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Dhokkur</defName>
     <label>dhokkur</label>
-    <description>Half the outcrops on the skirts are stone. The other half are waiting for rain. A dormant dhokkur sits out the still heat as a hill of banked obsidian plates, ash drifted into its seams, and the survey crews learn the difference the day the sky opens: the hill stands up. It walks its own path -- the same path, worn a thousand bursts deep -- drinking the scald straight off its back while everything else on the mountain runs for a roof. It is not angry. It has never needed to be. Its hide turns the boiling rain, and the boiling rain is the worst thing this mountain knows how to say.</description>
+    <description>Half the outcrops on the skirts are stone. The other half are waiting for rain. A dormant dhokkur sits out the still heat as a hill of banked obsidian plates, ash drifted into its seams, and the survey crews learn the difference the day the sky opens: the hill stands up. It walks from vent to vent, drinking the scald straight off its back while everything else on the mountain runs for a roof. It is not angry. It has never needed to be. Its hide turns the boiling rain, and the boiling rain is the worst thing this mountain knows how to say.</description>
     <statBases>
       <MoveSpeed>1.6</MoveSpeed>
       <Mass>4000</Mass>
@@ -100,10 +99,10 @@
         <awakeDuringFlashWindow>false</awakeDuringFlashWindow>
         <wakeMessage>The rain is falling and a hill on the skirts has stood up: a {0} is walking.</wakeMessage>
       </li>
-      <!-- FORGE_DHOKKUR_WAYS_1: rain-wake groan and pour, path memory, wall shove.
+      <!-- FORGE_DHOKKUR_WAYS_1: rain-wake groan and pour.
            Vanilla SoundDefs (FOUNDRY.md audio ruling 2026-10-03): Emergence_Quake for the
            stone groan, EmergeFromWater for the water off its plates. -->
-      <li Class="RimMandrake.TheForge.CompProperties_DhokkurWays">
+      <li Class="RimMandrake.TheForge.CompProperties_DhokkurWake">
         <wakeGroanSound>Emergence_Quake</wakeGroanSound>
         <wakeWaterSound>EmergeFromWater</wakeWaterSound>
       </li>

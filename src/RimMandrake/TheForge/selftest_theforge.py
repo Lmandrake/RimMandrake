@@ -4,7 +4,7 @@
 `FGame` below is a small in-memory Forge: the mod's own parsed Defs answer jawa/get_defs and jawa/biome_probe, a
 cycle state machine written from RM_GameCondition_ForgeCycle.cs (phase clock, gas wash, boiling rain and floods, the
 freeze onto a temp-terrain layer, gardens, cracks, melt, the pulse/cycle/master gates), a creature model written from
-RM_CompForgeCycleDormancy.cs (seal, wake, the dhuvvox clock), the spunstone Harmony postfix and
+RM_CompForgeCycleDormancy.cs (seal, wake, the dhuvvox clock), and
 the voices' visual cue, plus the mod's `RMTheForge` debug actions. It proves two things the first live run cannot prove
 on its own:
 
@@ -80,8 +80,6 @@ class FGame(MockGame):
         self.cyc = None
         self.letters = []
         self.messages = []
-        self.spun_revealed = False
-        self.spun_letters = 0
         self.n_id = 100
         self.flash = (-1, -1)
         self.last_phase_voice = None
@@ -429,19 +427,12 @@ class FGame(MockGame):
             {"label": "Forge sky: report (current map)", "path": "Actions\\RMTheForge\\sky_report"},
             {"label": "Forge sky: spawn a pasture test flock (current map)", "path": "Actions\\RMTheForge\\sky_flock"},
             {"label": "Forge sky: remove the pasture test flock (current map)", "path": "Actions\\RMTheForge\\sky_flock_remove"},
-            {"label": "Spunstone: report knowledge", "path": "Actions\\RMTheForge\\spun_report"},
-            {"label": "Spunstone: reveal now", "path": "Actions\\RMTheForge\\spun_reveal"},
             {"label": "Dhoggur swell: report (newest dhoggur, current map)", "path": "Actions\\RMTheForge\\dhoggur_report"}]}
 
     def log(self, line):
         if "log_cap" in self.brk:
             return {"success": True, "effects": {"logCount": 0, "logs": []}}
         return {"success": True, "effects": {"logCount": 1, "logs": [{"message": line}]}}
-
-    def hidden(self):
-        if self.spun_revealed or not self.active("spunstoneStudyEnabled"):
-            return False
-        return "project_visible" not in self.brk
 
     def sky_line(self):
         """The pasture read-back: a flock set down out of every leash walks home after ~1200 ticks unless the wander is
@@ -768,8 +759,8 @@ class FGame(MockGame):
         elif name == "RM_Floatstone":
             f = {"generateCommonality": 1.0 if "floatstone_generated" in self.brk else 0.0, "tradeability": "All"}
         elif name in V.SPUNSTONE_PARTS:
-            f = {"researchPrerequisites": [] if ("parts_no_research" in self.brk and name == "RM_SpunstoneHull")
-                 else ["RM_SpunstoneBonding"]}
+            f = {"researchPrerequisites": ["BasicGravtech"] if ("parts_need_research" in self.brk and name == "RM_SpunstoneHull")
+                 else []}
         elif typ == "BiomeDef":
             f = {"biomeMapConditions": [] if "no_map_condition" in self.brk else [V.COND],
                  "modExtensions": [{"Class": "RM_TheForgeBiomeRanges"}] + ([] if "no_heat_ext" in self.brk else
@@ -858,7 +849,7 @@ def main():
         check("floor met: %s (%d >= %d)" % (group, len(names), floor), len(names) >= floor)
     check("seven phases derived from the enum", V.PHASES == ["StillHeat", "GasWash", "Rain", "Freeze", "Growth",
                                                              "Cracks", "Melt"], V.PHASES)
-    check("53 settings fields derived from the C# (ummisk +2, 2026-10-20; keelwork -2, 2026-10-23; sky pasture wander +2, 2026-11-03; column haze -1, 2026-11-21; air heat +2, 2026-11-26)", len(V.SETTINGS_DEFAULTS) == 53, sorted(V.SETTINGS_DEFAULTS))
+    check("44 settings fields derived from the C# (switch-offs of 2026-12-22 -9; ummisk +2, 2026-10-20; keelwork -2, 2026-10-23; sky pasture wander +2, 2026-11-03; column haze -1, 2026-11-21; air heat +2, 2026-11-26)", len(V.SETTINGS_DEFAULTS) == 44, sorted(V.SETTINGS_DEFAULTS))
     check("every wired toggle is a real settings field", set(V.WIRED) <= set(V.SETTINGS_DEFAULTS),
           sorted(set(V.WIRED) - set(V.SETTINGS_DEFAULTS)))
     check("the five scaffolding fields are exactly the unwired remainder", len(V.SCAFFOLDING) == 5, V.SCAFFOLDING)
@@ -870,8 +861,8 @@ def main():
     check("the debug action category is RMTheForge",
           'private const string CAT = "RMTheForge"' in open(os.path.join(HERE, "Source", "RM_ForgeCycleDebugActions.cs"),
                                                               encoding="utf-8").read())
-    for lab in ("Forge cycle: report state", "Forge cycle: advance one phase", "Spunstone: report knowledge",
-                "Spunstone: reveal now", "Forge plumes: report", "Forge plumes: spawn a front", "Forge sky: report", "Forge sky: spawn a pasture test flock",
+    for lab in ("Forge cycle: report state", "Forge cycle: advance one phase", 
+                "Forge plumes: report", "Forge plumes: spawn a front", "Forge sky: report", "Forge sky: spawn a pasture test flock",
                 "Forge sky: remove the pasture test flock",
                 "Dhoggur swell: report"):
         check("debug action label exists in the C#: %s" % lab,
@@ -902,7 +893,7 @@ def main():
         ("no_forge_comp", {"def_wiring.native_dormancy_comps_wired"}),
         ("flyer_no_stat", {"def_wiring.flyers_carry_flight_stat"}),
         ("floatstone_generated", {"def_wiring.floatstone_only_from_gardens"}),
-        ("parts_no_research", {"def_wiring.spunstone_parts_need_spunstone_research"}),
+        ("parts_need_research", {"def_wiring.spunstone_parts_need_no_research"}),
         ("zero_density", {"biome_wiring.biome_densities_live"}),
         ("roster_zero", {"biome_wiring.wild_animals_wired"}),
         ("plant_row_missing", {"biome_wiring.wild_plants_wired"}),
@@ -946,8 +937,6 @@ def main():
         ("julmox_seals_flash", {"dormancy.dry_growth_seals_dhokkur_only"}),
         ("voices_off_ignored", {"voices.voices_off_no_cue"}),
         ("no_cue", {"voices.visual_cue_message_names_phase"}),
-        ("project_visible", {"spunstone.project_hidden_until_studied"}),
-        ("reveal_noop", {"spunstone.reveal_opens_project"}),
         ("harvest_noop", {"floatstone_harvest.floatstone_garden_yields_floatstone"}),
         ("plume_off_ignored", {"plume_fronts.fronts_off_clears_fronts"}),
         ("soak_off_ignored", {"plume_fronts.soak_off_adds_no_puddles"}),

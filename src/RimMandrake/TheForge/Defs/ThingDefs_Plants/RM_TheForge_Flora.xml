@@ -97,7 +97,7 @@
     <defName>RM_HeatsinkFungus</defName>
     <thingClass>RimMandrake.EnvironmentalHazards.RM_Plant_FlashFlora</thingClass>  <!-- FORGE_RULED_CONTENT_1: flash-window growth -->
     <label>heatsink fungus</label>
-    <description>Using a complex mix of chemical reactions, this fungus draws in heat to fuel its own growth. Settlers build around it, or move it indoors, to take the edge off a scorching room.</description>
+    <description>Using a complex mix of chemical reactions, this fungus draws in heat to fuel its own growth. It lives where little else can, and a room is no cooler for having it.</description>
     <graphicData>
       <texPath>Things/Plant/HeatsinkFungus</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -226,19 +226,6 @@
       <wildOrder>2</wildOrder>
       <interferesWithRoof>false</interferesWithRoof>
     </plant>
-    <comps>
-      <!-- FORGE_GPT_ENRICHMENT_1 §2, spunstone bonding: researchers study mature
-           gardens (growth >= minGrowth, the harvestMinGrowth above) until the
-           hidden RM_SpunstoneBonding project is revealed. TUNED: one garden can
-           be studied every half day (frequencyTicks 30000). -->
-      <li Class="RimMandrake.TheForge.CompProperties_SpunstoneStudy">
-        <project>RM_SpunstoneBonding</project>
-        <frequencyTicks>30000</frequencyTicks>
-        <studyEnabledByDefault>false</studyEnabledByDefault>
-        <minGrowth>0.9</minGrowth>
-        <knowledgeToReveal>12</knowledgeToReveal>
-      </li>
-    </comps>
   </ThingDef>
 
 </Defs>

@@ -56,14 +56,13 @@
     <!-- FORGE_GPT_ENRICHMENT_1 -->
     <Compile Include="RM_TheForgeDefOf.cs" />
     <Compile Include="RM_ForgeVoices.cs" />
-    <Compile Include="RM_ForgeSpunstone.cs" />
     <Compile Include="RM_ForgeSpunstoneParts.cs" />
     <!-- FORGE_WHITE_PLUME_FRONTS_1 -->
     <Compile Include="RM_ForgePlumeFronts.cs" />
     <!-- FORGE_SKY_PASTURES_1 -->
     <Compile Include="RM_ForgeSkyPastures.cs" />
     <!-- FORGE_DHOKKUR_WAYS_1 -->
-    <Compile Include="RM_ForgeDhokkurWays.cs" />
+    <Compile Include="RM_ForgeDhokkurWake.cs" />
     <Compile Include="Kernel\RM_CycleKernel.cs" />
     <Compile Include="Kernel\RM_PlumeKernel.cs" />
     <Compile Include="Kernel\RM_DhokkurKernel.cs" />

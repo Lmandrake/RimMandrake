@@ -6,9 +6,7 @@ Ordinary native predation and retaliation remain first-version life: deferring b
 
 ## fungus_cooling — recommend retirement
 
-What: Heatsink fungus description promises room cooling.
-Why: Recommend retiring the cooling promise: duplicates vanilla cooling and competes with learning ordinary shelter. The plant stays; uncertain cooling hooks must remain inactive pending decision.
-Ticket: T15.
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 
 ## fungus_study
 
@@ -48,15 +46,11 @@ Ticket: T5.
 
 ## dhokkur_tracks
 
-What: Saved repeated-step wear, polished trails/depressions and optional fade.
-Why: Removing roads does not remove a rain-drinking giant or the expedition. Do not reinterpret previously waived wall/fade details.
-Ticket: T6.
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 
 ## dhokkur_shove
 
-What: Trail-obstruction displacement/minify/damage fallback.
-Why: Only the deferred road mechanic needs it; roads calling shoves proves coupling, not need by the cycle.
-Ticket: T7.
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 
 ## dhokkur_columns
 
@@ -102,9 +96,7 @@ Ticket: T13b.
 
 ## jossur_hunt
 
-What: Column-biased prey score.
-Why: Vanilla predator eligibility and hunting keep ordinary life whole without an extra prey-scoring rule.
-Ticket: T13c.
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 
 ## jossur_stoop
 
@@ -126,9 +118,7 @@ Ticket: T20.
 
 ## spunstone_study
 
-What: Garden study, hidden research and discovery letter; old-save knowledge facade.
-Why: Floatstone is already Stony building stuff; study only opens deferred special builds. Keep startup/legacy code safe but do not expose project by treating off as automatically revealed.
-Ticket: T21.
+Switched off for good by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
 
 ## special_door
 

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  FORGE_SPUNSTONE_SOURCES_1 — what spunstone bonding unlocks besides the keel brace.
+  FORGE_SPUNSTONE_SOURCES_1 — the two builds of floatstone. No research: the user switched the garden study
+  off on 2026-12-22 (design/RimMandrake/biome_switch_off_2026-12-22.md), so both build once you have the stone.
   Owner ruling 2026-10-03 (question card): "a light fast floatstone door AND floatstone
   structural parts (light wall/beam for the ship)".
 
@@ -38,7 +39,7 @@
   <ThingDef ParentName="DoorBase">
     <defName>RM_FloatstoneDoor</defName>
     <label>floatstone door</label>
-    <description>A door of spun floatstone, so light that a push swings it wide and it falls shut on its own weight a breath later. Nobody slows for it. The threads are laid in the grain the Forge taught, so it seals tight enough to hold air in a gravship's hull.</description>
+    <description>A door of spun floatstone, so light that a push swings it wide and it falls shut on its own weight a breath later. Nobody slows for it. The threads are laid in the grain, so it seals tight enough to hold air in a gravship's hull.</description>
     <statBases>
       <WorkToBuild>1100</WorkToBuild>
       <DoorOpenSpeed>2.5</DoorOpenSpeed>
@@ -58,9 +59,6 @@
     <costStuffCount>25</costStuffCount>
     <uiOrder>2016</uiOrder>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
-    <researchPrerequisites>
-      <li>RM_SpunstoneBonding</li>
-    </researchPrerequisites>
     <building>
       <isAirtight>true</isAirtight>
     </building>
@@ -80,9 +78,6 @@
       <texPath>Things/Building/Linked/RM_SpunstoneHull/RM_SpunstoneHull</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
-    <researchPrerequisites>
-      <li>RM_SpunstoneBonding</li>
-    </researchPrerequisites>
     <statBases>
       <MaxHitPoints>420</MaxHitPoints>
       <WorkToBuild>300</WorkToBuild>

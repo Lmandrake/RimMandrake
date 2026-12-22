@@ -1,4 +1,4 @@
-// Verse-free kernel of the sky pastures (FORGE_SKY_PASTURES_1): the jossur stoop band, the column-aware prey score, the
+// Verse-free kernel of the sky pastures (FORGE_SKY_PASTURES_1): the jossur stoop band, the
 // highlight reach and the ash mote geometry. RM_ForgeSkyPastures.cs calls these with the same expressions;
 // SelfTest/TheForgeFuzz.cs compiles this file alone (no Verse/RimWorld/UnityEngine).
 using System;
@@ -7,20 +7,11 @@ namespace RimMandrake.TheForge
 {
     public static class RM_SkyKernel
     {
-        public const float InColumnBonus = 30f;
-        public const float OpenAshPenalty = 60f;
         public const int MoteLifeTicks = 240;
         public const int MoteStepTicks = 4;
 
         // Closer than min it simply runs the prey down; farther than max the hunt is still a walk-up.
         public static bool StoopBand(float dist, float min, float max) { return !(dist < min || dist > max); }
-
-        public static float PreyScoreDelta(bool preyInColumn, float forageRadiusBeyondColumns, bool nearestColumnWithinForage)
-        {
-            if (preyInColumn) return InColumnBonus;
-            if (forageRadiusBeyondColumns <= 0f || !nearestColumnWithinForage) return -OpenAshPenalty;
-            return 0f;
-        }
 
         public static float HighlightReach(float searchRadius) { return Math.Min(60f, Math.Max(8f, searchRadius)); }
 

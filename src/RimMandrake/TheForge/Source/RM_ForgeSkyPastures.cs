@@ -16,7 +16,8 @@ namespace RimMandrake.TheForge
     //                        region-selection mask round each steam geyser (owner: "it's the constant pale region-selection-
     //                        looking mask I object to"). No map draws it. Do not bring back a static column overlay.
     //   stage 2  spirals   : ash flecks winding up inside columns near the camera
-    //   stage 3  hunting   : column-aware prey score + the jossur stoop (see the end of this file)
+    //   stage 3  hunting   : the jossur stoop (the column-aware prey score was switched off by the user on 2026-12-22,
+    //                        design/RimMandrake/biome_switch_off_2026-12-22.md)
     //   stage 4  highlight : outline of the columns a selected column-bound flier can reach, drawn per frame, nothing otherwise
     //   stage 5  pasture   : the wander that actually puts the sky creatures in the columns (RM_JobGiver_SkyPastureWander,
     //                        Defs/ThinkTreeDefs/RM_ThinkTree_ForgeSkyPasture.xml) and the dhokkur's vent-to-vent walk
@@ -358,7 +359,7 @@ namespace RimMandrake.TheForge
         }
     }
 
-    // ---- stage 3: column-aware hunting and the jossur stoop ---------------------------------------------------
+    // ---- stage 3: the jossur stoop ---------------------------------------------------
 
     // XML: <li Class="RimMandrake.TheForge.CompProperties_JossurStoop"> on the jossur.
     public class CompProperties_JossurStoop : CompProperties
@@ -419,38 +420,6 @@ namespace RimMandrake.TheForge
         }
     }
 
-    // Column-aware hunting: a column-bound predator (anything carrying the vapour-drifter comp) scores prey inside the columns
-    // higher and prey out on the open ash well lower, beyond its own forage range. Vanilla BestPawnToHunt still picks, through this
-    // public scoring function, so reachability, fences and the rest of vanilla's rules are untouched.
-    [HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.GetPreyScoreFor))]
-    [RimMandrake.Shared.PatchFeature("Forge sky column hunt", typeof(RM_TheForgeSettings), "skyColumnHuntEnabled")]
-    public static class RM_Patch_ColumnPreyScore
-    {
-        public const float InColumnBonus = RM_SkyKernel.InColumnBonus;
-        public const float OpenAshPenalty = RM_SkyKernel.OpenAshPenalty;
-
-        public static void Postfix(Pawn predator, Pawn prey, ref float __result)
-        {
-            if (!RM_TheForgeSettings.Active(RM_TheForgeSettings.skyColumnHuntEnabled) || predator == null || prey == null)
-            {
-                return;
-            }
-            RM_CompVaporDrifter d = predator.TryGetComp<RM_CompVaporDrifter>();
-            if (d == null || !prey.Spawned || prey.Map != predator.Map)
-            {
-                return;
-            }
-            RM_MapComponent_VaporColumns cols = predator.Map.GetComponent<RM_MapComponent_VaporColumns>();
-            if (cols == null)
-            {
-                return;
-            }
-            bool inColumn = cols.InColumn(prey.Position);
-            __result += RM_SkyKernel.PreyScoreDelta(inColumn, d.Props.forageRadiusBeyondColumns,
-                !inColumn && d.Props.forageRadiusBeyondColumns > 0f && cols.NearestColumnCell(prey.Position, d.Props.forageRadiusBeyondColumns).IsValid);
-        }
-    }
-
     // ---- stage 5: the pasture itself ------------------------------------------------------------------------------
     // Until this stage nothing put a sky creature IN a column: EnvironmentalHazards' RM_JobGiver_ColumnWander was wired into no
     // think tree, so drifters wandered like any animal. This JobGiver sits at vanilla's Animal_PreWander tag (after needs,
@@ -461,8 +430,7 @@ namespace RimMandrake.TheForge
     //   root    : the nearest column cell within the pawn's search radius; destinations must be in a column or within the
     //             pawn's leash of one (RM_SkyKernel.WanderDestOk).
     // The dhokkur (owner card 2026-10-09: "the dhokkur gets a column behaviour"): awake in the boiling rain it walks vent to
-    // vent, drinking the scald where it is thickest, so its polished tracks (RM_ForgeDhokkurWays path memory) come to run
-    // between the vents. Every number INVENTED.
+    // vent, drinking the scald where it is thickest. Every number INVENTED.
     public class RM_DhokkurColumnsExtension : DefModExtension
     {
         public float searchRadius = 45f;

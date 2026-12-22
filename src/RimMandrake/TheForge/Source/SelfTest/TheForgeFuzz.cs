@@ -2,7 +2,7 @@
 //   cycle    the six-phase grand cycle driven exactly as RM_GameCondition_ForgeCycle drives it (phase clock, hiss, gas waves,
 //            floods, freeze / crack / melt batches against a crust grid), with toggles and outside interference
 //   plume    white plume fronts and the cell-expiry book the heat patch reads, against a double-precision spec
-//   dhokkur  the wake / seal transition, the path-wear book (passes, cooldown, polish, fade) and the wall-shove fall-back chain
+//   dhokkur  the wake / seal transition
 //   run      the dormancy decisions, the dhuvvox run clock (slow window, scuttle gap, run end) and the four phase voices
 //   units    exhaustive truth tables for the small decisions (cycle order, schedules, sky pastures)
 // A failing action sequence is shrunk (delta debugging) and printed as `family seed N: message | actions`.
@@ -488,100 +488,9 @@ namespace RimMandrake.TheForge.SelfTest
         }
 
         // ════════════════════════ dhokkur ════════════════════════
-        private static readonly string[] DhokkurNames = { "Walk", "Fade", "Settings", "Polish", "Foreign" };
-        public static long Polishes, Unpolishes, WearLost, Cooldowns;
-
-        private static string RunDhokkur(int seed, List<Act> acts)
+        public static List<string> Dhokkur()
         {
-            var r = new Random(seed);
-            int cells = r.Next(2, 25);
-            var book = new RM_WearBook();
-            var polished = new bool[cells]; var canPolish = Enumerable.Range(0, cells).Select(i => r.Next(5) != 0).ToArray();
-            int passes = r.Next(0, 6), cooldown = 30000, period = new[] { 1, 100000, 300000 }[r.Next(3)];
-            int now = r.Next(0, 5) * 1000;
-            // spec
-            var sWear = new Dictionary<int, int>(); var sLast = new Dictionary<int, int>();
-            int step = 0; string err = null;
-            // One step on cell c, by the book and by the spec, compared.
-            void Walk(int c)
-            {
-                bool polish = book.Walked(c, now, cooldown, passes, () => !polished[c] && canPolish[c]);
-                bool cool = sLast.TryGetValue(c, out int last) && now - last < cooldown;
-                bool sp = false;
-                if (cool) Cooldowns++;
-                else
-                {
-                    sLast[c] = now; sWear.TryGetValue(c, out int w); sWear[c] = ++w;
-                    sp = w >= Math.Max(1, passes) && !polished[c] && canPolish[c];
-                }
-                Check(polish == sp, $"Walked polish={polish} spec={sp} (cell {c}, wear {(sWear.TryGetValue(c, out int ww) ? ww : 0)}, passes {passes})");
-                if (polish) { polished[c] = true; Polishes++; }
-            }
-            try
-            {
-                foreach (var a in acts)
-                {
-                    step++; Steps++;
-                    int c = a.a % cells;
-                    switch (a.kind)
-                    {
-                        case 0: // Walked
-                            now += a.b % 40000;
-                            Walk(c);
-                            break;
-                        case 1: // Fade
-                            {
-                                now += a.b * 5000;
-                                var before = (bool[])polished.Clone();
-                                int lost = book.Fade(now, period, passes, i => polished[i], i => polished[i] = false, out int unp);
-                                Unpolishes += unp; int sUn = 0, sLost = 0;
-                                var sAfter = (bool[])before.Clone();
-                                foreach (int i in sWear.Keys.ToList())
-                                {
-                                    int l = sLast.TryGetValue(i, out int ll) ? ll : 0;
-                                    if (now - l < period) continue;
-                                    sLast[i] = now; int w = sWear[i] - 1; sLost++; WearLost++;
-                                    if (w < Math.Max(1, passes) && before[i]) { sUn++; sAfter[i] = false; }
-                                    if (w <= 0) { sWear.Remove(i); sLast.Remove(i); } else sWear[i] = w;
-                                }
-                                Check(unp == sUn, $"Fade unpolished {unp}, spec {sUn}");
-                                Check(lost == sLost, $"Fade lost {lost} passes, spec {sLost}");
-                                Check(polished.SequenceEqual(sAfter), "Fade unpolished a different set of cells than the spec");
-                            }
-                            break;
-                        case 2: passes = a.a % 6; break;
-                        case 3: // the seal depression: one step on the cell and its neighbours, all at the same tick
-                            now += 1;
-                            for (int d = -1; d <= 1; d++) if (c + d >= 0 && c + d < cells) Walk(c + d);
-                            break;
-                        case 4: polished[c] = true; break; // foreign polish (another mod's trail on the same layer)
-                    }
-                    // book vs spec, exactly
-                    Check(book.Wear.Count == sWear.Count && book.Wear.All(kv => sWear.TryGetValue(kv.Key, out int v) && v == kv.Value), "wear book differs from the spec");
-                    Check(book.LastWorn.Count == sLast.Count && book.LastWorn.All(kv => sLast.TryGetValue(kv.Key, out int v) && v == kv.Value), "last-worn book differs from the spec");
-                    Check(book.Wear.All(kv => kv.Value >= 1 && book.LastWorn.ContainsKey(kv.Key)), "a wear entry without a last-worn stamp, or wear below 1");
-                    Check(book.LastWorn.Keys.All(k => book.Wear.ContainsKey(k)), "a last-worn stamp without wear");
-                }
-            }
-            catch (Exception e) { err = $"step {step}: {e.Message}"; }
-            return err;
-        }
-
-        private static List<Act> GenDhokkur(Random r, int len)
-        {
-            var l = new List<Act>(len);
-            for (int i = 0; i < len; i++)
-            {
-                int k = r.Next(30);
-                int kind = k < 18 ? 0 : k < 24 ? 1 : k < 26 ? 2 : k < 28 ? 3 : 4;
-                l.Add(new Act { kind = kind, a = r.Next(100), b = r.Next(60), c = 0, names = DhokkurNames });
-            }
-            return l;
-        }
-
-        public static List<string> Dhokkur(int n, int baseSeed)
-        {
-            var fails = RunFamily("dhokkur", n, baseSeed, seed => { var r = new Random(seed * 7919 + 17); return GenDhokkur(r, r.Next(4, 70)); }, RunDhokkur);
+            var fails = new List<string>();
             try { DhokkurUnits(); } catch (Exception e) { fails.Add("dhokkur units: " + e.Message); }
             Cases++;
             return fails;
@@ -611,30 +520,6 @@ namespace RimMandrake.TheForge.SelfTest
                 }
                 Check(wakes <= seals + 1, "more wakes than seals");
             }
-            // the shove chain against a literal spec
-            int[] modes = { -3, 0, 1, 2, 7 }; float[] pcts = { -1f, 0f, 0.25f, 1f, 2f };
-            foreach (int mode in modes) for (int m = 0; m < 8; m++) foreach (float pct in pcts)
-            {
-                bool one = (m & 1) != 0, recv = (m & 2) != 0, minifiable = (m & 4) != 0;
-                foreach (bool minifyOk in new[] { false, true })
-                {
-                    int moved = 0, minified = 0; float dmg = -1f; int calls = 0;
-                    var got = RM_DhokkurKernel.Shove(mode, one, recv, minifiable, () => { minified++; return minifyOk; }, pct, () => moved++, p => { dmg = p; calls++; });
-                    int cm = Math.Min(2, Math.Max(0, mode)); float cp = Math.Min(1f, Math.Max(0f, pct));
-                    ShoveOutcome want;
-                    if (cm == 0 && one && recv) want = ShoveOutcome.Moved;
-                    else if (cm <= 1 && minifiable && minifyOk) want = ShoveOutcome.Minified;
-                    else if (cp > 0f) want = ShoveOutcome.Damaged;
-                    else want = ShoveOutcome.None;
-                    Check(got == want, $"Shove(mode {mode}, 1x1 {one}, recv {recv}, minifiable {minifiable}, minifyOk {minifyOk}, pct {pct}) = {got}, spec {want}");
-                    Check(moved == (want == ShoveOutcome.Moved ? 1 : 0) && calls == (want == ShoveOutcome.Damaged ? 1 : 0), "an action ran that the outcome does not name");
-                    Check(minified == (cm <= 1 && minifiable && !(cm == 0 && one && recv) ? 1 : 0), "minify attempted out of order or not at all");
-                    if (want == ShoveOutcome.Damaged) Check(dmg == cp && dmg > 0f && dmg <= 1f, "damage fraction not clamped to (0,1]");
-                    Steps++;
-                }
-            }
-            Check(RM_DhokkurKernel.FadePeriodTicks(0f) == 1 && RM_DhokkurKernel.FadePeriodTicks(60f) == 3600000 && RM_DhokkurKernel.FadePeriodTicks(0.5f) == 30000, "FadePeriodTicks");
-            Check(RM_DhokkurKernel.Passes(-4) == 1 && RM_DhokkurKernel.Passes(0) == 1 && RM_DhokkurKernel.Passes(3) == 3, "Passes floor");
         }
 
         // ════════════════════════ run ════════════════════════
@@ -847,7 +732,6 @@ namespace RimMandrake.TheForge.SelfTest
                 }
                 // sky pastures
                 Check(RM_SkyKernel.StoopBand(8f, 8f, 32f) && RM_SkyKernel.StoopBand(32f, 8f, 32f) && !RM_SkyKernel.StoopBand(7.99f, 8f, 32f) && !RM_SkyKernel.StoopBand(32.01f, 8f, 32f), "stoop band edges are inclusive");
-                Check(RM_SkyKernel.PreyScoreDelta(true, 0f, false) == 30f && RM_SkyKernel.PreyScoreDelta(false, 0f, true) == -60f && RM_SkyKernel.PreyScoreDelta(false, 20f, false) == -60f && RM_SkyKernel.PreyScoreDelta(false, 20f, true) == 0f && RM_SkyKernel.PreyScoreDelta(true, 20f, true) == 30f, "PreyScoreDelta table");
                 Check(RM_SkyKernel.HighlightReach(1f) == 8f && RM_SkyKernel.HighlightReach(100f) == 60f && RM_SkyKernel.HighlightReach(25f) == 25f, "HighlightReach clamp");
                 Check(RM_SkyKernel.MoteAlive(239) && !RM_SkyKernel.MoteAlive(240), "mote lifetime");
                 // The ash spirals read conditions, never the biome (owner, 2026-11-21): shown while their setting is on and the map
@@ -945,7 +829,7 @@ namespace RimMandrake.TheForge.SelfTest
             {
                 ("cycle", () => Cycle(N(1500), S(1))),
                 ("plume", () => Plume(N(3000), S(1))),
-                ("dhokkur", () => Dhokkur(N(3000), S(1))),
+                ("dhokkur", () => Dhokkur()),
                 ("run", () => RunClock(N(3000), S(1))),
                 ("units", () => Units()),
             };
@@ -962,13 +846,12 @@ namespace RimMandrake.TheForge.SelfTest
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
             Console.WriteLine($"cycle: closed cycles {CyclesClosed}, early closes {EarlyCloses}, phases entered {PhasesSeen}, cells frozen {CellsFrozen}, melted {CellsMelted}, gas waves {WavesFired}, floods {FloodsFired}, gentle melts {GentleMelts}, foreign cells kept {ForeignKept}");
             Console.WriteLine($"plume: fronts spawned {FrontsSpawned}, expired {FrontsExpired}, left the map {FrontsLeft}, in-plume probes {ExpiryHits}, entries pruned {PrunedTotal}");
-            Console.WriteLine($"dhokkur: polishes {Polishes}, unpolishes {Unpolishes}, passes lost {WearLost}, cooldown skips {Cooldowns}; run: wakes {Wakes}, seals {Seals}, curl-backs {Curls}, slowing probes {Slows}, stingers {Stingers}, coughs {Coughs}");
+            Console.WriteLine($"run: wakes {Wakes}, seals {Seals}, curl-backs {Curls}, slowing probes {Slows}, stingers {Stingers}, coughs {Coughs}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
                 var blind = new List<string>();
                 if (CyclesClosed == 0 || EarlyCloses == 0 || CellsFrozen == 0 || CellsMelted == 0 || WavesFired == 0 || FloodsFired == 0 || GentleMelts == 0 || ForeignKept == 0) blind.Add("cycle never closed/early-closed/froze/melted/waved/flooded/gentle-melted/kept a foreign cell");
                 if (FrontsSpawned == 0 || FrontsExpired == 0 || FrontsLeft == 0 || ExpiryHits == 0) blind.Add("plume never spawned/expired/left/hit");
-                if (Polishes == 0 || Unpolishes == 0 || WearLost == 0 || Cooldowns == 0) blind.Add("dhokkur never polished/unpolished/faded/cooled down");
                 if (Wakes == 0 || Seals == 0 || Curls == 0 || Slows == 0 || Stingers == 0 || Coughs == 0) blind.Add("run never woke/sealed/curled/slowed/stung/coughed");
                 foreach (var b in blind) { Console.WriteLine("FAIL fuzz is blind: " + b); ok = false; }
             }

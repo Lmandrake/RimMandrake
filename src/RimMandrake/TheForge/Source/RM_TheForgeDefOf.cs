@@ -7,9 +7,7 @@ namespace RimMandrake.TheForge
     [DefOf]
     public static class RM_TheForgeDefOf
     {
-        // §2 spunstone bonding (§1 floatstone keelwork was cut 2026-10-23, fluff review)
         public static ThingDef RM_FloatstoneGarden;
-        public static ResearchProjectDef RM_SpunstoneBonding;
 
         // §3 the four voices
         public static SoundDef RM_ForgeVoice_StillThrob;
@@ -24,9 +22,6 @@ namespace RimMandrake.TheForge
         public static SoundDef RM_DhuvvoxNoduleClick;
         public static SoundDef RM_DhuvvoxScuttle;
         public static HediffDef RM_DhuvvoxRunSlowing;
-
-        // FORGE_DHOKKUR_WAYS_1
-        public static TerrainDef RM_DhokkurPolishedTrail;
 
         static RM_TheForgeDefOf()
         {

@@ -7,7 +7,7 @@ checks) plus TheForge-specific data checks:
                     and the basalt / pumice / crack terrains defined and <temporary>true (ConfigErrors says it at load)
   theforge-garden   the floatstone garden ripens (start growth -> harvestMinGrowth over growDays) inside the SHORTEST
                     growth phase, or gardens drift off unharvested
-  theforge-comps    CompProperties_ForgeCycleDormancy / DhokkurWays / JossurStoop numbers: positive intervals, ordered
+  theforge-comps    CompProperties_ForgeCycleDormancy / DhokkurWake / JossurStoop numbers: positive intervals, ordered
                     bands, a slow hediff defined when the run clock is on
   theforge-flash-gate  every plant whose thingClass is RM_Plant_FlashFlora carries RM_MechanicGateExtension gateKey
                     TheForge.Pulse (the key RM_TheForgeMod registers), so the Forge's own "Weather-pulse bursts" switch
@@ -125,13 +125,13 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
                         E("theforge-comps", f"{rel}: runSoundSlowFactor {rs} < 1 would speed the scuttle up toward the end of the run")
                     if (_f(el, "runSoundIntervalTicks") or 70) <= 0:
                         E("theforge-comps", f"{rel}: runSoundIntervalTicks <= 0")
-            if cls.endswith("CompProperties_DhokkurWays"):
+            if cls.endswith("CompProperties_DhokkurWake"):
                 n["comps"] += 1
-                for f in ("checkIntervalTicks", "shoveIntervalTicks"):
+                for f in ("checkIntervalTicks",):
                     v = _f(el, f)
                     if v is not None and v <= 0:
                         E("theforge-comps", f"{rel}: dhokkur {f} = {v} <= 0 (IsHashIntervalTick would divide by it)")
-                for f in ("wakeWaterTicks", "sealDepressionRadius"):
+                for f in ("wakeWaterTicks",):
                     v = _f(el, f)
                     if v is not None and v < 0:
                         E("theforge-comps", f"{rel}: dhokkur {f} = {v} < 0")

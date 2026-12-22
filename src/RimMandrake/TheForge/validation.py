@@ -16,7 +16,7 @@ GameCondition, `RM_ForgePulse` = `RM_GameCondition_ForgeCycle`, the six-phase fi
 temp-terrain layer) -> growth (floatstone gardens bloom on the crust) -> glowing cracks -> melt-back that burns what
 stands on the crust). Around it: four dormancy natives that keep the mountain's clock (dhokkur, julmox, dhuvvox
 seal and wake with the cycle; the dhuvvox also run a visible countdown), the floatstone economy (harvest, spunstone
-bonding research hidden until studied, the floatstone door and spunstone hull it unlocks),
+door and hull that need no research),
 the four phase voices, and the Mod Settings (count derived from the C# source, never written here).
 
 HOW THE CYCLE IS DRIVEN AND READ. A real cycle is ~5 in-game days, so this suite steps it with the mod's OWN
@@ -159,7 +159,6 @@ GROUPS = [
     ("weather", "WeatherDef", _names("WeatherDefs", "WeatherDef"), 3),
     ("conditions", "GameConditionDef", _names("GameConditionDefs", "GameConditionDef"), 1),
     ("hediffs", "HediffDef", _names("HediffDefs", "HediffDef"), 1),
-    ("research", "ResearchProjectDef", _names("ResearchProjectDefs", "ResearchProjectDef"), 1),
     ("sounds", "SoundDef", _names("SoundDefs", "SoundDef"), 9),
     ("render_trees", "PawnRenderTreeDef", _names("PawnRenderTreeDefs", "PawnRenderTreeDef"), 1),
     ("biome", "BiomeDef", _names("BiomeDefs", "BiomeDef"), 1),
@@ -231,27 +230,26 @@ SETTINGS_DEFAULTS = _settings_defaults()
 # the toggles that CHANGE something today (RM_TheForgeMod.cs header: the other five are scaffolding)
 WIRED = ["modEnabled", "weatherPulseEnabled", "grandCycleEnabled", "gasWashEnabled", "cycleFloodingEnabled",
          "lavaFreezeEnabled", "meltBackDestroys", "floatstoneBloomEnabled", "cycleDormancyEnabled",
-         "cycleTelegraphLetters", "spunstoneStudyEnabled", "forgeVoicesEnabled",
+         "cycleTelegraphLetters", "forgeVoicesEnabled",
          "forgeVoicesVisualCues", "dhuvvoxClockEnabled", "dhuvvoxRunSoundEnabled", "dhuvvoxSwarmEnabled",
          "plumeFrontsEnabled", "plumeObscureEnabled", "plumeSoakEnabled", "plumeHeatEnabled", "plumeAdaptedExempt",
          "plumeStrength",
-         "skyAshSpiralsEnabled", "skyColumnHuntEnabled", "jossurStoopEnabled", "skyColumnHighlightEnabled",
+         "skyAshSpiralsEnabled", "jossurStoopEnabled", "skyColumnHighlightEnabled",
          "skyColumnWanderEnabled", "dhokkurColumnsEnabled",
          "floatstoneDoorEnabled", "spunstoneHullEnabled",
          # DHOGGUR_USE_DECIDE_SNUFFLING_FOR_A_JOB: driven by the dhoggur_swell chain
          "dhoggurSwellEnabled", "dhoggurSwellManhunts", "dhoggurSwellHours", "dhoggurCooldownDays", "dhoggurSwellScale",
          "dhoggurSwellEnvironmentTriggers"]
-# FORGE_DHOKKUR_WAYS_1 (RM_ForgeDhokkurWays.cs): wired in the C#, but NO component of this suite drives them yet, so
+# The dhokkur's wake show (RM_ForgeDhokkurWake.cs): wired in the C#, but NO component of this suite drives them yet, so
 # they are neither WIRED (the toggle floor would demand a component) nor scaffolding (they do change something).
-UNCOVERED = ["dhokkurWakeEffectsEnabled", "dhokkurPathMemoryEnabled", "dhokkurPassesToPolish", "dhokkurTrailsFade",
-             "dhokkurTrailFadeDays", "dhokkurWallShoveEnabled", "dhokkurShoveMode", "dhokkurShoveDamagePct",
+UNCOVERED = ["dhokkurWakeEffectsEnabled",
              # FORGE_SNAILHOLE_FILL_EMPTY_SHELL_LEFT_BEHIND (RM_ForgeUmmisk.cs): the ummisk's lava-edge wander and
              # steam puffs; no component drives them yet (owed live criteria on that item).
              "ummiskLavaEdgeEnabled", "ummiskSteamEnabled",
              # DIRECT_SUN_SETTINGS_WIRE_FEWER_KNOBS (RM_TheForgeAirHeatApplier -> RM_ForgeAirHeat's temperatureOffset): the
              # offline half is selftest_direct_sun.py settings; the thermometer read is DIRECT_SUN_LIVE_VERIFY_ANGLE_NOT_BIOME L1.
              "airHeatEnabled", "airHeatC"]
-# FORGE_SPUNSTONE_SOURCES_1: the floatstone-only builds spunstone bonding unlocks.
+# FORGE_SPUNSTONE_SOURCES_1: the floatstone-only builds.
 SPUNSTONE_PARTS = ("RM_FloatstoneDoor", "RM_SpunstoneHull")
 SCAFFOLDING = sorted(k for k in SETTINGS_DEFAULTS if k not in WIRED and k not in UNCOVERED)
 suite.toggles = list(WIRED)
@@ -571,7 +569,7 @@ def _settings(t, type_name=SETTINGS, **kv):
 # ------------------------------------------------------------------------------ the mod's debug actions
 
 _ACTIONS = {}
-_PREFIXES = ("Forge cycle:", "Spunstone:", "Forge plumes:", "Forge sky:", "Dhoggur swell:")
+_PREFIXES = ("Forge cycle:", "Forge plumes:", "Forge sky:", "Dhoggur swell:")
 
 
 def _find_actions(t):
@@ -1002,16 +1000,16 @@ def def_wiring(t):
             if gc != 0.0:
                 _fail("RM_Floatstone.generateCommonality is %r; it must be 0 so only gardens make it" % gc)
 
-    with _comp(t, "spunstone_parts_need_spunstone_research", independent=True):
-        # FORGE_SPUNSTONE_SOURCES_1 (owner ruling 2026-10-03): the door and hull are unlocked by spunstone bonding.
+    with _comp(t, "spunstone_parts_need_no_research", independent=True):
+        # FORGE_SPUNSTONE_SOURCES_1 ; the user, 2026-12-22: "build once you have the stone".
         for name in SPUNSTONE_PARTS:
             f = _one_def(t, "ThingDef/%s" % name, "researchPrerequisites")
             if _live(t):
                 pre = f.get("researchPrerequisites")
-                if not isinstance(pre, list):
-                    _unmeasured(t, "%s.researchPrerequisites unreadable: %r" % (name, pre))
-                if "RM_SpunstoneBonding" not in pre:
-                    _fail("%s is not gated by RM_SpunstoneBonding: %r" % (name, pre))
+                if "researchPrerequisites" not in f:
+                    _unmeasured(t, "%s.researchPrerequisites unreadable: %r" % (name, f))
+                if pre:
+                    _fail("%s waits for research, and must build once you have the stone: %r" % (name, pre))
 
 @suite.chain("biome_wiring")
 def biome_wiring(t):
@@ -1732,48 +1730,6 @@ def voices(t):
 
 # --------------------------------------------------------------------------- spunstone & floatstone
 
-@suite.chain("spunstone")
-def spunstone(t):
-    """Spunstone bonding is hidden until colonists have studied enough floatstone gardens (a Harmony postfix on
-    ResearchProjectDef.IsHidden). The study loop itself needs researchers and mature gardens; this chain drives the
-    mod's own `Spunstone: reveal now` and proves the hidden/visible/toggle states around it. Needs a FRESH game."""
-    with _comp(t, "project_hidden_until_studied", toggle="spunstoneStudyEnabled"):
-        r = t.bridge_call("jawa/research_availability", project="RM_SpunstoneBonding")
-        if _live(t):
-            _ok(r, "research_availability")
-            if "isHidden" not in r:
-                _unmeasured(t, "research_availability has no isHidden key: %s" % str(r)[:240])
-            if r.get("isFinished"):
-                _unmeasured(t, "RM_SpunstoneBonding is already finished: run on a FRESH game")
-            rep = _act(t, "Spunstone: report knowledge")
-            if rep.get("revealed"):
-                _unmeasured(t, "spunstone is already revealed in this game: run on a FRESH game (%s)" % rep["_line"])
-            if r.get("isHidden") is not True:
-                _fail("RM_SpunstoneBonding is visible before any study (the Harmony postfix is not hiding it): %s" % str(r)[:240])
-
-    with _comp(t, "study_toggle_off_shows_project", toggle="spunstoneStudyEnabled"):
-        with _settings(t, spunstoneStudyEnabled=False):
-            r = t.bridge_call("jawa/research_availability", project="RM_SpunstoneBonding")
-            if _live(t):
-                _ok(r, "research_availability")
-                if r.get("isHidden") is not False:
-                    _fail("spunstoneStudyEnabled=false but the project is still hidden: %s" % str(r)[:240])
-
-    with _comp(t, "reveal_opens_project", toggle="spunstoneStudyEnabled"):
-        _act(t, "Spunstone: reveal now")
-        rep = _act(t, "Spunstone: report knowledge")
-        r = t.bridge_call("jawa/research_availability", project="RM_SpunstoneBonding")
-        letters = _letters(t)
-        if _live(t):
-            _ok(r, "research_availability")
-            if not rep.get("revealed") or rep.get("projectHidden") is not False:
-                _fail("reveal did not stick: %s" % rep["_line"])
-            if r.get("isHidden") is not False:
-                _fail("revealed but research_availability still says hidden: %s" % str(r)[:240])
-            if not letters.get("Spunstone bonding"):
-                _fail("no 'Spunstone bonding' letter after the reveal")
-
-
 @suite.chain("floatstone_harvest")
 def floatstone_harvest(t):
     """A mature floatstone garden yields RM_Floatstone when harvested (plant.harvestedThingDef)."""
@@ -2041,8 +1997,8 @@ def _highlight_selection_only_problems(src):
 
 @suite.chain("sky_pastures")
 def sky_pastures(t):
-    """FORGE_SKY_PASTURES_1: the ash spirals, column-aware hunting, the jossur stoop and the flier-selected highlight, and
-    the ABSENCE of the old column haze (removed 2026-11-21: a constant pale region round every steam geyser). NOTHING here is readable through a bridge tool (a fleck, a prey score, a
+    """FORGE_SKY_PASTURES_1: the ash spirals, the jossur stoop and the flier-selected highlight, and
+    the ABSENCE of the old column haze (removed 2026-11-21: a constant pale region round every steam geyser). NOTHING here is readable through a bridge tool (a fleck, a
     flight state and a per-frame outline are all engine-internal and the flyer rule forbids a live flight hunt), so each
     component is a SOURCE claim, labelled as such, and the behaviour is recorded UNMEASURED live. Component names say
     what the source must carry; none claims the game was observed."""
@@ -2097,9 +2053,6 @@ def sky_pastures(t):
         need("Biome" not in src and "Biome" not in kern,
              "the sky pastures read a biome (owner, 2026-11-21: a mechanic reads physical conditions, never the biome; "
              "a steam geyser on a Desert map must get its spirals)")
-    with _comp(t, "sky_source_hunt_scores_columns", independent=True, toggle="skyColumnHuntEnabled"):
-        need("nameof(FoodUtility.GetPreyScoreFor)" in src and "skyColumnHuntEnabled" in src, "no gated prey-score postfix")
-        need("InColumn(prey.Position)" in src, "the prey score does not read the column field")
     with _comp(t, "sky_source_jossur_stoop_uses_flight_stats", independent=True, toggle="jossurStoopEnabled"):
         need("flight.StartFlying()" in src and "CanFlyNow" in src and "jossurStoopEnabled" in src, "the stoop is not a gated stock StartFlying")
         need("RimMandrake.TheForge.CompProperties_JossurStoop" in defs, "the jossur def does not carry the stoop comp")
@@ -2434,6 +2387,6 @@ def dhoggur_swell(t):
 
 # Chain order = registration order, kept explicit: the dormancy chain runs after every chain that steps a cycle, because
 # it must move the clock past the stale flash window / burst those leave behind (see its site_ready).
-_ORDER = ["log_clean", "defs_resolve", "def_wiring", "biome_wiring", "settings", "spunstone", "keelwork",
+_ORDER = ["log_clean", "defs_resolve", "def_wiring", "biome_wiring", "settings", "keelwork",
           "cycle_walk", "cycle_arms", "still_heat_hiss", "voices", "dormancy", "floatstone_harvest", "plume_fronts", "sky_pastures", "dhoggur_swell"]
 suite.chains.sort(key=lambda c: _ORDER.index(c[0]))

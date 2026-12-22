@@ -159,13 +159,6 @@ Each can happen inside the visit. Each says what is on screen.
    spits fire. (Owner, 2026-10-16.)
 9. *(0.2.0)* **It ate the scrap.** *On screen:* the metal-eating slug in the middle of the crew's salvage pile, and
    less salvage.
-10. *(0.2.0)* **The giant has a road.** *On screen:* the dhokkur walks the path it has walked for a thousand rains.
-    The crew's tent was on it.
-11. *(campaign layer)* **A blade for the anvil.** *On screen:* a Jawa at the lip of a lava lake throws its own
-    weapon into the melt, in front of the rest of the crew. The rite is the Anvil Gift, kept by the owner
-    2026-10-02, and its inscription is found hammered into an obsidian slab: *"This is where the sun hammers. Give
-    him a blade and he will not come for yours. For a while."* *Why it is very Jawa:* the god is theirs, the
-    mountain is his, and the price is a thing they could have sold.
 
 ## When the Empire arrives
 
@@ -181,8 +174,7 @@ Each can happen inside the visit. Each says what is on screen.
   is not a roof.
 - **Steam is everywhere,** and fights are close.
 - *0.2.0:* moving steam fronts roll across the ground after a quench; his answer of 2026-11-10: *"Walls stop the
-  immediate front; roofs alone offer little protection from sideways steam."* The dhokkur walks its road through
-  whatever is on it.
+  immediate front; roofs alone offer little protection from sideways steam."*
 
 ## Who else attacks; who hates the Empire
 
@@ -274,8 +266,7 @@ wear below has a source, named beside it.
   something to the ship?"* The Forge's answer on record, by his card of 2026-10-03, is the **spunstone hull and
   the floatstone door**: *"Gravship hull laid from floatstone in the grain... Pearl-white, airtight, and far
   tougher than its weight has any right to be"*, and a door *"so light that a push swings it wide and it falls
-  shut on its own weight a breath later."* Both are built, behind a study of ripe gardens (about three study sessions, by the
-  build's own note). Floatstone does not burn, so a hull of it is the mountain's own answer to the
+  shut on its own weight a breath later."* Both are built and need no study (switched off by the user on 2026-12-22). Floatstone does not burn, so a hull of it is the mountain's own answer to the
   gas wash. The first read put this in 0.2.0; the second reader moved it to 0.1.0, because the hull is in 0.1.0
   by his ruling and this is the only armour the sources give the Forge. `UNSETTLED`: how many trips onto the
   crust a meaningful piece of hull should cost. A garden gives one block and a hull cell takes seven; the
@@ -315,7 +306,7 @@ wear below has a source, named beside it.
 | The fliers fly, by the flight state. | A state read of the fleet flier's and the jossur's flight trackers (a live flight test is allowed; stills do not show smoothness). | |
 | The jossur hunts; a hurt native can turn. | A jossur with a small colony animal in reach; a provoked julmox. | A roster where nothing can hurt anyone fails his line. |
 | Fire reaches the parked ship's outside like anything else's, and a bare apron keeps it off; a crew member on an open deck in the rain is scalded. | A ship with stores on an open apron and one with a bare apron, through a turn. | |
-| A crew that studies ripe gardens learns to lay a floatstone hull and hang a floatstone door on the ship, and neither burns in the gas wash. | Researchers at ripe gardens through one growth phase; then one hull cell and one door built aboard; then a gas wash. | Before the study the two are not offered. A wooden fitting beside them burns. |
+| A crew that has floatstone can lay a floatstone hull and hang a floatstone door on the ship, with no study first, and neither burns in the gas wash. | Floatstone from one ripe garden; then one hull cell and one door built aboard; then a gas wash. | The two are offered from the start. A wooden fitting beside them burns. |
 | A ship set down on or against lava takes immediate severe damage, once, with a letter that says why; a ship set down on bank well clear of lava does not. | Two landings on one Forge map. | The second landing is the control: as written today it would also take the burst (see the hull section). |
 
 **Promises that moved to 0.2.0 with their features** (his first-version answer of 2026-11-19):
@@ -349,8 +340,7 @@ Every feature is in one bucket. "Built" is the 2026-11-17 census, not a pass.
 rain, crust, gardens, cracks, melt, each with its warning: the rain crusts the lava for a harvest window, the crew
 cuts floatstone and gathers the gardens, and gets off before the crust melts back. *Why a normal stop is sure to see
 it:* one turn of the mountain fits inside the first week, so every stop meets at least one hiss, one rain and one
-melt. The design's own line: *"a clock the crew has to learn before it kills them."* *Runner-up:* the dhokkur's
-remembered roads and wall shoves (the cleanse's runner-up), later. The floatstone hull and door stay in 0.1.0 as
+melt. The design's own line: *"a clock the crew has to learn before it kills them."* The floatstone hull and door stay in 0.1.0 as
 the Forge's armour, which is the hull-wear system's answer here, not a separate gift.
 
 **0.1.0, the stop**
@@ -366,7 +356,7 @@ the Forge's armour, which is the hull-wear system's answer here, not a separate 
 - Fire on the parked ship's outside; melt under anything on crust. (ordinary systems)
 - The shield frame's wear here: the lava landing and extreme heat, with the thermal veil as the answer. (built, in
   the campaign tier; the lava check is filed as too wide)
-- Studying the gardens; the spunstone hull and the floatstone door, the Forge's gift to the ship by his card of
+- The spunstone hull and the floatstone door, built once you have the stone, the Forge's gift to the ship by his card of
   2026-10-03. (built; moved in by the second reader, see `rewrite_choices.md`)
 
 **0.2.0, the stop with company**
@@ -375,7 +365,6 @@ see); each line goes back by one move:*
 - The dhokkur's wake as a show: groan, dust, pouring water. (built; moved in, see `rewrite_choices.md`)
 *Already here before that answer:*
 - The dhoggur's swell. The slug's metal diet. The jossur's stoop. (built)
-- The dhokkur's roads and what it does to things on them. (built)
 - Moving steam fronts after a quench; flooding in the rain. (built)
 - The swarm of extra dhuvvox in the rain, and their countdown. (built)
 - The four phase voices: the sound of the mountain. (built)
@@ -389,18 +378,19 @@ see); each line goes back by one move:*
 - Campaign layer: beldons and the tibanna tap; the Contagion's testing ring; one floor of a foundry tower as a
   dungeon over open melt, *"richer or cooked"*. (ring built; the tap reported shipped 2026-09-28 and marked unknown
   by the census; towers unknown)
-- Campaign layer: zersium ore for the ship's alloy forge (built; placement owed a retune); the Anvil Gift, a rite
-  to the crew's own god at a lava lake (kept by him 2026-10-02; build state not checked).
+- Campaign layer: zersium ore for the ship's alloy forge (built; placement owed a retune).
 
 **Later (a crew that stays, or a colony)**
 - The embargo's clock, the station and the resolution he ruled must come: campaign.
-- Two faiths, one mountain, as content. The second Forge rite, the Flawed Masterwork (kept, pending an engine
-  check), which needs a masterwork and a vent forge.
+- Two faiths, one mountain, as content.
 - Breaking the meter, or the Empire winning the clock (both ends ruled 2026-09-12).
 - Geothermal work beyond what the game already gives; learning the towers' craft and carrying it away.
 - Fungus as a study source. A colony of forty on the banks.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the dhokkur's polished trails and its wall
+  shoving; the jossur's preference for prey near the vent columns; the garden study before floatstone building; the
+  heatsink fungus's promise of cooling (the plant stays); the Anvil Gift and Flawed Masterwork rites.
 - Life in the lava. Any telling of what the machines are for. Ordinary rain. Carrying Forge fire away, in the
   Tribes' canon. Any tibanna source but the beldons.
 - The ship's heat exchanger and the scour that came with it; vent machines beyond the game's own; the fireweed

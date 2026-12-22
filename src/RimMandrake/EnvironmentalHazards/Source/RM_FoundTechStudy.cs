@@ -11,14 +11,11 @@ namespace RimMandrake.EnvironmentalHazards
     // ════════════════════════════════════════════════════════════════════
     // Found-tech study: a research project that stays hidden until colonists
     // have studied a thing found in the world. ONE mechanism, several users
-    // (GREENTIDE_STELLOCK_LACE_BUILD_1 §2 asked for the Forge's spunstone
-    // study to be generalised rather than copied):
-    //   - TheForge: floatstone gardens -> RM_SpunstoneBonding
-    //     (RM_CompSpunstoneStudy, now a thin subclass of this).
+    // (GREENTIDE_STELLOCK_LACE_BUILD_1 §2; its first user, the Forge's garden
+    // study, was switched off by the user on 2026-12-22):
     //   - Greentide: the stellock branch -> RM_Research_StellockLace.
     //
-    // Mechanism, unchanged from the Forge's RimSage-checked original
-    // (src/RimMandrake/TheForge/Source/RM_ForgeSpunstone.cs history):
+    // Mechanism (RimSage-checked):
     //   - RM_CompFoundTechStudy is a knowledge-less CompStudiable, so core's
     //     WorkGiver_StudyInteract serves it (RimSage 1.6:
     //     WorkGiver_StudyInteract.HasJobOnThing returns false only when
@@ -238,29 +235,6 @@ namespace RimMandrake.EnvironmentalHazards
         public IReadOnlyList<string> Studiers(ResearchProjectDef project)
         {
             return Find(project, false)?.studiers ?? new List<string>();
-        }
-
-        // Migration seam for a mod whose old per-project component predates
-        // this one (TheForge's RM_SpunstoneKnowledge): fold its saved state in.
-        public void Import(ResearchProjectDef project, float points, bool revealed, IEnumerable<string> studiers)
-        {
-            RM_FoundTechRecord r = Find(project, true);
-            if (r == null)
-            {
-                return;
-            }
-            r.points += points;
-            r.revealed |= revealed;
-            if (studiers != null)
-            {
-                foreach (string s in studiers)
-                {
-                    if (!r.studiers.Contains(s))
-                    {
-                        r.studiers.Add(s);
-                    }
-                }
-            }
         }
 
         public void Add(ResearchProjectDef project, float amount, Pawn studier, CompProperties_FoundTechStudy props)
