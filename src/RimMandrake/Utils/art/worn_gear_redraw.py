@@ -574,11 +574,33 @@ def install_plan(s: dict, sp: dict) -> list[tuple]:
     return plan
 
 
+def install_set(subj: str, s: dict, sp: dict, verdict: Path, plan_of, dry: bool) -> bool:
+    """Install one set's fitted pictures under a verdict file, through art.py's own install."""
+    sys.path.insert(0, str(HERE.parent))
+    import art
+    try:
+        plan = plan_of(s, sp)
+    except ValueError as e:
+        print(subj, "NOT INSTALLED:", e)
+        return False
+    rcs = []
+    for rel, f in plan:         # art.py takes a picture from inside this clone only
+        stage = REPO / "Transient" / "worn_stage" / f"{subj}_{f.name}"
+        stage.parent.mkdir(parents=True, exist_ok=True)
+        stage.write_bytes(f.read_bytes())
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            rcs.append(art.main(["install", s["mod"].split("/")[-1], rel, "--file", str(stage), "--why",
+                                 f"delegated: art {verdict.relative_to(REPO)}"] + (["--dry-run"] if dry else [])))
+        stage.unlink()
+        if rcs[-1]:
+            print("  " + said.getvalue().strip()[-300:])
+    print(subj, f"{sum(rc == 0 for rc in rcs)} of {len(rcs)} pictures installed")
+    return not any(rcs)
+
+
 def install_runs(runs: list, known: dict, specs: Path, plan_of, dry: bool) -> int:
     """Install every ACCEPT of the runs through art.py's own install, one process for all (its index loads once).
     known {subject: slot}; plan_of(slot, spec) names the files, and raises when one is not the judged one."""
-    sys.path.insert(0, str(HERE.parent))
-    import art
     bad = done = 0
     for run in runs:
         for subj, r in sorted(last_decisions(run).items()):
@@ -593,27 +615,9 @@ def install_runs(runs: list, known: dict, specs: Path, plan_of, dry: bool) -> in
                 print(subj, "NOT INSTALLED: no verdict file, or the pictures are not the ones judged")
                 bad += 1
                 continue
-            try:
-                plan = plan_of(s, sp)
-            except ValueError as e:
-                print(subj, "NOT INSTALLED:", e)
-                bad += 1
-                continue
-            why = f"delegated: art {vf[-1].relative_to(REPO)}"
-            rcs = []
-            for rel, f in plan:         # art.py takes a picture from inside this clone only
-                stage = REPO / "Transient" / "worn_stage" / f"{subj}_{f.name}"
-                stage.parent.mkdir(parents=True, exist_ok=True)
-                stage.write_bytes(f.read_bytes())
-                with contextlib.redirect_stdout(io.StringIO()) as said:
-                    rcs.append(art.main(["install", s["mod"].split("/")[-1], rel, "--file", str(stage), "--why", why]
-                                        + (["--dry-run"] if dry else [])))
-                stage.unlink()
-                if rcs[-1]:
-                    print("  " + said.getvalue().strip()[-300:])
-            print(subj, f"{sum(rc == 0 for rc in rcs)} of {len(rcs)} pictures installed")
-            bad += any(rcs)
-            done += not any(rcs)
+            ok = install_set(subj, s, sp, vf[-1], plan_of, dry)
+            bad += not ok
+            done += ok
     print(f"{done} set(s) installed, {bad} not")
     return 1 if bad else 0
 

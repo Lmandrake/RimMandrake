@@ -43,6 +43,11 @@ def _planted_heads() -> Path:
     return p
 
 
+def fill_queue_camera(text: str) -> bool:
+    """True when the queue's own filing check finds no overhead camera in a one-facing prompt."""
+    return not __import__("re").search(r"top[- ]down", text, 2)
+
+
 def main() -> int:
     # --- scope: read from the defs
     s = D.sets()
@@ -474,11 +479,14 @@ def main() -> int:
         try:
             (D.RUNS / "rx").mkdir()
             (D.RUNS / "rx" / "decisions.jsonl").write_text(json.dumps(dict(subject="S", regen=dict(request=dict(
-                edits=[dict(change="The eye pods match across all three facings and the three views.")])))) + "\n")
+                edits=[dict(change="The eye pods match across all three facings and the three views, from the "
+                                 "notch at the top down the back of the skull.")])))) + "\n")
             fx = D.judge_fix("rx", "S")
         finally:
             D.RUNS = old_runs
         check("judge_fix: no 'three facings' in a one-facing prompt", "three" not in fx.lower() and fx, fx)
+        check("judge_fix: 'at the top down the back' is not read as an overhead camera",
+              fill_queue_camera(fx) and "the top, down the back" in fx, fx)
 
     # --- wire: the def edit on the real defs (text only), and idempotent
     h0, g0 = D.HEADS_XML.read_text(), D.GENES_XML.read_text()

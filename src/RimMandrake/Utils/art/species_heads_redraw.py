@@ -622,7 +622,8 @@ def judge_fix(run: str, subject: str) -> str:
                        if isinstance(r, dict) else str(r))
     # a job draws one facing: fill_queue refuses a prompt that asks for a set ("three facings"), and a judge writes
     # its request about the whole set
-    return re.sub(r"\b(all |the |its )?(three|3) (facings|views)\b", "every view", req, flags=re.I)
+    req = re.sub(r"\b(all |the |its )?(three|3) (facings|views)\b", "every view", req, flags=re.I)
+    return re.sub(r"\btop down\b", "top, down", req, flags=re.I)      # filing reads "top down" as an overhead camera
 
 
 def row_for(s: dict, rnd: int, from_run: str | None, fix: str = "") -> dict:

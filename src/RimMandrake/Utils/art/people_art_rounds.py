@@ -7,13 +7,17 @@ clothing, carried weapons). One call does all that is ready now; run it again wh
                                                                                 not refiled, accepted and not installed
     python3 src/RimMandrake/Utils/art/people_art_rounds.py run [--sets N] [--at-once N]     do it (default 48 sets, 4 judge
                                                                                 runs side by side)
+    python3 src/RimMandrake/Utils/art/people_art_rounds.py rule [SUBJECT ...]   the sets that spent their last round: one
+                                                                                judge sees every round beside the old
+                                                                                picture, and the round it picks goes in
 
 Run it in a clone that will land the result: installs and verdicts are files to commit. It keeps no state of its own: the
 drawings, the judge's decision logs and the art queue say what is next. The judge is not the drawer (art_eval: an Opus
-review, then a GPT second look), and a set at the round limit is the judge's ESCALATE, which this command only lists."""
+review, then a GPT second look). `run` only lists a set at the round limit; `rule` settles it."""
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import subprocess
@@ -36,6 +40,7 @@ LEVEL_FIX = ("Every view shows the same whole head at the same size, its skull e
              "centred, with clear empty canvas on every side.")
 GARMENT_FIX = ("Draw one full, continuous empty garment from shoulders to hips with solid fabric covering the whole torso "
                "silhouette, no gaps or missing sections, centred with clear empty canvas around it.")
+RULINGS = D.REPO / "infrastructure/state/art_eval/rulings"      # one file per set whose three rounds were ruled on
 REFUSAL_FIX = {"heads": LEVEL_FIX, "worn": GARMENT_FIX}
 
 
@@ -108,7 +113,7 @@ def plan(subjects: dict, said: dict, drawn: set, filed: set, refused: set = froz
             judge.append((subj, n))
         elif n > last and (subj, n) in refused and n + 1 not in ids:
             stuck.append(subj)
-        elif last and done[last]["decision"] == "ESCALATE":
+        elif last and (done[last]["decision"] == "ESCALATE" or last + 1 not in ids):     # the last round is spent
             stuck.append(subj)
         elif last and done[last]["decision"] == "REGEN" and last + 1 in ids and not any(j in filed for j in ids[last + 1]):
             refile.append((subj, last + 1, done[last]["run"]))
@@ -196,7 +201,11 @@ def cmd_run(a) -> int:
         bad += install(kind, [run for run in runs if any(r.get("run") == run and r["decision"] == "ACCEPT" for r in got.values())])
         refile += [(s, n + 1, r["run"]) for (s, n), r in got.items() if r.get("decision") == "REGEN" and n + 1 in ROUNDS]
         for n, run in sorted({(n, run) for _, n, run in refile}):
-            tool(kind, "file", "--round", n, "--from-run", run, *[kind.arg(s) for s, k, u in refile if (k, u) == (n, run)])
+            out = tool(kind, "file", "--round", n, "--from-run", run, *[kind.arg(s) for s, k, u in refile if (k, u) == (n, run)])
+            for line in out.splitlines():
+                if line.startswith("ERROR"):        # a refused row would come back on every run and never be drawn
+                    print("  " + line[:400])
+                    bad += 1
         for s, n in refused:
             if n + 1 in ROUNDS:
                 fix = REFUSAL_FIX.get(kind.name)
@@ -211,6 +220,137 @@ def cmd_run(a) -> int:
             tally[r.get("decision", "UNMEASURED")] = tally.get(r.get("decision", "UNMEASURED"), 0) + 1
         print(f"{kind.name}: judged {len(good)} {tally}; fit refused {[s for s, _ in refused]}; refiled {len(refile)}; "
               f"still to judge {len(judge) - len(good) - len(refused)}; escalated {stuck}", flush=True)
+    return 1 if bad else 0
+
+
+def pick_of(answer: str, rounds: list) -> int | None:
+    """The round a ruling picks, 0 for the old picture, None when the answer is no ruling."""
+    for m in re.finditer(r"\{[^{}]*\}", answer or ""):
+        try:
+            pick = str(json.loads(m.group(0)).get("pick"))
+        except ValueError:
+            continue
+        if pick == "keep":
+            return 0
+        if re.fullmatch(r"r\d", pick) and int(pick[1]) in rounds:
+            return int(pick[1])
+    return None
+
+
+RULING_ASK = """You are the art judge for a RimWorld mod of Star Wars peoples and gear. You did not make this art. {what}
+It should look like: {desc}
+The sheet's top row is the OLD picture (a borrowed one the mod wants to replace); each row below is one drawn round (r1, r2 ...)
+in the views front, side, back. A set is greyscale where the game tints it.{canon} Each round was sent back for faults; the last
+review of each says:
+{faults}
+Three rounds are spent. Decide what the player should see from now on: the best round, if it reads clearly as the right thing at
+RimWorld size and is a better picture than the old one in spite of its faults, or "keep" when every round is wrong in a way a
+player would notice (the wrong species or object, a view facing the wrong way, views that do not match, a hole or a cut edge).
+Answer with one JSON object only: {{"pick": "r1" | "r2" | "r3" | "keep", "why": "<one sentence>"}}"""
+
+
+def ruling_sheet(kind: Kind, s: dict, rounds: list, out: Path) -> Path:
+    """The old picture and every drawn round, one row each, on a mid ground colour."""
+    from PIL import Image, ImageDraw
+    if kind.name == "heads":
+        old = [D.TEX / f"{s['tex']}_{f}.png" for f in D.FACINGS]
+    elif kind.name == "worn":
+        pics = W.pictures(s)
+        old = [pics.get(("Male" if s["kind"] == "body" else "", f)) for f in W.FACINGS]
+    else:
+        old = [C.shipped(s)]
+    rows = [("OLD", old)] + [(f"r{n}", [kind.folder() / "renders" / f"{j}.png" for j in kind.ids(s, n)]) for n in rounds]
+    cell = 360
+    im = Image.new("RGB", (cell * max(len(r) for _, r in rows) + 60, cell * len(rows)), (132, 118, 92))
+    d = ImageDraw.Draw(im)
+    for y, (name, row) in enumerate(rows):
+        d.text((8, y * cell + cell // 2), name, fill=(255, 255, 255))
+        for x, p in enumerate(row):
+            if p is None or not p.is_file():
+                continue
+            a = Image.open(p).convert("RGBA")
+            if box := a.getchannel("A").getbbox():
+                a = a.crop(box)
+            k = (cell - 20) / max(a.size)
+            a = a.resize((max(1, round(a.width * k)), max(1, round(a.height * k))), Image.LANCZOS)
+            im.paste(a, (60 + x * cell + (cell - a.width) // 2, y * cell + (cell - a.height) // 2), a)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out)
+    return out
+
+
+def fits(kind: Kind, subject: str, rnd: int) -> bool:
+    """Fit one round again; True when the size gate lets it through (its spec is then the set's current one)."""
+    p = kind.folder() / "specs" / f"{subject}.spec.json"
+    tool(kind, "spec", "--round", rnd, kind.arg(subject))
+    return p.is_file() and json.loads(p.read_text())["candidate"] == f"r{rnd}"
+
+
+def rule_one(kind: Kind, s: dict, subject: str) -> tuple[int | None, str]:
+    """(round picked, 0 = keep the old picture, None = no ruling; the judge's answer). Only rounds that fit are shown."""
+    said = verdicts(D.RUNS)
+    rounds = [n for n in ROUNDS if all((kind.folder() / "renders" / f"{j}.png").is_file() for j in kind.ids(s, n)) and fits(kind, subject, n)]
+    if not rounds:
+        return 0, "no drawn round passes the size gate"
+    faults = []
+    for n in rounds:
+        found = ((said.get((subject, n)) or {}).get("regen") or {}).get("request", {}).get("edits", [])
+        faults.append(f"r{n}: " + ("; ".join(f"{e['finding']}: {e['change']}" for e in found) or "refused by the size gate, not reviewed"))
+    sp = D.SPECIES.get(s.get("species"), {})
+    canon = D.REPO / "design/RimStarWars/canon_references" / sp["canon"] / sp["ref"] if sp.get("ref") else None
+    what = {"heads": f"The set is the head of a {s.get('species')}.", "weapons": f"The picture is a weapon: {s.get('label')}.",
+            "worn": f"The set is a piece of worn clothing or armour, empty, as the game lays it over a pawn: {s.get('label')}."}[kind.name]
+    desc = {"heads": lambda: sp.get("text"), "weapons": lambda: C.text_for(s["key"]), "worn": lambda: s["desc"]}[kind.name]()
+    ask = RULING_ASK.format(what=what, desc=desc, faults="\n".join(faults),
+                            canon=" The second image is the canon reference." if canon else "")
+    sheet = ruling_sheet(kind, s, rounds, kind.folder() / "rulings" / f"{subject}.png")
+    r = subprocess.run([sys.executable, str(D.REPO / "src/RimMandrake/Utils/gpt_consult.py"), ask, "--kind", "art", "-i", str(sheet),
+                        *(["-i", str(canon)] if canon else [])], capture_output=True, text=True, timeout=3600)     # hang guard
+    if r.returncode:
+        return None, f"rc {r.returncode}: {(r.stderr or r.stdout).strip()[-300:]}"
+    return pick_of(r.stdout, rounds), r.stdout.strip()[-1500:]
+
+
+def cmd_rule(a) -> int:
+    bad = 0
+    for kind in KINDS:
+        known = {kind.subject(s): s for s in kind.sets()}
+        todo = [x for x in ready(kind)[2] if not a.subjects or x in a.subjects]
+        ruled = {p.stem for p in RULINGS.glob("*.json") if json.loads(p.read_text())["pick"] == "keep"}
+        todo = [x for x in todo if x not in ruled]
+        with ThreadPoolExecutor(a.at_once) as pool:
+            answers = list(pool.map(lambda x: rule_one(kind, known[x], x), todo))
+        for subject, (pick, answer) in zip(todo, answers):
+            if pick is None:
+                print(subject, "NO RULING:", answer[-300:])
+                bad += 1
+                continue
+            s = known[subject]
+            RULINGS.mkdir(parents=True, exist_ok=True)
+            rf = RULINGS / f"{subject}.json"
+            rf.write_text(json.dumps(dict(subject=subject, pick=f"r{pick}" if pick else "keep", ruling=answer,
+                                          judge="gpt_consult.py --kind art"), indent=1) + "\n")
+            print(subject, "ruled", f"r{pick}" if pick else "keep the old picture")
+            if not pick:
+                continue
+            if not fits(kind, subject, pick):
+                print(subject, "NOT INSTALLED: the size gate refuses the ruled round")
+                bad += 1
+                continue
+            sp = json.loads((kind.folder() / "specs" / f"{subject}.spec.json").read_text())
+            if kind.name == "heads":
+                rc, out = _run_tool(kind, "install", "--ruled", f"{subject}={D.job_base(s, pick)}", "--ruling",
+                                    rf.relative_to(D.REPO).as_posix())
+                print("  " + out.strip()[-300:])
+                bad += rc != 0
+            else:
+                vf = D.DELEGATED / dt.date.today().isoformat() / f"{subject}__ruled_r{pick}.json"
+                vf.parent.mkdir(parents=True, exist_ok=True)
+                vf.write_text(json.dumps(dict(subject=subject, decision=D.RULED_DECISION, artpipe_job=sp["artpipe_job"],
+                                              ruling=rf.relative_to(D.REPO).as_posix(), pictures=sp["pictures"]), indent=1) + "\n")
+                bad += not W.install_set(subject, s, sp, vf, {"worn": W, "weapons": C}[kind.name].install_plan, False)
+        if kind.name == "heads" and todo:
+            print("  " + tool(kind, "wire").strip().replace("\n", "\n  "))
     return 1 if bad else 0
 
 
@@ -229,6 +369,10 @@ def main(argv=None) -> int:
     p.add_argument("--sets", type=int, default=48)
     p.add_argument("--at-once", type=int, default=4)
     p.set_defaults(fn=cmd_run)
+    r = sub.add_parser("rule")
+    r.add_argument("subjects", nargs="*")
+    r.add_argument("--at-once", type=int, default=4)
+    r.set_defaults(fn=cmd_rule)
     a = ap.parse_args(argv)
     return a.fn(a)
 
