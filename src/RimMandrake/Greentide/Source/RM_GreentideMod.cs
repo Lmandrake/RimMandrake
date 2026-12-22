@@ -207,7 +207,8 @@ namespace RimMandrake.Greentide
         {
             var d = new Dictionary<string, object>();
             foreach (FieldInfo f in typeof(RM_GreentideSettings).GetFields(BindingFlags.Public | BindingFlags.Static))
-                if (f.FieldType == typeof(bool) || f.FieldType == typeof(float) || f.FieldType == typeof(int) || f.FieldType == typeof(string))
+                if (!f.IsLiteral && !f.IsInitOnly &&
+                    (f.FieldType == typeof(bool) || f.FieldType == typeof(float) || f.FieldType == typeof(int) || f.FieldType == typeof(string)))
                     d[f.Name] = f.GetValue(null);
             return d;
         }
@@ -217,7 +218,7 @@ namespace RimMandrake.Greentide
             foreach (string n in names)
             {
                 FieldInfo f = typeof(RM_GreentideSettings).GetField(n, BindingFlags.Public | BindingFlags.Static);
-                if (f != null && shippedDefaults.TryGetValue(n, out object v)) f.SetValue(null, v);
+                if (f != null && !f.IsLiteral && !f.IsInitOnly && shippedDefaults.TryGetValue(n, out object v)) f.SetValue(null, v);
             }
             biomeListBuffer = null;   // re-read from the (reset) field at the next draw
         }

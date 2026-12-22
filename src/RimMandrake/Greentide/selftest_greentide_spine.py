@@ -77,6 +77,23 @@ def main():
         got = v.spine_findings(biome_root=r2, defs=defs)
         check("break spine: dropping the %s is named" % tag, any(must in g for g in got), got)
 
+    # ---- settings ResetAllFields / SnapshotDefaults
+    mod_src = open(os.path.join(HERE, "Source", "RM_GreentideMod.cs"), encoding="utf-8").read()
+    got_reset = v.reset_defaults_findings(mod_src)
+    check("shipped SnapshotDefaults/ResetFields: clean", got_reset == [], got_reset)
+    for tag, old, new, must in (
+        ("SnapshotDefaults drops !f.IsLiteral", "!f.IsLiteral && !f.IsInitOnly &&", "!f.IsInitOnly &&", "StenchGrenadeBaseRadius"),
+        ("SnapshotDefaults drops !f.IsInitOnly", "!f.IsLiteral && !f.IsInitOnly &&", "!f.IsLiteral &&", "readonly probe"),
+        ("ResetFields drops !f.IsLiteral guard", "if (f != null && !f.IsLiteral && !f.IsInitOnly && shippedDefaults", "if (f != null && shippedDefaults", "ResetFields()"),
+    ):
+        broken = mod_src.replace(old, new, 1)
+        got = v.reset_defaults_findings(broken) if broken != mod_src else ["pattern not found"]
+        check("break reset: %-38s -> %s" % (tag, must), broken != mod_src and any(must in g for g in got), got)
+
+    # ---- offline static_checks()
+    sc = v.static_checks()
+    check("shipped static_checks(): clean", sc == [], sc)
+
     # ---- the chains through their own Suite
     try:
         import runner

@@ -489,11 +489,16 @@ namespace RimMandrake.Greentide.SelfTest
             Check(RM_RulesKernel.FrenzyDose(true, -0.2f, 2f, out applied) && applied == -0.2f, "a negative (healing) severity must not be scaled");
             Check(RM_RulesKernel.FrenzyDose(true, 0f, 2f, out applied) && applied == 0f, "zero severity scaled");
             // stellock
-            bool fel = RM_RulesKernel.Felled(r.Next(2) == 0, r.Next(2) == 0);
+            bool kf = r.Next(2) == 0, vf = r.Next(2) == 0;
+            bool fel = RM_RulesKernel.Felled(kf, vf);
+            Check(fel == (kf || vf), $"felled({kf},{vf}) = {fel}");
             float ch = new[] { 0f, 0.3f, 1f }[r.Next(3)], roll = (float)r.NextDouble();
             bool drop = RM_RulesKernel.DropsBranch(true, true, true, true, ch, roll);
             Check(drop == (ch >= 1f || (ch > 0f && roll < ch)), "branch chance");
-            Check(!RM_RulesKernel.DropsBranch(true, true, false, true, 1f, 0f) && !RM_RulesKernel.DropsBranch(true, true, true, false, 1f, 0f) && !RM_RulesKernel.DropsBranch(false, true, true, true, 1f, 0f), "branch gates");
+            Check(!RM_RulesKernel.DropsBranch(true, true, false, true, 1f, 0f)
+                && !RM_RulesKernel.DropsBranch(true, false, true, true, 1f, 0f)
+                && !RM_RulesKernel.DropsBranch(true, true, true, false, 1f, 0f)
+                && !RM_RulesKernel.DropsBranch(false, true, true, true, 1f, 0f), "branch gates");
             if (drop) Drops++;
             Check(RM_RulesKernel.StellockTicks(1f) == 2500 && RM_RulesKernel.StellockTicks(0f) == 0 && RM_RulesKernel.StellockTicks(0.0001f) == 0, "stellock duration");
             // zrrik bloodlust: the gate, then the heal spend against a slow reference
@@ -518,10 +523,11 @@ namespace RimMandrake.Greentide.SelfTest
                 sumSev += Math.Max(0f, sev[i]); sumHeal += heal[i];
             }
             Check(Near(sumHeal, Math.Min(budget, sumSev), 1e-3), $"spent {sumHeal}, expected min(budget {budget}, wounds {sumSev})");
-            // worst first: a wound got anything only if every strictly worse wound was healed in full
+            // worst first (ties: lower index first): a wound got anything only if every higher-priority wound was healed in full
             for (int i = 0; i < nw; i++)
                 for (int j = 0; j < nw; j++)
-                    if (sev[j] > sev[i] && heal[i] > 0f) Check(Near(heal[j], sev[j], 1e-5), $"wound {i} ({sev[i]}) fed before worse wound {j} ({sev[j]})");
+                    if ((sev[j] > sev[i] || (sev[j] == sev[i] && j < i)) && heal[i] > 0f)
+                        Check(Near(heal[j], sev[j], 1e-5), $"wound {i} ({sev[i]}) fed before higher-priority wound {j} ({sev[j]})");
             if (sumHeal > 0f) Feeds++;
             if (sumHeal > 0f && sumHeal < sumSev - 1e-3f) PartialFeeds++;
             Check(RM_RulesKernel.BloodlustHeals(10f, 0.5f, 0f, null).Length == 0, "null wounds");

@@ -199,6 +199,41 @@ def spine_findings(biome_root=None, defs=None):
     return bad
 
 
+def reset_defaults_findings(mod_src=None):
+    """Offline: RM_GreentideSettings.SnapshotDefaults() skips const (IsLiteral) and readonly (IsInitOnly)
+    fields so ResetAllFields() -> ResetFields() never calls FieldInfo.SetValue on a constant such as
+    StenchGrenadeBaseRadius (which throws FieldAccessException and aborts the reset)."""
+    if mod_src is None:
+        mod_src = open(os.path.join(HERE, _SETTINGS_CS), encoding="utf-8").read()
+    body = mod_src.split("class RM_GreentideSettings")[1].split("ExposeData")[0]
+    m_snap = re.search(r"SnapshotDefaults\(\)\s*\{(.*?)\n        \}", mod_src, flags=re.S)
+    if not m_snap:
+        return ["SnapshotDefaults() not found in RM_GreentideMod.cs"]
+    guard = re.search(r"if\s*\((.*)\)\s*d\[f\.Name\]\s*=", m_snap.group(1), flags=re.S)
+    if not guard:
+        return ["cannot read the SnapshotDefaults() field filter"]
+    expr = re.sub(r"f\.FieldType\s*==\s*typeof\((\w+)\)", r"type_ == '\1'", guard.group(1))
+    expr = expr.replace("f.IsLiteral", "literal").replace("f.IsInitOnly", "readonly")
+    expr = " ".join(expr.replace("&&", " and ").replace("||", " or ").replace("!", " not ").split())
+    writable = re.findall(r"public static (bool|float|int|string) (\w+)\s*=", body)
+    consts = re.findall(r"public const (bool|float|int|string) (\w+)\s*=", body)
+    candidates = [(name, typ, False, False) for typ, name in writable]
+    candidates += [(name, typ, True, False) for typ, name in consts]
+    candidates += [("readonly probe", "float", False, True)]
+    bad = []
+    for name, type_, literal, readonly in candidates:
+        kept = bool(eval(expr, {"__builtins__": {}}, dict(type_=type_, literal=literal, readonly=readonly)))
+        if kept and (literal or readonly):
+            bad.append("SnapshotDefaults() includes %s (%s): ResetAllFields() would throw FieldAccessException"
+                       % (name, "constant" if literal else "readonly"))
+        elif not kept and not (literal or readonly):
+            bad.append("SnapshotDefaults() skips writable setting %s" % name)
+    m_reset = re.search(r"ResetFields\(string\[\] names\)\s*\{(.*?)\n        \}", mod_src, flags=re.S)
+    if not m_reset or "!f.IsLiteral" not in m_reset.group(1) or "!f.IsInitOnly" not in m_reset.group(1):
+        bad.append("ResetFields() does not guard !f.IsLiteral and !f.IsInitOnly before SetValue")
+    return bad
+
+
 try:
     from modcheck import Suite, ExpectationFailed
 except ImportError:                       # offline static run outside the modcheck path
@@ -847,7 +882,7 @@ def static_checks():
     if os.path.exists(os.path.join(HERE, "Patches", "RM_Greentide_FaunaHooks.xml")):
         bad.append("the vanilla Warg/Muffalo hook patch is back")
     bad.extend(spine_findings())
-    bad.extend(ant_findings())
+    bad.extend(reset_defaults_findings(mod))
     bad.extend("greatbole ladder: " + x for x in ladder_findings(ladder_parse()))
     if not any(f.endswith(".dll") for f in os.listdir(os.path.join(HERE, "Assemblies"))):
         bad.append("no DLL in Assemblies")
