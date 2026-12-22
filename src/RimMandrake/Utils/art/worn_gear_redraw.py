@@ -41,6 +41,8 @@ SOLID_MIN = 0.80        # a front view below it shows the wearer through the gar
 HARNESS = ("Accessories/bandolier", "Accessories/suspenders", "RebelPilot", "Immortalus_SithLords/Sion")
 CHROMA_COLOUR = 0.06    # a donor picture above it is painted in colour and drawn untinted
 CANVAS = 512
+SLIVER = 0.07           # head bare beside headgear in a gap thinner than this part of the canvas is a fit fault, wider a face opening
+GROW = 0.16             # the most that headgear is scaled up to cover it
 EDGE = 5                # px wider on each side than the shipped outline, so no sliver of the wearer shows past a soft edge
 KINK, BEND = 0.08, 0.14  # parts of an outline's height: a shorter bump is no body shape; the line is smoothed over this much
 STRETCH = 1.25          # no row is stretched, or squeezed, more than this times the usual row
@@ -379,6 +381,70 @@ def fit_picture(src, donor, solid: bool, head: bool, level: bool = False, body=N
     return out
 
 
+def _beyond(mask):
+    """The pixels outside a picture's outline, row by row: an opening inside the outline is not outside."""
+    import numpy as np
+    return ~(np.maximum.accumulate(mask, 1) & np.maximum.accumulate(mask[:, ::-1], 1)[:, ::-1])
+
+
+def head_to_cover(ours, need):
+    """The pixels of the head (`need`: head that the shipped picture covers) that ours must cover: what it covers already,
+    and the slivers beside its edge: runs of rows where the gap stays thinner than SLIVER. A run that gets wider is a face
+    opening, drawn on purpose."""
+    import numpy as np
+    out = need & ~_beyond(ours)
+    most, rows = round(SLIVER * len(ours)), np.flatnonzero(ours.any(1))
+    if not len(rows):
+        return out
+    above = np.flatnonzero(need[:rows[0]].any(1))
+    if len(above) and rows[0] - above[0] <= most // 2:
+        out[:rows[0]] |= need[:rows[0]]
+    for flip in (False, True):          # the left side, then the right one
+        o, h, res = (m[:, ::-1] if flip else m for m in (ours, need, out))
+        both = o.any(1) & h.any(1)
+        gap = np.where(both, o.argmax(1) - h.argmax(1), 0)
+        edges = np.flatnonzero(np.diff(np.pad(gap > 0, 1).astype(np.int8))).reshape(-1, 2)
+        for a, b in edges:
+            if gap[a:b].max() <= most:
+                for y in range(a, b):
+                    res[y, :o[y].argmax()] |= h[y, :o[y].argmax()]
+    return out
+
+
+def onto_head(ims: dict, donors: dict, heads: dict) -> dict:
+    """{facing: picture} with every picture scaled up (at most GROW) and moved just enough to cover the slivers of the
+    head that show beside it. The height and the up-down move are the same on every facing, so the set stays one size.
+    donors: the shipped pictures; heads: the bare head's alpha."""
+    import itertools
+    import numpy as np
+    from PIL import Image
+    n, i = 128, np.arange(128)
+    mid = (n - 1) / 2
+
+    def small(m):
+        return np.asarray(Image.fromarray((m * 255).astype("uint8")).resize((n, n), Image.BOX)) > 127
+
+    def moved(m, sx, sy, dx, dy):
+        x, y = (np.rint((i - d - mid) / k + mid).astype(int) for d, k in ((dx, sx), (dy, sy)))
+        ok = ((x >= 0) & (x < n))[None] & ((y >= 0) & (y < n))[:, None]
+        return m[np.clip(y, 0, n - 1)][:, np.clip(x, 0, n - 1)] & ok
+    mask = {f: small(im[..., 3] > 0.5) for f, im in ims.items()}
+    need = {f: head_to_cover(mask[f], small((donors[f][..., 3] > 0.12) & (heads[f] > 0.5))) for f in ims}
+    steps, moves = [1 + GROW * k / 4 for k in range(5)], (-4, -2, 0, 2, 4)
+    best = None
+    for sy, dy in itertools.product(steps, moves):
+        pick = {f: min(((need[f] & _beyond(moved(mask[f], sx, sy, dx, dy))).sum() + 60 * (sx + sy - 2) + abs(dx) + abs(dy), sx, dx)
+                       for sx in steps for dx in moves) for f in ims}
+        total = sum(p[0] for p in pick.values())
+        if best is None or total < best[0]:
+            best = total, {f: (sx, sy, dx, dy) for f, (_, sx, dx) in pick.items()}
+    out = {}
+    for f, im in ims.items():
+        sx, sy, dx, dy = best[1][f]
+        out[f] = im if (sx, sy, dx, dy) == (1, 1, 0, 0) else _placed(im, ((dx / n * 1.5, -dy / n * 1.5), (sx, sy)))
+    return out
+
+
 def coverage(out, donor) -> float:
     """The part of the shipped picture's opaque area that the redraw also covers."""
     d = donor[..., 3] > 0.5
@@ -501,11 +567,16 @@ def fit_slot(s: dict, rnd: int) -> dict:
     src = {f: without_crumbs(_rgba(p)) for f, p in raw.items()}
     solid = s["kind"] == "body" and not any(h in s["worn"] for h in HARNESS)
     closed = solid and not is_open(s)
-    res, cover = {}, {}
+    res, cover, done, donors = {}, {}, {}, {}
     for (b, f), p in pictures(s).items():
-        donor = squared(_rgba(outline_of(p)))
+        donor = donors[(b, f)] = squared(_rgba(outline_of(p)))
         body = vanilla(f"Bodies/Naked_{b}_{f}.png", donor.shape[0])[..., 3] if closed and b else None
-        im = fit_picture(src[f], donor, solid, on_head(s), f != "east", body)
+        done[(b, f)] = fit_picture(src[f], donor, solid, on_head(s), f != "east", body)
+    if on_head(s):
+        done = {("", f): im for f, im in onto_head({f: im for (_, f), im in done.items()}, {f: x for (_, f), x in donors.items()}, {
+            f: vanilla(f"Heads/Male/Male_Average_Normal_{f}.png", x.shape[0])[..., 3] for (_, f), x in donors.items()}).items()}
+    for (b, f), im in done.items():
+        donor = donors[(b, f)]
         cover[f"{b}{'_' if b else ''}{f}"] = round(coverage(im, donor), 3)
         q = out / f"{b}{'_' if b else ''}{f}.png"
         Image.fromarray((im * 255 + 0.5).astype(np.uint8)).save(q)
@@ -563,16 +634,21 @@ def pack_place(s: dict, facing: str, body: str = "Male") -> tuple:
 
 
 def _placed(im, place: tuple):
-    """A pack's picture where the game draws it: scaled about the body's middle, then moved."""
+    """A picture scaled about the canvas's middle and then moved: ((x, up) in cells, (width, height))."""
     import numpy as np
     from PIL import Image
     (x, up), (w, h) = place
     n = im.shape[0]
     size = round(n * w), round(n * h)
-    small = np.stack([np.asarray(Image.fromarray(im[..., c]).resize(size, Image.LANCZOS)) for c in range(4)], -1)
+    pre = im.copy()
+    pre[..., :3] *= pre[..., 3:]        # so that no colour bleeds in from the empty background
+    new = np.stack([np.asarray(Image.fromarray(pre[..., c]).resize(size, Image.LANCZOS)) for c in range(4)], -1).clip(0, 1)
+    new[..., :3] = np.where(new[..., 3:] > 1e-3, new[..., :3] / np.maximum(new[..., 3:], 1e-3), 0).clip(0, 1)
     out = np.zeros_like(im)
     top, left = (n - size[1]) // 2, (n - size[0]) // 2
-    out[top:top + size[1], left:left + size[0]] = np.clip(small, 0, 1)
+    a, b = max(top, 0), max(left, 0)
+    part = new[a - top:a - top + n, b - left:b - left + n]
+    out[a:a + part.shape[0], b:b + part.shape[1]] = part
     return _shift(out, round(x / 1.5 * n), -round(up / 1.5 * n))
 
 

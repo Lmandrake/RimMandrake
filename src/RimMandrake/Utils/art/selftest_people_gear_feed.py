@@ -276,6 +276,23 @@ def main() -> int:
         x["slot"].startswith("pack_") and "headgear" not in W.prompt_for(x) and "no straps" in W.prompt_for(x)
         and W.module_of(x) == "partial" for x in packs), [(x["slot"], W.module_of(x)) for x in packs])
 
+    # headgear covers the wearer's head to its edge: slivers of forehead and skull showed beside hats and helmets
+    yy, xx = np.mgrid[0:W.CANVAS, 0:W.CANVAS]
+
+    def oval(w, h, cx=256):
+        a = np.zeros((W.CANVAS, W.CANVAS, 4), np.float32)
+        a[((xx - cx) / w) ** 2 + ((yy - 256) / h) ** 2 <= 1] = 1
+        return a
+    skull, donor = oval(100, 100)[..., 3], oval(110, 110)
+    bare = lambda im: int(((skull > 0.5) & (im[..., 3] < 0.5)).sum())
+    fitted = W.onto_head({"south": oval(90, 104), "east": oval(96, 104, 246)}, {f: donor for f in D.FACINGS}, {f: skull for f in D.FACINGS})
+    check("a helmet a little too narrow or too far back is made to cover the head", bare(oval(90, 104)) > 2000 and all(bare(x) < 120 for x in fitted.values()), {f: bare(x) for f, x in fitted.items()})
+    snug = {"south": oval(108, 108)}
+    check("headgear that covers the head stays as it is", (W.onto_head(snug, {"south": donor}, {"south": skull})["south"] == snug["south"]).all())
+    openface = oval(110, 110)
+    openface[:, 250:] = 0
+    check("an open face is no sliver: a hood is not pushed over it", (W.onto_head({"east": openface}, {"east": donor}, {"east": skull})["east"] == openface).all())
+
     # the game moves a pack back and scales it (wornGraphicData); a preview without that shows a good pack inside the chest
     named = {x["slot"]: x for x in packs}
     check("a pack's place comes from its def, inherited or its own",
