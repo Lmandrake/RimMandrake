@@ -31,8 +31,12 @@ import worn_gear_redraw as W  # noqa: E402
 
 ROUNDS = (1, 2, 3)
 PER_RUN = 4             # sets of one judge process: a stopped run loses at most the one it was on
+VERDICTS = ("ACCEPT", "REGEN", "ESCALATE")
 LEVEL_FIX = ("Every view shows the same whole head at the same size, its skull equally tall in the front, side and back view, "
              "centred, with clear empty canvas on every side.")
+GARMENT_FIX = ("Draw one full, continuous empty garment from shoulders to hips with solid fabric covering the whole torso "
+               "silhouette, no gaps or missing sections, centred with clear empty canvas around it.")
+REFUSAL_FIX = {"heads": LEVEL_FIX, "worn": GARMENT_FIX}
 
 
 class Kind:
@@ -60,27 +64,34 @@ def verdicts(runs: Path) -> dict:
         if not p.parent.name.startswith(("sphead_", "wgear_", "weap_")):
             continue
         for line in p.read_text().splitlines():
+            if not line.strip():
+                continue
             r = json.loads(line)
+            if r.get("decision") not in VERDICTS:
+                continue
             m = re.match(r"r(\d+)", r.get("candidate") or "")
             if m and ((k := (r["subject"], int(m.group(1)))) not in out or out[k]["at"] <= r["at"]):
                 out[k] = dict(r, run=p.parent.name)
     return out
 
 
-def plan(subjects: dict, said: dict, drawn: set, filed: set) -> tuple[list, list, list, list]:
+def plan(subjects: dict, said: dict, drawn: set, filed: set, refused: set = frozenset()) -> tuple[list, list, list, list]:
     """(to judge [(subject, round)], to refile [(subject, next round, run)], escalated [subject], accepted by an earlier run
     and still not installed [(subject, run)]).
     subjects {subject: {round: [job ids]}}; drawn = job ids whose picture is here; filed = job ids the queue knows."""
     judge, refile, stuck, waiting = [], [], [], []
     for subj, ids in subjects.items():
-        done = {n: said[(subj, n)] for n in ids if (subj, n) in said}
+        done = {n: said[(subj, n)] for n in ids if (subj, n) in said and said[(subj, n)].get("decision") in VERDICTS}
         if yes := [r for r in done.values() if r["decision"] == "ACCEPT"]:
             waiting.append((subj, yes[-1]["run"]))
             continue
         n = max((n for n, i in ids.items() if all(j in drawn for j in i)), default=0)
         last = max(done, default=0)
-        if n > last:
+        newer_filed = any(j in filed for k in ids if k > n for j in ids[k])
+        if n > last and (subj, n) not in refused and not newer_filed:
             judge.append((subj, n))
+        elif n > last and (subj, n) in refused and n + 1 not in ids:
+            stuck.append(subj)
         elif last and done[last]["decision"] == "ESCALATE":
             stuck.append(subj)
         elif last and done[last]["decision"] == "REGEN" and last + 1 in ids and not any(j in filed for j in ids[last + 1]):
@@ -99,15 +110,21 @@ def ready(kind: Kind) -> tuple[list, list, list, list]:
         if any(states[j] == "done" and j not in here for r in subjects.values() for j in r[n]):
             tool(kind, "fetch", "--round", n)
     here = {p.stem for p in (kind.folder() / "renders").glob("*.png")}
-    return plan(subjects, verdicts(D.RUNS), here, {j for j, st in states.items() if st != "absent"})
+    refused = {(m.group(1), int(m.group(2))) for p in (kind.folder() / "specs").glob("*.refused")
+               if (m := re.fullmatch(r"(.+)\.r(\d+)", p.stem))}
+    return plan(subjects, verdicts(D.RUNS), here, {j for j, st in states.items() if st != "absent"}, refused)
 
 
-def tool(kind: Kind, *args) -> str:
+def _run_tool(kind: Kind, *args) -> tuple[int, str]:
     r = subprocess.run([sys.executable, str(kind.tool), *map(str, args)], capture_output=True, text=True,
                        timeout=6 * 3600)        # hang guard: the longest call judges four sets, 1-3 min each
     if r.returncode not in (0, 1):
         print(f"  {kind.name} {args[0]} rc {r.returncode}: {(r.stderr or r.stdout).strip()[-300:]}")
-    return r.stdout + r.stderr
+    return r.returncode, r.stdout + r.stderr
+
+
+def tool(kind: Kind, *args) -> str:
+    return _run_tool(kind, *args)[1]
 
 
 def spec(kind: Kind, todo: list) -> tuple[list, list]:
@@ -119,6 +136,8 @@ def spec(kind: Kind, todo: list) -> tuple[list, list]:
         for s in mine:
             p = kind.folder() / "specs" / f"{s}.spec.json"
             fresh = p.is_file() and json.loads(p.read_text())["candidate"] == f"r{n}"
+            if fresh:
+                (kind.folder() / "specs" / f"{s}.r{n}.refused").unlink(missing_ok=True)
             (good if fresh else refused).append((s, n))
     return good, refused
 
@@ -127,11 +146,17 @@ def install(kind: Kind, runs: list) -> int:
     """Install the ACCEPTs of the runs; the number of pictures that did not go in (each is printed)."""
     bad = 0
     for run in runs:
-        out = tool(kind, "install", *(("--run-id", run) if kind.name == "heads" else (run,)))
+        rc, out = _run_tool(kind, "install", *(("--run-id", run) if kind.name == "heads" else (run,)))
+        found = 0
         for line in out.splitlines():
             if "NOT INSTALLED" in line or re.search(r"\brc [1-9]", line):
                 print("  " + line[:300])
-                bad += 1
+                found += 1
+        if rc != 0 and not found:
+            tail = out.strip().splitlines()
+            print(f"  {kind.name} install {run} rc {rc}: {tail[-1][:300] if tail else ''}")
+            found = 1
+        bad += found
     return bad
 
 
@@ -155,7 +180,11 @@ def cmd_run(a) -> int:
             tool(kind, "file", "--round", n, "--from-run", run, *[kind.arg(s) for s, k, u in refile if (k, u) == (n, run)])
         for s, n in refused:
             if n + 1 in ROUNDS:
-                tool(kind, "file", "--round", n + 1, "--fix", LEVEL_FIX, kind.arg(s))
+                fix = REFUSAL_FIX.get(kind.name)
+                tool(kind, "file", "--round", n + 1, *(("--fix", fix) if fix else ()), kind.arg(s))
+            else:
+                (kind.folder() / "specs").mkdir(parents=True, exist_ok=True)
+                (kind.folder() / "specs" / f"{s}.r{n}.refused").write_text("")
         if kind.name == "heads" and (waiting or any(r.get("decision") == "ACCEPT" for r in got.values())):
             print("  " + tool(kind, "wire").strip().replace("\n", "\n  "))
         tally = {}

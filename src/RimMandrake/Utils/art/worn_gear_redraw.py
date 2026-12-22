@@ -536,6 +536,7 @@ def cmd_spec(a) -> int:
         sp = spec_for(s, a.round)
         cover = json.loads((data() / "fit" / s["slot"] / f"v{a.round}" / "coverage.json").read_text())
         if min(cover.values()) < COVER_MIN and module_of(s) == "garment":
+            (out / f"{sp['subject']}.spec.json").unlink(missing_ok=True)
             print(s["slot"], "NOT SENT: covers", min(cover.values()), "of the shipped outline; refile it")
             continue
         (out / f"{sp['subject']}.spec.json").write_text(json.dumps(sp, indent=1))

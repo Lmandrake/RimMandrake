@@ -3,6 +3,9 @@
 rows, and the fit of one drawing to a body outline. Offline, no queue, no model. Exit 0 all pass, 1 a failure."""
 from __future__ import annotations
 
+import argparse
+import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -82,6 +85,52 @@ def main() -> int:
           got[:3] == ([("a", 1), ("e", 2)], [("b", 2, "run1")], ["f"]), got)
     check("rounds: a set that an earlier run accepted and nobody installed is installed", got[3] == [("d", "run1")], got)
 
+    # rounds: HOLD_ERROR never strands a set; refused rounds do not re-enter judge; worn refusal never sends a head fix;
+    # non-zero install exit codes are caught even without 'NOT INSTALLED' in stdout
+    with tempfile.TemporaryDirectory() as td:
+        runs = Path(td) / "runs"
+        (runs / "weap_r1").mkdir(parents=True)
+        (runs / "weap_r1" / "decisions.jsonl").write_text("\n".join([
+            json.dumps(dict(subject="weap_a", candidate="r1", decision="HOLD_ERROR", at="2026-12-20T00:00:00+00:00")),
+            json.dumps(dict(subject="weap_b", candidate="r1", decision="REGEN", at="2026-12-20T00:00:00+00:00")),
+        ]) + "\n")
+        v = R.verdicts(runs)
+        check("rounds: HOLD_ERROR does not mark a round decided in verdicts()",
+              ("weap_a", 1) not in v and ("weap_b", 1) in v, v)
+        hold_ids = {"weap_a": {n: [f"weap_a_v{n}"] for n in (1, 2, 3)}}
+        check("rounds: a set whose last run ended HOLD_ERROR is re-queued to judge",
+              R.plan(hold_ids, v, {"weap_a_v1"}, {"weap_a_v1"})[0] == [("weap_a", 1)],
+              R.plan(hold_ids, v, {"weap_a_v1"}, {"weap_a_v1"}))
+        ref_ids = {x: {n: [f"{x}_v{n}"] for n in (1, 2, 3)} for x in ("h", "z")}
+        got_ref = R.plan(ref_ids, {}, {"h_v1", "z_v3"}, {"h_v1", "h_v2", "z_v3"}, refused={("z", 3)})
+        check("rounds: a set with a newer round filed is not re-judged, and a round-3 refusal escalates",
+              got_ref[0] == [] and got_ref[2] == ["z"], got_ref)
+        worn_dir = Path(td) / "worn_data"
+        (worn_dir / "specs").mkdir(parents=True)
+        worn_kind = R.Kind("worn", "worn_gear_redraw.py", lambda: [], lambda s: s, lambda s, n: [], lambda: worn_dir)
+        filed_calls = []
+        def fake_subproc(argv, **_kw):
+            filed_calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, "", "")
+        with (patch.object(R, "KINDS", (worn_kind,)),
+              patch.object(R, "ready", lambda k: ([("wgear_cloak", 1), ("wgear_vest", 3)], [], [], [])),
+              patch.object(R, "spec", lambda k, todo: ([], list(todo))),
+              patch.object(R, "verdicts", lambda _runs: {}),
+              patch.object(R.subprocess, "run", side_effect=fake_subproc)):
+            R.cmd_run(argparse.Namespace(sets=4, at_once=1))
+        file_cmd = next((c for c in filed_calls if "file" in c), [])
+        fix_text = file_cmd[file_cmd.index("--fix") + 1] if "--fix" in file_cmd else ""
+        check("rounds: a refused worn garment is refiled with a garment fix, never a head/skull fix",
+              bool(fix_text) and "head" not in fix_text.lower() and "skull" not in fix_text.lower()
+              and "garment" in fix_text.lower(), (file_cmd, fix_text))
+        check("rounds: a round-3 spec refusal is marked so later runs escalate instead of looping",
+              (worn_dir / "specs" / "wgear_vest.r3.refused").is_file(), list((worn_dir / "specs").iterdir()))
+        fail_out = "wgear_cloak 0 of 15 pictures installed\n0 set(s) installed, 1 not\n"
+        with patch.object(R.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, fail_out, "")):
+            bad_n = R.install(worn_kind, ["wgear_run1"])
+        check("rounds: install counts a non-zero exit code even without 'NOT INSTALLED' in stdout",
+              bad_n >= 1, bad_n)
+
     # a weapon: scaled into the shipped box at the shipped angle
     def bar(n, deg, length, width):
         y, x = np.mgrid[0:n, 0:n] - n / 2
@@ -138,6 +187,35 @@ def main() -> int:
             check("a picture changed after its verdict is refused", False)
         except ValueError:
             check("a picture changed after its verdict is refused", True)
+
+    # worn_gear_redraw spec: a coverage-gate NOT SENT removes any stale prior-round spec so judge cannot submit it
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "specs").mkdir()
+        (root / "renders").mkdir()
+        s = next(x for x in gear if x["kind"] == "body")
+        stale = root / "specs" / f"wgear_{s['slot']}.spec.json"
+        stale.write_text(json.dumps(dict(subject=f"wgear_{s['slot']}", candidate="r1")))
+        for f in D.FACINGS:
+            (root / "renders" / f"{W.job_base(s, 2)}_{f}.png").write_bytes(b"r2")
+
+        def fake_fit(slot, rnd):
+            out = root / "fit" / slot["slot"] / f"v{rnd}"
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "coverage.json").write_text(json.dumps({"Male_south": 0.5}))
+            return {}
+
+        with (patch.object(W, "data", return_value=root),
+              patch.object(W, "by_name", lambda names: [s]),
+              patch.object(W, "fit_slot", fake_fit),
+              patch.object(W, "spec_for", lambda slot, rnd: dict(subject=f"wgear_{slot['slot']}", candidate=f"r{rnd}")),
+              patch.object(W, "module_of", lambda slot: "garment")):
+            W.main(["spec", "--round", "2", s["slot"]])
+            with patch.object(W.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")) as runner:
+                judge_rc = W.main(["judge", "--run-id", "wgear_r2", s["slot"]])
+        check("worn_gear spec NOT SENT removes any stale prior-round spec before judge",
+              not stale.exists() and judge_rc == 2 and not runner.called,
+              (stale.exists(), judge_rc, runner.call_count))
     print(f"selftest_people_gear_feed: {len(FAILS)} failed")
     return 1 if FAILS else 0
 

@@ -209,7 +209,7 @@ def main() -> int:
         tone = {f: Image.open(td / f"g_{f}.png").getpixel((256, 256))[0] for f in D.FACINGS}
         check("the lit skin of a set reaches the vanilla near-white, its views keep their ratio",
               abs(tone["south"] - D.SKIN_WHITE) <= 2 and abs(tone["north"] / tone["south"] - 0.9) < 0.02
-              or abs(tone["east"] / tone["south"] - 0.95) < 0.02 and tone["south"] >= D.SKIN_WHITE - 2, (gain, tone))
+              and abs(tone["east"] / tone["south"] - 0.95) < 0.02, (gain, tone))
         check("haze below the visible alpha is cleared", Image.open(td / "g_south.png").getpixel((3, 3))[3] == 0)
 
     # --- pick_renders: a head never mixes rounds (its facings derive from one east master); an attachment may
