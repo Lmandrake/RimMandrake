@@ -17,6 +17,9 @@ read the live load went red only when the machine was busy (census.md table 5 of
 design/specs/2026-11-29-one-control-store/); under the flag it is red at its first run. Item
 RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR; test selftest_live_read_guard.py.
 
+A hand run (`python3 -c`, stdin, `-m unittest`) that has imported a selftest_* module is a test too. On 2026-12-22
+08:23Z a `-c` run of selftest_artpipe_signin's test functions wrote its fixture plan over the live account plan.
+
 A fourth mark: RM_CONTROL_MODS naming mods. Only a test sets it (control.known_mods: "names them for a test"), and
 selftest_maturation_idle_clock.py sets it at import (Alpha,Beta,Gamma). A process that holds it is a test, however it was
 started (a `python3 -c`, an import of a selftest module), so its children carry it too. On 2026-12-10 06:53:50Z such a
@@ -59,6 +62,14 @@ def _test_program(argv):
     return False
 
 
+def _hand_run_of_a_test():
+    """True in a process with no script (`-c`, stdin, `-m unittest`) that has imported a selftest_* module. A real
+    script may import a selftest_* helper (publish.py, scratch_reap.py) and stays live."""
+    if str(sys.argv[0] if sys.argv else "").endswith(".py"):
+        return False
+    return any(m.rsplit(".", 1)[-1].startswith("selftest_") for m in list(sys.modules))
+
+
 def under_test():
     if os.environ.get(MARK):
         return True
@@ -66,6 +77,9 @@ def under_test():
         return True
     b = os.path.basename(sys.argv[0] if sys.argv else "")
     if b.startswith("selftest") or b == "run_selftests.py":
+        return True
+    if _hand_run_of_a_test():
+        os.environ[MARK] = "1"      # this process's own children need no walk
         return True
     pid = os.getppid()
     while pid > 1:

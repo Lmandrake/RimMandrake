@@ -14,11 +14,17 @@ Two promises:
      was started (a `python3 -c`, an import of a selftest module, a child with a walk that cannot be read).
   2. file_and_publish and publish_filed refuse a test process before any ledger line or git push, unless the test bound a
      ledger of its own (RIMFLOW_LEDGER).
+  3. A hand run with no script (`python3 -c`, stdin, `-m unittest`) that has imported a selftest_* module is a test
+     process. A real script that imports a selftest_* helper is not.
+
+The harm behind 3: on 2026-12-22 00:23 PST a reader ran selftest_artpipe_signin's test functions through `python3 -c`;
+its fixture AP.commit wrote the live control store five times and replaced the live account plan with first_plan().
 
     python3 src/RimMandrake/rimflow/selftest_selftest_files_nothing_live.py      exit 0 when every check prints PASS
 """
 import os
 import sys
+import types
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -84,6 +90,27 @@ def t_hand_run_fixture_world_is_a_test():
     check(fixture, "a bare `-c` process that holds RM_CONTROL_MODS=Alpha,Beta,Gamma is a test process", fixture)
 
 
+def t_hand_run_import_of_a_selftest_is_a_test():
+    """`-c`, stdin and `-m unittest` with a selftest_* module imported are tests; a `.py` script that imports one is not."""
+    def ask(argv0, module):
+        mods = {module: types.ModuleType(module)} if module else {}
+        with patch.object(sys, "argv", [argv0]), patch.object(os, "getppid", return_value=1), \
+                patch.dict(sys.modules, mods), patch.dict(os.environ):
+            os.environ.pop(TP.MARK, None)
+            os.environ.pop("RM_CONTROL_MODS", None)
+            return TP.under_test(), os.environ.get(TP.MARK)
+
+    for argv0 in ("-c", "-", "python3 -m unittest"):
+        got = ask(argv0, "selftest_planted")
+        check(got == (True, "1"), "%r that imported a selftest_* module is a test, and marks its children" % argv0, got)
+    got = ask("-c", "pkg.selftest_planted")
+    check(got[0], "a selftest_* module inside a package counts too", got)
+    got = ask("-c", None)
+    check(not got[0], "a bare `-c` with no selftest module imported is not a test", got)
+    got = ask("/repo/src/publish.py", "selftest_planted")
+    check(not got[0], "a real script that imports a selftest_* helper is not a test", got)
+
+
 def _with_fake_world(ledger, *, fixture_only=False):
     """Run file_and_publish and publish_filed against a fake ingest; -> (file result, publish result, ingest calls)."""
     saved = (MD._ingest, D.git_lock, os.environ.get("RIMFLOW_LEDGER"))
@@ -133,7 +160,7 @@ def t_a_test_with_its_own_ledger_is_served():
 
 
 def main():
-    for t in (t_hand_run_fixture_world_is_a_test, t_a_test_process_files_and_publishes_nothing_live,
+    for t in (t_hand_run_fixture_world_is_a_test, t_hand_run_import_of_a_selftest_is_a_test, t_a_test_process_files_and_publishes_nothing_live,
               t_a_bare_fixture_process_files_and_publishes_nothing_live, t_a_test_with_its_own_ledger_is_served):
         try:
             t()
