@@ -42,6 +42,6 @@ Authority and exceptions: `design/RimMandrake/delegation_policy.md`.
 
 ## Machine names and load
 
-- Call the machine SteveDesktop. Steve also names a person.
+- Call the second machine Guardian, never SteveDesktop, in everything a person reads. The other machine names are in `~/dev/Lodestar/machines.md` §Fleet names. Keys, host names, paths and ssh aliases that say `stevedesktop` stay as they are.
 - Quote machine load as load per CPU, with each machine counted separately.
 - Enforcement: none, these are communication conventions for the Conductor's reports.

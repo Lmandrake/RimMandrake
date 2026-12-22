@@ -71,7 +71,7 @@ These words come from the locked hand-off design, `design/specs/2026-12-06-pipel
 | **Star Wars layer** | Everything that would suit any Star Wars scenario unchanged: races, droids, weapons. |
 | **Utinni layer** | Everything that belongs to this one campaign only: its clan, its story, its lore. |
 | **Archmagi** | The main machine: the user's desk, the Conductor, and the games ArchBig and ArchSmall. |
-| **SteveDesktop** | The second machine: two games, Steve1 and Steve2, that run test jobs unattended. |
+| **Guardian** | The second machine (old name SteveDesktop; its keys stay `stevedesktop`): the games Steve1, Steve2 and Steve3, which run test jobs unattended. |
 | **Work Desktop** | The user's work Mac (`MT-515497`). It runs the Gemini worker, the outside reviewer, and reaches Archmagi only through the door that it opens (`infrastructure/agents/gemini_worker/CHANNEL_TO_ARCHMAGI.md`). |
 
 ## Machinery words of the rule files
