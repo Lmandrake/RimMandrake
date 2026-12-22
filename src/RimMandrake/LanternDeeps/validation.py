@@ -224,8 +224,7 @@ def _enter_deep(t):
     """DEEP_LAYER_BELT_HARNESS_1: make a real Lantern Deep pocket map current before a Deep-only chain.
     RM_DeepHarness.EnterDeep spawns (or reuses) the RM_LanternDeepMineshaft MapPortal on the current map and asks it
     for its other map, which vanilla MapPortal.GetOtherMap generates from RM_LanternDeepGenerator -- the only map
-    carrying the Creep/Aurora/Collapse components. 'furnish' adds a charged player battery and a lit torch for the
-    tapper and sipper. Returns False (chain UNMEASURED) when no Deep opened; offline it returns True."""
+    carrying the Creep/Collapse components. 'furnish' adds a charged player battery for the tapper. Returns False (chain UNMEASURED) when no Deep opened; offline it returns True."""
     with t.component("site_lantern_deep", beyond_toggle=True):
         res = str((t.bridge_call("jawa/static_call", type=DEEP_HARNESS, method="EnterDeep", args="furnish") or {})
                   .get("result", ""))
@@ -515,11 +514,11 @@ def hydrocarbon_wave1(t):
     """LANTERNDEEPS_HYDROCARBON_WAVE1_BUILD_1: drifter, candler, galuush, shoal load (the chiller was cut on the
     2026-10-05 sheet); a drifter killed with a blade is judged a cold kill and one killed by burns a hot kill (the
     ignition gate); a galuush can be hung in a Deep. Not proven here: the explosion itself on screen, milking a
-    candler, and the shoal's shared wounds."""
+    candler."""
     HP = "RimMandrake.LanternDeeps.RM_HydrocarbonProof"
     with t.component("wave1_defs_loaded", beyond_toggle=True):
         for d in ("ThingDef/RM_Drifter", "ThingDef/RM_Candler", "ThingDef/RM_Galuush",
-                  "ThingDef/RM_Shoal", "HediffDef/RM_ShoalSharedCirculation", "GenStepDef/RM_DeepGaluush"):
+                  "ThingDef/RM_Shoal", "GenStepDef/RM_DeepGaluush"):
             r = t.bridge_call("jawa/get_defs", defs=d)
             if t._guard() and (not r or not r.get("success") or r.get("foundCount") != 1):
                 raise ExpectationFailed("def did not load: %s -> %r" % (d, r))
@@ -568,22 +567,14 @@ def creep_cleavers(t):
         _leave_deep(t)
 
 
-@suite.chain("aurora_collapse")
-def aurora_collapse(t):
-    """LANTERNDEEPS_AURORA_COLLAPSE_BUILD_1: the Deep's aurora condition brightens lanternstone; a marked roof cell is
-    held for its warning (dust, sand, grumble) instead of falling the same tick. Run in a Deep. Not proven here: the
-    Chorus sound, the dust/sand on screen, a propped roof holding, a galuush blast bringing its roof down."""
-    AP = "RimMandrake.LanternDeeps.RM_AuroraCollapseProof"
+@suite.chain("roof_collapse")
+def roof_collapse(t):
+    """A marked roof cell in a Deep is held for its warning (dust, sand, grumble) instead of falling the same tick. Run in a Deep. Not proven here: the
+    dust/sand on screen, a propped roof holding, a galuush blast bringing its roof down."""
+    AP = "RimMandrake.LanternDeeps.RM_DeepCollapseProof"
     if not _enter_deep(t):
         return
     try:
-        with t.component("aurora_brightens_lanternstone", toggle="auroraEnabled"):
-            res = str((t.bridge_call("jawa/static_call", type=AP, method="ProofAurora", args="go") or {}).get("result", ""))
-            if _deep_prereq_missing(t, res):
-                raise RowDone
-            m = re.search(r"glow=([\d.]+)->([\d.]+)", res)
-            if t._guard() and ("active=True" not in res or not m or float(m.group(2)) <= float(m.group(1))):
-                raise ExpectationFailed("aurora did not start or did not brighten lanternstone: %r" % res)
         with t.component("roof_warns_before_it_falls", toggle="collapseWarningsEnabled"):
             res = str((t.bridge_call("jawa/static_call", type=AP, method="ProofCollapse", args="go") or {}).get("result", ""))
             if _deep_prereq_missing(t, res):
@@ -596,44 +587,21 @@ def aurora_collapse(t):
 
 @suite.chain("hydrocarbon_wave2")
 def hydrocarbon_wave2(t):
-    """LANTERNDEEPS_HYDROCARBON_WAVE2_BUILD_1: slick, blinker, knocker load; a slick leaves fuel on the cells it leaves; a
-    knocker hears a roof held for its warning. Run in a Deep (the knocker needs the collapse component). The blinker's
-    flash was cut 2026-11-02 (FLUFF_ASKS_DECIDE_EIGHT_UNDER_VETO); it is a plain animal. Not proven here: a spark running
-    a slick trail, the tame knocker's longer warning window."""
-    WP = "RimMandrake.LanternDeeps.RM_HydrocarbonWave2Proof"
-    if not _enter_deep(t):
-        return
-    try:
-        with t.component("wave2_defs_loaded", beyond_toggle=True):
-            for d in ("ThingDef/RM_Slick", "ThingDef/RM_Blinker", "ThingDef/RM_Knocker"):
-                r = t.bridge_call("jawa/get_defs", defs=d)
-                if t._guard() and (not r or not r.get("success") or r.get("foundCount") != 1):
-                    raise ExpectationFailed("def did not load: %s -> %r" % (d, r))
-        with t.component("slick_lays_fuel", toggle="slickTrailEnabled"):
-            res = str((t.bridge_call("jawa/static_call", type=WP, method="ProofSlick", args="go") or {}).get("result", ""))
-            if _deep_prereq_missing(t, res):
-                raise RowDone
-            m = re.search(r"moved=(\d+) fuelCells=(\d+)", res)
-            if t._guard() and (not m or int(m.group(1)) == 0 or int(m.group(2)) == 0):
-                raise ExpectationFailed("no fuel trail: %r" % res)
-        with t.component("knocker_hears_failing_roof", toggle="knockerAlarmEnabled"):
-            res = str((t.bridge_call("jawa/static_call", type=WP, method="ProofKnocker", args="go") or {}).get("result", ""))
-            if _deep_prereq_missing(t, res):
-                return
-            m = re.search(r"heard=(\d+)", res)
-            if t._guard() and (not m or int(m.group(1)) == 0):
-                raise ExpectationFailed("the knocker heard nothing: %r" % res)
-    finally:
-        _leave_deep(t)
+    """LANTERNDEEPS_HYDROCARBON_WAVE2_BUILD_1: slick, blinker, knocker load. All three are plain animals."""
+    with t.component("wave2_defs_loaded", beyond_toggle=True):
+        for d in ("ThingDef/RM_Slick", "ThingDef/RM_Blinker", "ThingDef/RM_Knocker"):
+            r = t.bridge_call("jawa/get_defs", defs=d)
+            if t._guard() and (not r or not r.get("success") or r.get("foundCount") != 1):
+                raise ExpectationFailed("def did not load: %s -> %r" % (d, r))
 
 
 @suite.chain("hydrocarbon_wave3")
 def hydrocarbon_wave3(t):
     """LANTERNDEEPS_HYDROCARBON_WAVE3_BUILD_1: hush, sipper, tapper, pooler load; a hush on unlit natural ground is
-    hidden and lunges at a beast set beside it; ten sippers on the brightest light shrink it; a wild tapper beside a
+    hidden and lunges at a beast set beside it; a wild tapper beside a
     colony battery drains it; a pooler beside a fire puts it out and a flame hit does not hurt it. Run in a Deep with a
-    lit lamp and a charged colony battery. Not proven here: the hush genstep's placement on a fresh Deep, the tame
-    tapper's aurora charge, a pooler holding a powered heater off, the hypothermia on a warm body."""
+    charged colony battery. Not proven here: the hush genstep's placement on a fresh Deep, the tame
+    tapper's own charge, a pooler holding a powered heater off, the hypothermia on a warm body."""
     WP = "RimMandrake.LanternDeeps.RM_HydrocarbonWave3Proof"
     if not _enter_deep(t):
         return
@@ -650,13 +618,6 @@ def hydrocarbon_wave3(t):
                 raise RowDone
             if t._guard() and ("hidden=True" not in res or "second=lunge" not in res):
                 raise ExpectationFailed("hush did not hide and lunge: %r" % res)
-        with t.component("sippers_drink_light", toggle="sipperDrinkingEnabled"):
-            res = str((t.bridge_call("jawa/static_call", type=WP, method="ProofSipper", args="go") or {}).get("result", ""))
-            if _deep_prereq_missing(t, res):
-                raise RowDone
-            m = re.search(r"before=([\d.]+) after=([\d.]+)", res)
-            if t._guard() and (not m or float(m.group(2)) >= float(m.group(1))):
-                raise ExpectationFailed("the light did not shrink: %r" % res)
         with t.component("tapper_drains_battery", toggle="tapperEnabled"):
             res = str((t.bridge_call("jawa/static_call", type=WP, method="ProofTapper", args="go") or {}).get("result", ""))
             if _deep_prereq_missing(t, res):

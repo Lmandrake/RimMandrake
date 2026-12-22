@@ -151,8 +151,8 @@
       <RM_KuvraSpout>0.2</RM_KuvraSpout>
       <RM_NurrikGill>0.4</RM_NurrikGill>
 
-      <!-- special: the sowable lanternstone line -->
-      <RM_Lanternstone_Sowable>0.1</RM_Lanternstone_Sowable>
+      <!-- the standing Lantern: rare, wild, never sown -->
+      <RM_Lantern>0.01</RM_Lantern>
     </wildPlants>
 
     <!--

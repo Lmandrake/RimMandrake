@@ -129,7 +129,7 @@ MODS = {
         "Flora and deposits": "Now",
         "Shard-minds and Orun-Ghal": "Now",
         "Methane, the Creep and Cleavers": "Now",
-        "Aurora, roofs and cave fauna": "Now",
+        "Roofs and cave fauna": "Now",
         "Entrance biomes (world generation)": "NewMapsOnly",
     }, ("entranceBiomes",)),
     "Greentide": ("RM_GreentideMod.cs", "RM_Greentide.csproj", {

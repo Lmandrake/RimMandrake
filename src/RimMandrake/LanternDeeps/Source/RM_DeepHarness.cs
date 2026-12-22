@@ -6,8 +6,7 @@ using Verse;
 
 namespace RimMandrake.LanternDeeps
 {
-    // DEEP_LAYER_BELT_HARNESS_1: the Deep-only proofs (creep, aurora, collapse, slick, knocker, hush, sipper, tapper,
-    // pooler) read their map components off Find.CurrentMap, and those components exist only on a pocket map
+    // DEEP_LAYER_BELT_HARNESS_1: the Deep-only proofs (creep, collapse, hush, tapper, pooler) read their map components off Find.CurrentMap, and those components exist only on a pocket map
     // generated from RM_LanternDeepGenerator (customMapComponents). No bridge verb opens a pocket map, so this does
     // it the player's way minus the walk: find or spawn the RM_LanternDeepMineshaft MapPortal on the current map and
     // ask it for its other map (vanilla MapPortal.GetOtherMap generates the pocket map on first call), then make the
@@ -24,8 +23,7 @@ namespace RimMandrake.LanternDeeps
             return map != null && map.GetComponent<RM_MapComponent_DeepCollapse>() != null;
         }
 
-        // arg "furnish" also stands a charged player battery and a fuelled torch lamp in the Deep, which the tapper
-        // and sipper proofs need. Idempotent: on a Deep it only furnishes; a portal already on the map is reused.
+        // arg "furnish" also stands a charged player battery in the Deep, which the tapper proof needs. Idempotent: on a Deep it only furnishes; a portal already on the map is reused.
         public static string EnterDeep(string arg)
         {
             Map map = Find.CurrentMap;
@@ -108,7 +106,6 @@ namespace RimMandrake.LanternDeeps
             string comps = string.Join(",", new[]
             {
                 map.GetComponent<RM_MapComponent_Creep>() != null ? "Creep" : null,
-                map.GetComponent<RM_MapComponent_DeepAurora>() != null ? "Aurora" : null,
                 map.GetComponent<RM_MapComponent_DeepCollapse>() != null ? "Collapse" : null,
                 map.GetComponent<MapComponent_LanternDeepDarkness>() != null ? "Darkness" : null,
             }.Where(s => s != null));
@@ -151,23 +148,13 @@ namespace RimMandrake.LanternDeeps
             return true;
         }
 
-        // A charged colony battery and a lit torch lamp on open ground near the Deep's centre.
+        // A charged colony battery on open ground near the Deep's centre.
         private static string Furnish(Map map)
         {
-            var parts = new List<string>();
-            parts.Add("battery=" + Stand(map, "Battery", t =>
+            return "battery=" + Stand(map, "Battery", t =>
             {
                 t.TryGetComp<CompPowerBattery>()?.SetStoredEnergyPct(1f);
-            }));
-            parts.Add("torch=" + Stand(map, "TorchLamp", t =>
-            {
-                CompRefuelable fuel = t.TryGetComp<CompRefuelable>();
-                if (fuel != null)
-                {
-                    fuel.Refuel(fuel.Props.fuelCapacity);
-                }
-            }));
-            return string.Join(" ", parts);
+            });
         }
 
         private static string Stand(Map map, string defName, System.Action<Thing> ready)

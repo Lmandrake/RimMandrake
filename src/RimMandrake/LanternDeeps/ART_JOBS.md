@@ -54,11 +54,11 @@ a geode base, never a rounded gem.
 | 7 | `RM_LanternDeeps/Things/Crystals/LanternstoneLarge` | 384×384 | 2 (`A`,`B`) | Person-height spire group, 3×3 footprint, `drawSize 5.0`. Internal glow strong enough to be the room's light source. |
 | 8 | `RM_LanternDeeps/Things/Crystals/LanternstoneHuge` | 512×512 | 2 (`A`,`B`) | Building-sized crystal mass, 5×5 footprint, `drawSize 7.0`, impassable. 🔑 Read the lore: *large enough that a smaller crystal could break off from it* — it is a **parent**, so show at least one near-detached blade at a cleave line. |
 
-## 4. Sowable lanternstone — 1 job
+## 4. Immature Lantern — 1 job
 
 | # | texPath | canvas | files | subject |
 |---|---|---|---|---|
-| 9 | `RM_LanternDeeps/Things/Crystals/LanternstoneSowableImmature` | 256×256 | 1 | Immature stage for `RM_Lanternstone_Sowable`. A single low blue shoot, barely faceted, dim. The grown stage reuses job 6's folder. |
+| 9 | `RM_LanternDeeps/Things/Crystals/LanternstoneSowableImmature` | 256×256 | 1 | Immature stage for `RM_Lantern`. A single low blue shoot, barely faceted, dim. The grown stage reuses job 6's folder. |
 
 ## 5. Items and chunks — 3 jobs
 

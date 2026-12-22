@@ -6,7 +6,7 @@
   description pass (owner-ratified name is already 'lanternstone') is enough."
 
   TEXT ONLY. defNames (BMT_ResourceBlueCrystal, BMT_Crystal_Blue{Small,Medium,Large,
-  Huge,Sowable}), mechanics (explosive comp, wickTicks, harvestYield, growDays,
+  Huge}), mechanics (explosive comp, wickTicks, harvestYield, growDays,
   scatter/wildPlants wiring) and every other field are UNCHANGED === this patches label/
   description strings only, on Biomes! Caverns' own live defs (its native blue crystal
   is the Lantern Deeps' donor mod, already fully credited in the_lantern_deeps.md).
@@ -84,20 +84,6 @@ burns hot and fast when struck -- blasting-grade, if you can afford to lose the 
           <value>
             <description>A huge vein of lanternstone, glowing faintly in the dark. Large enough that a smaller
 piece could break off from it. It is surprisingly volatile.</description>
-          </value>
-        </li>
-
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/ThingDef[defName="BMT_Crystal_BlueSowable"]/label</xpath>
-          <value>
-            <label>fast-growing lanternstone</label>
-          </value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/ThingDef[defName="BMT_Crystal_BlueSowable"]/description</xpath>
-          <value>
-            <description>Unlike its more unstable wild cousins, this cultivated lanternstone grows very fast and
-does not explode when damaged. It still needs fertile soil.</description>
           </value>
         </li>
 

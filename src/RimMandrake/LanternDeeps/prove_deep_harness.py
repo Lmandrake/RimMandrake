@@ -6,19 +6,19 @@
 
 Exit 0 = the clause holds, 1 = it does not, 2 = unmeasured (no game, no map).
 
---offline  the wiring: the mineshaft is a MapPortal whose generator carries the Creep/Aurora/Collapse components;
+--offline  the wiring: the mineshaft is a MapPortal whose generator carries the Creep/Collapse components;
            RM_DeepHarness.cs is compiled into the shipped DLL; every validation.py chain that reads a Deep-only
            answer opens a Deep first (_enter_deep) and leaves it in a finally (_leave_deep); and, run against a
            recording fake bridge (modcheck stubbed), each Deep-only chain's first call is RM_DeepHarness.EnterDeep,
            its last LeaveDeep, and it makes no Proof* call when EnterDeep opens nothing; EnterDeep's args carry
-           'furnish' (the fake refuses sipper/tapper with "no colony battery" otherwise) and all ten proofs are
+           'furnish' (the fake refuses the tapper with "no colony battery" otherwise) and every proof is
            reached. The item's Nightside half too: SleepingIce validation.py's shivven chain, run the same way, builds
            a Soil room, stands a player-faction heat source inside it, runs >250 ticks and reads the dial before
            ProofSeek, and never reaches ProofSeek when the dial reads "heaters 0.0".
 A1 (live)  on the current map (a quicktest map is started if none plays), RM_DeepHarness.EnterDeep generates a
-           pocket map of biome RM_LanternDeeps carrying Creep, Aurora and Collapse and makes it current; LeaveDeep
+           pocket map of biome RM_LanternDeeps carrying Creep and Collapse and makes it current; LeaveDeep
            returns to the source map and the Deep is gone; map_info's mapBiome reads RM_LanternDeeps meanwhile.
-A2 (live)  inside the Deep the suite itself opens (EnterDeep with validation.py's own args: battery + torch) every Deep-only proof answers past its prerequisite: no
+A2 (live)  inside the Deep the suite itself opens (EnterDeep with validation.py's own args: a battery) every Deep-only proof answers past its prerequisite: no
            "only on a Deep" and no "no colony battery". The proofs' own pass/fail is the LanternDeeps suite's
            business; this clause proves the harness gives them a Deep.
 The live clauses clean up after themselves (LeaveDeep destroys the Deep and the harness's portal).
@@ -33,12 +33,10 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 HARNESS = "RimMandrake.LanternDeeps.RM_DeepHarness"
-DEEP_COMPS = ("RM_MapComponent_Creep", "RM_MapComponent_DeepAurora", "RM_MapComponent_DeepCollapse")
+DEEP_COMPS = ("RM_MapComponent_Creep", "RM_MapComponent_DeepCollapse")
 NEEDS = ("only on a Deep", "no colony battery")
 PROOFS = [("RM_CreepCleaversProof", "ProofCreep", "10"), ("RM_CreepCleaversProof", "ProofCleave", "go"),
-          ("RM_AuroraCollapseProof", "ProofAurora", "go"), ("RM_AuroraCollapseProof", "ProofCollapse", "go"),
-          ("RM_HydrocarbonWave2Proof", "ProofSlick", "go"), ("RM_HydrocarbonWave2Proof", "ProofKnocker", "go"),
-          ("RM_HydrocarbonWave3Proof", "ProofHush", "go"), ("RM_HydrocarbonWave3Proof", "ProofSipper", "go"),
+          ("RM_DeepCollapseProof", "ProofCollapse", "go"), ("RM_HydrocarbonWave3Proof", "ProofHush", "go"),
           ("RM_HydrocarbonWave3Proof", "ProofTapper", "go"), ("RM_HydrocarbonWave3Proof", "ProofPooler", "go")]
 
 
@@ -51,16 +49,19 @@ def _read(rel):
 # (live A1 FAILED on "" at f9d1592: "No public static EnterDeep with 0 params.")
 A1_ARGS = "bare"
 ENTER_ARGS = set()   # the EnterDeep args the real validation.py chains pass (filled by _probe_chains)
-DEEP_CHAINS = ("creep_cleavers", "aurora_collapse", "hydrocarbon_wave2", "hydrocarbon_wave3")
-OPENED = "entered biome=RM_LanternDeeps pocket=True comps=Creep,Aurora,Collapse"
+DEEP_CHAINS = ("creep_cleavers", "roof_collapse", "hydrocarbon_wave3")
+OPENED = "entered biome=RM_LanternDeeps pocket=True comps=Creep,Collapse"
 
 
 # a passing answer per Proof*, shaped to each chain's own assertion, so a chain runs to its last proof
 PASS_ANSWERS = {"ProofCreep": "before=9.0 after=1.0 engulf=0.5", "ProofCleave": "before=1 after=4",
-                "ProofAurora": "active=True glow=0.1->0.9", "ProofCollapse": "heldForWarning=True",
-                "ProofSlick": "moved=3 fuelCells=2", "ProofKnocker": "heard=2",
-                "ProofHush": "hidden=True second=lunge", "ProofSipper": "before=9.0 after=1.0",
+                "ProofCollapse": "heldForWarning=True",
+                "ProofHush": "hidden=True second=lunge",
                 "ProofTapper": "before=9.0 after=1.0", "ProofPooler": "fireLeft=False flameHurt=False"}
+
+
+class _RowDone(Exception):
+    pass
 
 
 class _FakeT(object):
@@ -92,7 +93,7 @@ class _FakeT(object):
         if tool == "jawa/static_call" and kw.get("method") == "EnterDeep":
             self.furnished = "furnish" in str(kw.get("args") or "")
             return {"result": self.enter}
-        if tool == "jawa/static_call" and kw.get("method") in ("ProofSipper", "ProofTapper") and not self.furnished:
+        if tool == "jawa/static_call" and kw.get("method") == "ProofTapper" and not self.furnished:
             return {"result": "REFUSED: no colony battery on this map"}   # RM_DeepHarness furnishes only on 'furnish'
         if tool == "jawa/static_call" and kw.get("method") == "LeaveDeep":
             return {"result": "left stillListed=False"}
@@ -102,7 +103,7 @@ class _FakeT(object):
 
 
 def _probe_chains():
-    """Run the four Deep-only chains of the REAL validation.py against _FakeT (modcheck stubbed): with a Deep that
+    """Run the Deep-only chains of the REAL validation.py against _FakeT (modcheck stubbed): with a Deep that
     opens, the first bridge call must be jawa/static_call RM_DeepHarness.EnterDeep and the last LeaveDeep; with one
     that does not, the chain must make no Proof* call at all and mark itself upstream-failed."""
     import types
@@ -123,8 +124,9 @@ def _probe_chains():
 
     class _Fail(Exception):
         pass
+
     saved = sys.modules.get("modcheck")
-    sys.modules["modcheck"] = types.SimpleNamespace(Suite=_Suite, ExpectationFailed=_Fail)
+    sys.modules["modcheck"] = types.SimpleNamespace(Suite=_Suite, ExpectationFailed=_Fail, RowDone=_RowDone)
     try:
         ns = {"__name__": "lanterndeeps_validation_probe"}
         exec(compile(_read("validation.py"), os.path.join(HERE, "validation.py"), "exec"), ns)
@@ -159,7 +161,7 @@ def _probe_chains():
         enter_args = [a for c, a in zip(t.calls, t.args) if c == enter]
         if not enter_args or "furnish" not in str(enter_args[0] or ""):
             bad.append("chain %s calls EnterDeep with args %r, not 'furnish' (an unfurnished Deep has no colony "
-                       "battery for the sipper/tapper)" % (name, enter_args[:1]))
+                       "battery for the tapper)" % (name, enter_args[:1]))
         else:
             ENTER_ARGS.add(str(enter_args[0]))
         if t.upstream_failed:
@@ -238,7 +240,7 @@ def _probe_shivven():
     class _Fail(Exception):
         pass
     saved = sys.modules.get("modcheck")
-    sys.modules["modcheck"] = types.SimpleNamespace(Suite=_Suite, ExpectationFailed=_Fail)
+    sys.modules["modcheck"] = types.SimpleNamespace(Suite=_Suite, ExpectationFailed=_Fail, RowDone=_RowDone)
     try:
         with open(SLEEPINGICE, encoding="utf-8") as fh:
             src = fh.read()
@@ -336,9 +338,8 @@ def offline():
             bad.append("chain %s reads a Deep-only answer without _enter_deep / finally _leave_deep" % fn.name)
         elif fn.body.index(enters[0]) > fn.body.index(tries[-1]):
             bad.append("chain %s enters the Deep after its proofs" % fn.name)
-    if deep_chains < 4:
-        bad.append("only %d Deep-only chains found in validation.py (expected creep_cleavers, aurora_collapse, "
-                   "hydrocarbon_wave2, hydrocarbon_wave3)" % deep_chains)
+    if deep_chains < len(DEEP_CHAINS):
+        bad.append("only %d Deep-only chains found in validation.py (expected %s)" % (deep_chains, ", ".join(DEEP_CHAINS)))
     bad += _probe_chains()
     shiv = _probe_shivven()
     bad += shiv
@@ -408,7 +409,7 @@ def live(clause):
             info = s.call("jawa/map_info")
             print("map_info: " + json.dumps({k: info.get(k) for k in ("biome", "mapBiome", "sizeX", "mapIndex", "tile")}))
             ok = (info.get("mapBiome") == "RM_LanternDeeps" and entered.startswith("entered ") and "biome=RM_LanternDeeps" in entered and "pocket=True" in entered
-                  and all(c in entered for c in ("Creep", "Aurora", "Collapse")))
+                  and all(c in entered for c in ("Creep", "Collapse")))
         else:
             if not entered.startswith("entered "):
                 print("FAIL no Deep opened")

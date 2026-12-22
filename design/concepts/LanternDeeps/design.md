@@ -214,10 +214,9 @@ Each can happen inside the visit. Each says what is on screen.
     the only safe shelf is the killing cold upstairs. A warm store of it *"is a fire waiting for a reason."*
 
 *0.2.0 adds:* the droid that carried the tools down stops at the gallery mouth and will not go in (his legends
-entry: they *"turn at the shaft mouth and refuse in every language they own"*); lamps dimming under a crust of
-sippers; the hunter nobody could see on the unlit floor (*"the one thing down here that does not glow"*, so the lamp
+entry: they *"turn at the shaft mouth and refuse in every language they own"*); the hunter nobody could see on the unlit floor (*"the one thing down here that does not glow"*, so the lamp
 that calls the cave is also the only thing that shows it); a drinker that bites a crew member and
-dies of the wrong blood; a blind grazer drumming the wall seconds before the roof goes.
+dies of the wrong blood.
 
 ## When the Empire arrives
 
@@ -363,8 +362,8 @@ plants and plain animals (standing rule, every mod). Existing Deeps and their mo
 - **Roofs that warn** (`RM_DeepCollapseKernel`): any mined or roofed map could use it; here it is the only weather.
 
 **Merely active here:** wreck and salvage placement (`Wreckage`); bones from the dead (`Bones`); creature
-behaviours (fluid feeding, real flight for the drinker); fast-growth rosters (`ExplosiveGrowth`, with the sowable
-stone deliberately left out); the acoustic scanner's readings; the Empire's search and the visibility dial, which
+behaviours (fluid feeding, real flight for the drinker); fast-growth rosters (`ExplosiveGrowth`, with no
+sowable stone); the acoustic scanner's readings; the Empire's search and the visibility dial, which
 act on the surface map only; the ship's shield generator and the cold that wears an unshielded ship (`ShipShields`,
 campaign layer), likewise on the surface map only; the hoist's Open Line counter; the one sun from geometry, which an intact roof shuts out entirely (the cave's warmth
 is ordinary air temperature, not a heat of its own).
@@ -385,7 +384,7 @@ runner-up); the Lantern stays only as the safe light the signature needs.
 - Two kinds of mouth on cold nightside hosts; the persistent Deep; its still air, hum, lanternstone rock and
   glowing formations; sealing a mouth as the player's own destructive choice, with a warning. (built)
 - Light draws the drinker; the standing Lantern's safe light and its sale; a Lantern placed naturally where a first
-  party can find it. (built, with two gaps: no Lantern is placed naturally, and today the draw makes one or two new
+  party can find it. (built: since 2026-12-22 the Lantern grows wild and rare in every Deep and cannot be sown; one gap: today the draw makes one or two new
   drinkers beside the party; the hunter that walks a real route from where it lives is the cleanse's owed repair)
 - The well-provisioned dead; the Working Dead that stand and turn to light; the aware crystals that move them.
   (built; the only chains proven inside a placed Deep, 2026-10-05. The Imperial and Helix dead of his 2026-09-11
@@ -414,18 +413,13 @@ see); each line goes back by one move:*
 - A lone Imperial probe that drifts down the mouth with its searchlight on, which the cave deals with unaided.
   (a proposal; delegated call of 2026-11-19, `Answered on 2026-11-19` 1)
 - Crew droids stop and listen at a mindstone gallery. (built, switched off)
-- The hush, unseen on unlit floor; the sipper, shrinking lamps; the tapper, draining batteries; the pooler,
-  smothering fires and heaters; the slick's fuse trail. (built, unproven; hush and slick failed their last live
-  check)
+- The hush, unseen on unlit floor; the tapper, draining batteries; the pooler,
+  smothering fires and heaters. (built, unproven; the hush failed its last live check)
 - The drinker's wrong-blood death; the soulchime's stun and soothe. (built, never seen to fire live: on 2026-09-19 a
   pawn stood beside a wild soulchime for about 2000 ticks and got no stun, and no drinker hit used the draining bite;
   the 0.2.0 live test starts from that reading, item `DEEPS_FAUNA_MECHANICS_1`)
-- The knocker's drumming before a roof fails, and the tame one's longer warning. (built)
 - The Creep, growing over sleepers; the Cleavers splitting when struck. (built, unproven)
 - The galuush's blast bringing its roof down; formations that explode when damaged. (built)
-- The aurora overhead waking the cave: brighter stone, louder Chorus, faster Cleavers. (built, failed its last live
-  check; needs the host's storm)
-- The shoal's shared wounds. (built)
 - The scanner's echoes of hidden voids. (built)
 - Bonus rewards and lore steps from studying the suit. (built)
 
@@ -435,16 +429,20 @@ see); each line goes back by one move:*
 - Kyber as a find and the illegal kyber trade. Built in the campaign layer on 2026-11-11
   (`src/RimUtinni/KyberTradePlot/`; not seen live): every sale raises the crew's visibility to the Empire. It is
   outside these free-tier versions; a crew in the campaign already has it.
-- Collapse as a tool: a charge or a mined prop that seals a passage for good (his caverns row of 2026-09-02).
 - The droids that walk out wiped, and anything a long-open hoist line brings.
 - The Answering rite (the owner tabled rites on 2026-10-03 until the biome mod is complete).
 - A deeper giant that forces a longer or more dangerous route (his answer of 2026-11-10; no candidate chosen).
-- The Chorus as a psychological effect; formations that mature and cleave offspring; sowing lanternstone.
+- The Chorus as a psychological effect.
 - A wax of the Deep's own, if he wants one that keeps in the cave (`Answered on 2026-11-19` 4); the cantina's Deep lane of dishes; Pyrinth and other added minerals;
   the imported orange crystal.
 - Living in the Deep; a home of forty.
 
 **Dropped (already cut or declined; listed so nobody revives them by accident)**
+- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`; the animals stay as
+  plain animals): the sipper's lamp dimming; the shoal's shared wounds; the knocker's drumming before a roof fails and
+  the tame one's longer warning; sowing lanternstone; the aurora night; formations that mature and bud Cleavers; the
+  Nine Faults ceremony at a dead droid; a cave-in as a weapon or a tool. The slick's burning trail moved to the
+  Cauldron.
 - The Lantern Deeps as a world-map biome (*"that was a mistake"*).
 - Crystal-studded animals (*"a bit hokey... I'd rather have crystals AS creatures"*) and the rat.
 - The blinker's flash (removed 2026-11-02 under his "I cut, you veto" card); the earlier local glowbulb, grabber,

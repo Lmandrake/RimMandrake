@@ -74,21 +74,13 @@ namespace RimMandrake.LanternDeeps
         public static float creepGrowthMultiplier = 1f;         // cells precipitated per hour while stalking
         public static bool cleavingEnabled = true;              // live: a Cleaver struck hard splits
         public static int cleaverMapCap = 24;                   // no cleave past this many Cleavers on one map
-        // LANTERNDEEPS_AURORA_COLLAPSE_BUILD_1
-        public static bool auroraEnabled = true;                // live: the aurora storm overhead reaches the Deep
-        public static float auroraMtbDays = 8f;                 // mean days between storms when none is mirrored
+        // the roof that warns before it falls
         public static bool collapseWarningsEnabled = true;      // live: dust, sand and the grumble before a roof falls
         public static int collapseWarningTicks = 900;           // the warning window
         public static bool galuushRoofFallEnabled = true;       // live: a galuush killed hot brings its roof down
-        // LANTERNDEEPS_HYDROCARBON_WAVE2_BUILD_1
-        public static bool slickTrailEnabled = true;            // live: slicks leave burning-fuse fuel trails
-        public static bool knockerAlarmEnabled = true;          // live: knockers drum at a failing roof
-        public static float knockerWarningFactor = 2f;          // a tame knocker lengthens collapse warnings
         // LANTERNDEEPS_HYDROCARBON_WAVE3_BUILD_1
         public static bool hushHidingEnabled = true;            // new Deeps: 1-2 hush; live: unseen on unlit ground, lunge at 2
-        public static bool sipperDrinkingEnabled = true;        // live: sippers seek the brightest light and drink its radius
-        public static float sipperCellsPerSipper = 0.1f;        // glow radius lost per sipper sitting on a light
-        public static bool tapperEnabled = true;                // live: wild tappers drain batteries; tame ones store aurora charge
+        public static bool tapperEnabled = true;                // live: wild tappers drain batteries; tame ones build charge and give it to one
         public static bool poolerSmotherEnabled = true;         // live: poolers smother fires, heaters and warm bodies
 
         // DEEP_ENTRANCE_BIOMES_SETTING_1 — owner, 2026-09-18: "The mod itself
@@ -217,17 +209,10 @@ namespace RimMandrake.LanternDeeps
             Scribe_Values.Look(ref creepGrowthMultiplier, "creepGrowthMultiplier", 1f);
             Scribe_Values.Look(ref cleavingEnabled, "cleavingEnabled", true);
             Scribe_Values.Look(ref cleaverMapCap, "cleaverMapCap", 24);
-            Scribe_Values.Look(ref auroraEnabled, "auroraEnabled", true);
-            Scribe_Values.Look(ref auroraMtbDays, "auroraMtbDays", 8f);
             Scribe_Values.Look(ref collapseWarningsEnabled, "collapseWarningsEnabled", true);
             Scribe_Values.Look(ref collapseWarningTicks, "collapseWarningTicks", 900);
             Scribe_Values.Look(ref galuushRoofFallEnabled, "galuushRoofFallEnabled", true);
-            Scribe_Values.Look(ref slickTrailEnabled, "slickTrailEnabled", true);
-            Scribe_Values.Look(ref knockerAlarmEnabled, "knockerAlarmEnabled", true);
-            Scribe_Values.Look(ref knockerWarningFactor, "knockerWarningFactor", 2f);
             Scribe_Values.Look(ref hushHidingEnabled, "hushHidingEnabled", true);
-            Scribe_Values.Look(ref sipperDrinkingEnabled, "sipperDrinkingEnabled", true);
-            Scribe_Values.Look(ref sipperCellsPerSipper, "sipperCellsPerSipper", 0.1f);
             Scribe_Values.Look(ref tapperEnabled, "tapperEnabled", true);
             Scribe_Values.Look(ref poolerSmotherEnabled, "poolerSmotherEnabled", true);
             RimMandrake.Shared.PatchApplier.AfterExpose();
@@ -396,7 +381,7 @@ namespace RimMandrake.LanternDeeps
                 list.GapLine();
             }
 
-            if (Group(list, "Methane, the Creep and Cleavers", RimMandrake.Shared.SettingScope.Now, new[] { "hydrocarbonIgnitionEnabled", "creepEnabled", "cleavingEnabled", "galuushRoofFallEnabled", "slickTrailEnabled", "creepGrowthMultiplier", "cleaverMapCap" }))
+            if (Group(list, "Methane, the Creep and Cleavers", RimMandrake.Shared.SettingScope.Now, new[] { "hydrocarbonIgnitionEnabled", "creepEnabled", "cleavingEnabled", "galuushRoofFallEnabled", "creepGrowthMultiplier", "cleaverMapCap" }))
             {
                 list.CheckboxLabeled("Methane bodies ignite when killed hot", ref hydrocarbonIgnitionEnabled,
                     "On: a drifter or a galuush killed by fire, a burn, a bullet or a blast detonates (the galuush fills its chamber); "
@@ -419,22 +404,11 @@ namespace RimMandrake.LanternDeeps
                 }
                 list.CheckboxLabeled("A galuush killed hot brings its roof down", ref galuushRoofFallEnabled,
                     "On: the galuush's blast brings down the roof over its chamber (after the warning, propped or not). Off: blast and fire only.");
-                list.CheckboxLabeled("Slicks leave fuel trails", ref slickTrailEnabled,
-                    "On: every cell a slick crosses is left wet with fuel that does not evaporate in the cold; one spark runs the corridor "
-                  + "like a fuse. Off: no trail. Safe mid-game.");
                 list.GapLine();
             }
 
-            if (Group(list, "Aurora, roofs and cave fauna", RimMandrake.Shared.SettingScope.Now, new[] { "auroraEnabled", "collapseWarningsEnabled", "knockerAlarmEnabled", "hushHidingEnabled", "sipperDrinkingEnabled", "tapperEnabled", "poolerSmotherEnabled", "auroraMtbDays", "collapseWarningTicks", "knockerWarningFactor", "sipperCellsPerSipper" }))
+            if (Group(list, "Roofs and cave fauna", RimMandrake.Shared.SettingScope.Now, new[] { "collapseWarningsEnabled", "hushHidingEnabled", "tapperEnabled", "poolerSmotherEnabled", "collapseWarningTicks" }))
             {
-                list.CheckboxLabeled("The aurora storm reaches the Deep", ref auroraEnabled,
-                    "On: now and then (and whenever a reconnection storm rages on the surface) the Deep has its feast day: lanternstone "
-                  + "glows wider, the Chorus rises, Cleavers quicken. Off: never. Safe mid-game.");
-                if (auroraEnabled)
-                {
-                    list.Label("Mean days between storms: " + auroraMtbDays.ToString("0.0"));
-                    auroraMtbDays = list.Slider(auroraMtbDays, 2f, 30f);
-                }
                 list.CheckboxLabeled("A failing roof warns before it falls", ref collapseWarningsEnabled,
                     "On: in a Deep, an unsupported roof grumbles, trails dust and piles sand for a while before it falls; prop it in time "
                   + "and it holds. Off: vanilla, it falls at once. Safe mid-game.");
@@ -443,29 +417,13 @@ namespace RimMandrake.LanternDeeps
                     list.Label("Warning time: " + (collapseWarningTicks / 60f).ToString("0") + " seconds at normal speed");
                     collapseWarningTicks = (int)list.Slider(collapseWarningTicks, 300f, 3600f);
                 }
-                list.CheckboxLabeled("Knockers drum at a failing roof", ref knockerAlarmEnabled,
-                    "On: a knocker that hears a roof failing (during the collapse warning) drums and runs; a tame one names the danger "
-                  + "cells and lengthens every warning on its map. Off: they ignore it. Safe mid-game.");
-                if (knockerAlarmEnabled)
-                {
-                    list.Label("Warning length with a tame knocker: " + knockerWarningFactor.ToString("0.0") + "x");
-                    knockerWarningFactor = list.Slider(knockerWarningFactor, 1f, 4f);
-                }
                 list.CheckboxLabeled("The hush is unseen in the dark", ref hushHidingEnabled,
                     "On: one or two hush lie on the unlit floor of each new Deep; on an unlit cell a hush cannot be seen or targeted, and "
                   + "anything that walks within two cells is struck. Light it and it is a plain black slab. Off: no new hush are placed and "
                   + "any that exist stay visible. Safe mid-game.");
-                list.CheckboxLabeled("Sippers drink light", ref sipperDrinkingEnabled,
-                    "On: sippers hop toward the brightest light near them and sit on it; every sipper on a light shrinks its glow "
-                  + "(never below a quarter), and the light comes back as they leave. Off: they wander. Safe mid-game.");
-                if (sipperDrinkingEnabled)
-                {
-                    list.Label("Glow lost per sipper: " + sipperCellsPerSipper.ToString("0.00") + " cells");
-                    sipperCellsPerSipper = list.Slider(sipperCellsPerSipper, 0.02f, 0.5f);
-                }
                 list.CheckboxLabeled("Tappers eat electricity", ref tapperEnabled,
                     "On: wild tappers walk to your charged batteries and drain them while they sit beside them; a tame tapper never drains, "
-                  + "stores charge while the aurora storms and pours it into any battery it stands beside. Off: neither. Safe mid-game.");
+                  + "slowly builds a charge of its own and pours it into any battery it stands beside. Off: neither. Safe mid-game.");
                 list.CheckboxLabeled("Poolers smother warmth", ref poolerSmotherEnabled,
                     "On: a wild pooler seeks the warmest thing near it: it puts out fires, drowns a fuelled heater flat, holds a powered "
                   + "heater off while it sits on it, and chills a warm body fast; a tame one only hunts fires. Fire never hurts it. Off: "

@@ -42,12 +42,6 @@ namespace RimMandrake.LanternDeeps
             forced.Add(c);
         }
 
-        /// <summary>Warning window: the setting's ticks, lengthened by a tame knocker.</summary>
-        public static int Window(int baseTicks, bool tameKnocker, float knockerFactor)
-        {
-            return (int)(baseTicks * (tameKnocker ? knockerFactor : 1f));
-        }
-
         /// <summary>
         /// Vanilla's marked list, filtered in place: cells a previous <see cref="Resolve"/> released stay marked (and are consumed
         /// from <c>released</c>); every other cell is removed and given a window ending at now + window (an already pending cell

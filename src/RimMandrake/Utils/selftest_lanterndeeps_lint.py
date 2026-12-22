@@ -11,7 +11,7 @@ Checks (each prints its count so a check that looked at nothing cannot pass sile
   4. every "RM_/RUT_/RSW_" string literal in Source resolves to a defName or <li> tag somewhere under src/ or to a Keyed translation key
   5. every "...".Translate() key (RM_ prefixed) exists in Languages/English/Keyed
   6. DeepCollapseState's saved fields (due, forced) are Scribed under their own names (released stays transient); no Scribe name is used
-     twice in a class; both kernels are in the mod csproj and the selftest csproj and carry no Verse/RimWorld/UnityEngine/Harmony using
+     twice in a class; the kernel is in the mod csproj and the selftest csproj and carries no Verse/RimWorld/UnityEngine/Harmony using
 """
 import glob
 import os
@@ -135,7 +135,7 @@ on_disk = {os.path.basename(f) for f in cs_files}
 for f in sorted(on_disk - listed):
     fail("Source/%s is not in RM_LanternDeeps.csproj (EnableDefaultCompileItems is false: it compiles into nothing)" % f)
 for f in sorted(listed - on_disk):
-    # a linked shared source (the light ledger, LIGHT_LEDGER_ONE_1) is checked where it actually lives
+    # a linked shared source is checked where it actually lives
     if f.startswith(".."):
         if not os.path.exists(os.path.normpath(os.path.join(MOD, "Source", f.replace("\\", "/")))):
             fail("csproj links %s but the file does not exist" % f)
@@ -185,7 +185,7 @@ counts["rm string literals"] = n_lit
 counts["Translate() calls"] = n_tr
 
 # ---------- 6: kernel state <-> Scribe, Scribe-name uniqueness, kernels engine-free
-comp = strip_comments(open(os.path.join(MOD, "Source", "RM_AuroraCollapse.cs"), encoding="utf-8").read())
+comp = strip_comments(open(os.path.join(MOD, "Source", "RM_DeepCollapse.cs"), encoding="utf-8").read())
 kernel = strip_comments(open(os.path.join(MOD, "Source", "RM_DeepCollapseKernel.cs"), encoding="utf-8").read())
 state_body = re.search(r"class DeepCollapseState<T>\s*\{(.*?)public int Pending", kernel, re.S).group(1)
 saved = {"due", "forced"}                                  # released is deliberately transient
@@ -212,7 +212,7 @@ for f in cs_files:
 counts["scribe calls"] = n_scribe
 sproj = open(os.path.join(MOD, "Source", "SelfTest", "RimMandrakeLanternDeeps.SelfTest.csproj"), encoding="utf-8").read()
 inc = re.findall(r'<Compile Include="([^"]+)"', sproj)
-for k in ("RM_DeepCollapseKernel.cs", "RM_SipperLedgerKernel.cs"):
+for k in ("RM_DeepCollapseKernel.cs",):
     if not any(i.endswith(k) for i in inc):
         fail("selftest csproj does not compile %s" % k)
     if k not in listed:

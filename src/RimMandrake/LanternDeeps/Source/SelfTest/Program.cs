@@ -1,5 +1,5 @@
 // LanternDeeps offline fuzz entry. Knobs (forwarded by selftest_lanterndeeps_fuzz.py): --fuzz-scale F
-// (multiplies every case count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (collapse|sipper|units).
+// (multiplies every case count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (collapse|units).
 using System;
 
 namespace RimMandrake.LanternDeeps.SelfTest

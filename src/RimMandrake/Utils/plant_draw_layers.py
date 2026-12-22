@@ -146,7 +146,6 @@ OVERRIDES: dict[str, tuple[str, str]] = {
     "RM_Sellith": (_UP, "desc: hanging fringes under the lines"),
     "RM_Neverset": (_UP, "desc: a small sprig"),
     "RM_KuvraSpout": (_UP, "desc: an upside-down cone"),
-    "RM_Lanternstone_Sowable": (_UP, "a sown lanternstone, already on Building"),
     "RM_WildHealroot": (_UP, "healroot habit: an upright herb"),
     "RUT_WildHealroot": (_UP, "healroot habit: an upright herb"),
     "Plant_HubbaGourd_Wild": (_UP, "a gourd crop plant"),

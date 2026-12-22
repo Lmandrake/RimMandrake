@@ -4,8 +4,7 @@
   Slick, blinker, knocker: three more of the twelve ruled hydrocarbon animals (owner: "Yes all 7
   and ensure hydrocarbon"). Concepts: rosters/lantern_deeps_repopulation_proposals.md §5, §8, §11.
   Same premises as wave 1: RM_HydrocarbonBloodExtension, Filth_Fuel for blood, no meat or leather,
-  fuel-class butcher products. Mechanics: Source/RM_HydrocarbonWave2.cs (slick and knocker; the
-  blinker's flash was cut 2026-11-02, FLUFF_ASKS_DECIDE_EIGHT_UNDER_VETO, and it is a plain animal). Art: artpipe
+  fuel-class butcher products. All three are plain animals. Art: artpipe
   RM_<Name>_south/east/north at the art's own drawsizes (slick 1.6, blinker 1.0, knocker 1.1).
 -->
 <Defs>
@@ -13,7 +12,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Slick</defName>
     <label>slick</label>
-    <description>A long low string of glossy pale-blue bead-segments, each with a yellow drop inside, joined by clear necks, a ring of short feelers on the front bead. It has no legs; it pumps itself along in sequence and is always wet. It sweats pentane: every cell it crosses is left with a slick of fuel that does not evaporate in the cold, and that slick burns like a fuse.</description>
+    <description>A long low string of glossy pale-blue bead-segments, each with a yellow drop inside, joined by clear necks, a ring of short feelers on the front bead. It has no legs; it pumps itself along in sequence and is always wet.</description>
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_HydrocarbonBloodExtension" />
     </modExtensions>
@@ -59,12 +58,6 @@
     <butcherProducts>
       <Chemfuel>10</Chemfuel>
     </butcherProducts>
-    <comps>
-      <li Class="RimMandrake.LanternDeeps.RM_CompProperties_TrailFilth">
-        <filth>Filth_Fuel</filth>
-        <chance>1</chance>
-      </li>
-    </comps>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -190,7 +183,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Knocker</defName>
     <label>knocker</label>
-    <description>A blind tripod: three long pale-blue stilt legs bending backward under a fist-sized body, and a long neck ending in a heavy translucent hammer-head of horn with the yellow fluid pooled inside it like a plumb-bob. It sees by tapping the rock, and it hears rock before it fails: at a roof about to fall it drums a fast alarm and runs. A tame one names the danger and gives you longer to prop it.</description>
+    <description>A blind tripod: three long pale-blue stilt legs bending backward under a fist-sized body, and a long neck ending in a heavy translucent hammer-head of horn with the yellow fluid pooled inside it like a plumb-bob. It has no eyes and sees by tapping the rock.</description>
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_HydrocarbonBloodExtension" />
     </modExtensions>
@@ -236,12 +229,6 @@
     <butcherProducts>
       <Chemfuel>8</Chemfuel>
     </butcherProducts>
-    <comps>
-      <li Class="RimMandrake.LanternDeeps.RM_CompProperties_Knocker">
-        <hearRadius>15</hearRadius>
-        <drum>Pawn_Melee_Punch_HitBuilding_Stone</drum>
-      </li>
-    </comps>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

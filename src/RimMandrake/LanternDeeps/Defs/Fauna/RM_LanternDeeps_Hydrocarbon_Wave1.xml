@@ -11,7 +11,7 @@
   Blue Desert's cold wax, same composed mod) rather than a new RUT_ item; the galuush is placed by
   RM_GenStep_Galuush (one per Deep at most, ~half of Deeps), never by the roster. The galuush's
   hot death is a chamber-sized blast and fire, and its roof comes down through the Deep's collapse
-  warnings (collapseRoofRadius, LANTERNDEEPS_AURORA_COLLAPSE_BUILD_1).
+  warnings (collapseRoofRadius, RM_DeepCollapse.cs).
 -->
 <Defs>
 
@@ -305,12 +305,9 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Shoal</defName>
     <label>shoal</label>
-    <description>Many bodies sharing one blood: small pale lozenges strung on a single glowing yellow thread, a shoal of eight to fifteen moving as one loose net. Wound one and the fluid moves between them - the hurt is spread across the net, and the net heals itself fast while it stays together. To kill one you must wound the shoal.</description>
+    <description>Many small bodies moving as one: pale lozenges strung on a single glowing yellow thread, a shoal of eight to fifteen moving as one loose net. They graze together, drift together and scatter together.</description>
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_HydrocarbonBloodExtension" />
-      <li Class="RimMandrake.CreatureBehaviors.RM_WoundLinkExtension">
-        <tag>LanternShoal</tag>
-      </li>
     </modExtensions>
     <statBases>
       <MoveSpeed>2.4</MoveSpeed>
@@ -353,13 +350,6 @@
     <butcherProducts>
       <Chemfuel>2</Chemfuel>
     </butcherProducts>
-    <comps>
-      <li Class="RimMandrake.CreatureBehaviors.CompProperties_WoundLink" />
-      <li Class="RimMandrake.CreatureBehaviors.CompProperties_GrantHediff">
-        <hediff>RM_ShoalSharedCirculation</hediff>
-        <inspectLine>Shares one circulation with its shoal.</inspectLine>
-      </li>
-    </comps>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -398,18 +388,6 @@
       <li><texPath>RM_LanternDeeps/Fauna/Hydrocarbon/Shoal/ShoalVariant</texPath></li>
     </alternateGraphics>
   </PawnKindDef>
-
-  <HediffDef>
-    <defName>RM_ShoalSharedCirculation</defName>
-    <label>shared circulation</label>
-    <description>Its fluid runs through the whole shoal: wounds close faster while others of its shoal are near.</description>
-    <hediffClass>HediffWithComps</hediffClass>
-    <isBad>false</isBad>
-    <everCurableByItem>false</everCurableByItem>
-    <comps>
-      <li Class="RimMandrake.CreatureBehaviors.CompProperties_KinMending" />
-    </comps>
-  </HediffDef>
 
   <GenStepDef>
     <defName>RM_DeepGaluush</defName>

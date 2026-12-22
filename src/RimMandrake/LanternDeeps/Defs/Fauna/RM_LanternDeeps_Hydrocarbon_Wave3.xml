@@ -131,7 +131,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Sipper</defName>
     <label>sipper</label>
-    <description>A swarm vermin the size of a thumbnail: a clear bead of liquid in a pale-blue skin so thin the yellow droplet inside shows as a point of colour, on three hair-fine legs. Alone it is invisible; a swarm is a scatter of sparks. Sippers hop toward the brightest light near them and sit on it, drinking photons into pentane, and every one of them on a lamp makes it a little dimmer. They do not fight. They just come back.</description>
+    <description>A swarm vermin the size of a thumbnail: a clear bead of liquid in a pale-blue skin so thin the yellow droplet inside shows as a point of colour, on three hair-fine legs. Alone it is invisible; a swarm is a scatter of sparks. They do not fight. They just come back.</description>
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_HydrocarbonBloodExtension" />
       <li Class="RimMandrake.CreatureBehaviors.RM_VerminPressureExtension">
@@ -183,9 +183,6 @@
       <Chemfuel>1</Chemfuel>
     </butcherProducts>
     <comps>
-      <li Class="RimMandrake.LanternDeeps.RM_CompProperties_Sipper">
-        <seekRadius>30</seekRadius>
-      </li>
       <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_VerminBreeder">
         <pawnSpawnIntervalDays>1~2</pawnSpawnIntervalDays>
         <pawnSpawnRadius>3</pawnSpawnRadius>
@@ -228,7 +225,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Tapper</defName>
     <label>tapper</label>
-    <description>A flat plate on many feet: a rounded pale-blue disc one cell wide, the yellow fluid inside branching through it in lightning-tree veins that brighten and dim in a slow pulse. It eats electricity. A wild tapper walks to your batteries, sits on them and drains them; a bank of them empties a battery bank in a night. A tame one never drains: it stores charge while the aurora storms over the Deep and pours it into any battery it sits beside.</description>
+    <description>A flat plate on many feet: a rounded pale-blue disc one cell wide, the yellow fluid inside branching through it in lightning-tree veins that brighten and dim in a slow pulse. It eats electricity. A wild tapper walks to your batteries, sits on them and drains them; a bank of them empties a battery bank in a night. A tame one never drains: it slowly builds a charge of its own and pours it into any battery it sits beside.</description>
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_HydrocarbonBloodExtension" />
     </modExtensions>
@@ -277,9 +274,8 @@
     <comps>
       <li Class="RimMandrake.LanternDeeps.RM_CompProperties_Tapper">
         <drainPerDay>600</drainPerDay>
-        <chargePerDay>1200</chargePerDay>
+        <chargePerDay>100</chargePerDay>
         <capacity>300</capacity>
-        <aurora>RM_DeepAurora</aurora>
       </li>
     </comps>
   </ThingDef>

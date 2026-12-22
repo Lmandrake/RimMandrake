@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Approach B fuzz of the LanternDeeps kernels (RM_DeepCollapseKernel.cs, RM_SipperLedgerKernel.cs), no game.
+"""Approach B fuzz of the LanternDeeps kernel (RM_DeepCollapseKernel.cs), no game.
 
-Seeded action sequences over the production kernels: the Deep's collapse-warning state machine (mark / hold / resolve / release / forced
-falls / save+load / warnings switched off) and the Sipper glow-radius ledger against the aurora's own writes. Invariants are checked after
-every step. Same wrapper shape as selftest_divinginteraction_fuzz.py: built through winbuild.stage_build, then run.
+Seeded action sequences over the production kernel: the Deep's collapse-warning state machine (mark / hold / resolve / release / forced
+falls / save+load / warnings switched off). Invariants are checked after every step. Same wrapper shape as selftest_divinginteraction_fuzz.py: built through winbuild.stage_build, then run.
 
-    python3 src/RimMandrake/Utils/selftest_lanterndeeps_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only collapse|sipper|units]
+    python3 src/RimMandrake/Utils/selftest_lanterndeeps_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only collapse|units]
 
 A failing case is shrunk and printed as `family seed N: message | actions`; --fuzz-seed N replays it.
 """

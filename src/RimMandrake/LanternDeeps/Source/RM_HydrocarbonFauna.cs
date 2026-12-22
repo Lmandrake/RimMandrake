@@ -35,7 +35,7 @@ namespace RimMandrake.LanternDeeps
         // Injuries that count as a COLD kill: no ignition.
         public List<HediffDef> coldInjuries = new List<HediffDef>();
         public string ignitionMessageKey = "RM_HotKillIgnition";
-        // LANTERNDEEPS_AURORA_COLLAPSE_BUILD_1: the galuush brings its chamber's roof down (through the Deep's
+        // The galuush brings its chamber's roof down (through the Deep's
         // collapse warnings when those are on). 0 = no roof fall.
         public float collapseRoofRadius = 0f;
 

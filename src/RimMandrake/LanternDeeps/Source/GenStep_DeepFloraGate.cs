@@ -46,7 +46,7 @@ namespace RimMandrake.LanternDeeps
 			"RM_VellokReed",
 			"RM_KuvraSpout",
 			"RM_NurrikGill",
-			"RM_Lanternstone_Sowable",
+			"RM_Lantern",
 		};
 
 		private static HashSet<ThingDef> ownedFlora;

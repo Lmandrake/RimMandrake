@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -11,8 +10,8 @@ using HarmonyLib;
 namespace RimMandrake.LanternDeeps
 {
     // ════════════════════════════════════════════════════════════════════
-    // LANTERNDEEPS_HYDROCARBON_WAVE3_BUILD_1 (split from LANTERNDEEPS_HYDROCARBON_FAUNA_BUILD_1): hush, sipper,
-    // tapper, pooler. Concepts: design/Jawa/worldbuilding/biomes/rosters/lantern_deeps_repopulation_proposals.md
+    // LANTERNDEEPS_HYDROCARBON_WAVE3_BUILD_1 (split from LANTERNDEEPS_HYDROCARBON_FAUNA_BUILD_1): hush,
+    // tapper, pooler (the sipper is a plain animal). Concepts: design/Jawa/worldbuilding/biomes/rosters/lantern_deeps_repopulation_proposals.md
     // §1, §4, §6, §7 (owner: all twelve admitted, every one hydrocarbon).
     //
     //  RM_CompHush            the hush is unseen on an unlit cell: it carries vanilla HediffComp_Invisibility
@@ -22,14 +21,9 @@ namespace RimMandrake.LanternDeeps
     //                         walks within lungeRange (vanilla AttackMelee). No Harmony: the proposal's "Harmony on
     //                         draw + targeting" is exactly what HediffComp_Invisibility already does, and every DLC
     //                         is assumed present. Placed 1-2 per new Deep by RM_GenStep_Hush, never rostered.
-    //  RM_CompSipper +        sippers hop toward the brightest lit glower within reach; RM_MapComponent_Sippers
-    //  RM_MapComponent_       counts the sippers within 1.5 cells of every lit glower each pass and shrinks that
-    //  Sippers                glower by cellsPerSipper per sipper (floor 25%), restoring it as they leave. It reads
-    //                         the radius someone else set (the aurora's x1.75) as the new base, so the two never
-    //                         fight. Breeding + cap: RM_CompVerminBreeder + RM_VerminPressureExtension (XML).
     //  RM_CompTapper          wild: seeks the nearest charged CompPowerBattery and drains it (DrawPower) while
-    //                         beside it. Tame: never drains; charges itself while RM_DeepAurora is active and pours
-    //                         that charge into any battery beside it (AddEnergy).
+    //                         beside it. Tame: never drains; builds a charge of its own slowly and pours it into
+    //                         any battery beside it (AddEnergy).
     //  RM_CompPooler          seeks the warmest thing: a loose fire, else the hottest working heater, else a
     //                         warm-blooded pawn. Beside a fire: Fire.Destroy. Beside a fuelled heater: the fuel is
     //                         spent at once (it goes out flat); beside a powered heater: CompHeatPusher.enabled is held
@@ -222,123 +216,14 @@ namespace RimMandrake.LanternDeeps
         }
     }
 
-    // ── Sipper ───────────────────────────────────────────────────────────
-
-    public class RM_CompProperties_Sipper : CompProperties
-    {
-        public float seekRadius = 30f;
-        public int checkInterval = 250;
-
-        public RM_CompProperties_Sipper() { compClass = typeof(RM_CompSipper); }
-    }
-
-    public class RM_CompSipper : ThingComp
-    {
-        private RM_CompProperties_Sipper Props => (RM_CompProperties_Sipper)props;
-
-        public override void CompTick()
-        {
-            Pawn p = parent as Pawn;
-            if (p == null || !p.Spawned || !p.IsHashIntervalTick(Props.checkInterval)) return;
-            if (!LanternDeepsSettings.sipperDrinkingEnabled || p.Faction != null || Wave3Util.Busy(p)) return;
-            CompGlower g = RM_MapComponent_Sippers.BrightestNear(p.Map, p.Position, Props.seekRadius);
-            if (g == null) return;
-            if (p.Position.InHorDistOf(g.parent.Position, 1.5f)) return;   // arrived: sit still
-            Wave3Util.GoTo(p, Wave3Util.Approach(p.Map, g.parent.Position, p.Position));
-        }
-    }
-
-    public class RM_MapComponent_Sippers : MapComponent
-    {
-        public const string SipperDef = "RM_Sipper";
-        private const int Interval = 300;
-        private static readonly FieldInfo LitGlowersField = typeof(GlowGrid).GetField("litGlowers", BindingFlags.Instance | BindingFlags.NonPublic);
-
-        // LIGHT_LEDGER_ONE_1: what the sippers take is the "ld.sipper" multiplier in the shared light ledger, composed
-        // with the aurora, the Dark and anything else on the light. The share itself is SipperKernel.Factor. Not saved:
-        // the next pass (every 300 ticks) re-asserts it from where the sippers sit.
-        private const string Owner = "ld.sipper";
-        private readonly HashSet<CompGlower> drinking = new HashSet<CompGlower>();
-        private ThingDef sipperDef;
-
-        public RM_MapComponent_Sippers(Map map) : base(map) { }
-
-        public int DrunkCount => drinking.Count;
-
-        public static IEnumerable<CompGlower> LitGlowers(Map map)
-        {
-            var set = LitGlowersField?.GetValue(map.glowGrid) as HashSet<CompGlower>;
-            if (set == null) return Enumerable.Empty<CompGlower>();
-            return set.Where(g => g?.parent != null && g.parent.Spawned && g.parent.Map == map && !(g.parent is Pawn)).ToList();
-        }
-
-        public static CompGlower BrightestNear(Map map, IntVec3 from, float radius)
-        {
-            CompGlower best = null;
-            float bestR = 0f;
-            float r2 = radius * radius;
-            foreach (CompGlower g in LitGlowers(map))
-            {
-                if ((g.parent.Position - from).LengthHorizontalSquared > r2) continue;
-                if (g.GlowRadius > bestR) { bestR = g.GlowRadius; best = g; }
-            }
-            return best;
-        }
-
-        public override void MapComponentTick()
-        {
-            if (Find.TickManager.TicksGame % Interval == 0) Pass();
-        }
-
-        public int Pass()
-        {
-            if (sipperDef == null) sipperDef = DefDatabase<ThingDef>.GetNamedSilentFail(SipperDef);
-            List<Thing> sippers = sipperDef == null ? new List<Thing>() : map.listerThings.ThingsOfDef(sipperDef);
-            var counts = new Dictionary<CompGlower, int>();
-            if (LanternDeepsSettings.sipperDrinkingEnabled && sippers.Count > 0)
-            {
-                foreach (CompGlower g in LitGlowers(map))
-                {
-                    int n = 0;
-                    IntVec3 at = g.parent.Position;
-                    for (int i = 0; i < sippers.Count; i++)
-                    {
-                        if (sippers[i] is Pawn s && !s.Dead && s.Faction == null && s.Position.InHorDistOf(at, 1.5f)) n++;
-                    }
-                    if (n > 0) counts[g] = n;
-                }
-            }
-            int changed = 0;
-            foreach (KeyValuePair<CompGlower, int> kv in counts)
-            {
-                CompGlower g = kv.Key;
-                float before = g.GlowRadius;
-                LightLedger.SetMul(g, Owner, SipperKernel.Factor(LightLedger.ScaledExceptMul(g, Owner), kv.Value, LanternDeepsSettings.sipperCellsPerSipper));
-                drinking.Add(g);
-                if (g.GlowRadius != before) changed++;
-            }
-            // a light whose sippers left (or that went dark, or off the map) gets its share back
-            foreach (CompGlower g in drinking.ToList())
-            {
-                if (counts.ContainsKey(g)) continue;
-                drinking.Remove(g);
-                float before = g.GlowRadius;
-                LightLedger.ClearMul(g, Owner);
-                if (g.GlowRadius != before) changed++;
-            }
-            return changed;
-        }
-    }
-
     // ── Tapper ───────────────────────────────────────────────────────────
 
     public class RM_CompProperties_Tapper : CompProperties
     {
         public float seekRadius = 40f;
         public float drainPerDay = 600f;       // Wd per wild tapper beside a battery
-        public float chargePerDay = 1200f;     // Wd a tame tapper takes in while the aurora storms
+        public float chargePerDay = 100f;      // Wd a tame tapper builds up on its own
         public float capacity = 300f;          // Wd a tame tapper can hold
-        public GameConditionDef aurora;
         public int checkInterval = 250;
 
         public RM_CompProperties_Tapper() { compClass = typeof(RM_CompTapper); }
@@ -395,8 +280,7 @@ namespace RimMandrake.LanternDeeps
             Map map = p.Map;
             if (p.Faction == Faction.OfPlayer)
             {
-                if (Props.aurora != null && map.gameConditionManager.ConditionIsActive(Props.aurora))
-                    charge = Mathf.Min(Props.capacity, charge + Props.chargePerDay * ticks / 60000f);
+                charge = Mathf.Min(Props.capacity, charge + Props.chargePerDay * ticks / 60000f);
                 CompPowerBattery bat = Beside(p);
                 if (bat != null && charge > 0f)
                 {
@@ -697,22 +581,6 @@ namespace RimMandrake.LanternDeeps
             Pawn prey = near.IsValid ? SpawnAt("Muffalo", near, map) : null;
             string second = prey == null ? "no prey cell" : comp.Evaluate(h);
             return "first=" + first + " hidden=" + hidden + " second=" + second + " job=" + h.CurJobDef?.defName;
-        }
-
-        // Spawns 10 sippers on a lit glower's cell, runs one drain pass, reports the radius before/after.
-        public static string ProofSipper(string unused)
-        {
-            Map map = Find.CurrentMap;
-            if (map == null) return "no map";
-            CompGlower g = RM_MapComponent_Sippers.LitGlowers(map).OrderByDescending(x => x.GlowRadius).FirstOrDefault();
-            if (g == null) return "no lit glower";
-            float before = g.GlowRadius;
-            for (int i = 0; i < 10; i++)
-            {
-                if (CellFinder.TryFindRandomCellNear(g.parent.Position, map, 1, x => x.Standable(map), out IntVec3 c)) SpawnAt("RM_Sipper", c, map);
-            }
-            int changed = map.GetComponent<RM_MapComponent_Sippers>()?.Pass() ?? -1;
-            return "glower=" + g.parent.LabelShort + " before=" + before.ToString("0.00") + " after=" + g.GlowRadius.ToString("0.00") + " changed=" + changed;
         }
 
         // Spawns a wild tapper beside the first colony battery and runs a day's worth of one pass.
