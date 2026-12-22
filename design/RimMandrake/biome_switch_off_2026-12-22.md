@@ -95,8 +95,14 @@ Off means that the element leaves the biome and its art is kept. An element on a
 - **Stays, the Scald:** steam devils; condenser and distilled water; thurlsponge over wrecks.
 - **Stays, the Grey Sea, with no tick on the question:** plants that sting and brine crowns that close; the Brine Elder's treasures; the watcher that hides in place (an idea for the Watchers mod); the pool sentinel's squirt.
 
+## The Stillsand
+- **Off:** karrask, its shed and cured plate; the Sun-Debt water ledger, pouring water into the sand, and the wet line; the brine dipping spot and boiling brine to salt; the geophone (the Watchers mod's optional geophone cue goes with it); the Last Track, Unspilled March and Return rites.
+- **Stays:** sand busters and their brood; zuurrik; the muurrok's mirror beam; the wringing still; the gale that carries people away; sun blindness and goggles; the "dust on the horizon" letter.
+- **Stays, with no tick on the question:** solar ovens; the glass workshop; the sun lance; the solar still.
+- **Check when enacting:** the wringing still and the hourbloom may depend on the water ledger; keep both working without it.
+
 ## Where the cards stand (delete this section when the last card is answered)
-- Answered: 17 of 23, the Lantern Deeps to the four sea floors. NEXT: card 18, the Stillsand. Then the Cauldron, the Weeping Stones, the Long Shade, the Wastes, the Leaning Scrub.
+- Answered: 18 of 23, the Lantern Deeps to the Stillsand. NEXT: card 19, the Cauldron. Then the Weeping Stones, the Long Shade, the Wastes, the Leaning Scrub.
 - Form of a card: one `AskUserQuestion` call for each biome, 4 multi-select questions, 4 options each, a tick means OFF, one "(Recommended)" in each question. The first question opens with the biome's place (n of 23) and names what stays. Each option says what it is, then "Off:" and "Lost:". Put `[owner-asked]` in each question, end each question with `?`, keep each header to 12 characters or fewer, and print the local time above the card.
 - Source of the elements: `Transient/biome_worth_2026-12-21.decisions.json`, the rows with `decision` = `cut`. Leave out rows the user already dropped, rows marked removed, and plumbing. Check in `src/RimMandrake/<Mod>/Defs` and `Source` what is built.
 - The user keeps many odd things that the sheet proposed to cut, and cuts rites and duplicates most often. On the Cauldron card, say that the slick's burning slime trail moves there.
