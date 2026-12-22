@@ -6,6 +6,7 @@ Item RIMMANDRAKE_BUILD_SHAPE_STAGE_CHECK_TESTS_THE_NEED_NOT_PAPER; page design/s
 throwaway check root, fake lane facts and a fake launch. Written before the code; seen failing on the base
 (list_shape.py absent, `rimflow shape` unknown).
 """
+import atexit
 import json
 import os
 # The door refuses a read of the live load (rimflow/test_process.DOOR_MARK; selftest_live_read_guard.py): this test
@@ -29,6 +30,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
 os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ls_selftest_ld_")
+atexit.register(shutil.rmtree, os.environ["RM_LIST_DISPATCH_DIR"], ignore_errors=True)
 
 FAILS = []
 X = {}
