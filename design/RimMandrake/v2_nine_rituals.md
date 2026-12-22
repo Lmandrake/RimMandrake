@@ -85,15 +85,18 @@ Each item below was retargeted to v2 on the ledger with the owner's words; its i
 
 **Deferred with no queue item of its own**, each fully specced in the register and the biome rites pass (nothing built):
 the four Abyss rites and the Unlit Wedding variant (register B2, §(c): the Dark Vigil for Ishko, the Blind Offering for
-Mob'Unloo, the Snuffing for Sh'kaar, the Lightless Burial for Ozzik), and the 23 found rites of register B7 (Contagion:
-the Sunning, the Unfinished Laid Down, the Kept Mistake; Wasteland: the Storm's Receipt, the Salted Keeping, the
-Inherited Wreck; Blue Desert: the Returned, the Charged Reed; Cracked Lands: the Chime Vigil, the Mud Claim; Cauldron:
+Mob'Unloo, the Snuffing for Sh'kaar, the Lightless Burial for Ozzik), and 20 found rites of register B7 (Contagion:
+the Sunning, the Unfinished Laid Down, the Kept Mistake; Blue Desert: the Returned, the Charged Reed; Cracked Lands: the Chime Vigil, the Mud Claim; Cauldron:
 the Filtered Cup, the Engine Hour, the Capping; the Forge: the Anvil Gift, the Flawed Masterwork; Leaning Scrub: the
 Stall-Hold; Long Shade: the Shade Tithe, the Shadow Walk; Stillsand: the Last Track, the Unspilled March; Warscar: the
 Deserter's Welcome, the Vindication Walk; Nightside Ice: the Cold Ledger). Specs: `design/Jawa/salvation_rites_2026-10-01.md`
 §(b), §(c); `design/Jawa/biome_rites_pass_2026-10-01.md` §1 to §10;
 `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice bedazzle review; deleted 2026-11-28) §6 R1. The per-god cap of five and the
 renormalising pass (`SALVATION_RITES_RENORMALIZE_PASS_1`) apply to these when v2 opens.
+
+**Switched off, in no version:** the three Wasteland rites of register B7 (the Storm's Receipt, the Salted Keeping, the
+Inherited Wreck), by the user, 2026-12-22: *"remove waste rites"*. None had code. Record: `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Wastes). The
+rites of other biomes that the same record switches off are also in no version, although this page still lists them.
 
 ## Partly-ritual items: trimmed, kept in v1
 

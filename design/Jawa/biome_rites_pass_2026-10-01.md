@@ -12,8 +12,10 @@ the Abyss. Machinery (inscription → rubbing techprint → "found rites" row �
 
 ## 0. How to read this pass
 
-**Scope.** 23 new found rites across the ten biomes, 2 or 3 each. With the Abyss's four that is
-27. Every rite below is campaign tier: its `PreceptDef`, `RitualPatternDef`, outcome effect and
+**Scope.** This pass pitched 23 new found rites across the ten biomes, 2 or 3 each; with the Abyss's four
+that was 27. The user switched off the three Wasteland rites (§2) on 2026-12-22, which leaves 20 here and 24
+with the Abyss's four. The same record, `design/RimMandrake/biome_switch_off_2026-12-22.md`, switches off
+rites of other biomes too; these counts leave out only the three of the Wasteland. Every rite below is campaign tier: its `PreceptDef`, `RitualPatternDef`, outcome effect and
 inscription ship in `mandrake.rut.rites` and nowhere else. The biome mods hold only the free-tier
 physics a rite reads (a weather, a terrain, a building); none of them names a god.
 
@@ -99,6 +101,10 @@ Salvation content. Source: `design/concepts/Contagion/rewrite_choices.md` (old C
 
 ## 2. The Wasteland
 
+> **SWITCHED OFF by the user, 2026-12-22 (*"remove waste rites"*):** the Storm's Receipt (§2.1), the Salted Keeping
+> (§2.2) and the Inherited Wreck (§2.3). None had code. Build none of them. The Wasteland teaches no rite.
+> Record: `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Wastes).
+
 **What it already has.** Nothing recycles: water, fallout and history all end here, and nothing
 rots. Ash storms re-deal the map and exhume what was buried (a trench line, a hull, a cache, a
 crime). War salvage is priced in dose, and every failed expedition adds its own wreck to the
@@ -107,7 +113,7 @@ is the Junkers' business, not a faith and not the Salvation's, and nothing below
 Source: `design/Jawa/worldbuilding/biomes/wasteland.md` §4b to §8,
 `wasteland_survivor_cast_2026-09-28.md`.
 
-### 2.1 The Storm's Receipt (Mob'Unloo, feeding)
+### 2.1 The Storm's Receipt (Mob'Unloo, feeding) — SWITCHED OFF 2026-12-22
 
 - **Needs:** a storm-exhumation site, uncovered by an ash storm within the last few days and not
   yet stripped. The organiser walks it and tallies aloud every find before anything is lifted.
@@ -124,7 +130,7 @@ Source: `design/Jawa/worldbuilding/biomes/wasteland.md` §4b to §8,
 - **Inscription:** *"The wind has opened the hold. Count it before you lift it. What is counted is
   ours."*
 
-### 2.2 The Salted Keeping (Ozzik, venting)
+### 2.2 The Salted Keeping (Ozzik, venting) — SWITCHED OFF 2026-12-22
 
 - **Needs:** a vitrified crater, and the colony's finest made thing (a masterwork or legendary
   item, or a high-tech component) carried there and buried in the salt.
@@ -143,7 +149,7 @@ Source: `design/Jawa/worldbuilding/biomes/wasteland.md` §4b to §8,
 - **Inscription:** *"We were greater than this. Bury the best of you where the great ones ended.
   The salt will keep it."*
 
-### 2.3 The Inherited Wreck (Rekko, settlement)
+### 2.3 The Inherited Wreck (Rekko, settlement) — SWITCHED OFF 2026-12-22
 
 - **Needs:** the wreck of an earlier failed expedition (a dead vehicle or crashed ship already on
   the map, or exhumed by a storm), and one piece of it carried out of the hot ground.
@@ -569,9 +575,9 @@ so. Source: `design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-
 | 1.1 | Contagion | The Sunning | Oomo | feeding | a Burn; red water in the open |
 | 1.2 | Contagion | The Unfinished Laid Down | Rekko | consolation | an undissolved Unfinished at the burn line |
 | 1.3 | Contagion | The Kept Mistake | Zizzik | warding | a broken thing left before a Bloom sortie |
-| 2.1 | Wasteland | The Storm's Receipt | Mob'Unloo | feeding | a fresh storm-exhumation site |
-| 2.2 | Wasteland | The Salted Keeping | Ozzik | venting | a vitrified crater; the colony's finest thing |
-| 2.3 | Wasteland | The Inherited Wreck | Rekko | settlement | a failed expedition's wreck in the hot ground |
+| 2.1 | Wasteland | The Storm's Receipt (SWITCHED OFF 2026-12-22) | Mob'Unloo | feeding | a fresh storm-exhumation site |
+| 2.2 | Wasteland | The Salted Keeping (SWITCHED OFF 2026-12-22) | Ozzik | venting | a vitrified crater; the colony's finest thing |
+| 2.3 | Wasteland | The Inherited Wreck (SWITCHED OFF 2026-12-22) | Rekko | settlement | a failed expedition's wreck in the hot ground |
 | 3.1 | Blue Desert | The Returned | Ta'Baa | consolation | a body the ablation line gave up |
 | 3.2 | Blue Desert | The Charged Reed | Ishko | feeding | a ripe reed field's charged heart; no fire, ion or light |
 | 4.1 | Cracked Lands | The Chime Vigil | Oomo | warding | the chime window, on a refuge ledge |
@@ -592,28 +598,28 @@ so. Source: `design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-
 
 ### God coverage across all eleven biomes (the Abyss's four included)
 
-Counted by hand from the table above plus register B2 (not an instrument).
+Counted by hand from the table above plus register B2 (not an instrument), without the three Wasteland rites
+that the user switched off on 2026-12-22.
 
 | God | Found rites | Where | Kinds | Read |
 |---|---|---|---|---|
 | ① Ishko | 3 | Abyss, Blue Desert, Leaning Scrub | feeding ×3 | balanced count; ⚠️ only ever fed, never another kind |
 | ② Ohm | 3 | Cauldron, Stillsand, Warscar | feeding ×2, consolation | balanced; the Last Track (a machine ended, heard) and the Deserter's Welcome (a machine returned) want telling apart in play |
 | ③ Oomo | **4** | Contagion, Cracked Lands, Cauldron, Stillsand | feeding ×2, warding, consolation | 🔴 **overfed**: the most of any god. It follows from water being the planet's scarcity, so every wet biome pulls toward him. First trim for the renormalize pass. |
-| ④ Mob'Unloo | **2** | Abyss, Wasteland | settlement, feeding | 🔴 **starved**: the fewest. Candidates the renormalize pass could take: the Long Shade's shade currency (a rented shade patch), or the Cracked Lands' Hutt toll gate. |
-| ⑤ Rekko | 3 | Contagion, Wasteland, Cracked Lands | consolation, settlement, feeding | balanced, and the widest spread of kinds |
+| ④ Mob'Unloo | **1** | Abyss | settlement | 🔴 **starved**: the fewest. Candidates the renormalize pass could take: the Long Shade's shade currency (a rented shade patch), or the Cracked Lands' Hutt toll gate. |
+| ⑤ Rekko | 2 | Contagion, Cracked Lands | consolation, feeding | balanced |
 | ⑥ Ta'Baa | 3 | Blue Desert, Long Shade, Warscar | consolation ×2, feeding | balanced |
 | ⑦ Zizzik | 3 | Contagion, Cauldron, Leaning Scrub | warding, starving, settlement | balanced |
 | ⑧ Sh'kaar | 3 | Abyss, Forge, Long Shade | starving, venting, warding | balanced; never fed outright, as a dangerous, hungry god should be |
-| ⑨ Ozzik | 3 | Abyss, Wasteland, Forge | consolation (interim), venting, feeding | balanced; the Lightless Burial row is interim per `SALVATION_RITES_RENORMALIZE_PASS_1` |
+| ⑨ Ozzik | 2 | Abyss, Forge | consolation (interim), feeding | balanced; the Lightless Burial row is interim per `SALVATION_RITES_RENORMALIZE_PASS_1` |
 
-**Total: 27 found rites** (4 Abyss + 23 here). Every god has at least two. At this pass every god but Zizzik held four or fewer (the per-god cap is five since 2026-10-02); Zizzik carries five since the Pyrelands sitting (owner, 2026-10-01: *"Just leave them all for now"*; list in the register, B9).
-Every biome carries two or three, and no biome repeats a kind.
+**Total: 24 found rites** (4 Abyss + 20 here; 27 before the Wasteland three were switched off). Every god but Mob'Unloo has at least two. At this pass every god but Zizzik held four or fewer (the per-god cap is five since 2026-10-02); Zizzik carries five since the Pyrelands sitting (owner, 2026-10-01: *"Just leave them all for now"*; list in the register, B9).
+Every biome but the Wasteland (none) carries two or three, and no biome repeats a kind.
 
 ### Collision check against the register (b)
 
-- **Ozzik:** the Salted Keeping vents by humility and keeps the item, the Unburdening (B4/B5)
-  vents by destroying wealth, and the Lightless Burial (B2) vents by laying grief down. They are
-  three acts, not one.
+- **Ozzik:** the Unburdening (B4/B5) vents by destroying wealth, and the Lightless Burial (B2) vents by
+  laying grief down. They are two acts, not one.
 - **Zizzik:** the Calling-Pyre is the controlled waking (B4) in its Leaning Scrub form: one rite,
   one register row. The waking still needs forms in other biomes.
 - **Ohm:** the machine-funeral (B4, a machine's end) is not the Deserter's Welcome (a machine's

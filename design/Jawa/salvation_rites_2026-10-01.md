@@ -147,15 +147,16 @@ Unburdening, the Named Grief, the Dedication.
 
 Pitched 2026-10-01 by `design/Jawa/biome_rites_pass_2026-10-01.md`, which has each rite's
 condition, inscription site, outcomes and draft inscription. Every row accepted by the owner, 2026-10-02, typed: *"Accept all rites for now."*
+He switched off the three Wasteland rows on 2026-12-22 (*"remove waste rites"*; `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Wastes)).
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
 | The Sunning | Oomo | feeding | a Burn; red water in the open | Contagion, burn-shelter wall at a valley mouth | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §1.1 |
 | The Unfinished Laid Down | Rekko | consolation | an undissolved Unfinished at the burn line | Contagion, a half-transformed tree at the front | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §1.2 |
 | The Kept Mistake | Zizzik | warding | a broken thing left before a Bloom sortie | Contagion, the rim boulder among aerofleet husks | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §1.3 |
-| The Storm's Receipt | Mob'Unloo | feeding | a fresh storm-exhumation site | Wasteland, a cargo plate the storm turned up | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §2.1 |
-| The Salted Keeping | Ozzik | venting | a vitrified crater; the colony's finest thing buried | Wasteland, fused into a crater rim | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §2.2 |
-| The Inherited Wreck | Rekko | settlement | a failed expedition's wreck in the hot ground | Wasteland, the dead crew's log panel | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §2.3 |
+| The Storm's Receipt | Mob'Unloo | feeding | a fresh storm-exhumation site | Wasteland, a cargo plate the storm turned up | SWITCHED OFF (the user, 2026-12-22: "remove waste rites"; `design/RimMandrake/biome_switch_off_2026-12-22.md`) | `biome_rites_pass_2026-10-01.md` §2.1 |
+| The Salted Keeping | Ozzik | venting | a vitrified crater; the colony's finest thing buried | Wasteland, fused into a crater rim | SWITCHED OFF (the user, 2026-12-22: "remove waste rites"; `design/RimMandrake/biome_switch_off_2026-12-22.md`) | `biome_rites_pass_2026-10-01.md` §2.2 |
+| The Inherited Wreck | Rekko | settlement | a failed expedition's wreck in the hot ground | Wasteland, the dead crew's log panel | SWITCHED OFF (the user, 2026-12-22: "remove waste rites"; `design/RimMandrake/biome_switch_off_2026-12-22.md`) | `biome_rites_pass_2026-10-01.md` §2.3 |
 | The Returned | Ta'Baa | consolation | a body the ablation line gave up, sealed aboard | Blue Desert, a returned hull's hatch | ruled-kept | `biome_rites_pass_2026-10-01.md` §3.1 |
 | The Charged Reed | Ishko | feeding | a charged reed cut from a ripe field's heart; no fire, ion or light carried | Blue Desert, a Rakatan Warning panel | ruled, reworked | `biome_rites_pass_2026-10-01.md` §3.2 |
 | The Chime Vigil | Oomo | warding | the chime window, on a refuge ledge | Cracked Lands, chime-tenders' marks | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §4.1 |
@@ -205,8 +206,8 @@ yet. Likely one with open sight lines."* The Open Boast's home, decision taken b
 | The Ceded Room | Ozzik | venting | a finished room built outside the ship, above an impressiveness floor, ceded with everything in it: doors held open, cooling off, wild seed sown; nothing reclaimed for a season; works better the better the room | Greentide, a grown-through mud dome with a lintel scratched *we were proud of this* | RULED (owner, 2026-10-02, typed); build `GREENTIDE_CEDED_ROOM_RITE_1` | `design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28) §6 R1 |
 | The Open Boast | Ozzik | feeding | each participant declares an ambition and the congregation answers with the colony's name; days later a warned hostile challenge may arrive; once per colony | Warscar, a broken reviewing rostrum on a slag terrace with long sight lines, its rail gouged with names | RULED (owner, 2026-10-02, typed; home by question card); build `WARSCAR_OPEN_BOAST_RITE_1` | `design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28) §5 idea 4 |
 
-Ozzik carries five found rites (the Lightless Burial, B2; the Salted Keeping, B7, accepted; the
-Flawed Masterwork, B7, ruled-kept; the Ceded Room and the Open Boast, B11): at the cap.
+Ozzik carries four found rites (the Lightless Burial, B2; the Flawed Masterwork, B7, ruled-kept; the Ceded Room
+and the Open Boast, B11): one under the cap. The Salted Keeping (B7) is switched off.
 
 ### B12. Found rites ruled at the Rust Cathedral sitting (RULED)
 
@@ -224,7 +225,7 @@ rite is Ohm's and is named the Stranger's Overhaul.
 | The Stranger's Overhaul | Ohm (Mob'Unloo, Ozzik react) | feeding | a damaged droid that is not the colony's, repaired in the open; at half progress, capture it (Mob'Unloo and Ohm pleased; Ozzik, the Free Droid Enclaves and the Cathedral angered) or finish and release it (Mob'Unloo annoyed; Ohm, the Enclaves and the Cathedral pleased); on the borehulk it is the Worn Bit's last stage | Rust Cathedral, a droid chassis on its back by the enclaves' road, panel open, tools laid round it, scratched *fixed, not kept* | RULED (owner, 2026-10-02, typed); build `RUSTCATHEDRAL_STRANGERS_OVERHAUL_RITE_1` | `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral bedazzle review; deleted 2026-11-28) §8 |
 
 Ohm carries five found rites (the Engine Hour, the Last Track, the Deserter's Welcome, B7, accepted; the
-Answering, B8, ruled; the Stranger's Overhaul, B12): at the cap. Rekko's count is at B17 (five, at the cap).
+Answering, B8, ruled; the Stranger's Overhaul, B12): at the cap. Rekko's count is at B17 (four, one under the cap).
 
 ### B13. Found rites ruled at the Rot sitting (RULED)
 
@@ -257,8 +258,8 @@ of debt and trade* (Mob'Unloo). The Open Water (Oomo) was not chosen. (Oomo's co
 |---|---|---|---|---|---|---|
 | The Refused Toll | Mob'Unloo | feeding | water metered by someone who does not live on it (an Imperial metering station, a new campaign site): draw in the open, in sight of the meter, and walk away without paying; the toll-keeper answers, and a participant who strikes first at that water turns the truce's wild herds on the clan | Weeping Stones, an oasis outside an Imperial garrison: a water meter torn off its post, face-down in the pool's ring, dial jammed at zero, scratched *nothing owed* | RULED (owner, 2026-10-02, typed); build `WEEPINGSTONES_REFUSED_TOLL_RITE_1` | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones bedazzle review; deleted 2026-11-28) §6 R2, §8 |
 
-Mob'Unloo carries five found rites (the Blind Offering, B2; the Storm's Receipt, B7, accepted; the Cold Ledger,
-B7, ruled-kept; Mob'Unloo's Price, B14; the Refused Toll, B15): at the cap. B6's "pool rites" row resolves to this.
+Mob'Unloo carries four found rites (the Blind Offering, B2; the Cold Ledger, B7, ruled-kept; Mob'Unloo's Price, B14;
+the Refused Toll, B15): one under the cap. The Storm's Receipt (B7) is switched off. B6's "pool rites" row resolves to this.
 
 ### B16. Found rites ruled at the Gelatinous Slime sitting (RULED)
 
@@ -280,8 +281,8 @@ side (Ishko) were not chosen.
 |---|---|---|---|---|---|---|
 | The Recall of the Written-Off | Rekko | — (unruled) | a found disposal order, struck out in the rite, calls an old salvage operation whose machines strip loose metal and then the colony's powered buildings, the ship included, until driven off; a dramatic, risky world event | the Miasma, a river-mouth disposal depot: an inscription under condemnation stamps | RULED (owner, 2026-10-02, question card); build `MIASMA_RECALL_WRITTEN_OFF_RITE_1` | `design/concepts/Miasma/rewrite_choices.md` (old Miasma bedazzle review; deleted 2026-11-28) §5 idea 4, §8 |
 
-Rekko carries five found rites (the Unfinished Laid Down, the Inherited Wreck, the Mud Claim, B7, accepted; the Mending Weld, B12;
-the Recall of the Written-Off, B17): **at the cap**. (The Seating, B4, is a pantheon-design rite, not a found one, and is not counted,
+Rekko carries four found rites (the Unfinished Laid Down, the Mud Claim, B7, accepted; the Mending Weld, B12;
+the Recall of the Written-Off, B17): **one under the cap**. The Inherited Wreck (B7) is switched off. (The Seating, B4, is a pantheon-design rite, not a found one, and is not counted,
 as at every earlier count.)
 
 ### B18. Found rites of the Scald (PITCHED)
@@ -292,9 +293,10 @@ Sitting Q4 (b), 2026-10-02 (decision taken by question card): a bathing rite for
 |---|---|---|---|---|---|---|
 | The Margin Bath | Ta'Baa (Oomo is at the cap) | consolation | three or more unarmored participants in the Scald's cool margin cove; arrivals by recent launch raise the outcome | the Scald, a pilgrim's bathing-stone at the cove edge | PITCHED (god choice owner's to rule); build waits on the margin cove and the found-rite machinery; item `SCALD_BATHING_RITE_1` | `design/Jawa/worldbuilding/biomes/the_scald_margin_bath_rite_2026-10-03.md` |
 
-**Count (by hand from the tables above, not an instrument): 114 rows.** B1 5 + B2 5 + B3 23 +
-B4 7 + B5 28 + B6 8 + B7 23 + B8 2 + B9 1 + B10 1 + B11 2 + B12 2 + B13 1 + B14 2 + B15 1 + B16 1 + B17 1 + B18 1. **105 are the Salvation's** (B1 to B5, B7 to B18;
-the Unburdening appears in both B4 and B5, and Nine Faults in both B5 and B8, so 103 distinct). Sh'kaar
+**Count (by hand from the tables above, not an instrument): 111 rows.** The three Wasteland rows of B7, switched
+off on 2026-12-22, are not counted; rites of other biomes that the same record switches off still are. B1 5 + B2 5 + B3 23 +
+B4 7 + B5 28 + B6 8 + B7 20 + B8 2 + B9 1 + B10 1 + B11 2 + B12 2 + B13 1 + B14 2 + B15 1 + B16 1 + B17 1 + B18 1. **103 are the Salvation's** (B1 to B5, B7 to B18;
+the Unburdening appears in both B4 and B5, and Nine Faults in both B5 and B8, so 101 distinct). Sh'kaar
 now carries four found rites (the Snuffing, the Anvil Gift, the Shade Tithe, the Felled Noon): one under the cap.
 
 **Per-god cap: five found rites** (decision taken by question card 2026-10-02 09:23 PDT, raising it from
