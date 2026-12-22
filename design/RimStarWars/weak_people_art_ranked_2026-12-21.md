@@ -5,7 +5,7 @@ clothing tags that can put the thing on screen), used to order the work, not a s
 references and the beast art: every head and droid was a flat shape with a thick black outline, the worst class; clothing was outlined and flat; weapons
 were outlined but readable. So heads come first, then droids, then clothing, then weapons, then item icons; inside a class, the most met first.
 
-State read 2026-12-22 09:05 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
+State read 2026-12-22 09:25 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
 
 ## The ten worst at the start
 
@@ -18,7 +18,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 |---|---|---|---|---|---|---|---|
 | heads | 61 | 61 | 0 | 0 | 0 | 0 | 0 |
 | droids | 47 | 39 | 0 | 0 | 0 | 8 | 0 |
-| worn | 151 | 146 | 2 | 0 | 0 | 3 | 0 |
+| worn | 151 | 148 | 0 | 0 | 0 | 3 | 0 |
 | weapons | 170 | 166 | 0 | 0 | 0 | 4 | 0 |
 | items | 221 | 219 | 0 | 0 | 0 | 2 | 0 |
 
@@ -177,7 +177,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 2.6 | bandana (`Headbands_bandana`) | ours |
 | 2.6 | heavy combat suit (`CombatSuit_Heavy`) | ours |
 | 2.5 | hood, masked (`Sith_apprentice_hood`) | ours |
-| 2.4 | jetpack, light (`pack_jetpack_light`) | round 1 queued |
+| 2.4 | jetpack, light (`pack_jetpack_light`) | ours |
 | 2.4 | robes, wayfarer's (`Robes_onderon`) | ours |
 | 2.1 | Mandalorian Supercommando Armor (`Mandalorian_Supercommando`) | ours |
 | 1.9 | heavy battle armor (`HeavyBattleArmor`) | ours |
@@ -281,7 +281,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | headwrap, open (`headwrap_openheadwrap`) | ours |
 | 0.0 | jacket, scoundrel's (`Accessories_jacket_smuggler`) | ours |
 | 0.0 | jetpack, heavy (`pack_jetpack_heavy`) | ours |
-| 0.0 | jetpack, launcher (`pack_jetpack_mid`) | round 1 queued |
+| 0.0 | jetpack, launcher (`pack_jetpack_mid`) | ours |
 | 0.0 | masked cap (`Undersuits_onderonhat_hat`) | ours |
 | 0.0 | overcoat, Exchange agent's (`Robes_trenchcoat`) | ours |
 | 0.0 | robes, armored (`Robes_gand`) | ours |
