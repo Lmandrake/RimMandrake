@@ -1,0 +1,58 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 10.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.32462899999999995
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "gicon_Bionics_ImplantPackage_J",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "item@v1",
+   "sha": "2076c952a889"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "6856c3edf332334638e793227b73669d3b6d459f6efaf3ccd97650bf8d158957",
+  "scale.png": "71ddebe55d9109217f6e6457611c049c0e67ce463dc8ba2298676f6da044b41a"
+ },
+ "source_sha256": {
+  "single": "6856c3edf332334638e793227b73669d3b6d459f6efaf3ccd97650bf8d158957",
+  "scale": "71ddebe55d9109217f6e6457611c049c0e67ce463dc8ba2298676f6da044b41a"
+ }
+}

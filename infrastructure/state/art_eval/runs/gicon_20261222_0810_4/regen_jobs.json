@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_gicon_Items_belt_jalshey_adv_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Items_belt_jalshey_adv",
+  "prompt": "A RimWorld item icon: a Star Wars waist equipment belt, unfastened and lying open on the ground in a relaxed, slightly uneven C-shaped curve, like a belt just set down. The buckle sits at the front of the curve, nearest the viewer. The belt has two free ends at the back, each finished with its own small rounded metal end tip. The back of the curve is wide open: the two ends rest far apart, with a broad clear gap between them about a third as wide as the whole belt, showing the transparent background straight through. The strap runs from one end tip, round through the front buckle, to the other end tip. The strap is a smooth, slim, flat band of supple pale green metal, finished in pale olive green and olive green. The front buckle is a flat plate, a little broader than the strap, holding one glowing violet stone in a flat setting. Seen from a three-quarter view above, so the open C shape reads clearly. The belt alone, filling most of the canvas, centred, both end tips and the buckle fully inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0810_4",
+  "module": "single",
+  "target_texpath": "Items/belt_jalshey_adv"
+ },
+ {
+  "id": "arteval_gicon_Items_belt_qeldroma_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Items_belt_qeldroma",
+  "prompt": "A RimWorld item icon: a Star Wars equipment belt lying open in a curve, buckle in front: a smooth slim teal metal band, finished in pale teal and teal. The front buckle holds one pale, washed-out rose-pink stone in a flat setting. The stone is a light soft tint like rose quartz, clearly lighter in value than the teal metal around it, with light rose-pink facets, near-white pink highlights and gentle dusty-pink shading. The object alone as it lies on the ground, no hand and no person, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Painted in natural matte colour: the teal metal rich, the stone soft, chalky and pastel pink.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0810_4",
+  "module": "single",
+  "target_texpath": "Items/belt_qeldroma"
+ }
+]

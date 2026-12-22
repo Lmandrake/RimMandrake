@@ -1,0 +1,65 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 12.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.33063240000000005
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.0
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "gicon_Lightsaber_crystal_8",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "item@v1",
+   "sha": "2076c952a889"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "c4809eb264f97c9ddd9161b5e9e7d1565f285f8f222c10087089c1c05cff7de5",
+  "scale.png": "7d18ea21caac273a388cae54819ea4a6b6e7600e19a7dc83fe68c6b4b7691083"
+ },
+ "source_sha256": {
+  "single": "c4809eb264f97c9ddd9161b5e9e7d1565f285f8f222c10087089c1c05cff7de5",
+  "scale": "7d18ea21caac273a388cae54819ea4a6b6e7600e19a7dc83fe68c6b4b7691083"
+ }
+}

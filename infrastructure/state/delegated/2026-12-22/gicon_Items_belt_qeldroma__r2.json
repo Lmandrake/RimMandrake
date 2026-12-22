@@ -1,0 +1,65 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 15.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3355914
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 12.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "gicon_Items_belt_qeldroma",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish ['SCALE_WRONG']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "item@v1",
+   "sha": "2076c952a889"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "2b588d5c06eeef35f748f9a95c550478effe14a076391239af209ac3ebfd4d42",
+  "scale.png": "3be32fe90d7ebcb87a5aec1b795b7dbd0816826e8b5f4b43e01f7088483958db"
+ },
+ "source_sha256": {
+  "single": "2b588d5c06eeef35f748f9a95c550478effe14a076391239af209ac3ebfd4d42",
+  "scale": "3be32fe90d7ebcb87a5aec1b795b7dbd0816826e8b5f4b43e01f7088483958db"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "subject": "gicon_Lightsaber_crystal_2",
+ "pick": "r2",
+ "ruling": "{\"pick\":\"r2\",\"why\":\"Despite being too elongated, r2 best reads as a chunky square crystal with a distinct pyramid tip and clear neutral-grey facets at RimWorld size, improving on the old icon.\"}",
+ "judge": "gpt_consult.py --kind art"
+}

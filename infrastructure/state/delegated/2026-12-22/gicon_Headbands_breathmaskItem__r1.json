@@ -1,0 +1,58 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 10.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.32451520000000006
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "gicon_Headbands_breathmaskItem",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "item@v1",
+   "sha": "2076c952a889"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "a2ccc32baa362991327e7f5cbdc564640a38779cee5afa35716a7f4b4ef8cded",
+  "scale.png": "338addf370bab6c34f110e3fb984b24688bf5a08a31533a04251f658dc5c1e32"
+ },
+ "source_sha256": {
+  "single": "a2ccc32baa362991327e7f5cbdc564640a38779cee5afa35716a7f4b4ef8cded",
+  "scale": "338addf370bab6c34f110e3fb984b24688bf5a08a31533a04251f658dc5c1e32"
+ }
+}

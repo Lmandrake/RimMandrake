@@ -1,0 +1,65 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 13.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.33399940000000006
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "gicon_droidarmor_droidarmor_heavy_czerka",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "item@v1",
+   "sha": "2076c952a889"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "cd9d15dcb4d68f681a477c8f235b532053c1a3f7e12e1c22050faa25aa3b844f",
+  "scale.png": "46c6d3db299119678b2e31b73f32c9bef7787f0ae0298f0044af2f8c069d2f1e"
+ },
+ "source_sha256": {
+  "single": "cd9d15dcb4d68f681a477c8f235b532053c1a3f7e12e1c22050faa25aa3b844f",
+  "scale": "46c6d3db299119678b2e31b73f32c9bef7787f0ae0298f0044af2f8c069d2f1e"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "subject": "gicon_Lightsaber_crystal_2",
+ "decision": "RULED",
+ "artpipe_job": "gicon_Lightsaber_crystal_2_v2",
+ "ruling": "infrastructure/state/art_eval/rulings/gicon_Lightsaber_crystal_2.json",
+ "pictures": {
+  "p0.png": "40b93df430b0359b20c77fd2300fa15debedde6e0770a5b72d32374dc9121068"
+ }
+}

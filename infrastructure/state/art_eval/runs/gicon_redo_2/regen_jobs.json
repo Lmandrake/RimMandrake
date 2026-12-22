@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_Items_belt_medic_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Items_belt_medic",
+  "prompt": "A RimWorld item icon: a Star Wars field medic's equipment belt, unfastened and lying flat on the ground as one length of strap bent into a wide open C-shaped curve, seen from a slightly raised viewpoint. The strap has two separate free ends at the front of the curve, with a wide clear gap between them, about a quarter of the curve's width, where the empty transparent background shows through into the middle of the C. One free end carries the buckle, turned toward the viewer. The other free end is a tapered strap tip with its latch tongue, lying well apart from the buckle. The strap is crowded with small medical pouches, vials and two blue-lit instruments. Every pouch has a plain, unmarked face. The belt is finished in grey steel and near-white. The belt is the only object in the picture, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, softly blended painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_redo_2",
+  "module": "single",
+  "target_texpath": "Items/belt_medic"
+ }
+]

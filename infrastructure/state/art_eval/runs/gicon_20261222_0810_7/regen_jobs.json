@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_Items_glove_programmer_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Items_glove_programmer",
+  "prompt": "A RimWorld item icon: a pair of heavy work gloves laid one over the other, thin and supple, with bright blue, magenta and white panels and fine data cables along the fingers, finished in steel blue and rose pink. The pair is one left glove and one right glove, mirror images of each other. Each glove has four long separate fingers and one clearly shaped thumb, five digits per glove. Both gloves lie flat with the backs facing up and the fingers pointing toward the top of the picture. The cuffs cross one over the other in a V shape, so the two sets of fingers fan apart. The thumb of the glove on the left side sticks out to the far left, and the thumb of the glove on the right side sticks out to the far right. Each thumb is shorter and thicker than the fingers, starts low on the side of the palm and angles away from the hand, with a clear wedge of empty background between thumb and first finger. Narrow gaps of empty background separate the fingers, so all eight fingers and both thumbs read clearly at small size. A fine data cable runs along each finger and thumb. The empty gloves are the only object, lying on the ground, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art: broad matte painted value planes with soft visible brushstrokes, supple material with scuffed seams, simplified detail that reads at small size, softly blended painted edges, soft light from the upper left. Value and colour contrast carry the silhouette. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0810_7",
+  "module": "single",
+  "target_texpath": "Items/glove_programmer"
+ }
+]

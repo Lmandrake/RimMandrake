@@ -1,0 +1,6 @@
+{
+ "subject": "gicon_UI_Icon_HK47",
+ "pick": "keep",
+ "ruling": "no drawn round passes the size gate",
+ "judge": "gpt_consult.py --kind art"
+}

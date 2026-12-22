@@ -1,0 +1,58 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 10.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.3250476
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "gicon_droidarmor_droidarmor_light_stuffable",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "item@v1",
+   "sha": "2076c952a889"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "single.png": "b0a1d066fc2df589bfa8b59308d2d91dd41eb70b7a19f4c0a4614a7f0cf6d0fc",
+  "scale.png": "37fcc76eeef4d72e94e4bd0dd06e7daa7e03f149533659ed5f6435cc8be8a0a9"
+ },
+ "source_sha256": {
+  "single": "b0a1d066fc2df589bfa8b59308d2d91dd41eb70b7a19f4c0a4614a7f0cf6d0fc",
+  "scale": "37fcc76eeef4d72e94e4bd0dd06e7daa7e03f149533659ed5f6435cc8be8a0a9"
+ }
+}

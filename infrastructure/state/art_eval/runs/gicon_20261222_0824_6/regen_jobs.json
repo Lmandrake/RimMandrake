@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_droidarmor_droidarmor_heavy_impact_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_droidarmor_droidarmor_heavy_impact",
+  "prompt": "A RimWorld item icon: a set of bolt-on armour plates for a Star Wars droid, freshly unpacked and laid out on the ground as loose spare parts, seen from above at a slight angle. The set is exactly three separate pieces arranged side by side. In the centre lies a thick slab-sided chest shell with a small open service panel; its flat sides end in clean, plain edges with empty bolt holes. To its left lies one heavy shoulder plate, and to its right lies a second heavy shoulder plate. Each shoulder plate is a single compact curved shell, clearly smaller than the chest shell, resting detached and tipped at its own angle so that its hollow inner face, thick rim and bolt holes show. A wide clear gap of transparent background separates each shoulder plate from the chest shell, so the three pieces have three distinct silhouettes that stay distinct at small size. Brass yellow and grey steel finish. The three pieces alone fill most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0824_6",
+  "module": "single",
+  "target_texpath": "Items/droidarmor/droidarmor_heavy_impact"
+ }
+]

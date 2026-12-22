@@ -3,9 +3,9 @@
 The art queue draws in this order. **Met** is a reach score from the defs (`src/RimMandrake/Utils/art/people_reach.py`: the pawn kinds, xenotype chances and
 clothing tags that can put the thing on screen), used to order the work, not a spawn rate. **Looks** was judged on contact sheets against the canon
 references and the beast art: every head and droid was a flat shape with a thick black outline, the worst class; clothing was outlined and flat; weapons
-were outlined but readable. So heads come first, then droids, then clothing, then weapons; inside a class, the most met first.
+were outlined but readable. So heads come first, then droids, then clothing, then weapons, then item icons; inside a class, the most met first.
 
-State read 2026-12-22 07:50 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
+State read 2026-12-22 08:37 PST. The feeder's own list: `python3 src/RimMandrake/Utils/art/people_gear_feed.py list`. Tusken gear is another line's and is not here.
 
 ## The ten worst at the start
 
@@ -20,6 +20,7 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | droids | 47 | 39 | 0 | 0 | 0 | 8 | 0 |
 | worn | 149 | 146 | 0 | 0 | 0 | 3 | 0 |
 | weapons | 170 | 166 | 0 | 0 | 0 | 4 | 0 |
+| items | 223 | 184 | 0 | 37 | 0 | 2 | 0 |
 
 ## Heads
 
@@ -467,6 +468,234 @@ the peoples met most. The droids were recognised as borrowed only later that nig
 | 0.0 | Z6 Rotary Blaster Cannon (`jdsa_Z6_Rotary_Blaster_Cannon`) | ours |
 | 0.0 | paralysis needler (`droidweapon_dartstun`) | ours |
 | 0.0 | toxic needler (`droidweapon_darttox`) | ours |
+
+## Item icons
+
+| met | what | state |
+|---|---|---|
+| 0.0 | "Whistling Birds" launcher (`droidweapon_droidweapon_whistlingbird`) | ours |
+| 0.0 | Advanced Medpac (`Medpacs_medpac_adv`) | ours |
+| 0.0 | Antidote kit (`Medpacs_medpac_antidote`) | ours |
+| 0.0 | Arkanian energy shield (`Items_shield_arkanian`) | ours |
+| 0.0 | Armorweave (`Items_Armorweave`) | ours |
+| 0.0 | Bavakar strength system (`Bionics_ImplantSystem_I`) | ours |
+| 0.0 | Beemon package (`Bionics_ImplantPackage_K`) | ours |
+| 0.0 | Beskar (`raw_resources_metal_ingot`) | ours |
+| 0.0 | Bothan sensory goggles (`Headbands_bothangogglesItem`) | ours |
+| 0.0 | Class I Czerka droid armor (`droidarmor_droidarmor_light_czerka`) | ours |
+| 0.0 | Class I droid Agrinium armor (`droidarmor_droidarmor_light_agrinium`) | ours |
+| 0.0 | Class I droid Desh plating (`droidarmor_droidarmor_light_desh`) | ours |
+| 0.0 | Class I droid armor (`droidarmor_droidarmor_light_stuffable`) | ours |
+| 0.0 | Class I droid composite heavy plating (`droidarmor_droidarmor_light_composite`) | ours |
+| 0.0 | Class I droid environmental plating (`droidarmor_droidarmor_light_env`) | ours |
+| 0.0 | Class I droid impact armor (`droidarmor_droidarmor_light_impact`) | ours |
+| 0.0 | Class II Czerka droid armor (`droidarmor_droidarmor_medium_czerka`) | ours |
+| 0.0 | Class II droid Desh plating (`droidarmor_droidarmor_medium_desh`) | ours |
+| 0.0 | Class II droid Quadranium armor (`droidarmor_droidarmor_medium_quadranium`) | ours |
+| 0.0 | Class II droid armor (`droidarmor_droidarmor_medium_stuffable`) | ours |
+| 0.0 | Class II droid composite heavy plating (`droidarmor_droidarmor_medium_composite`) | ours |
+| 0.0 | Class II droid environmental plating (`droidarmor_droidarmor_medium_env`) | ours |
+| 0.0 | Class II droid impact armor (`droidarmor_droidarmor_medium_impact`) | ours |
+| 0.0 | Class III Czerka droid armor (`droidarmor_droidarmor_heavy_czerka`) | ours |
+| 0.0 | Class III droid Desh plating (`droidarmor_droidarmor_heavy_desh`) | ours |
+| 0.0 | Class III droid Diatium armor (`droidarmor_droidarmor_heavy_diatium`) | ours |
+| 0.0 | Class III droid armor (`droidarmor_droidarmor_heavy_stuffable`) | ours |
+| 0.0 | Class III droid composite heavy plating (`droidarmor_droidarmor_heavy_composite`) | ours |
+| 0.0 | Class III droid environmental plating (`droidarmor_droidarmor_heavy_env`) | round 2 drawn, being judged |
+| 0.0 | Class III droid impact armor (`droidarmor_droidarmor_heavy_impact`) | round 2 drawn, being judged |
+| 0.0 | Cortosis (`raw_resources_plasteel_blank`) | ours |
+| 0.0 | Crystal, Adegan (`Lightsaber_crystal_8`) | ours |
+| 0.0 | Crystal, Blue (`Lightsaber_crystal_1`) | ours |
+| 0.0 | Crystal, Bronze (`Lightsaber_crystal_14`) | ours |
+| 0.0 | Crystal, Cyan (`Lightsaber_crystal_9`) | ours |
+| 0.0 | Crystal, Damind (`Lightsaber_crystal_12`) | ours |
+| 0.0 | Crystal, Dragite (`Lightsaber_crystal_13`) | ours |
+| 0.0 | Crystal, Green (`Lightsaber_crystal_wateringcan`) | ours |
+| 0.0 | Crystal, Jenurax (`Lightsaber_crystal_18`) | ours |
+| 0.0 | Crystal, Nextor (`Lightsaber_crystal_15`) | ours |
+| 0.0 | Crystal, Orange (`Lightsaber_crystal_6`) | ours |
+| 0.0 | Crystal, Red (`Lightsaber_crystal_3`) | ours |
+| 0.0 | Crystal, Ruusan (`Lightsaber_crystal_10`) | ours |
+| 0.0 | Crystal, Sapith (`Lightsaber_crystal_11`) | ours |
+| 0.0 | Crystal, Silver (`Lightsaber_crystal_5`) | ours |
+| 0.0 | Crystal, Stygium (`raw_resources_stygium`) | ours |
+| 0.0 | Crystal, Turquoise (`Lightsaber_crystal_gem`) | ours |
+| 0.0 | Crystal, Violet (`Lightsaber_crystal_2`) | ours |
+| 0.0 | Crystal, Viridian (`Lightsaber_crystal_7`) | ours |
+| 0.0 | Crystal, Yellow (`Lightsaber_crystal_4`) | ours |
+| 0.0 | Czerka utility belt (`Items_belt_utilitypouches`) | ours |
+| 0.0 | Deathstick (`Consumables_Deathsticks`) | ours |
+| 0.0 | Duracrete (`raw_resources_uranium_blank`) | ours |
+| 0.0 | Echani battle stimulant (`Stimulants_stim_echani`) | ours |
+| 0.0 | Echani dueling shield (`Items_shield_echani2`) | ours |
+| 0.0 | Echani shield (`Items_shield_echani1`) | ours |
+| 0.0 | Exchange visor (`Headbands_exchangevisorItem`) | ours |
+| 0.0 | Exchange work gloves (`Items_glove_exchange`) | ours |
+| 0.0 | Gordulan reaction system (`Bionics_ImplantSystem_L`) | ours |
+| 0.0 | Gree hypershield (`Items_shield_hapan`) | ours |
+| 0.0 | Heart of the Guardian (`Lightsaber_crystal_heart`) | ours |
+| 0.0 | Jal Shey belt (`Items_belt_jalshey`) | ours |
+| 0.0 | Jal Shey mentor belt (`Items_belt_jalshey_adv`) | ours |
+| 0.0 | Jedi armband (`Items_armband_exile`) | ours |
+| 0.0 | Kolto (`ResourceSys_Kolto_kolto`) | ours |
+| 0.0 | Krayt Dragon Pearl (`Lightsaber_crystal_pearl`) | ours |
+| 0.0 | Life Support Pack (`Medpacs_medpac_life`) | ours |
+| 0.0 | Lornan device (`Bionics_ImplantImplant_C`) | ours |
+| 0.0 | Mandalorian Iron (`raw_resources_raw_metal`) | ours |
+| 0.0 | Mandalorian melee shield (`Items_shield_mando1`) | ours |
+| 0.0 | Mandalorian power shield (`Items_shield_mando2`) | ours |
+| 0.0 | Mantle of the Force (`Lightsaber_crystal_mantle`) | ours |
+| 0.0 | Medical interface visor (`Headbands_medicalvisorItem`) | ours |
+| 0.0 | Medpac (`Medpacs_medpac`) | ours |
+| 0.0 | Mon Calamari buckler (`Items_armband_moncal`) | ours |
+| 0.0 | Nagai combat gloves (`Items_glove_horizontal`) | ours |
+| 0.0 | Navardan regenerator (`Bionics_ImplantSystem_K`) | ours |
+| 0.0 | Pride of Mandalore (`Lightsaber_crystal_17`) | ours |
+| 0.0 | Qel-Droma belt (`Items_belt_qeldroma`) | ours |
+| 0.0 | Rhydonium fuel (`ResourceSys_Rhydonium_RhydoniumFuel`) | ours |
+| 0.0 | Rhydonium powder (`ResourceSys_Rhydonium_RawRhydonium`) | ours |
+| 0.0 | Saber-dart needler (`droidweapon_droidweapon_dartsaber`) | ours |
+| 0.0 | Sith energy shield (`Items_shield_sith`) | ours |
+| 0.0 | Sith power gauntlets (`Items_glove_both`) | ours |
+| 0.0 | Sith regenerator (`Bionics_ImplantImplant_sith`) | ours |
+| 0.0 | Tibanna gas (`ResourceSys_Plasma_Tibanna`) | ours |
+| 0.0 | Verpine ocular enhancer (`Headbands_verpineheadbandItem`) | ours |
+| 0.0 | Verpine prototype shield (`Items_shield_verpine`) | ours |
+| 0.0 | accuracy gloves (`Items_glove_vertical`) | ours |
+| 0.0 | adrenal alacrity (`Stimulants_stim_yellow`) | ours |
+| 0.0 | adrenal stamina (`Stimulants_stim_green`) | ours |
+| 0.0 | adrenal strength (`Stimulants_stim_blue`) | ours |
+| 0.0 | adrenaline amplifier (`Items_belt_capacity`) | ours |
+| 0.0 | advanced combat system (`Bionics_ImplantSystem_A`) | ours |
+| 0.0 | alacrity device (`Bionics_ImplantImplant_G`) | ours |
+| 0.0 | astromech droid head (`UI_Icon_T3`) | ours |
+| 0.0 | battle droid head (`UI_Icon_HK47`) | kept old by ruling |
+| 0.0 | battle stimulant (`Stimulants_stim_red`) | ours |
+| 0.0 | bio-antidote system (`Bionics_ImplantSystem_E`) | ours |
+| 0.0 | biotech device (`Bionics_ImplantImplant_A`) | ours |
+| 0.0 | breath mask (`Headbands_breathmaskItem`) | ours |
+| 0.0 | buster missile (`Rockets_rocket_buster`) | ours |
+| 0.0 | cardio package (`Bionics_ImplantPackage_B`) | ours |
+| 0.0 | cardio power system (`Bionics_ImplantSystem_H`) | ours |
+| 0.0 | cortosis gauntlet (`Items_armband_cortosis`) | ours |
+| 0.0 | credits (`Items_Credits`) | ours |
+| 0.0 | cyber reaction system (`Bionics_ImplantSystem_G`) | ours |
+| 0.0 | data spike (Imperial) (`Items_DataSpike`) | round 1 drawn, being judged |
+| 0.0 | demolitions visor (`Headbands_demovisorItem`) | ours |
+| 0.0 | droid Exchange interface (`droidtech_droidsoftware_K`) | round 1 drawn, being judged |
+| 0.0 | droid agility upgrade (`droidtech_droidhardware_D`) | ours |
+| 0.0 | droid anatomy library (`droidtech_droidsoftware_HK`) | round 1 drawn, being judged |
+| 0.0 | droid assassination module (`droidtech_droidsensor_hk`) | round 1 drawn, being judged |
+| 0.0 | droid battle upgrade (`droidtech_droidsensor_J`) | round 1 drawn, being judged |
+| 0.0 | droid computer probe (`droidtech_droidsoftware_E`) | round 1 drawn, being judged |
+| 0.0 | droid databank (`Items_DroidMemoryModule`) | round 1 drawn, being judged |
+| 0.0 | droid durability upgrade (`droidtech_droidhardware_B`) | ours |
+| 0.0 | droid fighting upgrade (`droidtech_droidsensor_E`) | round 1 drawn, being judged |
+| 0.0 | droid frame (`DroidParts_DroidParts_c`) | round 1 drawn, being judged |
+| 0.0 | droid leg actuator (`Items_DroidBodyPart_Standard`) | round 1 drawn, being judged |
+| 0.0 | droid lockout bypass (`droidtech_droidsoftware_B`) | round 1 drawn, being judged |
+| 0.0 | droid machine interface (`droidtech_droidsoftware_A`) | round 1 drawn, being judged |
+| 0.0 | droid manipulator arm (`Items_DroidBodyPart_Advanced`) | round 1 drawn, being judged |
+| 0.0 | droid memory upgrade (`droidtech_droidsensor_K`) | round 1 drawn, being judged |
+| 0.0 | droid micro-optics (`droidtech_droidsensor_H`) | round 1 drawn, being judged |
+| 0.0 | droid motion tracker (`droidtech_droidsensor_A`) | round 1 drawn, being judged |
+| 0.0 | droid motivator (`Items_DroidBodyPart_Overclocked`) | round 1 drawn, being judged |
+| 0.0 | droid motivator booster (`droidtech_droidhardware_E`) | ours |
+| 0.0 | droid omniscience unit (`droidtech_droidsensor_goto`) | round 1 drawn, being judged |
+| 0.0 | droid parabolic guides (`droidtech_droidhardware_A`) | ours |
+| 0.0 | droid perception sensors (`droidtech_droidsensor_I`) | round 1 drawn, being judged |
+| 0.0 | droid power cell (`DroidParts_DroidParts_b`) | round 1 drawn, being judged |
+| 0.0 | droid processor (`Items_DroidBrain`) | ours |
+| 0.0 | droid reference database (`droidtech_droidsensor_L`) | round 1 drawn, being judged |
+| 0.0 | droid remote interface (`droidtech_droidhardware_I`) | ours |
+| 0.0 | droid scavenger upgrade (`droidtech_droidhardware_C`) | ours |
+| 0.0 | droid security interface tool (`droidtech_droidsoftware_J`) | round 1 drawn, being judged |
+| 0.0 | droid self-sustaining unit (`droidtech_droidhardware_T3`) | ours |
+| 0.0 | droid sensor (`Items_DroidBodyPart_Makeshift`) | round 1 drawn, being judged |
+| 0.0 | droid servo (`DroidParts_DroidParts_a`) | round 1 drawn, being judged |
+| 0.0 | droid stabilization subroutine (`droidtech_droidsoftware_F`) | round 1 drawn, being judged |
+| 0.0 | droid surveillance upgrade (`droidtech_droidsensor_B`) | round 1 drawn, being judged |
+| 0.0 | droid system fortification (`droidtech_droidsensor_G`) | round 1 drawn, being judged |
+| 0.0 | droid systems upgrade (`droidtech_droidhardware_F`) | ours |
+| 0.0 | droid warfare upgrade (`droidtech_droidsensor_F`) | round 1 drawn, being judged |
+| 0.0 | durability device (`Bionics_ImplantImplant_F`) | ours |
+| 0.0 | energy shield (`Items_shield`) | ours |
+| 0.0 | enhancement D-Package (`Bionics_ImplantDPackage_D`) | ours |
+| 0.0 | field medic belt (`Items_belt_medic`) | ours |
+| 0.0 | fitness package (`Bionics_ImplantPackage_I`) | ours |
+| 0.0 | fractured Kyber crystal (`Lightsaber_crystal_16`) | ours |
+| 0.0 | frag grenade belt (`GrenadeBelts_grenadebelt_frag`) | ours |
+| 0.0 | health package (`Bionics_ImplantPackage_J`) | ours |
+| 0.0 | heavy droid head (`UI_Icon_SentWD`) | round 1 drawn, being judged |
+| 0.0 | high-explosive missile (`Rockets_rocket_ex`) | ours |
+| 0.0 | hyper-adrenal alacrity (`Stimulants_hyperstim_yellow`) | ours |
+| 0.0 | hyper-adrenal stamina (`Stimulants_hyperstim_green`) | ours |
+| 0.0 | hyper-adrenal strength (`Stimulants_hyperstim_blue`) | ours |
+| 0.0 | hyper-battle stimulant (`Stimulants_hyperstim_red`) | ours |
+| 0.0 | immortality D-Package (`Bionics_ImplantDPackage_C`) | ours |
+| 0.0 | immunity D-Package (`Bionics_ImplantDPackage_G`) | ours |
+| 0.0 | insight device (`Bionics_ImplantImplant_B`) | ours |
+| 0.0 | insulated gloves (`Items_glove_basic`) | ours |
+| 0.0 | interface visor (`Headbands_interfacevisorItem`) | ours |
+| 0.0 | ion grenade belt (`GrenadeBelts_grenadebelt_ion`) | ours |
+| 0.0 | ion missile (`Rockets_rocket_ion`) | kept old by ruling |
+| 0.0 | jetpack, launcher (`Jetpacks_jetpack_mid`) | ours |
+| 0.0 | jetpack, light (`Jetpacks_jetpack_light`) | ours |
+| 0.0 | labour droid head (`UI_Icon_KM1HMD`) | round 1 drawn, being judged |
+| 0.0 | light-scan goggles (`Headbands_lightscangogglesItem`) | ours |
+| 0.0 | lightsaber emitter matrix (`Items_lightsaberpart_emitter`) | ours |
+| 0.0 | lightsaber lens fixture (`Items_lightsaberpart_lens`) | ours |
+| 0.0 | lightsaber power cell (`Items_lightsaberpart_pcell`) | ours |
+| 0.0 | memory package (`Bionics_ImplantPackage_E`) | ours |
+| 0.0 | mental boost D-Package (`Bionics_ImplantDPackage_K`) | ours |
+| 0.0 | mental boost device (`Bionics_ImplantImplant_H`) | ours |
+| 0.0 | mental boost package (`Bionics_ImplantPackage_G`) | ours |
+| 0.0 | mental boost system (`Bionics_ImplantSystem_C`) | ours |
+| 0.0 | nerve enhancement system (`Bionics_ImplantSystem_F`) | ours |
+| 0.0 | neural band (`Headbands_neuralbandItem`) | ours |
+| 0.0 | numbness system (`Bionics_ImplantSystem_J`) | ours |
+| 0.0 | perception D-Package (`Bionics_ImplantDPackage_E`) | ours |
+| 0.0 | personality matrix (`Items_DroidVoiceModule`) | round 1 drawn, being judged |
+| 0.0 | pheromone package (`Bionics_ImplantPackage_D`) | ours |
+| 0.0 | physical boost D-Package (`Bionics_ImplantDPackage_J`) | ours |
+| 0.0 | physical boost device (`Bionics_ImplantImplant_I`) | ours |
+| 0.0 | physical boost package (`Bionics_ImplantPackage_F`) | ours |
+| 0.0 | physical boost system (`Bionics_ImplantSystem_B`) | ours |
+| 0.0 | plasma cartridge (`ResourceSys_Plasma_BlasterPack`) | ours |
+| 0.0 | plasma grenade belt (`GrenadeBelts_grenadebelt_plasma`) | ours |
+| 0.0 | plasma missile (`Rockets_rocket_plasma`) | ours |
+| 0.0 | poison grenade belt (`GrenadeBelts_grenadebelt_poison`) | ours |
+| 0.0 | power device (`Bionics_ImplantImplant_D`) | ours |
+| 0.0 | power droid head (`UI_Icon_gonk`) | round 1 drawn, being judged |
+| 0.0 | primitive droid head (`UI_Icon_GOTO`) | round 1 drawn, being judged |
+| 0.0 | probe droid head (`UI_Icon_KX12UPD`) | round 1 drawn, being judged |
+| 0.0 | programmer gloves (`Items_glove_programmer`) | ours |
+| 0.0 | protocol droid head (`UI_Icon_GE3PD`) | round 1 drawn, being judged |
+| 0.0 | quickness D-Package (`Bionics_ImplantDPackage_B`) | ours |
+| 0.0 | rebreather mask (`Headbands_stabilizermaskItem`) | ours |
+| 0.0 | reflex package (`Bionics_ImplantPackage_C`) | ours |
+| 0.0 | regal visor (`Headbands_regalvisorItem`) | ours |
+| 0.0 | response package (`Bionics_ImplantPackage_L`) | ours |
+| 0.0 | restraining bolt (`Items_RestraintBolt`) | ours |
+| 0.0 | retinal combat device (`Bionics_ImplantImplant_E`) | ours |
+| 0.0 | safety harness (`Items_belt_utility`) | ours |
+| 0.0 | skills D-Package (`Bionics_ImplantDPackage_H`) | ours |
+| 0.0 | skills device (`Bionics_ImplantImplant_J`) | ours |
+| 0.0 | skills package (`Bionics_ImplantPackage_H`) | ours |
+| 0.0 | skills system (`Bionics_ImplantSystem_D`) | ours |
+| 0.0 | sonic grenade belt (`GrenadeBelts_grenadebelt_sonic`) | ours |
+| 0.0 | spacer Medkit (`Items_Medkits`) | ours |
+| 0.0 | spice (`raw_resources_Sovereign_spice`) | ours |
+| 0.0 | stealth field generator (`Items_belt_stealth`) | ours |
+| 0.0 | strength D-Package (`Bionics_ImplantDPackage_A`) | ours |
+| 0.0 | strength enhancer (`Items_belt_attribute`) | ours |
+| 0.0 | strength package (`Bionics_ImplantPackage_A`) | ours |
+| 0.0 | stun grenade belt (`GrenadeBelts_grenadebelt_stun`) | ours |
+| 0.0 | thermal detonator belt (`GrenadeBelts_grenadebelt_thermaldet`) | ours |
+| 0.0 | thermal shield (`Items_shield_thermal`) | ours |
+| 0.0 | ultra component (`Items_czerka_component`) | ours |
+| 0.0 | universal D-Package (`Bionics_ImplantDPackage_I`) | ours |
+| 0.0 | water (`Consumables_Water`) | ours |
 
 ## Borrowed people art that no driver draws yet
 

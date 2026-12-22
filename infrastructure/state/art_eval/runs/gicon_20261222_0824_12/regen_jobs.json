@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_Lightsaber_crystal_2_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Lightsaber_crystal_2",
+  "prompt": "A RimWorld item icon: one lightsaber focusing crystal, a short, chunky, squat block of clear crystal shaped like a square prism with a low pyramid cap. The body is straight-sided and square in cross-section: its four sides stay parallel for two thirds of the total length, from a flat square bottom end up to a crisp shoulder, and the body is about as long as it is wide. Above the shoulder sits a short, compact four-sided pyramid tip, one third of the total length, its four triangular faces meeting at a single apex, with a sharp change of angle where the cap joins the body. The whole crystal is about one and a half times as long as it is wide, a stout, sturdy, compact shape. Seen in three-quarter view, tilted slightly, so that two side faces of the body, two faces of the pyramid cap and the sharp shoulder between them are all clearly readable. The crystal is translucent, clear and colourless, in pale neutral greys with bright faces and darker edges. The object alone as it lies on the ground, drawn large and centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, glassy translucent facets with lightly chipped edges, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Painted only in neutral greys from near-white to dark: the game multiplies its colour in.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0824_12",
+  "module": "single",
+  "target_texpath": "Items/Upgrades/Lightsaber/crystal_2"
+ }
+]

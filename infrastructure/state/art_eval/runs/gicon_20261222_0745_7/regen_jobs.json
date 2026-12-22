@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_gicon_Bionics_ImplantImplant_F_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "gicon_Bionics_ImplantImplant_F",
+  "prompt": "A RimWorld item icon: a Star Wars cybernetic implant from a surgeon's tray, finished in near-white and grey steel. The body is a thin, flat, slender plate-like casing, like a narrow metal wafer, about three times as long as it is wide and very shallow in depth. It shows one broad planar face toward the viewer and a narrow, straight sidewall along one long side, so its thinness reads at a glance. Shallow, low ribs run straight across the flat face, and the corners are crisp with a small bevel. One long, fine needle electrode extends straight from one end of the casing. Three small, short connector prongs stand in a neat row at the opposite end, each clearly separate. The implant lies flat on the ground on a diagonal, needle toward the upper right and prongs toward the lower left, seen from a high angle. The object is shown alone, filling most of the canvas, centred, every part inside the frame, on a fully transparent background. A hand-painted oil illustration in the manner of vanilla RimWorld item art, realistic: broad matte painted value planes with soft visible brushstrokes, worn metal with scuffed edges, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. A near-white flat face set against mid and dark grey steel on the sidewall, needle and prongs. Painted in full natural colour, rich but matte.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "gicon_20261222_0745_7",
+  "module": "single",
+  "target_texpath": "Items/Bionics/ImplantImplant_F"
+ }
+]
