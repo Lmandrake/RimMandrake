@@ -256,7 +256,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Send only surviving items to the user, mark items an agent cannot judge as such, and include one line stating what was caught. If the user's first comment catches something an agent could have seen, the material was not ready.
 - No agent composes a review-sheet page by hand, yet an agent still reads every generated page.
 - Scope: every artifact, sheet, save, image, card, or report presented to the user.
-- Checked by: `src/RimMandrake/Utils/art/prereview.py`, enforced by `serve_gated.py`, `review_queue.py`, and `sheet_to_artifact.py` (refusing any sheet without a complete `<stem>.prereview.json`).
+- Enforced by: `src/RimMandrake/Utils/art/prereview.py` (`serve_gated.py`, `review_queue.py` and `sheet_to_artifact.py` run it and refuse any sheet without a complete `<stem>.prereview.json`).
 - Root line: `CLAUDE.md` §Nothing reaches the user unread.
 
 ## Options he must LOOK at ship as a savegame
@@ -534,8 +534,9 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 ## Codex leave line
 
 - Stop sending new Codex jobs at Codex's leave line in `./acct plan` (queried via `./acct can-use codex`); the reserve above that line belongs to the user.
-- While a stop that lets only `art` through stands on Codex (`./pipe show`), Codex takes only a job that makes or changes a picture. A question that judges, grades, ranks or captions a picture makes no picture and is refused, whatever kind its caller names; the door the job uses decides. Enforced by: `src/RimMandrake/rimflow/codex_art_only.py`.
-- With or without that stop, the pipeline's picture judges go to Gemini, then Claude (`src/RimMandrake/Utils/picture_judge.py`; page `design/specs/2026-12-22-picture-judge/boundary.md`). A judge that did not run is recorded as not run, never as a pass. Enforced by: `src/RimMandrake/Utils/selftest_picture_judge.py`.
+- While a stop that lets only `art` through stands on Codex (`./pipe show`), Codex takes only a job that makes or changes a picture. A question that judges, grades, ranks or captions a picture makes no picture and is refused, whatever kind its caller names; the door the job uses decides.
+- With or without that stop, the pipeline's picture judges go to Gemini, then Claude (`src/RimMandrake/Utils/picture_judge.py`; page `design/specs/2026-12-22-picture-judge/boundary.md`). A judge that did not run is recorded as not run, never as a pass.
+- Enforced by: `src/RimMandrake/rimflow/codex_art_only.py` (each Codex door asks it) and `src/RimMandrake/Utils/selftest_picture_judge.py` (`./publish`).
 
 ### On the day of an account's reset, that account drains
 
