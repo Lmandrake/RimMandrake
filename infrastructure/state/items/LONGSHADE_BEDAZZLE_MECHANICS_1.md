@@ -1,5 +1,7 @@
 # LONGSHADE_BEDAZZLE_MECHANICS_1 — the Long Shade's shade package
 
+The smoke calendar's haze act and ash act, and learning shade gear by watching animals, were switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`) and are out of the mod; nothing about them is owed. The tazzok is now an ordinary wild animal.
+
 Ruled 2026-09-29, `LONGSHADE_BEDAZZLE_SITTING_1` volley turns 2–4, with every ruling on the ledger.
 Design source: `design/Jawa/worldbuilding/biomes/longshade_shade_ideation_2026-09-29.md`, in
 particular §3, §6.2–6.5 and "Rulings — volley turn 4". **Blocked on `SOLAR_HEAT_EXPOSURE_1`**,

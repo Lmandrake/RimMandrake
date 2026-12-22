@@ -1,5 +1,7 @@
 # SCRUB_PROVE_WIND_FIRE_AND_RITUAL
 
+The scenes `sc_scent`, `sc_pyre_beliefs` and `sc_pyre_ritual` are gone: scent and the calling-pyre were switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). The other scenes stay.
+
 ## spec
 
 Historical item id retained; current work is wind/fire and shared evidence, with calling-pyre deferred. Implement witness_observer, independent two-tile sun geometry (0.1-degree tolerance, correct E/W plant snap), actual configured wind values/effective tables with non-Scrub controls, wind-fog day/night audio and isolated production missing-art material-load fixtures. Keep useful turbine/load/breakdown/repair, exposure, scent, raid weighting and actual spread. Positive franchise-free thundersteps require the already-authorized species rehome/dependency untangle and base binding, without aliases or save migration. Add real TakingEvent through PropertyEngine.Fire/shared-store/property-reader with identity/age/type separation and humanlike-only reporting; animal-capable fire perception remains separate. ix_fire_accountability uses an actual lighter/spread/stamping/maker pursuit without pyre. Existing pyre code receives characterization only; its acceptance/build work belongs to the next Design Version.

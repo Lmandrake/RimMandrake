@@ -1,5 +1,7 @@
 # LEANINGSCRUB_MECHANICS_BUILD_1 — Build the Leaning Scrub mechanics
 
+The scent half of part 2 (wild prey smelling people), the calling-pyre with its beliefs in part 5, the better fuel value of dead venomvine in part 4 and the pilgrim camps of part 8 were switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`) and are out of the mod. Fire spread by wind, the fire-stamping giants, the blanket and dead venomvine as plain fuel stay.
+
 From `LEANINGSCRUB_BEDAZZLE_SITTING_1` (owner: "Yes in 1" admitted the whole
 slate spine; final ruling trimmed the warning theme). Analysis + engine notes:
 `design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_review_2026-09-29.md`

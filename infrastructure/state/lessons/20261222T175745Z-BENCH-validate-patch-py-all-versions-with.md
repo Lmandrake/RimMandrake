@@ -1,0 +1,1 @@
+validate_patch.py --all-versions with --defs on the three src/ tiers plus the game's Data validates our mods offline on Guardian with 0 false 'matches 0 nodes' errors; without --all-versions, patches on mods outside ModsConfig read as 0 matches

@@ -1,5 +1,7 @@
 # STILLSAND_SOLAR_STILL_1 — the solar still and the wringing still
 
+The line "Every litre counts on the Debt" is void: the Sun-Debt water ledger was switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). The solar still and the wringing still stay.
+
 From `STILLSAND_GLASS_LENS_CHAIN_1` §5, which that pass did not build. Read the parent's §5 for
 the full ruling.
 

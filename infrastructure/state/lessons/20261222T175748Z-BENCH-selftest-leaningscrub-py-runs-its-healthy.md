@@ -1,0 +1,1 @@
+selftest_leaningscrub.py runs its healthy case and 255 planted breaks in series for 17 minutes; the cases are independent, so a multiprocessing pool over run([break]) gives the same answers in 2 to 3 minutes

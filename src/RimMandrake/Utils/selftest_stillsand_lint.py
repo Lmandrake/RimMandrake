@@ -31,7 +31,7 @@ PLANTS = [
     ("thumper never beats", T, "<beatIntervalTicks>600</beatIntervalTicks>", "<beatIntervalTicks>0</beatIntervalTicks>", "stillsand-sun"),
     ("thumper calls no one", T, "<maxCallsPerBeat>4</maxCallsPerBeat>", "<maxCallsPerBeat>0</maxCallsPerBeat>", "stillsand-sun"),
     ("still cycle of zero ticks", S, "<ticksPerCycle>6000</ticksPerCycle>", "<ticksPerCycle>0</ticksPerCycle>", "stillsand-sun"),
-    ("still feed that yields nothing", S, "<litres>3</litres>", "<litres>0</litres>", "stillsand-sun"),
+    ("still feed that yields nothing", S, "<perCycle>5</perCycle><litres>2</litres>", "<perCycle>5</perCycle><litres>0</litres>", "stillsand-sun"),
     ("sun factor floor above 1", G, "<minSunFactor>0.15</minSunFactor>", "<minSunFactor>1.5</minSunFactor>", "stillsand-sun"),
     ("unknown sun table kind", G, "<kind>lensBench</kind>", "<kind>lensBenc</kind>", "stillsand-sun"),
     ("settings key used twice", "Source/RM_DuneGaleSettings.cs", 'Scribe_Values.Look(ref galeEnabled, "galeEnabled", true);', 'Scribe_Values.Look(ref galeEnabled, "carryEnabled", true);', "stillsand-settings"),

@@ -1,5 +1,7 @@
 # TERMINALBIOMES_REVIEW_FIXES_1 — fix wave from the 29-file TerminalBiomes full-file review, 2026-09-27
 
+Findings on the cargo float, the sun-sphere and the suulk are void: those things were switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`) and are out of the mod.
+
 ## spec
 
 Three sonnet reviewers swept all 29 C# files changed in the Twilight build wave

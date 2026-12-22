@@ -1,0 +1,1 @@
+In a slim clone a mod selftest that checks pictures goes red: symlink the bench clone's Textures for the run, and remove the link before any git status or commit, because the link makes git list every picture as deleted
