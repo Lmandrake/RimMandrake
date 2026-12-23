@@ -1,7 +1,8 @@
 # Does SteveDesktop hold a fourth game? Readings of 2026-12-14
 
 Line `RIMMANDRAKE_MEASURE_WHETHER_STEVEDESKTOP_HOLDS_A_FOURTH_GAME` (Conductor brief, 2026-12-14). Decision of 2026-12-14: **NO ROOM**,
-because Windows memory was short. Decision of 2026-12-22: **ROOM** (the next section); Steve4 is made.
+because Windows memory was short. Decision of 2026-12-22: **ROOM** (the next section); Steve4 is made, and after the
+trial of the same evening Steve4 stays open.
 
 ## The new readings and the decision of 2026-12-22: ROOM
 
@@ -36,6 +37,53 @@ With Steve4 up on the 28-mod minimal list, its map running at top speed, Steve1 
   (`design/specs/2026-11-25-steve-idle-game-stop/boundary.md`).
 
 The readings are in `samples_2026-12-22.jsonl` beside the sampler.
+
+## The trial of 2026-12-22: Steve4 STAYS OPEN
+
+Steve4 opened to the queues at 10:09:45 PM PST 2026-12-22. TheRot's waiting run took it at 10:10 PM with no restart.
+**Decision: keep Steve4. The other three games did not slow by a clear margin.** The trial is short: 46 clean
+minutes with Steve4 open against 6 hours without it. The jobs were real builder jobs, so each window ran different work.
+
+Speed, from each game's `tps` record (samples of 30 ticks or more; Steve1, Steve2 and Steve3 only) [measured]:
+
+| window (PST, Dec 22) | ms per tick, median: Steve1 / Steve2 / Steve3 | the three together | samples at 0.9 or more of the wanted speed |
+|---|---|---|---|
+| three games, 4:00 to 10:00 PM | 1.62 / 1.71 / 1.65 | 1.67 | 289 of 317 |
+| four games, 10:10 to 10:44 PM | 3.04 / 1.15 / 1.99 | 1.93 | 40 of 53 |
+| four games, 11:04 to 11:16 PM | 1.93 / 1.51 / 0.77 | 1.58 | no sample at a fixed speed |
+
+- Spread: with three games, the middle half of the samples lay between 1.17 and 2.38 ms. Of the six four-game
+  medians, only Steve1's 3.04 is above that range.
+- Steve1's 3.04 is its job, not Steve4: GelatinousSlime read 3.07 ms from 10:00 to 10:03 PM, before Steve4 opened.
+- Each mod list against itself: 8 lists ran both before and after. Four were slower (1.15, 1.18, 1.23 and 1.74 times)
+  and four were faster (0.74, 0.83, 0.85 and 0.86 times). The geometric mean is 1.03. The 1.74 is GelatinousSlime again.
+- The speed ratio is the weak part. Its median stayed at 0.98 (Steve1) and 1.06 (Steve2), but Steve1's lower quarter fell
+  from 0.96 to 0.86. Steve3 has no clean sample of the ratio.
+- Left out: 10:44 to 11:04 PM. The worker on this line ran 154 tests inside WSL then, the processor was at 100%, and Steve3 ran
+  at 0.75 of the wanted speed. Heavy work inside WSL slows the games.
+
+Load time, launch to main menu [measured]:
+
+| game | before: 10% / median / 90% | after: median |
+|---|---|---|
+| Steve2 | 36 / 44 / 59 s (82 starts) | 39 s (5 starts) |
+| Steve3 | 32 / 40 / 52 s (105 starts) | 41 s (5 starts) |
+| Steve4 | none | 38 s (6 starts) |
+
+Steve1 has no launch record of the same kind. From its first log line to the menu, its median was 43 s before, and its starts
+after took 27 to 47 s. Two of Steve1's starts were bad:
+
+- The start of 10:06 PM stopped inside FlowWorks' patching and never reached the menu; its own run restarted it. Steve4's
+  first proof, two clone syncs and a start of Steve3 ran at that moment. One start in 318 failed in the 4 days before. The
+  cause is not known (`infrastructure/state/lessons/20261223T062550Z-BENCH-guardian-rimworld-1-7-start-can.md`).
+- The start of 10:18 PM took about 175 s, with a gap of 136 s before the first log line. Gaps of 21 to 64 s came 4 times in 196
+  starts before Steve4.
+
+Memory and processor with four games up, each held by a run [measured]: at 11:16:24 PM Windows had 66.6 GB free, the games used
+3.0, 3.6, 2.9 and 3.2 GB, and the card had 7,055 MiB free. At 11:13 PM the processor was 61% to 66% busy.
+
+To close Steve4 to the queues, on Archmagi: `./pipe off game:Steve4 --why "..." --until "..." --ages-out "..."`. Close it if Steve1, Steve2 and Steve3 together stay over
+2.4 ms per tick (the upper quarter with three games) on normal jobs, or if starts that stop become common.
 
 ## The decision rule (from the brief)
 
