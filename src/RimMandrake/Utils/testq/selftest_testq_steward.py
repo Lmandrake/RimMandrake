@@ -217,8 +217,19 @@ def t_one_lane_cause_seen_twice_gets_one_cause_id_and_a_work_run(W, T, step, fin
             if os.path.exists(T.q("fill_seen.json")):
                 os.remove(T.q("fill_seen.json"))
             T.fill_plan = lambda *x, _c=chains, **k: {"verdict": "pick", "pick": list(_c), "text": "would queue"}
+            n_notes = len([e for e in events("note") if e.get("id") == picked[0]]) if picked else 0
             step(t0)
+            if picked:
+                it_pre = W.world()[1].items[picked[0]]
+                notes_pre = len([e for e in events("note") if e.get("id") == picked[0]])
+                check(it_pre.blocked and notes_pre == n_notes,
+                      "returning cause stays on its external wait with no new note before L1_S")
             picked.append((step(t0 + W.L1_S + 5)["incident"] or {}).get("item"))
+            if len(picked) == 2:
+                it_post = W.world()[1].items[picked[0]]
+                notes_post = len([e for e in events("note") if e.get("id") == picked[0]])
+                check(not it_post.blocked and notes_post == n_notes + 1,
+                      "returning cause lifts its wait and notes the ticket once unowned_s reaches L1_S")
             spawns.append(len(events("spawn")))
             finished("DONE", None, t0 + W.L1_S + 6)
             W.lane_state = lambda *x: W._st("EXHAUSTED", "nothing to fill", settled=True)
@@ -310,6 +321,19 @@ def t_one_ssh_outage_is_one_cause_and_ends_when_ssh_answers(W, T, step, events, 
                 T.q("steward.json"))
             rec = step(t + 120)
             check(rec["state"] == "GAME_PAUSED" and rec["incident"] is not None, "%s: the incident stays" % what)
+        # ssh answers while the lane is unsettled (a pending READY job, not yet a fault): the incident stays
+        fresh()
+        T.fill_plan = paused
+        ssh(None, None, t + 60)
+        job = S.make_job("Mock", {"chains": ["c1"]}, "guard", "BENCH", "abc1234")
+        job["submitted"] = W.iso(t + 90)
+        S.dump(job, T.q("pending", job["id"] + ".json"))
+        S.dump({"epoch": t, "state": "UNREACHABLE", "fault": True, "to_retire": [], "last_item": None, "incident": {
+            "state": "UNREACHABLE", "since": W.iso(t), "unowned_s": 60, "level": 0, "item": None, "told": None}},
+            T.q("steward.json"))
+        rec = step(t + 120)
+        check(rec["state"] == "READY" and not rec["fault"] and rec["incident"] is not None,
+              "ssh answers while the lane is READY (unsettled): the incident stays: %s" % rec["incident"])
     finally:
         T.fill_plan = real_plan
         fresh()
