@@ -1,0 +1,3 @@
+A GameCondition's SkyTarget can only darken: RimWorld 1.7 takes the lower value in each colour channel (SkyTarget.LerpDarken, SkyColorSet.LerpDarken), so a condition cannot turn orange dusk light toward white or blue (seen live 2026-12-23 in SleepingIce: an 85 % pull moved 5 PM ice only from (144,115,69) to (140,116,78)). Change the finished sky in a Harmony postfix on SkyManager.CurrentSkyTarget instead. Clear-weather dusk colours are strongest at sun glow 0.6, not at 0.
+item: RIMMANDRAKE_HANSOLO_LANDER_SLEEPINGICE_0_2_3_FROM_NOMAD
+home: skills/rimworld-modding/references/project-engine-facts.md
