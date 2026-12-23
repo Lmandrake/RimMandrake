@@ -767,7 +767,8 @@ PAGES = {"claude": "https://claude.ai/settings/usage", "codex": "https://chatgpt
 
 def open_page(which, profile):
     ps = shutil.which("powershell.exe") or "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
-    script = subprocess.run(["wslpath", "-w", str(HERE / "account_reset_page.ps1")], capture_output=True, text=True, check=True).stdout.strip()
+    script = subprocess.run(["wslpath", "-w", str(HERE / "account_reset_page.ps1")], capture_output=True, text=True, check=True,
+                            timeout=60).stdout.strip()
     # budget: danger=a hung PowerShell leaves the caller waiting for good; longest=14 s (2026-12-22)
     r = subprocess.run([ps, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Prof", profile, "-Url", PAGES[which]],
                        capture_output=True, cwd="/mnt/c", timeout=180)
