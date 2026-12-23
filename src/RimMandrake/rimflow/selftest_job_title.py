@@ -59,6 +59,8 @@ def t_a_good_title_is_kept():
 def t_a_prompt_begins_with_its_title():
     """The owner, 2026-12-22: "What is the "Your judgment is sealed." job in Gemini?" agy takes no title flag and its
     list shows a conversation by its first line, so the prompt itself begins with the title."""
+    import tempfile
+    import agy_transport as AT
     body = "Your judgment is sealed. Repair only.\nLine two.\n"
     check("the title is the first line and the prompt follows unchanged",
           JT.titled(body, "Code check, repairs", "a.py") == "Code check, repairs: a.py\n" + body)
@@ -68,6 +70,18 @@ def t_a_prompt_begins_with_its_title():
     for paths, want in (([], "no files"), (["src/a.py"], "a.py"), (["src/a.py", "b/c.py"], "a.py and 1 more"),
                         (["src/a.py", "b/c.py", "d.py"], "a.py and 2 more")):
         check("files_detail(%r)" % (paths,), JT.files_detail(paths) == want, JT.files_detail(paths))
+    big = "x" * AT.ARG_PROMPT_MAX
+    at_limit = ("Code check, repairs: " + "a" * 200)[:200]
+    over_limit = at_limit + "z"
+    with tempfile.TemporaryDirectory() as tmp:
+        kept = AT.prompt_argument(at_limit + "\n" + big, tmp).splitlines()
+        check("a spilled prompt with a 200-char first line keeps it as line 1 before the spill instruction",
+              len(kept) >= 2 and kept[0] == at_limit and kept[1].startswith("Your whole brief is in one file"),
+              kept[:2])
+        dropped = AT.prompt_argument(over_limit + "\n" + big, tmp)
+        check("a spilled prompt with a 201-char first line omits that line and starts with the spill instruction",
+              dropped.startswith("Your whole brief is in one file") and over_limit not in dropped,
+              dropped[:240])
 
 
 def bad_caller():
