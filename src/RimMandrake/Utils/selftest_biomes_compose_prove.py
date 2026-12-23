@@ -26,27 +26,33 @@ def check(name, cond, detail=""):
 BASE = """<Defs>
   <BiomeDef Name="Base" Abstract="True"><generatesNaturally>false</generatesNaturally></BiomeDef>
   <BiomeDef Name="Middle" ParentName="Base" Abstract="True"><label>m</label></BiomeDef>
+  <BiomeDef Name="MiddleTrue" ParentName="Base" Abstract="True"><generatesNaturally>true</generatesNaturally></BiomeDef>
   <BiomeDef Name="Loop" ParentName="Loop" Abstract="True"><label>l</label></BiomeDef>
+  <BiomeDef Name="LoopA" ParentName="LoopB" Abstract="True"><label>a</label></BiomeDef>
+  <BiomeDef Name="LoopB" ParentName="LoopA" Abstract="True"><label>b</label></BiomeDef>
 </Defs>"""
 KIDS = """<Defs>
   <BiomeDef ParentName="Base"><defName>FromBase</defName></BiomeDef>
   <BiomeDef ParentName="Middle"><defName>FromGrandparent</defName></BiomeDef>
+  <BiomeDef ParentName="MiddleTrue"><defName>FromMiddleTrue</defName></BiomeDef>
   <BiomeDef ParentName="Base"><defName>OwnTrue</defName><generatesNaturally>true</generatesNaturally></BiomeDef>
   <BiomeDef><defName>OwnFalse</defName><generatesNaturally>false</generatesNaturally></BiomeDef>
   <BiomeDef><defName>Plain</defName></BiomeDef>
   <BiomeDef ParentName="SomeCoreBase"><defName>ForeignParent</defName></BiomeDef>
   <BiomeDef ParentName="Loop"><defName>LoopedParent</defName></BiomeDef>
+  <BiomeDef ParentName="LoopA"><defName>TwoStepLoop</defName></BiomeDef>
 </Defs>"""
 
 with tempfile.TemporaryDirectory(prefix="st_biomes_prove_") as tmp:
-    for rel, text in (("Defs/A/base.xml", BASE), ("Defs/B/kids.xml", KIDS)):
+    for rel, text in (("Defs/B/kids.xml", KIDS), ("Defs/Z/base.xml", BASE)):
         p = os.path.join(tmp, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(text)
     BC.entry_dir = lambda src, e: tmp
-    for dn, want in (("FromBase", False), ("FromGrandparent", False), ("OwnTrue", True), ("OwnFalse", False),
-                     ("Plain", True), ("ForeignParent", True), ("LoopedParent", True)):
+    for dn, want in (("FromBase", False), ("FromGrandparent", False), ("FromMiddleTrue", True), ("OwnTrue", True),
+                     ("OwnFalse", False), ("Plain", True), ("ForeignParent", True), ("LoopedParent", True),
+                     ("TwoStepLoop", True)):
         got = P.source_generates({"key": "x"}, dn)
         check("gate_%s" % dn, got is want, "got %s, want %s" % (got, want))
 
