@@ -30,6 +30,7 @@ for _p in (RIMFLOW, HERE):
         sys.path.insert(0, _p)
 
 import fresh_reader as FR  # noqa: E402
+import time_budget  # noqa: E402
 
 B = FR.beside
 CODEX_SPENT = "Codex is spent until 11:36 PM PST (usage limit)"
@@ -572,7 +573,7 @@ class GeminiPatchBack(unittest.TestCase):
         fake.chmod(0o755)
         env = {k: v for k, v in os.environ.items() if k != "TMPDIR"}
         subprocess.run(["bash", "-c", script], env=dict(env, HOME=str(home)), capture_output=True, text=True,
-                       timeout=120)
+                       timeout=time_budget.CALL_S)
         made = Path((home / "made").read_text().strip())
         self.addCleanup(lambda: made.exists() and made.rmdir())
         self.assertFalse(made.exists(), "%s outlived the repair" % made)
