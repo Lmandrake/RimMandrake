@@ -218,6 +218,13 @@ def t_only_a_passed_part_joins():
     check("a passed build that has not landed is no fault of the list", f == "", f)
     check("a group with no passed part is refused, each part with its reason",
           "Wind" in (build(src, "sky")[1] or "") and "walk" in build(src, "sky")[1], build(src, "sky"))
+    data["groups"]["sw"]["parts"][1]["walk"]["build"] = "1.2.0"
+    save(src, data)
+    write(os.path.join(src, "RimStarWars", "Beta", "About", "About.xml"), about("mandrake.rsw.beta", "Beta", "1.10.0"))
+    out, why = build(src)
+    check("a folder newer than the build he walked joins (including multi-digit versions)",
+          why is None and sorted(os.listdir(os.path.join(out, "Parts"))) == ["Alpha", "Beta"],
+          why or os.listdir(os.path.join(out, "Parts")))
     write(os.path.join(src, "RimMandrake", "Utils", "mod_roadmap.json"),
           json.dumps({"verdicts": {"Walked": {"20261201T000000Z": "passed", "20261202T000000Z": "fix asked"}}}))
     check("a pass that a later verdict took back does not join", "Alpha" in (build(src)[1] or ""), build(src))
@@ -253,7 +260,17 @@ def t_a_part_keeps_its_own_load_folders():
               ("Parts/Alpha/WithBeta", {"IfModActive": "mandrake.rsw.wars"}) in r, r)
         check("a stand-in for a joined part is left out (%s)" % v, not any("WithoutBeta" in t for t, _ in r), r)
         check("a version folder without a list is kept (%s)" % v, ("Parts/Beta/1.6", {}) in r, r)
-    check("the parts keep their order", [t for t, _ in roots(out, "1.7")][:2] == ["/", "Parts/Alpha"], roots(out, "1.7"))
+    check("the parts and their load folders keep their order",
+          [t for t, _ in roots(out, "1.7")] == ["/", "Parts/Alpha", "Parts/Alpha/WithOther", "Parts/Alpha/WithBeta",
+                                               "Parts/Beta", "Parts/Beta/1.6"], roots(out, "1.7"))
+    write(os.path.join(a, "New17", "Defs", "n17.xml"), "<Defs><ThingDef><defName>RSW_New17</defName></ThingDef></Defs>")
+    write(os.path.join(a, "LoadFolders.xml"),
+          '<loadFolders><v1.6><li>/</li><li>WithOther</li></v1.6><v1.7><li>/</li><li>New17</li></v1.7></loadFolders>')
+    out17, why = build(src)
+    check("a non-empty v1.7 entry overrides v1.6 on 1.7",
+          why is None
+          and [t for t, _ in roots(out17, "1.7")] == ["/", "Parts/Alpha", "Parts/Alpha/New17", "Parts/Beta", "Parts/Beta/1.6"]
+          and not any("WithOther" in t for t, _ in roots(out17, "1.7")), why or roots(out17, "1.7"))
     write(os.path.join(a, "LoadFolders.xml"),
           '<loadFolders><v1.6><li>/</li><li>WithOther</li></v1.6><v1.7/></loadFolders>')
     why = build(src)[1] or ""
@@ -284,6 +301,12 @@ def t_a_def_that_exists_twice_is_refused():
     why = build(src)[1] or ""
     check("one path in two parts is refused", "Defs/RSW_Alpha.xml" in why, why)
     os.remove(os.path.join(b, "RSW_Alpha.xml"))
+    v16 = os.path.join(src, "RimStarWars", "Beta", "1.6", "Defs", "v16copy.xml")
+    write(v16, "<Defs><ThingDef><defName>RSW_Alpha</defName></ThingDef></Defs>")
+    why = build(src)[1] or ""
+    check("one def in a part's 1.6/Defs load root is refused, with both parts",
+          all(x in why for x in ("RSW_Alpha", "Alpha", "Beta")), why)
+    os.remove(v16)
     check("without the copies it joins", build(src)[1] is None, build(src)[1])
 
 
@@ -364,6 +387,14 @@ def t_guards_in_other_mods_follow_a_joined_group():
           'MayRequire="mandrake.rsw.wars"' in solo_p and "<li>Fake Wars</li>" in solo_p, solo_p)
     if st:
         shutil.rmtree(os.path.dirname(st), ignore_errors=True)
+    write(os.path.join(src, "RimMandrake", "Solo", "Patches", "p.xml"),
+          '<Patch><Operation Class="PatchOperationFindMod"><mods><li>Alpha</li></mods></Operation></Patch>')
+    st2 = BC.stage_rewritten(os.path.join(src, "RimMandrake", "Solo"), BC.folded_ids(src), log=QUIET, names=BC.folded_names(src))
+    solo_fm = open(os.path.join(st2, "Patches", "p.xml"), encoding="utf-8").read() if st2 else ""
+    check("staged standalone mod with FindMod alone (no MayRequire) is staged and rewritten",
+          st2 is not None and "<li>Fake Wars</li>" in solo_fm and "<li>Alpha</li>" not in solo_fm, (st2, solo_fm))
+    if st2:
+        shutil.rmtree(os.path.dirname(st2), ignore_errors=True)
 
 
 def t_absent_list_exits_two():
