@@ -285,7 +285,10 @@ def t_an_unreadable_host_names_its_cause():
         s["login_watch"]["vault_root"] = vault(d, {})
         o = D.login_obs(s)
         o["probe"] = lambda: (True, "")
-        for reply, cause in ((OSError("down"), "could not look: down"), ("bad json", "failed: invalid deadline reply"),
+        for reply, cause in ((OSError("down"), "could not look: down"),
+                             (subprocess.CalledProcessError(255, ["ssh"]), "could not look: ssh exited 255"),
+                             (subprocess.CalledProcessError(1, ["ssh"]), "failed: remote deadline reader exited 1"),
+                             ("bad json", "failed: invalid deadline reply"),
                              ("{}", None)):
             with patch.object(LW.subprocess, "check_output", side_effect=[reply]):
                 h, a = run({}, {"login": o})
