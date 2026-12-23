@@ -118,6 +118,8 @@ Without `--apply`, `move` and `tick` print the plan and write nothing.
 
 ## Status (2026-12-23 07:15Z): work in progress
 
+PLANNED: RIMMANDRAKE_BUILD_SHARED_QUEUE_MOVER_HANSOLO_RUNS builds the code and its tests (HanSolo).
+
 Spec only. The code is a first draft, untested and not yet in HanSolo: its continuation brief is
 `/Users/mandrake/ClaudeWork/sharedqueue/CONTINUE.md` on the Mac laptop (the Nomad seat). Game versions
 measured 06:38Z from each Version.txt: ArchBig 1.7.5041, ArchSmall 1.7.5028, Steve1 1.7.5041, Steve2/3 1.7.5028, Steve4
