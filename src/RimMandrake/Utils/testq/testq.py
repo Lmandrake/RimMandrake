@@ -506,6 +506,8 @@ def reconcile(rec):
         rec["attempt"] = latest
         move(jid, "running", "running", rec)
     if state == "running":
+        if on_steve(host):
+            set_worker_hold(host, None)
         heartbeat(jid)
         if host == ARCHMAGI and not rec.get("yield"):
             holder = bridge_holder()
@@ -550,11 +552,14 @@ def reconcile(rec):
         # so the job is NOT finished. Ask for a fresh attempt every tick (no retry budget); busy (75) = still held.
         rc, o = remote(["start", "--retry"], stdin=json.dumps(job))
         if o.get("attempt") and o["attempt"] != latest:
+            set_worker_hold(host, None)
             rec.update(attempt=o["attempt"], attempts=rec.get("attempts", []) + [o["attempt"]])
             move(jid, "running", "running", rec)
             remote(["ack", "--attempt", latest])
             log("%s attempt %s REFUSED/GUARD_HELD (late): requeued -> %s" % (jid, latest, o["attempt"]))
         else:
+            held_why = deferred_hold_reason(o.get("busy_with")) if (rc == EX_BUSY and o.get("deferred")) else None
+            set_worker_hold(host, held_why)
             log("%s attempt %s REFUSED/GUARD_HELD (late): guard still held (%s); stays running, asked again next tick" % (
                 jid, latest, o.get("busy_with") or o.get("error") or rc))
         return
@@ -586,6 +591,8 @@ def finish(rec, res):
     if stop:
         done["repeat_stop"] = stop["signature"]
     move(jid, "running", "done", done)
+    if on_steve(host):
+        set_worker_hold(host, None)
     worker_for(host)(["ack", "--attempt", res["attempt"]])
     log("%s DONE-> %s %s %s (%s%s)" % (jid, res["outcome"], res["cause"] or "", res.get("counts"), res["attempt"],
                                        "" if host == STEVE else " on " + host))
@@ -779,7 +786,13 @@ def admit(status, host=STEVE):
     (RIMMANDRAKE_HOLD_PENDING_BATCH_AFTER_DELIVERY_DEATH: 17 helper jobs of 5 mods, at shas that all wanted one companion, died
     `companion STALE` one after another, 2026-11-12 17:13-18:03 UTC, when the gate covered the filler alone)."""
     remote = worker_for(host)       # noqa: F811 - the same verbs, on this game's worker
-    if lane_running(host) or paused() or (host != STEVE and paused(host)) or LS.stopped(sys.modules[__name__], host):
+    if lane_running(host):
+        if status.get("busy"):
+            set_worker_hold(host, None)
+        elif "deferred_by" in status:
+            set_worker_hold(host, deferred_hold_reason(status.get("deferred_by")))
+        return
+    if paused() or (host != STEVE and paused(host)) or LS.stopped(sys.modules[__name__], host):
         set_worker_hold(host, None)
         return
     why_snap = snapshot_stop()
@@ -948,15 +961,19 @@ def games_reading():
         games = {}
         for host in STEVE_HOSTS:
             run = lane_running(host)
-            if run:
+            wh = worker_hold(host)
+            if run and not wh:
                 games[GAME_NAMES[host]] = {"state": "busy", "job": run[0]["job"]["id"], "mod": run[0]["job"].get("mod"),
                                            "sent": run[0].get("sent")}
             elif host != STEVE and host not in extra_on():
                 games[GAME_NAMES[host]] = {"state": "off"}
             elif paused() or paused(host):
                 games[GAME_NAMES[host]] = {"state": "paused"}
-            elif (wh := worker_hold(host)):
-                games[GAME_NAMES[host]] = {"state": "held", "why": wh["reason"], "since": wh.get("since")}
+            elif wh:
+                rec = {"state": "held", "why": wh["reason"], "since": wh.get("since")}
+                if run:
+                    rec["job"] = run[0]["job"]["id"]
+                games[GAME_NAMES[host]] = rec
             else:
                 games[GAME_NAMES[host]] = {"state": "idle"}
         # every switched-on Steve game runs a job, and at least two do (Steve1 alone beside games switched off is not)

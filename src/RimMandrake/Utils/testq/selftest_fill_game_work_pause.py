@@ -726,6 +726,176 @@ def t_steward_reads_worker_held_games_as_no_stall():
                 os.remove(fn)
 
 
+def t_late_guard_held_running_job_reads_held_not_running():
+    """STEVE_LANE_UNSTICK_OFFLINE_UNOWNED_UNREACHABLE_FZANQD, 2026-12-22: after Guardian returned from its Linux hang,
+    testq admitted a queued FlowWorks job to Steve1 moments before HANSOLO took Steve1's game guard (while HANSOLO
+    also held Steve2 and Steve3). The attempt ended REFUSED/GUARD_HELD (late), so testq kept the job in running/ and
+    retried start --retry every tick against EX_BUSY deferred=True. Because reconcile did not record worker_hold,
+    admit cleared worker_hold whenever lane_running was non-empty, games_reading preferred running over worker_hold,
+    and steward checked steve_running before HELD, the lane stayed RUNNING instead of HELD and its open incident clock
+    kept climbing toward L3 even though every Steve game was held by HANSOLO."""
+    import steward as ST
+    ST.tick_timer_state = lambda: "active"
+    pause(False)
+    with open(HOLDS, "w") as f:
+        json.dump({"holds": []}, f)
+    T.ensure_dirs()
+    iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+    jid = "J%s-aa0001" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(NOW - 3600))
+    jid2 = "J%s-aa0002" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(NOW - 3500))
+    aid1 = jid + ".a1"
+    aid2 = jid + ".a2"
+    j = dict(job("FlowWorks"), id=jid, schema=T.S.JOB_SCHEMA, submitted=iso(NOW - 3600), profile="targeted",
+             priority=20, canary=True, validity=True, deploy=[], proof_build=[],
+             timeout_s=21600,  # budget: fixture
+             situational=False, row_items={}, not_before=None, supersedes=None, owner_gate=None, gate=None, visit=None)
+    rec = {"job": j, "attempt": aid1, "attempts": [aid1], "sent": iso(NOW - 1800), "auto_retries": 0, "cancel": False}
+    T.S.dump(rec, T.q("running", jid + ".json"))
+    open(T.q("steve2.on"), "w").close()
+
+    res_guard = {
+        "schema": T.S.RESULT_SCHEMA, "job": jid, "attempt": aid1, "mod": "FlowWorks",
+        "source_sha": j["source_sha"], "runner_sha": j["source_sha"],
+        "started": iso(NOW - 1790), "finished": iso(NOW - 1785), "outcome": "REFUSED", "cause": "GUARD_HELD",
+        "counts": {}, "rows": [], "artifacts": [], "phase_s": {}, "note": "guard held by HANSOLO",
+    }
+    real_wf = T.worker_for
+    real_comp = T.companion_unready
+    real_snap = T.snapshot_stop
+    real_pend_ref = T.pending_refusals
+    real_settle = ST.settle_wake
+    real_retire = ST.retire
+    real_esc = ST.escalate
+    T.companion_unready = lambda cand, probe: None
+    T.snapshot_stop = lambda now=None: None
+    T.pending_refusals = lambda cands: {}
+    state_box = {"retry": (T.EX_BUSY, {"state": "busy", "busy_with": "guard: HANSOLO (SOLO: GelatinousSlime review)",
+                                       "deferred": True}),
+                 "status_job": (0, {"attempt": aid1, "state": "finished"}),
+                 "acked": []}
+
+    def wf(host):
+        def call(args, stdin=None, timeout=None):
+            if host == T.STEVE:
+                if args[:2] == ["status", "--job"]:
+                    return state_box["status_job"]
+                if args[:2] == ["result", "--attempt"]:
+                    return 0, res_guard
+                if args[:2] == ["start", "--retry"]:
+                    return state_box["retry"]
+                if args[:2] == ["ack", "--attempt"]:
+                    state_box["acked"].append(args[2])
+                    return 0, {"acked": args[2]}
+            return 0, {}
+        return call
+
+    T.worker_for = wf
+    try:
+        # 1. Late REFUSED/GUARD_HELD with deferred=True records worker_hold on Steve1; admit preserves it (both new and old workers)
+        T.reconcile(T.read_json(T.q("running", jid + ".json")))
+        wh1 = T.worker_hold(T.STEVE)
+        check(bool(wh1) and "GelatinousSlime" in wh1.get("reason", ""),
+              "late_guard_held_records_worker_hold: reconcile records deferred guard hold on Steve1: %s" % (wh1,))
+        T.admit({"busy": False, "deferred_by": "guard: HANSOLO (SOLO: GelatinousSlime review)"}, host=T.STEVE)
+        wh1_after = T.worker_hold(T.STEVE)
+        check(bool(wh1_after) and "GelatinousSlime" in wh1_after.get("reason", ""),
+              "  admit preserves Steve1 worker_hold when running job is deferred (new worker status): %s" % (wh1_after,))
+        T.admit({"busy": False}, host=T.STEVE)
+        wh1_old = T.worker_hold(T.STEVE)
+        check(bool(wh1_old) and "GelatinousSlime" in wh1_old.get("reason", ""),
+              "  admit preserves Steve1 worker_hold when running job is deferred (older worker without deferred_by): %s"
+              % (wh1_old,))
+
+        # 2. With Steve2 also held, games_reading reports both held (not busy) and steward reads HELD (not RUNNING)
+        T.admit({"busy": False, "deferred_by": "guard: HANSOLO (SOLO: BlueDesert review)"}, host=T.STEVE2)
+        T.games_reading()
+        sg = T.read_json(T.q("steve_games.json")) or {}
+        g1 = (sg.get("games") or {}).get("Steve1") or {}
+        g2 = (sg.get("games") or {}).get("Steve2") or {}
+        check(g1.get("state") == "held" and g1.get("job") == jid and "GelatinousSlime" in g1.get("why", "")
+              and g2.get("state") == "held" and sg.get("both_busy") is False and sg.get("free_beside_work") == [],
+              "  games_reading marks deferred running Steve1 as held with its job, not busy: %s" % sg)
+        ls = ST.lane_state(NOW, mods=["FlowWorks"])
+        check(ls["state"] == "HELD" and ls["fault_at"] is None and ls["settled"]
+              and jid in (ls.get("jobs") or []) and "GelatinousSlime" in ls["reason"],
+              "  steward reads HELD (not RUNNING) when every Steve game is worker-held: %s"
+              % {k: ls.get(k) for k in ("state", "fault_at", "settled", "jobs", "reason")})
+
+        # 3. Inside an open incident, HELD freezes the unowned clock and never re-escalates
+        esc_calls = []
+        ST.settle_wake = lambda inc, now, src="steward": None
+        ST.retire = lambda items, why, now: []
+        ST.escalate = lambda inc, ls_, now, last_item, src="steward": esc_calls.append((inc["state"], ls_["state"]))
+        T.S.dump({
+            "epoch": NOW - 600, "written": NOW - 595, "state": "RUNNING", "fault": False,
+            "reason": "running " + jid, "jobs": [jid], "since": iso(NOW - 1800),
+            "last_item": "STEVE_LANE_UNSTICK_OFFLINE_UNOWNED_UNREACHABLE_TESTAA", "to_retire": [],
+            "incident": {"state": "UNREACHABLE", "since": iso(NOW - 3600), "opened": iso(NOW - 3000),
+                         "unowned_s": 3500, "impact_s": 3000, "claim_paused_s": 0, "level": 2,
+                         "item": "STEVE_LANE_UNSTICK_OFFLINE_UNOWNED_UNREACHABLE_TESTAA",
+                         "key": "UNREACHABLE_TESTAA", "told": None, "error": None,
+                         "cause_reason": "ssh to Guardian down", "cause_text": "ssh to Guardian down"},
+        }, T.q("steward.json"))
+        srec = ST.steward_pass(now=NOW, mods=["FlowWorks"])
+        check(srec["state"] == "HELD" and srec["fault"] is False
+              and (srec.get("incident") or {}).get("unowned_s") == 3500 and not esc_calls,
+              "  steward_pass freezes open incident unowned_s and skips escalate while HELD: %s esc=%s"
+              % ({k: srec.get(k) for k in ("state", "fault", "incident")}, esc_calls))
+
+        # 4. TICK_STOPPED still outranks HELD when a deferred job is in running/
+        ST.tick_timer_state = lambda: "inactive"
+        ls_stop = ST.lane_state(NOW, mods=["FlowWorks"])
+        check(ls_stop["state"] == "TICK_STOPPED" and ls_stop["fault_at"] == 0,
+              "  TICK_STOPPED outranks HELD with a deferred running job: %s" % ls_stop.get("state"))
+        ST.tick_timer_state = lambda: "active"
+
+        # 5. Steve1 deferred-held, Steve2 FREE beside a ready pending job -> READY (fault), not HELD or RUNNING
+        T.set_worker_hold(T.STEVE2, None)
+        j2 = dict(j, id=jid2, submitted=iso(NOW - 3500))
+        T.S.dump(j2, T.q("pending", jid2 + ".json"))
+        ls_free = ST.lane_state(NOW, mods=["FlowWorks"])
+        check(ls_free["state"] == "READY" and ls_free["fault_at"] == NOW - 3500 + ST.READY_GRACE_S,
+              "  one deferred-held game and one free game beside a ready job reads READY: %s"
+              % {k: ls_free.get(k) for k in ("state", "fault_at", "reason")})
+        os.remove(T.q("pending", jid2 + ".json"))
+        T.admit({"busy": False, "deferred_by": "guard: HANSOLO (SOLO: BlueDesert review)"}, host=T.STEVE2)
+
+        # 6. Non-deferred EX_BUSY (orphaned attempt) clears worker_hold so the lane stays RUNNING, not HELD
+        state_box["retry"] = (T.EX_BUSY, {"state": "busy", "busy_with": "J_ORPHAN.a1"})
+        T.reconcile(T.read_json(T.q("running", jid + ".json")))
+        check(T.worker_hold(T.STEVE) is None and ST.lane_state(NOW, mods=["FlowWorks"])["state"] == "RUNNING",
+              "  non-deferred EX_BUSY clears worker_hold and stays RUNNING: wh=%s state=%s"
+              % (T.worker_hold(T.STEVE), ST.lane_state(NOW, mods=["FlowWorks"]).get("state")))
+
+        # 7. Once the guard clears and start --retry launches .a2 (or admit sees busy=True), worker_hold clears -> RUNNING & busy
+        T.set_worker_hold(T.STEVE, "guard: HANSOLO (SOLO: GelatinousSlime review)")
+        state_box["retry"] = (0, {"attempt": aid2, "state": "running"})
+        T.reconcile(T.read_json(T.q("running", jid + ".json")))
+        T.admit({"busy": True, "current": aid2}, host=T.STEVE)
+        T.games_reading()
+        sg_run = T.read_json(T.q("steve_games.json")) or {}
+        ls_run = ST.lane_state(NOW, mods=["FlowWorks"])
+        check(T.worker_hold(T.STEVE) is None and ls_run["state"] == "RUNNING"
+              and (sg_run.get("games") or {}).get("Steve1", {}).get("state") == "busy"
+              and aid1 in state_box["acked"],
+              "  fresh attempt clears worker_hold, restores RUNNING and Steve1 busy: wh=%s state=%s g1=%s"
+              % (T.worker_hold(T.STEVE), ls_run.get("state"), (sg_run.get("games") or {}).get("Steve1")))
+    finally:
+        T.worker_for = real_wf
+        T.companion_unready = real_comp
+        T.snapshot_stop = real_snap
+        T.pending_refusals = real_pend_ref
+        ST.settle_wake = real_settle
+        ST.retire = real_retire
+        ST.escalate = real_esc
+        ST.tick_timer_state = lambda: "active"
+        for fn in (T.q("running", jid + ".json"), T.q("pending", jid2 + ".json"), T.q("steve2.on"),
+                   T.q("steward.json"), T.q("steward.jsonl"),
+                   T.lane_file(T.STEVE, "worker_hold.json"), T.lane_file(T.STEVE2, "worker_hold.json")):
+            if os.path.exists(fn):
+                os.remove(fn)
+
+
 def main():
     stub_rank()
     t_filler_obeys_the_game_work_pause()
@@ -733,6 +903,7 @@ def main():
     t_steward_reads_order_refused_mods_as_settled()
     t_steward_reads_an_order_held_job_as_no_stall()
     t_steward_reads_worker_held_games_as_no_stall()
+    t_late_guard_held_running_job_reads_held_not_running()
     t_no_rerun_of_a_same_result_selection()
     t_filler_holds_chain_merged_into_open_repair_three_days()
     t_named_merge_commit_releases_merged_red_hold()

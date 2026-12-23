@@ -356,7 +356,8 @@ def _lane_state(now, mods, prev, held):
     if os.path.exists(path("quarantine.json")):
         qz = T.read_json(path("quarantine.json")) or {}
         return _st("QUARANTINE", "quarantined: %s" % (qz.get("reason") or "quarantine.json exists"), 0, at_once=True)
-    run = T.steve_running()
+    all_run = T.steve_running()
+    run = [r for r in all_run if not T.worker_hold(T.host_of(r))]
     if run:
         return _st("RUNNING", "running %s" % ",".join(r["job"]["id"] for r in run), jobs=[r["job"]["id"] for r in run],
                    settled=True)
@@ -395,11 +396,13 @@ def _lane_state(now, mods, prev, held):
     lanes = T.steve_lanes()
     wholds = {h: T.worker_hold(h) for h in lanes}
     if lanes and all(wholds.values()):
-        waiting = [j for j in T.records("pending") if T.ready(j, now)]
+        deferred = [r["job"]["id"] for r in all_run if T.worker_hold(T.host_of(r))]
+        waiting = [j["id"] for j in T.records("pending") if T.ready(j, now)]
+        wait_ids = deferred + [jid for jid in waiting if jid not in deferred]
         parts = ["%s: %s" % (T.GAME_NAMES.get(h, h), wholds[h]["reason"][:160]) for h in lanes]
-        extra = " (%d ready job(s) waiting)" % len(waiting) if waiting else ""
+        extra = " (%d ready job(s) waiting)" % len(wait_ids) if wait_ids else ""
         return _st("HELD", "every Steve game is held outside testq%s: %s" % (extra, "; ".join(parts)),
-                   None, jobs=[j["id"] for j in waiting], settled=True)
+                   None, jobs=wait_ids, settled=True)
     ready = [j for j in T.records("pending") if T.ready(j, now)]
     held.update(order_held(ready))
     ready = [j for j in ready if j["id"] not in held]

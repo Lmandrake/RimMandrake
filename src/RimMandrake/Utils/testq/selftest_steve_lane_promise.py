@@ -163,6 +163,20 @@ def t_the_promise_reading_goes_stale_only_for_a_free_game_beside_work():
           and (gwh.get("games") or {}).get("Steve1", {}).get("state") == "held"
           and (gwh.get("games") or {}).get("Steve2", {}).get("state") == "held",
           "%s: both games held outside testq, a job waits -> rewritten with both held (%s, %s)" % (name, at, gwh))
+    # both games held outside testq (including a running job deferred on late GUARD_HELD on Steve1): both read held, not busy
+    clean()
+    touch("steve2.on")
+    run("J_RD1", T.STEVE)
+    touch("worker_hold.json", {"reason": "guard: HANSOLO (GelatinousSlime)", "since": T.S.utcnow(), "at": T.S.utcnow(), "epoch": time.time()})
+    touch("stevedesktop.b_worker_hold.json", {"reason": "guard: HANSOLO (BlueDesert)", "since": T.S.utcnow(), "at": T.S.utcnow(), "epoch": time.time()})
+    at = stamp()
+    with open(p("steve_games.json")) as f:
+        gwh_run = json.load(f)
+    check(fresh(at) and gwh_run.get("free_beside_work") == [] and gwh_run.get("both_busy") is False
+          and (gwh_run.get("games") or {}).get("Steve1", {}).get("state") == "held"
+          and (gwh_run.get("games") or {}).get("Steve1", {}).get("job") == "J_RD1"
+          and (gwh_run.get("games") or {}).get("Steve2", {}).get("state") == "held",
+          "%s: running job deferred by worker_hold reads held with its job, not busy (%s, %s)" % (name, at, gwh_run))
     # Steve1 held outside testq, Steve2 on and idle, a ready job waits: Steve2 IS free beside work
     clean()
     touch("steve2.on")
