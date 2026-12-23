@@ -76,7 +76,7 @@ def build(top, mod, managed, harmony):
 
 
 def shell_faults(srchash):
-    return ["the committed ExplosiveGrowth DLL was compiled with the stand-in %s" % STUB] if STUB in srchash else []
+    return ["the committed ExplosiveGrowth DLL was compiled with the stand-in %s" % STUB] if STUB in srchash.replace("\\", "/") else []
 
 
 def guard_reading_faults():
@@ -115,15 +115,30 @@ def guard_faults(tree, owners, where):
     """A node that names a def of one biome, with no guard for that biome alone AND for Baroque Biomes."""
     out = []
 
-    def walk(node, guard):
-        guard = (node.get("MayRequireAnyOf") or guard)
-        name = (node.text or "").strip()
-        if name in owners and not {owners[name], COMPOSED} <= set(re.split(r"\s*,\s*", guard.lower())):
-            out.append("%s: <%s>%s needs MayRequireAnyOf=\"%s,%s\"" % (where, node.tag, name, owners[name], COMPOSED))
+    def _ids(raw):
+        return {s for s in re.split(r"\s*,\s*", (raw or "").strip().lower()) if s}
+
+    def walk(node, req_all, allowed):
+        cur_all = req_all | _ids(node.get("MayRequire"))
+        raw_any = node.get("MayRequireAnyOf")
+        if raw_any is None:
+            cur_any = allowed
+        else:
+            ids_any = _ids(raw_any)
+            cur_any = ids_any if allowed is None else (allowed & ids_any)
+        refs = []
+        for candidate in ((node.text or "").strip(), node.tag, (node.get("ParentName") or "").strip()):
+            if candidate in owners and candidate not in refs:
+                refs.append(candidate)
+        for name in refs:
+            want = {owners[name], COMPOSED}
+            if cur_all or cur_any != want:
+                out.append("%s: <%s>%s needs exact MayRequireAnyOf=\"%s,%s\" (no ancestor MayRequire)" % (
+                    where, node.tag, name, owners[name], COMPOSED))
         for child in node:
             if isinstance(child.tag, str):
-                walk(child, guard)
-    walk(tree, "")
+                walk(child, cur_all, cur_any)
+    walk(tree, set(), None)
     return out
 
 
@@ -151,11 +166,25 @@ def main():
     # each reader below can see its fault
     api, settings = (read(os.path.join(RM, "ExplosiveGrowth", "Source", f)) for f in ("ExplosiveGrowthAPI.cs", "ExplosiveGrowthMod.cs"))
     soft = read(os.path.join(RM, "EnvironmentalHazards", "Source", "RM_GrowthSoft.cs"))
-    bad = ET.fromstring('<Defs><a><li>X_Def</li><li MayRequireAnyOf="m.one">X_Def</li><li MayRequireAnyOf="m.one,%s">X_Def</li></a></Defs>' % COMPOSED)
+    bad = ET.fromstring(
+        '<Defs><a>'
+        '<li>X_Def</li>'
+        '<li MayRequireAnyOf="m.one">X_Def</li>'
+        '<li MayRequireAnyOf="m.one,m.other,%(c)s">X_Def</li>'
+        '<b MayRequire="m.one"><li MayRequireAnyOf="m.one,%(c)s">X_Def</li></b>'
+        '<b MayRequireAnyOf="m.one"><li MayRequireAnyOf="m.one,%(c)s">X_Def</li></b>'
+        '<costList><X_Def>5</X_Def></costList>'
+        '<ThingDef ParentName="X_Def" />'
+        '<li MayRequireAnyOf="m.one,%(c)s">X_Def</li>'
+        '<b MayRequireAnyOf="m.one,m.other,%(c)s"><li MayRequireAnyOf="m.one,%(c)s">X_Def</li></b>'
+        '<costList><X_Def MayRequireAnyOf="m.one,%(c)s">5</X_Def></costList>'
+        '<ThingDef ParentName="X_Def" MayRequireAnyOf="m.one,%(c)s" />'
+        '</a></Defs>' % {"c": COMPOSED})
     check("the readers see a planted fault", [n for n, seen in [
         ("a stand-in in the stamp", shell_faults("ab12 ../../_Shared/" + STUB)),
+        ("a backslash stand-in in the stamp", shell_faults("ab12 ..\\..\\_Shared\\" + STUB.replace("/", "\\"))),
         ("a renamed method", name_faults(soft, api.replace("void Suppress(", "void Hold("), settings)),
-        ("two defs with too narrow a guard", len(guard_faults(bad, {"X_Def": "m.one"}, "t")) == 2)] if not seen])
+        ("seven bad guards caught and four exact guards allowed", len(guard_faults(bad, {"X_Def": "m.one"}, "t")) == 7)] if not seen])
 
     check("the shipped growth engine reads the real shell", shell_faults(
         read(os.path.join(RM, "ExplosiveGrowth", "Assemblies", "RimMandrake.ExplosiveGrowth.dll.srchash"))))

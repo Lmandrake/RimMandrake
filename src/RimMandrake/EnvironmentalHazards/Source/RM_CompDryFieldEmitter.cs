@@ -239,6 +239,11 @@ namespace RimMandrake.EnvironmentalHazards
                 return;
             }
 
+            if (!Props.nativeTag.NullOrEmpty() && RM_HazardNativeExtension.IsNativeTo(animal.def, Props.nativeTag))
+            {
+                return;
+            }
+
             if (Props.immunePawnKinds != null && animal.kindDef != null && Props.immunePawnKinds.Contains(animal.kindDef))
             {
                 return;
