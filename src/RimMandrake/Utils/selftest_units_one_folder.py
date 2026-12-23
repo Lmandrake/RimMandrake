@@ -191,6 +191,17 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
         check((dest / "rm-scratch-reap.timer").read_text() == (OC.UNIT_DIR / "rm-scratch-reap.timer").read_text()
               and sc.calls == [["daemon-reload"], ["enable", "--now", "rm-scratch-reap.timer"]],
               "the shared timer text is installed and only that timer starts", sc.calls)
+    with tempfile.TemporaryDirectory() as tmp:
+        arch_dest = Path(tmp)
+        old_host = socket.gethostname
+        socket.gethostname = lambda: "Archmagi"
+        try:
+            arch_rc = OC.install(["rm-scratch-reap"], apply=True, dest=arch_dest, sc=FakeSC(), out=lambda _: None)
+        finally:
+            socket.gethostname = old_host
+        check(arch_rc == 0 and (arch_dest / "rm-scratch-reap.service").is_file()
+              and not (arch_dest / "rm-scratch-reap.service.d/90-stevedesktop.conf").exists(),
+              "Archmagi installs the base rm-scratch-reap service without SteveDesktop's drop-in")
 
 
 def _gb(v):

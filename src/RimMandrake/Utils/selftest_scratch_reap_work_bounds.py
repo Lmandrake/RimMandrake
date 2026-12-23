@@ -116,12 +116,20 @@ def make_corpus(td: Path, now: float) -> Path:
         hf = st / "handoffs" / f"EXPIRED_HANDOFF_{i}.md"
         hf.write_text(f"old handoff {i}\n")
         os.utime(hf, (now - 20 * 86400, now - 20 * 86400))
+    # Fresh closed item & handoff (< 7 days old): positive control that counting_open intercepts .md reads
+    fc = st / "items" / "closed" / "FRESH_CLOSED.md"
+    fc.write_text("recent closed item\n")
+    os.utime(fc, (now - 3600, now - 3600))
+    fh = st / "handoffs" / "FRESH_HANDOFF.md"
+    fh.write_text("recent handoff\n")
+    os.utime(fh, (now - 3600, now - 3600))
     return corpus
 
 
 def t_ledger_shards_read_once_per_pass():
     now = time.time()
     counts_by_n = {}
+    fresh_by_n = {}
     expired_opens = 0
     for n in (4, 20):
         with tempfile.TemporaryDirectory(prefix=f"selftest_wb_ledger_{n}_") as tds:
@@ -129,7 +137,10 @@ def t_ledger_shards_read_once_per_pass():
             corpus = make_corpus(td, now)
             shard1 = str(corpus / "infrastructure/state/ledger/events/BENCH.jsonl")
             shard2 = str(corpus / "infrastructure/state/ledger/events/OLD.jsonl")
+            fresh_closed = str(corpus / "infrastructure/state/items/closed/FRESH_CLOSED.md")
+            fresh_handoff = str(corpus / "infrastructure/state/handoffs/FRESH_HANDOFF.md")
             opened_shards: list[str] = []
+            opened_fresh: list[str] = []
             opened_expired: list[str] = []
             real_open = open
 
@@ -137,6 +148,8 @@ def t_ledger_shards_read_once_per_pass():
                 sf = str(f)
                 if sf in (shard1, shard2):
                     opened_shards.append(sf)
+                elif sf in (fresh_closed, fresh_handoff):
+                    opened_fresh.append(sf)
                 elif "EXPIRED_CLOSED_" in sf or "EXPIRED_HANDOFF_" in sf:
                     opened_expired.append(sf)
                 return real_open(f, *a, **kw)
@@ -163,6 +176,7 @@ def t_ledger_shards_read_once_per_pass():
                         ctx.refresh()
                         R.ledger_mentions(td / "roots" / "S" / f"clone_{i}", "clone", now)
                     counts_by_n[n] = (opened_shards.count(shard1), opened_shards.count(shard2))
+                    fresh_by_n[n] = (opened_fresh.count(fresh_closed), opened_fresh.count(fresh_handoff))
                     expired_opens += len(opened_expired)
 
                     # Safety check: appending a new mention mid-run MUST be seen after refresh
@@ -188,8 +202,9 @@ def t_ledger_shards_read_once_per_pass():
 
     check(counts_by_n[4] == (1, 1) and counts_by_n[20] == (1, 1),
           f"ledger-shards-read-once-per-pass: unchanged shard reads stay 1 for N=4 and N=20 (got {counts_by_n})")
-    check(expired_opens == 0,
-          f"ledger-shards-read-once-per-pass: expired closed/handoff files are never opened (got {expired_opens})")
+    check(fresh_by_n[4] == (1, 1) and fresh_by_n[20] == (1, 1) and expired_opens == 0,
+          f"ledger-shards-read-once-per-pass: fresh closed/handoff files are read once while expired ones are never opened "
+          f"(fresh={fresh_by_n}, expired={expired_opens})")
 
 
 def t_unchanged_folders_skipped_on_second_pass():
@@ -271,6 +286,8 @@ def t_unchanged_folders_skipped_on_second_pass():
 
                         # Pass 1: cold cache; populates it. Counters here are the positive control: the same
                         # counters must read > 0 (and grow with N) when nothing is cached, or a pass-2 zero proves nothing.
+                        if hasattr(R, "_reset_walk_cache"):
+                            R._reset_walk_cache()
                         rc1, pass1_walks[n], pass1_nonclone_scans[n] = counted_main()
                         if n == 4:
                             check(rc1 == 0, f"unchanged-folders-skipped-on-second-pass: pass 1 exits 0 (rc={rc1})")
@@ -278,7 +295,9 @@ def t_unchanged_folders_skipped_on_second_pass():
                               f"unchanged-folders-skipped-on-second-pass: N={n} old non-clone dirs survive pass 1 "
                               f"(missing={[x.name for x in survivors if not x.is_dir()]})")
 
-                        # Pass 2: nothing touched
+                        # Pass 2: nothing touched; reset in-memory cache so pass 2 proves disk reload works across runs
+                        if hasattr(R, "_reset_walk_cache"):
+                            R._reset_walk_cache()
                         rc2, pass2_walks[n], pass2_nonclone_scans[n] = counted_main()
                         check(all(x.is_dir() for x in survivors),
                               f"unchanged-folders-skipped-on-second-pass: N={n} old non-clone dirs survive pass 2")
@@ -288,6 +307,8 @@ def t_unchanged_folders_skipped_on_second_pass():
                         # Positive control, touched tree: new content in ONE old non-clone dir must be rescanned in pass 3
                         # (and not the other N-1), so the pass-2 zero is the cache's doing, not a blind counter.
                         if n == 4:
+                            if hasattr(R, "_reset_walk_cache"):
+                                R._reset_walk_cache()
                             (survivors[0] / "fresh.txt").write_text("touched\n")
                             _, _, touched_scans = counted_main()
                             check(touched_scans > 0 and all(x.is_dir() for x in survivors),
@@ -302,6 +323,8 @@ def t_unchanged_folders_skipped_on_second_pass():
                             git(target, "commit", "-q", "-m", "unique commit")
                             (target / "dirty.txt").write_text("dirty work\n")
                             age_tree(target, 30 * 3600)
+                            if hasattr(R, "_reset_walk_cache"):
+                                R._reset_walk_cache()
                             rc3 = R.main(["--apply"])
                             archived_bundles = list(archive.rglob("clone.bundle"))
                             archived_dirty = list(archive.rglob("dirty.tar.gz"))
@@ -311,6 +334,8 @@ def t_unchanged_folders_skipped_on_second_pass():
                                   f"bundles={len(archived_bundles)}, dirty={len(archived_dirty)})")
                     finally:
                         R.Live, R.pool_measures = real_live, real_pool
+                        if hasattr(R, "_reset_walk_cache"):
+                            R._reset_walk_cache()
     finally:
         R.CTIME_COUNTS = real_ctime
 
@@ -636,13 +661,6 @@ def check_git_and_tmp_memory_bounds():
                 real_live = R.Live
                 R.Live = lambda t: type("L", (), {"taken": t, "blind": [], "other_uid": 0, "users": lambda self, p: []})()
                 try:
-                    # Pass 1 populates walk_cache
-                    ctx1 = R.Ctx(now)
-                    res1, _ = R.sweep_tmp(ctx1, apply=False, deadline=0)
-                    R._save_walk_cache(state_dir, prune=False)
-
-                    # Pass 2 reloads walk_cache from disk
-                    R._reset_walk_cache()
                     orig_scandir = os.scandir
                     empty_deep_scans = 0
                     empty_prefixes = tuple(str(ed / "deep") for ed in empty_dirs)
@@ -664,6 +682,25 @@ def check_git_and_tmp_memory_bounds():
                             work_tree_walks += 1
                         return orig_tree_init(self, d, need_sig=need_sig)
 
+                    # Pass 1 populates walk_cache (positive control: counters must be > 0 on a cold cache)
+                    os.scandir = counting_scandir
+                    try:
+                        ctx1 = R.Ctx(now)
+                    finally:
+                        os.scandir = orig_scandir
+                    empty_deep_scans_p1 = empty_deep_scans
+                    R.Tree.__init__ = counting_tree_init
+                    try:
+                        res1, _ = R.sweep_tmp(ctx1, apply=False, deadline=0)
+                    finally:
+                        R.Tree.__init__ = orig_tree_init
+                    work_tree_walks_p1 = work_tree_walks
+                    R._save_walk_cache(state_dir, prune=False)
+
+                    # Pass 2 reloads walk_cache from disk
+                    R._reset_walk_cache()
+                    empty_deep_scans = 0
+                    work_tree_walks = 0
                     os.scandir = counting_scandir
                     try:
                         ctx2 = R.Ctx(now)
@@ -687,10 +724,10 @@ def check_git_and_tmp_memory_bounds():
                     if hasattr(R, "_reset_walk_cache"):
                         R._reset_walk_cache()
 
-            check(res1["work"] == 6 and res2["work"] == 6 and work_tree_walks == 0,
-                  f"sweep_tmp pass-2 skips re-walking unchanged work dirs via witness (walks={work_tree_walks}, work={res2['work']})")
-            check(empty_deep_scans == 0,
-                  f"Borrows._walk pass-2 skips unchanged >24h empty /tmp subtrees (deep_scans={empty_deep_scans})")
+            check(res1["work"] == 6 and res2["work"] == 6 and work_tree_walks_p1 == 6 and work_tree_walks == 0,
+                  f"sweep_tmp pass-2 skips re-walking unchanged work dirs via witness (p1={work_tree_walks_p1}, p2={work_tree_walks}, work={res2['work']})")
+            check(empty_deep_scans_p1 > 0 and empty_deep_scans == 0,
+                  f"Borrows._walk pass-2 skips unchanged >24h empty /tmp subtrees (p1={empty_deep_scans_p1}, p2={empty_deep_scans})")
             check(res3["work"] == 5 and any(r["path"] == str(work_dirs[0]) and r["verdict"] == "DELETE" for r in rows3),
                   f"sweep_tmp detects removed witness .rws and marks dir DELETE (work={res3['work']})")
 

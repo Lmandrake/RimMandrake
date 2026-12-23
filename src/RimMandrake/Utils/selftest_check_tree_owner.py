@@ -349,6 +349,21 @@ def t_a_forked_child_leaves_its_parents_tree():
        "still removes it")
 
 
+def t_force_rm_removes_chmodded_root():
+    import selftest_own_dirs as O
+
+    with O.own_dir("chmod_400", dir=str(PUB_TMP)) as d400:
+        (Path(d400) / "f.txt").write_text("x")
+        os.chmod(d400, 0o400)
+    ck(not os.path.lexists(d400) and not list((O.registry() / "chmod_400").glob("*.json")),
+       "force_rm removes a 0o400 root with entries inside and clears its registry entry")
+
+    with O.own_dir("chmod_500", dir=str(PUB_TMP)) as d500:
+        os.chmod(d500, 0o500)
+    ck(not os.path.lexists(d500) and not list((O.registry() / "chmod_500").glob("*.json")),
+       "force_rm removes a 0o500 root holding only its marker and clears its registry entry")
+
+
 def main() -> int:
     try:
         for t in (t_a_terminated_publish_leaves_no_tree, t_a_hangup_publish_leaves_no_tree,
@@ -356,7 +371,8 @@ def main() -> int:
                   t_a_killed_wrong_check_tree_goes_at_the_next_run, t_a_tree_whose_owner_lives_is_kept,
                   t_an_aged_unmarked_check_tree_is_swept, t_a_forked_child_leaves_its_parents_tree,
                   t_a_tree_whose_removal_was_cut_goes_at_the_next_run,
-                  t_registry_failure_removes_the_tree, t_a_partial_startup_line_times_out):
+                  t_registry_failure_removes_the_tree, t_a_partial_startup_line_times_out,
+                  t_force_rm_removes_chmodded_root):
             try:
                 t()
             except Exception as e:                        # one broken case is a red, never a crash of the rest

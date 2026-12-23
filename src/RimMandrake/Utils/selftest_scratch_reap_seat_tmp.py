@@ -78,14 +78,14 @@ def t_an_idle_loose_entry_goes(f):
            sorted(f["picked"]), f["dry"]["errors"][:2]))
     ok(f["rows"] and all(r["kind"] == "seat-tmp" for r in f["rows"]), "an-idle-loose-entry-goes: its rows read kind seat-tmp")
     rc = f["rc"]
-    ok(not ({"rl_live_abc12345", "loose.txt"} & f["left"]),
-       "an-idle-loose-entry-goes: the apply run removes them (left %s; rc %d %s)" % (
+    ok(rc.returncode == 0 and not ({"rl_live_abc12345", "loose.txt"} & f["left"]),
+       "an-idle-loose-entry-goes: the apply run exits 0 and removes them (left %s; rc %d %s)" % (
            sorted(f["left"]), rc.returncode, (rc.stdout + rc.stderr)[-400:]))
 
 
 def t_the_session_tree_and_fixtures_stay(f):
     ok("claude-1000" not in f["picked"] and "selftest_fixture_x" not in f["picked"] and f["dry"]["skipped"] >= 2
-       and "claude-1000" in f["left"],
+       and "claude-1000" in f["left"] and "selftest_fixture_x" in f["left"],
        "the-session-tree-and-fixtures-stay: claude-<uid> and a selftest_ dir are skipped (%s)" % f["dry"])
 
 

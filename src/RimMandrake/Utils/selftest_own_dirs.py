@@ -67,6 +67,9 @@ def force_rm(p: Path) -> None:
         subprocess.run(["chmod", "-R", "u+rwx", str(p)], capture_output=True)
         _empty_but_marker(p)
     shutil.rmtree(p, ignore_errors=True)
+    if os.path.lexists(p):
+        subprocess.run(["chmod", "-R", "u+rwx", str(p)], capture_output=True)
+        shutil.rmtree(p, ignore_errors=True)
 
 
 def _empty_but_marker(p: Path) -> bool:
@@ -76,12 +79,15 @@ def _empty_but_marker(p: Path) -> bool:
     except OSError:
         return os.path.lexists(p)
     for e in rest:
-        if e.is_dir(follow_symlinks=False):
-            shutil.rmtree(e.path, ignore_errors=True)
-        else:
-            with contextlib.suppress(OSError):
+        with contextlib.suppress(OSError):
+            if e.is_dir(follow_symlinks=False):
+                shutil.rmtree(e.path, ignore_errors=True)
+            else:
                 os.unlink(e.path)
-    return any(os.path.lexists(e.path) for e in rest)
+    try:
+        return any(e.name != MARK for e in os.scandir(p))
+    except OSError:
+        return os.path.lexists(p)
 
 
 def reap(tag: str) -> list[str]:

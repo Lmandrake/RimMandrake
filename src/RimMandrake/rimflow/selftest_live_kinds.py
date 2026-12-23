@@ -143,8 +143,12 @@ def t_voided_run_speaks_for_nobody():
     """A row marked `void_system` (no trial is spent by a system failure) is no reading, whatever its class: FlowWorks visit 9
     read its sc_moat_raid from a run the host's shell budget had killed (class HARNESS, 2026-11-23)."""
     dead = o(LK.APPARATUS, **{"class": "HARNESS", "void_system": True})
+    dead_mod = row("c1", "FAIL", **{"class": "MOD", "void_system": True})
+    alone = read([dead])
     ok, bad = read([good(), dead]), read([o(LK.MOD_FAILURE, "FAIL", **{"class": "MOD"}), dead])
-    return cnt(ok) == "pass" and cnt(bad) == "mod" and bad["rows"]["c1"] == "FAIL", (ok["why"], bad["rows"])
+    mod_void = read([good(), dead_mod])
+    return (cnt(alone) == "spoiled" and cnt(ok) == "pass" and cnt(mod_void) == "pass"
+            and cnt(bad) == "mod" and bad["rows"]["c1"] == "FAIL"), (alone["why"], ok["why"], mod_void["why"], bad["rows"])
 
 
 def t_last_run_spoiled_runs_again():
