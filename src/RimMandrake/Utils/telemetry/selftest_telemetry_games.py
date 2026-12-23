@@ -648,7 +648,7 @@ def t_no_machine_path_or_game_is_hard_wired(W):
     for f in ("games.py", "pull_games.py", "games_serve.py", "ingest.py", "analysis.py", "cli.py", "telemetryd.py", "store.py"):
         for i, line in enumerate(open(os.path.join(HERE, f), encoding="utf-8"), 1):
             code = re.sub(r"#.*", "", line)
-            if re.search(r"[\"'](ArchBig|ArchSmall|Steve[12]|stevedesktop)\b|sjlewis|RimTest|SteamLibrary", code):
+            if re.search(r"[\"'](ArchBig|ArchSmall|Steve\d+|stevedesktop)\b|sjlewis|RimTest|SteamLibrary", code):
                 bad.append(f"{f}:{i}: {line.strip()}")
     check("no game, machine or path of another machine is written in the code", not bad, bad)
     keep = game_names.GAMES

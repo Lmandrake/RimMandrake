@@ -189,6 +189,10 @@ def t_a_swollen_game_is_looked_at_every_five_minutes_and_named():
           "a-swollen-game-is-looked-at: no second ask inside SIZE_EVERY_S")
     rec = I.size_step(T, now=T0 + I.SIZE_EVERY_S, run=lambda _T, _c: (2, "BLIND: the process list did not answer"))
     check("games" not in rec and "BLIND" in rec["error"], "a-failed-look-is-written-with-its-cause, never as no game %s" % rec)
+    src = open(os.path.join(HERE, "testq.py")).read()
+    tick = src[src.index("def cmd_tick("):src.index("GAME_NAMES = ")]
+    check("idle_stop.size_step(" in tick and tick.index("idle_stop.size_step(") > tick.index("games_reading()"),
+          "a-swollen-game-is-looked-at: cmd_tick runs idle_stop.size_step after games_reading")
 
 
 def sizes_look(holder, **k):
@@ -212,10 +216,29 @@ def t_a_held_swollen_game_is_reported_never_ended():
 
 
 def t_a_free_swollen_game_is_ended():
+    import game_instance as G
+    import idle_stop
     got = sizes_look(lambda g: None, stop_free=True)
     check(got == (["stopped", None], [(11, 1.0)]), "a free game of 23.9 GB is stopped, pinned to the measured process: %s" % (got,))
     got = sizes_look(lambda g: None)
     check(got == (["free", None], []), "without --stop-free nothing is stopped: %s" % (got,))
+    got = sizes_look(lambda g: "UNMEASURED: holder could not be read", stop_free=True)
+    check(got == (["held", None], []), "a game whose holder reads UNMEASURED is not ended: %s" % (got,))
+    stops = []
+
+    def blind_holder(_g):
+        raise G.Blind("cannot read holder")
+    keep = G.games
+    G.games = lambda: [{"instance": "a", "pid": 11, "start": 1.0}, {"instance": "c", "pid": 13, "start": 3.0}]
+    try:
+        try:
+            G.sizes(over=idle_stop.SWOLLEN_GB, stop_free=True, sizer=lambda pids: {11: 23.9, 13: 3.5}, holder=blind_holder,
+                    stopper=lambda pid, **kw: stops.append((pid, kw.get("expected_start"))) or (0, "stopped"))
+            check(False, "a holder read that raises Blind ends nothing")
+        except G.Blind:
+            check(stops == [], "a holder read that raises Blind ends nothing: %s" % (stops,))
+    finally:
+        G.games = keep
 
 
 def main():
