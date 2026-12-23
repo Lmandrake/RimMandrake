@@ -1,0 +1,3 @@
+A gravship that takes off from a map runs GravshipUtility.AbandonMap: it despawns every pawn there BEFORE Game.DeinitAndRemoveMap and then calls map.Parent.Abandon, which destroys the world object (a MapParent such as WorldObject_Inhabited) and its pocket maps. So a town that keeps its people by a prefix on DeinitAndRemoveMap loses the town and everyone in it. The one engine exception is a GravAnchor thing on the map (WorldComponent_GravshipController.TakeoffEnded). Read in the 1.6 source; not run live.
+item: RIMMANDRAKE_RIMMANDRAKE_DIGEST_INHABITED_DESIGN_DOCS_FOR_THE
+home: skills/rimworld-modding/references/project-engine-facts.md
