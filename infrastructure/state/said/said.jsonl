@@ -1227,3 +1227,4 @@
 {"at": "2026-12-23T20:59:36Z", "by": "BENCH", "eid": "S20261223T205637Z-9f38-b-25efdd", "ev": "bind", "key": "S20261223T205637Z-9f38", "to": ["item:RIMMANDRAKE_THE_NARRATOR_VARIES_WHAT_HE_CALLS_THE_JAWAS"]}
 {"at": "2026-12-23T20:59:41Z", "by": "BENCH", "eid": "S20261223T205643Z-fb60-a", "ev": "answered", "key": "S20261223T205643Z-fb60", "why": ""}
 {"at": "2026-12-23T21:49:06Z", "eid": "S20261223T214906Z-ba35", "ev": "said", "host": "Archmagi", "key": "S20261223T214906Z-ba35", "session": "02294a39-58ca-4735-8828-9a3e4f2580de", "source": "typed", "words": "question cards"}
+{"at": "2026-12-23T21:55:19Z", "by": "BENCH", "eid": "S20261223T214906Z-ba35-b-422121", "ev": "bind", "key": "S20261223T214906Z-ba35", "to": ["item:RIMMANDRAKE_CARD_HIM_THE_18_JUDGED_QUESTIONS_FROM_HANSOLO"]}
