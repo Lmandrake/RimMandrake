@@ -17744,3 +17744,4 @@
 {"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_B053B8E0","text":"ops_watch: cleared at 2026-12-23T06:48:39+00:00: src/RimMandrake/Utils/selftest_game_watcher.py read green on the tip check at origin/main 2278412baa74","ts":"2026-12-23T06:48:43Z","tsn":1798008523641491589}
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"broken","detail":"Ops alarm TIMER_FAILED: timers.failed_units = 1 failed user units (MEASURED), line > 0","ts":"2026-12-23T06:58:07Z","tsn":1798009087395402872}
 {"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-23T06:58:21Z","tsn":1798009101483892867}
+{"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T07:03:30Z","tsn":1798009410161375738}
