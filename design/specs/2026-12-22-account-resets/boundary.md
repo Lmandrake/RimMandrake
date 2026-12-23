@@ -73,7 +73,7 @@ On 2026-12-22 the `Default` profile was signed in to system on claude.ai and to 
 - `WARN_S`, 24 h: the order's own figure. Danger: a held reset dies unused.
 - `REFILL_LOW` 5% and `REFILL_DROP` 5 points: over the meter series of 2026-10-26 to 2026-12-22 the rule finds the six early
   refills, on eleven meters, and nothing else. Danger of a looser rule: a corrected meter reads as a reset.
-- The time limits of the reads (30 s a feed, 60 s a screen, 120 s the app-server, 600 s the unit): the danger is a hung
+- The time limits of the reads (`time_budget.CALL_S` a feed, 60 s a screen, 120 s the app-server, 600 s the unit): the danger is a hung
   source that stops the timer for good. The longest whole pass measured is 2.9 s, and the app-server alone 13.7 s cold.
 
 ## DOES NOT SURVIVE (not handled)

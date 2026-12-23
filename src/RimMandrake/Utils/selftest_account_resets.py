@@ -422,42 +422,38 @@ def t_the_status_line_says_when_it_could_not_look():
     assert "STALE" in R.status_line(NOW + 2 * R.STALE_S)
 
 
-TESTS = (
-    t_first_pass_is_one_line_with_what_can_be_claimed_now,
-    t_an_offer_no_account_can_hold_is_not_called_open,
-    t_repeat_events_are_silent,
-    t_a_new_event_is_told_once,
-    t_two_feeds_naming_one_reset_are_one_event,
-    t_a_feed_that_edits_an_item_tells_nothing_new,
-    t_feed_text_never_reaches_the_conductor,
-    t_the_four_answers_of_a_feed_stay_apart,
-    t_a_feed_that_is_down_is_silent_and_named,
-    t_a_blind_pass_writes_no_ok_reading,
-    t_codex_null_is_unknown_and_zero_is_zero,
-    t_a_codex_reset_that_lands_is_told_with_its_deadline,
-    t_no_notice_is_never_zero,
-    t_a_notice_that_comes_and_goes_is_told_once,
-    t_the_usage_screen_is_read_and_2x_is_no_deadline,
-    t_deadlines_in_the_feeds_own_words,
-    t_an_early_refill_is_told_and_a_reset_on_time_is_not,
-    t_an_early_codex_refill_is_told,
-    t_24_hours_before_the_deadline_one_line,
-    t_a_used_reset_gets_no_warning,
-    t_a_notice_still_shown_after_a_refill_stands_open_again,
-    t_a_log_that_cannot_be_written_keeps_the_line_owed,
-    t_an_unreadable_state_changes_nothing,
-    t_the_window_is_driven_to_usage_and_no_further,
-    t_an_offer_to_use_a_reset_gets_no_key,
-    t_this_program_can_claim_nothing,
-    t_the_account_page_is_read_and_filed_under_its_account,
-    t_a_page_that_says_none_is_zero_until_a_newer_banked_reset,
-    t_the_status_line_says_when_it_could_not_look,
-)
-
-
 def main():
     bad = 0
-    for f in TESTS:
+    for f in (
+            t_first_pass_is_one_line_with_what_can_be_claimed_now,
+            t_an_offer_no_account_can_hold_is_not_called_open,
+            t_repeat_events_are_silent,
+            t_a_new_event_is_told_once,
+            t_two_feeds_naming_one_reset_are_one_event,
+            t_a_feed_that_edits_an_item_tells_nothing_new,
+            t_feed_text_never_reaches_the_conductor,
+            t_the_four_answers_of_a_feed_stay_apart,
+            t_a_feed_that_is_down_is_silent_and_named,
+            t_a_blind_pass_writes_no_ok_reading,
+            t_codex_null_is_unknown_and_zero_is_zero,
+            t_a_codex_reset_that_lands_is_told_with_its_deadline,
+            t_no_notice_is_never_zero,
+            t_a_notice_that_comes_and_goes_is_told_once,
+            t_the_usage_screen_is_read_and_2x_is_no_deadline,
+            t_deadlines_in_the_feeds_own_words,
+            t_an_early_refill_is_told_and_a_reset_on_time_is_not,
+            t_an_early_codex_refill_is_told,
+            t_24_hours_before_the_deadline_one_line,
+            t_a_used_reset_gets_no_warning,
+            t_a_notice_still_shown_after_a_refill_stands_open_again,
+            t_a_log_that_cannot_be_written_keeps_the_line_owed,
+            t_an_unreadable_state_changes_nothing,
+            t_the_window_is_driven_to_usage_and_no_further,
+            t_an_offer_to_use_a_reset_gets_no_key,
+            t_this_program_can_claim_nothing,
+            t_the_account_page_is_read_and_filed_under_its_account,
+            t_a_page_that_says_none_is_zero_until_a_newer_banked_reset,
+            t_the_status_line_says_when_it_could_not_look,):
         try:
             f()
             print("PASS " + f.__name__)

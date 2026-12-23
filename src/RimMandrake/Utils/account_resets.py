@@ -59,6 +59,7 @@ sys.path.insert(0, str(HERE))
 sys.path.append(str(HERE.parent / "rimflow"))
 import account_usage as AU  # noqa: E402  the accounts, their config dirs, the switcher's lock, the meter series
 import job_title as JT  # noqa: E402
+import time_budget  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
 DATA_DIR = Path(os.environ.get("RM_ACCOUNT_RESETS_DIR", "/mnt/d/ClaudeWork/rimmandrake/account_resets"))
@@ -70,8 +71,11 @@ FEED_PROVIDERS = {"whenaireset": ("claude", "codex"), "claude-resets": ("claude"
 LINK_RX = re.compile(r"^https://(?:whenaireset\.com|claude-resets\.com|codexresets\.com|x\.com)/[\w./#:-]{0,120}$")
 WARN_S = 24 * 3600          # the second line: this long before a deadline
 SAME_EVENT_S = 6 * 3600     # two feeds that name one reset are at most this far apart (75 min on 2026-12-21)
+# budget: danger=one deadline told twice (a feed writes 07:59 UTC, the notice only the day); ends no work: it only pairs
+# budget: two readings; evidence=the three wordings of the 2026-12-24 deadline agree within 1 min
 SAME_DEADLINE_S = 2 * 3600
-STALE_S = 45 * 60           # three missed polls
+# budget: danger=an old reading shown as now; ends no work: it only labels; evidence=three missed 15-min polls
+STALE_S = 45 * 60
 NOTICE_LAG_S = 30 * 60      # a notice still shown this long after a refill says the reset was not the one used
 REFILL_LOW, REFILL_DROP, REFILL_MARGIN_S = 5, 5, 600
 TAIL_BYTES = 256 * 1024     # about 40 h of account_usage's series
@@ -147,10 +151,8 @@ def deadlines(text, ref) -> list:
 
 # ------------------------------------------------------------------ the feeds
 def fetch(url) -> bytes:
-    # budget: danger=a feed that never answers holds the pass until systemd kills it; longest=1 s (2026-12-22); ends no
-    # work: that feed reads `could not look` and the next pass asks again
     req = urllib.request.Request(url, headers={"User-Agent": "reset-tracker/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=time_budget.CALL_S) as r:
         return r.read(8_000_000)
 
 
@@ -318,19 +320,19 @@ class Screen:
         self.close()            # one a killed pass left behind
         subprocess.run(self.t + ["new-session", "-d", "-s", "u", "-x", "160", "-y", "70", "-c", str(EMPTY_DIR),
                                  AU.CLAUDE, "--setting-sources", "project", *title],
-                       env=env, check=True, capture_output=True, timeout=60)
+                       env=env, check=True, capture_output=True, timeout=time_budget.CALL_S)
 
     def text(self):
-        r = subprocess.run(self.t + ["capture-pane", "-p", "-t", "u"], env=self.env, capture_output=True, text=True, timeout=60)
+        r = subprocess.run(self.t + ["capture-pane", "-p", "-t", "u"], env=self.env, capture_output=True, text=True, timeout=time_budget.CALL_S)
         return r.stdout if r.returncode == 0 else None
 
     def type(self, key):
         if key not in KEYS:
             raise PermissionError(f"account_resets never types {key!r}")
-        subprocess.run(self.t + ["send-keys", "-t", "u", key], env=self.env, check=True, capture_output=True, timeout=60)
+        subprocess.run(self.t + ["send-keys", "-t", "u", key], env=self.env, check=True, capture_output=True, timeout=time_budget.CALL_S)
 
     def close(self):
-        subprocess.run(self.t + ["kill-server"], env=self.env, capture_output=True, timeout=60)
+        subprocess.run(self.t + ["kill-server"], env=self.env, capture_output=True, timeout=time_budget.CALL_S)
 
 
 def drive_usage(scr, now, sleep=time.sleep, clock=time.monotonic, limit=60) -> dict:
@@ -768,7 +770,7 @@ PAGES = {"claude": "https://claude.ai/settings/usage", "codex": "https://chatgpt
 def open_page(which, profile):
     ps = shutil.which("powershell.exe") or "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
     script = subprocess.run(["wslpath", "-w", str(HERE / "account_reset_page.ps1")], capture_output=True, text=True, check=True,
-                            timeout=60).stdout.strip()
+                            timeout=time_budget.CALL_S).stdout.strip()
     # budget: danger=a hung PowerShell leaves the caller waiting for good; longest=14 s (2026-12-22)
     r = subprocess.run([ps, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Prof", profile, "-Url", PAGES[which]],
                        capture_output=True, cwd="/mnt/c", timeout=180)
@@ -851,7 +853,7 @@ def read_state(now=None):
     if st is not None:
         return st, ""
     for host in AU.config().get("readings_from") or []:
-        rc, out = AU._ssh(host, f"cat {DATA_DIR / 'latest.json'}", timeout=60)
+        rc, out = AU._ssh(host, f"cat {DATA_DIR / 'latest.json'}", timeout=time_budget.CALL_S)
         try:
             if rc == 0:
                 return json.loads(out), f" (read from {host})"
