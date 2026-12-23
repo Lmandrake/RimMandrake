@@ -39,6 +39,7 @@ import argparse
 import concurrent.futures
 import fcntl
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -68,7 +69,7 @@ OK, EMPTY, ZERO, BLIND, FAILED = "ok", "empty", "zero", "could not look", "faile
 FEEDS = {"whenaireset": "https://whenaireset.com/feed.xml", "claude-resets": "https://claude-resets.com/rss.xml",
          "codexresets": "https://codexresets.com/api/resets"}
 FEED_PROVIDERS = {"whenaireset": ("claude", "codex"), "claude-resets": ("claude",), "codexresets": ("codex",)}
-LINK_RX = re.compile(r"^https://(?:whenaireset\.com|claude-resets\.com|codexresets\.com|x\.com)/[\w./#:-]{0,120}$")
+LINK_RX = re.compile(r"^https://(?:whenaireset\.com|claude-resets\.com|codexresets\.com|x\.com)/[\w./#:-]{0,120}\Z")
 # budget: danger=one hung feed outlasts the unit's TimeoutStartSec, so the pass dies and every source goes unread; ends
 # budget: no work: that feed reads `could not look` and is asked again in 15 min; longest=1s (three feeds, 2026-12-22)
 FEED_S = 30
@@ -212,7 +213,7 @@ def read_feed(name, get=fetch) -> dict:
         body = get(FEEDS[name])
     except urllib.error.HTTPError as e:
         return answer(FAILED, f"HTTP {e.code}", items=[])
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, http.client.HTTPException) as e:
         return answer(BLIND, f"{type(e).__name__}: {clean(e, 80)}", items=[])
     try:
         items = PARSERS[name](body)
@@ -469,7 +470,7 @@ def provider_of(account):
 
 def new_state():
     return {"schema": 1, "updated": None, "seeded": None, "sources": {}, "direct": {}, "page": {}, "held": {}, "events": {},
-            "meters": {}, "warned": [], "pending": []}
+            "meters": {}, "used_at": {}, "warned": [], "pending": []}
 
 
 def _merge_event(st, e, now, live_sids) -> bool:
@@ -503,22 +504,24 @@ def open_held(st, account, now):
             and (h["deadline"] is None or h["deadline"] > now)]
 
 
-def _hold(st, key, account, deadline, count, source, now) -> bool:
+def _hold(st, key, account, deadline, count, source, now, exact=False) -> bool:
     """Record a held reset; True when the state never held this one."""
     h = st["held"].get(key)
     if h:
         h.update(last_seen=now, count=count, source=source)
-        if h.get("used") and now - h["used_at"] > NOTICE_LAG_S:     # still offered: the refill was not this one
+        if h.get("used") and (exact or now - h["used_at"] > NOTICE_LAG_S):     # still offered: the refill was not this one
             h.update(used=None, used_at=None)
+            (st.get("used_at") or {}).pop(account, None)
         return False
     st["held"][key] = {"account": account, "deadline": deadline, "count": count, "source": source, "first_seen": now,
                        "last_seen": now, "used": None, "used_at": None}
     return True
 
 
-def _use(st, account, now, why):
+def _use(st, account, now, why, at=None):
     for h in open_held(st, account, now):
         h.update(used=why, used_at=now)
+    st.setdefault("used_at", {})[account] = {"at": now if at is None else at, "why": why}
 
 
 def holding(st, account, now) -> dict:
@@ -540,8 +543,11 @@ def holding(st, account, now) -> dict:
                  and e["at"] > page["at"]]
         if not later:
             return {"state": "ZERO", "count": 0, "deadlines": [], "why": f"its account page said none, {pacific(page['at'])}"}
-    used = [h for h in st["held"].values() if h["account"] == account and h.get("used")]
-    note = f"; its last one was used: {max(used, key=lambda h: h['used_at'])['used']}" if used else ""
+    used = [(h["used_at"], h["used"]) for h in st["held"].values() if h["account"] == account and h.get("used")]
+    u = (st.get("used_at") or {}).get(account)
+    if u:
+        used.append((u["at"], u["why"]))
+    note = f"; its last one was used: {max(used, key=lambda x: x[0])[1]}" if used else ""
     return {"state": "UNKNOWN", "count": None, "deadlines": [], "why": f"{d['answer'].upper()}: {d['why']}{note}"}
 
 
@@ -598,7 +604,7 @@ def update(st, now, feeds, codex, claude, usage) -> list:
                         for e in st["events"].values())
         for a, v in accs.items():
             if not announced:
-                _use(st, a, now, f"its meter refilled before its time, {pacific(v[-1][0])}")
+                _use(st, a, now, f"its meter refilled before its time, {pacific(v[-1][0])}", at=v[-1][0])
         what = "; ".join(f"{a} " + ", ".join(f"{s} {b:g}% used to near 0" for _, s, b in v) for a, v in sorted(accs.items()))
         ev = {"provider": prov, "kind": "refill", "at": at, "title": what, "link": None, "deadlines": [], "ids": {},
               "first_seen": now, "announced": announced}
@@ -616,11 +622,29 @@ def update(st, now, feeds, codex, claude, usage) -> list:
         _use(st, "codex", now, f"the server counted 0, {pacific(now)}")
     elif codex["answer"] == OK:
         rows = codex["credits"]
-        for r in rows:
-            if _hold(st, f"codex|{r['key']}", "codex", r["deadline"], 1, "the server's own count", now):
-                got.append("codex")
-        if not rows:            # a count with no rows: new when it is above what is already open
-            opened = open_held(st, "codex", now)
+        if rows:
+            live_keys = {f"codex|{r['key']}" for r in rows}
+            for k, h in st["held"].items():
+                if h["account"] == "codex" and not h.get("used") and k not in live_keys \
+                        and (h["deadline"] is None or h["deadline"] > now):
+                    h.update(used=f"the server no longer lists it, {pacific(now)}", used_at=now)
+            for r in rows:
+                if _hold(st, f"codex|{r['key']}", "codex", r["deadline"], 1, "the server's own count", now, exact=True):
+                    got.append("codex")
+        else:            # a count with no rows: reconcile open entries to the server's exact count
+            opened = sorted(open_held(st, "codex", now), key=lambda h: (h["deadline"] or float("inf"), h["first_seen"]))
+            if len(opened) > codex["count"]:
+                for h in opened[:len(opened) - codex["count"]]:
+                    h.update(used=f"the server counted {codex['count']}, {pacific(now)}", used_at=now)
+                opened = opened[len(opened) - codex["count"]:]
+            elif len(opened) < codex["count"]:
+                just_used = [h for h in st["held"].values() if h["account"] == "codex" and h.get("used")
+                             and h.get("used_at") == now and (h["deadline"] is None or h["deadline"] > now)]
+                for h in sorted(just_used, key=lambda h: -(h["deadline"] or 0))[:codex["count"] - len(opened)]:
+                    h.update(used=None, used_at=None, last_seen=now)
+                    opened.append(h)
+                if just_used:
+                    (st.get("used_at") or {}).pop("codex", None)
             for h in opened:
                 h["last_seen"] = now
             for k in range(len(opened), codex["count"]):
@@ -631,7 +655,9 @@ def update(st, now, feeds, codex, claude, usage) -> list:
         st["seeded"] = now
         banked = [e for e in st["events"].values() if e["kind"] == "banked" and any(d > now for d in e["deadlines"])
                   and any(holding(st, a, now)["state"] != "ZERO" for a in accounts_of(st, e["provider"]))]
-        told = "; ".join(f"{NAME[e['provider']]}, use by {pacific(max(e['deadlines']))}" for e in sorted(banked, key=lambda e: e["at"]))
+        told = "; ".join(
+            f"{NAME[e['provider']]}, use by {' or '.join(pacific(d) for d in e['deadlines'] if d > now)}"
+            for e in sorted(banked, key=lambda e: e["at"]))
         lines.append(f"RESET TRACKER STARTED. Claude: {standing(st, 'claude', now)}. Codex: {standing(st, 'codex', now)}. "
                      f"Announced and still open: {told or 'none'}. {SEE}")
         told_dl = [(p, d) for p in ("claude", "codex") for d in _deadlines(st, p, now)]
@@ -674,10 +700,18 @@ def _deadlines(st, provider, now):
 
 
 def _used_one(st, account, d):
-    return not any(h["account"] == account and not h.get("used") and h["deadline"] and abs(h["deadline"] - d) < SAME_DEADLINE_S
-                   for h in st["held"].values()) and any(
-        h["account"] == account and h.get("used") and h["deadline"] and abs(h["deadline"] - d) < SAME_DEADLINE_S
-        for h in st["held"].values())
+    if any(h["account"] == account and not h.get("used") and h["deadline"] and abs(h["deadline"] - d) < SAME_DEADLINE_S
+           for h in st["held"].values()):
+        return False
+    if any(h["account"] == account and h.get("used") and h["deadline"] and abs(h["deadline"] - d) < SAME_DEADLINE_S
+           for h in st["held"].values()):
+        return True
+    u = (st.get("used_at") or {}).get(account)
+    if not u or any(h["account"] == account and not h.get("used") and h["deadline"] is None for h in st["held"].values()):
+        return False
+    evs = [e for e in st["events"].values() if e["provider"] == provider_of(account) and e["kind"] == "banked"
+           and any(abs(ed - d) < SAME_DEADLINE_S for ed in e["deadlines"])]
+    return bool(evs) and all(e["at"] <= u["at"] <= d for e in evs)
 
 
 def can_see(st) -> list:
@@ -940,11 +974,21 @@ def main(argv=None):
             with Locked():
                 st = load()
                 n = len(open_held(st, a.account, now)) if st else 0
-                if n:
+                known = bool(st and (a.account in st["direct"] or a.account in st["page"]))
+                open_banked = bool(known and any(
+                    e["provider"] == provider_of(a.account) and e["kind"] == "banked"
+                    and any(d > now and not _used_one(st, a.account, d) for d in e["deadlines"])
+                    for e in st["events"].values()))
+                if n or open_banked:
                     _use(st, a.account, now, clean(a.why))
                     _write("latest.json", st)
-            print(f"{a.account}: {n} held reset(s) marked used" if n else f"{a.account}: no held reset is on record; nothing changed")
-            return 0 if n else 2
+            if n:
+                print(f"{a.account}: {n} held reset(s) marked used")
+            elif open_banked:
+                print(f"{a.account}: marked used against the open banked reset(s)")
+            else:
+                print(f"{a.account}: no held or open banked reset is on record; nothing changed")
+            return 0 if (n or open_banked) else 2
         st, note = read_state(now)
         if st is None:
             print("COULD NOT LOOK: no reading here and none from another machine; run account_resets.py poll where the timer runs")

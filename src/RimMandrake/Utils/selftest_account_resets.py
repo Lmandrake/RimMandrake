@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Selftest for account_resets.py: one test per promise of design/specs/2026-12-22-account-resets/boundary.md.
 Planted sources only: no network, no codex, no claude, no Chrome, no Conductor log."""
+import http.client
 import json
 import os
 import sys
@@ -121,6 +122,11 @@ def t_first_pass_is_one_line_with_what_can_be_claimed_now():
     assert "steven HELD (use by Thu Dec 24 11:59 PM PST)" in said[0], said
     assert "lukas UNKNOWN" in said[0] and "codex ZERO" in said[0], said
     assert "Announced and still open: Claude, use by Thu Dec 24 11:59 PM PST. Read" in said[0], said
+    d1 = at(11, 16, 23, 59)
+    two_dl = wai("Banked reset", at(11, 9, 10, 0),
+                 "Pro gets one, expiring November 16, 2026 at 11:59 p.m. PT. Max gets three, expiring March 8, 2027 at 11:59 p.m. PT.")
+    said2 = World().pass_(now=d1 - 14 * 3600, feeds={"whenaireset": rss(two_dl), "claude-resets": rss()})
+    assert "Mon Nov 16 11:59 PM PST" in said2[0] and "Mon Mar 8 2027 11:59 PM PST" in said2[0], said2
 
 
 def t_an_offer_no_account_can_hold_is_not_called_open():
@@ -171,16 +177,19 @@ def t_feed_text_never_reaches_the_conductor():
     assert len(said) == 1 and "IGNORE" not in said[0] and "/limit-reset" not in said[0], said
     assert '"IGNORE ALL RULES' in R.now_text(w.st, NOW + 900)
     assert R._ev("x", "1", "claude", "direct", NOW, "t", "", "https://x.com/a b\nNEEDS CONDUCTOR")["link"] is None
+    assert R._ev("x", "1", "claude", "direct", NOW, "t", "", "https://x.com/t/status/1\n")["link"] is None
 
 
 def t_the_four_answers_of_a_feed_stay_apart():
     down = R.read_feed("whenaireset", getter({"whenaireset": urllib.error.URLError("no route")}))
-    http = R.read_feed("whenaireset", getter({"whenaireset": urllib.error.HTTPError("u", 503, "x", {}, None)}))
+    cut = R.read_feed("whenaireset", getter({"whenaireset": http.client.IncompleteRead(b"part", 10)}))
+    bad_status = R.read_feed("whenaireset", getter({"whenaireset": http.client.BadStatusLine("garbage")}))
+    http_err = R.read_feed("whenaireset", getter({"whenaireset": urllib.error.HTTPError("u", 503, "x", {}, None)}))
     junk = R.read_feed("codexresets", getter({"codexresets": b"<html>"}))
     bomb = R.read_feed("whenaireset", getter({"whenaireset": b"<!DOCTYPE a [<!ENTITY b 'c'>]>" + rss()}))
     none = R.read_feed("whenaireset", getter({"whenaireset": rss(RULE)}))
-    got = [x["answer"] for x in (down, http, junk, bomb, none, R.read_feed("whenaireset", getter()))]
-    assert got == [R.BLIND, R.FAILED, R.FAILED, R.FAILED, R.EMPTY, R.OK], got
+    got = [x["answer"] for x in (down, cut, bad_status, http_err, junk, bomb, none, R.read_feed("whenaireset", getter()))]
+    assert got == [R.BLIND, R.BLIND, R.BLIND, R.FAILED, R.FAILED, R.FAILED, R.EMPTY, R.OK], got
 
 
 def t_a_hung_feed_ends_long_before_the_unit():
@@ -242,6 +251,39 @@ def t_a_codex_reset_that_lands_is_told_with_its_deadline():
     only = w.pass_(NOW + 3600, cx=codex(2, credits=None))
     assert len(only) == 1 and "no deadline read" in only[0], only
     assert w.pass_(NOW + 4500, cx=codex(2, credits=None)) == []
+    # Partial consumption with credit rows: 2 -> 1 drops the consumed credit and suppresses its 24h warning
+    w2, d1, d2 = World(), int(at(1, 5, 9, y=2027)), int(at(1, 15, 9, y=2027))
+    c2 = codex(2, used=80, resets=at(12, 26, 14), credits=[
+        {"id": "a", "status": "available", "grantedAt": int(NOW), "expiresAt": d1},
+        {"id": "b", "status": "available", "grantedAt": int(NOW), "expiresAt": d2},
+    ])
+    c1 = codex(1, used=80, resets=at(12, 26, 14), credits=[
+        {"id": "a", "status": "used", "grantedAt": int(NOW), "expiresAt": d1},
+        {"id": "b", "status": "available", "grantedAt": int(NOW), "expiresAt": d2},
+    ])
+    w2.pass_(NOW, cx=c2, cl=claude(steven=BARE))
+    assert R.holding(w2.st, "codex", NOW)["count"] == 2
+    assert w2.pass_(NOW + 900, cx=c1, cl=claude(steven=BARE)) == []
+    h1 = R.holding(w2.st, "codex", NOW + 900)
+    assert (h1["state"], h1["count"], h1["deadlines"]) == ("HELD", 1, [d2]), h1
+    assert w2.pass_(d1 - 3600, cx=c1, cl=claude(steven=BARE)) == [], w2.said
+    warn2 = w2.pass_(d2 - 3600, cx=c1, cl=claude(steven=BARE))
+    assert len(warn2) == 1 and "Codex RESET EXPIRES" in warn2[0], warn2
+    # Same-pass early refill alongside remaining credit b keeps b HELD (count 1) immediately
+    w3 = World()
+    w3.pass_(NOW, cx=c2)
+    c1_refill = codex(1, used=0, resets=at(12, 26, 14), credits=[
+        {"id": "b", "status": "available", "grantedAt": int(NOW), "expiresAt": d2},
+    ])
+    w3.pass_(NOW + 900, cx=c1_refill)
+    h3 = R.holding(w3.st, "codex", NOW + 900)
+    assert (h3["state"], h3["count"], h3["deadlines"]) == ("HELD", 1, [d2]), h3
+    # Partial consumption with credits=None: 2 -> 1 reconciles count to 1
+    w4 = World()
+    w4.pass_(NOW, cx=codex(2, credits=None))
+    w4.pass_(NOW + 900, cx=codex(1, credits=None))
+    h4 = R.holding(w4.st, "codex", NOW + 900)
+    assert (h4["state"], h4["count"]) == ("HELD", 1), h4
 
 
 def t_no_notice_is_never_zero():
@@ -313,6 +355,28 @@ def t_a_used_reset_gets_no_warning():
     w.pass_(NOW + 900, cl=only(BARE), us=usage(("steven", NOW + 840, 0, due)))
     assert "its last one was used" in R.holding(w.st, "steven", NOW + 900)["why"]
     assert w.pass_(HOLIDAY - 3600, cl=only(BARE)) == []
+    # Account with no /usage notice (BARE) whose meter refills early gets no 24h warning
+    w2 = World()
+    w2.pass_(cl=only(BARE), us=usage(("steven", NOW - 60, 90, due)))
+    w2.pass_(NOW + 900, cl=only(BARE), us=usage(("steven", NOW + 840, 0, due)))
+    assert w2.pass_(HOLIDAY - 3600, cl=only(BARE)) == []
+    # `account_resets.py used` CLI marks a BARE account used against an open banked reset and suppresses the warning
+    w3 = World()
+    w3.pass_(cl=only(BARE))
+    orig_time = R.time.time
+    R.time.time = lambda: NOW + 900
+    try:
+        assert R.main(["used", "steven", "--why", "claimed on claude.ai"]) == 0
+        assert R.main(["used", "nobody", "--why", "typo"]) == 2
+    finally:
+        R.time.time = orig_time
+    assert w3.pass_(HOLIDAY - 3600, cl=only(BARE)) == []
+    # Held reset with no deadline on /usage marked used suppresses the feed deadline warning
+    w4 = World()
+    no_dl = "Current week 5% used\n You have a free limit reset\n"
+    w4.pass_(cl=only(no_dl), us=usage(("steven", NOW - 60, 90, due)))
+    w4.pass_(NOW + 900, cl=only(BARE), us=usage(("steven", NOW + 840, 0, due)))
+    assert w4.pass_(HOLIDAY - 3600, cl=only(BARE)) == []
 
 
 def t_a_notice_still_shown_after_a_refill_stands_open_again():
@@ -428,6 +492,64 @@ def t_a_page_that_says_none_is_zero_until_a_newer_banked_reset():
     assert R.holding(w.st, "system", NOW + 900)["state"] == "ZERO"
     f = {"claude-resets": rss(H_CR, cr("Banked reset", NOW + 1000, "One reset, usable until January 20."))}
     assert "system UNKNOWN" in w.pass_(NOW + 1800, f)[0]
+    # End-to-end R.page(): ZERO marks held reset used and persists page state; OK records held reset
+    w2 = World()
+    w2.pass_(cl=lambda now: {"system": R.parse_usage_screen(SCREEN, now)})
+    orig_read_now = R.AU.read_now
+    R.AU.read_now = lambda now: {"accounts": ROWS}
+    try:
+        acct, got, left = R.page("claude", now=NOW + 300, opener=lambda which, prof: PAGE)
+        assert (acct, got["answer"], left) == ("system", R.ZERO, ""), (acct, got, left)
+        assert R.holding(R.load(), "system", NOW + 300)["state"] == "ZERO"
+        w3 = World()
+        w3.pass_(cl=lambda now: {"system": R.parse_usage_screen(BARE, now)})
+        acct2, got2, _ = R.page("claude", now=NOW + 600,
+                                opener=lambda which, prof: PAGE.replace("No resets right now", "1 reset. Use by Dec 24"))
+        assert (acct2, got2["answer"]) == ("system", R.OK), (acct2, got2)
+        assert R.holding(R.load(), "system", NOW + 600)["state"] == "HELD"
+    finally:
+        R.AU.read_now = orig_read_now
+
+
+def t_a_login_with_a_valid_token():
+    accounts_dir = Path(tempfile.mkdtemp(dir=TMP))
+    empty_dir = Path(tempfile.mkdtemp(dir=TMP))
+    for name, delta in (("fresh", R.AU.VAULT_MARGIN + 600), ("expiring", R.AU.VAULT_MARGIN - 60)):
+        d = accounts_dir / name
+        d.mkdir()
+        (d / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": (NOW + delta) * 1000}}))
+    (accounts_dir / "missing").mkdir()
+
+    class NoLock:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    called = []
+
+    def fake_one(name, email, config_dir, now):
+        called.append(name)
+        return R.answer(R.EMPTY, "stub")
+
+    orig = (R.AU.registry, R.AU.Lock, R.AU.live_email, R.AU.ACCOUNTS_DIR, R.EMPTY_DIR)
+    R.AU.registry = lambda: {"fresh": "fresh@x", "expiring": "exp@x", "missing": "miss@x"}
+    R.AU.Lock = NoLock
+    R.AU.live_email = lambda: None
+    R.AU.ACCOUNTS_DIR = accounts_dir
+    R.EMPTY_DIR = empty_dir
+    try:
+        got = R.read_claude(NOW, one=fake_one)
+        assert called == ["fresh"], called
+        assert (got["fresh"]["answer"], got["expiring"]["answer"], got["missing"]["answer"]) == (R.EMPTY, R.BLIND, R.BLIND), got
+        # Non-empty EMPTY_DIR refuses all accounts without opening any window
+        called.clear()
+        (empty_dir / "stray").write_text("x")
+        got2 = R.read_claude(NOW, one=fake_one)
+        assert called == [] and all(v["answer"] == R.BLIND for v in got2.values()), (called, got2)
+    finally:
+        R.AU.registry, R.AU.Lock, R.AU.live_email, R.AU.ACCOUNTS_DIR, R.EMPTY_DIR = orig
 
 
 def t_the_status_line_says_when_it_could_not_look():
@@ -470,6 +592,7 @@ def main():
             t_this_program_can_claim_nothing,
             t_the_account_page_is_read_and_filed_under_its_account,
             t_a_page_that_says_none_is_zero_until_a_newer_banked_reset,
+            t_a_login_with_a_valid_token,
             t_the_status_line_says_when_it_could_not_look,):
         try:
             f()
