@@ -1,0 +1,2 @@
+A game restart that changes a DLL must prove the old process ended: compare the game's process start time with the deploy time before you read any live check. FlowWorks 0.3.14, Steve3, 2026-12-23: the game list could not be read once, `game down` stopped nothing and said so only in a line nobody read, the DLL was swapped under the running game, and the pictures and rows that followed judged the old code. The deploy step now refuses unless the stop answers 'stopped'.
+home: skills/rimworld-deploy

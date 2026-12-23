@@ -1,0 +1,2 @@
+From WSL, python.exe can die before it starts with 'UtilAcceptVsock: accept4 failed 110' on a loaded host. The call then prints only that line: a scene reads '0 pass, 0 fail', and a save load that never ran leaves the previous map up, so the next scene fails ten rows on the wrong map. Retry only when the output is that line alone (nothing ran), and pass every other answer on. FlowWorks tools/bc and tools/scene, function wexe, 2026-12-23.
+home: skills/rimbridge

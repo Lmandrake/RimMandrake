@@ -1,0 +1,2 @@
+A Gimme Some Slack cord end is live, and shocks people beside it, unless another cord meets it: an end under a battery, a solar generator or a conduit still counts (FloorEndShock.lastContacts above 0, endShockCells not empty). On a walk map lay each cord net as a closed ring, and rings joined by a link, so that no end exists. FlowWorks walk map 0.3.14, 2026-12-23: three colonists went down beside covered ends before the rings; after them endShockCells was [].
+home: skills/rimworld-live-review
