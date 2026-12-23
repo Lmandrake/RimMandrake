@@ -93,7 +93,8 @@ everything below is additive, clearly bounded in its own comment blocks.
   live signal** (Act II+ is unbuilt) so that input is a `--pursuit-event-on-
   poll` synthetic demo hook only, always logged as synthetic when used. At
   threshold, a go-dark flip forces posture to WARY and resets the manners-
-  streak and exposure pressure — Regard, mission counts, and
+  streak and exposure pressure (the pressure only on the run's first flip while the fall chain is on, since
+  2026-12-23: a reset on every flip kept full discovery out of reach) — Regard, mission counts, and
   `knowledge_revealed` are untouched (posture-only demotion, history kept).
 - **Known, documented gaps (no live signal exists for these; they correctly
   contribute 0/False in a real run)**: manners' true band-history input (kit

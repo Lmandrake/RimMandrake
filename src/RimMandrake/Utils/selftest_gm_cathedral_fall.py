@@ -5,6 +5,8 @@ before the reveal), with a planted control proving the gate can fail. The chain 
 ShadowBlackboard.advance_fall_chain with no bridge: no full discovery without a prior go-dark flip, no fire below
 the threshold, one witnessed stage per poll, completion exactly once, the Hutt extraction priced, floored and
 refusable, faction-13 never turned on the player, and --disable-cathedral-fall keeping the chain off.
+The whole poll() then runs on a scripted world (FixtureBridge) at the SHIPPED thresholds, the pressure built only by
+sales and Imperial Heat: the chain must be reachable in play, not only by setting the pressure by hand.
 CATHEDRAL_EXPOSURE_COMPLETION_1."""
 # selftest temp containment (wave 7, DIRTY_CODE_REVIEW_STANDING_LOOP_1): every mkdtemp/mkstemp below,
 # and every child process via TMPDIR, lands in one private dir removed at exit — this
@@ -40,6 +42,100 @@ def _poll(board, goodwill=0.0):
     record, fire = {}, []
     board.advance_fall_chain(record, fire, goodwill)
     return record, fire
+
+
+def _play(G, log, kyber_sales, polls, eel_sales=None, **kw):
+    """poll() on a clan parked on Cathedral ground; {poll: crystals sold}. Returns (board, records)."""
+    stock, eels = sum(kyber_sales.values()), sum((eel_sales or {}).values())
+    fx = {"state": {"mapBiome": "RM_RustCathedral", "tile": 678, "settlement": "plates", "trader_present": True,
+                    "kyber": {"Force_KyberCrystal": stock, "RUT_Mindstone": 0},
+                    "anomaly": {"RM_CoolantEelCatch": eels},
+                    "factions": {G.CATHEDRAL_FACTION: {"goodwill": 0, "hostile": False},
+                                 G.HUTT_CARTEL_FACTION: {"goodwill": 0, "hostile": False}}},
+          "changes": {}, "player": {"mission_responses": ["complete"], "survey_responses": ["silent"]}}
+    for n, sold in kyber_sales.items():
+        stock -= sold
+        fx["changes"].setdefault(str(n), {})["kyber"] = {"Force_KyberCrystal": stock}
+    for n, sold in (eel_sales or {}).items():
+        eels -= sold
+        fx["changes"].setdefault(str(n), {})["anomaly"] = {"RM_CoolantEelCatch": eels}
+    board, bridge, recs = G.ShadowBlackboard(log, **kw), G.FixtureBridge(fx), []
+    for _ in range(polls):
+        recs.append(board.poll(bridge))
+        bridge.observe(recs[-1], board.offer_catalogue)
+        bridge.call("rimworld/step_game_ticks", {"ticks": 15000})
+    return board, recs
+
+
+def _types(recs):
+    return [e["type"] for r in recs for e in r["would_fire"]]
+
+
+def whole_poll_checks(G, tmp):
+    """The chain through poll(): what sets the pressure is play, never the test."""
+    n_stages = len(G.CATHEDRAL_FALL_STAGES)
+    steady = {n: 4 for n in range(5, 245, 5)}   # four crystals to a trader every fifth poll, on the plates
+    b, R = _play(G, os.path.join(tmp, "steady.jsonl"), steady, 260)
+    flips = [r["poll"] for r in R if r["go_dark_fired_this_poll"]]
+    found = [r["poll"] for r in R if r["full_discovery_fired_this_poll"]]
+    check("play: steady sales under high Heat reach full discovery at the shipped thresholds", len(found) == 1,
+          "flips at %s, peak pressure after a poll %.1f" % (flips, max(r["exposure_pressure_after"] for r in R)))
+    check("play: the place goes dark twice before it is found, never after", len(flips) == 2
+          and bool(found) and flips[-1] <= found[0], (flips, found))
+    check("play: the first go-dark still resets the pressure", bool(flips)
+          and R[flips[0] - 1]["exposure_pressure_after"] == 0.0)
+    if found:
+        fall = R[found[0] - 1:]
+        check("play: each fall stage is witnessed once, on successive polls",
+              [r["fall_stage"] for r in fall[:n_stages]] == list(range(n_stages))
+              and _types(R).count("cathedral_fall_stage") == n_stages)
+        check("play: completion lands once, extraction open and priced", _types(R).count("warzone_posture_flip") == 1
+              and b.hutt_extraction_offer["extraction_available"], b.hutt_extraction_offer)
+
+    # --- while the pressure stands over the threshold the place stays hidden, however well the clan is regarded
+    b, R = _play(G, os.path.join(tmp, "regarded.jsonl"), {}, 60, eel_sales={30: 300, 31: 300},
+                 story_flags={"assailant_mission_completions": 40})
+    over = [r for r in R if r["exposure_pressure_after"] >= G.CATHEDRAL_EXPOSURE_GODARK_THRESHOLD]
+    check("play: posture is WARY on every poll over the go-dark threshold", len(over) > 1
+          and all(r["conduct_posture"] == 0 for r in over), len(over))
+    check("play control: that clan's Regard alone would have climbed out of WARY",
+          len(over) > 10 and over[-1]["cathedral_regard_after"] >= G.CATHEDRAL_STAGE_VOUCHED_REGARD_FLOOR
+          and R[28]["conduct_posture"] == 2 and R[-1]["exposure_pressure_after"] >= 1)
+
+    # --- stopping in time: the pressure decays and the place is never found
+    b, R = _play(G, os.path.join(tmp, "stops.jsonl"), {}, 260, eel_sales={5: 300, 6: 300})
+    check("play: sales that stop after two dark flips decay without full discovery",
+          b.go_dark_flip_count == 2 and not b.full_discovery and b.exposure_pressure < 50,
+          (b.go_dark_flip_count, b.full_discovery, b.exposure_pressure))
+
+    # --- gone forever: a vouched, revealed place that falls gives nothing afterwards
+    flags = {"assailant_mission_completions": 12, "restore_choice_made": True, "reveal_beat_fired": True}
+    # (eel sales, so the Heat is only what the few crystals brought, and Regard outlives the fall)
+    b, R = _play(G, os.path.join(tmp, "revealed.jsonl"), {20: 1}, 400, eel_sales={30: 300, 31: 500},
+                 story_flags=flags)
+    b2, R2 = _play(G, os.path.join(tmp, "revealed_off.jsonl"), {20: 1}, 400, eel_sales={30: 300, 31: 500},
+                   story_flags=flags, fall_enabled=False)
+    at = next((i for i, r in enumerate(R) if r["full_discovery_fired_this_poll"]), None)
+    check("play: a revealed place still falls, and the reveal stands", at is not None and b.knowledge_revealed
+          and b.fall_stage == n_stages - 1 and R[-1]["effective_stage"] == 3)
+    gifts = ("cathedral_mission_offer", "cathedral_boon_offer", "cathedral_go_dark", "cathedral_survey_offer")
+    if at is not None:
+        check("play: after full discovery no request, gift, survey or dark flip; posture stays WARY",
+              not [t for t in _types(R[at + 1:]) if t in gifts]
+              and all(r["conduct_posture"] == 0 for r in R[at:]),
+              [t for t in _types(R[at + 1:]) if t in gifts][:5])
+        check("play control: the same clan with the chain off is asked again later",
+              "cathedral_mission_offer" in _types(R2[at + 1:]))
+    check("play: chain off, go-dark resets the pressure on every flip", b2.go_dark_flip_count >= 2 and
+          all(r["exposure_pressure_after"] == 0.0 for r in R2 if r["go_dark_fired_this_poll"]))
+
+    # --- a full-discovery threshold at or under go-dark breaks the order; it is refused, not run
+    try:
+        G.ShadowBlackboard(os.path.join(tmp, "x"), exposure_godark_threshold=50.0, full_discovery_threshold=50.0)
+        refused = False
+    except ValueError as e:
+        refused = "full-discovery" in str(e)
+    check("thresholds: full discovery at or under go-dark is refused by name", refused)
 
 
 def main():
@@ -133,6 +229,8 @@ def main():
           and r["fall_stage"] == -1 and r["warzone_posture"] is None, (fired, r))
     check("default: chain enabled", G.ShadowBlackboard(log).fall_enabled is True)
     check("no log written by the chain step", not os.path.exists(log))
+
+    whole_poll_checks(G, tmp)
 
     print("%d/%d checks passed" % (len(RAN) - len(FAILS), len(RAN)))
     return 1 if FAILS else 0

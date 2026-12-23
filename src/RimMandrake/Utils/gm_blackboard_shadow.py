@@ -24,10 +24,9 @@ one blackboard, more fields, not two blackboards.
 CATHEDRAL_EXPOSURE_COMPLETION_1 extends the SAME process/poll again (item 8
 of the same build decomposition) with the completion chain that items 1-7
 only set up the pressure for: a full-discovery threshold ABOVE go-dark that
-can only fire after at least one go-dark flip this run (structural sequencing
-guard, not a flag -- go-dark resets exposure_pressure to 0.0 the poll it
-fires, so full discovery always needs a later poll's re-accumulation, which
-is what makes "demotion/dark precedes it" true by construction); a small
+can only fire after at least one go-dark flip this run (the run's first flip
+resets exposure_pressure to 0.0, the warning; later flips do not, so the
+pressure can climb on from go-dark to full discovery); a small
 ordered "losing battle" fall-stage register, one witnessed stage advanced per
 poll (§P register, no §GM truth -- bans 1/2/3/6 checked line-by-line, same
 discipline RUST_CATHEDRAL_MECHANICS_1's own droid-commentary pass used before
@@ -720,8 +719,13 @@ class ShadowBlackboard:
         self.exposure_godark_threshold = exposure_godark_threshold
         self.pursuit_event_on_poll = pursuit_event_on_poll
         self.go_dark_flip_count = 0
+        self.over_godark = False   # the pressure stands at or over the go-dark threshold (go-dark fires on entry)
 
         # CATHEDRAL_EXPOSURE_COMPLETION_1 (item 8)
+        if fall_enabled and full_discovery_threshold <= exposure_godark_threshold:
+            raise ValueError("the full-discovery threshold (%s) must be above the go-dark threshold (%s): the place "
+                             "hides before it is found (or switch the chain off: --disable-cathedral-fall)"
+                             % (full_discovery_threshold, exposure_godark_threshold))
         self.fall_enabled = fall_enabled  # --disable-cathedral-fall: the completion chain never starts
         self.full_discovery_threshold = full_discovery_threshold
         self.full_discovery = False
@@ -786,13 +790,9 @@ class ShadowBlackboard:
             record["warzone_posture"] = None
             record["hutt_extraction_offer"] = None
             return
-        # --- CATHEDRAL_EXPOSURE_COMPLETION_1 (item 8): full discovery can
-        # only fire after >=1 go-dark flip THIS RUN, and go-dark always
-        # resets exposure_pressure to 0.0 the same poll it fires -- so this
-        # can never trip on the same poll as a go-dark flip; it structurally
-        # requires a later poll's re-accumulation past the higher threshold.
-        # That is the "demotion/dark precedes it" ordering guarantee, built
-        # into the arithmetic rather than asserted by a flag.
+        # --- full discovery needs a prior go-dark flip. The first flip resets the pressure to 0.0, so a run's
+        # first crossing can only hide the place; from the second crossing on, poll() lets the pressure stand and
+        # climb on to this higher threshold.
         full_discovery_fired_this_poll = False
         if (not self.full_discovery and self.go_dark_flip_count >= 1
                 and self.exposure_pressure >= self.full_discovery_threshold):
@@ -1401,7 +1401,7 @@ class ShadowBlackboard:
         if anomaly_bulk_crossings_this_poll > 0:
             would_fire.append({
                 "type": "anomaly_bulk_exposure",
-                "detail": "cumulative bolt-shed/eel-catch sold volume crossed a bulk "
+                "detail": "cumulative eel-catch sold volume crossed a bulk "
                            "threshold (%d) %d time(s) -- SHADOW MODE: would cost Regard "
                            "and raise exposure pressure; fired nothing." %
                            (CATHEDRAL_ANOMALY_BULK_VOLUME_THRESHOLD, anomaly_bulk_crossings_this_poll),
@@ -1553,7 +1553,11 @@ class ShadowBlackboard:
         posture = compute_conduct_posture(
             self.cathedral_regard, self.clean_streak, mission_completions_total, previous_posture)
 
-        go_dark_fired = self.exposure_pressure >= self.exposure_godark_threshold
+        # Go-dark fires when the pressure ENTERS the band over the threshold. The first flip resets the pressure (the
+        # warning); a later one does not, or the pressure could never climb from go-dark to full discovery. With the
+        # fall chain off nothing lies above go-dark, so every flip resets. A place already found hides no more.
+        over = self.exposure_pressure >= self.exposure_godark_threshold
+        go_dark_fired = over and not self.over_godark and not self.full_discovery
         if go_dark_fired:
             would_fire.append({
                 "type": "cathedral_go_dark",
@@ -1562,10 +1566,14 @@ class ShadowBlackboard:
                            "baseline; Regard and mission history are NOT erased; "
                            "fired nothing." % (self.exposure_pressure, self.exposure_godark_threshold),
             })
+            if self.go_dark_flip_count == 0 or not self.fall_enabled:
+                self.exposure_pressure = 0.0
+                over = False
+            self.go_dark_flip_count += 1
+        self.over_godark = over
+        if go_dark_fired or over or self.full_discovery:   # hidden while the pressure stands; gone for good once found
             posture = 0
             self.clean_streak = 0  # the manners-proxy streak restarts; the relationship broke
-            self.exposure_pressure = 0.0  # reset-and-continue, same shape as the orbital timer
-            self.go_dark_flip_count += 1
 
         if posture != previous_posture:
             would_fire.append({
@@ -1799,7 +1807,7 @@ def main():
     ap.add_argument("--exposure-full-discovery-threshold", type=float,
                      default=CATHEDRAL_FULL_DISCOVERY_THRESHOLD,
                      help="CATHEDRAL_EXPOSURE_COMPLETION_1 (item 8): the full-discovery "
-                          "threshold ABOVE go-dark -- lower it (together with "
+                          "threshold; must be above go-dark -- lower it (together with "
                           "--exposure-godark-threshold) to observe the whole completion "
                           "chain within a short demo run.")
     ap.add_argument("--fixture", default=None,
@@ -1847,17 +1855,20 @@ def main():
         if getattr(args, key) == ap.get_default(key):
             setattr(args, key, val)
     tick_step = args.tick_step or (fixture or {}).get("tick_step") or 2000
-    board = ShadowBlackboard(
-        log_path, orbital_timer_start=args.orbital_timer_start,
-        story_flags=story_flags, exposure_godark_threshold=args.exposure_godark_threshold,
-        pursuit_event_on_poll=args.pursuit_event_on_poll,
-        full_discovery_threshold=args.exposure_full_discovery_threshold,
-        fall_enabled=not args.disable_cathedral_fall,
-        descent_enabled=not args.disable_cathedral_descent,
-        missions_enabled=not args.disable_cathedral_missions,
-        boons_enabled=not args.disable_cathedral_boons,
-        survey_enabled=not args.disable_cathedral_survey,
-    )
+    try:
+        board = ShadowBlackboard(
+            log_path, orbital_timer_start=args.orbital_timer_start,
+            story_flags=story_flags, exposure_godark_threshold=args.exposure_godark_threshold,
+            pursuit_event_on_poll=args.pursuit_event_on_poll,
+            full_discovery_threshold=args.exposure_full_discovery_threshold,
+            fall_enabled=not args.disable_cathedral_fall,
+            descent_enabled=not args.disable_cathedral_descent,
+            missions_enabled=not args.disable_cathedral_missions,
+            boons_enabled=not args.disable_cathedral_boons,
+            survey_enabled=not args.disable_cathedral_survey,
+        )
+    except ValueError as e:
+        ap.error(str(e))
     print("gm_blackboard_shadow: shadow mode, read-only, logging to %s" % log_path)
 
     if fixture is not None:

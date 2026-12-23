@@ -81,12 +81,11 @@ pass used before item 3 existed) — **not a substitute for item 3's linter**
 (additive, clearly bounded, same file/process/poll as items M4 and 1 — not
 a sibling script, same reasoning item 1 gave for not forking one):
 - **Full-discovery threshold above go-dark**, gated so it can only fire
-  after ≥1 go-dark flip this run — structural, not a flag: go-dark resets
-  `exposure_pressure` to 0.0 the same poll it fires, so full discovery
-  always needs a *later* poll's re-accumulation past the higher threshold.
-  This is what makes the item's own verify line true by construction:
-  "chain fires only past the ruled pressure threshold; demotion/dark
-  precedes it (no skip from VOUCHED straight to fall)."
+  after ≥1 go-dark flip this run — the run's first go-dark resets
+  `exposure_pressure` to 0.0, so demotion always precedes the fall (no skip
+  from VOUCHED straight to fall). The first build reset the pressure on
+  every flip, which put the threshold out of reach; repaired 2026-12-23,
+  below.
 - **`CATHEDRAL_FALL_STAGES`** — a 4-stage "losing battle" register (first
   tremors → roads empty → hum silent → the fall), one stage witnessed per
   poll once full discovery starts ("witnessed, not narrated," per spec).
@@ -174,5 +173,23 @@ Not closing: verify criteria require a live quicktest-campaign run and
   advances per poll; completion fires exactly once; the extraction is gated, priced, floored and refusable and
   does not ratify itself; faction-13's posture toward the player is unchanged; the toggle holds.
 
-Still owed: the live shadow-mode run on a quicktest campaign, wiring the letters to an injection lane, the
-CAMPAIGN_STORY_SITTING_1 ending handoff, and the one-line owner confirmation of the faction-13 scope split.
+## repaired (BENCH, offline, 2026-12-23)
+
+- **The chain could not fire in play.** `poll()` reset the exposure pressure to 0 at every go-dark crossing (50), and
+  full discovery needs 90, so the pressure never got past 50. Forty-eight sales on Cathedral ground gave five go-dark
+  flips, a peak of 49.8 and no discovery. The selftest missed it because it set the pressure by hand.
+- Now go-dark fires when the pressure enters the band over its threshold, and only the run's first flip resets the
+  pressure. From the second flip the pressure stands and can climb to full discovery, or decay if the clan stops. The
+  place stays WARY for as long as the pressure stands. With `--disable-cathedral-fall`, every flip resets, as before.
+- A fallen place gives nothing more: posture stays WARY for good, so no request, gift or descent opens after the fall.
+  Before this, posture climbed again and the lost Cathedral asked for favours.
+- A full-discovery threshold at or under the go-dark threshold is refused, by the constructor and the command line.
+- Item 7's reveal-state interaction is tested: a revealed Cathedral still falls, and the reveal stands.
+- `selftest_gm_cathedral_fall.py` now also drives the whole `poll()` at the shipped thresholds, 45/45; the old code
+  fails 6 of the same checks.
+
+Still owed: the live shadow-mode run on a quicktest campaign (A2: `--exposure-godark-threshold 8
+--exposure-full-discovery-threshold 16`, on Cathedral ground, with two separate sales of 20 and 40 kyber crystals; the
+same run on a fixture completes the chain on poll 8), and wiring the letters to an injection lane (A3). The ending
+handoff to CAMPAIGN_STORY_SITTING_1 is on that item's record (2026-09-13); that sitting closed on 2026-10-12, and none of
+its 22 cards covers the extraction ending or the faction-13 scope split, so both stay unconfirmed (A4).
