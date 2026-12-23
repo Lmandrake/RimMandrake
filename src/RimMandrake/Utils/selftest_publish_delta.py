@@ -566,7 +566,7 @@ def t_refresh_skips_blind_tests_on_non_pipeline_changes():
 
 def t_refresh_runs_blind_tests_no_oftener_than_its_setting():
     """Guardian, 2026-12-22 14:24 PST: a pass ran 121 tests in 46 processor-minutes, 112 of them blind, and made 5 records.
-    With blind_every_s a blind green test waits; the change it waited out is not forgotten, and stale and red tests run."""
+    With blind_every_s a blind green test waits; the change it waited out is not forgotten, and stale, missing and red tests run."""
     import selftest_publish_small_lane as SL
     import shared_lists
 
@@ -574,23 +574,46 @@ def t_refresh_runs_blind_tests_no_oftener_than_its_setting():
         _bare, seed, work = SL.refresh_origin(tmp)
         os.makedirs(os.path.join(seed, "notes"), exist_ok=True)
         fixtures.script(seed, "notes/ledger.jsonl", '{"ev":"base"}\n')
+        fixtures.script(seed, "t_a.py", "open('notes/ledger.jsonl').read()\n")
         fixtures.script(seed, "t_b.py", "import subprocess\nsubprocess.run(['cat','lib_b.py'], check=True)\n")
+        fixtures.script(seed, "t_none.py", "print('none green')\n")
+        fixtures.script(seed, "t_red.py",
+                        "import subprocess\n"
+                        "out = subprocess.check_output(['cat','lib_a.py'])\n"
+                        "if b'FAIL' in out: raise SystemExit('FAIL lib_a red')\n")
         shared_lists.write_pipeline_tests(seed, {"timeout_s": 120, "pipeline_files": ["*.py"], "tests": [
-            {"test": "t_b.py", "seconds": 1}]})
-        fixtures.g("add", "--", "notes/ledger.jsonl", "t_b.py", P.PIPELINE_TESTS, cwd=seed)
-        fixtures.g("commit", "-q", "-m", "one blind test", cwd=seed)
+            {"test": t, "seconds": 1} for t in ("t_a.py", "t_b.py", "t_none.py", "t_red.py")]})
+        fixtures.g("add", "--", "notes/ledger.jsonl", "t_a.py", "t_b.py", "t_none.py", "t_red.py", P.PIPELINE_TESTS,
+                   cwd=seed)
+        fixtures.g("commit", "-q", "-m", "four tests: stale, blind, none, blind-red", cwd=seed)
         fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
-        first, _ = SL.run_refresh(tmp, work, blind_every_s=3600)
-        assert first["ran"] == ["t_b.py"], first
+        first, alarms = SL.run_refresh(tmp, work)
+        assert sorted(first["ran"]) == ["t_a.py", "t_b.py", "t_none.py", "t_red.py"] and not alarms, (first, alarms)
+        SL.push_change(seed, "lib_a.py", "A = 'FAIL'\n", "break blind t_red")
+        broke, alarms = SL.run_refresh(tmp, work, blind_every_s=0)
+        assert sorted(broke["ran"]) == ["t_b.py", "t_red.py"] and broke["red"] == ["t_red.py"] and len(alarms) == 1, (
+            broke, alarms)
+        store = os.path.join(tmp, P.DOOR_READS)
+        a_recs = DR.records(store, "t_a.py")
+        assert a_recs, "t_a.py had no record to stale"
+        a_doc = json.loads(Path(a_recs[0]).read_text())
+        a_doc["files"]["t_a.py"] = "0" * 40
+        Path(a_recs[0]).write_text(json.dumps(a_doc))
+        none_recs = DR.records(store, "t_none.py")
+        assert none_recs, "t_none.py had no record to drop"
+        for rec in none_recs:
+            os.unlink(rec)
         SL.push_change(seed, "lib_b.py", "B = 2\n", "pipeline file change")
-        waits, _ = SL.run_refresh(tmp, work, blind_every_s=3600)
-        assert waits["ran"] == [] and waits["blind_waits"] is True and waits["last_pass"]["sha"] == fixtures.head_of(seed), waits
+        waits, alarms = SL.run_refresh(tmp, work, blind_every_s=3600)
+        assert waits["blind_waits"] is True and waits["last_pass"]["sha"] == fixtures.head_of(seed), waits
+        assert sorted(waits["ran"]) == ["t_a.py", "t_none.py", "t_red.py"] and waits["red"] == ["t_red.py"], (
+            "stale, missing and red tests never wait while blind green tests wait", waits, alarms)
         fixtures.script(seed, "notes/ledger.jsonl", '{"ev":"note"}\n')
         fixtures.g("add", "--", "notes/ledger.jsonl", cwd=seed)
         fixtures.g("commit", "-q", "-m", "ledger-only change", cwd=seed)
         fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
         due, _ = SL.run_refresh(tmp, work, blind_every_s=0.001)
-        assert due["ran"] == ["t_b.py"] and due["blind_waits"] is False, (
+        assert sorted(due["ran"]) == ["t_b.py", "t_red.py"] and due["blind_waits"] is False, (
             "the pipeline change that the blind test waited out is still owed after a ledger-only landing", due)
 
 

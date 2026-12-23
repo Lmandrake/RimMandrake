@@ -496,6 +496,11 @@ def t_steve_silent_linux_rings_once():
     R.probe_steve(e)
     assert len(e.told) == 1, "one silence is one line: %s" % e.told
     e.fail = False
+    e.log_broken = True
+    e.clock += R.PROBE_EVERY
+    R.probe_steve(e)
+    assert len(e.told) == 1, "a recovery line that could not be written stays owed: %s" % e.told
+    e.log_broken = False
     e.clock += R.PROBE_EVERY
     R.probe_steve(e)
     assert len(e.told) == 2 and "answers again" in e.told[1], e.told

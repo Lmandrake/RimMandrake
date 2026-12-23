@@ -208,6 +208,9 @@ def t_every_tmux_run_is_bounded():
             finally:
                 socket.gethostname = old_host
             text = lost.get(name) or ""
+            headers = [ln.strip() for ln in text.splitlines() if ln.strip().startswith("[")]
+            check("[Scope]" in headers and "[Service]" not in headers,
+                  "a tmux scope drop-in on %s sets its limits under [Scope], not [Service]" % host, headers)
             eff = OC.effective(text)
             mem, swap = _gb(eff.get("MemoryMax", ["0"])[-1]), _gb(eff.get("MemorySwapMax", ["0"])[-1])
             check(rc == 0 and mem and swap and mem + swap <= 14 and int(eff.get("TasksMax", ["0"])[-1]) >= 3480,
