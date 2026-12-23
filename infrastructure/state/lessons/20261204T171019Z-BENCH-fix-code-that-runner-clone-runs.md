@@ -36,6 +36,8 @@ The same pointer holds a newly landed file ABSENT in the runner clone: a check n
 Cross-machine case: a new whole_jobs.py command that SteveDesktop asks of Archmagi over ssh (whole_jobs.request runs 'cd ~/rm/dispatch && python3 whole_jobs.py <cmd>') answers 'invalid choice' until the pointer passes its commit, while git log there already shows the commit (HEAD moves, the file stays overlaid). Read verified_pointer.py show before calling it a defect; record the ssh leg UNRUN with its command.
 
 To read a pipeline fix's effect on Archmagi's real installs before the verified pointer passes it, run HEAD's file from a scratch copy (git show <sha>:<path>, loaded with importlib and its REPO set to ~/rm/dispatch) against that clone, read-only (FlowWorks visit 3, 2026-12-10: build_match read 62 of 62 count this way).
+
+Such a held-back clone shows many tracked files as ' M' while HEAD holds newer code: that is the verified overlay (.git/rm-verified-overlay.json), not lost edits. Never check those files out. The red that holds it: journalctl --user -u rm-tip-check.service.
 item: RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/clone-landing-commits/SKILL.md
