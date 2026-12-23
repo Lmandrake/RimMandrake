@@ -9,7 +9,7 @@ WHAT. One screen, in this order:
       owed       the head of what the Conductor owes (`rimflow queue CONDUCTOR --owed`): promises to him, stops
       incidents  the open incidents (incident.py told.jsonl): the exceptions
       runs, locks, accounts, pipe   the system: live detached runs, the games, accounts LEFT, the pipe
-      solo       the HanSolo runs (WholeGame's included): running, DONE, walk requests, his questions, STOP set
+      solo       the HanSolo runs (WholeGame's included): the next-step program's line, running, DONE, walk requests, his questions, STOP set
                  (_solo; read from the run folders, synced from both machines; owner 2026-12-20: "optimize you more for
                  running multiple Solo runs and the WholeGame agent, tracking their needs")
       answer     today's answer-first line (answer_first.py): how long he waited for a first line
@@ -21,6 +21,7 @@ does not copy them. It only prints. Page: design/specs/2026-12-04-conductor-revi
 
     wake_screen.py          the screen
 """
+import json
 import os
 import re
 import sys
@@ -40,7 +41,7 @@ CAPS = (("records", 6, "conductor_record.py list -n 50"),
         ("runs", 6, "detached_helper.py status"),
         ("locks", 3, "game_lock.py query all"),
         ("accounts", 4, "account_usage.py now"),
-        ("solo", 5, "~/hansolo/harness/fleet.py --text"),
+        ("solo", 6, "~/hansolo/harness/fleet.py --text"),
         ("pipe", 1, "./pipe show"),
         ("answer", 1, "answer_first.py report --date <day>"))
 SCREEN_LINES = 1 + sum(n for _, n, _ in CAPS)
@@ -90,9 +91,26 @@ SOLO_LIVE_S = 900          # a run that wrote within this is running
 SOLO_RECENT_S = 86400      # DONE and STOP older than this are history, not news
 
 
+def _next_step(root, now):
+    """-> the one line of the last tick of ~/hansolo/harness/next_step.py (the program that starts each due review and
+    fix pass): what it could not do, or could not look at, with the cause. The program writes the line; this only shows
+    it, and says when the tick is old or absent, so silence never reads as "nothing due"."""
+    path = os.path.join(root, "state", "next_step.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rec = json.load(fh)
+        if not rec.get("off") and now - rec["at"] > rec["stale_s"]:
+            return "next step: NO TICK since %s (systemctl --user status hansolo-next-step.service)" % W._pacific(rec["at"])
+        return rec["line"]
+    except FileNotFoundError:
+        return "next step: NO TICK on this machine yet (python3 ~/hansolo/harness/next_step.py look)"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        return "next step: COULD NOT LOOK (%s: %s)" % (path, e.__class__.__name__)
+
+
 def _solo(root=None, now=None):
-    """-> the HanSolo runs' needs in at most five lines, from the run folders alone (no ssh, no model): the runs
-    writing now, the DONE and STOP of the last day, the walk requests not yet answered (outbox/walk_request*.md;
+    """-> the HanSolo runs' needs in at most six lines, from the clone's own files (no ssh, no model): the line of the
+    next-step program (_next_step), the runs writing now, the DONE and STOP of the last day, the walk requests not yet answered (outbox/walk_request*.md;
     walk.py end moves an answered one to outbox/answered/), and the runs with questions for him (outbox/questions.md,
     outbox/FOR_HIM.md). Run files: ~/hansolo/harness/RUN_FILES.md."""
     root = root or os.environ.get("HANSOLO_ROOT") or os.path.expanduser("~/hansolo")
@@ -126,7 +144,8 @@ def _solo(root=None, now=None):
             ("walk", "walk requests waiting (WALKS_READY.md)"), ("questions", "questions for him (outbox)"),
             ("stop", "STOP set in the last day"))
     short = lambda n: re.sub(r"-\d{8}T\d{6}Z$", "", n)            # noqa: E731 - the stamp is in the folder name
-    return "\n".join("%s %d: %s" % (label, len(rows[k]), ", ".join(map(short, rows[k]))) for k, label in said if rows[k])
+    return "\n".join([_next_step(root, now)] + ["%s %d: %s" % (label, len(rows[k]), ", ".join(map(short, rows[k])))
+                                               for k, label in said if rows[k]])
 
 
 def _answer():

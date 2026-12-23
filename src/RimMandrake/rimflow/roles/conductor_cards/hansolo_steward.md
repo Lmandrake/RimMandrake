@@ -16,34 +16,28 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
   fixer." Enforced by: `~/hansolo/harness/fix_batch.py` (`gate` in `solo_loop.sh` and `window_loop.sh` moves a DONE
   on an open batch aside; `check-review` in `start_run.sh` and `check` in the review scripts refuse a review of an
   open batch).
-- Nomad has first call on each fix pass (the user, 2026-12-22: "fix them here on Nomad"). Read
-  `steward_scripts/nomad_sweep_progress.md` and write a claim there before any start. Start a fix pass here only when no
-  claim of Nomad stands one hour after the review's DONE. Enforcement: none, two machines write one text file.
-- Account: pick whichever account wastes no tokens before its reset; one account on Guardian and one on
-  Archmagi, or the same on both, as is easiest. `run.env HANSOLO_CLAUDE_CONFIG_DIR` sets it. Model per run is a
-  free choice too (the scripts' Opus review and Fable builder are what was done, not a rule).
+- A program takes each due step: `~/hansolo/harness/next_step.py`, on Archmagi, by `hansolo-next-step.timer` (every
+  5 minutes). It makes and starts the fresh review of a DONE, and the fix pass of a finished review with the findings copied
+  whole. It calls no model, and each start goes through `start_run.sh` and its gates. Do not make these starts by hand.
+- Nomad has first call on each fix pass (the user, 2026-12-22: "fix them here on Nomad"): the program waits one hour from the
+  review's DONE. Claim a step with the command below before a person or a helper works on it; two hands cannot both get it.
+  Enforced by: `~/hansolo/harness/next_step.py` (`claim`; a claim written in `steward_scripts/nomad_sweep_progress.md` counts too).
+- Account: the program asks `account_watch.py --pick`. `run.env HANSOLO_CLAUDE_CONFIG_DIR` sets it for a run started by hand.
 
-## How to chain (scripts: `D:\ClaudeWork\hansolo\steward_scripts\`; copy one and edit the names)
+## The program's commands (on Archmagi, with python3: `~/hansolo/harness/next_step.py <verb>`)
 
-- New review (`gr_rev038.sh`, `sws_rev038.sh`, `fw_rev37.sh`): copy the builder's `mod/` and `concept/` into
-  `runs/<Mod>ReviewNNN-<stamp>/`, and add these files:
-  - `BUILDER_BAR_STATUS.md`, `PREVIOUS_FINDINGS_<n>.md` and `BUILDER_DONE.md`;
-  - `KIND` (the word `review`), `CLAUDE.md` (the review brief; findings go to `outbox/findings.md`), `GAMES.md` (two games, or `only: <why>` on the line), and `run.env` with the chosen account;
-  - `concept/BUILDER_RUN` (the builder run's folder name), which `start_run.sh` needs to check the batch closed.
-  The brief asks the reviewer to give every finding its own `## <ID>.` heading, earlier findings that still hold
-  included: the builder closes each finding by its heading. Then run `land_fix.py --check-run`. Pipe the script into `bash -s` on the run's machine, then run
-  `HANSOLO_MODEL_VAR=ANTHROPIC_DEFAULT_OPUS_MODEL fleet.py start <machine> <run>`.
-- Fix pass (`gr_fix039.sh`, `sws_fix039.sh`): do these steps in order.
-  1. Copy the review's `findings.md` and code notes into the builder's `inbox/`.
-  2. Move the builder's `DONE` to `outbox/DONE_<ver>_<ts>.md`.
-  3. Write `inbox/<ts>_steward_fix_pass_<ver>.md`. List the faults a player would mind first, then the polish: the
-     builder fixes all of them in this one batch and keeps each in `FINDINGS.md`. Leave the user's questions alone. Name the version for About.xml AND the csproj, and add "never touch
-     his Graffiti walk saves on ArchBig".
-  4. Run `fleet.py start <machine> <builder run>` (HANSOLO_MODEL_VAR picks the model; with none, a run goes on with the model it had:
-     `~/hansolo/harness/run_model.py`).
-- Watch with `fleetwatch.sh` (set W to the run names) or `fleet.py --text`.
+- `look`: each mod's due step, reason and time; changes nothing. `step` does one tick now.
+- `claim <Mod> fix|review --by <who> --why "..."` and `release <Mod> --by <who>`.
+- `leave <Mod> --by <who> --why "..."`: no review of this DONE (the mod waits for his walk, or you decided that none is owed).
+- `off --why "..."` stops every start; `on` starts them again. Switch it on only on Archmagi.
+- Its line is first under `solo` on the wake screen, and in `fleet.py --text`. Act on these words:
+  - NOT TAKEN: the step needs a person; the cause is beside it (a run ended with no DONE, a walk save on the other machine, a walk verdict).
+  - REFUSED: a gate or an account said no; the next tick tries again. Act when the same cause stands for an hour.
+  - FAILED, COULD NOT LOOK, NO TICK: repair the cause. None of them means "nothing due".
+- It never starts a new concept or a run of kind helper (WholeGame, FirstLanding, Arms, Balance, DroidVoices, GeminiAudio).
 
-Enforced by: `~/hansolo/harness/land_fix.py` (`--check-run`) and `~/hansolo/harness/fix_batch.py` (`check-review`).
+A review that you must make by hand: `~/hansolo/harness/mk_review.sh` (usage at its top), then
+`HANSOLO_MODEL_VAR=ANTHROPIC_DEFAULT_OPUS_MODEL fleet.py start <machine> <run>`. Watch with `fleet.py --text`.
 
 ## Standing constraints
 

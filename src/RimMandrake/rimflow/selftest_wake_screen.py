@@ -240,8 +240,23 @@ def t_solo_reads_the_runs_needs():
     run("OldDone-1", ("DONE",), age=3 * 86400)
     run("Stopped-1", ("STOP", "outbox/questions.md"), age=300)
     os.makedirs(os.path.join(root, "runs", "HANSOLO_NOW.md"))           # not a run: no LABEL
+    def tick(text=None, **rec):
+        os.makedirs(os.path.join(root, "state"), exist_ok=True)
+        with open(os.path.join(root, "state", "next_step.json"), "w") as fh:
+            fh.write(json.dumps(dict({"at": now - 60, "stale_s": 1800, "off": None}, **rec)) if text is None else text)
+        return WS._solo(root, now).splitlines()[0]
+    check(WS._solo(root, now).splitlines()[0].startswith("next step: NO TICK on this machine"),
+          "solo: no tick of the next-step program ever is said, never silence")
+    check(tick(line="next step (6:52 AM PST): FAILED Pyrelands: x") == "next step (6:52 AM PST): FAILED Pyrelands: x",
+          "solo: the line of the last tick stands first, as the program wrote it")
+    check("NO TICK since" in tick(line="next step: nothing due", at=now - 7200), "solo: an old tick is never read as nothing due")
+    check(tick(line="next step: OFF since x", at=now - 7200, off={"why": "x"}) == "next step: OFF since x",
+          "solo: a program that is switched off reads OFF at any age")
+    check("COULD NOT LOOK" in tick(text="{half"), "solo: a tick file that does not read is COULD NOT LOOK")
+    check("COULD NOT LOOK" in tick(text="{}"), "solo: a tick record without its line is COULD NOT LOOK")
+    tick(line="next step: nothing due in 3 mods")
     out = WS._solo(root, now)
-    lines = out.splitlines()
+    lines = out.splitlines()[1:]
     check(lines[0] == "running 1: Live", "solo: a run that wrote just now is running, named without its stamp (%r)"
           % lines[:1])
     check("DONE in the last day (next: review, fix pass or walk) 1: Done-1" in lines and "OldDone-1" not in out,
@@ -250,7 +265,7 @@ def t_solo_reads_the_runs_needs():
     check("questions for him (outbox) 1: Stopped-1" in lines and "STOP set in the last day 1: Stopped-1" in lines,
           "solo: his questions and the STOP are named")
     check("Idle-1" not in out and "HANSOLO_NOW" not in out, "solo: an idle run and a folder with no LABEL are not news")
-    check(len(lines) <= {n: k for n, k, _ in WS.CAPS}["solo"], "solo: fits its share of the screen")
+    check(len(lines) + 1 <= {n: k for n, k, _ in WS.CAPS}["solo"], "solo: fits its share of the screen")
     try:
         WS._solo(os.path.join(root, "nowhere"), now)
         check(False, "solo: no runs folder raises (COULD NOT LOOK), never reads none")
