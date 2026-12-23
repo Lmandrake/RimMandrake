@@ -90,7 +90,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 File.WriteAllText(FilePath, "");
                 firstCast = null;      // statics outlive a run: a second proof in one game session must not compare against the last run's cast
                 visits = 0;
-                foreach (Quest q in Find.QuestManager.QuestsListForReading.Where(q => q.root == ArmorerDefOf.RM_Quest_ArmorerDebt || q.root == ArmorerDefOf.RM_Quest_ImperialPrisonBreak).ToList())
+                foreach (Quest q in Find.QuestManager.QuestsListForReading.Where(q => q.root == ArmorerDefOf.RUT_Quest_ArmorerDebt || q.root == ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).ToList())
                     Find.QuestManager.Remove(q);
                 SoftReset();
                 BeskarArmorerSettings.ResetFields(new[] { "modEnabled", "routeOneEnabled", "routeTwoEnabled", "harmRaidEnabled", "tributeOneIn", "smeltSteelRatio", "prisonBreakEarliestDay", "prisonBreakRefireDays", "revealDelayMinDays", "revealDelayMaxDays" });
@@ -119,7 +119,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             s.revealed = false;
             s.lost = false;
             Current.Game.GetComponent<RM_HeatEvents>().events.Clear();
-            Faction t = Find.FactionManager.FirstFactionOfDef(ArmorerDefOf.RM_TribeOfTheArmorer);
+            Faction t = Find.FactionManager.FirstFactionOfDef(ArmorerDefOf.RUT_TribeOfTheArmorer);
             if (t != null) t.SetRelationDirect(Faction.OfPlayer, FactionRelationKind.Neutral, false);
         }
 
@@ -138,15 +138,15 @@ namespace RimMandrake.Utinni.BeskarArmorer
         {
             Guarded("L4", () =>
             {
-                int before = RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt).Count;
+                int before = RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).Count;
                 Pawn other = SpawnPrisoner("Mercenary_Gunner");
                 GenGuest.PrisonerRelease(other);
-                Row("L4.other_pawn_no_quest", RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt).Count == before, "released " + other.kindDef.defName + " wasPrisoner=true");
+                Row("L4.other_pawn_no_quest", RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).Count == before, "released " + other.kindDef.defName + " wasPrisoner=true");
 
                 Pawn hunter = SpawnPrisoner("RUT_Jawa_Blackstar_Heavy");
                 Row("L4.hunter_is_prisoner", hunter.IsPrisonerOfColony, hunter.kindDef.defName + " faction=" + hunter.Faction?.def.defName);
                 GenGuest.PrisonerRelease(hunter);
-                Quest q = RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt).Skip(before).FirstOrDefault();
+                Quest q = RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).Skip(before).FirstOrDefault();
                 Row("L4.quest_offered", q != null, q == null ? "no quest" : q.name + " state=" + q.State + " : " + q.description);
                 Row("L4.no_covert_yet", RM_ArmorerState.Covert == null, "before the delay");
                 if (q == null) return;
@@ -163,7 +163,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             {
                 RM_ArmorerCovert c = RM_ArmorerState.Covert;
                 Row("L4.covert_on_orbit", c != null && c.Tile.LayerDef == PlanetLayerDefOf.Orbit, c == null ? "no covert" : "tile " + c.Tile + " layer " + c.Tile.LayerDef?.defName);
-                Quest q = RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt).LastOrDefault();
+                Quest q = RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).LastOrDefault();
                 Row("L4.quest_success", q?.State == QuestState.EndedSuccess, "state=" + q?.State);
                 Row("L4.three_pawns", c?.cast.Count == 3 && c.cast.All(Find.WorldPawns.Contains), "cast=" + string.Join(",", c?.cast.Select(p => p.LabelShort) ?? new string[0]));
                 Row("L4.gravship_gate", c != null && c.GravShipCanLandOn && TileFinder.IsValidTileForNewSettlement(c.Tile, null, forGravship: true), "GravShipCanLandOn=" + c?.GravShipCanLandOn);
@@ -190,7 +190,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 RM_ArmorerCovert c = RM_ArmorerState.Covert;
                 Map m = c.HasMap ? c.Map : Visit(c);
                 if (m.mapPawns.FreeColonistsSpawnedCount == 0) MoveColonist(Home, m);
-                Row("visit.map", m != null && m.listerThings.ThingsOfDef(ArmorerDefOf.RM_ArmorerForge).Count == 1, "forge count=" + m?.listerThings.ThingsOfDef(ArmorerDefOf.RM_ArmorerForge).Count);
+                Row("visit.map", m != null && m.listerThings.ThingsOfDef(ArmorerDefOf.RUT_ArmorerForge).Count == 1, "forge count=" + m?.listerThings.ThingsOfDef(ArmorerDefOf.RUT_ArmorerForge).Count);
                 ReadCast(c, m);
             });
         }
@@ -236,10 +236,10 @@ namespace RimMandrake.Utinni.BeskarArmorer
             {
                 RM_ArmorerCovert c = RM_ArmorerState.Covert;
                 Map m = c.Map;
-                Building_WorkTable forge = (Building_WorkTable)m.listerThings.ThingsOfDef(ArmorerDefOf.RM_ArmorerForge).First();
+                Building_WorkTable forge = (Building_WorkTable)m.listerThings.ThingsOfDef(ArmorerDefOf.RUT_ArmorerForge).First();
                 ThingDef helmet = DefDatabase<ThingDef>.GetNamed("guy762_MandoHelmet_supercom");
-                RecipeDef reforge = DefDatabase<RecipeDef>.GetNamed("RM_Reforge_guy762_MandoHelmet_supercom");
-                Row("L5.recipes_listed", forge.def.AllRecipes.Contains(reforge) && forge.def.AllRecipes.Contains(ArmorerDefOf.RM_Recipe_ArmorerMeltBeskar), "forge recipes=" + forge.def.AllRecipes.Count);
+                RecipeDef reforge = DefDatabase<RecipeDef>.GetNamed("RUT_Reforge_guy762_MandoHelmet_supercom");
+                Row("L5.recipes_listed", forge.def.AllRecipes.Contains(reforge) && forge.def.AllRecipes.Contains(ArmorerDefOf.RUT_Recipe_ArmorerMeltBeskar), "forge recipes=" + forge.def.AllRecipes.Count);
                 // two pieces to melt, 1 in 5 kept
                 Thing a = ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("guy762_MandoArmor_supercom"));
                 Thing b = ThingMaker.MakeThing(helmet);
@@ -248,12 +248,12 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 IntVec3 at = forge.InteractionCell;
                 GenPlace.TryPlaceThing(a, at, m, ThingPlaceMode.Near);
                 GenPlace.TryPlaceThing(b, at, m, ThingPlaceMode.Near);
-                float priorMelt = ArmorerDefOf.RM_Recipe_ArmorerMeltBeskar.workAmount, priorReforge = reforge.workAmount;
-                restoreSpan += () => ArmorerDefOf.RM_Recipe_ArmorerMeltBeskar.workAmount = priorMelt;
+                float priorMelt = ArmorerDefOf.RUT_Recipe_ArmorerMeltBeskar.workAmount, priorReforge = reforge.workAmount;
+                restoreSpan += () => ArmorerDefOf.RUT_Recipe_ArmorerMeltBeskar.workAmount = priorMelt;
                 restoreSpan += () => reforge.workAmount = priorReforge;
-                ArmorerDefOf.RM_Recipe_ArmorerMeltBeskar.workAmount = 60f;      // fast bills; L5 read (or any throw) puts them back
+                ArmorerDefOf.RUT_Recipe_ArmorerMeltBeskar.workAmount = 60f;      // fast bills; L5 read (or any throw) puts them back
                 reforge.workAmount = 60f;
-                meltBill = (Bill_Production)ArmorerDefOf.RM_Recipe_ArmorerMeltBeskar.MakeNewBill();
+                meltBill = (Bill_Production)ArmorerDefOf.RUT_Recipe_ArmorerMeltBeskar.MakeNewBill();
                 meltBill.repeatMode = BillRepeatModeDefOf.RepeatCount;
                 meltBill.repeatCount = 2;
                 reforgeBill = (Bill_Production)reforge.MakeNewBill();
@@ -289,14 +289,14 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 Map m = c.Map;
                 int ingots = m.listerThings.ThingsOfDef(ArmorerDefOf.KOTOR_IngotBeskar).Sum(t => t.stackCount);
                 Thing product = m.listerThings.ThingsOfDef(DefDatabase<ThingDef>.GetNamed("guy762_MandoHelmet_supercom")).FirstOrDefault();
-                int helmetCost = DefDatabase<RecipeDef>.GetNamed("RM_Reforge_guy762_MandoHelmet_supercom").ingredients[0].CountRequiredOfFor(ArmorerDefOf.KOTOR_IngotBeskar, DefDatabase<RecipeDef>.GetNamed("RM_Reforge_guy762_MandoHelmet_supercom"));
+                int helmetCost = DefDatabase<RecipeDef>.GetNamed("RUT_Reforge_guy762_MandoHelmet_supercom").ingredients[0].CountRequiredOfFor(ArmorerDefOf.KOTOR_IngotBeskar, DefDatabase<RecipeDef>.GetNamed("RUT_Reforge_guy762_MandoHelmet_supercom"));
                 bool melted = meltBill.repeatCount == 0 || m.listerThings.ThingsOfDef(DefDatabase<ThingDef>.GetNamed("guy762_MandoArmor_supercom")).Count == 0;
                 bool made = reforgeBill.DeletedOrDereferenced || reforgeBill.repeatCount == 0 || (product != null && product.HitPoints == product.MaxHitPoints);
                 Row("L5.melted_4_in_5", melted && (ingots == meltMass * 4 / 5 || ingots == meltMass * 4 / 5 - helmetCost), "mass=" + meltMass + " ingots now=" + ingots + " helmetCost=" + helmetCost + " remainder=" + c.meltRemainder);
-                Thing forgeT = m.listerThings.ThingsOfDef(ArmorerDefOf.RM_ArmorerForge).First();
+                Thing forgeT = m.listerThings.ThingsOfDef(ArmorerDefOf.RUT_ArmorerForge).First();
                 Pawn her = c.Armorer;
                 JobFailReason.Clear();
-                Job try_ = (ArmorerDefOf.RM_DoBillsArmorerForge.Worker as WorkGiver_DoBill)?.JobOnThing(her, forgeT, forced: true);
+                Job try_ = (ArmorerDefOf.RUT_DoBillsArmorerForge.Worker as WorkGiver_DoBill)?.JobOnThing(her, forgeT, forced: true);
                 Row("L5.reforged", made && product != null, "product=" + product?.LabelCap + " billLeft=" + reforgeBill.repeatCount + " herJob=" + her.CurJobDef?.defName + " meltLeft=" + meltBill.repeatCount
                     + " stackBills=" + ((Building_WorkTable)forgeT).BillStack.Count + " wouldStart=" + try_?.bill?.recipe?.defName + " why=" + JobFailReason.Reason + " shouldDo=" + reforgeBill.ShouldDoNow() + " spawned=" + her.Spawned + " downed=" + her.Downed + " lord=" + her.GetLord()?.CurLordToil);
                 RunRestoreSpan();      // closes the L5 setup span: both work amounts back to what setup found
@@ -311,7 +311,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             {
                 List<string> beskarGear = DefDatabase<ThingDef>.AllDefsListForReading.Where(d => d.category == ThingCategory.Item && !BeskarUtil.IsMaterial(d) && BeskarUtil.DefCarries(d)).Select(d => d.defName).ToList();
                 List<string> colonyRecipes = DefDatabase<RecipeDef>.AllDefsListForReading
-                    .Where(r => r.products != null && r.products.Any(p => beskarGear.Contains(p.thingDef.defName)) && !r.defName.StartsWith("RM_Reforge_")).Select(r => r.defName).ToList();
+                    .Where(r => r.products != null && r.products.Any(p => beskarGear.Contains(p.thingDef.defName)) && !r.defName.StartsWith("RUT_Reforge_")).Select(r => r.defName).ToList();
                 Row("L6.mando_recipes_gone", beskarGear.Count > 0 && colonyRecipes.Count == 0, "beskar gear " + string.Join(",", beskarGear) + "; colony recipes left: " + string.Join(",", colonyRecipes));
                 Map m = Home;
                 Thing ingot = ThingMaker.MakeThing(ArmorerDefOf.KOTOR_IngotBeskar);
@@ -419,7 +419,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 RM_ArmorerCovert c = RM_ArmorerState.Covert;
                 Map m = c.HasMap ? c.Map : null;
                 bool ship = m != null && m.listerThings.AllThings.OfType<Building_GravEngine>().Any();
-                Row("gravship.landed", ship && m.mapPawns.FreeColonistsSpawnedCount > 0 && m.listerThings.ThingsOfDef(ArmorerDefOf.RM_ArmorerForge).Count == 1,
+                Row("gravship.landed", ship && m.mapPawns.FreeColonistsSpawnedCount > 0 && m.listerThings.ThingsOfDef(ArmorerDefOf.RUT_ArmorerForge).Count == 1,
                     "hasMap=" + (m != null) + " engineThere=" + ship + " colonists=" + m?.mapPawns.FreeColonistsSpawnedCount);
                 if (m != null) ReadCast(c, m);
             });
@@ -485,15 +485,15 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 Current.Game.DeinitAndRemoveMap(c.Map, false);
                 c.Destroy();
                 Row("L8.reveal_refused_after_loss", RM_ArmorerState.Get.Reveal(out string why) == null && why == "covert lost", why);
-                int debt = RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt).Count;
+                int debt = RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).Count;
                 Pawn hunter = SpawnPrisoner("RUT_Jawa_Blackstar_Heavy");
                 GenGuest.PrisonerRelease(hunter);
-                Row("L8.route1_refused_after_loss", RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt).Count == debt, "no quest");
+                Row("L8.route1_refused_after_loss", RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).Count == debt, "no quest");
                 int priorDay = BeskarArmorerSettings.prisonBreakEarliestDay;
                 restore += () => BeskarArmorerSettings.prisonBreakEarliestDay = priorDay;
                 BeskarArmorerSettings.prisonBreakEarliestDay = 0;
                 IncidentParms parms = new IncidentParms { target = Find.World };
-                Row("L8.route2_refused_after_loss", !CanFireNowFresh(ArmorerDefOf.RM_BlackstarPrisonBreakOffer, parms), "CanFireNow false");
+                Row("L8.route2_refused_after_loss", !CanFireNowFresh(ArmorerDefOf.RUT_BlackstarPrisonBreakOffer, parms), "CanFireNow false");
             });
         }
 
@@ -541,7 +541,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             {
                 RM_ArmorerCovert c = RM_ArmorerState.Covert;
                 int before = RaidersOn(Home, Find.FactionManager.OfPirates);
-                c.Map.listerThings.ThingsOfDef(ArmorerDefOf.RM_ArmorerForge).First().TakeDamage(new DamageInfo(DamageDefOf.Blunt, 3f, instigator: Colonist(c.Map)));
+                c.Map.listerThings.ThingsOfDef(ArmorerDefOf.RUT_ArmorerForge).First().TakeDamage(new DamageInfo(DamageDefOf.Blunt, 3f, instigator: Colonist(c.Map)));
                 HarmChecks("forge", c, before, true);
             });
         }
@@ -557,8 +557,8 @@ namespace RimMandrake.Utinni.BeskarArmorer
             Guarded("L9.offer", () =>
             {
                 SoftReset();
-                foreach (Quest old in RouteQuests(ArmorerDefOf.RM_Quest_ImperialPrisonBreak).Concat(RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt)).ToList()) Find.QuestManager.Remove(old);
-                IncidentWorker w = ArmorerDefOf.RM_BlackstarPrisonBreakOffer.Worker;
+                foreach (Quest old in RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).Concat(RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt)).ToList()) Find.QuestManager.Remove(old);
+                IncidentWorker w = ArmorerDefOf.RUT_BlackstarPrisonBreakOffer.Worker;
                 IncidentParms parms = new IncidentParms { target = Find.World, points = 500f };
                 Row("L9.not_before_day_30", !ArmorerKernel.RouteTwoOffers(true, 29.9f, BeskarArmorerSettings.prisonBreakEarliestDay, false, false, false) && !(GenDate.DaysPassedSinceSettleFloat < 30f && w.CanFireNow(parms)), "day " + GenDate.DaysPassedSinceSettleFloat + " earliest " + BeskarArmorerSettings.prisonBreakEarliestDay);
                 int priorDay = BeskarArmorerSettings.prisonBreakEarliestDay;
@@ -571,13 +571,13 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 Row("L9.not_while_lost", !w.CanFireNow(parms), "lost");
                 s.lost = false;
                 bool fired = w.TryExecute(parms);
-                breakQuest = RouteQuests(ArmorerDefOf.RM_Quest_ImperialPrisonBreak).LastOrDefault();
+                breakQuest = RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).LastOrDefault();
                 Row("L9.offered", fired && breakQuest != null, breakQuest == null ? "no quest" : breakQuest.name + " : " + breakQuest.description);
                 RunRestore();          // the earliest day goes back before the rest of the leg, as it did before
                 if (breakQuest == null) return;
                 breakQuest.Accept(null);
                 Site site = BreakSite(breakQuest);
-                Row("L9.site_is_empire", site != null && site.Faction == Faction.OfEmpire && site.parts.Any(p => p.def == ArmorerDefOf.RM_ImperialDetentionPost), "site " + site?.Label + " faction " + site?.Faction?.def.defName);
+                Row("L9.site_is_empire", site != null && site.Faction == Faction.OfEmpire && site.parts.Any(p => p.def == ArmorerDefOf.RUT_ImperialDetentionPost), "site " + site?.Label + " faction " + site?.Faction?.def.defName);
                 Map m = GetOrGenerateMapUtility.GetOrGenerateMap(site.Tile, Find.World.info.initialMapSize, site.def);
                 Row("L9.map_made", m != null, "map " + m?.uniqueID);
             });
@@ -636,13 +636,13 @@ namespace RimMandrake.Utinni.BeskarArmorer
             Guarded("L9.fail", () =>
             {
                 SoftReset();
-                foreach (Quest old in RouteQuests(ArmorerDefOf.RM_Quest_ImperialPrisonBreak).ToList()) Find.QuestManager.Remove(old);
+                foreach (Quest old in RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).ToList()) Find.QuestManager.Remove(old);
                 int priorDay = BeskarArmorerSettings.prisonBreakEarliestDay;
                 restoreSpan += () => BeskarArmorerSettings.prisonBreakEarliestDay = priorDay;
                 BeskarArmorerSettings.prisonBreakEarliestDay = 0;      // held through L9 death read's second offer; L9 timeout read puts it back
                 IncidentParms parms = new IncidentParms { target = Find.World, points = 500f };
-                ArmorerDefOf.RM_BlackstarPrisonBreakOffer.Worker.TryExecute(parms);
-                breakQuest = RouteQuests(ArmorerDefOf.RM_Quest_ImperialPrisonBreak).Last();
+                ArmorerDefOf.RUT_BlackstarPrisonBreakOffer.Worker.TryExecute(parms);
+                breakQuest = RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).Last();
                 breakQuest.Accept(null);
                 Site s = BreakSite(breakQuest);
                 GetOrGenerateMapUtility.GetOrGenerateMap(s.Tile, Find.World.info.initialMapSize, s.def);
@@ -659,9 +659,9 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 Row("L9.death_no_covert", RM_ArmorerState.Covert == null, "no reveal");
                 Site site = BreakSite(breakQuest);
                 if (site != null && site.HasMap) Current.Game.DeinitAndRemoveMap(site.Map, false);
-                foreach (Quest old in RouteQuests(ArmorerDefOf.RM_Quest_ImperialPrisonBreak).ToList()) Find.QuestManager.Remove(old);
-                ArmorerDefOf.RM_BlackstarPrisonBreakOffer.Worker.TryExecute(new IncidentParms { target = Find.World, points = 500f });
-                breakQuest = RouteQuests(ArmorerDefOf.RM_Quest_ImperialPrisonBreak).Last();
+                foreach (Quest old in RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).ToList()) Find.QuestManager.Remove(old);
+                ArmorerDefOf.RUT_BlackstarPrisonBreakOffer.Worker.TryExecute(new IncidentParms { target = Find.World, points = 500f });
+                breakQuest = RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).Last();
                 breakQuest.Accept(null);
                 QuestPart_WorldObjectTimeout t = breakQuest.PartsListForReading.OfType<QuestPart_WorldObjectTimeout>().FirstOrDefault();
                 Row("L9.timeout_armed", t != null && t.State == QuestPartState.Enabled && t.delayTicks >= 10 * 60000, "delayTicks=" + t?.delayTicks + " state=" + t?.State);
@@ -686,7 +686,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             Guarded("L10", () =>
             {
                 SoftReset();
-                foreach (Quest old in RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt).Concat(RouteQuests(ArmorerDefOf.RM_Quest_ImperialPrisonBreak)).ToList()) Find.QuestManager.Remove(old);
+                foreach (Quest old in RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).Concat(RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak)).ToList()) Find.QuestManager.Remove(old);
                 bool priorRouteOne = BeskarArmorerSettings.routeOneEnabled, priorRouteTwo = BeskarArmorerSettings.routeTwoEnabled;
                 bool priorHarm = BeskarArmorerSettings.harmRaidEnabled, priorMod = BeskarArmorerSettings.modEnabled;
                 int priorDay = BeskarArmorerSettings.prisonBreakEarliestDay;
@@ -698,13 +698,13 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 BeskarArmorerSettings.routeOneEnabled = false;
                 Pawn h1 = SpawnPrisoner("RUT_Jawa_Blackstar_Heavy");
                 GenGuest.PrisonerRelease(h1);
-                Row("L10.route1_off", RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt).Count == 0, "no quest");
+                Row("L10.route1_off", RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).Count == 0, "no quest");
                 BeskarArmorerSettings.routeOneEnabled = priorRouteOne;
 
                 BeskarArmorerSettings.prisonBreakEarliestDay = 0;
                 BeskarArmorerSettings.routeTwoEnabled = false;
                 IncidentParms parms = new IncidentParms { target = Find.World, points = 500f };
-                Row("L10.route2_off", !CanFireNowFresh(ArmorerDefOf.RM_BlackstarPrisonBreakOffer, parms), "CanFireNow false");
+                Row("L10.route2_off", !CanFireNowFresh(ArmorerDefOf.RUT_BlackstarPrisonBreakOffer, parms), "CanFireNow false");
                 BeskarArmorerSettings.routeTwoEnabled = priorRouteTwo;
                 BeskarArmorerSettings.prisonBreakEarliestDay = priorDay;
 
@@ -726,7 +726,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 string off = string.Join(",", stuffed.SmeltProducts(1f).Select(t => t.def.defName + "x" + t.stackCount));
                 Pawn h2 = SpawnPrisoner("RUT_Jawa_Blackstar_Heavy");
                 GenGuest.PrisonerRelease(h2);
-                Row("L10.mod_off_no_quest", RouteQuests(ArmorerDefOf.RM_Quest_ArmorerDebt).Count == 0, "no quest");
+                Row("L10.mod_off_no_quest", RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).Count == 0, "no quest");
                 Row("L10.mod_off_smelt_is_not_ours", on != off, "on=" + on + " off=" + off);
                 BeskarArmorerSettings.modEnabled = priorMod;
             });

@@ -146,7 +146,7 @@ faction/two-total via its own small scribed marker list (vanilla's
 ⚠️ **Only 3 of the 8 `RM_AftermathRuleDef`s are evaluated live this pass** —
 rules 1 (Regroup and return), 2 (The allies arrive), 3 (Scavengers on the
 field), all triggered off `MapComponent_BattleRecorder`'s own close event.
-All 8 defs exist in `RM_AftermathRuleDefs.xml` with real vanilla
+All 8 defs exist in `RUT_AftermathRuleDefs.xml` with real vanilla
 `IncidentDef` payloads (`RaidEnemy`, `ShortCircuit` — both confirmed present
 via `search_defs`, no third-party mod's own `IncidentDef` defName is
 referenced anywhere, since `geojak.tributedemand` and
@@ -221,7 +221,7 @@ data. `AftermathTriggerKind.MentalBreakNearBattle` was DATA-only per the
   BattleOutcome-kind and every other unwired kind are not, null is not).
   15/15 selftests pass (11 prior + 4 new); `dotnet build` clean, 0
   warnings/errors.
-- `RM_AftermathRuleDefs.xml`'s rule 6 comment updated DATA-ONLY → WIRED. The
+- `RUT_AftermathRuleDefs.xml`'s rule 6 comment updated DATA-ONLY → WIRED. The
   def itself (`payloadIncidentDefName=ShortCircuit`,
   `payloadFactionMode=SameAsTrigger`) was untouched — the ALREADY-shipped
   plain-ShortCircuit payload is what fires; the doc's fuller rule-6 flavor

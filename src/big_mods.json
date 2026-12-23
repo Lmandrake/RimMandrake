@@ -227,7 +227,7 @@
       "joined": false,
       "description": "The peoples of a Star Wars planet and what they want.",
       "parts": [
-        {"folder": "RimStarWars/StarWarsRaces", "name": "Star Wars Races", "tier_exception": "Two traits (RM_Submissive, RM_Amorous) carry general names. They need Star Wars names before the world save."},
+        {"folder": "RimStarWars/StarWarsRaces", "name": "Star Wars Races"},
         {"folder": "RimStarWars/Factions", "name": "Factions", "planned": "The Factions build starts from Aftermath and Raid Redesigner; no folder has landed here."},
         {"folder": "RimStarWars/StarWarsFaces", "name": "The faces of Star Wars species and droids", "planned": "The Living Faces build makes them as a part of their own; no folder has landed here."},
         {"folder": "RimStarWars/SithLine", "name": "Sith Line"},
@@ -249,7 +249,7 @@
       "description": "The Utinni campaign on Ash'karr.",
       "parts": [
         {"folder": "RimUtinni/AshkarrWeatherSuite", "name": "Weather Suite on Ash'karr"},
-        {"folder": "RimUtinni/UtinniPatches", "name": "The campaign's patches", "tier_exception": "89 defs (the slime genes with their conditions, the visceral beast and a moss) carry general names (RM_). Each needs a campaign name, or a general home, before the world save."},
+        {"folder": "RimUtinni/UtinniPatches", "name": "The campaign's patches"},
         {"folder": "RimUtinni/AshkarrLandmarkArt", "name": "Landmark Art"},
         {"folder": "RimUtinni/Antiquities", "name": "Antiquities"},
         {"folder": "RimUtinni/DroidRepairJobs", "name": "Droid Repair Jobs"},
@@ -271,7 +271,7 @@
         {"folder": "RimUtinni/ResearchRetag", "name": "Research Retag"},
         {"folder": "RimUtinni/FirstLanding", "name": "First Landing", "planned": "It is a HanSolo run; no folder has landed here."},
         {"folder": "RimUtinni/PyrelandsMechanics", "name": "Deep Desert Tribes", "note": "Walked with the Pyrelands. His verdict of 2026-12-22 says \"harvest camps look right\" and passes \"this biome\"; it does not name this mod. The Conductor may write the walk here."},
-        {"folder": "RimUtinni/BeskarArmorer", "name": "Beskar Armorer", "tier_exception": "Its 21 defs carry general names (RM_). They need campaign names before the world save."},
+        {"folder": "RimUtinni/BeskarArmorer", "name": "Beskar Armorer"},
         {"folder": "RimUtinni/ShipShields", "name": "Ship Shields"},
         {"folder": "RimUtinni/PropaneLakeMechanics", "name": "Propane Lake"},
         {"folder": "RimUtinni/RestrainingBolts", "name": "Restraining Bolts"},
@@ -279,7 +279,7 @@
         {"folder": "RimUtinni/UtinniStatues", "name": "Utinni Statues"},
         {"folder": "RimUtinni/MenuShell", "name": "Menu Shell"},
         {"folder": "RimUtinni/AshkarrInhabited", "name": "Inhabited on Ash'karr"},
-        {"folder": "RimUtinni/AftermathRites", "name": "Aftermath on Ash'karr", "tier_exception": "Its 14 rules carry general names (RM_), and each names an Ash'karr faction or god. They need campaign names before the world save."},
+        {"folder": "RimUtinni/AftermathRites", "name": "Aftermath on Ash'karr"},
         {"folder": "RimUtinni/ScarlandsLadder", "name": "Lore Stages on Ash'karr"},
         {"folder": "RimUtinni/StructureInjectionsRUT", "name": "The Ash'karr building plans"},
         {"folder": "RimUtinni/SacredGraffiti", "name": "Sacred Marks"}

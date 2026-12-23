@@ -17,7 +17,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
         public int meltRemainder;
         public List<Pawn> cast = new List<Pawn>();
 
-        public Pawn Armorer { get { return cast.FirstOrDefault(p => p.kindDef == ArmorerDefOf.RM_TheArmorer); } }
+        public Pawn Armorer { get { return cast.FirstOrDefault(p => p.kindDef == ArmorerDefOf.RUT_TheArmorer); } }
 
         public override bool GravShipCanLandOn { get { return !lost && base.GravShipCanLandOn; } }
 
@@ -71,10 +71,10 @@ namespace RimMandrake.Utinni.BeskarArmorer
     {
         public static Faction TribeFaction()
         {
-            Faction f = Find.FactionManager.FirstFactionOfDef(ArmorerDefOf.RM_TribeOfTheArmorer);
+            Faction f = Find.FactionManager.FirstFactionOfDef(ArmorerDefOf.RUT_TribeOfTheArmorer);
             if (f != null) return f;
             // the shipped world is frozen and a save predates this mod: the hidden faction is made here, never at world start
-            f = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(ArmorerDefOf.RM_TribeOfTheArmorer));
+            f = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(ArmorerDefOf.RUT_TribeOfTheArmorer));
             Find.FactionManager.Add(f);
             f.SetRelationDirect(Faction.OfPlayer, FactionRelationKind.Neutral, false);
             return f;
@@ -82,7 +82,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
 
         public static void Mark(Pawn p)
         {
-            HediffDef h = p.kindDef == ArmorerDefOf.RM_TheArmorer ? ArmorerDefOf.RM_ArmorerOfTheTribe : ArmorerDefOf.RM_CovertSwornMark;
+            HediffDef h = p.kindDef == ArmorerDefOf.RUT_TheArmorer ? ArmorerDefOf.RUT_ArmorerOfTheTribe : ArmorerDefOf.RUT_CovertSwornMark;
             if (!p.health.hediffSet.HasHediff(h)) p.health.AddHediff(h);
             if (p.guest != null) p.guest.Recruitable = false;
         }
@@ -93,7 +93,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 canGeneratePawnRelations: false, mustBeCapableOfViolence: true));
             if (fixedName != null) p.Name = new NameTriple("The", fixedName, "Armorer");
             Mark(p);
-            if (kind == ArmorerDefOf.RM_TheArmorer)
+            if (kind == ArmorerDefOf.RUT_TheArmorer)
             {
                 SkillRecord s = p.skills?.GetSkill(SkillDefOf.Crafting);
                 if (s != null) { s.Level = 20; s.passion = Passion.Major; }
@@ -108,9 +108,9 @@ namespace RimMandrake.Utinni.BeskarArmorer
         {
             Faction f = TribeFaction();
             covert.SetFaction(f);
-            covert.cast.Add(Make(ArmorerDefOf.RM_TheArmorer, f, "Armorer"));
-            covert.cast.Add(Make(ArmorerDefOf.RM_CovertSworn, f, null));
-            covert.cast.Add(Make(ArmorerDefOf.RM_CovertSworn, f, null));
+            covert.cast.Add(Make(ArmorerDefOf.RUT_TheArmorer, f, "Armorer"));
+            covert.cast.Add(Make(ArmorerDefOf.RUT_CovertSworn, f, null));
+            covert.cast.Add(Make(ArmorerDefOf.RUT_CovertSworn, f, null));
         }
     }
 
@@ -122,8 +122,8 @@ namespace RimMandrake.Utinni.BeskarArmorer
         public override void Generate(Map map, GenStepParams parms)
         {
             if (!(map.Parent is RM_ArmorerCovert covert)) return;
-            Thing forge = map.listerThings.ThingsOfDef(ArmorerDefOf.RM_ArmorerForge).FirstOrDefault();
-            if (forge == null) { Log.Error("[BeskarArmorer] RM_ArmorerCovertLayout placed no RM_ArmorerForge"); return; }
+            Thing forge = map.listerThings.ThingsOfDef(ArmorerDefOf.RUT_ArmorerForge).FirstOrDefault();
+            if (forge == null) { Log.Error("[BeskarArmorer] RUT_ArmorerCovertLayout placed no RUT_ArmorerForge"); return; }
             forge.SetFaction(null);            // ITab_Bills and the player's bills: a neutral faction's table cannot be billed by him
             IntVec3 anchor = forge.InteractionCell;
             foreach (Pawn p in covert.cast)
@@ -157,7 +157,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             }
             Pawn her = covert.Armorer;
             if (her == null || !her.Spawned || her.Dead || her.Downed || her.CurJobDef == JobDefOf.DoBill) return;
-            if (!(ArmorerDefOf.RM_DoBillsArmorerForge.Worker is WorkGiver_DoBill giver)) return;
+            if (!(ArmorerDefOf.RUT_DoBillsArmorerForge.Worker is WorkGiver_DoBill giver)) return;
             Job job = giver.JobOnThing(her, parent, forced: true);
             if (job == null) return;
             job.playerForced = true;

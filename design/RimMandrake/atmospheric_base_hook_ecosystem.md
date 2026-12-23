@@ -234,7 +234,7 @@ layer". It owns three things the framework refuses to own:
 
 - **Group registration**: Shrine, Rooms, internal, external (user-ruled).
 - **The nine god signatures** — hue *and* motion per god. Design §10 item 1: a user sitting.
-- **The omen looks** — per-god, matched to the eight `RM_AftermathRule_*` defs.
+- **The omen looks** — per-god, matched to the eight `RUT_AftermathRule_*` defs.
 
 🔴 **The measured problem: there is no canvas.** The newest exported ship layout,
 `design/Jawa/worldbuilding/ship_build/exported/Gravship_v2_ring_2026-09-12.xml`, holds **2002**
@@ -283,7 +283,7 @@ is needed and Oracle becomes optional.
 ### 4.4 `src/RimMandrake/Aftermath` + `src/RimUtinni/AftermathRites` — the omens 🟠
 
 **What exists.** Aftermath is the Chronicle engine: a battle recorder, an outcome classifier,
-eight rules in `RM_AftermathRuleDefs.xml`, and the `ChronicleEvents` spine (§1.6). Each rule
+eight rules in `RUT_AftermathRuleDefs.xml`, and the `ChronicleEvents` spine (§1.6). Each rule
 matches a closed battle, **sends a telegraph letter now**, and queues its payload incident
 `delayDaysMin..Max` later. Measured spread across the eight rules: **0 to 12 days** (the
 Rooted Receipt is `0..0`; the Reckoning is `5..12`).
@@ -312,7 +312,7 @@ Zero assembly references either way.
   🔑 **This is an argument for doing the light hook regardless of whether the letters are
   fixed** — and an argument against *only* doing the lights, since a `ThreatBig` on every omen
   actively fights the distinction the gestures are trying to draw.
-- `AFTERMATH_TELEGRAPH_REFERENT_1` — `RM_AftermathRule_AlliesArrive`'s one substitution slot has
+- `AFTERMATH_TELEGRAPH_REFERENT_1` — `RUT_AftermathRule_AlliesArrive`'s one substitution slot has
   two referents; `SendTelegraph` formats with the **ally** while `telegraphText` means the
   **defeated faction**. A light omen carrying god identity via `godTie` sidesteps the bug
   entirely (7 of 8 rules carry `godTie`), which is a small point in the hook's favour.

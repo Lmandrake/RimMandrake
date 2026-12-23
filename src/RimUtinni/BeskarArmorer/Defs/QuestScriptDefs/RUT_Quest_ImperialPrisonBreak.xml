@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- BESKAR_ARMORER_QUEST_1 spec 4.2. Offered by the incident RM_BlackstarPrisonBreakOffer. -->
+  <!-- BESKAR_ARMORER_QUEST_1 spec 4.2. Offered by the incident RUT_BlackstarPrisonBreakOffer. -->
   <QuestScriptDef>
-    <defName>RM_Quest_ImperialPrisonBreak</defName>
+    <defName>RUT_Quest_ImperialPrisonBreak</defName>
     <isRootSpecial>true</isRootSpecial>
     <rootSelectionWeight>0</rootSelectionWeight>
     <everAcceptableInSpace>true</everAcceptableInSpace>
@@ -44,7 +44,7 @@
         <li Class="QuestNode_Set">
           <name>sitePartDefs</name>
           <value>
-            <li>RM_ImperialDetentionPost</li>
+            <li>RUT_ImperialDetentionPost</li>
           </value>
         </li>
         <li Class="QuestNode_GetDefaultSitePartsParams">

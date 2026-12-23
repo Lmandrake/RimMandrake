@@ -48,7 +48,7 @@ from game_paths import A_GAME_DIR  # noqa: E402
 
 DEFS = os.path.join(MOD, "Defs", "Misc", "RUT_NightHorrors.xml")
 RACES = os.path.join(MOD, "Defs", "ThingDefs_Races", "RUT_NightHorrors_Races.xml")
-VISCERAL = os.path.join(MOD, "Defs", "ThingDefs_Races", "RM_Visceral.xml")
+VISCERAL = os.path.join(REPO, "src", "RimMandrake", "Cauldron", "Defs", "ThingDefs_Races", "RM_Visceral.xml")
 CS = os.path.join(MOD, "Source", "RUT_NightHorrors.cs")
 CSPROJ = os.path.join(MOD, "Source", "RimMandrake.Utinni.UtinniPatches.csproj")
 SETTINGS = os.path.join(MOD, "Source", "UtinniPatchesSettings.cs")
@@ -158,9 +158,10 @@ for root_ in (defs, races):
         if e.tag in ("texPath", "factionIconPath", "settlementTexturePath"):
             paths.append((e.tag, e.text.strip(), root_ is races))
 for tag, p, pawn in paths:
-    if p.startswith("RimUtinni/"):
+    if p.startswith(("RimUtinni/", "Things/Pawn/Animal/RM_Visceral/")):      # the visceral's pictures are Cauldron's
+        tex = TEX if p.startswith("RimUtinni/") else os.path.join(REPO, "src", "RimMandrake", "Cauldron", "Textures")
         need = [p + "_%s.png" % s for s in ("north", "east", "south")] if pawn else [p + ".png"]
-        if not all(os.path.isfile(os.path.join(TEX, *n.split("/"))) for n in need):
+        if not all(os.path.isfile(os.path.join(tex, *n.split("/"))) for n in need):
             bad.append(p)
     elif p not in vanilla_tex:
         bad.append(p)

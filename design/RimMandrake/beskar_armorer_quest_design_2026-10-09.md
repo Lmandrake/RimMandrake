@@ -48,7 +48,7 @@ the Armorer that this clan keeps beskar honourably, and she sends coordinates.
 
 ### 2.1 World object
 
-- **`RM_ArmorerCovert`**: a `WorldObjectDef` on the **`Orbit`** planet layer (Odyssey `PlanetLayerDef Orbit`),
+- **`RUT_ArmorerCovert`**: a `WorldObjectDef` on the **`Orbit`** planet layer (Odyssey `PlanetLayerDef Orbit`),
   `worldObjectClass` = **`RimMandrake.Utinni.BeskarArmorer.RM_ArmorerCovert : MapParent`** (new, small).
   - Permanent: it is **not** a `Site`. A quest-spawned world object survives quest end once spawned
     (`QuestPart_SpawnWorldObject.Cleanup` destroys it only if it never spawned; decompiled 1.6).
@@ -63,41 +63,41 @@ the Armorer that this clan keeps beskar honourably, and she sends coordinates.
     orbit. Vanilla Odyssey lands on `ClaimableSpaceSite` (`WorldObjectDefOf.ClaimableSpaceSite`, used by
     `QuestNode_Root_Gravcore_OrbitalAncientPlatform`). If the landing gate is that def or `SpaceMapParent`,
     derive `RM_ArmorerCovert` from `SpaceMapParent` instead of `MapParent`.
-- **Map**: `MapGeneratorDef` `RM_ArmorerCovertMap` = Odyssey's orbital-platform base generation (the
+- **Map**: `MapGeneratorDef` `RUT_ArmorerCovertMap` = Odyssey's orbital-platform base generation (the
   `OrbitalAncientPlatform` site part's generator is the reference) plus one `GenStep` that stamps
-  `StructureLayoutDef` `RM_ArmorerCovertLayout`: a small derelict platform, a cryo-furnace bay beside a
+  `StructureLayoutDef` `RUT_ArmorerCovertLayout`: a small derelict platform, a cryo-furnace bay beside a
   vacuum-open service corridor (canon), quarters, a landing pad. Layout pattern:
   `src/RimUtinni/StructureInjectionsRUT/Defs/VaultDungeons/StructureLayoutDefs_Vaults.xml`.
-- **Faction**: `RM_TribeOfTheArmorer`, a **hidden** `FactionDef` (no settlements, not in the faction tab, starts
+- **Faction**: `RUT_TribeOfTheArmorer`, a **hidden** `FactionDef` (no settlements, not in the faction tab, starts
   neutral-friendly, `permanentEnemy false`). Hidden so it never raids or trades; it exists so her pawns are
   non-hostile and so harm to them is attributable.
-- **Cast**: the Armorer (`RM_TheArmorer` `PawnKindDef`: Human, Mandalorian armour of beskar stuff, the fixed
+- **Cast**: the Armorer (`RUT_TheArmorer` `PawnKindDef`: Human, Mandalorian armour of beskar stuff, the fixed
   name *the Armorer*, unrecruitable, non-capturable by any vanilla route the C# can close) and two
-  `RM_CovertSworn` guards. Inhabited's PLACE / CAST shape (`src/RimMandrake/Inhabited`) is the reference for a
+  `RUT_CovertSworn` guards. Inhabited's PLACE / CAST shape (`src/RimMandrake/Inhabited`) is the reference for a
   named persistent cast of a place.
 
 ### 2.2 The forge and the reforge
 
-- **`RM_ArmorerForge`**: a `Building_WorkTable`, **not buildable and not minifiable** (no
-  `designationCategory`, no `minifiedDef`), spawned only by `RM_ArmorerCovertLayout`. Indestructible to
+- **`RUT_ArmorerForge`**: a `Building_WorkTable`, **not buildable and not minifiable** (no
+  `designationCategory`, no `minifiedDef`), spawned only by `RUT_ArmorerCovertLayout`. Indestructible to
   pawns is not needed: harming it is the harm rule (§2.3).
 - **Two kinds of bill on it, and only on it:**
-  1. **`RM_Recipe_ArmorerMeltBeskar`**: any thing carrying beskar (§5.1 list) → `KOTOR_IngotBeskar` equal to
+  1. **`RUT_Recipe_ArmorerMeltBeskar`**: any thing carrying beskar (§5.1 list) → `KOTOR_IngotBeskar` equal to
      its **beskar mass × 0.8**. The 1-in-5 tribute is taken **here, once**. Beskar mass of a thing = its
      `costList` count of a beskar material, or its `CostStuffCount` if it is made of beskar stuff; full mass
      regardless of hit points. Custom `RecipeWorker` (`RM_RecipeWorker_ArmorerMelt`) computes the count.
-  2. **`RM_Reforge_<ThingDef>`**: one generated recipe per beskar product: every apparel/weapon whose
+  2. **`RUT_Reforge_<ThingDef>`**: one generated recipe per beskar product: every apparel/weapon whose
      `costList` names a beskar material (the six Mando pieces in
      `src/RimStarWars/Armoury/Defs/Absorbed_KotorWeapons/ThingDefs_Apparel/Absorbed_KotorWeapons_Apparel_KotORFactions_Mando.xml`
      and any Outer Rim beskar gear), at that def's own beskar cost, plus every stuffable `Metallic` apparel or
      weapon made **of beskar** at its normal stuff count. Generated at startup (a `DefGenerator`-style
-     `[StaticConstructorOnStartup]` pass, `recipeUsers = RM_ArmorerForge`). That list **is** "gear of your
+     `[StaticConstructorOnStartup]` pass, `recipeUsers = RUT_ArmorerForge`). That list **is** "gear of your
      choice"; the vanilla bill UI is the reforge menu.
   - Net effect: carry beskar pieces up, melt them (she keeps a fifth), queue the gear you want from the
     ingots; same mass in, same mass out, less tribute. Leftover ingots can go home: they are still
     unusable there (§5.2).
-- **Only she works these bills.** Bill postfix (§5.2) allows a pawn to start a bill at `RM_ArmorerForge` only
-  if it carries the `RM_ArmorerOfTheTribe` hediff (given to her `PawnKindDef`). Colonists cannot.
+- **Only she works these bills.** Bill postfix (§5.2) allows a pawn to start a bill at `RUT_ArmorerForge` only
+  if it carries the `RUT_ArmorerOfTheTribe` hediff (given to her `PawnKindDef`). Colonists cannot.
 - **Time**: her crafting skill (fixed 20) on the recipe's work amount; about a day per armour piece. The
   gravship waits docked; fuel is the travel cost.
 - **Any time**: no visit limit, no cooldown.
@@ -107,7 +107,7 @@ the Armorer that this clan keeps beskar honourably, and she sends coordinates.
 Harm = any of, by the player faction:
 - damage to the Armorer or a sworn guard (`dinfo.Instigator?.Faction == Faction.OfPlayer`), anywhere;
 - arresting or capturing any of the three (`Pawn_GuestTracker.CapturedBy` with `Faction.OfPlayer`);
-- damage to any building on the covert map, `RM_ArmorerForge` included;
+- damage to any building on the covert map, `RUT_ArmorerForge` included;
 - any of the three killed while a player pawn is on the covert map.
 
 Consequence, at once and permanently:
@@ -130,12 +130,12 @@ off):
 - **Condition**: released pawn's `kindDef` is `RUT_Jawa_Blackstar_Heavy` or `RUT_Jawa_Blackstar_Leader`, it is
   alive, and it was a **prisoner of the player** at release; the covert is not yet revealed and not lost; no
   route-1 or route-2 quest is already running.
-- **Action**: `QuestUtility.GenerateQuestAndMakeAvailable(RM_Quest_ArmorerDebt, slate{ hunter })` and
+- **Action**: `QuestUtility.GenerateQuestAndMakeAvailable(RUT_Quest_ArmorerDebt, slate{ hunter })` and
   `QuestUtility.SendLetterQuestAvailable`.
 - The choice it leaves the player is real: keep him (recruit him, strip his beskar plate, which counts as found
   beskar) or free him and get the covert. His plate stays on him if freed.
 
-### 3.2 `RM_Quest_ArmorerDebt` (QuestScriptDef shape)
+### 3.2 `RUT_Quest_ArmorerDebt` (QuestScriptDef shape)
 
 Firing route: **from C#** (§3.1): `isRootSpecial true`, `rootSelectionWeight 0`, no `IncidentDef`.
 `autoAccept true` (it is news, not a job). `everAcceptableInSpace true`.
@@ -161,7 +161,7 @@ come. Every conditional symbol gets an empty fallback (rimworld-quests §5).
 
 **`RM_QuestNode_RevealArmorerCovert`** (C#, small): finds a tile on the `Orbit` layer adjacent to the player's
 home layer, 20–60 tiles out, reachable (copy `QuestNode_Root_Gravcore.TryFindSiteTile`'s query; vanilla
-`QuestNode_GetSiteTile` cannot target a different layer), generates and spawns `RM_ArmorerCovert` with its three
+`QuestNode_GetSiteTile` cannot target a different layer), generates and spawns `RUT_ArmorerCovert` with its three
 world pawns, and emits `CovertRevealed`. If the covert already exists or is `lost`, it emits `RevealRefused`
 instead. `TestRunInt` returns false without Odyssey (all DLCs are assumed, but the guard costs nothing).
 Gate acceptance with `QuestNode_RequirementsToAcceptPlanetLayer` only if a reveal ever needs the player in orbit;
@@ -175,10 +175,10 @@ Blackstar sends word: one of their Mandalorians is held at a small Imperial dete
 Get him out. Very direct: one site, one prisoner, one fight. **Raises your heat a lot** with the Empire, and the
 freed Mandalorian pays the same debt as route 1.
 
-### 4.2 `RM_Quest_ImperialPrisonBreak` (QuestScriptDef shape)
+### 4.2 `RUT_Quest_ImperialPrisonBreak` (QuestScriptDef shape)
 
-Firing route: **a dedicated incident** `RM_BlackstarPrisonBreakOffer` (`category GiveQuest`,
-`workerClass IncidentWorker_GiveQuest`, `questScriptDef RM_Quest_ImperialPrisonBreak`); the quest has
+Firing route: **a dedicated incident** `RUT_BlackstarPrisonBreakOffer` (`category GiveQuest`,
+`workerClass IncidentWorker_GiveQuest`, `questScriptDef RUT_Quest_ImperialPrisonBreak`); the quest has
 `isRootSpecial true`, `rootSelectionWeight 0` (an incident-plus-weight pair is a hard vanilla ConfigError,
 rimworld-quests §7). "Later": `rootEarliestDay` 30, `minRefireDays` 60 (tuning, Mod Settings). The incident's
 worker refuses while the covert is revealed or lost, or a route-1 quest is running. Shape copied from vanilla
@@ -192,7 +192,7 @@ root QuestNode_Sequence
   QuestNode_GetMap                          canBeSpace true
   QuestNode_GetSiteTile  storeAs siteTile   preferCloserTiles true
   QuestNode_GetFaction (Empire)             -> siteFaction       (vanilla Empire, reskinned: StarWarsPatches/Patches/GalacticEmpire.xml)
-  QuestNode_Set  sitePartDefs = [RM_ImperialDetentionPost]
+  QuestNode_Set  sitePartDefs = [RUT_ImperialDetentionPost]
   QuestNode_GetDefaultSitePartsParams  tile $siteTile  faction $siteFaction  -> sitePartsParams
   QuestNode_SubScript Util_GenerateSite
   QuestNode_SpawnWorldObjects  $site
@@ -217,13 +217,13 @@ departing gravship** as well as by the map edge (vanilla Hospitality lodgers use
 `QuestPart_ExtraFaction` / `Pawn.ExitMap` signal emission). If not, success is the site map's `MapRemoved` with
 `$detainee` alive and not on it, via a small check node.
 
-### 4.3 The site: `RM_ImperialDetentionPost`
+### 4.3 The site: `RUT_ImperialDetentionPost`
 
 - `SitePartDef` with its own worker `RM_SitePartWorker_ImperialDetainee` (subclass the vanilla
   `SitePartWorker_PrisonerWillingToJoin`, which already places a prisoner in a cell and writes the slate var):
   generates `$detainee` as a `RUT_Jawa_Blackstar_Heavy`, **faction `Pirate`**, held prisoner by the Empire,
   stripped of weapon, plate in an evidence locker on the map (a beskar find in its own right).
-- Map: `StructureLayoutDef` `RM_ImperialDetentionPostLayout`: a small prefab post, four to six cells, a guard
+- Map: `StructureLayoutDef` `RUT_ImperialDetentionPostLayout`: a small prefab post, four to six cells, a guard
   room, a comms mast, a landing pad; Empire guards scaled by `$points`. Same StructureInjections pattern as the
   Vault dungeons (`SitePartDefs_Vaults.xml`, `StructureLayoutDefs_Vaults.xml`).
 - Stakes: the quest can be failed (timeout, or he dies) and failing is survivable. The choice: walk away from
@@ -245,18 +245,18 @@ stuff has it, or its `costList` names a def that has it.
 
 1. **No colony bill consumes beskar.** Postfix `Bill.IsFixedOrAllowedIngredient(Thing)` and
    `Bill.IsFixedOrAllowedIngredient(ThingDef)`: if the ingredient carries beskar and the bill's
-   `billStack.billGiver` is not an `RM_ArmorerForge`, return false. This blocks the Mando gear recipes, any
+   `billStack.billGiver` is not an `RUT_ArmorerForge`, return false. This blocks the Mando gear recipes, any
    stuffable Metallic recipe picking beskar as stuff, and any mod recipe we have not seen, with no def edits.
    The six Mando `recipeMaker` blocks are patched out as well so the colony bench does not list bills it can
    never fill.
-2. **Only the Armorer works her forge.** Postfix `Bill.PawnAllowedToStartAnew(Pawn)`: at `RM_ArmorerForge`,
-   false unless the pawn has hediff `RM_ArmorerOfTheTribe`.
+2. **Only the Armorer works her forge.** Postfix `Bill.PawnAllowedToStartAnew(Pawn)`: at `RUT_ArmorerForge`,
+   false unless the pawn has hediff `RUT_ArmorerOfTheTribe`.
 3. **Smelting beskar yields steel + slag.** Postfix `Thing.SmeltProducts(float)` (virtual, `Verse/Thing.cs`):
    replace every beskar output with **`Steel` = ⌈beskar count / 3⌉** plus **one `ChunkSlagSteel`**. Covers vanilla
    smelting of apparel and weapons at the electric smelter. (Overrides that do not call base are not covered;
    list any found.) The 1/3 is a Mod Settings number; the owner ruled "steel + slag", and confirmed the 1/3 default and the prison-quest timing (day 30, then every 60 days) by question card 2026-10-09.
 
-Plus the covert's own pieces: `RM_ArmorerCovert` (world object), `RM_QuestNode_RevealArmorerCovert`,
+Plus the covert's own pieces: `RUT_ArmorerCovert` (world object), `RM_QuestNode_RevealArmorerCovert`,
 `RM_SitePartWorker_ImperialDetainee`, `RM_RecipeWorker_ArmorerMelt`, the startup recipe generator, the
 release postfix (§3.1), and the harm watcher (§2.3: postfix `Thing.TakeDamage`, postfix
 `Pawn_GuestTracker.CapturedBy`, and a death check on her pawns).
@@ -295,6 +295,6 @@ whole mod off, beskar is salvage and smelts normally.
 - `python3 skills/rimworld-quests/scripts/validate_quest.py --dir src/RimUtinni/BeskarArmorer/Defs/QuestScriptDefs`
   clean.
 - Deterministic triggers, never the storyteller: a debug action that releases a spawned
-  `RUT_Jawa_Blackstar_Heavy` prisoner (route 1), dev *Generate quest* for `RM_Quest_ImperialPrisonBreak`
+  `RUT_Jawa_Blackstar_Heavy` prisoner (route 1), dev *Generate quest* for `RUT_Quest_ImperialPrisonBreak`
   (route 2).
 - Selftests (offline) for: beskar mass of a thing, melt count × 0.8, smelt replacement, the bill ingredient gate.

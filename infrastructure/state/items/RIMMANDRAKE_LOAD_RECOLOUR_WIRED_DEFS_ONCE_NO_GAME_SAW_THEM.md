@@ -40,4 +40,4 @@ file: src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Qormot.xml
 file: src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_ScrapNestBird.xml
 file: src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Silooth.xml
 file: src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Whisperbird.xml
-file: src/RimUtinni/UtinniPatches/Defs/ThingDefs_Races/RM_Visceral.xml
+file: src/RimMandrake/Cauldron/Defs/ThingDefs_Races/RM_Visceral.xml

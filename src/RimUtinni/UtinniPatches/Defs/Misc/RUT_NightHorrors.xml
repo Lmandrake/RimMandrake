@@ -16,7 +16,7 @@
     a sinkhole, a mite larder and dormant crysalises. A crysalis wakes when anyone not of the weapon comes within its
     radius or its cell thaws above freezing ("Mining is warming"), with a small burst of stored energy, and the form that
     steps out joins the Horrors and attacks.
-  Forms: RM_Visceral (RM_Visceral.xml) and RUT_HorrorBulwark/Harvester/Prowler/BroodLord (RUT_NightHorrors_Races.xml).
+  Forms: RM_Visceral (Cauldron, RM_Visceral.xml) and RUT_HorrorBulwark/Harvester/Prowler/BroodLord (RUT_NightHorrors_Races.xml).
   Art: donor bundle textures, stand-in (Textures/RimUtinni/UtinniPatches/NightHorrors/).
   - The sinkhole is the dungeon door into the cave network: a MapPortal whose pocket map, MapGeneratorDef RUT_HorrorTunnels
     (vanilla Core cave pocket-map shape, as the Sarlacc cavity and the Lantern Deeps), is frozen tunnels holding nest

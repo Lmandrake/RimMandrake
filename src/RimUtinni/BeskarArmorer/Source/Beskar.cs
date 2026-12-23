@@ -38,20 +38,20 @@ namespace RimMandrake.Utinni.BeskarArmorer
     [DefOf]
     public static class ArmorerDefOf
     {
-        public static ThingDef RM_ArmorerForge;
+        public static ThingDef RUT_ArmorerForge;
         public static ThingDef KOTOR_IngotBeskar;
-        public static WorldObjectDef RM_ArmorerCovert;
-        public static FactionDef RM_TribeOfTheArmorer;
-        public static PawnKindDef RM_TheArmorer;
-        public static PawnKindDef RM_CovertSworn;
-        public static HediffDef RM_ArmorerOfTheTribe;
-        public static HediffDef RM_CovertSwornMark;
-        public static QuestScriptDef RM_Quest_ArmorerDebt;
-        public static QuestScriptDef RM_Quest_ImperialPrisonBreak;
-        public static IncidentDef RM_BlackstarPrisonBreakOffer;
-        public static RecipeDef RM_Recipe_ArmorerMeltBeskar;
-        public static SitePartDef RM_ImperialDetentionPost;
-        public static WorkGiverDef RM_DoBillsArmorerForge;
+        public static WorldObjectDef RUT_ArmorerCovert;
+        public static FactionDef RUT_TribeOfTheArmorer;
+        public static PawnKindDef RUT_TheArmorer;
+        public static PawnKindDef RUT_CovertSworn;
+        public static HediffDef RUT_ArmorerOfTheTribe;
+        public static HediffDef RUT_CovertSwornMark;
+        public static QuestScriptDef RUT_Quest_ArmorerDebt;
+        public static QuestScriptDef RUT_Quest_ImperialPrisonBreak;
+        public static IncidentDef RUT_BlackstarPrisonBreakOffer;
+        public static RecipeDef RUT_Recipe_ArmorerMeltBeskar;
+        public static SitePartDef RUT_ImperialDetentionPost;
+        public static WorkGiverDef RUT_DoBillsArmorerForge;
         static ArmorerDefOf() { DefOfHelper.EnsureInitializedInCtor(typeof(ArmorerDefOf)); }
     }
 
@@ -71,8 +71,8 @@ namespace RimMandrake.Utinni.BeskarArmorer
 
         public static void ApplySettings()
         {
-            ArmorerDefOf.RM_BlackstarPrisonBreakOffer.earliestDay = BeskarArmorerSettings.prisonBreakEarliestDay;
-            ArmorerDefOf.RM_BlackstarPrisonBreakOffer.minRefireDays = BeskarArmorerSettings.prisonBreakRefireDays;
+            ArmorerDefOf.RUT_BlackstarPrisonBreakOffer.earliestDay = BeskarArmorerSettings.prisonBreakEarliestDay;
+            ArmorerDefOf.RUT_BlackstarPrisonBreakOffer.minRefireDays = BeskarArmorerSettings.prisonBreakRefireDays;
         }
 
         private static IEnumerable<ThingDef> MeltInputs()
@@ -87,12 +87,12 @@ namespace RimMandrake.Utinni.BeskarArmorer
             }
         }
 
-        /// <summary>Spec 2.2: the melt recipe's filter, and one RM_Reforge_ recipe per beskar product. Runs after every def is loaded,
+        /// <summary>Spec 2.2: the melt recipe's filter, and one RUT_Reforge_ recipe per beskar product. Runs after every def is loaded,
         /// which is why it is not XML: the list is whatever gear this mod list holds.</summary>
         private static void GenerateRecipes()
         {
             ThingDef ingot = ArmorerDefOf.KOTOR_IngotBeskar;
-            RecipeDef melt = ArmorerDefOf.RM_Recipe_ArmorerMeltBeskar;
+            RecipeDef melt = ArmorerDefOf.RUT_Recipe_ArmorerMeltBeskar;
             foreach (ThingDef d in MeltInputs())
             {
                 melt.fixedIngredientFilter.SetAllow(d, true);
@@ -110,14 +110,14 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 r.ResolveReferences();
                 GeneratedRecipes++;
             }
-            AccessTools.Field(typeof(ThingDef), "allRecipesCached").SetValue(ArmorerDefOf.RM_ArmorerForge, null);
+            AccessTools.Field(typeof(ThingDef), "allRecipesCached").SetValue(ArmorerDefOf.RUT_ArmorerForge, null);
             Log.Message("[BeskarArmorer] generated " + GeneratedRecipes + " reforge recipes; melt takes "
                 + melt.fixedIngredientFilter.AllowedDefCount + " defs");
         }
 
         private static RecipeDef MakeReforge(ThingDef product, int count, bool stuffed, ThingDef ingot)
         {
-            RecipeDef melt = ArmorerDefOf.RM_Recipe_ArmorerMeltBeskar;
+            RecipeDef melt = ArmorerDefOf.RUT_Recipe_ArmorerMeltBeskar;
             IngredientCount ing = new IngredientCount();
             ing.filter.SetAllow(ingot, true);
             ing.SetBaseCount(count);
@@ -125,7 +125,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             fix.SetAllow(ingot, true);
             return new RecipeDef
             {
-                defName = "RM_Reforge_" + product.defName,
+                defName = "RUT_Reforge_" + product.defName,
                 label = "reforge " + product.label,
                 description = "The Armorer reforges " + count + " beskar into " + product.label + ".",
                 jobString = "Reforging " + product.label + ".",
@@ -139,7 +139,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 fixedIngredientFilter = fix,
                 productHasIngredientStuff = stuffed,
                 products = new List<ThingDefCountClass> { new ThingDefCountClass(product, 1) },
-                recipeUsers = new List<ThingDef> { ArmorerDefOf.RM_ArmorerForge },
+                recipeUsers = new List<ThingDef> { ArmorerDefOf.RUT_ArmorerForge },
             };
         }
     }

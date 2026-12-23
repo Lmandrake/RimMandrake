@@ -21,21 +21,21 @@
 <Defs>
 
   <RimMandrake.Aftermath.RM_AlliancePairDef>
-    <defName>RM_AlliancePair_GeonosianHive_FreeDroidEnclaves</defName>
+    <defName>RUT_AlliancePair_GeonosianHive_FreeDroidEnclaves</defName>
     <a>RUT_Jawa_GeonosianFoundryHive</a>
     <b>RUT_Jawa_FreeDroidEnclaves</b>
     <weight>1</weight>
   </RimMandrake.Aftermath.RM_AlliancePairDef>
 
   <RimMandrake.Aftermath.RM_AlliancePairDef>
-    <defName>RM_AlliancePair_FreeDroidEnclaves_GeonosianHive</defName>
+    <defName>RUT_AlliancePair_FreeDroidEnclaves_GeonosianHive</defName>
     <a>RUT_Jawa_FreeDroidEnclaves</a>
     <b>RUT_Jawa_GeonosianFoundryHive</b>
     <weight>1</weight>
   </RimMandrake.Aftermath.RM_AlliancePairDef>
 
   <RimMandrake.Aftermath.RM_AlliancePairDef>
-    <defName>RM_AlliancePair_Junkers_FreeDroidEnclaves</defName>
+    <defName>RUT_AlliancePair_Junkers_FreeDroidEnclaves</defName>
     <a>RUT_Jawa_Junkers</a>
     <b>RUT_Jawa_FreeDroidEnclaves</b>
     <weight>1</weight>
@@ -43,21 +43,21 @@
 
   <!-- Blackstar-hire pairs — NOT reachable this build, see header. -->
   <RimMandrake.Aftermath.RM_AlliancePairDef>
-    <defName>RM_AlliancePair_HuttCartel_Blackstar</defName>
+    <defName>RUT_AlliancePair_HuttCartel_Blackstar</defName>
     <a>RUT_Jawa_HuttCartel</a>
     <b>Pirate</b>
     <weight>1</weight>
   </RimMandrake.Aftermath.RM_AlliancePairDef>
 
   <RimMandrake.Aftermath.RM_AlliancePairDef>
-    <defName>RM_AlliancePair_Empire_Blackstar</defName>
+    <defName>RUT_AlliancePair_Empire_Blackstar</defName>
     <a>Empire</a>
     <b>Pirate</b>
     <weight>1</weight>
   </RimMandrake.Aftermath.RM_AlliancePairDef>
 
   <RimMandrake.Aftermath.RM_AlliancePairDef>
-    <defName>RM_AlliancePair_Helix_Blackstar</defName>
+    <defName>RUT_AlliancePair_Helix_Blackstar</defName>
     <a>RUT_Jawa_AscendantHelix</a>
     <b>Pirate</b>
     <weight>1</weight>

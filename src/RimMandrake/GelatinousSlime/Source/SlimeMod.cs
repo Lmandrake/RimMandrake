@@ -487,9 +487,9 @@ namespace RimMandrake.GelatinousSlime
         // [DefOf]: both genes are Biotech-gated and this mod must still
         // load clean without Biotech.
         public static readonly GeneDef TheReek =
-            DefDatabase<GeneDef>.GetNamedSilentFail("RM_Gene_B25_TheReek");
+            DefDatabase<GeneDef>.GetNamedSilentFail("RUT_Gene_B25_TheReek");
 
         public static readonly GeneDef PheromoneCharm =
-            DefDatabase<GeneDef>.GetNamedSilentFail("RM_Gene_A16_PheromoneCharm");
+            DefDatabase<GeneDef>.GetNamedSilentFail("RUT_Gene_A16_PheromoneCharm");
     }
 }

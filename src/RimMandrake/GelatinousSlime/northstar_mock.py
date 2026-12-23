@@ -164,7 +164,7 @@ class SlimeSim(object):
 
     def genes(self):
         tg, rg = self.archive()
-        return set(tg + rg) | {"RM_Gene_B25_TheReek", "RM_Gene_A16_PheromoneCharm"}
+        return set(tg + rg) | {"RUT_Gene_B25_TheReek", "RUT_Gene_A16_PheromoneCharm"}
 
     def t_jawa_map_info(self, p):
         return {"success": True, "sizeX": 250, "sizeZ": 250, "mapBiome": self.biome}
@@ -303,11 +303,11 @@ class SlimeSim(object):
         m = p.get("method")
         if m == "ProofLoad":
             primed = "noload" not in self.f
-            return {"success": True, "result": "seekerId=900 primed=%s target=RM_Gene_A01_Test rider=%s"
-                    % (primed, "RM_Gene_B25_TheReek" if primed else "")}
+            return {"success": True, "result": "seekerId=900 primed=%s target=RUT_Gene_A01_Test rider=%s"
+                    % (primed, "RUT_Gene_B25_TheReek" if primed else "")}
         if m == "ProofExtractStart":
             self.extract_at = self.g.ticks
-            return {"success": True, "result": "STARTED took=True pawnId=901 seekerId=902 target=RM_Gene_A01_Test workTicks=4500"}
+            return {"success": True, "result": "STARTED took=True pawnId=901 seekerId=902 target=RUT_Gene_A01_Test workTicks=4500"}
         if m == "ProofExtractState":
             done = getattr(self, "extract_at", None) is not None and self.g.ticks - self.extract_at >= 4500 \
                 and "noswap" not in self.f

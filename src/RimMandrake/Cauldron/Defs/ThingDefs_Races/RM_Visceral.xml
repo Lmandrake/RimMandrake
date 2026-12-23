@@ -3,10 +3,9 @@
   RM_Visceral.xml - plain port of mlie.horrors' Visceral (+ its BodyVisceral / RaptorialLegs body parts), 2026-10-18,
   so the donor can retire (TAIL_DONOR_ART_RETIREMENT). Stats, verbs, body and life stages are verbatim; dropped: the
   donor's HiveMind/HorrorConstant think trees and NamerAnimalHorrors (that mod's AI/namer), the Horrors faction link.
-  Art: the finished Visceral redraw already in this mod (Textures/RimUtinni/UtinniPatches/Visceral/), formerly
-  folded over the donor path by ArtFold/Visceral_ArtFold.xml. Meat: RUT_VisceralMeat (RUT_CauldronPrizedMeats.xml),
-  set here directly instead of by the old Cauldron_ToxicPrizedMeat.xml patch. Yield rows baked in from MegafaunaYield
-  (meat 168).
+  Art: our own redraw. Meat: the engine makes a plain insect meat; the campaign swaps in its prized meat by patch
+  (UtinniPatches, Patches/Cauldron_ToxicPrizedMeat.xml). Yield rows baked in from MegafaunaYield (meat 168).
+  The campaign's night horrors (UtinniPatches) use this beast, its raptorial legs and its young stages' pictures.
 -->
 <Defs>
   <BodyPartGroupDef>
@@ -113,7 +112,6 @@
       <fleshType>Insectoid</fleshType>
       <bloodDef>Filth_BloodInsect</bloodDef>
       <meatColor>(160,150,140)</meatColor>
-      <specificMeatDef>RUT_VisceralMeat</specificMeatDef>
       <foodType>CarnivoreAnimal, AnimalProduct</foodType>
       <intelligence>Animal</intelligence>
       <hasGenders>false</hasGenders>
@@ -164,7 +162,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>RimUtinni/UtinniPatches/Visceral/VisceralBaby</texPath>
+          <texPath>Things/Pawn/Animal/RM_Visceral/VisceralBaby</texPath>
           <drawSize>1.8</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
@@ -174,7 +172,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>RimUtinni/UtinniPatches/Visceral/VisceralTeen</texPath>
+          <texPath>Things/Pawn/Animal/RM_Visceral/VisceralTeen</texPath>
           <drawSize>2.4</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
@@ -184,7 +182,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>RimUtinni/UtinniPatches/Visceral/Visceral</texPath>
+          <texPath>Things/Pawn/Animal/RM_Visceral/Visceral</texPath>
           <drawSize>2.5</drawSize>
           <shadowData>
             <volume>(0.5, 0.7, 0.43)</volume>
@@ -200,7 +198,7 @@
     <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned colour variant (commission.csv) -->
     <alternateGraphicChance>0.35</alternateGraphicChance>
     <alternateGraphics>
-      <li><texPath>RimUtinni/UtinniPatches/Visceral/VisceralVariant</texPath></li>
+      <li><texPath>Things/Pawn/Animal/RM_Visceral/VisceralVariant</texPath></li>
     </alternateGraphics>
   </PawnKindDef>
 </Defs>

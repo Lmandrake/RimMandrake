@@ -9,7 +9,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
 {
     internal static class BillGate
     {
-        public static bool AtForge(Bill bill) { return bill?.billStack?.billGiver is Thing t && t.def == ArmorerDefOf.RM_ArmorerForge; }
+        public static bool AtForge(Bill bill) { return bill?.billStack?.billGiver is Thing t && t.def == ArmorerDefOf.RUT_ArmorerForge; }
 
         // Smelting or burning makes nothing OF the beskar, so it is no reforge; L6 needs the smelter open.
         public static bool SmeltsOrDestroys(RecipeDef r)
@@ -27,7 +27,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             if (!__result) return;
             __result = ArmorerKernel.BillMayConsume(BeskarArmorerSettings.modEnabled, BeskarUtil.Carries(thing), BillGate.AtForge(__instance), BillGate.SmeltsOrDestroys(__instance.recipe));
             // a Metallic gear def passes the melt filter whatever it is made of: at her forge the melt takes only what carries beskar
-            if (__result && BeskarArmorerSettings.modEnabled && __instance.recipe == ArmorerDefOf.RM_Recipe_ArmorerMeltBeskar && !BeskarUtil.Carries(thing)) __result = false;
+            if (__result && BeskarArmorerSettings.modEnabled && __instance.recipe == ArmorerDefOf.RUT_Recipe_ArmorerMeltBeskar && !BeskarUtil.Carries(thing)) __result = false;
         }
     }
 
@@ -49,7 +49,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
         internal static void Postfix(Bill __instance, Pawn p, ref bool __result)
         {
             if (!__result) return;
-            __result = ArmorerKernel.MayWorkForge(BeskarArmorerSettings.modEnabled, BillGate.AtForge(__instance), p.health.hediffSet.HasHediff(ArmorerDefOf.RM_ArmorerOfTheTribe));
+            __result = ArmorerKernel.MayWorkForge(BeskarArmorerSettings.modEnabled, BillGate.AtForge(__instance), p.health.hediffSet.HasHediff(ArmorerDefOf.RUT_ArmorerOfTheTribe));
         }
     }
 

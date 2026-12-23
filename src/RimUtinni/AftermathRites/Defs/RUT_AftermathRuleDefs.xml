@@ -29,7 +29,7 @@
 
   <!-- ══ RULE 1 — Regroup and return (WIRED) ══════════════════════════════ -->
   <RimMandrake.Aftermath.RM_AftermathRuleDef>
-    <defName>RM_AftermathRule_RegroupAndReturn</defName>
+    <defName>RUT_AftermathRule_RegroupAndReturn</defName>
     <label>regroup and return</label>
     <triggerKind>BattleOutcome</triggerKind>
     <triggerOutcomes>
@@ -50,7 +50,7 @@
 
   <!-- ══ RULE 2 — The allies arrive (WIRED) ═══════════════════════════════ -->
   <RimMandrake.Aftermath.RM_AftermathRuleDef>
-    <defName>RM_AftermathRule_AlliesArrive</defName>
+    <defName>RUT_AftermathRule_AlliesArrive</defName>
     <label>the allies arrive</label>
     <triggerKind>BattleOutcome</triggerKind>
     <triggerOutcomes>
@@ -70,7 +70,7 @@
 
   <!-- ══ RULE 3 — Scavengers on the field (WIRED) ═════════════════════════ -->
   <RimMandrake.Aftermath.RM_AftermathRuleDef>
-    <defName>RM_AftermathRule_ScavengersOnTheField</defName>
+    <defName>RUT_AftermathRule_ScavengersOnTheField</defName>
     <label>scavengers on the field</label>
     <triggerKind>BattleOutcome</triggerKind>
     <triggerOutcomes>
@@ -91,7 +91,7 @@
 
   <!-- ══ RULE 4 — They come for their own (WIRED, 2026-09-10) ══════════════ -->
   <RimMandrake.Aftermath.RM_AftermathRuleDef>
-    <defName>RM_AftermathRule_TheyComeForTheirOwn</defName>
+    <defName>RUT_AftermathRule_TheyComeForTheirOwn</defName>
     <label>they come for their own</label>
     <triggerKind>PrisonerHeldDuration</triggerKind>
     <minHeldDays>3</minHeldDays>
@@ -109,7 +109,7 @@
 
   <!-- ══ RULE 5 — Sh'kaar's escalation (DATA ONLY - not wired) ═══════════ -->
   <RimMandrake.Aftermath.RM_AftermathRuleDef>
-    <defName>RM_AftermathRule_ShkaarsEscalation</defName>
+    <defName>RUT_AftermathRule_ShkaarsEscalation</defName>
     <label>Sh'kaar's escalation</label>
     <triggerKind>GodBandCrossed</triggerKind>
     <delayDaysMin>0.5</delayDaysMin>
@@ -126,7 +126,7 @@
 
   <!-- ══ RULE 6 — Zizzik's aftermath (WIRED, 2026-09-09) ═══════════════════ -->
   <RimMandrake.Aftermath.RM_AftermathRuleDef>
-    <defName>RM_AftermathRule_ZizziksAftermath</defName>
+    <defName>RUT_AftermathRule_ZizziksAftermath</defName>
     <label>Zizzik's aftermath</label>
     <triggerKind>MentalBreakNearBattle</triggerKind>
     <delayDaysMin>1</delayDaysMin>
@@ -143,7 +143,7 @@
 
   <!-- ══ RULE 7 — The rooted receipt (DATA ONLY - not wired) ══════════════ -->
   <RimMandrake.Aftermath.RM_AftermathRuleDef>
-    <defName>RM_AftermathRule_TheRootedReceipt</defName>
+    <defName>RUT_AftermathRule_TheRootedReceipt</defName>
     <label>the rooted receipt</label>
     <triggerKind>RootedClockQuadrum</triggerKind>
     <delayDaysMin>0</delayDaysMin>
@@ -160,7 +160,7 @@
 
   <!-- ══ RULE 8 — The reckoning (DATA ONLY - not wired) ═══════════════════ -->
   <RimMandrake.Aftermath.RM_AftermathRuleDef>
-    <defName>RM_AftermathRule_TheReckoning</defName>
+    <defName>RUT_AftermathRule_TheReckoning</defName>
     <label>the reckoning</label>
     <triggerKind>TakingEventWitnessed</triggerKind>
     <delayDaysMin>5</delayDaysMin>

@@ -4,7 +4,7 @@
 Pure-Defs companion mod: no Source/, no Assemblies/, no ModSettings class
 anywhere in `src/RimUtinni/AftermathRites/` (confirmed by directory listing --
 only LICENSE, About/About.xml, and two Defs files:
-`RM_AftermathRuleDefs.xml` and `RM_AlliancePairDefs.xml`). Per the established
+`RUT_AftermathRuleDefs.xml` and `RUT_AlliancePairDefs.xml`). Per the established
 rule for this shape: `suite.toggles = []`, every component is
 `beyond_toggle=True`.
 
@@ -20,7 +20,7 @@ exactly as `design/validation_walks/RimUtinni/AftermathRites.md` names it.
 
 Exact-count facts below, read directly from the two shipped Defs files, not
 guessed:
-  - 8 RM_AftermathRuleDef entries in RM_AftermathRuleDefs.xml. Per that
+  - 8 RM_AftermathRuleDef entries in RUT_AftermathRuleDefs.xml. Per that
     file's own header comment (citing
     src/RimMandrake/Aftermath/Source/AftermathTriggerKind.cs), only rules 1-3
     (`triggerKind=BattleOutcome`) plus rule 4 (`PrisonerHeldDuration`, wired
@@ -30,7 +30,7 @@ guessed:
     real payload/telegraph/letter/god-tie data but their triggerKind is not
     yet evaluated by the runner -- documented status in the file's own
     comment, not a defect this suite treats as a bug.
-  - 6 RM_AlliancePairDef entries in RM_AlliancePairDefs.xml. Only the
+  - 6 RM_AlliancePairDef entries in RUT_AlliancePairDefs.xml. Only the
     Geonosian Foundry Hive / Free Droid Enclaves pair (both directions) is
     reachable by the engine's current (rule-2, BattleRecord-close) path; the
     three "Blackstar-hire" pairs (HuttCartel/Pirate, Empire/Pirate,
@@ -83,58 +83,58 @@ suite.toggles = []   # no Source/, no ModSettings -- every component beyond_togg
 RULE_TYPE = "RM_AftermathRuleDef"
 PAIR_TYPE = "RM_AlliancePairDef"
 
-# All 8 rule defNames, verbatim from RM_AftermathRuleDefs.xml (grepped, not
+# All 8 rule defNames, verbatim from RUT_AftermathRuleDefs.xml (grepped, not
 # counted by eye) -- used to prove the exact count and that none is missing.
 ALL_RULE_NAMES = [
-    "RM_AftermathRule_RegroupAndReturn",
-    "RM_AftermathRule_AlliesArrive",
-    "RM_AftermathRule_ScavengersOnTheField",
-    "RM_AftermathRule_TheyComeForTheirOwn",
-    "RM_AftermathRule_ShkaarsEscalation",
-    "RM_AftermathRule_ZizziksAftermath",
-    "RM_AftermathRule_TheRootedReceipt",
-    "RM_AftermathRule_TheReckoning",
+    "RUT_AftermathRule_RegroupAndReturn",
+    "RUT_AftermathRule_AlliesArrive",
+    "RUT_AftermathRule_ScavengersOnTheField",
+    "RUT_AftermathRule_TheyComeForTheirOwn",
+    "RUT_AftermathRule_ShkaarsEscalation",
+    "RUT_AftermathRule_ZizziksAftermath",
+    "RUT_AftermathRule_TheRootedReceipt",
+    "RUT_AftermathRule_TheReckoning",
 ]
 
-# All 6 alliance-pair defNames, verbatim from RM_AlliancePairDefs.xml.
+# All 6 alliance-pair defNames, verbatim from RUT_AlliancePairDefs.xml.
 ALL_PAIR_NAMES = [
-    "RM_AlliancePair_GeonosianHive_FreeDroidEnclaves",
-    "RM_AlliancePair_FreeDroidEnclaves_GeonosianHive",
-    "RM_AlliancePair_Junkers_FreeDroidEnclaves",
-    "RM_AlliancePair_HuttCartel_Blackstar",
-    "RM_AlliancePair_Empire_Blackstar",
-    "RM_AlliancePair_Helix_Blackstar",
+    "RUT_AlliancePair_GeonosianHive_FreeDroidEnclaves",
+    "RUT_AlliancePair_FreeDroidEnclaves_GeonosianHive",
+    "RUT_AlliancePair_Junkers_FreeDroidEnclaves",
+    "RUT_AlliancePair_HuttCartel_Blackstar",
+    "RUT_AlliancePair_Empire_Blackstar",
+    "RUT_AlliancePair_Helix_Blackstar",
 ]
 
 # One representative rule per trigger kind (WIRED and not-wired alike),
-# expected field values copied verbatim from RM_AftermathRuleDefs.xml.
+# expected field values copied verbatim from RUT_AftermathRuleDefs.xml.
 RULE_EXPECT = {
-    "RM_AftermathRule_RegroupAndReturn": {
+    "RUT_AftermathRule_RegroupAndReturn": {
         "triggerKind": "BattleOutcome", "minSurvivors": "3",
         "payloadIncidentDefName": "RaidEnemy",
         "payloadFactionMode": "SameAsTrigger",
         "godTie": "Shkaar", "godDelta": "8",
     },
-    "RM_AftermathRule_ScavengersOnTheField": {
+    "RUT_AftermathRule_ScavengersOnTheField": {
         "triggerKind": "BattleOutcome",
         "payloadFactionMode": "SameAsTrigger",
         "godTie": "Rekko", "godDelta": "-6",
     },
-    "RM_AftermathRule_TheyComeForTheirOwn": {
+    "RUT_AftermathRule_TheyComeForTheirOwn": {
         "triggerKind": "PrisonerHeldDuration", "minHeldDays": "3",
         "payloadFactionMode": "HeldPrisonerHome",
         "godTie": "Oomo", "godDelta": "4",
     },
-    "RM_AftermathRule_ZizziksAftermath": {
+    "RUT_AftermathRule_ZizziksAftermath": {
         "triggerKind": "MentalBreakNearBattle",
         "payloadIncidentDefName": "ShortCircuit",
         "godTie": "Zizzik", "godDelta": "-8",
     },
-    "RM_AftermathRule_ShkaarsEscalation": {
+    "RUT_AftermathRule_ShkaarsEscalation": {
         "triggerKind": "GodBandCrossed",   # documented not-wired
         "godTie": "Shkaar", "godDelta": "15",
     },
-    "RM_AftermathRule_TheReckoning": {
+    "RUT_AftermathRule_TheReckoning": {
         "triggerKind": "TakingEventWitnessed",   # documented not-wired
         "payloadFactionMode": "HuttClaimant",
         "godTie": "MobUnloo", "godDelta": "-5",
@@ -142,14 +142,14 @@ RULE_EXPECT = {
 }
 
 PAIR_EXPECT = {
-    "RM_AlliancePair_GeonosianHive_FreeDroidEnclaves": {
+    "RUT_AlliancePair_GeonosianHive_FreeDroidEnclaves": {
         "a": "RUT_Jawa_GeonosianFoundryHive", "b": "RUT_Jawa_FreeDroidEnclaves",
         "weight": "1",
     },
-    "RM_AlliancePair_HuttCartel_Blackstar": {
+    "RUT_AlliancePair_HuttCartel_Blackstar": {
         "a": "RUT_Jawa_HuttCartel", "b": "Pirate", "weight": "1",
     },
-    "RM_AlliancePair_Empire_Blackstar": {
+    "RUT_AlliancePair_Empire_Blackstar": {
         "a": "Empire", "b": "Pirate", "weight": "1",
     },
 }

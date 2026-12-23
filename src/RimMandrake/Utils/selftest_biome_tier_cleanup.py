@@ -15,7 +15,7 @@ literals only. Checks:
  6 no Force / dianoga / Lekku / Bantha / Jawaese in the text or defNames of the item's biome mods
  6b no RM_-prefixed defName or Name= anywhere under src/ (every tier: an RM_ name is free-tier by its prefix,
    wherever the def lives) carries one of those words; the Slime riders in UtinniPatches were renamed
-   RM_Gene_B2_VestigialHeadTails / _B4_ThunderSnore / _B12_StartleShout (their campaign-layer labels may
+   RUT_Gene_B2_VestigialHeadTails / _B4_ThunderSnore / _B12_StartleShout (their campaign-layer labels may
    still say lekku/bantha/Jawaese: that text is UtinniPatches', not a free mod's)
  7 Miasma: About.xml description names no RSW_/RUT_/Star Wars; RM_Miasma lists no Rain* weather; the
    thessamor names no Grey Sea
@@ -309,9 +309,9 @@ def probes(names):
     lits = cs_literals('var a = "RUT_Foo"; // "RUT_Bar"\n')
     if lits != ["RUT_Foo"]:
         saved.append(f"9 probe: cs_literals read {lits}")
-    planted = ET.fromstring('<Defs><GeneDef><defName>RM_Gene_B2_VestigialLekku</defName></GeneDef>'
+    planted = ET.fromstring('<Defs><GeneDef><defName>RM_Gene_VestigialLekku</defName></GeneDef>'
                             '<ThingDef Name="RM_BanthaBase"/><GeneDef><defName>RUT_Lekku</defName></GeneDef></Defs>')
-    if sorted(n for n, _ in rm_name_ip_hits(planted)) != ["RM_BanthaBase", "RM_Gene_B2_VestigialLekku"]:
+    if sorted(n for n, _ in rm_name_ip_hits(planted)) != ["RM_BanthaBase", "RM_Gene_VestigialLekku"]:
         saved.append("9 probe: rm_name_ip_hits")
     if not IP_RE.search("a faint sense of the Force") or IP_RE.search("a forced march"):
         saved.append("9 probe: IP_RE")

@@ -65,7 +65,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             get
             {
                 return Find.QuestManager.QuestsListForReading.Any(q => !q.Historical
-                    && (q.root == ArmorerDefOf.RM_Quest_ArmorerDebt || q.root == ArmorerDefOf.RM_Quest_ImperialPrisonBreak));
+                    && (q.root == ArmorerDefOf.RUT_Quest_ArmorerDebt || q.root == ArmorerDefOf.RUT_Quest_ImperialPrisonBreak));
             }
         }
 
@@ -81,7 +81,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             Slate slate = new Slate();
             slate.Set("hunter", p);
             slate.Set("revealTicks", Rand.RangeInclusive(BeskarArmorerSettings.revealDelayMinDays, System.Math.Max(BeskarArmorerSettings.revealDelayMinDays, BeskarArmorerSettings.revealDelayMaxDays)) * GenDate.TicksPerDay);
-            Quest q = QuestUtility.GenerateQuestAndMakeAvailable(ArmorerDefOf.RM_Quest_ArmorerDebt, slate);
+            Quest q = QuestUtility.GenerateQuestAndMakeAvailable(ArmorerDefOf.RUT_Quest_ArmorerDebt, slate);
             QuestUtility.SendLetterQuestAvailable(q);
         }
 
@@ -91,7 +91,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             refused = null;
             if (lost || Covert != null) { refused = lost ? "covert lost" : "covert already revealed"; return null; }
             if (!TryFindCovertTile(out PlanetTile tile)) { refused = "no orbit tile"; return null; }
-            RM_ArmorerCovert covert = (RM_ArmorerCovert)WorldObjectMaker.MakeWorldObject(ArmorerDefOf.RM_ArmorerCovert);
+            RM_ArmorerCovert covert = (RM_ArmorerCovert)WorldObjectMaker.MakeWorldObject(ArmorerDefOf.RUT_ArmorerCovert);
             covert.Tile = tile;
             covert.revealedTick = Find.TickManager.TicksGame;
             ArmorerCast.Populate(covert);

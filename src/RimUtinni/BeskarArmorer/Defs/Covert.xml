@@ -2,45 +2,45 @@
 <Defs>
   <!-- BESKAR_ARMORER_QUEST_1 spec section 2. -->
   <WorldObjectDef ParentName="SpaceBase">
-    <defName>RM_ArmorerCovert</defName>
+    <defName>RUT_ArmorerCovert</defName>
     <label>the Armorer's covert</label>
     <description>A derelict platform in orbit, a cryo-furnace beside a corridor open to the void. The Armorer forges here. Only a gravship reaches it. Bring beskar, keep your hands down, and you may return whenever you like.</description>
     <worldObjectClass>RimMandrake.Utinni.BeskarArmorer.RM_ArmorerCovert</worldObjectClass>
     <canBePlayerHome>false</canBePlayerHome>
     <overrideMapSize>(120,1,120)</overrideMapSize>
-    <mapGenerator>RM_ArmorerCovertMap</mapGenerator>
+    <mapGenerator>RUT_ArmorerCovertMap</mapGenerator>
     <expandingIconTexture>World/WorldObjects/Expanding/SettlementPlatform</expandingIconTexture>
   </WorldObjectDef>
 
   <MapGeneratorDef ParentName="SpaceMapGenerator">
-    <defName>RM_ArmorerCovertMap</defName>
+    <defName>RUT_ArmorerCovertMap</defName>
     <label>Armorer's covert</label>
     <genSteps>
-      <li>RM_GenStep_ArmorerCovertLayout</li>
-      <li>RM_GenStep_ArmorerCast</li>
+      <li>RUT_GenStep_ArmorerCovertLayout</li>
+      <li>RUT_GenStep_ArmorerCast</li>
     </genSteps>
   </MapGeneratorDef>
 
   <GenStepDef>
-    <defName>RM_GenStep_ArmorerCovertLayout</defName>
+    <defName>RUT_GenStep_ArmorerCovertLayout</defName>
     <order>400</order>
     <genStep Class="KCSG.GenStep_CustomStructureGen">
       <fullClear>false</fullClear>
       <clearFogInRect>true</clearFogInRect>
       <structureLayoutDefs>
-        <li>RM_ArmorerCovertLayout</li>
+        <li>RUT_ArmorerCovertLayout</li>
       </structureLayoutDefs>
     </genStep>
   </GenStepDef>
 
   <GenStepDef>
-    <defName>RM_GenStep_ArmorerCast</defName>
+    <defName>RUT_GenStep_ArmorerCast</defName>
     <order>500</order>
     <genStep Class="RimMandrake.Utinni.BeskarArmorer.RM_GenStep_ArmorerCast" />
   </GenStepDef>
 
   <FactionDef ParentName="AncientsBase">
-    <defName>RM_TribeOfTheArmorer</defName>
+    <defName>RUT_TribeOfTheArmorer</defName>
     <label>tribe of the Armorer</label>
     <fixedName>The Tribe</fixedName>
     <pawnSingular>Mandalorian</pawnSingular>
@@ -52,7 +52,7 @@
   </FactionDef>
 
   <HediffDef>
-    <defName>RM_ArmorerOfTheTribe</defName>
+    <defName>RUT_ArmorerOfTheTribe</defName>
     <label>Armorer of the Tribe</label>
     <description>She keeps the forge. Her armour holds the void and the cold, and only she works beskar.</description>
     <hediffClass>HediffWithComps</hediffClass>
@@ -70,7 +70,7 @@
   </HediffDef>
 
   <HediffDef>
-    <defName>RM_CovertSwornMark</defName>
+    <defName>RUT_CovertSwornMark</defName>
     <label>sworn to the covert</label>
     <description>Sworn to guard the Armorer's forge. Sealed armour holds the void and the cold.</description>
     <hediffClass>HediffWithComps</hediffClass>
@@ -87,9 +87,9 @@
     </stages>
   </HediffDef>
 
-  <PawnKindDef Name="RM_CovertPawnBase" Abstract="True">
+  <PawnKindDef Name="RUT_CovertPawnBase" Abstract="True">
     <race>Human</race>
-    <defaultFactionDef>RM_TribeOfTheArmorer</defaultFactionDef>
+    <defaultFactionDef>RUT_TribeOfTheArmorer</defaultFactionDef>
     <combatPower>120</combatPower>
     <isFighter>true</isFighter>
     <weaponMoney>700~840</weaponMoney>
@@ -106,8 +106,8 @@
     </apparelRequired>
   </PawnKindDef>
 
-  <PawnKindDef ParentName="RM_CovertPawnBase">
-    <defName>RM_TheArmorer</defName>
+  <PawnKindDef ParentName="RUT_CovertPawnBase">
+    <defName>RUT_TheArmorer</defName>
     <label>Armorer</label>
     <fixedGender>Female</fixedGender>
     <requiredWorkTags>
@@ -115,13 +115,13 @@
     </requiredWorkTags>
   </PawnKindDef>
 
-  <PawnKindDef ParentName="RM_CovertPawnBase">
-    <defName>RM_CovertSworn</defName>
+  <PawnKindDef ParentName="RUT_CovertPawnBase">
+    <defName>RUT_CovertSworn</defName>
     <label>covert sworn</label>
   </PawnKindDef>
 
   <ThingDef ParentName="BenchBase">
-    <defName>RM_ArmorerForge</defName>
+    <defName>RUT_ArmorerForge</defName>
     <label>Armorer's forge</label>
     <description>A cryo-furnace older than the Empire. Beskar answers to it and to the one who keeps it. Only she works here: leave a bill and your beskar, and wait.</description>
     <thingClass>Building_WorkTable</thingClass>
@@ -153,18 +153,18 @@
   </ThingDef>
 
   <KCSG.SymbolDef>
-    <defName>RM_Symbol_ArmorerForge</defName>
-    <thing>RM_ArmorerForge</thing>
+    <defName>RUT_Symbol_ArmorerForge</defName>
+    <thing>RUT_ArmorerForge</thing>
   </KCSG.SymbolDef>
 
   <WorkGiverDef>
-    <defName>RM_DoBillsArmorerForge</defName>
+    <defName>RUT_DoBillsArmorerForge</defName>
     <label>reforge beskar</label>
     <giverClass>WorkGiver_DoBill</giverClass>
     <workType>Crafting</workType>
     <priorityInType>1</priorityInType>
     <fixedBillGiverDefs>
-      <li>RM_ArmorerForge</li>
+      <li>RUT_ArmorerForge</li>
     </fixedBillGiverDefs>
     <verb>reforge at</verb>
     <gerund>reforging at</gerund>
@@ -174,7 +174,7 @@
   </WorkGiverDef>
 
   <RecipeDef>
-    <defName>RM_Recipe_ArmorerMeltBeskar</defName>
+    <defName>RUT_Recipe_ArmorerMeltBeskar</defName>
     <label>melt beskar</label>
     <description>The Armorer melts anything carrying beskar down to ingots. She keeps her tribute for the foundlings.</description>
     <jobString>Melting beskar.</jobString>
@@ -185,7 +185,7 @@
     <effectWorking>Smith</effectWorking>
     <soundWorking>Recipe_Smith</soundWorking>
     <recipeUsers>
-      <li>RM_ArmorerForge</li>
+      <li>RUT_ArmorerForge</li>
     </recipeUsers>
     <!-- the real list is whatever gear this mod list holds: ArmorerStartup.GenerateRecipes widens both filters -->
     <ingredients>

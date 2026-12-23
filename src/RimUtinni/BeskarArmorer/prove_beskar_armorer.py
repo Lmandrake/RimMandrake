@@ -195,7 +195,7 @@ def generator_log():
         lines = f.read().splitlines()
     gen = [l for l in lines if l.startswith("[BeskarArmorer] generated ")]
     patched = [l for l in lines if l.startswith("[BeskarArmorer] Harmony: patched ")]
-    errs = [l for l in lines if any(w in l for w in ("RM_Reforge_", "RM_Armorer", "RM_Quest_Armorer", "RM_Quest_ImperialPrisonBreak", "RM_ImperialDetentionPost"))
+    errs = [l for l in lines if any(w in l for w in ("RUT_Reforge_", "RUT_Armorer", "RM_Armorer", "RUT_Quest_Armorer", "RUT_Quest_ImperialPrisonBreak", "RUT_ImperialDetentionPost"))
             and any(w in l for w in ("rror", "xception", "Could not"))]
     if not gen or not patched:
         return "UNMEASURED", "startup lines not in the log"

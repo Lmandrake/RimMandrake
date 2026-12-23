@@ -6,7 +6,7 @@
   stats, verbs, bodies and life stages verbatim except: cold-adapted (ComfyTemperatureMin -60, was 0); the donor's
   HiveMind/HorrorConstant think trees and NamerAnimalHorrors dropped (default animal think tree; the RUT_Horrors raid lord
   drives them); the Prowler's spit Verb_Shoot dropped (vanilla animal AI never fires a race ranged verb); BaseHorror's
-  abstract stats inlined, as RM_Visceral.xml did. Raptorial legs reuse RM_Visceral.xml's RM_ parts. Art: donor bundle
+  abstract stats inlined, as RM_Visceral.xml did. Raptorial legs reuse the RM_ parts of Cauldron's RM_Visceral.xml. Art: donor bundle
   textures copied to Textures/RimUtinni/UtinniPatches/NightHorrors/ (stand-in, downscaled to 512 px); the young stages
   borrow RM_Visceral's redraw as the donor did. Faction, raid and lairs: RUT_NightHorrors.xml.
 -->
@@ -346,7 +346,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>RimUtinni/UtinniPatches/Visceral/VisceralBaby</texPath>
+          <texPath>Things/Pawn/Animal/RM_Visceral/VisceralBaby</texPath>
           <drawSize>1.8</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
@@ -356,7 +356,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>RimUtinni/UtinniPatches/Visceral/VisceralTeen</texPath>
+          <texPath>Things/Pawn/Animal/RM_Visceral/VisceralTeen</texPath>
           <drawSize>2.4</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>

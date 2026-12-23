@@ -34,7 +34,7 @@
   -->
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B1_VividSkin</defName>
+    <defName>RUT_Gene_B1_VividSkin</defName>
     <label>vivid skin</label>
     <labelShortAdj>vivid-skinned</labelShortAdj>
     <description>A permanent, unmistakable Twi'lek-palette hue. Strangers haggle harder against a face like that, and raiders who meet it once remember it.</description>
@@ -52,7 +52,7 @@
        same standing as this repo's other "art bill OWED" genes); the
        mechanical bite here is the lost head coverage. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B2_VestigialHeadTails</defName>
+    <defName>RUT_Gene_B2_VestigialHeadTails</defName>
     <label>vestigial lekku</label>
     <labelShortAdj>lekku-tailed</labelShortAdj>
     <description>Two small head-tails that no tight headgear was ever cut for. A Jawa hood sits wrong over them, and no close helmet covers what it should.</description>
@@ -66,7 +66,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B3_NictitatingMembrane</defName>
+    <defName>RUT_Gene_B3_NictitatingMembrane</defName>
     <label>nictitating membrane</label>
     <labelShortAdj>membrane-eyed</labelShortAdj>
     <description>A visible sideways-blinking membrane shields the eyes in ash and sand storms. It flickers across the eye in bright light, and shooting suffers for it.</description>
@@ -84,7 +84,7 @@
        broadcaster (new C#, out of scope for one rider); the always-on bite
        kept here is the carrier's own broken concealment. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B4_ThunderSnore</defName>
+    <defName>RUT_Gene_B4_ThunderSnore</defName>
     <label>bantha snore</label>
     <labelShortAdj>thunder-snoring</labelShortAdj>
     <description>A snore loud enough to carry through a barracks wall. The carrier can never sleep hidden — the snoring gives the position away long before anything else does.</description>
@@ -98,7 +98,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B5_GlowFreckles</defName>
+    <defName>RUT_Gene_B5_GlowFreckles</defName>
     <label>glow freckles</label>
     <labelShortAdj>freckle-glowing</labelShortAdj>
     <description>Faint bioluminescent freckling, genuinely pretty in low light. It also means the carrier is the first thing any night-time watcher sees.</description>
@@ -117,7 +117,7 @@
   <!-- [SIMPLIFIED] The real-forecast/hour-long distraction window is
        inherently event-based; kept here as a small permanent trade. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B6_PetrichorGland</defName>
+    <defName>RUT_Gene_B6_PetrichorGland</defName>
     <label>petrichor gland</label>
     <labelShortAdj>petrichor-glanded</labelShortAdj>
     <description>A gland that catches slime rain on the wind an hour before it falls. It never fully clears, and the carrier always smells faintly of wet dirt.</description>
@@ -137,7 +137,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B7_PhoticSneeze</defName>
+    <defName>RUT_Gene_B7_PhoticSneeze</defName>
     <label>photic sneeze</label>
     <labelShortAdj>photic-sneezing</labelShortAdj>
     <description>Stepping from shade into bright light triggers a real sneezing fit. It breaks concealment on the dayside every time it happens.</description>
@@ -156,7 +156,7 @@
        A3. No forced-condition detour needed here (nothing hunger/rest/
        mood-shaped in this rider's cost). -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B8_SeasonalMolt</defName>
+    <defName>RUT_Gene_B8_SeasonalMolt</defName>
     <label>seasonal molt</label>
     <labelShortAdj>molting</labelShortAdj>
     <description>Twice a year the carrier sheds whole, taking old scars with it. Molt week itself is miserable — raw skin underneath, hands that will not cooperate, and no armour fits over any of it until it is done.</description>
@@ -174,7 +174,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B9_ContentedPurr</defName>
+    <defName>RUT_Gene_B9_ContentedPurr</defName>
     <label>contented purr</label>
     <labelShortAdj>purring</labelShortAdj>
     <description>An audible purr whenever mood runs high, comforting to whoever shares the room. It gives the carrier away completely whenever it happens — stealth and a straight face both fail while it is running.</description>
@@ -192,7 +192,7 @@
        field on GeneDef) — mechanical bite kept honest, visual is
        description-only until real art exists. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B10_MismatchedEyes</defName>
+    <defName>RUT_Gene_B10_MismatchedEyes</defName>
     <label>mismatched eyes</label>
     <labelShortAdj>mismatched-eyed</labelShortAdj>
     <description>Genuinely two-colour eyes, unforgettable once seen. Depth perception is off for it, and nobody who has met this face forgets it — infiltration is over before it starts.</description>
@@ -209,7 +209,7 @@
   <!-- [SIMPLIFIED] The monthly binge/denial event needs a scheduled job
        interrupt (new C#); kept here as a standing, always-on work cost. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B11_SlimeCraving</defName>
+    <defName>RUT_Gene_B11_SlimeCraving</defName>
     <label>slime craving</label>
     <labelShortAdj>slime-craving</labelShortAdj>
     <description>A standing craving for the colony's own slime stores. Denied or not, the pull never fully lets go of the carrier's attention.</description>
@@ -223,7 +223,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B12_StartleShout</defName>
+    <defName>RUT_Gene_B12_StartleShout</defName>
     <label>startle-Jawaese</label>
     <labelShortAdj>startle-shouting</labelShortAdj>
     <description>A loud, involuntary burst of Jawaese on any real surprise. It ends whatever quiet job was running the moment it happens.</description>
@@ -237,7 +237,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B13_WebbedToes</defName>
+    <defName>RUT_Gene_B13_WebbedToes</defName>
     <label>webbed toes</label>
     <labelShortAdj>web-toed</labelShortAdj>
     <description>Small webbing between the toes helps in open water. No boot was ever cut for it, and it goes cold fast in anything less than a proper shoe.</description>
@@ -254,7 +254,7 @@
   <!-- [SIMPLIFIED] True blood-colour rendering (trails, wound VFX) is not
        a GeneDef field; kept as description-only until a real hook exists. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B14_GreenBlood</defName>
+    <defName>RUT_Gene_B14_GreenBlood</defName>
     <label>green blood</label>
     <labelShortAdj>green-blooded</labelShortAdj>
     <description>Mimbanese-tinted blood, unmistakable wherever it lands. Medics are unfamiliar with it and tend it worse, and anyone tracking a blood trail finds this one easily.</description>
@@ -271,7 +271,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B15_EarTufts</defName>
+    <defName>RUT_Gene_B15_EarTufts</defName>
     <label>ear tufts</label>
     <labelShortAdj>tufted-eared</labelShortAdj>
     <description>Downy tufts keep the ears warm in the cold. They also telegraph every flinch to whoever is watching in melee.</description>
@@ -286,7 +286,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B16_AudibleDigestion</defName>
+    <defName>RUT_Gene_B16_AudibleDigestion</defName>
     <label>audible digestion</label>
     <labelShortAdj>loud-gutted</labelShortAdj>
     <description>The gut narrates itself loudly for an hour after every meal. Going hungry to stay quiet is a real choice this carrier gets to make.</description>
@@ -300,7 +300,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B17_ColdNose</defName>
+    <defName>RUT_Gene_B17_ColdNose</defName>
     <label>cold nose</label>
     <labelShortAdj>cold-nosed</labelShortAdj>
     <description>A nose that is always cold and always finding someone to touch it to — endearing to whoever it lands on. It is the first thing to frostbite in a cold snap.</description>
@@ -315,7 +315,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B18_DullMusk</defName>
+    <defName>RUT_Gene_B18_DullMusk</defName>
     <label>dull musk</label>
     <labelShortAdj>dull-musked</labelShortAdj>
     <description>A musk that reads as uninteresting to predators — genuinely useful in the wild. Animals in general read the carrier the same way: taming, training and a bond both drift.</description>
@@ -329,7 +329,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B19_VestigialGills</defName>
+    <defName>RUT_Gene_B19_VestigialGills</defName>
     <label>vestigial gills</label>
     <labelShortAdj>gilled</labelShortAdj>
     <description>Neck slits that pass air normally, most of the time. Desert air dries and cracks them, and an infection through the neck is a real risk here that it is not for anyone else.</description>
@@ -349,7 +349,7 @@
        crossing mood spike need a live-tile hook (new C#); kept here as a
        standing beauty cost, honest about the part that stays unmodeled. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B20_SunShyPigment</defName>
+    <defName>RUT_Gene_B20_SunShyPigment</defName>
     <label>sun-shy pigment</label>
     <labelShortAdj>sun-shy</labelShortAdj>
     <description>Skin that darkens sharply in the sun and fades pale in the dark, never settling on one face for long. Whose skin this is depends on the day.</description>
@@ -366,7 +366,7 @@
        standalone job-interrupt system (new C#, out of scope for one
        rider); kept as the reputational cost alone. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B21_PocketInstinct</defName>
+    <defName>RUT_Gene_B21_PocketInstinct</defName>
     <label>pocket instinct</label>
     <labelShortAdj>pocketing</labelShortAdj>
     <description>Small things go missing into this one's kit while hauling, without them quite meaning to. Colonists notice, eventually, and it costs standing when they do.</description>
@@ -380,7 +380,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B22_ScentMemory</defName>
+    <defName>RUT_Gene_B22_ScentMemory</defName>
     <label>scent memory</label>
     <labelShortAdj>scent-keen</labelShortAdj>
     <description>A nose that knows a returning caravan before it is in sight. The same nose cannot bear a corpse, spent chemfuel, or the Reek up close — this one will never work a butcher's table.</description>
@@ -401,7 +401,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B23_SomnambulantHoming</defName>
+    <defName>RUT_Gene_B23_SomnambulantHoming</defName>
     <label>somnambulant homing</label>
     <labelShortAdj>sleepwalking</labelShortAdj>
     <description>Rarely, this one sleepwalks toward the nearest slime terrain and wakes far from bed, exhausted. Even the nights it does not happen, rest never quite settles right.</description>
@@ -412,13 +412,13 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_B23_RestlessWandering</hediff>
+        <hediff>RUT_Cond_B23_RestlessWandering</hediff>
       </li>
     </modExtensions>
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B24_HiccupBubbles</defName>
+    <defName>RUT_Gene_B24_HiccupBubbles</defName>
     <label>hiccup bubbles</label>
     <labelShortAdj>bubble-hiccuping</labelShortAdj>
     <description>Under real stress, hiccups produce small floating slime bubbles that pop audibly and leave filth behind. Every one of them is a small, real chance of blowing a quiet job.</description>
@@ -439,7 +439,7 @@
        adding the usual one point (CompTargetEffect_InjectSlimeGenes,
        Source/GeneArchive.cs). -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_B25_TheReek</defName>
+    <defName>RUT_Gene_B25_TheReek</defName>
     <label>the Reek</label>
     <labelShortAdj>reeking</labelShortAdj>
     <description>This one stinks past the Jawa baseline, offensive even to other Jawas. An animated stink cloud visibly hangs around them at all times, thick enough that animals and Rodians can find them by scent alone from tiles away. It carries one mercy: whatever it is guarding, insects and vermin want no part of it.</description>

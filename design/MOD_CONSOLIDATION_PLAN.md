@@ -79,14 +79,7 @@ A part moves between big mods in minutes: move its line in `src/big_mods.json`. 
 
 ## Names to settle before the world save
 
-`big_mods.py check` prints these parts as KNOWN, with the count that it reads. The accepted text named Sacred Marks and Assailant Salvage; both have the names of their own tier since 2026-12-23. The check found these four.
-
-| Part | What carries the wrong tier |
-|---|---|
-| Beskar Armorer | 21 def names are general; the mod is campaign |
-| Aftermath on Ash'karr | 14 def names are general; each names an Ash'karr faction or god |
-| The campaign's patches | 89 def names are general: the slime genes, the visceral beast, a moss |
-| Star Wars Races | two traits have general names |
+None is left: since 2026-12-23 each part has the names of its own tier, and `big_mods.py check` prints no exception. Two parts of The campaign's patches went to a general home and kept their general names: the visceral beast (Cauldron) and a moss (Cracked Lands). The slime genes are the campaign's own list of visitors' genes, so they have campaign names.
 
 ## Rulings of 2026-09-08 that still stand
 

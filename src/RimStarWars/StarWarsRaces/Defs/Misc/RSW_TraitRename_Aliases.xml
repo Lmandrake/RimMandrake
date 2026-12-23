@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The two traits of RSW_TwilekTropeTraits.xml were named RM_ until 2026-12-23. Pawns in his Pyrelands walk saves
+  (WALK_Pyrelands_*_1.0.4) hold them. A save with an old name loads the trait through RM_DefAliasDef (EnvironmentalHazards,
+  RM_DefAliases.cs); skipped when that mod is absent. Checked by src/RimMandrake/Utils/selftest_tier_moves.py, check F.
+-->
+<Defs>
+  <RimMandrake.EnvironmentalHazards.RM_DefAliasDef MayRequire="mandrake.rm.environmentalhazards">
+    <defName>RSW_TraitRenameAliases</defName>
+    <aliases>
+      <li><from>RM_Submissive</from><to>RSW_Submissive</to><defType>TraitDef</defType></li>
+      <li><from>RM_Amorous</from><to>RSW_Amorous</to><defType>TraitDef</defType></li>
+    </aliases>
+  </RimMandrake.EnvironmentalHazards.RM_DefAliasDef>
+</Defs>

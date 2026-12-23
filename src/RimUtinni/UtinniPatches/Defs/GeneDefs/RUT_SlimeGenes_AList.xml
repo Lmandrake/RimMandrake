@@ -37,7 +37,7 @@
   -->
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A1_AmphibiousLungs</defName>
+    <defName>RUT_Gene_A1_AmphibiousLungs</defName>
     <label>amphibious lungs</label>
     <labelShortAdj>amphibious</labelShortAdj>
     <description>Nautolan/Mon Calamari-derived lungs and skin: the carrier breathes and swims clean through open water. The same surface chemistry that makes that possible needs to stay wet — on dry desert tiles the body burns extra food keeping itself moist, and dry air itself wears at the mood.</description>
@@ -48,7 +48,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A1_MoistSkin</hediff>
+        <hediff>RUT_Cond_A1_MoistSkin</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -57,7 +57,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A2_KoltoGlands</defName>
+    <defName>RUT_Gene_A2_KoltoGlands</defName>
     <label>kolto glands</label>
     <labelShortAdj>kolto-glanded</labelShortAdj>
     <description>Selkath-derived subdermal glands secrete a kolto analogue into any wound tended on the carrier. The glands never stop, whether or not there is a wound: constant hunger, and a faint medicinal reek that puts people off.</description>
@@ -68,7 +68,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A2_GlandDrain</hediff>
+        <hediff>RUT_Cond_A2_GlandDrain</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -86,7 +86,7 @@
        periodic healing, scoped down from "grows back a whole arm" to
        "heals old wounds and scars" over the same ~1-season cadence. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A3_LimbRegrowth</defName>
+    <defName>RUT_Gene_A3_LimbRegrowth</defName>
     <label>limb regrowth</label>
     <labelShortAdj>regrowing</labelShortAdj>
     <description>Trandoshan regenerative tissue: old wounds and scars heal over on their own, roughly once a season. While the body is doing that work it eats for two and its immune system runs thin — regrowth season is a danger season.</description>
@@ -97,7 +97,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A3_RegrowthDrain</hediff>
+        <hediff>RUT_Cond_A3_RegrowthDrain</hediff>
         <alsoHealsPermanentWounds>true</alsoHealsPermanentWounds>
       </li>
     </modExtensions>
@@ -107,7 +107,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A4_GreatFrame</defName>
+    <defName>RUT_Gene_A4_GreatFrame</defName>
     <label>great frame</label>
     <labelShortAdj>heavy-framed</labelShortAdj>
     <description>Wookiee-grade muscle and bone. Strikes land harder and the carrier hauls far more, but a frame like this burns fuel constantly, slows down anything that calls for a delicate touch, and most tailored gear no longer fits until it is retailored.</description>
@@ -118,7 +118,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A4_GreatFrameDrain</hediff>
+        <hediff>RUT_Cond_A4_GreatFrameDrain</hediff>
       </li>
     </modExtensions>
     <statFactors>
@@ -131,7 +131,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A5_LowLightEyes</defName>
+    <defName>RUT_Gene_A5_LowLightEyes</defName>
     <label>low-light eyes</label>
     <labelShortAdj>low-light-eyed</labelShortAdj>
     <description>Chiss/Umbaran-derived eyes see clean in the dark, indoors and out. They are not built for the surface at noon: open dayside sun costs accuracy and work speed alike.</description>
@@ -150,7 +150,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A6_HeatPitSenses</defName>
+    <defName>RUT_Gene_A6_HeatPitSenses</defName>
     <label>heat-pit senses</label>
     <labelShortAdj>heat-sensing</labelShortAdj>
     <description>Rodian heat-pit organs read warm bodies through dark and cover. Every heater, forge and campfire glares back just as hard, though: accuracy suffers indoors near anything running hot.</description>
@@ -168,7 +168,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A7_ToxinProofGut</defName>
+    <defName>RUT_Gene_A7_ToxinProofGut</defName>
     <label>toxin-proof gut</label>
     <labelShortAdj>iron-gutted</labelShortAdj>
     <description>Hutt digestive biochemistry shrugs off food poisoning and ingested poison outright. The same indifference dulls everything else that goes in through the gut — medicine included.</description>
@@ -182,7 +182,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A8_LeatherHide</defName>
+    <defName>RUT_Gene_A8_LeatherHide</defName>
     <label>leather hide</label>
     <labelShortAdj>leather-hided</labelShortAdj>
     <description>Weequay hide shrugs off sunburn and holds heat well. It also holds a needle badly: surgery and tending on the carrier go worse, and the hide itself is nobody's idea of handsome.</description>
@@ -200,7 +200,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A9_AmmoniaLungs</defName>
+    <defName>RUT_Gene_A9_AmmoniaLungs</defName>
     <label>ammonia lungs</label>
     <labelShortAdj>ammonia-lunged</labelShortAdj>
     <description>Gand-derived lungs shrug off toxic gas outright. Bred for foul air, they never quite settle in clean air — rest comes harder, and clean ground itself sours the mood.</description>
@@ -212,13 +212,13 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A9_CleanAirCraving</hediff>
+        <hediff>RUT_Cond_A9_CleanAirCraving</hediff>
       </li>
     </modExtensions>
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A10_ThickBlubber</defName>
+    <defName>RUT_Gene_A10_ThickBlubber</defName>
     <label>thick blubber</label>
     <labelShortAdj>blubbery</labelShortAdj>
     <description>Herglic blubber pads every blow and shrugs off deep cold. It also traps heat the carrier cannot afford: the dayside becomes genuinely dangerous, and the extra mass slows every step.</description>
@@ -234,7 +234,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A11_SpringLegs</defName>
+    <defName>RUT_Gene_A11_SpringLegs</defName>
     <label>spring legs</label>
     <labelShortAdj>spring-legged</labelShortAdj>
     <description>Lasat-derived legs cross rubble and elevation like flat ground, fast. They burn fuel doing it, and the same jittery energy that powers them makes fine work with the hands unreliable.</description>
@@ -245,7 +245,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A11_SpringLegsDrain</hediff>
+        <hediff>RUT_Cond_A11_SpringLegsDrain</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -257,7 +257,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A12_NaturalClaws</defName>
+    <defName>RUT_Gene_A12_NaturalClaws</defName>
     <label>natural claws</label>
     <labelShortAdj>clawed</labelShortAdj>
     <description>Cathar/Togorian claws mean the carrier is never unarmed and hits harder bare-handed. They are useless for anything delicate, and strangers read them as a threat before they read anything else.</description>
@@ -278,7 +278,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A13_MirrorReflexes</defName>
+    <defName>RUT_Gene_A13_MirrorReflexes</defName>
     <label>mirror reflexes</label>
     <labelShortAdj>reflexive</labelShortAdj>
     <description>Echani reflex-mirroring makes the carrier hard to hit in melee. The mirror never fully shuts off: it is exhausting to run all the time, and a crowded room is close to unbearable.</description>
@@ -299,7 +299,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A14_TunnelSense</defName>
+    <defName>RUT_Gene_A14_TunnelSense</defName>
     <label>tunnel sense</label>
     <labelShortAdj>tunnel-sensed</labelShortAdj>
     <description>Sullustan tunnel sense makes the carrier a fast, unerring miner who is never lost underground. Open sky gnaws at them instead — the scavenger who hates the dunes.</description>
@@ -310,7 +310,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A14_OpenSkyAche</hediff>
+        <hediff>RUT_Cond_A14_OpenSkyAche</hediff>
       </li>
     </modExtensions>
     <statFactors>
@@ -319,7 +319,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A15_ForgeHands</defName>
+    <defName>RUT_Gene_A15_ForgeHands</defName>
     <label>forge hands</label>
     <labelShortAdj>forge-handed</labelShortAdj>
     <description>Ugnaught forge-hands turn out better work more often. The same calluses that make them good at the anvil make them bad at anything gentler — a scalpel, a lover's touch.</description>
@@ -337,7 +337,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A16_PheromoneCharm</defName>
+    <defName>RUT_Gene_A16_PheromoneCharm</defName>
     <label>pheromone charm</label>
     <labelShortAdj>pheromone-charmed</labelShortAdj>
     <description>Falleen/Zeltron pheromones tilt every negotiation and every room in the carrier's favour. It cannot be switched off: jealousy and social fights follow them everywhere, and the people closest to them never quite trust "the too-smooth one".</description>
@@ -349,7 +349,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A16_Distrust</hediff>
+        <hediff>RUT_Cond_A16_Distrust</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -359,7 +359,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A17_TradersHead</defName>
+    <defName>RUT_Gene_A17_TradersHead</defName>
     <label>trader's head</label>
     <labelShortAdj>sharp-headed</labelShortAdj>
     <description>Muun cognition prices everything correctly and thinks fast in general. Once it has priced something, it never really lets that price go — losing or giving away goods stings in a way it does not for anyone else.</description>
@@ -370,7 +370,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A17_RisingExpectations</hediff>
+        <hediff>RUT_Cond_A17_RisingExpectations</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -382,7 +382,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A18_PrehensileTail</defName>
+    <defName>RUT_Gene_A18_PrehensileTail</defName>
     <label>prehensile tail</label>
     <labelShortAdj>tailed</labelShortAdj>
     <description>A spacer-stock prehensile tail carries one more thing hands-free and never slows the carrier climbing. It is bare skin in cold weather, no leg- or robe-wear fits over it unaltered, and it is not a pretty thing to most eyes.</description>
@@ -398,7 +398,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A19_SonicBellow</defName>
+    <defName>RUT_Gene_A19_SonicBellow</defName>
     <label>sonic bellow</label>
     <labelShortAdj>bellowing</labelShortAdj>
     <description>Ithorian sonic bellow organs give the carrier a commanding presence in any room. There is no quiet setting on the instrument, though — sneaking and stealing anywhere near them gets much harder.</description>
@@ -415,7 +415,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A20_AcuteEars</defName>
+    <defName>RUT_Gene_A20_AcuteEars</defName>
     <label>acute ears</label>
     <labelShortAdj>keen-eared</labelShortAdj>
     <description>Bith/Chadra-Fan hearing catches an approach — or a raid — long before anyone else notices. The same ears make any room with running machinery or gunfire close to unbearable.</description>
@@ -426,7 +426,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A20_MachineryAche</hediff>
+        <hediff>RUT_Cond_A20_MachineryAche</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -435,7 +435,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A21_WaterDiscipline</defName>
+    <defName>RUT_Gene_A21_WaterDiscipline</defName>
     <label>water discipline</label>
     <labelShortAdj>water-disciplined</labelShortAdj>
     <description>Tusken-kin water discipline lets the carrier cross the open desert on almost nothing. The trade runs the other way in the cold: a disciplined body is a body that never built up tolerance for it, and cold turns dangerous fast.</description>
@@ -446,7 +446,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A21_DisciplineEase</hediff>
+        <hediff>RUT_Cond_A21_DisciplineEase</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -455,7 +455,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A22_ScavengerNose</defName>
+    <defName>RUT_Gene_A22_ScavengerNose</defName>
     <label>scavenger's nose</label>
     <labelShortAdj>keen-nosed</labelShortAdj>
     <description>A Jawa-grade nose for what is worth pulling out of a ruin or a wreck. It never closes, and closes least of all around a corpse, spent chemfuel, or an unwashed neighbour — and it cannot resist sniffing any new trade good, which traders notice.</description>
@@ -480,7 +480,7 @@
   <!-- ── From the local denizens (A24-A34; A34 reuses RM_Gene_SlimeResistance) ── -->
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A24_Sleepless</defName>
+    <defName>RUT_Gene_A24_Sleepless</defName>
     <label>sleepless</label>
     <labelShortAdj>sleepless</labelShortAdj>
     <description>Cells borrowed from the Slime itself barely register fatigue: the need for sleep falls a fraction as fast as normal. Awake all the time is not the same thing as well all the time — the mood floor drops permanently, and joy fades faster than it should.</description>
@@ -491,7 +491,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A24_SleeplessMind</hediff>
+        <hediff>RUT_Cond_A24_SleeplessMind</hediff>
       </li>
     </modExtensions>
   </GeneDef>
@@ -501,7 +501,7 @@
        directly rather than reinvented; there is no generic pawn-wide bleed
        stat exposed for a from-scratch statFactor. -->
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A25_ClottingFlesh</defName>
+    <defName>RUT_Gene_A25_ClottingFlesh</defName>
     <label>clotting flesh</label>
     <labelShortAdj>quick-clotting</labelShortAdj>
     <description>Flesh grown from Green Goo clots fast and scars fade over the years. It is thicker than ordinary blood, though — the carrier moves slower, tending them takes longer, and cold thickens them further still.</description>
@@ -519,7 +519,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A26_SandSwimmer</defName>
+    <defName>RUT_Gene_A26_SandSwimmer</defName>
     <label>sand-swimmer</label>
     <labelShortAdj>sand-swimming</labelShortAdj>
     <description>Sand-prowler-derived legs and skin move fast across loose sand and leave no print in it. Skin bred for the scour of sand itself does not like soft floors or a day spent off it — it itches, and it costs the mood.</description>
@@ -530,7 +530,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A26_ScourCraving</hediff>
+        <hediff>RUT_Cond_A26_ScourCraving</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -539,7 +539,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A27_AntifreezeBlood</defName>
+    <defName>RUT_Gene_A27_AntifreezeBlood</defName>
     <label>antifreeze blood</label>
     <labelShortAdj>antifreeze-blooded</labelShortAdj>
     <description>Blood drawn from the crag rime-life runs at temperatures that would stop a normal heart, and frostbite cannot take hold. It runs cold all the time, though — warm rooms cost real work speed, and the carrier is a nightsider now.</description>
@@ -557,7 +557,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A28_Thermogene</defName>
+    <defName>RUT_Gene_A28_Thermogene</defName>
     <label>thermogene</label>
     <labelShortAdj>warm-blooded</labelShortAdj>
     <description>Rot-hybrid cells run the body warm around the clock — cold floors feel less brutal, even to the carrier alone. Radiating heat costs food constantly, and it does not stop just because the carrier would like it to.</description>
@@ -568,7 +568,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A28_ThermogeneDrain</hediff>
+        <hediff>RUT_Cond_A28_ThermogeneDrain</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -577,7 +577,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A29_SheenAdaptedLungs</defName>
+    <defName>RUT_Gene_A29_SheenAdaptedLungs</defName>
     <label>Sheen-adapted lungs</label>
     <labelShortAdj>Sheen-adapted</labelShortAdj>
     <description>Lungs and blood grown to answer the Rot's own colonising Sheen resist it outright. The adaptation carries the Rot's own scent everywhere the carrier goes — colony animals do not trust them, and every animal they try to handle knows it.</description>
@@ -594,7 +594,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A30_IronStomach</defName>
+    <defName>RUT_Gene_A30_IronStomach</defName>
     <label>iron stomach</label>
     <labelShortAdj>iron-stomached</labelShortAdj>
     <description>Sarlacc-lineage digestion handles anything raw, ever, with no poisoning and no disgust. Taste itself is dead along with the disgust reflex — even the gourmet planet's best cooking does nothing for this palate, and this palate cannot season for anyone else's either.</description>
@@ -610,7 +610,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A31_CamelFlesh</defName>
+    <defName>RUT_Gene_A31_CamelFlesh</defName>
     <label>camel flesh</label>
     <labelShortAdj>camel-fleshed</labelShortAdj>
     <description>Desert-megafauna metabolism banks a real reserve, so hunger and thirst fall slower and a skipped meal costs nothing. The reserve shows on the outside, and it slows the carrier down carrying it.</description>
@@ -621,7 +621,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A31_ReserveEase</hediff>
+        <hediff>RUT_Cond_A31_ReserveEase</hediff>
       </li>
     </modExtensions>
     <statOffsets>
@@ -631,7 +631,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A32_RadEater</defName>
+    <defName>RUT_Gene_A32_RadEater</defName>
     <label>rad-eater</label>
     <labelShortAdj>rad-tolerant</labelShortAdj>
     <description>Wasteland-radiotroph metabolism tolerates fallout and irradiated ground far better than baseline, healing a little on ground that would sicken anyone else. It never fully forgets the glow, and a long stretch with none of it sours the mood.</description>
@@ -642,7 +642,7 @@
     <geneClass>RimMandrake.GelatinousSlime.Gene_ForcesHediff</geneClass>
     <modExtensions>
       <li Class="RimMandrake.GelatinousSlime.RM_ForcedConditionExtension">
-        <hediff>RM_Cond_A32_RadCraving</hediff>
+        <hediff>RUT_Cond_A32_RadCraving</hediff>
       </li>
     </modExtensions>
     <statFactors>
@@ -651,7 +651,7 @@
   </GeneDef>
 
   <GeneDef MayRequire="mandrake.rm.biomes,Ludeon.RimWorld.Biotech">
-    <defName>RM_Gene_A33_BuoyantStep</defName>
+    <defName>RUT_Gene_A33_BuoyantStep</defName>
     <label>buoyant step</label>
     <labelShortAdj>light-stepped</labelShortAdj>
     <description>Aerofleet-derived light bones and a buoyant step wade soft, wet ground like a local rather than fighting it. The same light frame carries far less before it is overloaded.</description>

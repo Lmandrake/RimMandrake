@@ -2,7 +2,7 @@
 <Defs>
   <!-- BESKAR_ARMORER_QUEST_1 spec 3.2. Fired from C# (Patch_PrisonerRelease), which sets hunter and revealTicks on the slate. -->
   <QuestScriptDef>
-    <defName>RM_Quest_ArmorerDebt</defName>
+    <defName>RUT_Quest_ArmorerDebt</defName>
     <isRootSpecial>true</isRootSpecial>
     <rootSelectionWeight>0</rootSelectionWeight>
     <autoAccept>true</autoAccept>

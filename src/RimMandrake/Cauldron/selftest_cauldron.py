@@ -1050,8 +1050,8 @@ def source_checks():
     # 69/8: RM_Bezzul removed (BEZZUL_DELETE_NOT_NEEDED_ANYMORE); RM_FireSpit projectile restored for RM_Zisska (2026-10-16).
     # 68/16/8: RM_TreeMartyr cut (owner, tree tiers sheet 2026-10-18: "Cut and remove from game").
     # 70/16/9: + RM_Garsulix ThingDef and PawnKindDef (owned port of GR_Beetlefleet, e5c1f01e3, Alpha Animals retirement).
-    if len(V.SHIPPED) != 76 or len(V.FLORA) != 16 or len(V.KINDS) != 11:      # -6 on 2026-12-22: the Filter-Works kit switched off
-        bad.append("def census drifted: %d shipped / %d flora / %d kinds (expected 76 / 16 / 11); update "
+    if len(V.SHIPPED) != 78 or len(V.FLORA) != 16 or len(V.KINDS) != 12:      # +2 on 2026-12-23: the visceral came here
+        bad.append("def census drifted: %d shipped / %d flora / %d kinds (expected 78 / 16 / 12); update "
                    "the walk and this selftest together" % (len(V.SHIPPED), len(V.FLORA), len(V.KINDS)))
     return bad
 

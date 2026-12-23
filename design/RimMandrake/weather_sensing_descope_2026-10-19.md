@@ -156,7 +156,7 @@ Every one of these is a warning tied to a hazard, and each has its own Mod Setti
 | LongShade / LeaningScrub / TerminalBiomes / Sarlacc | clean-patch tell; venomvine "rears and tells"; channel first-entry warning, scrape-sign; "Swallows leave a sign" |
 
 The **Sail Forecast** and the **Contagion tells** use the word "forecast", but both are creatures
-behaving before a hazard, which is exactly the readable sign the standing rule demands. Gene `RM_Gene_B6_PetrichorGland`
+behaving before a hazard, which is exactly the readable sign the standing rule demands. Gene `RUT_Gene_B6_PetrichorGland`
 (UtinniPatches) already had its forecast stripped (`[SIMPLIFIED]`, now a flat trade). **Recommendation: none of
 group 3 is touched by this descope.**
 
