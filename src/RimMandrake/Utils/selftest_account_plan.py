@@ -1005,6 +1005,7 @@ def t_every_step_flag_changes_its_field_or_is_refused():
     got = gift()
     check(n + ": set --for 2h is a life from now", rc == 0 and AP.stamp(got["from"]) == NOW and AP.stamp(got["ends"]) == NOW + 7200,
           (rc, text, got))
+    acct("step", "set", "gift", "--from", "2026-11-24 12:00")
     for argv, start_ in ((["--until-reset"], AP.iso(NOW)), (["--ends-at-reset", "system", "--from", "2026-11-25T09:00", "--ends", ""], "2026-11-25T09:00"),
                          (["--ends-at-reset", "steven"], "2026-11-25T09:00")):
         rc, text = acct("step", "set", "gift", *argv)
