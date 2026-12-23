@@ -1101,3 +1101,4 @@
 {"at": "2026-12-23T03:49:41Z", "by": "BENCH", "eid": "S20261223T034622Z-a847-a", "ev": "answered", "key": "S20261223T034622Z-a847", "why": ""}
 {"at": "2026-12-23T03:49:46Z", "by": "BENCH", "eid": "S20261223T034513Z-6133-n", "ev": "noted", "key": "S20261223T034513Z-6133", "why": "a message from the Operations run, not his words; answered to Operations"}
 {"at": "2026-12-23T03:52:19Z", "eid": "S20261223T035219Z-6265", "ev": "said", "host": "Archmagi", "key": "S20261223T035219Z-6265", "session": "bff26253-4d2a-41d2-bbad-c8b7c540e134", "source": "typed", "words": "yes, except that I already used the system account"}
+{"at": "2026-12-23T03:53:04Z", "by": "BENCH", "eid": "S20261223T035219Z-6265-b-7ed7fd", "ev": "bind", "key": "S20261223T035219Z-6265", "to": ["item:RIMMANDRAKE_BURN_THREE_ACCOUNTS_THEN_USE_GIFTED_RESETS"]}
