@@ -182,11 +182,11 @@ Not closing: verify criteria require a live quicktest-campaign run and
   pressure. From the second flip the pressure stands and can climb to full discovery, or decay if the clan stops. The
   place stays WARY for as long as the pressure stands. With `--disable-cathedral-fall`, every flip resets, as before.
 - A fallen place gives nothing more: posture stays WARY for good, so no request, gift or descent opens after the fall.
-  Before this, posture climbed again and the lost Cathedral asked for favours.
+  Without this rule, posture climbs again as the pressure decays and the lost Cathedral asks for favours.
 - A full-discovery threshold at or under the go-dark threshold is refused, by the constructor and the command line.
 - Item 7's reveal-state interaction is tested: a revealed Cathedral still falls, and the reveal stands.
-- `selftest_gm_cathedral_fall.py` now also drives the whole `poll()` at the shipped thresholds, 45/45; the old code
-  fails 6 of the same checks.
+- `selftest_gm_cathedral_fall.py` now also drives the whole `poll()` at the shipped thresholds; the old code fails 6
+  of those checks.
 
 Still owed: the live shadow-mode run on a quicktest campaign (A2: `--exposure-godark-threshold 8
 --exposure-full-discovery-threshold 16`, on Cathedral ground, with two separate sales of 20 and 40 kyber crystals; the
