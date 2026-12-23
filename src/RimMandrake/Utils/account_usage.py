@@ -443,18 +443,23 @@ def remote_live(target: str) -> tuple[str | None, str | None]:
     return AL.status_of(a).get("machine"), NOBODY if a.kind == "empty" else AL.name_of(a)
 
 
-# Danger guarded: a hung ssh or claude holding the poll, a oneshot, so no later poll starts. /usage reads the week's
-# transcripts before it answers: 266 s on stevedesktop (load 12, 27 GB of transcripts, 2026-12-23), so 120 s left the
-# login live there unread. Every caller's limit on a whole poll is longer than this one.
-REMOTE_USAGE_S = 420
-
-
 def probe_remote(target: str, want_email: str, now: float) -> tuple[dict | None, str]:
-    """The remote's live login, read with that machine's own environment (its sessions' config dir)."""
-    script = (f'cd "$(mktemp -d)" && claude auth status; echo {SEP}; '
-              f'claude {" ".join(USAGE_ARGS)} --name {shlex.quote(JT.title("Account usage reading", "the login of " + target))}; '
-              f'echo {SEP}; claude auth status; cd / ')
-    rc, out = _ssh(target, script, timeout=REMOTE_USAGE_S)
+    """The remote's live login, read with that machine's own environment (its sessions' config dir).
+
+    /usage reads every transcript under its config dir before it answers (266 to 700 s on stevedesktop, 27 GB of
+    them, 2026-12-23), which left the login live there unread. So /usage alone runs with the empty probe folder as
+    config dir and CLAUDE_SECURESTORAGE_CONFIG_DIR naming the machine's own credential folder (read in place, never
+    copied or linked): 1 s. Only while the token is VAULT_MARGIN from expiry, so this run never refreshes it."""
+    usage = (f'claude {" ".join(USAGE_ARGS)} --name '
+             f'{shlex.quote(JT.title("Account usage reading", "the login of " + target))}')
+    fresh = ('import json,sys,time; sys.exit(json.load(open(sys.argv[1]))["claudeAiOauth"]["expiresAt"] / 1000 '
+             f'< time.time() + {VAULT_MARGIN})')
+    script = (f'd="$(mktemp -d)" && cd "$d" || exit 1; claude auth status; echo {SEP}; '
+              's="${CLAUDE_SECURESTORAGE_CONFIG_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}"; '
+              f'if python3 -c {shlex.quote(fresh)} "$s/.credentials.json" 2>/dev/null; '
+              f'then CLAUDE_CONFIG_DIR="$d" CLAUDE_SECURESTORAGE_CONFIG_DIR="$s" {usage}; else {usage}; fi; '
+              f'echo {SEP}; claude auth status; cd / && rm -rf "$d"')
+    rc, out = _ssh(target, script)
     if out.count(SEP) != 2:
         return None, f"remote probe failed ({rc})"
     auth, use, after = out.split(SEP)

@@ -17,6 +17,8 @@ import json
 import os
 import shutil
 import sys
+import time
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -264,20 +266,37 @@ outs[:] = [json.dumps({"loggedIn": True, "email": "a@x.test"}) + "\n" + SEP + "\
 fig, why = real_probe_remote("r1", "a@x.test", NOW)
 check("switch(c) control: a remote on the same login before and after reads", fig is not None, why)
 
-# /usage reads the week's transcripts before it answers: 266 s on stevedesktop, 2026-12-23. A shorter limit leaves
-# the login that is live there unread every poll.
-given = []
-au._ssh = lambda target, script, timeout=120: (given.append(timeout), (124, "TimeoutExpired"))[1]
-real_probe_remote("r1", "a@x.test", NOW)
-check("slow /usage: the remote probe waits longer than the measured 266 s", given and given[0] > 266, given)
-import account_actuator as ACT  # noqa: E402
-limits, real_act_run, real_act_log = [], ACT.run, ACT.log
-ACT.run = lambda argv, timeout=None, **k: (limits.append(timeout), (0, ""))[1]
-ACT.log = lambda *a, **k: None
-ACT.meter_poll()
-ACT.run, ACT.log = real_act_run, real_act_log
-check("slow /usage: a caller's limit on a whole poll outlasts the remote probe",
-      limits and given and limits[0] > given[0] + 120, (limits, given))
+# /usage reads every transcript in its config folder before it answers (266 to 700 s on stevedesktop, 2026-12-23), so
+# the remote probe reads with an empty config folder and the machine's own credential, never a copy of it, and only
+# while the token is far from a refresh. The script runs here for real, against a stand-in claude.
+rhome, rbin = ROOT / "remote_home", ROOT / "remote_bin"
+(rhome / ".claude").mkdir(parents=True), rbin.mkdir()
+(rbin / "claude").write_text('#!/bin/sh\n[ "$1" = auth ] && { cat "$HOME/auth.json"; exit 0; }\n'
+                             'echo "${CLAUDE_CONFIG_DIR:-unset}|${CLAUDE_SECURESTORAGE_CONFIG_DIR:-unset}|$PWD" '
+                             '> "$HOME/usage_env"\ncat "$HOME/use.json"\n')
+(rbin / "claude").chmod(0o755)
+(rhome / "auth.json").write_text(json.dumps({"loggedIn": True, "email": "a@x.test"}))
+(rhome / "use.json").write_text(use)
+au._ssh = lambda target, script, timeout=120: (lambda r: (r.returncode, r.stdout))(subprocess.run(
+    ["bash", "-c", script], env={"HOME": str(rhome), "PATH": f"{rbin}:/usr/bin:/bin"}, capture_output=True,
+    text=True, timeout=60))
+
+
+def remote_usage_env(token_left_s):
+    (rhome / ".claude" / ".credentials.json").write_text(
+        json.dumps({"claudeAiOauth": {"expiresAt": int((time.time() + token_left_s) * 1000)}}))
+    fig, why = real_probe_remote("r1", "a@x.test", NOW)
+    cfg, store, cwd = (rhome / "usage_env").read_text().strip().split("|")
+    return fig, why, cfg, store, cwd
+
+
+fig, why, cfg, store, cwd = remote_usage_env(3600)
+check("slow /usage: a fresh token is read from an empty config folder", fig is not None and cfg == cwd, (why, cfg, cwd))
+check("slow /usage: the credential is the machine's own, not a copy", store == str(rhome / ".claude"), store)
+check("slow /usage: the empty folder is removed after the reading", not Path(cwd).exists(), cwd)
+fig, why, cfg, store, cwd = remote_usage_env(60)
+check("slow /usage control: a token near its refresh is read in the machine's own config",
+      fig is not None and (cfg, store) == ("unset", "unset"), (why, cfg, store))
 
 # Complete two overlapping polls in reverse start order.
 (au.DATA_DIR / "latest.json").unlink(missing_ok=True)
