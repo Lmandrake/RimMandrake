@@ -343,15 +343,22 @@ def t_solo_unreadable_entry_never_hides_the_other_runs():
     os.chmod(locked, 0)
     try:
         out = solo()
+        rows = [row.split("solo: ", 1)[1] for row in out.splitlines() if "] solo: " in row]
         named = ["BadOut-1", "Gone-1"] + (["Locked-1"] if os.geteuid() else [])
         for name in named:
-            check(any("%s: COULD NOT LOOK (" % name in x for x in out.splitlines()),
-                  "solo unreadable: %s has its own COULD NOT LOOK line (%r)" % (name, out))
+            check(any(row.startswith("run %s: COULD NOT LOOK (" % name) for row in rows),
+                  "solo unreadable: %s has its own run COULD NOT LOOK line (%r)" % (name, out))
     finally:
         os.chmod(locked, 0o755)
-    check(all(x in out for x in ("running ", "Done-1", "walk requests waiting", "questions for him (outbox) 1: Stopped-1",
-                                 "STOP set in the last day 1: Stopped-1")) and "more line(s)" not in out,
+    healthy = ("running ", "Done-1", "walk requests waiting", "questions for him (outbox) 1: Stopped-1",
+               "STOP set in the last day 1: Stopped-1")
+    other_i = [i for i, row in enumerate(rows) if "COULD NOT LOOK" not in row]
+    bad_i = [i for i, row in enumerate(rows) if "COULD NOT LOOK" in row]
+    check(all(any("COULD NOT LOOK" not in row and k in row for row in rows) for k in healthy)
+          and "more line(s)" not in out,
           "solo unreadable: every other run is still printed, inside the screen's share (%r)" % out)
+    check(bool(other_i) and bool(bad_i) and max(other_i) < min(bad_i),
+          "solo unreadable: every COULD NOT LOOK line comes after the other solo lines (%r)" % rows)
 
 
 def main():
