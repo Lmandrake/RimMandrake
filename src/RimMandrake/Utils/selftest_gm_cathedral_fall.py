@@ -110,11 +110,12 @@ def whole_poll_checks(G, tmp):
 
     # --- gone forever: a vouched, revealed place that falls gives nothing afterwards
     flags = {"assailant_mission_completions": 12, "restore_choice_made": True, "reveal_beat_fired": True}
-    # (eel sales, so the Heat is only what the few crystals brought, and Regard outlives the fall)
-    b, R = _play(G, os.path.join(tmp, "revealed.jsonl"), {20: 1}, 400, eel_sales={30: 300, 31: 500},
-                 story_flags=flags)
-    b2, R2 = _play(G, os.path.join(tmp, "revealed_off.jsonl"), {20: 1}, 400, eel_sales={30: 300, 31: 500},
-                   story_flags=flags, fall_enabled=False)
+    # (eel sales drive the fall so Regard outlives it; a late sale at poll 380, after exposure has decayed to 0,
+    # raises Heat past the survey band and re-crosses go-dark so the survey and go-dark guards are exercised too)
+    b, R = _play(G, os.path.join(tmp, "revealed.jsonl"), {20: 1, 380: 4}, 400,
+                 eel_sales={30: 300, 31: 500, 380: 300}, story_flags=flags)
+    b2, R2 = _play(G, os.path.join(tmp, "revealed_off.jsonl"), {20: 1, 380: 4}, 400,
+                   eel_sales={30: 300, 31: 500, 380: 300}, story_flags=flags, fall_enabled=False)
     at = next((i for i, r in enumerate(R) if r["full_discovery_fired_this_poll"]), None)
     check("play: a revealed place still falls, and the reveal stands", at is not None and b.knowledge_revealed
           and b.fall_stage == n_stages - 1 and R[-1]["effective_stage"] == 3)
@@ -124,8 +125,10 @@ def whole_poll_checks(G, tmp):
               not [t for t in _types(R[at + 1:]) if t in gifts]
               and all(r["conduct_posture"] == 0 for r in R[at:]),
               [t for t in _types(R[at + 1:]) if t in gifts][:5])
-        check("play control: the same clan with the chain off is asked again later",
-              "cathedral_mission_offer" in _types(R2[at + 1:]))
+        ctrl_types = set(_types(R2[at + 1:]))
+        check("play control: the same clan with the chain off gets a request, survey and dark flip later",
+              {"cathedral_mission_offer", "cathedral_survey_offer", "cathedral_go_dark"} <= ctrl_types,
+              sorted(ctrl_types))
     check("play: chain off, go-dark resets the pressure on every flip", b2.go_dark_flip_count >= 2 and
           all(r["exposure_pressure_after"] == 0.0 for r in R2 if r["go_dark_fired_this_poll"]))
 
