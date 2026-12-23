@@ -495,6 +495,7 @@ class ClaudeRepair(Fixture):
 
         carried = []
         with patch("detached_helper.carry_session", side_effect=lambda s, c: carried.append((s, c)) or "/t.jsonl"), \
+                patch("account_route.resume_env", side_effect=lambda env, t: dict(env, RM_TEST_RESUME_ON=str(t))), \
                 patch.dict(os.environ, dict({v: MARKER + "-" + v for v in MAKER_VARS}, CLAUDE_SESSION_ID="caller-claude")):
             with self.assertRaisesRegex(B.CouldNotLook, "missing a changed file or its published flag"):
                 B.read_fix(self.root, self.store, self.sha, self.paths,
@@ -507,6 +508,8 @@ class ClaudeRepair(Fixture):
                        repair=lambda recs: C.repair_with_claude(self.root, self.store, recs, runner=runner))
         self.assertTrue(B.completed(self.store, self.sha, self.paths))
         argv, kw = seen["argv"], seen["kw"]
+        self.assertEqual(kw["env"]["RM_TEST_RESUME_ON"], "/t.jsonl",
+                         "the repair launches with the environment of the sealed session's account")
         self.assertEqual(argv[:2], ["/x/claude", "-p"])
         self.assertEqual(argv[argv.index("--resume") + 1], self.SESSION)
         self.assertEqual(argv[argv.index("--model") + 1], launch_model(CLAUDE_MODEL))

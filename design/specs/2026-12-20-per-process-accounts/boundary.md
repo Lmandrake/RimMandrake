@@ -106,6 +106,11 @@ as before."
   a clash keeps both. Readers of `~/.claude` then see the window (2026-12-23 on Archmagi [measured]: the plan routed
   to steven while HanSolo runs used that vault, the restarted Conductor window started in the vault's own `sessions`,
   and the Dispatcher failed the restart, incident seats-20261223143654).
+- **a-resume-starts-on-its-sessions-account.** `resume_env()` puts a `claude -p --resume` on the account the session's
+  transcript names (the login with no `CLAUDE_CONFIG_DIR` and no reroute, else that account's vault), and leaves the
+  launch as it was when the account cannot be told or cannot carry a process. The Claude fresh reader's repair uses it.
+  2026-12-23 on Archmagi [measured]: Claude Code 2.1.352 refused the repair of a read made on lukas once the route was
+  steven ("This session was started with another account").
 - **the-plan-switch-writes-the-route-not-use.** The actuator's switch writes the route and calls no
   `claude-account use` and no `fleet-stop` when the target vault is usable; the selftest goes red on the old
   machine-wide `use`.

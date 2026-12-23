@@ -25,6 +25,7 @@ import argparse
 import fcntl
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -474,6 +475,44 @@ def pick() -> dict:
     if not sh["ok"]:
         why += "; vault not fully shared: " + sh["why"]
     return {"account": want, "dir": str(vault(want)), "why": why}
+
+
+_ACCOUNT_RX = re.compile(r'"accountUuid":"([0-9a-fA-F-]{36})"')    # a quoted one in a message is escaped: no match
+
+
+def session_account(transcript) -> str | None:
+    """The account a session last ran on, by the accountUuid its transcript records; None when it cannot be told."""
+    try:
+        said = _ACCOUNT_RX.findall(Path(transcript).read_text(errors="replace"))
+    except OSError:
+        return None
+    if not said:
+        return None
+
+    def uuid_of(path):
+        return ((_json(path, {}) or {}).get("oauthAccount") or {}).get("accountUuid")
+
+    lg = login()
+    if lg and uuid_of(claude_json()) == said[-1]:
+        return lg
+    return next((a for a in sorted(registry()) if uuid_of(vault(a) / ".claude.json") == said[-1]), None)
+
+
+def resume_env(env: dict, transcript) -> dict:
+    """-> env for `claude -p --resume` of the session of <transcript>, on the account it ran on: Claude Code refuses a
+    resume on another account. Unchanged when that account cannot be told or cannot carry a process: the launch is then
+    the old one and Claude Code decides."""
+    env = dict(env)
+    account = session_account(transcript)
+    if account is None:
+        return env
+    if account == login():
+        env.pop("CLAUDE_CONFIG_DIR", None)
+        env["RM_ACCOUNT_ROUTE"] = "off"             # claude_routed.sh: the login, not the route
+    elif vault_problem(account) is None:
+        share(account)
+        env["CLAUDE_CONFIG_DIR"] = str(vault(account))
+    return env
 
 
 def overlay(status: dict) -> dict:

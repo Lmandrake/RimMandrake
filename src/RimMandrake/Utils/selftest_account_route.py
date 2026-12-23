@@ -326,6 +326,42 @@ def t_a_vault_in_use_shares_sessions_and_transcripts():
     check(n + ": the idle share then merges the rest", res["ok"] and (v / "rm-guard").is_symlink(), res)
 
 
+def t_a_resume_starts_on_its_sessions_account():
+    # 2026-12-23 [measured]: Claude Code 2.1.352 refuses `-p --resume` on another account than the session's own
+    # ("This session was started with another account"): the fresh reader's repair, read on lukas, failed on the route.
+    n = "a-resume-starts-on-its-sessions-account"
+    world()
+    uid = {"lukas": "11111111-1111-1111-1111-111111111111", "system": "22222222-2222-2222-2222-222222222222"}
+    (ACC / "lukas" / ".claude.json").write_text(json.dumps(
+        {"oauthAccount": {"emailAddress": EMAIL["lukas"], "accountUuid": uid["lukas"]}}))
+    (HOME.parent / ".claude.json").write_text(json.dumps(
+        {"oauthAccount": {"emailAddress": EMAIL["system"], "accountUuid": uid["system"]}}))
+    t = TMP / "session.jsonl"
+
+    def said(*uuids, extra=""):
+        t.write_text("".join(json.dumps({"attachment": {"accountUuid": u}}, separators=(",", ":")) + "\n"
+                             for u in uuids) + extra)
+        return AR.resume_env({"CLAUDE_CONFIG_DIR": "/elsewhere", "KEEP": "1"}, t)
+
+    env = said(uid["lukas"])
+    check(n + ": a session of a vault account starts on that vault",
+          env.get("CLAUDE_CONFIG_DIR") == str(ACC / "lukas") and env.get("KEEP") == "1", env)
+    env = said(uid["lukas"], uid["system"])
+    check(n + ": a session of the login account starts on the login, never rerouted",
+          "CLAUDE_CONFIG_DIR" not in env and env.get("RM_ACCOUNT_ROUTE") == "off", env)
+    quoted = json.dumps({"message": {"content": '"accountUuid":"%s"' % uid["lukas"]}}) + "\n"
+    for label, got in (("an unknown account", said("33333333-3333-3333-3333-333333333333")),
+                       ("a transcript that names no account", said(extra=quoted)),
+                       ("no transcript", AR.resume_env({"CLAUDE_CONFIG_DIR": "/elsewhere", "KEEP": "1"},
+                                                       TMP / "none.jsonl"))):
+        check(n + ": %s leaves the launch as it was" % label,
+              got == {"CLAUDE_CONFIG_DIR": "/elsewhere", "KEEP": "1"}, got)
+    (ACC / "lukas" / ".credentials.json").write_text("{}")
+    env = said(uid["lukas"])
+    check(n + ": a session account whose vault cannot carry a process leaves the launch as it was",
+          env.get("CLAUDE_CONFIG_DIR") == "/elsewhere", env)
+
+
 def fake_switcher(live):
     calls = TMP / "calls.txt"
     calls.write_text("")
@@ -777,6 +813,7 @@ def main():
     t_a_vault_keeps_the_onboarding_state()
     t_no_merge_under_a_live_process()
     t_a_vault_in_use_shares_sessions_and_transcripts()
+    t_a_resume_starts_on_its_sessions_account()
     t_the_plan_switch_writes_the_route_not_use()
     t_the_old_switch_stays_the_fallback()
     t_a_route_switch_from_a_stopped_fleet_starts_it()

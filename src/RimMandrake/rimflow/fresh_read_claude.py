@@ -146,7 +146,8 @@ def repair_with_claude(root, store, records, hand=None, runner=subprocess.run):
     prompt = beside.repair_prompt(root, sha, findings, stops)
     branch, head = beside.git(root, "rev-parse", "--abbrev-ref", "HEAD"), beside.git(root, "rev-parse", "HEAD")
     import detached_helper as DH
-    if not DH.carry_session(record["session"], str(root)):
+    transcript = DH.carry_session(record["session"], str(root))
+    if not transcript:
         raise CouldNotLook("the transcript of the sealed Claude reader session %s is not on this machine, so its repair "
                            "cannot resume it; the finding stays sealed" % record["session"])
     model = (record.get("reader") or {}).get("model") or reader_model()
@@ -154,6 +155,8 @@ def repair_with_claude(root, store, records, hand=None, runner=subprocess.run):
                AUGUR_JOB_NAME=beside.job_name("Fresh read repair", findings, sha))
     for var in MAKER_VARS:
         env.pop(var, None)
+    import account_route            # Utils: a resume runs on the account the sealed session ran on
+    env = account_route.resume_env(env, transcript)
     argv = [claude_exe(), "-p", "--resume", record["session"], "--model", launch_model(model),
             "--dangerously-skip-permissions", "--output-format", "json", *title_args("Fresh read repair", findings),
             *effort_args(model)]
