@@ -1,0 +1,3 @@
+The bridge's rimworld/step_game_ticks runs game ticks while UnityEngine.Event.current is set. A Harmony patch that uses 'Event.current != null' to mean 'the player does this by hand' therefore switches itself off (or on) in every bridge-stepped test, and live play behaves otherwise. For 'the order menu is being built' test FloatMenuMakerMap.makingFor == pawn || FloatMenuMakerMap.currentProvider != null. Measured 2026-12-23 on Windswept 0.6.2: the storm shelter's forbid patch was skipped 10,447 times in 1,500 stepped ticks, and colonists ran in and out of the door.
+item: RIMMANDRAKE_HANSOLO_LANDER_MOVINGDUNES_WINDSWEPT_0_6_2_FROM
+home: skills/rimbridge

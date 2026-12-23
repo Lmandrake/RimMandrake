@@ -1,0 +1,3 @@
+A pawn that lands from a PawnFlyer (a throw, a jump) gets its captured jobs back through Pawn_JobTracker.RestoreCapturedJobs -> TryTakeOrderedJob, which marks them playerForced = true although no player ordered them. Code that spares 'the player's own orders' (CurJob.playerForced, jobQueue.AnyPlayerForced) then spares every thrown pawn. Note the loadIDs of the unforced jobs before the throw and clear the flag after the landing. Measured 2026-12-23: a colonist thrown by the wind fought a fire at wind 4.8 as 'forced'.
+item: RIMMANDRAKE_HANSOLO_LANDER_MOVINGDUNES_WINDSWEPT_0_6_2_FROM
+home: skills/rimworld-modding
