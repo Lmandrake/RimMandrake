@@ -94,6 +94,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
                     Find.QuestManager.Remove(q);
                 SoftReset();
                 BeskarArmorerSettings.ResetFields(new[] { "modEnabled", "routeOneEnabled", "routeTwoEnabled", "harmRaidEnabled", "tributeOneIn", "smeltSteelRatio", "prisonBreakEarliestDay", "prisonBreakRefireDays", "revealDelayMinDays", "revealDelayMaxDays" });
+                ArmorerStartup.ApplySettings();
                 Row("reset", true, "generated reforge recipes=" + ArmorerStartup.GeneratedRecipes);
             });
         }
@@ -490,9 +491,10 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 GenGuest.PrisonerRelease(hunter);
                 Row("L8.route1_refused_after_loss", RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt).Count == debt, "no quest");
                 int priorDay = BeskarArmorerSettings.prisonBreakEarliestDay;
-                restore += () => BeskarArmorerSettings.prisonBreakEarliestDay = priorDay;
+                restore += () => { BeskarArmorerSettings.prisonBreakEarliestDay = priorDay; ArmorerStartup.ApplySettings(); };
                 BeskarArmorerSettings.prisonBreakEarliestDay = 0;
-                IncidentParms parms = new IncidentParms { target = Find.World };
+                ArmorerStartup.ApplySettings();
+                IncidentParms parms = new IncidentParms { target = Find.World, points = 500f };
                 Row("L8.route2_refused_after_loss", !CanFireNowFresh(ArmorerDefOf.RUT_BlackstarPrisonBreakOffer, parms), "CanFireNow false");
             });
         }
@@ -558,21 +560,24 @@ namespace RimMandrake.Utinni.BeskarArmorer
             {
                 SoftReset();
                 foreach (Quest old in RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).Concat(RouteQuests(ArmorerDefOf.RUT_Quest_ArmorerDebt)).ToList()) Find.QuestManager.Remove(old);
-                IncidentWorker w = ArmorerDefOf.RUT_BlackstarPrisonBreakOffer.Worker;
+                IncidentDef offerDef = ArmorerDefOf.RUT_BlackstarPrisonBreakOffer;
+                IncidentWorker w = offerDef.Worker;
                 IncidentParms parms = new IncidentParms { target = Find.World, points = 500f };
-                Row("L9.not_before_day_30", !ArmorerKernel.RouteTwoOffers(true, 29.9f, BeskarArmorerSettings.prisonBreakEarliestDay, false, false, false) && !(GenDate.DaysPassedSinceSettleFloat < 30f && w.CanFireNow(parms)), "day " + GenDate.DaysPassedSinceSettleFloat + " earliest " + BeskarArmorerSettings.prisonBreakEarliestDay);
+                Row("L9.not_before_day_30", !ArmorerKernel.RouteTwoOffers(true, 29.9f, BeskarArmorerSettings.prisonBreakEarliestDay, false, false, false) && !(GenDate.DaysPassedSinceSettleFloat < 30f && CanFireNowFresh(offerDef, parms)), "day " + GenDate.DaysPassedSinceSettleFloat + " earliest " + BeskarArmorerSettings.prisonBreakEarliestDay);
                 int priorDay = BeskarArmorerSettings.prisonBreakEarliestDay;
-                restore += () => BeskarArmorerSettings.prisonBreakEarliestDay = priorDay;
+                restore += () => { BeskarArmorerSettings.prisonBreakEarliestDay = priorDay; ArmorerStartup.ApplySettings(); };
                 BeskarArmorerSettings.prisonBreakEarliestDay = 0;
+                ArmorerStartup.ApplySettings();
                 RM_ArmorerState s = RM_ArmorerState.Get;
                 s.revealed = true;
-                Row("L9.not_while_revealed", !w.CanFireNow(parms), "revealed");
+                Row("L9.not_while_revealed", !CanFireNowFresh(offerDef, parms), "revealed");
                 s.revealed = false; s.lost = true;
-                Row("L9.not_while_lost", !w.CanFireNow(parms), "lost");
+                Row("L9.not_while_lost", !CanFireNowFresh(offerDef, parms), "lost");
                 s.lost = false;
-                bool fired = w.TryExecute(parms);
+                bool canOffer = CanFireNowFresh(offerDef, parms);
+                bool fired = canOffer && w.TryExecute(parms);
                 breakQuest = RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).LastOrDefault();
-                Row("L9.offered", fired && breakQuest != null, breakQuest == null ? "no quest" : breakQuest.name + " : " + breakQuest.description);
+                Row("L9.offered", canOffer && fired && breakQuest != null, !canOffer ? "CanFireNow false after lifting earliestDay" : (breakQuest == null ? "no quest" : breakQuest.name + " : " + breakQuest.description));
                 RunRestore();          // the earliest day goes back before the rest of the leg, as it did before
                 if (breakQuest == null) return;
                 breakQuest.Accept(null);
@@ -638,8 +643,9 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 SoftReset();
                 foreach (Quest old in RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).ToList()) Find.QuestManager.Remove(old);
                 int priorDay = BeskarArmorerSettings.prisonBreakEarliestDay;
-                restoreSpan += () => BeskarArmorerSettings.prisonBreakEarliestDay = priorDay;
+                restoreSpan += () => { BeskarArmorerSettings.prisonBreakEarliestDay = priorDay; ArmorerStartup.ApplySettings(); };
                 BeskarArmorerSettings.prisonBreakEarliestDay = 0;      // held through L9 death read's second offer; L9 timeout read puts it back
+                ArmorerStartup.ApplySettings();
                 IncidentParms parms = new IncidentParms { target = Find.World, points = 500f };
                 ArmorerDefOf.RUT_BlackstarPrisonBreakOffer.Worker.TryExecute(parms);
                 breakQuest = RouteQuests(ArmorerDefOf.RUT_Quest_ImperialPrisonBreak).Last();
@@ -694,7 +700,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 restore += () => BeskarArmorerSettings.routeTwoEnabled = priorRouteTwo;
                 restore += () => BeskarArmorerSettings.harmRaidEnabled = priorHarm;
                 restore += () => BeskarArmorerSettings.modEnabled = priorMod;
-                restore += () => BeskarArmorerSettings.prisonBreakEarliestDay = priorDay;
+                restore += () => { BeskarArmorerSettings.prisonBreakEarliestDay = priorDay; ArmorerStartup.ApplySettings(); };
                 BeskarArmorerSettings.routeOneEnabled = false;
                 Pawn h1 = SpawnPrisoner("RUT_Jawa_Blackstar_Heavy");
                 GenGuest.PrisonerRelease(h1);
@@ -702,11 +708,15 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 BeskarArmorerSettings.routeOneEnabled = priorRouteOne;
 
                 BeskarArmorerSettings.prisonBreakEarliestDay = 0;
-                BeskarArmorerSettings.routeTwoEnabled = false;
+                ArmorerStartup.ApplySettings();
                 IncidentParms parms = new IncidentParms { target = Find.World, points = 500f };
-                Row("L10.route2_off", !CanFireNowFresh(ArmorerDefOf.RUT_BlackstarPrisonBreakOffer, parms), "CanFireNow false");
+                bool canWhenOn = CanFireNowFresh(ArmorerDefOf.RUT_BlackstarPrisonBreakOffer, parms);
+                BeskarArmorerSettings.routeTwoEnabled = false;
+                bool canWhenOff = CanFireNowFresh(ArmorerDefOf.RUT_BlackstarPrisonBreakOffer, parms);
+                Row("L10.route2_off", canWhenOn && !canWhenOff, "on=" + canWhenOn + " off=" + canWhenOff);
                 BeskarArmorerSettings.routeTwoEnabled = priorRouteTwo;
                 BeskarArmorerSettings.prisonBreakEarliestDay = priorDay;
+                ArmorerStartup.ApplySettings();
 
                 BeskarArmorerSettings.harmRaidEnabled = false;
                 RM_ArmorerCovert c = RM_ArmorerState.Get.Reveal(out string _);

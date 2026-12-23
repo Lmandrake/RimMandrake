@@ -100,6 +100,74 @@ def pit_solvent_planted():
     return out
 
 
+def single_stage2_titan_unmeasured():
+    """Regression: when only 1 of 16 titanoslimes rolls stage >= 2, does_not_shed_when_setting_off
+    must record UNMEASURED ('no second target') rather than reusing the already-cut target."""
+    for p in (os.path.join(ROOT, "src", "RimMandrake", "Utils"),
+              os.path.join(ROOT, "src", "RimMandrake", "Utils", "modcheck"), HERE):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    import validation as v
+    from suite import TestContext
+
+    class OneStage2Session(object):
+        def __init__(self):
+            self.n = 0
+            self.titans = 0
+            self.pawns = {}
+            self.settings = {"titanoslimeMaxStage": "5", "titanoslimeSheds": "True"}
+
+        def track(self, *a, **k):
+            pass
+
+        def call(self, tool, **p):
+            if tool == "jawa/get_terrain_batch":
+                x = int(str(p["rects"]).split(",")[0])
+                return {"success": True, "distinctTerrains": [v.SLIME_TERRAIN if x < 100 else "Concrete"]}
+            if tool == "jawa/mod_settings_field":
+                k = p["field"]
+                if p.get("action") == "set":
+                    self.settings[k] = str(p["value"])
+                return {"success": True, "value": self.settings[k]}
+            if tool == "jawa/spawn_pawn":
+                self.n += 1
+                pid = "P%d" % self.n
+                st = 1 if self.titans == 0 else 0  # only the first titanoslime rolls stage 2
+                self.titans += 1
+                st = min(st, int(float(self.settings["titanoslimeMaxStage"])) - 1)
+                self.pawns[pid] = {"id": pid, "kind": p["kindDef"], "stage": st}
+                return {"success": True, "pawns": [{"id": pid}]}
+            if tool == "jawa/inspect_string":
+                pw = self.pawns[p["thingIds"]]
+                return {"success": True, "things": [{"id": pw["id"], "inspect": ["Stage %d of 5 - titanoslime" % (pw["stage"] + 1)]}]}
+            if tool == "jawa/damage":
+                pw = self.pawns[p["thingId"]]
+                # Shedding drops the titanoslime back to stage 1; a broken titanoslimeSheds=False
+                # then sheds nothing on the reused stage-1 target and would falsely PASS.
+                if pw["stage"] >= 1:
+                    pw["stage"] = 0
+                    self.n += 1
+                    gid = "G%d" % self.n
+                    self.pawns[gid] = {"id": gid, "kind": "RM_Gelatid", "stage": 0}
+                return {"success": True}
+            if tool == "jawa/list_pawns":
+                return {"success": True, "pawns": [{"id": x["id"], "kind": x["kind"], "dead": False} for x in self.pawns.values()]}
+            return {"success": True}
+
+    t = TestContext(OneStage2Session(), anchor=(100, 100))
+    v.titanoslime(t)
+    by_name = {c.name: (c.verdict, c.detail) for c in t.components}
+    out = []
+    if by_name.get("stage_roll_spreads", ("",))[0] != "PASS":
+        out.append("single-stage2 test setup: stage_roll_spreads %r" % (by_name.get("stage_roll_spreads"),))
+    if by_name.get("sheds_when_cut", ("",))[0] != "PASS":
+        out.append("single-stage2 test setup: sheds_when_cut %r" % (by_name.get("sheds_when_cut"),))
+    off = by_name.get("does_not_shed_when_setting_off", ("MISSING", ""))
+    if off[0] != "UNMEASURED" or "no second target" not in off[1]:
+        out.append("single stage>=2 titanoslime did not yield UNMEASURED ('no second target'): got %r" % (off,))
+    return out
+
+
 def main():
     bad = []
     clean = run({"NS_SLIME_MOCK_BREAK": ""})
@@ -130,6 +198,7 @@ def main():
             if got.get(c, "MISSING").startswith("PASS"):
                 bad.append("fault %s did not turn %s red (%s)" % (fault, c, got.get(c, "MISSING")))
     bad += pit_solvent_planted()
+    bad += single_stage2_titan_unmeasured()
     # defs/patches vs C# (Approach B lint; the kernel fuzz is selftest_gelatinousslime_fuzz.py, which needs dotnet.exe)
     lint = subprocess.run([sys.executable, os.path.join(ROOT, "src", "RimMandrake", "Utils", "lint_gelatinousslime_defs.py"), "--quiet"], capture_output=True, text=True)
     if lint.returncode != 0 or " 0 ERROR" not in lint.stdout:

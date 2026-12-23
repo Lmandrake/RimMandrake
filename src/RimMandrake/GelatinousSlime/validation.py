@@ -1162,7 +1162,7 @@ def titanoslime(t):
                 if not pool:
                     _unmeasured(t, "no stage>=2 titanoslime in the roll to cut")
                 target = pool.pop(0 if sheds else -1)
-                if sheds is False and len(pool) < 0:
+                if sheds is False and not pool:
                     _unmeasured(t, "no second target")
                 def gelatids():
                     return sum(1 for r in _rows(t).values() if r.get("kind") == "RM_Gelatid")
