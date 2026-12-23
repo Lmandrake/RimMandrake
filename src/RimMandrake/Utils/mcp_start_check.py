@@ -6,6 +6,7 @@ rm-deadman runs it as the arm `mcp_servers`; the far machine gets this file over
     python3 src/RimMandrake/Utils/mcp_start_check.py            both machines, one line each; exit 1 fault, 3 unread
     python3 - probe '<config json>' < mcp_start_check.py        this machine only, one JSON line
 """
+import argparse
 import json
 import os
 import queue
@@ -34,7 +35,7 @@ def _start_one(spec, env):
     with tempfile.TemporaryFile("w+") as err:
         def said():
             err.seek(0)
-            return " ".join(err.read().split())[-200:]
+            return " ".join(err.read().split())[-200:]     # cut-ok: the tail of a crash text, in a one-line reason
         try:
             p = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True,
                                  env=dict(env, **{k: _expand(v, env) for k, v in (spec.get("env") or {}).items()}))
@@ -69,7 +70,7 @@ def _start_one(spec, env):
                     continue
                 if d.get("id") == i:
                     if "error" in d:
-                        raise RuntimeError("%s refused: %s" % (method, str(d["error"])[:200]))
+                        raise RuntimeError("%s refused: %s" % (method, str(d["error"])[:200]))     # cut-ok: a one-line reason
                     return d.get("result") or {}
         try:
             call(1, "initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
@@ -82,7 +83,7 @@ def _start_one(spec, env):
                 r = call(3, "tools/call", {"name": "search_source", "arguments": {"query": QUERY}})
                 text = " ".join(c.get("text", "") for c in r.get("content") or [])
                 if r.get("isError") or not text.strip() or text.startswith("No results"):
-                    return "search_source %r: %s" % (QUERY, " ".join(text.split())[:200] or "empty")
+                    return "search_source %r: %s" % (QUERY, " ".join(text.split())[:200] or "empty")     # cut-ok: a one-line reason
         except (RuntimeError, OSError) as e:
             return str(e) if isinstance(e, RuntimeError) else "the pipe broke: %s: %s" % (e, said())
         finally:
@@ -115,7 +116,7 @@ def _far(machine, config, runner):
         if r.returncode or not isinstance(got, dict):
             raise ValueError
     except (ValueError, IndexError):
-        raise OSError("ssh %s: exit %s: %s" % (target, r.returncode, " ".join((r.stderr or "").split())[-200:]))
+        raise OSError("ssh %s: exit %s: %s" % (target, r.returncode, " ".join((r.stderr or "").split())[-200:]))     # cut-ok: a one-line reason
     return got
 
 
@@ -164,8 +165,12 @@ def arm(path=None, runner=subprocess.run, here=None, now=None):
 
 
 def main(argv):
-    if argv[:1] == ["probe"]:
-        print(json.dumps(probe(json.loads(argv[1]))))
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("command", nargs="?", choices=["probe"], help="start the servers of CONFIG on this machine only")
+    ap.add_argument("config", nargs="?", help="the text of a .mcp.json (with probe)")
+    a = ap.parse_args(argv)
+    if a.command == "probe":
+        print(json.dumps(probe(json.loads(a.config))))
         return 0
     got = arm()
     from pathlib import Path
