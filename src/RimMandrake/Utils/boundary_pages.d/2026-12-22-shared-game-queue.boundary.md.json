@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-22-shared-game-queue/boundary.md",
+  "tests": "design/specs/2026-12-22-shared-game-queue/selftest_shared_queue.py"
+}
