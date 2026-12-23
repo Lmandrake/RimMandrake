@@ -124,6 +124,7 @@ RM = Path("/home/mandrake/rm")
 # The replay root is deliberately NOT a root: it sits under arena, which the brief protects.
 # /tmp is a root so a clone or a save there gets the full clone judgment (24 h, bundle unique first); its loose files and
 # dirs are sweep_tmp's (TMP_SCRATCH_ENFORCE_MUTANTS_CLEAN_UP).
+SEAT_TMP_NAMES = (".seat-tmp", "seat-tmp")      # the second: Guardian's, on its fast disk (SEAT_TMP_ROOT, testcentre_env.sh)
 DEFAULT_ROOTS = [RM / "scratch", HOME / ".seat-tmp", Path("/tmp")]
 DEFAULT_CORPUS = [RM / "bench"]  # foundry is the retired seat (owner card 2026-11-02); its clone was emptied 2026-11-05
 DEFAULT_SCAN = [HOME, Path("/tmp"), Path("/home/mandrake/rm/pulse-deploy")]
@@ -220,7 +221,7 @@ def seat_tmp_roots() -> list[Path]:
     """Each ~/.seat-tmp/<SEAT> dir under a reap root named .seat-tmp: the seat TMPDIR backstop's roots."""
     out = []
     for r in roots():
-        if r.name != ".seat-tmp":
+        if r.name not in SEAT_TMP_NAMES:
             continue
         try:
             out += sorted(Path(e.path) for e in os.scandir(r) if e.is_dir(follow_symlinks=False))
@@ -608,7 +609,7 @@ def candidates() -> list[tuple[str, Path]]:
         if not r.is_dir():
             continue
         r_str = str(r)
-        is_seat_tmp = r.name == ".seat-tmp"
+        is_seat_tmp = r.name in SEAT_TMP_NAMES
         sess = glob.glob(str(r / "*" / "claude-*" / "*" / "*")) + glob.glob(str(r / "*" / "claude-*" / "*" / ".reaping-*"))
         for s in sess:                                                 # ~/.seat-tmp/<SEAT>/claude-*/<project>/<uuid>
             p = Path(s)
@@ -1417,7 +1418,7 @@ class Borrows:
                 base_d = os.path.basename(d)
                 parent_d = os.path.dirname(d)
                 is_home = os.path.realpath(d) == home_real if d == str(HOME) else False
-                is_seat_dir = os.path.basename(parent_d) == ".seat-tmp"
+                is_seat_dir = os.path.basename(parent_d) in SEAT_TMP_NAMES
                 is_tmp_dir = tr_str is not None and d == tr_str
                 is_git = base_d == ".git" or base_d.endswith(".git")
                 is_objs = base_d == "objects"
@@ -3487,7 +3488,7 @@ def in_runner_dir(root: Path, c: Path) -> bool:
     tr = tmp_root()
     if tr is not None and root == tr:
         return any(d.parent == root and owner_marked(d) for d in c.parents if root in d.parents)
-    if root.name != ".seat-tmp":
+    if root.name not in SEAT_TMP_NAMES:
         return False
     return any(d.parent.parent == root and runner_named(d) for d in c.parents if root in d.parents)
 
@@ -3516,7 +3517,7 @@ def fixture_dirs() -> list[Path]:
             found.append(p)
 
     for r in roots():
-        if r.name != ".seat-tmp":
+        if r.name not in SEAT_TMP_NAMES:
             continue
         try:
             seat_entries = list(os.scandir(r))

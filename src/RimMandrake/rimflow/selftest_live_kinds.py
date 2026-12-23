@@ -841,8 +841,7 @@ def main():
     if not fails:
         missed = missed_mutants(tests, seconds)
         fails = run(tests, quiet=True)     # with nothing planted the suite is green again: the reds above were the plants'
-    shutil.rmtree(S.TMP, ignore_errors=True)
-    if fails or missed:
+    if fails or missed:                    # S.TMP goes at exit, its owner marker last
         print("FAIL selftest_live_kinds: %d test(s) red, %d planted fault(s) not caught%s" % (
             len(fails), len(missed), "".join("\n  - NOT CAUGHT: " + m for m in missed)))
         return 1

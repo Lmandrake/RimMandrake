@@ -625,7 +625,9 @@ def check_git_and_tmp_memory_bounds():
                 age_tree(ed, 48 * 3600)
                 empty_dirs.append(ed)
 
+            # the roots too: the reap's guard skips a fixture outside them, so this test was red under any TMPDIR but ~/.seat-tmp
             with env_override(SCRATCH_REAP_TMP=str(tmp_dir), SCRATCH_REAP_STATE=str(state_dir),
+                              SCRATCH_REAP_ROOTS=str(tmp_dir),
                               SCRATCH_REAP_SCAN=str(tmp_dir), SCRATCH_REAP_SAVE_REPO=str(seed),
                               SCRATCH_REAP_PROTECTED=str(td / "protected")):
                 if hasattr(R, "_reset_walk_cache"):

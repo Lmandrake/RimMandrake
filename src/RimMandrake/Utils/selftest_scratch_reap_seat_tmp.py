@@ -40,7 +40,7 @@ def t_the_line_is_72_hours(f):
 def t_a_seat_root_is_swept(f):
     s = f["s"]
     ok(s.seat_tmp_roots() == f["seat_roots"],
-       "a-seat-root-is-swept: each <SEAT> dir under a .seat-tmp root is a root, and nothing under another root "
+       "a-seat-root-is-swept: each <SEAT> dir under a .seat-tmp or seat-tmp root is a root, and nothing under another root "
        "or a non-dir under .seat-tmp (%s)" % s.seat_tmp_roots())
 
 
@@ -119,12 +119,13 @@ def main():
     td = Path(tempfile.mkdtemp(prefix="selftest_scratch_reap_seat_tmp_"))
     roots, seat_root, tmp = td / "roots", td / ".seat-tmp", td / "tmp"
     bench, empty_seat = seat_root / "BENCH", seat_root / "EMPTY_SEAT"
-    extras = [seat_root / f"SEAT_{i:02d}" for i in range(1, 21)]
+    fast_root = td / "rmbig" / "seat-tmp"        # Guardian: SEAT_TMP_ROOT of testcentre_env.sh, on the fast disk
+    extras = [seat_root / f"SEAT_{i:02d}" for i in range(1, 20)] + [fast_root / "BENCH"]
     for d in (roots / "OTHER", bench, empty_seat, *extras, tmp, td / "transcripts", td / "archive"):
         d.mkdir(parents=True)
     (seat_root / "not_a_dir").write_text("loose file directly under .seat-tmp")
     os.environ.pop("SCRATCH_REAP_SEAT_TMP_IDLE_HOURS", None)
-    os.environ.update(SCRATCH_REAP_ROOTS=os.pathsep.join([str(roots), str(seat_root)]), SCRATCH_REAP_TMP=str(tmp),
+    os.environ.update(SCRATCH_REAP_ROOTS=os.pathsep.join([str(roots), str(seat_root), str(fast_root)]), SCRATCH_REAP_TMP=str(tmp),
                       SCRATCH_REAP_SCAN=os.pathsep.join([str(roots), str(seat_root)]),
                       SCRATCH_REAP_CORPUS=str(td / "corpus"), SCRATCH_REAP_STATE=str(td / "state"),
                       SCRATCH_REAP_TRANSCRIPTS=str(td / "transcripts"), SCRATCH_REAP_MIRRORS=str(td / "nomirror"),

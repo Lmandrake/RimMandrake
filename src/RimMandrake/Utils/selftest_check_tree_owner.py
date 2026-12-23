@@ -197,6 +197,35 @@ def t_a_killed_wrong_check_tree_goes_at_the_next_run():
        % (tmp.name, tmp.exists()))
 
 
+CUT = """import os, signal, sys
+sys.path.insert(0, %r)
+import selftest_own_dirs as O
+real, gone = os.unlink, []
+def unlink(path, *a, **k):
+    real(path, *a, **k)
+    gone.append(os.path.basename(path))
+    if gone[-1] == O.MARK and os.listdir(TREE) or len(gone) == 40:
+        os.kill(os.getpid(), signal.SIGKILL)
+with O.own_dir("wrong_check", dir=%r) as TREE:
+    for i in range(60):
+        os.mkdir("%%s/k%%d" %% (TREE, i))
+        open("%%s/k%%d/w" %% (TREE, i), "w").close()
+    print(TREE, flush=True)
+    os.unlink = unlink
+""" % (str(HERE), str(SEAT))
+
+
+def t_a_tree_whose_removal_was_cut_goes_at_the_next_run():
+    """2026-12-23: two trees of 13,663 and 10,170 folders stood on Guardian from 12-09 and 12-12. Each run was killed in
+    its own clean-up, after the marker was gone, so no later run knew the tree for its own."""
+    p = subprocess.run([sys.executable, "-c", CUT], env=ENV, capture_output=True, text=True, timeout=WAIT_S)
+    tree = Path(p.stdout.strip() or "/nowhere")
+    ck(p.returncode == -signal.SIGKILL and tree.is_dir(), "a-tree-whose-removal-was-cut-goes-at-the-next-run: the "
+       "clean-up was cut and a rest stands (rc %s, %s)" % (p.returncode, p.stderr.strip()[-200:]))
+    importer().communicate(timeout=WAIT_S)
+    ck(not tree.exists(), "a-tree-whose-removal-was-cut-goes-at-the-next-run: the next run of the tag removes the rest")
+
+
 OWNER = """import sys, time
 sys.path.insert(0, %r)
 import selftest_own_dirs as O
@@ -326,6 +355,7 @@ def main() -> int:
                   t_a_killed_publish_tree_goes_at_the_next_run, t_an_imported_wrong_check_tree_goes_at_exit,
                   t_a_killed_wrong_check_tree_goes_at_the_next_run, t_a_tree_whose_owner_lives_is_kept,
                   t_an_aged_unmarked_check_tree_is_swept, t_a_forked_child_leaves_its_parents_tree,
+                  t_a_tree_whose_removal_was_cut_goes_at_the_next_run,
                   t_registry_failure_removes_the_tree, t_a_partial_startup_line_times_out):
             try:
                 t()

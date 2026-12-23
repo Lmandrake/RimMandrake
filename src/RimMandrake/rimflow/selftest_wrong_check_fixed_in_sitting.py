@@ -587,8 +587,7 @@ def main():
              t_exit_not_met_sends_back_only_unknown_causes_and_undecided_bars, t_the_driver_brief_states_the_three_duties,
              t_the_steward_brief_states_the_three_duties]
     fails = run(tests)
-    missed = missed_mutants(tests) if not fails else []
-    shutil.rmtree(TMP, ignore_errors=True)
+    missed = missed_mutants(tests) if not fails else []     # TMP goes at exit, its owner marker last
     if fails or missed:
         print("FAIL selftest_wrong_check_fixed_in_sitting: %d test(s) red, %d planted fault(s) not caught%s" % (
             len(fails), len(missed), "".join("\n  - NOT CAUGHT: " + m for m in missed)))

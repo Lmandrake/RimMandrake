@@ -59,11 +59,29 @@ def alive(ident: dict) -> bool:
 
 
 def force_rm(p: Path) -> None:
-    """The selftest chmods fixtures unreadable on purpose; rmtree alone leaves them."""
-    shutil.rmtree(p, ignore_errors=True)
-    if os.path.lexists(p):
+    """The selftest chmods fixtures unreadable on purpose; rmtree alone leaves them. The marker goes last: a removal that
+    is killed halfway leaves a tree that the next run still knows for its own (two trees of 13,663 and 10,170 folders
+    stood without a marker on Guardian for 11 and 14 days, 2026-12-23)."""
+    p = Path(p)
+    if _empty_but_marker(p):
         subprocess.run(["chmod", "-R", "u+rwx", str(p)], capture_output=True)
-        shutil.rmtree(p, ignore_errors=True)
+        _empty_but_marker(p)
+    shutil.rmtree(p, ignore_errors=True)
+
+
+def _empty_but_marker(p: Path) -> bool:
+    """Remove everything in p but its marker. True when something else is left, or p could not be read."""
+    try:
+        rest = [e for e in os.scandir(p) if e.name != MARK]
+    except OSError:
+        return os.path.lexists(p)
+    for e in rest:
+        if e.is_dir(follow_symlinks=False):
+            shutil.rmtree(e.path, ignore_errors=True)
+        else:
+            with contextlib.suppress(OSError):
+                os.unlink(e.path)
+    return any(os.path.lexists(e.path) for e in rest)
 
 
 def reap(tag: str) -> list[str]:

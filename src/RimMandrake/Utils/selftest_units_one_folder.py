@@ -178,6 +178,8 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
             service = OC.effective((dest / "rm-scratch-reap.service").read_text() + drop.read_text())
             check(service["WorkingDirectory"][-1] == "%h/rm/runner"
                   and not any(e.startswith("SCRATCH_REAP_KEEP_UNLANDED=") for e in service["Environment"])
+                  and any(e.startswith("SCRATCH_REAP_ROOTS=") and "%h/rmbig/seat-tmp" in e.split("=", 1)[1].split(":")
+                          for e in service["Environment"])     # SEAT_TMP_ROOT of testcentre_env.sh
                   and "LEFTOVERS_ARCHIVE_ROOT=/mnt/d/ClaudeWork/backups/leftovers" in service["Environment"],
                   "the SteveDesktop service uses the runner and archives unlanded clones on the mounted D: (a kept "
                   "clone filled the work disk, 2026-12-02)", service)

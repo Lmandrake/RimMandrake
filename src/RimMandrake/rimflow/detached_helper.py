@@ -1207,9 +1207,9 @@ def stop_candidates(rec, name, run_clone_last=False):
 # RM_TREECHECK_KEPT_ROOT: the folder of the machine's check trees (SteveDesktop: its 1 TB disk, 2026-12-03).
 # RM_BIG_ROOT, RM_BIG_KINDS: the machine's large volume and the job kinds placed there (work_disk.py), so a run's return
 # step finds a clone there and its scratch trees go where the machine puts them. RM_CHECK_TMPDIR: the temp folder of the
-# door's checks (publish.door_env), on the fast disk.
+# door's checks (publish.door_env), on the fast disk. SEAT_TMP_ROOT: the folder of a run's TMPDIR (claude_bounded.sh).
 MACHINE_ENV = ("RM_POOL_FLOOR_GB", "RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT", "RM_PUBLISH_CHECK_SLOTS",
-               "RM_TREECHECK_KEPT_ROOT", "RM_BIG_ROOT", "RM_BIG_KINDS", "RM_CHECK_TMPDIR",
+               "RM_TREECHECK_KEPT_ROOT", "RM_BIG_ROOT", "RM_BIG_KINDS", "RM_CHECK_TMPDIR", "SEAT_TMP_ROOT",
                "RM_STEAMAPPS", "RM_GAME_USERDATA", "RM_GAME_LOGDIR", "RM_DATA_ROOT", "RM_INSTANCES_ROOT", "WSLENV")
 
 

@@ -1745,6 +1745,8 @@ def t_a_run_carries_its_machines_settings():
         # the machine's kept-tree folder (SteveDesktop's 1 TB disk, 2026-12-03): without it a unit's publish made its
         # check trees on the 80 GB volume again
         os.environ["RM_TREECHECK_KEPT_ROOT"] = "/home/mandrake/rm-trees/treecheck-kept"
+        # the seat temp folder on the fast disk (2026-12-23): without it each run's TMPDIR was on Guardian's hard disk
+        os.environ["SEAT_TMP_ROOT"] = "/home/mandrake/rmbig/seat-tmp"
         rc, _text = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "Short brief.", "sonnet", 600, 5, now=T0 + 953,
                               runner=run, known=KNOWN, clone=CLONE)
     finally:
@@ -1757,6 +1759,7 @@ def t_a_run_carries_its_machines_settings():
     env = [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == "--setenv"]
     check(rc == 0 and "RM_TREECHECK_SLOTS=1" in env and "PUBLISH_TEXT_IN_SLOT=1" in env
           and "RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept" in env
+          and "SEAT_TMP_ROOT=/home/mandrake/rmbig/seat-tmp" in env
           and not any(e.startswith("RM_POOL_FLOOR_GB=") for e in env),
           "a-run-carries-its-machines-settings: the unit gets the machine settings the launcher has, and none it lacks "
           "(rc %s, %s)" % (rc, [e for e in env if e.split("=")[0] in ("RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT",

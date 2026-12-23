@@ -32,7 +32,8 @@ counts atime, and every walk of the tree (the hourly reap included) keeps atime 
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **a-reap-root-named-seat-tmp.** A reap root named `.seat-tmp`, with seat dirs under it.
+- **a-reap-root-named-seat-tmp.** A reap root named `.seat-tmp`, or `seat-tmp` (Guardian's `~/rmbig/seat-tmp`, the
+  `SEAT_TMP_ROOT` of `testcentre_env.sh`), with seat dirs under it.
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -42,7 +43,7 @@ counts atime, and every walk of the tree (the hourly reap included) keeps atime 
 ## PROMISES (each one is owed a test of the same name)
 
 - **the-line-is-72-hours.** The seat idle line is 72 h unless `SCRATCH_REAP_SEAT_TMP_IDLE_HOURS` names another.
-- **a-seat-root-is-swept.** `seat_tmp_roots` lists each `<SEAT>` dir under a `.seat-tmp` root, and nothing under
+- **a-seat-root-is-swept.** `seat_tmp_roots` lists each `<SEAT>` dir under a `.seat-tmp` or `seat-tmp` root, and nothing under
   another root.
 - **an-idle-loose-entry-goes.** A loose dir or file in which nothing changed for the line is a `seat-tmp` row, and the
   apply run removes it.

@@ -70,6 +70,8 @@ folder, and it took 129 s of its 327 s there.
   exits leaves no tree.
 - **a-killed-wrong-check-tree-goes-at-the-next-run.** The tree of an importer killed by SIGKILL is removed by the next
   import.
+- **a-tree-whose-removal-was-cut-goes-at-the-next-run.** The marker is the last thing a clean-up removes. The rest of a
+  tree whose owner was killed in its own clean-up is removed by the next run of the tag.
 - **a-tree-whose-owner-lives-is-kept.** A tree whose owner process lives is kept by the next publish, and kept by the
   scratch reap's sweep three days later, untouched and with no file handle open in it. Seen red on the planted fault
   "every owner reads gone" and on "the sweep ignores the marker".
