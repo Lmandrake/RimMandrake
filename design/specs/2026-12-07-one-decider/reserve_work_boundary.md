@@ -56,7 +56,7 @@ adds no trial runner, art workflow or second account policy.
   account, reset and actual blocker. Repeated
   signals share one incident; recovery stops the signal and the normal incident
   standing reading closes it after `sustain_min` of `src/RimMandrake/rimflow/alarm_routes.json`.
-  A missing or stale reserve reading cannot clear an incident. A new window can ring again. A meter fall alone is
+  A missing or stale record of the reserve pass (`reserve_work.json`) or Burn Mode reading cannot clear an incident. A new window can ring again. A meter fall alone is
   never recorded as job progress. Missing readings do not assert recovery.
 - **preview_and_unmeasured_inputs_do_not_mutate.** Dry runs write no ledger, state
   or alarm. Missing, stale, off or past-reset Burn Mode starts no job. Unreadable
