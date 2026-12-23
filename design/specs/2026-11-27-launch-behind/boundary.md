@@ -1,6 +1,6 @@
-# BOUNDARY: a game that we launch opens behind his windows and takes no focus, Design Version 0.1.0
+# BOUNDARY: a game that we launch opens behind his windows and takes no focus, Design Version 0.1.1
 
-Code: `src/RimMandrake/Utils/launch_behind.py` (all of it); `src/RimMandrake/Utils/focus_probe.py` (`windows_check`, `judge_windows`); `src/RimMandrake/Utils/game_instance.py` (`fire_a`,
+Code: `src/RimMandrake/Utils/launch_behind.py` (all of it); `src/RimMandrake/Utils/focus_probe.py` (`windows_check`, `judge_windows`, `guards_check`, `judge_guards`); `src/RimMandrake/Utils/game_instance.py` (`fire_a`,
 `_fire_a`, `_launch_a`, `launch`, `_launch_named`, and `--front` in `main`); `src/RimMandrake/Utils/walk_stage.py` (`guard_off` and the READY line);
 `src/RimMandrake/rimflow/control.py` (`_guard_resume`, `_guard_pause`, and the guard lines of `switch`);
 `src/RimMandrake/rimflow/driver_lock.py` (`_owner_acquired`, `_owner_released`, `acquire`, and `release`); `src/RimMandrake/rimflow/game_lock.py`
@@ -59,9 +59,15 @@ promise on planted faults and fails unless each fault turns it red. The live beh
 - **a-guard-of-an-older-build.** A frozen tools snapshot of before 2026-12-22 starts a guard that a hold on any game turns
   off for every game. The two builds read each other's hold files and lines, and their scripts have different names.
 - **the-bridge-marker-of-one-seven.** The 1.7 bridge writes no `STARTUP_TIMING phase=bridge-start.total` line, so a guard
-  that no hold ends runs to its bound (`BOUND_S` 3600 s). Unfixed here.
+  that no hold ends runs until its own game ends or to its bound (`BOUND_S` 3600 s). Unfixed here: the guards undid steals of
+  1.7 games many minutes after the main menu (logs of 2026-12-03 to 2026-12-22), so an end at the menu would lose them.
+- **two-guards-that-disagree-on-a-hold.** Guards whose hold files name different games each lift the other's game window.
+  They then act once a second, not at each poll. Which of the two games is above the other is not promised.
+- **a-game-of-an-unknown-folder.** A guard counts a new game process whose folder is of no known game, or cannot be read, as
+  its own, and so ends later than its game, at the latest at its bound.
 - **a-windows-that-refuses-the-restore.** When Windows refuses the plain call, the Alt tap and the thread attach, the
-  game keeps the foreground; the guard's log line reads `"ok":false`.
+  game keeps the foreground; the guard's log line reads `"ok":false`. After half a second of refusals the guard tries once a
+  second.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -80,6 +86,15 @@ promise on planted faults and fails unless each fault turns it red. The live beh
 - **a-guard-that-cannot-start-never-stops-the-launch.** When the guard cannot start or gives no READY, the launch still
   runs, and the note says `COULD NOT START` or `no READY`.
 
+- **a-guard-ends-with-its-own-game.** A guard is handed the letter of the game that it was started for, and ends when that
+  game's new processes have ended, whatever other games run. It tells a process's game by its install folder. Danger: guards
+  that waited for each other's games were six for three games, and used 3 of Guardian's 18 threads (MEASURED 2026-12-22).
+- **a-guard-costs-almost-nothing.** A guard uses less than 0.05 of a processor core after its first 5 seconds. Its loop lists
+  the machine's processes every 2 s until its game is seen and every 10 s after, reads only the new part of the game's log,
+  waits without a spin, and never repeats a refused restore or a sink among game windows at each poll. Its end line carries
+  `life_ms`, `cpu_ms` and `first_5s_cpu_ms`.
+- **the-pauses-never-leave-a-game-in-front.** Only the sink of a game window that is above other game windows, and above no
+  other window of his, can wait. When his previous window has closed, his highest window on screen gets the foreground.
 - **a-hold-is-per-game-window.** While game A is held for him, a guard keeps every other game, and Steam's new windows,
   behind his windows. A's window is one of his windows: the guard never pushes it, never takes the foreground from it, and
   lifts it with his others above a new game, also when A opens after the guard started. With both games held, neither is
@@ -122,6 +137,8 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   flicker: a show of the new window and a reading with nothing above his windows, both within 50 ms.
 - The hold per window, with no game (`focus_probe.py windows`): five cases on two small test windows that push themselves
   forward (guard off, one held, the held one opened after the guard, both held, none held).
+- Each guard's end and cost, with no game (`focus_probe.py guards`): two guards, two stand-in games; each guard ends within
+  5 s of its own game while the other runs, and uses less than 0.05 of a core.
 - The game still draws: a bridge screenshot after the map load, taken while the game is behind, has content.
 
 Later lists beside this page: `polish.md`.

@@ -18,6 +18,10 @@ after one map load:
         case must read). It waits until he has given no input for --idle-s, because a case takes the foreground for a
         moment; about 40 s in all. For a day when every game is held.
 
+    python3 src/RimMandrake/Utils/focus_probe.py guards
+        no game: two guards, each for a stand-in game of its own, must each end with that game and cost less than
+        GUARD_CORE of a processor core; about 40 s, and nothing takes the foreground.
+
 Take the game first: game_lock.py run <game> --for "<what>" -- python3 .../focus_probe.py run --game <game>
 
 The verdict, the last line:
@@ -395,15 +399,9 @@ def judge_windows(rows, want):
     return ok, "%s over %d samples" % (json.dumps(got), len(last))
 
 
-def windows_check(idle_s, wait_s):
-    import subprocess
+def _test_windows(d, psrun):
+    """-> ({"a": exe, "b": exe} of the test window, each in the folder of its stand-in game, why it did not compile or "")."""
     lb = launch_behind
-    d = os.path.join(lb._storage(), "windows_check")
-    ps = lb._exe("powershell.exe")
-
-    def psrun(script):
-        return subprocess.run([ps, "-NoProfile", "-NonInteractive", "-Command", script], capture_output=True, text=True,
-                              timeout=120, stdin=subprocess.DEVNULL)
     exe = {}
     for g in ("a", "b"):
         os.makedirs(os.path.join(d, g), exist_ok=True)
@@ -416,7 +414,90 @@ def windows_check(idle_s, wait_s):
             r = psrun("Add-Type -TypeDefinition (Get-Content -Raw -LiteralPath '%s') -ReferencedAssemblies System.Windows.Forms,"
                       "System.Drawing -OutputType WindowsApplication -OutputAssembly '%s'" % (lb.win_path(src), lb.win_path(exe[g])))
             if not os.path.exists(exe[g]):
-                return {"verdict": "COULD NOT LOOK", "why": "the test window did not compile: %s" % (r.stderr or r.stdout)}
+                return {}, "the test window did not compile: %s" % (r.stderr or r.stdout)
+    return exe, ""
+
+
+def _psrun(script):
+    import subprocess
+    return subprocess.run([launch_behind._exe("powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script],
+                          capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
+
+
+# The bar of one guard's processor use (the Conductor's target, 2026-12-22). Danger: six guards used 3 of the 18 threads of
+# Guardian, more than its three games.
+GUARD_CORE = 0.05
+GUARD_START_MS = 5000        # the first 5 s, one core at most: the runtime compiles the loop there (1.2 s, MEASURED 2026-12-22)
+GUARD_LIVES = {"b": 10, "a": 25}     # seconds that each stand-in game runs: b ends first, while a still runs
+
+
+def judge_guards(ends, gone, lives=None):
+    """-> (verdict, lines). ends: {game: its guard's end record or None}; gone: {game: when its window's process ended, ms}."""
+    lines, bad, blind = [], 0, 0
+    for g in sorted(lives or GUARD_LIVES):
+        e = ends.get(g)
+        if not e or not gone.get(g) or e.get("life_ms", 0) <= 6000 or e.get("first_5s_cpu_ms", -1) < 0:
+            blind += 1
+            lines.append("COULD NOT LOOK guard of %s: end line %s, exit of its game %s" % (g, e, gone.get(g)))
+            continue
+        core = (e["cpu_ms"] - e["first_5s_cpu_ms"]) / (e["life_ms"] - 5000)
+        late = (e["t"] - gone[g]) / 1000.0
+        ok = e["why"] == "the game exited" and -0.5 <= late <= 5 and core < GUARD_CORE and e["first_5s_cpu_ms"] < GUARD_START_MS
+        bad += not ok
+        lines.append("%s guard of %s: ended (%s) %.1f s after its own game, %.4f of a core over %.0f s, after %d ms of processor in its first 5 s" % (
+            "PASS" if ok else "FAIL", g, e["why"], late, core, e["life_ms"] / 1000.0 - 5, e["first_5s_cpu_ms"]))
+    return ("RED" if bad else "COULD NOT LOOK" if blind else "GREEN"), lines
+
+
+def guards_check():
+    """Two guards, each for a stand-in game of its own (a small still window that takes no focus): each must end when its own
+    game ends, though the other still runs, and cost less than GUARD_CORE. About 40 s; no game, and no wait for his input."""
+    lb = launch_behind
+    d = os.path.join(lb._storage(), "windows_check")
+    exe, why = _test_windows(d, _psrun)
+    if why:
+        return {"verdict": "COULD NOT LOOK", "why": why}
+    gmap = "|".join("%s=%s" % (g, lb.win_path(os.path.dirname(exe[g]))) for g in exe)
+    base = {g: os.path.join(d, "%s_guard_%s" % (time.strftime("%Y%m%dT%H%M%S"), g)) for g in exe}
+    for g in exe:
+        lb._spawn_hidden(lb.ps_argv("guard", lb.win_path(base[g] + ".jsonl"), "", "none", 1, 60, 90, TEST_EXE + ",steam,steamwebhelper",
+                                    g, gmap, lb.win_path(base[g] + ".hold"), lb.win_path(base[g] + ".ready")))
+    end = time.time() + lb.READY_S
+    while time.time() < end and not all(os.path.exists(b + ".ready") for b in base.values()):
+        time.sleep(0.2)
+    for g in ("a", "b"):
+        _psrun(lb.test_window_script(lb.win_path(exe[g]), ["RmTest " + g, "still", str(GUARD_LIVES[g])]))
+    # each stand-in game's exit, read by one Windows process on the clock that the guards use
+    r = _psrun("$e=[datetime]'1970-01-01'; $p=@(Get-Process %s -EA SilentlyContinue); $f=@{}; "
+               "foreach ($x in $p) { $f[$x.Id]=$x.Path; [void]$x.Handle }; while ($p.Count) { foreach ($x in $p) { if ($x.HasExited) "
+               "{ 'EXIT|' + $f[$x.Id] + '|' + [long]($x.ExitTime.ToUniversalTime()-$e).TotalMilliseconds } }; "
+               "$p=@($p | Where-Object { -not $_.HasExited }); Start-Sleep -Milliseconds 100 }" % TEST_EXE)
+    gone = {}
+    for ln in (r.stdout or "").splitlines():
+        parts = ln.strip().split("|")
+        if len(parts) == 3 and parts[0] == "EXIT":
+            for g in exe:
+                if parts[1].lower() == lb.win_path(exe[g]).lower():
+                    gone[g] = int(parts[2])
+    ends = {}
+    for _ in range(80):
+        ends = {g: next((x for x in _read(base[g] + ".jsonl") if x.get("k") == "end"), None) for g in exe}
+        if all(ends.values()):
+            break
+        time.sleep(0.1)
+    v, lines = judge_guards(ends, gone)
+    print("\n".join(lines))
+    return {"verdict": v, "why": "; ".join(lines), "record": sorted(base.values())}
+
+
+def windows_check(idle_s, wait_s):
+    import subprocess
+    lb = launch_behind
+    d = os.path.join(lb._storage(), "windows_check")
+    ps, psrun = lb._exe("powershell.exe"), _psrun
+    exe, why = _test_windows(d, psrun)
+    if why:
+        return {"verdict": "COULD NOT LOOK", "why": why}
     idle_ps = ("Add-Type -TypeDefinition (Get-Content -Raw -LiteralPath '%s'); $e = (Get-Date).AddSeconds(%d); "
                "while ((Get-Date) -lt $e) { $i = [RmWin]::Idle(); if ($i -gt %d) { 'IDLE ' + $i; exit }; Start-Sleep 2 }"
                % (lb.win_path(os.path.join(lb._storage(), lb.scripts()[1][:-4] + ".cs")), wait_s, idle_s * 1000))
@@ -436,7 +517,7 @@ def windows_check(idle_s, wait_s):
                 start(g, how)
         if held:
             lb._write_hold(base + ".hold", set(held))
-        lb._spawn_hidden(lb.ps_argv("guard", lb.win_path(base + ".guard.jsonl"), "", "none", 1, 60, 8, TEST_EXE, gmap,
+        lb._spawn_hidden(lb.ps_argv("guard", lb.win_path(base + ".guard.jsonl"), "", "none", 1, 60, 8, TEST_EXE, "", gmap,
                                     lb.win_path(base + ".hold"), lb.win_path(base + ".ready")))
         lb._spawn_hidden(lb.ps_argv("probe", lb.win_path(base + ".probe.jsonl"), 8, PERIOD_MS, lb.win_path(base + ".stop"),
                                     TEST_EXE))
@@ -478,11 +559,14 @@ def main(argv=None):
     wi = sub.add_parser("windows")
     wi.add_argument("--idle-s", type=int, default=60)
     wi.add_argument("--wait-s", type=int, default=1800)
+    sub.add_parser("guards")
     a = ap.parse_args(argv)
     if a.cmd == "bridge-steps":
         print("STEPS " + json.dumps(bridge_steps(not a.no_map)))
         return 0
-    if a.cmd == "windows":
+    if a.cmd == "guards":
+        res = guards_check()
+    elif a.cmd == "windows":
         res = windows_check(a.idle_s, a.wait_s)
     elif a.cmd == "run":
         res = run(a.game, a.out or os.path.join(launch_behind._storage(), "probe"), not a.no_map)

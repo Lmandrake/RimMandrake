@@ -27,7 +27,8 @@ acts.
 THE GUARD is one hidden Windows process (started through WMI, no window) that starts BEFORE the launch. At its start it
 records the foreground window, every top-level window, and his windows (those on screen). Its hooks run on their own
 thread (EVENT_SYSTEM_FOREGROUND, EVENT_OBJECT_SHOW, EVENT_OBJECT_HIDE); its polling thread reads the foreground and the
-z-order every 10 ms. It acts on a NEW window (one that did not exist at its start) of a watched process
+z-order every 10 ms, and nothing that costs more than a fraction of a millisecond: a listing of the machine's processes (13 to
+36 ms on Guardian, MEASURED 2026-12-22) is made every 2 s until its game is seen and every 10 s after. It acts on a NEW window (one that did not exist at its start) of a watched process
 (RimWorldWin64, RimWorld, steam, steamwebhelper), and on a watched window of before the launch that comes forward with no input of
 his in the last second or in the 400 ms after a new watched window hid:
   - such a window in the foreground: the previous foreground window goes back in front (plain call, then an Alt tap,
@@ -44,7 +45,9 @@ taken behind, has content). Run in background (Prefs.xml runInBackground, game_i
 own setting) keeps the game advancing while it has no focus.
 
 The guard ends when: the game's Player.log has the bridge's start line (the main menu comes with it) and GRACE_S have
-passed; every new game process seen has exited; no new game process came in NO_GAME_S; or BOUND_S passed.
+passed; each new process of its own game has exited (told by the install folder; another game has a guard of its own); no new
+process of its game came in NO_GAME_S; or BOUND_S passed. Its end line carries life_ms, cpu_ms and the
+first_5s_cpu_ms part of it (-1: it lived under 5 s).
   - NO_GAME_S 1200: danger, a guard left running for a launch that never started a game. Steam's slowest measured start
     was 29 s (STEAM_SEEN_S 120 in game_instance.py); 1200 is 10 x that bound.
   - BOUND_S 3600: danger, a guard that keeps pushing a game that he wants in front, when the start line never comes (a
@@ -177,10 +180,17 @@ public static class RmWin {
   }
   // A window of a watched process, or one titled as the game: Windows' "Not Responding" ghost of a loading game is a
   // dwm window with the game's title (MEASURED 2026-11-27: it took the foreground 2.3 s after the game's own window).
-  // The game's processes: RimWorldWin64 (1.6) and RimWorld (1.7, Waylith).
-  public static List<Process> GameProcs() {
-    List<Process> all = new List<Process>();
-    foreach (string n in new string[] { "RimWorldWin64", "RimWorld" }) all.AddRange(Process.GetProcessesByName(n));
+  // The ids of the game processes: the watched names that are not Steam's. One listing of the machine's processes costs 13 to
+  // 27 ms of processor on Guardian (MEASURED 2026-12-22), so only the guard's start and ListOwn's gate make one.
+  static List<int> GameProcs() {
+    List<int> all = new List<int>();
+    foreach (Process p in Process.GetProcesses()) {
+      try {
+        foreach (string n in gwatch)
+          if (!n.StartsWith("steam", StringComparison.OrdinalIgnoreCase) && string.Equals(p.ProcessName, n, StringComparison.OrdinalIgnoreCase)) all.Add(p.Id);
+      } catch (InvalidOperationException) { }
+      p.Dispose();
+    }
     return all;
   }
   public static bool Watched(IntPtr h, string[] watch) {
@@ -228,6 +238,54 @@ public static class RmWin {
     foreach (KeyValuePair<string, string> g in gameDirs) if (path.StartsWith(g.Key, StringComparison.OrdinalIgnoreCase)) l = g.Value;
     lock (letters) letters[pid] = l;
     return l;
+  }
+  // ---- the processes of the guard's own game ----
+  // A guard lives as long as the game that it was started for, not as long as any game: each launch has a guard of its
+  // own, and guards that waited for each other's games were six for three games (MEASURED on Guardian 2026-12-22).
+  static string ownLetter = "";                                                 // "": every new game process is its own
+  static readonly Dictionary<int, IntPtr> ownProcs = new Dictionary<int, IntPtr>();      // id -> a handle that waits on its exit
+  static readonly Dictionary<uint, int> unread = new Dictionary<uint, int>();
+  [DllImport("kernel32.dll")] static extern uint WaitForSingleObject(IntPtr h, uint ms);
+  // A process in the folder of another known game is not its own. One whose path does not read three listings in a row, or
+  // whose folder is of no known game, cannot be told apart and counts as its own: the guard then lives longer, never shorter.
+  static bool OwnGame(uint pid) {
+    if (ownLetter.Length == 0) return true;
+    string path = ImagePath(pid);
+    if (path == null) { int n; unread.TryGetValue(pid, out n); unread[pid] = ++n; return n >= 3; }
+    foreach (KeyValuePair<string, string> g in gameDirs) if (path.StartsWith(g.Key, StringComparison.OrdinalIgnoreCase)) return g.Value == ownLetter;
+    return true;
+  }
+  static void ListOwn(HashSet<int> startPids) {
+    foreach (int id in GameProcs()) {
+      if (startPids.Contains(id) || ownProcs.ContainsKey(id)) continue;
+      if (!OwnGame((uint)id)) continue;
+      IntPtr p = OpenProcess(0x00100000, false, (uint)id);      // SYNCHRONIZE; the open handle also keeps the id from reuse
+      if (p != IntPtr.Zero) ownProcs[id] = p;                   // refused: it has just ended, or the next listing asks again
+    }
+  }
+  static bool OwnAlive() {
+    foreach (IntPtr p in ownProcs.Values) if (WaitForSingleObject(p, 0) == 0x102) return true;     // WAIT_TIMEOUT: it runs
+    return false;
+  }
+  // The start line in the game's log, looked for only in what the log gained since the last look (the log grows for as long
+  // as the game runs, and a 1.7 game never writes the line). A log that became shorter is read from its start.
+  static long markerAt = 0;
+  static bool MarkerIn(string path, string marker) {
+    using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) {
+      if (fs.Length < markerAt) markerAt = 0;
+      fs.Seek(markerAt, SeekOrigin.Begin);
+      byte[] buf = new byte[65536];
+      string tail = "";
+      int n;
+      while ((n = fs.Read(buf, 0, buf.Length)) > 0) {
+        string text = tail + Encoding.ASCII.GetString(buf, 0, n);
+        if (text.Contains(marker)) return true;
+        markerAt += n;
+        tail = text.Substring(Math.Max(0, text.Length - marker.Length));
+      }
+      markerAt = Math.Max(0, markerAt - marker.Length);         // a line that was half written is read again
+    }
+    return false;
   }
   public static string Win(IntPtr h) {
     uint p = Pid(h);
@@ -390,8 +448,14 @@ public static class RmWin {
   // loading game does not pump messages, and a synchronous SetWindowPos or AttachThreadInput on it blocked the guard
   // for 0.7 s (MEASURED 2026-11-27). So: an asynchronous move, then the plain call, then an Alt tap (which gives this
   // process the right to set the foreground), and the thread attach last.
+  // His highest window on screen that is no game or Steam window: the one to keep in front when the previous one has closed.
+  static IntPtr TopPlain() {
+    foreach (IntPtr h in ZOrder()) if (OnScreen(h) && !IsTopmost(h) && !IsHungAppWindow(h) && !Watched(h, gwatch)) return h;
+    return IntPtr.Zero;
+  }
   static string PutBack(IntPtr thief) {
-    if (prev == IntPtr.Zero || !IsWindow(prev)) return "no previous window";
+    if (prev == IntPtr.Zero || !IsWindow(prev)) prev = TopPlain();
+    if (prev == IntPtr.Zero) return "no previous window";
     // The foreground first; the z-order is ZCheck's, on the polling thread, so this never waits on a window's thread.
     if (!startWins.Contains(thief.ToInt64())) SetWindowPos(thief, new IntPtr(1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x4000);
     if (SetForegroundWindow(prev) && GetForegroundWindow() == prev) return "plain";
@@ -449,19 +513,46 @@ public static class RmWin {
   }
 
   // A new watched window above one of his windows goes down (Sink). The scan runs outside `gate`, so a hook never
-  // waits on it (a hook that waited on a 50 to 100 ms scan acted 90 ms late, MEASURED 2026-11-27). It reads only his
-  // windows' state (a dozen or so), so it is cheap enough to run every 10 ms.
+  // waits on it (a hook that waited on a 50 to 100 ms scan acted 90 ms late, MEASURED 2026-11-27). It reads only the state of
+  // his windows below a new game window, so it is cheap enough to run every 10 ms.
   static void ZCheck() {
     List<IntPtr> z = ZOrder();
-    int lowest = -1;
-    for (int i = 0; i < z.Count; i++) if (His(z[i]) && OnScreen(z[i])) lowest = i;
-    for (int i = 0; i < lowest; i++) {
-      if (IsNewWatched(z[i]) && IsWindowVisible(z[i])) { Sink(z[i], "poll"); return; }
+    // The highest new window of a game first: only what lies below it matters, and a game that is behind has almost nothing
+    // below it (reading all of his windows each pass was most of a guard's cost, MEASURED 2026-12-22).
+    int first = 0;
+    while (first < z.Count && !(IsWindowVisible(z[first]) && IsNewWatched(z[first]))) first++;
+    int lowest = -1, lowestPlain = -1;      // the lowest window of his; the lowest that is no game's
+    for (int i = first + 1; i < z.Count; i++) {
+      if (His(z[i]) && OnScreen(z[i])) lowest = i;
+      if (lowest == i && !GameWin(z[i])) lowestPlain = i;
+    }
+    for (int i = first; i < lowest; i++) {
+      if (IsNewWatched(z[i]) && IsWindowVisible(z[i]) && (i < lowestPlain || !SinkMayWait(z[i]))) { Sink(z[i], "poll"); return; }
     }
   }
+  static bool GameWin(IntPtr h) { return Watched(h, gwatch) && !Name(Pid(h)).StartsWith("steam", StringComparison.OrdinalIgnoreCase); }
+  // Two guards can each count the other's game window as his (one read a hold that the other did not): each then lifts it
+  // above its own game, without end (8765 sinks in 5 min, MEASURED on Archmagi 2026-12-22). So a game window that is above
+  // other game windows only, and above no other window of his, waits 1 s after its 20th sink in a row.
+  static readonly Dictionary<long, long[]> sinks = new Dictionary<long, long[]>();     // window -> last sink, sinks in a row, wait until
+  static bool SinkMayWait(IntPtr h) {
+    long now = Now(); long[] s;
+    if (!sinks.TryGetValue(h.ToInt64(), out s)) sinks[h.ToInt64()] = s = new long[3];
+    if (now < s[2]) return true;
+    s[1] = now - s[0] < 3000 ? s[1] + 1 : 1;
+    s[0] = now;
+    if (s[1] >= 20) s[2] = now + 1000;
+    return false;
+  }
 
+  // A restore that fails for half a second (a locked screen, no window of his to go back to) is tried once a second from
+  // then on. Danger: each try taps Alt and writes a log line, and at every 10 ms poll that made logs of 17 MB.
+  [DllImport("winmm.dll")] static extern uint timeBeginPeriod(uint ms);
+  [DllImport("winmm.dll")] static extern uint timeEndPeriod(uint ms);
+  static IntPtr failWin; static long failSince = 0, failUntil = 0;
   static void OnFg(IntPtr h, string how) {
-    if (h == IntPtr.Zero || h == prev) return;
+    if (h == IntPtr.Zero) return;
+    if (h == prev) { failWin = IntPtr.Zero; return; }
     // A game or Steam window that was open before the launch, brought forward in the 400 ms after a new watched
     // window hid, or with no input of his in the last second, is the launch's doing too: MEASURED 2026-11-27, when
     // Steam's "Launching..." closed, Windows handed the foreground to the other game (ArchSmall), and the guard then
@@ -469,27 +560,35 @@ public static class RmWin {
     // The window of a held game is never a thief.
     bool thief = !LeftAlone(h) && (IsNewWatched(h) || (Watched(h, gwatch) && (Now() < hideUntil || SinceInput() > 1000)));
     if (thief) {
-      long t = Now(); string route = PutBack(h); restores++;
+      long t = Now();
+      if (h == failWin && t < failUntil) return;
+      string route = PutBack(h); restores++;
+      bool ok = route != "failed" && route != "no previous window";
+      if (ok) failWin = IntPtr.Zero;
+      else { if (h != failWin) { failWin = h; failSince = t; } failUntil = t - failSince < 500 ? 0 : t + 1000; }
       G("restore", "\"how\":\"" + how + "\",\"thief\":" + Win(h) + ",\"prev\":" + Win(prev) + ",\"route\":\"" + route +
-        "\",\"ok\":" + (route == "failed" || route == "no previous window" ? "false" : "true") + ",\"ms\":" + (Now() - t));
+        "\",\"ok\":" + (ok ? "true" : "false") + ",\"ms\":" + (Now() - t));
     } else {
+      failWin = IntPtr.Zero;
       prev = h;                        // his own move to another window: that window is now the one to keep
       G("prev", "\"fg\":" + Win(h));
     }
   }
 
-  public static int Guard(string logPath, string playerLog, string marker, int graceS, int noGameS, int boundS, string watchCsv, string readyPath, string holdFile, string games) {
+  static double CpuMs() { return Process.GetCurrentProcess().TotalProcessorTime.TotalMilliseconds; }
+
+  public static int Guard(string logPath, string playerLog, string marker, int graceS, int noGameS, int boundS, string watchCsv, string readyPath, string holdFile, string games, string ownGame) {
     gwatch = watchCsv.Split(',');
     holdPath = holdFile ?? "";
+    ownLetter = ownGame ?? "";
     SetGames(games);
     glog = new StreamWriter(logPath, true, new UTF8Encoding(false)); glog.AutoFlush = true;
     prev = GetForegroundWindow();
     foreach (IntPtr h in ZOrder()) { startWins.Add(h.ToInt64()); if (OnScreen(h)) startOn.Add(h.ToInt64()); }
-    HashSet<int> startPids = new HashSet<int>();
-    foreach (Process p in GameProcs()) startPids.Add(p.Id);
+    HashSet<int> startPids = new HashSet<int>(GameProcs());
     DateTime startUtc = DateTime.UtcNow;
     CheckHold(true);                  // the hold file is made before the guard, so its first act already leaves a held game alone
-    G("ready", "\"prev\":" + Win(prev) + ",\"games\":\"" + Esc(games) + "\",\"windows\":" + startWins.Count + ",\"pid\":" + Process.GetCurrentProcess().Id);
+    G("ready", "\"prev\":" + Win(prev) + ",\"games\":\"" + Esc(games) + "\",\"own\":\"" + Esc(ownLetter) + "\",\"windows\":" + startWins.Count + ",\"pid\":" + Process.GetCurrentProcess().Id);
     // The hooks live on their own thread, which does nothing but run them, so an event is acted on the moment it
     // comes. On the polling thread the window scan held events back: the guard acted 88 to 118 ms after a new game
     // window showed (MEASURED 2026-11-27). Both threads take `gate` before they touch the shared state.
@@ -504,8 +603,8 @@ public static class RmWin {
     WinEventProc showCb = delegate(IntPtr hook, uint ev, IntPtr h, int obj, int child, uint thread, uint time) {
       try { if (obj == 0 && h != IntPtr.Zero && GetAncestor(h, 2) == h && IsNewWatched(h)) lock (gate) shownNew.Add(h.ToInt64()); } catch { }
     };
-    // When a new window of a watched process hides (Steam's "Launching..." closes), the foreground is read without a
-    // pause for 400 ms: MEASURED 2026-11-27, the game took the foreground at that moment with no foreground event, and
+    // When a new window of a watched process hides (Steam's "Launching..." closes), the foreground is read every
+    // millisecond for 400 ms: MEASURED 2026-11-27, the game took the foreground at that moment with no foreground event, and
     // a 10 ms poll still left a steal of 10 to 30 ms that a probe sample caught.
     WinEventProc hideCb = delegate(IntPtr hook, uint ev, IntPtr h, int obj, int child, uint thread, uint time) {
       try {
@@ -513,7 +612,9 @@ public static class RmWin {
         lock (gate) { if (!shownNew.Remove(h.ToInt64())) return; }     // only a window that the guard saw shown
         long until = Now() + 400;
         hideUntil = until;
-        while (Now() < until) { lock (gate) OnFg(GetForegroundWindow(), "hide"); Thread.Yield(); }
+        timeBeginPeriod(1);            // Sleep(1) is then about 1 ms, not 16; a spin used a whole core at each Steam notification
+        try { while (Now() < until) { lock (gate) OnFg(GetForegroundWindow(), "hide"); Thread.Sleep(1); } }
+        finally { timeEndPeriod(1); }
       } catch { }
     };
     Thread hookThread = new Thread(delegate() {
@@ -531,42 +632,40 @@ public static class RmWin {
     hookThread.Start();
     hooked.WaitOne(10000);
     File.WriteAllText(readyPath, "READY");
-    long t0 = Now(), doneAt = -1, lastLogCheck = 0, firstSeen = -1; HashSet<int> seen = new HashSet<int>(); string why = "bound";
+    double cpu0 = CpuMs(), startCpu = -1;      // the end line gives the first 5 s (the runtime compiles the loop) and the rest apart
+    long t0 = Now(), doneAt = -1, lastLogCheck = 0, firstSeen = -1, nextList = 0, nextHold = 0; string why = "bound";
+    // Each pass reads the foreground and the z-order (about 0.2 ms): a steal can come with no foreground event (MEASURED
+    // 2026-11-27: when Steam's "Launching..." window closed, the game took the foreground and no hook saw it; a 100 ms
+    // scan put it back after 55 to 160 ms). What costs more has a gate of its own.
     while (true) {
-      CheckHold(false);
+      long now = Now();
+      if (now >= nextHold) { CheckHold(false); nextHold = now + 60; }
       lock (gate) OnFg(GetForegroundWindow(), "poll");
       ZCheck();
-      long now = Now();
-      foreach (Process p in GameProcs()) if (!startPids.Contains(p.Id)) seen.Add(p.Id);
-      if (seen.Count > 0) {
-        bool any = false;
-        foreach (int id in seen) { try { if (!Process.GetProcessById(id).HasExited) any = true; } catch { } }
-        if (!any) { why = "the game exited"; break; }
+      if (now >= nextList) { ListOwn(startPids); nextList = now + (ownProcs.Count > 0 ? 10000 : 2000); }
+      if (ownProcs.Count > 0) {
+        if (!OwnAlive()) { ListOwn(startPids); if (OwnAlive()) continue; why = "the game exited"; break; }    // Steam can start a game twice
       } else if (now - t0 > noGameS * 1000L) { why = "no new game in " + noGameS + " s"; break; }
-      // The log is read whole, and only from 5 s after the new game appeared: by then Unity has moved the last
-      // session's log aside (Player-prev.log), so its old start line cannot end the guard early.
-      if (firstSeen < 0 && seen.Count > 0) firstSeen = now;
+      // The log is read only from 5 s after the new game appeared: by then Unity has moved the last session's log aside
+      // (Player-prev.log), so its old start line cannot end the guard early.
+      if (firstSeen < 0 && ownProcs.Count > 0) firstSeen = now;
       if (doneAt < 0 && firstSeen >= 0 && now - firstSeen > 5000 && now - lastLogCheck > 2000 && playerLog.Length > 0) {
         lastLogCheck = now;
         try {
-          if (File.Exists(playerLog) && File.GetLastWriteTimeUtc(playerLog) > startUtc) {
-            using (FileStream fs = new FileStream(playerLog, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) {
-              string text = new StreamReader(fs).ReadToEnd();
-              if (text.Contains(marker)) { doneAt = now; G("marker", "\"grace_s\":" + graceS); }
-            }
+          if (File.Exists(playerLog) && File.GetLastWriteTimeUtc(playerLog) > startUtc && MarkerIn(playerLog, marker)) {
+            doneAt = now; G("marker", "\"grace_s\":" + graceS);
           }
         } catch { }
       }
       if (doneAt >= 0 && now - doneAt > graceS * 1000L) { why = "main menu + " + graceS + " s"; break; }
       if (now - t0 > boundS * 1000L) { why = "bound " + boundS + " s"; break; }
-      // Between scans the foreground is read every 10 ms: a steal can come with no foreground event (MEASURED
-      // 2026-11-27: when Steam's "Launching..." window closed, the game took the foreground and no hook saw it; the
-      // 100 ms scan put it back after 55 to 160 ms).
-      for (int k = 0; k < 10; k++) { Thread.Sleep(10); if (k == 5) CheckHold(false); lock (gate) OnFg(GetForegroundWindow(), "poll"); ZCheck(); }
+      if (startCpu < 0 && now - t0 >= 5000) startCpu = CpuMs() - cpu0;
+      Thread.Sleep(10);
     }
     PostThreadMessage(hookTid, 0x0012, IntPtr.Zero, IntPtr.Zero);   // WM_QUIT: the hook thread unhooks and ends
     hookThread.Join(5000);
-    G("end", "\"why\":\"" + Esc(why) + "\",\"restores\":" + restores + ",\"pushes\":" + pushes);
+    G("end", "\"why\":\"" + Esc(why) + "\",\"restores\":" + restores + ",\"pushes\":" + pushes + ",\"life_ms\":" + (Now() - t0) +
+      ",\"cpu_ms\":" + (long)(CpuMs() - cpu0) + ",\"first_5s_cpu_ms\":" + (long)startCpu);
     GC.KeepAlive(cb); GC.KeepAlive(showCb); GC.KeepAlive(hideCb);
     glog.Close();
     return 0;
@@ -575,11 +674,11 @@ public static class RmWin {
 '''
 
 PS1 = r'''
-param([string]$Mode, [string]$A1, [string]$A2, [string]$A3, [string]$A4, [string]$A5, [string]$A6, [string]$A7, [string]$A8, [string]$A9, [string]$A10)
+param([string]$Mode, [string]$A1, [string]$A2, [string]$A3, [string]$A4, [string]$A5, [string]$A6, [string]$A7, [string]$A8, [string]$A9, [string]$A10, [string]$A11)
 $ErrorActionPreference = 'Stop'
 Add-Type -TypeDefinition (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '@CS@'))
 if ($Mode -eq 'probe') { [void][RmWin]::Probe($A1, [int]$A2, [int]$A3, $A4, $A5) }
-elseif ($Mode -eq 'guard') { [void][RmWin]::Guard($A1, $A2, $A3, [int]$A4, [int]$A5, [int]$A6, $A7, $A10, $A9, $A8) }
+elseif ($Mode -eq 'guard') { [void][RmWin]::Guard($A1, $A2, $A3, [int]$A4, [int]$A5, [int]$A6, $A7, $A11, $A10, $A9, $A8) }
 '''
 
 
@@ -792,8 +891,12 @@ def start_guard(player_log, sleep=time.sleep, clock=time.time, game=None, hold_s
             if unknown:
                 held_note += "; COULD NOT LOOK at the hold on %s: the guard is ON for it" % ", ".join(
                     _show(g) for g in unknown)
+        try:
+            own = _letter(game) if game else ""
+        except Exception:       # noqa: BLE001
+            own = ""            # not told apart: every new game counts as its own, and the guard lives longer, never shorter
         pid = _spawn_hidden(ps_argv("guard", win_path(log), win_path(player_log) if player_log else "", DONE_MARKER,
-                                    GRACE_S, NO_GAME_S, BOUND_S, ",".join(WATCH), _game_map(game), win_path(hold), win_path(ready)))
+                                    GRACE_S, NO_GAME_S, BOUND_S, ",".join(WATCH), own, _game_map(game), win_path(hold), win_path(ready)))
         if pid is None:
             return False, "guard: COULD NOT START (no pid from the hidden start)"
         t0 = clock()

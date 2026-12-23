@@ -35,6 +35,11 @@ RIMMANDRAKE_LAUNCH_GAME_BEHIND_HIS_WINDOWS_IT_STEALS_FOCUS. Offline, no Windows.
                        Sink never passes a WS_EX_TOPMOST window as hWndInsertAfter (which pinned CONDUCTOR topmost on
                        2026-12-06) and that launching under a hold starts no guard for a held game, starts paused when
                        any local game is held, and pauses every live guard, each with planted faults.
+  a_guard_ends_with_its_own_game, a_guard_costs_almost_nothing, the_pauses_never_leave_a_game_in_front,
+  the_guards_check_can_read_red:
+                       the guard is handed its own game and ends with it, lists no processes per tick, and pauses only
+                       among game windows, each with planted faults; and the verdict of the live check
+                       `focus_probe.py guards` on written records.
 Each check above is part of a promise test of the same name on design/specs/2026-11-27-launch-behind/boundary.md.
 Exit 0 all pass, 1 a check failed.
 """
@@ -443,7 +448,8 @@ def t_the_guard_watches_a_one_seven_game():
     cs = launch_behind.CS
     check("guard_watches_every_game_exe", all(n in launch_behind.WATCH for n in names), "WATCH %s, games %s" % (launch_behind.WATCH, names))
     check("guard_reads_every_game_process", 'GetProcessesByName("RimWorldWin64")' not in cs
-          and all('"%s"' % n in cs for n in names), "the guard's process reads name %s" % names)
+          and "GetProcesses()" in _cs_body(cs, "GameProcs") and "in gwatch" in _cs_body(cs, "GameProcs"),
+          "the guard's process reads take their names from WATCH")
 
 
 # ---- the hold: the guard is OFF while a game is held for him, and back at the release (owner, 2026-12-05) ------------
@@ -1159,9 +1165,9 @@ def t_a_launch_under_a_hold_spares_the_held_game():
             len(red[1]), red[0], "; ".join(b.split(":")[0] for b in red[1][:3])))
 
 
-def _world_b_launched(held, start_guard_name="start_guard", world=None):
+def _world_b_launched(held, start_guard_name="start_guard", world=None, game="a"):
     """start_guard for ArchBig (`a`) with the games of `held` held for him -> what the guard was handed: its arguments
-    (by the page's order: ... watch, games, hold, ready), the hold file at its start, and the note."""
+    (by the page's order: ... watch, own game, games, hold, ready), the hold file at its start, and the note."""
     L = launch_behind
     w = world or _World(n=0)
     seams = ("_storage", "win_path", "_exe", "_spawn_hidden", "pause", "_letter", "_local_games")
@@ -1177,13 +1183,13 @@ def _world_b_launched(held, start_guard_name="start_guard", world=None):
         L.pause = lambda g, **k: real_pause(g, **w.kw())
 
         def spawn(argv):
-            seen["games"] = argv[-3]
+            seen["games"], seen["own"] = argv[-3], argv[-4]
             seen["hold"] = L._read_hold(argv[-2])
             seen["script"] = argv[argv.index("-File") + 1]
             open(argv[-1], "w").close()
             return 4300
         L._spawn_hidden = spawn
-        ok, note = getattr(L, start_guard_name)("L", sleep=lambda s: None, clock=lambda: 0.0, game="a",
+        ok, note = getattr(L, start_guard_name)("L", sleep=lambda s: None, clock=lambda: 0.0, game=game,
                                                 hold_state=lambda g: "held" if g in held else "free")
         return dict(seen, ok=ok, note=note)
     finally:
@@ -1335,6 +1341,131 @@ def t_a_per_game_guard_answers_for_its_games():
     check("per_game_planted_red:_pg_subset_only", bool(red), "; ".join(red) or "the plant did not apply or went undetected")
 
 
+def _own_end_faults(cs):
+    """-> [why] where the C# guard could outlive its own game, or end while its own game runs."""
+    bad = []
+    guard, lst, own, alive = (_cs_body(cs, n) for n in ("Guard", "ListOwn", "OwnGame", "OwnAlive"))
+    if not re.search(r"if\s*\(ownProcs\.Count > 0\)[^\n]*\n?[^\n]*!OwnAlive\(\)", guard):
+        bad.append("Guard does not end on the exit of its own game's processes")
+    if "OwnGame(" not in lst:
+        bad.append("ListOwn counts the process of another game as one of its own, so the guard lives until that game ends too")
+    if "ImagePath(" not in own or "ownLetter" not in own:
+        bad.append("OwnGame does not tell a process's game by its install folder")
+    if "unread" not in own:
+        bad.append("OwnGame takes one failed read of a process's path as an answer")
+    if "WaitForSingleObject(" not in alive:
+        bad.append("OwnAlive does not ask the process itself")
+    return bad
+
+
+def t_a_guard_ends_with_its_own_game():
+    """A guard counted every game process that started after it as its own, so each launch of another game kept it alive:
+    six guards for three games on Guardian (MEASURED 2026-12-22 21:15 PST). It is handed the letter of the game that it
+    was started for, and ends when that game's processes have ended."""
+    for game, want in (("a", "a"), ("ArchSmall", "l"), (None, "")):
+        got = _world_b_launched(set(), game=game)
+        check("the_guard_is_handed_its_own_game:%s" % game, got["ok"] and got.get("own") == want, "own %r" % got.get("own"))
+    cs = launch_behind.CS
+    bad = _own_end_faults(cs)
+    check("a_guard_ends_with_its_own_game", not bad, "; ".join(bad) or "own processes by install folder, exit by handle")
+    for what, old, new in (
+            ("counts_every_game", "if (!OwnGame((uint)id)) continue;", ""),
+            ("never_ends", "if (!OwnAlive())", "if (false)"),
+            ("one_failed_read_is_an_answer", "unread.TryGetValue(pid, out n); unread[pid] = ++n; return n >= 3;", "return true;")):
+        planted = cs.replace(old, new, 1)
+        red = _own_end_faults(planted) if planted != cs else []
+        check("own_end_planted_red:" + what, bool(red), "; ".join(red) or "the plant did not apply or went undetected")
+
+
+def _cost_faults(cs):
+    """-> [why] where the C# guard could cost more than a sliver of a core."""
+    bad = []
+    guard = _cs_body(cs, "Guard")
+    loop = guard[guard.find("while (true)"):]
+    if "GetProcess" in loop or "GameProcs(" in loop:
+        bad.append("the loop lists every process of the machine (13 to 36 ms a listing, MEASURED on Guardian 2026-12-22)")
+    if "GetProcessById" in "".join(_cs_body(cs, n) for n in ("ListOwn", "OwnAlive")):
+        bad.append("a listing per game process seen (Process.GetProcessById: 36 ms each on Guardian)")
+    m = re.search(r"if \(now >= nextList\) \{ ListOwn\(startPids\); nextList = now \+ \(ownProcs\.Count > 0 \? (\d+) : (\d+)\)", loop)
+    if not m or int(m.group(1)) < 5000 or int(m.group(2)) < 1000:
+        bad.append("ListOwn has no gate of a second before its game is seen and 5 s after")
+    if loop.count("ListOwn(") != 2:
+        bad.append("ListOwn is called %d times in the loop, not at its gate and once at the end" % loop.count("ListOwn("))
+    if "ReadToEnd" in loop or "ReadToEnd" in _cs_body(cs, "MarkerIn") or ".Seek(" not in _cs_body(cs, "MarkerIn"):
+        bad.append("the game's log is read whole at each look, and it grows")
+    if "Thread.Yield" in guard or "timeBeginPeriod(1)" not in guard or "timeEndPeriod(1)" not in guard:
+        bad.append("the 400 ms after a hidden window spin a whole core, and each Steam notification is such a window")
+    if "failUntil" not in _cs_body(cs, "OnFg"):
+        bad.append("a restore that Windows refuses is tried and logged at every 10 ms poll (17 MB of log, MEASURED)")
+    if "SinkMayWait(" not in _cs_body(cs, "ZCheck"):
+        bad.append("two guards that each lift the other's game sink without end (8765 sinks in 5 min, MEASURED)")
+    return bad
+
+
+def t_a_guard_costs_almost_nothing():
+    """A guard used 0.3 to 0.66 of a core on Guardian (MEASURED 2026-12-22): two listings of every process per tick, one
+    more for each game process it had seen. The live reading is `focus_probe.py guards`, and each guard's end line."""
+    cs = launch_behind.CS
+    bad = _cost_faults(cs)
+    check("a_guard_costs_almost_nothing", not bad, "; ".join(bad) or "no listing per tick, no whole log, no endless act")
+    check("the_end_line_carries_the_cost", '\\"cpu_ms\\":' in _cs_body(cs, "Guard"), "cpu_ms on the end line")
+    for what, old, new in (
+            ("listing_every_tick", "if (now >= nextList) {", "{"),
+            ("listing_ten_times_a_second", "(ownProcs.Count > 0 ? 10000 : 2000)", "(ownProcs.Count > 0 ? 100 : 100)"),
+            ("process_by_id", "if (!OwnAlive())", "Process.GetProcessById(1); if (!OwnAlive())"),
+            ("log_read_whole", "fs.Seek(markerAt, SeekOrigin.Begin);", "new StreamReader(fs).ReadToEnd();"),
+            ("restore_without_pause", "failUntil", "neverRead"),
+            ("hide_spins", "Thread.Sleep(1);", "Thread.Yield();"),
+            ("sink_fight", "SinkMayWait(z[i])", "false")):
+        planted = cs.replace(old, new) if what == "restore_without_pause" else cs.replace(old, new, 1)
+        red = _cost_faults(planted) if planted != cs else []
+        check("cost_planted_red:" + what, bool(red), "; ".join(red) or "the plant did not apply or went undetected")
+
+
+def t_the_guards_check_can_read_red():
+    """judge_guards, the verdict of the live check `focus_probe.py guards`, on records written here."""
+    import focus_probe as P
+    good = {"a": {"t": 25500, "why": "the game exited", "cpu_ms": 1500, "first_5s_cpu_ms": 1200, "life_ms": 25000},
+            "b": {"t": 10500, "why": "the game exited", "cpu_ms": 1300, "first_5s_cpu_ms": 1200, "life_ms": 10000}}
+    gone = {"a": 25000, "b": 10000}
+    for name, ends, want in (
+            ("both_end_and_cost_little", good, "GREEN"),
+            ("b_lives_on_with_a", dict(good, b=dict(good["b"], t=25500)), "RED"),
+            ("ends_before_its_game", dict(good, a=dict(good["a"], t=10500)), "RED"),
+            ("ends_at_its_bound", dict(good, b=dict(good["b"], why="bound 3600 s")), "RED"),
+            ("half_a_core", dict(good, a=dict(good["a"], cpu_ms=12500)), "RED"),
+            ("lived_too_short_to_read", dict(good, b=dict(good["b"], first_5s_cpu_ms=-1)), "COULD NOT LOOK"),
+            ("no_end_line", dict(good, a=None), "COULD NOT LOOK")):
+        v, lines = P.judge_guards(ends, gone)
+        check("guards_check_reads:" + name, v == want, "%s, wanted %s" % (v, want))
+
+
+def _calm_faults(cs):
+    """-> [why] where the pauses could leave a game in front of one of his own windows."""
+    bad = []
+    z = _cs_body(cs, "ZCheck")
+    if not re.search(r"i < lowestPlain \|\| !SinkMayWait\(z\[i\]\)", z) or "!GameWin(z[i])) lowestPlain = i" not in z:
+        bad.append("a game above a window of his that is no game can wait for its sink")
+    put = _cs_body(cs, "PutBack")
+    if "TopPlain()" not in put:
+        bad.append("with no previous window the game keeps the foreground, though another window of his is on screen")
+    return bad
+
+
+def t_the_pauses_never_leave_a_game_in_front():
+    """The pause between two sinks is only for a game window that sits above other game windows and above no other window
+    of his; and when his previous window has closed, his highest window on screen takes the foreground back."""
+    cs = launch_behind.CS
+    bad = _calm_faults(cs)
+    check("the_pauses_never_leave_a_game_in_front", not bad, "; ".join(bad) or "a pause only among game windows")
+    for what, old, new in (
+            ("every_sink_can_wait", "i < lowestPlain || !SinkMayWait(z[i])", "!SinkMayWait(z[i])"),
+            ("no_next_window", "prev = TopPlain();", "")):
+        planted = cs.replace(old, new, 1)
+        red = _calm_faults(planted) if planted != cs else []
+        check("pauses_planted_red:" + what, bool(red), "; ".join(red) or "the plant did not apply or went undetected")
+
+
 def t_builds_never_share_a_script():
     """The guard's scripts lie in one folder that every clone and every frozen snapshot writes. Two builds with one file
     name overwrite each other between the write and the start, and a guard then runs the other build's code."""
@@ -1464,6 +1595,10 @@ def main():
     t_the_window_check_can_read_red()
     t_a_hold_is_per_game_window()
     t_a_per_game_guard_answers_for_its_games()
+    t_a_guard_ends_with_its_own_game()
+    t_a_guard_costs_almost_nothing()
+    t_the_guards_check_can_read_red()
+    t_the_pauses_never_leave_a_game_in_front()
     t_builds_never_share_a_script()
     t_the_guard_watches_a_one_seven_game()
     t_every_start_goes_through_guarded()
