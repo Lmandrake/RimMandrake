@@ -47,6 +47,17 @@ this content is load-bearing canon, not garnish]. Do not weld this to the
 Abyss — the crags read as chemistry that was always here; two alien
 facts are richer than one explained one.
 
+### The red slime [owner 2026-12-22]
+
+The red slime of the Contagion is a living remnant of the weapon. It is **not acidic**. It is violently biologically
+active: it infests a person at the genetic level, mutates them, and converts them steadily into part of the weapon. The
+conversion is random. The slime has drifted over the years, so it is far too active, mutates too fast, and cannot be
+controlled: it no longer works as a weapon of war.
+
+Bright sunlight cleanses the slime when the exposure lasts for a significant time. So the slime exists only in sealed
+containers, or under the perpetual stormclouds of the Contagion's tall mountain sites. The register guard below applies:
+player-facing text shows what the slime does and never states that it is a weapon.
+
 ## The Doctrine of the Unwritten [owner 2026-09-04]
 
 The Assailant did not defeat armies; it defeated *records* — it was built to
