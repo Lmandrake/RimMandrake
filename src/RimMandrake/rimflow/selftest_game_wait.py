@@ -744,11 +744,27 @@ def t_a_waiter_that_can_claim_nothing_gives_the_front_of_the_line_up():
     w2 = sleeper()
     p2 = spawn(as_job(bx, "SOLO: Two review"), w2, "wait", "b", "--for", "next", "--poll", "3")
     until(lambda: len(tickets(bx.b)) == 2)
+    until(lambda: select.select([p1.stderr], [], [], 0)[0])      # p1 completed its first pass (HELD)
+    with open(bx.b, encoding="utf-8") as f:
+        good_lock = f.read()
     with open(bx.b, "w", encoding="utf-8") as f:
         f.write("not a lock")
+    time.sleep(0.5)                                              # transient COULD NOT LOOK (< RM_BLIND_END_S)
+    check(p1.poll() is None, "a single transient COULD NOT LOOK pass never ends the wait before RM_BLIND_END_S", p1.poll())
+    tmp_lock = bx.b + ".restore"
+    with open(tmp_lock, "w", encoding="utf-8") as f:
+        f.write(good_lock)
+    os.replace(tmp_lock, bx.b)
+    time.sleep(0.7)                                              # past RM_BLIND_END_S since the transient glitch; lock is HELD again
+    check(p1.poll() is None, "a recovered lock resets the blind timer and keeps the wait alive", p1.poll())
+    with open(bx.b, "w", encoding="utf-8") as f:
+        f.write("not a lock")
+    t0 = time.time()
     rc, out, err = finish(p1, 15)
-    check(rc == 2 and "COULD NOT LOOK" in out and "NOT YOURS" in last_line(out), "a waiter whose games all read could not look, "
-          "pass after pass, ends with the cause", (rc, out, err))
+    elapsed = time.time() - t0
+    check(rc == 2 and "COULD NOT LOOK" in out and "NOT YOURS" in last_line(out) and elapsed >= 0.9,
+          "a waiter whose games all read could not look, pass after pass for RM_BLIND_END_S, ends with the cause",
+          (rc, elapsed, out, err))
     check(len(tickets(bx.b, ".kept")) == 1, "its place is kept for the arm that repairs the cause", tickets(bx.b, ".kept"))
     kill(p2)
     kill(holder)
@@ -765,9 +781,12 @@ def t_a_waiter_that_can_claim_nothing_gives_the_front_of_the_line_up():
     until(lambda: len(tickets(bx2.b)) == 3)
     until(lambda: select.select([p_old.stderr], [], [], 0)[0])   # p_old completed its first pass (QUEUED behind p0)
     stop(p0)                                    # p_old reaches the front of the queue and hits OLD COMPANION
+    t0 = time.time()
     rc, out, err = finish(p_old, 15)
-    check(rc == 4 and "OLD COMPANION" in out and "NOT YOURS" in last_line(out),
-          "a waiter whose games all read OLD COMPANION, pass after pass, ends with exit 4 and the cause", (rc, out, err))
+    elapsed_old = time.time() - t0
+    check(rc == 4 and "OLD COMPANION" in out and "NOT YOURS" in last_line(out) and elapsed_old >= 0.85,
+          "a waiter whose games all read OLD COMPANION, pass after pass for RM_BLIND_END_S, ends with exit 4 and the cause",
+          (rc, elapsed_old, out, err))
     kept_jobs = []
     for n in tickets(bx2.b, ".kept"):
         with open(os.path.join(bx2.b + ".queue", n), encoding="utf-8") as f:
