@@ -52,6 +52,12 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
   prompt of every fresh window runs) shows the five newest records after his words and before the owed counts, each
   cut at `WAKE_RECORD_N` with the command that prints it whole, and the command of the whole wake screen, inside
   `WAKE_BYTES`. The full wake prints the same block. No record reads `none (looked)`.
+- **solo-reads-the-runs-needs.** The solo lines name, from the run folders alone, the next-step program's line, the
+  runs that write now, the DONE and STOP of the last day, the walk requests and the questions for him. No runs folder
+  reads `COULD NOT LOOK`.
+- **solo-unreadable-entry-never-hides-the-other-runs.** The time of a run folder's entry is the entry's own time, so a
+  link with no target reads like any entry. A run folder that cannot be read has its own `run <name>: COULD NOT LOOK`
+  line after the other solo lines, and every other run is still shown.
 - **door-words-are-whole.** His unread door words are shown byte for byte, never cut. None unread says so. A door that
   cannot be read says `COULD NOT LOOK`.
 

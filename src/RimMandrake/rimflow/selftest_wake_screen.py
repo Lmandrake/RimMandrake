@@ -300,8 +300,63 @@ def t_solo_reads_the_runs_needs():
     check("solo" in WS.readers(), "solo: the wake screen reads it")
 
 
+def t_solo_unreadable_entry_never_hides_the_other_runs():
+    """On 2026-12-23 one link with no target (`scratch`) in one run folder made the wake print only COULD NOT LOOK and
+    hid every HanSolo run."""
+    import time as _t
+    root = tempfile.mkdtemp(prefix="wake-solo-dead-")
+    runs = os.path.join(root, "runs")
+    now = _t.time()
+
+    def run(name, files):
+        d = os.path.join(runs, name)
+        os.makedirs(os.path.join(d, "outbox"))
+        for f in ("LABEL",) + files:
+            with open(os.path.join(d, f), "w") as fh:
+                fh.write("x")
+        return d
+
+    def dead_link(path, age=0):
+        os.symlink(os.path.join(root, "not-on-this-machine"), path)
+        os.utime(path, (now - age, now - age), follow_symlinks=False)
+
+    def solo():
+        try:
+            return WS.screen({"solo": lambda: WS._solo(root, now)}, unread=lambda: ([], 0), deadline_s=10)
+        except Exception as e:  # noqa: BLE001
+            return "raised %r" % e
+    dead_link(os.path.join(run("Linked-1", ("PROGRESS.md",)), "scratch"))
+    run("Done-1", ("DONE", "outbox/walk_request.md"))
+    run("Stopped-1", ("STOP", "outbox/questions.md"))
+    out = solo()
+    check("running 1: Linked-1" in out and "COULD NOT LOOK" not in out,
+          "solo dead link: a run that holds a link with no target is read like any run (%r)" % out)
+    old = run("Old-1", ())
+    dead_link(os.path.join(old, "scratch"), age=7200)
+    for p in ("LABEL", "outbox", "."):
+        os.utime(os.path.join(old, p), (now - 7200, now - 7200))
+    check("Old-1" not in solo(), "solo dead link: the time read is the link's own, so an old link does not read running")
+
+    dead_link(os.path.join(run("BadOut-1", ()), "outbox", "questions.md"))   # its size cannot be read
+    dead_link(os.path.join(runs, "Gone-1"))                                  # the run folder itself
+    locked = run("Locked-1", ())
+    os.chmod(locked, 0)
+    try:
+        out = solo()
+        named = ["BadOut-1", "Gone-1"] + (["Locked-1"] if os.geteuid() else [])
+        for name in named:
+            check(any("%s: COULD NOT LOOK (" % name in x for x in out.splitlines()),
+                  "solo unreadable: %s has its own COULD NOT LOOK line (%r)" % (name, out))
+    finally:
+        os.chmod(locked, 0o755)
+    check(all(x in out for x in ("running ", "Done-1", "walk requests waiting", "questions for him (outbox) 1: Stopped-1",
+                                 "STOP set in the last day 1: Stopped-1")) and "more line(s)" not in out,
+          "solo unreadable: every other run is still printed, inside the screen's share (%r)" % out)
+
+
 def main():
-    for fn in (t_solo_reads_the_runs_needs,t_compact_wake_carries_the_newest_records,
+    for fn in (t_solo_unreadable_entry_never_hides_the_other_runs,
+               t_solo_reads_the_runs_needs,t_compact_wake_carries_the_newest_records,
                t_record_takes_the_clock_time,
                t_record_refuses_without_decision_or_reason,
                t_long_field_is_kept_whole_and_cut_where_shown,

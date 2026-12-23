@@ -24,6 +24,7 @@ does not copy them. It only prints. Page: design/specs/2026-12-04-conductor-revi
 import json
 import os
 import re
+import stat
 import sys
 import time
 
@@ -41,7 +42,7 @@ CAPS = (("records", 6, "conductor_record.py list -n 50"),
         ("runs", 6, "detached_helper.py status"),
         ("locks", 3, "game_lock.py query all"),
         ("accounts", 4, "account_usage.py now"),
-        ("solo", 6, "~/hansolo/harness/fleet.py --text"),
+        ("solo", 9, "~/hansolo/harness/fleet.py --text"),
         ("pipe", 1, "./pipe show"),
         ("answer", 1, "answer_first.py report --date <day>"))
 SCREEN_LINES = 1 + sum(n for _, n, _ in CAPS)
@@ -107,43 +108,59 @@ def _next_step(root, now):
 
 
 def _solo(root=None, now=None):
-    """-> the HanSolo runs' needs in at most six lines, from the clone's own files (no ssh, no model): the line of the
+    """-> the HanSolo runs' needs, from the clone's own files (no ssh, no model): the line of the
     next-step program (_next_step), the runs writing now, the DONE and STOP of the last day, the walk requests not yet answered (outbox/walk_request*.md;
     walk.py end moves an answered one to outbox/answered/), and the runs with questions for him (outbox/questions.md,
-    outbox/FOR_HIM.md). Run files: ~/hansolo/harness/RUN_FILES.md."""
+    outbox/FOR_HIM.md). A run folder that cannot be read gets its own COULD NOT LOOK line, after the others.
+    Run files: ~/hansolo/harness/RUN_FILES.md."""
     root = root or os.environ.get("HANSOLO_ROOT") or os.path.expanduser("~/hansolo")
     runs = os.path.join(root, "runs")
     if not os.path.isdir(runs):
         raise RuntimeError("no HanSolo runs folder at %s" % runs)
     now = time.time() if now is None else now
     rows = {"running": [], "done": [], "stop": [], "walk": [], "questions": []}
+    unread = []
+    short = lambda n: re.sub(r"-\d{8}T\d{6}Z$", "", n)            # noqa: E731 - the stamp is in the folder name
     for name in sorted(os.listdir(runs)):
-        d = os.path.join(runs, name)
-        if not os.path.isfile(os.path.join(d, "LABEL")):
-            continue
-        last = max((e.stat().st_mtime for e in os.scandir(d)), default=0)
-        out = os.path.join(d, "outbox")
-        done, stop = os.path.join(d, "DONE"), os.path.join(d, "STOP")
-        if os.path.exists(done):
-            if now - os.path.getmtime(done) < SOLO_RECENT_S:
-                rows["done"].append(name)
-        elif os.path.exists(stop):
-            if now - os.path.getmtime(stop) < SOLO_RECENT_S:
-                rows["stop"].append(name)
-        elif now - last < SOLO_LIVE_S:
-            rows["running"].append(name)
-        if os.path.isdir(out):
-            names = os.listdir(out)
-            if any(n.startswith("walk_request") and n.endswith(".md") for n in names):
-                rows["walk"].append(name)
-            if any(n in ("questions.md", "FOR_HIM.md") and os.path.getsize(os.path.join(out, n)) > 0 for n in names):
-                rows["questions"].append(name)
+        try:
+            _solo_run(os.path.join(runs, name), name, now, rows)
+        except OSError as e:
+            what = os.path.relpath(e.filename, runs) if e.filename else name
+            unread.append("run %s: COULD NOT LOOK (%s: %s)" % (short(name), type(e).__name__, what))
     said = (("running", "running"), ("done", "DONE in the last day (next: review, fix pass or walk)"),
             ("walk", "walk requests waiting (WALKS_READY.md)"), ("questions", "questions for him (outbox)"),
             ("stop", "STOP set in the last day"))
-    short = lambda n: re.sub(r"-\d{8}T\d{6}Z$", "", n)            # noqa: E731 - the stamp is in the folder name
     return "\n".join([_next_step(root, now)] + ["%s %d: %s" % (label, len(rows[k]), ", ".join(map(short, rows[k])))
-                                               for k, label in said if rows[k]])
+                                               for k, label in said if rows[k]] + unread)
+
+
+def _solo_run(d, name, now, rows):
+    """Add the run folder `d` to the rows it belongs to. Raises OSError when the folder cannot be read."""
+    try:
+        if not stat.S_ISREG(os.stat(os.path.join(d, "LABEL")).st_mode):
+            return
+    except (FileNotFoundError, NotADirectoryError):
+        if os.path.islink(d) and not os.path.exists(d):
+            raise                                       # the run folder is a link whose target is not here
+        return                                          # not a run
+    # the link's own time: a link in a synced run folder can point to a target that is not on this machine
+    last = max((e.stat(follow_symlinks=False).st_mtime for e in os.scandir(d)), default=0)
+    out = os.path.join(d, "outbox")
+    done, stop = os.path.join(d, "DONE"), os.path.join(d, "STOP")
+    if os.path.exists(done):
+        if now - os.path.getmtime(done) < SOLO_RECENT_S:
+            rows["done"].append(name)
+    elif os.path.exists(stop):
+        if now - os.path.getmtime(stop) < SOLO_RECENT_S:
+            rows["stop"].append(name)
+    elif now - last < SOLO_LIVE_S:
+        rows["running"].append(name)
+    if os.path.isdir(out):
+        names = os.listdir(out)
+        if any(n.startswith("walk_request") and n.endswith(".md") for n in names):
+            rows["walk"].append(name)
+        if any(n in ("questions.md", "FOR_HIM.md") and os.path.getsize(os.path.join(out, n)) > 0 for n in names):
+            rows["questions"].append(name)
 
 
 def _answer():
