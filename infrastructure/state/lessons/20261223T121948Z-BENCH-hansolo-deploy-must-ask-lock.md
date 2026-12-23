@@ -1,0 +1,3 @@
+A HanSolo run's own deploy or restore script that takes GAME from a default or from a remembered file (tools/.game, tools/game_name) and never asks the lock overwrites the Mods/ and ModsConfig.xml of a game that another run holds: at 4:02 AM PST 2026-12-23 MovingDunesReview026 did it to ArchBig under PyrelandsReview023. Measured 12:17Z the same day: 12 of 14 live Guardian runs had a deploy script with no lock check. Before the first write, the script must query the lock and refuse unless it reads HELD by its own label (the NOT OURS lines of HanSolo harness/run_tools/deploy.sh); a new review gets the note from steward_scripts/deploy_checks_the_lock.md.
+item: NONE
+home: src/RimMandrake/rimflow/roles/conductor_cards/hansolo_steward.md
