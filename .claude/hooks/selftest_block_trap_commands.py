@@ -17,6 +17,7 @@ ROUTES = {
     "wslenv-missing": "WSLENV=$WSLENV:VAR",
     "tail-mnt": "stat -c %s",
     "hansolo-full-clone": "git clone --sparse",
+    "find-disk-root": "-xdev",
 }
 
 RED = [
@@ -38,6 +39,9 @@ RED = [
     ("hansolo-full-clone", "git clone -q --reference ~/hansolo git@github.com:Lmandrake/HanSolo.git HanSolo_digest"),
     ("hansolo-full-clone", "cd /x && git clone ~/hansolo mine 2>&1 | tail -3"),
     ("hansolo-full-clone", "git -C /x clone -b main https://github.com/Lmandrake/HanSolo mine"),
+    ("find-disk-root", "find / -name TerrainGrid.cs -not -path '/proc/*' 2>/dev/null"),
+    ("find-disk-root", "cd /x && timeout 600 find / -type f \\( -name A.cs -o -name B.cs \\) -not -path '/proc/*'"),
+    ("find-disk-root", "find -L // -type d -path '*Data/Core/Defs' | head -3"),
 ]
 GREEN = [
     "pgrep -A -f my_probe.py",
@@ -63,6 +67,12 @@ GREEN = [
     "git clone --reference ~/hansolo git@github.com:Lmandrake/Other.git mine",
     "git -C ~/hansolo log --oneline | grep clone",
     "echo 'git clone git@github.com:Lmandrake/HanSolo.git x'",
+    "find / -xdev -name provision.py",
+    "find / -maxdepth 2 -type d -name Defs",
+    "find / \\( -name a -o -name b \\) -xdev",
+    "find /home/mandrake /mnt/d/ClaudeWork -maxdepth 3 -name x",
+    "find . -name '*.py' -path '*/x/*'",
+    "echo 'find / -name x'; grep -rn 'find /' notes.md",
 ]
 
 

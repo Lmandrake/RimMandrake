@@ -36,6 +36,7 @@ imports it.
 | `wslenv-missing`: a variable set for a Windows `.exe` but not named in WSLENV is silently ignored | 6 (tool_traps.md; 5 lessons) | hook |
 | `tail-mnt`: `tail -f/-F` or `inotifywait` on `/mnt/` never sees a Windows process's appends | 3 (tool_traps.md; 2 lessons) | hook |
 | `hansolo-full-clone`: a full checkout of the HanSolo repo is about 11 GB (10.6 GB tracked under `runs/`) | 7 clones on 2026-12-22, root under its alarm line | hook |
+| `find-disk-root`: `find /` with no `-xdev` and no `-maxdepth` walks every drive and starves the machine | 5 searches of 11 to 73 min on stevedesktop, 2026-12-23, load 44 to 90 | hook |
 | `mktime-timezone`: `time.mktime(...) - time.timezone` is an hour off under DST | 2 (tool_traps.md; a live instance) | lint |
 | `twice-defined`: a module defines one top-level name twice; the second silently wins | 2 lessons | lint |
 | `case-twin-paths`: two tracked paths differ only by case; NTFS folds them in the build stage | 2 (tool_traps.md; 1 lesson) | lint |

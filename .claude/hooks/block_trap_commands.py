@@ -16,6 +16,8 @@ Refuses (exit 2, reason on stderr):
   hansolo-full-clone
                   `git clone` of the HanSolo repo with a full checkout. It tracks 10.6 GB under runs/, so each clone is
                   about 11 GB on the root disk (seven clones on 2026-12-22 took root free under its alarm line).
+  find-disk-root  `find /` with no -xdev and no -maxdepth: it walks every drive, /mnt ones too. On 2026-12-23 five such
+                  searches ran 11 to 73 minutes on stevedesktop at load 44 to 90, and the account probe there starved.
 
 Only invocations are read: a mention (grep, echo, a path, a quoted note) passes. A command carrying a
 `# trap-ok: <why>` comment passes whole. A crash or unreadable input lets the command through (fails open).
@@ -43,6 +45,8 @@ ROUTE = {
     "hansolo-full-clone": "clone without runs/: git clone --sparse <same arguments>, then git -C <dir> sparse-checkout "
                           "set .claude agents concepts console design field_guide harness recall (one run too: "
                           "sparse-checkout add runs/<name>)",
+    "find-disk-root": "name the folder the file can be in (find ~/rm /mnt/d/<folder> ...), or bound it: -xdev (stays "
+                      "off /mnt drives) or -maxdepth N",
 }
 # `git clone` options whose value is the next word, so that value is never read as the repo to clone.
 CLONE_VALUE = {"--reference", "--reference-if-able", "-b", "--branch", "--depth", "-o", "--origin", "-c", "--config",
@@ -148,6 +152,27 @@ def hansolo_full_clone(command):
     return False
 
 
+def find_disk_root(command):
+    command = trap_lint.strip_heredocs(command).replace("\\\n", " ").replace("\\(", " ").replace("\\)", " ")
+    for seg in trap_lint.SEG_SPLIT.split(command):
+        try:
+            words = trap_lint.head_words(shlex.split(seg, comments=True))
+        except ValueError:
+            continue
+        if not words or os.path.basename(words[0]) not in ("find", "bfs"):
+            continue
+        starts = []
+        for word in words[1:]:
+            if word in ("-H", "-L", "-P") and not starts:
+                continue
+            if word.startswith(("-", "!")):
+                break
+            starts.append(word)
+        if any(s and not s.strip("/") for s in starts) and not {"-xdev", "-mount", "-maxdepth"} & set(words):
+            return True
+    return False
+
+
 def problems(command):
     if not command or OK_MARK in command:
         return []
@@ -159,6 +184,8 @@ def problems(command):
         out.append("tail-mnt")
     if hansolo_full_clone(command):
         out.append("hansolo-full-clone")
+    if find_disk_root(command):
+        out.append("find-disk-root")
     return [(r, ", ".join(miss) if r == "wslenv-missing" else "") for r in out]
 
 
