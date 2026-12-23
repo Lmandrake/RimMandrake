@@ -203,7 +203,15 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
         if account == CLAUDE_POOL:
             pool_model = bridge_claude_model()
         eligible = [e for e in cfg['entries'] if prov in e['providers'] and e['sources']]
-        block = normal_blocker(snap, account, route)
+        # A Temporary Stop on Codex sends every reserve job elsewhere: no act of Operations ends that wait, so it is no
+        # stall. The incident clock starts again when the stop ends.
+        held = WR.codex_stop_for(offer(dict(item=PREFIX, provider=prov)), snap) if prov == 'codex' else None
+        if held:
+            eligible = []
+            old.update(since=now, alarm=False)
+            block = f"the Codex stop {held.get('act') or '-'} holds reserve jobs: {held.get('why') or 'no reason given'}"
+        else:
+            block = normal_blocker(snap, account, route)
         advanced = advanced_by[account]
         available = any(j['account'] == account for j in jobs.values())
         for entry in eligible:

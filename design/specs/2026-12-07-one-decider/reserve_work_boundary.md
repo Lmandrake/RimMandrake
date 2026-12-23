@@ -54,7 +54,9 @@ adds no trial runner, art workflow or second account policy.
 - **stalled_reserve_work_rings_operations.** When `stalled_s` passes with no new job
   filed and no recorded job progress, the pass signals Operations. The signal needs an
   eligible source and an account whose measured allowance would expire unused. The signal names the
-  account, reset and actual blocker. Repeated
+  account, reset and actual blocker. A Temporary Stop that holds Codex for this kind of job
+  (`work_router.codex_stop_for`) is no stall: the pass files no Codex job, signals nothing and names the stop as
+  the blocker, and `stalled_s` counts from the end of the stop. Repeated
   signals share one incident; recovery stops the signal and the normal incident
   standing reading closes it after `sustain_min` of `src/RimMandrake/rimflow/alarm_routes.json`.
   A missing or stale record of the reserve pass (`reserve_work.json`) or Burn Mode reading cannot clear an incident. A new window can ring again. A meter fall alone is

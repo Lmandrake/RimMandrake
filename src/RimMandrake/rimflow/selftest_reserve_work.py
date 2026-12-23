@@ -12,7 +12,13 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reserve_work as RW
 import work_router as WR
-from selftest_work_router import snapshot, NOW
+import selftest_work_router as SWR
+from selftest_work_router import NOW
+
+
+def snapshot(codex_stop=None, **kw):
+    # The key keeps every test off the live control store, which work_router.codex_stop_of reads when the key is absent.
+    return dict(SWR.snapshot(**kw), codex_stop=codex_stop)
 
 
 def config():
@@ -739,6 +745,28 @@ def t_entry_provider_restriction_blocks_other_pools_without_stalling():
         assert len(codex_filed)==1 and codex_filed[0]['account']=='codex' and codex_filed[0]['entry']=='codex-only', codex_filed
 
 
+def t_a_codex_stop_of_the_user_is_no_stall_of_reserve_work():
+    # Danger: his stop "Codex is for art generation only" (2026-12-20) sends every reserve job off Codex, so each Codex
+    # window rang Operations for a wait that no act of Operations ends, and the alarm named another blocker.
+    stop=dict(act="ct_001265", why="Codex is for art generation only", except_kind=["art"])
+    def elsewhere(offer, snap): return dict(item=offer["item"], provider="Gemini", account="agy", why="Gemini is open")
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); state={}; signals=[]; filed=[]
+        kw=dict(root=root, file_job=filed.append, route=elsewhere, signal=lambda *a: signals.append(a))
+        held=snapshot(codex_stop=stop); free=snapshot(codex_stop=None)
+        for at in (NOW, NOW+1300):
+            r=RW.step(config(), burn(at), held, state, {}, at, **kw)["accounts"]["codex"]
+        assert not signals and not filed and not r["stalled"] and "ct_001265" in r["blocker"], (signals, filed, r)
+        # The correct case: with no stop the same wait is a stall, counted from the end of the stop, and it rings.
+        RW.step(config(), burn(NOW+1400), free, state, {}, NOW+1400, **kw)
+        assert not signals, signals
+        RW.step(config(), burn(NOW+2600), free, state, {}, NOW+2600, **kw)
+        assert len(signals)==1 and state["windows"]["codex"]["alarm"] is True, (signals, state)
+        # A stop that starts during the incident ends it.
+        RW.step(config(), burn(NOW+2700), held, state, {}, NOW+2700, **kw)
+        assert len(signals)==1 and state["windows"]["codex"]["alarm"] is False, (signals, state)
+
+
 def main():
     t_filing_from_inside_a_helper_run_names_its_program()
     print("PASS t_filing_from_inside_a_helper_run_names_its_program")
@@ -750,6 +778,8 @@ def main():
     print("PASS t_empty_source_entries_are_printed_as_dormant_generators")
     t_entry_provider_restriction_blocks_other_pools_without_stalling()
     print("PASS t_entry_provider_restriction_blocks_other_pools_without_stalling")
+    t_a_codex_stop_of_the_user_is_no_stall_of_reserve_work()
+    print("PASS t_a_codex_stop_of_the_user_is_no_stall_of_reserve_work")
     t_standing_list_generates_small_deduplicated_jobs()
     print("PASS t_standing_list_generates_small_deduplicated_jobs")
     t_a_ready_row_the_ticket_lane_refuses_does_not_block_reserve_work()
