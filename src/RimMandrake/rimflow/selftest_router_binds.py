@@ -565,23 +565,32 @@ def t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason():
 def t_a_reserve_job_starts_only_on_the_machine_of_its_expiring_account():
     """Danger (2026-12-23, incident reserve-work:steven): the plan gave two reserve jobs to Archmagi, whose live account
     was expiring, and the lane's host-first rule started both on SteveDesktop, so they spent another account."""
-    steve, iid = "SteveDesktop", "RIMMANDRAKE_RESERVE_OLD_TICKETS_0123456789ABCDEF"
-    room = {steve: {"live": 0, "left": 50, "gate": True, "pool_more": 5}}
-    full = {steve: dict(room[steve], gate=False, gate_why="the plan refused it")}
-    # (item, the plan's machine, the host readings) -> (decision, started on SteveDesktop); the reading names the host in its reason
-    for item, machine, hosts, want in ((iid, ARCH, room, ("would_launch", False)),
-                                       (iid, steve, room, ("would_launch", True)),
-                                       (iid, steve, full, ("router_waits", False)),
-                                       ("NORMAL", ARCH, room, ("would_launch", True))):   # host-first stands for the rest
+    steve, other, iid = "SteveDesktop", "WorkDesktop", "RIMMANDRAKE_RESERVE_OLD_TICKETS_0123456789ABCDEF"
+    open_host = {"live": 0, "left": 50, "gate": True, "pool_more": 5}
+    closed_host = dict(open_host, gate=False, gate_why="the plan refused it")
+    room = {steve: open_host}
+    full = {steve: closed_host}
+    two_cfg = {steve: {"max_live": 3}, other: {"max_live": 3}}
+    # (item, the plan's machine, cfg hosts, host readings) -> (decision, remote host started on or None); the reading
+    # names the host in its reason
+    cases = (
+        (iid, ARCH, {steve: {"max_live": 3}}, room, ("would_launch", None)),
+        (iid, steve, {steve: {"max_live": 3}}, room, ("would_launch", steve)),
+        (iid, steve, {steve: {"max_live": 3}}, full, ("router_waits", None)),
+        ("NORMAL", ARCH, {steve: {"max_live": 3}}, room, ("would_launch", steve)),  # host-first stands for the rest
+        (iid, other, two_cfg, {steve: open_host, other: closed_host}, ("router_waits", None)),
+        (iid, other, two_cfg, {steve: open_host, other: open_host}, ("would_launch", other)),
+    )
+    for item, machine, cfg_hosts, hosts, want in cases:
         t = _Tick(plan={"rows": [_row(item, "Claude", "room", machine=machine)]})
         fx = t.fx({item: _item()})
         base = fx["facts"]
         fx["facts"] = lambda st: dict(base(st), hosts=hosts)
         _fresh()
-        rd = LD.tick(dict(_cfg(), hosts={steve: {"max_live": 3}}), False, fx=fx, now=NOW)
+        rd = LD.tick(dict(_cfg(), hosts=cfg_hosts), False, fx=fx, now=NOW)
         row = rd["items"][item]
-        on_steve = "; on %s: the host goes first" % LD._shown(steve) in row["why"]
-        assert (row["decision"], on_steve) == want, (item, machine, want, row)
+        placed_on = next((h for h in cfg_hosts if "; on %s: the host goes first" % LD._shown(h) in row["why"]), None)
+        assert (row["decision"], placed_on) == want, (item, machine, want, row)
 
 
 def main():

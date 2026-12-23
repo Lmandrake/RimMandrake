@@ -2839,8 +2839,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         pool_host = (row.get("router_route") or {}).get("machine") if RW.is_reserve(iid) else None
         if pool_host == "Archmagi":
             gated = dict(gated, needs="archmagi (its expiring account is live there)")
+        host_cfg = cfg
+        if pool_host and pool_host != "Archmagi":
+            hmap = cfg.get("hosts") or {}
+            host_cfg = dict(cfg, hosts={pool_host: hmap[pool_host]} if pool_host in hmap else {})
         exclude_host = recovery.get("exclude_host") if recovery else None
-        host, hwhy = workshop_host("claude", cfg, facts, gated, placed,
+        host, hwhy = workshop_host("claude", host_cfg, facts, gated, placed,
                                    **({"exclude": exclude_host} if exclude_host else {}))
         if pool_host and (host or "Archmagi") != pool_host:
             put("router_waits", "reserve work waits for %s, where its expiring account is live: %s" % (
