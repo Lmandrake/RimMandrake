@@ -5,20 +5,22 @@ The item that filed the triage assumed A5-A9 needed a generated Cathedral map th
 It can exist today: `python.exe src/RimMandrake/Utils/live_site.py --biome RM_RustCathedral` sets the current
 quicktest tile's biome, commits, and runs `Actions\Regenerate Current Map` (which honours the tile's biome), the
 recipe proven live 2026-10-01 for Stillsand. A live_proofs line `live-site A<n>: <that command>` makes the supervisor
-stage it before the proof. What is missing is the proof: `src/RimMandrake/RustCathedral/validation.py` has no live
-component for any of A5-A9 (only the STATIC basefinish_problems check and selftest_rustcathedral_basefinish), and its
-`map_mechanics` chain still says "the bridge cannot generate one" (line ~1198), which live_site.py made false: fix
-that text in the same change.
+stage it before the proof.
 
-Build: validation.py components on a live_site Cathedral map, each with its toggle-off arm (A9):
-- A5 line_cycle_lowers_band: `jawa/fire_incident RM_LineCycle`; band 1-3 drops one, worst unchanged (read via the
-  attitude tools in JawaBenchCathedralAttitudeTools.cs; check what they can seat before writing a new one).
-- A6 hum_reading_follows_trait: add RM_HumReader to a colonist -> RM_HumReading.Readout non-empty; remove -> empty.
-- A7 eels_stay_on_water: canal-water map, RM_CoolantEel count > 0, every eel on water after 5000 ticks.
-- A8 strays_toggle: desiccated corpses within 8 cells of the edge > 0 with the toggle on, 0 off (a map regen per arm),
-  no live pawn from the GenStep.
-- A9: each toggle off removes exactly its effect (the four arms above).
+The rows are built: `src/RimMandrake/RustCathedral/validation.py`, chain `base_finish`. The chain regenerates the map three
+times, so it runs only where the current map is already `RM_RustCathedral`; elsewhere every row reads UNMEASURED and names
+the `live_site.py` command.
+- A5 line-cycle: a roll lowers bands 1 to 3 by one and leaves the worst band; the off arm; switched off mid-roll.
+- A6 hum reading: GONE. The user switched the hum reader trait, its primer book and the readout off on 2026-12-22
+  (`design/RimMandrake/biome_switch_off_2026-12-22.md`; code removed in ec181bb782). There is nothing to prove.
+- A7 eels: living eels on a fresh map, every eel on water at each of ten looks over 5000 ticks.
+- A8 strays: dried-out corpses within 8 cells of the edge, none alive.
+- A9: the off arm of each of the three toggles.
 
 ## criteria
-A1 L0: the components exist, the mock suite lists them, the false "cannot generate" text is gone, validation.py and the basefinish selftest green.
-A2 L2: live on a live_site.py --biome RM_RustCathedral map, the five rows read PASS, proving RUSTCATHEDRAL_BASE_FINISH_BUILD_1 A5-A9.
+A1 L0 (met): `python3 src/RimMandrake/RustCathedral/selftest_rustcathedral_basefinish_rows.py` (a fake game: the faithful one
+passes every row, and each of eleven planted faults turns its own row red), `validation.py` STATIC and the basefinish selftest.
+A2 L2 (open): live, the eight `base_finish` rows read PASS on a Cathedral map, proving RUSTCATHEDRAL_BASE_FINISH_BUILD_1 A5, A7,
+A8 and A9. The two eel rows need a tile whose map has water (a river or a coast); on a dry map they read UNMEASURED.
+    python.exe src/RimMandrake/Utils/live_site.py --biome RM_RustCathedral      then
+    python.exe src/RimMandrake/Utils/modcheck/cli.py run RustCathedral --chains base_finish

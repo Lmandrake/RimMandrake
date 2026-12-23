@@ -25,7 +25,10 @@ Sources: `src/RimMandrake/RustCathedral/About/About.xml` description, `Defs/**`,
 - Killing a bolt irritates the hum silently. → UNCOVERED: no tool reads the attitude value
 - Coolant eel catches carry a consequence. → UNCOVERED: needs a fishing job on a generated map
 - The deep-drill response replaces the vanilla infestation. → UNCOVERED: fire_incident dry-run cannot give an honest read
-- Deck plate, dead smartsteel and the sacred wall are laid at mapgen. → UNCOVERED: the bridge cannot generate a map
+- Deck plate, dead smartsteel and the sacred wall are laid at mapgen. → UNCOVERED: no row reads the wall scatter of a generated map yet (`live_site.py --biome RM_RustCathedral` makes the map)
+- While a line-cycle rolls, the hum shows one band lower in bands 1 to 3 and the worst band stays; with its switch off nothing rolls, and switching it off mid-roll gives the band back. → base_finish.line_cycle_lowers_bands_one_to_three_by_one_and_leaves_the_worst, base_finish.line_cycle_off_never_rolls_and_leaves_the_band, base_finish.line_cycle_switched_off_mid_roll_gives_the_band_back
+- Dried-out strays lie within 8 cells of the edge of a fresh Cathedral map, none of them alive; with the switch off there are none. → base_finish.strays_lie_dried_out_at_the_edge_and_none_lives, base_finish.strays_off_leaves_no_strays
+- Living coolant eels are in the canals of a fresh Cathedral map and stay on water; with the switch off there are none. → base_finish.eels_live_in_the_canals_and_stay_on_water, base_finish.eels_off_leaves_no_eels
 - The hum drains Forsaken goodwill at the worst band. → UNCOVERED: needs hours of game time and a faction relation
 - Roaches seek filth to eat. → UNCOVERED: needs a spawned roach, filth and ticks; wiring is read in roach_gate
 

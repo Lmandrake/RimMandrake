@@ -22,6 +22,9 @@ CHAINS
   worn_bit            RUSTCATHEDRAL_WORN_BIT_ARC_1: each criterion a case, read through RM_WornBitProof on the current map.
   map_mechanics       bolt dance and freeze, eel fishing consequence, drill response, wall tiers
                       at mapgen: UNMEASURED, each says what it needs (a generated RM_RustCathedral map, game time).
+  base_finish         RUSTCATHEDRAL_BASE_FINISH_BUILD_1 A5, A7, A8, A9: the line-cycle's one-band drop, the edge strays and the
+                      canal eels, each with its toggle off. It regenerates the map three times, so it runs only on a
+                      map that is already the Cathedral (SITE_COMMAND makes one); elsewhere it reads UNMEASURED.
 
 STATIC: `python3 validation.py` -> `STATIC: PASS (0 findings)`; needs no game.
 """
@@ -32,6 +35,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BIOME = "RM_RustCathedral"
+SITE_COMMAND = "python.exe src/RimMandrake/Utils/live_site.py --biome " + BIOME
 CONTROL_ABSENT = "ThingDef/RM_RustCathedralNoSuchDef_ZZ"
 OWN_SETTINGS = "RimMandrake.RustCathedral.RM_RustCathedralSettings"
 HUM_SETTINGS = "RimMandrake.RustCathedral.Hum.RustCathedralHumSettings"
@@ -822,6 +826,30 @@ def _read_opt(mod_root):
     return open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
 
 
+# ---- base finish, live half (RUSTCATHEDRAL_BASE_FINISH_BUILD_1 A5, A7, A8, A9) --------------------------------------
+# (composite the row sets, the band RM_RustCathedralAttitude's thresholds 10/30/55/80 give it, the band shown during a roll)
+LINE_CYCLE_BANDS = ((20.0, 1, 0), (42.0, 2, 1), (67.0, 3, 2), (95.0, 4, 4))
+STRAY_EDGE_BAND = 8
+EEL_TICKS, EEL_LOOKS = 5000, 10
+REGEN_WAIT_S = 300.0
+
+
+def bf_line_cycle(line):
+    """RM_MapComponent_LineCycle.ProofState's line -> (active, band shown), or None when it is not that line."""
+    m = re.match(r"LINECYCLE active (True|False) \| .*\| band (-?\d+)$", line or "")
+    return (m.group(1) == "True", int(m.group(2))) if m else None
+
+
+def bf_scaria(pawns, dead):
+    """The pawns the stray GenStep made (it is the only step that gives an animal scaria), corpses or living."""
+    return [p for p in pawns if bool(p.get("dead")) == dead
+            and any(h.get("def") == "Scaria" for h in ((p.get("health") or {}).get("hediffs") or []))]
+
+
+def bf_at_edge(p, size):
+    return min(p["x"], p["z"], size[0] - 1 - p["x"], size[1] - 1 - p["z"]) < STRAY_EDGE_BAND
+
+
 def _build_suite():
     suite = Suite("RustCathedral")
     suite.toggles = sorted(n for (_t, n), (ty, _v) in settings_fields().items() if ty == "bool")
@@ -1176,7 +1204,8 @@ def _build_suite():
              "the response incident fires from a deep drill on the Cathedral; fire_incident dry-run reports success=False with "
              "canFireNow=False, so no honest read exists"),
             ("wall_tiers_laid_at_mapgen", "wallTiersEnabled",
-             "deck plate, dead smartsteel and sacred wall scatter exist only on a map GENERATED as RM_RustCathedral; the bridge cannot generate one"),
+             "no row reads the wall scatter yet: deck plate, dead smartsteel and sacred walls exist only on a map GENERATED as "
+             "RM_RustCathedral, which `%s` makes" % SITE_COMMAND),
             ("hum_commentary_and_goodwill_drain", "goodwillDrainEnabled",
              "the timed drain (-1 standing per 4 hours at the worst band) needs hours of game time; one drain step is proved in calm_bands_reachable"),
         ):
@@ -1242,6 +1271,197 @@ def _build_suite():
         with t.component("roach_eats_filth", toggle="roachCleaningEnabled"):
             if _live(t):
                 _unmeasured(t, "a roach seeking filth needs a spawned roach, filth and a ticked map; the think-tree wiring is read in roach_gate")
+
+    def _reply(t, tool, **kw):
+        """The tool's reply; a game that cannot answer is UNMEASURED and names the tool."""
+        r = t.bridge_call(tool, **kw)
+        if not isinstance(r, dict) or r.get("success") is False:
+            _unmeasured(t, "%s could not be asked: %s" % (tool, str(r)[:200]))
+            raise RowDone
+        return r
+
+    def _toggle(t, typ, field, on):
+        if not _raw(t, typ, "set", field, on).get("success"):       # the chain wrapper writes the player's value back
+            _unmeasured(t, "%s.%s could not be set to %s" % (typ, field, on))
+            raise RowDone
+
+    def _line_cycle(t):
+        line = str(_reply(t, "jawa/static_call", type="RimMandrake.RustCathedral.Hum.RM_MapComponent_LineCycle",
+                          method="ProofState").get("result", ""))
+        got = bf_line_cycle(line)
+        if got is None:
+            _unmeasured(t, "RM_MapComponent_LineCycle.ProofState gave no state: %r" % line[:160])
+            raise RowDone
+        return got
+
+    def _can_roll(t):
+        r = t.bridge_call("jawa/fire_incident", incidentDef="RM_LineCycle", forced=True, dryRun=True)
+        if not isinstance(r, dict) or "canFireNow" not in r:         # success=False is this tool's plain "cannot fire"
+            _unmeasured(t, "fire_incident did not answer for RM_LineCycle: %s" % str(r)[:160])
+            raise RowDone
+        return bool(r["canFireNow"])
+
+    def _seat_band(t, composite, band):
+        """Puts the hum's composite at `composite` and lets the component's own check (every 250 ticks) compute the band."""
+        standing = int(_reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="standing")["values"]["standing"])
+        _reply(t, "jawa/map_comp_set", comp="BiomeAttitude", member="irritation", value=str(composite + 0.5 * standing))
+        t.wait_ticks(260)
+        raw = int(_reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="currentBand")["values"]["currentBand"])
+        if raw != band:
+            _unmeasured(t, "composite %s seated raw band %s, not %s: the attitude def's thresholds or weight moved" % (composite, raw, band))
+            raise RowDone
+
+    def _pawns(t):
+        r = _reply(t, "jawa/list_pawns", includeCorpses=True, includeHealth=True, limit=2000)
+        return r.get("pawns") or []
+
+    def _eels(pawns):
+        return [p for p in pawns if p.get("kind") == "RM_CoolantEel" and not p.get("dead")]
+
+    def _dry_terrains(t, rects):
+        """(terrains under the rects that are not water, terrains that are), by the game's own test: the Water tag."""
+        names = set()
+        for rect in rects:
+            names.update(_reply(t, "jawa/get_terrain_batch", rects=rect)["distinctTerrains"])
+        rows = _reply(t, "jawa/get_defs", defs=";".join("TerrainDef/" + n for n in sorted(names)), fields="tags", limit=500).get("defs") or []
+        wet = set(d.get("defName") for d in rows if "Water" in list(_flat((d.get("fields") or {}).get("tags"))))
+        return sorted(names - wet), sorted(wet)
+
+    def _regen_cathedral(t, eels, strays):
+        """A fresh map of this tile with the two GenStep toggles set; three colonists, because a regen wipes the old ones."""
+        _toggle(t, OWN_SETTINGS, "coolantEelsEnabled", eels)
+        _toggle(t, OWN_SETTINGS, "straysEnabled", strays)
+        old = _reply(t, "jawa/map_info").get("mapId")
+        try:
+            t.bridge_call("rimworld/execute_debug_action", path="Actions\\Regenerate Current Map")
+        except Exception as ex:                                      # noqa: BLE001 - the call can drop while the map builds
+            t._record("regen call ended", str(ex)[:200])
+        from await_lifecycle import await_lifecycle  # noqa: E402 - Utils is on sys.path wherever modcheck imported
+        lc = await_lifecycle(t.bridge_call, "map_ready", deadline_s=REGEN_WAIT_S, poll_s=2, settle=True, new_map_of=old)
+        if not lc.ok:
+            _unmeasured(t, "no new map after Regenerate Current Map: %s" % lc.reason)
+            raise RowDone
+        info = _reply(t, "jawa/map_info")
+        if info.get("mapBiome") != BIOME:
+            _unmeasured(t, "the regenerated map is %s, not %s" % (info.get("mapBiome"), BIOME))
+            raise RowDone
+        size = (int(info["sizeX"]), int(info["sizeZ"]))
+        pawns = _pawns(t)                                            # read before anything else is put on the map
+        _reply(t, "jawa/spawn_pawn", kindDef="Colonist", x=size[0] // 2, z=size[1] // 2, faction="player", count=3)
+        return size, pawns
+
+    @suite.chain("base_finish", tick_cap=EEL_TICKS + 3000)
+    def base_finish(t):
+        seen = {}
+        with t.component("base_finish_stands_on_a_cathedral_map", beyond_toggle=True):
+            if t.session is None:
+                _unmeasured(t, "base_finish needs a live %s map: %s" % (BIOME, SITE_COMMAND))
+            elif _live(t):
+                biome = _reply(t, "jawa/map_info").get("mapBiome")
+                if biome != BIOME:
+                    _unmeasured(t, "the map is %s and this chain regenerates it as %s, so it runs only where that is already "
+                                   "the biome: %s" % (biome, BIOME, SITE_COMMAND))
+        try:
+            if _live(t):
+                r = t.bridge_call("jawa/map_comp_read", comp="BiomeAttitude", members="irritation,stage")
+                seen["attitude"] = dict((r or {}).get("values") or {})
+            with t.component("line_cycle_off_never_rolls_and_leaves_the_band", toggle="lineCycleEnabled"):
+                if _live(t):
+                    _toggle(t, HUM_SETTINGS, "humMechanicEnabled", True)
+                    _toggle(t, HUM_SETTINGS, "lineCycleEnabled", False)
+                    if not _reply(t, "jawa/cathedral_attitude_set_stage", stage=2).get("present"):
+                        _unmeasured(t, "the map has no Cathedral attitude to read")
+                        raise RowDone
+                    _seat_band(t, 42.0, 2)
+                    # dryRun: a real fire calls TryExecute past CanFireNow, which is the gate the toggle closes
+                    can = _can_roll(t)
+                    active, shown = _line_cycle(t)
+                    if can or active or shown != 2:
+                        raise ExpectationFailed("lineCycleEnabled off: canFireNow=%s, a roll active=%s, band shown %s (2 expected)"
+                                                % (can, active, shown))
+            with t.component("line_cycle_lowers_bands_one_to_three_by_one_and_leaves_the_worst", toggle="lineCycleEnabled"):
+                if _live(t):
+                    _toggle(t, HUM_SETTINGS, "lineCycleEnabled", True)
+                    if not _can_roll(t):
+                        raise ExpectationFailed("RM_LineCycle cannot fire on a Cathedral map with its toggle on")
+                    r = t.bridge_call("jawa/fire_incident", incidentDef="RM_LineCycle", forced=True)
+                    if not (isinstance(r, dict) and r.get("fired")):
+                        raise ExpectationFailed("RM_LineCycle did not fire on a Cathedral map with its toggle on: %s" % str(r)[:200])
+                    for composite, band, want in LINE_CYCLE_BANDS:
+                        _seat_band(t, composite, band)
+                        active, shown = _line_cycle(t)
+                        if not active:
+                            _unmeasured(t, "the roll ended before band %d was read" % band)
+                            raise RowDone
+                        if shown != want:
+                            raise ExpectationFailed("a roll over band %d shows band %d, not %d" % (band, shown, want))
+            with t.component("line_cycle_switched_off_mid_roll_gives_the_band_back", toggle="lineCycleEnabled"):
+                if _live(t):
+                    _seat_band(t, 42.0, 2)
+                    if _line_cycle(t) != (True, 1):
+                        _unmeasured(t, "no roll was lowering band 2 to 1 before the switch: %s" % (_line_cycle(t),))
+                        raise RowDone
+                    _toggle(t, HUM_SETTINGS, "lineCycleEnabled", False)
+                    t.wait_ticks(60)
+                    if _line_cycle(t) != (False, 2):
+                        raise ExpectationFailed("lineCycleEnabled off mid-roll left (active, band) %s, not (False, 2)" % (_line_cycle(t),))
+        finally:
+            if t.session is not None and seen.get("attitude", {}).get("stage") is not None:
+                t.session.call("jawa/map_comp_set", comp="BiomeAttitude", member="irritation", value=seen["attitude"]["irritation"])
+                t.session.call("jawa/cathedral_attitude_set_stage", stage=int(seen["attitude"]["stage"]))
+        with t.component("strays_off_leaves_no_strays", toggle="straysEnabled", independent=True):
+            if _live(t):
+                size, pawns = _regen_cathedral(t, eels=True, strays=False)
+                strays = bf_scaria(pawns, dead=True)
+                if strays:
+                    raise ExpectationFailed("straysEnabled off, and the fresh map still holds %d stray corpses" % len(strays))
+        with t.component("strays_lie_dried_out_at_the_edge_and_none_lives", toggle="straysEnabled", independent=True):
+            if _live(t):
+                size, pawns = _regen_cathedral(t, eels=False, strays=True)
+                seen["eels_when_off"] = len(_eels(pawns))
+                strays, alive = bf_scaria(pawns, dead=True), bf_scaria(pawns, dead=False)
+                if not strays or alive:
+                    raise ExpectationFailed("a fresh Cathedral map holds %d stray corpses and %d live strays" % (len(strays), len(alive)))
+                inland = [(p["kind"], p["x"], p["z"]) for p in strays if not bf_at_edge(p, size)]
+                if inland:
+                    raise ExpectationFailed("strays lie more than %d cells from the edge: %s" % (STRAY_EDGE_BAND, inland))
+                cells = set((p["x"], p["z"]) for p in strays)
+                bodies = [c for c in (_reply(t, "jawa/list_things", group="Corpse", limit=2000).get("things") or [])
+                          if (c.get("x"), c.get("z")) in cells]
+                stages = [(_reply(t, "jawa/comp_read", thing=c["id"], comp="CompRottable", members="Stage").get("values") or {}).get("Stage")
+                          for c in bodies]
+                if len(stages) < len(cells):
+                    _unmeasured(t, "%d stray cells but only %d corpses listed there" % (len(cells), len(stages)))
+                    raise RowDone
+                if any(s != "Dessicated" for s in stages):
+                    raise ExpectationFailed("stray corpses are not all dried out: %s" % stages)
+        with t.component("eels_live_in_the_canals_and_stay_on_water", toggle="coolantEelsEnabled", independent=True):
+            if _live(t):
+                size, pawns = _regen_cathedral(t, eels=True, strays=True)
+                eels = _eels(pawns)
+                if not eels:
+                    whole = ["0,%d,%d,%d" % (z, size[0], min(100, size[1] - z)) for z in range(0, size[1], 100)]
+                    _dry, wet = _dry_terrains(t, whole)
+                    if not wet:
+                        _unmeasured(t, "this tile's map has no water, so it has no canal for an eel: run it on a river or coast tile")
+                        raise RowDone
+                    raise ExpectationFailed("the map has water (%s) and no coolant eel" % ", ".join(wet))
+                for look in range(EEL_LOOKS + 1):
+                    if look:
+                        t.wait_ticks(EEL_TICKS // EEL_LOOKS)
+                        eels = _eels(_pawns(t))
+                        if not eels:
+                            raise ExpectationFailed("no coolant eel is left alive after %d ticks" % (look * EEL_TICKS // EEL_LOOKS))
+                    dry, _wet = _dry_terrains(t, [";".join("%d,%d,1,1" % (p["x"], p["z"]) for p in eels)])
+                    if dry:
+                        raise ExpectationFailed("after %d ticks a coolant eel stands on %s; eels at %s" % (
+                            look * EEL_TICKS // EEL_LOOKS, dry, [(p["x"], p["z"]) for p in eels]))
+        with t.component("eels_off_leaves_no_eels", toggle="coolantEelsEnabled"):
+            # Read on the strays row's map; the row above is its control: the same tile holds eels with the toggle on.
+            if _live(t) and "eels_when_off" not in seen:
+                _unmeasured(t, "the strays row never read its map, so no map with the eels off was read")
+            elif _live(t) and seen["eels_when_off"]:
+                raise ExpectationFailed("coolantEelsEnabled off, and the fresh map still holds %d eels" % seen["eels_when_off"])
 
     return suite
 
