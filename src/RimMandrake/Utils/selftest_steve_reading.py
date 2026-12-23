@@ -391,6 +391,12 @@ def t_steve_one_ssh_per_probe():
     e.clock += 2
     R.probe_steve(e)
     assert e.calls == ["ssh", "ssh"], e.calls
+    e.fail = True
+    e.clock += R.PROBE_EVERY
+    R.probe_steve(e)
+    e.clock += R.PROBE_EVERY - 1
+    R.probe_steve(e)
+    assert e.calls == ["ssh", "ssh", "ssh"], "no second ssh inside PROBE_EVERY after a failed probe: %s" % e.calls
     assert not re.search(r"^\s*ssh\b", R.STEVE_SCRIPT, re.M), "the probe opens no further ssh"
     assert all(w in R.STEVE_SCRIPT for w in ("game_lock.py", "game_instance.py", "services_json", "unit_jobs_json", "unit_sessions_json", "game_process_json", "host_rows_json", "RM_HOST", "~/rm/runner"))
     # the Python body of the probe, run here with fixture programs on PATH
@@ -531,6 +537,18 @@ def t_steve_silent_linux_rings_once():
     e.clock += 3600
     R.probe_steve(e)
     assert e.told == [], e.told
+    e = Fake()                # a good probe resets a prior single failure: non-consecutive failures never ring
+    R.probe_steve(e)
+    e.fail = True
+    e.clock += R.PROBE_EVERY
+    R.probe_steve(e)
+    e.fail = False
+    e.clock += R.PROBE_EVERY
+    R.probe_steve(e)
+    e.fail = True
+    e.clock += 3600
+    R.probe_steve(e)
+    assert e.told == [], "non-consecutive failures must not ring: %s" % e.told
 
 
 def main():
