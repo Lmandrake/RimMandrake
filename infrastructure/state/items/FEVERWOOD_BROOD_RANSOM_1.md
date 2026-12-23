@@ -18,7 +18,8 @@ returned young stay.
 
 Live check A4 needs no new tool (read 2026-12-23). The bridge presses the tank's button: `jawa/select_things` on the
 tank, `rimworld/list_selected_gizmos`, `rimworld/execute_gizmo` with the id of "Return to the deep", then
-`rimworld/get_ui_layout` and `rimworld/click_ui_target` on the confirm button. The HanSolo review
+`rimworld/get_ui_layout` and `rimworld/click_ui_target` on the confirm button. HanSolo is the harness in which one
+model builds one mod alone in its own copy of the mod. Its review run
 `~/hansolo/runs/FeverWoodReview001-20261223T103235Z` (`scratch/payout.py`, `NOTES.md` line "F1 PROVEN LIVE") did this
 twice on its build of the mod: the young reached a Fever Wood pool about 750 ticks after the first press, the letter
 "A gift from the bottom" came at 2,400 ticks, and the two returns paid an archite capsule and a sealed crate.
