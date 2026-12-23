@@ -212,6 +212,20 @@ def t_door_never_defers_a_cheap_class_guard():
     real = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
     row = [c for c in real["checks"] if c["test"].endswith("/tests_name_their_part.py")]
     ok(row and str(row[0].get("door_first", "")).strip(), "the whole-unit guard row names its door_first danger")
+    # the shipped row of the Conductor card limits, at a door with no time left: the door of a6375c3c63 (2026-12-22)
+    # deferred it with 127 others, and a card over its limit landed and rang the tip check
+    ran = {}
+    row_path = os.path.join(HERE, "pipeline_tests.d", "tests", "rimflow.selftest_conductor_cards.py.json")
+    cards = json.load(open(row_path, encoding="utf-8"))
+    budget = {"deadline": time.monotonic() - 1, "rec": rec_of({cards["test"]: (400, 0, 1.0)}), "red": set()}
+    with mock.patch.object(P, "_committed", return_value={"checks": []}), \
+            mock.patch.object(P, "_tree_selected", return_value=[]), \
+            mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: None), \
+            mock.patch.object(P, "run_selected_pipeline", side_effect=lambda t, sel, *a, **k: ran.update(pipe=sel)), \
+            mock.patch.object(TB, "fit", side_effect=_fit1):
+        quiet(P._budgeted_checks, TMP, ["x"], (None, None), [cards], {}, budget, committed=True)
+    ok([c["test"] for c in ran.get("pipe", []) if c.get(P.NEVER_DEFERRED)] == [cards["test"]],
+       "the Conductor card limits run at a door whose budget is spent: %s" % ran)
 
 
 _REAL_FIT = TB.fit

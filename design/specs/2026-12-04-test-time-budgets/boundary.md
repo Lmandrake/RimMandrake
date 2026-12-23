@@ -126,7 +126,9 @@ A check holds a place inside a budget by its record: real catches per second of 
   (RIMMANDRAKE_FIX_TIP_CHECK_RED_C17EA340, its second ring). While the reserve passes the budget, ordering a guard first
   runs nothing. The cost is bounded by CHEAP_S for each guard: of the three `door_first` rows, `tests_name_their_part.py`
   (median 0.5 s) and `boundary_check.py` (3.3 s) run past a spent budget, and the live-settings lint (median 23 s)
-  keeps the fit (SteveDesktop record, 2026-12-12). Test: `selftest_test_budgets.py t_door_never_defers_a_cheap_class_guard`.
+  keeps the fit (SteveDesktop record, 2026-12-12). `selftest_conductor_cards.py` (under 1 s) is a guard too since
+  2026-12-22: the door of a6375c3c63 deferred it with 127 others, and a card over its size limit landed and rang the
+  tip check (RIMMANDRAKE_FIX_TIP_CHECK_RED_691F2E98). Test: `selftest_test_budgets.py t_door_never_defers_a_cheap_class_guard`.
 - **door_skips_red_on_main.** While the budget is on, a check that is red on main (a refresh red, or a red that the tip
   check recorded) does not run at the door. It runs on the tip check.
 - **door_never_waits_for_a_slot.** While the budget is on, a publish never takes the wide tree-check slot. A wait for an

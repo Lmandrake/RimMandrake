@@ -1,6 +1,7 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_conductor_cards.py",
   "seconds": 1,
+  "door_first": "a Conductor card over its size limit lands and holds the last-verified marker (the door of a6375c3c63 deferred this test on 2026-12-22)",
   "inputs": [
     "infrastructure/agents/CONDUCTOR.md",
     "src/RimMandrake/rimflow/roles/conductor.md",
