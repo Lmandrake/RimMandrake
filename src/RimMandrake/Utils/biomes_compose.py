@@ -389,8 +389,12 @@ def part_roots(sdir, rels, version):
                                  {a: li.attrib[a] for a in _IF if a in li.attrib}))
         except ET.ParseError as ex:
             raise ComposeError("%s: LoadFolders.xml does not parse: %s" % (os.path.basename(sdir), ex))
-        older = sorted((k for k in lists if lists[k] and _VER_RE.match(k) and _num(k) <= _num(version)), key=_num)
-        pick = version if lists.get(version) else older[-1] if older else "default" if lists.get("default") else None
+        older = sorted((k for k in lists if _VER_RE.match(k) and _num(k) <= _num(version)), key=_num)
+        pick = version if lists.get(version) else older[-1] if older else "default" if "default" in lists else None
+        if pick and not lists[pick]:      # ModContentPack.InitLoadFolders takes the empty entry and stops looking
+            raise ComposeError("%s: LoadFolders.xml has an empty <%s> entry, so the game loads nothing of this part on %s. "
+                               "REPAIR: delete the entry, or write its folders"
+                               % (os.path.basename(sdir), pick if pick == "default" else "v" + pick, version))
         if pick:
             return lists[pick]
     tops = {r.split(os.sep)[0] for r in rels if os.sep in r}

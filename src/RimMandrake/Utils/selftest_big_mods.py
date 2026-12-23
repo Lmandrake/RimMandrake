@@ -256,14 +256,11 @@ def t_a_part_keeps_its_own_load_folders():
     check("the parts keep their order", [t for t, _ in roots(out, "1.7")][:2] == ["/", "Parts/Alpha"], roots(out, "1.7"))
     write(os.path.join(a, "LoadFolders.xml"),
           '<loadFolders><v1.6><li>/</li><li>WithOther</li></v1.6><v1.7/></loadFolders>')
-    out2, why2 = build(src)
-    check("an empty target version in LoadFolders.xml falls back to the latest non-empty older version",
-          why2 is None and ("Parts/Alpha", {}) in roots(out2, "1.7") and ("Parts/Alpha/WithOther", {}) in roots(out2, "1.7"),
-          why2 or roots(out2, "1.7"))
-    write(os.path.join(a, "LoadFolders.xml"), '<loadFolders><v1.7/><default/></loadFolders>')
-    out3, why3 = build(src)
-    check("empty version and default tags fall back to implicit roots",
-          why3 is None and ("Parts/Alpha", {}) in roots(out3, "1.7"), why3 or roots(out3, "1.7"))
+    why = build(src)[1] or ""
+    check("an empty entry for 1.7 is refused by name: the game takes it and loads nothing of the part", "Alpha" in why and "<v1.7>" in why, why)
+    write(os.path.join(a, "LoadFolders.xml"), '<loadFolders><default/></loadFolders>')
+    why = build(src)[1] or ""
+    check("an empty default entry is refused the same way", "Alpha" in why and "<default>" in why, why)
     write(os.path.join(a, "LoadFolders.xml"), '<loadFolders><v1.6><li>/</li><li IfNewRule="x">WithOther</li></v1.6></loadFolders>')
     why = build(src)[1] or ""
     check("a rule the tool does not know is refused by name", "Alpha" in why and "IfNewRule" in why, why)
