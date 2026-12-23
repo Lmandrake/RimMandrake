@@ -133,6 +133,19 @@ def read_machines(config, runner=subprocess.run, here=None):
     return out
 
 
+def _write_reading(payload):
+    from pathlib import Path
+    try:
+        import deadman_check as DM
+        reading = DM.ops_dir() / "mcp_servers.json"
+        reading.parent.mkdir(parents=True, exist_ok=True)
+        tmp = Path(str(reading) + ".tmp")
+        tmp.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+        os.replace(tmp, reading)
+    except OSError:
+        pass          # the reading is a witness; the alarm does not depend on it
+
+
 def arm(path=None, runner=subprocess.run, here=None, now=None):
     """The deadman arm: {"mcp_servers": reason} on a fault, {"mcp_servers": None} when every server of every machine
     answered, {} when a machine was unread and none failed (no ticket is closed on an unread machine)."""
@@ -143,22 +156,15 @@ def arm(path=None, runner=subprocess.run, here=None, now=None):
     try:
         config = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
-        return {"mcp_servers": "cannot read %s: %s" % (path, e)}
+        reason = "cannot read %s: %s" % (path, e)
+        _write_reading({"t": now or time.time(), "machines": {}, "error": reason, "status": "alarm"})
+        return {"mcp_servers": reason}
     machines = read_machines(config, runner, here)
     faults = ["%s %s: %s" % (m, s, why) for m, got in machines.items() if isinstance(got, dict)
               for s, why in got.items() if why]
     unread = any(not isinstance(got, dict) for got in machines.values())
-    try:
-        import deadman_check as DM
-        reading = DM.ops_dir() / "mcp_servers.json"
-        reading.parent.mkdir(parents=True, exist_ok=True)
-        tmp = Path(str(reading) + ".tmp")
-        tmp.write_text(json.dumps({"t": now or time.time(), "machines": machines,
-                                   "status": "alarm" if faults else "unread" if unread else "ok"}, indent=1),
-                       encoding="utf-8")
-        os.replace(tmp, reading)
-    except OSError:
-        pass          # the reading is a witness; the alarm does not depend on it
+    _write_reading({"t": now or time.time(), "machines": machines,
+                    "status": "alarm" if faults else "unread" if unread else "ok"})
     if faults:
         return {"mcp_servers": "MCP server(s) cannot start: %s" % "; ".join(faults)}
     return {} if unread else {"mcp_servers": None}
@@ -173,12 +179,17 @@ def main(argv):
         print(json.dumps(probe(json.loads(a.config))))
         return 0
     got = arm()
-    from pathlib import Path
     import deadman_check as DM
-    machines = json.loads((DM.ops_dir() / "mcp_servers.json").read_text(encoding="utf-8"))["machines"]
-    for m, answer in machines.items():
-        print("%s: %s" % (m, answer if isinstance(answer, str) else
-                          ", ".join("%s %s" % (s, w or "ok") for s, w in answer.items())))
+    try:
+        machines = json.loads((DM.ops_dir() / "mcp_servers.json").read_text(encoding="utf-8")).get("machines") or {}
+    except (OSError, ValueError):
+        machines = {}
+    if machines:
+        for m, answer in machines.items():
+            print("%s: %s" % (m, answer if isinstance(answer, str) else
+                              ", ".join("%s %s" % (s, w or "ok") for s, w in answer.items())))
+    elif got.get("mcp_servers"):
+        print(got["mcp_servers"])
     return 1 if got.get("mcp_servers") else 3 if not got else 0
 
 

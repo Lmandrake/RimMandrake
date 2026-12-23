@@ -4,12 +4,15 @@ no ssh, no RimSage.
 
     python3 src/RimMandrake/Utils/selftest_mcp_start_check.py
 """
+import contextlib
+import io
 import json
 import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -31,6 +34,9 @@ import json, sys
 mode = sys.argv[1]
 if mode == "dies":
     sys.exit("no index.db")
+if mode == "silent":
+    sys.stdin.read()
+    sys.exit(0)
 for line in sys.stdin:
     d = json.loads(line)
     if "id" not in d:
@@ -65,16 +71,23 @@ def far(answer, rc=0):
     return run
 
 
-def arm(runner, path=None):
+def arm(runner, path=None, servers=None):
     cfg = TMP / ".mcp.json"
-    cfg.write_text(json.dumps(config(good=spec("good"))))
+    cfg.write_text(json.dumps(config(**(servers or {"good": spec("good")}))))
     return M.arm(runner=runner, path=path or cfg, here="archmagi", now=1.0)
 
 
 def t_a_server_that_cannot_start_is_named():
-    got = M.probe(config(a=spec("good", "${FAKE_DIR}/no/bun"), b=spec("dies"), c=spec("no-rg"), d=spec("no-source")))
-    check(sorted(got) == ["a", "b", "c", "d"] and all(got.values()) and "no/bun" in got["a"] and "no index.db" in got["b"]
-          and "rg" in got["c"] and "No results" in got["d"], "a server that cannot start is named: %r" % got)
+    saved_answer = M.ANSWER_S
+    M.ANSWER_S = 0.2
+    try:
+        got = M.probe(config(a=spec("good", "${FAKE_DIR}/no/bun"), b=spec("dies"), c=spec("no-rg"),
+                             d=spec("no-source"), e=spec("silent")))
+    finally:
+        M.ANSWER_S = saved_answer
+    check(sorted(got) == ["a", "b", "c", "d", "e"] and all(got.values()) and "no/bun" in got["a"]
+          and "no index.db" in got["b"] and "rg" in got["c"] and "No results" in got["d"]
+          and "no answer to initialize" in got["e"], "a server that cannot start is named: %r" % got)
     bad = arm(far('{"rimsage17": "cannot start: no bun"}\n'))
     check("stevedesktop rimsage17: cannot start: no bun" in (bad.get("mcp_servers") or ""),
           "it is named with its machine: %r" % bad)
@@ -83,8 +96,12 @@ def t_a_server_that_cannot_start_is_named():
 
 
 def t_a_working_server_is_no_fault():
-    got = M.probe(config(good=spec("good")))
-    check(got == {"good": None}, "a working server is no fault (the http server is not started): %r" % got)
+    os.environ.pop("UNSET_FAKE_DIR", None)
+    default_spec = {"type": "stdio", "command": sys.executable,
+                    "args": ["${UNSET_FAKE_DIR:-%s}/server.py" % TMP, "good"]}
+    got = M.probe(config(good=spec("good"), fallback=default_spec))
+    check(got == {"good": None, "fallback": None},
+          "a working server is no fault (http skipped, ${VAR:-default} expands): %r" % got)
     ok = arm(far('{"good": null}\n'))
     check(ok == {"mcp_servers": None}, "working on both machines reads kept: %r" % ok)
 
@@ -92,13 +109,36 @@ def t_a_working_server_is_no_fault():
 def t_an_unread_machine_is_neither():
     check(arm(far("", 255)) == {}, "an unreachable machine: the arm is left out")
     check(arm(far("Traceback\n", 1)) == {}, "a far probe that printed no answer: the arm is left out")
+    local_bad = arm(far("", 255), servers={"bad": spec("dies")})
+    check("archmagi bad:" in (local_bad.get("mcp_servers") or ""),
+          "a fault on a reachable machine still alarms when the other machine is unread: %r" % local_bad)
 
 
 def t_the_reading_is_written():
     arm(far("", 255))
-    reading = json.loads((TMP / "ops/mcp_servers.json").read_text())
+    reading_path = TMP / "ops/mcp_servers.json"
+    reading = json.loads(reading_path.read_text())
     check(reading["status"] == "unread" and reading["machines"]["archmagi"] == {"good": None}
           and "UNREAD" in str(reading["machines"]["stevedesktop"]), "one answer for each machine: %r" % reading)
+    absent = TMP / "absent.json"
+    arm(far("{}"), path=absent)
+    after_bad = json.loads(reading_path.read_text())
+    check(after_bad.get("status") == "alarm" and "cannot read" in (after_bad.get("error") or ""),
+          "a config read failure updates mcp_servers.json instead of leaving a stale reading: %r" % after_bad)
+    buf = io.StringIO()
+    real_arm = M.arm
+    with patch.object(M, "arm", lambda: real_arm(runner=far("{}"), path=absent, here="archmagi", now=2.0)), \
+            contextlib.redirect_stdout(buf):
+        rc = M.main([])
+    check(rc == 1 and "cannot read" in buf.getvalue() and "good ok" not in buf.getvalue(),
+          "CLI prints the config error and exits 1 (not stale ok): rc=%s out=%r" % (rc, buf.getvalue()))
+    reading_path.unlink(missing_ok=True)
+    buf2 = io.StringIO()
+    with patch.object(M, "arm", lambda: {"mcp_servers": "cannot read absent.json"}), \
+            contextlib.redirect_stdout(buf2):
+        rc2 = M.main([])
+    check(rc2 == 1 and "cannot read absent.json" in buf2.getvalue(),
+          "CLI does not crash when mcp_servers.json is absent: rc=%s out=%r" % (rc2, buf2.getvalue()))
 
 
 def t_a_down_source_search_rings_no_phone():
