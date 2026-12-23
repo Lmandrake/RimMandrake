@@ -446,17 +446,6 @@
           <combatLogEntry>null</combatLogEntry>
           <abilities IsNull="True" />
         </li>
-        <li>
-          <loadID>977</loadID>
-          <ageTicks>1381</ageTicks>
-          <tickAdded>124085</tickAdded>
-          <visible>True</visible>
-          <severity>0.0111236703</severity>
-          <canBeThreateningToPart>True</canBeThreateningToPart>
-          <def>DBHDehydration</def>
-          <combatLogEntry>null</combatLogEntry>
-          <abilities IsNull="True" />
-        </li>
       </hediffs>
     </hediffSet>
     <surgeryBills>
