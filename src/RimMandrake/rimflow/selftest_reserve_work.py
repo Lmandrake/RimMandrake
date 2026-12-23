@@ -144,6 +144,10 @@ def t_burn_mode_starts_only_on_its_pool_after_ready_work():
             snap["burn_mode"]=burn(state="off")
             bundle=dict(item="LEAD", members=["LEAD",job["item"]])
             assert WR._route_offer(bundle,snap)["provider"] is None
+            snap["burn_mode"]=burn()
+            assert WR._route_offer(bundle,snap)["account"]=="codex"
+            with patch.object(WR, "_route_offer_core", return_value=dict(item="LEAD",provider="gemini",account="agy",why="wrong pool")):
+                assert WR._route_offer(bundle,snap)["provider"] is None
 
 
 def t_stalled_reserve_work_rings_operations():
@@ -196,9 +200,23 @@ def t_stalled_reserve_work_rings_operations():
 def t_preview_and_unmeasured_inputs_do_not_mutate():
     with tempfile.TemporaryDirectory() as tmp:
         root=setup(tmp); cfg=config(); before={}; filed=[]
-        for b in (burn(state="off"),burn(state="unmeasured"),burn(NOW-10000),burn(ends=NOW-1)):
+        for b in (None, {}, burn(state="off"),burn(state="unmeasured"),burn(NOW-10000),burn(ends=NOW-1)):
             RW.step(cfg,b,snapshot(),before,{},NOW,root=root,file_job=filed.append,route=route)
         assert not filed
+        # Missing, unmeasured, stale, and past-reset Burn Mode must also park existing reserve offers at the router gate.
+        iid=RW.PREFIX+"DOCS_0123456789ABCDEF"
+        job=dict(item=iid, provider="codex", account="codex", ends=burn()["accounts"]["codex"]["ends"])
+        offer=RW.offer(job)
+        with patch.object(RW.AP, "plan_dir", return_value=root):
+            for label, b in (("missing", None), ("unmeasured", burn(state="unmeasured")),
+                             ("stale", burn(NOW-10000)), ("past_reset", burn(ends=NOW-1))):
+                snap=snapshot(offers=[])
+                snap.update(burn_mode=b, reserve_work=dict(config=cfg, jobs={iid: job}))
+                why, acct=RW.route_guard(offer, snap, route)
+                assert acct is None and why, (label, why, acct)
+                with patch.object(WR, "_route_offer_core", side_effect=lambda o,s,*a: route(o,s)):
+                    placed=WR._route_offer(offer, snap)
+                assert placed["provider"] is None, (label, placed)
         state={}
         result=RW.step(cfg,burn(),snapshot(),state,{},NOW,root=root,file_job=filed.append,route=route,apply=False)
         assert not state and not filed and result["would_admit"], result
@@ -443,6 +461,7 @@ def t_claude_reserve_selects_its_account_host_and_gemini_still_runs():
 
 def t_partial_filing_retries_home_and_shape_on_next_pass():
     import subprocess
+    import model
     with tempfile.TemporaryDirectory() as tmp:
         root=setup(tmp); state={}; items={}; attempts=[]
         def flaky_file(job):
@@ -457,6 +476,19 @@ def t_partial_filing_retries_home_and_shape_on_next_pass():
         assert len(attempts)==2 and attempts[0]==attempts[1] and second['admitted']==[attempts[0]], (attempts, second)
         third=RW.step(config(), burn(NOW+20), snapshot(), state, items, NOW+20, root=root, file_job=flaky_file, route=route)
         assert len(attempts)==2 and not third['admitted'], (attempts, third)
+        # Real file_normal() must skip 'file' when the item already exists in the ledger and still run 'home' and 'shape'.
+        job=state['jobs'][attempts[0]]
+        for label, existing in (
+            ('unhomed', SimpleNamespace(state='proposed', home=None, shape_named=None)),
+            ('homed_unshaped', SimpleNamespace(state='proposed', home={'home': 'pipeline:reserve-'+job['item'][-16:].lower()}, shape_named=None)),
+        ):
+            with patch.object(model, 'read', return_value=[]), \
+                 patch.object(model, 'replay', return_value=SimpleNamespace(items={job['item']: existing})), \
+                 patch.object(RW.subprocess, 'run', return_value=SimpleNamespace(returncode=0)) as cli:
+                RW.file_normal(job)
+            commands=[c.args[0] for c in cli.call_args_list]
+            verbs=[c[2] for c in commands]
+            assert verbs==['home', 'shape'] and '--enter' in commands[-1] and '--publish' in commands[-1], (label, commands)
 
 
 def t_global_queue_bound_and_stale_off_alarm_guard():
@@ -512,6 +544,17 @@ def t_list_home_offer_and_unreadable_reserve_state():
                 (plan/'burn_mode.json').write_text(json.dumps(burn(state='off')))
                 o_off=LH.offer(items, [iid], set(), reading=read_fn, now=NOW, any_provider=True, game_pause={'on': False})
                 assert iid not in o_off['offer'] and iid in o_off['parked'], o_off
+                # Unmeasured, stale, past-reset, and missing burn_mode.json must all park the reserve offer.
+                for label, payload in (('unmeasured', burn(state='unmeasured')),
+                                       ('stale', burn(NOW-10000)),
+                                       ('past_reset', burn(ends=NOW-1)),
+                                       ('missing', None)):
+                    if payload is None:
+                        (plan/'burn_mode.json').unlink()
+                    else:
+                        (plan/'burn_mode.json').write_text(json.dumps(payload))
+                    o_parked=LH.offer(items, [iid], set(), reading=read_fn, now=NOW, any_provider=True, game_pause={'on': False})
+                    assert iid not in o_parked['offer'] and iid in o_parked['parked'], (label, o_parked)
                 (plan/'burn_mode.json').write_text(json.dumps(burn()))
                 with patch.object(RW,'policy',return_value=dict(config(), enabled=False)):
                     o_dis=LH.offer(items, [iid], set(), reading=read_fn, now=NOW, any_provider=True, game_pause={'on': False})
@@ -675,6 +718,27 @@ def t_empty_source_entries_are_printed_as_dormant_generators():
         assert len(filed) == 1 and filed[0]['entry'] == 'docs', filed
 
 
+def t_entry_provider_restriction_blocks_other_pools_without_stalling():
+    # Boundary ACCEPTS / burn_mode_starts_only_on_its_pool_after_ready_work: a provider-restricted entry with real
+    # sources must not file onto another provider's expiring pool or ring Operations for it.
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp)
+        cfg=dict(enabled=True, max_queued=2, stalled_s=1200, entries=[
+            dict(key='codex-only', task='Read one codex-only source.', sources=['design/*.md'], providers=['codex'], max_queued=1)])
+        snap=snapshot()
+        snap['accounts']['agy']=dict(snap['accounts']['steven'], provider='Gemini', left=80, line=20)
+        for account in ('steven', 'agy'):
+            state={}; filed=[]; signals=[]
+            bm=burn(NOW); bm['accounts'][account]=bm['accounts'].pop('codex')
+            bm_late=burn(NOW+1300); bm_late['accounts'][account]=bm_late['accounts'].pop('codex')
+            RW.step(cfg, bm, snap, state, {}, NOW, root=root, file_job=filed.append, signal=lambda *a: signals.append(a))
+            r_late=RW.step(cfg, bm_late, snap, state, {}, NOW+1300, root=root, file_job=filed.append, signal=lambda *a: signals.append(a))
+            assert not filed and not signals and not r_late['accounts'][account]['stalled'], (account, filed, signals, r_late)
+        codex_filed=[]
+        RW.step(cfg, burn(), snap, {}, {}, NOW, root=root, file_job=codex_filed.append, route=route)
+        assert len(codex_filed)==1 and codex_filed[0]['account']=='codex' and codex_filed[0]['entry']=='codex-only', codex_filed
+
+
 def main():
     t_filing_from_inside_a_helper_run_names_its_program()
     print("PASS t_filing_from_inside_a_helper_run_names_its_program")
@@ -684,6 +748,8 @@ def main():
     print("PASS t_standing_ignores_non_live_claude_windows_while_holding_active_alarms")
     t_empty_source_entries_are_printed_as_dormant_generators()
     print("PASS t_empty_source_entries_are_printed_as_dormant_generators")
+    t_entry_provider_restriction_blocks_other_pools_without_stalling()
+    print("PASS t_entry_provider_restriction_blocks_other_pools_without_stalling")
     t_standing_list_generates_small_deduplicated_jobs()
     print("PASS t_standing_list_generates_small_deduplicated_jobs")
     t_a_ready_row_the_ticket_lane_refuses_does_not_block_reserve_work()
