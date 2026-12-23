@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1797976563.553928,
+ "last_act_at": 1797998007.4908493,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -109,10 +109,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1309,
+ "rev": 1313,
  "schema": 1,
- "sent_at": 1797977456.1113226,
- "sent_at_utc": "2026-12-22T22:10:56Z",
+ "sent_at": 1797998164.6023636,
+ "sent_at_utc": "2026-12-23T03:56:04Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -220,7 +220,7 @@
     "why": "no reason given"
    }
   ],
-  "account_plan.rev": 66,
+  "account_plan.rev": 70,
   "account_plan.steps": [
    {
     "ends": "2026-11-27T16:00:00-08:00",
@@ -236,6 +236,13 @@
     "name": "lukas",
     "use": "lukas",
     "why": "from switching_plan.json (standing)"
+   },
+   {
+    "ends_at_reset_of": "steven",
+    "from": "2026-12-22T19:45:38-08:00",
+    "leave": 8,
+    "name": "steven.T67",
+    "use": "steven"
    },
    {
     "ends_at_reset_of": "steven",
@@ -282,7 +289,7 @@
     "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
    },
    {
-    "ends": "2026-12-24T00:00",
+    "ends": "2026-12-24T21:00",
     "from": "2026-12-23T14:00",
     "leave": 1,
     "name": "steven_gift_burn",
