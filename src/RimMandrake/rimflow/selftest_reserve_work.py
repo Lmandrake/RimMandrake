@@ -240,6 +240,9 @@ def t_store_migration_and_runtime_intents_are_isolated():
             RW.file_normal(called[0])
             commands=[c.args[0] for c in cli.call_args_list]
             assert commands[0][2]=='file' and commands[1][2]=='home' and commands[2][2]=='shape' and '--enter' in commands[2] and '--publish' in commands[2], commands
+            # The worker reads the filed title, so it must name the selected source and the entry's small task.
+            title=commands[0][commands[0].index('--title')+1]
+            assert 'design/a.md' in title and config()['entries'][0]['task'] in title, title
 
 
 def t_incident_standing_holds_on_unknown_and_clears_on_progress():
