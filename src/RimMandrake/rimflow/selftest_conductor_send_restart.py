@@ -234,7 +234,7 @@ def _wake(p, rq, gen):
 def t_one_function_says_whose_message_it_is():
     sch = T.bsched(backstop_quiet_tokens=LINE)
     read = {"tx": {"ctx_tokens": 206_886}, "mode": RM.AUTO, "helpers": [], "holds": []}
-    for label, body in WAKES:
+    for label, body in WAKES + (("a [RimFlow ] prompt", "[RimFlow wake] 1 detached run ended"),):
         out = H.send_restart({"prompt": body}, sch, reading=read) or ""
         check("--ticket CONTEXT" in out and "--fresh" in out and "--now" in out and "206,886" in out and "--note" in out,
               "notice hook: %s orders the restart (%r)" % (label, out[:120]))
@@ -243,20 +243,44 @@ def t_one_function_says_whose_message_it_is():
     out = H.send_restart({"prompt": "why did <task-notification> show up?"}, sch, reading=read) or ""
     check("His message is the natural break" in out and "at his message" in out,
           "notice hook: his words that quote a notice stay his message")
+    # The request and wake read record origin, not text prefix alone: his message starting with <task-notification>
+    # stays his (carried first) and a system notice without that tag stays a notice.
+    his_tag = "<task-notification> why did this fire?"
+    plain_notice = "plain program notice without tag"
+    recs = [T._hu("1970-01-12T13:30:00Z", FIRST, turnOrigin="human"), T._ha("1970-01-12T13:31:00Z"),
+            _notice("1970-01-12T13:45:00Z", plain_notice), T._hu("1970-01-12T13:45:01Z", his_tag),
+            T._ha("1970-01-12T13:45:05Z", "tool_use")]
+    p, _ = T._bt("sid-old", recs)
+    oi = SR.open_inputs(p)
+    check(oi and [SR._text(r) for r in oi["his"]] == [his_tag] and [SR._text(r) for r in oi["notices"]] == [plain_notice],
+          "origin: open_inputs classifies by record origin over text prefix (%r)" % (oi,))
+    rc, _, rq = _request(recs)
+    check(rc == 0 and rq, "origin: request written (%s)" % rc)
+    if rq:
+        p, _ = T._bt("sid-old", recs)
+        o = _wake(p, rq, "gorig")
+        check(0 < o.find(his_tag) < o.find("Answer these FIRST") < o.find("== PROGRAM NOTICES") < o.find(plain_notice),
+              "origin: his tagged message is carried first and the untagged system notice under notices (%r)" % o[:1200])
 
 
 def t_a_notice_alone_restarts_the_window():
+    r_notice = SR.send_restart_reason(CFG, TX, RM.AUTO, [], [], his=False) or ""
+    check("at a program notice" in r_notice and "his message" not in r_notice.lower(),
+          "notice reason: never says his message (%r)" % r_notice)
     for n, (label, body) in enumerate(WAKES):
         recs = _window(body)
         rc, out, rq = _request(recs)
-        check(rc == 0 and rq and "RESTART REQUESTED" in out and "REFUSED" not in out,
-              "notice request: %s, no word of his in the window -> requested (%s, %s)" % (label, rc, out.strip()[-160:]))
+        check(rc == 0 and rq and "RESTART REQUESTED" in out and "REFUSED" not in out
+              and "his message" not in out.lower() and "his message" not in str(rq).lower(),
+              "notice request: %s, no word of his in the window -> requested without saying his message (%s, %s)"
+              % (label, rc, out.strip()[-160:]))
         if not rq:
             continue
         p, ends = T._bt("sid-old", recs)
         check(rq["tx_offset"] == ends[3], "notice request: %s: the cursor is the start of the notice" % label)
         o = _wake(p, rq, "gn%d" % n)
-        check(body in o and "Answer these FIRST" not in o, "notice wake: %s is printed whole, nothing of his is claimed (%r)"
+        check(body in o and "Answer these FIRST" not in o and "== PROGRAM NOTICES" in o and "Act on each now" in o,
+              "notice wake: %s is printed whole with the order to act on it, nothing of his is claimed (%r)"
               % (label, o[:1500]))
 
 
@@ -274,21 +298,30 @@ def t_an_answered_message_is_not_carried_again():
 def t_the_notice_is_carried_whole():
     mid = {"type": "attachment", "timestamp": "1970-01-12T13:45:07Z", "attachment": {
         "type": "queued_command", "commandMode": "task-notification", "prompt": BG_FAILED}}
+    removed_body = STOP % "REMOVED_QUEUED_NOTICE_MUST_NOT_APPEAR"
+    rem_enq = {"type": "queue-operation", "operation": "enqueue", "timestamp": "1970-01-12T13:45:08Z", "content": removed_body}
+    rem_rm = {"type": "queue-operation", "operation": "remove", "timestamp": "1970-01-12T13:45:08Z", "content": removed_body}
     late = {"type": "queue-operation", "operation": "enqueue", "timestamp": "1970-01-12T13:45:09Z", "content": LOG_LINE}
-    recs = _window(RUN_END)[:-1] + [T._hu("1970-01-12T13:45:01Z", MSG), T._ha("1970-01-12T13:45:05Z", "tool_use"), mid, late]
+    recs = _window(RUN_END)[:-1] + [T._hu("1970-01-12T13:45:01Z", MSG), T._ha("1970-01-12T13:45:05Z", "tool_use"),
+                                    mid, rem_enq, rem_rm, late]
     rc, _, rq = _request(recs)
     p, ends = T._bt("sid-old", recs)
     check(rc == 0 and rq["tx_offset"] == ends[3], "both: the cursor is the first input with no ended turn after it")
     o = _wake(p, rq, "gboth")
-    check(0 < o.find(MSG) < o.find("Answer these FIRST") < o.find("RUN_END_LAST_LINE") < o.find("bajiul1q9")
-          < o.find("2026-12-23T01:15:32Z - DETACHED"),
-          "both: his message first, then each notice, one from the running turn and one still queued included")
+    check(RUN_END in o and BG_FAILED in o and LOG_LINE in o and "== PROGRAM NOTICES" in o and "Act on each now" in o,
+          "both: each notice is printed whole with the order to act on it")
+    check(0 < o.find(MSG) < o.find("Answer these FIRST") < o.find("== PROGRAM NOTICES") < o.find(RUN_END)
+          < o.find(BG_FAILED) < o.find(LOG_LINE),
+          "both: his message first, then each notice whole, one from the running turn and one still queued included")
+    check("REMOVED_QUEUED_NOTICE_MUST_NOT_APPEAR" not in o,
+          "both: a queue-operation enqueue followed by remove is not carried")
 
 
 def t_an_unreadable_transcript_refuses():
     torn = _request(_window(RUN_END), tear=True)
-    check(torn[0] == 3 and torn[2] is None and "REFUSED" in torn[1],
-          "request: a transcript that cannot be read to its end -> REFUSED (%s)" % torn[1].strip()[-120:])
+    check(torn[0] == 3 and torn[2] is None and "REFUSED" in torn[1]
+          and ("unreadable" in torn[1].lower() or "could not be read" in torn[1].lower()),
+          "request: a transcript that cannot be read to its end -> REFUSED saying why (%s)" % torn[1].strip()[-120:])
     rc, out, rq = _request([T._ha("1970-01-12T13:41:00Z")])
     check(rc == 0 and rq and rq["input_ts"] is None, "nothing open: the restart is requested (%s, %s)" % (rc, out.strip()[-120:]))
 
