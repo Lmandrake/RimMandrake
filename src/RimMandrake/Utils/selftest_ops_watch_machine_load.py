@@ -282,6 +282,26 @@ def t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does():
         for t in (2200.0, 2800.0, 3400.0, 4000.0):
             k = at(t, 100.0, 22.0)
         check("spike: the same load held over several passes rings", (k.get(KEY) or {}).get("v") == 1, k.get(KEY))
+    finally:
+        if old_dir is None:
+            os.environ.pop("RM_OPS_WATCH_DIR", None)
+        else:
+            os.environ["RM_OPS_WATCH_DIR"] = old_dir
+
+
+def t_one_sample_after_a_gap_rings_nothing():
+    """The averages restart at one sample after a gap over 15 minutes; that sample rings only beside an earlier one."""
+    if not HOSTS:
+        check("gap: a host exists", False, HOSTS)
+        return
+    h = HOSTS[0]
+    old_dir = os.environ.get("RM_OPS_WATCH_DIR")
+    os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "gap_ops")
+
+    def at(t, busy, queue):
+        return in_process_at(dict(all_quiet(), **{h: "WIN\n%.2f %.2f 18\n0.10 0.10 0.10 1/1 1\n18\n" % (busy, queue)}), t)
+    try:
+        at(4000.0, 100.0, 22.0)
         k = at(9000.0, 100.0, 22.0)
         check("gap: one sample over the line after a gap over HELD_GAP_MAX_S rings nothing (no sample beside it says it held)",
               (k.get(KEY) or {}).get("m") == "MEASURED" and (k.get(KEY) or {}).get("v") == 0, k.get(KEY))
@@ -297,7 +317,7 @@ def t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does():
         # a jam that takes every other Windows reading still rings: the samples on both sides of the gap are over the line
         k = at(22600.0, 100.0, 27.1)
         check("gap: samples over the line on both sides of a 22 minute gap ring", (k.get(KEY) or {}).get("v") == 1, k.get(KEY))
-        os.remove(TMP / "spike_ops" / "load_smooth.json")
+        os.remove(TMP / "gap_ops" / "load_smooth.json")
         k = at(30000.0, 100.0, 27.1)
         check("gap: the first sample ever, over the line, rings nothing", (k.get(KEY) or {}).get("v") == 0, k.get(KEY))
     finally:
@@ -305,6 +325,19 @@ def t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does():
             os.environ.pop("RM_OPS_WATCH_DIR", None)
         else:
             os.environ["RM_OPS_WATCH_DIR"] = old_dir
+
+
+def t_a_jammed_disk_holds_launches_when_windows_cannot_be_read():
+    """Guardian 2026-12-23 11:28Z: no Windows line, WSL load 21.31, io full avg60=71.90; its launch line was 22.5."""
+    jam = ("WIN\n21.31 21.36 23.66 4/998 1\n18\nsome avg10=0.00 avg60=0.00 avg300=0.27 total=1\n"
+           "full avg10=71.65 avg60=71.90 avg300=68.65 total=1\n")
+    cfg = {"machine_load_per_core": 1.25}
+    over, why = ML.over_line(ML.parse(jam), cfg)
+    check("jam: a host whose disk is jammed reads over the launch line with no Windows reading", over is True, why)
+    held, _note = ML.hand_hold(ML.parse(jam), cfg)
+    check("jam: a hand launch there holds", bool(held), held)
+    over, why = ML.over_line(ML.parse(jam.replace("avg60=71.90", "avg60=3.00")), cfg)
+    check("jam: the same answer with a working disk is under the line", over is False, why)
 
 
 def in_process_at(readings, now):
@@ -327,6 +360,8 @@ def main():
     t_a_machine_that_cannot_be_read_is_unmeasured_never_zero()
     t_each_host_is_read_at_its_own_line()
     t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does()
+    t_one_sample_after_a_gap_rings_nothing()
+    t_a_jammed_disk_holds_launches_when_windows_cannot_be_read()
     t_a_pass_off_the_live_store_never_reaches_a_real_host()
     t_the_load_series_reaches_the_digest()
     t_the_line_is_the_lanes_own()
