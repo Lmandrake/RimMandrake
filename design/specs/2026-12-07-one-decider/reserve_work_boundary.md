@@ -33,28 +33,30 @@ adds no trial runner, art workflow or second account policy.
 - **standing_list_generates_small_deduplicated_jobs.** Each selected source revision
   and entry has one stable job ID across passes and reset windows. The queue and
   each entry obey the store's bounds. Each job names its source and a small task,
-  can be stopped midway, and uses the normal ledger, home, offer, claim and result
+  can be stopped midway, and uses the normal ledger, ticket home (`rimflow home`), offer, claim and result
   contract. A crash between recording an intent and filing retries the same ID.
   A job that no run claimed by the end of its reset window is dropped, and its
   source revision is not filed again.
 - **burn_mode_starts_only_on_its_pool_after_ready_work.** Only an account
   whose fresh Burn Mode reading is `on`, with usable capacity, generates jobs. Normal ready work on that account
   goes first; a ticket that the last Workshop tick (`list_dispatch.py`) refuses (`LANE_REFUSES`:
-  held, waiting, or launched only after a hand acts) is not ready work. A ticket
-  that waits only for room stays ready work. Existing reserve offers
+  held, waiting, or launched only after a run names the ticket with `rimflow shape <ID> --enter` or the
+  Conductor lifts its stop with `list_dispatch.py clear`) is not ready work.
+  A ticket that waits only for room stays ready work. Existing reserve offers
   park when Burn Mode ends, `router.reserve_work` has `enabled` false, `router.binds`
   is off, or normal work can use the same account. Routing checks the account again
   at each start that asks the router (`step3_every_start_asks_the_router.md`) and
   for each bundled member.
-  The Workshop lane starts a Claude reserve job only on the machine that the plan named, else the job waits
+  The Workshop lane starts a Claude reserve job only on the machine that the work router's
+  plan (`work_router.py plan`) named, else the job waits
   (`selftest_router_binds.t_a_reserve_job_starts_only_on_the_machine_of_its_expiring_account`).
 - **stalled_reserve_work_rings_operations.** When `stalled_s` passes with no new job
   filed and no recorded job progress, the pass signals Operations. The signal needs an
   eligible source and an account whose measured allowance would expire unused. The signal names the
   account, reset and actual blocker. Repeated
   signals share one incident; recovery stops the signal and the normal incident
-  standing reading closes it after the incident table's `sustain_min`. A missing or stale
-  reserve reading cannot clear an incident. A new window can ring again. A meter fall alone is
+  standing reading closes it after `sustain_min` of `src/RimMandrake/rimflow/alarm_routes.json`.
+  A missing or stale reserve reading cannot clear an incident. A new window can ring again. A meter fall alone is
   never recorded as job progress. Missing readings do not assert recovery.
 - **preview_and_unmeasured_inputs_do_not_mutate.** Dry runs write no ledger, state
   or alarm. Missing, stale, off or past-reset Burn Mode starts no job. Unreadable
