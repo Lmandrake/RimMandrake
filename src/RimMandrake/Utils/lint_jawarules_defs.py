@@ -39,7 +39,7 @@ def read(p):
 
 def main(argv):
     quiet = "--quiet" in argv
-    src_root = argv[argv.index("--src-root") + 1] if "--src-root" in argv else SRC
+    src_root = os.path.abspath(argv[argv.index("--src-root") + 1]) if "--src-root" in argv else SRC
     mod = os.path.join(src_root, "RimStarWars", "JawaRules")
     base = os.path.join(mod, "Source")
     errs, warns, info = [], [], []
@@ -128,7 +128,7 @@ def main(argv):
     # jr-guard
     seen = unguarded = 0
     for p in LA.all_xml(src_root):
-        if os.path.commonpath([p, mod]) == mod:
+        if os.path.commonpath([os.path.abspath(p), mod]) == mod:
             continue
         txt = read(p)
         if NS not in txt:
@@ -183,12 +183,18 @@ PLANTS = [
 ]
 
 
+def _plant_hits(returncode, stdout, stderr):
+    if returncode != 1 or "Traceback" in (stdout + stderr):
+        return []
+    return [l for l in stdout.splitlines() if l.startswith("ERROR")]
+
+
 def plant_check():
     import shutil
     import subprocess
     import tempfile
     caught = 0
-    for name, rel, old, new in PLANTS:
+    for name, rel, old, new in [(None, None, None, None)] + list(PLANTS):
         with tempfile.TemporaryDirectory() as td:
             dst = os.path.join(td, "RimStarWars")
             os.makedirs(dst)
@@ -196,14 +202,20 @@ def plant_check():
             # the defs and the one texture it leans on live in other mods: mirror just those
             for other, sub in (("StarWarsRaces", "Defs"), ("Armoury", "Defs"), ("Armoury", os.path.join("Textures", "SWApparel", "Robes", "jawa"))):
                 shutil.copytree(os.path.join(SRC, "RimStarWars", other, sub), os.path.join(dst, other, sub), dirs_exist_ok=True)
-            f = os.path.join(dst, "JawaRules", rel)
-            t = open(f, encoding="utf-8").read()
-            if old not in t:
-                print("PLANT TARGET NOT FOUND:", name)
-                continue
-            open(f, "w", encoding="utf-8").write(t.replace(old, new, 1))
+            if name is not None:
+                f = os.path.join(dst, "JawaRules", rel)
+                t = open(f, encoding="utf-8").read()
+                if old not in t:
+                    print("PLANT TARGET NOT FOUND:", name)
+                    continue
+                open(f, "w", encoding="utf-8").write(t.replace(old, new, 1))
             r = subprocess.run([sys.executable, os.path.abspath(__file__), "--quiet", "--src-root", td], capture_output=True, text=True)
-            hit = [l for l in (r.stdout + r.stderr).splitlines() if l.startswith("ERROR") or "Traceback" in l]
+            if name is None:
+                if r.returncode != 0 or "Traceback" in (r.stdout + r.stderr) or any(l.startswith("ERROR") for l in r.stdout.splitlines()):
+                    print("BASELINE FAILED:", (r.stdout + r.stderr).strip())
+                    return 1
+                continue
+            hit = _plant_hits(r.returncode, r.stdout, r.stderr)
             print(("CAUGHT  " if hit else "MISSED  ") + name + ("  " + hit[0] if hit else ""))
             caught += bool(hit)
     print(f"{caught}/{len(PLANTS)} planted defects caught")

@@ -216,13 +216,22 @@ def main():
           len(clicks) == 1 and sq.problems and "still open after its handler" in sq.problems[0],
           "%d clicks, %s" % (len(clicks), sq.problems))
     # The full list's first map (ArchSmall 2026-12-23) opens both "mod features" windows together; the calm refused NOT_CALM.
-    mf = world()
-    mq = Q.QuietSite(mf, suite="isolated", controls=["modal_broker"])
-    mq.sleep = lambda t: None
-    mf.wins = ["VEF.Dialog_ModFeatures", "VEF.Dialog_ModFeaturesDismissHelp"]
-    mm = mq.modals()
-    check("the two mod-features windows are closed, with no click", not mf.wins and mm["handled"] and not mm["unknown"]
-          and not mq.problems and not [c for c in mf.calls if c[0] == "rimworld/click_ui_target"], "%s %s" % (mm, mq.problems))
+    for label, wins in (
+        ("the two mod-features windows are closed, with no click",
+         ["VEF.Dialog_ModFeatures", "VEF.Dialog_ModFeaturesDismissHelp"]),
+        ("mod-features dismiss-help alone is closed, with no click",
+         ["VEF.Dialog_ModFeaturesDismissHelp"]),
+        ("mod-features windows in reversed stack order are closed, with no click",
+         ["VEF.Dialog_ModFeaturesDismissHelp", "VEF.Dialog_ModFeatures"]),
+    ):
+        mf = world()
+        mq = Q.QuietSite(mf, suite="isolated", controls=["modal_broker"])
+        mq.sleep = lambda t: None
+        mf.wins = list(wins)
+        mm = mq.modals()
+        check(label, not mf.wins and mm["handled"] and not mm["unknown"]
+              and not mq.problems and not [c for c in mf.calls if c[0] == "rimworld/click_ui_target"],
+              "%s %s" % (mm, mq.problems))
     w.wins = ["Dialog_SomethingUnknown"]
     qs.problems = []
     m = qs.modals()
