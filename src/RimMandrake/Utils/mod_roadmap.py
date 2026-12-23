@@ -33,28 +33,31 @@ STAGES = [("later", "Later", "planned, no run yet"), ("next", "Next", "next in l
           ("done", "Done", "the owner accepted it")]
 WORD = {k: w for k, w, _ in STAGES}
 RANK = {k: i for i, (k, _, _) in enumerate(STAGES)}
+LEFT = ("stage", "needs", "now", "verdict", "last")     # sorted as numbers, read as words: they stand on the left
+SAID = {"fix asked": ("fix asked", 1), "walked": ("walked", 2), "passed": ("passed", 3), "accepted": ("passed", 3)}
 
-COLS = [  # key, header, group, kind of value (n number, t text), what it says
+COLS = [ # key, header, group, kind of value (n number, t text), what it says
     ("mod", "Mod", "", "t", "click a row for its bars and its reviews"),
     ("plan", "Plan", "", "n", "place in the plan"),
     ("stage", "Stage", "", "n", "sorts from Later to Done"),
-    ("now", "Running now", "", "n", "how long the session that runs now has been going"),
     ("needs", "Needs you", "", "n", "a walk or a question that waits for the owner"),
-    ("kind", "Kind", "", "t", ""),
-    ("version", "Version", "", "t", "the version the newest build states"),
-    ("bars", "Passing/all", "Bars", "n", "solid: a reviewer saw it pass. Hatched, with a plus: the builder says so"),
-    ("failing", "Failing", "Bars", "n", ""),
+    ("now", "Running", "", "n", "how long the session that runs now has been going"),
+    ("bars", "Passing/all", "Bars", "n", "solid: a reviewer saw it pass. After the plus: the builder says it works"),
+    ("failing", "Failing", "Bars", "n", "after the plus: failed its last review, and the builder says it is fixed"),
     ("untested", "Untested", "Bars", "n", ""),
-    ("reviews", "Reviews", "Faults", "n", "finished review runs"),
+    ("open", "Open", "Faults", "n", "faults not closed. After the plus: the builder closed them, no reviewer has looked since"),
     ("latest", "Latest", "Faults", "n", "faults the latest finished review found"),
     ("mean", "Per review", "Faults", "n", "mean faults per finished review, and each review's count, oldest first"),
-    ("open", "Open now", "Faults", "n", "faults found and not yet closed"),
+    ("reviews", "Reviews", "Faults", "n", "finished review runs"),
+    ("seen", "Reviewed", "Version", "t", "the version that the latest finished review looked at"),
+    ("version", "Newest", "Version", "t", "the version the newest build states"),
     ("walks", "Walks", "Owner", "n", "walks the owner has ended with a verdict"),
-    ("verdict", "Last verdict", "Owner", "t", ""),
-    ("sessions", "Sessions", "Cost", "n", "the builder's sessions"),
+    ("verdict", "Verdict", "Owner", "n", "what the owner said after the last walk; sorts from 'fix asked' to 'passed'"),
+    ("sessions", "Sessions", "Cost", "n", "builder and reviewers together"),
     ("hours", "Hours", "Cost", "n", "builder and reviewers together"),
     ("tokens", "Tokens", "Cost", "n", "weighted tokens, builder and reviewers together"),
     ("last", "Last active", "", "n", "a time today, else the day; Pacific"),
+    ("kind", "Kind", "", "t", ""),
 ]
 
 
@@ -118,6 +121,12 @@ def num(n, tip="", hot=False):
     return V(str(n), n, tip, cls="hot" if hot and n else "")
 
 
+def plus(n, more, tip, hot=False):
+    """A count, then "+m": m more that rest on the builder's word alone. The plus never changes which count is higher."""
+    return V("%s%s" % (n, "<b>+%d</b>" % more if more else ""), round(n + min(more, 999) / 1000.0, 3) if more else n, tip,
+             cls="hot" if hot and n else "", total="%d,%d" % (n, more))
+
+
 def clock(t, day=True):
     return datetime.datetime.fromtimestamp(t, PT).strftime("%b %-d, %-I:%M %p" if day else "%-I:%M %p")
 
@@ -161,8 +170,8 @@ def cost(runs, now):
 
 def bar_states(builder, reviews):
     """-> [(n, title, state)]: 'checked' (the last reviewer who tried it saw it pass), 'claimed' (the builder says it
-    works, no reviewer has seen that), 'failing', 'untested', 'aside'. A reviewer's red stands until the builder writes
-    his bar list again after that review; then his word is a claim."""
+    works, no reviewer has seen that), 'refixed' (it failed its last review, and the builder says it works now), 'failing', 'untested', 'aside'. A reviewer's red stands until the builder writes
+    his bar list again after that review; then his word is a claim. title None: a bar the build added, with no title."""
     word = {}
     for r in sorted(reviews, key=lambda r: r["stamp"]):
         ended = max([s["end"] or 0 for s in r["sessions"]], default=0)
@@ -181,27 +190,29 @@ def bar_states(builder, reviews):
         elif his == "failing" and (builder["bars_at"] or 0) < at:
             st = "failing"
         elif mine in ("passing", "working"):
-            st = "claimed"
+            st = "refixed" if his == "failing" else "claimed"
         else:
             st = "failing" if his == "failing" else "untested"
-        out.append((n, public(title) if title else "Added during the build", st))
+        out.append((n, public(title) if title else None, st))
     return out
 
 
 def bars_cell(states):
-    k = {s: sum(1 for b in states if b[2] == s) for s in ("checked", "claimed", "failing", "untested")}
+    k = {s: sum(1 for b in states if b[2] == s) for s in ("checked", "claimed", "refixed", "failing", "untested")}
     y = sum(k.values())
     seg = "".join("<i class=%s style='width:%.1f%%'></i>" % (s, 100.0 * k[s] / y) for s in k if k[s])
-    text = "%d%s<s>/%d</s>" % (k["checked"], "<b>+%d</b>" % k["claimed"] if k["claimed"] else "", y)
+    said = k["claimed"] + k["refixed"]
+    text = "%d%s<s>/%d</s>" % (k["checked"], "<b>+%d</b>" % said if said else "", y)
     return V("<span class=bar>%s</span><span class=xy>%s</span>" % (seg, text),
-             round((k["checked"] + k["claimed"] / 1000.0) / y, 6),
+             round((k["checked"] + said / 1000.0) / y, 6),
              "%d seen passing by a reviewer, %d more on the builder's word, %d failing, %d untested, of %d"
-             % (k["checked"], k["claimed"], k["failing"], k["untested"], y),
-             total="%d,%d,%d" % (k["checked"], k["claimed"], y)), k
+             % (k["checked"], said, k["failing"], k["untested"], y),
+             total="%d,%d,%d,%d" % (k["checked"], k["claimed"], k["refixed"], y)), k
 
 
-def row_of(spec, facts, verdicts, now):
-    """One mod's record from the runs -> {cells, stage, active, detail}. spec: the plan's entry."""
+def row_of(spec, facts, verdicts, now, most=1):
+    """One mod's record from the runs -> {cells, stage, running, needs, detail}. spec: the plan's entry. most: the
+    highest fault count of any review on the page, the one scale of every row's small bars."""
     name, pitch, kind, state, run_mod, folders = spec["mod"]
     runs = [r for r in facts["runs"].values() if run_mod and r["mod"] == run_mod]
     builders = sorted((r for r in runs if not r["suffix"]), key=lambda r: r["stamp"])
@@ -245,8 +256,8 @@ def row_of(spec, facts, verdicts, now):
     else:
         stage = "paused"
     c["stage"] = V("<span class='st %s'>%s</span>" % (stage, WORD[stage]), RANK[stage])
-    c["version"] = next((V(html.escape(v), v) for v in [b["versions"].get(f) for f in folders + [run_mod]] if v and
-                         re.fullmatch(r"[\w.+-]{1,20}", v)), none("the build states no version yet"))
+    v = version_in(b, folders + [run_mod])
+    c["version"] = V(html.escape(v), v) if v else none("the build states no version yet")
 
     live = busy_b + busy_r
     if live:
@@ -260,27 +271,19 @@ def row_of(spec, facts, verdicts, now):
         c["now"] = none("nothing works on it now")
 
     if spec["with"]:   # the figures stand once, in the row of the mod it is built with
-        for k in ("bars", "failing", "untested", "reviews", "latest", "mean", "open", "walks", "verdict", "sessions",
+        for k in ("bars", "failing", "untested", "reviews", "latest", "mean", "open", "seen", "walks", "verdict", "sessions",
                   "hours", "tokens", "needs", "last"):
             c[k] = blank("counted in the row of " + spec["with"])
-        return {"cells": c, "stage": stage, "running": bool(live), "needs": 0, "detail": d}
+        return {"cells": c, "stage": stage, "running": False, "needs": 0, "detail": d}
 
-    questions = b["questions"] and (b["questions_at"] or 0) > (b["answered_at"] or 0)   # no count: answers are written in many shapes
-    said = "questions are written for the owner, and no answer came after them"
-    if stage == "walk":
-        needs, c["needs"] = 3, V("<span class=need>Walk</span>" + (" <s>+ questions</s>" if questions else ""),
-                                 3.5 if questions else 3, "a walk is ready" + ("; " + said if questions else ""))
-    elif questions and stage != "done":
-        needs, c["needs"] = 2, V("Questions", 2, said)
-    elif asked and stage in ("building", "review"):
-        needs, c["needs"] = 0, V("<span class=soon>Walk soon</span>", 1, "a walk is written up; the work still goes on")
-    else:
-        needs, c["needs"] = 0, none("nothing waits for the owner")
-
+    failing = 0
     if b["bars"]:
         d["bars"] = states = bar_states(b, done_reviews)
         c["bars"], k = bars_cell(states)
-        c["failing"], c["untested"] = num(k["failing"], hot=True), num(k["untested"])
+        failing = k["failing"]
+        c["failing"] = plus(failing, k["refixed"], "%d failed the last review, and the builder says they work now" % k["refixed"]
+                            if k["refixed"] else "", hot=True)
+        c["untested"] = num(k["untested"])
         if any(x[2] == "unreadable" for x in b["bars"]):
             d["causes"].append("the state of some bars is written in words this page does not know; they count as untested")
     else:
@@ -289,27 +292,47 @@ def row_of(spec, facts, verdicts, now):
 
     counts = [len(r["faults"]) for r in done_reviews]
     c["reviews"] = num(len(counts))
-    if counts:
-        c["latest"] = num(counts[-1], "review of " + clock(R.epoch(done_reviews[-1]["stamp"])))
-        top = max(counts) or 1
-        spark = "".join("<i style='height:%d%%'></i>" % max(6, round(100 * n / top)) for n in counts)
+    last = done_reviews[-1] if done_reviews else None
+    if last:
+        c["latest"] = num(counts[-1], "review of " + clock(R.epoch(last["stamp"])))
+        spark = "".join("<i style='height:%dpx'></i>" % max(1, round(16 * n / most)) for n in counts)
         mean = statistics.mean(counts)
         c["mean"] = V("<span class=spark>%s</span>%.1f" % (spark, mean), round(mean, 3),
                       "each review, oldest first: " + ", ".join(map(str, counts)), total="%d,%d" % (sum(counts), len(counts)))
+        v = version_in(last, folders + [run_mod])
+        c["seen"] = V(html.escape(v), v) if v else none("the review states no version")
     else:
-        c["latest"] = c["mean"] = none("no finished review yet")
-    if b.get("open") is not None:
-        c["open"] = num(b["open"], "%d more wait for the owner's answer" % b["open_note"] if b["open_note"] else "", hot=True)
-    elif b.get("open_note") == "none yet":
-        c["open"] = none("no fault has been listed yet")
+        c["latest"] = c["mean"] = c["seen"] = none("no finished review yet")
+    open_, more = R.open_faults(b.get("ledger") or {"why": "no fault list"}, last)
+    if open_ is not None:
+        c["open"] = plus(open_, more, "the builder closed %d of the latest review's faults; no reviewer has looked since" % more
+                         if more else "", hot=True)
     else:
-        c["open"] = unread(str(b.get("open_note") or "no fault list"))
+        c["open"] = unread(more) if more else none("no fault has been listed yet")
+
+    questions = b["questions"] and (b["questions_at"] or 0) > (b["answered_at"] or 0)   # no count: answers are written in many shapes
+    said = "questions are written for the owner, and no answer came after them"
+    if stage == "walk":   # what he should know before he walks stands under the word
+        know = ["%d failing" % failing] * bool(failing) + ["%d open" % (open_ or 0)] * bool(open_) + \
+               ["not reviewed"] * (not last) + ["questions"] * bool(questions)
+        needs, c["needs"] = 3, V("<span class=need>Walk</span>" + ("<small>%s</small>" % ", ".join(know) if know else ""),
+                                 3.5 if questions else 3, "a walk is ready" + ("; " + said if questions else ""))
+    elif questions and stage != "done":
+        needs, c["needs"] = 2, V("Questions", 2, said)
+    elif asked and stage in ("building", "review"):
+        needs, c["needs"] = 0, V("<span class=soon>Walk soon</span>", 1, "a walk is written up; the work still goes on")
+    else:
+        needs, c["needs"] = 0, none("nothing waits for the owner")
+
     c["walks"] = num(len(walks))
-    c["verdict"] = V("<span class='vd %s'>%s</span>" % (walks[-1][1].split()[0], walks[-1][1]), walks[-1][1],
-                     "walk of " + clock(walks[-1][0])) if walks else none("no walk yet")
+    if walks:
+        word, rank = SAID[walks[-1][1]]
+        c["verdict"] = V("<span class='vd %s'>%s</span>" % (word.split()[0], word), rank, "walk of " + clock(walks[-1][0]))
+    else:
+        c["verdict"] = none("no walk yet")
 
     whole, own, rev = cost(runs, now), cost(builders, now), cost(reviews, now)
-    c["sessions"] = num(own["sessions"])
+    c["sessions"] = num(whole["sessions"], "%d of the builder, %d of reviewers" % (own["sessions"], rev["sessions"]))
     c["hours"] = V(("≥" if whole["sec_floor"] else "") + "%.1f" % (whole["sec"] / 3600), round(whole["sec"] / 3600, 3),
                    "at least: some sessions have no end on record" if whole["sec_floor"] else "", whole["sec_floor"])
     if whole["read"]:
@@ -320,7 +343,7 @@ def row_of(spec, facts, verdicts, now):
     seen = [t for r in runs for s in r["sessions"] for t in (s["end"], s.get("wrote"), s["start"]) if t]
     c["last"] = V(day_or_time(max(seen), now), int(max(seen)), clock(max(seen))) if seen else none("no session yet")
     d["cost"] = (own, rev)
-    d["reviews"] = [(R.epoch(r["stamp"]), next((v for v in (r["versions"].get(f) for f in folders + [run_mod]) if v), None),
+    d["reviews"] = [(R.epoch(r["stamp"]), version_in(r, folders + [run_mod]),
                      None if r["live"] is not False else len(r["faults"]) if r["faults"] is not None else "?",
                      sum(1 for x in r["bars"] if x[2] == "passing"), sum(1 for x in r["bars"] if x[2] == "failing"),
                      len(r["bars"]), cost([r], now)) for r in reviews]
@@ -328,6 +351,10 @@ def row_of(spec, facts, verdicts, now):
     d["causes"] += [col + ": " + c[k].tip.removeprefix("Could not read: ") for k, col, *_ in COLS
                     if k in c and c[k].show == "?"]
     return {"cells": c, "stage": stage, "running": bool(live), "needs": needs, "detail": d}
+
+
+def version_in(run, folders):
+    return next((v for v in (run["versions"].get(f) for f in folders) if v and re.fullmatch(r"[\w.+-]{1,20}", v)), None)
 
 
 def src_version(folders):
@@ -341,6 +368,17 @@ def src_version(folders):
 
 # ---------------------------------------------------------------------------------------------------------- the page
 
+def ranges(ns):
+    """[82, 83, 84, 90] -> "82–84, 90"."""
+    out = []
+    for n in sorted(ns):
+        if out and out[-1][1] == n - 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ", ".join(str(a) if a == b else "%d–%d" % (a, b) for a, b in out)
+
+
 def detail_html(row, name):
     d, E = row["detail"], html.escape
     out = ["<div class=dt><h3>%s</h3><p>%s</p>" % (E(name), E(d["note"]))]
@@ -348,15 +386,16 @@ def detail_html(row, name):
         out.append("<p class=m>Built in one run with %s. Its bars, faults and cost stand in that row.</p></div>" % E(d["with"]))
         return "".join(out)
     if d["reviews"]:
-        out.append("<h4>Reviews</h4><table class=in><tr><th>Date<th>Version<th class=n>Faults found<th class=n>Bars passing<th class=n>Failing"
+        out.append("<h4>Reviews</h4><table class=in><tr><th>Date<th>Version<th class=n>Faults<th class=n>Passing<th class=n>Failing"
                    "<th class=n>Hours<th class=n>Tokens</tr>")
         for t, v, n, ok, bad, y, k in reversed(d["reviews"]):
-            out.append("<tr><td>%s<td>%s<td class=n>%s<td class=n>%d/%d<td class=n>%d<td class=n>%.1f<td class=n>%s</tr>" % (
-                clock(t), E(v or "—"), "running" if n is None else n, ok, y, bad, k["sec"] / 3600,
+            out.append("<tr><td>%s<td>%s<td class=n>%s<td class=n>%s<td class=n>%s<td class=n>%.1f<td class=n>%s</tr>" % (
+                clock(t), E(v or "—"), "running" if n is None else n, "—" if n is None else "%d/%d" % (ok, y),
+                "—" if n is None else bad, k["sec"] / 3600,
                 ("≥" if k["tokens_floor"] else "") + tokens_text(k["tokens"]) if k["read"] else "?"))
         out.append("</table>")
     if d["walks"]:
-        out.append("<h4>Walks</h4><p>%s</p>" % " · ".join("%s: %s" % (clock(t), E(w)) for t, w in d["walks"]))
+        out.append("<h4>Walks</h4><p>%s</p>" % " · ".join("%s: %s" % (clock(t), E(SAID[w][0])) for t, w in d["walks"]))
     if d["cost"]:
         out.append("<h4>Cost</h4><p>%s</p>" % " · ".join(
             "%s: %d session%s, %s%.1f hours, %s tokens" % (
@@ -366,21 +405,24 @@ def detail_html(row, name):
     if d["causes"]:
         out.append("<h4>Could not read</h4><p>%s</p>" % E("; ".join(d["causes"])))
     if d["bars"]:
-        words = {"checked": "passing, seen by a reviewer", "claimed": "works, on the builder's word", "failing": "failing",
+        words = {"checked": "passing, seen by a reviewer", "claimed": "works, on the builder's word",
+                 "refixed": "failed its last review; the builder says it is fixed", "failing": "failing",
                  "untested": "untested", "aside": "set aside by the owner"}
-        order = [s for s in ("failing", "untested", "claimed", "checked", "aside") if any(b[2] == s for b in d["bars"])]
+        order = [s for s in ("failing", "refixed", "untested", "claimed", "checked", "aside") if any(b[2] == s for b in d["bars"])]
         out.append("<h4>Bars</h4>")
         for s in order:
             mine = [b for b in d["bars"] if b[2] == s]
-            out.append("<h5><i class=%s></i>%s <span>%d</span></h5><ol>%s</ol>" % (
-                s, words[s], len(mine), "".join("<li value=%d>%s</li>" % (n, E(t)) for n, t, _ in mine)))
+            added = [n for n, t, _ in mine if not t]
+            out.append("<h5><i class=%s></i>%s <span>%d</span></h5><ol>%s</ol>%s" % (
+                s, words[s], len(mine), "".join("<li value=%d>%s</li>" % (n, E(t)) for n, t, _ in mine if t),
+                "<p class=add>Added during the build, with no title: %s</p>" % ranges(added) if added else ""))
     if not (d["bars"] or d["reviews"]):
         out.append("<p class=m>No run and no list of bars yet.</p>")
     return "".join(out) + "</div>"
 
 
 def cell_html(key, v, kind):
-    a = [" class='%s'" % " ".join(x for x in (key, "n" if kind == "n" and key not in ("stage", "needs", "now") else "",
+    a = [" class='%s'" % " ".join(x for x in (key, "n" if kind == "n" and key not in LEFT else "",
                                              v.cls) if x)]
     if v.sort is not None:
         a.append(' data-v="%s"' % html.escape(str(v.sort)))
@@ -401,6 +443,11 @@ def specs(plan):
     return out
 
 
+KEY = "".join("<i class=%s></i>%s" % x for x in (
+    ("checked", "a reviewer saw it pass"), ("claimed", "the builder says it works"),
+    ("refixed", "failed, the builder says fixed"), ("failing", "failing"), ("untested", "untested")))
+
+
 def folders_here():
     return {f.split(os.sep)[-3] for f in glob.glob(os.path.join(SRC, "*", "*", "About", "About.xml"))}
 
@@ -408,8 +455,9 @@ def folders_here():
 def render(plan, facts, now):
     """-> (page, rows). rows: [(name, row)] in plan order."""
     E, rows = html.escape, []
+    most = max([len(r["faults"]) for r in facts["runs"].values() if r["faults"]], default=1)
     for s in specs(plan):
-        rows.append((s["mod"][0], row_of(s, facts, plan["verdicts"], now)))
+        rows.append((s["mod"][0], row_of(s, facts, plan["verdicts"], now, most)))
     body, details = [], []
     for i, (name, r) in enumerate(rows):
         tds = "".join(cell_html(k, r["cells"].get(k) or blank(), t) for k, _, _, t, _ in COLS)
@@ -419,7 +467,7 @@ def render(plan, facts, now):
     n = {k: sum(1 for _, r in rows if r["stage"] == k) for k in RANK}
     chips = [("active", "In play", len(rows) - n["later"], "every mod with a run, and the next in line"),
              ("needs", "Needs you", sum(1 for _, r in rows if r["needs"] >= 2), "a walk is ready or a question is written"),
-             ("running", "Running now", sum(1 for _, r in rows if r["running"]), "a builder or a reviewer works on it now")]
+             ("running", "Running now", sum(1 for _, r in rows if r["running"]), "a builder or a reviewer works on it now; a mod built with another is not counted again")]
     chips += [(k, w, n[k], tip) for k, w, tip in reversed(STAGES) if n[k]] + [("all", "All mods", len(rows), "")]
     nav = "".join("<button type=button data-c=%s title=\"%s\"><b>%d</b>%s</button>" % (k, E(t), c, w) for k, w, c, t in chips)
     groups, last = [], None
@@ -432,7 +480,7 @@ def render(plan, facts, now):
     first = "".join("<th colspan=%d%s>%s</th>" % (c, " class=g" if g else "", g) for g, c in groups)
     heads = "".join("<th scope=col class=%s data-k=%s data-n=%s title=\"%s\"><button type=button>%s</button></th>"
                     % (k, k, t, E(tip), E(h)) for k, h, _, t, tip in COLS)
-    sums = "".join("<td class='%s%s' data-k=%s></td>" % (k, " n" if t == "n" and k not in ("stage", "needs", "now") else "", k)
+    sums = "".join("<td class='%s%s' data-k=%s></td>" % (k, " n" if t == "n" and k not in LEFT else "", k)
                    for k, _, _, t, _ in COLS)
     placed = {f for g in plan["groups"] for m in g["mods"] for f in m[5]} | set(plan["not_scheduled"]["folders"])
     have = folders_here()
@@ -450,7 +498,8 @@ def render(plan, facts, now):
             "≥" if k["tokens_floor"] else "", tokens_text(k["tokens"])))
     if lost:
         foot.append("In the code but not placed in the plan yet: %s." % E(", ".join(lost)))
-    foot.append("%s: %s" % (E(plan["not_scheduled"]["title"]), E(", ".join(f for f in plan["not_scheduled"]["folders"] if f in have))))
+    foot.append("%s that are no mods of the plan: %d." % (E(plan["not_scheduled"]["title"]),
+                                                          sum(1 for f in plan["not_scheduled"]["folders"] if f in have)))
     old = [a for a in facts["unread"]]
     warn = ""
     if old:
@@ -458,7 +507,7 @@ def render(plan, facts, now):
         warn = "<p class=warn>One of the machines did not answer; its figures are %s.</p>" % (
             "from %s" % clock(now - max(ages)) if ages else "missing")
     page = PAGE
-    for a, v in (("@@STAMP@@", clock(now)), ("@@GEN@@", str(int(now))), ("@@WARN@@", warn), ("@@NAV@@", nav), ("@@G@@", first),
+    for a, v in (("@@STAMP@@", clock(now)), ("@@GEN@@", str(int(now))), ("@@WARN@@", warn), ("@@KEY@@", KEY), ("@@NAV@@", nav), ("@@G@@", first),
                  ("@@H@@", heads), ("@@T@@", sums), ("@@ROWS@@", "\n".join(body)), ("@@NC@@", str(len(COLS))),
                  ("@@FOOT@@", "".join("<p>%s</p>" % f for f in foot)),
                  ("@@DET@@", "".join("<template id=d%d>%s</template>\n" % (i, x) for i, x in enumerate(details)))):

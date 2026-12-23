@@ -39,12 +39,14 @@ FB = SimpleNamespace(HEADING=re.compile(r"^#{2,4}\s+(%s(?![\w-])[^.:(—]*)" % _
                      ID=re.compile(r"(?<![\w-])%s(?![\w-])" % _ID))
 
 
+HANSOLO_FB = os.path.join(os.path.expanduser(os.environ.get("HANSOLO_HOME") or "~/hansolo"), "harness", "fix_batch.py")
+
+
 def test_patterns_are_hansolos():
-    p = os.path.join(os.path.expanduser(os.environ.get("HANSOLO_HOME") or "~/hansolo"), "harness", "fix_batch.py")
-    if not os.path.isfile(p):
+    if not os.path.isfile(HANSOLO_FB):
         print("UNMEASURED: no HanSolo clone here; its finding patterns are not compared")
         return
-    sys.path.insert(0, os.path.dirname(p))
+    sys.path.insert(0, os.path.dirname(HANSOLO_FB))
     import fix_batch
     check((fix_batch.HEADING.pattern, fix_batch.ID.pattern), (FB.HEADING.pattern, FB.ID.pattern),
           "the test's finding patterns are HanSolo's")
@@ -95,7 +97,7 @@ def run(name, live=False, at=0, here=True, **k):
          "faults": None, "verdicts": [], "answered_at": None, "requests": [], "questions": 0, "questions_at": None,
          "versions": {}, "sessions": []}
     if not m.group(2):
-        r.update({"open": None, "open_note": "none yet"})
+        r["ledger"] = {"open": [], "all": [], "handed": []}
     return dict(r, **k)
 
 
@@ -124,12 +126,42 @@ def test_bars():
     st = lambda *r: [x[2] for x in M.bar_states(b, r)]  # noqa: E731
     check(st(), ["claimed", "claimed", "claimed", "untested", "failing", "aside", "claimed", "claimed"],
           "with no review, the builder's passing is a claim")
-    check(st(r1, r2), ["checked", "claimed", "failing", "untested", "failing", "aside", "claimed", "checked"],
-          "a reviewer's pass is a check; his red stands until the builder writes again; a later review that did not try a "
+    check(st(r1, r2), ["checked", "refixed", "failing", "untested", "failing", "aside", "claimed", "checked"],
+          "a reviewer's pass is a check; his red stands until the builder writes again, and is then marked; a later review that did not try a "
           "bar changes nothing")
     cell, k = M.bars_cell(M.bar_states(b, [r1, r2]))
-    check((cell.total, k["failing"], k["untested"]), ("2,2,7", 2, 1), "the bar set aside is in no count")
+    check((cell.total, k["failing"], k["untested"]), ("2,1,1,7", 2, 1), "the bar set aside is in no count")
     check("2<b>+2</b><s>/7</s>" in cell.show, True, "the cell writes checked, then +claimed, then all")
+
+
+def test_open_faults():
+    """roadmap_open_faults_join_the_newest_review."""
+    rev = run("XReview002-20261220T010000Z", faults=["F1", "F2", "F3"])
+    led = lambda **k: dict({"open": [], "all": [], "handed": []}, **k)  # noqa: E731
+    f = R.open_faults
+    check(f(led(), None), (None, None), "no list and no review: none yet, not 0")
+    check(f(led(all=["own"]), None), (0, 0), "a list with every line closed is 0 open")
+    check(f(led(open=["review_001 F9"], all=["review_001 F9"]), rev), (4, 0), "a review the builder was not handed is open whole")
+    check(f(led(open=["review_002 F2", "own F1"], all=["review_002 F1", "review_002 F2", "own F1"]), rev), (2, 2),
+          "faults of the newest review that the builder closed are told apart from the open ones")
+    check(f(led(handed=["20261220T020000Z_findings_review_002.md"]), rev), (0, 3), "handed over and closed: 3 on his word")
+    check(f({"why": "unread"}, rev), (None, "unread"), "a list that could not be read keeps its cause")
+    with tempfile.TemporaryDirectory() as d:
+        if os.path.isfile(HANSOLO_FB):
+            sys.path.insert(0, os.path.dirname(HANSOLO_FB))
+            import fix_batch
+            with open(os.path.join(d, "FINDINGS.md"), "w") as fh:
+                fh.write("- [ ] review_002 F2: slow: very\n- [x] review_002 F1: x — seen\n- [x] review_002 F3: no word\n")
+            check(R.fault_list(d, fix_batch), {"open": ["review_002 F2", "review_002 F3"], "handed": [],
+                  "all": ["review_002 F2", "review_002 F1", "review_002 F3"]}, "the open lines by HanSolo's own answer")
+
+
+def test_bar_titles():
+    t = R.bar_titles("7. **Felling it is a project of days,** and gives the only\n   true hardwood; it also. Fails\n   if: x\n8. **It *falls*.** By crack.\n"
+                     "38. **Mod Settings:** one switch\n    and tuning.\n\n## Next, 9\n")
+    check(t, {7: "Felling it is a project of days, and gives the only true hardwood", 8: "It *falls*",
+              38: "Mod Settings: one switch and tuning"}, "a title that stops inside its sentence goes on to its end")
+    check(M.ranges([84, 82, 83, 90]), "82–84, 90", "untitled bars are named by their numbers")
 
 
 PLAN = {"with": {"Fire": "X"}, "verdicts": {"X": {"20261220T030000Z": "fix asked", "20261220T040000Z": "accepted"}},
@@ -159,8 +191,12 @@ def test_stage():
     check(row(b(requests=[t("20261220T045000Z")], verdicts=["20261220T030000Z", "20261220T040000Z"]))["stage"], "done",
           "accepted stays done after a later tweak")
     r = row(b(verdicts=["20261220T034500Z"]))
-    check((">walked<" in r["cells"]["verdict"].show, r["cells"]["verdict"].sort), (True, "walked"),
+    check((">walked<" in r["cells"]["verdict"].show, r["cells"]["verdict"].sort), (True, 2),
           "a verdict nobody has sorted says 'walked', and guesses nothing")
+    walk = b(requests=[t("20261220T010000Z")], bars=[[1, "a", "failing"]], ledger={"open": ["own"], "all": ["own"], "handed": []})
+    check("<small>1 failing, 1 open, not reviewed</small>" in row(walk)["cells"]["needs"].show, True,
+          "a walk that is ready says what is still wrong")
+    check((row(b(live=True), i=1)["running"], row(b(live=True))["running"]), (False, True), "a run that builds two mods runs once")
     r = row(b(live=None))
     check((r["cells"]["now"].show, r["cells"]["now"].sort, "did not answer" in r["cells"]["now"].tip), ("?", None, True),
           "a machine that does not answer reads '?' with the cause, not 'nothing runs'")
@@ -180,7 +216,7 @@ def test_four_answers():
     check((c["tokens"].show, c["hours"].show, c["tokens"].floor), ("≥2.0M", "≥1.0", True), "a sum with an unread part says at least")
     z = row(i=2, concepts={"Zed": [[1, "a", "untested"]] * 3})["cells"]
     check((z["bars"].show, z["bars"].sort), ("—<s>/3</s>", None), "bars written, nothing built: no 0 of 3")
-    c = row(run("X-20261220T000000Z", open=0, open_note=2), run("XReview001-20261220T010000Z", faults=["F1"] * 9),
+    c = row(run("X-20261220T000000Z"), run("XReview001-20261220T010000Z", faults=["F1"] * 9),
             run("XReview002-20261220T020000Z", faults=[]), run("XReview003-20261220T040000Z", live=True, faults=["F1"]))["cells"]
     check((c["reviews"].show, c["latest"].show, c["mean"].sort, c["open"].show), ("2", "0", 4.5, "0"),
           "a running review is not counted; a review with no fault is a 0 in the mean")
@@ -211,6 +247,11 @@ def test_page():
     check(M.leaks(p), [], "the page's own words, script and style pass the public check")
     check(("Pitch <b>." in p, "Pitch &lt;b&gt;." in p, "Eats &lt;i&gt;" in p), (False, True, True), "texts are escaped")
     check(("noindex,nofollow" in p, "@@" in p, "http" in p), (True, False, False), "noindex; no unfilled slot; no outside request")
+
+
+def test_plus():
+    a, b = M.plus(0, 11, ""), M.plus(1, 0, "")
+    check((a.show, a.sort < b.sort, a.total, a.cls, b.cls), ("0<b>+11</b>", True, "0,11", "", ""), "a plus never outranks a count")
 
 
 def test_refresh_refuses():

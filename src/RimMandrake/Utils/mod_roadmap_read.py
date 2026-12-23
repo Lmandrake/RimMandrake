@@ -78,26 +78,51 @@ def finding_ids(text, fix_batch):
     return out
 
 
-def open_faults(run, reviews, fix_batch):
-    """-> (open count, waits for his answer) of a builder's run, or (None, cause). "Open" is fix_batch.check's answer,
-    plus the faults of the newest finished review when the builder was not handed them yet. None, "none yet" = nobody
-    has listed a fault for this run."""
+def fault_list(run, fix_batch):
+    """-> {"open": [the head of each open line], "all": [the head of every line], "handed": [findings files given to the
+    builder]} of a builder's run, or {"why": cause}. "Open" is fix_batch.check's answer. The reviews are not looked at
+    here: one can lie on the other machine, so open_faults() joins them later."""
     try:
-        open_, _closed, delivered = fix_batch.check(run)
+        open_, _closed, _delivered = fix_batch.check(run)
         lines = fix_batch.lines(run)
     except fix_batch.CouldNotLook as e:
-        return None, "the fault list could not be read (%s)" % str(e).split(":")[0]
-    n = len(open_)
-    if reviews:
-        last = max(reviews, key=lambda r: r["stamp"])
-        tag = "review_" + re.sub(r"^(?:Review|Blind)", "", last["suffix"]).lower()
-        handed = glob.glob(os.path.join(glob.escape(run), "inbox", "**", "*findings*"), recursive=True)
-        if last["faults"] and not any(tag in os.path.basename(p).lower() for p in handed) \
-                and not any(tag in b.lower() for _, b in lines):
-            n += len(last["faults"])
-    if not lines and not delivered and not reviews:
-        return None, "none yet"
-    return n, sum(1 for mark, _ in lines if mark == "owner")
+        return {"why": "the fault list could not be read (%s)" % str(e).split(":")[0]}
+
+    def head(body):
+        m = fix_batch.HEAD.match(body)
+        return m.group(1) if m else body
+    handed = glob.glob(os.path.join(glob.escape(run), "inbox", "**", "*findings*"), recursive=True)
+    return {"open": [head(re.sub(r"^\[[^\]]*\]\s*", "", b)) for b in open_], "all": [head(b) for _, b in lines],
+            "handed": [os.path.basename(p) for p in handed]}
+
+
+def open_faults(ledger, last):
+    """(the builder's fault_list, the newest finished review or None) -> (open, closed by the builder alone), or
+    (None, cause); (None, None) = nobody has listed a fault yet. A review the builder was not handed yet is open whole.
+    The newest review's faults that its builder closed have been looked at by no reviewer since."""
+    if "why" in ledger:
+        return None, ledger["why"]
+    if not last:
+        return (len(ledger["open"]), 0) if ledger["all"] or ledger["handed"] else (None, None)
+    tag = "review_" + re.sub(r"^(?:Review|Blind)", "", last["suffix"]).lower()
+    if not any(tag in x.lower() for x in ledger["handed"] + ledger["all"]):
+        return len(ledger["open"]) + len(last["faults"]), 0
+    mine = " ".join(h for h in ledger["open"] if tag in h.lower())
+    left = sum(1 for i in last["faults"] if re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(i), mine))
+    return len(ledger["open"]), len(last["faults"]) - left
+
+
+def bar_titles(text):
+    """-> {bar number: title} from a BARS.md. The title is the bold part; one that stops inside its sentence ("Felling
+    it is a project of days,") goes on to the end of that sentence."""
+    out = {}
+    for m in re.finditer(r"(?m)^\s*(\d+)\.\s+\*\*(.+?)\*\*([^\n]*(?:\n(?!\s*\d+\.\s|\s*$|#)[^\n]*)*)", text):
+        title = m.group(2).strip()
+        if title[-1:] in ",;:":
+            rest = re.split(r"[.;](?:\s|$)|\s(?=Fails if)", " ".join(m.group(3).split()), maxsplit=1)[0]
+            title = (title + " " + rest.replace("*", "")).rstrip(" ,;:")
+        out[int(m.group(1))] = title.rstrip(".")
+    return out
 
 
 # --------------------------------------------------------------------------------------------- what waits on the owner
@@ -252,7 +277,7 @@ def read_run(root, name, ctimes, cache, mods):
             return None
         return min(os.path.getmtime(p), ctimes.get("runs/%s/%s" % (name, rel)) or float("inf"))
 
-    bars = now.gather_bars(run, [])
+    bars, titles = now.gather_bars(run, []), bar_titles(read(os.path.join(run, "concept", "BARS.md")) or "")
     out["bars_why"] = None if bars["rows"] else "no list of bars"
     out["bars"] = []
     for b in bars["rows"]:
@@ -260,7 +285,7 @@ def read_run(root, name, ctimes, cache, mods):
         state = "aside" if word in ASIDE else b["state"]
         if b["n"] < 1 or (b.get("added") and state == "unreadable"):   # "0.1.0: ..." is a version's line, not bar 0
             continue
-        out["bars"].append([b["n"], None if b.get("added") else b["title"], state])
+        out["bars"].append([b["n"], None if b.get("added") else titles.get(b["n"], b["title"]), state])
     out["bars_at"] = when("BAR_STATUS.md")
 
     text = "\n".join(read(p) or "" for p in sorted(glob.glob(os.path.join(run, "outbox", "findings*.md"))))
@@ -283,6 +308,8 @@ def read_run(root, name, ctimes, cache, mods):
                    for m in [re.search(r"<Version>\s*([^<\s]+)", read(q) or "")] if m and m.group(1) != "1.0.0"]
             v = got[0] if got else None
         out["versions"][p.split(os.sep)[-3]] = v
+    if not out["suffix"]:
+        out["ledger"] = fault_list(run, fix_batch)
     out["sessions"] = sessions(run, live, cache, now)
     return out
 
@@ -303,19 +330,13 @@ def probe(root=None):
     ctimes = commit_times(root)
     names = sorted(n for n in os.listdir(os.path.join(root, "runs")) if RUN.match(n))
     runs = [read_run(root, n, ctimes, cache, (now, fix_batch)) for n in names]
-    for r in runs:   # a builder's open faults need its finished reviews
-        if not r["suffix"]:
-            mine = [x for x in runs if x["mod"] == r["mod"] and x["suffix"] and x["faults"] is not None
-                    and not x["live"] and x["stamp"] > r["stamp"]]
-            r["open"], r["open_note"] = open_faults(os.path.join(root, "runs", r["run"]), mine, fix_batch)
     os.makedirs(os.path.dirname(cache_path), exist_ok=True)
     with open(cache_path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump({"v": CACHE_V, "rows": cache}, fh)
     os.replace(cache_path + ".tmp", cache_path)
     concepts = {}
     for p in glob.glob(os.path.join(root, "concepts", "*", "BARS.md")):
-        concepts[p.split(os.sep)[-2]] = [[int(n), t.strip().rstrip("."), "untested"] for n, t in
-                                         re.findall(r"(?m)^\s*(\d+)\.\s+\*\*(.+?)\*\*", read(p) or "")]
+        concepts[p.split(os.sep)[-2]] = [[n, t, "untested"] for n, t in bar_titles(read(p) or "").items()]
     return {"at": time.time(), "runs": runs, "concepts": concepts}
 
 
