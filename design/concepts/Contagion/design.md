@@ -1,5 +1,7 @@
 # The Contagion: the design, seen from the ship
 
+**Lore of this mod: `design/concepts/Contagion/lore.md`** (the red slime, the red falls that turn clear, the sun as the cage). Read it first.
+
 **Status:** the one design document for the Contagion biome (`RM_Contagion`, source `src/RimMandrake/Contagion/`),
 rewritten 2026-11-18 on the owner's instruction to see every biome "through the lens of Utinni". It replaces the
 older definition sheet, cast bible, limb sheet, the Rawshade design and the cleanse proposal as the place to read;
