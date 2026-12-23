@@ -12,12 +12,13 @@ mkdir -p "$root"
 git -C "$clone" fetch -q origin
 sha=$(git -C "$clone" rev-parse --short=10 origin/main)
 # The export's shape is part of its name, so a wider path list never reuses a narrower export.
-dir=$root/biomes-$sha-v2
+dir=$root/biomes-$sha-v3
 if [ ! -d "$dir" ]; then
   part=$(mktemp -d "$root/.part-XXXXXX")
   (cd "$clone" && git archive "$sha" \
     src/RimMandrake src/Directory.Build.props src/Directory.Build.targets \
-    src/RimUtinni/EmpirePursuit src/RimUtinni/ShipShields \
+    src/RimUtinni/EmpirePursuit src/RimUtinni/ShipShields src/RimUtinni/PropaneLakeMechanics \
+    src/RimUtinni/UtinniPatches/Defs/ThingDefs_Races/RUT_PropaneLakeFauna.xml \
     GUIDING_PRINCIPLES.md 'design/concepts/*/*.md' 'design/RimMandrake/*.md' \
     ':(exclude)src/RimMandrake/FlowWorks' ':(exclude)src/RimMandrake/WreckedMachines' \
     ':(exclude)src/RimMandrake/GimmeSomeSlack') | tar -x -C "$part"
