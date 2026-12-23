@@ -1,0 +1,2 @@
+A live look at flecks or motes fails with a false 'nothing to see' when the camera arrives after the ticks: a guard such as ShouldSpawnMotesAt or map==CurrentMap throws puffs only inside the camera's view, so put the camera on the thing FIRST, let time run at Normal, then capture; vanilla Smoke at 0.6 opacity still cannot be seen on red ground, a denser own puff can (Contagion's zhool haze, 2026-12-23).
+home: rimworld-live-review
