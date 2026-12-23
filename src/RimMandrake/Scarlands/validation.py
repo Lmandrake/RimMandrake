@@ -49,7 +49,7 @@ DEFAULTS = settings_fields()
 CHOIR_DEFS = ["SoundDef/RM_GeigerTick", "SoundDef/RM_WindOnMetal", "SoundDef/RM_ProjectorHum", "SoundDef/RM_PoolBoil"]
 SETTLING_DEFS = ["GameConditionDef/RM_Settling", "ThingDef/RM_Filth_SettledFilm",
                  "ThingDef/RM_BuriedOrdnance", "JobDef/RM_DefuseOrdnance", "JobDef/RM_TriggerOrdnance"]
-BROKEN = ["AncientAutocannonTurret", "AncientUraniumSlugTurret", "RUT_BustedShieldedTurret"]
+BROKEN = ["AncientAutocannonTurret", "AncientUraniumSlugTurret", "RM_BustedShieldedTurret"]
 SNAP_DEFS = ["HediffDef/RM_ChatrakIncubation", "PawnKindDef/RM_Chatrak"]
 SWITCHED_OFF = re.compile(r"RM_(WarDust|DielectricGel|Etchant|MedicalCoagulant|BloomLiquor|ReactionTap|GlowerShieldPanel|GlowerPlate|InscribedPanel|OldTongue)")
 MARK_DEFS = ["HediffDef/RM_WarscarMark", "ThoughtDef/RM_WarscarMarkThought"]

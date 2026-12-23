@@ -11784,7 +11784,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `AcousticScanner.md` | RimMandrake: Acoustic Scanner — validation walk | — |
 | `Aftermath.md` | RimMandrake: Aftermath — validation walk | — |
-| `AssailantSalvage.md` | RimUtinni: Assailant Salvage — validation walk | 📜 names a retired era |
+| `AssailantSalvage.md` | RimMandrake: Assailant Salvage — validation walk | 📜 names a retired era |
 | `AtmosphericBase.md` | RimMandrake: AtmosphericBase — validation walk | — |
 | `BlueDesert.md` | RimMandrake: Blue Desert — validation walk | 📜 names a retired era |
 | `Cauldron.md` | RimMandrake: The Cauldron — validation walk | — |
@@ -11832,7 +11832,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `RimDefDump.md` | RimDefDump — validation walk | — |
 | `RustCathedral.md` | RimMandrake: the Rust Cathedral — validation walk | — |
 | `RustChrome.md` | RustChrome — validation walk | — |
-| `SacredGraffiti.md` | SacredGraffiti — validation walk | — |
 | `SalvageClaim.md` | SalvageClaim — validation walk | — |
 | `SauridFrillFix.md` | SauridFrillFix — validation walk | — |
 | `Scarlands.md` | RimMandrake: Warscar (Scarlands) — validation walk | — |
@@ -11920,6 +11919,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `RestrainingBolts.md` | RestrainingBolts — validation walk | — |
 | `Rites.md` | Rites — validation walk | — |
 | `RiverSteam.md` | RiverSteam — validation walk | — |
+| `SacredGraffiti.md` | SacredGraffiti — validation walk | — |
 | `ShipMemory.md` | ShipMemory — validation walk | — |
 | `StructureInjectionsRUT.md` | StructureInjectionsRUT — validation walk | — |
 | `UnfinishedLine.md` | UnfinishedLine — validation walk | 📜 names a retired era |

@@ -7,7 +7,7 @@ and requires the lint to report a given ERROR text. A lint that cannot fail prov
 A LIBRARY, not a test: named modpack_lint_harness.py (not selftest_*) so the runner's discovery does not count it
 as a guaranteed-green "test" (it has no __main__; renamed 2026-10-08, audit §6).
 
-Used by selftest_<mod>_lint.py:  run(mod_name, lint_script, plants) -> exit code
+Used by selftest_<mod>_lint.py:  run(mod_name, lint_script, plants) -> exit code; tier="RimUtinni" for a mod of another tier
 plants = [(label, relative file under the mod, old text, new text, expected substring of an ERROR line)]
 keep = folder names the default copy leaves out that this lint reads (e.g. ("Languages",) for a Keyed-string check)
 """
@@ -22,11 +22,12 @@ SRC = os.path.dirname(HERE)
 LINT_TIMEOUT_S = 300   # one lint run; a hang must fail the selftest, not stall the runner
 
 
-def run(mod, script, plants, keep=()):
+def run(mod, script, plants, keep=(), tier="RimMandrake"):
     tmp = tempfile.mkdtemp(prefix="lintplant_")
-    copy = os.path.join(tmp, mod)
+    copy = os.path.join(tmp, tier, mod)         # <tier>/<mod> as in src/, so a csproj's relative paths still resolve
+    real = os.path.join(os.path.dirname(SRC), tier, mod)
 
-    own = os.path.join(SRC, mod, script)       # a mod's own lint sits in its folder (tests earn their place, part 4)
+    own = os.path.join(real, script)       # a mod's own lint sits in its folder (tests earn their place, part 4)
     script_path = own if os.path.isfile(own) else os.path.join(HERE, script)
 
     def lint(mod_dir=copy):
@@ -36,14 +37,14 @@ def run(mod, script, plants, keep=()):
 
     bad = 0
     try:                                    # everything after mkdtemp: a failed copy or a hung lint strands no lintplant_ dir
-        shutil.copytree(os.path.join(SRC, mod), copy, ignore=shutil.ignore_patterns(*[x for x in ("Textures", "Assemblies", "__pycache__", "obj", "bin", "Languages", "About") if x not in keep]))
-        shared = os.path.join(SRC, "_Shared")   # csprojs list ../../_Shared/... files; the copy sits one level deeper
+        shutil.copytree(real, copy, ignore=shutil.ignore_patterns(*[x for x in ("Textures", "Assemblies", "__pycache__", "obj", "bin", "Languages", "About") if x not in keep]))
+        shared = os.path.join(SRC, "_Shared")
         if os.path.isdir(shared):
-            shutil.copytree(shared, os.path.join(tmp, "_Shared"))
+            shutil.copytree(shared, os.path.join(tmp, "RimMandrake", "_Shared"))
 
         # The copy drops Textures/Languages/About, which silences texpath-resolves; so the shipped mod
         # itself must lint clean too, or texture paths of these mods were checked nowhere (audit §7).
-        rc, out = lint(os.path.join(SRC, mod))
+        rc, out = lint(real)
         real_ok = rc == 0
         print(("ok   " if real_ok else "FAIL ") + "the real mod dir (with Textures) is clean"
               + ("" if real_ok else " | " + " / ".join(l for l in out.splitlines() if l.startswith("ERROR"))))

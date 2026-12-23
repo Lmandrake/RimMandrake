@@ -15,18 +15,18 @@
        dialect art is separate, owner-reviewed content work, not this
        seam-test stub's job. -->
   <StyleCategoryDef>
-    <defName>RM_SalvationDialect</defName>
+    <defName>RUT_SalvationDialect</defName>
     <label>Salvation dialect</label>
     <thingDefStyles>
       <li>
         <thingDef>RM_Graffiti_Scratches</thingDef>
-        <styleDef>Salvation_GraffitiScratches</styleDef>
+        <styleDef>RUT_Salvation_GraffitiScratches</styleDef>
       </li>
     </thingDefStyles>
   </StyleCategoryDef>
 
   <ThingStyleDef>
-    <defName>Salvation_GraffitiScratches</defName>
+    <defName>RUT_Salvation_GraffitiScratches</defName>
     <graphicData>
       <texPath>Things/Filth/SacredMark/SacredMark_Ishko</texPath>
       <graphicClass>Graphic_Single</graphicClass>

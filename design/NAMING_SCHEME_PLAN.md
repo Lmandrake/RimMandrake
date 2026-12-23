@@ -183,8 +183,8 @@ map, which Phase 1 fixes.
 **Phase 3 — content splits (per-item):** Jawa_Patches triage; extract the
 straddle packs (WreckedMachines relics, Droidworks campaign layer, Armoury
 doctrine patches). Each is a small item off this plan. SacredGraffiti is not a
-straddle pack: the whole mod becomes RimUtinni's (`mandrake.rut.sacredgraffiti`,
-loop 3, not yet built; see `design/RimMandrake/graffiti_series_2026-11-07.md`).
+straddle pack: the whole mod is RimUtinni's (`mandrake.rut.sacredgraffiti`, since
+2026-12-23; see `design/RimMandrake/graffiti_series_2026-11-07.md`).
 
 **Phase 4 — deliberately NOT planned:** tooling renames/moves and `design/`
 tree restructuring. Exempt (§1) and stable paths are worth more than purity;

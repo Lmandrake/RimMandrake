@@ -95,7 +95,7 @@ as evidence only.
 | Aftermath | mandrake.rm.aftermath | yes | Plot-mechanism engine (battle recorder) |
 | FlowWorks | mandrake.rm.flowworks | yes | Fluid/canal engine — named OUT by the item; VALIDATED north star |
 | Graffiti | mandrake.rm.graffiti | yes | Framework — named OUT by the item; VALIDATED north star |
-| SacredGraffiti | mandrake.rm.sacredgraffiti | yes | Content on the Graffiti framework, not a biome |
+| SacredGraffiti | mandrake.rut.sacredgraffiti | yes | Content on the Graffiti framework, not a biome |
 | GravshipLanding | mandrake.rm.gravshiplanding | yes | Landing-reveal QoL engine |
 | Inhabited | mandrake.rm.inhabited | yes | World-persistence engine |
 | LoreStages | mandrake.rm.lorestages | yes* | Staged-description engine (*as `mandrake.rm.lorestages` — UNVERIFIED on snapshot, not load-bearing here) |

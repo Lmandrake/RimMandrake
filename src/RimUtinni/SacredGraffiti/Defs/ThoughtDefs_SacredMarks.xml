@@ -9,11 +9,11 @@
        (ThoughtWorker_PyromaniacNearFlames's PyromaniacNearFire ThoughtDef,
        Defs/Core/ThoughtDefs/Thoughts_Situation_Traits.xml) - workerClass +
        stages, no requiredTraits (this worker gates on nearby-mark presence,
-       not a trait). Wired via RM_SacredMark_Ishko's own
+       not a trait). Wired via RUT_SacredMark_Ishko's own
        viewerReactionThought field (SacredMarks.xml) - the flat fallback
        reaction, fired for any viewer with no closer relation match. -->
   <ThoughtDef>
-    <defName>RM_ViewedSacredMark_Ishko</defName>
+    <defName>RUT_ViewedSacredMark_Ishko</defName>
     <workerClass>RimMandrake.Graffiti.ThoughtWorker_ViewedGraffitiMark</workerClass>
     <stages>
       <li>

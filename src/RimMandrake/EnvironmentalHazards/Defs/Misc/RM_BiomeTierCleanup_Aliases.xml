@@ -5,7 +5,7 @@
   card 2026-10-02 in the item). A save holding an old name loads it as the RM_ def through RM_DefAliasDef
   (RM_DefAliases.cs). Renamed C# classes (a saved MapComponent, LordJob, plant) follow through the type alias
   in the same file. Only def types a save can hold are listed (no GenStep, Sound, ThinkTree or lottery-table
-  rows). AssailantSalvage keeps RUT_: it is a mandrake.rut mod.
+  rows).
 -->
 <Defs>
   <RimMandrake.EnvironmentalHazards.RM_DefAliasDef>

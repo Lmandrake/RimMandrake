@@ -211,13 +211,12 @@ rows — the marks ARE the livery, painted.
 | Piece | Tier | Working id |
 |---|---|---|
 | Framework (`ModExtension_Graffiti`, jobs, pool, viewer comp, devotional/mural/jest/taunt/code concepts, tier-A ideo-icon sigils, tier-C meme-affinity glyphs) | RimMandrake | `mandrake.rm.graffiti` |
-| The nine sacred marks + Jawa cant glyph set + taunt theology: the whole SacredGraffiti mod, taken over by RimUtinni (planned, loop 3; not yet built) | RimUtinni | `mandrake.rut.sacredgraffiti` |
+| The nine sacred marks + Jawa cant glyph set + taunt theology: the whole SacredGraffiti mod, RimUtinni's since 2026-12-23 (one mark built, Ishko's; the rest is loop 3) | RimUtinni | `mandrake.rut.sacredgraffiti` |
 | Star Wars graffiti: Aurebesh lettering and in-world motifs that REPLACE every generic mark, not variants added beside them (planned, loop 2; not yet built) | RimStarWars | `mandrake.rsw.graffiti` |
 
-Migration note: the existing `SacredGraffiti` mod (old id
-`mandrake.sacredgraffiti`, the shipped Ishko mark) moves whole to RimUtinni as
-`mandrake.rut.sacredgraffiti`; it is not a content pack. Not yet done:
-`src/RimMandrake/SacredGraffiti` still exists under the old name. The series
+Migration note: the `SacredGraffiti` mod (the shipped Ishko mark) moved whole to
+RimUtinni on 2026-12-23: `src/RimUtinni/SacredGraffiti`,
+`mandrake.rut.sacredgraffiti`; it is not a content pack. The series
 plan is `design/RimMandrake/graffiti_series_2026-11-07.md`.
 
 ## 6. V1 slice vs the dream

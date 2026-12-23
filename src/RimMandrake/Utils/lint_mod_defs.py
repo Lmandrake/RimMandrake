@@ -38,6 +38,7 @@ def run(mod_name, argv, known_missing_art=(), require_xml=True, require_settings
 
     our = scan_csharp(os.path.join(mod, "Source"))
     allc = scan_csharp(SRC)
+    allc.update(our)        # a RimUtinni or RimStarWars mod's own classes are not under SRC
     defs_xml = sorted(glob.glob(os.path.join(mod, "Defs", "**", "*.xml"), recursive=True))
     patch_xml = sorted(glob.glob(os.path.join(mod, "Patches", "**", "*.xml"), recursive=True))
     sanity = {"xml": len(defs_xml) + len(patch_xml), "classes": len([k for k in our if "." not in k])}

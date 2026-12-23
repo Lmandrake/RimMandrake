@@ -1,0 +1,6 @@
+# project: RimUtinni/SacredGraffiti/Source/RimMandrake.Utinni.SacredGraffiti.csproj
+# dll: 26c50596ceffb569f592282b902c4b61e982ef1b9b481007aac1df56255466c0
+0878a0d1fd4b2a6b17a9d48f8e4db2121ba321eef4d3067ba7c77cdd7eabea5d SacredGraffiti.cs
+28477b7ceeeb7e1b65406a88160919447409e41d26891b1278de9f9e3dd5f37e ../../../RimMandrake/_Shared/SettingsKit/SettingsKitCore.cs
+84bd61a9059792dff33760229692d35f5bace4a9f01f8f7118192592a16b60df RUT_SacredGraffitiMod.cs
+d6ec4adcaa1ab98bad5a13ce3de55647b8dfa863cfb759407b099a4ad0c0f453 ../../../RimMandrake/_Shared/SettingsKit/SettingsKitDrawer.cs

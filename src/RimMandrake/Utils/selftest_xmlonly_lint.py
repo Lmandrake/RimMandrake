@@ -34,11 +34,11 @@ SUITES = {
         ("1.6 dropped from supportedVersions", AB, "<li>1.6</li>", "<li>1.5</li>", "xo-about"),
     ],
     "AssailantSalvage": [
-        ("def loses its RUT_ prefix", "Defs/ThingDefs/RUT_AncientAirlocks.xml", "<defName>RUT_AncientAirlock</defName>", "<defName>AncientAirlock</defName>", "as-def"),
-        ("texture typo beside real art", "Defs/ThingDefs/RUT_AncientAirlocks.xml", "<texPath>Things/Building/Ancient/RUT_JammedAncientAirlock</texPath>", "<texPath>Things/Building/Ancient/RUT_JammedAncientAirlok</texPath>", "xo-tex"),
-        ("no label", "Defs/ThingDefs/RUT_AncientAirlocks.xml", "<label>ancient airlock</label>", "", "as-def"),
-        ("hit points zero", "Defs/ThingDefs/RUT_AncientAirlocks.xml", "<MaxHitPoints>200</MaxHitPoints>", "<MaxHitPoints>0</MaxHitPoints>", "as-def"),
-        ("two defs share a name", "Defs/ThingDefs/RUT_AncientAirlocks.xml", "<defName>RUT_AncientAirlock_Large</defName>", "<defName>RUT_AncientAirlock</defName>", "xo-unique"),
+        ("def loses its RM_ prefix", "Defs/ThingDefs/RM_AncientAirlocks.xml", "<defName>RM_AncientAirlock</defName>", "<defName>AncientAirlock</defName>", "as-def"),
+        ("texture typo beside real art", "Defs/ThingDefs/RM_AncientAirlocks.xml", "<texPath>Things/Building/Ancient/RM_JammedAncientAirlock</texPath>", "<texPath>Things/Building/Ancient/RM_JammedAncientAirlok</texPath>", "xo-tex"),
+        ("no label", "Defs/ThingDefs/RM_AncientAirlocks.xml", "<label>ancient airlock</label>", "", "as-def"),
+        ("hit points zero", "Defs/ThingDefs/RM_AncientAirlocks.xml", "<MaxHitPoints>200</MaxHitPoints>", "<MaxHitPoints>0</MaxHitPoints>", "as-def"),
+        ("two defs share a name", "Defs/ThingDefs/RM_AncientAirlocks.xml", "<defName>RM_AncientAirlock_Large</defName>", "<defName>RM_AncientAirlock</defName>", "xo-unique"),
     ],
     "Pyrinth": [
         ("unbalanced xpath", "Patches/Absorbed_EpochsPyrinth/Absorbed_EpochsPyrinth_Royalty_Patch.xml", '<xpath>Defs/RoyalTitleDef[defName="Acolyte"', '<xpath>Defs/RoyalTitleDef[defName="Acolyte', "py-xpath"),

@@ -313,17 +313,17 @@ TIERS = {
         "dlc": True,
     },
     "graffiti": {
-        "why": "Prove mandrake.rm.graffiti + mandrake.rm.sacredgraffiti load "
+        "why": "Prove mandrake.rm.graffiti + mandrake.rut.sacredgraffiti load "
                "clean and the absorbed vandal spree mechanic runs, with "
                "Mlie.GraffitiMod already retired and nothing else on the "
                "list that could explain a failure.",
-        "want": [BRIDGE, "mandrake.rm.graffiti", "mandrake.rm.sacredgraffiti"],
+        "want": [BRIDGE, "mandrake.rm.graffiti", "mandrake.rut.sacredgraffiti"],
         "dlc": True,
     },
     "graffiti_solo": {
         "why": "GRAFFITI_NORTHSTAR trial: mandrake.rm.graffiti ALONE with the bridge. "
                "NOT the `graffiti` tier above -- that one adds SacredGraffiti, whose "
-               "RM_SacredMark_* defs inherit RM_BaseGraffiti and join the mark pool and "
+               "RUT_SacredMark_* defs inherit RM_BaseGraffiti and join the mark pool and "
                "gallery, so a GREEN would no longer be Graffiti's. All five DLCs and "
                "Harmony resolve automatically (BreachBiasHook is a Harmony postfix).",
         "want": [BRIDGE, CHARACTER_EDITOR, "mandrake.rm.graffiti"],

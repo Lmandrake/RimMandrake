@@ -1380,11 +1380,14 @@ def,RM_PitDigSite_Shallow_Water,RM_PitDigSite_Shallow_Water,RimMandrake,RULED,
 def,RM_PitDrowning,RM_PitDrowning,RimMandrake,RULED,
 def,RM_PitExposure,RM_PitExposure,RimMandrake,RULED,
 namespace,RimMandrake.Pits,RimMandrake.Pits,RimMandrake,RULED,
-mod,src/RimMandrake/SacredGraffiti,src/RimMandrake/SacredGraffiti,RimMandrake,HIGH,nine mark-styles extract to RUT pack in Phase 3
-packageId,mandrake.sacredgraffiti,mandrake.rm.sacredgraffiti,RimMandrake,HIGH,
-def,RimMandrake_Ishko_RitualOutcome_PlaceSacredMark,RM_Ishko_RitualOutcome_PlaceSacredMark,RimMandrake,HIGH,
-def,RimMandrake_SacredMark_Ishko,RM_SacredMark_Ishko,RimMandrake,HIGH,
-namespace,RimMandrake.SacredGraffiti,RimMandrake.SacredGraffiti,RimMandrake,HIGH,
+mod,src/RimMandrake/SacredGraffiti,src/RimUtinni/SacredGraffiti,RimUtinni,RULED,whole mod moved to the campaign tier 2026-12-23: one mark for each campaign god
+packageId,mandrake.rm.sacredgraffiti,mandrake.rut.sacredgraffiti,RimUtinni,RULED,
+def,RM_Ishko_RitualOutcome_PlaceSacredMark,RUT_Ishko_RitualOutcome_PlaceSacredMark,RimUtinni,RULED,
+def,RM_SacredMark_Ishko,RUT_SacredMark_Ishko,RimUtinni,RULED,
+def,RM_ViewedSacredMark_Ishko,RUT_ViewedSacredMark_Ishko,RimUtinni,RULED,
+def,RM_SalvationDialect,RUT_SalvationDialect,RimUtinni,RULED,
+def,Salvation_GraffitiScratches,RUT_Salvation_GraffitiScratches,RimUtinni,RULED,
+namespace,RimMandrake.SacredGraffiti,RimMandrake.Utinni.SacredGraffiti,RimUtinni,RULED,
 mod,src/RimMandrake/SauridFrillFix,src/RimMandrake/SauridFrillFix,RimMandrake,RULED,fix-mod rule
 packageId,mandrake.sauridfrillfix,mandrake.rm.sauridfrillfix,RimMandrake,RULED,
 mod,src/RimMandrake/StrandedQuest,src/RimMandrake/StrandedQuest,RimMandrake,HIGH,VERIFY resolved: header says deliberately NOT part of the Jawa campaign; generic refugee quest

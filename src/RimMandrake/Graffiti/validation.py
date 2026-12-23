@@ -110,7 +110,7 @@ SETTINGS = "RimMandrake.Graffiti.RM_GraffitiSettings"
 # separate `compat_*` components (northstar_driver doc["compat"]), NEVER in Graffiti's bars or verdict
 # (GRAFFITI_NORTHSTAR_GREEN_FULL_1). Read from each member's own repo Defs/, keyed by its packageId.
 FOREIGN_MEMBERS = {
-    "mandrake.rm.sacredgraffiti": os.path.join(_SRC, "RimMandrake", "SacredGraffiti", "Defs"),
+    "mandrake.rut.sacredgraffiti": os.path.join(_SRC, "RimUtinni", "SacredGraffiti", "Defs"),
     "mandrake.rsw.graffitiimperial": os.path.join(_SRC, "RimStarWars", "GraffitiImperial", "Defs"),
 }
 FOREIGN_DEFS = {pid: [d for d, _ in _mark_defs(dd)] for pid, dd in FOREIGN_MEMBERS.items()}

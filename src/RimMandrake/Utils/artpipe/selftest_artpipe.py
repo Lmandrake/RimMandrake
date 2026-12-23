@@ -795,7 +795,7 @@ def test_load_job_validates_value_shapes_not_just_key_presence():
 
 def test_building_facing_gets_the_top_down_building_clause():
     """A 'building sprite' job with a facing must not be handed the creature
-    eye-level side-profile clause (RUT_AncientBlackBox_east failed twice on it,
+    eye-level side-profile clause (the AncientBlackBox_east job failed twice on it,
     2026-10-03); a creature job still is."""
     b = artpiped.build_job_prompt({"id": "b", "prompt": "RimWorld game building sprite: a crate",
                                    "canvas": {"width": 256, "height": 256}, "facing": "east"})

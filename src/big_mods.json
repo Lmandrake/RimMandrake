@@ -133,7 +133,7 @@
       "description": "Wrecks worth taking apart.",
       "parts": [
         {"folder": "RimMandrake/WreckedMachines", "name": "Wrecked Machines"},
-        {"folder": "RimMandrake/AssailantSalvage", "name": "Assailant Salvage", "tier_exception": "Its package id and its 26 defs carry campaign names (RUT_) on plain ancient-ship furniture. They need general names before the world save."}
+        {"folder": "RimMandrake/AssailantSalvage", "name": "Assailant Salvage"}
       ]
     },
     "graffiti_and_looks": {
@@ -282,7 +282,7 @@
         {"folder": "RimUtinni/AftermathRites", "name": "Aftermath on Ash'karr", "tier_exception": "Its 14 rules carry general names (RM_), and each names an Ash'karr faction or god. They need campaign names before the world save."},
         {"folder": "RimUtinni/ScarlandsLadder", "name": "Lore Stages on Ash'karr"},
         {"folder": "RimUtinni/StructureInjectionsRUT", "name": "The Ash'karr building plans"},
-        {"folder": "RimMandrake/SacredGraffiti", "name": "Sacred Marks", "tier_exception": "It holds one mark for each campaign god, under a general folder, package id and def names (RM_). It needs campaign names before the world save."}
+        {"folder": "RimUtinni/SacredGraffiti", "name": "Sacred Marks"}
       ]
     }
   },

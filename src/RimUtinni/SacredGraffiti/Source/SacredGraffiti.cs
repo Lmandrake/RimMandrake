@@ -4,7 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace RimMandrake.SacredGraffiti
+namespace RimMandrake.Utinni.SacredGraffiti
 {
     // GRAFFITI_MOD_EXPANSION_1 — the owner's ruling on placement: a sacred
     // mark is placed as a RITUAL OUTCOME (a reward off a Salvation Matrix
@@ -17,7 +17,7 @@ namespace RimMandrake.SacredGraffiti
     // no real RitualDef/PreceptDef/outcomeEffect for any god yet. This class
     // does not invent one. It is the reusable MECHANISM: point any future
     // RitualOutcomeEffectDef's workerClass at this type, set its
-    // filthDefToSpawn to a god's sacred-mark ThingDef (RM_SacredMark_Ishko
+    // filthDefToSpawn to a god's sacred-mark ThingDef (RUT_SacredMark_Ishko
     // today; eight more once arted - see the item file), and it is live the
     // moment a real Matrix ritual references that RitualOutcomeEffectDef as
     // its outcomeEffect. No further C# needed per god.
@@ -55,7 +55,7 @@ namespace RimMandrake.SacredGraffiti
         {
             extraOutcomeDesc = null;
 
-            if (!RM_SacredGraffitiSettings.sacredMarkEnabled) return;
+            if (!RUT_SacredGraffitiSettings.sacredMarkEnabled) return;
 
             // A curse doesn't leave a mark - only a favorable outcome does.
             // Pillar bar (§19.5): this never grants a material reward, only a
@@ -82,7 +82,7 @@ namespace RimMandrake.SacredGraffiti
             }
 
             int count = System.Math.Max(1,
-                Mathf.RoundToInt(def.filthCountToSpawn.RandomInRange * RM_SacredGraffitiSettings.markCountMultiplier));
+                Mathf.RoundToInt(def.filthCountToSpawn.RandomInRange * RUT_SacredGraffitiSettings.markCountMultiplier));
             if (FilthMaker.TryMakeFilth(cell, map, def.filthDefToSpawn, count))
             {
                 extraOutcomeDesc = def.filthDefToSpawn.LabelCap + " is left behind, painted by unseen hands.";

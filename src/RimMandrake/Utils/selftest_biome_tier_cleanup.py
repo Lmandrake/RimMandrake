@@ -3,8 +3,7 @@
 
 Offline, a few seconds. Comments are not content: XML is read through ElementTree (comments dropped), C# string
 literals only. Checks:
- 1 no <defName>RUT_ and no Name="RUT_ in any mandrake.rm.* mod under src/RimMandrake (a mandrake.rut.* mod living
-   there, e.g. AssailantSalvage, keeps RUT_ by its own tier; lint_xmlonly_defs demands it)
+ 1 no <defName>RUT_ and no Name="RUT_ in any mandrake.rm.* mod under src/RimMandrake
  2 no C# class RUT_* in a mandrake.rm.* mod
  3 no "RUT_ string literal in FeverWood/ or EnvironmentalHazards/ C#, except the named cross-tier references
    below (each a campaign def or key the free code reads only when the campaign layer is loaded)

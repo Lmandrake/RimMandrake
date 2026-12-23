@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <packageId>mandrake.rut.assailantsalvage</packageId>
-  <name>RimUtinni: Assailant Salvage</name>
+  <packageId>mandrake.rm.assailantsalvage</packageId>
+  <name>RimMandrake: Assailant Salvage</name>
   <author>mandrake</author>
   <supportedVersions>
     <li>1.6</li>
@@ -15,7 +15,7 @@
   <loadAfter>
     <li>Ludeon.RimWorld</li>
   </loadAfter>
-  <description>CRYPTOFORGE_HARVEST_RETIRE_1 step 1 — owned RUT_ ThingDef replacements for the 22 salvage props
+  <description>CRYPTOFORGE_HARVEST_RETIRE_1 step 1 — owned RM_ ThingDef replacements for the 22 salvage props
 formerly cited to the donor mod "Vanilla Quests Expanded - Cryptoforge" (VQE_*) in
 design/Jawa/art/SALVAGE_PALETTE.md. Same gameplay stats and function as the donor originals
 (a citation swap, not a redesign) with entirely owned art and defNames — the donor mod is being

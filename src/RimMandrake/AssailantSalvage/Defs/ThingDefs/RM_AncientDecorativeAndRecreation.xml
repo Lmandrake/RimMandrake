@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ============================================================================
-  RUT_AncientDecorativeAndRecreation.xml         AssailantSalvage · 2026-09-28
+  RM_AncientDecorativeAndRecreation.xml         AssailantSalvage · 2026-09-28
   ============================================================================
   CRYPTOFORGE_HARVEST_RETIRE_1 step 1 — citation swap for the donor Workshop
   mod "Vanilla Quests Expanded - Cryptoforge" (vanillaquestsexpanded.cryptoforge,
   packageId retired per the owner's "retire-after-harvest" ruling). Each def
   below reproduces one donor prop cited in design/Jawa/art/SALVAGE_PALETTE.md:
-  same gameplay stats/function, but our own RUT_ defName, our own texPath
+  same gameplay stats/function, but our own RM_ defName, our own texPath
   (art queued separately, not yet generated) and original flavor prose — the
   donor's own description text is not reused anywhere here. Workshop art is
   not ours to ship. All eight build directly on vanilla Core's BuildingBase,
@@ -19,7 +19,7 @@
 <Defs>
 
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_BustedShieldedTurret</defName>
+    <defName>RM_BustedShieldedTurret</defName>
     <label>wrecked shielded turret</label>
     <description>A gutted turret emplacement, its deflector housing crushed and its weapon long stripped for parts. Pure scrap now.</description>
     <thingClass>Building</thingClass>
@@ -39,7 +39,7 @@
       <Beauty>-20</Beauty>
     </statBases>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_BustedShieldedTurret</texPath>
+      <texPath>Things/Building/Ancient/RM_BustedShieldedTurret</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>
@@ -52,7 +52,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_BustedSpacerAutocannon</defName>
+    <defName>RM_BustedSpacerAutocannon</defName>
     <label>wrecked spacer autocannon</label>
     <description>A heavy shipboard cannon torn loose from its mount, barrel bent and its targeting array long dead. Whatever crew it once defended is centuries gone.</description>
     <thingClass>Building</thingClass>
@@ -72,7 +72,7 @@
       <Beauty>-20</Beauty>
     </statBases>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_BustedSpacerAutocannon</texPath>
+      <texPath>Things/Building/Ancient/RM_BustedSpacerAutocannon</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(3,3)</drawSize>
     </graphicData>
@@ -85,7 +85,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_AncientShipLandingBeacon</defName>
+    <defName>RM_AncientShipLandingBeacon</defName>
     <label>dead landing beacon</label>
     <description>A corroded landing beacon, its guide light long dark. No ship will ever answer its call again.</description>
     <thingClass>Building</thingClass>
@@ -105,7 +105,7 @@
       <Beauty>-6</Beauty>
     </statBases>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_AncientShipLandingBeacon</texPath>
+      <texPath>Things/Building/Ancient/RM_AncientShipLandingBeacon</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -118,7 +118,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_CryptoAncientTerminal</defName>
+    <defName>RM_CryptoAncientTerminal</defName>
     <label>dead ship terminal</label>
     <description>A single dark console, pried loose from some larger control station. The screen shows nothing.</description>
     <thingClass>Building</thingClass>
@@ -133,7 +133,7 @@
       <Flammability>0</Flammability>
     </statBases>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_CryptoAncientTerminal</texPath>
+      <texPath>Things/Building/Ancient/RM_CryptoAncientTerminal</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -149,7 +149,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_CryptoAncientTerminalBank</defName>
+    <defName>RM_CryptoAncientTerminalBank</defName>
     <label>dead terminal bank</label>
     <description>A row of dark consoles, once a working control station. Every screen in it has been dead for longer than anyone alive can remember.</description>
     <thingClass>Building</thingClass>
@@ -166,7 +166,7 @@
     <graphicData>
       <!-- one rotating sprite on a square canvas: the landed artpipe east facing drew the row
            horizontally (wrong for a 1x3 east footprint), so only the validated south is used -->
-      <texPath>Things/Building/Ancient/RUT_CryptoAncientTerminalBank</texPath>
+      <texPath>Things/Building/Ancient/RM_CryptoAncientTerminalBank</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3,3)</drawSize>
     </graphicData>
@@ -182,7 +182,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_RuinedHospitalBed</defName>
+    <defName>RM_RuinedHospitalBed</defName>
     <label>corroded medical berth</label>
     <description>A rusted-out bed frame, its thin mattress somehow still mostly intact. It will hold a patient, poorly.</description>
     <thingClass>Building_Bed</thingClass>
@@ -196,9 +196,9 @@
     <defaultPlacingRot>South</defaultPlacingRot>
     <uiOrder>2020</uiOrder>
     <graphicData>
-      <!-- one top-down sprite (artpipe RUT_RuinedHospitalBed_south), rotated by the
+      <!-- one top-down sprite (artpipe job RuinedHospitalBed_south, former RUT_ prefix), rotated by the
            engine: the landed east render is a side elevation, wrong for a bed -->
-      <texPath>Things/Building/Ancient/RUT_RuinedHospitalBed</texPath>
+      <texPath>Things/Building/Ancient/RM_RuinedHospitalBed</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>CutoutComplex</shaderType>
       <drawSize>(2,2)</drawSize>
@@ -256,7 +256,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_AncientTransmitterBeacon</defName>
+    <defName>RM_AncientTransmitterBeacon</defName>
     <label>dead transmitter beacon</label>
     <description>A stripped transmission mast, its antenna snapped and its power cell long drained. Nothing is listening on the other end.</description>
     <thingClass>Building</thingClass>
@@ -271,7 +271,7 @@
       <Flammability>0</Flammability>
     </statBases>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_AncientTransmitterBeacon</texPath>
+      <texPath>Things/Building/Ancient/RM_AncientTransmitterBeacon</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>
@@ -287,7 +287,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_AncientWargamingTable</defName>
+    <defName>RM_AncientWargamingTable</defName>
     <label>battered wargaming table</label>
     <description>A sturdy old tabletop built for pushing miniature armies across painted terrain. Its surface is scuffed and its edges dented, but the strategy games it hosts are as sharp as ever.</description>
     <thingClass>Building</thingClass>
@@ -301,7 +301,7 @@
     <graphicData>
       <!-- one rotating top-down sprite (the landed artpipe south, turned to portrait to sit on the 2x3
            south footprint); its east facing was a side elevation, a different view, so it is not used -->
-      <texPath>Things/Building/Ancient/RUT_AncientWargamingTable</texPath>
+      <texPath>Things/Building/Ancient/RM_AncientWargamingTable</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>CutoutComplex</shaderType>
       <drawSize>(4,4)</drawSize>

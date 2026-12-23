@@ -1,16 +1,16 @@
-"""validation.py -- modcheck suite for RimMandrake: Sacred Marks
-(mandrake.rm.sacredgraffiti).
+"""validation.py -- modcheck suite for RimUtinni: Sacred Marks
+(mandrake.rut.sacredgraffiti).
 
 Never deployed (deploy_custom_mods.py excludes `.py` wholesale). Run with:
 
     python.exe src/RimMandrake/Utils/modcheck/cli.py run SacredGraffiti
 
 (environment: minimal + mandrake.rm.graffiti, per this mod's own hard
-`<modDependencies>` -- `RM_SacredMark_Ishko`'s `ParentName="RM_BaseGraffiti"`
+`<modDependencies>` -- `RUT_SacredMark_Ishko`'s `ParentName="RM_BaseGraffiti"`
 resolves from that mod alone, so it cannot load without it.)
 
 Grounded in the mod's actual source, read whole before writing this:
-`RM_SacredGraffitiMod.cs` for the TWO Mod Settings fields
+`RUT_SacredGraffitiMod.cs` for the TWO Mod Settings fields
 (`sacredMarkEnabled`, `markCountMultiplier` -- both `public static`, same
 house style as `GelatinousSlime`/`Greentide`); `SacredGraffiti.cs` for the
 ONE runtime mechanism (`RitualOutcomeEffectWorker_PlaceSacredMark.
@@ -19,10 +19,10 @@ ApplyExtraOutcome`: returns early unless `sacredMarkEnabled` AND
 target cell -- or a present participant's own position if the target
 carried no cell -- via `FilthMaker.TryMakeFilth`, counted by
 `filthCountToSpawn.RandomInRange * markCountMultiplier`); `SacredMarks.xml`
-(`RM_SacredMark_Ishko`, `ParentName="RM_BaseGraffiti"`, `Beauty 6` --
+(`RUT_SacredMark_Ishko`, `ParentName="RM_BaseGraffiti"`, `Beauty 6` --
 positive, devotional, unlike `GraffitiMod`'s uniformly-ugly vandal filth);
-`RitualOutcomeEffects.xml` (`RM_Ishko_RitualOutcome_PlaceSacredMark`,
-`workerClass` pointed at the C# above, `filthDefToSpawn=RM_SacredMark_
+`RitualOutcomeEffects.xml` (`RUT_Ishko_RitualOutcome_PlaceSacredMark`,
+`workerClass` pointed at the C# above, `filthDefToSpawn=RUT_SacredMark_
 Ishko`); and `About.xml`, whose own description says outright: "nothing yet
 spawns them automatically outside a ritual outcome" and names the mechanism
 "ready ... the moment a real Matrix ritual exists to reference it" -- none
@@ -36,7 +36,7 @@ existing ideo PRECEPT by defName" (`Precept_Ritual`, via
 `RitualBehaviorWorker.TryExecuteOn`); the fired ritual's outcome effect is
 whatever THAT precept's own `RitualBehaviorDef` already carries, never an
 arbitrary `RitualOutcomeEffectDef` picked by name. Since
-`RM_Ishko_RitualOutcome_PlaceSacredMark` is referenced by no `RitualDef`/
+`RUT_Ishko_RitualOutcome_PlaceSacredMark` is referenced by no `RitualDef`/
 `PreceptDef` at all (per this mod's own About.xml and both Defs files'
 header comments -- the Salvation Matrix is design prose only), there is no
 sequence of bridge calls that reaches `ApplyExtraOutcome` end-to-end. This
@@ -68,8 +68,8 @@ from modcheck import Suite, ExpectationFailed, shipped_defs
 suite = Suite("SacredGraffiti")
 suite.toggles = ["sacredMarkEnabled", "markCountMultiplier"]
 
-SETTINGS_TYPE = "RimMandrake.SacredGraffiti.RM_SacredGraffitiSettings"
-MARK_DEF = "RM_SacredMark_Ishko"
+SETTINGS_TYPE = "RimMandrake.Utinni.SacredGraffiti.RUT_SacredGraffitiSettings"
+MARK_DEF = "RUT_SacredMark_Ishko"
 
 
 @suite.chain("sacred_mark_ishko_is_game_ready")
@@ -113,4 +113,4 @@ def settings_are_live_flippable(t):
 shipped_defs.add_chain(suite, __file__,
                        fields_by_type={"RitualOutcomeEffectDef": ("startingQuality", "filthDefToSpawn"),
                                        "ThingDef": ("label",), "StyleCategoryDef": ("label",)},
-                       sanity=("RM_Ishko_RitualOutcome_PlaceSacredMark", "RM_ViewedSacredMark_Ishko"), min_count=5)
+                       sanity=("RUT_Ishko_RitualOutcome_PlaceSacredMark", "RUT_ViewedSacredMark_Ishko"), min_count=5)

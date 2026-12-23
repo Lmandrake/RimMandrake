@@ -1,7 +1,7 @@
-"""validation.py -- modcheck suite for RimUtinni: Assailant Salvage (mandrake.rut.assailantsalvage).
+"""validation.py -- modcheck suite for RimMandrake: Assailant Salvage (mandrake.rm.assailantsalvage).
 
 First north-star script (ASSAILANT_SALVAGE_FIRST_SCRIPT_1, debug_process.md section 2). NEVER RUN LIVE YET.
-The mod is 22 owned RUT_ set-dressing ThingDefs (airlocks, turrets, landmine, terminals, heater, black box,
+The mod is 22 owned RM_ set-dressing ThingDefs (airlocks, turrets, landmine, terminals, heater, black box,
 bed, pod ...) replacing the retired Cryptoforge donor props, with the donor's gameplay unchanged. It ships no
 C# and no Mod Settings, and is not wired into any map generation yet (ANCIENT_WAR_LAB_1 is separate).
 
@@ -25,9 +25,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MOD_NAME = "RimUtinni: Assailant Salvage"
-CONTROL_ABSENT = "ThingDef/RUT_NoSuchProp_Control"
-MINE = "RUT_AncientLandmine"
+MOD_NAME = "RimMandrake: Assailant Salvage"
+CONTROL_ABSENT = "ThingDef/RM_NoSuchProp_Control"
+MINE = "RM_AncientLandmine"
 # defs that are projectiles or turret guns: they resolve but never spawn on the map
 NOT_PLACEABLE_PARENTS = ("BaseBullet", "BaseWeaponTurret")
 
@@ -81,8 +81,8 @@ def static_checks():
     if len(set(NAMES)) != len(NAMES):
         bad.append("duplicate defNames: %s" % sorted(n for n in set(NAMES) if NAMES.count(n) > 1))
     for d in DEFS:
-        if not d["name"].startswith("RUT_"):
-            bad.append("%s breaks the RUT_ prefix (shipping-name tiers)" % d["name"])
+        if not d["name"].startswith("RM_"):
+            bad.append("%s breaks the RM_ prefix (shipping-name tiers)" % d["name"])
     raw = "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(HERE, "Defs", "ThingDefs", "*.xml")))
     code = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
     if "VQE_" in code or "VanillaQuestsExpanded" in code:
@@ -90,8 +90,8 @@ def static_checks():
     if re.search(r"<Operation[^>]*MayRequire", code):
         bad.append("MayRequire on an Operation (inert)")
     # turret pairs: each turret names a gun def that exists, each gun names a bullet def that exists
-    for tag, gun in (("RUT_AncientShieldedTurret", "RUT_AncientShieldedTurret_Gun"),
-                     ("RUT_AncientSpacerAutocannon", "RUT_AncientSpacerAutocannon_Gun")):
+    for tag, gun in (("RM_AncientShieldedTurret", "RM_AncientShieldedTurret_Gun"),
+                     ("RM_AncientSpacerAutocannon", "RM_AncientSpacerAutocannon_Gun")):
         if "<turretGunDef>%s</turretGunDef>" % gun not in code:
             bad.append("%s does not name %s as its turretGunDef" % (tag, gun))
         if gun not in NAMES:
@@ -103,7 +103,7 @@ def static_checks():
     # no C#, no Mod Settings: if either appears the script owes a settings round trip
     if os.path.isdir(os.path.join(HERE, "Source")) or glob.glob(os.path.join(HERE, "Assemblies", "*.dll")):
         bad.append("the mod now ships C# or an assembly: add settings_roundtrip (this script says it has no settings)")
-    if "mandrake.rut.assailantsalvage" not in open(os.path.join(HERE, "About", "About.xml"), encoding="utf-8").read():
+    if "mandrake.rm.assailantsalvage" not in open(os.path.join(HERE, "About", "About.xml"), encoding="utf-8").read():
         bad.append("About.xml packageId drifted")
     walk = os.path.join(HERE, "..", "..", "..", "design", "validation_walks", "RimMandrake", "AssailantSalvage.md")
     if not os.path.exists(walk):
@@ -290,7 +290,7 @@ def _build_suite():
         with t.component("textures_resolve", beyond_toggle=True):
             if not _live(t):
                 return
-            r = t.bridge_call("jawa/texture_audit", filter="RUT_Ancient", limit=100)
+            r = t.bridge_call("jawa/texture_audit", filter="RM_Ancient", limit=100)
             if not isinstance(r, dict) or r.get("success") is False:
                 _unmeasured(t, "texture_audit could not ask: %r" % (r,))
                 return
@@ -304,7 +304,7 @@ def _build_suite():
     def unproven_behaviours(t):
         for name, why in (
                 ("turrets_fire_when_hostile_in_range",
-                 "RUT_AncientShieldedTurret and RUT_AncientSpacerAutocannon firing need power, ownership and a raid"),
+                 "RM_AncientShieldedTurret and RM_AncientSpacerAutocannon firing need power, ownership and a raid"),
                 ("floor_heater_heats_and_glows_when_powered",
                  "needs a sealed powered room and a temperature read against a control room"),
                 ("airlock_opens_for_pawns",

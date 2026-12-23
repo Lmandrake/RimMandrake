@@ -40,7 +40,7 @@ WIRED = [
     ("RimStarWars/Cuisine", ("RSW_SaltCuredRation_White", "RSW_CureWithAmberSalt", "RSW_AteCrystalSaltCured"), 30),
     ("RimUtinni/Antiquities", ("RUT_AntiquityCipherBench",), 8),
     ("RimUtinni/Rites", ("RUT_Rites", "RUT_Rites_GodsSpeakBack"), 6),
-    ("RimMandrake/SacredGraffiti", ("RM_Ishko_RitualOutcome_PlaceSacredMark", "RM_ViewedSacredMark_Ishko"), 5),
+    ("RimUtinni/SacredGraffiti", ("RUT_Ishko_RitualOutcome_PlaceSacredMark", "RUT_ViewedSacredMark_Ishko"), 5),
     ("RimUtinni/UtinniStatues", ("RUT_StatueGrand_Shkaar",), 4),
     ("RimUtinni/ScarlandsLadder", ("RUT_ScarlandsLadder",), 1),
     ("RimMandrake/Scarlands", ("RM_Warscar", "RM_OldLineTurret", "RM_Chatrak"), 90),

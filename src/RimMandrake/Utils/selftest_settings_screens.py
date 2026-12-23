@@ -667,7 +667,7 @@ MODS = {
     "RustChrome": ("RustChromeMod.cs", "RustChrome.csproj", {
         "Rust & Chrome UI theme": "Now",
     }, ()),
-    "SacredGraffiti": ("RM_SacredGraffitiMod.cs", "SacredGraffiti.csproj", {
+    "SacredGraffiti": ("RUT_SacredGraffitiMod.cs", "RimMandrake.Utinni.SacredGraffiti.csproj", {
         "Sacred marks from rituals": "Now",
     }, ()),
     "StructureInjections": ("RM_StructureInjectionsMod.cs", "StructureInjections.csproj", {

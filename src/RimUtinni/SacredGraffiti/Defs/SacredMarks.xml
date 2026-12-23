@@ -36,7 +36,7 @@
        ============================================================ -->
 
   <ThingDef ParentName="RM_BaseGraffiti">
-    <defName>RM_SacredMark_Ishko</defName>
+    <defName>RUT_SacredMark_Ishko</defName>
     <label>sacred mark of Ishko</label>
     <description>A pair of glowing orange eyes daubed on the wall in ochre and rust pigment, radiating short watchful strokes into the dark around them. Ishko the Unmaskable's mark - painted by a hand that believes stillness is holy, in the one god who does not punish a skipped rite, because to remain hidden and unlooked-at is, to him, already righteous.</description>
     <graphicData>
@@ -62,7 +62,7 @@
          godSatiationHook="Ishko" matches RimMandrake.Ninefold.God's own enum
          member name (Source/God.cs) - the string a future Ninefold-aware
          bridge reads to call GameComponent_Ninefold.ApplyDelta.
-         viewerReactionThought now points at RM_ViewedSacredMark_Ishko
+         viewerReactionThought now points at RUT_ViewedSacredMark_Ishko
          (ThoughtDefs_SacredMarks.xml) - GRAFFITI_PUNK_IDEOLIGION_SCOPE_1
          criterion 4's RM/RUT seam test: this RUT-owned content pack wires
          a ThoughtDef onto the RM engine's own ThoughtWorker_ViewedGraffitiMark
@@ -73,7 +73,7 @@
         <supportsQuality>false</supportsQuality>
         <hasSubject>false</hasSubject>
         <godSatiationHook>Ishko</godSatiationHook>
-        <viewerReactionThought>RM_ViewedSacredMark_Ishko</viewerReactionThought>
+        <viewerReactionThought>RUT_ViewedSacredMark_Ishko</viewerReactionThought>
       </li>
     </modExtensions>
   </ThingDef>

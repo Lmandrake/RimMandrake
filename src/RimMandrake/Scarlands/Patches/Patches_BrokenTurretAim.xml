@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- WARSCAR_TURRETS_TRACK_1. Gives the broken ancient turrets the verbless aim comp (+ a ticker and a
      real-time drawer so the barrel top turns). Targets Odyssey's broken turrets and our retextured
-     RUT_BustedShieldedTurret. Each op is guarded by a Conditional on the def itself: a patch that
+     RM_BustedShieldedTurret. Each op is guarded by a Conditional on the def itself: a patch that
      matches nothing logs nothing, and no top-level MayRequire is used (inert in 1.6). -->
 <Patch>
   <Operation Class="PatchOperationSequence">
@@ -25,12 +25,12 @@
         </operations></match>
       </li>
       <li Class="PatchOperationConditional">
-        <xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]</xpath>
         <match Class="PatchOperationSequence"><operations>
-          <li Class="PatchOperationConditional"><xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]/tickerType</xpath><match Class="PatchOperationReplace"><xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]/tickerType</xpath><value><tickerType>Normal</tickerType></value></match><nomatch Class="PatchOperationAdd"><xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]</xpath><value><tickerType>Normal</tickerType></value></nomatch></li>
-          <li Class="PatchOperationConditional"><xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]/drawerType</xpath><match Class="PatchOperationReplace"><xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]/drawerType</xpath><value><drawerType>MapMeshAndRealTime</drawerType></value></match><nomatch Class="PatchOperationAdd"><xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]</xpath><value><drawerType>MapMeshAndRealTime</drawerType></value></nomatch></li>
-          <li Class="PatchOperationConditional"><xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]/comps</xpath><nomatch Class="PatchOperationAdd"><xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]</xpath><value><comps/></value></nomatch></li>
-          <li Class="PatchOperationAdd"><xpath>/Defs/ThingDef[defName="RUT_BustedShieldedTurret"]/comps</xpath><value><li Class="RimMandrake.Scarlands.CompProperties_TurretAim"/></value></li>
+          <li Class="PatchOperationConditional"><xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]/tickerType</xpath><match Class="PatchOperationReplace"><xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]/tickerType</xpath><value><tickerType>Normal</tickerType></value></match><nomatch Class="PatchOperationAdd"><xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]</xpath><value><tickerType>Normal</tickerType></value></nomatch></li>
+          <li Class="PatchOperationConditional"><xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]/drawerType</xpath><match Class="PatchOperationReplace"><xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]/drawerType</xpath><value><drawerType>MapMeshAndRealTime</drawerType></value></match><nomatch Class="PatchOperationAdd"><xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]</xpath><value><drawerType>MapMeshAndRealTime</drawerType></value></nomatch></li>
+          <li Class="PatchOperationConditional"><xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]/comps</xpath><nomatch Class="PatchOperationAdd"><xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]</xpath><value><comps/></value></nomatch></li>
+          <li Class="PatchOperationAdd"><xpath>/Defs/ThingDef[defName="RM_BustedShieldedTurret"]/comps</xpath><value><li Class="RimMandrake.Scarlands.CompProperties_TurretAim"/></value></li>
         </operations></match>
       </li>
     </operations>

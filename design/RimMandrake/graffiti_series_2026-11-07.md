@@ -213,13 +213,13 @@ This is the one he calls the big deal. A Jawa colony should be written on by Jaw
 
 ### What exists
 
-`src/RimMandrake/SacredGraffiti`, packageId `mandrake.rm.sacredgraffiti`, "RimMandrake Sacred Marks". It depends on Graffiti. MEASURED:
+`src/RimUtinni/SacredGraffiti`, packageId `mandrake.rut.sacredgraffiti`, "RimUtinni: Sacred Marks" (moved from the RimMandrake tier on 2026-12-23 with its walk). It depends on Graffiti. MEASURED 2026-11-07:
 
-- **One mark.** `RM_SacredMark_Ishko`: one texture, Beauty 6, a thought of +1 (`RM_ViewedSacredMark_Ishko`). The About admits the other eight are "Designed, not yet arted".
-- **A ritual outcome no ritual calls.** `RM_Ishko_RitualOutcome_PlaceSacredMark` and worker. The walk records that nothing references it.
+- **One mark.** `RUT_SacredMark_Ishko`: one texture, Beauty 6, a thought of +1 (`RUT_ViewedSacredMark_Ishko`). The About admits the other eight are "Designed, not yet arted".
+- **A ritual outcome no ritual calls.** `RUT_Ishko_RitualOutcome_PlaceSacredMark` and worker. The walk records that nothing references it.
 - **A god hook no one reads.** `godSatiationHook` appears in the extension and in `SacredMarks.xml`, and no code in `src` reads it (MEASURED by grep). A sacred mark does nothing for its god today.
 - **A dead style row.** `StyleCategoryDefs_Salvation.xml` cannot act on filth, as shown above.
-- **A walk with no owner's words.** `design/validation_walks/RimMandrake/SacredGraffiti.md`: draft north star, "not yet dictated", five bars about looks.
+- **A walk with no owner's words.** `design/validation_walks/RimUtinni/SacredGraffiti.md`: draft north star, "not yet dictated", five bars about looks.
 
 The rest of the faith is in good shape: `src/RimUtinni/Rites` holds the gods (`God.cs`), and `GameComponent_Ninefold` has `ApplyDelta` and `GetSatiation`. His ruling of 2026-10-22 already says "the Nine Gods belong in Salvation Rites. They are NOT a general reuse mod" (`infrastructure/state/items/NINEFOLD_MERGE_NINE_GODS_ONE_ROOF.md`). "TAKE OVER" follows from that.
 
@@ -270,7 +270,7 @@ The whole mod moves. RimMandrake keeps the framework with no gods in it: the Dev
 3. **Who paints.** The faithful of the right god in the right place, which needs a rule for placement that the current pool does not have. The spec's places (door, machine, cistern, exit) are the starting point.
 4. **Rites leave marks.** The worker and outcome go with the mod. The rites register names a Dark Vigil as the caller (`design/Jawa/salvation_rites_2026-10-01.md`, lines 50 and 325), and no XML or C# in `src/RimUtinni` has it (MEASURED; "vigil" only occurs in an unrelated Miasma patch). See question 3.
 5. **All the other marks, in a Jawa hand.** On the campaign list a Jawa should not paint a rebel starbird by default. Repoint by patch again, loaded after the Star Wars layer, or use loop 2's painter gate with marks of their own, gated on the campaign xenotype `RSW_MandrakeJawa` (MEASURED in `design/RimStarWars/canon_references/jawa/description.md`). The gate is the better choice, because a Twi'lek captive can still paint like a Twi'lek.
-6. **Old material deleted.** The `src/RimMandrake/SacredGraffiti` folder goes, along with the dead style row, and every inbound reference is fixed (`src/RimMandrake/Utils/modset_builder.py` lines 240-244 name it, and others). Check saves for `RM_SacredMark_Ishko` first (UNMEASURED; with no caller, unlikely).
+6. **Old material deleted.** The dead style row goes. (The old RimMandrake folder is gone and every inbound reference follows, 2026-12-23. Seven old saves on Archmagi hold one or two walls painted with the mark under its old name; it has no alias, so they load without it.)
 
 ### What Jawa graffiti looks like
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ============================================================================
-  RUT_AncientSecurityAndUtility.xml       AssailantSalvage · CRYPTOFORGE_HARVEST_RETIRE_1
+  RM_AncientSecurityAndUtility.xml       AssailantSalvage · CRYPTOFORGE_HARVEST_RETIRE_1
   ============================================================================
-  Step 1 citation swap: owned RUT_-prefixed replacements for 7 of the props
+  Step 1 citation swap: owned RM_-prefixed replacements for 7 of the props
   formerly cited in design/Jawa/art/SALVAGE_PALETTE.md to the donor Workshop
   mod "Vanilla Quests Expanded - Cryptoforge" (packageId
   vanillaquestsexpanded.cryptoforge, being retired outright per the owner's
@@ -14,9 +14,9 @@
   original flavor text. Workshop art is not ours to ship.
 
   Two turrets pull in their vanilla-style Gun + Bullet sub-defs
-  (RUT_<Name>_Gun / _Bullet) since Building_TurretGun needs them to function;
+  (RM_<Name>_Gun / _Bullet) since Building_TurretGun needs them to function;
   those weren't in this item's named defName list but are load-bearing
-  plumbing for RUT_AncientShieldedTurret / RUT_AncientSpacerAutocannon and
+  plumbing for RM_AncientShieldedTurret / RM_AncientSpacerAutocannon and
   carry no independent gameplay content of their own, so no separate art
   job — the Gun sub-defs reuse their parent's single art asset and the
   Bullet sub-defs reuse existing vanilla Core projectile textures.
@@ -30,7 +30,7 @@
 <Defs>
 
   <!-- =================================================================
-       RUT_AncientShieldedTurret — donor VQE_AncientShieldedTurret.
+       RM_AncientShieldedTurret — donor VQE_AncientShieldedTurret.
        thingClass swap: donor's VanillaQuestsExpandedCryptoforge.Building_
        TurretGun_Armoured (a subclass adding "ballistic shield deflects
        some shots" logic) -> vanilla Building_TurretGun. DROPPED: the
@@ -41,13 +41,13 @@
        is carried over unchanged.
        ================================================================= -->
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_AncientShieldedTurret</defName>
+    <defName>RM_AncientShieldedTurret</defName>
     <label>ancient shielded turret</label>
     <description>A scavenged autonomous gun nest wrapped in a slab of ballistic plating, torn from some long-dead ship's hull. Its firing logic is dumb and indiscriminate - anything that moves in range gets shot, friend or foe. Burns through steel barrels fast, and it cooks off if hit hard enough.</description>
     <thingClass>Building_TurretGun</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_AncientShieldedTurret</texPath>
+      <texPath>Things/Building/Ancient/RM_AncientShieldedTurret</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3,3)</drawSize>
       <damageData>
@@ -127,7 +127,7 @@
     <building>
       <combatPower>45</combatPower>
       <ai_combatDangerous>true</ai_combatDangerous>
-      <turretGunDef>RUT_AncientShieldedTurret_Gun</turretGunDef>
+      <turretGunDef>RM_AncientShieldedTurret_Gun</turretGunDef>
       <turretBurstCooldownTime>4.8</turretBurstCooldownTime>
       <neverBuildable>true</neverBuildable>
     </building>
@@ -138,7 +138,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseBullet">
-    <defName>RUT_AncientShieldedTurret_Bullet</defName>
+    <defName>RM_AncientShieldedTurret_Bullet</defName>
     <label>salvaged turret bullet</label>
     <graphicData>
       <texPath>Things/Projectile/Bullet_Small</texPath>
@@ -152,11 +152,11 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseWeaponTurret">
-    <defName>RUT_AncientShieldedTurret_Gun</defName>
+    <defName>RM_AncientShieldedTurret_Gun</defName>
     <label>ancient shielded turret</label>
     <description>The barrel assembly of a scavenged shielded turret.</description>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_AncientShieldedTurret</texPath>
+      <texPath>Things/Building/Ancient/RM_AncientShieldedTurret</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
@@ -172,7 +172,7 @@
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
-        <defaultProjectile>RUT_AncientShieldedTurret_Bullet</defaultProjectile>
+        <defaultProjectile>RM_AncientShieldedTurret_Bullet</defaultProjectile>
         <warmupTime>0</warmupTime>
         <range>28.9</range>
         <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
@@ -186,18 +186,18 @@
   </ThingDef>
 
   <!-- =================================================================
-       RUT_AncientSpacerAutocannon — donor VQE_AncientSpacerAutocannon.
+       RM_AncientSpacerAutocannon — donor VQE_AncientSpacerAutocannon.
        thingClass already vanilla (Building_TurretGun) in the donor's own
        file, so no swap or dropped behavior here.
        ================================================================= -->
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_AncientSpacerAutocannon</defName>
+    <defName>RM_AncientSpacerAutocannon</defName>
     <label>ancient spacer autocannon</label>
     <description>A heavy ship-to-ship autocannon, ripped whole from a wreck's gun deck and dropped onto a mount. Slow to spin up, punishing once it does - its shells are built for punching through hull plate, not flesh.</description>
     <thingClass>Building_TurretGun</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_AncientSpacerAutocannon</texPath>
+      <texPath>Things/Building/Ancient/RM_AncientSpacerAutocannon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2.2, 2.2)</drawSize>
       <drawOffset>(0,0,-0.1)</drawOffset>
@@ -232,7 +232,7 @@
       <turretTopDrawSize>3</turretTopDrawSize>
       <turretTopOffset>(0, 0.05)</turretTopOffset>
       <neverBuildable>true</neverBuildable>
-      <turretGunDef>RUT_AncientSpacerAutocannon_Gun</turretGunDef>
+      <turretGunDef>RM_AncientSpacerAutocannon_Gun</turretGunDef>
       <turretBurstCooldownTime>3.5</turretBurstCooldownTime>
     </building>
     <placeWorkers>
@@ -268,7 +268,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseBullet">
-    <defName>RUT_AncientSpacerAutocannon_Bullet</defName>
+    <defName>RM_AncientSpacerAutocannon_Bullet</defName>
     <label>salvaged autocannon shell</label>
     <graphicData>
       <texPath>Things/Projectile/Bullet_Big</texPath>
@@ -282,11 +282,11 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseWeaponTurret">
-    <defName>RUT_AncientSpacerAutocannon_Gun</defName>
+    <defName>RM_AncientSpacerAutocannon_Gun</defName>
     <label>ancient spacer autocannon</label>
     <description>The cannon assembly of a scavenged ship autocannon.</description>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_AncientSpacerAutocannon</texPath>
+      <texPath>Things/Building/Ancient/RM_AncientSpacerAutocannon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
@@ -302,7 +302,7 @@
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
-        <defaultProjectile>RUT_AncientSpacerAutocannon_Bullet</defaultProjectile>
+        <defaultProjectile>RM_AncientSpacerAutocannon_Bullet</defaultProjectile>
         <warmupTime>0</warmupTime>
         <minRange>8.9</minRange>
         <range>32.9</range>
@@ -317,7 +317,7 @@
   </ThingDef>
 
   <!-- =================================================================
-       RUT_AncientLandmine — donor VQE_AncientLandmine (parent abstract
+       RM_AncientLandmine — donor VQE_AncientLandmine (parent abstract
        VQE_TrapIEDBase, flattened in below).
        thingClass swap: donor's VanillaQuestsExpandedCryptoforge.Building_
        InvisibleMine -> vanilla Building_TrapExplosive. This is a close
@@ -327,7 +327,7 @@
        so nothing donor-specific is actually lost here.
        ================================================================= -->
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_AncientLandmine</defName>
+    <defName>RM_AncientLandmine</defName>
     <label>ancient landmine</label>
     <description>A buried charge scavenged from an old minefield, wired to a pressure-and-impact trigger. It sits invisible underfoot until something sets it off, and it's impossible to spot before that happens. Keep it well clear of other traps - the trigger is skittish.</description>
     <thingClass>Building_TrapExplosive</thingClass>
@@ -340,7 +340,7 @@
     </graphicData>
     <selectable>false</selectable>
     <uiIconOffset>(0,-0.14)</uiIconOffset>
-    <uiIconPath>Things/Building/Ancient/RUT_AncientLandmine</uiIconPath>
+    <uiIconPath>Things/Building/Ancient/RM_AncientLandmine</uiIconPath>
     <drawerType>MapMeshAndRealTime</drawerType>
     <altitudeLayer>Building</altitudeLayer>
     <rotatable>false</rotatable>
@@ -382,7 +382,7 @@
   </ThingDef>
 
   <!-- =================================================================
-       RUT_AncientFloorHeater — donor VQE_AncientFloorHeater.
+       RM_AncientFloorHeater — donor VQE_AncientFloorHeater.
        thingClass swap: donor's VanillaQuestsExpandedCryptoforge.Building_
        FloorHeater -> vanilla Building. All the actual heating/power/glow
        behavior lives in the comps below (CompPowerTrader,
@@ -392,7 +392,7 @@
        reproduce (it ships with one fixed graphic pending owned art).
        ================================================================= -->
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_AncientFloorHeater</defName>
+    <defName>RM_AncientFloorHeater</defName>
     <label>ancient floor heater</label>
     <description>A squat, outdated floor unit salvaged from a derelict's environmental deck. The insulation is shot and the casing is scorched, but wire it to power and it still throws real heat.</description>
     <thingClass>Building</thingClass>
@@ -412,7 +412,7 @@
       <Beauty>-20</Beauty>
     </statBases>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_AncientFloorHeater</texPath>
+      <texPath>Things/Building/Ancient/RM_AncientFloorHeater</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>
@@ -441,7 +441,7 @@
   </ThingDef>
 
   <!-- =================================================================
-       RUT_AncientBlackBox / RUT_AncientBlackBox_Off — donor
+       RM_AncientBlackBox / RM_AncientBlackBox_Off — donor
        VQE_AncientBlackBox / VQE_AncientBlackBox_Off.
 
        The "On" donor def's thingClass (VanillaQuestsExpandedCryptoforge.
@@ -455,16 +455,16 @@
        ChunkSlagSteel x1.0 yield) as inert wreck salvage: both variants
        are now plain scrap furniture, mineable/scrappable, matching the
        donor's own "_Off" sibling which was ALREADY a bare vanilla
-       Building with no custom class or quest hook. RUT_AncientBlackBox
+       Building with no custom class or quest hook. RM_AncientBlackBox
        ("on") keeps only its cosmetic glow (vanilla CompProperties_Glower,
-       no custom code) as the visual difference from RUT_AncientBlackBox_
+       no custom code) as the visual difference from RM_AncientBlackBox_
        Off ("dead") - it carries no quest, gizmo or intel mechanic.
        No cost data exists for the donor's "on" state (it was quest-only,
        not deconstructible), so its HP/costList below are set to match its
        "_Off" sibling, which does have real numbers.
        ================================================================= -->
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_AncientBlackBox</defName>
+    <defName>RM_AncientBlackBox</defName>
     <label>ancient black box</label>
     <description>A gutted flight recorder pried from a wreck's crash frame, its casing still faintly lit by a dying indicator. Whatever data it once held is long past recovery - it's dead weight now, good for its metal.</description>
     <thingClass>Building</thingClass>
@@ -481,8 +481,8 @@
       <Flammability>0</Flammability>
     </statBases>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_AncientBlackBox</texPath>
-      <!-- One top-down image the game rotates, like RUT_AncientBlackBox_Off (artpipe 2026-10-03). -->
+      <texPath>Things/Building/Ancient/RM_AncientBlackBox</texPath>
+      <!-- One top-down image the game rotates, like RM_AncientBlackBox_Off (artpipe 2026-10-03). -->
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3.5,1.75)</drawSize>
     </graphicData>
@@ -503,7 +503,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_AncientBlackBox_Off</defName>
+    <defName>RM_AncientBlackBox_Off</defName>
     <label>disabled ancient black box</label>
     <description>A flight recorder stripped of power and purpose, its casing dark and cold. Nothing left inside worth reading - just scrap waiting to be broken down.</description>
     <thingClass>Building</thingClass>
@@ -519,7 +519,7 @@
     </statBases>
     <pathCost>30</pathCost>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_AncientBlackBox_Off</texPath>
+      <texPath>Things/Building/Ancient/RM_AncientBlackBox_Off</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3.5,1.75)</drawSize>
     </graphicData>
@@ -534,7 +534,7 @@
   </ThingDef>
 
   <!-- =================================================================
-       RUT_BlueprintsBench — donor VQE_BlueprintsBench.
+       RM_BlueprintsBench — donor VQE_BlueprintsBench.
        thingClass swap: donor's VanillaQuestsExpandedCryptoforge.
        StudiableBuilding_Cryptoforge plus its VEF.Buildings.
        StudiableBuildingDetails modExtension (a study gizmo granting a
@@ -547,7 +547,7 @@
        ordinary scrap furniture regardless of the study mechanic.
        ================================================================= -->
   <ThingDef ParentName="BuildingBase">
-    <defName>RUT_BlueprintsBench</defName>
+    <defName>RM_BlueprintsBench</defName>
     <label>ancient blueprints bench</label>
     <description>A drafting bench salvaged from a wreck's fabrication bay, its surface still layered with brittle, water-stained schematics. The designs have long since faded past any use - it's just old furniture now.</description>
     <thingClass>Building</thingClass>
@@ -556,7 +556,7 @@
     <passability>PassThroughOnly</passability>
     <fillPercent>0.4</fillPercent>
     <graphicData>
-      <texPath>Things/Building/Ancient/RUT_BlueprintsBench</texPath>
+      <texPath>Things/Building/Ancient/RM_BlueprintsBench</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.2,1.2)</drawSize>
       <drawRotated>false</drawRotated>

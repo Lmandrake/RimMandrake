@@ -444,7 +444,7 @@ def test_a_compat_row_of_a_member_the_list_lacks_decides_no_bar():
     """sc_spree_wall's compat rows of SacredGraffiti and GraffitiImperial read UNMEASURED '(member absent)' on the small
     list; the run reads PASS on its own rows and names them; any other UNMEASURED compat row still decides."""
     absent = dict(name="compat_sacredgraffiti_marks", verdict="UNMEASURED",
-                  detail="ExpectationFailed: UNMEASURED: mandrake.rm.sacredgraffiti not on the running list (member absent)")
+                  detail="ExpectationFailed: UNMEASURED: mandrake.rut.sacredgraffiti not on the running list (member absent)")
     unread = dict(name="compat_graffitiimperial_marks", verdict="UNMEASURED",
                   detail="ExpectationFailed: UNMEASURED: jawa/running_mods unreadable")
     own = dict(name="spree_paints_marks", verdict="PASS", detail="")

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>RimMandrake Sacred Marks</name>
+  <name>RimUtinni: Sacred Marks</name>
   <author>Mandrake</author>
-  <packageId>mandrake.rm.sacredgraffiti</packageId>
+  <packageId>mandrake.rut.sacredgraffiti</packageId>
   <supportedVersions>
     <li>1.6</li>
   </supportedVersions>
@@ -30,7 +30,7 @@ outside a ritual outcome. Placement (a ThingSetMaker, a bridge script) beyond
 that is the deferred piece; see GRAFFITI_MOD_EXPANSION_1 for the full
 assessment.
 
-Shipped: RM_SacredMark_Ishko (a pair of glowing orange eyes in the
+Shipped: RUT_SacredMark_Ishko (a pair of glowing orange eyes in the
 dark - Ishko the Unmaskable's canon iconography, design/Jawa/divine_satiation_engine.md
 pantheon section). Positive Beauty, unlike GraffitiMod's uniformly-ugly filth -
 devotional art, not vandalism.

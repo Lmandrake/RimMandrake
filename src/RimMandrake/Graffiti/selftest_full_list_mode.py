@@ -143,7 +143,7 @@ def t2_mock_run():
           sw and not [r for r in sw if "earlier" in r.get("evidence", "")], [(r["id"], r["evidence"][:80]) for r in sw])
     out2 = os.path.join(tempfile.mkdtemp(), "r2.json")
     rc2 = cli.main(["run", "--mock", "--mod", "Graffiti", "--plan", plan, "--config", "full",
-                    "--list", write_list(["ludeon.rimworld", "mandrake.rm.sacredgraffiti"]), "--out", out2])
+                    "--list", write_list(["ludeon.rimworld", "mandrake.rut.sacredgraffiti"]), "--out", out2])
     d2 = json.load(open(out2))
     check("2 running list != intended list REFUSES (exit 2)", rc2 == 2 and "running_list" in (d2.get("refused") or ""),
           (rc2, d2.get("refused")))
@@ -321,7 +321,7 @@ def t6_tiers():
               need[:len(pf.CORE_AND_DLC)] == list(pf.CORE_AND_DLC) and "mandrake.rm.graffiti" in need, need)
         c = pf.check_needed_mods(s, need)
         check("6 the small game holds Graffiti's needs: PASS", c.status == PASS, c.evidence)
-        c = pf.check_needed_mods(s, need + ["mandrake.rm.sacredgraffiti"])
+        c = pf.check_needed_mods(s, need + ["mandrake.rut.sacredgraffiti"])
         check("6 a need not running is UNMEASURED 'not in the running load' (a restage reason), never FAIL",
               c.status == UNMEASURED and c.evidence.startswith("not in the running load"), c.evidence)
     game = MockGame(mods=tuple(full))

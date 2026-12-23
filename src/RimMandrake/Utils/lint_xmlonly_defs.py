@@ -317,8 +317,8 @@ def check_assailant(ctx, roots):
             if not dn:
                 continue
             ctx.count("contract")
-            if not dn.startswith("RUT_"):
-                ctx.E("as-def", f"{dn}: an owned RimUtinni prop must carry the RUT_ prefix")
+            if not dn.startswith("RM_"):
+                ctx.E("as-def", f"{dn}: an owned RimMandrake prop must carry the RM_ prefix")
             if d.get("Abstract") == "True":
                 continue
             if d.findtext("category") not in ("Building", "Item") and d.get("ParentName") not in ("BuildingBase", "ResourceBase"):

@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
+DEFAULT_MOD = os.path.join(os.path.dirname(SRC), "RimUtinni", "SacredGraffiti")
 sys.path.insert(0, HERE)
 import lint_mod_defs  # noqa: E402
 
@@ -31,9 +32,9 @@ def mark_findings(mod_dir):
         for d in ET.parse(p).getroot():
             if d.findtext("defName"):
                 defs[(d.tag, d.findtext("defName"))] = d
-    marks = [d for (t, n), d in defs.items() if t == "ThingDef" and n.startswith("RM_SacredMark_")]
+    marks = [d for (t, n), d in defs.items() if t == "ThingDef" and n.startswith("RUT_SacredMark_")]
     if not marks:
-        return ["ERROR sacredgraffiti-marks: no RM_SacredMark_* ThingDef parsed (sanity probe: Defs moved?)"]
+        return ["ERROR sacredgraffiti-marks: no RUT_SacredMark_* ThingDef parsed (sanity probe: Defs moved?)"]
     cats = _enum(os.path.join(SRC, "Graffiti", "Source", "GraffitiCategory.cs"), "GraffitiCategory")
     gods = _enum(os.path.join(os.path.dirname(SRC), "RimUtinni", "Rites", "Source", "God.cs"), "God")
     if len(cats) < 4 or len(gods) < 9:
@@ -94,8 +95,8 @@ def mark_findings(mod_dir):
 
 if __name__ == "__main__":
     argv = sys.argv[1:]
-    mod_dir = argv[argv.index("--mod-dir") + 1] if "--mod-dir" in argv else os.path.join(SRC, "SacredGraffiti")
-    rc = lint_mod_defs.run("SacredGraffiti", argv)
+    mod_dir = argv[argv.index("--mod-dir") + 1] if "--mod-dir" in argv else DEFAULT_MOD
+    rc = lint_mod_defs.run("SacredGraffiti", ["--mod-dir", mod_dir] + (["--quiet"] if "--quiet" in argv else []))
     errs = mark_findings(mod_dir)
     for e in errs:
         print(e)

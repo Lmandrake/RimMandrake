@@ -5,8 +5,9 @@
   Satellite item defs owed exclusively by one of the 13 fauna in
   RM_LongShade_Fauna.xml (verified each is used by no other def anywhere in
   src/RimStarWars before moving it — a shared material stayed behind instead,
-  see below): the bokka's and ossik's own eggs, the ulgga's own eggs, the
-  great devourer's own eggs, and the ulgga's own black-chitin leather.
+  see below): the bokka's and ossik's own eggs, the ulgga's own eggs and the
+  great devourer's own eggs. The ulgga's black chitin is in CreatureBehaviors (RM_SharedLeathers.xml): the Miasma's
+  animals drop it too.
 
 -->
 <Defs>
@@ -131,32 +132,6 @@
 
 
 
-	<ThingDef ParentName="LeatherBase">
-		<defName>RM_BlackChitin</defName>
-		<label>black insect chitin</label>
-		<description>Hard overlapping scales of insectoid chitin. Exceptionally durable in combat, but a poor defense against weather.</description>
-		<!-- TEMP PLACEHOLDER: donor Alpha Animals texture -->
-		<graphicData>
-			<texPath>Things/Item/Resource/RM_BlackChitin</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-			<color>(66,57,60)</color>
-		</graphicData>
-		<statBases>
-			<MarketValue>4.2</MarketValue>
-			<StuffPower_Armor_Sharp>1.75</StuffPower_Armor_Sharp>
-			<StuffPower_Armor_Blunt>0.54</StuffPower_Armor_Blunt>
-			<StuffPower_Insulation_Cold>10</StuffPower_Insulation_Cold>
-			<StuffPower_Insulation_Heat>10</StuffPower_Insulation_Heat>
-		</statBases>
-		<stuffProps>
-			<color>(26,12,16)</color>
-			<commonality>0.001</commonality>
-			<statFactors>
-				<MaxHitPoints>1.5</MaxHitPoints>
-				<Beauty>1.7</Beauty>
-			</statFactors>
-		</stuffProps>
-	</ThingDef>
 
 
 	<!-- Gloomcast's own leather and meat — duplicated off RSW_Leather_Horax /

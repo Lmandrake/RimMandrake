@@ -3,7 +3,7 @@ using System.Reflection;
 using UnityEngine;
 using Verse;
 
-namespace RimMandrake.SacredGraffiti
+namespace RimMandrake.Utinni.SacredGraffiti
 {
     // ════════════════════════════════════════════════════════════════════
     // MOD_OPTIONS_RETROFIT_1 — Mod Settings for SacredGraffiti.
@@ -19,7 +19,7 @@ namespace RimMandrake.SacredGraffiti
     // and a count multiplier on however many marks a god's own
     // RitualOutcomeEffectDef asks for.
     // ════════════════════════════════════════════════════════════════════
-    public class RM_SacredGraffitiSettings : ModSettings
+    public class RUT_SacredGraffitiSettings : ModSettings
     {
         public static bool sacredMarkEnabled = true;
         public static float markCountMultiplier = 1f;
@@ -38,7 +38,7 @@ namespace RimMandrake.SacredGraffiti
         private static Dictionary<string, object> SnapshotDefaults()
         {
             var d = new Dictionary<string, object>();
-            foreach (FieldInfo f in typeof(RM_SacredGraffitiSettings).GetFields(BindingFlags.Public | BindingFlags.Static))
+            foreach (FieldInfo f in typeof(RUT_SacredGraffitiSettings).GetFields(BindingFlags.Public | BindingFlags.Static))
                 if (f.FieldType == typeof(bool) || f.FieldType == typeof(float) || f.FieldType == typeof(int))
                     d[f.Name] = f.GetValue(null);
             return d;
@@ -48,7 +48,7 @@ namespace RimMandrake.SacredGraffiti
         {
             foreach (string n in names)
             {
-                FieldInfo f = typeof(RM_SacredGraffitiSettings).GetField(n, BindingFlags.Public | BindingFlags.Static);
+                FieldInfo f = typeof(RUT_SacredGraffitiSettings).GetField(n, BindingFlags.Public | BindingFlags.Static);
                 if (f != null && shippedDefaults.TryGetValue(n, out object v)) f.SetValue(null, v);
             }
         }
@@ -112,13 +112,13 @@ namespace RimMandrake.SacredGraffiti
         }
     }
 
-    public class RM_SacredGraffitiMod : Mod
+    public class RUT_SacredGraffitiMod : Mod
     {
-        public static RM_SacredGraffitiSettings settings;
+        public static RUT_SacredGraffitiSettings settings;
 
-        public RM_SacredGraffitiMod(ModContentPack content) : base(content)
+        public RUT_SacredGraffitiMod(ModContentPack content) : base(content)
         {
-            settings = GetSettings<RM_SacredGraffitiSettings>();
+            settings = GetSettings<RUT_SacredGraffitiSettings>();
         }
 
         public override string SettingsCategory()

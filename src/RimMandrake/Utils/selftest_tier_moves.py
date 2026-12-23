@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Selftest: two mods carry the names of their right tier, and the shared chitin has one home.
+
+RIMMANDRAKE_RENAME_TWO_WRONG_TIER_MODS_BEFORE_THE_WORLD_SAVE (2026-12-23). The danger: the frozen world save fixes every
+def name and package id for good, and a reference left on an old name fails in silence (a patch that matches nothing, a
+MayRequire that never fires). Offline, a few seconds. Checks:
+ A  Sacred Marks is RimUtinni's: src/RimUtinni/SacredGraffiti passes naming_lint, and its DLL holds the new type names
+ B  Assailant Salvage is RimMandrake's: src/RimMandrake/AssailantSalvage passes naming_lint
+ AB no old name of either mod is left in a tracked file under src/, in a file name or in a DLL
+ C  each leather that animals of two mods drop is defined once, in CreatureBehaviors, with the base, stat and stuff
+    categories of the chitins; and every animal's own-prefix leather is defined by its mod or by a mod it depends on,
+    so no animal loses its leather when its biome is loaded alone
+
+    python3 src/RimMandrake/Utils/selftest_tier_moves.py
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import naming_lint  # noqa: E402
+
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+SRC = os.path.join(REPO, "src")
+
+# Records of past runs and a frozen replay of old tickets: they say what was true then.
+RECORDS = re.compile(r"^src/RimMandrake/(rimflow/fixtures/|[^/]+/northstar/[^/]*_\d{8}T\d{6}\.json$)")
+OLD = re.compile(
+    r"(?i:mandrake\.rm\.sacredgraffiti)|RimMandrake[./\\]SacredGraffiti|RimMandrake Sacred Marks"
+    r"|(?<![A-Za-z0-9_])RM_(?:SacredGraffiti|SacredMark|ViewedSacredMark|Ishko_|SalvationDialect)\w*"
+    r"|(?<![A-Za-z0-9_])Salvation_GraffitiScratches"
+    r"|(?i:mandrake\.rut\.assailantsalvage)|RimUtinni: Assailant"
+    r"|(?<![A-Za-z0-9])RUT_(?:Ancient(?:Airlock|BlackBox|Decorative|FloorHeater|Landmine|Security|ShieldedTurret|ShipLandingBeacon"
+    r"|SpacerAutocannon|TransmitterBeacon|WargamingTable)|BlueprintsBench|Busted(?:Shielded|Spacer)|CryptoAncient"
+    r"|ForcedAncient|JammedAncient|FrozenEmptyCrypto|RuinedHospitalBed)\w*")
+TEXT_EXT = (".xml", ".cs", ".csproj", ".py", ".json", ".md", ".csv", ".txt", ".tsv", ".srchash", ".sh", ".yml", ".toml", ".html")
+
+SHARED = {("ThingDef", "RM_MediumChitin"), ("ThingDef", "RM_WeakChitin"), ("ThingDef", "RM_GrayChitin"), ("ThingDef", "RM_BlackChitin"),
+          ("ThingDef", "RM_Fishskin"), ("ThingDef", "@RM_BiomesCore_ChitinBase"), ("StatDef", "RM_BC_StuffPower_FlammabilityOffset"),
+          ("StuffCategoryDef", "RM_DeepChitinStuff"), ("StuffCategoryDef", "RM_ChitinStuff")}
+HOME = "CreatureBehaviors"
+JOINED_ID = "mandrake.rm.biomes"      # Baroque Biomes ships the folders of Biomes.compose.json inside itself
+
+fails = []
+
+
+def tracked():
+    out = subprocess.run(["git", "-C", REPO, "ls-files", "--cached", "--others", "--exclude-standard", "-z", "src"],
+                         capture_output=True, check=True).stdout.decode("utf-8")
+    return [p for p in out.split("\0") if p]
+
+
+def check_old_names():
+    seen = 0
+    me = os.path.relpath(os.path.abspath(__file__), REPO).replace(os.sep, "/")
+    for rel in tracked():
+        full = os.path.join(REPO, rel)
+        if rel == me or RECORDS.match(rel) or not os.path.exists(full):   # a file moved but not yet committed
+            continue
+        m = OLD.search(rel)
+        if m:
+            fails.append("AB old name in a file name: %s" % rel)
+        if rel.endswith(".dll"):
+            raw = open(full, "rb").read()
+            # type names are UTF-8; string literals are UTF-16 at any byte offset, so read both alignments
+            m = next(filter(None, (OLD.search(t) for t in (raw.decode("latin-1"), raw.decode("utf-16-le", "replace"),
+                                                           raw[1:].decode("utf-16-le", "replace")))), None)
+        elif rel.endswith(TEXT_EXT):
+            seen += 1
+            m = OLD.search(open(full, encoding="utf-8-sig", errors="replace").read())
+        else:
+            continue
+        if m:
+            fails.append("AB old name %r in %s" % (m.group(0), rel))
+    if seen < 3000:
+        fails.append("AB sanity: only %d text files read" % seen)
+    for bad in ("<li>mandrake.rm.sacredgraffiti</li>", 'defName="RUT_BustedShieldedTurret"', "Ancient/RUT_AncientBlackBox_Off_east"):
+        if not OLD.search(bad):
+            fails.append("AB probe: the scan misses %r" % bad)
+    for good in ("RUT_SacredMark_Ishko", "RM_AncientBlackBox", "RimMandrake.Utinni.SacredGraffiti", "RUT_AncientWarLab"):
+        if OLD.search(good):
+            fails.append("AB probe: the scan refuses the good name %r" % good)
+    return seen
+
+
+def check_home(letter, tier, name):
+    mod = Path(SRC) / tier / name
+    if not (mod / "About" / "About.xml").exists():
+        fails.append("%s src/%s/%s is missing" % (letter, tier, name))
+        return
+    tiers, sanctioned = naming_lint.load_map()
+    if naming_lint.resolve_tier(mod, tiers) != tier:
+        fails.append("%s naming_rename_map.csv still gives %s another tier" % (letter, name))
+    for kind, what in naming_lint.lint_mod(mod, tier, sanctioned):
+        fails.append("%s src/%s/%s %s: %s" % (letter, tier, name, kind, what))
+
+
+def read_mods():
+    """{packageId: (folder, dependencies, loadAfter)} for each mod under src/."""
+    out = {}
+    for about in glob.glob(os.path.join(SRC, "*", "*", "About", "About.xml")):
+        r = ET.parse(about).getroot()
+        ids = [[(e.text or "").strip().lower() for e in r.findall(q)] for q in ("modDependencies/li/packageId", "loadAfter/li")]
+        out[(r.findtext("packageId") or "").strip().lower()] = (os.path.dirname(os.path.dirname(about)), ids[0], ids[1])
+    return out
+
+
+def joined_parts(mods):
+    """packageIds of the folders that Baroque Biomes ships inside itself."""
+    listed = json.load(open(os.path.join(SRC, "RimMandrake", "Biomes.compose.json"), encoding="utf-8"))["entries"]
+    names = {e["source"].rstrip("/").split("/")[-1] for e in listed}
+    return [pid for pid, (folder, _, _) in mods.items() if os.path.basename(folder) in names]
+
+
+def closure(mods, pid, joined):
+    seen, todo = set(), [pid]
+    while todo:
+        p = todo.pop()
+        if p not in seen:
+            seen.add(p)
+            todo += joined if p == JOINED_ID else mods[p][1] if p in mods else []
+    return seen
+
+
+def leather_faults(leathers, homes, mods, joined):
+    """leathers = [(packageId, animal, leather)]; homes = {leather: packageIds that define it}."""
+    out = []
+    for pid, animal, leather in leathers:
+        if not homes.get(leather, set()) & closure(mods, pid, joined):
+            out.append("C %s drops %s, which neither %s nor a mod it depends on defines (home: %s)"
+                       % (animal, leather, pid, ", ".join(sorted(homes.get(leather, ()))) or "none"))
+    return out
+
+
+def check_leathers():
+    mods = read_mods()
+    joined = joined_parts(mods)
+    where = {k: [] for k in SHARED}
+    leathers, homes = [], {}
+    base_tex = None
+    for pid, (folder, _, _) in sorted(mods.items()):
+        for p in glob.glob(os.path.join(folder, "Defs", "**", "*.xml"), recursive=True):
+            for d in ET.parse(p).getroot():
+                if not isinstance(d.tag, str):
+                    continue
+                name = (d.findtext("defName") or "").strip()
+                for key in ((d.tag, name), (d.tag, "@" + (d.get("Name") or ""))):
+                    if key in where:
+                        where[key].append(os.path.basename(folder))
+                if d.tag == "ThingDef":
+                    homes.setdefault(name, set()).add(pid)
+                    if d.get("Name") == "RM_BiomesCore_ChitinBase":
+                        base_tex = d.findtext("graphicData/texPath")
+                    leathers += [(pid, name or d.get("Name"), e.text.strip()) for e in d.iter("leatherDef")
+                                 if (e.text or "").strip().startswith(("RM_", "RSW_", "RUT_")) and not e.get("MayRequire")]
+    for key, at in sorted(where.items()):
+        if at != [HOME]:
+            fails.append("C %s %s is defined in %s, not once in %s" % (key[0], key[1].lstrip("@"), at or "no mod", HOME))
+    fails.extend(leather_faults(leathers, homes, mods, joined))
+    if len(leathers) < 100 or len(joined) < 20:
+        fails.append("C sanity: read %d leathers and %d joined folders" % (len(leathers), len(joined)))
+    if not leather_faults([("probe.alone", "probe", "RM_MediumChitin")], homes, mods, joined):
+        fails.append("C probe: a mod with no dependencies passes with a leather of another mod")
+    pics = [t for t in tracked() if t.startswith("src/RimMandrake/%s/Textures/%s/" % (HOME, base_tex))]
+    if len(pics) < 3:      # Graphic_StackCount: one, some, a full stack
+        fails.append("C the chitin base's texture folder %s holds %d pictures in %s" % (base_tex, len(pics), HOME))
+    return len(leathers)
+
+
+if __name__ == "__main__":
+    check_home("A", "RimUtinni", "SacredGraffiti")
+    check_home("B", "RimMandrake", "AssailantSalvage")
+    n = check_old_names()
+    u = check_leathers()
+    for f in fails:
+        print("FAIL", f)
+    print("%s selftest_tier_moves: %d text files, %d animals with our own leather, %d failures" % ("FAIL" if fails else "PASS", n, u, len(fails)))
+    sys.exit(1 if fails else 0)

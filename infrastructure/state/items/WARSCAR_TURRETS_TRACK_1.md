@@ -13,7 +13,7 @@ From `WARSCAR_BEDAZZLE_SITTING_1`. Design source:
    (`WARSCAR_RAINBOW_POOLS_1`; before the pools exist, advanced components instead, slower) converts it
    into **`RM_OldLineTurret`**: slow-firing, long range, heavy hitting, player-owned, powered. Strong,
    balanced by refit cost and a long cooldown (the owner's principle). Reuse the gun plumbing of
-   `RUT_AncientShieldedTurret` (AssailantSalvage) as the reference shape, re-authored on RM.
+   `RM_AncientShieldedTurret` (AssailantSalvage) as the reference shape, re-authored on RM.
 3. **Mod Settings:** tracking on/off · refit on/off · old-line turret damage and cooldown.
 
 ## criteria

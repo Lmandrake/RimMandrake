@@ -129,7 +129,7 @@ is donor-original and leaves with the donor.**
   the gates and the doors sit on one line.
 - **A style category as an art kit.** You draw about 12 sprites once, and every vanilla piece of
   furniture placed in that ruin picks them up. We already have one `StyleCategoryDef`
-  (`src/RimMandrake/SacredGraffiti/Defs/StyleCategoryDefs_Salvation.xml`), but **no KCSG symbol
+  (`src/RimUtinni/SacredGraffiti/Defs/StyleCategoryDefs_Salvation.xml`), but **no KCSG symbol
   of ours sets `styleCategory`** (0 hits in `src/`). That is cheap, and it would give each ruin
   family a look of its own.
 - The overhanging gate: a small footprint with a large `drawSize` drawn above the walls.

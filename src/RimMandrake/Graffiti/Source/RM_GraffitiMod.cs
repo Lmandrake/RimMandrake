@@ -101,7 +101,7 @@ namespace RimMandrake.Graffiti
                     "Lines over a pawn's head when they read a mark, and a message when something starts between people. The thoughts and social log still happen with this off.");
                 list.CheckboxLabeled("Feelings while near a mark", ref viewerReactionEnabled,
                     "While a pawn stands near certain marks they feel it: a tag a hostile faction left behind unsettles colonists, and the "
-                  + "RimMandrake Sacred Marks mod adds its own sacred-mark thoughts to the same switch. Off: none of those. This doesn't touch "
+                  + "RimUtinni: Sacred Marks mod adds its own sacred-mark thoughts to the same switch. Off: none of those. This doesn't touch "
                   + "what marks mean between people, which is the first switch in this section.");
                 list.GapLine();
             }

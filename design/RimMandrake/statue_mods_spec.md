@@ -42,7 +42,7 @@ route, placeholder `RM_FlameStatuary`, fuel routes). Engine facts below are mark
 - Live ideoligion wiring: the player faction's culture is `RUT_Jawa_Culture_TradeMoot`
   (`src/RimUtinni/UtinniPatches/Defs/CultureDefs/JawaLeaderTitles.xml`, `thingStyleCategories`
   = Totemic priority 2). Our own worked precedent for a new style category is
-  `src/RimMandrake/SacredGraffiti/Defs/StyleCategoryDefs_Salvation.xml` (`RM_SalvationDialect`).
+  `src/RimUtinni/SacredGraffiti/Defs/StyleCategoryDefs_Salvation.xml` (`RUT_SalvationDialect`).
 
 ### 1.2 Roster of subjects
 

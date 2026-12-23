@@ -54,11 +54,10 @@ the gate moves down to RM then, not now.
 
 **What moves in.** A rite of The Salvation now has exactly one home. When each is next touched:
 
-- `RM_Ishko_RitualOutcome_PlaceSacredMark` and its worker
-  (`src/RimMandrake/SacredGraffiti/Defs/RitualOutcomeEffects.xml`) name a god inside an RM mod,
-  which the tier grammar forbids. It moves into `mandrake.rut.rites` with the Dark Vigil, its one
+- `RUT_Ishko_RitualOutcome_PlaceSacredMark` and its worker
+  (`src/RimUtinni/SacredGraffiti/Defs/RitualOutcomeEffects.xml`). It moves into `mandrake.rut.rites` with the Dark Vigil, its one
   caller. The marks themselves (`SacredMarks.xml`) belong to RimUtinni's mod
-  `mandrake.rut.sacredgraffiti`, which takes the whole SacredGraffiti mod over (planned, loop 3 of `design/RimMandrake/graffiti_series_2026-11-07.md`; not yet built).
+  `mandrake.rut.sacredgraffiti`, which holds the whole SacredGraffiti mod since 2026-12-23 (the other eight marks: loop 3 of `design/RimMandrake/graffiti_series_2026-11-07.md`).
 - Any new Salvation `PreceptDef`/`RitualPatternDef`/`RitualOutcomeEffectDef` is authored here,
   never in `UtinniPatches` and never in a biome mod.
 - The `.rid`'s own 23 rituals stay in the `.rid` (they are the owner's approved artifact); they are

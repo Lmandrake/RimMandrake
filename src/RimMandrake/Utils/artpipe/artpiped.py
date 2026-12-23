@@ -1657,7 +1657,7 @@ def build_job_prompt(job: dict) -> str:
         }
         # A building/furniture job is drawn from RimWorld's top-down building
         # camera, so the creature eye-level clauses above contradict its own
-        # "top-down building style" note. RUT_AncientBlackBox_east failed
+        # "top-down building style" note. the AncientBlackBox_east job failed
         # twice on exactly that contradiction (no image_gen call at all).
         if "building sprite" in job["prompt"].lower():
             facing_direction = {

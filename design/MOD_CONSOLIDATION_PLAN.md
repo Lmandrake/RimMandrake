@@ -79,12 +79,10 @@ A part moves between big mods in minutes: move its line in `src/big_mods.json`. 
 
 ## Names to settle before the world save
 
-`big_mods.py check` prints these parts as KNOWN, with the count that it reads. The accepted text named the first two. The check found the other four.
+`big_mods.py check` prints these parts as KNOWN, with the count that it reads. The accepted text named Sacred Marks and Assailant Salvage; both have the names of their own tier since 2026-12-23. The check found these four.
 
 | Part | What carries the wrong tier |
 |---|---|
-| Sacred Marks | a general folder, package id and four def names; it holds the marks of the campaign gods |
-| Assailant Salvage | a campaign package id and 26 def names on plain ancient-ship furniture |
 | Beskar Armorer | 21 def names are general; the mod is campaign |
 | Aftermath on Ash'karr | 14 def names are general; each names an Ash'karr faction or god |
 | The campaign's patches | 89 def names are general: the slime genes, the visceral beast, a moss |

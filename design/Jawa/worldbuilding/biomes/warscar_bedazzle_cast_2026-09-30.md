@@ -42,7 +42,7 @@ new name (TrackGrid, Settling, AerosolScreen, PollutionSense, Chatrak, Totchak, 
 Pallbearer, HospiceCradle, DeserterHistory, LoosenedPanel, InscribedPanel, ReactionTap, KneelingChassis,
 AncientServitor, WarDust, ordnance, ProjectorCore, OldLineTurret; probe `korrum` 133 hits): **nothing built
 or filed** beyond the design docs themselves. The reuse turn 3 §2.0 mapped stands, plus one new find:
-`RUT_AncientShieldedTurret` / `RUT_BustedShieldedTurret` (AssailantSalvage) as the reference shape for
+`RM_AncientShieldedTurret` / `RM_BustedShieldedTurret` (AssailantSalvage) as the reference shape for
 the old-line turret refit.
 
 | item | what | waits on |
@@ -106,7 +106,7 @@ lines + 6 done; `glower` 4 done (`rutglower_v1`, `rutglowercrust_v1`).
 | hospice | chassis, servitor, hospice, cradle, chassiscore | 0, **queued** |
 | pools | reactiontap, dielectric, etchant, coagulant, bloomliquor, reactionliquor, rainbow | only Scald rainbow pigments and `rainbowtongue_v1` (unrelated), **queued** |
 | pilgrim journal | pilgrim | 0, **queued** |
-| turrets | oldlineturret, ancientturret, turret | `RUT_AncientShieldedTurret` / `RUT_BustedShieldedTurret` (AssailantSalvage, a different object); the broken Warscar turrets are Odyssey's own, so only the refit is **queued** |
+| turrets | oldlineturret, ancientturret, turret | `RM_AncientShieldedTurret` / `RM_BustedShieldedTurret` (AssailantSalvage, a different object); the broken Warscar turrets are Odyssey's own, so only the refit is **queued** |
 
 `fill_queue.py --dry-run`: 55 would be filed, 0 refused as duplicates, 0 row errors.
 

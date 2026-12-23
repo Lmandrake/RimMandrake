@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- WARSCAR_TURRETS_TRACK_1. The refit result of a broken ancient turret: slow, long-ranged, heavy,
-     player-owned, powered. Shape re-authored from RUT_AncientShieldedTurret (AssailantSalvage), on RM.
+     player-owned, powered. Shape re-authored from RM_AncientShieldedTurret (AssailantSalvage), on RM.
      Cost is steel, plasteel and three advanced components; the long WorkToBuild is part of the price.
      Art: RM_OldLineTurret_Base / _Top (artpipe). -->
 <Defs>
