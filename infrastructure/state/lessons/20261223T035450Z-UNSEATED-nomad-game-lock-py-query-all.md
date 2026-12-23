@@ -1,0 +1,1 @@
+On Nomad, game_lock.py query all reads ArchBig FREE from the Mac's own lock file while Archmagi's record shows it HELD (2026-12-22 19:53 PST: BENCH LanternDeeps walk). Read ArchBig/ArchSmall holds over ssh archmagi (cd ~/rm/bench && python3 src/RimMandrake/rimflow/game_lock.py query all), never from the Nomad clone; acting on the local FREE would collide with a live walk.
