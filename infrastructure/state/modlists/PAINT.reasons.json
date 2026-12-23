@@ -387,6 +387,12 @@
    "of": "mandrake.rm.biomes",
    "why": "hard dependency / class_ref of mandrake.rm.biomes"
   },
+  "mandrake.rm.ignition": {
+   "need": "CLOSURE",
+   "kind": "dep",
+   "of": "mandrake.rm.biomes",
+   "why": "hard dependency of mandrake.rm.biomes (its part Pyrelands requires Ignition for wildfire)"
+  },
   "mandrake.rm.biomes": {
    "need": "WORLD",
    "why": "Baroque Biomes, every RM_ biome (owner: 'obviously needed')"

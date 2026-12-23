@@ -15,10 +15,13 @@ member is infrastructure/state/modlists/PAINT.reasons.json. Checks:
      kind=defref -> the def name still appears in the parent's src Defs/Patches XML (ours only);
   4. dependency closure: every member's hard modDependency (v1.6 included) is a member;
   5. every non-TOOL member is on FULL.LATEST (the dev list) -- a mod retired from the game is retired from PAINT;
-  6. no member is a packageId folded into the composed mandrake.rm.biomes.
+  6. no member is a packageId folded into the composed mandrake.rm.biomes;
+  7. the list loads every member after what our About.xml files say it follows (modlist_order_lint: the engine loads in
+     list order and does not obey loadAfter, so a wrong order lets the wrong patch win).
 Probes (the instrument can see), each required to raise its own failure message: an injected unexplained member, a
 reason row for a non-member, a bad need value, a dropped ludeon id, a retired (not-on-LATEST) WORLD member, a dropped
-dependency, a synthetic v1.6-only About dependency left out of the list, a stale defref edge, and a stale class_ref edge. Offline: reads src/, the committed modlists and mod_facts.jsonl only.
+dependency, a synthetic v1.6-only About dependency left out of the list, a stale defref edge, a stale class_ref edge, and
+a member loaded before the mod it follows. Offline: reads src/, the committed modlists and mod_facts.jsonl only.
 
     python3 src/RimMandrake/Utils/selftest_paint_list.py
 """
@@ -28,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import biomes_compose  # noqa: E402
+import modlist_order_lint  # noqa: E402
 
 ML = os.path.join(REPO, "infrastructure/state/modlists")
 PAINT = os.path.join(ML, "ModsConfig.PAINT.RULED_2026-10-20.xml")
@@ -166,6 +170,13 @@ def check(members, reasons, latest, w):
     return bad
 
 
+def order_faults(members, recs):
+    """-> one failure string per pair of members that loads against our About.xml files."""
+    cons = modlist_order_lint.constraints(members, recs)
+    return ["ORDER: #%d must precede #%d, %s (repair: modlist_order_lint.py <the list> --fix)" % f
+            for f in modlist_order_lint.broken(members, cons)]
+
+
 def main():
     members = modlist(PAINT)
     doc = json.load(open(REASONS, encoding="utf-8"))
@@ -173,7 +184,8 @@ def main():
     latest = set(modlist(LATEST))
     w = load_world()
     fails = 0
-    bad = check(members, reasons, latest, w)
+    recs = modlist_order_lint.repo_abouts(SRC)
+    bad = check(members, reasons, latest, w) + order_faults(members, recs)
     print("%s  real list: %d members, %d failure(s)" % ("PASS" if not bad else "FAIL", len(members), len(bad)))
     for b in bad:
         print("   ", b)
@@ -222,6 +234,11 @@ def main():
     facts = dict(w[2], **{cref: dict(w[2][cref], dependants_detail=[])})
     probes.append(("stale class_ref edge %s" % cref, check(members, reasons, latest, (w[0], w[1], facts, w[3])),
                    "%s: STALE edge" % cref))
+    host = "mandrake.rm.biomes"
+    late = next(d for d in sorted(hard_deps(host, w)) if d in members and d.startswith("mandrake."))
+    swapped = [m for m in members if m != late] + [late]
+    probes.append(("%s loaded after %s" % (late, host), order_faults(swapped, recs),
+                   "%s loads after %s" % (host, late)))
     for name, res, want in probes:
         ok = any(want in b for b in res)
         print("%s  probe %s -> %d failure(s), wanted %r" % ("PASS" if ok else "FAIL", name, len(res), want))
