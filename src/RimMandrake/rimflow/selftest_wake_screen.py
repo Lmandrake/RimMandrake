@@ -148,16 +148,37 @@ def t_compact_wake_carries_the_newest_records():
         CR.add("decision %d" % i, "reason %d" % i, "not read %d" % i, "next %d" % i, clock=lambda i=i: 1796400000.0 + i)
     CR.add("a long one " + "z" * 590, "r", clock=lambda: 1796400100.0)
     word = "The owner ordered a stop."
-    ww = SimpleNamespace(repeat=None, word_blocks=lambda **k: [word], stamp=lambda: None)
+    ww = SimpleNamespace(repeat=None, first=lambda: [], sections=lambda: [word],
+                         word_blocks=lambda **k: [word], stamp=lambda: None)
 
-    def wake():
+    def wake(full=False):
         with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": cfg},
                             hard_stop_reason=lambda: None, _wake_words=lambda *args: ww, _wake_door=lambda *a: None,
                             _wake_said_lines=lambda full=True: [],
                             _read_json=lambda path: {}, _wake_direct=lambda seat: [], _compact_owed=lambda seat: ["OWED 1"],
-                            _live_jobs=lambda: ["UNIT_ONE"]), contextlib.redirect_stdout(io.StringIO()) as out:
-            SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
+                            _wake_log_tail=lambda *a: None, _wake_helpers=lambda *a: None,
+                            _wake_clone_rows=lambda *a: [], _wake_receipts=lambda *a: None,
+                            _wake_designer_turns=lambda *a: None, _wake_last_reply=lambda *a: None,
+                            _wake_owed=lambda *a: None, _wake_idle=lambda *a: None,
+                            _wake_conductor=lambda *a, **k: None,
+                            _wake_conductor_log_lines=lambda *a: ("", [], None),
+                            _advance_wake_log_cursor=lambda *a: None, _stamp_words=lambda *a: None,
+                            _live_jobs=lambda: ["UNIT_ONE"]), \
+                patch.object(SR.doorbell, "claude_ancestor", return_value=None), \
+                patch.dict(sys.modules, {"handoff": SimpleNamespace(wake=lambda **k: 0),
+                                         "helper_checkpoint": SimpleNamespace(wake_lines=lambda *a: [])}), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=full))
         return out.getvalue()
+
+    def records_block(text):
+        _, sep, tail = text.partition("== YOUR RECORDS")
+        if not sep:
+            return ""
+        end = "The whole state screen: python3 src/RimMandrake/rimflow/wake_screen.py"
+        body, found, _ = tail.partition(end)
+        return sep + body + found
+
     printed = wake()
     record_block = printed.partition("== YOUR RECORDS")[2].partition("The whole state screen:")[0]
     rows = [row for row in record_block.splitlines()[1:] if row and not row.startswith("(")]
@@ -171,8 +192,12 @@ def t_compact_wake_carries_the_newest_records():
           "wake: records come after his words and before the owed counts")
     check("wake_screen.py" in printed and len(printed.encode("utf-8")) <= SR.WAKE_BYTES,
           "wake: it names the whole wake screen and keeps its byte budget")
+    full_printed = wake(full=True)
+    check(bool(records_block(printed)) and records_block(full_printed) == records_block(printed),
+          "wake: the full wake prints the same records block")
     os.unlink(os.environ["RM_CONDUCTOR_RECORDS"])
     check("== YOUR RECORDS: none (looked)" in wake(), "wake: no records says none (looked)")
+    check("== YOUR RECORDS: none (looked)" in wake(full=True), "wake: full wake with no records says none (looked)")
 
 
 def _ev(**kw):
@@ -199,12 +224,15 @@ def t_ledger_decisions_are_records():
     with open(os.path.join(led, "OWNER.jsonl"), "w") as f:
         f.write(_ev(seat="OWNER", event="file", id="D_E_F", ts="2026-12-05T10:10:00Z", ranBy="BENCH",
                     title="Fix the red log line", ownerSaid="Fix it today"))
+        f.write(_ev(seat="OWNER", event="file", id="M_N_O", ts="2026-12-05T10:11:00Z", ranBy="OPERATIONS",
+                    title="Other seat filing", ownerSaid="Not Conductor"))
         f.write(_ev(seat="OWNER", event="close", id="G_H_I", ts="2026-12-05T10:12:00Z", reason="done",
                     ownerSaid="ok", role_unit="rm-detached-y", ranBy="BENCH"))
     p = tmp_records()
     CR.add("hand record", "a talk with him", clock=lambda: 1796465700.0, path=p)     # 2026-12-05T10:15:00Z
     rows, _ = CR.newest_rows(5, path=p, ledger=led)
-    check(len(rows) == 3, "ledger: two window decisions and one hand record; no helper, lease, program note or bad line (%s)" % rows)
+    check(len(rows) == 3 and not any("M_N_O" in r for r in rows),
+          "ledger: two window decisions and one hand record; no helper, lease, other-seat OWNER, program note or bad line (%s)" % rows)
     check(rows and rows[0].startswith("2026-12-05") and "hand record" in rows[0],
           "ledger: newest first, the hand record of 10:15 leads (%s)" % rows[:1])
     check(len(rows) > 2 and "file D_E_F" in rows[1] and "Fix it today" in rows[1] and "[ledger]" in rows[1],
