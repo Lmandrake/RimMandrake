@@ -40,12 +40,17 @@ def _load():
         for e in entries:
             pid = (e.get("packageId") or "").strip()
             if pid:
-                pids.add(pid.lower())
+                pids.add(_pid(pid))
             for n in e.get("modNames") or []:
                 if n.strip():
                     names.add(n.strip().lower())
         _cache = (entries, names, pids)
     return _cache
+
+
+def _pid(value):
+    """A packageId in the form that is compared: the game writes `<id>_steam` for the Steam copy of the same mod."""
+    return str(value or "").strip().lower().removesuffix("_steam")
 
 
 def entries():
@@ -63,13 +68,13 @@ def is_retired(value):
         return False
     v = str(value).strip().lower()
     _, names, pids = _load()
-    return v in names or v in pids
+    return v in names or _pid(v) in pids
 
 
 def out_of_every_list(value):
     """True if `value` (a packageId) is a retired mod that no list may hold, a savegame's own list included."""
-    v = str(value or "").strip().lower()
-    return any((e.get("packageId") or "").strip().lower() == v and e.get("outOf") == "every list" for e in _load()[0])
+    v = _pid(value)
+    return any(_pid(e.get("packageId")) == v and e.get("outOf") == "every list" for e in _load()[0])
 
 
 def filter_rows(rows, name_key="modName", pid_key="packageId"):

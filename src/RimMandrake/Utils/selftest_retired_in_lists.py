@@ -63,6 +63,11 @@ print("the check sees")
 with tempfile.TemporaryDirectory() as t:
     (bad, blind), said = quiet([write(t + "/a.xml", listed("ludeon.rimworld", "Nals.FacialAnimation"))])
     check("one of the ten in a list, in any letter case, is a fault and is named", bad == 1 and "nals.facialanimation" in said)
+    steam = [write(t + "/s.xml", listed("ludeon.rimworld", "Nals.FacialAnimation_steam"))]
+    for how, args in (("in the repo", ()), ("on a machine", (retired_mods.out_of_every_list,))):
+        (bad, blind), said = quiet(steam, *args)
+        check("the Steam copy's id (_steam) is the same mod %s: a fault, and named" % how,
+              (bad, blind) == (1, 0) and said.startswith("RETIRED") and "nals.facialanimation_steam" in said)
     (bad, blind), said = quiet([write(t + "/b.xml", listed("ludeon.rimworld", *STAY))])
     check("a list with the mods that stay is clean", (bad, blind, said) == (0, 0, ""))
     (bad, blind), said = quiet([write(t + "/c.json", json.dumps({"mod": "X", "why": "not reel.facialanims", "also": {}}))])
