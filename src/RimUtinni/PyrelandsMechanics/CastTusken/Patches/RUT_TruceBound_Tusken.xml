@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Star Wars cast: a truce-bound party is masked Tuskens. -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="RUT_TribesTruceBound"]</xpath>
+    <value>
+      <basicMemberKind>RUT_TuskenHarvester</basicMemberKind>
+      <xenotypeSet>
+        <xenotypeChances>
+          <RUT_Tusken>1</RUT_Tusken>
+        </xenotypeChances>
+      </xenotypeSet>
+    </value>
+  </Operation>
+</Patch>

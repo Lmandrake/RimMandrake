@@ -3,9 +3,10 @@
   <name>RimMandrake: Pyrelands</name>
   <packageId>mandrake.rm.pyrelands</packageId>
   <author>Mandrake</author>
-  <modVersion>1.0.0</modVersion>
+  <modVersion>1.0.5</modVersion>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>Adds the Pyrelands: a hot savanna that burns on a cycle of its own, with the plants, weather and creatures that live by the fire.
 

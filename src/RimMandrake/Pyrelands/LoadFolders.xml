@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Standalone: the glass sand that a stand-alone Pyrelands owes itself. WithBiomes: the retired tile-mutator ports, whose
+     classes live in Baroque Biomes' Environmental Hazards kit and cannot load without it. -->
+<loadFolders>
+  <v1.6>
+    <li>/</li>
+    <li IfModNotActive="mandrake.rm.biomes">Standalone</li>
+    <li IfModActive="mandrake.rm.biomes">WithBiomes</li>
+  </v1.6>
+  <v1.7>
+    <li>/</li>
+    <li IfModNotActive="mandrake.rm.biomes">Standalone</li>
+    <li IfModActive="mandrake.rm.biomes">WithBiomes</li>
+  </v1.7>
+</loadFolders>

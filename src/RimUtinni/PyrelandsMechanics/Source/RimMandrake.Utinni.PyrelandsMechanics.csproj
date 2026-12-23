@@ -28,7 +28,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RimMandrake.Utinni.PyrelandsMechanics</AssemblyName>
     <RootNamespace>RimMandrake.Utinni.PyrelandsMechanics</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>0.2.3</Version>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -42,6 +42,10 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(HarmonyDll)' == ''">
+    <HarmonyDll>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HarmonyDll>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(RimWorldManaged)' == ''">
     <RimWorldManaged>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed</RimWorldManaged>
   </PropertyGroup>
@@ -49,11 +53,16 @@
   <ItemGroup>
     <Compile Include="PyrelandsMechanicsDefOf.cs" />
     <Compile Include="PyrelandsFactions.cs" />
-    <Compile Include="PyrelandsFireRite.cs" />
+    <Compile Include="TribesTruce.cs" />
+    <Compile Include="TribesCast.cs" />
+    <Compile Include="TribesParty.cs" />
+    <Compile Include="TribesProbe.cs" />
+    <Compile Include="TribesDebugActions.cs" />
     <Compile Include="LordJob_RUT_FireRite.cs" />
+    <Compile Include="BurnCairn.cs" />
+    <Compile Include="HarvestCamp.cs" />
+    <Compile Include="FruitDriveGuard.cs" />
     <Compile Include="JobGiver_RUT_HarvestScorchFruit.cs" />
-    <Compile Include="IncidentWorker_FlameHarvest.cs" />
-    <Compile Include="IncidentWorker_FireRaid.cs" />
     <Compile Include="PyrelandsMechanicsMod.cs" />
   </ItemGroup>
 
@@ -78,6 +87,10 @@
          PyrelandsFireRiteHook. Not copied local: both DLLs sit in the game's
          Mods folder side by side and the runtime resolves it there; a copy
          here would be a second, driftable binary. -->
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="FireEcologyHook">
       <HintPath>..\..\..\RimMandrake\Pyrelands\Assemblies\FireEcologyHook.dll</HintPath>
       <Private>false</Private>

@@ -558,6 +558,7 @@ namespace PyrelandsHandoffFixture
                 // 6. Grass burial depth (HIS-3): ordinary ash visible, very deep ash hides low grass
                 const double visible = 0.03;
                 double[] ordinary = { 0.03, 0.15, 0.30, 0.45, 0.50 };
+                // A grown grass stands through GrownHideFactor times its show-through depth (review 020, F6); a seedling hides at that depth.
                 double[] veryDeep = { 0.90, 0.95, 1.00 };
                 int grassCases = 0;
                 foreach (double d in ordinary)
@@ -570,11 +571,16 @@ namespace PyrelandsHandoffFixture
                 }
                 foreach (double d in veryDeep)
                 {
-                    if (!RM_AshKernel.HidesPlant(d, emberHide, false, 0.8, visible))
-                        return Fail($"EmberGrass (hide={emberHide}) NOT hidden under very deep ash {d}");
-                    if (!RM_AshKernel.HidesPlant(d, quickHide, false, 0.8, visible))
-                        return Fail($"Quickgrass (hide={quickHide}) NOT hidden under very deep ash {d}");
-                    grassCases += 2;
+                    if (!RM_AshKernel.HidesPlant(d, emberHide, false, 0.1, visible))
+                        return Fail($"EmberGrass seedling (hide={emberHide}) NOT hidden under very deep ash {d}");
+                    if (!RM_AshKernel.HidesPlant(d, quickHide, false, 0.1, visible))
+                        return Fail($"Quickgrass seedling (hide={quickHide}) NOT hidden under very deep ash {d}");
+                    if (RM_AshKernel.HidesPlant(d, emberHide, false, 0.8, visible) || RM_AshKernel.HidesPlant(d, quickHide, false, 0.8, visible))
+                        return Fail($"grown grass hidden under one ash fall's depth {d}");
+                    if (!RM_AshKernel.HidesPlant(d * emberHide * RM_AshKernel.GrownHideFactor * 1.2, emberHide, false, 0.8, visible)
+                        || !RM_AshKernel.HidesPlant(d * quickHide * RM_AshKernel.GrownHideFactor * 1.2, quickHide, false, 0.8, visible))
+                        return Fail($"grown grass NOT hidden under a drift of {RM_AshKernel.GrownHideFactor} times its show-through depth");
+                    grassCases += 6;
                 }
                 Console.WriteLine($"ok   grass_burial_depths: ember={emberHide:F2} quick={quickHide:F2} ordinary_max=0.50 deep_min=0.90 | cases={grassCases}");
 

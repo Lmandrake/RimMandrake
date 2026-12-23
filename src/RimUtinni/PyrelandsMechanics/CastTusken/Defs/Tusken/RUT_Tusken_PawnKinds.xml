@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Every Tusken kind: the Tusken xenotype (mask, wraps, voice, ash-walker), no apparel at all (the wraps are the
+       body), never strippable, never a hat over the mask. -->
+  <PawnKindDef Name="RUT_TuskenKindBase" ParentName="TribalBase" Abstract="True">
+    <xenotypeSet>
+      <xenotypeChances>
+        <RUT_Tusken>1</RUT_Tusken>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <canStrip>false</canStrip>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+    <apparelMoney>0</apparelMoney>
+    <apparelTags Inherit="False" />
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.5~1.8</gearHealthRange>
+    <initialWillRange>2~4</initialWillRange>
+    <initialResistanceRange>25~40</initialResistanceRange>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <techHediffsChance>0</techHediffsChance>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="RUT_TuskenKindBase">
+    <defName>RUT_TuskenHarvester</defName>
+    <label>Tusken harvester</label>
+    <combatPower>50</combatPower>
+    <weaponMoney>300~500</weaponMoney>
+    <weaponTags>
+      <li>RUT_TuskenGaffi</li>
+    </weaponTags>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="RUT_TuskenKindBase">
+    <defName>RUT_TuskenRaider</defName>
+    <label>Tusken raider</label>
+    <combatPower>60</combatPower>
+    <weaponMoney>300~500</weaponMoney>
+    <weaponTags>
+      <li>RUT_TuskenGaffi</li>
+    </weaponTags>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="RUT_TuskenKindBase">
+    <defName>RUT_TuskenMarksman</defName>
+    <label>Tusken marksman</label>
+    <combatPower>75</combatPower>
+    <weaponMoney>400~600</weaponMoney>
+    <weaponTags>
+      <li>RUT_TuskenCycler</li>
+    </weaponTags>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="RUT_TuskenKindBase">
+    <defName>RUT_TuskenScavenger</defName>
+    <label>Tusken scavenger</label>
+    <combatPower>70</combatPower>
+    <weaponMoney>400~600</weaponMoney>
+    <weaponTags>
+      <li>RUT_TuskenScavenged</li>
+    </weaponTags>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="RUT_TuskenKindBase">
+    <defName>RUT_TuskenWarChief</defName>
+    <label>Tusken war chief</label>
+    <combatPower>110</combatPower>
+    <factionLeader>true</factionLeader>
+    <itemQuality>Good</itemQuality>
+    <minGenerationAge>30</minGenerationAge>
+    <weaponMoney>400~700</weaponMoney>
+    <weaponTags>
+      <li>RUT_TuskenGaffi</li>
+      <li>RUT_TuskenCycler</li>
+    </weaponTags>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="RUT_TuskenKindBase">
+    <defName>RUT_TuskenTrader</defName>
+    <label>Tusken trader</label>
+    <combatPower>50</combatPower>
+    <trader>true</trader>
+    <weaponMoney>300~500</weaponMoney>
+    <weaponTags>
+      <li>RUT_TuskenGaffi</li>
+    </weaponTags>
+  </PawnKindDef>
+</Defs>

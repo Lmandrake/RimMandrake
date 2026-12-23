@@ -120,9 +120,7 @@ namespace RimMandrake.Pyrelands
                     return;
                 }
 
-                // instigator: the hawk. That is what makes a TAMED hawk's
-                // spreading show up as the colony's arson debt in
-                // MapComponent_BurnLine — the ruled price of fire-falconry
+                // instigator: the hawk, so every child fire carries its name
                 // (§7d: "the fire a tamed hawk spreads is still nobody's friend").
                 CompFireHawkSpread comp = pawn.TryGetComp<CompFireHawkSpread>();
                 float size = comp?.Props.startFireSize ?? PyrelandsTuning.SmoulderFireSize;

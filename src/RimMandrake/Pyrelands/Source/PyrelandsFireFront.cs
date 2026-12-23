@@ -35,9 +35,8 @@ namespace RimMandrake.Pyrelands
     /// chain are all respected without re-deriving any of them — this is how it
     /// "burns THROUGH quickgrass" rather than around it.
     ///
-    /// 🔑 NULL INSTIGATOR, deliberately. MapComponent_BurnLine.IsPlayerAttributed
-    /// reads Fire.instigator, so a front lit by the biome accrues no arson debt
-    /// and provokes no Tribe raid. The biome is not the colony's fault.
+    /// 🔑 NULL INSTIGATOR, deliberately: a front lit by the biome carries nobody's
+    /// name. The biome is not the colony's fault.
     ///
     /// Owned and ticked by MapComponent_BurnLine (one biome check, one tick gate,
     /// one ExposeData for the whole kit) rather than being a second MapComponent:
@@ -53,6 +52,10 @@ namespace RimMandrake.Pyrelands
         /// the scheduled front never fires on tick one. (A fresh map's first fire
         /// is the opening front below, a separate smaller line.)</summary>
         private int nextFrontTick = -1;
+
+        /// <summary>Game tick the next scheduled front is due, or -1 while none is scheduled (clock off, or not armed yet).
+        /// Read by the Tribes' burn cairn, which tells the player when the next burn is owed.</summary>
+        public int NextFrontTick => nextFrontTick;
 
         /// <summary>PYRE_OPENING_FRONT (owner, by card, 2026-10-22: "GPT review Q7 → Pyrelands fresh map starts with a
         /// smouldering front"). False on a map built by this code (the constructor runs at generation), so the fresh map
@@ -297,23 +300,45 @@ namespace RimMandrake.Pyrelands
             }
             if (lit)
             {
-                WindSample w = PyrelandsIgnitionBridge.WeatherWind(map);
-                bool hasWind = !w.IsCalm && w.Strength > 0.0;
-                Find.LetterStack.ReceiveLetter(
-                    "RM_FireFrontLetterLabel".Translate(),
-                    hasWind
-                        ? "RM_FireFrontLetterTextWind".Translate(("RM_Compass" + RM_BurnKernel.CompassIndex(
-                            Mathf.RoundToInt(100f * (float)w.Vx),
-                            Mathf.RoundToInt(100f * (float)w.Vy))).Translate())
-                        : "RM_FireFrontLetterText".Translate(),
-                    LetterDefOf.NegativeEvent,
-                    new TargetInfo(litCell, map));
+                SendFrontLetter(litCell);
             }
             else if (status == IncomingFireStatus.WaitingNoUpwindFuel || status == IncomingFireStatus.WaitingNoCandidates)
             {
                 // No safe upwind edge has fuel yet: wait and check again after 6 game hours, sending no warning.
                 nextFrontTick = Find.TickManager.TicksGame + GenDate.TicksPerHour * 6;
             }
+        }
+
+        private void SendFrontLetter(IntVec3 litCell)
+        {
+            WindSample w = PyrelandsIgnitionBridge.WeatherWind(map);
+            bool hasWind = !w.IsCalm && w.Strength > 0.0;
+            Find.LetterStack.ReceiveLetter(
+                "RM_FireFrontLetterLabel".Translate(),
+                hasWind
+                    ? "RM_FireFrontLetterTextWind".Translate(("RM_Compass" + RM_BurnKernel.CompassIndex(
+                        Mathf.RoundToInt(100f * (float)w.Vx),
+                        Mathf.RoundToInt(100f * (float)w.Vy))).Translate())
+                    : "RM_FireFrontLetterText".Translate(),
+                LetterDefOf.NegativeEvent,
+                new TargetInfo(litCell, map));
+        }
+
+        /// <summary>The "keep the Burn alive" backstop (the owner's ruling on review 021's N1, 2026-12-19: "Edge fire
+        /// with letter"): after two days with no fire the grass goes up at the upwind edge, exactly as a scheduled
+        /// front does and with the same letter, so the player always sees fire coming. It was a silent smoulder on a
+        /// random cell of the map.</summary>
+        internal bool TryStartBackstopFront()
+        {
+            // Not while it rains: the rain would put it out under its own letter (seen live 2026-12-19). The watch asks
+            // again after StandingBurnRetryTicks.
+            if (map.weatherManager.RainRate > 0.01f) return false;
+            if (!TryStartFront(out IntVec3 litCell, out IncomingFireStatus _)) return false;
+            SendFrontLetter(litCell);
+            // The clock's own front does not follow on the backstop's heels (review 022 saw two letters 9,000 ticks apart).
+            int now = Find.TickManager.TicksGame;
+            if (nextFrontTick >= 0 && nextFrontTick - now < GenDate.TicksPerDay) nextFrontTick = now + GenDate.TicksPerDay;
+            return true;
         }
 
         /// <summary>
@@ -362,11 +387,14 @@ namespace RimMandrake.Pyrelands
             const int band = 6;
             if (w <= margin * 2 + 2 || h <= margin * 2 + 2) return candidates;
 
+            WindSample wind = PyrelandsIgnitionBridge.WeatherWind(map);
+
             void Consider(IntVec3 c)
             {
                 if (!IsLawfulFrontCell(c)) return;
                 Plant p = c.GetPlant(map);
                 if (p == null || !p.FlammableNow) return;
+                if (!CarriesFire(c, wind)) return;
                 candidates.Add(c);
             }
 
@@ -416,12 +444,9 @@ namespace RimMandrake.Pyrelands
         /// Light a front on one bearing through <paramref name="origin"/>.
         ///
         /// 🔴 The instigator is the whole difference between the biome's front and
-        /// the Tribes' rite. Null is the biome (no arson debt, nobody's fault);
-        /// the lead harvester is the rite (still no arson debt — see
-        /// MapComponent_BurnLine.IsPlayerAttributed, which only counts fires whose
-        /// instigator belongs to the PLAYER — but every burn that follows now
-        /// carries their name, because Fire.TrySpread hands the instigator down to
-        /// every child fire).
+        /// the Tribes' rite. Null is the biome (nobody's fault); the lead harvester
+        /// is the rite (every burn that follows carries their name, because
+        /// Fire.TrySpread hands the instigator down to every child fire).
         /// </summary>
         internal int IgniteAt(IntVec3 origin, Thing instigator)
         {
@@ -504,6 +529,54 @@ namespace RimMandrake.Pyrelands
 
             return CellFinderLoose.TryGetRandomCellWith(
                 IsLawfulFrontCell, map, PyrelandsTuning.FireFrontSeedTries, out origin);
+        }
+
+        /// <summary>A front must start where it can run. Ignition picks the one candidate best aligned upwind of the map
+        /// centre, so under a steady wind every front lit the same edge cell: the second and third stood in the first
+        /// one's regrowth, burned three cells under their letter and went out; with only the scar refused, the next
+        /// pick stood behind a rock outcrop on bare gravel and crept (seen live 2026-12-20 on a 250x250 map, days 3.2
+        /// and 5.2: bar 1's "gutters out at a spark"). A candidate is kept only when most of the ground it would run
+        /// into carries fire: of the cells FrontStartRunCells downwind and FrontStartRunHalfWidth to either side, at
+        /// least FrontStartRunFuelShare hold a flammable plant on ground that did not burn inside FrontStartScarTicks
+        /// (regrowth that young does not carry a fire). In calm air the same count is taken all round the cell.</summary>
+        private bool CarriesFire(IntVec3 c, WindSample w)
+        {
+            MapComponent_PyrelandsAshField ash = MapComponent_PyrelandsAshField.For(map);
+            int now = Find.TickManager.TicksGame;
+            int fuelled = 0, n = 0;
+            bool Fuelled(IntVec3 d)
+            {
+                if (!d.InBounds(map)) return false;
+                Plant p = d.GetPlant(map);
+                if (p == null || !p.FlammableNow) return false;
+                int t = ash != null ? ash.BurnTickAt(d) : -1;
+                return t < 0 || now - t >= PyrelandsTuning.FrontStartScarTicks;
+            }
+            bool hasWind = !w.IsCalm && w.Strength > 0.0;
+            if (!hasWind)
+            {
+                foreach (IntVec3 d in GenRadial.RadialCellsAround(c, PyrelandsTuning.FrontStartRunHalfWidth * 2 + 0.9f, true))
+                {
+                    n++;
+                    if (Fuelled(d)) fuelled++;
+                }
+            }
+            else
+            {
+                float vx = (float)w.Vx, vz = (float)w.Vy;
+                float len = Mathf.Sqrt(vx * vx + vz * vz);
+                if (len < 1e-4f) return true;
+                vx /= len; vz /= len;
+                for (int k = 1; k <= PyrelandsTuning.FrontStartRunCells; k++)
+                {
+                    for (int j = -PyrelandsTuning.FrontStartRunHalfWidth; j <= PyrelandsTuning.FrontStartRunHalfWidth; j++)
+                    {
+                        n++;
+                        if (Fuelled(new IntVec3(Mathf.RoundToInt(c.x + vx * k - vz * j), 0, Mathf.RoundToInt(c.z + vz * k + vx * j)))) fuelled++;
+                    }
+                }
+            }
+            return n > 0 && fuelled >= n * PyrelandsTuning.FrontStartRunFuelShare;
         }
 
         /// <summary>

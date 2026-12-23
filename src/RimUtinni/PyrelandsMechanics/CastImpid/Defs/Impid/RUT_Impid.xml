@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The franchise-free cast (owner, 2026-12-19: "Impids used when not in Star Wars mode, Tusken Raiders when Star Wars
+       present"). The Tribes are impids, the heat-made desert people of the base game, and their fire-callers lead the
+       burns. They are Biotech's impid with one change: plain fire resistance is replaced by the ash-walker gene, so a
+       party can work the black behind its own fire. Faces, clothes and weapons are the base game's tribal ones. -->
+
+  <GeneDef>
+    <defName>RUT_Impid_AshWalker</defName>
+    <label>ash-walker</label>
+    <labelShortAdj>ash-walking</labelShortAdj>
+    <description>Carriers walk the black behind a grass fire. Flame does not catch on them or burn them, smoke neither chokes nor blinds them, and heat that would fell an outsider only slows them.</description>
+    <iconPath>UI/Icons/Genes/Gene_FireResistant</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>61</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <exclusionTags>
+      <li>FireDamage</li>
+    </exclusionTags>
+    <damageFactors>
+      <Flame>0</Flame>
+      <Burn>0</Burn>
+    </damageFactors>
+    <statFactors>
+      <Flammability>0</Flammability>
+    </statFactors>
+    <statOffsets>
+      <ComfyTemperatureMax>30</ComfyTemperatureMax>
+      <ToxicEnvironmentResistance>0.8</ToxicEnvironmentResistance>
+    </statOffsets>
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_SmokeProtectionExtension" MayRequire="mandrake.rm.ignition">
+        <breathProtection>1</breathProtection>
+        <eyeProtection>1</eyeProtection>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <XenotypeDef>
+    <defName>RUT_FireCaller</defName>
+    <label>impid fire-caller</label>
+    <description>The impids of the deep desert tribes. Like all impids they are quick, bear great heat and spew fire from their mouths; these have gone further, and walk the black behind a grass fire unharmed. They swear off high technology and the mastery of water, raid on the roads and the sands, and keep a sacred truce on the burning ground of the Pyrelands, where they call the fire and reap what it leaves.</description>
+    <descriptionShort>Impids of the deep desert tribes: quick, fire-spewing, and unharmed by flame and smoke.</descriptionShort>
+    <iconPath>UI/Icons/Xenotypes/Impid</iconPath>
+    <inheritable>true</inheritable>
+    <canGenerateAsCombatant>true</canGenerateAsCombatant>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <nameMaker>NamerPersonImpid</nameMaker>
+    <chanceToUseNameMaker>1</chanceToUseNameMaker>
+    <combatPowerFactor>1.2</combatPowerFactor>
+    <genes>
+      <li>Skin_PaleYellow</li>
+      <li>Skin_Orange</li>
+      <li>Skin_DeepRed</li>
+      <li>Hair_LightOrange</li>
+      <li>Hair_SandyBlonde</li>
+      <li>Beard_NoBeardOnly</li>
+      <li>Headbone_MiniHorns</li>
+      <li>FireSpew</li>
+      <li>MoveSpeed_VeryQuick</li>
+      <li>RUT_Impid_AshWalker</li>
+      <li>MaxTemp_LargeIncrease</li>
+      <li>MinTemp_SmallIncrease</li>
+      <li>Immunity_Weak</li>
+      <li>WoundHealing_Slow</li>
+      <li>AptitudePoor_Plants</li>
+      <li>AptitudePoor_Animals</li>
+      <li>MeleeDamage_Weak</li>
+      <li>Mood_Pessimist</li>
+    </genes>
+  </XenotypeDef>
+
+  <!-- The kind a rite or visit party is made of. Vanilla tribal clothes and a simple hand weapon. -->
+  <PawnKindDef ParentName="TribalBase">
+    <defName>RUT_ImpidHarvester</defName>
+    <label>fire-caller</label>
+    <combatPower>50</combatPower>
+    <xenotypeSet>
+      <xenotypeChances>
+        <RUT_FireCaller>1</RUT_FireCaller>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <itemQuality>Poor</itemQuality>
+    <gearHealthRange>0.5~1.8</gearHealthRange>
+    <!-- Dressed for the heat, every one: tribalwear and nothing over it. The money roll used to buy nothing for half of
+         them and a parka for the rest (review 020, F1). -->
+    <apparelRequired>
+      <li>Apparel_TribalA</li>
+    </apparelRequired>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <apparelMoney>0</apparelMoney>
+    <apparelTags Inherit="False" />
+    <weaponMoney>90~150</weaponMoney>
+    <weaponTags>
+      <li>NeolithicMeleeBasic</li>
+    </weaponTags>
+    <initialWillRange>1~3</initialWillRange>
+    <initialResistanceRange>10~17</initialResistanceRange>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <techHediffsChance>0</techHediffsChance>
+  </PawnKindDef>
+</Defs>

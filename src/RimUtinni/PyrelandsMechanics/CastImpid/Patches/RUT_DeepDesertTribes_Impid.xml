@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The franchise-free cast (the Star Wars Races mod is not loaded): the Deep Desert Tribes are vanilla's TribeCivil
+     made hostile by nature and peopled by impid fire-callers. Their groups, clothes and weapons stay vanilla tribal.
+     Nothing here names or draws anything from Star Wars. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/label</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/label</xpath>
+      <value>
+        <label>Deep Desert Tribes</label>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <label>Deep Desert Tribes</label>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/description</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/description</xpath>
+      <value>
+        <description>Impid tribes of the deep desert, quick over the sand and at home in heat that fells outsiders. They swear off high technology and the mastery of water, raid the roads and the sands, arrive fast, burn what they hit and are gone.\n\nOnly on the burning ground of the Pyrelands, which is holy to them, do they walk in peace: there their fire-callers come to light the grass, reap the scorch-fruit behind the fire and go home.</description>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <description>Impid tribes of the deep desert, quick over the sand and at home in heat that fells outsiders. They swear off high technology and the mastery of water, raid the roads and the sands, arrive fast, burn what they hit and are gone.\n\nOnly on the burning ground of the Pyrelands, which is holy to them, do they walk in peace: there their fire-callers come to light the grass, reap the scorch-fruit behind the fire and go home.</description>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnSingular</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnSingular</xpath>
+      <value>
+        <pawnSingular>fire-caller</pawnSingular>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <pawnSingular>fire-caller</pawnSingular>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnsPlural</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnsPlural</xpath>
+      <value>
+        <pawnsPlural>fire-callers</pawnsPlural>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <pawnsPlural>fire-callers</pawnsPlural>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/leaderTitle</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/leaderTitle</xpath>
+      <value>
+        <leaderTitle>war chief</leaderTitle>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <leaderTitle>war chief</leaderTitle>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/naturalEnemy</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/naturalEnemy</xpath>
+      <value>
+        <naturalEnemy>true</naturalEnemy>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <naturalEnemy>true</naturalEnemy>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/xenotypeSet</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/xenotypeSet</xpath>
+      <value>
+        <xenotypeSet Inherit="False">
+          <xenotypeChances>
+            <RUT_FireCaller>1</RUT_FireCaller>
+          </xenotypeChances>
+        </xenotypeSet>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <xenotypeSet Inherit="False">
+          <xenotypeChances>
+            <RUT_FireCaller>1</RUT_FireCaller>
+          </xenotypeChances>
+        </xenotypeSet>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="RUT_TribesTruceBound"]</xpath>
+    <value>
+      <basicMemberKind>RUT_ImpidHarvester</basicMemberKind>
+      <xenotypeSet>
+        <xenotypeChances>
+          <RUT_FireCaller>1</RUT_FireCaller>
+        </xenotypeChances>
+      </xenotypeSet>
+    </value>
+  </Operation>
+</Patch>

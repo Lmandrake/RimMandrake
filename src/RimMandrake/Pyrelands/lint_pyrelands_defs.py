@@ -3,10 +3,10 @@
 XML defs/patches against C# source (see lint_modpack_defs.py for the generic checks, run against RM_PyrelandsSettings) plus
 Pyrelands-specific data checks:
 
-  pyrelands-tuning   PyrelandsTuning.cs relationships: raid threshold <= arson-debt cap, fire-front days ordered, charge/seek/avoid
+  pyrelands-tuning   PyrelandsTuning.cs relationships: fire-front days ordered, charge/seek/avoid
                      ordered, bleed ambient below charge ambient, retry <= quiet
   pyrelands-slider   every Mod Settings slider of the companion whose value is compared with a capped quantity must not offer values past the
-                     cap (the arson-debt threshold slider once went to 2000 against a 1500 cap, so the top quarter of it never raided)
+                     cap (a threshold slider once went past the cap it was compared with, so its top quarter never fired)
   pyrelands-ground   deep ash stays the ground: gravelTerrain and the gravel/pocket noise bands cannot starve bar pyre_ground_deep_ash
   pyrelands-biome    the RM_Pyrelands BiomeDef: worker class resolves, the PyrelandsBiomeRanges numbers are ordered, the biome can WIN a tile
                      against vanilla's arid shrubland somewhere in its own band (else it never generates), plantDensity / wildPlantRegrowDays
@@ -79,7 +79,6 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
     if len(v) < 40:
         E("pyrelands-tuning", f"only {len(v)} constants parsed from PyrelandsTuning.cs: the reader is blind")
     g = lambda k: v.get(k)
-    cap = g("ArsonDebtCap")
 
     def chk(cond, msg):
         # cond is a lambda: a constant missing from the parse (None) is reported, never a TypeError traceback.
@@ -91,7 +90,6 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
         if not ok:
             E("pyrelands-tuning", msg)
 
-    chk(lambda: g("ArsonDebtRaidThreshold") <= cap, f"ArsonDebtRaidThreshold {g('ArsonDebtRaidThreshold')} is above ArsonDebtCap {cap}: the shipped default can never raid")
     chk(lambda: g("FireFrontMinDays") <= g("FireFrontMaxDays"), "FireFrontMinDays > FireFrontMaxDays")
     chk(lambda: g("FireRiteGroupMin") <= g("FireRiteGroupMax"), "FireRiteGroupMin > FireRiteGroupMax")
     chk(lambda: 0.0 < g("FurnaceChargeSeekBelow") < g("FurnaceChargeAvoidAbove") <= 1.0, "furnace charge hysteresis not ordered inside (0,1]")
@@ -117,17 +115,6 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
     mp = os.path.join(UTINNI, "Source", "PyrelandsMechanicsMod.cs")
     if os.path.exists(mp):
         mt = L.strip_comments(open(mp, encoding="utf-8-sig").read())
-        m = re.search(r"arsonDebtRaidThreshold\s*=\s*list\.Slider\(\s*arsonDebtRaidThreshold\s*,\s*([^,]+),\s*([^)]+)\)", mt)
-        if not m:
-            E("pyrelands-slider", "the arson-debt threshold slider was not found (the lint is blind, or it was renamed)")
-        else:
-            n["sliders"] += 1
-            hi = m.group(2).strip()
-            hv = float(hi.rstrip("f")) if re.match(r"^-?[\d.]+f?$", hi) else (v.get(hi.split(".")[-1]) if hi.split(".")[-1] in v else None)
-            if hv is None:
-                E("pyrelands-slider", f"cannot evaluate the arson-debt slider maximum {hi!r}")
-            elif cap is not None and hv > cap:
-                E("pyrelands-slider", f"the arson-debt threshold slider offers up to {hv:g} but the debt is capped at {cap:g}: values above the cap can never raid")
         n["sliders"] += check_flame_harvest_slider(mt, E)
     else:
         E("pyrelands-slider", f"{mp} not found")
@@ -329,16 +316,17 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
     if n["terrains"] == 0:
         E("pyrelands-affordance", "no Pyrelands TerrainDef parsed: the affordance check is blind")
     # ---- every Tribes incident obeys the Fire clock switch (FIRE_CLOCK_FIX_RAIDS_IGNORE_THE_SWITCH): its tooltip promises it.
-    for fn in ("IncidentWorker_FireRaid.cs", "IncidentWorker_FlameHarvest.cs"):
+    for fn, worker in (("TribesParty.cs", "IncidentWorker_FlameHarvest"),):
         fp = os.path.join(UTINNI, "Source", fn)
         ft = L.strip_comments(open(fp, encoding="utf-8-sig").read()) if os.path.exists(fp) else ""
+        ft = ft[ft.find("class " + worker):] if "class " + worker in ft else ""
         if not re.search(r"TribesIncidentSwitchesOn\([^;]*fireClockEnabled", ft):
-            E("pyrelands-incident", f"{fn}: CanFireNowSub does not gate on RM_BurnKernel.TribesIncidentSwitchesOn(..., fireClockEnabled), so the Fire clock switch does not stop it")
+            E("pyrelands-incident", f"{fn} {worker}: CanFireNowSub does not gate on RM_BurnKernel.TribesIncidentSwitchesOn(..., fireClockEnabled), so the Fire clock switch does not stop it")
     # ---- the fire rite's exits source from EVERY travel toil (FIRE_RITE_FIX_DEFENDERS_MISS_THE_WAR): LordJob_Travel's DefendPoint
-    # toil is a second source, and a signal-driven Trigger_BecamePlayerEnemy missed there is never replayed.
+    # toil is a second source, and an open attack (Trigger_RUT_OpenAttack) missed there is never replayed.
     fp = os.path.join(UTINNI, "Source", "LordJob_RUT_FireRite.cs")
     ft = L.strip_comments(open(fp, encoding="utf-8-sig").read()) if os.path.exists(fp) else ""
-    for tr in ("arrived", "turnedOn"):
+    for tr in ("arrived", "watch"):
         if not re.search(tr + r"\.AddSources\(TravelToilsBut\(", ft):
             E("pyrelands-incident", f"LordJob_RUT_FireRite: transition {tr} does not source from every travel-subgraph toil (TravelToilsBut), so the DefendPoint toil misses it")
     # ---- a flyer's own sortie job flies (FIREHAWK_EMBER_FIX_WALKS_ITS_TWIG): without these flags Notify_JobStarted lands it.

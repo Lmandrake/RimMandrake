@@ -28,6 +28,14 @@ namespace RimMandrake.Pyrelands
         /// this component lights the next address itself. [INVENTED]</summary>
         public const int StandingBurnQuietTicks = 120000;
 
+        /// <summary>Where a scheduled front may start (PyrelandsFireFront.CarriesFire): the ground it would run into,
+        /// this many cells downwind and this many to either side, must be fuelled to this share; ground that burned
+        /// inside FrontStartScarTicks does not count as fuel.</summary>
+        public const int FrontStartRunCells = 14;
+        public const int FrontStartRunHalfWidth = 3;
+        public const float FrontStartRunFuelShare = 0.6f;
+        public const int FrontStartScarTicks = 360000;
+
         /// <summary>How many cells are sampled looking for somewhere lawful to
         /// re-seed the standing burn before giving up until the next attempt.</summary>
         public const int StandingBurnSeedTries = 40;
@@ -43,30 +51,6 @@ namespace RimMandrake.Pyrelands
 
         /// <summary>Fire.MinFireSize — a smoulder, not a blaze.</summary>
         public const float SmoulderFireSize = 0.1f;
-
-        // ---------------------------------------------------------------
-        // Burn intelligence: arson debt (sheet §8, "an unplanned burn is an act
-        // of war"). Debt accrues once per watch interval per burning cell whose
-        // Fire.instigator belongs to the player.
-        // ---------------------------------------------------------------
-        public const float ArsonDebtPerPlayerFirePerCheck = 1f;
-        public const float ArsonDebtDecayPerCheck = 0.5f;
-        public const float ArsonDebtCap = 1500f;
-
-        /// <summary>Arson debt at which the Tribes will answer. At the accrual
-        /// rate above this is roughly "a twenty-cell burn you lit, left running
-        /// for half an in-game hour" (20 checks x 60 ticks = 1,200 ticks). [INVENTED]</summary>
-        public const float ArsonDebtRaidThreshold = 400f;
-
-        /// <summary>Goodwill the Tribes lose over an unplanned burn. Enough to
-        /// push a merely-neutral tribe over the hostility line in one event.
-        /// [INVENTED]</summary>
-        public const int FireRaidGoodwillHit = -75;
-
-        /// <summary>Arson-justice is "short, furious" (sheet §8) — not a full
-        /// threat-point raid. [INVENTED]</summary>
-        public const float FireRaidPointsFactor = 0.6f;
-        public const float FireRaidPointsMin = 250f;
 
         // ---------------------------------------------------------------
         // Flame harvest (sheet §8): the Tribes walk a live burn-line.

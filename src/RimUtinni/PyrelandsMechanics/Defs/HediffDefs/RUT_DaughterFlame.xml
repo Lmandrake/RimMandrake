@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The sacred fire carried home: one of each party carries a brand lit from the burn. Not an illness: a thing in the
+       hand, shown in the health list so the player can read who bears it. The comp makes the glow and drops the fire. -->
+  <HediffDef>
+    <defName>RUT_DaughterFlame</defName>
+    <label>bearing the sacred fire</label>
+    <description>This one carries a brand lit from the burning Pyre, to be taken home: every hearth of the Deep Desert Tribes is a daughter of this flame. If the bearer falls, the brand falls with them and lights the ground.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.62, 0.25)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="RimMandrake.Utinni.PyrelandsMechanics.HediffCompProperties_RUT_DaughterFlame" />
+    </comps>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Sacred fire brand</debugLabel>
+        <texPath>RUT/Cairn/Brand</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>75</baseLayer>
+        <shaderTypeDef>Cutout</shaderTypeDef>
+        <drawSize>(1,1)</drawSize>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <drawData>
+          <defaultData>
+            <offset>(0.36, 0, 0.22)</offset>
+          </defaultData>
+          <dataWest>
+            <offset>(-0.26, 0, 0.22)</offset>
+          </dataWest>
+          <dataEast>
+            <offset>(0.26, 0, 0.22)</offset>
+          </dataEast>
+          <dataNorth>
+            <offset>(-0.36, 0, 0.22)</offset>
+          </dataNorth>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+</Defs>

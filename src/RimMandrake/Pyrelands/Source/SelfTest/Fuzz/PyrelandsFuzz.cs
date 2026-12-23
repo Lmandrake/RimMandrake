@@ -1,8 +1,7 @@
 // Approach B for Pyrelands: seeded fuzz over the Verse-free kernels the mods call (../../Kernel/*.cs, plus FurnaceWarmthMath.cs):
 //   burn     the burn-line map component driven exactly as MapComponent_BurnLine / PyrelandsFireFront drive it (measure cadence and
-//            centroid, the history ring, the arson-debt book, the standing-burn keep-alive clock, the fire-front clock), with the Tribes
-//            incidents on top: FireRaid (gate, goodwill plan, points, debt collected) and FlameHarvest (minimum fires); front line
-//            geometry; the rite gates. This is where the arson-debt and minimum-fire bars are proven
+//            centroid, the history ring, the standing-burn keep-alive clock, the fire-front clock), with the Tribes' FlameHarvest
+//            incident on top (minimum fires); front line geometry; the rite gates. This is where the minimum-fire bar is proven
 //   furnace  the thermal-charge step, the world herd's three-leg cycle, the nearest-tile search vs brute force, biome routing against
 //            the real name lists, the bed-ignition rest clock, size ratio, hawk cooldown, the warmth maths
 //   eco      biome placement score, ash-fall rate and attempts, the once-per-fire roll set, terrain-family predicates, gates, list parser
@@ -186,8 +185,8 @@ namespace RimMandrake.Pyrelands.Fuzz
         }
 
         // ════════════════════════ burn ════════════════════════
-        private static readonly string[] BurnNames = { "Ticks", "AddFire", "Extinguish", "Attach", "ClearFires", "ToggleBurnLine", "ToggleClock", "ToggleMaster", "SetThreshold", "TryRaid", "TryHarvest", "SetTribes", "ReseedAlways" };
-        public static long Measures, DebtRises, DebtDecays, ReseedAttempts, ReseedSuccess, FrontsFired, FrontsArmed, RaidsFired, RaidInsults, RaidRefused, RaidGated, HarvestsAllowed, HarvestsRefused, HistorySamples, LivenessChecks;
+        private static readonly string[] BurnNames = { "Ticks", "AddFire", "Extinguish", "Attach", "ClearFires", "ToggleBurnLine", "ToggleClock", "ToggleMaster", "TryHarvest", "SetTribes", "ReseedAlways" };
+        public static long Measures, ReseedAttempts, ReseedSuccess, FrontsFired, FrontsArmed, HarvestsAllowed, HarvestsRefused, HistorySamples;
         public static int HistoryMaxLen;
 
         private sealed class FireM { public int x, z; public bool attached; public int inst; }
@@ -197,21 +196,20 @@ namespace RimMandrake.Pyrelands.Fuzz
             public Tun T; public Random rng; public int now, mapId;
             public List<FireM> fires = new List<FireM>();
             public bool burnLine = true, clockOn = true, master = true, reseedAlways;
-            public float debt; public int ticksSince, lastReseed = -99999, fireCount, cx, cz; public bool centerValid;
+            public int ticksSince, lastReseed = -99999, fireCount, cx, cz; public bool centerValid;
             public List<int> hTicks = new List<int>(), hCells = new List<int>();
             public int nextFront = -1;
             // incident model
-            public bool present = true, permanentEnemy, arsonOn = true, harvestOn = true; public int goodwill; public float threshold = 400f;
+            public bool present = true, permanentEnemy, harvestOn = true; public int goodwill;
             // spec
-            public double specDebt; public int specQuiet; public int specLastReseed = -99999;
-            public int armedAt = -1, armDelay, lastFireSeenTick = 0, playerChecks;
+            public int specQuiet; public int specLastReseed = -99999;
+            public int armedAt = -1, armDelay, lastFireSeenTick = 0;
             public bool wasDisabled = true; public int quietAtEnable;
             public string err;
             public int tickInterval;
 
             public void Fail(string m) { if (err == null) err = m; }
             public bool Hostile { get { return permanentEnemy || goodwill <= -75; } }
-            public bool HasGoodwill { get { return !permanentEnemy; } }
 
             public void Step()
             {
@@ -221,7 +219,7 @@ namespace RimMandrake.Pyrelands.Fuzz
                 if ((now + mapId) % tickInterval != 0) Fail("MeasureDue true off the cadence");
                 if (!master) { Front(); return; } // the mod still tells the clock it is off
                 Measure();   // the mod measures under the master gate alone (GPT deep review 2026-10-22 #3)
-                if (burnLine) { Accrue(); Keep(); }
+                if (burnLine) Keep();
                 Front();
             }
 
@@ -255,22 +253,6 @@ namespace RimMandrake.Pyrelands.Fuzz
                     Check(hTicks.Count <= 600000 / 2500 + 1, "history ring longer than its horizon allows");
                     Check(!added || hTicks[hTicks.Count - 1] == now, "an added sample is not the newest");
                 }
-            }
-
-            private void Accrue()
-            {
-                int player = 0;
-                foreach (FireM f in fires) if (!f.attached && RM_BurnKernel.PlayerAttributed(f.inst != 0, f.inst != 3, f.inst == 1)) player++;
-                int specPlayer = fires.Count(f => !f.attached && f.inst == 1);
-                Check(player == specPlayer, $"player-attributed fires {player}, spec {specPlayer}");
-                float cap = T.F("ArsonDebtCap"), per = T.F("ArsonDebtPerPlayerFirePerCheck"), dec = T.F("ArsonDebtDecayPerCheck");
-                float was = debt;
-                debt = RM_BurnKernel.ArsonStep(debt, player, per, cap, dec);
-                if (player > 0) { specDebt = Math.Min(cap, specDebt + player * (double)per); DebtRises++; playerChecks++; }
-                else { if (specDebt > 0) { specDebt = Math.Max(0.0, specDebt - dec); if (specDebt < was) DebtDecays++; } playerChecks = 0; }
-                Check(Math.Abs(debt - specDebt) < 1e-3, $"arson debt {debt}, spec {specDebt}");
-                Check(debt >= 0f && debt <= cap, "arson debt outside [0, cap]");
-                if (player == 0) Check(debt <= was, "debt rose with no player-attributed fire");
             }
 
             private void Keep()
@@ -337,41 +319,6 @@ namespace RimMandrake.Pyrelands.Fuzz
                 }
             }
 
-            public void TryRaid()
-            {
-                float cap = T.F("ArsonDebtCap");
-                bool can = RM_BurnKernel.RaidCanFire(arsonOn, true, true, debt, threshold, cap, present, Hostile, HasGoodwill);
-                bool spec = arsonOn && debt >= Math.Min(threshold, cap) && present && (Hostile || HasGoodwill);
-                Check(can == spec, $"RaidCanFire {can}, spec {spec} (debt {debt}, threshold {threshold}, cap {cap}, hostile {Hostile}, goodwill-capable {HasGoodwill})");
-                // liveness: persistent player fire for long enough puts the debt at the cap, and then the raid MUST be on offer
-                float per = T.F("ArsonDebtPerPlayerFirePerCheck");
-                if (arsonOn && present && (Hostile || HasGoodwill) && playerChecks * per >= cap + per && fires.Any(f => !f.attached && f.inst == 1) && master && burnLine)
-                {
-                    LivenessChecks++;
-                    Check(can, $"persistent arson (debt {debt} of cap {cap}) cannot trigger a raid at threshold {threshold}");
-                }
-                if (!can) { RaidGated++; return; }
-                var plan = RM_BurnKernel.RaidPlan(present, Hostile, HasGoodwill);
-                var specPlan = !present ? RM_RaidPlan.Refuse : Hostile ? RM_RaidPlan.RaidNow : HasGoodwill ? RM_RaidPlan.InsultFirst : RM_RaidPlan.Refuse;
-                Check(plan == specPlan, $"RaidPlan {plan}, spec {specPlan}");
-                if (plan == RM_RaidPlan.Refuse) { RaidRefused++; return; }
-                if (plan == RM_RaidPlan.InsultFirst)
-                {
-                    Check(!Hostile && HasGoodwill, "insulted a faction that is already hostile or has no goodwill");
-                    goodwill += T.I("FireRaidGoodwillHit"); RaidInsults++;
-                    if (!RM_BurnKernel.RaidAfterInsult(Hostile)) { Check(!Hostile, "RaidAfterInsult said no to a hostile faction"); return; }
-                }
-                Check(Hostile, "a raid with a faction that is not hostile");
-                float def = 100f + rng.Next(2000);
-                float pts = rng.Next(3) == 0 ? 0f : rng.Next(2000);
-                float used = RM_BurnKernel.RaidPoints(pts, pts <= 0f ? def : 0f, T.F("FireRaidPointsFactor"), T.F("FireRaidPointsMin"));
-                float want = Math.Max(T.F("FireRaidPointsMin"), (pts <= 0f ? def : pts) * T.F("FireRaidPointsFactor"));
-                Check(used == want && used >= T.F("FireRaidPointsMin"), $"raid points {used}, spec {want}");
-                Check(debt >= Math.Min(threshold, cap), "a raid with the debt below the threshold");
-                debt = 0f; specDebt = 0; playerChecks = 0; RaidsFired++;
-                Check(!RM_BurnKernel.RaidCanFire(arsonOn, true, true, debt, threshold, cap, present, Hostile, HasGoodwill), "the debt was collected but the raid is still on offer");
-            }
-
             public void TryHarvest(int minFires)
             {
                 bool any = fireCount > 0 && centerValid;
@@ -392,17 +339,16 @@ namespace RimMandrake.Pyrelands.Fuzz
             for (int i = 0; i < n; i++)
             {
                 int k = r.Next(100);
-                int kind = k < 33 ? 0 : k < 45 ? 1 : k < 48 ? 2 : k < 50 ? 3 : k < 52 ? 4 : k < 55 ? 5 : k < 58 ? 6 : k < 60 ? 7 : k < 68 ? 8 : k < 84 ? 9 : k < 92 ? 10 : k < 97 ? 11 : 12;
+                int kind = k < 33 ? 0 : k < 45 ? 1 : k < 48 ? 2 : k < 50 ? 3 : k < 52 ? 4 : k < 55 ? 5 : k < 58 ? 6 : k < 60 ? 7 : k < 84 ? 8 : k < 94 ? 9 : 10;
                 int ticks = r.Next(6) == 0 ? 1 + r.Next(600000) : 1 + r.Next(6000);
                 acts.Add(new Act { kind = kind, a = kind == 0 ? ticks : r.Next(100000), b = r.Next(250), c = kind == 1 && r.Next(2) == 0 ? 1 : r.Next(4), names = BurnNames });
             }
             if (r.Next(3) != 0)
             {
-                // a persistent arsonist: a player fire, a long wait, then the incidents
+                // a long-standing fire, a long wait, then the harvest
                 acts.Insert(0, new Act { kind = 1, a = 10, b = 10, c = 1, names = BurnNames });
                 acts.Insert(1, new Act { kind = 0, a = 100000 + r.Next(300000), names = BurnNames });
-                acts.Insert(2, new Act { kind = 9, names = BurnNames });
-                acts.Insert(3, new Act { kind = 10, a = r.Next(50), names = BurnNames });
+                acts.Insert(2, new Act { kind = 8, a = r.Next(50), names = BurnNames });
             }
             return acts;
         }
@@ -424,11 +370,9 @@ namespace RimMandrake.Pyrelands.Fuzz
                         case 5: s.burnLine = a.a % 2 == 0; break;
                         case 6: s.clockOn = a.a % 2 == 0; break;
                         case 7: s.master = a.a % 3 != 0; break;
-                        case 8: s.threshold = 100f + a.a % 1901; break;
-                        case 9: s.TryRaid(); break;
-                        case 10: s.TryHarvest(1 + a.a % 50); break;
-                        case 11: s.permanentEnemy = a.a % 5 == 0; s.present = a.a % 7 != 0; s.goodwill = -a.b % 160 + 40; break;
-                        case 12: s.reseedAlways = a.a % 2 == 0; if (s.reseedAlways) s.quietAtEnable = s.specQuiet; break;
+                        case 8: s.TryHarvest(1 + a.a % 50); break;
+                        case 9: s.permanentEnemy = a.a % 5 == 0; s.present = a.a % 7 != 0; s.goodwill = -a.b % 160 + 40; break;
+                        case 10: s.reseedAlways = a.a % 2 == 0; if (s.reseedAlways) s.quietAtEnable = s.specQuiet; break;
                     }
                     if (s.err != null) return s.err + " @tick " + s.now;
                 }
@@ -723,28 +667,10 @@ namespace RimMandrake.Pyrelands.Fuzz
                 Check(RM_BurnKernel.TooCloseToColony(31, 32f) && !RM_BurnKernel.TooCloseToColony(32 * 32, 32f) && RM_BurnKernel.TooCloseToColony(32 * 32 - 1, 32f), "TooCloseToColony boundary");
                 Steps += width + 8;
             }));
-            // arson liveness over the whole slider range: persistent player fire reaches the threshold for EVERY value the UI offers
-            try
-            {
-                Cases++;
-                float cap = T.F("ArsonDebtCap"), per = T.F("ArsonDebtPerPlayerFirePerCheck"), dec = T.F("ArsonDebtDecayPerCheck");
-                for (float thr = 100f; thr <= 2000f; thr += 25f)
-                {
-                    float d = 0f; int checks = 0;
-                    while (!RM_BurnKernel.RaidCanFire(true, true, true, d, thr, cap, true, true, true) && checks < 100000) { d = RM_BurnKernel.ArsonStep(d, 1, per, cap, dec); checks++; }
-                    Check(RM_BurnKernel.RaidCanFire(true, true, true, d, thr, cap, true, true, true), $"one player fire never reaches a raid threshold of {thr} (debt cap {cap})");
-                    Check(checks <= cap / per + 2, $"threshold {thr} took {checks} checks");
-                    Steps += checks;
-                }
-                // a fire that is lit and put out at once decays faster than it accrues only if decay >= per; report the relation as a metric
-                ArsonNetPerFire = per - dec;
-            }
-            catch (Exception e) { fails.Add("burn-liveness: " + e.Message); }
             return fails;
         }
 
         public static long LegacyCellsLost, LegacyWidths;
-        public static double ArsonNetPerFire;
 
         // ════════════════════════ furnace ════════════════════════
         public static long ChargeUps, ChargeDowns, ChargeHolds, RestsRolled, RestsShort, BedZeroCells;
@@ -1709,34 +1635,21 @@ namespace RimMandrake.Pyrelands.Fuzz
                 }
                 Check(T.F("BurrowEmergeCheckIntervalTicks") >= 1 && T.F("BurrowEmergeCheckIntervalTicks") <= 60,
                       "BurrowEmergeCheckIntervalTicks outside 1..60: a burrower would surface over a second late");
-                float cap = T.F("ArsonDebtCap");
-                Check(T.F("ArsonDebtRaidThreshold") <= cap, "the default raid threshold is above the debt cap");
-                Check(T.F("ArsonDebtPerPlayerFirePerCheck") > 0f && T.F("ArsonDebtDecayPerCheck") > 0f, "arson accrual or decay is not positive");
-                Check(T.F("ArsonDebtDecayPerCheck") < T.F("ArsonDebtPerPlayerFirePerCheck") * 10f, "arson decay outpaces ten fires");
                 Check(T.F("FireFrontMinDays") > 0f && T.F("FireFrontMinDays") <= T.F("FireFrontMaxDays"), "fire front days not ordered");
                 Check(T.I("FireFrontWidthCells") >= 1 && T.I("FlameHarvestMinFires") >= 1 && T.I("FireRiteGroupMin") >= 1 && T.I("FireRiteGroupMin") <= T.I("FireRiteGroupMax"), "front width / harvest minimum / rite party size");
-                Check(T.I("FireRaidGoodwillHit") < 0 && T.F("FireRaidPointsMin") > 0f && T.F("FireRaidPointsFactor") > 0f && T.F("FireRaidPointsFactor") <= 1f, "raid tuning");
                 Check(T.F("FurnaceChargeSeekBelow") < T.F("FurnaceChargeAvoidAbove") && T.F("FurnaceChargeAvoidAbove") <= 1f && T.F("FurnaceChargeSeekBelow") > 0f, "charge hysteresis is not ordered inside (0,1]");
                 Check(T.F("FurnaceBleedAmbientC") < T.F("FurnaceChargeAmbientC"), "the bleed and charge ambients overlap (no dead band)");
                 Check(T.F("FurnaceChargeAmbientSpanC") > 0f && T.F("FurnaceBleedAmbientSpanC") > 0f, "a zero span would divide by zero");
                 Check(T.I("StandingBurnRetryTicks") <= T.I("StandingBurnQuietTicks") && T.I("BurnWatchIntervalTicks") > 0, "standing-burn clock");
                 Check(T.F("FireFrontFireSize") > 0f && T.F("SmoulderFireSize") > 0f, "fire sizes");
-                // fire raid gate table
-                for (int m = 0; m < 256; m++)
+                // flame harvest gate table
+                for (int m = 0; m < 64; m++)
                 {
-                    bool en = (m & 1) != 0, bc = (m & 2) != 0, pw = (m & 4) != 0, tp = (m & 8) != 0, ho = (m & 16) != 0, hg = (m & 32) != 0, enough = (m & 64) != 0, big = (m & 128) != 0;
-                    float thr = big ? 2000f : 400f, debt = enough ? Math.Min(thr, cap) : Math.Min(thr, cap) - 0.5f;
-                    bool want = en && bc && pw && enough && tp && (ho || hg);
-                    Check(RM_BurnKernel.RaidCanFire(en, bc, pw, debt, thr, cap, tp, ho, hg) == want, "RaidCanFire table " + m);
+                    bool en = (m & 1) != 0, bc = (m & 2) != 0, pw = (m & 4) != 0, tp = (m & 8) != 0, ho = (m & 16) != 0, enough = (m & 32) != 0;
                     Check(RM_BurnKernel.HarvestCanFire(en, bc, pw, enough, 10, 10, tp, ho) == (en && bc && pw && enough && tp && !ho), "HarvestCanFire table " + m);
                 }
-                Check(RM_BurnKernel.EffectiveRaidThreshold(2000f, cap) == cap && RM_BurnKernel.EffectiveRaidThreshold(100f, cap) == 100f, "EffectiveRaidThreshold");
-                Check(RM_BurnKernel.PlayerAttributed(true, true, true) && !RM_BurnKernel.PlayerAttributed(false, true, true) && !RM_BurnKernel.PlayerAttributed(true, false, true) && !RM_BurnKernel.PlayerAttributed(true, true, false), "PlayerAttributed");
-                Check(RM_BurnKernel.RaidPlan(false, true, true) == RM_RaidPlan.Refuse && RM_BurnKernel.RaidPlan(true, true, false) == RM_RaidPlan.RaidNow && RM_BurnKernel.RaidPlan(true, false, true) == RM_RaidPlan.InsultFirst && RM_BurnKernel.RaidPlan(true, false, false) == RM_RaidPlan.Refuse, "RaidPlan table");
-                Check(RM_BurnKernel.RaidPoints(0f, 1000f, 0.6f, 250f) == 600f && RM_BurnKernel.RaidPoints(100f, 0f, 0.6f, 250f) == 250f && RM_BurnKernel.RaidPoints(-5f, 100f, 0.6f, 250f) == 250f, "RaidPoints");
                 // keep-alive and centroid corners
                 // exact boundaries the random streams (all multiples of the watch interval) cannot land on
-                Check(RM_BurnKernel.ArsonStep(0.2f, 0, 1f, cap, 0.5f) == 0f && RM_BurnKernel.ArsonStep(0f, 0, 1f, cap, 0.5f) == 0f && RM_BurnKernel.ArsonStep(cap, 1, 1f, cap, 0.5f) == cap, "ArsonStep clamps at 0 and at the cap");
                 { int q = 0; Check(RM_BurnKernel.KeepAlive(0, ref q, 60, 120, 1100, 1000, 100) == RM_ReseedDecision.Quiet && RM_BurnKernel.KeepAlive(0, ref q, 60, 120, 1100, 1000, 100) == RM_ReseedDecision.Reseed && RM_BurnKernel.KeepAlive(0, ref q, 60, 120, 1099, 1000, 100) == RM_ReseedDecision.Retry, "KeepAlive: a retry window of exactly retryTicks has elapsed"); }
                 {
                     var tk = new List<int> { 0 }; var cl = new List<int> { 1 };
@@ -1920,7 +1833,7 @@ namespace RimMandrake.Pyrelands.Fuzz
             }
             if (only != null && !fam.Any(f => f.name == only)) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return false; }
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
-            Console.WriteLine($"burn: measures {Measures}, debt rises {DebtRises} / decays {DebtDecays}, reseed attempts {ReseedAttempts} (landed {ReseedSuccess}), fronts armed {FrontsArmed} / fired {FrontsFired}, history samples {HistorySamples} (longest ring {HistoryMaxLen}), raids fired {RaidsFired} / insults {RaidInsults} / refused {RaidRefused} / gated off {RaidGated}, arson-liveness probes {LivenessChecks}, harvests allowed {HarvestsAllowed} / refused {HarvestsRefused}");
+            Console.WriteLine($"burn: measures {Measures}, reseed attempts {ReseedAttempts} (landed {ReseedSuccess}), fronts armed {FrontsArmed} / fired {FrontsFired}, history samples {HistorySamples} (longest ring {HistoryMaxLen}), harvests allowed {HarvestsAllowed} / refused {HarvestsRefused}");
             Console.WriteLine($"burn front line: the old truncated construction lit {LegacyWidths - LegacyCellsLost} of {LegacyWidths} requested cells ({100.0 * (LegacyWidths - LegacyCellsLost) / Math.Max(1, LegacyWidths):F1}%); the kernel line is exact");
             Console.WriteLine($"furnace: charge ups {ChargeUps} / downs {ChargeDowns} / holds {ChargeHolds}, rests rolled {RestsRolled} / too short {RestsShort}, small beasts with zero bed cells {BedZeroCells}; empty-to-full at 40 C = {ChargeDaysAt40:F1} days, at 60 C = {ChargeDaysAt60:F1} days");
             Console.WriteLine($"eco: mixed patches supplied {MixedSupplied}; scores in band {ScoresInBand} / outside {ScoresOutside} / off {ScoresOff}, zero-rate skips {AshSkips}, ash attempts {AshAttemptsTotal}, once-hits {OnceHits}, set clears {OnceClears}");
@@ -1928,7 +1841,7 @@ namespace RimMandrake.Pyrelands.Fuzz
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
                 var blind = new List<string>();
-                if (Measures == 0 || DebtRises == 0 || DebtDecays == 0 || ReseedAttempts == 0 || ReseedSuccess == 0 || FrontsFired == 0 || FrontsArmed == 0 || HistorySamples == 0 || RaidsFired == 0 || RaidInsults == 0 || RaidGated == 0 || LivenessChecks == 0 || HarvestsAllowed == 0 || HarvestsRefused == 0) blind.Add("burn never measured/accrued/decayed/reseeded/fired a front/recorded history/raided/insulted/gated/proved liveness/allowed or refused a harvest");
+                if (Measures == 0 || ReseedAttempts == 0 || ReseedSuccess == 0 || FrontsFired == 0 || FrontsArmed == 0 || HistorySamples == 0 || HarvestsAllowed == 0 || HarvestsRefused == 0) blind.Add("burn never measured/reseeded/fired a front/recorded history/allowed or refused a harvest");
                 if (ChargeUps == 0 || ChargeDowns == 0 || ChargeHolds == 0 || RestsRolled == 0 || RestsShort == 0) blind.Add("furnace never charged/bled/held/rolled a rest/skipped a short rest");
                 if (SmokeCases == 0 || SmokeChoking == 0 || SmokeClear == 0 || SmokeChokingAt < 0) blind.Add("smoke never choked, never spared, or never ran its clock");
                 if (ScoresInBand == 0 || ScoresOutside == 0 || ScoresOff == 0 || AshSkips == 0 || AshAttemptsTotal == 0 || OnceClears == 0) blind.Add("eco never scored in/out of band/off, skipped a zero rate, deposited ash, or cleared its roll set");

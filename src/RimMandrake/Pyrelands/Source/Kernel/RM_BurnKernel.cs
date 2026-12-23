@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace RimMandrake.Pyrelands
 {
-    // Verse-free decisions of the Pyrelands burn-line (MapComponent_BurnLine, PyrelandsFireFront) and of the two Tribes incidents
-    // that read it (IncidentWorker_FireRaid / IncidentWorker_FlameHarvest / PyrelandsFireRite in mandrake.rut.pyrelandsmechanics):
-    // the measurement cadence and centroid, the burn-history ring, the arson-debt book, the standing-burn keep-alive clock, the
-    // fire-front clock, the fresh map's opening front and the line geometry, the lawful-cell test, the raid and harvest gates, the raid's goodwill plan, the raid
-    // points and the rite's gate / party size. The mods call these with the same expressions; the offline fuzz drives them.
+    // Verse-free decisions of the Pyrelands burn-line (MapComponent_BurnLine, PyrelandsFireFront) and of the Tribes events
+    // that read it (IncidentWorker_FlameHarvest / PyrelandsFireRite in mandrake.rut.pyrelandsmechanics):
+    // the measurement cadence and centroid, the burn-history ring, the standing-burn keep-alive clock, the
+    // fire-front clock, the fresh map's opening front and the line geometry, the lawful-cell test, the harvest gate
+    // and the rite's gate / party size. The mods call these with the same expressions; the offline fuzz drives them.
 
     public enum RM_ReseedDecision { FiresPresent, Quiet, Retry, Reseed }
 
@@ -15,7 +15,6 @@ namespace RimMandrake.Pyrelands
 
     public enum RM_OpeningAction { Done, Skip, Light }
 
-    public enum RM_RaidPlan { Refuse, InsultFirst, RaidNow }
 
     public enum RM_FollowBurnAction { Stay, GoAnchor, GoNearestAsh }
 
@@ -149,34 +148,6 @@ namespace RimMandrake.Pyrelands
                 ticks[i] -= byTicks;
             }
             return ticks.Count;
-        }
-
-        // ------------------------------------------------------------ arson debt
-
-        /// <summary>A fire counts against the colony when something lit it and that thing's faction is the player's.</summary>
-        public static bool PlayerAttributed(bool hasInstigator, bool instigatorHasFaction, bool factionIsPlayer)
-        {
-            return hasInstigator && instigatorHasFaction && factionIsPlayer;
-        }
-
-        /// <summary>One watch interval of the debt: player-attributed free fires add (to the cap), otherwise it decays toward 0.</summary>
-        public static float ArsonStep(float debt, int playerFires, float perFirePerCheck, float cap, float decayPerCheck)
-        {
-            if (playerFires > 0)
-            {
-                return Math.Min(cap, debt + playerFires * perFirePerCheck);
-            }
-            if (debt > 0f)
-            {
-                return Math.Max(0f, debt - decayPerCheck);
-            }
-            return debt;
-        }
-
-        /// <summary>The debt can never exceed the cap, so a raid threshold above it would never be reached: it counts as the cap.</summary>
-        public static float EffectiveRaidThreshold(float threshold, float cap)
-        {
-            return Math.Min(threshold, cap);
         }
 
         // ------------------------------------------------------------ standing burn keep-alive
@@ -395,7 +366,7 @@ namespace RimMandrake.Pyrelands
 
         /// <summary>The switches every Tribes incident that answers the burn obeys (FIRE_CLOCK_FIX_RAIDS_IGNORE_THE_SWITCH): its own
         /// toggle, the mechanics gate, the burn line it reads (frozen when off) and the "Fire clock" setting, whose tooltip promises
-        /// flame harvest, fire raid and fire rite never fire when it is off.</summary>
+        /// flame harvest and fire rite never fire when it is off.</summary>
         /// <summary>Warn about the burn nearing home: inside the range, not already on it, and not warned lately.</summary>
         public static bool ApproachWarnDue(int nearestCells, int warnCells, int now, int lastWarnTick, int cooldownTicks)
         {
@@ -414,57 +385,6 @@ namespace RimMandrake.Pyrelands
         public static bool TribesIncidentSwitchesOn(bool ownEnabled, bool mechanicsGateOn, bool burnLineEnabled, bool fireClockEnabled)
         {
             return ownEnabled && mechanicsGateOn && burnLineEnabled && fireClockEnabled;
-        }
-
-        /// <summary>IncidentWorker_FireRaid.CanFireNowSub after the base checks: enabled, a Pyrelands watch, debt at the (capped) threshold, a
-        /// Tribes faction that is already hostile or could be soured.</summary>
-        public static bool RaidCanFire(bool enabled, bool baseCan, bool pyrelandsWatch, float debt, float threshold, float cap,
-            bool tribesPresent, bool hostile, bool hasGoodwill)
-        {
-            if (!enabled || !baseCan || !pyrelandsWatch)
-            {
-                return false;
-            }
-            if (debt < EffectiveRaidThreshold(threshold, cap))
-            {
-                return false;
-            }
-            if (!tribesPresent)
-            {
-                return false;
-            }
-            return hostile || hasGoodwill;
-        }
-
-        /// <summary>TryExecuteWorker, first half: no Tribes or no way to turn them hostile refuses; already hostile raids; otherwise the
-        /// goodwill hit comes first.</summary>
-        public static RM_RaidPlan RaidPlan(bool tribesPresent, bool hostile, bool hasGoodwill)
-        {
-            if (!tribesPresent)
-            {
-                return RM_RaidPlan.Refuse;
-            }
-            if (hostile)
-            {
-                return RM_RaidPlan.RaidNow;
-            }
-            return hasGoodwill ? RM_RaidPlan.InsultFirst : RM_RaidPlan.Refuse;
-        }
-
-        /// <summary>After the insult: only a faction that is now hostile raids; otherwise the debt stands for the next burn.</summary>
-        public static bool RaidAfterInsult(bool hostileNow)
-        {
-            return hostileNow;
-        }
-
-        /// <summary>The raid is a fraction of the storyteller's points (with a floor); an unset budget takes the default threat points.</summary>
-        public static float RaidPoints(float points, float defaultPoints, float factor, float minPoints)
-        {
-            if (points <= 0f)
-            {
-                points = defaultPoints;
-            }
-            return Math.Max(minPoints, points * factor);
         }
 
         /// <summary>IncidentWorker_FlameHarvest.CanFireNowSub after the base checks: a burning Pyrelands map with enough fires and a

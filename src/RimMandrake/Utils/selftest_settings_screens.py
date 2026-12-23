@@ -213,8 +213,8 @@ MODS = {
         "Choking smoke weather": "Now",       # WriteSettings re-runs ApplySettings, which rewrites the table weight; lung harm lives in Ignition
         "Plant art and wild flora": "Now",
         "Scorched ruins (new maps)": "NewMapsOnly",
-        "Biome placement (WORLDGEN-AFFECTING)": "NewMapsOnly",
-        "Absorbed mechanics (mandrake.rut.pyrelandsmechanics)": "Now",
+        "World placement (WORLDGEN-AFFECTING)": "NewMapsOnly",
+        "Burn line, fire-hawks, furnace-beasts, fire clock": "Now",
         "Giants and herds (restart)": "NextGameStart",
         "Burrowers": "Now",
         "Sand shovelling": "Now",
@@ -461,9 +461,11 @@ MODS = {
         "No old junk under the Fall Line (WORLDGEN-AFFECTING)": "NewMapsOnly",
     }, ()),
     "PyrelandsMechanics": ("PyrelandsMechanicsMod.cs", "RimMandrake.Utinni.PyrelandsMechanics.csproj", {
-        "The Tribes answer the burn": "NextPulse",
-        "The Deep Tribes' fire rite": "NextPulse",
-        "What the rite carries off": "Now",
+        "The fire rite": "NextPulse",
+        "The visit to a big fire": "NextPulse",
+        "The fruit defence": "Now",
+        "What the Tribes leave and carry": "NextPulse",
+        "The Tribes off the sacred ground": "Now",
     }, ()),
     "DivingInteraction": ("RM_DivingSettings.cs", "RM_DivingInteraction.csproj", {
         "Master switch and access": "Now",

@@ -65,7 +65,7 @@ def check_letter(probs):
     if missing_use:
         probs.append("letter: the code never translates %s" % ", ".join(missing_use))
     text = keyed.get("RM_FireHawkSightedText", "")
-    for arg in ("{HAWK}", "{EMBER}", "{SOURCEDIST}", "{SOURCEDIR}", "{TARGET}", "{TARGETDIST}", "{TARGETDIR}"):
+    for arg in ("{HAWK}", "{EMBER}", "the fire beside it", "{TARGET}", "{TARGETDIST}", "{TARGETDIR}"):
         if arg not in text:
             probs.append("letter: RM_FireHawkSightedText lacks %s (it describes the ember the hawk carries now)" % arg)
     # live 2026-11-20 (visit 2): the letter read "cells to the ." twice. Verse.GrammarResolverSimple ends an argument name

@@ -16,13 +16,13 @@ namespace RimMandrake.Pyrelands
     /// patch; it costs one cheap biome check per map per interval on every other
     /// map in the game.
     ///
-    /// THREE JOBS:
+    /// TWO JOBS:
     ///
     /// 1. MEASURE. Every BurnWatchIntervalTicks it recounts the map's free-standing
     ///    fires (Fire.parent == null: a pawn burning is not a burn-line) and keeps
     ///    the count and the centroid. Everything else in this kit asks this
     ///    component rather than sweeping the thing list again — the fire-hawk's
-    ///    job-giver, both incident workers.
+    ///    job-giver, the flame-harvest incident.
     ///
     /// 2. KEEP THE BURN ALIVE. Sheet §5, ruled: "The burn exists somewhere on the
     ///    biome, always; only its address changes." If a map whose biome keeps a
@@ -30,21 +30,9 @@ namespace RimMandrake.Pyrelands
     ///    StandingBurnQuietTicks with no fire at all, this lights ONE smoulder in
     ///    open grass, far from anything the player built. It is the biome, not an
     ///    attack: see TryReseedStandingBurn for the four gates it has to pass.
-    ///
-    /// 3. ATTRIBUTE. Sheet §5/§8, ruled: "The Tribes farm the fire on their
-    ///    schedule, and an unplanned burn is an act of war." Attribution is exact,
-    ///    not inferred: Fire.instigator is a real saved field (Verse/Fire.cs,
-    ///    `public Thing instigator`, written by FireUtility.TryStartFireIn and
-    ///    carried through Fire.TrySpread to every child fire). A fire whose
-    ///    instigator belongs to the player accrues arson debt; a lightning fire
-    ///    has a null instigator and accrues none. That is the whole of
-    ///    "unplanned-burn detection" — and it deliberately catches the player's
-    ///    OWN tamed fire-hawk and tamed furnace-beast, because under the reversed
-    ///    ban 5 those animals are the player's responsibility (owner, 2026-09-10).
     /// </summary>
     public class MapComponent_BurnLine : MapComponent
     {
-        private float arsonDebt;
         private int ticksSinceAnyFire;
         private int lastReseedAttemptTick = -99999;
 
@@ -90,6 +78,10 @@ namespace RimMandrake.Pyrelands
         public IntVec3 BurnCenter => burnCenter;
 
         public bool AnyBurn => RM_BurnKernel.AnyBurn(fireCount, burnCenter.IsValid);
+
+        /// <summary>Game tick the fire clock's next scheduled burn is due, or -1 when the clock is off or not armed.</summary>
+        public int NextScheduledBurnTick =>
+            PyrelandsMechanicsGate.On && RM_PyrelandsSettings.fireClockEnabled && RM_PyrelandsBiomeTraits.StandingBurn(map.Biome) ? fireFront.NextFrontTick : -1;
 
         private void RecordHistory()
         {
@@ -158,6 +150,17 @@ namespace RimMandrake.Pyrelands
             return 1;
         }
 
+        /// <summary>Test drive only (jawa/static_call): the current map has been without fire for the backstop's whole
+        /// quiet time, so the next watch interval with no fire standing lights the backstop front. 1, -1 with no component.</summary>
+        public static int ForceBackstopDue()
+        {
+            MapComponent_BurnLine c = For(Find.CurrentMap);
+            if (c == null) return -1;
+            c.ticksSinceAnyFire = PyrelandsTuning.StandingBurnQuietTicks;
+            c.lastReseedAttemptTick = -99999;
+            return 1;
+        }
+
         public static int RearmOpeningFront()
         {
             MapComponent_BurnLine c = For(Find.CurrentMap);
@@ -178,12 +181,6 @@ namespace RimMandrake.Pyrelands
             return c == null ? -1 : RM_BurnKernel.BackdateHistory(c.burnHistTicks, byTicks);
         }
 
-        /// <summary>Accumulated player-attributed burning. The fire-raid incident's
-        /// gate; reset by the raid it causes.</summary>
-        public float ArsonDebt => arsonDebt;
-
-        public void ClearArsonDebt() => arsonDebt = 0f;
-
         /// <summary>DEEP_TRIBES_FIRE_RITE_1 — light the fire clock's line where a
         /// harvest party is standing, attributed to them. The fire front is
         /// private to this component so "where the biome may light" stays stated
@@ -193,15 +190,72 @@ namespace RimMandrake.Pyrelands
             return fireFront.IgniteAt(origin, instigator);
         }
 
+        // A harvest party's own fruit. The map cap on pods (scorchFruitMapCap) is one count for the whole map, and another
+        // burn's pods can hold all of it (measured 2026-12-18: the scar laid at map generation held 40 of 40, 75 cells from a
+        // rite that then grew nothing to pick). So the burn a party works may bear a few pods past the cap, near its origin,
+        // for a day. Saved with the map.
+        private IntVec3 riteFruitOrigin = IntVec3.Invalid;
+        private int riteFruitLeft;
+        private int riteFruitUntilTick = -1;
+
+        /// <summary>Let fire within the rite's harvest radius of `origin` bear up to `pods` pods past the map cap, for a day.</summary>
+        public void GrantRiteFruit(IntVec3 origin, int pods)
+        {
+            riteFruitOrigin = origin;
+            riteFruitLeft = pods < 0 ? 0 : pods;
+            riteFruitUntilTick = Find.TickManager.TicksGame + GenDate.TicksPerDay;
+        }
+
+        public int RiteFruitLeft => riteFruitLeft;
+
+        /// <summary>A harvest party has come to a burn that is already cold: up to `pods` pods open now, past the map
+        /// cap, on bare ground within the harvest radius of `origin` that burned no earlier than `sinceTick`. Returns
+        /// how many opened.</summary>
+        public int BearRiteFruitNow(IntVec3 origin, int pods, int sinceTick)
+        {
+            ThingDef fruitDef = DefDatabase<ThingDef>.GetNamedSilentFail("RM_FE_Plant_ScorchFruit");
+            MapComponent_PyrelandsAshField ash = MapComponent_PyrelandsAshField.For(map);
+            if (fruitDef == null || ash == null || pods <= 0 || !origin.InBounds(map)) return 0;
+            // Scorch-fruit spawns by itself only where the biome is its home, as the fire's own pods do.
+            if (!RM_FireEcoKernel.NativePlantSpawn(true, RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome))) return 0;
+            float radius = Mathf.Min(PyrelandsTuning.FireRiteHarvestRadius - 3f, 55f);
+            int cells = GenRadial.NumCellsInRadius(radius);
+            int born = 0;
+            for (int tries = pods * 80; tries > 0 && born < pods; tries--)
+            {
+                IntVec3 c = origin + GenRadial.RadialPattern[Rand.Range(0, cells)];
+                if (!c.InBounds(map) || !c.Standable(map) || c.GetPlant(map) != null || c.GetEdifice(map) != null) continue;
+                if (ash.BurnTickAt(c) < 0 || ash.BurnTickAt(c) < sinceTick) continue;
+                if (!FireEcologyHookMod.IsScorchableGround(c.GetTerrain(map))) continue;
+                if (c.GetFirstThing(map, ThingDefOf.Fire) != null || c.GetFirstItem(map) != null) continue;
+                Thing fruit = ThingMaker.MakeThing(fruitDef);
+                if (fruit is Plant pod) pod.Growth = 1f;
+                GenSpawn.Spawn(fruit, c, map);
+                born++;
+            }
+            return born;
+        }
+
+        /// <summary>True, spending one, when a pod at `spot` may be born past the map cap as a harvest party's fruit.</summary>
+        public bool TakeRiteFruit(IntVec3 spot)
+        {
+            if (riteFruitLeft <= 0 || !riteFruitOrigin.IsValid || Find.TickManager.TicksGame > riteFruitUntilTick) return false;
+            if (!RM_BurnKernel.RiteHarvestInRange(spot.x - riteFruitOrigin.x, spot.z - riteFruitOrigin.z, PyrelandsTuning.FireRiteHarvestRadius)) return false;
+            riteFruitLeft--;
+            return true;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref lastApproachWarnTick, "lastApproachWarnTick", -999999);
             Scribe_Values.Look(ref approachLetterSent, "approachLetterSent", false);
             Scribe_Values.Look(ref dryChecked, "dryChecked", false);
-            Scribe_Values.Look(ref arsonDebt, "arsonDebt", 0f);
             Scribe_Values.Look(ref ticksSinceAnyFire, "ticksSinceAnyFire", 0);
             Scribe_Values.Look(ref lastReseedAttemptTick, "lastReseedAttemptTick", -99999);
+            Scribe_Values.Look(ref riteFruitOrigin, "riteFruitOrigin", IntVec3.Invalid);
+            Scribe_Values.Look(ref riteFruitLeft, "riteFruitLeft", 0);
+            Scribe_Values.Look(ref riteFruitUntilTick, "riteFruitUntilTick", -1);
             Scribe_Collections.Look(ref burnHistTicks, "burnHistTicks", LookMode.Value);
             Scribe_Collections.Look(ref burnHistCells, "burnHistCells", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && (burnHistTicks == null || burnHistCells == null
@@ -248,17 +302,12 @@ namespace RimMandrake.Pyrelands
             WarnIfDry();
             if (RM_PyrelandsSettings.burnLineEnabled)
             {
-                // The approach watch, the dive nudge and the arson count each need a fire; a map with none (most maps, most
+                // The approach watch and the dive nudge each need a fire; a map with none (most maps, most
                 // of the time) stops here. The standing burn is the one part that acts on a quiet map.
                 if (fireCount > 0)
                 {
                     WatchApproach();
                     NudgeBurrowers();
-                    AccrueArsonDebt();
-                }
-                else if (arsonDebt > 0f)
-                {
-                    AccrueArsonDebt();
                 }
                 if (standingBurn)
                 {
@@ -511,37 +560,6 @@ namespace RimMandrake.Pyrelands
             RecordHistory();
         }
 
-        private void AccrueArsonDebt()
-        {
-            int playerAttributed = 0;
-            List<Thing> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire);
-            for (int i = 0; i < fires.Count; i++)
-            {
-                if (fires[i] is Fire { parent: null } fire && IsPlayerAttributed(fire))
-                {
-                    playerAttributed++;
-                }
-            }
-
-            arsonDebt = RM_BurnKernel.ArsonStep(arsonDebt, playerAttributed, PyrelandsTuning.ArsonDebtPerPlayerFirePerCheck,
-                PyrelandsTuning.ArsonDebtCap, PyrelandsTuning.ArsonDebtDecayPerCheck);
-        }
-
-        /// <summary>
-        /// A fire counts against the colony when the thing that lit it is the
-        /// colony's. Fire.instigator is carried forward into every fire the
-        /// original spreads to (Fire.TrySpread passes its own instigator along),
-        /// so a colonist's one careless spark owns the whole burn it becomes —
-        /// which is exactly what the sheet means by "an unplanned burn".
-        /// </summary>
-        private static bool IsPlayerAttributed(Fire fire)
-        {
-            // Lightning, the storm loop, a raider's torch — not the colony's.
-            Thing instigator = fire.instigator;
-            Faction faction = instigator?.Faction;
-            return RM_BurnKernel.PlayerAttributed(instigator != null, faction != null, faction != null && faction.IsPlayer);
-        }
-
         private void KeepTheBurnAlive()
         {
             // Gated by the caller (burnLineEnabled) — no inner check here.
@@ -560,28 +578,13 @@ namespace RimMandrake.Pyrelands
         }
 
         /// <summary>
-        /// Light the burn's next address. Four gates, all of them about keeping
-        /// this the BIOME rather than an unannounced attack:
-        ///   - the cell has to be able to take a fire at all (vanilla's own
-        ///     ChanceToStartFireIn, so terrain flammability and fire bulwarks are
-        ///     respected without re-deriving them);
-        ///   - unroofed — the standing burn walks the open grass;
-        ///   - outside the player's home area;
-        ///   - StandingBurnMinDistFromColony from anything the player built.
-        /// No letter: the burn being somewhere is the normal state of this biome,
-        /// and a letter every two days would be noise. The smoulder is lit with a
-        /// null instigator, so it accrues no arson debt — the biome is not the
-        /// colony's fault.
+        /// The backstop lights at the upwind edge with the front's own letter (the owner's ruling on review 021's N1:
+        /// "Edge fire with letter"). When no upwind edge has fuel it lights nothing and is asked again after
+        /// StandingBurnRetryTicks. Before 1.0.2 it lit a silent smoulder on a random lawful cell, mid-map.
         /// </summary>
         private bool TryReseedStandingBurn()
         {
-            if (!CellFinderLoose.TryGetRandomCellWith(IsLawfulBurnCell, map,
-                    PyrelandsTuning.StandingBurnSeedTries, out IntVec3 cell))
-            {
-                return false;
-            }
-
-            return PyrelandsIgnitionBridge.SubmitAnimalFireAttempt(map, cell, PyrelandsTuning.SmoulderFireSize, "pyrelands_standing_burn", null);
+            return fireFront.TryStartBackstopFront();
         }
 
         /// <summary>Where the BIOME may light — as opposed to where a raider or a

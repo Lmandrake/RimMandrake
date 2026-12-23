@@ -1,30 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-
-  <!-- PYRELANDS_MECHANICS_1, mechanism 5a. {0} is the Tribes faction's name,
-       read from the faction rather than hard-coded, so a renamed or
-       differently-generated tribe still reads correctly. -->
-  <RUT_FlameHarvest>Flame harvest</RUT_FlameHarvest>
-  <RUT_FlameHarvestDesc>A file of harvesters from {0} has come onto your land, walking toward the burn with baskets and long hooks.\n\nThey are not here for you. Scorch-fruit opens only in the flame and spoils within a day, and the burn is standing right now — so they will work the fire-line while it lasts and be gone when it moves on.\n\nThey are watching how you treat the fire.</RUT_FlameHarvestDesc>
-
-  <!-- Mechanism 5b. Prepended to the standard raid letter, which still
-       supplies the arrival-mode and strategy prose. -->
-  <RUT_FireRaid>Fire raid</RUT_FireRaid>
-  <RUT_FireRaidDesc>A burn went up on this land that nobody scheduled, and it was yours.\n\n{0} do not consider fire a hazard. They consider it a crop, and a crop has an owner and a season. Burning outside the season is theft from a debt that is not yours to collect — and they answer it the short way.</RUT_FireRaidDesc>
-
-  <!-- PYRELANDS_RM_MOD_BUILD_1 §6: RUT_FireFrontLetterLabel/Text and
-       RUT_FurnaceHeatCharge moved to mandrake.rm.pyrelands (renamed RM_) —
-       they belong to the absorbed fire-clock/furnace mechanics, not to this
-       mod's remaining campaign content. -->
-
-  <!-- DEEP_TRIBES_FIRE_RITE_1. {0} is the Tribes faction's name, read from the
-       faction. Neutral in tone on purpose: this is not a threat and not a gift,
-       and the burn was going to happen either way. Always sent when the rite
-       actually sends (PYRELANDS_RM_MOD_BUILD_1 §6: the separate fire-clock
-       letter toggle that used to gate this moved to RM_Pyrelands and no
-       longer reaches across the mod boundary — a rite arriving with people
-       attached is always worth telling the player about on its own). -->
+  <!-- {0} is the Tribes' name. -->
   <RUT_FireRiteLetterLabel>The fire rite</RUT_FireRiteLetterLabel>
-  <RUT_FireRiteLetterText>A file of {0} has come in off the sand with baskets, long hooks and a covered coal.\n\nThey have walked here to light the grass themselves. Scorch-fruit opens only in the flame and spoils within a day, so they will set the line, wait out the front, and work the black behind it until there is nothing left worth carrying — and then they will go home.\n\nThe burn was coming whatever they did. What is new is that it will have a name on it, and they will be standing next to it watching how you behave.</RUT_FireRiteLetterText>
+  <!-- RUT_FireRiteLetterText is the loaded cast's (CastTusken / CastImpid, Keyed/RUT_Cast.xml). -->
 
+  <RUT_FlameHarvest>Flame harvest</RUT_FlameHarvest>
+  <RUT_FlameHarvestDesc>A file of {0} has walked in off the sand, drawn by the fire already standing on your land.\n\nThey have come to reap the scorch-fruit that opens in the black behind the burn, and they will carry it home.\n\nOn this ground they keep a sacred truce: they will not attack you. They defend only the fruit of the burn they are harvesting. Attack them openly and the truce is broken.</RUT_FlameHarvestDesc>
+
+  <!-- {0} the colonist, {1} the Tribes' name. -->
+  <RUT_FruitDefenceWarn>{0} is picking in the burn {1} are harvesting. A harvester is walking over. {0} should leave their fruit alone.</RUT_FruitDefenceWarn>
+  <RUT_FruitDefenceDrive>{0} did not leave the fruit of {1}. They are driving {0} off their burn.</RUT_FruitDefenceDrive>
+  <RUT_FruitDefenceSpared>{1} have beaten {0} enough. They stop striking and turn their backs.</RUT_FruitDefenceSpared>
+
+  <RUT_TruceBrokenLabel>The sacred truce is broken</RUT_TruceBrokenLabel>
+  <RUT_TruceBrokenText>You have attacked {0} on sacred ground.\n\nThe truce they kept here is broken. The party is fighting, and their kin will come to answer it: expect a raid within days, and perhaps another after it. No rite party will walk in peace until their anger has burned out.</RUT_TruceBrokenText>
+
+  <RUT_TruceBrokenCairnText>Your people have thrown down a burn cairn of {0} while their party stood by.\n\nEach stone was a burn lit in payment of the Sun-Debt. The truce they kept here is broken. The party is fighting, and their kin will come to answer it: expect a raid within days, and perhaps another after it. No rite party will walk in peace until their anger has burned out.</RUT_TruceBrokenCairnText>
+
+  <!-- The burn cairn. {0} the Tribes' name. -->
+  <RUT_CairnBeatenWarn>{0} see {1} breaking their burn cairn. One of them is coming over. If the cairn falls, the truce falls with it.</RUT_CairnBeatenWarn>
+  <RUT_CairnBeatenWarnNoWalker>{0} see {1} breaking their burn cairn. If the cairn falls, the truce falls with it.</RUT_CairnBeatenWarnNoWalker>
+  <RUT_CairnRaised>{0} have raised a burn cairn where they lit the grass.</RUT_CairnRaised>
+  <RUT_CairnStoneAdded>{0} have set another stone on their burn cairn.</RUT_CairnStoneAdded>
+  <RUT_CairnRaisedBy>Raised by {0}.</RUT_CairnRaisedBy>
+  <RUT_CairnBurnsOne>One burn lit here, {0} ago.</RUT_CairnBurnsOne>
+  <RUT_CairnBurnsMany>{0} burns lit here, the last {1} ago.</RUT_CairnBurnsMany>
+  <RUT_CairnNextSoon>The stones say the next burn is owed within hours.</RUT_CairnNextSoon>
+  <RUT_CairnNextDays>The stones say the next burn is owed in about {0}.</RUT_CairnNextDays>
+  <RUT_CairnNextUnknown>The stones name no day for the next burn.</RUT_CairnNextUnknown>
+  <RUT_CairnThrownDownLabel>A burn cairn is thrown down</RUT_CairnThrownDownLabel>
+  <RUT_CairnThrownDownText>Your people have thrown down a burn cairn of {0}.\n\nEach stone was a burn lit in payment of the Sun-Debt. They will learn of it, and their kin will come to answer it: expect a raid within days. No rite party will walk in peace until their anger has burned out.</RUT_CairnThrownDownText>
+  <RUT_BrandFell>The sacred fire has fallen from {0}'s hand and caught in the ground.</RUT_BrandFell>
+  <!-- The harvest camp. {0} the Tribes' name. -->
+  <RUT_CampPitched>{0} have pitched a harvest camp in the black.</RUT_CampPitched>
+  <RUT_HearthKindled>Kindled from the sacred fire by {0}, {1} ago.</RUT_HearthKindled>
+  <RUT_HearthWaiting>{0} of {1} harvesters can carry no more. When all are laden they rest here a while, then strike the camp and go.</RUT_HearthWaiting>
+  <RUT_HearthAllLaden>All are laden. They sit a while at the fire, then strike the camp and go.</RUT_HearthAllLaden>
+  <RUT_ColdCampAge>A harvest camp of {0}, cold for {1}.</RUT_ColdCampAge>
 </LanguageData>

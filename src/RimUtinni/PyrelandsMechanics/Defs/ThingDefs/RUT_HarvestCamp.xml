@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The harvest camp: a hearth kindled from the sacred fire in the black behind the front, two hide windbreaks, and
+       the cold hearth the party leaves. Nobody builds these from a menu. None has hit points: a camp is not a target,
+       and striking it is the party's own act (Building_RUT_HarvestHearth.Strike). -->
+  <ThingDef Name="RUT_CampBase" Abstract="True">
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>false</useHitPoints>
+    <castEdgeShadows>false</castEdgeShadows>
+    <blockWind>false</blockWind>
+    <size>(1,1)</size>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <isInert>true</isInert>
+      <expandHomeArea>false</expandHomeArea>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RUT_CampBase">
+    <defName>RUT_HarvestHearth</defName>
+    <label>harvest hearth</label>
+    <description>A hearth of blackened stones in the burned ground, kindled by the Deep Desert Tribes from the sacred fire they carry. The harvesters who can carry no more scorch-fruit wait here for the others. When all are laden they strike the camp, take the fire home and leave the stones cold.</description>
+    <thingClass>RimMandrake.Utinni.PyrelandsMechanics.Building_RUT_HarvestHearth</thingClass>
+    <graphicData>
+      <texPath>RUT/Camp/Hearth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_FireOverlay">
+        <fireSize>0.7</fireSize>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>8</glowRadius>
+        <glowColor>(252,187,113,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RUT_CampBase">
+    <defName>RUT_HideWindbreak</defName>
+    <thingClass>Building</thingClass>
+    <label>hide windbreak</label>
+    <description>Hides stitched together and stretched over crooked poles: the Deep Desert Tribes' shelter from the ash wind while they harvest. It goes up in a moment and leaves with them.</description>
+    <graphicData>
+      <texPath>RUT/Camp/Windbreak</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+      <shadowData>
+        <volume>(0.6, 0.3, 0.3)</volume>
+        <offset>(0,0,-0.1)</offset>
+      </shadowData>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <tickerType>Never</tickerType>
+    <drawerType>MapMeshOnly</drawerType>
+  </ThingDef>
+
+  <ThingDef ParentName="RUT_CampBase">
+    <defName>RUT_ColdCamp</defName>
+    <label>cold harvest camp</label>
+    <description>Scattered hearth stones and a bed of pale ash where the Deep Desert Tribes camped while they harvested a burn. They took their fire and their hides with them. The wind will have it in a few days.</description>
+    <thingClass>RimMandrake.Utinni.PyrelandsMechanics.Building_RUT_ColdCamp</thingClass>
+    <graphicData>
+      <texPath>RUT/Camp/ColdCamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <tickerType>Rare</tickerType>
+    <drawerType>MapMeshOnly</drawerType>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+    <comps>
+      <li Class="CompProperties_Lifespan">
+        <lifespanTicks>180000</lifespanTicks>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

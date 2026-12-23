@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- "Mostly gaffi sticks and cycler rifles; a few scavenged blasters and ion weapons, rare" (owner, 2026-12-18).
+       Art: guy762's KotOR Core weapons as carried in the owner's Armoury mod. -->
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RUT_Gaffi</defName>
+    <label>gaffi stick</label>
+    <description>The traditional pole weapon of the Sand People: a weighted club at one end, a bent blade and spike at the other. Each one is made by the warrior who carries it.</description>
+    <graphicData>
+      <texPath>RUT/Tusken/Weapons/Gaffi</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <techLevel>Neolithic</techLevel>
+    <costStuffCount>80</costStuffCount>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Woody</li>
+    </stuffCategories>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>4</Mass>
+    </statBases>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <weaponTags>
+      <li>RUT_TuskenGaffi</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>Melee</li>
+    </weaponClasses>
+    <recipeMaker>
+      <recipeUsers>
+        <li>CraftingSpot</li>
+      </recipeUsers>
+      <displayPriority>216</displayPriority>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>club head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>17</power>
+        <cooldownTime>2.5</cooldownTime>
+      </li>
+      <li>
+        <label>spike</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>20</power>
+        <cooldownTime>2.2</cooldownTime>
+      </li>
+      <li>
+        <label>blade</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RUT_Bullet_Cycler</defName>
+    <label>cycler slug</label>
+    <graphicData>
+      <texPath>RUT/Tusken/Projectiles/slug</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>19</damageAmountBase>
+      <armorPenetrationBase>0.30</armorPenetrationBase>
+      <stoppingPower>1.5</stoppingPower>
+      <speed>72</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGunWithQuality">
+    <defName>RUT_CyclerRifle</defName>
+    <label>cycler rifle</label>
+    <description>A long single-shot slug thrower, old and much repaired. The Sand People prize a good cycler above any blaster: it throws a solid slug a long way and needs no power cell.</description>
+    <graphicData>
+      <texPath>RUT/Tusken/Weapons/Cycler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.25</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <smeltProducts>
+      <Steel>15</Steel>
+    </smeltProducts>
+    <statBases>
+      <MarketValue>260</MarketValue>
+      <Mass>5</Mass>
+      <AccuracyTouch>0.45</AccuracyTouch>
+      <AccuracyShort>0.65</AccuracyShort>
+      <AccuracyMedium>0.82</AccuracyMedium>
+      <AccuracyLong>0.80</AccuracyLong>
+      <RangedWeapon_Cooldown>2.4</RangedWeapon_Cooldown>
+    </statBases>
+    <weaponTags>
+      <li>RUT_TuskenCycler</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>LongShots</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RUT_Bullet_Cycler</defaultProjectile>
+        <warmupTime>2.2</warmupTime>
+        <range>38.9</range>
+        <soundCast>Shot_BoltActionRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RUT_Bullet_ScavengedBlaster</defName>
+    <label>blaster bolt</label>
+    <graphicData>
+      <texPath>RUT/Tusken/Projectiles/blaster_red</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>11</damageAmountBase>
+      <armorPenetrationBase>0.20</armorPenetrationBase>
+      <stoppingPower>0.8</stoppingPower>
+      <speed>62</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGunWithQuality">
+    <defName>RUT_ScavengedBlaster</defName>
+    <label>scavenged blaster</label>
+    <description>A blaster pistol taken from a traveller who did not need it any more. The Sand People distrust such things, and few will carry one.</description>
+    <graphicData>
+      <texPath>RUT/Tusken/Weapons/kotorpistol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Autopistol</soundInteract>
+    <smeltProducts>
+      <Steel>15</Steel>
+    </smeltProducts>
+    <statBases>
+      <MarketValue>240</MarketValue>
+      <Mass>1.2</Mass>
+      <AccuracyTouch>0.80</AccuracyTouch>
+      <AccuracyShort>0.70</AccuracyShort>
+      <AccuracyMedium>0.40</AccuracyMedium>
+      <AccuracyLong>0.30</AccuracyLong>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+    </statBases>
+    <weaponTags>
+      <li>RUT_TuskenScavenged</li>
+    </weaponTags>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RUT_Bullet_ScavengedBlaster</defaultProjectile>
+        <warmupTime>1.0</warmupTime>
+        <range>23.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>grip</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RUT_Bullet_ScavengedIon</defName>
+    <label>ion bolt</label>
+    <graphicData>
+      <texPath>RUT/Tusken/Projectiles/blaster_blue</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>EMP</damageDef>
+      <damageAmountBase>14</damageAmountBase>
+      <stoppingPower>0.5</stoppingPower>
+      <speed>55</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGunWithQuality">
+    <defName>RUT_ScavengedIonBlaster</defName>
+    <label>scavenged ion blaster</label>
+    <description>An ion pistol scavenged from a wreck or a dead scavenger. It does little to flesh and a great deal to machines and shields.</description>
+    <graphicData>
+      <texPath>RUT/Tusken/Weapons/kotorionpistol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Autopistol</soundInteract>
+    <smeltProducts>
+      <Steel>15</Steel>
+    </smeltProducts>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Mass>1.4</Mass>
+      <AccuracyTouch>0.80</AccuracyTouch>
+      <AccuracyShort>0.65</AccuracyShort>
+      <AccuracyMedium>0.40</AccuracyMedium>
+      <AccuracyLong>0.25</AccuracyLong>
+      <RangedWeapon_Cooldown>1.8</RangedWeapon_Cooldown>
+    </statBases>
+    <weaponTags>
+      <li>RUT_TuskenScavenged</li>
+    </weaponTags>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RUT_Bullet_ScavengedIon</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <range>17.9</range>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>grip</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+</Defs>

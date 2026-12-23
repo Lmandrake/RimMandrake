@@ -193,7 +193,30 @@ namespace RimMandrake.Pyrelands
             Scribe_Values.Look(ref ambientAshShare, "ambientAshShare", 1f);
             Scribe_Values.Look(ref ambientAshHeavy, "ambientAshHeavy", false);
             Scribe_Values.Look(ref wildPlantRegrowDaysOverride, "wildPlantRegrowDaysOverride", 0f);
+            // Bar 16: a hand-edited config cannot hold a number its slider could not set. Ranges are the sliders' own, below.
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                scorchFruitChance = ClampF(scorchFruitChance, 0.0125f, 0.15f, ScorchFruitChanceDefault);
+                scorchFruitMapCap = Mathf.Clamp(scorchFruitMapCap, 10, 100);
+                blackRainDousing = ClampF(blackRainDousing, 0f, 100f, BlackRainDousingDefault);
+                burnRainHours = ClampF(burnRainHours, 1f, 24f, BurnRainHoursDefault);
+                smokeWeatherFrequency = ClampF(smokeWeatherFrequency, 0.25f, 3f, SmokeWeatherFrequencyDefault);
+                ashDryFertility = ClampF(ashDryFertility, 0f, 1f, 0.70f);
+                ashWateredFertility = Mathf.Max(ClampF(ashWateredFertility, 0.4f, 2f, 1.40f), ashDryFertility);
+                ashNaturalWaterRadius = Mathf.Clamp(ashNaturalWaterRadius, 0, 5);
+                blackRainWaterHours = Mathf.Clamp(blackRainWaterHours, 0, 72);
+                freshBurnBonus = ClampF(freshBurnBonus, 0f, 1.5f, 0.50f);
+                freshBurnDays = ClampF(freshBurnDays, 1f, 20f, 6f);
+                ambientAshShare = ClampF(ambientAshShare, 0f, 1f, 1f);
+                wildPlantRegrowDaysOverride = ClampF(wildPlantRegrowDaysOverride, 0f, RM_PyrelandsDensityEnforcer.WildPlantRegrowDays, 0f);
+                furnaceWarmthStrength = ClampF(furnaceWarmthStrength, 0f, 2f, 1f);
+                ullaiHerdSizeMultiplier = ClampF(ullaiHerdSizeMultiplier, 0.25f, 2f, 1f);
+                sandShovelYieldMultiplier = ClampF(sandShovelYieldMultiplier, 0.25f, 3f, 1f);
+            }
         }
+
+        /// <summary>Clamp to the slider's range; a NaN (which Mathf.Clamp lets through) takes the shipped value.</summary>
+        private static float ClampF(float v, float lo, float hi, float shipped) => float.IsNaN(v) ? shipped : Mathf.Clamp(v, lo, hi);
 
         internal static readonly RimMandrake.Shared.SettingDependencies Masters = new RimMandrake.Shared.SettingDependencies()
             .Declare("pyrelandsEnabled", "scorchFruitEnabled", "freshBurnBonusEnabled",
@@ -306,12 +329,12 @@ namespace RimMandrake.Pyrelands
             if (Group(list, "Mod enabled", RimMandrake.Shared.SettingScope.Now, new[] { "pyrelandsEnabled" }))
             {
     list.CheckboxLabeled("Mod enabled", ref pyrelandsEnabled,
-                    "Off: RM_Pyrelands still loads and can still be assigned to a tile, but every "
+                    "Off: the mod's land and creatures still load, but every "
                   + "mechanic below stops mattering (their own toggles still apply if this is back "
-                  + "on). Not gated by it, only by their own switches: sand shovelling, ash fall, cinderfall and black rain, and the restart-time switches (giant furnace-beast, ullai spawning and herd size). Biome tile placement has its own separate switch, further down. "
+                  + "on). Not gated by it, only by their own switches: sand shovelling, ash fall, cinderfall and black rain, and the restart-time switches (giant furnace-beast, ullai spawning and herd size). World placement has its own separate switch, further down. "
                   + "Fire spread, wind, loose ash, smoke harm, fire sense and the firefoam sprayer are controlled in Ignition's Mod Settings. "
                   + "Each mechanic runs on any map where its own conditions hold (a fire, natural ground that can burn, an animal of the fire cast), "
-                  + "never by the map's biome. What only the Pyrelands brings (its standing burn and fire fronts, its black rain, its own animals alone arriving) comes from the biome itself.");
+                  + "never by the map's biome.");
                 list.GapLine();
             }
 
@@ -354,7 +377,7 @@ namespace RimMandrake.Pyrelands
                 using (Dependent(list, "burnRainEnabled", "burnRainHours"))
                 {
                 list.CheckboxLabeled("A big fire brings black rain", ref burnRainEnabled,
-                    "On the Pyrelands a big fire that burns for hours under a dry sky raises its own black rain, and while the fire burns "
+                    "A big fire that burns for hours under a dry sky, on land that can raise black rain, brings its own black rain, and while the fire burns "
                   + "the rain falls for its whole length instead of passing in an hour, so a Burn moves across the land and goes out "
                   + "rather than burning most of the map. Needs 'Ash fall, cinderfall and black rain come as weathers'. Off: only the "
                   + "ordinary weather rolls can bring rain to a burning map.");
@@ -374,7 +397,7 @@ namespace RimMandrake.Pyrelands
                 list.CheckboxLabeled("Choking smoke comes as its own weather", ref smokeWeatherEnabled,
                     "Now and then choking smoke rolls over the map as its own weather, sending visible smoke banks through Ignition's air "
                   + "(one lung condition; a closed clean room spares colonists and a gas mask helps). It puts out no fire. "
-                  + "Off: choking smoke is removed from the Pyrelands' normal weather rolls.");
+                  + "Off: choking smoke is removed from the normal weather rolls.");
                 using (Dependent(list, "smokeWeatherFrequency"))
                 {
                     list.Label("Smoke frequency: " + (smokeWeatherFrequency * 100f).ToString("0") + "% of the shipped weight (default "
@@ -387,7 +410,7 @@ namespace RimMandrake.Pyrelands
 
             if (Group(list, "Ash field", RimMandrake.Shared.SettingScope.Now, new[] { "ashWaterFertilityEnabled", "ashDryFertility", "ashWateredFertility", "ashNaturalWaterRadius", "blackRainWaterHours", "freshBurnBonusEnabled", "freshBurnBonus", "freshBurnDays", "ambientAshEnabled", "ambientAshShare", "ambientAshHeavy", "threeSkiesEnabled" }))
             {
-                list.Label("Deep ash is the Pyrelands' ordinary ground. Dry it feeds little; watered it grows almost anything; a fresh burn "
+                list.Label("Deep ash: dry it feeds little; watered it grows almost anything; a fresh burn "
                   + "feeds it for a few days (capped at 200% total fertility). Hover a deep-ash cell to see \"watered\" and \"fresh burn\".");
                 list.Label("Dry deep-ash fertility: " + ashDryFertility.ToStringPercent());
                 ashDryFertility = list.Slider(ashDryFertility, 0f, 1f);
@@ -433,7 +456,7 @@ namespace RimMandrake.Pyrelands
                 using (Dependent(list, "ambientAshEnabled", "ambientAshShare", "ambientAshHeavy"))
                 {
                 list.CheckboxLabeled("Ash drifts in the air in clear weather", ref ambientAshEnabled,
-                    "Fine ash blows through the air like snow in the Pyrelands' ordinary weather (\"ash drift\"). It lays nothing and "
+                    "Fine ash blows through the air like snow in clear weather where the weather table holds it (\"ash drift\"). It lays nothing and "
                   + "penalises nothing. Off: that weather is plain clear sky. Applies to the next weather change.");
                 using (Dependent(list, "ambientAshShare", "ambientAshHeavy"))
                 {
@@ -455,10 +478,10 @@ namespace RimMandrake.Pyrelands
                   + "regrows after a fire. Off: it is always drawn with its full-grown art (it still "
                   + "grows and still starts small — only the artwork stops changing).");
                 list.GapLine();
-    list.CheckboxLabeled("Only RM_FE grasses grow wild on Pyrelands", ref wildPlantAllowlistEnabled,
-                    "Strips any wild-plant candidate outside the two RM_FE_ grasses on a Pyrelands map, "
-                  + "however it got there (a foreign mod's own biome list leaking in via a mixed-biome "
-                  + "or tile-mutator mechanism), and gives mixed-biome patches those grasses instead. Off: Pyrelands trusts its own biome definition alone, "
+    list.CheckboxLabeled("Wild plants keep to the two fire grasses", ref wildPlantAllowlistEnabled,
+                    "On land whose wild plants are only the two fire grasses, strips any other wild-plant candidate, "
+                  + "however it got there (a foreign mod's own plant list leaking in via a mixed-biome "
+                  + "or tile-mutator mechanism), and gives mixed patches those grasses instead. Off: the land's own plant list alone decides, "
                   + "which other biome-blending mods can bypass.");
                 }
                 list.GapLine();
@@ -475,25 +498,25 @@ namespace RimMandrake.Pyrelands
             using (Dependent(list, "scorchedRuinsEnabled"))
             {
     list.CheckboxLabeled("Ruins generate scorched and burned", ref scorchedRuinsEnabled,
-                    "Ancient ruins (and mutator-placed ancient structures) on a Pyrelands map get "
+                    "Ancient ruins (and mutator-placed ancient structures) on burned land get "
                   + "ash terrain and soot filth laid over their footprint as the map is made. "
-                  + "Off: ruins generate with plain ground, same as any other biome. Map-generation-"
+                  + "Off: ruins generate with plain ground. Map-generation-"
                   + "affecting — only the NEXT map generated is affected; an existing map is untouched.");
             }
                 list.GapLine();
             }
 
-            if (Group(list, "Biome placement (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "biomeGenerationEnabled" }))
+            if (Group(list, "World placement (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "biomeGenerationEnabled" }))
             {
-    list.CheckboxLabeled("Pyrelands can generate on new worlds (unsupported)", ref biomeGenerationEnabled,
+    list.CheckboxLabeled("This mod's land can generate on new worlds (unsupported)", ref biomeGenerationEnabled,
                     "Unsupported: the game ships one fixed world and this is not tested. Off by default. "
-                  + "Off: the Pyrelands biome never wins tile placement when generating a NEW world. "
-                  + "A world already generated, and any Pyrelands tiles already on it, are unaffected — "
+                  + "Off: this mod's land never wins tile placement when generating a NEW world. "
+                  + "A world already generated, and any such tiles already on it, are unaffected — "
                   + "this never retroactively changes an existing planet.");
                 list.GapLine();
             }
 
-            if (Group(list, "Absorbed mechanics (mandrake.rut.pyrelandsmechanics)", RimMandrake.Shared.SettingScope.Now, new[] { "burnLineEnabled", "fireHawkSpreadEnabled", "fireHawkSightingLetterEnabled", "furnaceThermalEnabled", "furnaceWarmthStrength", "fireClockEnabled" }))
+            if (Group(list, "Burn line, fire-hawks, furnace-beasts, fire clock", RimMandrake.Shared.SettingScope.Now, new[] { "burnLineEnabled", "fireHawkSpreadEnabled", "fireHawkSightingLetterEnabled", "furnaceThermalEnabled", "furnaceWarmthStrength", "fireClockEnabled" }))
             {
             using (Dependent(list, "burnLineEnabled", "fireHawkSpreadEnabled", "furnaceThermalEnabled", "furnaceWarmthStrength", "fireClockEnabled"))
             {
@@ -518,11 +541,11 @@ namespace RimMandrake.Pyrelands
                            + (PyrelandsTuning.FurnaceWarmthMaxC * furnaceWarmthStrength).ToString("0") + " C at the beast)");
                 furnaceWarmthStrength = list.Slider(furnaceWarmthStrength, 0f, 2f);
                 }
-                list.CheckboxLabeled("Fire clock (fire fronts, flame harvest, fire raid, fire rite)",
+                list.CheckboxLabeled("Fire clock (fire fronts, flame harvest, fire rite)",
                     ref fireClockEnabled,
-                    "The Pyrelands' own fire fronts: the burn a new map opens with and the fronts that start on a "
-                  + "schedule after it, and the Deep Desert Tribes' incidents that answer the burn. Off: no fire front "
-                  + "starts on its own and those incidents never fire.");
+                    "Fire fronts on land that keeps a standing burn: the burn a new map opens with and the fronts that start on a "
+                  + "schedule after it, and the Deep Desert Tribes' visits that answer the burn. Off: no fire front "
+                  + "starts on its own and those visits never come.");
             }
                 list.GapLine();
             }
@@ -567,7 +590,7 @@ namespace RimMandrake.Pyrelands
             if (Group(list, "Sand shovelling", RimMandrake.Shared.SettingScope.Now, new[] { "sandShovelEnabled", "sandShovelYieldMultiplier" }))
             {
     list.CheckboxLabeled("Shovel sand (Orders)", ref sandShovelEnabled,
-                    "Shipped default: ON. A 'Shovel sand' order on Pyrelands sand: a miner digs the cell out for glass sand and "
+                    "Shipped default: ON. A 'Shovel sand' order on diggable sand: a miner digs the cell out for glass sand and "
                   + "leaves gravel underneath, so a sand patch is a finite deposit. Off: the order cannot be placed and "
                   + "standing orders are ignored.");
                 using (Dependent(list, "sandShovelYieldMultiplier"))

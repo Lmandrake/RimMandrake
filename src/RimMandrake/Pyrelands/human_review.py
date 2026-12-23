@@ -424,7 +424,7 @@ BOARD_SIGNS = {
           "does each weather read as itself?"),
     "S": ("every setting at its default", "Options > Mod Settings > Pyrelands",
           "are the toggles clear? anything missing?"),
-    "E": ("fire-clock events (Peaceful keeps them off)", "save first; Dev > Incidents > RUT_FireRaid etc",
+    "E": ("fire-clock events (Peaceful keeps them off)", "save first; Dev > Incidents > RUT_FlameHarvest",
           "does each event make sense?"),
     "L": ("the burn line was put out for the calm", "unpause at 3x for ~2 days",
           "does a fire come back on its own?"),
@@ -546,10 +546,9 @@ FEATURES = [
     ("weather", "Ash drift", "WeatherDefs/AshFall.xml", "G"),
     ("weather", "Cinderfall (distinct from ash fall)", "WeatherDefs/Cinderfall.xml", "G"),
     ("weather", "Black rain (visibly dark)", "WeatherDefs/BlackRain.xml", "G"),
-    ("weather", "Dry thunderstorm in the table; no ordinary rain", "BiomeDefs/Pyrelands.xml", "G"),
+    ("weather", "No dry thunderstorm and no ordinary rain in the table", "BiomeDefs/Pyrelands.xml", "G"),
     # events (RimUtinni PyrelandsMechanics)
     ("event", "Flame-harvest visit (RUT_FlameHarvest)", "PyrelandsMechanics", "E"),
-    ("event", "Fire raid / arson justice (RUT_FireRaid)", "PyrelandsMechanics", "E"),
     ("event", "The Tribes light the burn: fire rite (LordJob_RUT_FireRite)", "PyrelandsMechanics", "E"),
     # world
     ("world", "Biome generates on new worlds; world-map drawing", "Textures/World/Biomes/RM_Pyrelands.png", "W"),
@@ -581,14 +580,14 @@ BOARDS = {
           "drift G; growth stages 14; wild allowlist N0; scorched ruins R; standing burn line L; fire-hawk carrying "
           "21 (flight, owner-present); furnace thermal 23-24; fire clock E; giant furnace-beast 23 "
           "(restart); ullai herds 25 (restart); burrowing 11; shovel sand 19; cross-biome (off). "
-          "PyrelandsMechanics: arson-justice raids, flame-harvest visits, the tribes' fire rite: E."),
+          "PyrelandsMechanics: flame-harvest visits, the tribes' fire rite: E."),
     "W": ("WORLD MAP", "press the World tab",
           "The site sits in a 2-ring Pyrelands patch: the biome's world drawing. Pyrelands has 0 tiles on Ash'karr by design "
           "(painted once at the end)."),
-    "E": ("FIRE-CLOCK EVENTS", "Dev > Incidents: RUT_FlameHarvest, RUT_FireRaid",
-          "Storyteller events from RimUtinni PyrelandsMechanics: a flame-harvest visit, an arson-justice fire raid, "
+    "E": ("FIRE-CLOCK EVENTS", "Dev > Incidents: RUT_FlameHarvest",
+          "Storyteller events from RimUtinni PyrelandsMechanics: a flame-harvest visit "
           "and the tribes' fire rite (they light the burn themselves). Peaceful keeps them away; fire one from the "
-          "Dev menu to see it. A fire raid is hostile: save first."),
+          "Dev menu to see it. Save first."),
     "L": ("BURN LINE AND FIRE FRONT", "put out by the calm world; it comes back",
           "A Pyrelands map is never fireless: after 2 quiet days the standing burn relights one smoulder, and every "
           "2-4 days a fire front sends a grass line up. Unpause at 3x for ~2 days to see it return. Once wild grass "

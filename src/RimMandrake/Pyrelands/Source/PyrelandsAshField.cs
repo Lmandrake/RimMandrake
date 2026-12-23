@@ -570,7 +570,7 @@ namespace RimMandrake.Pyrelands
             }
             catch (Exception e)
             {
-                Log.WarningOnce("[RimMandrake.Pyrelands] ash-field fertility: " + e.Message, 0x46E11);
+                Log.WarningOnce("[RimMandrake.Pyrelands] ash-field fertility: " + e, 0x46E11);
             }
         }
 

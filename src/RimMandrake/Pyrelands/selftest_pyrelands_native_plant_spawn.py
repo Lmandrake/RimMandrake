@@ -45,10 +45,11 @@ BIOME_READ = re.compile(r"\.Biome\b|\bBiomeAt\(|\bBiomeDef\b|RM_PyrelandsBiomeTr
 SPAWN = re.compile(r"GenSpawn\.Spawn\(|ThingMaker\.MakeThing\(")
 GATE = r"RM_FireEcoKernel\.NativePlantSpawn\(\s*%s\s*,\s*%sRM_PyrelandsBiomeTraits\.NativeFirePlants\(\s*map\.Biome\s*\)\s*\)"
 
-# (file, class, method) -> kind. The census of 2026-12-05 (four methods make a Pyrelands plant).
+# (file, class, method) -> kind. The census of 2026-12-05 (four methods made a Pyrelands plant); 1.0.1 added the fifth.
 CENSUS = {
     ("FireEcologyHook.cs", "Patch_FireTick_AshAndScorchFruit", "Postfix"): "gated_fire_roll",
     ("PyrelandsFireFront.cs", "PyrelandsYesterdayFire", "Lay"): "gated_early_return",
+    ("MapComponent_BurnLine.cs", "MapComponent_BurnLine", "BearRiteFruitNow"): "gated_early_return",
     ("GenStep_PyrelandsStandingWater.cs", "GenStep_PyrelandsGreenRing", "Generate"): "genstep",
     ("WildPlantAllowlist.cs", "RM_WildPlantAllowlistProof", "ProofMixedPatch"): "home",
 }
@@ -141,13 +142,13 @@ def _gated_fire_roll(body):
 
 
 def _gated_early_return(body):
-    m = re.search(r"if\s*\(\s*!\s*" + GATE % ("true", "") + r"\s*\)\s*return\s*;", body)
+    m = re.search(r"if\s*\(\s*!\s*" + GATE % ("true", "") + r"\s*\)\s*return(?:\s+0)?\s*;", body)
     if not m:
-        return ["yesterday's fire does not return before its plants on a biome without nativeFirePlants "
+        return ["the method does not return before its plants on a biome without nativeFirePlants "
                 "(if (!RM_FireEcoKernel.NativePlantSpawn(true, RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome))) return;)"]
     first = min([x.start() for x in SPAWN.finditer(body)] or [len(body)])
     if first < m.start():
-        return ["yesterday's fire makes a plant before its native gate"]
+        return ["the method makes a plant before its native gate"]
     return []
 
 

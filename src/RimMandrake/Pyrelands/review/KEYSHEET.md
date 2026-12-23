@@ -585,7 +585,7 @@ Weather is global, so it is one switch, not stations. RM_FE_Weather_AshDrift: fr
 
 **Sign:** LOOK: every setting at its default. DO: Options > Mod Settings > Pyrelands. DECIDE: are the toggles clear? anything missing?
 
-Every toggle at its shipped default. Station by setting: fire dusts ash 5, 8; scorch-fruit seeding 8, 16; ash-fall drifts 5, G; watered ash 18; fresh-burn bonus 8, 10; rain fades bonus 10; ambient drift G; growth stages 14; wild allowlist N0; scorched ruins R; standing burn line L; fire-hawk carrying 21 (flight, owner-present); furnace thermal 23-24; fire clock E; giant furnace-beast 23 (restart); ullai herds 25 (restart); burrowing 11; shovel sand 19; cross-biome (off). PyrelandsMechanics: arson-justice raids, flame-harvest visits, the tribes' fire rite: E.
+Every toggle at its shipped default. Station by setting: fire dusts ash 5, 8; scorch-fruit seeding 8, 16; ash-fall drifts 5, G; watered ash 18; fresh-burn bonus 8, 10; rain fades bonus 10; ambient drift G; growth stages 14; wild allowlist N0; scorched ruins R; standing burn line L; fire-hawk carrying 21 (flight, owner-present); furnace thermal 23-24; fire clock E; giant furnace-beast 23 (restart); ullai herds 25 (restart); burrowing 11; shovel sand 19; cross-biome (off). PyrelandsMechanics: flame-harvest visits, the tribes' fire rite: E.
 
 ### W. World map
 
@@ -597,11 +597,11 @@ The site sits in a 2-ring Pyrelands patch: the biome's world drawing. Pyrelands 
 
 ### E. Fire-clock events
 
-*Dev > Incidents: RUT_FlameHarvest, RUT_FireRaid.*
+*Dev > Incidents: RUT_FlameHarvest.*
 
-**Sign:** LOOK: fire-clock events (Peaceful keeps them off). DO: save first; Dev > Incidents > RUT_FireRaid etc. DECIDE: does each event make sense?
+**Sign:** LOOK: fire-clock events (Peaceful keeps them off). DO: save first; Dev > Incidents > RUT_FlameHarvest. DECIDE: does each event make sense?
 
-Storyteller events from RimUtinni PyrelandsMechanics: a flame-harvest visit, an arson-justice fire raid, and the tribes' fire rite (they light the burn themselves). Peaceful keeps them away; fire one from the Dev menu to see it. A fire raid is hostile: save first.
+Storyteller events from RimUtinni PyrelandsMechanics: a flame-harvest visit and the tribes' fire rite (they light the burn themselves). Peaceful keeps them away; fire one from the Dev menu to see it. Save first.
 
 ### L. Burn line and fire front
 

@@ -355,7 +355,7 @@ class HandoffRegressions(unittest.TestCase):
 
     def test_smoke_switch_describes_normal_weather_rolls(self):
         source = (SRC / "RM_PyrelandsMod.cs").read_text()
-        self.assertIn("Off: choking smoke is removed from the Pyrelands' normal weather rolls.", source)
+        self.assertIn("Off: choking smoke is removed from the normal weather rolls.", source)
 
     def test_scheduled_front_requires_correct_letter_and_new_downwind_fire(self):
         cell = (5, 20)

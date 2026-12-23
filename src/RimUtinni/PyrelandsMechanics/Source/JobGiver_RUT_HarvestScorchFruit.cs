@@ -44,8 +44,10 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
     /// </summary>
     public class JobGiver_RUT_HarvestScorchFruit : ThinkNode_JobGiver
     {
-        private const string PlantDefName = "RM_FE_Plant_ScorchFruit";
-        private const string YieldDefName = "RM_FE_ScorchFruitYield";
+        internal const string PlantDefName = "RM_FE_Plant_ScorchFruit";
+        internal const string YieldDefName = "RM_FE_ScorchFruitYield";
+        internal const float LooseFruitMargin = 4f;
+        internal const int LooseRemainderTaken = 6;
 
         protected override Job TryGiveJob(Pawn pawn)
         {
@@ -77,13 +79,17 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
                     ThingRequest.ForDef(yieldDef),
                     PathEndMode.ClosestTouch,
                     TraverseParms.For(pawn),
-                    reach,
-                    t => InRiteRange(t, origin, radius) && Reachable(pawn, t));
+                    reach + LooseFruitMargin,
+                    // A pod on the rim drops its fruit at the picker's feet, a cell or two past the rim: those stacks
+                    // were left lying (review 020, F8). Loose fruit is theirs a little way past the pods' range.
+                    t => InRiteRange(t, origin, radius + LooseFruitMargin) && Reachable(pawn, t));
 
                 if (loose != null)
                 {
                     Job take = JobMaker.MakeJob(JobDefOf.TakeInventory, loose);
-                    take.count = Mathf.Min(wanted, loose.stackCount);
+                    // The last pod seldom comes out even: a remainder smaller than a pod goes into the load too, so no
+                    // handful is left lying when everyone is full (seen live: 3 of a pod's 6 left by one that wanted 3).
+                    take.count = loose.stackCount - wanted <= LooseRemainderTaken ? loose.stackCount : wanted;
                     return take;
                 }
             }
@@ -121,6 +127,47 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
                 return false;
             }
             return pawn.CanReserve(t);
+        }
+    }
+
+    /// <summary>
+    /// "They walk only on burned ground": between pods a harvester strolls to burned, fire-free ground near where it
+    /// stands, and stands still when there is none yet (the minutes after the line is lit).
+    /// </summary>
+    public class JobGiver_RUT_WanderInBlack : ThinkNode_JobGiver
+    {
+        protected override Job TryGiveJob(Pawn pawn)
+        {
+            Map map = pawn?.Map;
+            if (map == null) return null;
+            MapComponent_PyrelandsAshField ash = MapComponent_PyrelandsAshField.For(map);
+            if (ash == null) return null;
+            System.Predicate<IntVec3> black = c => c.InBounds(map) && c.Standable(map) && ash.BurnTickAt(c) >= 0
+                && c.GetFirstThing(map, ThingDefOf.Fire) == null && !TribesParty.FireNear(map, c, 3.5f);
+            // Near first; else anywhere in the party's range of its origin, so a harvester the front has pushed ahead
+            // walks back round into the black instead of standing in the grass.
+            if (!CellFinder.TryFindRandomReachableNearbyCell(pawn.Position, map, 9f, TraverseParms.For(pawn), black, null, out IntVec3 cell))
+            {
+                cell = IntVec3.Invalid;
+                PawnDuty duty = pawn.mindState?.duty;
+                IntVec3 origin = duty != null && duty.focus.IsValid ? duty.focus.Cell : pawn.Position;
+                float radius = duty != null && duty.radius > 0f ? duty.radius : PyrelandsTuning.FireRiteHarvestRadius;
+                for (int i = 0; i < 40 && !cell.IsValid; i++)
+                {
+                    IntVec3 c = origin + GenRadial.RadialPattern[Rand.Range(0, GenRadial.NumCellsInRadius(System.Math.Min(radius, 55f)))];
+                    if (black(c) && pawn.CanReach(c, PathEndMode.OnCell, Danger.Deadly)) cell = c;
+                }
+            }
+            if (cell.IsValid)
+            {
+                Job go = JobMaker.MakeJob(JobDefOf.Goto, cell);
+                go.locomotionUrgency = pawn.Position.DistanceTo(cell) > 12f ? LocomotionUrgency.Walk : LocomotionUrgency.Amble;
+                go.expiryInterval = 900;
+                return go;
+            }
+            Job wait = JobMaker.MakeJob(JobDefOf.Wait);
+            wait.expiryInterval = 180;
+            return wait;
         }
     }
 }

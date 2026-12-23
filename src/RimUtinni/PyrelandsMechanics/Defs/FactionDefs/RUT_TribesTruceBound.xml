@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The faction a party of the Deep Desert Tribes belongs to while it walks the Pyrelands under the sacred truce.
+       Hidden, with no goodwill of its own, neutral to the colony; it takes the Tribes' name and religion when first
+       made (PyrelandsFactions.TruceBoundOrCreate). Breaking the truce moves the party into the real, hostile faction. -->
+  <FactionDef ParentName="FactionBase">
+    <defName>RUT_TribesTruceBound</defName>
+    <label>Deep Desert Tribes</label>
+    <pawnSingular>tribesman</pawnSingular>
+    <pawnsPlural>tribespeople</pawnsPlural>
+    <categoryTag>Tribal</categoryTag>
+    <description>A party of the Deep Desert Tribes walking the Pyrelands under the sacred truce. The burning ground is holy to them: here they do not raid.</description>
+    <hidden>true</hidden>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <factionIconPath>World/WorldObjects/Expanding/Village</factionIconPath>
+    <factionNameMaker>NamerFactionTribal</factionNameMaker>
+    <settlementNameMaker>NamerSettlementTribal</settlementNameMaker>
+    <colorSpectrum>
+      <li>(0.80, 0.66, 0.42)</li>
+    </colorSpectrum>
+    <leaderTitle>chief</leaderTitle>
+    <techLevel>Neolithic</techLevel>
+    <!-- basicMemberKind and xenotypeSet are added by the cast that is loaded (CastTusken / CastImpid, LoadFolders.xml). -->
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Tribal</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <allowedCultures><li>Corunan</li></allowedCultures>
+  </FactionDef>
+</Defs>

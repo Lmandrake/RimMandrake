@@ -170,7 +170,7 @@ def main(argv):
     import pyre_burn_rain_sim as BR
     cs = open(os.path.join(HERE, "..", "Ignition", "Source", "Kernel", "RM_FireEdgeKernel.cs"), encoding="utf-8").read()
     miss = BR.check_travel_against_cs(cs)
-    planted = BR.check_travel_against_cs(cs.replace("0.048 * Math.Pow", "0.096 * Math.Pow"))
+    planted = BR.check_travel_against_cs(cs.replace("0.048 * powStrength", "0.096 * powStrength"))
     row("model fire travel equals RM_FireEdgeKernel.TravelTicks", not miss and bool(planted),
         "%d mismatches; planted C# 0.096: %d" % (len(miss), len(planted)), "0 (and the planted change caught)",
         "Python travel ticks against the C# formula on calm, upwind, downwind and capped links")

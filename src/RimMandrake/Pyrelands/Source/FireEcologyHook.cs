@@ -288,9 +288,11 @@ namespace RimMandrake.Pyrelands
                         // A map-wide burn runs hundreds of concurrent Fire things;
                         // uncapped this seeds an orchard, not a harvest. BENCH
                         // review finding, 2026-09-01.
-                        if (fruitDef != null && RM_FireEcoKernel.UnderFruitCap(map.listerThings.ThingsOfDef(fruitDef).Count, RM_PyrelandsSettings.scorchFruitMapCap))
+                        // Past the cap, only a harvest party's own burn bears (MapComponent_BurnLine.GrantRiteFruit).
+                        IntVec3 spot = pos + new IntVec3(RM_FireEcoKernel.FruitSpotDx[spotIndex], 0, RM_FireEcoKernel.FruitSpotDz[spotIndex]);
+                        if (fruitDef != null && (RM_FireEcoKernel.UnderFruitCap(map.listerThings.ThingsOfDef(fruitDef).Count, RM_PyrelandsSettings.scorchFruitMapCap)
+                            || MapComponent_BurnLine.For(map)?.TakeRiteFruit(spot) == true))
                         {
-                            IntVec3 spot = pos + new IntVec3(RM_FireEcoKernel.FruitSpotDx[spotIndex], 0, RM_FireEcoKernel.FruitSpotDz[spotIndex]);
                             Thing fruit = ThingMaker.MakeThing(fruitDef);
                             // Ripe at birth: the crack IS the ripening. Left to grow it starts at 0.15 of a 0.65 harvest line,
                             // rests at night and stops dead above its 58C ceiling, so at this biome's heat it could rot unripe.

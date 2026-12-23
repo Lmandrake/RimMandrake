@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The bearer of the sacred fire kindles the harvest camp's hearth from the brand. -->
+  <JobDef>
+    <defName>RUT_PitchCamp</defName>
+    <driverClass>RimMandrake.Utinni.PyrelandsMechanics.JobDriver_RUT_PitchCamp</driverClass>
+    <reportString>kindling a camp hearth.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

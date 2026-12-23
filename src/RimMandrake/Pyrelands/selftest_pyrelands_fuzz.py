@@ -2,7 +2,7 @@
 """Approach B fuzz of the Pyrelands kernels (Pyrelands/Source/Kernel/*.cs), no game.
 
 Seeded fuzz over the production kernels with explicit invariants: the burn-line map component and fire-front clock with the Tribes'
-FireRaid (arson debt) and FlameHarvest (minimum fires) incidents on top (burn), the furnace-beast thermal charge, world-herd cycle,
+FlameHarvest (minimum fires) incident on top (burn), the furnace-beast thermal charge, world-herd cycle,
 nearest-tile search and bed-ignition clock (furnace), the biome score, ash fall and fire-ecology gates and ash-on-sand rates (eco), the tuning-file relationships (units), and ash on vanilla sand in play terms (ashscenario: ash fall adds depth, black rain removes it, a desert's sand stays vanilla's). The tuning numbers are read from
 Pyrelands/Source/PyrelandsTuning.cs itself, so the fuzz cannot drift from what ships. The project is built through
 winbuild.stage_build (dotnet.exe is Windows-native), then run.

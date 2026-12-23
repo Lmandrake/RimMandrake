@@ -83,9 +83,8 @@ python.exe src/RimMandrake/Pyrelands/human_review.py --build --load NS_Pyrelands
 | weather | Ash drift | WeatherDefs/AshFall.xml | G |  |
 | weather | Cinderfall (distinct from ash fall) | WeatherDefs/Cinderfall.xml | G |  |
 | weather | Black rain (visibly dark) | WeatherDefs/BlackRain.xml | G |  |
-| weather | Dry thunderstorm in the table; no ordinary rain | BiomeDefs/Pyrelands.xml | G |  |
+| weather | No dry thunderstorm and no ordinary rain in the table | BiomeDefs/Pyrelands.xml | G |  |
 | event | Flame-harvest visit (RUT_FlameHarvest) | PyrelandsMechanics | E |  |
-| event | Fire raid / arson justice (RUT_FireRaid) | PyrelandsMechanics | E |  |
 | event | The Tribes light the burn: fire rite (LordJob_RUT_FireRite) | PyrelandsMechanics | E |  |
 | world | Biome generates on new worlds; world-map drawing | Textures/World/Biomes/RM_Pyrelands.png | W |  |
 | world | Cross-biome mechanics (off by default) | RM_PyrelandsMod.cs | S | off by default; turning it on changes other biomes, outside this map |

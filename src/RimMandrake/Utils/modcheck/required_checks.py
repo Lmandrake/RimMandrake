@@ -128,6 +128,12 @@ def _mod_dirs():
     return out
 
 
+def _error_text(e):
+    """The error as every clone would record it: a path under ROOT is written repo-relative, else each clone's
+    rebuild rewrites the row and two landings conflict on it."""
+    return "%s: %s" % (type(e).__name__, str(e).replace(ROOT + os.sep, "")[:200])
+
+
 def _add_checkout(row, script_rel):
     """Join the checkout's row ids onto the manifest row. A script_check whose component name IS a checkout row id
     (validation.py's mirror chains: FlowWorks core_live_rows, GSS live_battery / proof_all_only_rows) is marked
@@ -137,7 +143,7 @@ def _add_checkout(row, script_rel):
     try:
         rids = checkout_rows(script_rel)
     except Exception as e:  # noqa: BLE001 - recorded, never hidden
-        row["checkout"]["error"] = "%s: %s" % (type(e).__name__, str(e)[:200])
+        row["checkout"]["error"] = _error_text(e)
         return
     row["checkout"]["rows"] = len(rids)
     want = set(rids)
@@ -186,7 +192,7 @@ def build():
                         for s in shows:
                             claimed.setdefault(s, []).append(cid)
                 except Exception as e:  # recorded, never hidden
-                    row["load_error"] = "%s: %s" % (type(e).__name__, str(e)[:200])
+                    row["load_error"] = _error_text(e)
         if mod in walks:
             ns = northstar.parse(walks[mod])
             row["walk"] = _rel(walks[mod])

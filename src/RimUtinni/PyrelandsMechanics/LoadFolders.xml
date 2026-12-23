@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two casts, picked by what is loaded (owner, 2026-12-19): with the Star Wars Races mod the Tribes are masked Tusken
+     Raiders (CastTusken: their defs, reskin patch, art, voice and words); without it they are impid fire-callers
+     (CastImpid), and nothing of the Tusken cast is loaded at all. Everything else is shared. -->
+<loadFolders>
+  <v1.6>
+    <li>/</li>
+    <li IfModActive="mandrake.rsw.starwarsraces">CastTusken</li>
+    <li IfModNotActive="mandrake.rsw.starwarsraces">CastImpid</li>
+  </v1.6>
+  <v1.7>
+    <li>/</li>
+    <li IfModActive="mandrake.rsw.starwarsraces">CastTusken</li>
+    <li IfModNotActive="mandrake.rsw.starwarsraces">CastImpid</li>
+  </v1.7>
+</loadFolders>

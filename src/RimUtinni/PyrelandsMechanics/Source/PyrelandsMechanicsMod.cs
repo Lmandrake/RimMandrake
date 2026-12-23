@@ -6,29 +6,19 @@ using Verse;
 namespace RimMandrake.Utinni.PyrelandsMechanics
 {
     /// <summary>
-    /// MOD_OPTIONS_RETROFIT_1 — Mod Settings for the campaign-specific remainder
-    /// of the Pyrelands igniter kit, after PYRELANDS_RM_MOD_BUILD_1 §6 absorbed
-    /// the franchise-free two-thirds (the burn-line, the fire clock, the
-    /// fire-hawk and the furnace-beast's thermal circuit) into
-    /// mandrake.rm.pyrelands's own RM_PyrelandsSettings.
-    ///
-    /// What is left here names the Deep Desert Tribes — a campaign faction —
-    /// and cannot move to the franchise-free tier: arson-justice, the flame
-    /// harvest, and the fire rite.
+    /// Mod Settings for the Deep Desert Tribes: one plain switch per feature (the rite, the visit, the fruit defence,
+    /// their hostility off the sacred ground), default on, and the numbers that shape a party.
     /// </summary>
     public class PyrelandsMechanicsSettings : ModSettings
     {
-        // ---- Master switches, one per mechanism -----------------------------
-        public static bool arsonJusticeEnabled = true;
-        public static bool flameHarvestEnabled = true;
-
-        // DEEP_TRIBES_FIRE_RITE_1. Off means the fire clock lights every front
-        // itself, exactly as it did before this mechanism existed — which is what
-        // "all-off degrades gracefully" means here.
         public static bool fireRiteEnabled = true;
+        public static bool flameHarvestEnabled = true;
+        public static bool fruitDefenceEnabled = true;
+        public static bool tribesHostileEnabled = true;
+        public static bool burnCairnEnabled = true;
+        public static bool sacredFireEnabled = true;
+        public static bool harvestCampEnabled = true;
 
-        // ---- Tunables ---------------------------------------------------------
-        public static float arsonDebtRaidThreshold = RimMandrake.Pyrelands.PyrelandsTuning.ArsonDebtRaidThreshold;
         public static int flameHarvestMinFires = RimMandrake.Pyrelands.PyrelandsTuning.FlameHarvestMinFires;
         public static float fireRiteFraction = RimMandrake.Pyrelands.PyrelandsTuning.FireRiteFraction;
         public static int fireRiteGroupMin = RimMandrake.Pyrelands.PyrelandsTuning.FireRiteGroupMin;
@@ -39,18 +29,29 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
         public override void ExposeData()
         {
             base.ExposeData();
-            Scribe_Values.Look(ref arsonJusticeEnabled, "arsonJusticeEnabled", true);
-            Scribe_Values.Look(ref flameHarvestEnabled, "flameHarvestEnabled", true);
             Scribe_Values.Look(ref fireRiteEnabled, "fireRiteEnabled", true);
-
+            Scribe_Values.Look(ref flameHarvestEnabled, "flameHarvestEnabled", true);
+            Scribe_Values.Look(ref fruitDefenceEnabled, "fruitDefenceEnabled", true);
+            Scribe_Values.Look(ref tribesHostileEnabled, "tribesHostileEnabled", true);
+            Scribe_Values.Look(ref burnCairnEnabled, "burnCairnEnabled", true);
+            Scribe_Values.Look(ref sacredFireEnabled, "sacredFireEnabled", true);
+            Scribe_Values.Look(ref harvestCampEnabled, "harvestCampEnabled", true);
+            Scribe_Values.Look(ref flameHarvestMinFires, "flameHarvestMinFires", RimMandrake.Pyrelands.PyrelandsTuning.FlameHarvestMinFires);
             Scribe_Values.Look(ref fireRiteFraction, "fireRiteFraction", RimMandrake.Pyrelands.PyrelandsTuning.FireRiteFraction);
             Scribe_Values.Look(ref fireRiteGroupMin, "fireRiteGroupMin", RimMandrake.Pyrelands.PyrelandsTuning.FireRiteGroupMin);
             Scribe_Values.Look(ref fireRiteGroupMax, "fireRiteGroupMax", RimMandrake.Pyrelands.PyrelandsTuning.FireRiteGroupMax);
             Scribe_Values.Look(ref fireRiteHarvestHours, "fireRiteHarvestHours", RimMandrake.Pyrelands.PyrelandsTuning.FireRiteHarvestHours);
             Scribe_Values.Look(ref fireRiteCarryPerPawn, "fireRiteCarryPerPawn", RimMandrake.Pyrelands.PyrelandsTuning.FireRiteCarryPerPawn);
-
-            Scribe_Values.Look(ref arsonDebtRaidThreshold, "arsonDebtRaidThreshold", RimMandrake.Pyrelands.PyrelandsTuning.ArsonDebtRaidThreshold);
-            Scribe_Values.Look(ref flameHarvestMinFires, "flameHarvestMinFires", RimMandrake.Pyrelands.PyrelandsTuning.FlameHarvestMinFires);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                flameHarvestMinFires = Mathf.Clamp(flameHarvestMinFires, 1, 50);
+                // A hand-edited NaN passes Mathf.Clamp untouched: it takes the shipped value instead.
+                fireRiteFraction = float.IsNaN(fireRiteFraction) ? RimMandrake.Pyrelands.PyrelandsTuning.FireRiteFraction : Mathf.Clamp01(fireRiteFraction);
+                fireRiteGroupMin = Mathf.Clamp(fireRiteGroupMin, 1, 12);
+                fireRiteGroupMax = Mathf.Clamp(fireRiteGroupMax, fireRiteGroupMin, 12);
+                fireRiteHarvestHours = float.IsNaN(fireRiteHarvestHours) ? RimMandrake.Pyrelands.PyrelandsTuning.FireRiteHarvestHours : Mathf.Clamp(fireRiteHarvestHours, 1f, 24f);
+                fireRiteCarryPerPawn = Mathf.Clamp(fireRiteCarryPerPawn, 0, 100);
+            }
         }
 
         // MOD_OPTIONS_RETROFIT_1: shipped value of every public static bool/float/int setting, read from the field initialisers.
@@ -117,38 +118,55 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
             list.Begin(settingsView);
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
 
-            if (Group(list, "The Tribes answer the burn", RimMandrake.Shared.SettingScope.NextPulse, new[] { "arsonJusticeEnabled", "arsonDebtRaidThreshold", "flameHarvestEnabled", "flameHarvestMinFires" }))
+            if (Group(list, "The fire rite", RimMandrake.Shared.SettingScope.NextPulse, new[] { "fireRiteEnabled", "fireRiteFraction", "fireRiteGroupMin", "fireRiteGroupMax", "fireRiteHarvestHours" }))
             {
-                list.CheckboxLabeled("Arson-justice raids", ref arsonJusticeEnabled,
-                    "Off: the Tribes never raid over an unplanned burn, however much arson debt the colony racks up. Read when the storyteller rolls the raid.");
-                list.Label((TaggedString)("Arson debt before a raid: " + arsonDebtRaidThreshold.ToString("0")), -1f, "Read when the raid is rolled.");
-                arsonDebtRaidThreshold = list.Slider(arsonDebtRaidThreshold, 100f, RimMandrake.Pyrelands.PyrelandsTuning.ArsonDebtCap);
-                list.CheckboxLabeled("Flame-harvest visits", ref flameHarvestEnabled,
-                    "Off: the Tribes never send a peaceful party to walk a live burn-line. Read when the storyteller rolls the visit.");
-                list.Label((TaggedString)("Minimum standing fires to draw a visit: " + flameHarvestMinFires.ToString()), -1f, "Read when the visit is rolled.");
-                flameHarvestMinFires = Mathf.RoundToInt(list.Slider(flameHarvestMinFires, 1f, 50f));
-                list.GapLine();
-            }
-
-            if (Group(list, "The Deep Tribes' fire rite", RimMandrake.Shared.SettingScope.NextPulse, new[] { "fireRiteEnabled", "fireRiteFraction", "fireRiteGroupMin", "fireRiteGroupMax", "fireRiteHarvestHours" }))
-            {
-                list.CheckboxLabeled("The Tribes sometimes light the burn themselves", ref fireRiteEnabled,
-                    "On (shipped): some of the fire clock's burns arrive as a rite: a small Deep Tribes party walks onto the map, torches the grass where they stand, works the burn for scorch-fruit and leaves with it. Off: the clock lights every front itself and the Tribes never come for it. Either way the burn happens on schedule; this only changes whose hand is on it. Read when a front is scheduled.");
-                list.Label((TaggedString)("Rites instead of plain fronts: " + fireRiteFraction.ToStringPercent("0")), -1f, "Read when a front is scheduled.");
+                list.CheckboxLabeled("The fire rite", ref fireRiteEnabled,
+                    "On: some scheduled burns arrive as a rite. A small party of the Tribes walks in, lights the grass where it stands, harvests scorch-fruit behind the front and leaves with it. Off: every scheduled burn lights by itself and no rite party comes.");
+                list.Label((TaggedString)("Share of scheduled burns that come as a rite: " + fireRiteFraction.ToStringPercent("0")), -1f, "Read when a burn is scheduled.");
                 fireRiteFraction = list.Slider(fireRiteFraction, 0f, 1f);
-                list.Label((TaggedString)("Party size, smallest: " + fireRiteGroupMin.ToString()), -1f, "Read when the party is formed. If it is above the largest, the largest is raised to it.");
+                list.Label((TaggedString)("Party size, smallest: " + fireRiteGroupMin.ToString()), -1f, "Read when a party is formed. Also used for the visit.");
                 fireRiteGroupMin = Mathf.RoundToInt(list.Slider(fireRiteGroupMin, 1f, 12f));
-                list.Label((TaggedString)("Party size, largest: " + fireRiteGroupMax.ToString()), -1f, "Read when the party is formed.");
-                fireRiteGroupMax = Mathf.RoundToInt(list.Slider(fireRiteGroupMax, 1f, 12f));
-                list.Label((TaggedString)("In-game hours they work the burn: " + fireRiteHarvestHours.ToString("0.0")), -1f, "Read when the party arrives.");
+                if (fireRiteGroupMax < fireRiteGroupMin) fireRiteGroupMax = fireRiteGroupMin;
+                list.Label((TaggedString)("Party size, largest: " + fireRiteGroupMax.ToString()), -1f, "Read when a party is formed. Also used for the visit.");
+                fireRiteGroupMax = Mathf.RoundToInt(list.Slider(fireRiteGroupMax, fireRiteGroupMin, 12f));
+                list.Label((TaggedString)("Hours a party harvests before it leaves: " + fireRiteHarvestHours.ToString("0.0")), -1f, "Read when a party arrives. Also used for the visit.");
                 fireRiteHarvestHours = list.Slider(fireRiteHarvestHours, 1f, 24f);
                 list.GapLine();
             }
 
-            if (Group(list, "What the rite carries off", RimMandrake.Shared.SettingScope.Now, new[] { "fireRiteCarryPerPawn" }))
+            if (Group(list, "The visit to a big fire", RimMandrake.Shared.SettingScope.NextPulse, new[] { "flameHarvestEnabled", "flameHarvestMinFires" }))
             {
-                list.Label((TaggedString)("Scorch fruit each harvester carries off: " + fireRiteCarryPerPawn.ToString() + " (" + (fireRiteCarryPerPawn * fireRiteGroupMin) + "-" + (fireRiteCarryPerPawn * fireRiteGroupMax) + " a rite)"), -1f, "The number that is the experience: the party competes with you for scorch-fruit. 0 is lawful: they still come, still light it, and take nothing. Read by the harvest job every time it runs.");
+                list.CheckboxLabeled("The visit to a big fire", ref flameHarvestEnabled,
+                    "On: when a lot of fire is already standing, a party of the Tribes may walk in, pick scorch-fruit in the burned ground and carry it off. Off: no such party comes.");
+                list.Label((TaggedString)("Standing fires needed to draw a visit: " + flameHarvestMinFires.ToString()), -1f, "Read when the visit is rolled.");
+                flameHarvestMinFires = Mathf.RoundToInt(list.Slider(flameHarvestMinFires, 1f, 50f));
+                list.GapLine();
+            }
+
+            if (Group(list, "The fruit defence", RimMandrake.Shared.SettingScope.Now, new[] { "fruitDefenceEnabled", "fireRiteCarryPerPawn" }))
+            {
+                list.CheckboxLabeled("The fruit defence", ref fruitDefenceEnabled,
+                    "On: a colonist who picks scorch-fruit in the burn a party is harvesting is warned, then attacked until it leaves. Off: a party lets anyone pick beside it.");
+                list.Label((TaggedString)("Scorch-fruit each harvester carries off: " + fireRiteCarryPerPawn.ToString()), -1f, "0: they come, light the fire and take nothing.");
                 fireRiteCarryPerPawn = Mathf.RoundToInt(list.Slider(fireRiteCarryPerPawn, 0f, 100f));
+                list.GapLine();
+            }
+
+            if (Group(list, "What the Tribes leave and carry", RimMandrake.Shared.SettingScope.NextPulse, new[] { "burnCairnEnabled", "sacredFireEnabled", "harvestCampEnabled" }))
+            {
+                list.CheckboxLabeled("Burn cairns", ref burnCairnEnabled,
+                    "On: a rite party raises a cairn of stones where it lights the grass, and adds a stone when it lights there again. Select a cairn to read how many burns it counts and when the next burn is owed. Throwing a cairn down angers the Tribes. Off: no cairn is raised, and cairns already standing are plain stones.");
+                list.CheckboxLabeled("The sacred fire carried home", ref sacredFireEnabled,
+                    "On: one of each party carries a burning brand lit from the burn, and takes it home. If the bearer is killed or struck down, the brand falls and lights the ground. Off: nobody carries fire.");
+                list.CheckboxLabeled("Harvest camps", ref harvestCampEnabled,
+                    "On: once the fire has moved off, the bearer of the sacred fire kindles a hearth in the black and the party pitches two hide windbreaks beside it; harvesters who can carry no more wait there. When they go they strike the camp and leave a cold hearth that lasts a few days. Needs the sacred fire. Off: no camp; a camp standing is struck at once.");
+                list.GapLine();
+            }
+
+            if (Group(list, "The Tribes off the sacred ground", RimMandrake.Shared.SettingScope.Now, new[] { "tribesHostileEnabled" }))
+            {
+                list.CheckboxLabeled("The Tribes are hostile", ref tribesHostileEnabled,
+                    "On: the Deep Desert Tribes are your enemy everywhere; only a party under the sacred truce walks in peace. Off: this mod leaves your relations with them alone.");
                 list.GapLine();
             }
 
@@ -171,12 +189,12 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
             // rite a chance to intercept a scheduled front. Left null (never
             // set) on a franchise-free world where this mod is not loaded at
             // all — that is the "all-off degrades to the plain front" case.
-            RimMandrake.Pyrelands.PyrelandsFireRiteHook.TrySend = PyrelandsFireRite.TrySend;
+            RimMandrake.Pyrelands.PyrelandsFireRiteHook.TrySend = TribesParty.TrySendRite;
         }
 
         public override string SettingsCategory()
         {
-            return "Pyrelands Mechanics";
+            return "The Deep Desert Tribes";
         }
 
         public override void DoSettingsWindowContents(Rect inRect)

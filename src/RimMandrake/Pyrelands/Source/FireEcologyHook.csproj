@@ -23,7 +23,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>FireEcologyHook</AssemblyName>
     <RootNamespace>FireEcologyHook</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.5</Version>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -76,7 +76,7 @@
     <Compile Include="WildPlantAllowlist.cs" />
     <!-- PYRELANDS_RM_MOD_BUILD_1 §6 — absorbed from
          mandrake.rut.pyrelandsmechanics; the campaign-specific remainder
-         (fire rite, Tribes factions, arson-justice, flame harvest) stays
+         (fire rite, Tribes factions, flame harvest) stays
          there. -->
     <Compile Include="PyrelandsTuning.cs" />
     <Compile Include="PyrelandsMechanicsDefOf.cs" />

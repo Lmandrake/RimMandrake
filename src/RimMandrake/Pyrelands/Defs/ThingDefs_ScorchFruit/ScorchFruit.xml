@@ -75,6 +75,9 @@
       <!-- Off: the vanilla span (0.05 x 8 days) would kill the pod in half a day, before its 1.1-day rot. -->
       <lifespanDaysPerGrowDays>0</lifespanDaysPerGrowDays>
       <harvestYield>5</harvestYield>
+      <!-- The fire has already opened the pod: lifting the fruit out cannot be botched (review 020, F4: unskilled
+           harvesters wasted four pods in ten and a party seldom filled). -->
+      <harvestFailable>false</harvestFailable>
       <harvestTag>Standard</harvestTag>
       <harvestedThingDef>RM_FE_ScorchFruitYield</harvestedThingDef>
       <wildOrder>2</wildOrder>

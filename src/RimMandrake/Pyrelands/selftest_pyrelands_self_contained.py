@@ -32,7 +32,7 @@ SRC = os.path.join(REPO, "src")
 SCANNER_ABOUT = os.path.join(SRC, "RimMandrake", "AcousticScanner", "About", "About.xml")
 PORT_MAP = os.path.join(REPO, "design", "RimMandrake", "retired_mutators_port_map.json")
 PAYLOAD = os.path.join("Patches", "RM_AcousticPayload_Pyrelands.xml")
-PORTS = os.path.join("Defs", "RetiredMutatorPorts", "RM_RetiredMutatorPorts_Pyrelands.xml")
+PORTS = os.path.join("WithBiomes", "Defs", "RetiredMutatorPorts", "RM_RetiredMutatorPorts_Pyrelands.xml")
 CAMPAIGN = re.compile(r"\b(RSW_\w+|RUT_\w+|Ashkarr\w*|Jawas?|Utinni|Tatooine|Star Wars|Jedi|Sith|Hutts?|sandcrawlers?|"
                       r"Mos Eisley|Tusken)\b", re.I)
 TEXT_TAGS = {"label", "labelShort", "description", "descriptionHyperlinks", "jobString", "reportString", "letterLabel",
@@ -100,7 +100,7 @@ def mutator_errors(mod):
 
 def text_errors(mod):
     errs = []
-    for sub in ("Defs", "Patches", "Languages"):
+    for sub in ("Defs", "Patches", "Languages", "Standalone", "WithBiomes"):
         for root, _, files in os.walk(os.path.join(mod, sub)):
             for f in [f for f in files if f.endswith(".xml")]:
                 p = os.path.join(root, f)
@@ -180,7 +180,7 @@ def main():
         for name, rel, old, new in MUTANTS:
             mod = os.path.join(tmp, "m")
             shutil.rmtree(mod, ignore_errors=True)
-            for sub in ("Patches", "Defs", "Languages", "Source"):
+            for sub in ("Patches", "Defs", "Languages", "Source", "Standalone", "WithBiomes"):
                 shutil.copytree(os.path.join(HERE, sub), os.path.join(mod, sub))
             _sub(os.path.join(mod, rel), old, new)
             got = run(mod, declared - ({"RM_GeothermalHotspotz"} if "mutator" in name else set()))
@@ -189,7 +189,7 @@ def main():
             else:
                 print("FAIL mutant not caught: %s" % name)
         clean = os.path.join(tmp, "clean")
-        for sub in ("Patches", "Defs", "Languages", "Source"):
+        for sub in ("Patches", "Defs", "Languages", "Source", "Standalone", "WithBiomes"):
             shutil.copytree(os.path.join(HERE, sub), os.path.join(clean, sub))
         clean_errs = run(clean, declared)
     finally:

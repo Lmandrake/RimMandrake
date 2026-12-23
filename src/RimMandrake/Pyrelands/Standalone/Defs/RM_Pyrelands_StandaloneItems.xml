@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loaded only when RimMandrake: Baroque Biomes (mandrake.rm.biomes) is NOT active (LoadFolders.xml). Inside Baroque
+     Biomes glass sand comes from Stillsand; a stand-alone Pyrelands needs its own copy, or "Shovel sand" yields nothing.
+     The insects' tough chitin comes from Creature Behaviors in both cases. -->
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RM_GlassSand</defName>
+    <label>glass sand</label>
+    <description>Pale, clean drift sand shovelled off a dune field. The grains are almost pure silica, worn round by the wind, with very little clay or iron in them. It melts into plain glass.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/RM_GlassSand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>0.3</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <techLevel>Neolithic</techLevel>
+  </ThingDef>
+
+</Defs>

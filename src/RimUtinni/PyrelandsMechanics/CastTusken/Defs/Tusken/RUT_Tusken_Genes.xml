@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The Tusken look is part of the body (owner, 2026-12-18: "Redraw face to simply LOOK like that, just like the Jawa.
+       Do not allow the players to unmask the Tusken Raiders at all"). The head texture IS the mask; the wraps are drawn
+       on the body by the same gene; hair and beard genes are bald-only. Nothing is apparel, so nothing can be stripped.
+       Art: the Sand People mask and wraps from guy762's KotOR Core, as carried in the owner's Armoury mod. -->
+
+  <HeadTypeDef>
+    <defName>RUT_TuskenMaskHead</defName>
+    <graphicPath>RUT/Tusken/Head/SandHead</graphicPath>
+    <gender>None</gender>
+    <randomChosen>false</randomChosen>
+    <requiredGenes>
+      <li>RUT_Tusken_Masked</li>
+    </requiredGenes>
+  </HeadTypeDef>
+
+  <GeneDef>
+    <defName>RUT_Tusken_Masked</defName>
+    <label>sand-wrapped</label>
+    <description>Carriers are wrapped and masked from birth to death. The wraps and the mask are never taken off before an outsider, and they turn a blade and the desert sun alike.</description>
+    <iconPath>RUT/Tusken/UI/TuskenIcon</iconPath>
+    <displayCategory>Cosmetic</displayCategory>
+    <biostatCpx>0</biostatCpx>
+    <forcedHeadTypes>
+      <li>RUT_TuskenMaskHead</li>
+    </forcedHeadTypes>
+    <skinColorOverride>(176,150,112)</skinColorOverride>
+    <tattoosVisible>false</tattoosVisible>
+    <statOffsets>
+      <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.40</ArmorRating_Heat>
+      <ToxicEnvironmentResistance>0.8</ToxicEnvironmentResistance>
+    </statOffsets>
+    <!-- The mask is a filter and its eye tubes are sealed: smoke neither chokes nor blinds them (Ignition reads this). -->
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_SmokeProtectionExtension" MayRequire="mandrake.rm.ignition">
+        <breathProtection>1</breathProtection>
+        <eyeProtection>1</eyeProtection>
+      </li>
+    </modExtensions>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Tusken wraps</debugLabel>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>5</baseLayer>
+        <colorType>Custom</colorType>
+        <color>(168,142,104)</color>
+        <shaderTypeDef>Cutout</shaderTypeDef>
+        <rotDrawMode>Fresh, Rotting, Dessicated</rotDrawMode>
+        <bodyTypeGraphicPaths>
+          <Male>RUT/Tusken/Wraps/Wraps_Male</Male>
+          <Female>RUT/Tusken/Wraps/Wraps_Female</Female>
+          <Thin>RUT/Tusken/Wraps/Wraps_Thin</Thin>
+          <Fat>RUT/Tusken/Wraps/Wraps_Fat</Fat>
+          <Hulk>RUT/Tusken/Wraps/Wraps_Hulk</Hulk>
+        </bodyTypeGraphicPaths>
+      </li>
+      <!-- Never unmasked, even as bones: vanilla swaps a desiccated head for a bare skull, so the mask is drawn over it. -->
+      <li>
+        <debugLabel>Tusken mask over bone</debugLabel>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>RUT/Tusken/Head/SandHead</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>55</baseLayer>
+        <colorType>Custom</colorType>
+        <color>(150,138,116)</color>
+        <shaderTypeDef>Cutout</shaderTypeDef>
+        <rotDrawMode>Dessicated</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </GeneDef>
+
+  <!-- The Pyrelands are their sacred ground: they walk a burn without catching fire. -->
+  <GeneDef>
+    <defName>RUT_Tusken_AshWalker</defName>
+    <label>ash-walker</label>
+    <description>Carriers walk the black behind a grass fire. Their wraps do not catch, flame does not burn them, and heat that would fell an outsider only slows them.</description>
+    <iconPath>RUT/Tusken/UI/TuskenIcon</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <biostatCpx>0</biostatCpx>
+    <damageFactors>
+      <Flame>0</Flame>
+      <Burn>0</Burn>
+    </damageFactors>
+    <statFactors>
+      <Flammability>0</Flammability>
+    </statFactors>
+    <statOffsets>
+      <ComfyTemperatureMax>45</ComfyTemperatureMax>
+    </statOffsets>
+  </GeneDef>
+
+  <SoundDef>
+    <defName>RUT_Tusken_Call</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>RUT/Tusken/Call</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>20</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>RUT_Tusken_Death</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>RUT/Tusken/Death</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>20</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>RUT_Tusken_Wounded</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>RUT/Tusken/Wounded</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>20</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <sustainLoop>False</sustainLoop>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <GeneDef ParentName="GeneVoiceBase">
+    <defName>RUT_Tusken_Voice</defName>
+    <label>Tusken voice</label>
+    <description>Carriers speak in a braying, inhaled roar that carries across a canyon.</description>
+    <iconPath>RUT/Tusken/UI/TuskenIcon</iconPath>
+    <displayOrderInCategory>126</displayOrderInCategory>
+    <randomChosen>false</randomChosen>
+    <soundCall>RUT_Tusken_Call</soundCall>
+    <soundDeath>RUT_Tusken_Death</soundDeath>
+    <soundWounded>RUT_Tusken_Wounded</soundWounded>
+  </GeneDef>
+
+  <XenotypeDef>
+    <defName>RUT_Tusken</defName>
+    <label>Tusken</label>
+    <description>The Sand People of the deep desert. No outsider has seen one without its wraps and mask. They swear off high technology and the mastery of water, raid on the roads and the sands, and keep a sacred truce on the burning ground of the Pyrelands.</description>
+    <descriptionShort>The masked Sand People of the deep desert.</descriptionShort>
+    <iconPath>RUT/Tusken/UI/TuskenIcon</iconPath>
+    <inheritable>true</inheritable>
+    <canGenerateAsCombatant>true</canGenerateAsCombatant>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>RUT_Tusken_Masked</li>
+      <li>RUT_Tusken_AshWalker</li>
+      <li>RUT_Tusken_Voice</li>
+      <li>Hair_BaldOnly</li>
+      <li>Beard_NoBeardOnly</li>
+    </genes>
+  </XenotypeDef>
+</Defs>

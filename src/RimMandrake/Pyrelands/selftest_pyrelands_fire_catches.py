@@ -256,8 +256,8 @@ check("CARRY_REACH is RM_BurnKernel.WindCarryReach", W.CARRY_REACH == FP.kconst(
 _edge = open(os.path.join(HERE, "..", "Ignition", "Source", "Kernel", "RM_FireEdgeKernel.cs"), encoding="utf-8").read()
 _tt = _edge[_edge.index("public static double TravelTicks("):]
 _tt = _tt[:_tt.index("public static int LifetimeTicks(")]
-for frag in ("dryness * (0.065 + 0.13 * dryness * dryness)", "wind.Strength * (0.025 + 0.16 * Math.Max(0.0, -dot))",
-             "0.048 * Math.Pow(wind.Strength, 1.67) * dryness * dryness * (posDot * posDot * posDot)",
+for frag in ("dryness * (0.065 + 0.13 * dryness * dryness)", "strength * (0.025 + 0.16 * Math.Max(0.0, -dot))",
+             "Math.Pow(wind.Strength, 1.67), dryness", "0.048 * powStrength * dryness * dryness * (posDot * posDot * posDot)",
              "Math.Min(6.0, (slow + fast) * pace * flammability)"):
     check("TravelTicks' port matches the C#: %s" % frag, frag in _tt, frag)
 

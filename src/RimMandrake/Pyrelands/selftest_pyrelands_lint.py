@@ -18,7 +18,6 @@ B = "Defs/BiomeDefs/Pyrelands.xml"
 U = "Source/PyrelandsTuning.cs"
 PLANTS = [
     ("malformed rainfall range", B, "<rainfall>550~1000</rainfall>", "<rainfall>550~</rainfall>", "pyrelands-biome"),
-    ("raid threshold above the arson-debt cap", U, "ArsonDebtRaidThreshold = 400f", "ArsonDebtRaidThreshold = 4000f", "pyrelands-tuning"),
     ("fire-front days reversed", U, "FireFrontMinDays = 2f", "FireFrontMinDays = 9f", "pyrelands-tuning"),
     ("charge hysteresis crossed", U, "FurnaceChargeSeekBelow = 0.75f", "FurnaceChargeSeekBelow = 0.99f", "pyrelands-tuning"),
     ("no dead band between bleed and charge", U, "FurnaceBleedAmbientC = 5f", "FurnaceBleedAmbientC = 50f", "pyrelands-tuning"),

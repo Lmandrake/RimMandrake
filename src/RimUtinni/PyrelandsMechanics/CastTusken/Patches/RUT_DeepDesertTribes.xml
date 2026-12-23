@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Deep Desert Tribes are vanilla's TribeCivil, reskinned (FACTION_SPEC section 4; the campaign's own patch does the
+     same and more when it is loaded, and this file loads after it). Here: their name and words, hostile by nature, and
+     every group made of this mod's Tusken kinds, so no member is ever generated unmasked or in borrowed clothes.
+     Each node is replaced when it exists and added when it does not (TribeCivil inherits most of them from TribeBase). -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/label</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/label</xpath>
+      <value>
+        <label>Deep Desert Tribes</label>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <label>Deep Desert Tribes</label>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/description</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/description</xpath>
+      <value>
+        <description>The Sand People of the deep desert. To them water is sacred and those who master it are thieves; they swear off high technology, raid the roads and the sands, arrive fast, hit hard and are gone.\n\nOnly on the burning ground of the Pyrelands, which is holy to them, do they walk in peace: there they come to light the grass, reap the scorch-fruit behind the fire and go home.</description>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <description>The Sand People of the deep desert. To them water is sacred and those who master it are thieves; they swear off high technology, raid the roads and the sands, arrive fast, hit hard and are gone.\n\nOnly on the burning ground of the Pyrelands, which is holy to them, do they walk in peace: there they come to light the grass, reap the scorch-fruit behind the fire and go home.</description>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnSingular</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnSingular</xpath>
+      <value>
+        <pawnSingular>Tusken raider</pawnSingular>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <pawnSingular>Tusken raider</pawnSingular>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnsPlural</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnsPlural</xpath>
+      <value>
+        <pawnsPlural>Tusken raiders</pawnsPlural>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <pawnsPlural>Tusken raiders</pawnsPlural>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/leaderTitle</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/leaderTitle</xpath>
+      <value>
+        <leaderTitle>war chief</leaderTitle>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <leaderTitle>war chief</leaderTitle>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/naturalEnemy</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/naturalEnemy</xpath>
+      <value>
+        <naturalEnemy>true</naturalEnemy>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <naturalEnemy>true</naturalEnemy>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/basicMemberKind</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/basicMemberKind</xpath>
+      <value>
+        <basicMemberKind>RUT_TuskenRaider</basicMemberKind>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <basicMemberKind>RUT_TuskenRaider</basicMemberKind>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/fixedLeaderKinds</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/fixedLeaderKinds</xpath>
+      <value>
+        <fixedLeaderKinds>
+          <li>RUT_TuskenWarChief</li>
+        </fixedLeaderKinds>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <fixedLeaderKinds>
+          <li>RUT_TuskenWarChief</li>
+        </fixedLeaderKinds>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/xenotypeSet</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/xenotypeSet</xpath>
+      <value>
+        <xenotypeSet Inherit="False">
+          <xenotypeChances>
+            <RUT_Tusken>1</RUT_Tusken>
+          </xenotypeChances>
+        </xenotypeSet>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <xenotypeSet Inherit="False">
+          <xenotypeChances>
+            <RUT_Tusken>1</RUT_Tusken>
+          </xenotypeChances>
+        </xenotypeSet>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnGroupMakers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]/pawnGroupMakers</xpath>
+      <value>
+        <pawnGroupMakers Inherit="False">
+        <li>
+          <kindDef>Combat</kindDef>
+          <commonality>100</commonality>
+          <options>
+            <RUT_TuskenRaider>10</RUT_TuskenRaider>
+            <RUT_TuskenMarksman>6</RUT_TuskenMarksman>
+            <RUT_TuskenScavenger>0.5</RUT_TuskenScavenger>
+            <RUT_TuskenWarChief>1</RUT_TuskenWarChief>
+          </options>
+        </li>
+        <li>
+          <kindDef>Combat</kindDef>
+          <commonality>40</commonality>
+          <disallowedStrategies>
+            <li>Siege</li>
+          </disallowedStrategies>
+          <options>
+            <RUT_TuskenRaider>10</RUT_TuskenRaider>
+            <RUT_TuskenWarChief>1</RUT_TuskenWarChief>
+          </options>
+        </li>
+        <li>
+          <kindDef>Combat</kindDef>
+          <commonality>30</commonality>
+          <options>
+            <RUT_TuskenMarksman>10</RUT_TuskenMarksman>
+            <RUT_TuskenScavenger>0.5</RUT_TuskenScavenger>
+          </options>
+        </li>
+        <li>
+          <kindDef>Peaceful</kindDef>
+          <commonality>100</commonality>
+          <options>
+            <RUT_TuskenHarvester>10</RUT_TuskenHarvester>
+            <RUT_TuskenRaider>5</RUT_TuskenRaider>
+            <RUT_TuskenMarksman>3</RUT_TuskenMarksman>
+          </options>
+        </li>
+        <li>
+          <kindDef>Trader</kindDef>
+          <traders>
+            <RUT_TuskenTrader>1</RUT_TuskenTrader>
+          </traders>
+          <carriers>
+            <Dromedary>6</Dromedary>
+          </carriers>
+          <guards>
+            <RUT_TuskenRaider>10</RUT_TuskenRaider>
+            <RUT_TuskenMarksman>6</RUT_TuskenMarksman>
+          </guards>
+        </li>
+        <li>
+          <kindDef>Settlement</kindDef>
+          <commonality>100</commonality>
+          <options>
+            <RUT_TuskenRaider>10</RUT_TuskenRaider>
+            <RUT_TuskenMarksman>6</RUT_TuskenMarksman>
+            <RUT_TuskenScavenger>0.5</RUT_TuskenScavenger>
+            <RUT_TuskenWarChief>1</RUT_TuskenWarChief>
+          </options>
+        </li>
+        <li>
+          <kindDef>Settlement_RangedOnly</kindDef>
+          <commonality>100</commonality>
+          <options>
+            <RUT_TuskenMarksman>10</RUT_TuskenMarksman>
+            <RUT_TuskenScavenger>0.5</RUT_TuskenScavenger>
+          </options>
+        </li>
+        </pawnGroupMakers>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="TribeCivil"]</xpath>
+      <value>
+        <pawnGroupMakers Inherit="False">
+        <li>
+          <kindDef>Combat</kindDef>
+          <commonality>100</commonality>
+          <options>
+            <RUT_TuskenRaider>10</RUT_TuskenRaider>
+            <RUT_TuskenMarksman>6</RUT_TuskenMarksman>
+            <RUT_TuskenScavenger>0.5</RUT_TuskenScavenger>
+            <RUT_TuskenWarChief>1</RUT_TuskenWarChief>
+          </options>
+        </li>
+        <li>
+          <kindDef>Combat</kindDef>
+          <commonality>40</commonality>
+          <disallowedStrategies>
+            <li>Siege</li>
+          </disallowedStrategies>
+          <options>
+            <RUT_TuskenRaider>10</RUT_TuskenRaider>
+            <RUT_TuskenWarChief>1</RUT_TuskenWarChief>
+          </options>
+        </li>
+        <li>
+          <kindDef>Combat</kindDef>
+          <commonality>30</commonality>
+          <options>
+            <RUT_TuskenMarksman>10</RUT_TuskenMarksman>
+            <RUT_TuskenScavenger>0.5</RUT_TuskenScavenger>
+          </options>
+        </li>
+        <li>
+          <kindDef>Peaceful</kindDef>
+          <commonality>100</commonality>
+          <options>
+            <RUT_TuskenHarvester>10</RUT_TuskenHarvester>
+            <RUT_TuskenRaider>5</RUT_TuskenRaider>
+            <RUT_TuskenMarksman>3</RUT_TuskenMarksman>
+          </options>
+        </li>
+        <li>
+          <kindDef>Trader</kindDef>
+          <traders>
+            <RUT_TuskenTrader>1</RUT_TuskenTrader>
+          </traders>
+          <carriers>
+            <Dromedary>6</Dromedary>
+          </carriers>
+          <guards>
+            <RUT_TuskenRaider>10</RUT_TuskenRaider>
+            <RUT_TuskenMarksman>6</RUT_TuskenMarksman>
+          </guards>
+        </li>
+        <li>
+          <kindDef>Settlement</kindDef>
+          <commonality>100</commonality>
+          <options>
+            <RUT_TuskenRaider>10</RUT_TuskenRaider>
+            <RUT_TuskenMarksman>6</RUT_TuskenMarksman>
+            <RUT_TuskenScavenger>0.5</RUT_TuskenScavenger>
+            <RUT_TuskenWarChief>1</RUT_TuskenWarChief>
+          </options>
+        </li>
+        <li>
+          <kindDef>Settlement_RangedOnly</kindDef>
+          <commonality>100</commonality>
+          <options>
+            <RUT_TuskenMarksman>10</RUT_TuskenMarksman>
+            <RUT_TuskenScavenger>0.5</RUT_TuskenScavenger>
+          </options>
+        </li>
+        </pawnGroupMakers>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

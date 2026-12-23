@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The burn cairn: raised by a rite party where it lights the grass. Nobody builds it from a menu. Stone: fire passes it.
+       The class picks one of three pictures by the number of burns it counts (Cairn_small / _mid / _tall). -->
+  <ThingDef>
+    <defName>RUT_BurnCairn</defName>
+    <label>burn cairn</label>
+    <description>A cairn of fire-blackened stones raised by the Deep Desert Tribes where they lit the grass. Each stone is one burn, lit in payment of the Sun-Debt: the sun poured its theft into the grass, and the fire gives it back to the land. The Tribes read the stones to know when the next burn is owed, and anyone who looks closely can read them too.\n\nThe cairn is theirs. Throwing it down is an insult they answer.</description>
+    <thingClass>RimMandrake.Utinni.PyrelandsMechanics.Building_RUT_BurnCairn</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>RUT/Cairn/Cairn_small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+      <shadowData>
+        <volume>(0.5, 0.35, 0.4)</volume>
+        <offset>(0,0,-0.15)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>RUT/Cairn/Cairn_mid</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>70</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <blockWind>false</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <tickerType>Never</tickerType>
+    <drawerType>MapMeshOnly</drawerType>
+    <size>(1,1)</size>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <isInert>true</isInert>
+      <expandHomeArea>false</expandHomeArea>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <filthLeaving>Filth_RubbleRock</filthLeaving>
+    <repairEffect>ConstructDirt</repairEffect>
+  </ThingDef>
+</Defs>

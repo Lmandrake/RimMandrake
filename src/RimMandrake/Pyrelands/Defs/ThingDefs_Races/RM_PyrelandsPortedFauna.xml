@@ -634,9 +634,11 @@
       <body>BeetleLikeWithClaw</body>
       <herdAnimal>false</herdAnimal>
       <predator>true</predator>
-      <maxPreyBodySize>1.2</maxPreyBodySize>
+      <!-- Below a human's 1.0: it takes the biome's small, slow animals and never hunts a colonist (review 020, F5:
+           at 1.2 it hunted one within hours of every landing). -->
+      <maxPreyBodySize>0.9</maxPreyBodySize>
       <baseBodySize>2.50</baseBodySize>
-      <baseHungerRate>1.0</baseHungerRate>
+      <baseHungerRate>0.35</baseHungerRate>  <!-- was 1.0, four times a warg: it hunted all day (review 021, N5) -->
       <baseHealthScale>2.0</baseHealthScale>
       <fleshType>Insectoid</fleshType>
       <leatherDef>RM_MediumChitin</leatherDef>  <!-- was AA Leather_Chitin (donor retired 2026-10-18) -->

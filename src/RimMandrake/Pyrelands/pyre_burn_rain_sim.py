@@ -309,8 +309,9 @@ def check_travel_against_cs(cs_text):
     """Compare Python travel ticks with the formula using coefficients from C# TravelTicks."""
     import re
     pats = {"slow_a": r"dryness \* \(([\d.]+) \+ ([\d.]+) \* dryness \* dryness\)",
-            "calm": r"1(?:\.0)? \+ wind\.Strength \* \(([\d.]+) \+ ([\d.]+) \* Math\.Max\(0(?:\.0)?, -dot\)\)",
-            "fast": r"([\d.]+) \* Math\.Pow\(wind\.Strength, ([\d.]+)\)",
+            "calm": r"1(?:\.0)? \+ strength \* \(([\d.]+) \+ ([\d.]+) \* Math\.Max\(0(?:\.0)?, -dot\)\)",
+            "fast": r"([\d.]+) \* powStrength \* dryness",
+            "power": r"Math\.Pow\(wind\.Strength, ([\d.]+)\)",
             "cap": r"Math\.Min\(([\d.]+), \(slow \+ fast\)"}
     got = {}
     m = re.search(pats["slow_a"], cs_text)
@@ -321,7 +322,10 @@ def check_travel_against_cs(cs_text):
         got["calm_a"], got["calm_b"] = m.group(1), m.group(2)
     m = re.search(pats["fast"], cs_text)
     if m:
-        got["fast_a"], got["fast_p"] = m.group(1), m.group(2)
+        got["fast_a"] = m.group(1)
+    m = re.search(pats["power"], cs_text)
+    if m:
+        got["fast_p"] = m.group(1)
     m = re.search(pats["cap"], cs_text)
     if m:
         got["cap"] = m.group(1)
