@@ -55,7 +55,8 @@ What it knows (section 6.1), first match wins:
 The unowned clock (section 6.1) adds the time between two passes while the state is a fault, or RUNNING inside an open
 incident. Only proof ends an incident (STEWARD_FIX_ENDS_ON_GREEN_NOT_RUNNING, T4 of
 design/RimMandrake/dispatcher_risk_response_2026-10-29.md): a stevedesktop job that came back DONE with its canary on,
-finishing after the incident began (testq.lane_proven_after, the filler brake's own predicate). RUNNING is not proof
+finishing after the incident began (testq.lane_proven_after, the filler brake's own predicate); for UNREACHABLE also
+ssh itself answering while the lane is settled and not RUNNING (ssh_answered). RUNNING is not proof
 (R02 there): a resumed lane on a dead game ran INVALID/CANARY again and again while each RUNNING closed the incident. Any
 other non-fault state (the day brake, EXHAUSTED, an intentional pause, a young READY) freezes the unowned clock and
 leaves the incident open. The impact clock (incident impact_s, now minus since) never pauses. Without a proof a
@@ -76,7 +77,8 @@ Escalation (section 6.4), each at most once per incident:
              STEVE_RUNG_KIND, routed by alarm_routes.json steve.* to an Operations incident whose chain climbs to the
              Conductor; it names the drainable item, which stays open, and says "IN PERSON:" when SteveDesktop is
              unreachable. No new item. (An older incident's incident.owner_item is only retired.)
-Recovery (a DONE+canary job after the incident began) records `steve:lane` ok, notes the item and waits on its cause.
+Recovery (a DONE+canary job after the incident began; for UNREACHABLE also ssh_answered: ssh answers and the lane is
+settled, not RUNNING) records `steve:lane` ok, notes the item and waits on its cause.
 
 The LLM wake (the owner's card ruling 2026-10-26 12:27 PDT, "Yes, after 30 min", on STEVE_STEWARD_BUILD_NO_LLM_OWNER):
 once an incident has been raised (T+30) and no claim holds its item, the steward MAY start ONE headless Claude session
@@ -291,6 +293,22 @@ def cause_of(ls):
 # A pick that the filler did not queue, whether it chose it or had no pass to see it in time: one cause, whatever the
 # mod and chains (YVBFTB and HBVIWH were one race; RIMMANDRAKE_JOIN_STEVE_LANE_IDLE_ITEMS_SEVEN_EACH_WAIT_ALONE)
 PICK_CAUSE = "fill would queue a pick but nothing is pending"
+# ssh to Guardian fails: one cause, whatever error each probe gives (one outage of 2026-12-22 gave three keys, two tickets)
+SSH_CAUSE = "ssh to Guardian down"
+
+
+def ssh_answered(inc, ls, began):
+    """-> the ISO time ssh to Guardian answered, when that ends INC; else None. An UNREACHABLE incident claims one thing,
+    and testq's probe reads that thing directly: it is over once a probe since BEGAN was answered and the lane reads a
+    settled state. RUNNING ends nothing: that job's own DONE is the proof. No reading of ssh is no answer. (The reboot
+    of 2026-12-07 took 8 min; its incident slept under the game pause and opened a ticket 38 h later, JUHUEY.)"""
+    if inc.get("state") != "UNREACHABLE" or not ls["settled"] or ls["state"] == "RUNNING":
+        return None
+    ss = T.read_json(path("ssh_state.json")) or {}
+    probe = ss.get("last_probe")
+    if ss.get("down_since") or not isinstance(probe, (int, float)) or probe <= began:
+        return None
+    return iso(probe)
 
 
 def order_held(jobs):
@@ -352,7 +370,7 @@ def _lane_state(now, mods, prev, held):
         return _st("UNREACHABLE", "ssh to Guardian down since %s: %s%s" % (
             ss["down_since"], (ss.get("last_error") or "")[:120],
             "; inside the pause until %s" % iso(held) if held and held > now else ""),
-            held if held and held > now else 0)
+            held if held and held > now else 0, cause=SSH_CAUSE)
     if os.path.exists(path("quarantine.json")):
         qz = T.read_json(path("quarantine.json")) or {}
         return _st("QUARANTINE", "quarantined: %s" % (qz.get("reason") or "quarantine.json exists"), 0, at_once=True)
@@ -1256,7 +1274,7 @@ def _steward_pass(now, mods):
     settle_wake(inc, now)
     dt = max(0.0, now - prev["epoch"]) if prev.get("epoch") else 0.0
     to_retire = list(prev.get("to_retire") or [])
-    proof = None
+    proof = answered = None
     if inc:
         try:
             began = S.parse_ts(inc["since"])
@@ -1264,14 +1282,17 @@ def _steward_pass(now, mods):
             began, inc["since"] = now, iso(now)
         inc["impact_s"] = int(now - began)          # the impact clock: never paused, never frozen
         proof = T.lane_proven_after([{"finished": inc["since"]}])
-    if inc and proof:
-        pj = (proof.get("job") or {}).get("id") or "?"
+        answered = None if proof else ssh_answered(inc, ls, began)
+    if inc and (proof or answered):
+        pj = "ssh" if answered else (proof.get("job") or {}).get("id") or "?"
         failreport(True)
         if inc.get("item"):
-            rimflow("note", inc["item"], "--text", "steward: Guardian lane proven again: job %s DONE with its "
-                    "canary on at %s, after %s since %s (%d min unowned, %d min impact)"
-                    % (pj, proof.get("finished") or (proof.get("result") or {}).get("finished"), inc["state"],
-                       inc["since"], inc["unowned_s"] // 60, inc["impact_s"] // 60))
+            what = ("ssh to Guardian answered at %s and the lane reads %s" % (answered, ls["state"]) if answered else
+                    "job %s DONE with its canary on at %s"
+                    % (pj, proof.get("finished") or (proof.get("result") or {}).get("finished")))
+            rimflow("note", inc["item"], "--text", "steward: Guardian lane proven again: %s, after %s since %s "
+                    "(%d min unowned, %d min impact)" % (what, inc["state"], inc["since"], inc["unowned_s"] // 60,
+                                                          inc["impact_s"] // 60))
         jlog({"ts": iso(now), "event": "recovered", "proof": pj, "incident": inc})
         to_retire += [i for i in (inc.get("item"), inc.get("owner_item")) if i and i not in to_retire]
         inc = None

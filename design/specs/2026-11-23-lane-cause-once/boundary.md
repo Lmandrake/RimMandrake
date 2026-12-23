@@ -33,13 +33,18 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
   fixed cause text (`cause_of`), the same for a pick that the filler did not queue and for one that it did not see in
   time. So two incidents of one cause at other commits, mods or chains note the same ticket, and its two ended incidents
   offer a Work run. The ticket's title names the cause's reason, also when it is spawned while a job RUNs again.
+- **one-ssh-outage-is-one-cause-and-ends-when-ssh-answers.** UNREACHABLE is keyed by the fixed text `SSH_CAUSE`; the ssh
+  error of each probe stays in the reason and the title. An UNREACHABLE incident also ends, with no DONE job, when a
+  probe later than its start was answered and the lane reads a settled state that is not RUNNING (`ssh_answered`). No ssh
+  reading, or one older than the outage, ends nothing. Evidence: one hang of 2026-12-22 gave three keys and two tickets;
+  the 8-minute reboot of 2026-12-07 opened a ticket 38 hours after ssh was back.
 - **the-watcher-ages-steward-json-from-its-write.** `steward.json` carries `written`, the end of the pass that wrote it
   (the pass's `epoch` is its start, and a pass takes minutes). The watcher ages the record from `written`, and from
   `epoch` only when a record has no `written`.
 - **the-steward-outwaits-a-watcher-pass.** The steward's pass and the watcher's pass share one lock. A skipped steward
   pass writes no heartbeat, so the steward's pass waits for the lock up to `STEWARD_LOCK_WAIT_S`, longer than the
   watcher unit's `TimeoutStartSec`; the watcher still skips after `LOCK_WAIT_S` and looks again at its next beat.
-- **incident-lifecycle.** Recovery ends the incident and leaves its cause ticket on a named wait. A return lifts the wait and notes the same ticket at the first rung.
+- **incident-lifecycle.** Recovery ends the incident and leaves its cause ticket on a named wait. A return lifts the wait and notes the same ticket when the unowned clock reaches 10 minutes (`L1_S`).
 - **pick-the-filler-has-not-seen.** A pick that the filler's last pass did not see (its `fill_seen.json` record names another verdict) is not a fault until `FILL_PASS_GRACE_S` passes with no newer filler pass. A pick that the filler chose and did not queue, or one with no filler record, is a fault at once.
 - **pick-of-a-mod-the-filler-did-not-walk-this-tick.** A filler record older than the last steward pass (`steward.json`
   `written`) was not written by this tick's fill loop (its mod list was read before a hold was lifted mid-tick). A pick of
@@ -54,4 +59,4 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
   A spawn begins a live incident, so the events of a ticket's copies can be read as one record.
   Tested in `selftest_list_dispatch.py` (the ticket lane acts on it). The steward still blocks the ticket at each recovery.
 
-The acceptance script exercises pure key identity and incident timing. The Operations clock and ingest threshold are exercised in `selftest_ops_watch.py` and `selftest_ingest.py`.
+`selftest_testq_steward.py` exercises pure key identity and incident timing. The Operations clock and ingest threshold are exercised in `selftest_ops_watch.py` and `selftest_ingest.py`.

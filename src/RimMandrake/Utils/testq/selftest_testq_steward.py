@@ -231,6 +231,90 @@ def t_one_lane_cause_seen_twice_gets_one_cause_id_and_a_work_run(W, T, step, fin
         reset()
 
 
+def t_one_ssh_outage_is_one_cause_and_ends_when_ssh_answers(W, T, step, events, reset, running, now):
+    """STEVE_LANE_UNSTICK_OFFLINE_UNOWNED_UNREACHABLE_JUHUEY. 2026-12-22: one hang of Guardian's Linux gave three cause
+    keys and two tickets, because the key read ssh's last error, which changes from probe to probe. 2026-12-07: Guardian
+    rebooted and answered after 8 min, the game work pause held the lane, and 38 h later the first job that ran opened an
+    UNREACHABLE ticket for that reboot."""
+    LT, S = W.LT, W.S
+    real_plan = T.fill_plan
+    paused = lambda *a, **k: {"verdict": "game_paused", "text": "game work is paused"}
+
+    def ssh(down, err, probe):
+        S.dump({"down_since": W.iso(down) if down else None, "last_probe": probe, "last_error": err}, T.q("ssh_state.json"))
+
+    def fresh():
+        reset()
+        if os.path.exists(T.q("steward.json")):
+            os.remove(T.q("steward.json"))
+
+    errs = ("ssh timed out after 180 s: worker.py outbox",
+            "ssh: connect to host 100.115.10.14 port 22: Connection timed out",
+            "ssh timed out after 60 s: worker.py status")
+    try:
+        fresh()
+        T.fill_plan = paused
+        n_spawn, items, keys = len(events("spawn")), [], set()
+        for err, t in ((errs[0], now), (errs[1], now + 400), (errs[1], now + 700), (errs[2], now + 1300)):
+            ssh(now, err, t)
+            rec = step(t)
+            keys.add(rec["incident"]["key"])
+            items.append(rec["incident"]["item"])
+        item = items[-1]
+        check(len(keys) == 1 and len(events("spawn")) == n_spawn + 1 and item and items[-2] == item,
+              "one ssh outage with three ssh errors is one cause key and one ticket: %s %s" % (sorted(keys), items))
+        title = [e for e in events("spawn") if e.get("name") == item][-1].get("title", "")
+        check("Connection timed out" in title, "the ticket's title still names the ssh error: %s" % title)
+        # a job that RUNs again is no recovery proof, although ssh answers
+        ssh(None, None, now + 1500)
+        running(now + 1500)
+        rec = step(now + 1500)
+        check(rec["state"] == "RUNNING" and (rec["incident"] or {}).get("item") == item,
+              "ssh answers and a job runs: the incident stays until a DONE job or a settled lane: %s" % rec["incident"])
+        shutil.rmtree(T.q("running"), ignore_errors=True)
+        T.ensure_dirs()
+        rec = step(now + 1560)
+        it = W.world()[1].items[item]
+        mine = [e for e in events("note") if e.get("id") == item]
+        check(rec["state"] == "GAME_PAUSED" and rec["incident"] is None and it.open and it.blocked
+              and "proven again: ssh" in mine[-1].get("text", ""),
+              "ssh answers and the lane is settled: the incident ends and its ticket waits on the cause: %s" % rec["incident"])
+        inc = LT.incidents([{"event": "spawn", "ts": W.iso(now), "title": title},
+                            {"event": "note", "ts": W.iso(now), "text": mine[-1]["text"]},
+                            {"event": "block", "ts": W.iso(now), "reason": it.blocked_reason}])
+        check(len(inc.get("ended", [])) == 1 and inc["ended"][0]["recovery"] == mine[-1]["text"],
+              "the ticket's record reads that end as one ended incident with its recovery: %s" % inc)
+        # the 2026-12-07 shape: 8 min down, then a paused lane, then a job a day later
+        fresh()
+        T.fill_plan = paused
+        n_spawn, t = len(events("spawn")), now + 5000
+        ssh(t, errs[1], t)
+        step(t), step(t + 420)
+        ssh(None, None, t + 470)
+        first = step(t + 470)["incident"]
+        running(t + 90000)
+        step(t + 90000)
+        step(t + 90000 + W.L1_S)
+        check(first is None and len(events("spawn")) == n_spawn,
+              "a short outage before a pause opens no ticket when a job runs a day later: %s" % first)
+        # what does not end it: no reading of ssh after the outage began, or another cause's incident
+        for what, state, probe in (("no ssh reading", "UNREACHABLE", None),
+                                   ("an ssh reading older than the outage", "UNREACHABLE", t - 60),
+                                   ("another cause", "BRAKED", t + 60)):
+            fresh()
+            T.fill_plan = paused
+            if probe is not None:
+                ssh(None, None, probe)
+            S.dump({"epoch": t, "state": state, "fault": True, "to_retire": [], "last_item": None, "incident": {
+                "state": state, "since": W.iso(t), "unowned_s": 60, "level": 0, "item": None, "told": None}},
+                T.q("steward.json"))
+            rec = step(t + 120)
+            check(rec["state"] == "GAME_PAUSED" and rec["incident"] is not None, "%s: the incident stays" % what)
+    finally:
+        T.fill_plan = real_plan
+        fresh()
+
+
 def t_the_watcher_ages_steward_json_from_its_write(W, T, now):
     """2026-11-28 23:34:05 PST on Archmagi: the steward wrote steward.json at 23:33:57 and the watcher read it 275 s old;
     in the 60 s between two ticks it read 336 s, cried STALE_HEARTBEAT and restarted the tick timer (about 26 a day,
@@ -1386,6 +1470,7 @@ def main():
         t_cause_identity(W, step, base + 40200)
         t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run(W)
         t_one_lane_cause_seen_twice_gets_one_cause_id_and_a_work_run(W, T, step, finished, events, reset, base + 40400)
+        t_one_ssh_outage_is_one_cause_and_ends_when_ssh_answers(W, T, step, events, reset, running, base + 60000)
         W.restart_tick = lambda: "exit 0"
         t_the_watcher_ages_steward_json_from_its_write(W, T, base + 40600)
         # ------------------------------------------------ units
