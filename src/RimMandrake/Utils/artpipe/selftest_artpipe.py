@@ -2726,28 +2726,25 @@ def test_malformed_gemini_job_preserves_channel_and_releases_reservation():
         job_id = "malformedgemini"
         # channel=gemini but missing canvas/prompt/rimflow_item_id —
         # common.load_job raises JobError before ever seeing job.get("channel").
+        # Queue healthygemini at lower priority BEFORE the single daemon run so
+        # both share the same in-memory GeminiBudget.reserved_usd: if the
+        # malformed job leaked its reservation, the same daemon would refuse
+        # healthygemini even at $0 real spend.
         common.atomic_write_json(q.pending / f"{job_id}.json",
-                                 {"id": job_id, "channel": "gemini"})
-        proc = q.run({}, "--once", "--workers", "1", "--gemini-budget-usd", "0.134")
-        ok("malformed-gemini: daemon exits 0", proc.returncode == 0, proc.stderr)
+                                 {"id": job_id, "channel": "gemini", "priority": 1})
+        make_job(q.pending, "healthygemini", q.reference, priority=2, channel="gemini")
+        proc = q.run({"healthygemini": "ok"}, "--once", "--workers", "1",
+                     "--gemini-budget-usd", "0.134")
+        ok("malformed-gemini: daemon exits 0 (second healthy gemini job not blocked by a leaked reservation)",
+           proc.returncode == 0, proc.stdout + proc.stderr)
         manifest = q.failed / f"{job_id}.manifest.json"
         ok("malformed-gemini: job fails", manifest.is_file())
         if manifest.is_file():
             m = json.loads(manifest.read_text())
             ok("malformed-gemini: channel is gemini, NOT hardcoded codex",
                m.get("channel") == "gemini", str(m))
-
-        # If the reservation had leaked, a SECOND, perfectly healthy
-        # gemini job would be refused even though nothing was ever really
-        # spent (reserved_usd alone reaching the cap).
-        make_job(q.pending, "healthygemini", q.reference, channel="gemini")
-        proc2 = q.run({"healthygemini": "ok"}, "--once", "--workers", "1",
-                      "--gemini-budget-usd", "0.134")
-        ok("malformed-gemini: a second, healthy gemini job is NOT blocked by "
-           "a leaked reservation from the malformed one", proc2.returncode == 0,
-           proc2.stdout + proc2.stderr)
-        ok("malformed-gemini: the healthy job actually ran",
-           (q.done / "healthygemini.json").is_file())
+        ok("malformed-gemini: the healthy job actually ran in the same daemon process",
+           (q.done / "healthygemini.json").is_file(), proc.stdout + proc.stderr)
 
 
 def test_gemini_budget_spend_is_read_live_not_cached_at_construction():

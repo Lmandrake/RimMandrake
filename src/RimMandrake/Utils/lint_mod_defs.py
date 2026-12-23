@@ -36,9 +36,10 @@ def run(mod_name, argv, known_missing_art=(), require_xml=True, require_settings
     E = lambda chk, msg: errs.append(f"ERROR {chk}: {msg}")
     W = lambda chk, msg: warns.append(f"WARN  {chk}: {msg}")
 
+    src_root = os.path.dirname(SRC)
     our = scan_csharp(os.path.join(mod, "Source"))
-    allc = scan_csharp(SRC)
-    allc.update(our)        # a RimUtinni or RimStarWars mod's own classes are not under SRC
+    allc = scan_csharp(src_root)
+    allc.update(our)        # mod's own classes override any short-name collision and work when --mod-dir is a temp copy
     defs_xml = sorted(glob.glob(os.path.join(mod, "Defs", "**", "*.xml"), recursive=True))
     patch_xml = sorted(glob.glob(os.path.join(mod, "Patches", "**", "*.xml"), recursive=True))
     sanity = {"xml": len(defs_xml) + len(patch_xml), "classes": len([k for k in our if "." not in k])}
@@ -129,7 +130,7 @@ def run(mod_name, argv, known_missing_art=(), require_xml=True, require_settings
                         # art a sibling RimMandrake mod ships (a borrowed render) resolves in the game; art listed by the wrapper as
                         # known-missing is a WARN (filed placeholder), anything else is an ERROR
                         rel_tex = os.path.join("Textures", *tx.split("/"))
-                        if glob.glob(os.path.join(SRC, "*", rel_tex + ".png")) or glob.glob(os.path.join(SRC, "*", rel_tex + "_*.png")) or glob.glob(os.path.join(SRC, "*", rel_tex)):
+                        if glob.glob(os.path.join(src_root, "*", "*", rel_tex + ".png")) or glob.glob(os.path.join(src_root, "*", "*", rel_tex + "_*.png")) or glob.glob(os.path.join(src_root, "*", "*", rel_tex)):
                             continue
                         if tx in known_missing_art:
                             W("texpath-missing-known", f"{rel}: texPath {tx} has no png (known placeholder)")
@@ -190,29 +191,31 @@ def run(mod_name, argv, known_missing_art=(), require_xml=True, require_settings
                 referenced.add(g)
 
     other_defs = None
+
+    def _other_defs():
+        nonlocal other_defs
+        if other_defs is None:
+            other_defs = set()
+            for xp in glob.glob(os.path.join(src_root, "*", "*", "Defs", "**", "*.xml"), recursive=True):
+                other_defs |= set(re.findall(r"<defName>([^<]+)</defName>", open(xp, encoding="utf-8-sig", errors="replace").read()))
+        return other_defs
+
     for m in re.finditer(r'GetNamed(SilentFail)?\("([^"]+)"(\s*\+)?', code):
         silent, n = m.group(1), m.group(2)
         if m.group(3):
             continue   # "RM_Prefix_" + tier: a name built at run time has no single def to resolve
         checked["class-refs"] += 1
         if n.startswith(OUR_PREFIX) and not any(dn == n for (_, dn) in defnames):
-            if other_defs is None:
-                other_defs = set()
-                for xp in glob.glob(os.path.join(SRC, "*", "Defs", "**", "*.xml"), recursive=True):
-                    other_defs |= set(re.findall(r"<defName>([^<]+)</defName>", open(xp, encoding="utf-8-sig", errors="replace").read()))
-            where = "another RimMandrake mod" if n in other_defs else "any RimMandrake mod's Defs (may be generated at runtime)"
-            if silent and n in other_defs:
+            od = _other_defs()
+            where = "another RimMandrake mod" if n in od else "any RimMandrake mod's Defs (may be generated at runtime)"
+            if silent and n in od:
                 continue
-            (W if silent else E)("getnamed-resolves", f'GetNamed{silent or ""}("{n}") has no def in this mod; not in {where}' if n not in other_defs else f'GetNamed("{n}") names a def of another mod, not this one')
+            (W if silent else E)("getnamed-resolves", f'GetNamed{silent or ""}("{n}") has no def in this mod; not in {where}' if n not in od else f'GetNamed("{n}") names a def of another mod, not this one')
     for m in re.finditer(r"\[DefOf\]\s*(?:public\s+)?static\s+class\s+(\w+)\s*\{(.*?)\n\s*static\s+\w+\(\)", code, flags=re.S):
         for fm in re.finditer(r"public static (\w+) (\w+);", m.group(2)):
             typ, nm = fm.groups()
             if nm.startswith(OUR_PREFIX) and (typ, nm) not in defnames:
-                if other_defs is None:
-                    other_defs = set()
-                    for xp in glob.glob(os.path.join(SRC, "*", "Defs", "**", "*.xml"), recursive=True):
-                        other_defs |= set(re.findall(r"<defName>([^<]+)</defName>", open(xp, encoding="utf-8-sig", errors="replace").read()))
-                if nm in other_defs:   # a declared cross-mod dependency, not a typo: worth knowing, not an error
+                if nm in _other_defs():   # a declared cross-mod dependency, not a typo: worth knowing, not an error
                     W("defof-resolves", f"[DefOf] {m.group(1)}.{nm} ({typ}) is defined by another RimMandrake mod (a hard dependency of this one)")
                 else:
                     E("defof-resolves", f"[DefOf] {m.group(1)}.{nm} ({typ}) has no such def in this mod's Defs or any other RimMandrake mod's")
@@ -288,7 +291,7 @@ def run(mod_name, argv, known_missing_art=(), require_xml=True, require_settings
     def sibling_def_text():
         if "t" not in _sib:
             parts = []
-            for tier in glob.glob(os.path.join(os.path.dirname(SRC), "*")):
+            for tier in glob.glob(os.path.join(src_root, "*")):
                 for xp in glob.glob(os.path.join(tier, "*", "Defs", "**", "*.xml"), recursive=True) + glob.glob(os.path.join(tier, "*", "Patches", "**", "*.xml"), recursive=True):
                     if not xp.startswith(mod + os.sep):
                         parts.append(open(xp, encoding="utf-8-sig", errors="replace").read())

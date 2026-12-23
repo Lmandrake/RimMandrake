@@ -35,7 +35,7 @@ OLD = re.compile(
     r"(?i:mandrake\.rm\.sacredgraffiti)|RimMandrake[./\\]SacredGraffiti|RimMandrake Sacred Marks"
     r"|(?<![A-Za-z0-9_])RM_(?:SacredGraffiti|SacredMark|ViewedSacredMark|Ishko_|SalvationDialect)\w*"
     r"|(?<![A-Za-z0-9_])Salvation_GraffitiScratches"
-    r"|(?i:mandrake\.rut\.assailantsalvage)|RimUtinni: Assailant"
+    r"|(?i:mandrake\.rut\.assailantsalvage)|RimUtinni[./\\]AssailantSalvage|RimUtinni: Assailant"
     r"|(?<![A-Za-z0-9])RUT_(?:Ancient(?:Airlock|BlackBox|Decorative|FloorHeater|Landmine|Security|ShieldedTurret|ShipLandingBeacon"
     r"|SpacerAutocannon|TransmitterBeacon|WargamingTable)|BlueprintsBench|Busted(?:Shielded|Spacer)|CryptoAncient"
     r"|ForcedAncient|JammedAncient|FrozenEmptyCrypto|RuinedHospitalBed)\w*")
@@ -80,7 +80,8 @@ def check_old_names():
             fails.append("AB old name %r in %s" % (m.group(0), rel))
     if seen < 3000:
         fails.append("AB sanity: only %d text files read" % seen)
-    for bad in ("<li>mandrake.rm.sacredgraffiti</li>", 'defName="RUT_BustedShieldedTurret"', "Ancient/RUT_AncientBlackBox_Off_east"):
+    for bad in ("<li>mandrake.rm.sacredgraffiti</li>", 'defName="RUT_BustedShieldedTurret"',
+                "Ancient/RUT_AncientBlackBox_Off_east", "src/RimUtinni/AssailantSalvage/validation.py"):
         if not OLD.search(bad):
             fails.append("AB probe: the scan misses %r" % bad)
     for good in ("RUT_SacredMark_Ishko", "RM_AncientBlackBox", "RimMandrake.Utinni.SacredGraffiti", "RUT_AncientWarLab"):
