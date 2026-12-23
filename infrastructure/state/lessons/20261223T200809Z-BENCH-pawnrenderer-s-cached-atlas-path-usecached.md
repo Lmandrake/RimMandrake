@@ -1,0 +1,1 @@
+PawnRenderer's cached atlas path (useCached / DisableCache) is taken only for RaceProps.Humanlike pawns in 1.7: setting disableCache on an animal changes nothing, so it cannot be the fix of an animal's drawing fault.

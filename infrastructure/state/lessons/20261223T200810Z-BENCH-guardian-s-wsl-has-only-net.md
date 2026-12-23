@@ -1,0 +1,1 @@
+Guardian's WSL has only the .NET 10 runtime: a net8 fuzz or selftest stops with 'You must install or update .NET'. Run it with DOTNET_ROLL_FORWARD=Major DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 PATH=$HOME/.dotnet:$PATH.
