@@ -79,9 +79,9 @@ def queue(**waits):
         for h in waits.get(g, [])]} for g in "abc"]})
 
 
-r = OW.c_steve_waits(NOW, {"queue": queue(a=[0.5, 6.2], c=[6.0])})[OW.STEVE_WAIT_KEY]
+r = OW.c_steve_waits(NOW, {"queue": queue(a=[0.5, 6.2, 1.0], c=[6.0])})[OW.STEVE_WAIT_KEY]
 check("a 6.2 h waiter reads 372 min, MEASURED, naming its game and purpose", r["m"] == "MEASURED"
-      and abs(r["v"] - 372.0) < 0.2 and r["x"]["games"]["a"]["waiting"] == 2 and "Miasma" in r["x"]["games"]["a"]["purpose"]
+      and abs(r["v"] - 372.0) < 0.2 and r["x"]["games"]["a"]["waiting"] == 3 and "Miasma" in r["x"]["games"]["a"]["purpose"]
       and "Miasma" in r["x"]["said"], r)
 rule = [t for t in json.load(open(HERE.parent / "rimflow" / "fixtures" / "settings" / "Utils" / "ops_watch_rules.json"))["targets"] if t["key"] == OW.STEVE_WAIT_KEY]
 check("the reading has an alarm rule, and Miasma's 370 min crosses it", len(rule) == 1 and rule[0]["alarm"]
@@ -123,7 +123,8 @@ check("probe: one ssh reads both games' locks through host_guard status --json",
 check("probe: each game's output comes back under its own name", json.loads(got[A])["state"] == "HELD"
       and json.loads(got[B])["state"] == "FREE" and json.loads(got[C])["state"] == "FREE", got)
 check("probe: the same ssh reads the Steve queues through game_lock.py query all --json, framed as queue",
-      "game_lock.py query all --json" in calls[0][0][-1] and abs(OW.c_steve_waits(NOW, got)[OW.STEVE_WAIT_KEY]["v"] - 60) < 0.2,
+      "game_lock.py query all --json" in calls[0][0][-1] and "hold-start queue" in calls[0][0][-1]
+      and abs(OW.c_steve_waits(NOW, got)[OW.STEVE_WAIT_KEY]["v"] - 60) < 0.2,
       (calls, got.get("queue")))
 check("probe: its ssh is bounded", 0 < calls[0][1]["timeout"] <= OW.STEVE_HOLD_MAX_S, calls[0][1])
 calls.clear()
