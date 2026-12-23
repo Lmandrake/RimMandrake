@@ -13,6 +13,9 @@ Refuses (exit 2, reason on stderr):
                   (MODCHECK_SKIP_DEPLOY, RM_GAME_INSTANCE, RM_BRIDGE_CROSS_WHY: six sightings).
   tail-mnt        `tail -f/-F` or `inotifywait` on a /mnt/ path. A Windows process's appends never reach the watcher,
                   so it sits silent while the file grows (three sightings; tool_traps.md).
+  hansolo-full-clone
+                  `git clone` of the HanSolo repo with a full checkout. It tracks 10.6 GB under runs/, so each clone is
+                  about 11 GB on the root disk (seven clones on 2026-12-22 took root free under its alarm line).
 
 Only invocations are read: a mention (grep, echo, a path, a quoted note) passes. A command carrying a
 `# trap-ok: <why>` comment passes whole. A crash or unreadable input lets the command through (fails open).
@@ -37,7 +40,15 @@ ROUTE = {
     "wslenv-missing": "name each variable in WSLENV on the same command: WSLENV=$WSLENV:VAR VAR=value x.exe "
                       "(a path variable takes /p: VAR/p)",
     "tail-mnt": "poll the file's size and read its end (stat -c %s, tail -c), or watch a Linux-side path",
+    "hansolo-full-clone": "clone without runs/: git clone --sparse <same arguments>, then git -C <dir> sparse-checkout "
+                          "set .claude agents concepts console design field_guide harness recall (one run too: "
+                          "sparse-checkout add runs/<name>)",
 }
+# `git clone` options whose value is the next word, so that value is never read as the repo to clone.
+CLONE_VALUE = {"--reference", "--reference-if-able", "-b", "--branch", "--depth", "-o", "--origin", "-c", "--config",
+               "--filter", "-j", "--jobs", "-u", "--upload-pack", "--template", "--separate-git-dir",
+               "--shallow-since", "--shallow-exclude", "--server-option"}
+NO_FULL_CHECKOUT = {"--sparse", "--no-checkout", "-n", "--bare", "--mirror"}
 
 
 def _crossing(value, inherited):
@@ -113,6 +124,30 @@ def tail_on_mnt(command):
     return False
 
 
+def hansolo_full_clone(command):
+    for seg in trap_lint.SEG_SPLIT.split(trap_lint.strip_heredocs(command)):
+        try:
+            words = trap_lint.head_words(shlex.split(seg, comments=True))
+        except ValueError:
+            continue
+        if not words or os.path.basename(words[0]) != "git":
+            continue
+        rest = words[1:]
+        while rest and rest[0].startswith("-"):                     # git -C <dir> / -c <k=v> before the verb
+            rest = rest[2:] if rest[0] in ("-C", "-c") else rest[1:]
+        if not rest or rest[0] != "clone" or NO_FULL_CHECKOUT & set(rest):
+            continue
+        args = iter(rest[1:])
+        for word in args:
+            if word in CLONE_VALUE:
+                next(args, None)
+            elif not word.startswith("-"):                          # the first plain word is the source
+                if re.search(r"(?i)(^|[/:])hansolo(\.git)?/?$", word):
+                    return True
+                break
+    return False
+
+
 def problems(command):
     if not command or OK_MARK in command:
         return []
@@ -122,6 +157,8 @@ def problems(command):
         out.append("wslenv-missing")
     if tail_on_mnt(command):
         out.append("tail-mnt")
+    if hansolo_full_clone(command):
+        out.append("hansolo-full-clone")
     return [(r, ", ".join(miss) if r == "wslenv-missing" else "") for r in out]
 
 

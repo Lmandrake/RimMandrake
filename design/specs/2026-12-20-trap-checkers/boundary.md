@@ -35,6 +35,7 @@ imports it.
 | `taskkill-im`: `taskkill /IM` kills every game or every seat's python.exe | 3 (tool_traps.md; 1 lesson; the ExplosiveKnockback pilot of 2026-11-16) | hook and lint |
 | `wslenv-missing`: a variable set for a Windows `.exe` but not named in WSLENV is silently ignored | 6 (tool_traps.md; 5 lessons) | hook |
 | `tail-mnt`: `tail -f/-F` or `inotifywait` on `/mnt/` never sees a Windows process's appends | 3 (tool_traps.md; 2 lessons) | hook |
+| `hansolo-full-clone`: a full checkout of the HanSolo repo is about 11 GB (10.6 GB tracked under `runs/`) | 7 clones on 2026-12-22, root under its alarm line | hook |
 | `mktime-timezone`: `time.mktime(...) - time.timezone` is an hour off under DST | 2 (tool_traps.md; a live instance) | lint |
 | `twice-defined`: a module defines one top-level name twice; the second silently wins | 2 lessons | lint |
 | `case-twin-paths`: two tracked paths differ only by case; NTFS folds them in the build stage | 2 (tool_traps.md; 1 lesson) | lint |

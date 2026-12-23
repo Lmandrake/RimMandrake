@@ -162,6 +162,7 @@ flags (code_review_status.py flag) as changes of this checkout; the caller lands
 another reader. In the lines below, `the full published sha` means the word PATCHED.""",
               "Return the word PATCHED after tests pass, with no other words than the lines below.")
 REMOTE_REPAIR = r"""d=%(room)s; rm -rf "$d"; mkdir -m 700 "$d" || exit 97; trap 'rm -rf "$d"' EXIT
+mkdir "$d/tmp" && export TMPDIR="$d/tmp" || exit 97
 src=%(src)s; url=$(git -C "$src" remote get-url origin) || exit 98
 key=$(git -C "$src" config core.sshCommand)
 git clone -q --shared --no-checkout "$src" "$d/r" && cd "$d/r" && git remote set-url origin "$url" \

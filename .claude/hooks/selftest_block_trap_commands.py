@@ -16,6 +16,7 @@ ROUTES = {
     "taskkill-im": "taskkill.exe /PID",
     "wslenv-missing": "WSLENV=$WSLENV:VAR",
     "tail-mnt": "stat -c %s",
+    "hansolo-full-clone": "git clone --sparse",
 }
 
 RED = [
@@ -34,6 +35,9 @@ RED = [
     ("tail-mnt", "tail -F /mnt/d/ClaudeWork/rimmandrake/serve.log"),
     ("tail-mnt", "inotifywait -m /mnt/d/ClaudeWork/x"),
     ("pgrep-f-self", "cat <<EOF > x\nbody\nEOF\npkill -f 'maxdepth 6 -name'"),
+    ("hansolo-full-clone", "git clone -q --reference ~/hansolo git@github.com:Lmandrake/HanSolo.git HanSolo_digest"),
+    ("hansolo-full-clone", "cd /x && git clone ~/hansolo mine 2>&1 | tail -3"),
+    ("hansolo-full-clone", "git -C /x clone -b main https://github.com/Lmandrake/HanSolo mine"),
 ]
 GREEN = [
     "pgrep -A -f my_probe.py",
@@ -54,6 +58,11 @@ GREEN = [
     "WSL_INTEROP=/run/WSL/1_interop timeout 5 /mnt/c/Windows/System32/cmd.exe /c ver",
     "export SIT_SHOW='D:\\x'; export WSLENV=\"${WSLENV:+$WSLENV:}SIT_SHOW\"; python.exe runner_sit.py Steve1",
     "export WSLENV=$WSLENV:RM_X/p; RM_X=/mnt/d/y python.exe a.py",
+    "git clone --sparse --reference ~/hansolo git@github.com:Lmandrake/HanSolo.git mine",
+    "git clone --no-checkout ~/hansolo mine",
+    "git clone --reference ~/hansolo git@github.com:Lmandrake/Other.git mine",
+    "git -C ~/hansolo log --oneline | grep clone",
+    "echo 'git clone git@github.com:Lmandrake/HanSolo.git x'",
 ]
 
 

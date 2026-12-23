@@ -558,6 +558,25 @@ class GeminiPatchBack(unittest.TestCase):
         self.assertEqual(record_args[4], "conv-7")
         self.assertTrue(record_args[5].splitlines()[0] == "c" * 40, "the answer of the repair is the published sha")
 
+    def test_a_temp_dir_the_reader_makes_on_the_agy_host_goes_with_the_room(self):
+        # 2026-12-22: four 7.6 GB copies made with mktemp during a repair outlived it in /tmp.
+        self.RECORD = dict(self.RECORD, commit=self.git("rev-parse", "HEAD").strip())
+        self.git("branch", "-M", "main")
+        self.git("remote", "add", "origin", str(self.root))
+        _, calls, _ = self.run_repair(self.remote_output(self.reply("WITHDRAWN code.py: no fault"), ""))
+        script = calls[0][0][-1].replace("/the/clone", str(self.root))
+        home = Path(self.temp.name, "agyhome")
+        fake = home / ".local" / "bin" / "agy"
+        fake.parent.mkdir(parents=True)
+        fake.write_text('#!/bin/sh\nmktemp -d > "$HOME/made"\necho "{}"\n')
+        fake.chmod(0o755)
+        env = {k: v for k, v in os.environ.items() if k != "TMPDIR"}
+        subprocess.run(["bash", "-c", script], env=dict(env, HOME=str(home)), capture_output=True, text=True,
+                       timeout=120)
+        made = Path((home / "made").read_text().strip())
+        self.addCleanup(lambda: made.exists() and made.rmdir())
+        self.assertFalse(made.exists(), "%s outlived the repair" % made)
+
     def test_a_reader_that_withdraws_lands_nothing_and_its_lines_pass_through(self):
         text = "WITHDRAWN code.py: the page states the opposite"
         out, calls, finished = self.run_repair(self.remote_output(self.reply(text), ""))
