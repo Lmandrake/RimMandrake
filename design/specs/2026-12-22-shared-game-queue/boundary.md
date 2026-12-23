@@ -1,0 +1,130 @@
+# BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.0
+
+Ordered by the owner, card 2026-12-22 8:38 PM PST: "Build a shared queue" ("Move the stuck runs, Build a shared queue, Move
+now, build after"). What he saw: about 15 Guardian runs queued for Guardian's 3 games while both Archmagi games sat FREE.
+His later words: "Build on it rather than inventing" (the Dispatch and Router parts) and "Make sure to leave notes in the mod
+logs on what you did so future agents aren't confused."
+
+Code: HanSolo `harness/shared_queue.py` (all of it), HanSolo `harness/wait_lock.sh` (its note on a move). Tests: HanSolo
+`harness/selftest_shared_queue.py`, each `t_` function one promise by name. No RimMandrake code changes: each machine's
+`game_lock.py` queue (`design/specs/2026-12-14-queued-game-wait/boundary.md`) stays the one authority over its own games.
+
+Offline simulation: yes. Each promise is a state of files (two machines' throwaway lock roots, two throwaway HanSolo
+clones, a run folder) behind a stub for the ssh door (`HANSOLO_FLEET_SSH`, as `selftest_fleet.py`). Only the live reading
+below shows real ssh between the two real machines.
+
+## The question, answered by measurement (2026-12-23 05:15Z)
+
+Can a run on Guardian drive an Archmagi game where it stands? **No.** Measured from Guardian's WSL:
+- `archmagi-wsl:5174` and `:5175` (the bridge ports of ArchBig and ArchSmall): connection REFUSED. The bridge binds the
+  Windows loopback of its own machine (`rimbridge_client`; a non-local host needs `RM_BRIDGE_CROSS_WHY` and a route, and
+  none exists). `archmagi` (the Windows side): timed out.
+- `ssh archmagi-wsl python.exe ...`: rc 127, no `python.exe` on the ssh session's PATH; the run kit's `rb.sh` is
+  `python.exe rimbridge_client.py` on the game's own machine.
+- The run kit's deploy writes `$GD/Mods` and `$U/Config/ModsConfig.xml` of the local game folders (`tools/env.sh`),
+  and its saves and Player.log are local files.
+
+So `game_wait`'s far claim (`wait --any`, `far_claims`) covers the LOCK only: a Guardian run could hold ArchSmall and still
+not deploy to it, drive it or read its log. **The run moves.** The shared queue is a scheduler that reads both machines'
+own queues and moves a starved run to the machine with a free game, as the Conductor did by hand for TheSump and
+Contagion at 04:57Z (`runs/TheSump-20261222T175902Z/inbox/20261223T045713Z_conductor_moved_to_archmagi.md`).
+
+Measured while making the kit move: the stock kit (`harness/run_tools/`) already serves both machines (`env.sh` picks the
+machine by hostname), so a move retargets data, not code: `GAMES.md`, `tools/.game`, the tools snapshot in
+`.claude/settings.json`, and `run.env`. A tool the run changed itself is kept and named in the move note; the run fixes it.
+The old Guardian-only kit (TheSump's `tools/steve_old/`) hard-coded Steve1-3 and a Managed folder: no stock kit does now.
+
+## Where the record lives, and the link down
+
+No new record. Each machine's queue (`<lock>.queue/` beside each game's lock) stays the authority for its games; the
+mover only reads both (`game_lock.py query all --json`, one ssh to the other machine) and then writes, on the target
+machine only, through that machine's own `game_lock.py keep` and its own queue files. The mover runs on Archmagi (the
+machine that already runs the merge step of `sync_runs.py`); it also runs from Guardian, with the same answer.
+
+Link down: the other machine reads COULD NOT LOOK and no move is made; both local queues go on as they did. Nothing waits
+on the link.
+
+## What it reuses (built on, not invented)
+
+- `game_lock.py query all --json` on each machine (the games, holders, `waiting`, `places_kept`, `kept_for_run`).
+- `game_wait.FAR` / `_far_cmd`: the ssh targets (`ARCHMAGI_WSL`, `STEVE_WSL`), the far clones (`~/rm/bench`,
+  `~/rm/runner`, `RM_FAR_CLONE_<MACHINE>`) and Guardian's `testcentre_env.sh`. A tools snapshot is never the clone read:
+  measured 05:31Z, the snapshot on Guardian lacks `testcentre_env.sh`, and its query read Steve2 and Steve3 FREE while the
+  runner clone read both HELD.
+- `game_lock.py keep G --attempt ID` (`driver_lock.keep_for_run`, RESERVE_S 1800 s): the target game is kept for the moved
+  run; only a take carrying `RM_ATTEMPT_ID=ID` passes it, and the run carries it in `run.env`.
+- `game_wait` kept places (`<tid>.kept`, job = the run's label through `hs_game_lock.py`'s `RM_GAME_JOB`): the moved run's
+  place on the target queue, with a ticket id older than every live ticket there, so a waiter that arrives after the look
+  never stands ahead of it (the queue check of `game_lock.claim` is read before the keep).
+- `walk_port.py`'s version map (Steve1 1.7.5041 with ArchBig; Steve2, Steve3 1.7.5028 with ArchSmall) for "a game like
+  the one it waits for".
+- `game_lock.machine_closed_text` (`machine_closed.py`): a closed target takes no move.
+- HanSolo `fleet.py` (`MACHINES`, `call`, `HANSOLO_FLEET_SSH`), `label.py`, `stop_run.sh`, `start_run.sh`,
+  `sync_runs.py --once`: stop, commit, copy and start are the harness's own verbs.
+- `list_dispatch.host_room`'s idea (room = a free game no one waits for), not its code: HanSolo runs are not lane runs.
+- Not used: `machine_route.py` (it hands a worker the route text; here no worker crosses), `work_router.canonical_game` /
+  `game_host` (RimMandrake lane routing; `game_names` gives the same names).
+
+## The commands
+
+    python3 harness/shared_queue.py look [--json]                    both machines' games, waiters, and the STARVED runs
+    python3 harness/shared_queue.py move RUN --to <Game> [--apply] [--no-start]
+    python3 harness/shared_queue.py tick [--apply]                   at most one move: the longest-starved run
+
+Without `--apply`, `move` and `tick` print the plan and write nothing.
+
+## ACCEPTS (the only inputs this is built for)
+
+- **a-hansolo-waiter.** A ticket whose purpose begins `SOLO: <Topic> <kind> - ` (the label `hs_game_lock.py` puts in front),
+  on a game of either machine. Any other waiter (a RimMandrake lane run) is read, counted ahead, and never moved.
+- **a-run-folder-of-this-clone.** `runs/<run>/` in `~/hansolo` on the source machine, with LABEL, GAMES.md, tools/.game,
+  `.claude/settings.json`, and `metrics/loop.json` naming the source host.
+- **an-ssh-door-each-way.** `mandrake@archmagi-wsl`, `mandrake@stevedesktop-wsl` (fleet.MACHINES).
+
+## DOES NOT SURVIVE (not promised)
+
+- **one-queue-ordered-across-machines.** Two machines' waiters are not put in one order; the mover gives a free game to the
+  longest-starved HanSolo waiter of the other machine, and to nobody while the game's own machine has a waiter for it.
+- **a-run-that-holds-a-game.** A run that holds any game is mid-work: never moved.
+- **a-run-mid-session.** Moving stops the source loop (STOP and its tmux session): a session that waits is cut, and it
+  starts fresh on the target from its own PROGRESS.md and inbox. Only a run whose every live ticket is a wait is moved.
+- **a-run-whose-mod-needs-a-machine.** A run that GAMES.md marks `only:` is not moved.
+- **a-kit-tool-the-run-changed.** It moves unchanged and is named in the move note; it may name the old machine's paths.
+- **the-other-machines-tools-snapshot.** The target uses the run's snapshot when that path exists there, else the
+  newest `rm-*-hsraid` snapshot there; a snapshot of another commit can differ in tools.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **look-reads-both-machines-own-queues.** (`t_look_reads_both_machines_own_queues`) One `query all --json` per machine, each
+  machine's games from its own clone.
+- **a-machine-that-cannot-be-reached-reads-could-not-look-and-moves-nothing.**
+- **a-starved-run-is-a-hansolo-waiter-past-one-full-wait.** Waited `STARVE_S` (3000 s, the wait_lock.sh limit: one whole
+  wait already paid its cache wake) while a like game on the other machine is FREE, kept for nobody, and waited for by no
+  one.
+- **a-free-game-with-a-waiter-of-its-own-machine-is-not-offered.**
+- **a-run-that-holds-a-game-is-never-moved.**
+- **move-without-apply-writes-nothing.**
+- **move-keeps-the-target-game-for-the-moved-run.** The keep's attempt is the run's `RM_ATTEMPT_ID` in run.env; another
+  take is refused, the moved run's take passes.
+- **the-moved-run-stands-first-in-the-target-queue.** Its kept place is older than every live ticket there.
+- **move-stops-the-source-loop-and-hands-the-run-over.** STOP written; source loop.json names the target, state moved;
+  the source tmux session is gone.
+- **the-run-folder-arrives-whole-on-the-target.** Same files (rsync); GAMES.md names the target machine's games;
+  tools/.game is the target game; settings name a snapshot that exists there; STOP removed; an inbox note says what
+  moved and why.
+- **a-move-that-fails-before-the-copy-leaves-the-source-as-it-was.** Keep dropped, STOP removed, loop not touched.
+- **tick-moves-at-most-one-run-per-call.**
+- **a-closed-target-machine-takes-no-move.**
+
+## Status (2026-12-23 07:15Z): work in progress
+
+Spec only. The code is a first draft, untested and not yet in HanSolo: its continuation brief is
+`/Users/mandrake/ClaudeWork/sharedqueue/CONTINUE.md` on the Mac laptop (the Nomad seat). Game versions
+measured 06:38Z from each Version.txt: ArchBig 1.7.5041, ArchSmall 1.7.5028, Steve1 1.7.5041, Steve2/3 1.7.5028, Steve4
+1.7.5041. A like version is preferred, else any free game (the owner: any free game). The `only:` marker above is a new
+idea and no GAMES.md uses it: drop it unless a run needs it.
+
+## Live reading
+
+To be written by the live test (throwaway lock roots on both real machines, a dummy run, real ssh) and a read-only `look`
+at the real five games.

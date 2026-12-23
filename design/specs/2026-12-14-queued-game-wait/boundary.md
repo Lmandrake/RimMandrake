@@ -84,7 +84,7 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
 
 - **a-queue-across-machines.** The queue is per machine. A waiter on SteveDesktop who takes an Archmagi game goes through
   Archmagi's queue as a plain claimer, so it stands behind Archmagi's own waiters; two machines' waiters for one game are not
-  ordered by who came first. (A shared queue needs a home both machines write; not built.)
+  ordered by who came first. A HanSolo run that starves on one machine is moved to the other machine's free game instead: `design/specs/2026-12-22-shared-game-queue/boundary.md`.
 - **a-door-that-does-not-ask-the-queue.** `rimflow bridge take`, `host_guard.py take` and `driver_lock.acquire` do not read
   the queue; `game_lock.claim` does, and so do `run`, `claim --any` and `wait`, which call it.
 - **a-place-in-the-other-machines-queue.** A far game has no ticket here, so its waiter has no place to keep.
