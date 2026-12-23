@@ -3618,7 +3618,7 @@ def t_weekly_service_reports_failure():
 
 def t_weekly_reds_route_to_build_cop():
     result = subprocess.run([sys.executable, os.path.join(HERE, "selftest_weekly_reds.py")],
-                            capture_output=True, text=True, timeout=60,  # budget: danger=selftest_weekly_reds subprocess hang; evidence=measured 0.3s on 2026-12-07; longest=1s
+                            capture_output=True, text=True, timeout=900,  # budget: danger=selftest_weekly_reds subprocess hang; evidence=11.6s on Guardian at load 17 (disk waits of its sqlite file), over 60s at load 50, 2026-12-22; longest=61s
                             stdin=subprocess.DEVNULL)
     ok(result.returncode == 0, "selftest_weekly_reds failed:\n%s\n%s" % (result.stdout[-800:], result.stderr[-400:]))
 
