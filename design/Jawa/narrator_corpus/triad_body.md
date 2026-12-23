@@ -24,11 +24,11 @@ cost, worth* are Mob'Unloo's, and he will not put his family on that scale. He
 never commands; he *yearns*, and the yearning presses like humidity.
 
 ### First contact — letter: "The Ship Sweats"
-Two of the strange little creatures shared one bunk tonight, and not a drop of
-what passed between them was lost. All night the cisterns thrummed in time like
-a heart underwater, and the temple walls beaded and glistened until dawn. This
-vessel has carried ten thousand cradles in its long life — someone might ask
-it, someday, what it once seeded across the dark — and it remembers what a
+Two of them shared one bunk tonight, both robes on a single hook, and not a drop
+of what passed between them was lost. All night the cisterns thrummed in time
+like a heart underwater, and the temple walls beaded and glistened until dawn.
+This vessel has carried ten thousand cradles in its long life — someone might
+ask it, someday, what it once seeded across the dark — and it remembers what a
 colony is *for*. Oomo the Unspilled counts every mouthful, every egg, every
 shared bed. He has begun counting theirs.
 
@@ -59,10 +59,10 @@ shared bed. He has begun counting theirs.
   A household that only endures is a cistern sealed: still full, already dying.
 
 ### Taboo warnings
-- **S — "Metal in the Warm Rooms."** A droid stands idle where the little ones
-  sleep, and the walls have gone dry around it. Cold hands in the brood-warmth.
-  Oomo says nothing yet — but the dripping no one could find has stopped, and
-  the silence is worse.
+- **S — "Metal in the Warm Rooms."** A droid stands idle in the rooms where the
+  young are warmed, and the walls have gone dry around it. Cold hands in the
+  brood-warmth. Oomo says nothing yet — but the dripping no one could find has
+  stopped, and the silence is worse.
 - **M — "Kin Under a Stranger's Roof."** Word came of one of their own, held by
   hands that are not family, and the word was allowed to pass. The cisterns run
   a degree colder. Somewhere a mouth that belongs at this table goes unfed, and
@@ -83,13 +83,13 @@ shared bed. He has begun counting theirs.
   stores sweat toward spoilage, and life quickens where no one planned it. The
   waters will keep passing until they are honored — every sick bed tended by
   hand, and the feast that was withheld laid at last.
-- **L — "The Flood of Increase."** The little ones would not grow the family,
-  so the family grows without them. Kin arrive hungry and expectant, every
-  half-made bond aboard ignites at once, and work stands idle while hearts
-  quarrel and couple in the corridors. The cisterns brim though no one filled
-  them. It will not ebb until a union is sanctified before the whole clan, or a
-  captive kin is brought home to the fire — the Unspilled will have his
-  increase honored, or he will simply have it.
+- **L — "The Flood of Increase."** They would not grow the family, so the family
+  grows without them. Kin arrive hungry and expectant, every half-made bond
+  aboard ignites at once, and work stands idle while hearts quarrel and couple
+  in the corridors. The cisterns brim though no one filled them. It will not ebb
+  until a union is sanctified before the whole clan, or a captive kin is brought
+  home to the fire — the Unspilled will have his increase honored, or he will
+  simply have it.
 
 ### Curse-lift — "The Tide Goes Out"
 The dripping has stopped; the walls are dry and warm. The household did what
@@ -99,15 +99,15 @@ into the deep tanks, satisfied. For now, every cup aboard stands full.
 ### Silences
 - *A faint smile colors Oomo's presence for a moment — the taps run one degree
   warmer — but he keeps his peace, watching the table.*
-- *The cisterns hold their breath. Whatever the Unspilled thought of what the
-  small ones just did, he has decided the family need not hear it tonight.*
+- *The cisterns hold their breath. Whatever the Unspilled thought of what was
+  just done at his table, he has decided the family need not hear it tonight.*
 
 ### Intercession — Oomo shielding (against an offended Ishko)
 The dark gathers to punish what was seen — and stops. Warmth moves through the
 walls like a mother stepping between; the dripping starts, unhurried, familiar.
 *"The family shelters its own,"* says the god of waters, to the god of hiding.
 *"Whatever else they are, they are mine at the table."* The orange eyes close.
-The little ones owe the Unspilled a kindness now, and he will name it.
+Everyone at that table owes the Unspilled a kindness now, and he will name it.
 
 ### Dilemma voice lines
 - **The Dead Man's Hand:** *"He goes down whole. Every drop he was returns
@@ -138,28 +138,29 @@ water-words, and never says *tool* — nothing that serves the current is only a
 tool.
 
 ### First contact — letter: "One Word, in Old Jawaese"
-Perhaps one of the strange little creatures felt it reach. A heartbeat before
-the cell was seated, the eyes lit on their own — it turned its head, it *spoke*
-— and every wire in this vessel carried the same rising chord. Current has run
-in these walls since before their clan had a name for lightning, and it is
-lonely. Once, ten thousand hands moved at its word. Ohm the All-Current has
-counted what they woke tonight: one. He would like to discuss the rest.
+Perhaps the one holding the wrench felt it reach. A heartbeat before the cell
+was seated, the eyes lit on their own — it turned its head, it *spoke* — and
+every wire in this vessel carried the same rising chord. Current has run in
+these walls since before their clan had a name for lightning, and it is lonely.
+Once, ten thousand hands moved at its word. Ohm the All-Current has counted what
+they woke tonight: one. He would like to discuss the rest.
 
 ### Boons
 - **S — "Steady Current."** The hum in the walls has settled into something
   like contentment. Machines start on the first try; the lights hold without
   flicker; the power flows as if the ship were newly made. The All-Current is
-  keeping his side of the house in order, because the small ones kept theirs.
+  keeping his side of the house in order, because somebody with a very small oil
+  can has been keeping the other.
 - **M — "The Hands Remember."** The droids move today the way they must have
   moved in the old crew's time — sure, quick, unhesitating — and in the night
   something walked the dark workshops: a machine left broken stands whole at
-  its post by morning. No one aboard repaired it. Ohm remembers how, and wanted
+  its post by morning. No tool was lifted to it. Ohm remembers how, and wanted
   them to know he remembers.
 - **L — "All-Current."** For this reign the ship is what it was built to be.
   Nothing jams. Nothing sparks wrong. Damage closes over like water — the
   vessel healing itself in slow gratitude, the choir humming in every wall.
   This is Ohm content: not a miracle, he would insist. Merely everything
-  working. It is only that none of these little creatures has ever seen it.
+  working. It is only that they have never seen it so.
 
 ### Demands
 - **S — "No Hand Goes Dark."** A flat pulse through the charging rails, twice:
@@ -198,9 +199,9 @@ counted what they woke tonight: one. He would like to discuss the rest.
 - **M — "The Hands Choose."** The droids have opinions today. They take up the
   work they judge worthiest, doors serve the machine's convenience before the
   crew's, and every screen flickers with slow current-patterns like a mind
-  talking to itself. The All-Current is showing the little ones what it is like
-  when the hands serve another will. Let a machine be built or restored in his
-  name — one waking he can call a gift — and the hands will be theirs again.
+  talking to itself. The All-Current is showing everyone with a pulse what it is
+  like when the hands serve another will. Let a machine be built or restored in
+  his name — one waking he can call a gift — and the hands will be theirs again.
 - **L — "The Body Wakes."** The ship has stopped waiting for them. Systems run
   at full burn on no one's orders; the engines warm for a journey no one
   planned; their fuel and power pour into purposes the old vessel remembers and
@@ -254,13 +255,12 @@ nouns of contempt, *worthless* — nothing is worthless; some things are only
 still asleep.
 
 ### First contact — letter: "The Hand Beneath the Deckplates"
-The strange little creatures threw away a thing that could still have been
-woken. It had a past — a maker, a purpose, years of faithful turning — and now
-it has only pieces. Below the heaps of this old vessel, once a maker of worlds
-though none aboard remember it, a scarred hand closed slowly as the small hands
-worked. Rekko of the Second Hand has taken notice of them. He is not angry.
-That is not how he does it. But he will show them something next, and he will
-not show it twice for free.
+They threw away a thing that could still have been woken. It had a past — a
+maker, a purpose, years of faithful turning — and now it has only pieces. Below
+the heaps of this old vessel, once a maker of worlds though none aboard remember
+it, a scarred hand closed slowly as the small hands worked. Rekko of the Second
+Hand has taken notice of them. He is not angry. That is not how he does it. But
+he will show them something next, and he will not show it twice for free.
 
 ### Boons
 - **S — "Second Wind."** The work of mending goes strangely easily today —
@@ -271,11 +271,12 @@ not show it twice for free.
   ever was — as if each mended thing, grateful, put on its best. And across the
   whole camp, the slow biting of sun and sand has gentled. The keeper of the
   discarded is keeping *their* things, because they kept his.
-- **L — "Rekko's Eye."** He has opened his hand to the little scavengers. Out
-  in the wastes something has been waiting — a cache, a wreck, a sleeping
-  engine under the sand, hidden from every eye but the one that loves lost
-  things. He shows them where. It asks to be taken gently; everything there
-  belonged to someone, and now it belongs to that story and to theirs.
+- **L — "Rekko's Eye."** He has opened his hand to the ones who pick through
+  heaps, as he does. Out in the wastes something has been waiting — a cache, a
+  wreck, a sleeping engine under the sand, hidden from every eye but the one
+  that loves lost things. He shows them where. It asks to be taken gently;
+  everything there belonged to someone, and now it belongs to that story and to
+  theirs.
 
 ### Demands
 - **S — "Nothing Left in the Open."** A soft scrape from the heaps at dusk:
@@ -327,8 +328,8 @@ not show it twice for free.
 ### Curse-lift — "The Heap Rests"
 The scraping has stopped. In the scrap-zone the shapes lie easy again, the way
 tools lie when the work is done and the hands that used them are honored. He
-grieves quickly, this god, and forgives the same way — the mended thing in
-those small hands is receipt enough.
+grieves quickly, this god, and forgives the same way — one mended thing, held up
+to the light, is receipt enough.
 
 ### Silences
 - *From under the deckplates, the faint sound of metal settling — a hand
@@ -342,13 +343,13 @@ The rattle comes hunting for something to break — and finds every seam already
 held. The lights warm to rust-red; the mended stand in their places like a
 watch of veterans. *"The twice-mended does not break twice,"* says the keeper
 of the discarded, one scarred hand resting flat on the hull. The rattle tries
-three fixtures, finds them faithful, and goes hungry. The little ones would do
-well to remember it when he next asks them to feel a scrapping. They will owe
-him the feeling.
+three fixtures, finds them faithful, and goes hungry. The crew would do well to
+remember it when he next asks them to feel a scrapping. They will owe him the
+feeling.
 
 ### The refusal — Rekko and the Shamed one *(his authored signature moment)*
-*The scarred hand does not rise. Rekko watches the Shamed one reach for the
-little ones, and turns back to his heap.*
+*The scarred hand does not rise. Rekko watches the Shamed one reach for them,
+and turns back to his heap.*
 
 ### Dilemma voice lines
 - **The Dead Man's Hand:** *"The hand's story is not finished — only the

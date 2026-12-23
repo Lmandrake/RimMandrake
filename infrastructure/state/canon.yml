@@ -1885,6 +1885,15 @@ narrator:
     entry: no Narrator line is in the second person and none says "I". A god
     may still say "you" in his own voice. Voice rules:
     design/Jawa/narrator_corpus/narrator_frame.md section 1.
+  names_for_the_jawas_ruled: true
+  names_for_the_jawas_src: >
+    Owner, 2026-12-23, typed, verbatim: "While I do like the new Narrator tone,
+    please vary what it calls the Jawa. strange little creatures was an example
+    of how he talks about them, not a locked in phrasae he uses every time."
+    AMENDS third_person_src and "the short ones" of the 2026-08-30 entry: both
+    are examples of the manner, and neither is a fixed name. Rule: what he calls
+    them comes from the line; often a plain "they"
+    (narrator_frame.md section 1, "What he calls the Jawas").
 game_fact_voice:
   ruled: true
   src: >

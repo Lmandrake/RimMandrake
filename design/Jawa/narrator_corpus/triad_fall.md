@@ -30,45 +30,45 @@ that might be listening. It is.
 **First contact** _(the berserk pawn, the fabricator in pieces, the lights
 pulsing warmly)_:
 > Somewhere below the deckplates, something is delighted. What happened is
-> simple enough to tell: a mind came apart among the strange little creatures,
-> a machine died of it, and of the nine that dwell in this vessel, exactly one
-> found it beautiful. He is called the Spark-Maker, when he is called anything
-> at all — near the engines he is not named, and the newcomers would do well to
-> learn that habit. There is no use looking for the rattle. It has already
-> moved.
+> simple enough to tell: a mind came apart under one of the hoods, a machine
+> died of it, and of the nine that dwell in this vessel, exactly one found it
+> beautiful. He is called the Spark-Maker, when he is called anything at all —
+> near the engines he is not named, and the newcomers would do well to learn
+> that habit. There is no use looking for the rattle. It has already moved.
 
 **Boons** _(a fed Zizzik pays for ruin — never gratefully accept)_:
 - **S — Creative Sparks.** > In the night something skittered through the
   wiring, and this morning [PAWN] woke laughing, an idea arrived whole behind
-  the eyes. The Spark-Maker is pleased with the little ones' ruin and has left
-  payment. They had best take it. He would be offended if they didn't, and they
-  cannot afford his offense and his affection at once.
-- **M — The Betrayer's Gift.** > The ones coming to hurt the little creatures
-  are having a bad day. Their guns jam that never jammed; their machines cough;
-  the wrong spark has gone ahead of them like a herald. The lesson is an exact
-  one: it is not that he is on the little ones' side. It is that today, for his
-  own reasons, he is on the others' *less*.
+  the eyes. The Spark-Maker is pleased with the ruin and has left payment. It
+  had best be taken. He would be offended otherwise, and his offense and his
+  affection cannot both be afforded at once.
+- **M — The Betrayer's Gift.** > The ones who came over the dunes to do harm are
+  having a bad day. Their guns jam that never jammed; their machines cough; the
+  wrong spark has gone ahead of them like a herald. The lesson is an exact one:
+  it is not that he is on the defenders' side. It is that today, for his own
+  reasons, he is on the others' *less*.
 - **L — The Grand Short-Circuit.** > Far off, something proud and armored has
   begun to devour itself. Every safeguard its builders trusted is failing in
   order, politely, like guests leaving a burning house. The Spark-Maker has
-  thrown his favorite kind of feast, and he has thrown it in the little ones'
-  honor. Guests at such a feast should remember what is being celebrated: that
-  NOTHING holds. Nothing the proud ones built. Nothing the small ones build.
+  thrown his favorite kind of feast, and he has thrown it in honor of some
+  people in patched robes who never asked for one. Guests at such a feast should
+  remember what is being celebrated: that NOTHING holds. Nothing the proud ones
+  built. Nothing the humble ones build.
 
 **Demands** _(reign announcements)_:
 - **S.** > While the Spark-Maker holds the floor, one broken thing each day
   stays broken. Call it a courtesy. The rattle likes something to live in.
 - **M — the burnt offering.** > He asks plainly, which should worry them: one
-  working thing, destroyed by the clan's own hands, while it still works. Not
-  scrap. Not salvage. A thing with life in it, given to ruin on purpose. He can
-  tell the difference, and he is insulted by leftovers.
+  working thing, destroyed by the same hands that keep it running, while it
+  still runs. Not scrap. Not salvage. A thing with life in it, given to ruin on
+  purpose. He can tell the difference, and he is insulted by leftovers.
 - **L — honor the wake.** > For this reign, when a mind cracks, let it crack.
   No hand on the shoulder, no cell, no dart. The Spark-Maker wishes to watch
   his work run its course, and he wishes THEM to watch with him. He says they
   might learn something. He says it kindly, which is worse.
 
 **Taboo warnings**:
-- **S** _(everything instantly repaired)_: > The small ones are very quick with
+- **S** _(everything instantly repaired)_: > The menders are very quick with
   their wrenches. Every spark smothered, every rattle oiled. Tidiness, to one
   who dwells below the deckplates, is not virtue. It is hunger. His.
 - **M** _(a break suppressed during his reign)_: > They put [PAWN] down
@@ -92,17 +92,17 @@ pulsing warmly)_:
   looks elsewhere.
 - **L — THE WAKING** _(arrival — no exit once fired)_: > The rattle has
   stopped. There is perhaps a breath in which to understand what the silence
-  is: every quiet day the little ones hoarded, every spark smothered, every
-  crack painted over — banked, with interest, in a ledger kept below the
-  deckplates. It is all being withdrawn at once. There is no bargain to make
-  now. There was, earlier. The ship remembers earlier.
+  is: every quiet day hoarded, every spark smothered, every crack painted over —
+  banked, with interest, in a ledger kept below the deckplates. It is all being
+  withdrawn at once. There is no bargain to make now. There was, earlier. The
+  ship remembers earlier.
 - **Curse-lift lines**: > The rattle sounds again, far off and unhurried.
   Sated, for now. / > Somewhere below, a long, contented settling — the sound a
   house makes when it has decided not to fall on anyone today.
 
 **The slumber tells** _(the bank rising — three stages, ambient)_:
-1. > Now and then, from somewhere far aft, a faint rattle. The old hands do
-   not look up. The old hands are listening very hard.
+1. > Now and then, from somewhere far aft, a faint rattle. No one looks up.
+   Everyone is listening very hard.
 2. > The rattle walks the ship at night now, room to room, patient as a tally.
    The crew have begun leaving small broken things in corners, the way milk is
    left out for something no one would care to meet.
@@ -121,11 +121,11 @@ pulsing warmly)_:
 
 **Silences**:
 - > Something below the deckplates watched all of that happen and made no
-  sound at all. The old hands say his silence has a flavor. They will not
-  say what it tastes like.
-- > A rattle began — one beat — and chose not to finish. Whatever the little
-  creatures almost were to him today, they were not, and no one will ever tell
-  them which way the choice went.
+  sound at all. They have begun to say that his silence has a flavor. They will
+  not say what it tastes like.
+- > A rattle began — one beat — and chose not to finish. Whatever almost
+  happened here today did not, and no one will ever tell them which way the
+  choice went.
 
 ---
 
@@ -142,26 +142,26 @@ accepts is a death that is not one's own to grieve. Where Zizzik skitters and
 Ozzik mourns, Sh'kaar simply *arrives*, on schedule, like noon.
 
 **First contact** _(the third battle won; the ship two degrees warmer)_:
-> Three times now the strange little creatures have made the sand drink. No one
-> has told them that on this world the sun does not set — it waits — and
-> everything that fights beneath it is feeding something that cannot lose, only
-> be postponed. Sh'kaar the All-Searing has begun to warm to them. This is not
-> good news.
+> Three times now they have made the sand drink, these fighters who stand no
+> higher than a soldier's belt. No one has told them that on this world the sun
+> does not set — it waits — and everything that fights beneath it is feeding
+> something that cannot lose, only be postponed. Sh'kaar the All-Searing has
+> begun to warm to them. This is not good news.
 
 **Boons** _(the dark gifts — enjoy and distrust in the same breath)_:
-- **S — Keen Edge.** > A hardness has come into the small ones. Pain arrives
-  and is set aside; the hand does not shake on the trigger. This is his gift,
-  and it is real, and it is exactly the gift a farmer gives a fattening animal:
-  everything it needs to grow, nothing it needs to leave.
-- **M — The Searing Hour.** > For one fight, the light itself will lean on the
-  little ones' side of the field — every volley lands burning, every barrel
-  runs hot and true. He wants to see what they do with it. They will enjoy
-  this; but he is not watching them win. He is watching them fight.
+- **S — Keen Edge.** > A hardness has come into them. Pain arrives and is set
+  aside; the hand does not shake on the trigger. This is his gift, and it is
+  real, and it is exactly the gift a farmer gives a fattening animal: everything
+  it needs to grow, nothing it needs to leave.
+- **M — The Searing Hour.** > For one fight, the light itself will lean on one
+  side of the field, and it is theirs — every volley lands burning, every barrel
+  runs hot and true. He wants to see what they do with it. They will enjoy this;
+  but he is not watching them win. He is watching them fight.
 - **L — Annihilation.** > The enemy will break at the first blood. Not because
-  the little creatures are strong — because he has walked ahead of them into
-  the enemy's hearts and left nothing standing there. They will win without
-  effort, and the winning will feel like being handed a debt written in a
-  language they cannot read yet. They will read it.
+  the ones facing it are strong — because he has walked ahead of them into the
+  enemy's hearts and left nothing standing there. They will win without effort,
+  and the winning will feel like being handed a debt written in a language they
+  cannot read yet. They will read it.
 
 **Demands** _(reign announcements)_:
 - **S.** > The light on the sand has sharpened. While the All-Searing holds the
@@ -176,9 +176,9 @@ Ozzik mourns, Sh'kaar simply *arrives*, on schedule, like noon.
   smoke IS the message, and the message is him.
 
 **Taboo warnings**:
-- **S** _(mercy mid-battle)_: > The little ones took the surrender. Somewhere
-  above, the light flattened, the way noon goes when a verdict has been
-  reached. He does not forbid mercy. He prices it.
+- **S** _(mercy mid-battle)_: > They took the surrender. Somewhere above, the
+  light flattened, the way noon goes when a verdict has been reached. He does
+  not forbid mercy. He prices it.
 - **M** _(a battle fled)_: > They left a fight standing. What the All-Searing
   heard was this: not prudence — theft. That blood was on his table, and they
   carried it off, and the sun has a long memory and no night in which to
@@ -190,17 +190,17 @@ Ozzik mourns, Sh'kaar simply *arrives*, on schedule, like noon.
 
 **Curses** _(he brings the war HE wants to their door)_:
 - **S — Bloodlust Whisper** _(arrival)_: > There is heat-shimmer indoors now,
-  and the light runs a shade too white. The small ones have begun picking at
-  each other like kindling asking for a match, and the beasts outside watch the
-  walls with noon in their eyes. His war is seeded in their own house. It wants
-  only weather.
+  and the light runs a shade too white. Old bunkmates have begun picking at each
+  other like kindling asking for a match, and the beasts outside watch the walls
+  with noon in their eyes. His war is seeded in their own house. It wants only
+  weather.
 - **M — The Light Turns** _(arrival, exit inside)_: > The shadows have begun
   shortening at the wrong hours. Fires kindle near what they love; shots meant
-  outward find friends; the little ones drift into the open to fight the way HE
+  outward find friends; even the careful drift into the open to fight the way HE
   fights, because the light is teaching them. He will be led away by only one
-  thing, and they know already what it is: a death that is not theirs to
-  grieve. A captive walked into the desert. An enemy fed to an enemy. He does
-  not care that it is cheap. To him, all deaths cost the same.
+  thing, and they know already what it is: a death that is not theirs to grieve.
+  A captive walked into the desert. An enemy fed to an enemy. He does not care
+  that it is cheap. To him, all deaths cost the same.
 - **L — THE SEARING** _(arrival — no exit but through)_: > On the horizon there
   is a white glare that does not fade at night. What is coming is not a raid;
   it is a harvest, and it was sown by every battle they fed him, and it arrives
@@ -210,8 +210,8 @@ Ozzik mourns, Sh'kaar simply *arrives*, on schedule, like noon.
   the sun find nothing on the sand but sand.
 - **Curse-lift lines**: > The glare has stepped back to its ordinary cruelty.
   He is not gone. He is never gone. He is *waiting*, which is his name for
-  patience, which is his name for love. / > The heat aboard has eased. The old
-  hands touch the cool bulkhead the way one touches a scar.
+  patience, which is his name for love. / > The heat aboard has eased. Palms are
+  laid on the cool bulkhead the way one touches a scar.
 
 **Dilemma voice**:
 - *The Captive Champion:* > "A death that is not yours. Feed me and I will
@@ -223,12 +223,11 @@ Ozzik mourns, Sh'kaar simply *arrives*, on schedule, like noon.
   whole race is a fight somebody failed to finish."
 
 **Silences**:
-- > The sun said nothing today, which the old hands call the worst of his
-  moods: noon, full glare, and not one thing on the sand worth burning.
-  Yet.
+- > The sun said nothing today, and that is the worst of his moods: noon, full
+  glare, and not one thing on the sand worth burning. Yet.
 - > All that blood, and the light did not so much as flicker. Either he is
-  sated, or the little creatures have become so certainly his that he no longer
-  counts them. The crew have not decided which reading lets them sleep.
+  sated, or the ones who spilled it have become so certainly his that he no
+  longer counts them. The crew have not decided which reading lets them sleep.
 
 ---
 
@@ -247,10 +246,10 @@ GRAND, ready or not. The Narrator handles him gently and does not trust him at
 all.
 
 **First contact** _(the first true reach; the singing, cut off)_:
-> Magnificent. The strange little creatures should be proud. The singers were
-> proud too; everyone aboard heard how their song ends. There is a god here who
-> loves what the little ones just did more than any of the others love
-> anything, and he is the only one whose love they should fear. Ozzik the
+> Magnificent. Whoever held the tools should be proud, and whoever held the
+> lamp. The singers were proud too; everyone aboard heard how their song ends.
+> There is a god here who loves what they just did more than any of the others
+> love anything, and he is the only one whose love they should fear. Ozzik the
 > Shamed has seen their work. So, soon, will everyone else.
 
 **Boons** _(bait, and the letter admits it)_:
@@ -263,12 +262,11 @@ all.
   taller past what they have made. The Shamed is dreaming through them, and his
   dreams are magnificent, and every one of them, the ship recalls, has already
   come true once — briefly.
-- **L — Glory.** > Word of the little creatures is abroad, and it returns
-  bearing gifts: honor, admirers, hands eager to serve under so bright a name.
-  This letter is worth a long look. It is written in gold, and the gold is
+- **L — Glory.** > Word of a clan that lives in a dead ship is abroad, and it
+  returns bearing gifts: honor, admirers, hands eager to serve under so bright a
+  name. This letter is worth a long look. It is written in gold, and the gold is
   genuine, and somewhere beneath the sand there is a crown that was also
-  genuine. He wants the small ones to have everything the old ones had.
-  Everything.
+  genuine. He wants them to have everything the old ones had. Everything.
 
 **Demands**:
 - **S — display it.** > What they have made is being kept in a box, and he
@@ -289,42 +287,40 @@ all.
   one. Somewhere a cracked bell tried to ring and was held still. He
   understands hiding — no god aboard understands it better, or hates it more,
   for we were not always a people who hid. His words, and his *we*.
-- **M** _(a trophy sold)_: > They priced it. The thing the small hands made
-  great, weighed out in silver like grain. The ledger-god applauds; the Shamed
-  has turned his face away, and from under the sand, faintly, comes the sound
-  of a song stopping.
+- **M** _(a trophy sold)_: > They priced it. The thing they made great, weighed
+  out in silver like grain. The ledger-god applauds; the Shamed has turned his
+  face away, and from under the sand, faintly, comes the sound of a song
+  stopping.
 - **L — REIGN-BREAKER warning** _(humiliation unanswered while he fronts)_: >
-  The little creatures were shamed in the open, and they swallowed it, and the
-  swallowing is being watched. He has worn exactly that silence before — it is
-  what he is MADE of — and he did not seat himself at the front of this vessel
-  to watch his children rehearse his own fall. Let it be answered, or he will
-  stop holding the door against what answers in his place.
+  They were shamed in the open, and they swallowed it, and the swallowing is
+  being watched. He has worn exactly that silence before — it is what he is MADE
+  of — and he did not seat himself at the front of this vessel to watch his
+  children rehearse his own fall. Let it be answered, or he will stop holding
+  the door against what answers in his place.
 
 **Curses** _(the pride-crisis machinery — he makes them grand, ready or not)_:
 - **S — The Sting** _(arrival)_: > Polish is catching eyes aboard. The crew
   have tasted the prouder age and want it NOW — plates feel too plain, walls
   too low, the work of last season suddenly embarrassing. Nothing is wrong.
-  That is exactly the feeling that was had, once before, when nothing was
-  wrong.
-- **M — Renown** _(arrival, exit inside)_: > The little ones' name is traveling
-  without them. Strangers arrive already knowing their works; rivals speak of
-  them at fires they will never sit at; the worth of everything they hold is
-  being guessed at, generously, by people who count in raids. He calls this
-  fame and he is drunk on it. It can be sobered only one way, and it is the old
-  way, the desert way: the Unburdening. Let the wealth be given away, or a
-  grand thing built and walked from forever — let the sand hold their
-  greatness, where no one can price it. He will weep. He always weeps. It keeps
-  him.
+  The old ones had exactly that feeling, once, when nothing was wrong.
+- **M — Renown** _(arrival, exit inside)_: > Their name is traveling without
+  them. Strangers arrive already knowing their works; rivals speak of them at
+  fires they will never sit at; the worth of everything they hold is being
+  guessed at, generously, by people who count in raids. He calls this fame and
+  he is drunk on it. It can be sobered only one way, and it is the old way, the
+  desert way: the Unburdening. Let the wealth be given away, or a grand thing
+  built and walked from forever — let the sand hold their greatness, where no
+  one can price it. He will weep. He always weeps. It keeps him.
 - **L — THE SHAMING** _(arrival — no exit but through)_: > This letter is
   written in the register of elegy, because that is the only register left.
-  What comes now is scaled to everything the little ones banked: every triumph
-  displayed, every alliance flaunted, every proud broadcast — all of it
-  answered at once, as it was answered before, in the age no one sings about
-  because the singers were interrupted. The two who feed on such answerings
-  arrive fed. The crew are silent at their benches. Afterward — there will be
-  an afterward; there was last time, barely — only humble work answers: what
-  remains, mended; what the ancients left, restored; and the old vaults left to
-  teach grief its craft again.
+  What comes now is scaled to everything they banked: every triumph displayed,
+  every alliance flaunted, every proud broadcast — all of it answered at once,
+  as it was answered before, in the age no one sings about because the singers
+  were interrupted. The two who feed on such answerings arrive fed. The crew are
+  silent at their benches. Afterward — there will be an afterward; there was
+  last time, barely — only humble work answers: what remains, mended; what the
+  ancients left, restored; and the old vaults left to teach grief its craft
+  again.
 - **Curse-lift lines**: > The cracked bell has gone quiet. The crown settles a
   little deeper, holding what it was given. / > The expectation has drained out
   of the air like heat after sundown — a thing this world's sky never does, and
@@ -344,9 +340,9 @@ all.
   give it exactly once per asking: refuse."
 
 **Silences**:
-- > A glower from the Shamed contemplates what the small ones have built, and
-  he says nothing at all. The crown in the sand does not stir. Grief, the old
-  hands say, is what pride does with its silence.
+- > A glower from the Shamed contemplates what has been built here, and he says
+  nothing at all. The crown in the sand does not stir. Grief is what pride does
+  with its silence.
 - > He watched the humble work all day — the mending, the making-do, the
   smallness — and made no sound. From the temple speakers, very late, two
   notes of the old song played, and stopped, unfinished, like everything.

@@ -508,11 +508,13 @@ It is a **negotiation.** The design:
    onto real, §19.5-legal consequences (co-scheduled incidents / mood / quest-eligibility / biased
    opportunity; **never a material parachute** — the gods trade in *events and framing*, not silver).
 4. **★ SILENCE IS A MOVE — the warning shot.** A powerful-feeling god that *chooses not to speak* is
-   flagged to the player with a brief tell, so they feel the near-miss: *"A glower from Ozzik contemplates
-   you, but he remains quiet."* / *"A faint smile colors Oomo's eyes yellow for a moment, but he
-   whimsically remains in observance only."* This tells the player they **could** have provoked
-   something (good or ill) and the god declined *this time* — dread and relief in one line. Silence is
-   never empty; it's characterization.
+   flagged to the player with a brief tell, so they feel the near-miss: *"A
+   glower from Ozzik contemplates the newest thing on the workbench, but he
+   remains quiet."* / *"A faint smile colors Oomo's eyes yellow for a moment,
+   but he whimsically remains in observance only."* This tells the player they
+   **could** have provoked something (good or ill) and the god declined *this
+   time* — dread and relief in one line. Silence is never empty; it's
+   characterization.
 
 **Why this is safe AND deep:** the argument + negotiation is *pure narration over the existing vector* —
 the fragile part (actual injected consequences) still rides the §9 safe/fragile split. The LLM makes the

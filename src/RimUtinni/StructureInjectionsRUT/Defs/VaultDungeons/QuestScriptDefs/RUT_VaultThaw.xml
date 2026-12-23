@@ -27,7 +27,7 @@
       <rulesStrings>
         <li>questDescription->The reading gave up a place, and the ship gave up a face for it. Under the Rust Cathedral, where the metal walls are the treasure, the Forsaken sank a vault and the vault did its job. Everything inside is still switched on.
 
-The outer works will tell what kind of place it is before anyone is through the door. The little ones may walk the ring, or walk away. The core costs whatever it costs.</li>
+The outer works will tell what kind of place it is before anyone is through the door. The ring can be walked, or left alone. The core costs whatever it costs.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -80,14 +80,14 @@ The outer works will tell what kind of place it is before anyone is through the 
         <!-- Accepted: the ship remembers where it is. No inSignal = fires on accept. -->
         <li Class="QuestNode_Letter">
           <label>The ship remembers</label>
-          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault under the substellar glare, and now there is a mark on the map where the short ones did not put one.</text>
+          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault under the substellar glare, and now there is a mark on the map that no hand aboard put there.</text>
         </li>
 
         <!-- Arrival. -->
         <li Class="QuestNode_Letter">
           <inSignal>site.MapGenerated</inSignal>
           <label>Arrived: the Rust Cathedral</label>
-          <text>Lights, under the dust. Patrol routes worn into the floor by machines that never learned to stop. The short ones have found a thing that does not know it lost.</text>
+          <text>Lights, under the dust. Patrol routes worn into the floor by machines that never learned to stop. The scavengers have found a thing that does not know it lost.</text>
         </li>
 
         <!-- The garrison ring falls silent (real hostiles exist on a type-1 site, so this fires when they are dead). -->
@@ -95,7 +95,7 @@ The outer works will tell what kind of place it is before anyone is through the 
           <inSignal>site.AllEnemiesDefeated</inSignal>
           <letterDef>PositiveEvent</letterDef>
           <label>The garrison is silent</label>
-          <text>The garrison is down. Whatever the Forsaken meant to keep, they kept it this long. Matter and weapons only - the machines' parts fit nothing the short ones own, and nothing they own will ever fit the machines.</text>
+          <text>The garrison is down. Whatever the Forsaken meant to keep, they kept it this long. Matter and weapons only - the machines' parts fit nothing in the hold, and nothing in the hold will ever fit the machines.</text>
         </li>
 
         <li Class="QuestNode_RecordHistoryEvent">
@@ -111,7 +111,7 @@ The outer works will tell what kind of place it is before anyone is through the 
             <nodes>
               <li Class="QuestNode_Letter">
                 <label>Quest completed: the Rust Cathedral</label>
-                <text>The little creatures have been to the Cathedral's cellar and come back. The Cathedral noticed.</text>
+                <text>They have been to the Cathedral's cellar and come back. The Cathedral noticed.</text>
               </li>
 
               <li Class="QuestNode_RecordHistoryEvent">
@@ -207,14 +207,14 @@ Smaller than the one under the Cathedral. Not safer.</li>
         <!-- Accepted: the ship remembers where it is. No inSignal = fires on accept. -->
         <li Class="QuestNode_Letter">
           <label>The ship remembers</label>
-          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault in the Cathedral's pollution halo, and now there is a mark on the map where the short ones did not put one.</text>
+          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault in the Cathedral's pollution halo, and the map has a mark it did not have at supper.</text>
         </li>
 
         <!-- Arrival. -->
         <li Class="QuestNode_Letter">
           <inSignal>site.MapGenerated</inSignal>
           <label>Arrived: the Scorch</label>
-          <text>A perimeter still counting the hours since the last order. It will count the little creatures too.</text>
+          <text>A perimeter still counting the hours since the last order. It has begun on the footsteps now: a great many, and very light.</text>
         </li>
 
         <!-- The garrison ring falls silent (real hostiles exist on a type-1 site, so this fires when they are dead). -->
@@ -334,7 +334,7 @@ Still powered. Still held.</li>
         <!-- Accepted: the ship remembers where it is. No inSignal = fires on accept. -->
         <li Class="QuestNode_Letter">
           <label>The ship remembers</label>
-          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault on the Empire's Ashgarrison road, and now there is a mark on the map where the short ones did not put one.</text>
+          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault on the Empire's Ashgarrison road, and the map has been marked, neatly, in the night.</text>
         </li>
 
         <!-- Arrival. -->
@@ -365,7 +365,7 @@ Still powered. Still held.</li>
             <nodes>
               <li Class="QuestNode_Letter">
                 <label>Quest completed: the Fall Line</label>
-                <text>The short ones went to the Fall Line vault. Somewhere an Imperial clerk wrote down the date.</text>
+                <text>Someone went down into the Fall Line vault and came up again. Somewhere an Imperial clerk wrote down the date.</text>
               </li>
 
               <li Class="QuestNode_RecordHistoryEvent">
@@ -457,14 +457,14 @@ There is nothing in it to carry home. There is something in it to learn.</li>
         <!-- Accepted: the ship remembers where it is. No inSignal = fires on accept. -->
         <li Class="QuestNode_Letter">
           <label>The ship remembers</label>
-          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault on the warm edge of the nightside, and now there is a mark on the map where the short ones did not put one.</text>
+          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault on the warm edge of the nightside, and the map shows it, though the ink is nobody's.</text>
         </li>
 
         <!-- Arrival. -->
         <li Class="QuestNode_Letter">
           <inSignal>site.MapGenerated</inSignal>
           <label>Arrived: Deadstone</label>
-          <text>Torn open from within. The walls do not so much stand as remain. The little creatures are not the first thing to walk in here, and everything that walked in before them is still here in some form.</text>
+          <text>Torn open from within. The walls do not so much stand as remain. The ones at the door now are not the first to walk in here, and everything that walked in before them is still here in some form.</text>
         </li>
 
         <!-- Success = you went, and you came back. Armed only once the site map exists. -->
@@ -475,7 +475,7 @@ There is nothing in it to carry home. There is something in it to learn.</li>
             <nodes>
               <li Class="QuestNode_Letter">
                 <label>Quest completed: Deadstone</label>
-                <text>The little creatures came out of Deadstone. The ship, which has its own memory of what was loosed there, offers no comment - only a direction: the deep dark, past the last of the refugee lights, where the cold kept something else.</text>
+                <text>They came out of Deadstone quieter than they went in. The ship, which has its own memory of what was loosed there, offers no comment - only a direction: the deep dark, past the last of the refugee lights, where the cold kept something else.</text>
               </li>
 
               <li Class="QuestNode_RecordHistoryEvent">
@@ -567,7 +567,7 @@ No loot. Survival, and the shape of what happened.</li>
         <!-- Accepted: the ship remembers where it is. No inSignal = fires on accept. -->
         <li Class="QuestNode_Letter">
           <label>The ship remembers</label>
-          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault exactly on the terminator, and now there is a mark on the map where the short ones did not put one.</text>
+          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault exactly on the terminator, and the map has already been told.</text>
         </li>
 
         <!-- Arrival. -->
@@ -630,7 +630,7 @@ No loot. Survival, and the shape of what happened.</li>
 
 The Forsaken put their children in the cold when they knew they were losing. The vault has no power. It cannot be woken until someone brings it fire - a persona core, fed into the heart of the place, and there is no taking it back out.
 
-The little ones may wake them. Or take what is theirs. Or leave the door shut. The ship will remember which.</li>
+The sleepers can be woken. Or what is theirs can be taken. Or the door can stay shut. The ship will remember which.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -682,7 +682,7 @@ The little ones may wake them. Or take what is theirs. Or leave the door shut. T
 
         <li Class="QuestNode_Letter">
           <label>The ship remembers</label>
-          <text>The reading gave a place in the deep Umbra. The ship went quiet, and then said one word in the Cradle-register that the short ones do not have: a word for children. There is a mark on the map, and there are people under it.</text>
+          <text>The reading gave a place in the deep Umbra. The ship went quiet, and then said one word in the Cradle-register that the Jawa tongue does not have: a word for children. There is a mark on the map, and there are people under it.</text>
         </li>
 
         <li Class="QuestNode_Letter">
@@ -690,7 +690,7 @@ The little ones may wake them. Or take what is theirs. Or leave the door shut. T
           <label>Arrived: the Umbra vault</label>
           <text>Dark. Frost on every surface, thick enough to write in. The turrets on the ring are here, and they are asleep with everyone else - nothing in this place has drawn power in an age. At the core, a plinth with a socket the shape of a persona core, and beyond it, caskets.
 
-Feed the heart and the ring wakes with the hall. Open a casket and the war generation wakes with it. Break one, and it has been decided for them. Or the door can be shut again; the ship will know which.</text>
+Feed the heart and the ring wakes with the hall. Open a casket and the war generation wakes with it. Break one, and the matter has been decided on the sleepers' behalf. Or the door can be shut again; the ship will know which.</text>
         </li>
 
         <!-- ============================================================
@@ -732,13 +732,13 @@ Feed the heart and the ring wakes with the hall. Open a casket and the war gener
           <inSignal>site.RUT_SleepersWoken</inSignal>
           <letterDef>ThreatBig</letterDef>
           <label>The woken</label>
-          <text>They come up out of the cold fighting. Not for the short ones - past them. They say Rakata, which is their word for themselves, and Forsaken is not a word they know. They look at the short ones the way the short ones look at a droid with a loose panel.
+          <text>They come up out of the cold fighting. Not for the crew - past them. They say Rakata, which is their word for themselves, and Forsaken is not a word they know. They look at a Jawa the way a Jawa looks at a droid with a loose panel.
 
 Then one of them sees her, through the frost on the door, and stops.
 
 "And hey... isn't that a colonizer ship you're riding in?! What are you doing with that?"
 
-No gratitude. No question about the war, which they believe is still on. Only the ship, and whose she is. That question is now open, and they are the ones who opened it.</text>
+No gratitude. No question about the war, which they believe is still on. Only the ship, and whose she is. That question is now open, and it was the clan who opened it.</text>
         </li>
 
         <li Class="QuestNode_RecordHistoryEvent">
@@ -775,9 +775,9 @@ No gratitude. No question about the war, which they believe is still on. Only th
           <inSignal>site.RUT_SleepersLooted</inSignal>
           <letterDef>NegativeEvent</letterDef>
           <label>The caskets</label>
-          <text>The little creatures broke the caskets open for what was in them. What was in them was people, and now it is not. The Forsaken tech is theirs to carry.
+          <text>They broke the caskets open for what was in them. What was in them was people, and now it is not. The Forsaken tech is theirs to carry.
 
-The game will not dress this up, and neither will the ship.</text>
+This will not be dressed up, least of all by the ship.</text>
         </li>
 
         <li Class="QuestNode_RecordHistoryEvent">
@@ -800,9 +800,9 @@ The game will not dress this up, and neither will the ship.</text>
             <nodes>
               <li Class="QuestNode_Letter">
                 <label>Quest completed: the Umbra vault</label>
-                <text>The little creatures shut the door on the sleepers. The cold will keep them the way it has kept them, and the war they are still fighting will go on without a single shot.
+                <text>The door is shut on the sleepers again. The cold will keep them the way it has kept them, and the war they are still fighting will go on without a single shot.
 
-The ship, which once carried their parents here under another name, says nothing about it. It will remember that the little ones did not decide for them. It remembers everything.</text>
+The ship, which once carried their parents here under another name, says nothing about it. It will remember that the choice was there to be made for them, and was not. It remembers everything.</text>
               </li>
 
               <li Class="QuestNode_RecordHistoryEvent">
@@ -860,11 +860,11 @@ The ship, which once carried their parents here under another name, says nothing
         <li Class="QuestNode_Letter">
           <letterDef>ThreatBig</letterDef>
           <label>The claim</label>
-          <text>They found the ship. Not many - the ones the little creatures woke, and the ones those woke on the way, from halls the reading never showed. Enough.
+          <text>They found the ship. Not many - the ones who were woken, and the ones those woke on the way, from halls the reading never showed. Enough.
 
 The demand is short, and it is not a negotiation: the colonizer vessel is Rakata property, and the short ones aboard her are a cargo error. Hand her over.
 
-There is no version of this in which the short ones hand her over. The woken know that. They came anyway. Ta'Baa, who does not root, has an opinion about whose she is.</text>
+There is no version of this in which a Jawa hands over a ship. The woken know that. They came anyway. Ta'Baa, who does not root, has an opinion about whose she is.</text>
         </li>
 
         <li Class="QuestNode_Delay">
@@ -879,7 +879,7 @@ There is no version of this in which the short ones hand her over. The woken kno
           <canTimeoutOrFlee>true</canTimeoutOrFlee>
           <tag>woken</tag>
           <customLetterLabel>The woken have come for the ship</customLetterLabel>
-          <customLetterText>Forsaken soldiers, the ones the little creatures thawed, walking in from the dark with their frightening weaponry and no interest in the short ones at all. What they want is behind the short ones, on the landing pad.</customLetterText>
+          <customLetterText>Forsaken soldiers, the same ones that were thawed, walking in from the dark with their frightening weaponry and no interest in the defenders at all. What they want is standing on the landing pad.</customLetterText>
         </li>
 
         <!-- Dead or fled: the refusal stands. The Reclamation is NOT chained from
@@ -930,7 +930,7 @@ This is not the end of the claim. It is the first hearing.</text>
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->Every Forsaken the clan ever woke, united, with the Ascendant Helix beside them, in one concentrated attempt to take the Utinni back. If the clan survives it, the woken are done with her - and the Helix's boons are done with the clan.</li>
+        <li>questDescription->Every Forsaken ever woken, united, with the Ascendant Helix beside them, in one concentrated attempt to take the Utinni back. If the clan survives it, the woken are done with her - and the Helix's boons are done too.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -949,11 +949,11 @@ This is not the end of the claim. It is the first hearing.</text>
         <li Class="QuestNode_Letter">
           <letterDef>ThreatBig</letterDef>
           <label>The Reclamation</label>
-          <text>All of them. Every casket the little ones opened and every casket the woken opened after, walking together for the first time since the war they never finished - and beside them, the Ascendant Helix, who have decided that the way to be heard by their ancestors is to hand them a ship.
+          <text>All of them. Every casket that was opened and every casket the woken opened after, walking together for the first time since the war they never finished - and beside them, the Ascendant Helix, who have decided that the way to be heard by their ancestors is to hand them a ship.
 
-The Helix boons stop today. The short ones could have seen that coming; the ship did.
+The Helix boons stop today. Anyone could have seen that coming; the ship did.
 
-This is the Reclamation. If they survive it, it is over.</text>
+This is the Reclamation. If the clan still holds her afterward, it is over.</text>
         </li>
 
 
@@ -1019,7 +1019,7 @@ This is the Reclamation. If they survive it, it is over.</text>
           <label>Survived</label>
           <text>It is over. The war generation broke on the clan's walls, and something in them broke with it: they will not come for her again. Not gratitude. Not peace. The ancient word for it is closer to dominated.
 
-The Helix stood among them until the end, and were refused at the end - "If you will not share your wisdom and power, then I will learn from what destroyed you," one of them said, to a Rakata who answered with a disgust that radiated like heat. The Helix have their answer now. So do the little creatures.</text>
+The Helix stood among them until the end, and were refused at the end - "If you will not share your wisdom and power, then I will learn from what destroyed you," one of them said, to a Rakata who answered with a disgust that radiated like heat. The Helix have their answer now. So does everyone who was standing near enough to hear.</text>
         </li>
 
         <li Class="QuestNode_RecordHistoryEvent">
@@ -1040,7 +1040,7 @@ The Helix stood among them until the end, and were refused at the end - "If you 
 
 "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me."
 
-It said nothing to the little creatures. It never does. But it let them hear.</text>
+It said nothing to the Jawas who were listening. It never does. But it let them hear.</text>
         </li>
 
         <li Class="QuestNode_End">

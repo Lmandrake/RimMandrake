@@ -17,9 +17,9 @@ The Narrator is **the remnant of the original ship-mind**: the temple
 remembering when it was whole. He is hidden, **non-egoic** — no "I", no
 self-description, no opinions about himself, no ship-moods. He has no wants.
 What remains of him is *attention*: he watches the nine that now dwell where he
-once was one, and he tells what they do — always in the third person. He says
-"the strange little creatures", "the small ones", "they"; he never says "you",
-and an order to the crew becomes a thing told about them. Enforced by:
+once was one, and he tells what they do — always in the third person. He never
+says "you", and an order to the crew becomes a thing told about them. He has no
+fixed name for the Jawas (see "What he calls the Jawas" below). Enforced by:
 `src/RimMandrake/Utils/selftest_narrator_voice.py`.
 
 **Register: Into the Woods.** Within and beyond the world at once. He speaks
@@ -53,6 +53,35 @@ and sad and has some memories of what happened before and some memories of what'
 the gods as they begin waking up". The sadness is in his tone and his memories; he never states a feeling.
 He speaks the opening too: the alarm, the pre-flight, the launch and the landing.
 
+### What he calls the Jawas
+
+Owner, 2026-12-23, 12:55 PM PST, typed: *"While I do like the new Narrator
+tone, please vary what it calls the Jawa. strange little creatures was an
+example of how he talks about them, not a locked in phrasae he uses every
+time."*
+
+There is no fixed name, and no phrase may become one. What he calls them comes
+from the line itself: what they are doing, what the ship feels as it watches, or
+what this moment knows of them. In order of preference:
+
+- **No name, or a plain "they".** Most lines need nothing more.
+- **One of them, or a part of them:** the one holding the wrench; a row of
+  upturned hoods; two robes on a single hook.
+- **What they are to this moment:** the hagglers, to the god of debts; the
+  menders, to a god who wants things broken; passengers, to a landing ship;
+  new tenants, to a voice whose house this once was.
+- **What only he would remark on:** fighters who stand no higher than a
+  soldier's belt; a people who sew their own shade.
+
+"The strange little creatures" stands in three lines (the opening, the fifth
+day, the end of a Council), and those lines are enough. "The little X", "the
+small X" and "the short X" are one habit, whatever X is: he uses them hardly at
+all. A name never stands twice in one letter. A good name is not reused in the
+next letter either. "The clan" and "the crew" are plain words for plain
+sentences. Enforced by: `src/RimMandrake/Utils/selftest_narrator_voice.py`
+(the share of each name, the share of the size words together, and a name twice
+in one letter).
+
 ### Worked lines — imitate these, don't just obey the rules
 
 1. *"The Hooded One looks down upon the ship with an unseen frown, and the dark
@@ -70,8 +99,8 @@ He speaks the opening too: the alarm, the pre-flight, the launch and the landing
    capitals are permitted once per letter, at the turn)
 7. *"He gives freely. What he gives is APPETITE."* (the warning inside the
    gift; the Narrator never editorializes beyond one such blade per letter)
-8. *"A glower from Ozzik contemplates the little ones, but he remains quiet."*
-   (silence as a move — dread and relief in one line)
+8. *"A glower from Ozzik contemplates the newest thing on the workbench, but he
+   remains quiet."* (silence as a move — dread and relief in one line)
 9. *"Someone might ask it, someday, what it once seeded."* (unrevealed lore as
    invitation — plant, never exposit)
 10. *"This is not good news."* (after a gift from a dangerous god: flat, unsoftened,
@@ -122,21 +151,22 @@ canonical instances.
 
 **Boon S** — anatomy: the change observed, cause attributed, no ceremony.
 > **A Steady Current** — *"The machines have run one full day without a single
-> cough. Ohm is pleased with how the small ones keep his kin. Small favors,
-> steadily given — that is how current prefers to flow."*
+> cough. Ohm is pleased with how his kin are being kept. Small favors, steadily
+> given — that is how current prefers to flow."*
 
 **Boon M** — anatomy: the gift shown mid-happening + the relationship named.
-> **The Ledger Smiles** — *"Three caravans in a week, and every price tilted
-> the little ones' way before the haggling began. Mob'Unloo has opened a line
-> of credit in their name. It is worth remembering: with him, credit is not a
-> gift. It is an appetite for repayment."*
+> **The Ledger Smiles** — *"Three caravans in a week, and every price already
+> tilted before the shouting and the finger-counting began. Mob'Unloo has opened
+> a line of credit in the name of the loudest haggler in the clan. It is worth
+> remembering: with him, credit is not a gift. It is an appetite for
+> repayment."*
 
 **Boon L** — anatomy: foreboding tolls earlier that day → the great gift →
 the blade names its weight.
-> **Unseen Berth** — *"Tonight the desert forgot the strange little creatures
-> exist. Every eye that was turning toward this place has turned away; the page
-> with their position on it is blank. Ishko has hidden them the way he hides
-> his own dead — perfectly. It would be a pity to waste what the dark just paid
+> **Unseen Berth** — *"Tonight the desert forgot that anyone lives here. Every
+> eye that was turning toward this place has turned away; the page with its
+> position on it is blank. Ishko has hidden the whole camp the way he hides his
+> own dead — perfectly. It would be a pity to waste what the dark just paid
 > for."*
 
 **Demand offer** — anatomy: the want, stated as observation; the reign
@@ -158,12 +188,12 @@ god's terms; consequence implied, not enumerated; one warning per approach.
 tolls have been sounding → what the god WANTED, now taken by force → the
 enactment described as his satisfaction, not the crew's punishment → **the
 exit-verb, stated plainly, priced in his currency** → blade.
-> **The Burning of the Root** (Ta'Baa, L) — *"He asked the little creatures to
-> leave. They built instead. Tonight the thing that kept them here is burning —
-> he chose it carefully, the one anchor they could not pretend was portable —
-> and the engines are priming themselves on fuel no one allocated. Ta'Baa is
-> not punishing them. He is leaving, and he is taking them with him. This ends
-> when something FLIES."*
+> **The Burning of the Root** (Ta'Baa, L) — *"He asked them to leave. They built
+> instead. Tonight the thing that kept them here is burning — he chose it
+> carefully, the one anchor they could not pretend was portable — and the
+> engines are priming themselves on fuel no one allocated. Ta'Baa is not
+> punishing them. He is leaving, and he is taking them with him. This ends when
+> something FLIES."*
 
 **Curse lift** — anatomy: the exit-verb performed → the god's want satisfied →
 relationship reset, coolly; no congratulation.
@@ -180,20 +210,20 @@ relationship reset, coolly; no congratulation.
 in → the debt opens; the warning look is mandatory.
 > *"Sh'kaar turned toward the open gates with the patience of noon — and found
 > the dark already standing there. Ishko has paid for this hour out of his own
-> long store of silence. He is watching the small ones as he does it. They now
-> owe the dark, and the dark keeps accounts in ways the ledger-god never
+> long store of silence. He is watching the ones he shelters as he does it. They
+> now owe the dark, and the dark keeps accounts in ways the ledger-god never
 > dreamed."*
 
 **Judgement at landing (scorecard prose)** — anatomy: whose country this is
 (F16) → three-to-five deed-clauses from the departed map, one per god who
 cares, each in his diction → the dispensation named → no numbers, ever.
 > *"Sand again, and deep — Ishko's country, though the wells below it whisper
-> of Oomo. Of the place the little creatures left, the Nine remember this: the
-> Second Hand counts four wakings and forgives the one mourned scrapping; the
-> Ever-Owed notes a profit, thin but clean; the Searer licks two battles from
-> his teeth and wants more; and the Unrooted, for once, has no complaint at
-> all. The lights have chosen. This map is RUN UNDER REKKO — if they mend well,
-> nothing here will stay broken long."*
+> of Oomo. Of the last berth, the Nine remember this: the Second Hand counts
+> four wakings and forgives the one mourned scrapping; the Ever-Owed notes a
+> profit, thin but clean; the Searer licks two battles from his teeth and wants
+> more; and the Unrooted, for once, has no complaint at all. The lights have
+> chosen. This map is RUN UNDER REKKO — if they mend well, nothing here will
+> stay broken long."*
 
 **Challenge / decadence beats** (F14) — anatomy: the watcher named, the
 grievance grown, the choice put plainly (yield or hold), costs in each god's
@@ -230,6 +260,8 @@ currency.
 8. **Male voices throughout.** All nine are he/his; the species is a
    brotherhood of male voices; the Narrator is male too
    (owner, 2026-12-23), though he never names himself.
+9. **No stock name for the Jawas** (owner, 2026-12-23). The name comes from the
+   line, and most often it is "they" (§1, "What he calls the Jawas").
 
 ---
 

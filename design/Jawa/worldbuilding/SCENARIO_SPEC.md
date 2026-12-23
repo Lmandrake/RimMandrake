@@ -99,7 +99,7 @@ once.* It does, in the penultimate paragraph, where it lands as a threat rather 
 
 > The Gamorreans can already be heard running.
 
-> Ash'karr - the Sundered - is a bad world to be caught on and a worse one to be sold on. The hatch is open. The hull belongs to the little creatures because they woke it, and a thing that could still be made to work was never scrap; it was a sleeping hand, owed its waking.
+> Ash'karr - the Sundered - is a bad world to be caught on and a worse one to be sold on. The hatch is open. The hull is the clan's, because the clan woke it, and a thing that could still be made to work was never scrap; it was a sleeping hand, owed its waking.
 
 > Now they have only to get it off the ground.
 

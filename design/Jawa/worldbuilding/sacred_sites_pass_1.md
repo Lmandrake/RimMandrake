@@ -195,12 +195,12 @@ covering the extremes and two contested cases from §2:
 
 > **Deep dayside (arc <30, e.g. Anvil/Scorch/Rust Cathedral vicinity):** "The ship settles
 > onto ground that has never once been shadowed. Something vast and white-hot notes the
-> little creatures' arrival without hurry — it has always known they would come here
-> eventually. Everyone does, in the end."
+> arrival without hurry — it has always known this ship would come here eventually.
+> Everyone does, in the end."
 
 > **Volcanic Sh'kaar site (Scald rim):** "Steam rises where the mountain bleeds. This is a
 > forge, not a shore — the water here was never meant for drinking, only for boiling.
-> Something in the rock is pleased that the small ones noticed the difference."
+> Something in the rock is pleased that somebody aboard noticed the difference."
 
 > **Oasis (Oomo archetype):**
 > "A single trembling drop holds itself against the whole desert's want to drink it. The
@@ -209,13 +209,13 @@ covering the extremes and two contested cases from §2:
 
 > **Terminator / contested (Twilight Sea, Grey Sea, mycoid belt):** "Two arguments are
 > already being made about this ground before a single crate is unpacked — one voice claims
-> the long light, the other the long dark, and neither will yield the seam between them. The
-> strange little creatures have landed in the argument itself."
+> the long light, the other the long dark, and neither will yield the seam between them.
+> The ship has landed in the argument itself."
 
 > **Deep nightside (Ishko country, Umbra):** "No sun has ever touched this ground and none
 > ever will. A pair of eyes that were already here before the ship arrived seem, for a
-> moment, almost approving — the little ones have found the one place on this world that
-> agrees with hiding."
+> moment, almost approving — a people in deep hoods have found the one place on this world
+> that agrees with hiding."
 
 > **The Kiln (Zizzik/Mob'Unloo contest):** "Five tiles of dead flat ground sit inside eight
 > hundred tiles of ordinary sand, and nothing has grown here since a manifest was cleared

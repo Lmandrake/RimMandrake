@@ -16,10 +16,11 @@ person. Ten of them are here. The question for you: is this his voice?
 | **After a Council of the gods** | You may notice that nobody asked you. That is what it is to be beloved of nine. | It may be noticed that nobody asked the strange little creatures. That is what it is to be beloved of nine. |
 | **The opening** | You went in through a seam no Gamorrean could ever fit through. You took nothing. You measured. Then you put a mind in it. | The strange little creatures went in through a seam no Gamorrean could ever fit through. They took nothing. They measured. Then they put a mind in it. |
 
+The names for the Jawas in these lines changed again the same afternoon: `names_for_his_read_2026-12-23.md`.
+
 What else changed:
 
 - **Orders became wishes.** "Send someone OUT" is now "He would have someone sent OUT".
-- **He varies the name:** the strange little creatures, the small ones, the little ones, the short ones, the clan, they.
 - **The opening text of the campaign and the letters of the six frozen vaults** were not in the pages of his lines. They
   changed too, because he speaks them.
 - **The short lines about a silent god,** which you have not blessed yet, also lost their "I". "I confess I find the

@@ -137,33 +137,36 @@ VAULTS = [
     dict(id="V1", slug="RustCathedral", tile=11353, vtype=1, rating=3,
          place="the Rust Cathedral", region="under the substellar glare",
          name="The Vault That Held: Rust Cathedral",
+         mark="now there is a mark on the map that no hand aboard put there",
          desc=("The reading gave up a place, and the ship gave up a face for it. Under the "
                "Rust Cathedral, where the metal walls are the treasure, the Forsaken sank a "
                "vault and the vault did its job. Everything inside is still switched on.\n\n"
                "The outer works will tell what kind of place it is before anyone is through "
-               "the door. The little ones may walk the ring, or walk away. The core costs "
-               "whatever it costs."),
+               "the door. The ring can be walked, or left alone. The core costs whatever it "
+               "costs."),
          arrive=("Lights, under the dust. Patrol routes worn into the floor by machines that "
-                 "never learned to stop. The short ones have found a thing that does not know "
+                 "never learned to stop. The scavengers have found a thing that does not know "
                  "it lost."),
          cleared=("The garrison is down. Whatever the Forsaken meant to keep, they kept it "
-                  "this long. Matter and weapons only - the machines' parts fit nothing the "
-                  "short ones own, and nothing they own will ever fit the machines."),
-         left="The little creatures have been to the Cathedral's cellar and come back. The Cathedral noticed."),
+                  "this long. Matter and weapons only - the machines' parts fit nothing in "
+                  "the hold, and nothing in the hold will ever fit the machines."),
+         left="They have been to the Cathedral's cellar and come back. The Cathedral noticed."),
     dict(id="V2", slug="Scorch", tile=4000, vtype=1, rating=2,
          place="the Scorch", region="in the Cathedral's pollution halo",
          name="The Vault That Held: Scorch",
+         mark="the map has a mark it did not have at supper",
          desc=("Outer works, the reading says - a vault the Forsaken built to guard the "
                "approaches to something larger. It sits in the Scorch, in ground the Enclaves "
                "still argue over, and it is still powered.\n\n"
                "Smaller than the one under the Cathedral. Not safer."),
-         arrive=("A perimeter still counting the hours since the last order. It will count "
-                 "the little creatures too."),
+         arrive=("A perimeter still counting the hours since the last order. It has begun "
+                 "on the footsteps now: a great many, and very light."),
          cleared="The outer works have fallen quiet. What is metal can be taken, and quickly; the Enclaves will have seen the smoke.",
          left="A vault visited in the Scorch. The Enclaves keep a ledger of who walks on their ground."),
     dict(id="V3", slug="FallLine", tile=9167, vtype=1, rating=3,
          place="the Fall Line", region="on the Empire's Ashgarrison road",
          name="The Vault That Held: Fall Line",
+         mark="the map has been marked, neatly, in the night",
          desc=("A vault on the Fall Line, far from the Cathedral's trip - route-spread, the "
                "way the Forsaken built when they expected to fight along a road. It sits "
                "under the Empire's patrol ground now, which is a second garrison the reading "
@@ -171,24 +174,26 @@ VAULTS = [
                "Still powered. Still held."),
          arrive="The garrison wakes the way a machine wakes: all at once and without surprise.",
          cleared="Silence on the Fall Line. Matter, weapons, the smell of ozone. The patrols will come to see what stopped shooting.",
-         left="The short ones went to the Fall Line vault. Somewhere an Imperial clerk wrote down the date."),
+         left="Someone went down into the Fall Line vault and came up again. Somewhere an Imperial clerk wrote down the date."),
     dict(id="V4", slug="Deadstone", tile=17461, vtype=2, rating=3,
          place="Deadstone", region="on the warm edge of the nightside",
          name="The Vault That Fell: Deadstone",
+         mark="the map shows it, though the ink is nobody's",
          desc=("Not every vault held. The reading names one in Deadstone that was breached "
                "from the inside, and the thing that got out is still there, still "
                "multiplying, in ground that already breeds bioweapon leavings.\n\n"
                "There is nothing in it to carry home. There is something in it to learn."),
          arrive=("Torn open from within. The walls do not so much stand as remain. The "
-                 "little creatures are not the first thing to walk in here, and everything "
+                 "ones at the door now are not the first to walk in here, and everything "
                  "that walked in before them is still here in some form."),
          cleared=None,
-         left=("The little creatures came out of Deadstone. The ship, which has its own memory of what was "
-               "loosed there, offers no comment - only a direction: the deep dark, past the "
+         left=("They came out of Deadstone quieter than they went in. The ship, which has its own memory "
+               "of what was loosed there, offers no comment - only a direction: the deep dark, past the "
                "last of the refugee lights, where the cold kept something else.")),
     dict(id="V5", slug="Slough", tile=37, vtype=2, variant="sealed", rating=3,
          place="the Slough", region="exactly on the terminator",
          name="The Vault That Fell: Slough",
+         mark="the map has already been told",
          desc=("A second breach, from the other side of the world - a vault in the Slough, on "
                "the terminator line, lost the same way Deadstone was lost. The gelatinous "
                "thing that owns the ground there did not come from nowhere.\n\n"
@@ -210,8 +215,8 @@ V6 = dict(id="V6", slug="Umbra", tile=20853, vtype=3, rating=4,
                 "The vault has no power. It cannot be woken until someone brings it fire - a "
                 "persona core, fed into the heart of the place, and there is no taking it "
                 "back out.\n\n"
-                "The little ones may wake them. Or take what is theirs. Or leave the door "
-                "shut. The ship will remember which."))
+                "The sleepers can be woken. Or what is theirs can be taken. Or the door can "
+                "stay shut. The ship will remember which."))
 
 # ---------------------------------------------------------------------------
 # Site parts and gen steps - one per type.
@@ -381,7 +386,7 @@ def vault_quest(v):
 
 {site_setup(v['tile'], v['vtype'], v.get('variant'))}
         <!-- Accepted: the ship remembers where it is. No inSignal = fires on accept. -->
-{letter("The ship remembers", f"The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault {v['region']}, and now there is a mark on the map where the short ones did not put one.")}
+{letter("The ship remembers", f"The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault {v['region']}, and {v['mark']}.")}
         <!-- Arrival. -->
 {letter(f"Arrived: {v['place']}", v['arrive'], in_signal="site.MapGenerated")}
 """
@@ -414,16 +419,16 @@ def vault_quest(v):
 def v6_quest():
     v = V6
     defname = "RUT_VaultThaw_V6_Umbra"
-    woken_line = ("They come up out of the cold fighting. Not for the short ones - past them. They say Rakata, "
+    woken_line = ("They come up out of the cold fighting. Not for the crew - past them. They say Rakata, "
                   "which is their word for themselves, and Forsaken is not a word they know. "
-                  "They look at the short ones the way the short ones look at a droid with a "
+                  "They look at a Jawa the way a Jawa looks at a droid with a "
                   "loose panel.\n\n"
                   "Then one of them sees her, through the frost on the door, and stops.\n\n"
                   "\"And hey... isn't that a colonizer ship you're riding in?! What are you doing "
                   "with that?\"\n\n"
                   "No gratitude. No question about the war, which they believe is still on. "
-                  "Only the ship, and whose she is. That question is now open, and they are "
-                  "the ones who opened it.")
+                  "Only the ship, and whose she is. That question is now open, and it was "
+                  "the clan who opened it.")
     body = f"""  <QuestScriptDef>
     <defName>{defname}</defName>
     <!-- Fires ONLY through RUT_GiveQuest_VaultThaw_V6_Umbra (IncidentDefs_Vaults.xml).
@@ -456,8 +461,8 @@ def v6_quest():
         </li>
 
 {site_setup(v['tile'], 3)}
-{letter("The ship remembers", "The reading gave a place in the deep Umbra. The ship went quiet, and then said one word in the Cradle-register that the short ones do not have: a word for children. There is a mark on the map, and there are people under it.")}
-{letter("Arrived: the Umbra vault", "Dark. Frost on every surface, thick enough to write in. The turrets on the ring are here, and they are asleep with everyone else - nothing in this place has drawn power in an age. At the core, a plinth with a socket the shape of a persona core, and beyond it, caskets.\n\nFeed the heart and the ring wakes with the hall. Open a casket and the war generation wakes with it. Break one, and it has been decided for them. Or the door can be shut again; the ship will know which.", in_signal="site.MapGenerated")}
+{letter("The ship remembers", "The reading gave a place in the deep Umbra. The ship went quiet, and then said one word in the Cradle-register that the Jawa tongue does not have: a word for children. There is a mark on the map, and there are people under it.")}
+{letter("Arrived: the Umbra vault", "Dark. Frost on every surface, thick enough to write in. The turrets on the ring are here, and they are asleep with everyone else - nothing in this place has drawn power in an age. At the core, a plinth with a socket the shape of a persona core, and beyond it, caskets.\n\nFeed the heart and the ring wakes with the hall. Open a casket and the war generation wakes with it. Break one, and the matter has been decided on the sleepers' behalf. Or the door can be shut again; the ship will know which.", in_signal="site.MapGenerated")}
         <!-- ============================================================
              The three-way scene. Two of the three arrive on signals no
              vanilla QuestPart sends natively - MapComponent_VaultSleepers
@@ -516,7 +521,7 @@ def v6_quest():
 {end("Success", in_signal="ClaimDue")}
 
         <!-- LOOT: kills them, plainly. The game says so. -->
-{letter("The caskets", "The little creatures broke the caskets open for what was in them. What was in them was people, and now it is not. The Forsaken tech is theirs to carry.\n\nThe game will not dress this up, and neither will the ship.", in_signal="site.RUT_SleepersLooted", letter_def="NegativeEvent")}
+{letter("The caskets", "They broke the caskets open for what was in them. What was in them was people, and now it is not. The Forsaken tech is theirs to carry.\n\nThis will not be dressed up, least of all by the ship.", in_signal="site.RUT_SleepersLooted", letter_def="NegativeEvent")}
 {history("RUT_VaultSleepersKilled", in_signal="site.RUT_SleepersLooted")}
 {end("Success", in_signal="site.RUT_SleepersLooted")}
 
@@ -527,7 +532,7 @@ def v6_quest():
           <inSignalDisable>SleepersTouched</inSignalDisable>
           <node Class="QuestNode_Sequence">
             <nodes>
-{letter("Quest completed: the Umbra vault", "The little creatures shut the door on the sleepers. The cold will keep them the way it has kept them, and the war they are still fighting will go on without a single shot.\n\nThe ship, which once carried their parents here under another name, says nothing about it. It will remember that the little ones did not decide for them. It remembers everything.", indent=14)}
+{letter("Quest completed: the Umbra vault", "The door is shut on the sleepers again. The cold will keep them the way it has kept them, and the war they are still fighting will go on without a single shot.\n\nThe ship, which once carried their parents here under another name, says nothing about it. It will remember that the choice was there to be made for them, and was not. It remembers everything.", indent=14)}
 {history("RUT_VaultLeftSleeping", indent=14)}
 {end("Success", indent=14)}
             </nodes>
@@ -543,11 +548,11 @@ def v6_quest():
 
 
 def claim_conflict():
-    demand = ("They found the ship. Not many - the ones the little creatures woke, and the ones "
+    demand = ("They found the ship. Not many - the ones who were woken, and the ones "
               "those woke on the way, from halls the reading never showed. Enough.\n\n"
               "The demand is short, and it is not a negotiation: the colonizer vessel is "
               "Rakata property, and the short ones aboard her are a cargo error. Hand her over.\n\n"
-              "There is no version of this in which the short ones hand her over. The woken know "
+              "There is no version of this in which a Jawa hands over a ship. The woken know "
               "that. They came anyway. Ta'Baa, who does not root, has an opinion about whose she is.")
     gone = ("Dead, or gone into the dark with a grudge the size of a lost war. They will not "
             "forgive the refusal; they were never going to forgive the rescue.\n\n"
@@ -591,7 +596,7 @@ def claim_conflict():
           <canTimeoutOrFlee>true</canTimeoutOrFlee>
           <tag>woken</tag>
           <customLetterLabel>The woken have come for the ship</customLetterLabel>
-          <customLetterText>Forsaken soldiers, the ones the little creatures thawed, walking in from the dark with their frightening weaponry and no interest in the short ones at all. What they want is behind the short ones, on the landing pad.</customLetterText>
+          <customLetterText>Forsaken soldiers, the same ones that were thawed, walking in from the dark with their frightening weaponry and no interest in the defenders at all. What they want is standing on the landing pad.</customLetterText>
         </li>
 
         <!-- Dead or fled: the refusal stands. The Reclamation is NOT chained from
@@ -612,25 +617,25 @@ def claim_conflict():
 
 
 def reclamation():
-    coming = ("All of them. Every casket the little ones opened and every casket the woken opened after, "
+    coming = ("All of them. Every casket that was opened and every casket the woken opened after, "
               "walking together for the first time since the war they never finished - and "
               "beside them, the Ascendant Helix, who have decided that the way to be heard "
               "by their ancestors is to hand them a ship.\n\n"
-              "The Helix boons stop today. The short ones could have seen that coming; the ship did.\n\n"
-              "This is the Reclamation. If they survive it, it is over.")
+              "The Helix boons stop today. Anyone could have seen that coming; the ship did.\n\n"
+              "This is the Reclamation. If the clan still holds her afterward, it is over.")
     survived = ("It is over. The war generation broke on the clan's walls, and something in them "
                 "broke with it: they will not come for her again. Not gratitude. Not peace. "
                 "The ancient word for it is closer to dominated.\n\n"
                 "The Helix stood among them until the end, and were refused at the end - "
                 "\"If you will not share your wisdom and power, then I will learn from what "
                 "destroyed you,\" one of them said, to a Rakata who answered with a disgust "
-                "that radiated like heat. The Helix have their answer now. So do the little creatures.")
+                "that radiated like heat. The Helix have their answer now. So does everyone who was standing near enough to hear.")
     cathedral = ("Somewhere under the substellar glare a mind that has slept through empires "
                  "stirred long enough to say one thing to the woken who came to it afterward, "
                  "asking to be recognised:\n\n"
                  "\"I am bound to an Empire that no longer reigns, not their mongrel offspring "
                  "who managed to lose the war that broke me.\"\n\n"
-                 "It said nothing to the little creatures. It never does. But it let them hear.")
+                 "It said nothing to the Jawas who were listening. It never does. But it let them hear.")
     return f"""  <QuestScriptDef>
     <defName>RUT_Reclamation</defName>
     <isRootSpecial>true</isRootSpecial>
@@ -639,7 +644,7 @@ def reclamation():
     <defaultChallengeRating>5</defaultChallengeRating>
     <everAcceptableInSpace>true</everAcceptableInSpace>
 
-{rules("The Reclamation", "Every Forsaken the clan ever woke, united, with the Ascendant Helix beside them, in one concentrated attempt to take the Utinni back. If the clan survives it, the woken are done with her - and the Helix's boons are done with the clan.")}
+{rules("The Reclamation", "Every Forsaken ever woken, united, with the Ascendant Helix beside them, in one concentrated attempt to take the Utinni back. If the clan survives it, the woken are done with her - and the Helix's boons are done too.")}
     <root Class="QuestNode_Sequence">
       <nodes>
         <li Class="QuestNode_GetMap" />

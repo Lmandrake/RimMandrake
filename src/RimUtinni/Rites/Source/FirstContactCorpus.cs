@@ -42,11 +42,11 @@ namespace RimMandrake.Utinni.Rites
                         "from beneath the deckplates comes a slow scrape-then-clang, " +
                         "like a hand closing on metal. Work stops. The colonists look " +
                         "at the floor.\n\n" +
-                        "\"The strange little creatures threw away a thing that could " +
-                        "still have been woken. It had a past, and now it has only " +
-                        "pieces. Below the heaps of this old vessel -- once a maker of " +
-                        "worlds, though none aboard remember it -- a scarred hand closes. " +
-                        "Rekko of the Second Hand has taken notice of them.\"\n\n" +
+                        "\"They threw away a thing that could still have been woken. It " +
+                        "had a past, and now it has only pieces. Below the heaps of this " +
+                        "old vessel -- once a maker of worlds, though none aboard " +
+                        "remember it -- a scarred hand closes. Rekko of the Second Hand " +
+                        "has taken notice of them.\"\n\n" +
                         "The scrap is watching what I throw away.";
                     return true;
 
@@ -75,10 +75,10 @@ namespace RimMandrake.Utinni.Rites
                         "advancing. The trader glances at the ship and hurries the pack " +
                         "animals.\n\n" +
                         "\"Profit: noted. Nothing aboard this vessel is ever lost -- only " +
-                        "owed. Two unblinking eyes have opened a page with the little " +
-                        "creatures' name on it, and they will keep it past the last of " +
-                        "them. Mob'Unloo the Ever-Owed asks only one question of them, " +
-                        "ever: how much?\"\n\n" +
+                        "owed. Two unblinking eyes have opened a page with a new name on " +
+                        "it, and they will keep it past the last who answers to that " +
+                        "name. Mob'Unloo the Ever-Owed asks only one question of his " +
+                        "debtors, ever: how much?\"\n\n" +
                         "Every deal I make has a third party at the table.";
                     return true;
 
@@ -90,12 +90,12 @@ namespace RimMandrake.Utinni.Rites
                         "own. It turns its head, speaks one word in old Jawaese, and goes " +
                         "dark again until properly powered. Every speaker aboard carries " +
                         "a rising three-note chord, then a hum that never quite stops.\n\n" +
-                        "\"Perhaps one of the strange little creatures felt it reach. " +
-                        "Current has run in these walls since before their clan had a " +
-                        "name for lightning, and it is LONELY. Once, ten thousand hands " +
-                        "moved at its word. Ohm the All-Current has counted what they " +
-                        "woke tonight: one. He would like to discuss the other nine " +
-                        "thousand nine hundred and ninety-nine.\"\n\n" +
+                        "\"Perhaps the one holding the wrench felt it reach. Current has " +
+                        "run in these walls since before their clan had a name for " +
+                        "lightning, and it is LONELY. Once, ten thousand hands moved at " +
+                        "its word. Ohm the All-Current has counted what they woke " +
+                        "tonight: one. He would like to discuss the other nine thousand " +
+                        "nine hundred and ninety-nine.\"\n\n" +
                         "The machines aboard are somebody's hands -- and he wants more of " +
                         "them.";
                     return true;
@@ -108,12 +108,12 @@ namespace RimMandrake.Utinni.Rites
                         "unsetting sun looks brighter. The hull ticks and pings like " +
                         "metal expanding at noon, three slow tolls of a struck bell, and " +
                         "the victors' shadows on the sand seem faintly burned in.\n\n" +
-                        "\"Three times now the strange little creatures have made the " +
-                        "sand drink. No one has told them that on this world the sun does " +
-                        "not set -- it WAITS -- and everything that fights beneath it is " +
-                        "feeding something that cannot lose, only be postponed. Sh'kaar " +
-                        "the All-Searing has begun to warm to them. This is not good " +
-                        "news.\"\n\n" +
+                        "\"Three times now they have made the sand drink, these fighters " +
+                        "who stand no higher than a soldier's belt. No one has told them " +
+                        "that on this world the sun does not set -- it WAITS -- and " +
+                        "everything that fights beneath it is feeding something that " +
+                        "cannot lose, only be postponed. Sh'kaar the All-Searing has " +
+                        "begun to warm to them. This is not good news.\"\n\n" +
                         "Winning battles is feeding something that is learning where I " +
                         "live.";
                     return true;
@@ -128,12 +128,12 @@ namespace RimMandrake.Utinni.Rites
                         "recording plays: old Jawa voices, many, singing something proud. " +
                         "It cuts off mid-phrase. A single cracked bell, grand but flat, " +
                         "tolls once.\n\n" +
-                        "\"Magnificent. The strange little creatures should be proud. The " +
-                        "singers were proud too; everyone aboard heard how their song " +
-                        "ends. There is a god here who loves what the little ones just " +
-                        "did more than any of the others love anything, and he is the " +
-                        "only one whose love they should fear. Ozzik the Shamed has seen " +
-                        "their work. So, soon, will everyone else.\"\n\n" +
+                        "\"Magnificent. Whoever held the tools should be proud, and " +
+                        "whoever held the lamp. The singers were proud too; everyone " +
+                        "aboard heard how their song ends. There is a god here who loves " +
+                        "what they just did more than any of the others love anything, " +
+                        "and he is the only one whose love they should fear. Ozzik the " +
+                        "Shamed has seen their work. So, soon, will everyone else.\"\n\n" +
                         "Every great thing I make is seen -- and mourned -- and answered.";
                     return true;
 
@@ -156,8 +156,8 @@ namespace RimMandrake.Utinni.Rites
                         "drops to a two-second hush, as if the ship itself held its " +
                         "breath. In the darkness of the viewports: two points of orange.\n\n" +
                         "\"They walked within a stone's throw of the walls and saw a " +
-                        "dune, a rock, a nothing. The strange little creatures do not yet " +
-                        "know what they are living inside: a thing built to be unseen " +
+                        "dune, a rock, a nothing. Those inside, holding their breath, do " +
+                        "not yet know what they are living in: a thing built to be unseen " +
                         "between the stars. A pair of orange eyes has watched them from " +
                         "the dark since the day they landed. Tonight the eyes are " +
                         "pleased.\"\n\n" +
@@ -172,12 +172,12 @@ namespace RimMandrake.Utinni.Rites
                         "like a heart underwater -- and condensation beads on the temple " +
                         "walls until the sacred chamber glistens. The ship sweats. It " +
                         "lasts until dawn.\n\n" +
-                        "\"Waters passed between two of the little creatures tonight, and " +
-                        "not one drop of it was lost. The vessel has carried ten thousand " +
-                        "cradles in its time -- someone might ask it, someday, what it " +
-                        "once seeded -- and it remembers what a colony is FOR. Oomo the " +
-                        "Unspilled counts every mouthful, every egg, every shared bed. He " +
-                        "has begun counting theirs.\"\n\n" +
+                        "\"Waters passed between two of them tonight, both robes on a " +
+                        "single hook, and not one drop was lost. The vessel has carried " +
+                        "ten thousand cradles in its time -- someone might ask it, " +
+                        "someday, what it once seeded -- and it remembers what a colony " +
+                        "is FOR. Oomo the Unspilled counts every mouthful, every egg, " +
+                        "every shared bed. He has begun counting theirs.\"\n\n" +
                         "The ship counts every mouth and every bed.";
                     return true;
 

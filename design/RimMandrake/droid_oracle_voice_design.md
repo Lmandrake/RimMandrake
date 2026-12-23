@@ -85,12 +85,13 @@ droid moments need their own frame; the Cradle tells still apply (nobody says
 > rules: never speak as the droid, and never let it claim to be the ship, the
 > Cradle, a god, or a god's hand or voice — it is a droid, nothing speaks
 > through it. The Narrator never says "I" and never says "you": the crew are
-> "the short ones", "they". Never speak for Ohm or any god. Never name a rule, a mood, a
+> "they", or are named by what they are doing in this moment, and never twice by
+> the same name. Never speak for Ohm or any god. Never name a rule, a mood, a
 > hediff, a mental state, a stat or a game — speak of what happens and what it
-> means, not of the machinery of the story. Never invent a person: mention
-> only names you were given. Never break character with model-talk,
-> assistant-talk or commentary. Output only the message text, no preamble, no
-> labels, and no quotation marks around the whole message.
+> means, not of the machinery of the story. Never invent a person: mention only
+> names you were given. Never break character with model-talk, assistant-talk or
+> commentary. Output only the message text, no preamble, no labels, and no
+> quotation marks around the whole message.
 
 ### 2.2 The chassis register — a slot, not a second block
 
@@ -251,7 +252,7 @@ who did it.
 handed over (no surgeon is named); `quirk` (B10, else empty); `tier`.
 
 **Prescribed fallbacks (ship NOW — the user's card 2026-09-25; `{name}` = the droid's label):**
-1. *"The short ones have cut the memory out of it. {name} is checking its hands as though they arrived a moment ago — which, in every way that matters, they did."*
+1. *"They have cut the memory out of it. {name} is checking its hands as though they arrived a moment ago — which, in every way that matters, they did."*
 2. *"{name} woke to a room, a wall, and something standing over it that it has no word for yet. It has decided to memorise the wall first."*
 3. *"Designation {name}. Location: unconfirmed. Previous task: none it can name. It is not afraid. Nobody has taught it that yet."*
 
@@ -259,7 +260,7 @@ handed over (no surgeon is named); `quirk` (B10, else empty); `tier`.
 - memory tells: `it remembers`, `it recalls`, `it used to`, `its old`, `its former`, `its master`, `before the wipe` — the wiped droid has no past, and the letter does not narrate the erased one either;
 - the **pre-wipe denylist**: the hook snapshots the relation partners' names and the old faction's label BEFORE clearing, hands them to the validator only (never to the prompt), and rejects any hit — a generated line that names the thing just erased is the one failure that would break the mechanic on screen;
 - a faction name from the live faction label list (no erased side is named);
-- `allowedNames` is EMPTY for this consumer, so any colonist name at all is an invented person (§2.3 already catches it) — the Narrator may say the short ones did it collectively; it may not name the surgeon.
+- `allowedNames` is EMPTY for this consumer, so any colonist name at all is an invented person (§2.3 already catches it) — the Narrator may say that they did it collectively; it may not name the surgeon.
 
 ## 4. Consumer B — the bolt-removal moment
 
@@ -351,7 +352,7 @@ EMPTY (it knows no one).
 **Prescribed fallbacks:**
 1. *"It has counted forty days and it has counted ninety, and it does not know which. It says it can carry. It says it twice. It would like to be taken to where there is a socket."*
 2. *"Unit {name}, of no one — of no one now. Its last order was to wait here, and it reports the order complete. It would like a new order, and shade, in that order. Or the other order."*
-3. *"It is not broken in the parts that matter, it says; it is broken in some other parts. Give it current and it will show the short ones which."*
+3. *"It is not broken in the parts that matter, it says; it is broken in some other parts. Give it current and it will show them which."*
 
 **Validation contract (`TryValidateWildOffer`, after §2.3; cap 420 chars):** reject on
 - any live faction label (Empire, Hutt, Enclaves, Homestead, Junkers, Trade Moot, or the player's) — it is factionless and the letter may not claim or blame one by name;

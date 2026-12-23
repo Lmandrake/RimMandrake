@@ -193,16 +193,15 @@ the ship-mind's remnant, within and beyond the world, humour, "the short ones";
 >
 > The Utinni has remembered how. Holding platforms, inhibitors, the harvesters
 > and the bioferrite generator can now be built. The beast-metal taken from it
-> burns, and the plate laid from it holds. It wants chaining well: the more the
-> little ones draw, the harder it pulls.
+> burns, and the plate laid from it holds. It wants chaining well: the more is
+> drawn, the harder it pulls.
 
 **Text (Assailant-core signal), swap the first paragraph:**
 
-> Something the short ones carried out of the frozen place has woken a room
-> the Utinni had sealed off from herself. When this hull was called Kolyska
-> the old masters kept the flesh below, chained at four corners on plates of
-> their own grown metal, and drew from it what they needed — the fibre and
-> the current.
+> Something the salvagers carried out of the frozen place has woken a room the
+> Utinni had sealed off from herself. When this hull was called Kolyska the old
+> masters kept the flesh below, chained at four corners on plates of their own
+> grown metal, and drew from it what they needed — the fibre and the current.
 
 Keyed strings, `Languages/English/Keyed/RUT_ShipMemory.xml`:
 `RUT_ShipMemory_Containment_Label`, `RUT_ShipMemory_Containment_Text`,

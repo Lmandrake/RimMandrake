@@ -26,27 +26,28 @@ he never explains twice. Where other gods argue, Ishko subtracts.
 
 ### First contact — "The Ones Who Walked Past"
 > They walked within a stone's throw of the walls and saw a dune, a rock, a
-> nothing. The strange little creatures do not yet know what they are living
-> inside: a thing built to be unseen between the stars. A pair of orange eyes
-> has watched them from the dark since the day they landed. Tonight the eyes
-> are pleased.
+> nothing. Those inside, holding their breath, do not yet know what they are
+> living in: a thing built to be unseen between the stars. A pair of orange eyes
+> has watched them from the dark since the day they landed. Tonight the eyes are
+> pleased.
 
 ### Boons
 **S — Orange Dusk**
 > The lights outside have dimmed themselves, and no hand did it. The desert has
-> moved a little closer around the walls, the way a blanket is drawn up. The
-> little ones are harder to find tonight. They will not be told by whom.
+> moved a little closer around the walls, the way a blanket is drawn up. Whoever
+> sleeps here is harder to find tonight, and will not be told whose doing it
+> was.
 
 **M — The Long Shadow**
-> Something has stopped a clock the small ones did not know was running. While
-> the dark holds, nothing out there is getting any closer to knowing where they
-> sleep. Two orange points hang in the viewport, unblinking, keeping it so.
+> Something has stopped a clock they never knew was running. While the dark
+> holds, nothing out there is getting any closer to knowing where they sleep.
+> Two orange points hang in the viewport, unblinking, keeping it so.
 
 **L — Unseen Berth**
 > Whatever was written about their whereabouts has been unwritten. Somewhere a
 > tracker stares at sand that has forgotten them; somewhere a map ends early.
-> For a while — no one will say how long — the little creatures are nowhere at
-> all. It is his finest gift, and it is the same gift he gives the dead.
+> For a while — no one will say how long — they are nowhere at all. It is his
+> finest gift, and it is the same gift he gives the dead.
 
 ### Demands (offered as opportunities — he does not punish refusal; he only notices)
 **S — The Prompt Grave**
@@ -72,9 +73,9 @@ he never explains twice. Where other gods argue, Ishko subtracts.
 > bury what is its own before something else reads it.
 
 **M — on melee-executing the downed**
-> They stood over a beaten man in the open and finished him with their small
-> hands, where anything could watch them do it. That is not killing as he
-> taught it. The kill he loves leaves no one certain it happened at all.
+> They stood over a beaten man in the open and finished him by hand, where
+> anything could watch them do it. That is not killing as he taught it. The kill
+> he loves leaves no one certain it happened at all.
 
 **L — REIGN-BREAKER warning, on inviting the light**
 > They are about to be *seen on purpose* — and while he holds the floor. It is
@@ -90,11 +91,11 @@ he never explains twice. Where other gods argue, Ishko subtracts.
 > always kept things. Lately it is keeping theirs.
 
 **M — Unseen by Friends**
-> The little ones wished to be hidden, and it has been arranged — from
-> everyone. The traders cannot find the way in; the friendly banners pass by in
-> the distance, searching, and move on. The lamps gutter to embers on their
-> own. Let the surface dead be buried and one day of true stillness given, and
-> the world will be permitted to remember them.
+> They wished to be hidden, and it has been arranged — from everyone. The
+> traders cannot find the way in; the friendly banners pass by in the distance,
+> searching, and move on. The lamps gutter to embers on their own. Let the
+> surface dead be buried and one day of true stillness given, and the world will
+> be permitted to remember them.
 
 **L — The Deep Dark**
 > Now they are hidden as the grave is hidden. No voice reaches them and none
@@ -105,22 +106,22 @@ he never explains twice. Where other gods argue, Ishko subtracts.
 
 **Curse-lift**
 > The lamps breathe again. The horizon has been given back. Two orange points
-> regard the little creatures a moment longer than is comfortable — approval,
-> or appetite, or both — and are gone.
+> regard the row of upturned hoods a moment longer than is comfortable —
+> approval, or appetite, or both — and are gone.
 
 ### Silences
-> A pair of orange eyes opened in the dark of the viewport, rested on the small
-> ones through the whole affair, and closed without comment.
+> A pair of orange eyes opened in the dark of the viewport, rested on the
+> smallest of them through the whole affair, and closed without comment.
 
 > Something watched that from the shadow under the hull. It has decided, this
 > once, to have not been there.
 
 ### Intercession — Ishko shields against Sh'kaar (the canonical pair)
 > The killing light leaned toward them today — and found only dune, and rock,
-> and nothing. The dark folded over the little creatures like a hand over a
-> candle, and the sun moved on, cheated. In the shadow it left behind, two
-> orange points consider them at length. The little ones are owed nothing. They
-> have been given it anyway.
+> and nothing. The dark folded over the camp like a hand over a candle, and the
+> sun moved on, cheated. In the shadow it left behind, two orange points
+> consider at length what they have saved. Nothing was owed. It was given
+> anyway.
 
 ### Council barks (generic, for staged arguments; dilemma-specific lines live in `divine_dilemma_events.md`)
 > *"No."* — and the dark under the floor says nothing more.
@@ -177,8 +178,8 @@ leave, live.* He never uses the words *home*, *settle*, or *enough*; he says
 **M — The Sortie**
 > He would have someone sent OUT. Anywhere. A caravan, a raid, a walk to the
 > ridgeline and back with news — he does not much care, so long as dust rises
-> behind Jawa feet and the world is reminded the little creatures can still
-> move. Sitting is a rumor he will not have spread about them.
+> behind Jawa feet and the world is reminded that they can still move. Sitting
+> is a rumor he will not have spread about them.
 
 **L — The Launch**
 > Before his time on the floor is spent, he wants the only prayer he has ever
@@ -188,9 +189,9 @@ leave, live.* He never uses the words *home*, *settle*, or *enough*; he says
 ### Taboo warnings
 **S — on an empty margin**
 > The tanks have run to fumes, and somewhere the wind has gone very still. The
-> little ones have made themselves a *fact* — a fixed thing, a known address, a
-> promise to every enemy that they will still be here to be found. He cannot
-> bear to watch them become geography.
+> camp has made itself a *fact* — a fixed thing, a known address, a promise to
+> every enemy that it will still be here to be found. He cannot bear to watch a
+> people become geography.
 
 **M — on walling in the ship**
 > They are bricking up the one door that has never failed them. He watched the
@@ -200,11 +201,11 @@ leave, live.* He never uses the words *home*, *settle*, or *enough*; he says
 > cage.
 
 **L — REIGN-BREAKER warning, on dismantling the engines**
-> Those are not components. Those are the wings of the only bird that ever
-> loved the little creatures back, and they stand over them with a wrench while
-> he holds the floor. It could still be put down. A clan that eats its own
-> engines has decided, quietly, to die at a known address — and he will not
-> stay to watch the sitting.
+> Those are not components. Those are the wings of the only bird that ever loved
+> its riders back, and its riders are standing over it with a wrench while he
+> holds the floor. The wrench could still be put down. A clan that eats its own
+> engines has decided, quietly, to die at a known address — and he will not stay
+> to watch the sitting.
 
 ### Curses (F10: he makes them leave — his way)
 **S — The Wind Under Doors**
@@ -221,12 +222,11 @@ leave, live.* He never uses the words *home*, *settle*, or *enough*; he says
 > comes *back* — motion offered freely — and he will stop offering it for them.
 
 **L — The Burning of the Root**
-> He looked for whatever was keeping the little ones here, and he found it, and
-> it is gone — burned, broken, taken out from under them like a tent peg in a
-> storm. Under the hull, uncommanded, the engines are warming; the fuel is
-> being spent toward an exit that is his, not theirs. He no longer asks.
-> Something FLIES, or he will keep removing reasons until nothing here is worth
-> the staying.
+> He looked for whatever was keeping them here, and he found it, and it is gone
+> — burned, broken, taken out from under them like a tent peg in a storm. Under
+> the hull, uncommanded, the engines are warming; the fuel is being spent toward
+> an exit that is his, not theirs. He no longer asks. Something FLIES, or he
+> will keep removing reasons until nothing here is worth the staying.
 
 **Curse-lift**
 > The engines settle, satisfied. The whistle in the corridors resolves, for one
@@ -242,12 +242,12 @@ leave, live.* He never uses the words *home*, *settle*, or *enough*; he says
 > on the glass.
 
 ### Intercession — Ta'Baa shields against Mob'Unloo (there is a road out of every debt)
-> The tally was coming for the little ones — the accounts called in, the
-> collectors already saddling. And then the wind rose, and the paperwork, so to
-> speak, was lost in transit. *"There is a road out of every debt,"* says the
-> god named farewell, holding the door with one foot, *"and my beloved brother
-> the accountant has never once caught a thing that runs."* They had best run
-> soon. He has bought them the start, not the finish.
+> The tally was coming for them — the accounts called in, the collectors already
+> saddling. And then the wind rose, and the paperwork, so to speak, was lost in
+> transit. *"There is a road out of every debt,"* says the god named farewell,
+> holding the door with one foot, *"and my beloved brother the accountant has
+> never once caught a thing that runs."* They had best run soon. He has bought
+> them the start, not the finish.
 
 ### Council barks
 > *"Whatever the question is: the answer is packing."*
@@ -272,23 +272,21 @@ exist. He is courteous even in ruin; especially in ruin.
 
 ### First contact — "The Page With Their Name On It"
 > Profit: noted. Nothing aboard this vessel is ever lost — only owed. Two
-> unblinking eyes have opened a page with the little creatures' name on it, and
-> they will keep it past the last of them. Mob'Unloo the Ever-Owed asks only
-> one question of them, ever: *how much?*
+> unblinking eyes have opened a page with a new name on it, and they will keep
+> it past the last who answers to that name. Mob'Unloo the Ever-Owed asks only
+> one question of his debtors, ever: *how much?*
 
 ### Boons
 **S — Thumb on the Scale**
-> The prices, one observes, lean toward his beloved accounts today, gently, the
-> way a scale leans when a patient thumb rests upon it. No one at the table
-> will mention it. It would be poor manners, and worse business, for the little
-> ones to mention it themselves.
+> The prices, one observes, lean their way today, gently, the way a scale leans
+> when a patient thumb rests upon it. No one at the table will mention it. It
+> would be poor manners, and worse business, to be the first to mention it.
 
 **M — The Ledger Smiles**
-> The roads have remembered where the short ones are, and every trader on them
-> has heard — from no one in particular — that dealing with this clan is
-> dealing well. The traders will come heavier and leave lighter, and count
-> themselves lucky both ways. He is fond of the small ones this season. It is
-> itemized.
+> The roads have remembered the way to this door, and every trader on them has
+> heard — from no one in particular — that dealing at this gate is dealing well.
+> The traders will come heavier and leave lighter, and count themselves lucky
+> both ways. He is fond of his hagglers this season. It is itemized.
 
 **L — The Perfect Deal**
 > Once in a long lifetime the ledger produces a page with no wrong side: a deal
@@ -300,7 +298,7 @@ exist. He is courteous even in ruin; especially in ruin.
 ### Demands
 **S — The Standing Table**
 > A caravan is a table set for two, and an unmet table is an insult with legs.
-> Whatever they carry, whatever the clan holds: *trade*. The sum matters less
+> Whatever they carry, whatever sits in the hold: *trade*. The sum matters less
 > than the signature. He wishes to see their name entered somewhere today.
 
 **M — The Black Line**
@@ -317,17 +315,16 @@ exist. He is courteous even in ruin; especially in ruin.
 
 ### Taboo warnings
 **S — on gifts for nothing**
-> Something left those small hands today and *nothing came back* — and they
-> called it generosity, which is the word the careless use for leakage. Every
-> gift is a loan wearing perfume. If the beloved debtors will not name the
-> counter-price, he will name it for them, and his rates are antique.
+> Something left the hold today and *nothing came back* — and they called it
+> generosity, which is the word the careless use for leakage. Every gift is a
+> loan wearing perfume. If they will not name the counter-price, he will name it
+> for them, and his rates are antique.
 
 **M — on breaking a struck deal**
 > A struck deal is a small god: it lives exactly as long as both parties keep
-> it alive, and the little ones have just strangled one with their own
-> signature upon it. He does not grieve the other party. He grieves the
-> *instrument*. Paper that cannot be trusted is sand, and men who deal in sand
-> die poor.
+> it alive, and one has just been strangled with the signature still wet upon
+> it. He does not grieve the other party. He grieves the *instrument*. Paper
+> that cannot be trusted is sand, and men who deal in sand die poor.
 
 **L — REIGN-BREAKER warning, on being caught**
 > He says this with love, and it bears close hearing: he has never once
@@ -341,7 +338,7 @@ exist. He is courteous even in ruin; especially in ruin.
 **S — Interest Accrues**
 > A dry clicking has started up somewhere behind the walls, patient as drip.
 > The visitors have begun expecting little courtesies — a cut here, a tribute
-> there — as if word had gone out that this clan runs an open tab. Below decks,
+> there — as if word had gone out that this house runs an open tab. Below decks,
 > the unsettled dead rattle their accounts in their sleep. Nothing is wrong,
 > exactly. Everything is *accruing*.
 
@@ -353,18 +350,17 @@ exist. He is courteous even in ruin; especially in ruin.
 > their own, or tithe him one honest profit, and the page will consent to turn.
 
 **L — The Audit**
-> All of it. Every line on the beloved debtors' page has come due at once: the
-> ransoms, the creditors, the courtesies borrowed against tomorrow, the dead
-> themselves walking their claims up from below with the paperwork in order.
-> There is no use in pleading; pleading is not a currency. One great debt
-> collected FROM another people, in his name, entered in his sight — the ledger
-> fed from outside — and this page, he promises, closes as tidily as it opened.
+> All of it. Every line on their page has come due at once: the ransoms, the
+> creditors, the courtesies borrowed against tomorrow, the dead themselves
+> walking their claims up from below with the paperwork in order. There is no
+> use in pleading; pleading is not a currency. One great debt collected FROM
+> another people, in his name, entered in his sight — the ledger fed from
+> outside — and this page, he promises, closes as tidily as it opened.
 
 **Curse-lift**
 > The clicking stops on a final, satisfied *clack*, like a drawer closing on
-> money. Somewhere a page turns. The eyes above the tally rest upon the little
-> creatures with what would be warmth, in an accountant: the credit of his
-> beloved debtors is restored.
+> money. Somewhere a page turns. The eyes above the tally come to rest with what
+> would be warmth, in an accountant: their credit is restored.
 
 ### Silences
 > Two unblinking eyes watched the whole transaction from somewhere above the
@@ -379,8 +375,8 @@ exist. He is courteous even in ruin; especially in ruin.
 > then, at the last, an accountant cleared his throat. *"Shame,"* he observes,
 > *"is a debt like any other, and I have restructured it."* The blow that was
 > coming has been converted to installments: smaller, colder, payable over time
-> to HIM. The little ones will feel each one. But his beloved accounts will be
-> standing, and standing men can trade.
+> to HIM. Every purse aboard will feel each one. But his beloved accounts will
+> be standing, and standing men can trade.
 
 ### Council barks
 > *"Sentiment is a rounding error. What does it COST?"*

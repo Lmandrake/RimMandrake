@@ -44,8 +44,8 @@ When a curse (M or L) is rolled and would land:
    signature moment**: the offended god's toll begins… and the lights shift to
    the intercessor's palette; one Narrator line, e.g. — *"Sh'kaar's glare
    gathers on the ridge — but the dark thickens, and a pair of orange eyes opens
-   between the little ones and the light. Ishko says nothing. He is looking at
-   them."*
+   between the camp and the light. Ishko says nothing. He is looking at the ones
+   he has just hidden."*
 4. **A debt opens to the intercessor.** His next demand arrives one tier
    heavier, named in the letter, due within a window. Paid → the relationship
    deepens (small satiation gift). Unpaid → *he* sours by the debt's size, and
@@ -88,7 +88,7 @@ intercessor makes; then who never will._
 | **⑥ Ta'Baa** | Ishko; Oomo | "They stay because the dark is deep — hidden is not rooted" (the one reconciliation posture); "the brood must sit before it can fly — eggs do not travel" | Ozzik (despises his explosives; wants the rooted grandeur Ta'Baa flees) |
 | **⑦ Zizzik** | Ohm; Rekko | "The right spark holds this wire" (the mirror — the engine room is Ohm's ward, where the name is never spoken); "the twice-mended does not break twice" | Ta'Baa (fears him above all — will not stand in that doorway) |
 | **⑧ Sh'kaar** | Ishko; Ta'Baa | "The dark against the sun" — the canonical evasion; "run — the sun cannot chase" (two of canon's three moves against him, made mechanical; the third, *abandon the plan*, is not an intercession — it is Ozzik's grief, accepted) | Zizzik (the two hungry clocks feed together) |
-| **⑨ Ozzik** | Ishko; Mob'Unloo | "The pride is covered — what is not seen cannot be envied" (the Ozzik−Ishko gap arithmetic, F13-C, spoken as theology); "glory converts to goods; sell the triumph before it draws fire" | **Rekko — NEVER.** Restore-vs-transcend is the sharpest internal war; his refusal is an authored signature moment: *"The scarred hand does not rise. Rekko watches the Shamed one reach for the little ones, and turns back to his heap."* |
+| **⑨ Ozzik** | Ishko; Mob'Unloo | "The pride is covered — what is not seen cannot be envied" (the Ozzik−Ishko gap arithmetic, F13-C, spoken as theology); "glory converts to goods; sell the triumph before it draws fire" | **Rekko — NEVER.** Restore-vs-transcend is the sharpest internal war; his refusal is an authored signature moment: *"The scarred hand does not rise. Rekko watches the Shamed one reach for them, and turns back to his heap."* |
 
 **Design note:** every intercessor pairing doubles as a teaching instrument —
 the warning-look line states the *relationship*, so twenty intercessions in,

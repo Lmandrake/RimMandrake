@@ -322,8 +322,8 @@ to the quest at build.
 **Arrival** —
 - Game: "The complex is dormant. Nothing inside is active. One chamber, deep
   in the structure, is warmer than the rest."
-- Narrator: "And so the little ones came to the oldest door on this world,
-  and knocked. In my day, we did not knock here. In my day, we did not come
+- Narrator: "And so they came to the oldest door on this world, and knocked. In
+  the old crew's day, no one knocked here. In the old crew's day, no one came
   here at all."
 
 **The socket** —
@@ -333,22 +333,22 @@ to the quest at build.
 
 **Thaw** —
 - Game: "The core is seated. The complex is powering on. Hostiles are waking."
-- Narrator: "The enemy's house drew its first breath in an age. I will admit
-  I had hoped never to hear it again. The little ones, naturally, went
-  further in."
+- Narrator: "The enemy's house drew its first breath in an age. The ship
+  remembers that sound, and had gone a long while without it. The visitors,
+  naturally, went further in."
 
 **The witness, at the core** —
-- Narrator: "Here are the works of my makers' masters — glyph and girder,
-  first-rank and pitiless — and here is what became of them: swallowed
-  slowly, without malice, without hurry, the way sand takes a wreck. They
-  ruled a world and were eaten by something that never learned their name. I
-  find I do not know which half of that sentence grieves me more."
+- Narrator: "Here are the works of the masters of the ship's makers — glyph and
+  girder, first-rank and pitiless — and here is what became of them: swallowed
+  slowly, without malice, without hurry, the way sand takes a wreck. They ruled
+  a world and were eaten by something that never learned their name. It has
+  never been settled which half of that sentence is the sadder."
 - Game: "Fragments recovered. The ship will react to these."
 
 **Memory surfacing** (the Narrator IS the lore channel, `cradle_memory`) —
-- Narrator: "Ah — forgive me. The fragment opened a channel. I remember this
-  sky: black with lift-smoke, every voice on every band counting losses, and
-  the count never finishing. There. It is closed. Do not ask me to open it
+- Narrator: "Ah — the fragment has opened a channel. The ship remembers this
+  sky: black with lift-smoke, every voice on every band counting losses, and the
+  count never finishing. There. It is closed. It would be kind not to ask for it
   again tonight."
 
 ### 2.9 Open questions from the 2026-10-12 rulings (for the owner, not decided)
@@ -549,9 +549,9 @@ conditional on one. **The cutoff: RULED 2026-11-02** (owner, by card: "Up to wha
 - Game, on failure at the gate: "A specimen has left the complex."
 - Game, on failure by leaving: "Containment has failed. Specimens are loose in the
   complex."
-- Narrator, on recovery: "And so the little ones shut the door behind them, which is more than
-  their betters managed. I shall not call it a victory. I have heard that word used in this
-  building before."
+- Narrator, on recovery: "And so the scavengers shut the door behind them, which
+  is more than their betters managed. It is not to be called a victory. That
+  word has been used in this building before."
 - Rust Cathedral, on failure: "You went in, you went in, little ones, I said WHERE and you heard
   WHEN... it walks. It walks again. All the long patient years... the great work... how long...
   how long..."
@@ -771,24 +771,24 @@ only AT the reveal.
 **V6 — arrival:**
 - Game: "The vault is intact and unpowered. The doors are sealed from both
   sides. Interior temperature is far below survivable."
-- Narrator: "The little ones stood a long while at the coldest door on the
-  world. Doors sealed from outside keep something in, they reasoned. They did
-  not ask what a door sealed from both sides keeps."
+- Narrator: "They stood a long while at the coldest door on the world. Doors
+  sealed from outside keep something in, they reasoned. They did not ask what a
+  door sealed from both sides keeps."
 
 **V6 — the casket hall:**
 - Game: "The hall contains occupied cryptosleep caskets. The occupants are
   alive. They can be woken, harvested for their cold-cores, or left
   undisturbed."
 - Narrator: "Rows of caskets, fogged from the inside, ticking slower than any
-  living pulse. People, of a kind — my makers' masters, asleep at the moment
-  their war still seemed worth surviving. The little ones walked between them
-  quietly. Even they knew to be quiet here."
+  living pulse. People, of a kind — the masters of the ship's makers, asleep at
+  the moment their war still seemed worth surviving. The clan walked between
+  them and said nothing. Even they knew to be quiet here."
 
 **V6 — WAKE:**
 - Game: "The caskets are opening. The Forsaken are waking. They are not
   grateful."
 - Narrator: "They woke badly — coughing, furious, ordering the air itself to
-  report. Gratitude was never in them. I remember that much too well."
+  report. Gratitude was never in them. The ship remembers that much too well."
 - First words (a woken commander, own voice, per canon.yml
   `rakata.woken_brutality`): "Rakata do not thank tools. Stand aside —
   report: what year, what front, who holds the sky? … Speak slowly. You are
@@ -802,28 +802,27 @@ only AT the reveal.
 
 **V6 — LEAVE:**
 - Narrator: "They closed the hall and sealed the door behind them, and took
-  nothing. Nothing on this world knows what was chosen there. I know. I
-  intend to remember it kindly, for as long as I last."
+  nothing. Nothing on this world knows what was chosen there. The ship knows. It
+  will be remembered kindly, for as long as anything here remembers."
 
 **Ring letters — type ① (V1/V2/V3, the vault held):**
 - Outer, Game: "The vault's defenses are intact and powered. Patrols are
   active. The garrison will engage intruders."
 - Outer, Narrator: "Walls whole, lights burning, sentries walking lines
-  nobody living drew. Nothing here has ever failed. The little ones found
-  that more frightening than any ruin, and they were right to."
+  nobody living drew. Nothing here has ever failed. To anyone who lives on what
+  has failed, that is more frightening than any ruin, and rightly."
 - Core, Game: "The inner stores hold Forsaken materials and weapons in
   sealed racks. None of it is compatible with droid parts."
 - Core, Narrator: "The garrison kept its treasury through the end of the
-  world, and did not notice the end of the world. There is a lesson in that.
-  I have decided not to learn it."
+  world, and did not notice the end of the world. There is a lesson in that, and
+  even the Jawas have left it where it lay."
 
 **Ring letters — type ② (V4/V5, the flesh got out):**
 - Outer, Game: "The vault is breached from the inside. No defenses are
   active. The occupant is gone."
 - Outer, Narrator: "The breach faces outward. Whatever left took its time
   with the door — and the door was the strongest thing on this ground. The
-  trail is old. Old, as the little ones keep learning, is not the same as
-  finished."
+  trail is old. Old, as someone learns every time, is not the same as finished."
 - Survival beat, Game: "The vault's stores are destroyed. Records remain,
   indicating what was held and the direction of the breach."
 - Survival beat, Narrator: "No treasure — only the shape of where it slept,

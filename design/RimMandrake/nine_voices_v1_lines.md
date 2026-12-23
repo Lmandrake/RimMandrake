@@ -115,23 +115,23 @@ on his card of that day (`design/Jawa/narrator_corpus/narrator_frame.md` §1).
 corpus above.**
 
 - **Ishko** pleased: "The lamps are burning low tonight, and nothing watches back. The dark is rather companionable, when it is kept content."
-- **Ishko** displeased: "Every lamp in the house seems a touch too bright this evening. Something that would rather not be looked at is being made to watch, and its attention is not a thing to wish on the short ones."
-- **Ohm** pleased: "The machines are running a shade smoother than the little ones' maintenance could possibly explain. No one in this house inquires; one learns not to."
-- **Ohm** displeased: "The relays stutter for no reason that can be named, and the tools sit wrong in every small hand that lifts them. Neglect has been noticed, regrettably — and not by the house."
+- **Ishko** displeased: "Every lamp in the house seems a touch too bright this evening. Something that would rather not be looked at is being made to watch, and its attention is not a thing to wish on a house's guests."
+- **Ohm** pleased: "The machines are running a shade smoother than the new tenants' maintenance could possibly explain. No one in this house inquires; one learns not to."
+- **Ohm** displeased: "The relays stutter for no reason that can be named, and the tools sit wrong in every grip. Neglect has been noticed, regrettably — and not by the house."
 - **Oomo** pleased: "The water is tasting better than the pipes deserve. Whatever keeps count of the little family has finished its counting, and seems — for once — satisfied."
 - **Oomo** displeased: "The cisterns sound hollow tonight, though they are quite full. Something keeps recounting the household and arriving, each time, at the gaps."
 - **Mob'Unloo** pleased: "Small windfalls keep turning up — a fair price here, a found coin there. Somewhere in this house a ledger has balanced, and the house has learned to be grateful when it does."
-- **Mob'Unloo** displeased: "Everything the short ones trade lately comes back a fraction underpaid. Somewhere a ledger lies open, and this household, regrettably, is on the wrong page of it."
+- **Mob'Unloo** displeased: "Everything traded away lately comes back a fraction underpaid. Somewhere a ledger lies open, and this household, regrettably, is on the wrong page of it."
 - **Rekko** pleased: "The old things are holding: hinges that ought to complain have gone quite courteous. The past is being kept in this house, and it is keeping back — a fair arrangement, as such things go."
 - **Rekko** displeased: "The dust is settling faster than it used to, and there is no keeping ahead of it. What goes unmended here is being mourned, and mourning, as this house knows, has a weight."
-- **Ta'Baa** pleased: "The wind is carrying road-smell through the old corridors again, and everything packable has grown lighter than it was yesterday. The little ones will be dreaming of doors."
+- **Ta'Baa** pleased: "The wind is carrying road-smell through the old corridors again, and everything packable has grown lighter than it was yesterday. The whole bunkroom will be dreaming of doors."
 - **Ta'Baa** displeased: "The horizon looks farther off than it has any right to. Something that lives at thresholds has found every door in this house closed, and it is not a guest one keeps waiting."
 - **Zizzik** pleased: "Static leaps off the blankets, and the small things are failing in frankly amusing ways. It might all be tidied up, but the mess, one suspects, is the point."
 - **Zizzik** displeased: "Nothing has gone wrong in days, and it is oddly hard to enjoy. The quiet in these halls has a coiled quality; something is saving up."
 - **Sh'kaar** pleased: "The heat lies flat and patient across the sand, like an animal that has eaten. The sun's attention is elsewhere, and one takes such approval as it comes."
-- **Sh'kaar** displeased: "The shade is thinner than last week, and the glare finds gaps it never used to find. Something overhead is running its schedule a little faster, and the short ones would be better kept out of the open."
+- **Sh'kaar** displeased: "The shade is thinner than last week, and the glare finds gaps it never used to find. Something overhead is running its schedule a little faster, and the household would be better kept out of the open."
 - **Ozzik** pleased: "The camp's one fine thing is catching the light and holding it, rather well. Old grandeur, briefly remembered, does stand a little straighter — it has been seen before, in better houses than this."
-- **Ozzik** displeased: "Everything looks smaller today — the tents, the walls, the plans, the little ones themselves. A shamed thing somewhere is making comparisons, and the household, it must be reported, loses."
+- **Ozzik** displeased: "Everything looks smaller today — the tents, the walls, the plans, the occupants themselves. A shamed thing somewhere is making comparisons, and the household, it must be reported, loses."
 
 ## Wiring owed (not this doc's work)
 - Def-side delivery (letters/fragments) rides the satiation engine build;

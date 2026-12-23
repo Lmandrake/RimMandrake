@@ -1,10 +1,22 @@
 #!/usr/bin/env python3
-"""No line that the campaign's Narrator speaks says "you" or "I".
+"""No line that the campaign's Narrator speaks says "you" or "I", and he has no stock name for the Jawas.
 
 Why: the user's card of 2026-12-23, "Rewrite all without "you"": the Narrator tells everything in the third person
 (design/Jawa/narrator_corpus/narrator_frame.md section 1). One "you" in a letter turns him from a voice that watches the
 crew into a game that addresses the player. A god may say "you" in his own voice, so a god's quoted speech, the
 council barks and the dilemma lines are taken out before the check.
+
+Why the names: the user's words of 2026-12-23, "please vary what it calls the Jawa. strange little creatures was an example
+of how he talks about them, not a locked in phrasae he uses every time." Three limits, all counted over the letters:
+  - one name (NAME) stands in at most NAME_SHARE of the letters; the plain words (PLAIN: clan, crew, Jawa) have PLAIN_SHARE;
+  - the size words (the little X, the small X, the short X, the strange X) together stand in at most SIZE_SHARE;
+  - no name but a plain word stands twice in one letter.
+The shares come from the count of that day over 371 letters. Before: "little ones" in 53, "little creatures" in 40,
+"strange little creatures" in 27, "short ones" in 20, "small ones" in 17, a size word in 150, "clan" in 24. After: "strange
+little creatures" in 6 (three lines, one of them held in four files), every other such name in 4 or fewer, a size word in
+10, "clan" in 24.
+A name with a noun that NAME does not list is not seen: add the noun when a line uses a new one. "The family" and "the
+household" are Oomo's words for what he loves, so they are not counted. `--names` prints the count.
 
 Each source must give at least the number of passages named in SOURCES, or the reader is blind and the test fails.
 `--list` prints every passage that was read.
@@ -28,7 +40,7 @@ def paragraphs(text):
 
 
 def triad(text):
-    """Letters of one triad file: all prose but voice bibles, notes, gods' own sections and gods' quoted speech."""
+    """Letters of one triad file, one passage for each bullet: all prose but voice bibles, notes, gods' own sections and gods' quoted speech."""
     out, god_section = [], False
     for p in paragraphs(text):
         first = p.strip().split("\n")[0]
@@ -38,7 +50,7 @@ def triad(text):
             god_section = bool(re.match(r"(### |\*\*)(Dilemma voice|Council barks)", first))
         if god_section or first.startswith(("**Voice bible", "_")):
             continue
-        out.append(flat(QUOTE.sub("[god]", p)))
+        out += [flat(b) for b in re.split(r"(?m)^(?=- |\d+\. )", QUOTE.sub("[god]", p)) if re.search(r"(?m)^(?!#|---)\S", b)]
     return out
 
 
@@ -71,16 +83,28 @@ def landings(text):
     return [flat(p) for p in paragraphs(text.split("## 5.", 1)[1].split("## 6.", 1)[0]) if p.startswith("> **")]
 
 
+def dungeon(text):
+    """The drafted dungeon lines: `- <where>, Narrator: "..."` and the asides for each vault."""
+    said = re.findall(r'(?m)^- (?:[^":\n]*, )?Narrator(?:, [^":\n]*)?: "([^"]+)"', text)
+    asides = text.split("**Per-vault Narrator asides:**", 1)[1]
+    return [flat(s) for s in said + re.findall(r'(?m)^- V\d: "([^"]+)"', asides)]
+
+
+def droid(text):
+    """The prescribed fallback lines of the droid letters."""
+    return [flat(q) for q in re.findall(r'(?ms)^\d+\. \*"(.+?)"\*$', text)]
+
+
 def readouts(text):
     return re.findall(r'(?m)^- \*\*[^*]+\*\* (?:dis)?pleased: "(.+)"$', text)
 
 
 def csharp(text):
-    """The scene and the Narrator's quote of each letter; the last paragraph is the player's own thought."""
+    """The scene and the Narrator's quote of each letter, as one passage; the last paragraph is the player's own thought."""
     out = []
     for block in re.findall(r"text =\s*((?:\"(?:[^\"\\]|\\.)*\"[\s+]*)+);", text):
         s = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', block))
-        out += s.split("\\n\\n")[:-1]
+        out.append("\\n\\n".join(s.split("\\n\\n")[:-1]))
     return out
 
 
@@ -103,7 +127,9 @@ SOURCES = [
     ("design/Jawa/first_contact_chains.md", chains, 9), ("design/Jawa/divine_dilemma_events.md", scenes, 12),
     ("design/Jawa/worldbuilding/sacred_sites_pass_1.md", landings, 6),
     ("design/RimMandrake/nine_voices_v1_lines.md", readouts, 18),
-    ("src/RimUtinni/Rites/Source/FirstContactCorpus.cs", csharp, 18),
+    ("design/Jawa/worldbuilding/dungeons_arc_spec.md", dungeon, 17),
+    ("design/RimMandrake/droid_oracle_voice_design.md", droid, 9),
+    ("src/RimUtinni/Rites/Source/FirstContactCorpus.cs", csharp, 9),
     ("src/RimUtinni/StructureInjectionsRUT/Defs/VaultDungeons/QuestScriptDefs/RUT_VaultThaw.xml", vaults, 25),
     ("src/RimUtinni/ShipMemory/Languages/English/Keyed/RUT_ShipMemory.xml", tags(r"RUT_ShipMemory_\w+"), 3),
     ("src/RimUtinni/UtinniPatches/Patches/BiomeArrivalLetters_TheSump.xml", tags("letterLabel", "letterText"), 2),
@@ -121,8 +147,54 @@ def faults(passages):
     return out
 
 
+SIZE = r"(?:strange|little|small|smallest|short|tiny|odd)"
+NAME = re.compile(
+    r"\b(?:the|these|those|this|their|its|his|a|an|of|some|any|no|new)\s+"
+    r"((?:(?:surprisingly|hairy|hooded|robed|young|new|patched|beloved|whole|%s),?\s+)*"
+    r"(?:creatures?|people|folk|aliens|scavengers?|salvagers|hagglers|menders|diggers|thieves|tenants|visitors|guests|lodgers|"
+    r"passengers|newcomers|occupants|arrivals|defenders|jawas?|clan|crew|colony|camp)|%s\s+(?:ones|things|hands|family))\b"
+    % (SIZE, SIZE), re.I)
+PLAIN = {"clan", "crew", "colony", "camp", "jawa", "jawas"}
+NAME_SHARE, PLAIN_SHARE, SIZE_SHARE = 0.02, 0.08, 0.04
+
+
+def names(passage):
+    """What he calls the Jawas in one letter: each name in lower case, without the article."""
+    q = re.sub(r"\\[nrt]", " ", passage)
+    found = [re.sub(r"\s+", " ", m.group(1).lower()) for m in NAME.finditer(q)]
+    return [re.sub(r"^(whole|new) (?=(clan|crew|colony|camp)$)", "", n) for n in found]
+
+
+def name_count(passages):
+    """{name: the number of letters it stands in}, and the number of letters with a size word in the name."""
+    count, size = {}, 0
+    for p in passages:
+        got = set(names(p))
+        size += any(re.search(r"\b%s\b" % SIZE, n) for n in got)
+        for n in got:
+            count[n] = count.get(n, 0) + 1
+    return count, size
+
+
+def name_faults(passages):
+    count, size = name_count(passages)
+    total, out = len(passages), []
+    for n, k in sorted(count.items(), key=lambda x: -x[1]):
+        cap = PLAIN_SHARE if n in PLAIN else NAME_SHARE
+        if k > cap * total:
+            out.append("%r stands in %d of %d letters; the most is %d. Name them by what the line is about, or say 'they'"
+                       % (n, k, total, int(cap * total)))
+    if size > SIZE_SHARE * total:
+        out.append("a little / small / short / strange name stands in %d of %d letters; the most is %d"
+                   % (size, total, int(SIZE_SHARE * total)))
+    for p in passages:
+        got = names(p)
+        out += ["%r stands twice in one letter: %s" % (n, p[:160]) for n in sorted(set(got)) if n not in PLAIN and got.count(n) > 1]
+    return out
+
+
 def fixtures():
-    """The reader goes red on a Narrator "you" and stays green on a god's."""
+    """The reader goes red on a Narrator "you" and stays green on a god's; the name check sees a stock name."""
     bad = '### First\n> The dark watched you.\n\n**Curse-lift**\n> It knows\n> your name.\n'
     good = ('**Voice bible.** You may write.\n\n> *"I bill you,"* says the god, and they pay.\n\n'
             '### Council barks\n> *"No."* — you\n\n> "I will feed you"\n\n### Silences\n> They slept.\n')
@@ -136,7 +208,7 @@ def fixtures():
         out.append("fixture: a Narrator 'you' was not caught: %r" % triad(bad))
     if faults(triad(good)) or "They slept." not in " ".join(triad(good)):
         out.append("fixture: a god's own 'you' went red, or the letter after it was lost: %r" % triad(good))
-    if [f[1] for f in faults(csharp(cs))] != ["You sat."]:
+    if [f[1] for f in faults(csharp(cs))] != ['You sat.\\n\\n\\"It saw them.\\"']:
         out.append("fixture: C# letter read wrong: %r" % csharp(cs))
     if [f[0] for f in faults(tags("letterText")(xml))] != ["You"]:
         out.append("fixture: XML \\n\\nYou was not caught: %r" % tags("letterText")(xml))
@@ -146,11 +218,24 @@ def fixtures():
         out.append("fixture: vault \\n\\nMy was not caught: %r" % vaults(vault))
     if [f[0] for f in faults(judgement(eof_j))] != ["You"]:
         out.append("fixture: EOF Narrator line in judgement was not caught: %r" % judgement(eof_j))
+    plain = ["Dust settles."] * 97
+    if name_faults(plain + ["The little ones slept.", "These scavengers slept.", "The clan slept, and the clan woke."]):
+        out.append("fixture: three names in a hundred letters went red: %r" % name_faults(
+            plain + ["The little ones slept.", "These scavengers slept.", "The clan slept, and the clan woke."]))
+    stock = [f for f in name_faults(plain + ["The strange little\ncreatures slept."] * 3) if "'strange little creatures' stands in 3" in f]
+    spread = name_faults(plain[:95] + ["The %s ones slept." % w for w in ("little", "small", "short", "tiny", "odd")])
+    twice = name_faults(plain + ["The menders slept, and the menders woke."])
+    if not stock or len(spread) != 1 or len(twice) != 1:
+        out.append("fixture: a stock name, a string of size names, or a name twice in one letter was not caught: %r %r %r"
+                   % (stock, spread, twice))
+    split = triad("### Boons\n- **S.** The menders slept.\n- **M.** The menders woke.\n")
+    if len(split) != 2:
+        out.append("fixture: two bullets of a triad file were read as one letter: %r" % split)
     return out
 
 
 def main(argv):
-    bad, total = fixtures(), 0
+    bad, total, letters = fixtures(), 0, []
     for rel, read, least in SOURCES:
         try:
             with open(os.path.join(ROOT, rel), encoding="utf-8-sig") as fh:
@@ -159,11 +244,17 @@ def main(argv):
             bad.append("%s: could not read its Narrator lines (%s: %s)" % (rel, type(e).__name__, e))
             continue
         total += len(got)
+        letters += got
         if "--list" in argv:
             print("\n".join("%s: %s" % (rel, p) for p in got))
         if len(got) < least:
             bad.append("%s: only %d Narrator passages seen, expected at least %d; the reader is blind" % (rel, len(got), least))
         bad += ["%s: the Narrator says %r: %s" % (rel, w, p[:160]) for w, p in faults(got)]
+    bad += name_faults(letters)
+    if "--names" in argv:
+        count, size = name_count(letters)
+        print("\n".join("%4d  %s" % (k, n) for n, k in sorted(count.items(), key=lambda x: (-x[1], x[0]))))
+        print("%4d  letters with a little / small / short / strange name, of %d" % (size, total))
     for b in bad:
         print("FAIL " + b)
     print("narrator voice: %d passages in %d sources, %d failures -> %s" % (total, len(SOURCES), len(bad), "FAILED" if bad else "OK"))

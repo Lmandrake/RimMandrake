@@ -49,8 +49,8 @@ sand any eye could follow. Three voices take up the question of him.
 ### 2. THE SPOTTED SCOUT
 **Trigger:** our detection systems (F18) register an enemy scout who has seen the
 colony and is leaving the map.
-**Scene:** One set of footprints walks away from the ship, carrying the clan's
-whereabouts in a living skull. The Council speaks quickly, for once.
+**Scene:** One set of footprints walks away from the ship, carrying the whole
+camp's whereabouts in a living skull. The Council speaks quickly, for once.
 - **Ishko** — *"The shot no one hears keeps the silence whole."* Hunt him down
   before the edge. `↑Ishko M` if he dies unseen · `▲Sh'kaar S` (a kill is a kill).
   Consequence: succeed and the pending raid loses its intel (arrives smaller,
@@ -198,8 +198,8 @@ feel which god is holding his breath.
 
 ### 10. THE CAPTIVE CHAMPION
 **Trigger:** a raid leader/champion-tier pawn is captured alive after a battle.
-**Scene:** The one who led them against the little creatures kneels in the hold,
-and the question of him splits the Council three ways at the root.
+**Scene:** The one who led the raid kneels in the hold, still no shorter than
+his captors, and the question of him splits the Council three ways at the root.
 - **Sh'kaar** ▲ — *"A death that is not yours. Feed me and I will look away a
   while."* The death-match. `▲Sh'kaar` *calms* (escalation meter −M) ·
   `▲Zizzik S` · `↓Oomo S`. Consequence: the doom-unease lifts a span; his faction's
@@ -214,8 +214,8 @@ and the question of him splits the Council three ways at the root.
 
 ### 11. THE QUIET TRIUMPH
 **Trigger:** a major raid defeated with zero colonist deaths.
-**Scene:** The little creatures have won so completely that the winning itself is
-now a decision. Three gods offer three sizes for their victory.
+**Scene:** They have won so completely that the winning itself is now a
+decision. Three gods offer three sizes for their victory.
 - **Ishko** — *"Bury the dead. Say nothing. A victory no one hears of never
   invites the rematch."* `↑Ishko M` · `↓Ozzik M` (glory swallowed). Consequence:
   visibility unchanged; the grief-pall ticks (living small).
@@ -232,8 +232,8 @@ now a decision. Three gods offer three sizes for their victory.
 **Trigger:** the clan's finest work (legendary item or completed grand structure)
 exists, and an envoy arrives demanding it as tribute (or offering an insulting
 purchase).
-**Scene:** Someone powerful has heard what the small ones made, which means the
-making is already paid for in attention. The argument is only about the change.
+**Scene:** Someone powerful has heard what was made here, which means the making
+is already paid for in attention. The argument is only about the change.
 - **Ozzik** — *"We bow to NO ONE. Not again. Never again."* Refuse outright.
   `↑Ozzik M` · `↓Mob'Unloo S` (a deal spurned) · `▲` coupling. Consequence:
   relations −; their faction may come to take it (a raid with a named objective);

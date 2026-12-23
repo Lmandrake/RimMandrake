@@ -24,20 +24,19 @@ verdict block per top-moving god (positive or negative), one seal.
 ## 1a. Openers — the letter's first breath
 
 - *"Dust settles. Engines tick as they cool. Before a single crate is
-  unstrapped, it should be said that the Nine have been talking about the
-  strange little creatures the whole way down."*
+  unstrapped, it should be said that the Nine have been talking about their
+  passengers the whole way down."*
 - *"A new berth, an old ritual: the ship grows quiet, the lights walk their
-  colors once around the hull, and what the little ones did in the last place
-  is read aloud to the sand of this one."*
-- *"No one has ever outflown an audit. It rode down with the little
-  creatures."*
+  colors once around the hull, and what was done in the last place is read aloud
+  to the sand of this one."*
+- *"No one has ever outflown an audit. This one rode down with the baggage."*
 
 ## 1b. Whose country is this — arrival clauses (composed first, before any verdict)
 
 - **Oomo's country** (water, oasis, lakeshore): *"There is water under this
   ground — real water, patient water — and the ship settles onto it like a body
-  into a warm bath. The little creatures have landed in the Unspilled's
-  country, and the household is expected to grow here."*
+  into a warm bath. The land is the Unspilled's, and the household is expected
+  to grow here."*
 - **Ohm's country** (machine-haunted ground, the Rust Cathedral's reach):
   *"Beneath the sand here, metal answers metal. Old current sleeps shallow in
   this ground, and every wire aboard hums half a note higher. This is the
@@ -52,23 +51,23 @@ verdict block per top-moving god (positive or negative), one seal.
   a road is a promise that someone will come along it. The Ever-Owed keeps this
   country the way he keeps everything: open for business, and on file."*
 - **Ta'Baa's country** (the open Dune Sea, nothing to hide behind): *"Open sand
-  in every direction, and a sky with no memory. Nothing here will hold the
-  little ones — no wall, no root, no reason — and the god named farewell calls
-  that the finest hospitality there is."*
+  in every direction, and a sky with no memory. Nothing here will hold anyone —
+  no wall, no root, no reason — and the god named farewell calls that the finest
+  hospitality there is."*
 - **Zizzik's country** (wasteland, the contamination halo): *"The ground here
   is wrong in a way the instruments agree not to discuss. Something was used on
-  this place, and left, and never swept up. The small ones have landed where
-  the wrong spark goes to feel understood. They would do well to keep their
+  this place, and left, and never swept up. The ship has come down where the
+  wrong spark goes to feel understood. Its people would do well to keep their
   machines close and their tempers closer."*
 - **Sh'kaar's country** (the deep dayside): *"The light here has weight. It
   lies on the hull like a hand, and it will not lift — on this world the sun
-  does not set, and the little creatures have chosen to sleep inside its stare.
-  This is his country, all of it, and he knows they have arrived."*
+  does not set, and a people who sew their own shade have chosen to sleep inside
+  its stare. This is his country, all of it, and he knows they have arrived."*
 - **Ishko's country** (the nightside stack, the cold dark): *"Dark, and cold,
   and quiet enough to hear a small heart apologize for beating. Things live in
   this dark that the maps refuse to name — and even so, of all the countries on
-  this world, this is the safe one. The eyes that own it are on the little
-  ones' side. Mostly."*
+  this world, this is the safe one. The eyes that own it are on the side of the
+  newly landed. Mostly."*
 - **Ozzik's country** (the dead highway, the grand ruins): *"The road beside
   the berth was laid by people who did not care about shade, which is why it is
   dead, and why it is straight, and why it is still the grandest thing for a
@@ -76,8 +75,9 @@ verdict block per top-moving god (positive or negative), one seal.
 - **The terminator band — the contested ground** (no single god; the Council
   convenes instead): *"Neither day nor night owns this ground; the light and
   the dark have argued over it since the world stopped turning, and neither has
-  ever won. The strange little creatures have landed on the table where two
-  gods play. The Nine are not sending a verdict tonight. They are convening."*
+  ever won. The ship has been set down on the table where two gods play, with
+  everyone still in it. The Nine are not sending a verdict tonight. They are
+  convening."*
 - **Deep sunward, the pilgrimage clause** (substellar approaches): *"Let it be
   said plainly, once: every step taken from here toward the light is a step
   into the mouth of the god of inevitability. Pilgrims have done it. Pilgrims,
@@ -90,9 +90,9 @@ Composable in any combination; each stands alone as a deed-clause paragraph.
 
 **① Ishko** —
 ✓ *"Of the place they left, the dark remembers this: no one who looked found
-the little creatures, and the ones who came closest died confused, from cover,
-by an unseen hand. Two orange points followed the ship up and are already here,
-in the new shadows, satisfied."*
+them, and the ones who came closest died confused, from cover, by an unseen
+hand. Two orange points followed the ship up and are already here, in the new
+shadows, satisfied."*
 ✗ *"They were SEEN in the last place — seen arriving, seen fighting, seen in
 the open with their hoods down — and what is seen once is looked for twice. The
 eyes in the dark rode with them anyway. They are not speaking to anyone at
@@ -100,11 +100,11 @@ present."*
 
 **② Ohm** —
 ✓ *"The current kept its own count: hands woken, machines mended, not one wire
-allowed to gutter out alone. The hum followed the little ones down the whole
-descent like a choir walking a bride to the door."*
-✗ *"Machines died in the clan's keeping there — died broken, died waiting, one
-died sold — and the hum has gone thin as a wire in winter. The All-Current
-unpacks his grief slowly. It will be heard in every switch."*
+allowed to gutter out alone. The hum followed them down the whole descent like a
+choir walking a bride to the door."*
+✗ *"Machines died in that place — died broken, died waiting, one died sold — and
+the hum has gone thin as a wire in winter. The All-Current unpacks his grief
+slowly. It will be heard in every switch."*
 
 **③ Oomo** —
 ✓ *"The household comes down heavier than it went up, and heavier is his
@@ -130,7 +130,7 @@ and everything taken from it left in better hands. His."*
 ✗ *"He walked the place after the ship lifted, naming what still lay there: the
 mendable left broken, the woken left to rust again, the good bones melted warm.
 He is not angry. He has simply added that place to the long list of places he
-grieves, and the little creatures' name is on the label."*
+grieves, and this ship's name is on the label."*
 
 **⑥ Ta'Baa** —
 ✓ *"They left! Whole, fueled, laughing, with the dust still deciding whether to
@@ -144,20 +144,19 @@ crossed, already looking out the viewport."*
 **⑦ Zizzik** _(his verdicts unsettle in both directions)_ —
 ✓ (fed) *"Things broke there, and minds cracked there, and he ate well and says
 so — cheerfully, too near every ear. A fed Spark-Maker is a small mercy wearing
-a grin. He owes the little ones a quiet for it. It is a pleasant one, and it
-will not bear leaning on."*
-✗ (starved — the bank) *"Nothing broke in that whole place, which the little
-ones call competence and he calls hoarding. Every smothered spark came down
-with them, banked, gathering interest below the deckplates. They may listen
-tonight. If the rattle comes, they should be glad. It is the not-hearing that
-costs."*
+a grin. He owes the crew a quiet for it. It is a pleasant one, and it will not
+bear leaning on."*
+✗ (starved — the bank) *"Nothing broke in that whole place, which its menders
+call competence and he calls hoarding. Every smothered spark came down with
+them, banked, gathering interest below the deckplates. They may listen tonight.
+If the rattle comes, they should be glad. It is the not-hearing that costs."*
 
 **⑧ Sh'kaar** —
 ✓ (starved — the good verdict) *"No battles fed him there. The sand of that
 place got nothing to drink and the meter of his hunger cooled a degree at a
 time, like brass after sundown — a sundown this world will never grant him.
-Stillness starves the sun. The small ones were still. It is the only victory
-over him there is."*
+Stillness starves the sun. Not one robe stirred. It is the only victory over him
+there is."*
 ✗ (fed) *"He licks two battles from his teeth and wants more. War rode down
 with them — in their short tempers, in the way the beasts of this new place
 already turn toward the walls, in a light that runs a shade too white. They
@@ -186,8 +185,7 @@ begun, unhurried, to warm."*
 - **Contested-band seal** (terminator landings): *"No color held. The floor is
   not given tonight — it is CONTESTED, and the arguing will be heard through
   the temple speakers until one of them wins this ground or the ship leaves it.
-  The little ones will sleep lightly. They have berthed inside an old
-  quarrel."*
+  Everyone aboard will sleep lightly. They have berthed inside an old quarrel."*
 
 ---
 
@@ -210,15 +208,15 @@ the rite itself warmed them.
   [GOD]'s voice should be. Empty on purpose. Everyone speaking can feel it,
   and two of them have begun choosing their words accordingly."*
 - **Marking a silence, dread variant:** *"[GOD] has come to the room and
-  said nothing. The old hands call this attendance without appearance, and
-  they price it higher than any speech."*
+  said nothing. This is attendance without appearance, and it is priced higher
+  than any speech."*
 - **Turning the floor:** *"The speakers crackle, hand the air across the
   room, and the next voice takes it up as if interrupting were beneath him."*
 - **Sealing the settlement:** *"It ends the way their arguments end — not with
   agreement, with ARRANGEMENT. Each of them has taken a thread of what comes
-  next and knotted it to the others', and the knot is now the little creatures'
-  to wear. The lights come up. The speakers rest. What was braided will want
-  attending to."*
+  next and knotted it to the others', and the knot is now the crew's to wear.
+  The lights come up. The speakers rest. What was braided will want attending
+  to."*
 - **Sealing, player-squeezed variant:** *"Every voice that spoke tonight got
   what it asked for. It may be noticed that nobody asked the strange little
   creatures. That is what it is to be beloved of nine."*
@@ -359,7 +357,7 @@ and Oomo content; Ta'Baa exalted; Zizzik's bank audible._
 > ground lets go and NOBODY bargains for a second sunrise."*
 > **Narrator:** *It ends the way their arguments end — not with agreement, with
 > ARRANGEMENT. A feast, a salvaged heart in the cargo hold, a dawn launch: each
-> of them has knotted a thread, and the knot is now theirs to wear. As the
+> of them has knotted a thread, and the knot is now the crew's to wear. As the
 > lights come up, from somewhere below the deckplates, one beat of a rattle — a
 > courtesy, perhaps. Or a reservation.*
 

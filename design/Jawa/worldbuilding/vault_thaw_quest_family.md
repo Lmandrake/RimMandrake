@@ -194,8 +194,8 @@ quest fired only by its incident:
 
 1. **Demand** — the accept letter, in the woken's register through the
    Narrator: the vessel is Rakata property, the short ones a cargo error.
-   *There is no version of this in which the short ones hand her over* — the refusal is
-   the player's only line, and the game says so rather than faking a choice.
+   *There is no version of this in which a Jawa hands over a ship* — the refusal
+   is the player's only line, and the game says so rather than faking a choice.
 2. **Arrival** — 2 days, then `QuestNode_Raid`: faction `AncientsHostile`
    (a forced `RaidEnemy` with `parms.faction` set ignores `raidsForbidden`),
    `raidPawnKind AncientSoldier`, walk-in, `canTimeoutOrFlee true`, points
@@ -214,7 +214,7 @@ lives in the history event and the chain, not in a number.
 `rakata.reclamation`, `09_arcs_dungeons_quests.md` §2b). Built, one quest:
 
 1. Accept letter (the Narrator: *all of them*, and *the Helix boons stop
-   today — the short ones could have seen that coming*).
+   today — anyone could have seen that coming*).
 2. **The Helix flip** — `QuestNode_ChangeFactionGoodwill
    faction=Jawa_AscendantHelix change=−100 ensureHostile=true`, reason
    `RUT_HelixSidedWithTheWoken` (the line on the faction tab). This ends the
