@@ -17761,3 +17761,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T08:18:30Z","tsn":1798013910144881370}
 {"seat":"RUNNER","event":"note","id":"OPS_DISK_DRAIN_XPPR_XYMP","text":"ops_watch: cleared at 2026-12-23T08:28:36Z (disk.root_free_gb now 284.0)","ts":"2026-12-23T08:28:42Z","tsn":1798014522596494731}
 {"seat":"RUNNER","event":"note","id":"OPS_ROOT_GROWER_MEASURE_CAUGHT_WRITING_QMOX","text":"ops_watch: cleared at 2026-12-23T08:37:40Z (disk.root_fall_distressed now 0)","ts":"2026-12-23T08:38:28Z","tsn":1798015108699551832}
+{"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2026-12-23T08:59:44Z (disk.pool_breach now 0)","ts":"2026-12-23T09:00:08Z","tsn":1798016408130670180}
