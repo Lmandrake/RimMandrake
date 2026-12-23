@@ -17721,3 +17721,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T00:48:26Z","tsn":1797986906582027674}
 {"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-23T00:54:53Z (timers.failed_units now 0)","ts":"2026-12-23T00:54:59Z","tsn":1797987299446281041}
 {"seat":"RUNNER","event":"note","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","text":"ops_watch: cleared at 2026-12-23T01:25:17Z (disk.load_over_line now 0)","ts":"2026-12-23T01:25:36Z","tsn":1797989136870499335}
+{"seat":"RUNNER","event":"note","id":"STEVE_LANE_UNSTICK_OFFLINE_UNOWNED_UNREACHABLE_FZANQD","text":"steward: Guardian lane proven again: ssh to Guardian answered at 2026-12-23T01:34:21Z and the lane reads HELD, after UNREACHABLE since 2026-12-22T23:34:11Z (58 min unowned, 120 min impact)","ts":"2026-12-23T01:34:37Z","tsn":1797989677149718060}
