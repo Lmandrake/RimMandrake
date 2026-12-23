@@ -20,8 +20,11 @@ What it asserts
    means someone edited the generated XML by hand (fold the edit into the
    generator's tables) or changed the generator without regenerating.
 2. ATOMICITY: on a scratch copy of the mod whose xenotype file carries one gene
-   the generator cannot rebuild, the run REFUSES (exit != 0, "REFUSING TO WRITE")
-   and every file in the copy is byte-identical afterwards.
+   the generator cannot rebuild, the run REFUSES at the gene guard (exit != 0,
+   "would be LOST") and every file in the copy is byte-identical afterwards.
+   The gene sits in a second <genes> list of a shipped species: a phantom SPECIES
+   is refused before anything is staged, and tests no late refusal. Each XML in
+   the copy carries a sentinel comment, so that any rewrite changes its bytes.
 
 Needs the donor mods and the def dump on the Windows drive; without them it prints
 the UNMEASURED phrase rather than passing.
@@ -96,15 +99,20 @@ def main():
         shutil.copytree(MOD, out, ignore=shutil.ignore_patterns("Textures", "Sounds"))
         xp = os.path.join(out, "Defs", "XenotypeDefs", "RimMandrakeXenotypes.xml")
         t = open(xp, encoding="utf-8").read()
-        phantom = ("  <XenotypeDef>\n    <defName>RSW_SelftestPhantom</defName>\n"
-                   "    <genes>\n      <li>Robust</li>\n    </genes>\n  </XenotypeDef>\n")
-        open(xp, "w", encoding="utf-8").write(t.replace("</Defs>", phantom + "</Defs>"))
+        phantom = "</genes>\n    <genes>\n      <li>Robust</li>\n    </genes>"
+        open(xp, "w", encoding="utf-8").write(t.replace("</genes>", phantom, 1))
+        # the copy is the committed mod, so a rewrite of it gives the same bytes: mark each XML so a rewrite shows
+        for dp, _, fs in os.walk(out):
+            for f in fs:
+                if f.endswith(".xml"):
+                    with open(os.path.join(dp, f), "ab") as fh:
+                        fh.write(b"\n<!-- selftest sentinel -->\n")
         before = snapshot(out)
         r = run(out)
         after = snapshot(out)
         changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
-        if r.returncode == 0 or "REFUSING TO WRITE" not in (r.stdout + r.stderr):
-            fails.append("phantom gene did not trigger the refusal (exit %d)" % r.returncode)
+        if r.returncode == 0 or "would be LOST" not in (r.stdout + r.stderr):
+            fails.append("phantom gene did not trigger the gene guard's refusal (exit %d)" % r.returncode)
         elif changed:
             fails.append("refused run still wrote %d file(s): %s" % (len(changed), changed[:8]))
         else:
