@@ -804,6 +804,8 @@ def offer_rows(items, status, state, cfg, now, errors):
         hold = LD.lane_hold(iid, it, takes)
         if hold:
             offer["lane_hold"] = hold       # the lanes' own gate holds it: the plan shows the lane's wait
+        if view.get("decision"):
+            offer["lane_decision"] = view["decision"]   # reserve_work: a row the lane refuses is not ready work
         rows.append(offer)
     if unread_orders:
         errors["Ticket orders"] = f"{CNL}: {len(unread_orders)} unread, including {next(iter(unread_orders.values()))}"

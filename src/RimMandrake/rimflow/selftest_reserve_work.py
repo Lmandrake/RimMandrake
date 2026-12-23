@@ -85,6 +85,25 @@ def t_standing_list_generates_small_deduplicated_jobs():
         assert done_id not in state3["jobs"] and len(filed3)==2 and filed3[1]["account"]=="agy", (res_agy, state3)
 
 
+def t_a_ready_row_the_ticket_lane_refuses_does_not_block_reserve_work():
+    # Danger: seven rows that the lane read "held" under a stop counted as ready work, so no reserve job started on
+    # an expiring account (incident reserve-work:steven, 2026-12-23).
+    items={}
+    for iid in ("HELD", "LAUNCH"):
+        item=WR.model.Item(iid, 0); item.title="Ready work"; item.home={"home": "pipeline:test"}; items[iid]=item
+    for decision, blocks in (("held", False), ("handoff_wait", False), ("launch", True)):
+        iid="LAUNCH" if blocks else "HELD"
+        lane={"items": {iid: {"decision": decision, "stage": "ready", "why": "the lane's reason"}}}
+        with patch.object(WR.MW, "mods", return_value=set()), patch.object(WR.order_signals, "prose_text", return_value=""):
+            offers=WR.offer_rows(items, lane, {}, {}, NOW, {})
+        assert [o["item"] for o in offers]==[iid], offers
+        with tempfile.TemporaryDirectory() as tmp:
+            filed=[]
+            r=RW.step(config(), burn(), snapshot(offers=offers), {}, {}, NOW, root=setup(tmp),
+                      file_job=filed.append, route=route)
+        assert bool(filed) is not blocks, (decision, r)
+
+
 def t_burn_mode_starts_only_on_its_pool_after_ready_work():
     with tempfile.TemporaryDirectory() as tmp:
         root=setup(tmp); cfg=config(); filed=[]; snap=snapshot(offers=[dict(item="NORMAL")]); state={}
@@ -630,6 +649,8 @@ def main():
     print("PASS t_empty_source_entries_are_printed_as_dormant_generators")
     t_standing_list_generates_small_deduplicated_jobs()
     print("PASS t_standing_list_generates_small_deduplicated_jobs")
+    t_a_ready_row_the_ticket_lane_refuses_does_not_block_reserve_work()
+    print("PASS t_a_ready_row_the_ticket_lane_refuses_does_not_block_reserve_work")
     t_burn_mode_starts_only_on_its_pool_after_ready_work()
     print("PASS t_burn_mode_starts_only_on_its_pool_after_ready_work")
     t_stalled_reserve_work_rings_operations()

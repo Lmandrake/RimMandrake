@@ -35,7 +35,8 @@ adds no trial runner, art workflow or second account policy.
   contract. A crash between recording an intent and filing retries the same ID.
 - **burn_mode_starts_only_on_its_pool_after_ready_work.** Only fresh, measured on
   windows with usable capacity generate jobs. Normal ready work on that pool
-  goes first. Existing reserve offers park when Burn Mode ends, the switch goes
+  goes first; a ticket that the ticket lane's last reading refuses (held, waiting)
+  is not ready work. Existing reserve offers park when Burn Mode ends, the switch goes
   off, the router stops binding, or normal work can use the same pool. Routing
   checks the account again, including step-3 starts and bundled members.
 - **stalled_reserve_work_rings_operations.** After stalled_s without admission or recorded job progress, eligible sources

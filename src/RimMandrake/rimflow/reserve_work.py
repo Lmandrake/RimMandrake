@@ -27,6 +27,8 @@ PREFIX = 'RIMMANDRAKE_RESERVE_'
 SETTING = 'router.reserve_work'
 REPO = HERE.parents[2]
 CLOSED = ('done', 'dropped', 'superseded')
+# The ticket lane's decisions that start nothing now, whatever route the router would give the ticket.
+LANE_REFUSES = ('blocked', 'held', 'stopped', 'system_wait', 'unseen', 'waiting', 'waits_on', 'handoff_wait')
 
 
 def state_path():
@@ -135,7 +137,7 @@ def normal_blocker(snap, account, route):
         return 'COULD NOT LOOK at normal ready offers'
     for normal in snap['offers']:
         members = [normal.get('item'), *(normal.get('members') or ())]
-        if any(is_reserve(i) for i in members):
+        if any(is_reserve(i) for i in members) or normal.get('lane_decision') in LANE_REFUSES:
             continue
         placed = route(normal, pool_snapshot(account,snap))
         if placed.get('provider') and placed.get('account') == account:
