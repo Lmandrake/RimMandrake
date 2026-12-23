@@ -14,16 +14,18 @@ Tests: `src/RimMandrake/rimflow/selftest_reserve_work.py`.
 entries with stable keys, tasks, source globs and provider restrictions. The seed
 is `src/RimMandrake/rimflow/reserve_work_seed.json`; runtime reads only the store.
 The Conductor maintains source selections with `./pipe set router.reserve_work`.
-The account plan owns Burn Mode, leave lines, meter freshness and reset windows.
+Burn Mode is the account plan's reading, for each account, that allowance would expire
+unused at its coming reset (`burn_mode.json`, state `on`). The account
+plan owns Burn Mode, leave lines, meter freshness and reset windows.
 An applied Workshop tick instantiates ordinary ledger jobs before reading offers.
 Dry ticks, status and router previews do not instantiate jobs or signal incidents.
 
 ## DOES NOT SURVIVE
 
-Reserve work has no permission to cross an account line, start on another pool,
-bypass a stop, take a game, or request a user review pile. Empty source selections
-are dormant generators, printed as such. Trials, art, calibration and transcript
-work start only after the Conductor supplies concrete suitable inputs. This item
+Reserve work has no permission to cross an account line, bypass a stop, take a
+game, or request a user review pile. A reserve job starts only on the account
+whose allowance expires. Empty source selections are dormant generators, printed as such. Trials, art, calibration and transcript
+work start only after the Conductor supplies concrete suitable inputs. `reserve_work.py`
 adds no trial runner, art workflow or second account policy.
 
 ## PROMISES
@@ -33,18 +35,25 @@ adds no trial runner, art workflow or second account policy.
   each entry obey the store's bounds. Each job names its source and a small task,
   can be stopped midway, and uses the normal ledger, home, offer, claim and result
   contract. A crash between recording an intent and filing retries the same ID.
-- **burn_mode_starts_only_on_its_pool_after_ready_work.** Only fresh, measured on
-  windows with usable capacity generate jobs. Normal ready work on that pool
-  goes first; a ticket that the ticket lane's last reading refuses (held, waiting)
-  is not ready work. Existing reserve offers park when Burn Mode ends, the switch goes
-  off, the router stops binding, or normal work can use the same pool. Routing
-  checks the account again, including step-3 starts and bundled members.
+  A job that no run claimed by the end of its reset window is dropped, and its
+  source revision is not filed again.
+- **burn_mode_starts_only_on_its_pool_after_ready_work.** Only an account
+  whose fresh Burn Mode reading is `on`, with usable capacity, generates jobs. Normal ready work on that account
+  goes first; a ticket that the last Workshop tick (`list_dispatch.py`) refuses (`LANE_REFUSES`:
+  held, waiting, or launched only after a hand acts) is not ready work. A ticket
+  that waits only for room stays ready work. Existing reserve offers
+  park when Burn Mode ends, `router.reserve_work` has `enabled` false, `router.binds`
+  is off, or normal work can use the same account. Routing checks the account again
+  at each start that asks the router (`step3_every_start_asks_the_router.md`) and
+  for each bundled member.
   The Workshop lane starts a Claude reserve job only on the machine that the plan named, else the job waits
   (`selftest_router_binds.t_a_reserve_job_starts_only_on_the_machine_of_its_expiring_account`).
-- **stalled_reserve_work_rings_operations.** After stalled_s without admission or recorded job progress, eligible sources
-  with positive measured risk signal Operations. The signal names the pool, reset and actual blocker. Repeated
+- **stalled_reserve_work_rings_operations.** When `stalled_s` passes with no new job
+  filed and no recorded job progress, the pass signals Operations. The signal needs an
+  eligible source and an account whose measured allowance would expire unused. The signal names the
+  account, reset and actual blocker. Repeated
   signals share one incident; recovery stops the signal and the normal incident
-  standing reading closes it after normal sustain time. A missing or stale
+  standing reading closes it after the incident table's `sustain_min`. A missing or stale
   reserve reading cannot clear an incident. A new window can ring again. A meter fall alone is
   never recorded as job progress. Missing readings do not assert recovery.
 - **preview_and_unmeasured_inputs_do_not_mutate.** Dry runs write no ledger, state
@@ -57,9 +66,10 @@ adds no trial runner, art workflow or second account policy.
 `max_queued` and each entry's `max_queued` prevent unattended generators growing
 an unlimited queue or parallel reads of one source. The seed allows two total
 and one per entry: small units can land without a review backlog. `stalled_s`
-starts at 1200 seconds, two normal ten-minute Workshop beats, to distinguish
-one observation from a missing next admission. All are store values, changeable
-without publication. Burn Mode freshness uses the account plan notice freshness.
+starts at 1200 seconds, two normal ten-minute Workshop ticks, to distinguish
+one observation from a missing next job. All are store values, changeable
+without publication. A Burn Mode reading is fresh for
+`NOTICE_FRESH_S` of `src/RimMandrake/Utils/account_plan.py`.
 Turn off with `./pipe set router.reserve_work <JSON with enabled=false> --why <reason>`.
 Enforced by: `reserve_work.py`, `work_router.py`, `list_home.py`.
 

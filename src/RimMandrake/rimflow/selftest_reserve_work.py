@@ -91,7 +91,9 @@ def t_a_ready_row_the_ticket_lane_refuses_does_not_block_reserve_work():
     items={}
     for iid in ("HELD", "LAUNCH"):
         item=WR.model.Item(iid, 0); item.title="Ready work"; item.home={"home": "pipeline:test"}; items[iid]=item
-    for decision, blocks in (("held", False), ("handoff_wait", False), ("launch", True)):
+    # "reshape" and "chain_stop" launch nothing until a hand acts; "pool_full" is ready work that waits for room.
+    for decision, blocks in (("held", False), ("handoff_wait", False), ("reshape", False), ("chain_stop", False),
+                             ("pool_full", True), ("launch", True)):
         iid="LAUNCH" if blocks else "HELD"
         lane={"items": {iid: {"decision": decision, "stage": "ready", "why": "the lane's reason"}}}
         with patch.object(WR.MW, "mods", return_value=set()), patch.object(WR.order_signals, "prose_text", return_value=""):
@@ -326,6 +328,11 @@ def t_expired_unclaimed_jobs_are_retired_without_touching_running_work():
         RW.step(config(),burn(NOW+7300,state='off'),snapshot(),state,items,NOW+7300,
                 root=root,file_job=jobs.append,route=route,retire_job=lambda j:retired.append(j['item']))
         assert retired==[iid] and not state['jobs']
+        # The dropped source revision is not filed again in a later window; the next source is.
+        items[iid].state='dropped'; again=[]
+        RW.step(config(),burn(NOW+7310,ends=NOW+20000),snapshot(),{},items,NOW+7310,
+                root=root,file_job=again.append,route=route)
+        assert [j['source'] for j in again]==['design/b.md'], again
         state['jobs'][iid]=jobs[0];items[iid].state='doing';retired.clear()
         RW.step(config(),burn(NOW+7400,state='off'),snapshot(),state,items,NOW+7400,
                 root=root,file_job=jobs.append,route=route,retire_job=lambda j:retired.append(j['item']))
