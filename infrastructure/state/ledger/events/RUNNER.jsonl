@@ -17842,3 +17842,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T12:03:35Z","tsn":1798027415034513058}
 {"seat":"RUNNER","event":"note","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","text":"ops_watch: cleared at 2026-12-23T12:23:05Z (disk.load_over_line now 0)","ts":"2026-12-23T12:23:40Z","tsn":1798028620854098760}
 {"seat":"RUNNER","event":"note","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","text":"ops_watch: cleared at 2026-12-23T12:23:05Z (wrapup.debris_standing now 0)","ts":"2026-12-23T12:23:50Z","tsn":1798028630655431344}
+{"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-23T12:46:07Z (timers.failed_units now 0)","ts":"2026-12-23T12:46:13Z","tsn":1798029973913036093}
