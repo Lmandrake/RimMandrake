@@ -16,6 +16,16 @@ Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_202
 tally of captive young and the bolder pools (spec 1 and 2), so live check A3 is void. The tank and the gift for a
 returned young stay.
 
+Live check A4 needs no new tool (read 2026-12-23). The bridge presses the tank's button: `jawa/select_things` on the
+tank, `rimworld/list_selected_gizmos`, `rimworld/execute_gizmo` with the id of "Return to the deep", then
+`rimworld/get_ui_layout` and `rimworld/click_ui_target` on the confirm button. The HanSolo review
+`~/hansolo/runs/FeverWoodReview001-20261223T103235Z` (`scratch/payout.py`, `NOTES.md` line "F1 PROVEN LIVE") did this
+twice on its build of the mod: the young reached a Fever Wood pool about 750 ticks after the first press, the letter
+"A gift from the bottom" came at 2,400 ticks, and the two returns paid an archite capsule and a sealed crate.
+A4 still lacks three readings: the gift's distance from the pool (6 cells), a young released at other water (no gift),
+and an escaped young (no gift). In HanSolo's version 1.0.1 a built tank is empty, so a scene fills it from a
+young-cask first ("Put the young in"). That version is not in `src/RimMandrake/FeverWood` yet.
+
 ## What exists (reuse, do not rebuild)
 
 - `RM_SekkulaathTank` + `RM_CompCapturedSpecimen` (feeds, teaches, produces, escapes; occupant read from
