@@ -93,16 +93,16 @@ var S={sort:"plan",dir:"up",show:"active",q:"",open:""};
 function read(){var p=new URLSearchParams(location.hash.slice(1));
 S.sort=col[p.get("sort")]!==undefined?p.get("sort"):"plan";S.dir=p.get("dir")==="down"?"down":"up";
 S.show=chips.some(function(c){return c.dataset.c===p.get("show")})?p.get("show"):"active";S.q=p.get("q")||"";S.open=p.get("open")||""}
-function write(){var p=new URLSearchParams();if(S.sort!=="plan"||S.dir!=="up"){p.set("sort",S.sort);p.set("dir",S.dir)}
-if(S.show!=="active")p.set("show",S.show);if(S.q)p.set("q",S.q);if(S.open)p.set("open",S.open);
+function write(){var p=new URLSearchParams(),q=S.q.trim();if(S.sort!=="plan"||S.dir!=="up"){p.set("sort",S.sort);p.set("dir",S.dir)}
+if(S.show!=="active")p.set("show",S.show);if(q)p.set("q",q);if(S.open)p.set("open",S.open);
 history.replaceState(null,"",p.toString()?"#"+p:location.pathname+location.search)}
 function val(r,k,num){var v=r.cells[col[k]].dataset.v;return v===undefined?null:num?+v:v}
 function cmp(num){return function(a,b){var x=val(a,S.sort,num),y=val(b,S.sort,num),c;
 if(x===null||y===null)c=x===y?0:x===null?1:-1;
 else{c=num?x-y:x.localeCompare(y,"en",{numeric:true,sensitivity:"base"});if(S.dir==="down")c=-c}
 return c||val(a,"plan",true)-val(b,"plan",true)}}
-function hit(r){var s=S.show,d=r.dataset;
-if(S.q)return r.cells[0].textContent.toLowerCase().indexOf(S.q.toLowerCase())>=0||r.cells[col.kind].textContent.toLowerCase()===S.q.toLowerCase();
+function hit(r){var s=S.show,d=r.dataset,q=S.q.trim().toLowerCase();
+if(q)return r.cells[0].textContent.toLowerCase().indexOf(q)>=0||r.cells[col.kind].textContent.toLowerCase()===q;
 return s==="all"||(s==="active"?d.s!=="later":s==="needs"?"need"in d:s==="running"?"run"in d:d.s===s)}
 function M(n){return n>=5e4||!n?(n/1e6).toFixed(1)+"M":(n/1e6).toFixed(2)+"M"}
 function total(on){var t={},f={},n={};
@@ -120,7 +120,7 @@ failing:two("failing"),open:two("open"),
 now:on.filter(function(r){return"run"in r.dataset}).length+" running",
 needs:walk+(walk===1?" walk":" walks")+"<small>"+ask+(ask===1?" asks":" ask")+" you</small>",
 bars:b[3]?"<span class=bar>"+["checked","claimed","refixed"].map(function(s,i){return"<i class="+s+" style='width:"+100*b[i]/b[3]+"%'></i>"}).join("")+
-"</span><span class=xy>"+b[0]+(b[1]+b[2]?"<b>+"+(b[1]+b[2])+"</b>":"")+"<s>/"+b[3]+"</s></span>":"",
+"</span><span class=xy>"+(on.some(function(r){return r.cells[col.bars].textContent==="?"})?"≥":"")+b[0]+(b[1]+b[2]?"<b>+"+(b[1]+b[2])+"</b>":"")+"<s>/"+b[3]+"</s></span>":"",
 mean:rev?(all/rev).toFixed(1):"",verdict:acc?acc+" passed":"",
 last:last?on.filter(function(r){return val(r,"last",true)===last})[0].cells[col.last].textContent:""};
 for(var k in t)o[k]=n[k]?(f[k]?"≥":"")+(k==="tokens"?M(t[k]):k==="hours"?t[k].toFixed(1):t[k]):"";
@@ -131,7 +131,7 @@ rows.forEach(function(r){r.hidden=!hit(r);r.classList.remove("on");body.appendCh
 on=rows.filter(function(r){return!r.hidden});total(on);
 heads.forEach(function(x){var s=x===h;x.classList.toggle("sorted",s);x.classList.toggle("up",s&&S.dir==="up");
 s?x.setAttribute("aria-sort",S.dir==="up"?"ascending":"descending"):x.removeAttribute("aria-sort")});
-chips.forEach(function(c){c.setAttribute("aria-pressed",c.dataset.c===(S.q?"all":S.show))});
+chips.forEach(function(c){c.setAttribute("aria-pressed",c.dataset.c===(S.q.trim()?"all":S.show))});
 $("count").textContent=on.length+" of "+rows.length+" shown";
 if($("q").value!==S.q)$("q").value=S.q;
 if(S.open!==""){var r=on.filter(function(r){return r.dataset.i===S.open})[0];if(r)expand(r)}
@@ -143,7 +143,7 @@ box.addEventListener("scroll",width,{passive:true});
 heads.forEach(function(h){h.addEventListener("click",function(){var k=h.dataset.k;
 if(S.sort===k)S.dir=S.dir==="up"?"down":"up";else{S.sort=k;S.dir=h.dataset.n==="n"&&k!=="plan"?"down":"up"}draw()})});
 chips.forEach(function(c){c.addEventListener("click",function(){S.show=c.dataset.c;S.q="";box.scrollTop=0;draw()})});
-$("q").addEventListener("input",function(){S.q=this.value.trim();draw()});
+$("q").addEventListener("input",function(){S.q=this.value;draw()});
 body.addEventListener("click",function(e){var r=e.target.closest("tr");if(!r||r.classList.contains("d")||r.parentNode!==body)return;
 if(String(getSelection()))return;S.open=S.open===r.dataset.i?"":r.dataset.i;draw()});
 rows.forEach(function(r){r.tabIndex=0});

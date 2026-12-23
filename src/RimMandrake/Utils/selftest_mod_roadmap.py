@@ -73,6 +73,10 @@ def test_findings():
     check(n("## F1 — Bar 1\n# Second pass\n## Pass-1 items, re-checked live\n## New problems\n### P2-1 — Bar 7\n"
             "## F4 (minor). A pawn\n## F1. again\n"), ["F1", "P2-1", "F4"],
           "'Pass-1' is no id, 'P2-1' is one, and an id counts once")
+    check(n("# Earlier findings\n## Fixed items\n### F1. Old fault\n# New findings\n## F2. New fault\n"), ["F2"],
+          "a subheading inside a level 1 'earlier' part does not end it")
+    check(n("## Findings\n### Previous findings\n#### F1. Old fault\n### New findings\n#### F2. New fault\n"), ["F2"],
+          "a level 3 'previous' heading hides its level 4 headings")
     check(n("# Findings\nNothing found.\n"), [], "a review that found nothing counts 0, not 'unknown'")
 
 
@@ -114,6 +118,41 @@ def test_join():
         check("why" in j["sessions"][0], False, "a session read on one machine keeps no 'not read' from the other")
     j = R.join([{"runs": [a], "old": True}])["Sump-20261222T175902Z"]
     check(j["live"], None, "an answer kept from an earlier pass cannot say that a run runs now")
+    check([s["live"] for s in j["sessions"]], [False, False],
+          "an answer kept from an earlier pass leaves no session marked live")
+    c_old = M.cost([j], 10000)
+    check((c_old["sec"], c_old["sec_floor"]), (10, True),
+          "an unended session from an unreachable machine does not fabricate hours up to now")
+    fresh_done = run("Sump-20261222T175902Z", live=False, at=200, done=True, bars=[[1, "new", "passing"]])
+    for order in ([{"runs": [a], "old": True}, {"runs": [fresh_done]}], [{"runs": [fresh_done]}, {"runs": [a], "old": True}]):
+        j2 = R.join(order)["Sump-20261222T175902Z"]
+        check((j2["live"], j2["at"], j2["done"]), (False, 200, True),
+              "a fresh machine's newer finished record beats a stale cached answer")
+    synced = run("Sump-20261222T175902Z", live=False, at=50, here=False)
+    for order in ([{"runs": [a], "old": True}, {"runs": [synced]}], [{"runs": [synced]}, {"runs": [a], "old": True}]):
+        check(R.join(order)["Sump-20261222T175902Z"]["live"], None,
+              "at the same timestamp, an unreachable host's unknown state beats a synced copy")
+    live_no_tok = run("Sump-20261222T175902Z", live=True, at=60, sessions=[sess("b_s001", 40, end=None, live=True)])
+    other_tok = run("Sump-20261222T175902Z", live=False, at=55, sessions=[sess("b_s001", 40, end=55, tokens=12)])
+    jm = R.join([{"runs": [live_no_tok]}, {"runs": [other_tok]}])["Sump-20261222T175902Z"]
+    check((jm["sessions"][0]["live"], jm["sessions"][0]["end"], jm["sessions"][0]["tokens"]), (True, None, 12),
+          "merging tokens from the other machine does not close a live session")
+
+
+def test_sessions():
+    """roadmap_joins_both_machines: a moved run's live session is picked chronologically, not alphabetically by tag."""
+    fake_now = SimpleNamespace(_result_row=lambda p: (None, "none"), _stream_session_id=lambda p: (None, "none"),
+                               _agy_usage=lambda p: (None, "none"))
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, "metrics"))
+        with open(os.path.join(d, "metrics", "sessions.jsonl"), "w") as fh:
+            fh.write(json.dumps({"tag": "SteveDesktop_s001", "start": 100, "end": 200}) + "\n")
+            fh.write(json.dumps({"tag": "Archmagi_s001", "start": 300}) + "\n")
+        got = {s["tag"]: s for s in R.sessions(d, True, {}, fake_now)}
+    check((got["Archmagi_s001"]["live"], got["Archmagi_s001"]["end"]), (True, None),
+          "a live session whose tag sorts before an earlier machine's tag stays live")
+    check((got["SteveDesktop_s001"]["live"], got["SteveDesktop_s001"]["end"]), (False, 200),
+          "the earlier ended session stays ended")
 
 
 def test_bars():
@@ -132,6 +171,8 @@ def test_bars():
     cell, k = M.bars_cell(M.bar_states(b, [r1, r2]))
     check((cell.total, k["failing"], k["untested"]), ("2,1,1,7", 2, 1), "the bar set aside is in no count")
     check("2<b>+2</b><s>/7</s>" in cell.show, True, "the cell writes checked, then +claimed, then all")
+    aside_cell, _ = M.bars_cell([(1, "a", "aside")])
+    check((aside_cell.show, aside_cell.sort), ("—", None), "all bars set aside returns a dash, never ZeroDivisionError")
 
 
 def test_open_faults():
@@ -200,6 +241,11 @@ def test_stage():
     r = row(b(live=None))
     check((r["cells"]["now"].show, r["cells"]["now"].sort, "did not answer" in r["cells"]["now"].tip), ("?", None, True),
           "a machine that does not answer reads '?' with the cause, not 'nothing runs'")
+    rr = row(b(), run("XReview001-20261220T010000Z", live=None, sessions=[sess("r", 0, 3600, tokens=100)]))
+    check(rr["stage"], "review", "a review whose machine did not answer keeps stage 'review', not 'building'")
+    dhtml = M.detail_html(rr, "X")
+    check(("running" in dhtml, "<td>—<td class=n>?<" in dhtml), (False, True),
+          "a review whose machine did not answer reads '?' in the detail table, not 'running'")
 
 
 def test_four_answers():
@@ -214,6 +260,12 @@ def test_four_answers():
     check((f["tokens"].show, f["tokens"].sort, f["bars"].show), ("", None, ""), "a mod built with another: blank, counted once")
     c = row(run("X-20261220T000000Z", sessions=[sess("a", 0, 3600, tokens=2000000), sess("b", 1, None)]))["cells"]
     check((c["tokens"].show, c["hours"].show, c["tokens"].floor), ("≥2.0M", "≥1.0", True), "a sum with an unread part says at least")
+    c_no_dur = row(run("X-20261220T000000Z", sessions=[sess("b", 100, None)]))
+    check((c_no_dur["cells"]["hours"].show, c_no_dur["cells"]["hours"].sort), ("?", None),
+          "sessions with no measurable duration read '?' for hours, never '≥0.0'")
+    check("? hours" in M.detail_html(c_no_dur, "X"), True, "detail cost reads '? hours' when no session duration was read")
+    c_zero_sess = row(run("X-20261220T000000Z", sessions=[]))["cells"]
+    check((c_zero_sess["hours"].show, c_zero_sess["hours"].sort), ("—", None), "no sessions yet reads '—' for hours")
     z = row(i=2, concepts={"Zed": [[1, "a", "untested"]] * 3})["cells"]
     check((z["bars"].show, z["bars"].sort), ("—<s>/3</s>", None), "bars written, nothing built: no 0 of 3")
     c = row(run("X-20261220T000000Z"), run("XReview001-20261220T010000Z", faults=["F1"] * 9),
@@ -262,9 +314,14 @@ def test_refresh_refuses():
         with open(out, "w") as fh:
             fh.write("old")
         pm = SimpleNamespace(leaks=lambda page: [])
-        for why, facts in [("a leak", {"runs": {good["run"]: good}, "concepts": {}, "unread": []}), ("no run read", {"runs": {}, "concepts": {}, "unread": []})]:
+        for why, facts, pm_leaks in [
+            ("a leak", {"runs": {good["run"]: good}, "concepts": {}, "unread": []}, []),
+            ("an untracked project", {"runs": {good["run"]: good}, "concepts": {}, "unread": []}, [(1, "untracked project")]),
+            ("no run read", {"runs": {}, "concepts": {}, "unread": []}, []),
+        ]:
             leak = (lambda p: ["money: '$1'"]) if why == "a leak" else (lambda p: [])
-            with patch.object(M.R, "gather", lambda s: facts), patch.object(M, "leaks", leak), patch.dict(sys.modules, {"public_monitors": pm}):
+            pm_cur = SimpleNamespace(leaks=lambda page, r=pm_leaks: r)
+            with patch.object(M.R, "gather", lambda s: facts), patch.object(M, "leaks", leak), patch.dict(sys.modules, {"public_monitors": pm_cur}):
                 try:
                     M.refresh(out, d)
                     got = "written"
@@ -292,6 +349,77 @@ console.log(JSON.stringify([go(true,"up"),go(true,"down")]))""" % fn
     p = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=600)   # danger: a loop in the page's script
     check(json.loads(p.stdout or "null"), [[4, 2, 6, 1, 3, 5], [1, 2, 6, 4, 3, 5]],
           "numbers sort as numbers, unknown last both ways, equal values in plan order")
+
+
+def test_page_script():
+    """mod_roadmap.html: typing a space in the search box keeps the space; bars total marks missing '?' with '≥'."""
+    node = shutil.which("node")
+    if not node:
+        print("UNMEASURED: no node here; the page's script is not run")
+        return
+    text = open(os.path.join(HERE, "mod_roadmap.html"), encoding="utf-8").read()
+    script = text[text.index("<script>") + len("<script>"):text.index("</script>")]
+    js = r"""
+var listeners = {};
+function mkEl(tag, ds, txt) {
+  var cls = new Set(), attrs = {};
+  return {
+    tagName: tag, dataset: ds || {}, textContent: txt || "", innerHTML: "", value: "", hidden: false,
+    children: [], cells: [], style: { setProperty: function(){} }, clientWidth: 1000, scrollWidth: 1000, scrollLeft: 0, scrollTop: 0,
+    classList: { toggle: function(c,v){ v ? cls.add(c) : cls.delete(c); }, add: function(c){ cls.add(c); },
+                 remove: function(c){ cls.delete(c); }, contains: function(c){ return cls.has(c); } },
+    setAttribute: function(k,v){ attrs[k] = String(v); }, removeAttribute: function(k){ delete attrs[k]; },
+    addEventListener: function(ev, fn){ (listeners[this._id + ":" + ev] = listeners[this._id + ":" + ev] || []).push(fn); },
+    appendChild: function(c){ var i = this.children.indexOf(c); if (i >= 0) this.children.splice(i, 1); this.children.push(c); c.parentNode = this; }, matches: function(){ return false; },
+    after: function(){}, remove: function(){}
+  };
+}
+var cols = ["mod","plan","stage","needs","now","bars","failing","untested","open","latest","mean","reviews","seen","version","walks","verdict","sessions","hours","tokens","last","kind"];
+var heads = mkEl("tr"); heads.children = cols.map(function(k){ return mkEl("th", {k:k, n:(k==="mod"||k==="kind"||k==="seen"||k==="version")?"t":"n"}); });
+var sum = mkEl("tr"); sum.children = cols.map(function(k){ return mkEl("td", {k:k}); });
+function mkRow(i, name, kind, barsTxt, barsT) {
+  var r = mkEl("tr", {i: ""+i, s: "building"});
+  r.cells = cols.map(function(k){
+    if (k === "mod") return mkEl("td", {v: name.toLowerCase()}, name);
+    if (k === "plan") return mkEl("td", {v: ""+(i+1)}, ""+(i+1));
+    if (k === "kind") return mkEl("td", {v: kind}, kind);
+    if (k === "bars") return mkEl("td", barsT ? {t: barsT, v: "0.5"} : {}, barsTxt);
+    return mkEl("td", {}, "");
+  });
+  return r;
+}
+var body = mkEl("tbody"); body._id = "rows";
+body.children = [mkRow(0, "Graffiti Framework", "Mechanic", "5/10", "5,0,0,10"), mkRow(1, "Other Mod", "Biome", "?", "")];
+var q = mkEl("input"); q._id = "q";
+var box = mkEl("div"); box._id = "box";
+var els = {box: box, rows: body, heads: heads, sum: sum, q: q, count: mkEl("span"), more: mkEl("span"), stamp: mkEl("span")};
+var chips = [mkEl("button", {c:"active"}), mkEl("button", {c:"all"})];
+global.document = {
+  getElementById: function(id){ return els[id]; },
+  querySelectorAll: function(){ return chips; },
+  documentElement: { dataset: { gen: "" + Math.floor(Date.now()/1000) } },
+  hidden: false, activeElement: null,
+  addEventListener: function(){}, createElement: function(t){ return mkEl(t); }
+};
+global.location = { hash: "", pathname: "/roadmap.html", search: "", reload: function(){} };
+global.history = { replaceState: function(a,b,u){ global.location.hash = u.indexOf("#") >= 0 ? u.slice(u.indexOf("#")) : ""; } };
+global.sessionStorage = { getItem: function(){ return null; }, setItem: function(){}, removeItem: function(){} };
+global.addEventListener = function(){};
+global.setInterval = function(){};
+eval(process.argv[1]);
+var barsBefore = sum.children[cols.indexOf("bars")].innerHTML;
+q.value = "Graffiti ";
+listeners["q:input"].forEach(function(fn){ fn.call(q); });
+var afterSpace = q.value;
+q.value = afterSpace + "F";
+listeners["q:input"].forEach(function(fn){ fn.call(q); });
+var shown = body.children.filter(function(r){ return !r.hidden; }).map(function(r){ return r.cells[0].textContent; });
+console.log(JSON.stringify({afterSpace: afterSpace, shown: shown, barsHasFloor: barsBefore.indexOf("≥") >= 0}));
+"""
+    p = subprocess.run([node, "-e", js, script], capture_output=True, text=True, timeout=600)
+    res = json.loads(p.stdout or "null")
+    check(res, {"afterSpace": "Graffiti ", "shown": ["Graffiti Framework"], "barsHasFloor": True},
+          "search input keeps trailing space for multi-word names, and bars total shows '≥' when a mod has '?'")
 
 
 if __name__ == "__main__":

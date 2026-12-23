@@ -64,10 +64,12 @@ def finding_ids(text, fix_batch):
             ids = [i for i in fix_batch.ID.findall(m.group(1)) if not NOT_A_FAULT_ID.match(i)] if m else []
             level = len(h.group(1))
             if not ids:
-                if level <= 2:
-                    old = level if OLD.search(h.group(2)) else 0
+                if OLD.search(h.group(2)):
+                    old = level
                     stays = "still hold" in h.group(2).lower()   # "Earlier findings that still hold": its faults follow
-                continue                                         # at its own level; else the same level ends the part
+                elif old and level <= old:                       # at its own level; else the same level ends the part
+                    old, stays = 0, False
+                continue
             if old and level <= old and not stays:
                 old = 0
         else:
@@ -233,8 +235,9 @@ def sessions(run, live, cache, now):
         s["start"], s["end"] = r.get("start") or s["start"], r.get("end") or s["end"]
         s["sid"] = r.get("session_id") or s["sid"]
     rows = [by[k] for k in sorted(by)]
+    latest = max(rows, key=lambda x: (x["start"] or 0, x["tag"])) if rows else None
     for s in rows:
-        s["live"] = bool(live and s is rows[-1] and not s["end"])
+        s["live"] = bool(live and s is latest and not s["end"])
         stream = os.path.join(run, "metrics", s["tag"] + ".jsonl")
         wrote = os.path.getmtime(stream) if os.path.isfile(stream) else None
         s["wrote"] = wrote
@@ -349,18 +352,21 @@ def join(answers):
     out = {}
     for a in answers:
         for r in a["runs"]:
-            r = dict(r, live=None if a.get("old") and r["live"] else r["live"])
+            if a.get("old"):
+                r = dict(r, live=None if r["live"] else r["live"],
+                         sessions=[dict(s, live=False) for s in r["sessions"]])
             have = out.get(r["run"])
             if have is None:
                 out[r["run"]] = r
                 continue
-            key = lambda x: (x["live"] is not False, x["at"], x["here"])  # noqa: E731
+            key = lambda x: (x["live"] is True, x["at"], x["live"] is None, x["here"])  # noqa: E731
             best, other = (r, have) if key(r) > key(have) else (have, r)
             by = {s["tag"]: s for s in other["sessions"]}
             for s in best["sessions"]:
                 o = by.get(s["tag"])
                 if o and "tokens" in o and ("tokens" not in s or (s.get("floor") and not o.get("floor"))):
-                    s = dict({k: v for k, v in s.items() if k != "why"}, tokens=o["tokens"], floor=o["floor"], end=s["end"] or o["end"], wrote=o["wrote"])
+                    s = dict({k: v for k, v in s.items() if k != "why"}, tokens=o["tokens"], floor=o["floor"],
+                             end=s["end"] or (None if s["live"] else o["end"]), wrote=o["wrote"])
                 elif o:
                     s = dict(s, end=s["end"] or (None if s["live"] else o["end"]), wrote=s["wrote"] or o["wrote"])
                 by[s["tag"]] = s

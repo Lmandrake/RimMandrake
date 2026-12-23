@@ -146,14 +146,15 @@ def span(sec):
 
 
 def cost(runs, now):
-    """-> {sessions, hours, hours_floor, tokens, tokens_floor, why} summed over the runs' sessions."""
-    c = {"sessions": 0, "sec": 0, "sec_floor": False, "tokens": 0, "tokens_floor": False, "read": 0, "why": set()}
+    """-> {sessions, sec, sec_read, sec_floor, tokens, tokens_floor, read, why} summed over the runs' sessions."""
+    c = {"sessions": 0, "sec": 0, "sec_read": 0, "sec_floor": False, "tokens": 0, "tokens_floor": False, "read": 0, "why": set()}
     for r in runs:
         for s in r["sessions"]:
             c["sessions"] += 1
             end = s["end"] or (now if s["live"] else None)
             if s["start"] is not None and end is not None:
                 c["sec"] += max(0, end - s["start"])
+                c["sec_read"] += 1
             else:
                 c["sec_floor"] = True
             if s.get("tokens") is not None:
@@ -200,6 +201,8 @@ def bar_states(builder, reviews):
 def bars_cell(states):
     k = {s: sum(1 for b in states if b[2] == s) for s in ("checked", "claimed", "refixed", "failing", "untested")}
     y = sum(k.values())
+    if not y:
+        return none("all bars set aside"), k
     seg = "".join("<i class=%s style='width:%.1f%%'></i>" % (s, 100.0 * k[s] / y) for s in k if k[s])
     said = k["claimed"] + k["refixed"]
     text = "%d%s<s>/%d</s>" % (k["checked"], "<b>+%d</b>" % said if said else "", y)
@@ -237,15 +240,16 @@ def row_of(spec, facts, verdicts, now, most=1):
     b = builders[-1]
     done_reviews = [r for r in reviews if r["live"] is False and r["faults"] is not None]
     busy_b, busy_r = [r for r in builders if r["live"]], [r for r in reviews if r["live"]]
-    lost = [r for r in runs if r["live"] is None]
+    lost_b, lost_r = [r for r in builders if r["live"] is None], [r for r in reviews if r["live"] is None]
+    lost = lost_b + lost_r
     sorted_words = verdicts.get(run_mod, {})
     walks = [(R.epoch(v), sorted_words.get(v, "walked")) for v in b["verdicts"]]
     ask = max(b["requests"], default=0)
     accepted = bool(walks) and walks[-1][1] == "accepted"
     asked = bool(ask) and ask > (walks[-1][0] if walks else 0) and not accepted
-    if busy_r:
+    if busy_r or lost_r:
         stage = "review"
-    elif busy_b or lost:
+    elif busy_b or lost_b:
         stage = "building"
     elif accepted:
         stage = "done"
@@ -333,8 +337,13 @@ def row_of(spec, facts, verdicts, now, most=1):
 
     whole, own, rev = cost(runs, now), cost(builders, now), cost(reviews, now)
     c["sessions"] = num(whole["sessions"], "%d of the builder, %d of reviewers" % (own["sessions"], rev["sessions"]))
-    c["hours"] = V(("≥" if whole["sec_floor"] else "") + "%.1f" % (whole["sec"] / 3600), round(whole["sec"] / 3600, 3),
-                   "at least: some sessions have no end on record" if whole["sec_floor"] else "", whole["sec_floor"])
+    if whole["sec_read"]:
+        c["hours"] = V(("≥" if whole["sec_floor"] else "") + "%.1f" % (whole["sec"] / 3600), round(whole["sec"] / 3600, 3),
+                       "at least: some sessions have no end on record" if whole["sec_floor"] else "", whole["sec_floor"])
+    elif whole["sessions"]:
+        c["hours"] = unread("some sessions have no end on record")
+    else:
+        c["hours"] = none("no session yet")
     if whole["read"]:
         c["tokens"] = V(("≥" if whole["tokens_floor"] else "") + tokens_text(whole["tokens"]), whole["tokens"],
                         "at least: " + "; ".join(sorted(whole["why"])) if whole["tokens_floor"] else "", whole["tokens_floor"])
@@ -344,7 +353,7 @@ def row_of(spec, facts, verdicts, now, most=1):
     c["last"] = V(day_or_time(max(seen), now), int(max(seen)), clock(max(seen))) if seen else none("no session yet")
     d["cost"] = (own, rev)
     d["reviews"] = [(R.epoch(r["stamp"]), version_in(r, folders + [run_mod]),
-                     None if r["live"] is not False else len(r["faults"]) if r["faults"] is not None else "?",
+                     None if r["live"] is True else "?" if r["live"] is None or r["faults"] is None else len(r["faults"]),
                      sum(1 for x in r["bars"] if x[2] == "passing"), sum(1 for x in r["bars"] if x[2] == "failing"),
                      len(r["bars"]), cost([r], now)) for r in reviews]
     d["walks"] = walks
@@ -389,17 +398,19 @@ def detail_html(row, name):
         out.append("<h4>Reviews</h4><table class=in><tr><th>Date<th>Version<th class=n>Faults<th class=n>Passing<th class=n>Failing"
                    "<th class=n>Hours<th class=n>Tokens</tr>")
         for t, v, n, ok, bad, y, k in reversed(d["reviews"]):
-            out.append("<tr><td>%s<td>%s<td class=n>%s<td class=n>%s<td class=n>%s<td class=n>%.1f<td class=n>%s</tr>" % (
+            hrs = (("≥" if k["sec_floor"] else "") + "%.1f" % (k["sec"] / 3600)) if k["sec_read"] else ("?" if k["sessions"] else "—")
+            out.append("<tr><td>%s<td>%s<td class=n>%s<td class=n>%s<td class=n>%s<td class=n>%s<td class=n>%s</tr>" % (
                 clock(t), E(v or "—"), "running" if n is None else n, "—" if n is None else "%d/%d" % (ok, y),
-                "—" if n is None else bad, k["sec"] / 3600,
+                "—" if n is None else bad, hrs,
                 ("≥" if k["tokens_floor"] else "") + tokens_text(k["tokens"]) if k["read"] else "?"))
         out.append("</table>")
     if d["walks"]:
         out.append("<h4>Walks</h4><p>%s</p>" % " · ".join("%s: %s" % (clock(t), E(SAID[w][0])) for t, w in d["walks"]))
     if d["cost"]:
         out.append("<h4>Cost</h4><p>%s</p>" % " · ".join(
-            "%s: %d session%s, %s%.1f hours, %s tokens" % (
-                who, k["sessions"], "" if k["sessions"] == 1 else "s", "≥" if k["sec_floor"] else "", k["sec"] / 3600,
+            "%s: %d session%s, %s hours, %s tokens" % (
+                who, k["sessions"], "" if k["sessions"] == 1 else "s",
+                (("≥" if k["sec_floor"] else "") + "%.1f" % (k["sec"] / 3600)) if k["sec_read"] else "?",
                 (("≥" if k["tokens_floor"] else "") + tokens_text(k["tokens"])) if k["read"] else "?")
             for who, k in (("Building", d["cost"][0]), ("Reviews", d["cost"][1])) if k["sessions"]))
     if d["causes"]:
