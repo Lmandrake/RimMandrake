@@ -270,7 +270,7 @@
         {"folder": "RimUtinni/Doctrine", "name": "Doctrine"},
         {"folder": "RimUtinni/ResearchRetag", "name": "Research Retag"},
         {"folder": "RimUtinni/FirstLanding", "name": "First Landing", "planned": "It is a HanSolo run; no folder has landed here."},
-        {"folder": "RimUtinni/PyrelandsMechanics", "name": "Deep Desert Tribes", "note": "Walked with the Pyrelands. His verdict of 2026-12-22 says \"harvest camps look right\" and passes \"this biome\"; it does not name this mod. The Conductor may write the walk here."},
+        {"folder": "RimUtinni/PyrelandsMechanics", "name": "Deep Desert Tribes", "walk": {"run": "Pyrelands", "verdict": "20261222T010248Z", "build": "0.2.3"}, "note": "Walked with the Pyrelands. His verdict of 2026-12-22 says \"harvest camps look right\" and passes \"this biome\"; it does not name this mod. The Conductor wrote the walk here on 2026-12-23."},
         {"folder": "RimUtinni/BeskarArmorer", "name": "Beskar Armorer"},
         {"folder": "RimUtinni/ShipShields", "name": "Ship Shields"},
         {"folder": "RimUtinni/PropaneLakeMechanics", "name": "Propane Lake"},
