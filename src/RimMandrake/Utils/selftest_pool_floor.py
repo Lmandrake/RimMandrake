@@ -221,6 +221,9 @@ def shed_fixture() -> Path:
     (c / "stray.txt").write_text("untracked\n")
     (c / ".git" / "rm-treecheck-abc123" / "src").mkdir(parents=True)
     (c / ".git" / "rm-treecheck-abc123" / "src" / "f").write_text("a full checkout\n")
+    (c / ".git" / "rm-treecheck-kept" / "src").mkdir(parents=True)
+    (c / ".git" / "rm-treecheck-kept" / "src" / "f").write_text("an old-layout kept checkout\n")
+    (c / ".git" / "rm-treecheck-kept.lock").write_text("")
     return c
 
 
@@ -246,10 +249,11 @@ def t_a_reused_clone_keeps_no_pack_of_the_stores_objects():
     c = shed_fixture()
     store = c.parent / "store.git"
     subprocess.run(["git", "clone", "-q", "--bare", "--no-hardlinks", str(c), str(store)], check=True)
-    (c / ".git" / "objects" / "info" / "alternates").write_text(str(store / "objects") + "\n")
     (c / "mine.txt").write_text("only here\n")
     git(c, "add", "mine.txt")
     git(c, "commit", "-q", "-m", "mine")
+    git(c, "repack", "-a", "-d", "-q")  # both the store's objects and c's own commit sit in c's pack, no loose copies
+    (c / ".git" / "objects" / "info" / "alternates").write_text(str(store / "objects") + "\n")
     head = git(c, "rev-parse", "HEAD")
 
     def packed():
