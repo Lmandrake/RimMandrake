@@ -329,6 +329,10 @@ def t_an_early_refill_is_told_and_a_reset_on_time_is_not():
     assert len(said) == 1 and "Claude METER REFILLED BEFORE ITS TIME" in said[0] and "system all models 99% used" in said[0], said
     assert "lukas" not in said[0].split("METER")[1].split("No feed")[0], said
     assert w.pass_(NOW + 1800, us=usage(("system", NOW + 840, 0, due), ("system", NOW + 1740, 1, due))) == []
+    # Corrections that stay above REFILL_LOW (5%) or drop less than REFILL_DROP (5 points) are not early refills
+    w2 = World()
+    w2.pass_(us=usage(("system", NOW - 60, 50, due), ("lukas", NOW - 60, 4, due)))
+    assert w2.pass_(NOW + 900, us=usage(("system", NOW + 840, 40, due), ("lukas", NOW + 840, 1, due))) == []
 
 
 def t_an_early_codex_refill_is_told():
@@ -385,6 +389,15 @@ def t_a_used_reset_gets_no_warning():
     w4.pass_(cl=only(no_dl), us=usage(("steven", NOW - 60, 90, due)))
     w4.pass_(NOW + 900, cl=only(BARE), us=usage(("steven", NOW + 840, 0, due)))
     assert w4.pass_(HOLIDAY - 3600, cl=only(BARE)) == []
+    # Early refill near an announced direct reset does not spend a banked reset, so its 24h warning still fires
+    w6 = World()
+    w6.pass_(cl=only(BARE), us=usage(("steven", NOW - 60, 90, due)))
+    f_direct = {"whenaireset": rss(H_WAI, wai("Direct reset", NOW + 600, "All weekly limits refilled."))}
+    said_dir = w6.pass_(NOW + 900, f_direct, cl=only(BARE), us=usage(("steven", NOW + 840, 0, due)))
+    assert any("A direct reset was announced near that time." in s for s in said_dir), said_dir
+    assert "its last one was used" not in R.holding(w6.st, "steven", NOW + 900)["why"]
+    warn_dir = w6.pass_(HOLIDAY - 3600, f_direct, cl=only(BARE))
+    assert len(warn_dir) == 1 and "Claude RESET EXPIRES Thu Dec 24" in warn_dir[0], warn_dir
 
 
 def t_a_notice_still_shown_after_a_refill_stands_open_again():
@@ -483,6 +496,17 @@ def t_the_account_page_is_read_and_filed_under_its_account():
     acct, g = R.parse_page("claude", PAGE.replace("No resets right now", "1 reset. Use by Dec 24"), NOW, ROWS)
     assert (acct, g["answer"], g["deadline"]) == ("system", R.OK, HOLIDAY) and "secret" not in json.dumps(g), g
     assert R.parse_page("claude", PAGE, NOW, dict(ROWS, twin=ROWS["system"]))[0] is None
+    unmatched = {k: v for k, v in ROWS.items() if k != "system"}
+    assert R.parse_page("claude", PAGE, NOW, unmatched)[0] is None
+    w = World()
+    w.pass_()
+    orig_read_now = R.AU.read_now
+    R.AU.read_now = lambda now: {"accounts": unmatched}
+    try:
+        acct_u, got_u, _ = R.page("claude", now=NOW + 300, opener=lambda which, prof: PAGE)
+        assert acct_u is None and got_u["answer"] == R.FAILED and R.load()["page"] == {}, (acct_u, got_u)
+    finally:
+        R.AU.read_now = orig_read_now
     assert R.parse_page("claude", "[Button] Continue with Google", NOW, ROWS)[1]["answer"] == R.BLIND
     assert R.parse_page("claude", "PAGE-ERROR no Chrome", NOW, ROWS)[1]["answer"] == R.BLIND
     assert R.parse_page("codex", "[TabItem] Available 0", NOW, None)[1]["answer"] == R.ZERO
@@ -566,6 +590,8 @@ def t_the_status_line_says_when_it_could_not_look():
     w.pass_()
     assert "steven HELD" in R.status_line(NOW + 60) and "STALE" not in R.status_line(NOW + 60)
     assert "STALE" in R.status_line(NOW + 2 * R.STALE_S)
+    (R.DATA_DIR / "latest.json").write_text("{half")
+    assert "COULD NOT LOOK" in R.status_line(NOW + 60)
 
 
 def main():
