@@ -199,6 +199,51 @@ def t_the_count_lines_print_whatever_is_cut():
           "a short list prints each act line and says nothing was cut", few)
 
 
+def t_a_dead_windows_receipts_are_in_the_short_wake():
+    """2026-12-23: the short wake left the receipts out, so three requested resets each left a receipt nobody acked, and
+    each one raised an alarm and a model run for a check that the new window had already started again."""
+    import helper_receipts as HR
+    sid = "dead0001-0000-4000-8000-000000000001"
+    at = {"timestamp": "2026-12-23T23:34:00Z"}
+    recs = [dict(at, type="assistant", message={"role": "assistant", "stop_reason": "tool_use", "content": [
+                {"type": "tool_use", "id": "tu1", "name": "Bash",
+                 "input": {"command": "sleep 9000; EVENING_CHECK " + "x" * 400, "run_in_background": True}}]}),
+            dict(at, type="user", message={"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": "tu1", "content":
+                 "Command running in background with ID: bgev1. Output is being written to: /t/tasks/bgev1.output."}]}),
+            dict(at, type="assistant", message={"role": "assistant", "stop_reason": "end_turn",
+                                                "content": [{"type": "text", "text": "ok"}]})]
+    tx = SR.transcript_path(CLONE, sid)
+    os.makedirs(os.path.dirname(tx), exist_ok=True)
+    with open(tx, "w", encoding="utf-8") as f:
+        f.write("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in recs))
+    killed = SR.killed_path("BENCH")
+    SR._write_json(killed, {"seat": "BENCH", "gen": "g-rcpt", "session_id": sid, "tx_path": tx, "tx_offset": 0,
+                            "killed_at": 1798068922.0, "ticket": SR.CONTEXT_TICKET})
+    os.makedirs(os.path.join(os.environ["CLAUDE_CONFIG_DIR"], "sessions"), exist_ok=True)     # no window is alive
+    try:
+        with window("W-receipt"):
+            out = restart_wake()
+        line = next((x for x in out.splitlines() if "bgev1" in x), "")
+        check("RECEIPTS of dead windows, not acked: 1." in out and "helper_receipts.py ack --seat BENCH" in out,
+              "the short wake counts the open receipt and gives the ack command", out)
+        check("NO READER" in line and "EVENING_CHECK" in line and "dead0001" in line and len(line) <= HR.SHORT_CHARS,
+              "the short wake names the lost background command in one cut line", line)
+        with window("W-receipt-tight"), patch.object(SR, "WAKE_BYTES", 900):
+            tight = restart_wake()
+        check("RECEIPTS of dead windows, not acked: 1." in tight, "a full page keeps the receipts' count line", tight)
+        HR.ack("BENCH", "dead0001")
+        with window("W-receipt-acked"):
+            after = restart_wake()
+        check("RECEIPTS" not in after, "an acked receipt is not in the next wake", after)
+        with window("W-receipt-blind"), patch.object(HR, "open_receipts", side_effect=OSError("disk")):
+            blind = restart_wake()
+        check("RECEIPTS UNMEASURED" in blind and OWED in blind, "receipts that cannot be read are said; the wake goes on", blind)
+    finally:
+        os.remove(killed)
+        os.remove(tx)
+
+
 def t_full_wake_holds_what_the_short_page_counts():
     """The short page gives counts. The full wake prints each list: his open words, the records, the live jobs."""
     seen = []
@@ -390,6 +435,7 @@ def main():
     guarded(t_cut_words_print_once)
     guarded(t_his_unanswered_messages_are_whole_in_the_short_wake)
     guarded(t_the_count_lines_print_whatever_is_cut)
+    guarded(t_a_dead_windows_receipts_are_in_the_short_wake)
     guarded(t_full_wake_holds_what_the_short_page_counts)
     guarded(t_full_context_is_available_after_the_short_wake)
     guarded(t_full_wake_prints_the_handoff_after_either_short_wake)

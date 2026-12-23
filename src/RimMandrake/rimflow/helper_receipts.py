@@ -20,7 +20,8 @@ A receipt has three lists:
   bash    a background command whose notice no turn saw: it ended with the window, or is running with no reader
 A helper whose notice came before the parent's last turn is the normal case and is no finding.
 
-Readers: `seat_restart.py wake` prints a seat's open receipts in the next window, and the Dispatcher raises one
+Readers: `seat_restart.py wake` prints a seat's open receipts in the next window (the Conductor's short wake prints one
+line for each finding, `short_lines`), and the Dispatcher raises one
 `helper_lost:<session>` alarm per receipt, the route for the deaths that have no wake (/clear, a quit, a crash).
 A receipt stays open until `helper_receipts.py ack`. Relentless workers are outside this by construction: they run in
 their own clones' projects, hold no helpers, and their state is on disk. A run that must outlive its window belongs in
@@ -371,6 +372,31 @@ def render(rec):
         out.append("  BACKGROUND COMMAND WITH NO READER %s: %s. Output: %s. It ended with the window or runs unwatched; "
                    "if what it watched still matters, start it again." % (b["id"], b["cmd"], b.get("output")))
     return out
+
+
+SHORT_CHARS = 220      # one finding's line in the short wake; `list` prints it whole
+
+
+def short_lines(recs, seat):
+    """-> (count lines, one line per finding) for the Conductor's short wake. The count line holds the read and ack
+    commands, so a wake that must cut the findings still says that they exist and how to close them."""
+    if not recs:
+        return [], []
+    me = "python3 src/RimMandrake/rimflow/helper_receipts.py"
+    head = "== RECEIPTS of dead windows, not acked: %d. Take up what still matters, then ack each in this turn, or an " \
+           "alarm run reads it: `%s ack --seat %s <window>`; whole: `%s list --seat %s`" % (len(recs), me, seat, me, seat)
+    acts = []
+    for r in recs:
+        w = r["session"][:8]
+        rows = [("helper DIED mid-work", h["id"], h.get("desc")) for h in r.get("died") or ()]
+        rows += [("report NOBODY READ", h["id"], h.get("desc")) for h in r.get("unread") or ()]
+        rows += [("background command with NO READER", b["id"], b.get("cmd")) for b in r.get("bash") or ()]
+        if r.get("unmeasured"):
+            rows.append(("UNMEASURED", "helpers", r["unmeasured"]))
+        for what, tid, text in rows:
+            line = "- %s %s %s: %s" % (w, what, tid, " ".join((text or "?").split()))
+            acts.append(line if len(line) <= SHORT_CHARS else line[:SHORT_CHARS - 6] + " [cut]")
+    return [head], acts
 
 
 def wake_lines(seat, clone, force=(), root=None):

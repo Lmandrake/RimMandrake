@@ -4137,6 +4137,17 @@ def _wake_receipts(seat, cfg, rec):
         print("\n".join(lines))
 
 
+def _short_receipts(seat, cfg, rec):
+    """-> (count lines, finding lines) of the dead windows' receipts for the short wake. On 2026-12-23 the short wake
+    left them out, so three requested resets left receipts nobody acked, and each one raised an alarm and a model run."""
+    try:
+        import helper_receipts as HR
+        HR.collect(seat, cfg.get("clone") or REPO, force=[rec["session_id"]] if rec.get("session_id") else [])
+        return HR.short_lines(HR.open_receipts(seat), seat)
+    except Exception as e:               # noqa: BLE001 - said, never silent; the wake goes on
+        return ["== RECEIPTS UNMEASURED (%r): dead windows of this seat were not read" % e], []
+
+
 def _wake_designer_turns():
     """Designer turns that closed waiting_owner and no OWNER event has answered (DESIGNER_TURNS_FIX_LEFT_ON_THE_DOORSTEP):
     every wake says them, so a fresh Conductor brings them to him as question cards before anything else he is owed."""
@@ -4441,6 +4452,7 @@ def _compact_conductor_wake(seat, cfg, rec, args):
     # In print order: (the count lines, the act lines below them). The count lines are held back in the budget, so a long
     # list of his words, log lines or records never hides one.
     sections = [([log_head], log_lines),         # what called for an act since the old window's goodbye
+                _short_receipts(seat, cfg, rec),  # helpers, reports and background commands a dead window left
                 ([], _wake_records()),           # the judgment the old window wrote during its work (step 5)
                 (said_lines[:1], said_lines[1:]),            # his words still open, any window's (said.py)
                 (_wake_direct(seat), []),

@@ -19,7 +19,7 @@ Conductor? It's ridiculous! 300k often?!" A page of 15,284 characters added 8,52
 call of the window carried those tokens again. The same readings make a page of about 6,000 characters now.
 
 The short wake prints, in this order: his messages to the old window and the gaps of its close-out; his recorded words
-since the last wake; the Conductor log lines since the goodbye; the five newest records of `conductor_record.py`; the count of his open words and
+since the last wake; the Conductor log lines since the goodbye; the receipts of dead windows that nobody acked, when there is one (`helper_receipts.py`); the five newest records of `conductor_record.py`; the count of his open words and
 one line for each UNBOUND one (no work item holds it); the count of the open direct lines; the owed counts with one line for each stop and each
 ask; the count of live jobs on each machine; the scratch clones with unlanded work; the account status line, when an
 account is stopped.
@@ -41,8 +41,12 @@ account is stopped.
 - **his-unanswered-messages-are-whole-in-the-short-wake.** His messages to the old window stand outside the page's
   budget: none is cut, and none is left for the full wake. A message that takes his messages past `WAKE_HIS_INLINE`
   characters goes whole to a file, and the page orders that file read. When the file cannot be written, the message prints.
-- **the-count-lines-print-whatever-is-cut.** Five lines keep their room in the budget. The five lines count his open words,
-  the direct lines, the owed acts, the log lines and the live jobs. Danger: a list that hides a count reads as nothing to do.
+- **a-dead-windows-receipts-are-in-the-short-wake.** One count line gives the number of open receipts and the ack
+  command. One line below it names each helper that died, each report that nobody read and each background command with no
+  reader. Receipts that cannot be read print `RECEIPTS UNMEASURED`. Danger: a receipt that the new window never sees stays
+  open, and an alarm run reads it (three on 2026-12-23).
+- **the-count-lines-print-whatever-is-cut.** Six lines keep their room in the budget. The six lines count his open words,
+  the direct lines, the owed acts, the log lines, the open receipts and the live jobs. Danger: a list that hides a count reads as nothing to do.
 - **full-wake-holds-what-the-short-page-counts.** `--full` prints his open words, the owed view with the direct lines, the
   records and each live job.
 
