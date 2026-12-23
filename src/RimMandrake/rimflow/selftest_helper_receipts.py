@@ -294,6 +294,13 @@ def t_empty_markers_are_not_reread():
     helper(control, "dead8", RUNNING, "A helper that died")
     check(control in [r["session"] for r in HR.collect(SEAT, CLONE, force=[control])],
           "empty-markers-are-not-reread: control, the same dead helper with no marker gets a receipt")
+    clean = "eeee3333-parsed-empty"
+    write(tx(clean), [user("hi"), asst("spawned"), notice("ok9"), asst("read it")])
+    helper(clean, "ok9", FINISHED)
+    check(HR.collect(SEAT, CLONE, force=[clean]) == []
+          and os.path.exists(HR.empty_path(SEAT, clean))
+          and not os.path.exists(HR.receipt_path(SEAT, clean)),
+          "empty-markers-are-not-reread: collect writes a parsed window with no findings as .empty, never .json")
 
 
 def t_stopped_by_its_window_is_read():
