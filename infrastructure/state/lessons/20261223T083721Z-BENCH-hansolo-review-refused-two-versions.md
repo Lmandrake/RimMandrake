@@ -1,0 +1,3 @@
+A HanSolo builder that raises only About.xml's modVersion writes DONE, and then its review is refused: harness/land_fix.py --check-run says 'the source names more than one version' (Webwork 0.1.0 and 0.1.11, CrackedLands 0.2.0 and 0.2.1, 2026-12-23). The steward repairs it in the builder's folder on the run's own machine: check the sources against the DLL's .srchash, set the csproj <Version> to About.xml's, rebuild with that run's tools/build.sh, run --check-run again, and write the new DLL md5 in the run's NOTES.md. D:\ClaudeWork\hansolo\steward_scripts\mk_review_first.sh and mk_review_next.sh check this before they make the review folder.
+item: NONE
+home: src/RimMandrake/rimflow/roles/conductor_cards/hansolo_steward.md
