@@ -368,7 +368,7 @@ def gather(state_dir, root=None):
                 fh.write(so)
             os.replace(kept + ".tmp", kept)
         except (OSError, ValueError, subprocess.TimeoutExpired) as e:
-            print("mod roadmap: %s did not answer: %s" % (m["name"], str(e)[:300]), file=sys.stderr)
+            print("mod roadmap: %s did not answer: %s" % (m["name"], e), file=sys.stderr)
             text = read(kept)
             if text is None:
                 unread.append(None)
@@ -383,6 +383,8 @@ def gather(state_dir, root=None):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] != ["probe"]:
-        sys.exit(__doc__)
+    import argparse
+    ap = argparse.ArgumentParser(description="Print this machine's run facts as JSON; mod_roadmap.py joins the machines.")
+    ap.add_argument("what", choices=["probe"])
+    ap.parse_args()
     print(json.dumps(probe()))

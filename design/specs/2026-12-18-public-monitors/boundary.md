@@ -35,4 +35,6 @@ Code: `src/RimMandrake/Utils/mod_roadmap.py` (the figures of a row and the page)
 - **roadmap_failed_build_keeps_the_old_page.** A build that raises, or that shows no run at all, writes nothing. The old page stays with its own time on it, and the page says so itself when it is old. `test_refresh_refuses`.
 - **roadmap_unknown_sorts_last.** A sort in either direction puts a row with no figure last. `test_sort`.
 
+The longest measured read of both machines is 12 s with no cache (3 to 8 s with it); the limit on one machine's read is 1200 s, and it guards the timer against a dead ssh or drive read.
+
 The timer half (the pass makes the page and sends it) is measured on the live timer: the public page's own "Updated" time.
