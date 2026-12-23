@@ -90,7 +90,8 @@ def t_ordinary_stop_matches_parent():
                 rc = GI.main(["stop", *args])
             except SystemExit as e:
                 rc = e.code
-        return rc, out.getvalue().encode(), err.getvalue().encode()
+        # which other verbs the tool has is not this promise: `sizes` joined on 2026-12-22 and turned this check red
+        return rc, out.getvalue().encode(), re.sub(rb"\{[a-z,]+\}", b"{VERBS}", err.getvalue().encode())
 
     usage = (b"usage: game_instance.py stop [-h] [--force] [--instance INSTANCE]\n"
              b"                             [--for PURPOSE] [--despite-hold DESPITE]\n"
@@ -107,7 +108,7 @@ def t_ordinary_stop_matches_parent():
     # argparse wraps the trailing "..." onto its own line in some Python builds and not in others (macOS 3.12+ wraps;
     # Archmagi's 3.12 does not): either layout is the same refusal, so both are accepted.
     unknown = tuple(b"usage: game_instance.py [-h]\n"
-                    b"                        {env,pid,prepare,install,launch,stop,status,free,leftovers}" + ellipsis +
+                    b"                        {VERBS}" + ellipsis +
                     b"\ngame_instance.py: error: unrecognized arguments: --b\n"
                     for ellipsis in (b" ...", b"\n                        ..."))
     with patch.dict(os.environ, COLUMNS="80", NO_COLOR="1", RM_GAME_INSTANCE="a"), \
