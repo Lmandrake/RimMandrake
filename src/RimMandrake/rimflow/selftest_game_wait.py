@@ -619,6 +619,35 @@ def t_a_kept_place_is_only_its_own_jobs():
         kill(x)
 
 
+def t_a_kept_place_that_cannot_be_read_is_not_dropped():
+    import builtins
+    import errno
+    import game_wait as W
+    from unittest.mock import patch
+    lock = os.path.join(TMP, "unreadable", "DRIVER_LOCK.json")
+    W.enqueue(lock, "00000000000000000001-1", {"identity": {}, "job": "SOLO: One review", "since": "s"})
+    check(W.live_tickets(lock) == [] and len(tickets(lock, ".kept")) == 1, "a place is kept", tickets(lock, ".kept"))
+    real = builtins.open
+
+    def no_memory(path, *a, **k):
+        if str(path).endswith(".kept"):
+            raise OSError(errno.ENOMEM, "Cannot allocate memory")
+        return real(path, *a, **k)
+    with patch.object(builtins, "open", no_memory):
+        seen = W.kept_places(lock)
+    check(seen == [] and len(tickets(lock, ".kept")) == 1,
+          "a kept place whose file cannot be read this once stays on disk", (seen, tickets(lock, ".kept")))
+    back = W.take_place(lock, "SOLO: One review")
+    check(back and back[0] == "00000000000000000001-1", "and its job still gets it back", back)
+    W.enqueue(lock, "00000000000000000002-1", {"identity": {}, "job": "SOLO: Two review"})
+    W.live_tickets(lock)
+    gone = os.path.join(lock + ".queue", "00000000000000000002-1.kept")
+    os.utime(gone, (1, 1))
+    with patch.object(builtins, "open", no_memory):
+        W.kept_places(lock)
+    check(not os.path.exists(gone), "past its grace an unreadable place is dropped all the same")
+
+
 def t_a_killed_waiter_keeps_its_place_too():
     bx, _far = world()
     holder = hold(bx, "b")
@@ -856,6 +885,7 @@ def main():
         t_a_place_is_dropped_after_its_grace,
         t_a_kept_place_is_only_its_own_jobs,
         t_a_killed_waiter_keeps_its_place_too,
+        t_a_kept_place_that_cannot_be_read_is_not_dropped,
         t_a_waiter_of_the_old_code_works_beside_the_new_code,
         t_a_job_that_gets_one_game_leaves_the_other_queue,
         t_a_waiter_that_can_claim_nothing_gives_the_front_of_the_line_up,

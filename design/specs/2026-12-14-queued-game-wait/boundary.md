@@ -115,6 +115,8 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
 - **a-place-is-dropped-after-its-grace.**
 - **a-kept-place-is-only-its-own-jobs.** Of two new waits of the job, one takes it.
 - **a-killed-waiter-keeps-its-place-too.**
+- **a-kept-place-that-cannot-be-read-is-not-dropped.** A failed read (Guardian's drive answered `Cannot allocate memory` on
+  2026-12-22 15:10 PST) leaves the file; only its grace or its job's return ends it.
 - **a-waiter-of-the-old-code-works-beside-the-new-code.**
 - **a-job-that-gets-one-game-leaves-the-other-queue.**
 - **a-waiter-that-can-claim-nothing-gives-the-front-of-the-line-up.** Every wanted game read COULD NOT LOOK or OLD COMPANION

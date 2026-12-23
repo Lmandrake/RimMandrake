@@ -171,11 +171,13 @@ def kept_places(lock_path):
         rec = _read_ticket(p)
         try:
             left = os.stat(p).st_mtime
-            if rec is None or time.time() - left > place_grace_s() or n[:-len(KEPT)] + ".json" in names:
+            if time.time() - left > place_grace_s() or n[:-len(KEPT)] + ".json" in names:
                 os.unlink(p)
                 dropped = True
                 continue
         except OSError:
+            continue
+        if rec is None:         # could not read it this once (a full machine's drive said ENOMEM, 2026-12-22): not a dropped place
             continue
         out.append((n[:-len(KEPT)], rec, left))
     if dropped:
