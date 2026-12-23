@@ -240,6 +240,31 @@ def t_a_reused_clone_sheds_what_the_last_run_left():
           and git(c, "show", "HEAD:ledger.jsonl") == "one\ntwo", f"a-reused-clone-sheds-what-the-last-run-left: tracked work stays ({said})")
 
 
+def t_a_reused_clone_keeps_no_pack_of_the_stores_objects():
+    """A clone that borrows the store fetches packs of its own while the store is behind; `repack -d -l` never drops
+    them, so a clone renamed from run to run held 7.4 GB of the store's own objects (Archmagi, 2026-12-23)."""
+    c = shed_fixture()
+    store = c.parent / "store.git"
+    subprocess.run(["git", "clone", "-q", "--bare", "--no-hardlinks", str(c), str(store)], check=True)
+    (c / ".git" / "objects" / "info" / "alternates").write_text(str(store / "objects") + "\n")
+    (c / "mine.txt").write_text("only here\n")
+    git(c, "add", "mine.txt")
+    git(c, "commit", "-q", "-m", "mine")
+    head = git(c, "rev-parse", "HEAD")
+
+    def packed():
+        return int(dict(ln.split(": ", 1) for ln in git(c, "count-objects", "-v").splitlines())["in-pack"])
+    before = packed()
+    with patch.object(sc, "store_path", return_value=store):
+        sc.shed(c)
+    check(before > 3 and packed() == 3, "a-reused-clone-sheds-what-the-last-run-left: of its own packs only the commit, "
+          f"tree and file the store lacks stay ({before} -> {packed()} objects)")
+    git(c, "fsck", "--full")
+    check(git(c, "rev-parse", "HEAD") == head and git(c, "show", "HEAD:mine.txt") == "only here"
+          and git(c, "show", "HEAD~1:ledger.jsonl") == "one\ntwo",
+          "a-reused-clone-sheds-what-the-last-run-left: its own commit and the store's both still read")
+
+
 def t_pool_reuse_sheds_the_clone():
     c = shed_fixture()
     root = c.parent
@@ -430,7 +455,8 @@ def main() -> int:
               t_the_clone_count_limit_still_refuses, t_the_floor_is_the_disk_low_line,
               t_an_unreadable_floor_refuses_by_name, t_an_invalid_floor_override_refuses_by_name,
               t_a_reading_under_the_floor_is_a_breach,
-              t_a_reused_clone_sheds_what_the_last_run_left, t_pool_reuse_sheds_the_clone,
+              t_a_reused_clone_sheds_what_the_last_run_left,
+              t_a_reused_clone_keeps_no_pack_of_the_stores_objects, t_pool_reuse_sheds_the_clone,
               t_the_sense_reading_walks_few_clones_a_pass, t_pool_reuse_respects_an_item_named_by_the_old_path,
               t_reuse_ignores_archive_tags, t_pool_reuse_skips_a_clone_that_borrows_another_clone,
               t_pool_reuse_records_the_clone_it_renamed):

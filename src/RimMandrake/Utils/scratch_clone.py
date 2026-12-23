@@ -606,8 +606,8 @@ TREECHECK_PREFIX = "rm-treecheck-"      # publish.py CHECKTREE_PREFIX: its full 
 def shed(c: Path) -> list[str]:
     """Make a reused clone as small as a fresh one: remove every untracked and ignored file (a run's Transient output, a
     Saves backup), every publish checkout in .git (a killed run's, and the clone's own kept tree of the layout before
-    publish kept its trees per machine: design/specs/2026-11-25-treecheck-kept-tree/boundary.md), and every loose
-    object a pack already holds. Only for a clone nobody works in whose work is pushed (pool_reuse's own test). -> what
+    publish kept its trees per machine: design/specs/2026-11-25-treecheck-kept-tree/boundary.md), every loose object a
+    pack already holds and, in a clone that borrows the store, every packed copy of an object the store holds. Only for a clone nobody works in whose work is pushed (pool_reuse's own test). -> what
     it did, one line per step. Raises on a cleanup failure."""
     said = []
     for d in sorted((c / ".git").glob(TREECHECK_PREFIX + "*")):
@@ -616,7 +616,11 @@ def shed(c: Path) -> list[str]:
         else:
             d.unlink(missing_ok=True)
         said.append(f"removed {d.name}")
-    for argv, what in ((["clean", "-q", "-ffdx"], "clean"), (["repack", "-d", "-l", "-q"], "repack"),
+    # -a rewrites the clone's own packs without the store's objects (see `dedupe`): packs from fetches made while the store
+    # was behind otherwise stay for the clone's life (7.4 GB in one clone reused for 8 days, 0.6 GB after, 20 s;
+    # Archmagi 2026-12-23). A clone with no store behind it would only rewrite its whole history, so it keeps the short form.
+    whole = ["-a"] if reaches_store(c) else []
+    for argv, what in ((["clean", "-q", "-ffdx"], "clean"), (["repack", *whole, "-d", "-l", "-q"], "repack"),
                        (["prune-packed", "-q"], "prune-packed")):
         r = subprocess.run(["git", *argv], cwd=c, capture_output=True, text=True, timeout=900)
         if r.returncode:

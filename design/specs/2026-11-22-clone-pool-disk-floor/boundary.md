@@ -65,7 +65,8 @@ in `src/RimMandrake/Utils/selftest_pool_floor.py`.
   under zero counts one breach, which `disk.pool_breach` reads.
 - **a-reused-clone-sheds-what-the-last-run-left.** `shed` on a clone removes every ignored and untracked file, every
   `.git/rm-treecheck-*` entry (both random-named checkouts and any old-layout `.git/rm-treecheck-kept` tree and lock;
-  the machine's kept check trees live outside the clone) and every loose object that a pack holds. A tracked file and a
+  the machine's kept check trees live outside the clone) and every loose object that a pack holds. In a clone that
+  borrows the store, `shed` also removes every packed copy of an object that the store holds. A tracked file and a
   commit stay.
 - **pool-reuse-sheds-the-clone.** `pool_reuse` calls `shed` on the clone it gives.
 - **the-sense-reading-walks-few-clones-a-pass.** `pool_reading(cached_sizes=True)` walks each clone with no size on
