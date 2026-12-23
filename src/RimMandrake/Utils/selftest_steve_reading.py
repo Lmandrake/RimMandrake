@@ -134,6 +134,19 @@ def t_steve_games_up_and_driver():
     assert game(view_of(e), "Steve2")["up"] is False, "a game a successful status omits is down"
 
 
+def t_steve_games_send_the_hold_length_and_the_line_of_waiters():
+    """FLEET_NOW says how long a game has been held and which runs stand in its line; a broken value is left out, never drawn."""
+    e = Fake()
+    e.reading["locks_json"] = json.dumps({"out": json.dumps({"games": [
+        lockrow("a", "HELD", "HANSOLO", "SOLO: Warscar review - x", held_s=284, waiting=[
+            {"seat": "BENCH", "purpose": "SOLO: Abyss review - y", "since": "2026-12-23T05:25:59Z"}, "junk"]),
+        lockrow("b", "HELD", "BENCH", "z", held_s="soon", waiting="soon")]})})
+    v = view_of(e)
+    a, b = game(v, "Steve1"), game(v, "Steve2")
+    assert a["held_s"] == 284 and a["waiting"] == [{"seat": "BENCH", "purpose": "SOLO: Abyss review - y"}], a
+    assert b["held_s"] is None and b["waiting"] == [], b
+
+
 def t_steve_third_game_is_read_and_shown():
     """The real probe of 2026-12-14 returned a lock row for game c (Steve3); the reader refused the whole lock list as broken
     and showed Steve1 and Steve2 with no driver. Every game the registry lists for SteveDesktop is read, and an unregistered
@@ -522,7 +535,7 @@ def t_steve_silent_linux_rings_once():
 
 def main():
     bad = 0
-    tests = [t_steve_games_up_and_driver, t_steve_third_game_is_read_and_shown, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item,
+    tests = [t_steve_games_up_and_driver, t_steve_games_send_the_hold_length_and_the_line_of_waiters, t_steve_third_game_is_read_and_shown, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item,
              t_steve_claude_runs_carry_activity_and_context, t_steve_agents_for_augur,
              t_steve_unit_jobs_with_detail, t_steve_every_reading_has_its_time,
              t_steve_unread_is_unknown_with_cause, t_steve_one_ssh_per_probe, t_steve_view_for_augur,

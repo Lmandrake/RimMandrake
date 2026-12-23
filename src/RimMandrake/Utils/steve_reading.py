@@ -259,7 +259,8 @@ def steve_view_block(env, cache, now):
         machine["agents"] = int(good["claude"]) if str(good.get("claude", "")).isdigit() else None
         games = {"observed_at": cache["good_t"], "rows": [
             {"name": r["game"], "up": r["up"], "up_why": r["up_why"], "driver_state": r["driver_state"], "driver": r["driver"],
-             "driver_why": r["driver_why"], "for": r["for"], "job": r["job"], "process": r["process"]} for r in g["games"]]}
+             "driver_why": r["driver_why"], "for": r["for"], "job": r["job"], "process": r["process"],
+             "held_s": r["held_s"], "waiting": r["waiting"]} for r in g["games"]]}
 
     def mine(rows, folder):
         if rows is None:
@@ -406,7 +407,11 @@ def collect_steve_games(cache, now, jobs):
             job = "UNMEASURED: " + jobs["running_why"]
         held = not who_why and driver["state"] in ("HELD", "HIS_HOLD")
         process = None if not held else (procs or {}).get(letter) or {"state": "UNREAD", "why": procs_why or "the process reading omits this game"}
+        span, line = (driver or {}).get("held_s"), (driver or {}).get("waiting")
         out["games"].append({"game": name, "up": up, "process": process,
+                             "held_s": span if held and isinstance(span, (int, float)) and not isinstance(span, bool) else None,
+                             "waiting": [{"seat": w.get("seat"), "purpose": w.get("purpose")}
+                                         for w in (line if held and isinstance(line, list) else []) if isinstance(w, dict)],
                              "up_why": status_why if up is None else None, "driver_why": who_why,
                              "driver_state": None if who_why else driver["state"], "driver": None if who_why else driver.get("seat"),
                              "for": None if who_why else driver.get("purpose"), "job": job})
