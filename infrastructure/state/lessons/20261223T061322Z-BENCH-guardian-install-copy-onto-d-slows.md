@@ -1,0 +1,2 @@
+Guardian: an install copy onto D: slows every game's load, because D: also holds WSL's own disk and the default TMPDIR. Give the copy's Windows I/O priority 1 (NtSetInformationProcess class 33) while games load, 2 when the disk queue is under 5; 0 stops the copy fully under load. Put test temp files on ~/rmbig (TMPDIR). Measured 2026-12-22: priority 1 copied 17 files a second, priority 2 copied 108.
+home: skills/using-stevedesktop/SKILL.md
