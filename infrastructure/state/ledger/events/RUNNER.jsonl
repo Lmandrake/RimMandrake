@@ -17751,3 +17751,5 @@
 {"seat":"RUNNER","event":"live","id":"OPS_ROOT_GROWER_MEASURE_CAUGHT_WRITING_QMOX","result":"broken","detail":"Ops alarm ROOT_GROWER: pid 1907137 init.scope 17.91 GB: bash /home/mandrake/rm/bench/src/RimMandrake/Utils/seat_loop (cwd /home/mandrake/rm/bench); pid 2006783 ","ts":"2026-12-23T07:42:39Z","tsn":1798011759072361712}
 {"seat":"RUNNER","event":"raise","id":"OPS_ROOT_GROWER_MEASURE_CAUGHT_WRITING_QMOX","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-23T07:42:52Z","tsn":1798011772460361869}
 {"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-23T07:41:53Z (timers.failed_units now 0)","ts":"2026-12-23T07:43:05Z","tsn":1798011785416109019}
+{"seat":"RUNNER","event":"live","id":"OPS_DISK_DRAIN_XPPR_XYMP","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T07:48:44Z","tsn":1798012124520285149}
+{"seat":"RUNNER","event":"live","id":"OPS_ROOT_GROWER_MEASURE_CAUGHT_WRITING_QMOX","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T07:49:00Z","tsn":1798012140488262185}
