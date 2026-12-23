@@ -1,0 +1,1 @@
+detached_helper.py launch --seat NOMAD is refused on Archmagi: NOMAD is not one of its seats. The Nomad seat launches an Archmagi detached run with --seat BENCH and names itself in --why-chosen. Measured 2026-12-22 21:55 PST (rc=2, seat list printed).
