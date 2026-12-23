@@ -61,6 +61,9 @@ NEW_DEFS = ["ThingDef/RM_OldLineTurret", "ThingDef/RM_OldLineTurret_Gun", "Thing
 # members live in, so static_checks can prove no member name is a typo (a typo would read "missing" on both sides and
 # compare equal). The mid-flight scene is arranged by the sitting; a chain that finds the state NOT mid-flight reads
 # UNMEASURED, never PASS.
+CRADLE_MID_WAKE_STAGES = (": lights", ": twitching limbs", ": voice fragments")
+CRADLE_TIME_LEFT_MARKER = "Time left in this stage:"
+
 RELOAD_STEPS = [
     {"key": "settling_sweep_midway", "tool": "jawa/map_comp_read", "comp": "MapComponent_Settling",
      "members": ("sweepActive", "sweepCellsPerStep", "calmTicks", "windyTicks", "downwind", "buried"),
@@ -68,30 +71,71 @@ RELOAD_STEPS = [
      "arrange": "a Settling sweep under way (sweepActive True, cells still buried)",
      "rule": "every member equal after the reload: the sweep resumes where it stopped"},
     {"key": "ring_repair_parts_in_hauler", "tool": "jawa/comp_read", "thing": "RM_ProjectorCore", "comp": "WarscarRing",
-     "members": ("cond", "evaluated"), "src": "Source/RM_WarscarRings.cs", "mid": ("cond", None),
-     "arrange": "a ring designated for repair with a hauler carrying the 2 industrial components toward it",
+     "members": ("cond", "evaluated"), "src": "Source/RM_WarscarRings.cs", "mid": ("cond", "1"),
+     "arrange": "a failing evaluated ring designated for repair with a hauler carrying the 2 industrial components toward it",
      "rule": "ring cond and evaluated equal after the reload, and the map's total ComponentIndustrial stack count "
-             "(jawa/list_things) unchanged: parts are neither lost nor duplicated"},
+             "(ground + carried) unchanged: parts are neither lost nor duplicated"},
     {"key": "cradle_mid_wake", "tool": "jawa/inspect_string", "thing": "RM_HospiceCradle",
      "members": (), "src": "Source/RM_Hospice.cs", "state_fields": ("stage", "partIn", "limbPlateIn", "ticksLeft", "graceTicks"),
-     "mid": ("stage", None),
+     "mid": ("inspect", CRADLE_MID_WAKE_STAGES),
      "arrange": "a hospice cradle past diagnosis and before waking (stage 2-4, partIn True)",
      "rule": "inspect text (carries the stage label and time left) equal after the reload"},
     {"key": "chotrix_mid_drag", "tool": "jawa/comp_read", "thing": "RM_Chotrix", "comp": "Chotrix",
-     "members": ("revealUntil", "fleeUntil", "lastStrike"), "src": "Source/RM_Chotrix.cs", "mid": ("lastStrike", None),
+     "members": ("revealUntil", "fleeUntil", "lastStrike"), "src": "Source/RM_Chotrix.cs", "mid": ("lastStrike", ">0"),
      "arrange": "a chotrix that has just bitten and is dragging its victim",
      "rule": "revealUntil, fleeUntil and lastStrike equal after the reload; the drag itself (victimDragged, lastVictim) is "
              "NOT saved by design, so the chotrix must come back without a stuck drag and with no new Error line"},
 ]
 
 
+def _parse_int(val):
+    try:
+        return int(str(val).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def mid_flight_problem(step, before):
+    """Return a reason string when `before` is NOT mid-flight for `step`, else None."""
+    key, want = step["mid"]
+    if key not in before:
+        return "%s: the read returned no %s, so mid-flight cannot be judged (%s)" % (step["key"], key, sorted(before))
+    val = before[key]
+    if want == ">0":
+        n = _parse_int(val)
+        if n is None or n <= 0:
+            return "%s is not mid-flight (%s = %r, want > 0); arrange %s" % (step["key"], key, val, step["arrange"])
+        if "revealUntil" in step.get("members", ()):
+            rev = _parse_int(before.get("revealUntil"))
+            if rev is None or rev <= 0:
+                return "%s is not mid-flight (revealUntil = %r, want > 0); arrange %s" % (
+                    step["key"], before.get("revealUntil"), step["arrange"])
+        return None
+    if isinstance(want, tuple):
+        text = str(val or "")
+        if CRADLE_TIME_LEFT_MARKER not in text or not any(stage in text for stage in want):
+            return "%s is not mid-flight (inspect = %r, want stage 2-4 with %r); arrange %s" % (
+                step["key"], text[:120], CRADLE_TIME_LEFT_MARKER, step["arrange"])
+        return None
+    if str(val) != str(want):
+        return "%s is not mid-flight (%s = %s, want %s); arrange %s" % (step["key"], key, val, want, step["arrange"])
+    if step["key"] == "ring_repair_parts_in_hauler" and str(before.get("evaluated")) != "True":
+        return "%s is not mid-flight (evaluated = %r, want True); arrange %s" % (
+            step["key"], before.get("evaluated"), step["arrange"])
+    return None
+
+
 def reload_step_problems():
-    """Every member a reload step reads exists as a field in the C# that owns the state."""
+    """Every member a reload step reads exists as a field in the C# that owns the state, and every step enforces a
+    non-None mid-flight guard."""
     bad = []
     here = os.path.dirname(os.path.abspath(__file__))
     if len(RELOAD_STEPS) != 4:
         bad.append("expected four reload steps, found %d" % len(RELOAD_STEPS))
     for s in RELOAD_STEPS:
+        mid = s.get("mid")
+        if not isinstance(mid, tuple) or len(mid) != 2 or not mid[0] or mid[1] is None:
+            bad.append("%s: mid-flight guard is missing or None (%r)" % (s["key"], mid))
         path = os.path.join(here, s["src"])
         if not os.path.isfile(path):
             bad.append("%s: source %s missing" % (s["key"], s["src"]))
@@ -100,6 +144,13 @@ def reload_step_problems():
         for m in tuple(s["members"]) + tuple(s.get("state_fields", ())):
             if not re.search(r"\b%s\b" % re.escape(m), text):
                 bad.append("%s: member %s not found in %s" % (s["key"], m, s["src"]))
+        if isinstance(mid, tuple) and len(mid) == 2 and isinstance(mid[1], tuple):
+            if CRADLE_TIME_LEFT_MARKER not in text:
+                bad.append("%s: marker %r not found in %s" % (s["key"], CRADLE_TIME_LEFT_MARKER, s["src"]))
+            for stage in mid[1]:
+                label = stage.lstrip(": ").strip()
+                if label not in text:
+                    bad.append("%s: stage label %r not found in %s" % (s["key"], label, s["src"]))
     return bad
 
 
@@ -954,11 +1005,43 @@ def _build_suite():
                 return {}, ["no %s on the current map" % step["thing"]]
             return {"inspect": _inspect(t, rows[0].get("id"))}, []
 
+        def _carried_components():
+            lp = t.bridge_call("jawa/list_pawns", faction="player", limit=200)
+            if not isinstance(lp, dict) or lp.get("success") is False:
+                return None, False, "could not read player pawns: %r" % (lp,)
+            ids = [p.get("id") for p in (lp.get("pawns") or []) if p.get("id")]
+            if not ids:
+                return 0, False, None
+            tr = t.bridge_call(
+                "jawa/thing_read",
+                thingIds=",".join(ids),
+                members="jobs.curJob.def.defName,carryTracker.CarriedThing.def.defName,carryTracker.CarriedThing.stackCount",
+                limit=200,
+            )
+            if not isinstance(tr, dict) or tr.get("success") is False:
+                return None, False, "could not read player pawn carry state: %r" % (tr,)
+            carried = 0
+            hauler_ok = False
+            for row in (tr.get("rows") or []):
+                vals = row.get("values") or {}
+                if vals.get("carryTracker.CarriedThing.def.defName") == "ComponentIndustrial":
+                    cnt = _parse_int(vals.get("carryTracker.CarriedThing.stackCount")) or 0
+                    carried += cnt
+                    if vals.get("jobs.curJob.def.defName") == "RM_RepairRing" and cnt >= 2:
+                        hauler_ok = True
+            return carried, hauler_ok, None
+
         def _components(step):
             if step["key"] != "ring_repair_parts_in_hauler":
-                return None
+                return None, True, None
             r = t.bridge_call("jawa/list_things", defName="ComponentIndustrial", limit=1000)
-            return sum(int(x.get("stackCount", 1) or 1) for x in (r or {}).get("things") or [])
+            if not isinstance(r, dict) or r.get("success") is False:
+                return None, False, "could not read ComponentIndustrial on the ground: %r" % (r,)
+            ground = sum(int(x.get("stackCount", 1) or 1) for x in (r.get("things") or []))
+            carried, hauler_ok, err = _carried_components()
+            if err is not None:
+                return None, False, err
+            return ground + carried, hauler_ok, None
 
         def _reload(name):
             t.bridge_call("rimworld/save_game", saveName=name)
@@ -982,16 +1065,20 @@ def _build_suite():
                     _unmeasured(t, "%s: could not read the state before the save (%s); arrange %s" % (step["key"], missing, step["arrange"]))
                     skipped = True
                     raise RowDone
-                key, want = step["mid"]
-                if step["members"] and key not in before:
-                    _unmeasured(t, "%s: the read returned no %s, so mid-flight cannot be judged (%s)" % (step["key"], key, sorted(before)))
+                why = mid_flight_problem(step, before)
+                if why is not None:
+                    _unmeasured(t, why)
                     skipped = True
                     raise RowDone
-                if key in before and want is not None and str(before[key]) != want:
-                    _unmeasured(t, "%s is not mid-flight (%s = %s, want %s); arrange %s" % (step["key"], key, before[key], want, step["arrange"]))
+                parts_before, hauler_ok, comp_err = _components(step)
+                if comp_err is not None:
+                    _unmeasured(t, "%s: %s; arrange %s" % (step["key"], comp_err, step["arrange"]))
                     skipped = True
                     raise RowDone
-                parts_before = _components(step)
+                if step["key"] == "ring_repair_parts_in_hauler" and not hauler_ok:
+                    _unmeasured(t, "%s is not mid-flight (no player pawn running RM_RepairRing carrying >=2 ComponentIndustrial); arrange %s" % (step["key"], step["arrange"]))
+                    skipped = True
+                    raise RowDone
                 if not _reload("rmReload_" + step["key"]):
                     raise ExpectationFailed("%s: the game did not come back after load_game_ready" % step["key"])
                 after, missing2 = _reads(step)
@@ -1001,7 +1088,9 @@ def _build_suite():
                 if differs:
                     raise ExpectationFailed("%s: %s changed across the reload (%s). Rule: %s" % (
                         step["key"], differs, [(k, before.get(k), after.get(k)) for k in differs][:4], step["rule"]))
-                parts_after = _components(step)
+                parts_after, _, comp_err2 = _components(step)
+                if comp_err2 is not None:
+                    raise ExpectationFailed("%s: ComponentIndustrial unreadable after the reload: %s" % (step["key"], comp_err2))
                 if parts_before is not None and parts_before != parts_after:
                     raise ExpectationFailed("%s: ComponentIndustrial total %s -> %s across the reload" % (step["key"], parts_before, parts_after))
             if skipped and not was_failed:
