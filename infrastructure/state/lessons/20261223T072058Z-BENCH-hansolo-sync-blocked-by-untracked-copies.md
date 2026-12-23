@@ -1,0 +1,3 @@
+Files copied by hand into ~/hansolo while the same files land on main stop every sync merge on that machine. On Guardian 170 inspiration pages were copied in at 8:57 PM PST 2026-12-22; git refused each merge of origin main because untracked files would be overwritten, and the clone fell 180 commits behind while the timer still printed 'sync: done'. The cause is in ~/.local/state/hansolo/sync.json, keys integrate and skipped, not in the journal. The repair that touches no working file: compare each blocking file with git hash-object against main's blob, and commit the identical ones with a pathspec; the next timer run merges.
+item: NONE
+home: NONE
