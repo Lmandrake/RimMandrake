@@ -185,3 +185,16 @@ clean):
 
 Commit(s): see git log for `SARLACC_HABITAT_BUILD_1` (not closed — no
 `Closes:` trailer).
+
+## What the card said
+
+<!-- answered 2026-12-23T23:20:22Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** You wrote four sarlacc names: "Seeker digger dreamer devourer". An agent later gave Devourer to a dead sarlacc, which you agreed sounds odd. The life of a sarlacc is: a young one swims through sand, roots and digs a small pit, becomes a full pit, and some grow enormous. (Hard to read? Type STE, Binding or Both for a rewrite.) Which stage should each name belong to?
+**His words:** I believe the Dreamer was supposed to be one that is replete with water and food, young and still semi-mobile, able to rise up or reach under the sand to get what it needs. The Devourer is when it (inevitably) gets so big that it needs more than it has, a truly massive pit, that now aggressively reaches out to secure Giant-scale prey and restructure all of the land to angle water into itself in the vain hopes of getting still larger.
+**Other options:** All four are living (Recommended) · Devourer before Dreamer · Keep Devourer for the dead one
+
+**Question:** The electric tick lives in the Warscar. You ordered it at 0.2 cells and "come in large numbers". A reviewer looking at the game could not find a single one beside a colonist at that size. How big should the electric tick be?
+**Picked:** Keep it tiny, show the swarm (Recommended)
+**Its description:** To keep your order and still see the danger. Ticks stay at 0.2, but swarms spark and crackle so you spot the group. Costs a small effect to build, and a lone tick stays hard to see. My pick: it solves the problem without changing your size.
+**Other options:** About half a cell · Leave it exactly as it is
