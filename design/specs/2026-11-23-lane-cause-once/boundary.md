@@ -34,10 +34,10 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
   time. So two incidents of one cause at other commits, mods or chains note the same ticket, and its two ended incidents
   offer a Work run. The ticket's title names the cause's reason, also when it is spawned while a job RUNs again.
 - **one-ssh-outage-is-one-cause-and-ends-when-ssh-answers.** UNREACHABLE is keyed by the fixed text `SSH_CAUSE`; the ssh
-  error of each probe stays in the reason and the title. An UNREACHABLE incident also ends, with no DONE job, when a
-  probe later than its start was answered and the lane reads a settled state that is not RUNNING (`ssh_answered`). No ssh
-  reading, or one older than the outage, ends nothing. Evidence: one hang of 2026-12-22 gave three keys and two tickets;
-  the 8-minute reboot of 2026-12-07 opened a ticket 38 hours after ssh was back.
+  error of each probe stays in the reason and the title. An UNREACHABLE incident also ends with no DONE job, when two
+  things hold (`ssh_answered`). A probe later than the incident's start was answered. The lane reads a settled state
+  that is not RUNNING. No ssh reading, or one older than the outage, ends nothing. Evidence: one hang of 2026-12-22 gave
+  three keys and two tickets. The 8-minute reboot of 2026-12-07 opened a ticket 38 hours after ssh was back.
 - **the-watcher-ages-steward-json-from-its-write.** `steward.json` carries `written`, the end of the pass that wrote it
   (the pass's `epoch` is its start, and a pass takes minutes). The watcher ages the record from `written`, and from
   `epoch` only when a record has no `written`.
