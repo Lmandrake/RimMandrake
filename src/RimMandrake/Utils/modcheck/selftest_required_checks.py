@@ -250,5 +250,11 @@ rows, _ = R.judge_mod("M", man("c/a", "d/b"), S4, RUN, [], WHEN)
 d4 = {x["id"]: x for x in rows}["d/b"]
 check("a FAILED modal sweep is unknown, never clean", d4["holds"] == "unknown" and not d4["trustworthy"], d4)
 
+# 15. The committed manifest is the same in every clone: no line holds the path of the clone that built it.
+with open(os.path.join(_HERE, "required_checks.json"), encoding="utf-8") as _fh:
+    _held = sorted(m for m, v in json.load(_fh)["mods"].items()
+                   if "/clones/" in json.dumps(v) or "/home/" in json.dumps(v))
+check("no manifest row holds a clone's own path", not _held, _held)
+
 print("ALL PASS" if not FAILS else "FAILED: %s" % FAILS)
 sys.exit(1 if FAILS else 0)
