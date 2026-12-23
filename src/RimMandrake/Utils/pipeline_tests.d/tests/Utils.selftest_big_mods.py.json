@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_big_mods.py",
+  "seconds": 3,
+  "inputs": [
+    "src/big_mods.json",
+    "src/RimMandrake/Biomes.compose.json",
+    "src/RimMandrake/Utils/mod_roadmap.json",
+    "src/Rim*/*/About/About.xml",
+    "src/Rim*/*/Defs/*.xml"
+  ],
+  "any_change": true,
+  "_why": "the list of the big mods: a new mod folder with no home, or a def of the wrong tier (2026-12-23)",
+  "whole_why": "the tier check counts the def names of every part"
+}

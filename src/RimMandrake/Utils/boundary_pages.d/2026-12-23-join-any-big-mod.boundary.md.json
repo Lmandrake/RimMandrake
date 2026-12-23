@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-23-join-any-big-mod/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_big_mods.py"
+}

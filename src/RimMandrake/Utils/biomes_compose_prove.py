@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-biomes_compose_prove.py — live load-proof for a compose wave of 'RimMandrake:
-Baroque Biomes' (BAROQUE_BIOMES_COMPOSE_1). READ-ONLY bridge calls only.
+biomes_compose_prove.py — live load-proof for a joined big mod: 'RimMandrake:
+Baroque Biomes' (BAROQUE_BIOMES_COMPOSE_1), or with --group another group of
+src/big_mods.json. READ-ONLY bridge calls only.
 
     python.exe src/RimMandrake/Utils/biomes_compose_prove.py            # current compose_wave
     python.exe src/RimMandrake/Utils/biomes_compose_prove.py --expect-off Contagion
+    python.exe src/RimMandrake/Utils/biomes_compose_prove.py --group core    # the parts of Core that have passed
 
 Run under python.exe from the repo root (RimBridge binds Windows loopback;
 WSL cannot reach it — CLAUDE.md).
@@ -60,7 +62,7 @@ def mr_ok(el, active):
 
 
 def expected(e, holds, active):
-    d = os.path.join(SRC, BC.TIER_DIR, e["source"])
+    d = BC.entry_dir(SRC, e)
     out, skipped_held, skipped_mr = [], 0, 0
     defs_dir = os.path.join(d, "Defs")
     for dp, _, fns in os.walk(defs_dir):
@@ -92,7 +94,7 @@ def expected(e, holds, active):
 
 def source_generates(e, dn):
     """The BiomeDef's own shipped generatesNaturally (default true)."""
-    d = os.path.join(SRC, BC.TIER_DIR, e["source"], "Defs")
+    d = os.path.join(BC.entry_dir(SRC, e), "Defs")
     for dp, _, fns in os.walk(d):
         for fn in fns:
             if not fn.lower().endswith(".xml"):
@@ -129,8 +131,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--expect-off", action="append", default=[],
                     help="roster key whose toggle the settings file turns OFF")
+    ap.add_argument("--group", default="biomes", help="a group of src/big_mods.json (default: biomes)")
     a = ap.parse_args()
-    m = BC.load_manifest(SRC)
+    try:
+        m = BC.joining(SRC, a.group)
+    except BC.ComposeError as e:
+        print("UNMEASURED: %s" % e)
+        return 2
     entries = BC.composed_entries(m)
     holds = D.load_holds()
     active = active_ids()
@@ -155,7 +162,7 @@ def main():
                                                     + (" …+%d" % (len(miss) - 6) if len(miss) > 6 else "")))
             print("\nworldgen gate (BiomeDef.generatesNaturally) and owning mod:")
             for e in entries:
-                for dn in BC.biome_defnames(os.path.join(SRC, BC.TIER_DIR, e["source"])):
+                for dn in BC.biome_defnames(BC.entry_dir(SRC, e)):
                     f = ask(rb, [("BiomeDef", dn)], "generatesNaturally")
                     dd = f.get(("BiomeDef", dn))
                     if not dd:

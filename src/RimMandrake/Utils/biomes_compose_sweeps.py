@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-biomes_compose_sweeps.py — the §4 collision sweeps for 'RimMandrake: Baroque
-Biomes' (design/RimMandrake/biome_mod_unification_spec.md §4), re-run before
-every load-prove of a compose wave (BAROQUE_BIOMES_COMPOSE_1).
+biomes_compose_sweeps.py — the §4 collision sweeps for a big mod: 'RimMandrake: Baroque
+Biomes' (design/RimMandrake/biome_mod_unification_spec.md §4) or, with --group, another
+group of src/big_mods.json. Re-run before every load-prove (BAROQUE_BIOMES_COMPOSE_1).
 
     python3 src/RimMandrake/Utils/biomes_compose_sweeps.py            # the manifest's current compose_wave
     python3 src/RimMandrake/Utils/biomes_compose_sweeps.py --all      # every manifest entry (wave-2 preview)
+    python3 src/RimMandrake/Utils/biomes_compose_sweeps.py --group core    # another big mod; every part, passed or not
 
 Python on purpose: zsh does not word-split `for x in $NAMES`, so a shell loop
 over mod names runs ONCE on the whole string and reports a confident zero
@@ -82,10 +83,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true",
                     help="sweep every manifest entry, not just the current compose wave")
+    ap.add_argument("--group", default="biomes", help="a group of src/big_mods.json (default: biomes)")
     a = ap.parse_args()
-    m = BC.load_manifest(SRC)
+    import big_mods
+    try:
+        m = big_mods.manifest(SRC, a.group, every=True)
+    except big_mods.ListError as e:
+        print(e)
+        return 2
     entries = m["entries"] if a.all else BC.composed_entries(m)
-    scope = {e["key"]: os.path.join(TIER, e["source"]) for e in entries}
+    scope = {e["key"]: BC.entry_dir(SRC, e) for e in entries}
     pids, names = {}, {}
     for k, d in scope.items():
         r = ET.parse(os.path.join(d, "About", "About.xml")).getroot()
@@ -107,8 +114,9 @@ def main():
                 continue
             owners[rel.replace(os.sep, "/")].append(k)
     rows = ["%s <- %s" % (r, ks) for r, ks in sorted(owners.items()) if len(ks) > 1]
+    floor = 50 if a.group == "biomes" else 0       # a small group has few files; none at all is still a blind sweep
     report("0. relative-path shadowing across load roots (DirectXmlLoader TryAdd)",
-           rows, len(owners) > 50, "%d content paths collected (need >50)" % len(owners))
+           rows, len(owners) > floor, "%d content paths collected (need >%d)" % (len(owners), floor))
 
     # ---- 1. defName + abstract Name, in-scope vs in-scope AND vs every other src mod
     def collect(dirs):
@@ -146,7 +154,7 @@ def main():
     biomes = [e["key"] for e in entries if e.get("group") == "biome"]
     no_biome = [k for k in biomes if not biome_in.get(k)]
     report("1. defName + abstract Name= (in-scope, and in-scope vs %d other src mods)" % len(outside),
-           rows, not no_biome and len(dn_in) > 100,
+           rows, not no_biome and len(dn_in) > 2 * floor,
            "%d concrete defs, %d abstracts in scope; every biome entry ships a BiomeDef%s"
            % (len(dn_in), len(ab_in), "" if not no_biome else " — MISSING for %s" % no_biome))
     print("   BiomeDefs per entry: " + "; ".join("%s=%s" % (k, ",".join(sorted(v))) for k, v in sorted(biome_in.items())))
@@ -176,8 +184,8 @@ def main():
     bound = {v: ks for v, ks in vals.items() if v in tex_files}
     rows = ["texPath %s used by %s, file shipped by %s" % (v, sorted(ks), sorted(tex_files[v]))
             for v, ks in sorted(bound.items()) if len(tex_files[v]) > 1]
-    report("2. texPath binding key", rows, len(bound) > 0,
-           "%d texPath values collected, %d bind to a texture an in-scope entry ships (need >0)"
+    report("2. texPath binding key", rows, len(bound) > 0 or not tex_files,
+           "%d texPath values collected, %d bind to a texture an in-scope entry ships (need >0 when a part ships one)"
            % (len(vals), len(bound)))
 
     # ---- 3. PatchOperationFindMod naming a folded mod's NAME, anywhere in src/
@@ -282,7 +290,7 @@ def main():
            "%d in-scope keys, %d outside (need >0 total)" % (len(kin), len(kout)))
 
     # ---- 7. Mod / ModSettings class names unique in scope (+ the shell's)
-    shell = os.path.join(TIER, m["shell"]["source"], "Source")
+    shell = os.path.join(TIER, m["shell"]["source"], "Source") if m.get("shell") else ""
     for dp, _, fns in os.walk(shell):
         for fn in fns:
             if fn.endswith(".cs"):
@@ -290,8 +298,9 @@ def main():
                 for mm in re.finditer(r"class\s+(\w+)\s*:\s*(Mod|ModSettings)\b", t):
                     mod_classes[mm.group(1)].append("(shell)")
     rows = ["class %s in %s" % (c, ks) for c, ks in sorted(mod_classes.items()) if len(ks) > 1]
-    report("7. Mod/ModSettings class names", rows, "RM_BiomesMod" in mod_classes,
-           "%d Mod/ModSettings classes read; shell's RM_BiomesMod among them" % len(mod_classes))
+    report("7. Mod/ModSettings class names", rows,
+           "RM_BiomesMod" in mod_classes if shell else bool(mod_classes),
+           "%d Mod/ModSettings classes read%s" % (len(mod_classes), "; shell's RM_BiomesMod among them" if shell else ""))
     print("   Mod subclasses in scope: %s" % ", ".join(sorted(mod_classes)))
 
     # ---- 8. a composed entry's Patches naming another composed entry's defNames
@@ -313,8 +322,9 @@ def main():
                     o = owner_of.get(mm.group(1))
                     if o and o != k:
                         rows.append("%s patches %s's %s (%s)" % (k, o, mm.group(1), os.path.relpath(p, SRC)))
-    report("8. cross-entry patch targets (order becomes load-bearing)", rows, xp_n > 0,
-           "%d xpaths read in scope (need >0)" % xp_n)
+    has_patches = any(True for d in scope.values() for _ in xml_files(d, "Patches"))
+    report("8. cross-entry patch targets (order becomes load-bearing)", rows, xp_n > 0 or not has_patches,
+           "%d xpaths read in scope (need >0 when a part ships patches)" % xp_n)
 
     print("\nSUMMARY: %d sweep(s) with findings, %d probe failure(s)" % (findings, probe_fail))
     return 2 if probe_fail else (1 if findings else 0)

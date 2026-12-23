@@ -452,7 +452,7 @@ Biomes."*; item `EXPLOSIVE_GROWTH_MERGE_COMES_HOME`) · **Q5** per-biome DLLs ·
 folders · **Q7** FlowWorks owns generic liquid terrain — TerminalBiomes retargets
 now, nothing deleted until the world-remake window · **Q8** waves, the live list
 written once at wave 2. **Final IN roster at that ruling: 29 mods** (the §1 25 + CB + EH +
-LanternDeeps + MovingDunes); ExplosiveGrowth joined on 2026-10-16, and `src/RimMandrake/Biomes.compose.json` is the live roster. Execution: `BAROQUE_BIOMES_COMPOSE_1` (wave 1 tooling),
+LanternDeeps + MovingDunes); ExplosiveGrowth joined on 2026-10-16, and `src/RimMandrake/Biomes.compose.json` is the live roster. **Q3 and Q4 are changed by the plan of 2026-12-23** (`design/MOD_CONSOLIDATION_PLAN.md`): CreatureBehaviors goes to Core, MovingDunes (Windswept) to Weather and Fire, LuminousPigment to Graffiti and Looks, and HostileFlora and Pyrinth come IN, each after it passes his walk; the home of every folder is in `src/big_mods.json`, and `--compose <group>` joins any big mod (`design/specs/2026-12-23-join-any-big-mod/boundary.md`). Execution: `BAROQUE_BIOMES_COMPOSE_1` (wave 1 tooling),
 `TERMINALBIOMES_LIQUID_RETARGET_1` (Q7). The eight cards as asked, for the record:
 
 **Q1 — Final mod name (and packageId stays `mandrake.rm.biomes`).**

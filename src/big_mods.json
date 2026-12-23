@@ -1,0 +1,306 @@
+{
+  "_doc": [
+    "The big mods of the accepted plan (design/MOD_CONSOLIDATION_PLAN.md): which mod folder ships inside which big mod. This file is the one record of a folder's home.",
+    "Read and checked by src/RimMandrake/Utils/big_mods.py (check | show | collisions). Joined by: python3 src/RimMandrake/Utils/deploy_custom_mods.py --compose <group>.",
+    "To move a part, move its line to the other group. 'parts' ORDER IS THE LOAD ORDER of the joined mod: a part stands after each part that it loads after.",
+    "folder: <tier folder>/<mod folder> under src/. planned: why the folder does not exist yet. tier_exception: why a part whose names carry another tier stands here all the same. note: what a reader must know.",
+    "walk: the walk that passed the part: {run: the HanSolo run's mod, verdict: the stamp of the verdict in src/RimMandrake/Utils/mod_roadmap.json, build: the version that he walked}. A part with no walk has not passed. A part joins only when its folder here holds that build or a later one.",
+    "joined: true makes the big mod the shipped form: its joined parts are no longer deployed alone, and each guard in our other mods that names one of them is rewritten in the deployed copy. Set it when the joined mod has passed its own walk.",
+    "biomes: its join list, its order and its settings texts stay in join_list, which joins every entry whether it has passed his walk or not (the state of 2026-12-23, kept)."
+  ],
+  "supportedVersions": ["1.6", "1.7"],
+  "author": "Mandrake",
+  "groups": {
+    "biomes": {
+      "name": "Baroque Biomes",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.biomes",
+      "target": "RimMandrake.Biomes",
+      "joined": true,
+      "join_list": "RimMandrake/Biomes.compose.json",
+      "joined_from_other_groups": {
+        "RimMandrake/CreatureBehaviors": "Its home is Core. It ships inside Baroque Biomes until a part of Core passes his walk, because the biomes need it and Core cannot join yet.",
+        "RimMandrake/MovingDunes": "Windswept. Its home is Weather and Fire. It ships inside Baroque Biomes until it passes his walk there."
+      },
+      "parts": [
+        {"folder": "RimMandrake/Abyss", "name": "The Abyss"},
+        {"folder": "RimMandrake/BlueDesert", "name": "Blue Desert"},
+        {"folder": "RimMandrake/Cauldron", "name": "The Cauldron"},
+        {"folder": "RimMandrake/Contagion", "name": "The Contagion"},
+        {"folder": "RimMandrake/CrackedLands", "name": "The Cracked Lands"},
+        {"folder": "RimMandrake/FeverWood", "name": "Fever Wood"},
+        {"folder": "RimMandrake/GelatinousSlime", "name": "Gelatinous Slime"},
+        {"folder": "RimMandrake/Greentide", "name": "Greentide"},
+        {"folder": "RimMandrake/LanternDeeps", "name": "Lantern Deeps"},
+        {"folder": "RimMandrake/LeaningScrub", "name": "Leaning Scrub"},
+        {"folder": "RimMandrake/LongShade", "name": "Long Shade"},
+        {"folder": "RimMandrake/Miasma", "name": "The Miasma"},
+        {"folder": "RimMandrake/Pyrelands", "name": "Pyrelands", "walk": {"run": "Pyrelands", "verdict": "20261222T010248Z", "build": "1.0.5"}},
+        {"folder": "RimMandrake/RustCathedral", "name": "The Rust Cathedral"},
+        {"folder": "RimMandrake/SleepingIce", "name": "The Sleeping Ice"},
+        {"folder": "RimMandrake/Stillsand", "name": "Stillsand"},
+        {"folder": "RimMandrake/TerminalBiomes", "name": "Terminal Biomes"},
+        {"folder": "RimMandrake/TheForge", "name": "The Forge"},
+        {"folder": "RimMandrake/TheRot", "name": "The Rot"},
+        {"folder": "RimMandrake/TheSump", "name": "The Sump"},
+        {"folder": "RimMandrake/Scarlands", "name": "Warscar"},
+        {"folder": "RimMandrake/Wastes", "name": "The Wastes"},
+        {"folder": "RimMandrake/Webwork", "name": "Webwork"},
+        {"folder": "RimMandrake/WeepingStones", "name": "Weeping Stones"},
+        {"folder": "RimMandrake/EnvironmentalHazards", "name": "Environmental Hazards"},
+        {"folder": "RimMandrake/ExplosiveGrowth", "name": "Explosive Plant Growth"},
+        {"folder": "RimMandrake/Wreckage", "name": "Wreckage"},
+        {"folder": "RimMandrake/Bones", "name": "Bones"},
+        {"folder": "RimMandrake/SeaShores", "name": "Sea Shores"},
+        {"folder": "RimMandrake/DivingInteraction", "name": "Deep Diving"},
+        {"folder": "RimMandrake/HostileFlora", "name": "Hostile Flora"},
+        {"folder": "RimMandrake/Minerals", "name": "Minerals"},
+        {"folder": "RimMandrake/TileFeatures", "name": "Tile Features"},
+        {"folder": "RimMandrake/Pyrinth", "name": "Pyrinth"},
+        {"folder": "RimMandrake/HugeThings", "name": "Huge Things"},
+        {"folder": "RimMandrake/ShipVermin", "name": "Ship Vermin"}
+      ]
+    },
+    "weather_and_fire": {
+      "name": "Weather and Fire",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.weatherandfire",
+      "target": "RimMandrake.WeatherAndFire",
+      "joined": false,
+      "description": "Wind, sand, fire and sky for any RimWorld game.",
+      "parts": [
+        {"folder": "RimMandrake/Ignition", "name": "Ignition", "note": "Walked beside the Pyrelands. His verdict of 2026-12-22 passes the biome and says: \"When ignition is much more mature, we can come back and keep tuning.\""},
+        {"folder": "RimMandrake/MovingDunes", "name": "Windswept"},
+        {"folder": "RimMandrake/WeatherSuite", "name": "Weather Suite"},
+        {"folder": "RimMandrake/DirectSun", "name": "Direct Sun", "planned": "Its code is inside Creature Behaviors and Ignition; it has no folder of its own yet."}
+      ]
+    },
+    "living_creatures": {
+      "name": "Living Creatures",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.livingcreatures",
+      "target": "RimMandrake.LivingCreatures",
+      "joined": false,
+      "description": "Creatures that watch, work and hatch, for any RimWorld game.",
+      "parts": [
+        {"folder": "RimMandrake/ProximityHatch", "name": "Proximity Hatch"},
+        {"folder": "RimMandrake/UtilityCreatures", "name": "Utility Creatures"},
+        {"folder": "RimMandrake/Watchers", "name": "Watchers"}
+      ]
+    },
+    "inhabited": {
+      "name": "Inhabited",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.inhabited",
+      "target": "RimMandrake.Inhabited",
+      "joined": false,
+      "description": "Places with people in them, and what those people remember.",
+      "parts": [
+        {"folder": "RimMandrake/StructureInjections", "name": "Structure Injections"},
+        {"folder": "RimMandrake/Inhabited", "name": "Inhabited"},
+        {"folder": "RimMandrake/RimProperty", "name": "Property"},
+        {"folder": "RimMandrake/TheBazaar", "name": "The Bazaar"},
+        {"folder": "RimMandrake/Aftermath", "name": "Aftermath"},
+        {"folder": "RimMandrake/RaidRedesigner", "name": "Raid Redesigner"},
+        {"folder": "RimMandrake/Visibility", "name": "Colony Visibility"},
+        {"folder": "RimMandrake/StrandedQuest", "name": "Stranded"},
+        {"folder": "RimMandrake/Traces", "name": "Traces"}
+      ]
+    },
+    "shipworks": {
+      "name": "Shipworks",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.shipworks",
+      "target": "RimMandrake.Shipworks",
+      "joined": false,
+      "description": "Machines and landings for a ship and its crew.",
+      "parts": [
+        {"folder": "RimMandrake/GravshipLanding", "name": "Landing Reveal"},
+        {"folder": "RimMandrake/AcousticScanner", "name": "Acoustic Scanner"},
+        {"folder": "RimMandrake/KeelHoist", "name": "Keel Hoist"},
+        {"folder": "RimMandrake/MineShaft", "name": "Mine Shaft"},
+        {"folder": "RimMandrake/DeepDrill", "name": "Deep Drill"},
+        {"folder": "RimMandrake/SolarMirrors", "name": "Solar Mirrors"},
+        {"folder": "RimMandrake/AtmosphericBase", "name": "Atmospheric Base"}
+      ]
+    },
+    "salvage": {
+      "name": "Salvage",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.salvage",
+      "target": "RimMandrake.Salvage",
+      "joined": false,
+      "description": "Wrecks worth taking apart.",
+      "parts": [
+        {"folder": "RimMandrake/WreckedMachines", "name": "Wrecked Machines"},
+        {"folder": "RimMandrake/AssailantSalvage", "name": "Assailant Salvage", "tier_exception": "Its package id and its 26 defs carry campaign names (RUT_) on plain ancient-ship furniture. They need general names before the world save."}
+      ]
+    },
+    "graffiti_and_looks": {
+      "name": "Graffiti and Looks",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.graffitiandlooks",
+      "target": "RimMandrake.GraffitiAndLooks",
+      "joined": false,
+      "description": "Marks, paint, statues and chrome.",
+      "parts": [
+        {"folder": "RimMandrake/Graffiti", "name": "Graffiti", "note": "His last walk (2026-12-19) asked for one more round of fixes."},
+        {"folder": "RimMandrake/LuminousPigment", "name": "Luminous Pigment"},
+        {"folder": "RimMandrake/FlameStatues", "name": "Flame Statues"},
+        {"folder": "RimMandrake/RustChrome", "name": "Rust Chrome"}
+      ]
+    },
+    "kinetic_arms": {
+      "name": "Kinetic Arms",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.kineticarms",
+      "target": "RimMandrake.KineticArms",
+      "joined": false,
+      "description": "Slug guns and heavy suits for any planet.",
+      "parts": [
+        {"folder": "RimMandrake/KineticArms", "name": "Kinetic Arms"},
+        {"folder": "RimMandrake/Warcasket", "name": "Warcasket"}
+      ]
+    },
+    "core": {
+      "name": "Core",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.core",
+      "target": "RimMandrake.Core",
+      "joined": false,
+      "description": "Shared engines with no content of their own.",
+      "parts": [
+        {"folder": "RimMandrake/CreatureBehaviors", "name": "Creature Behaviors"},
+        {"folder": "RimMandrake/Oracle", "name": "Oracle"},
+        {"folder": "RimMandrake/LoreStages", "name": "Lore Stages"},
+        {"folder": "RimMandrake/MandrakePatches", "name": "The general fixes"},
+        {"folder": "RimMandrake/SouthDrawsFront", "name": "The draw-order rule"}
+      ]
+    },
+    "star_wars_technology": {
+      "name": "Star Wars Technology",
+      "tier": "RimStarWars",
+      "packageId": "mandrake.rsw.technology",
+      "target": "RimStarWars.Technology",
+      "joined": false,
+      "description": "Star Wars weapons, medicine and vehicles.",
+      "parts": [
+        {"folder": "RimStarWars/Armoury", "name": "Arms"},
+        {"folder": "RimStarWars/Balance", "name": "Balance", "planned": "It is a HanSolo run; no folder has landed here."},
+        {"folder": "RimStarWars/JawaIonWeapons", "name": "Jawa Ion Weapons"},
+        {"folder": "RimStarWars/Bacta", "name": "Bacta"},
+        {"folder": "RimStarWars/DesertVehicleReskin", "name": "Desert Vehicle Reskin"}
+      ]
+    },
+    "star_wars_cuisine": {
+      "name": "Star Wars Cuisine",
+      "tier": "RimStarWars",
+      "packageId": "mandrake.rsw.cuisine",
+      "target": "RimStarWars.Cuisine",
+      "joined": false,
+      "description": "Star Wars food, and the cold rooms that keep it.",
+      "parts": [
+        {"folder": "RimStarWars/ColdStorage", "name": "Cold Storage"},
+        {"folder": "RimStarWars/Cuisine", "name": "Cuisine"}
+      ]
+    },
+    "star_wars_bestiary": {
+      "name": "Star Wars Bestiary",
+      "tier": "RimStarWars",
+      "packageId": "mandrake.rsw.bestiary",
+      "target": "RimStarWars.Bestiary",
+      "joined": false,
+      "description": "Star Wars animals and parasites.",
+      "parts": [
+        {"folder": "RimStarWars/SWBestiary", "name": "Bestiary"},
+        {"folder": "RimStarWars/Sarlacc", "name": "Sarlacc"},
+        {"folder": "RimStarWars/Shokk", "name": "Shokk"},
+        {"folder": "RimStarWars/BrainWorms", "name": "Brain Worms"},
+        {"folder": "RimStarWars/GizkaStowaway", "name": "Gizka Stowaway"}
+      ]
+    },
+    "peoples_and_factions": {
+      "name": "Peoples and Factions",
+      "tier": "RimStarWars",
+      "packageId": "mandrake.rsw.peoplesandfactions",
+      "target": "RimStarWars.PeoplesAndFactions",
+      "joined": false,
+      "description": "The peoples of a Star Wars planet and what they want.",
+      "parts": [
+        {"folder": "RimStarWars/StarWarsRaces", "name": "Star Wars Races", "tier_exception": "Two traits (RM_Submissive, RM_Amorous) carry general names. They need Star Wars names before the world save."},
+        {"folder": "RimStarWars/Factions", "name": "Factions", "planned": "The Factions build starts from Aftermath and Raid Redesigner; no folder has landed here."},
+        {"folder": "RimStarWars/StarWarsFaces", "name": "The faces of Star Wars species and droids", "planned": "The Living Faces build makes them as a part of their own; no folder has landed here."},
+        {"folder": "RimStarWars/SithLine", "name": "Sith Line"},
+        {"folder": "RimStarWars/JawaRules", "name": "Jawa Rules"},
+        {"folder": "RimStarWars/JawaVoice", "name": "Jawa Voice"},
+        {"folder": "RimStarWars/TrophyCraft", "name": "Trophy Craft"},
+        {"folder": "RimStarWars/GraffitiImperial", "name": "Imperial Graffiti"},
+        {"folder": "RimStarWars/StructureInjectionsSW", "name": "The Star Wars building plans"},
+        {"folder": "RimStarWars/StarWarsPatches", "name": "The Star Wars fixes"},
+        {"folder": "RimStarWars/KotORBandolierNorthFix", "name": "The bandolier fix"}
+      ]
+    },
+    "campaign": {
+      "name": "The Utinni Campaign",
+      "tier": "RimUtinni",
+      "packageId": "mandrake.rut.campaign",
+      "target": "RimUtinni.Campaign",
+      "joined": false,
+      "description": "The Utinni campaign on Ash'karr.",
+      "parts": [
+        {"folder": "RimUtinni/AshkarrWeatherSuite", "name": "Weather Suite on Ash'karr"},
+        {"folder": "RimUtinni/UtinniPatches", "name": "The campaign's patches", "tier_exception": "89 defs (the slime genes with their conditions, the visceral beast and a moss) carry general names (RM_). Each needs a campaign name, or a general home, before the world save."},
+        {"folder": "RimUtinni/AshkarrLandmarkArt", "name": "Landmark Art"},
+        {"folder": "RimUtinni/Antiquities", "name": "Antiquities"},
+        {"folder": "RimUtinni/DroidRepairJobs", "name": "Droid Repair Jobs"},
+        {"folder": "RimUtinni/EmpirePursuit", "name": "Empire Pursuit"},
+        {"folder": "RimUtinni/ShipMemory", "name": "Ship Memory"},
+        {"folder": "RimUtinni/Rites", "name": "Salvation Rites"},
+        {"folder": "RimUtinni/Atlas", "name": "Scavenger's Atlas"},
+        {"folder": "RimUtinni/LongHunger", "name": "The Long Hunger"},
+        {"folder": "RimUtinni/KyberTradePlot", "name": "The Kyber Trade"},
+        {"folder": "RimUtinni/CathedralPass", "name": "The Cathedral Pass"},
+        {"folder": "RimUtinni/EggReckoning", "name": "The Reckoning"},
+        {"folder": "RimUtinni/WildsteamEggBounty", "name": "Wildsteam Egg Bounty"},
+        {"folder": "RimUtinni/UnfinishedLine", "name": "The Unfinished Line"},
+        {"folder": "RimUtinni/WasteRun", "name": "Waste Run"},
+        {"folder": "RimUtinni/FungalSoilTrade", "name": "Fungal Soil Trade"},
+        {"folder": "RimUtinni/FallLineArrivals", "name": "Fall Line Arrivals"},
+        {"folder": "RimUtinni/ScavengerEvents", "name": "Scavenger Events"},
+        {"folder": "RimUtinni/Doctrine", "name": "Doctrine"},
+        {"folder": "RimUtinni/ResearchRetag", "name": "Research Retag"},
+        {"folder": "RimUtinni/FirstLanding", "name": "First Landing", "planned": "It is a HanSolo run; no folder has landed here."},
+        {"folder": "RimUtinni/PyrelandsMechanics", "name": "Deep Desert Tribes", "note": "Walked with the Pyrelands. His verdict of 2026-12-22 says \"harvest camps look right\" and passes \"this biome\"; it does not name this mod. The Conductor may write the walk here."},
+        {"folder": "RimUtinni/BeskarArmorer", "name": "Beskar Armorer", "tier_exception": "Its 21 defs carry general names (RM_). They need campaign names before the world save."},
+        {"folder": "RimUtinni/ShipShields", "name": "Ship Shields"},
+        {"folder": "RimUtinni/PropaneLakeMechanics", "name": "Propane Lake"},
+        {"folder": "RimUtinni/RestrainingBolts", "name": "Restraining Bolts"},
+        {"folder": "RimUtinni/PawnFlavor", "name": "Pawn Flavor"},
+        {"folder": "RimUtinni/UtinniStatues", "name": "Utinni Statues"},
+        {"folder": "RimUtinni/MenuShell", "name": "Menu Shell"},
+        {"folder": "RimUtinni/AshkarrInhabited", "name": "Inhabited on Ash'karr"},
+        {"folder": "RimUtinni/AftermathRites", "name": "Aftermath on Ash'karr", "tier_exception": "Its 14 rules carry general names (RM_), and each names an Ash'karr faction or god. They need campaign names before the world save."},
+        {"folder": "RimUtinni/ScarlandsLadder", "name": "Lore Stages on Ash'karr"},
+        {"folder": "RimUtinni/StructureInjectionsRUT", "name": "The Ash'karr building plans"},
+        {"folder": "RimMandrake/SacredGraffiti", "name": "Sacred Marks", "tier_exception": "It holds one mark for each campaign god, under a general folder, package id and def names (RM_). It needs campaign names before the world save."}
+      ]
+    }
+  },
+  "alone": [
+    {"folder": "RimMandrake/FlowWorks", "name": "FlowWorks"},
+    {"folder": "RimMandrake/SharedWorkSpots", "name": "Shared Work Spots", "planned": "Finished in its HanSolo run; no folder has landed here.", "walk": {"run": "SharedWorkSpots", "verdict": "20261221T183951Z", "build": "0.3.9"}},
+    {"folder": "RimMandrake/ExplosiveKnockback", "name": "Explosive Knockback", "walk": {"run": "ExplosiveKnockback", "verdict": "20261221T213937Z", "build": "0.4.4"}},
+    {"folder": "RimMandrake/GimmeSomeSlack", "name": "Gimme Some Slack"},
+    {"folder": "RimMandrake/LivingFaces", "name": "Living Faces", "planned": "The Living Faces build starts from 2026-12-23; no folder has landed here."},
+    {"folder": "RimStarWars/Droidworks", "name": "Droidworks", "note": "Droid voices ship inside it; they have no folder of their own."}
+  ],
+  "never_shipped": [
+    {"folder": "RimMandrake/HugeThingsTestRaces", "name": "Huge Things test races"},
+    {"folder": "RimMandrake/ModernFittingsCandidates", "name": "Modern fittings candidates"},
+    {"folder": "RimMandrake/LoadTracer", "name": "Load Tracer"},
+    {"folder": "RimMandrake/NullTexTrace", "name": "Null texture trace"},
+    {"folder": "RimMandrake/RimDefDump", "name": "Def dump"},
+    {"folder": "RimMandrake/PlanetPresetPrime", "name": "Planet Preset Prime"},
+    {"folder": "RimUtinni/BirthHatchDemo", "name": "Birth and hatch demo"}
+  ]
+}

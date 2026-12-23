@@ -19,7 +19,7 @@
     "name": "RimMandrake: Baroque Biomes",
     "packageId": "mandrake.rm.biomes",
     "author": "Mandrake",
-    "supportedVersions": ["1.6"],
+    "supportedVersions": ["1.6", "1.7"],
     "description": "Every RimMandrake biome in one mod, each with its own on/off toggle in Mod Settings. A toggle stops that biome being placed on NEW worlds and (as each biome is wired to it) stops its behaviour; it never unloads defs, so existing maps and saves keep their terrain and creatures. Built by composing the per-biome RimMandrake mods; see the Mod Settings page for the roster."
   },
   "shell": {

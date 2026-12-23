@@ -23,6 +23,7 @@
 | biome, roster, sea and naming-tier rulings | `design/RimMandrake/biome_rulings.md` |
 | who decides: Conductor authority, the user's acts, delegated classes, cards, Evidence-for-Ask, ledger authority fields, judge protocol, daily digest | `design/RimMandrake/delegation_policy.md` |
 | north star, LLM transport, pits, git, code review, art, bridge, savegame options, pipeline, judges, spend, tests | `design/RimMandrake/standing_rulings.md` |
+| which big mod each mod folder ships in, and how a part joins it | `design/MOD_CONSOLIDATION_PLAN.md`; the list is `src/big_mods.json` |
 | measurements and the user's quoted words | `design/RimMandrake/CLAUDE.history.md` |
 | instruments that return a confident wrong number | `infrastructure/state/facts/instrument_traps.md` |
 | tools with surprising side effects | `infrastructure/state/facts/tool_traps.md` |
@@ -169,6 +170,7 @@ Transient/              output to LOOK AT, then bin    UNTRACKED (pins only)
 
 ```
 python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod <name>   dry run; --apply writes
+                                                    --compose <group> joins the passed parts of one big mod
 python3 src/RimMandrake/Utils/winbuild.py <Mod|csproj>           C# build, staged on D:\ClaudeWork\rimmandrake\build
 ./mirror sync | status                              D:\…\RimMandrake as a writer-free origin/main export
 python3 src/RimMandrake/Utils/gpt_consult.py "q" -f <file>...  ask GPT via the one Codex door (Dispatch); files inlined

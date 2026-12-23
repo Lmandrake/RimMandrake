@@ -8,12 +8,11 @@ teaches to "Learned" below. Detail goes in the `~/hansolo` docs, its pointer her
 
 - One model (Fable 5.2 or Opus 5.6) builds one mod alone. Its world is small: the game, the bridge, the tools, the
   concept (`VISION.md`, `BARS.md`, `WORDS.md`) and its own notes. Never copy RimMandrake rules or state into a run.
-- Build new work out fully, then review it.
+- Build new work fully, then review it.
 
 ## Where things are
 
-- Repo: `~/hansolo` on both machines (on Guardian a symlink to `~/rmbig/hansolo-home/hansolo`), origin
-  `Lmandrake/HanSolo` (private). Read its `README.md` and `SETUP.md`.
+- Repo: `~/hansolo` on both machines, origin `Lmandrake/HanSolo` (private). Read its `README.md` and `SETUP.md`.
 - `harness/sync_runs.py` commits and pushes the run folders every 10 min on both machines. Never hand-copy files
   into a clone.
 - A run is `runs/<Topic>-<UTC stamp>/` (its files: `harness/RUN_FILES.md`). `CLAUDE.md` is its brief;
@@ -31,6 +30,7 @@ teaches to "Learned" below. Detail goes in the `~/hansolo` docs, its pointer her
    closes EVERY open finding before the next review. Enforced by: `~/hansolo/harness/fix_batch.py`.
 4. Walk: the user's verdict is the only check that counts.
 5. Close: write `RUN_RESULT.md` and restore the games (SETUP §5).
+6. Passed: land the build; write its walk in `src/big_mods.json` (`design/MOD_CONSOLIDATION_PLAN.md`).
 
 ## What to watch at each wake
 
@@ -42,14 +42,14 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 
 - All runs: `harness/fleet.py --text`. One run: `harness/now.py --text <run>`.
 - Start or stop: `fleet.py start|stop <machine> <run>`; here `harness/stop_run.sh runs/<run>` (after the session).
-- Tell a run something: write the user's words, word for word, to `runs/<run>/inbox/<UTC stamp>_<name>.md`.
+- Tell a run something: write the user's exact words to `runs/<run>/inbox/<UTC stamp>_<name>.md`.
   Write it on the run's own machine (`fleet.py --text`). For a DONE run, move `DONE` to `outbox/`
   and start it. Enforcement: none, any hand can write an inbox.
 - Walk: run `walk.py status <run>`, then `walk.py begin <run> --words "..."`, then
   `walk.py end <run> --verdict "<exact words>" --missed "<what the review missed>"`.
 - A walk made on Guardian: `harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
   game; for a manual restore, use `walk_port.py status` and `restore <game>`.
-- Locks: `game_lock.py query all` (bench).
+- Locks: `game_lock.py query all`.
 - Six lean guards (his card, 2026-12-21), `harness/lean.py --help`. A run's `outbox/PARKED.md` means: no more
   reviews, his walk next. Give his answer on a game-wide line by `lean.py word <concept> "<his words>" [--no]`.
 
@@ -63,7 +63,7 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 - Tools feed and water walk and test crews (`provision.py`); a hunger test opts out. Enforced by:
   `src/RimMandrake/Utils/selftest_provision.py`.
 - The user walks on ArchBig (C:) and ArchSmall (D:) only; walks come over from Steve1-3 by `walk_port.py`.
-- A review holds its game for hours. Free it through the run's inbox or `stop_run.sh`; never take a live lock.
+- A review holds its game for hours. Free it by the run's inbox or `stop_run.sh`; never take a live lock.
 - Before he sits down: order walks for the fewest mod-list changes; the first is loaded and in front.
 - His feedback on a game goes to the builder's inbox, word for word, with his screenshot.
 

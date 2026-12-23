@@ -6,7 +6,7 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **3926 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **3948 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
@@ -16,7 +16,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `CANON_STORAGE_ARCHITECTURE_options.md` | How should we store the canon? — options, tradeoffs, and a recommendation | — |
 | `CHRONICLE_EVENT_SPINE.md` | RimChronicle event spine — one-page spec (CHRONICLE_EVENT_SPINE_1) | — |
 | `FABLE_WINDOW_PROPOSITION.md` | What to spend Fable on while we have it | ? proposition for the owner — bench, 2026-08-31, answering his high-priority ask · 📜 names a retired era |
-| `MOD_CONSOLIDATION_PLAN.md` | Mod Consolidation Plan — domain × tier cells, one big-bang merge | ? draft v3 — expansions adopted, pending owner sign-off |
+| `MOD_CONSOLIDATION_PLAN.md` | The big mods: which part ships where |  |
 | `MOVING_DUNES_DESIGN.md` | MOVING_DUNES_DESIGN — real aeolian transport for RimWorld maps | — |
 | `NAMING_SCHEME_PLAN.md` | The Three-Tier Naming Scheme — RimMandrake / RimStarWars / RimUtinni | ? live as the grammar |
 | `RIMPROPERTY_ANIMAL_THEFT_SPEC.md` | RimProperty animal theft — RIMPROPERTY_ANIMAL_THEFT_1 | — |
@@ -743,8 +743,10 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `biome_rulings.md` | Biome, roster and naming-tier rulings | — |
 | `biome_shared_machinery_2026-11-18.md` | Shared biome machinery, seen from the ship | — |
 | `biome_sprint_kickoff_2026-10-15.md` | Biome sprint kickoff packet — Cauldron, Contagion, LeaningScrub + ExplosiveGrowth (BENCH, 2026-10-15) | 📜 names a retired era |
+| `biome_switch_off_2026-12-22.md` | What the user switched off in each biome (cards of 2026-12-22) | — |
 | `biome_texture_regeneration_audit_2026-10-18.md` | Biome texture regeneration audit, 2026-10-18 | 📜 names a retired era |
 | `biome_transitions_judgment_2026-11-01.md` | Biome Transitions against the Baroque Biomes: judgment, 2026-11-01 | — |
+| `biome_worth_cases_2026-12-21.md` | The 23 biomes, ranked by what each is worth to a player (proposal, 2026-12-21) | — |
 | `bottleneck_measure_2026-11-03.md` | Who waits on whom, measured again on Relentless (2026-11-03) | 📜 names a retired era |
 | `bridge_debugging_system.md` | Bridge debugging, observability, testing and process | 📜 names a retired era |
 | `bridge_library_design.md` | rimdrive — the reusable Python bridge library (design) | — |
@@ -2329,6 +2331,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `species_signature_mechanics_spec.md` | Species signature mechanics that need C# (XENOTYPE_CANON_CORRECTION_1, Pattern 4) | — |
 | `star_wars_canon_names.md` | Star Wars canon name reference |  |
 | `taozin_split_proposal_2026-10-17.md` | Taozin split — proposal (2026-10-17; BUILT 2026-10-17, see "Built" below) | — |
+| `weak_people_art_ranked_2026-12-21.md` | Star Wars people and gear on borrowed art, ranked (2026-12-21) | — |
 
 ### `design/RimStarWars/canon_herd_lore/`
 
@@ -4123,6 +4126,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `journal.md` | Contagion: journal | — |
 | `later_version.md` | Contagion: next Design Version (0.2.0) | — |
 | `log.md` | Contagion: Designer log (verbatim questions and answers) | — |
+| `lore.md` | The Contagion: its lore, in one page | — |
 | `plan.md` | Contagion, Design Version 0.1.0: plan | — |
 | `rewrite_choices.md` | The Contagion: what the rewrite chose, what it lost, and why | — |
 | `sheet.md` | Contagion: a red lid, a body that changes, and one dash when the sky clears | — |
@@ -5419,6 +5423,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `contracts.md` | Ignition contracts | — |
+| `design_eval_knockback_merge_2026-12-21.md` | Design evaluation: is Explosive Knockback part of Ignition? (2026-12-21) | — |
 | `journal.md` | Ignition journal | — |
 | `plan.md` | Ignition: Fire & Air | — |
 | `sheet.md` | Ignition: Fire & Air | — |
@@ -6027,6 +6032,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `turn_03.md` | PyrelandsMechanics, Designer turn 3 (stage 2: the edge of the fruit defence) | — |
 | `turn_04.md` | PyrelandsMechanics, Designer turn 4 (stage 2: argue the edge) | — |
 
+### `design/concepts/PyrelandsMechanics/exam_control/`
+
+| doc | title | status |
+|---|---|---|
+| `sheet.md` | Pyrelands Mechanics: the Deep Desert Tribes come to harvest the fire | — |
+
 ### `design/concepts/PyrelandsMechanics/version/`
 
 | doc | title | status |
@@ -6491,6 +6502,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `human_ok_skips_automated_checks.md` | Human OK skips automated checks | — |
 | `ignition.md` | Ignition | — |
 | `moved_2026-11-26.md` | Tickets moved out of the list into ideas stores, 2026-11-26 | — |
+| `powerful_coolers_as_common_tech.md` | powerful coolers as common tech | — |
 | `quota_aware_work_router.md` | Quota-aware work router | — |
 | `shared_interaction_spots.md` | Shared interaction spots | — |
 | `two_steve_games_on_one_seven.md` | Two Steve games at once on RimWorld 1.7 | — |
@@ -8359,7 +8371,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a SteveDesktop game that no job uses is stopped, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: a SteveDesktop game that no job uses is stopped, Design Version 0.2.0 | — |
 | `polish.md` | Polish beside the idle-stop page | — |
 
 ### `design/specs/2026-11-25-stevedesktop-work-vetted/`
@@ -8797,7 +8809,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a game that we launch opens behind his windows and takes no focus, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: a game that we launch opens behind his windows and takes no focus, Design Version 0.1.1 | — |
 | `polish.md` | Polish beside design/specs/2026-11-27-launch-behind/boundary.md | — |
 
 ### `design/specs/2026-11-27-list-drift-at-launch/`
@@ -9224,7 +9236,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.5.0 | — |
+| `boundary.md` | BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.6.0 | — |
 
 ### `design/specs/2026-11-30-door-live-read-guard/`
 
@@ -11357,7 +11369,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: every open direct line of the Conductor is listed at each wake and in the owed list, until it is closed, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: every open direct line of the Conductor is counted at each wake and listed in the owed list, until it is closed, Design Version 0.1.0 | — |
 | `wake_words.md` | BOUNDARY: a typed message of his has a home only when each order in it is on the ledger, and it stays in the wake until it has one, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-14-live-wait-lint/`
@@ -11376,7 +11388,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: one queued wait for a held game, and a take of any free game, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: one queued wait for a held game, and a take of any free game, Design Version 0.2.0 | — |
 
 ### `design/specs/2026-12-14-rule-enforcement/`
 
@@ -11631,6 +11643,92 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Checkers mined from the trap files and the lessons inbox (boundary page) | — |
 
+### `design/specs/2026-12-22-account-resets/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the account reset tracker, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-22-conductor-window-small/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the Conductor window starts small, and one command cannot fill it, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-22-notice-wake-restart/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the restart at a wake past the quiet line, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-22-picture-judge/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: Codex draws pictures, and another provider judges them, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-22-planet-wind-model/`
+
+| doc | title | status |
+|---|---|---|
+| `RESULT.md` | RESULT: planet wind model (RIMMANDRAKE_BUILD_PLANET_WIND_MODEL_BY_HIS_OWN_HAND), 2026-12-22 | — |
+| `for_windswept_inbox.md` | For Windswept (run MovingDunes): the ordinary wind of each biome, where the Haboob may strike, and the severe storms | — |
+
+### `design/specs/2026-12-22-science-desk/blue-desert-cold/`
+
+| doc | title | status |
+|---|---|---|
+| `for_BlueDesert_inbox.md` | From the Science Desk: the blue-ice cold hold and the blast rule (2026-12-22) | — |
+
+### `design/specs/2026-12-22-science-desk/forge-rain-steam/`
+
+| doc | title | status |
+|---|---|---|
+| `for_TheForge_inbox.md` | Science desk to TheForge: rain, scald, steam, drain (2026-12-22) | — |
+
+### `design/specs/2026-12-22-science-desk/greentide-heat/`
+
+| doc | title | status |
+|---|---|---|
+| `for_greentide_inbox.md` | Science Desk: Greentide heat, wet-bulb and survival times (answers outbox/questions.md:1-8, NOTES.md:99-101) | — |
+
+### `design/specs/2026-12-22-science-desk/light-on-a-locked-world/`
+
+| doc | title | status |
+|---|---|---|
+| `for_BlueDesert_inbox.md` | Science desk: how dark the Blue Desert's night is (your outbox/questions.md Q1) | — |
+| `for_GelatinousSlime_inbox.md` | Science desk: dusk on a world with no dusk (your outbox/questions.md Q1, NOTES.md:47-48) | — |
+
+### `design/specs/2026-12-22-science-desk/miasma-tide/`
+
+| doc | title | status |
+|---|---|---|
+| `for_Miasma_inbox.md` | For Miasma: surge and pool numbers checked against physics (science desk, 2026-12-22) | — |
+
+### `design/specs/2026-12-22-science-desk/sleepingice-heat/`
+
+| doc | title | status |
+|---|---|---|
+| `for_SleepingIce_inbox.md` | From the Science Desk: heat loudness, doors, cold lines and the hunters (2026-12-22) | — |
+
+### `design/specs/2026-12-22-science-desk/wind-ladder/`
+
+| doc | title | status |
+|---|---|---|
+| `for_MovingDunes_inbox.md` | Science desk: the wind ladder's numbers against physics (questions.md 18 and 20; also 14-15 and 22-23) | — |
+
+### `design/specs/2026-12-22-shared-game-queue/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-23-join-any-big-mod/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the list of the big mods, and the tool that joins any of them, Design Version 0.1.0 | — |
+
 ### `design/specs/annotated-facing-elevation/`
 
 | doc | title | status |
@@ -11722,7 +11820,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `MineShaft.md` | RimMandrake: Mine Shaft — validation walk | — |
 | `Minerals.md` | RimMandrake: Minerals — validation walk | — |
 | `MovingDunes.md` | RimMandrake: Moving Dunes — validation walk | — |
-| `OasisMaker.md` | RimMandrake: Oasis Maker — validation walk | — |
 | `Oracle.md` | RimMandrake: Oracle — validation walk | — |
 | `PhytokinBarkHeadFix.md` | Bark Head East Fix — Vanilla Races Expanded: Phytokin — validation walk | — |
 | `PlanetPresetPrime.md` | Planet Preset Prime (local) — validation walk | — |

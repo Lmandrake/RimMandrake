@@ -4,8 +4,8 @@
 A composed mod drops every folded packageId from the mod list, so a MayRequire
 naming one can never be satisfied and RimWorld silently drops the guarded node.
 Deploy rewrites them to the composed id in the DEPLOYED copy (compose and
-ordinary mods alike); this test proves the rewrite, the staging, the scanner's
-sanity probe against the real src/, and prints the measured census.
+ordinary mods alike); this test proves the rewrite, the staging and the scanner
+on planted trees, and prints the measured census of the real src/.
 
     python3 src/RimMandrake/Utils/selftest_mayrequire_folded.py
 """
@@ -82,9 +82,17 @@ finally:
     shutil.rmtree(tmp, ignore_errors=True)
 fn_ = B.folded_names(SRC)
 check(len(fn_) > 0, "real src: %d folded mod names" % len(fn_))
+# Sanity probe on a planted tree: the probes were two real FlowWorks files, and went red when FlowWorks deleted them.
+tmp = tempfile.mkdtemp(prefix="st_ghost_")
+try:
+    os.makedirs(os.path.join(tmp, "Mod", "Patches"))
+    with open(os.path.join(tmp, "Mod", "Patches", "planted.xml"), "w", encoding="utf-8") as fh:
+        fh.write(x.replace("<Patch>", '<Patch><Operation MayRequire="a.folded"/>'))
+    check([f[2] for f in B.scan_ghost_findmods(tmp, NM)] == ["Old Kit"], "scanner sees a planted FindMod guard by name")
+    check([f[3:] for f in B.scan_ghost_guards(tmp, M)] == [("a.folded", True)], "scanner sees a planted MayRequire ghost")
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
 fmods = B.scan_ghost_findmods(SRC)
-probe_fm = [f for f in fmods if f[0].endswith("RM_LiquidWorksScatter_Register.xml")]
-check(len(probe_fm) >= 1, "scanner sees the known FlowWorks FindMod guard by name (%d)" % len(probe_fm))
 print("MEASURED: %d FindMod <li> site(s) in src/ name a folded mod by NAME (deploy rewrites to the composed name):" % len(fmods))
 for f in fmods:
     print("  %s:%d %r" % (f[0], f[1], f[2]))
@@ -92,9 +100,6 @@ for f in fmods:
 fm = B.folded_ids(SRC)
 check(len(fm) > 0, "real src: %d folded ids" % len(fm))
 found = B.scan_ghost_guards(SRC)
-# sanity probe: the scanner must see the known FlowWorks case
-probe = [f for f in found if f[0].endswith("RM_LiquidWorksScatter.xml")]
-check(len(probe) >= 1, "scanner sees the known FlowWorks guard (%d)" % len(probe))
 print("\nMEASURED: %d MayRequire site(s) in src/ name a folded id; %d are true ghosts (no satisfiable member):"
       % (len(found), sum(1 for f in found if f[4])))
 for f in found:

@@ -27,6 +27,7 @@ USAGE
   python3 src/RimMandrake/Utils/deploy_custom_mods.py --pull Jawa_Patches   # game -> repo, rescue a hand-edit
   python3 src/RimMandrake/Utils/deploy_custom_mods.py --compose biomes       # plan the composed Baroque Biomes mod
   python3 src/RimMandrake/Utils/deploy_custom_mods.py --compose biomes --apply
+  python3 src/RimMandrake/Utils/deploy_custom_mods.py --compose <group>      # any other big mod of src/big_mods.json
 
 COMPOSED MODS (BAROQUE_BIOMES_COMPOSE_1)
 ========================================
@@ -37,6 +38,11 @@ compare/copy/verify/hold path as any other mod. Every source folder the
 manifest's current compose_wave folds in is REMOVED from ordinary discovery:
 `--mod Contagion` refuses and points here, so a folded biome is never
 redeployed standalone by habit.
+
+Every other big mod is a group in src/big_mods.json (`big_mods.py show` lists them).
+`--compose <group>` joins the parts that have passed the owner's walk and names each
+other part with its reason. Its parts stay deployable alone until the list says
+`joined: true` (design/specs/2026-12-23-join-any-big-mod/boundary.md).
 
 Plans run from WSL or native Windows. Use WSL python3 for --apply so the
 deploy can read the machine's game holds.
@@ -79,7 +85,7 @@ SRC_TIERS = ("RimMandrake", "RimStarWars", "RimUtinni", "SPLIT_Phase3")
 
 
 def folded():
-    """-> {source folder: (composed target, key)} for folders a compose manifest
+    """-> {source folder: (composed target, key)} for folders a joined mod
     folds in. Read from SRC_ROOT at call time (the deploy-hold selftest rebinds
     SRC_ROOT to a synthetic tree that has no manifest)."""
     try:
@@ -95,18 +101,19 @@ def folded_refusal(names):
     f = folded()
     hit = [n for n in names if n in f]
     if hit:
-        sys.exit("deploy_custom_mods.py: %s %s folded into %s (src/RimMandrake/"
-                 "Biomes.compose.json) and is no longer deployed standalone.\n"
-                 "  deploy it with: %s --instance %s --compose biomes [--apply]"
-                 % (", ".join(hit), "is" if len(hit) == 1 else "are",
-                    f[hit[0]][0], DEPLOY_COMMAND, _game_name()))
+        word = biomes_compose.group_of(SRC_ROOT, f[hit[0]][0])
+        sys.exit("deploy_custom_mods.py: %s %s folded into %s (src/%s) and is no longer deployed standalone.\n"
+                 "  deploy it with: %s --instance %s --compose %s [--apply]"
+                 % (", ".join(hit), "is" if len(hit) == 1 else "are", f[hit[0]][0],
+                    "RimMandrake/Biomes.compose.json" if word == "biomes" else "big_mods.json",
+                    DEPLOY_COMMAND, _game_name(), word))
 
 
 def mod_dirs():
     """-> {mod name: source dir}. A mod is a dir carrying About/About.xml.
     Folders folded into a composed mod are excluded (see folded())."""
     out = {}
-    skip = folded()
+    skip = biomes_compose.folded_paths(SRC_ROOT) if folded() else ()
     for tier in SRC_TIERS:
         d = os.path.join(SRC_ROOT, tier)
         if not os.path.isdir(d):
@@ -114,7 +121,7 @@ def mod_dirs():
         for n in sorted(os.listdir(d)):
             p = os.path.join(d, n)
             if os.path.isfile(os.path.join(p, "About", "About.xml")):
-                if tier == SRC_TIERS[0] and n in skip:
+                if "%s/%s" % (tier, n) in skip:
                     continue
                 if n in out:
                     # Two tiers using the same bare folder name collide silently
@@ -331,7 +338,7 @@ def composed_repo_deleted(gone, man=None):
         return set()
     out = set()
     for e in biomes_compose.composed_entries(man):
-        sdir = os.path.join(SRC_ROOT, biomes_compose.TIER_DIR, e["source"])
+        sdir = biomes_compose.entry_dir(SRC_ROOT, e)
         pre = biomes_compose.dest_rel(e).replace("/", os.sep) + os.sep
         sub = [g.replace("/", os.sep)[len(pre):] for g in gone
                if g.replace("/", os.sep).startswith(pre)]
@@ -687,10 +694,10 @@ def _main(shape_state=None):
     ap.add_argument("--pull", metavar="MOD",
                     help="reverse direction: copy the DEPLOYED copy back into the "
                          "repo, to rescue an edit made directly in the game folder")
-    ap.add_argument("--compose", choices=["biomes"],
-                    help="build the composed 'RimMandrake: Baroque Biomes' mod from "
-                         "src/RimMandrake/Biomes.compose.json into a temp dir and "
-                         "plan/deploy THAT (instead of the per-mod folders)")
+    ap.add_argument("--compose", metavar="GROUP",
+                    help="build one big mod from its parts into a temp dir and plan/deploy THAT (instead of the per-mod "
+                         "folders): `biomes` (src/RimMandrake/Biomes.compose.json, every entry) or a group of "
+                         "src/big_mods.json (the parts that have passed the owner's walk; `big_mods.py show` lists them)")
     ap.add_argument("--with", dest="with_mods", action="append", metavar="MOD",
                     help="with --compose: also plan/deploy this ordinary mod in the SAME "
                          "run, so the def guard judges both together (e.g. --compose "
@@ -726,6 +733,11 @@ def _main(shape_state=None):
                  "  from the repo root in WSL, run: %s %s" % (game, DEPLOY_COMMAND, shlex.join(argv)))
     for n in (args.mod or []) + (args.with_mods or []) + ([args.pull] if args.pull else []):
         folded_refusal([n])
+    if args.compose and args.compose != "biomes":       # said before the clone is made full and any game folder is read
+        try:
+            biomes_compose.joining(SRC_ROOT, args.compose)
+        except biomes_compose.ComposeError as e:
+            sys.exit("deploy_custom_mods.py: REFUSING TO COMPOSE: %s" % e)
 
     mods_dir = first_existing(_MODS, "the RimWorld Mods folder")
     if args.apply and _is_real_game(mods_dir):
@@ -796,11 +808,11 @@ def _main(shape_state=None):
     compose_tmp = None
     if args.compose:
         print("compose: %s  (manifest %s)" % (args.compose, pretty(
-            biomes_compose.manifest_path(SRC_ROOT))))
+            biomes_compose.manifest_path(SRC_ROOT) if args.compose == "biomes" else os.path.join(SRC_ROOT, "big_mods.json"))))
         try:
             # The composer reads member headers itself. Stage only DLLs for a gate.
             compose_tree = (lambda root: inventory(root, only=is_dll)) if args.gate else tree
-            cname, csrc, extra = biomes_compose.build(SRC_ROOT, compose_tree, holds)
+            cname, csrc, extra = biomes_compose.build(SRC_ROOT, compose_tree, holds, **_group(args, "group"))
         except biomes_compose.ComposeError as e:
             sys.exit("deploy_custom_mods.py: REFUSING TO COMPOSE: %s" % e)
         compose_tmp = os.path.dirname(csrc)
@@ -811,7 +823,8 @@ def _main(shape_state=None):
             # A folded member's OWN packageId still active in ModsConfig loads that member a second time beside the
             # composed copy (its defs and types twice). EXPLOSIVE_GROWTH_MERGE_COMES_HOME folded a mod that was live
             # standalone; say so on every compose plan until the list is fixed. Never edits ModsConfig itself.
-            twice = sorted(set(biomes_compose.folded_ids(SRC_ROOT)) & active)
+            twice = sorted(p for p, t in dict(biomes_compose.folded_ids(SRC_ROOT, **_group(args))).items()
+                           if p in active and t == (package_id(csrc) or "").lower())
             if twice:
                 print("WARNING: folded into %s but STILL ACTIVE standalone in ModsConfig.xml: %s\n"
                       "  remove them from the mod list (and their old deployed folders) before the next load, or their "
@@ -844,6 +857,19 @@ def _main(shape_state=None):
 
 
 _STAGED = []
+
+
+def _group(args, word="also"):
+    """The keyword that tells biomes_compose which group this run joins; nothing for the biomes, which always count."""
+    g = getattr(args, "compose", None)
+    return {word: g} if g and g != "biomes" else {}
+
+
+def _join_list(args):
+    """The join list of the big mod that this run composes; the biomes' for every other run."""
+    import big_mods
+    g = getattr(args, "compose", None) or "biomes"
+    return big_mods.manifest(SRC_ROOT, g) if g != "biomes" else biomes_compose.load_manifest(SRC_ROOT)
 
 
 def _run(args, targets, holds, mods_dir, active):
@@ -891,8 +917,8 @@ def _run_with(args, targets, holds, mods_dir, active, idx):
         composed = name == getattr(args, "compose_target", None)
         if not composed:
             # ghost guards: MayRequire naming a folded packageId (see biomes_compose)
-            fmap = biomes_compose.folded_ids(SRC_ROOT)
-            nmap = biomes_compose.folded_names(SRC_ROOT)
+            fmap = biomes_compose.folded_ids(SRC_ROOT, **_group(args))
+            nmap = biomes_compose.folded_names(SRC_ROOT, **_group(args))
             staged = biomes_compose.stage_rewritten(src, fmap, names=nmap) if (fmap or nmap) else None
             if staged:
                 _STAGED.append(os.path.dirname(staged))
@@ -917,7 +943,7 @@ def _run_with(args, targets, holds, mods_dir, active, idx):
         held = held_new + held_changed + held_gone + held_same
         # Files the REPO deleted (git history) are stale deploys, not hand
         # edits: --apply prunes them without --prune. Hand-edits stay kept.
-        stale = repo_deleted(real_src, gone) if not composed else composed_repo_deleted(gone)
+        stale = repo_deleted(real_src, gone) if not composed else composed_repo_deleted(gone, _join_list(args))
         stale = {r for r in stale if inside(dst, r)}
         wt_gone = worktree_deleted(real_src, gone) if not composed else set()
 
@@ -1119,17 +1145,18 @@ def _run_with(args, targets, holds, mods_dir, active, idx):
     return 1 if (any_leftover if args.apply else drift) else 0
 
 
-def _fix_cmd(mods, prune, ctarget):
-    """The one command that deploys `mods` together (composed target via --compose)."""
+def _fix_cmd(mods, prune, words):
+    """The command that deploys `mods` together. words: {joined target folder: its --compose word}; --compose builds one
+    big mod, so a second one is a second command."""
     base = "%s --instance %s" % (DEPLOY_COMMAND, _game_name())
+    tail = " --apply" + (" --prune" if prune else "")
     fold = folded()
     names = sorted({fold[m][0] if m in fold else m for m in mods})
-    others = [m for m in names if m != ctarget]
-    if ctarget in names:
-        s = base + " --compose biomes" + "".join(" --with %s" % m for m in others)
-    else:
-        s = base + "".join(" --mod %s" % m for m in others)
-    return s + " --apply" + (" --prune" if prune else "")
+    big = [m for m in names if m in words]
+    rest = "".join(" --%s %s" % ("with" if big else "mod", m) for m in names if m not in words)
+    if not big:
+        return base + rest + tail
+    return " && ".join(base + " --compose " + words[m] + (rest if i == 0 else "") + tail for i, m in enumerate(big))
 
 
 def _def_guard(args, targets, holds, mods_dir):
@@ -1138,12 +1165,15 @@ def _def_guard(args, targets, holds, mods_dir):
     import deploy_def_guard as G
     tnames = {n for n, _ in targets}
     try:
-        man = biomes_compose.load_manifest(SRC_ROOT)
+        man = _join_list(args)
+        lists = biomes_compose.joined_manifests(SRC_ROOT, **_group(args)) if man else []
     except Exception:                                    # noqa: BLE001
-        man = None
-    ctarget = man["target"] if man else None
+        man, lists = None, []
+    # A part that this run joins has no folder of its own beside the joined mod: a copy that still stands in the game's
+    # Mods folder is stale, and the guard says to remove it.
+    inside = {e["source"] for m in lists for e in biomes_compose.composed_entries(m)}
     post, pre, repo, game_stats = {}, {}, {}, {}
-    known = set(mod_dirs()) | ({ctarget} if ctarget else set())
+    known = (set(mod_dirs()) - inside) | {m["target"] for m in lists}
     full = (active_ids(FULL_LIST) or None) if os.path.isfile(FULL_LIST) else None
     dead = []
     with listed_folder(mods_dir) as (_, entries):
@@ -1174,16 +1204,17 @@ def _def_guard(args, targets, holds, mods_dir):
                       repo_deleted(src, [g.replace("/", os.sep) for g in gone])}
         post[n] = G.post_files(s, d, held, pruned)
     for n, p in mod_dirs().items():
-        repo[n] = dict(G.def_files(G.xml_files(p)))
-    if man:
-        for e in biomes_compose.composed_entries(man):
-            sdir = os.path.join(SRC_ROOT, biomes_compose.TIER_DIR, e["source"])
+        if n not in inside:
+            repo[n] = dict(G.def_files(G.xml_files(p)))
+    for m in lists:
+        for e in biomes_compose.composed_entries(m):
             pre_rel = biomes_compose.dest_rel(e) + "/"
-            bucket = repo.setdefault(ctarget, {})
-            for rel, p in G.def_files(G.xml_files(sdir)):
+            bucket = repo.setdefault(m["target"], {})
+            for rel, p in G.def_files(G.xml_files(biomes_compose.entry_dir(SRC_ROOT, e))):
                 bucket[pre_rel + rel] = p
     block, old = G.check(post, pre, tnames, repo,
-                         lambda mods, prune: _fix_cmd(mods, prune, ctarget), game_stats=game_stats)
+                         lambda mods, prune: _fix_cmd(mods, prune, {m["target"]: m.get("group", "biomes") for m in lists}),
+                         game_stats=game_stats)
     print("def guard: %d mod(s) in the resulting game copy (mandrake.*), %d target(s): "
           "%s" % (len(post), len(tnames), "%d BLOCKING" % len(block) if block else "clean"))
     if dead:
