@@ -1,0 +1,100 @@
+{
+ "sheet": "human_first_set_sheet_2026-12-23.html",
+ "looked_by": "judge:gemini-4-neon-high",
+ "when": "2026-12-23T11:16:54-0800",
+ "caught": "Eight parts were repainted or repaired before you saw them: a crown in the loose hair, a caricature nose, a beard under the chin, a low topknot, a hard-edged eye mask and three smaller faults.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "HumanSet_Together": {
+   "fp": "c9bff29cf320c1b5",
+   "verdict": "OK",
+   "note": "All four human heads match the green Mirialan's painterly oil style, realistic grown proportions, lighting, and edge treatment across south, east, and north views, with no black outlines or face details in the back row. At 32 px play size every head and hairstyle stays distinct and readable."
+  },
+  "Human_hair_bob": {
+   "fp": "d8826373f86e4e3b",
+   "verdict": "FIXED",
+   "note": "Was: front view cut out unclean; repainted and read again. Painterly straight bob with bangs aligns in length and shape across front, side, and back views, with no face shown in the back view. It sits cleanly on all heads and colours leaving eyes and mouth unobstructed, with no halos or artifacts, and reads boldly at play size."
+  },
+  "Human_hair_braids": {
+   "fp": "6d24f04dbde4258c",
+   "verdict": "OK",
+   "note": "Painterly braided crown and flat coiled back bun match across front, side, and back views, with no face in the back view. The braid sits snugly on all head shapes and colour variants with clean edges and clear eyes and mouth, remaining legible at play size."
+  },
+  "Human_makeup_clan": {
+   "fp": "070a1e4fe57a695c",
+   "verdict": "FIXED",
+   "note": "Was: side stripes leaned; repainted and read again. Painterly clan face paint consisting of a vertical forehead-to-nose stripe and three vertical cheek stripes per side that agree in count and placement between south and east views, leaving eyes and mouth clear. All five colour variants tint cleanly and read as bold facial stripes at play size."
+  },
+  "Human_stache_drooping": {
+   "fp": "3a3afc9a09b9789a",
+   "verdict": "FIXED",
+   "note": "Was: a loose strand floated before the chin in the side view; repainted and read again. A thick, painterly drooping moustache framing the mouth cleanly in south and east views, fitting well on the base head, all five colour variants, and the narrower older head without floating or cutting off. At play size it remains clearly legible as a bold curved shape."
+  },
+  "Human_beard_forked": {
+   "fp": "0625e54389146ec9",
+   "verdict": "FIXED",
+   "note": "Was: it hung under the chin; repainted and read again. A painterly chin beard splitting into two short tied forks in south view and a matching hanging fork beneath the chin in east view, with mouth and eyes clear across all colour variants and the older head. No gaps, halos, or stray artifacts appear, and the chin beard reads cleanly at play size."
+  },
+  "Human_beard_full": {
+   "fp": "f99690cfe76a0b81",
+   "verdict": "OK",
+   "note": "A full, painterly beard and moustache that matches between south and east views, fits cleanly around the jaw with the mouth left clear, and tints cleanly across all five colours and the older head. At play size it reads clearly as a bold full beard."
+  },
+  "Human_hair_loose": {
+   "fp": "656604e550dd19f5",
+   "verdict": "FIXED",
+   "note": "Was: back view wore a crown; front left the ears out; repainted and read again. Painterly wavy shoulder-length hair agrees across front, side, and back views with no face shown in the back view. It fits cleanly on every head shape and colour variant with no gaps, halos, or cut-off edges, and reads clearly at play size."
+  },
+  "Human_man_drifter": {
+   "fp": "0354019b6efa729a",
+   "verdict": "OK",
+   "note": "The weathered male head and short cropped hair are consistent in proportion and design across south, east, and north views, with no face shown in the back view. Hair sits cleanly on the skull across all five skin and hair colour pairings with no halo, rim, or clutter, and reads clearly at play size."
+  },
+  "Human_man_elder": {
+   "fp": "95d78735ce20260b",
+   "verdict": "FIXED",
+   "note": "Was: the nose was a caricature; repainted and read again. The older bearded man's face, swept-back wavy hair, and full beard match across south and east views, while the north view cleanly shows tousled hair and nape with no face. Hair and beard fit securely with eyes and mouth clear across all colour swatches, and the silhouette stays bold at 32 px."
+  },
+  "Human_hair_cropped": {
+   "fp": "ce606f5c6e0e2508",
+   "verdict": "OK",
+   "note": "Short cropped hair rendered in a painterly oil style fits snugly across front, side, and back views with matching proportions and no bare skull rim on any head or colour. It is clean at full size and reads clearly at 32 px play size, with no face in the back view."
+  },
+  "Human_woman_matron": {
+   "fp": "274927421d990942",
+   "verdict": "OK",
+   "note": "The older fuller-faced woman and her braided updo with a coiled back bun agree across south, east, and north views, with a clean back view showing no face. The braids hug the head neatly across all five skin and hair colours with eyes and mouth clear, no stray artifacts, and bold readability at 32 px."
+  },
+  "Human_makeup_kohl": {
+   "fp": "9ef3176b04342e79",
+   "verdict": "FIXED",
+   "note": "Was: it had hard mask edges; repainted and read again. A painterly kohl band painted softly across the nose bridge, eyes, and upper cheeks in both south and east views while keeping the eyes themselves clear across all five colour variants. It sits naturally on the face with no halos or hard edges and reads boldly at play size."
+  },
+  "Human_hair_windswept": {
+   "fp": "1e3f579df016be3e",
+   "verdict": "OK",
+   "note": "Medium swept-back wavy hair matches well across south, east, and north views in volume, flow, and nape length, with painterly shading and no black outline. It sits cleanly on every head shape and colour swatch and stays legible as a distinct silhouette at 32 px."
+  },
+  "Human_hair_topknot": {
+   "fp": "0c9d145579e3e465",
+   "verdict": "FIXED",
+   "note": "Was: the knot sat too low in the side view; repainted and read again. Painterly pulled-back hair with a small topknot sits cleanly on the head across south, east, and north views, all five colour variants, and all three alternate head shapes, with no face in the back view and no gaps, bare skull rims, halos, or artefacts. Proportions match across facings and the topknot silhouette reads clearly at play size."
+  },
+  "Human_stache_trimmed": {
+   "fp": "6f42fdab0e1556a6",
+   "verdict": "OK",
+   "note": "A neat, painterly trimmed moustache sitting cleanly on the upper lip between nose and mouth in both south and east views, across all five colours and on the older head. It has no halos or cut-off edges and reads as a small crisp bar at play size."
+  },
+  "Human_woman_young": {
+   "fp": "74a67d4caf756e66",
+   "verdict": "OK",
+   "note": "The young woman's realistic painterly face and shoulder-length wavy hair agree in length, volume, and proportions across south, east, and north views, with no face in the back view. The hair frames the head cleanly across every colour swatch without gaps, halos, or cut-off edges, and reads clearly at play size."
+  }
+ },
+ "dropped": []
+}

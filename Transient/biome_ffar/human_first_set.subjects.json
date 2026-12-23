@@ -1,0 +1,1679 @@
+{
+ "schema": 1,
+ "generated": "2026-12-23T11:15:05-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_human_first_set"
+ ],
+ "biomes": {
+  "SUBJECTS_human_first_set": {
+   "label": "New painted people: first set",
+   "slug": "human_first_set",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "New painted people: first set \u2014 game art",
+   "lead_html": "<p>The first set of new painted people: four heads, six hair styles, two beards, two moustaches and two kinds of makeup. The game colours the skin, the hair and the makeup, so each part is shown in several colours. For each one, choose Keep or Redraw; the answer saves by itself. Tap a picture to see it large. Your answers decide how about 350 more pictures are painted; a part you skip waits.</p>",
+   "rows": [
+    {
+     "key": "HumanSet_Together",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "All together",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "All together",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/together_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/together_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/together_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/HumanSet_Together": {
+       "label": "THE STYLE",
+       "desc": "Four new people beside one of your painted Mirialans (green)."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [],
+     "runtimeSize": {
+      "drawSize": [
+       4.5,
+       4.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "HumanSet_Together",
+      "label": "All together",
+      "description": "Four new people beside one of your painted Mirialans (green).",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/HumanSet_Together",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "HumanSet_Together"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/HumanSet_Together"
+     }
+    },
+    {
+     "key": "Human_man_drifter",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Man, about 35",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Man, about 35",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/man_drifter_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/man_drifter_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/man_drifter_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_man_drifter": {
+       "label": "HEAD",
+       "desc": "An ordinary man's face: square jaw, a nose once broken."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/man_drifter_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_man_drifter",
+      "label": "Man, about 35",
+      "description": "An ordinary man's face: square jaw, a nose once broken.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_man_drifter",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_man_drifter"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_man_drifter"
+     }
+    },
+    {
+     "key": "Human_man_elder",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Old man, about 70",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Old man, about 70",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/man_elder_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/man_elder_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/man_elder_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_man_elder": {
+       "label": "HEAD",
+       "desc": "An old, thin face. Only people over about 55 would get it. Shown with a beard and swept-back hair."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/man_elder_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_man_elder",
+      "label": "Old man, about 70",
+      "description": "An old, thin face. Only people over about 55 would get it. Shown with a beard and swept-back hair.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_man_elder",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_man_elder"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_man_elder"
+     }
+    },
+    {
+     "key": "Human_woman_young",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Woman, about 22",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Woman, about 22",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/woman_young_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/woman_young_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/woman_young_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_woman_young": {
+       "label": "HEAD",
+       "desc": "A young woman's face: round cheeks, full lips."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/woman_young_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_woman_young",
+      "label": "Woman, about 22",
+      "description": "A young woman's face: round cheeks, full lips.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_woman_young",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_woman_young"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_woman_young"
+     }
+    },
+    {
+     "key": "Human_woman_matron",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Strong woman, about 55",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Strong woman, about 55",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/woman_matron_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/woman_matron_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/woman_matron_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_woman_matron": {
+       "label": "HEAD",
+       "desc": "A heavy, strong face for a woman of middle age."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/woman_matron_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_woman_matron",
+      "label": "Strong woman, about 55",
+      "description": "A heavy, strong face for a woman of middle age.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_woman_matron",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_woman_matron"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_woman_matron"
+     }
+    },
+    {
+     "key": "Human_hair_cropped",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Short crop",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Short crop",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_cropped_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_cropped_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_cropped_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_hair_cropped": {
+       "label": "HAIR",
+       "desc": "Everyday hair for workers and soldiers; it fits under any hat."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_cropped_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_cropped_others.png",
+       "label": "On the other heads",
+       "size": {
+        "drawSize": [
+         4.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_hair_cropped",
+      "label": "Short crop",
+      "description": "Everyday hair for workers and soldiers; it fits under any hat.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_hair_cropped",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_hair_cropped"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_hair_cropped"
+     }
+    },
+    {
+     "key": "Human_hair_windswept",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Swept back by the wind",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Swept back by the wind",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_windswept_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_windswept_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_windswept_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_hair_windswept": {
+       "label": "HAIR",
+       "desc": "Everyday hair for people who live outside."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_windswept_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_windswept_others.png",
+       "label": "On the other heads",
+       "size": {
+        "drawSize": [
+         4.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_hair_windswept",
+      "label": "Swept back by the wind",
+      "description": "Everyday hair for people who live outside.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_hair_windswept",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_hair_windswept"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_hair_windswept"
+     }
+    },
+    {
+     "key": "Human_hair_topknot",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Topknot",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Topknot",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_topknot_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_topknot_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_topknot_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_hair_topknot": {
+       "label": "HAIR",
+       "desc": "Long hair tied up, out of the way of work and helmets."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_topknot_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_topknot_others.png",
+       "label": "On the other heads",
+       "size": {
+        "drawSize": [
+         4.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_hair_topknot",
+      "label": "Topknot",
+      "description": "Long hair tied up, out of the way of work and helmets.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_hair_topknot",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_hair_topknot"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_hair_topknot"
+     }
+    },
+    {
+     "key": "Human_hair_loose",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Long and loose",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Long and loose",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_loose_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_loose_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_loose_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_hair_loose": {
+       "label": "HAIR",
+       "desc": "Long hair for people who can afford the time for it."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_loose_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_loose_others.png",
+       "label": "On the other heads",
+       "size": {
+        "drawSize": [
+         4.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_hair_loose",
+      "label": "Long and loose",
+      "description": "Long hair for people who can afford the time for it.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_hair_loose",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_hair_loose"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_hair_loose"
+     }
+    },
+    {
+     "key": "Human_hair_braids",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Braids round the head",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Braids round the head",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_braids_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_braids_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_braids_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_hair_braids": {
+       "label": "HAIR",
+       "desc": "Long hair, braided and pinned up round the head."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_braids_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_braids_others.png",
+       "label": "On the other heads",
+       "size": {
+        "drawSize": [
+         4.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_hair_braids",
+      "label": "Braids round the head",
+      "description": "Long hair, braided and pinned up round the head.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_hair_braids",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_hair_braids"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_hair_braids"
+     }
+    },
+    {
+     "key": "Human_hair_bob",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Bob with a fringe",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Bob with a fringe",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_bob_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_bob_east.png",
+        "north": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_bob_north.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_hair_bob": {
+       "label": "HAIR",
+       "desc": "A neat town cut that covers the ears."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_bob_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/hair_bob_others.png",
+       "label": "On the other heads",
+       "size": {
+        "drawSize": [
+         4.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_hair_bob",
+      "label": "Bob with a fringe",
+      "description": "A neat town cut that covers the ears.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_hair_bob",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_hair_bob"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_hair_bob"
+     }
+    },
+    {
+     "key": "Human_beard_full",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Full beard",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Full beard",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/beard_full_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/beard_full_east.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_beard_full": {
+       "label": "BEARD",
+       "desc": "A thick beard with a moustache. The mouth stays free, so that it can move."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/beard_full_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/beard_full_others.png",
+       "label": "On the old man's narrow head",
+       "size": {
+        "drawSize": [
+         1.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_beard_full",
+      "label": "Full beard",
+      "description": "A thick beard with a moustache. The mouth stays free, so that it can move.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_beard_full",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_beard_full"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_beard_full"
+     }
+    },
+    {
+     "key": "Human_beard_forked",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Forked beard with cords",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Forked beard with cords",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/beard_forked_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/beard_forked_east.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_beard_forked": {
+       "label": "BEARD",
+       "desc": "A chin beard tied into two points: a tribe or a trader."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/beard_forked_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/beard_forked_others.png",
+       "label": "On the old man's narrow head",
+       "size": {
+        "drawSize": [
+         1.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_beard_forked",
+      "label": "Forked beard with cords",
+      "description": "A chin beard tied into two points: a tribe or a trader.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_beard_forked",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_beard_forked"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_beard_forked"
+     }
+    },
+    {
+     "key": "Human_stache_drooping",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Drooping moustache",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Drooping moustache",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/stache_drooping_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/stache_drooping_east.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_stache_drooping": {
+       "label": "BEARD",
+       "desc": "A heavy moustache with bare chin and cheeks."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/stache_drooping_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/stache_drooping_others.png",
+       "label": "On the old man's narrow head",
+       "size": {
+        "drawSize": [
+         1.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_stache_drooping",
+      "label": "Drooping moustache",
+      "description": "A heavy moustache with bare chin and cheeks.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_stache_drooping",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_stache_drooping"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_stache_drooping"
+     }
+    },
+    {
+     "key": "Human_stache_trimmed",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Trimmed moustache",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Trimmed moustache",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/stache_trimmed_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/stache_trimmed_east.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_stache_trimmed": {
+       "label": "BEARD",
+       "desc": "A short, neat moustache."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/stache_trimmed_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      },
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/stache_trimmed_others.png",
+       "label": "On the old man's narrow head",
+       "size": {
+        "drawSize": [
+         1.5,
+         2.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_stache_trimmed",
+      "label": "Trimmed moustache",
+      "description": "A short, neat moustache.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_stache_trimmed",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_stache_trimmed"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_stache_trimmed"
+     }
+    },
+    {
+     "key": "Human_makeup_kohl",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Sun kohl round the eyes",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Sun kohl round the eyes",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/makeup_kohl_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/makeup_kohl_east.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_makeup_kohl": {
+       "label": "MAKEUP",
+       "desc": "Soot smeared round the eyes against the glare. It has its own colour, not the skin's."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/makeup_kohl_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_makeup_kohl",
+      "label": "Sun kohl round the eyes",
+      "description": "Soot smeared round the eyes against the glare. It has its own colour, not the skin's.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_makeup_kohl",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_makeup_kohl"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_makeup_kohl"
+     }
+    },
+    {
+     "key": "Human_makeup_clan",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Clan stripes",
+     "defNames": [],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "render_match": "^none$",
+     "standin": null,
+     "candidates": [
+      {
+       "label": "Clan stripes",
+       "source": "painted for this set",
+       "faces": {
+        "south": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/makeup_clan_south.png",
+        "east": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/makeup_clan_east.png"
+       }
+      }
+     ],
+     "graphic_labels": {
+      "RimMandrake/Faces/Human_makeup_clan": {
+       "label": "MAKEUP",
+       "desc": "Finger stripes that say which clan you belong to. Each clan can have its own colour."
+      }
+     },
+     "reopen": false,
+     "reference_textures": [
+      {
+       "path": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/pics/makeup_clan_colours.png",
+       "label": "The same picture in five skin and hair colours",
+       "size": {
+        "drawSize": [
+         4.5,
+         4.0
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "body and head at the game's 1.5-cell person size"
+       }
+      }
+     ],
+     "runtimeSize": {
+      "drawSize": [
+       2.0,
+       2.0
+      ],
+      "footprint": [
+       1,
+       1
+      ],
+      "source": "body and head at the game's 1.5-cell person size"
+     },
+     "runtimeDesc": {
+      "def": "Human_makeup_clan",
+      "label": "Clan stripes",
+      "description": "Finger stripes that say which clan you belong to. Each clan can have its own colour.",
+      "source": "texture manifest manifest.json"
+     },
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/Faces/Human_makeup_clan",
+        "role": "body",
+        "joined_by": "texture manifest",
+        "subjects": [
+         "Human_makeup_clan"
+        ],
+        "former": []
+       }
+      ],
+      "searched": "texture manifest (drawn by C#, no def): RimMandrake/Faces/Human_makeup_clan"
+     }
+    }
+   ],
+   "textures_manifest": "/mnt/d/ClaudeWork/rimmandrake/human_heads/first_set/manifest.json"
+  }
+ }
+}

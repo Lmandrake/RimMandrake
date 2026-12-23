@@ -25,7 +25,8 @@ man = {"rows": [
      "resources": ["Mod/New/Clamp"], "former": ["Mod/Old/Clamp", "Mod/Old/Other"],
      "size": {"drawSize": [1.5, 1.5], "footprint": [2, 2], "source": "X.cs:1 TapSize"}, "render_match": "scrapper"},
     {"key": "T_00_Clamp_1Industrial", "label": "clamp — Industrial", "part": "Clamp", "look": "Industrial", "section": "T",
-     "resources": ["Mod/New/Styles/Industrial/Clamp"], "size": {"drawSize": [0.32, 0.08], "source": "Y.cs:2"}, "reopen": True}],
+     "resources": ["Mod/New/Styles/Industrial/Clamp"], "size": {"drawSize": [0.32, 0.08], "source": "Y.cs:2"}, "reopen": True,
+     "candidates": [{"label": "clamp, new", "source": "made here", "faces": {"south": "x.png"}}]}],
     "lead_html": "<p>LEAD</p>", "ground_terrain": "RM_FE_Ash_Deep"}
 with tempfile.TemporaryDirectory() as td:
     mp = Path(td) / "m.json"
@@ -95,5 +96,21 @@ check(_l2 == "B", "without a stand-in the prefill stays what the game shows now"
 _o = SP.runtime_size("X", {"drawSize": [1, 1.5], "footprint": [1, 1], "offset": [0, 0.25], "source": "t"})
 check(_o["offset"] == [0.0, 0.25], "runtimeSize offset is honoured")
 check(SP.runtime_size("X", {"drawSize": [1, 1], "source": "t"})["offset"] == [0.0, 0.0], "runtimeSize offset defaults to 0")
+# a candidate (a picture made for this sheet that no ledger holds) is a pickable column, prefilled, never IN GAME or purgeable
+check(rows["T_00_Clamp_1Industrial"]["candidates"][0]["label"] == "clamp, new" and r0["candidates"] == [], "candidates carried to the census")
+A.L.store_put_bytes = lambda b, sha: _put.append(sha)
+try:
+    with tempfile.TemporaryDirectory() as td3:
+        f = Path(td3) / "c_south.png"
+        f.write_bytes(b"candidate")
+        cc = A.candidate_col({"label": "clamp, new", "source": "made here", "faces": {"south": str(f)}})
+finally:
+    A.L.store_put_bytes = _orig_put
+check(cc["faces"] == {"south": _put[-1]} and cc["ours"] and not cc["winner"] and A._short(cc) == "clamp, new",
+      "candidate bytes stored; named by its label; not shown as IN GAME")
+check(not A.purgeable_col(cc) and A.purgeable_col({"kind": "artpipe"}) and not A.purgeable_col({"kind": "live"}),
+      "a candidate has no store-delete button; a render keeps it")
+_l3, _why3, _ = A.prefill_for({"cols": [dict(cc, letter="A")]}, [])
+check(_l3 == "A" and "no earlier" not in _why3, "a candidate-only row prefills its candidate: " + _why3)
 print("ALL PASS" if not fails else f"{len(fails)} FAILED")
 sys.exit(1 if fails else 0)

@@ -947,6 +947,8 @@ class Index:
         keeps = [r for r in self.rulings_by_sha.get(sha, [])
                  if r.get("verdict") == "keep" and r.get("by") == "owner"
                  and r.get("trust") in TRUST_PROTECTS]
+        if not keeps:      # nearly every picture: do not read all rulings for it (a sheet asks for every stored picture)
+            return []
         # a release is per PICTURE: purging one facing of a kept column must not unprotect its siblings (it did:
         # 20 kept pictures, 7 of them live, lost their keep that way before 2026-10-09)
         released = {r.get("releases") for r in self.rulings if r.get("releases")

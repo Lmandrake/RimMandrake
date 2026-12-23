@@ -1,0 +1,389 @@
+{
+ "biome": "SUBJECTS_human_first_set",
+ "built": "2026-12-23T11:16:32-0800",
+ "census": "Transient/biome_ffar/human_first_set.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "ground": {
+  "rgb": [
+   94,
+   77,
+   62
+  ],
+  "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
+ },
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 14 mods \u2014 a test list): 313 active",
+ "noncanonOptions": {},
+ "rows": {
+  "HumanSet_Together": {
+   "columns": {
+    "A": {
+     "east": "495c13b0f6682ef63234caa39a40dbafe9032c22f513ef7e208df0e52d97d282",
+     "north": "cdbeb6df0a255e63d056a32c22dba0d8704d202b18b038e39ce48c9af3755a55",
+     "south": "434ad649a636265fb5ab2653c7aa950b8e53662a7fbb4bf684011358c9d66045"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/HumanSet_Together"
+   },
+   "labels": {
+    "A": "All together"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/HumanSet_Together",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "humanset_together"
+  },
+  "Human_beard_forked": {
+   "columns": {
+    "A": {
+     "east": "353716ba74bb86ab1ae7e4eb70e8de1a54eb3306a8c1231ff841f3cb2d708957",
+     "south": "7b9ffa6ab5df9f96adc40fa9256084f68e58e251c4cf2041706db827cf522bd3"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_beard_forked"
+   },
+   "labels": {
+    "A": "Forked beard with cords"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_beard_forked",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_beard_forked"
+  },
+  "Human_beard_full": {
+   "columns": {
+    "A": {
+     "east": "447786f51f8a0d2b70f50310dd6e40536122a5735f82ecd723381c1ab289c9fc",
+     "south": "11f5a568ee92c1aaa6648b533d2ff8028a306199f02dbc84c48905a60dc41679"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_beard_full"
+   },
+   "labels": {
+    "A": "Full beard"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_beard_full",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_beard_full"
+  },
+  "Human_hair_bob": {
+   "columns": {
+    "A": {
+     "east": "07d8a80e5c0dfa8b0aec49ae40c532d16873f5fbe4543de647059509cb191d09",
+     "north": "db991ceec2fb5d927f78cdf10907ba7960b57aad0cc9be4ed02235c53bbe39af",
+     "south": "5d4f2e307eb2c9a6f560ecc9c865ca9019e879d73cec8a5b5e576568f470de42"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_hair_bob"
+   },
+   "labels": {
+    "A": "Bob with a fringe"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_hair_bob",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_hair_bob"
+  },
+  "Human_hair_braids": {
+   "columns": {
+    "A": {
+     "east": "efba8b7b1be5cd311ea21b585d7206e4c3098d6ec0177803bf8a86ec581fa932",
+     "north": "eb6d8f900ae005bbe3e1c9dd57680279f9cbc2accddb24a3b972ed1d648f35e0",
+     "south": "c82d3d1636d32eb888bffc75200f5bd274d699eecd2a305752f31d2195169266"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_hair_braids"
+   },
+   "labels": {
+    "A": "Braids round the head"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_hair_braids",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_hair_braids"
+  },
+  "Human_hair_cropped": {
+   "columns": {
+    "A": {
+     "east": "4c242345d3e9ca6914632c49587ca3de5aa60978af07c167bf0fe44aac734df7",
+     "north": "a80be02c5a39e51c57ba61458a5e2857bcc4cf049457cefdb16891df42a16bf6",
+     "south": "93422ed8cbb0229a049ab5eabb4df7fabd7f24b6c5eaa9e982d5ed6a6f031a55"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_hair_cropped"
+   },
+   "labels": {
+    "A": "Short crop"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_hair_cropped",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_hair_cropped"
+  },
+  "Human_hair_loose": {
+   "columns": {
+    "A": {
+     "east": "5ffe3cee4d74be25084bad7e235b80d0d26a3a03771c1debd2e64db01d32a49a",
+     "north": "6b624cf1857ea1b209bc173740d2c1599f39bf9599eb73042d01569ff292475c",
+     "south": "8ff4f2b49fb78cd2ebe802957633f2b27111b3e76e0c38bd9a0b1a06b2631317"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_hair_loose"
+   },
+   "labels": {
+    "A": "Long and loose"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_hair_loose",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_hair_loose"
+  },
+  "Human_hair_topknot": {
+   "columns": {
+    "A": {
+     "east": "52fb5f789a71c956da85b3a8d5c650267092213850df4b893c0419c43626c8d7",
+     "north": "74b0fc5fe31aefd1f0b6ea71f74683e33654285cc5acd7d54329df00725a7695",
+     "south": "be9999159447ec73733f3bd128c6fa5807b87a4aacdffb4084159bacfd9527ac"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_hair_topknot"
+   },
+   "labels": {
+    "A": "Topknot"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_hair_topknot",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_hair_topknot"
+  },
+  "Human_hair_windswept": {
+   "columns": {
+    "A": {
+     "east": "1ee0425e3c6a3f5a76fb2e7ffa6ba4157cc672d22a854710f9cfa8ede9434e77",
+     "north": "3cd4c26a9fd89006dd642df7f188ed504361ab8ca9d07dbbd187de045834f0c6",
+     "south": "1bc0826e137f7cff94b94b861d8b17c57da2e54ccb7d3338c55c2ff23fa27734"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_hair_windswept"
+   },
+   "labels": {
+    "A": "Swept back by the wind"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_hair_windswept",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_hair_windswept"
+  },
+  "Human_makeup_clan": {
+   "columns": {
+    "A": {
+     "east": "cac599ef80d859ed890aae28992389ace9c0ca75b9ed9c263a21272703585a57",
+     "south": "704a55bbbb82214764c5abcf3b0e7b16c17f28eb017fbf696be011f4e1f4a6ae"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_makeup_clan"
+   },
+   "labels": {
+    "A": "Clan stripes"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_makeup_clan",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_makeup_clan"
+  },
+  "Human_makeup_kohl": {
+   "columns": {
+    "A": {
+     "east": "c3da608cbab59d78acf0f92834c273cdb53d68993b529f6a7646610df3654fa8",
+     "south": "bb113c898c49c8f29c52f2aeedac274a2415eee579cb4eeb119394646ecb57f1"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_makeup_kohl"
+   },
+   "labels": {
+    "A": "Sun kohl round the eyes"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_makeup_kohl",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_makeup_kohl"
+  },
+  "Human_man_drifter": {
+   "columns": {
+    "A": {
+     "east": "4c242345d3e9ca6914632c49587ca3de5aa60978af07c167bf0fe44aac734df7",
+     "north": "a80be02c5a39e51c57ba61458a5e2857bcc4cf049457cefdb16891df42a16bf6",
+     "south": "93422ed8cbb0229a049ab5eabb4df7fabd7f24b6c5eaa9e982d5ed6a6f031a55"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_man_drifter"
+   },
+   "labels": {
+    "A": "Man, about 35"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_man_drifter",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_man_drifter"
+  },
+  "Human_man_elder": {
+   "columns": {
+    "A": {
+     "east": "468f5832a0adcabdf54a399fc7643e9d8d5d2f9cd53538dedb20d9ea5a998062",
+     "north": "92514138acc99b78a00b87652077c428ce6752a35d3fc11857aef2d262f0b83b",
+     "south": "4855823d193d9fee9d8fcbefbfbc86c345b003f8ecdab7e0171c247f6a995507"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_man_elder"
+   },
+   "labels": {
+    "A": "Old man, about 70"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_man_elder",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_man_elder"
+  },
+  "Human_stache_drooping": {
+   "columns": {
+    "A": {
+     "east": "afd12a258af5b5a7f5f6a38f92254bcedbd35a9c5d610872e8ae8bf6f08021dd",
+     "south": "4281faa2a6e0b5f0790e10bd943cac5051aa13754bc676bd7f8d7619548f158a"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_stache_drooping"
+   },
+   "labels": {
+    "A": "Drooping moustache"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_stache_drooping",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_stache_drooping"
+  },
+  "Human_stache_trimmed": {
+   "columns": {
+    "A": {
+     "east": "1d4593b52b94e9b0c34803eeebdb0d00bb6ec8d031480d33eb798594b39a6df4",
+     "south": "03501ac86e58bb95db9cf47b852a111d515b14e388d6f50735416f324edfe066"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_stache_trimmed"
+   },
+   "labels": {
+    "A": "Trimmed moustache"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_stache_trimmed",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_stache_trimmed"
+  },
+  "Human_woman_matron": {
+   "columns": {
+    "A": {
+     "east": "a8aa5dff940cf0ba5a6cd860b5f424b0ecc70002afd37a97523a8c08f9a4dc37",
+     "north": "72e5ea86ac1ea0c51d2858040589c7ba880f873ea5a723d243d11184b02d1f39",
+     "south": "4466be10df17aad9e334e65796e555e2a7248369a628bb8b5c036ad41ec8638d"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_woman_matron"
+   },
+   "labels": {
+    "A": "Strong woman, about 55"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_woman_matron",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_woman_matron"
+  },
+  "Human_woman_young": {
+   "columns": {
+    "A": {
+     "east": "5ffe3cee4d74be25084bad7e235b80d0d26a3a03771c1debd2e64db01d32a49a",
+     "north": "6b624cf1857ea1b209bc173740d2c1599f39bf9599eb73042d01569ff292475c",
+     "south": "8ff4f2b49fb78cd2ebe802957633f2b27111b3e76e0c38bd9a0b1a06b2631317"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/Faces/Human_woman_young"
+   },
+   "labels": {
+    "A": "Woman, about 22"
+   },
+   "pools": [],
+   "res": "RimMandrake/Faces/Human_woman_young",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "human_woman_young"
+  }
+ },
+ "sheetId": "human_first_set_sheet_2026-12-23",
+ "snapshotId": "b0ba436c9405641f"
+}

@@ -48,7 +48,8 @@ wrecked and repaired is also coupled."):
                     "options": [{"label": "what it looks like", "look": "optional longer description",
                                  "noChange": true, "members": {"<row id>": "<letter>" | "redo", ...}}, ...]}]}
   - every option names a column for EVERY row of the question, so a set of states is picked whole, side by side;
-  - exactly one option per question is `noChange` and it names only the columns that are in the game now ("no change"
+  - a question about new art that the game shows no picture for has no `noChange` option; in every other question
+    exactly one option is `noChange` and it names only the columns that are in the game now ("no change"
     is an explicit answer, so a row he only wants to comment on still has one);
   - labels describe the look: a render id, a defName or a bare letter is refused;
   - every `stateSet` group of the sheet (art_sheet.py tags rows that are states of one thing) must be exactly one
@@ -73,6 +74,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[3]
 sys.path.insert(0, str(HERE))
 
 CAPABILITIES = {"db": {"rules": [{"path": "", "read": "admin", "write": "owner"}]}}
@@ -234,6 +236,10 @@ def build_rows(items: list, cfg: dict, decisions: dict, imgs: Images, banned=Non
             "lanes": lanes, "rec": decisions.get(it["id"]) if isinstance(decisions.get(it["id"]), dict) else None,
             "letters": sorted({c["L"] for ln in lanes for c in ln["cols"] if c["L"] in letters_ok}),
             "withheld": withheld,
+            # the pictures themselves, whole: a true-scale panel crops one that is wider than its window
+            "looks": [{"label": x["label"], "panel": imgs.panel(str(REPO / x["path"]))}
+                      for x in scale.get("refs") or [] if x.get("label") and x.get("img")],
+            "cropped": bool(scale.get("zoomCropped")),
         })
     return rows
 
@@ -303,8 +309,10 @@ def load_questions(spec: dict, items: list, rows: list) -> list[dict]:
                     raise Refused(f"question {qid}: the no-change option names {rid} {v}, which is not what the game shows")
                 face = next((f for f in c["faces"] if f["face"] == c["panelFace"]), c["faces"][0] if c["faces"] else {})
                 out.append({"row": rid, "lane": ln["key"], "state": "pick", "L": v, "caption": cap,
-                            "panel": c["panel"], "full": face.get("full"), "thumb": face.get("thumb"),
-                            "px": c["srcPx"], "ingame": c["winner"]})
+                            "panel": face.get("full") if by[rid].get("cropped") else c["panel"], "full": face.get("full"), "thumb": face.get("thumb"),
+                            "px": c["srcPx"], "ingame": c["winner"],
+                            # a new picture that nothing in the game shows: he has never seen its other sides
+                            "views": [f for f in c["faces"] if f is not face] if c["kind"] == "candidate" else []})
             if o.get("noChange") and any(m["state"] != "pick" for m in out):
                 raise Refused(f"question {qid}: the no-change option cannot ask for a redraw")
             sig = tuple((m["row"], m["state"], m["L"]) for m in out)
@@ -315,10 +323,12 @@ def load_questions(spec: dict, items: list, rows: list) -> list[dict]:
                          "noChange": bool(o.get("noChange")), "members": out})
         if len(opts) < 2:
             raise Refused(f"question {qid}: a question needs at least two options")
-        if sum(o["noChange"] for o in opts) != 1:
+        in_game = any(c["winner"] for ln in lanes.values() for c in ln["cols"])       # new art has no "no change" to offer
+        if in_game and sum(o["noChange"] for o in opts) != 1:
             raise Refused(f"question {qid}: exactly one option must be the explicit 'no change' (what the game shows now)")
         qs.append({"id": qid, "title": str(q["title"]), "deciding": str(q["deciding"]),
-                   "earlier": str(q.get("earlier") or ""), "rows": rids, "noteRow": rids[0], "options": opts})
+                   "earlier": str(q.get("earlier") or ""), "rows": rids, "noteRow": rids[0], "options": opts,
+                   "looks": [x for rid in rids for x in by[rid].get("looks") or []]})
     if not qs:
         raise Refused("the questions file has no questions")
     asked = [set(q["rows"]) for q in qs]
@@ -403,6 +413,9 @@ def main(argv=None) -> int:
         rows = [r for r in rows if r["id"] in keep]
         used = {v for q in questions for o in q["options"] for m in o["members"] for v in (m.get("panel"), m.get("full"),
                                                                                           m.get("thumb")) if v}
+        used |= {v for q in questions for x in q["looks"] for v in (x["panel"],)}
+        used |= {v for q in questions for o in q["options"] for m in o["members"] for f in m.get("views") or []
+                 for v in (f["thumb"], f["full"])}
         for k in [k for k, v in imgs.map.items() if v not in used]:   # ship only the pictures a question shows
             (out / imgs.map[k]).unlink(missing_ok=True)
             imgs.full.pop(imgs.map[k], None)
@@ -518,6 +531,8 @@ border-radius:7px;padding:8px;margin-top:10px}
 .mem img{display:block;width:100%;height:auto;border-radius:6px;background:var(--panel);image-rendering:auto}
 .mem .redo{display:flex;align-items:center;justify-content:center;aspect-ratio:2;border:2px dashed var(--line);border-radius:6px;color:var(--mute);padding:6px}
 .choose{width:100%;font-size:16px;min-height:48px}
+.views{display:flex;gap:8px;justify-content:center;margin:6px 0}.views a{flex:0 1 200px;min-width:0;text-decoration:none;color:var(--mute)}
+.looks{margin:8px 0}
 @media (max-width:600px){.set{grid-template-columns:1fr;gap:10px}.mem .redo{aspect-ratio:6}}   /* a phone: one big picture per state, in order, not three thumbnails */
 .intro{font-size:15px;margin:6px 0 12px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--card);border:1px solid var(--line);padding:8px;border-radius:6px}
@@ -692,10 +707,15 @@ function optOn(q, o) {
 }
 function qPick(q) { return q.options.find(o => optOn(q, o)) || null; }
 function qAnswered(q) { return !!(q && qPick(q)); }
-function memHTML(m) {
-  if (m.state === 'redraw') return `<div class="mem"><div class="redo">to be redrawn to match</div>${esc(m.caption)}</div>`;
+function memHTML(m, i, all) {
+  const one = all.length === 1;
+  if (m.state === 'redraw') return `<div class="mem"><div class="redo">to be redrawn${one ? '' : ' to match'}</div>${esc(m.caption)}</div>`;
   const img = m.panel || m.thumb;
-  return `<div class="mem"><a href="${esc(m.full || img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt="${esc(m.caption)}"></a>${esc(m.caption)}</div>`;
+  return `<div class="mem"><a href="${esc(m.full || img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt="${esc(m.caption)}"></a>${esc(m.caption)}${(m.views || []).length ? '<div class="views">' + m.views.map(f => `<a href="${esc(f.full)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(f.thumb)}" alt="${esc(VIEW[f.face] || f.face)}">${esc(VIEW[f.face] || f.face)}</a>`).join('') + '</div>' : ''}</div>`;
+}
+const VIEW = {south: 'front', east: 'side', north: 'back'};
+function looksHTML(q) {
+  return (q.looks || []).map(x => `<div class="mem looks"><a href="${esc(x.panel)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.panel)}" alt="${esc(x.label)}"></a>${esc(x.label)}</div>`).join('');
 }
 function qHTML(q, i) {
   const cur = qPick(q), rn = byId.get(q.noteRow), s = S[q.noteRow] || {};
@@ -708,7 +728,7 @@ ${o.look ? `<div class="look">${esc(o.look)}</div>` : ''}<div class="set" style=
   }).join('');
   return `<div class="q${cur ? ' answered' : ''}" id="q-${esc(q.id)}" data-q="${esc(q.id)}"><div class="qn">Question ${i + 1} of ${Q.length}${cur ? ' · <span class="ans">answered</span>' : ''}</div>
 <h2>${esc(q.title)}</h2><div class="deciding">${esc(q.deciding)}</div>
-${q.earlier ? `<div class="earlier">${esc(q.earlier)}</div>` : ''}${opts}
+${q.earlier ? `<div class="earlier">${esc(q.earlier)}</div>` : ''}${looksHTML(q)}${opts}
 <textarea data-act="note" data-row="${esc(q.noteRow)}" placeholder="Anything to add? (optional)"${readOnly ? ' disabled' : ''}>${esc(note)}</textarea>
 <div class="foot"><span></span><span class="state" id="st-${esc(docId(q.noteRow))}">${esc(s._msg || '')}</span></div></div>`;
 }

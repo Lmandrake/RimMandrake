@@ -1,0 +1,56 @@
+{
+ "hair_cropped": {
+  "south": 0.98,
+  "east": 0.981,
+  "north": 0.977
+ },
+ "hair_windswept": {
+  "south": 0.986,
+  "east": 0.982,
+  "north": 0.986
+ },
+ "hair_topknot": {
+  "south": 0.976,
+  "east": 0.98,
+  "north": 0.977
+ },
+ "hair_loose": {
+  "south": 0.992,
+  "east": 0.984,
+  "north": 0.992
+ },
+ "hair_braids": {
+  "south": 0.983,
+  "east": 0.983,
+  "north": 0.977
+ },
+ "hair_bob": {
+  "south": 0.985,
+  "east": 0.983,
+  "north": 0.985
+ },
+ "beard_full": {
+  "south": 0.981,
+  "east": 0.978
+ },
+ "beard_forked": {
+  "south": 0.969,
+  "east": 0.977
+ },
+ "stache_drooping": {
+  "south": 0.972,
+  "east": 0.975
+ },
+ "stache_trimmed": {
+  "south": 0.972,
+  "east": 0.974
+ },
+ "makeup_kohl": {
+  "south": 0.976,
+  "east": 0.977
+ },
+ "makeup_clan": {
+  "south": 0.973,
+  "east": 0.977
+ }
+}

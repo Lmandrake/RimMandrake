@@ -1,0 +1,396 @@
+{
+ "intro": "The first set of new painted people: four heads, six hair styles, two beards, two moustaches and two kinds of makeup. The game colours the skin, the hair and the makeup, so each part is shown in several colours. For each one, choose Keep or Redraw; the answer saves by itself. Tap a picture to see it large. Your answers decide how about 350 more pictures are painted; a part you skip waits.",
+ "questions": [
+  {
+   "id": "style",
+   "title": "Do these people belong beside your aliens?",
+   "rows": [
+    "HumanSet_Together"
+   ],
+   "deciding": "Your painted Mirialan stands first, in green. This sets the style for all the people still to be painted.",
+   "options": [
+    {
+     "label": "Yes, paint the rest like this",
+     "members": {
+      "HumanSet_Together": "A"
+     }
+    },
+    {
+     "label": "No, change the style",
+     "look": "Say in the box what to change.",
+     "members": {
+      "HumanSet_Together": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "man_drifter",
+   "title": "Man, about 35",
+   "deciding": "An ordinary man's face: square jaw, a nose once broken.",
+   "rows": [
+    "Human_man_drifter"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_man_drifter": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_man_drifter": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "man_elder",
+   "title": "Old man, about 70",
+   "deciding": "An old, thin face. Only people over about 55 would get it. Shown with a beard and swept-back hair.",
+   "rows": [
+    "Human_man_elder"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_man_elder": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_man_elder": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "woman_young",
+   "title": "Woman, about 22",
+   "deciding": "A young woman's face: round cheeks, full lips.",
+   "rows": [
+    "Human_woman_young"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_woman_young": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_woman_young": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "woman_matron",
+   "title": "Strong woman, about 55",
+   "deciding": "A heavy, strong face for a woman of middle age.",
+   "rows": [
+    "Human_woman_matron"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_woman_matron": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_woman_matron": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hair_cropped",
+   "title": "Short crop",
+   "deciding": "Everyday hair for workers and soldiers; it fits under any hat.",
+   "rows": [
+    "Human_hair_cropped"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_hair_cropped": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_hair_cropped": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hair_windswept",
+   "title": "Swept back by the wind",
+   "deciding": "Everyday hair for people who live outside.",
+   "rows": [
+    "Human_hair_windswept"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_hair_windswept": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_hair_windswept": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hair_topknot",
+   "title": "Topknot",
+   "deciding": "Long hair tied up, out of the way of work and helmets.",
+   "rows": [
+    "Human_hair_topknot"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_hair_topknot": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_hair_topknot": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hair_loose",
+   "title": "Long and loose",
+   "deciding": "Long hair for people who can afford the time for it.",
+   "rows": [
+    "Human_hair_loose"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_hair_loose": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_hair_loose": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hair_braids",
+   "title": "Braids round the head",
+   "deciding": "Long hair, braided and pinned up round the head.",
+   "rows": [
+    "Human_hair_braids"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_hair_braids": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_hair_braids": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hair_bob",
+   "title": "Bob with a fringe",
+   "deciding": "A neat town cut that covers the ears.",
+   "rows": [
+    "Human_hair_bob"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_hair_bob": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_hair_bob": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "beard_full",
+   "title": "Full beard",
+   "deciding": "A thick beard with a moustache. The mouth stays free, so that it can move.",
+   "rows": [
+    "Human_beard_full"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_beard_full": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_beard_full": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "beard_forked",
+   "title": "Forked beard with cords",
+   "deciding": "A chin beard tied into two points: a tribe or a trader.",
+   "rows": [
+    "Human_beard_forked"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_beard_forked": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_beard_forked": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stache_drooping",
+   "title": "Drooping moustache",
+   "deciding": "A heavy moustache with bare chin and cheeks.",
+   "rows": [
+    "Human_stache_drooping"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_stache_drooping": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_stache_drooping": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stache_trimmed",
+   "title": "Trimmed moustache",
+   "deciding": "A short, neat moustache.",
+   "rows": [
+    "Human_stache_trimmed"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_stache_trimmed": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_stache_trimmed": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "makeup_kohl",
+   "title": "Sun kohl round the eyes",
+   "deciding": "Soot smeared round the eyes against the glare. It has its own colour, not the skin's.",
+   "rows": [
+    "Human_makeup_kohl"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_makeup_kohl": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_makeup_kohl": "redo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "makeup_clan",
+   "title": "Clan stripes",
+   "deciding": "Finger stripes that say which clan you belong to. Each clan can have its own colour.",
+   "rows": [
+    "Human_makeup_clan"
+   ],
+   "options": [
+    {
+     "label": "Keep it",
+     "members": {
+      "Human_makeup_clan": "A"
+     }
+    },
+    {
+     "label": "Redraw it",
+     "look": "Say in the box what to change.",
+     "members": {
+      "Human_makeup_clan": "redo"
+     }
+    }
+   ]
+  }
+ ]
+}

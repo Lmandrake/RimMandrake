@@ -673,6 +673,9 @@ def prefill_for(row: dict, rulings: list[dict]) -> tuple[str, str, bool]:
         ren = next((c for c in row["cols"] if c["kind"] == "artpipe"), None)   # already filtered by render_match
         if ren:
             return ren["letter"], "inferred: newest render named for this texture — the game shows only a vanilla stand-in", True
+    new = next((c for c in row["cols"] if c["kind"] == CANDIDATE), None)
+    if new and not any(c.get("winner") and not c.get("standin") for c in row["cols"]):
+        return new["letter"], "the new picture made for this sheet — nothing of ours is in the game for it yet", True
     win = next((c for c in row["cols"] if c.get("winner")), None) or (row["cols"][0] if row["cols"] else None)
     return (win["letter"] if win else ""), "no resolvable keep of yours — prefilled to what the game shows now", True
 
@@ -3119,6 +3122,8 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
                             br["cols"].append(c)
             if (r.get("standin") or {}).get("res") == res["res"]:
                 br["cols"].append(standin_col(r["standin"]))
+            if res is (r.get("art") or {}).get("resources", [None])[0]:
+                br["cols"] += [candidate_col(cd) for cd in r.get("candidates") or []]
             if br.get("donorPurged"):
                 donor_purged.add(r["key"])
             cols = _take_unseen(br["cols"], seen)
@@ -3333,7 +3338,7 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
                 c["oursRender"] = True
                 c["label"] = "our deployed art" + (" (render %s)" % FAM_RE.sub("", jobs[0]) if jobs else "") + " — " + \
                     c.get("label", "").split("— ", 1)[-1]
-            c["purgeable"] = c["kind"] not in ("live", "kept") and not (c["kind"] == "donor" and c.get("winner"))   # the game's own art
+            c["purgeable"] = purgeable_col(c)
             if c.get("random_variant") and c.get("winner"):
                 # one picture of a random folder the game draws: he keeps it or ✕s it (enact retires a ✕'d one
                 # from the folder); a picture this sheet never showed him says so
@@ -3995,11 +4000,29 @@ def standin_col(sd: dict) -> dict:
             "label": "IN GAME — " + sd.get("label", sd["res"]), "detail": sd.get("source", "")}
 
 
+CANDIDATE = "candidate"
+
+
+def candidate_col(cd: dict) -> dict:
+    """A pickable column for a picture made for this sheet that no ledger holds (a tinted composite of layered parts, say):
+    a texture manifest's `candidates` entry {label, source, faces: {facing: png}}. Its bytes go to the art store."""
+    col = standin_col({"res": "", "source": cd.get("source", ""), "faces": cd["faces"]})
+    return {**col, "kind": CANDIDATE, "winner": False, "ours": True, "standin": False, "label": cd["label"]}
+
+
+def purgeable_col(c: dict) -> bool:
+    """Whether a column gets the button that deletes its pictures from the store: never the game's own art, never a
+    candidate (a derived picture: the parts it was made from are what he would redraw)."""
+    return c["kind"] not in ("live", "kept", CANDIDATE) and not (c["kind"] == "donor" and c.get("winner"))
+
+
 def textures_census(name: str, manifest: Path, label: str | None = None) -> tuple[Path, str]:
     """A census from a TEXTURE manifest: art C# draws with no def naming it (a mod's cords, decals, overlays).
     Manifest {"rows": [{key, label, part, look, variant, section, resources: [texPath], former: [old texPath],
-    size: {drawSize, footprint, source}, render_match?, standin?, reference_textures?, reopen?}], "lead_html"?, "ground_terrain"?}.
+    size: {drawSize, footprint, source}, render_match?, standin?, candidates?, reference_textures?, reopen?}], "lead_html"?, "ground_terrain"?}.
     reopen: true = show the row although he already ruled every option (a staged redraw beside his KEPT art).
+    description: one plain sentence for the row; slot: {label, desc} names its picture (else BUILDING).
+    candidates: [{label, source, faces: {facing: png}}] = pictures he can pick that no ledger holds (candidate_col).
     reference_textures: read-only pictures beside the row (repo-relative PNG, or {path, size} at their own true size). standin =
     {res, label, source, faces: {facing: png}} — the picture the game draws today when the row's texture is an
     engine/vanilla one no ledger holds (Core's resources.assets): shown as that resource's IN GAME column. ground_terrain is the
@@ -4022,14 +4045,16 @@ def textures_census(name: str, manifest: Path, label: str | None = None) -> tupl
                      "twins": [{"defName": k, "relation": "same_part_other_look"}
                                for k in by_part[(mr.get("section"), mr.get("part"))] if k != mr["key"]],
                      "artpipe_state_jobs": sorted(mr.get("jobs") or []), "render_match": mr.get("render_match"),
-                     "standin": mr.get("standin"),
+                     "standin": mr.get("standin"), "candidates": mr.get("candidates") or [],
+                     # slot: {label, desc} = what this picture is, in his words (else the page says "BUILDING")
+                     "graphic_labels": {mr["resources"][0]: mr["slot"]} if mr.get("slot") else {},
                      # reopen: a row whose installed art he already ruled (KEPT) is shown again on purpose, because the
                      # sheet asks him about a staged redraw (its reference_textures) that no ledger column holds
                      "reopen": bool(mr.get("reopen")),
                      "reference_textures": mr.get("reference_textures") or [],
                      "runtimeSize": sz,
                      "runtimeDesc": {"def": mr["key"], "label": mr["label"],
-                                     "description": f"{mr.get('part')} · look {mr.get('look')} · texture "
+                                     "description": mr.get("description") or f"{mr.get('part')} · look {mr.get('look')} · texture "
                                                     + ", ".join(mr["resources"]) + f" · drawn at {sz['drawSize'][0]:g}×{sz['drawSize'][1]:g} cells",
                                      "source": "texture manifest " + Path(manifest).name},
                      "canon": {"entry": None, "match": None, "images": [], "has_must_show": False, "ruled": False,

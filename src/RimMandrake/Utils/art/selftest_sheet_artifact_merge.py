@@ -296,6 +296,29 @@ console.log(JSON.stringify([laneState(mk('D', 'D'), ln).state, laneState(mk('E',
                                                     {"label": "Stone weir", "members": {ITEMS[0]["id"]: "redo"}}]}]}, ITEMS, qrows)
         check(all(m["caption"] == "" for o in one[0]["options"] for m in o["members"]),
               "a single-object question shows no lane jargon under its pictures (the option label names it)")
+        # new art that the game shows no picture for: "no change" would mean nothing, and he must see every side of it
+        face = lambda f: {"face": f, "thumb": f"img/{f}.png", "full": f"img/{f}_full.png"}      # noqa: E731
+        new = {"id": "Human_bob", "looks": [{"label": "in five colours", "panel": "img/c.webp"}], "lanes": [
+            {"key": "T/bob", "pickable": True, "primary": True, "cols": [
+                {"L": "A", "kind": "candidate", "winner": False, "noSelect": False, "purgedLive": False, "panel": "img/p.webp",
+                 "panelFace": "south", "srcPx": [512, 512], "faces": [face("east"), face("north"), face("south")]}]}]}
+        nq = lambda *opts: {"questions": [{"id": "bob", "title": "Bob", "deciding": "One hair style.", "rows": ["Human_bob"],     # noqa: E731
+                                           "options": list(opts)}]}
+        keep, redo = {"label": "Keep it", "members": {"Human_bob": "A"}}, {"label": "Redraw it", "members": {"Human_bob": "redo"}}
+        try:
+            got = SA.load_questions(nq(keep, redo), [], [new])[0]
+            check([f["face"] for f in got["options"][0]["members"][0]["views"]] == ["east", "north"] and got["looks"] == new["looks"],
+                  "a new-art question needs no no-change option and carries its other sides and labelled panels")
+        except SA.Refused as e:
+            check(False, f"a new-art question needs no no-change option: {e}")
+        try:
+            whole = SA.load_questions(nq(keep, redo), [], [dict(new, cropped=True)])[0]["options"][0]["members"][0]["panel"]
+            check(got["options"][0]["members"][0]["panel"] == "img/p.webp" and whole == "img/south_full.png",
+                  "a panel that crops its picture gives way to the whole picture")
+            SA.load_questions(nq(dict(keep, noChange=True), redo), [], [new])
+            check(False, "a no-change option for art the game does not show is refused")
+        except SA.Refused as e:
+            check("not what the game shows" in str(e), "a no-change option for art the game does not show is refused")
     print(f"{'FAILED' if FAILS else 'ALL PASS'} ({len(FAILS)} failing)")
     return 1 if FAILS else 0
 
