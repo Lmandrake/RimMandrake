@@ -66,7 +66,7 @@
     <yieldFactor>1.0</yieldFactor>
     <lootTierShift>1</lootTierShift>
     <labelPrefix>crystal-jacketed</labelPrefix>
-    <jacket>RM_BrineJacket</jacket>
+    <jacket MayRequireAnyOf="mandrake.rm.terminalbiomes,mandrake.rm.biomes">RM_BrineJacket</jacket>
     <extraLoot>RM_SalvageLoot_GreyShards</extraLoot>
   </RimMandrake.Wreckage.RM_WreckWeatheringDef>
 
@@ -127,7 +127,7 @@
     <yieldFactor>0.9</yieldFactor>
     <lootTierShift>0</lootTierShift>
     <labelPrefix>ice-locked</labelPrefix>
-    <jacket>RM_BlueIceMineable</jacket>
+    <jacket MayRequireAnyOf="mandrake.rm.bluedesert,mandrake.rm.biomes">RM_BlueIceMineable</jacket>
   </RimMandrake.Wreckage.RM_WreckWeatheringDef>
 
   <!-- The Contagion (Eroded; design §4 "Eroded: x0.2, Scrap only, no rare roll"). -2 lands every

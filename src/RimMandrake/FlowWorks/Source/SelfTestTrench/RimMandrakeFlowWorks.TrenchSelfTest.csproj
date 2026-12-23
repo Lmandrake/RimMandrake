@@ -5,7 +5,7 @@
     §4 table, enfilade, lip shooter, pit cover, natural water, stacking and the HitReportFor fold). Its own project so it
     does not touch the shared SelfTest project; the mod build (RimMandrake_FlowWorks.csproj, EnableDefaultCompileItems
     false) does not compile this folder. The ..\ sources are the production files, compiled in directly.
-    Run: python3 src/RimMandrake/Utils/selftest_flowworks_trench_cover.py
+    Run: python3 src/RimMandrake/FlowWorks/selftest_flowworks_trench_cover.py
   -->
 
   <PropertyGroup>

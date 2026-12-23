@@ -210,7 +210,7 @@ namespace RimMandrake.TerminalBiomes
         }
 
 
-        public bool SurgeActive => field != null && field.Surge;
+        public bool SurgeActive => this.field != null && this.field.Surge;
 
         public static IntVec3 Offset(RM_FlowDir dir)
         {
@@ -257,7 +257,7 @@ namespace RimMandrake.TerminalBiomes
                     continue; // a weir holds its cell against the grab too
                 }
                 // "two cells toward the bed", or one if two is blocked
-                if (RM_ChannelKernel.GrabTarget(field, pos.x, pos.z, (x, z) => new IntVec3(x, 0, z).Standable(map), out int tx, out int tz))
+                if (RM_ChannelKernel.GrabTarget(this.field, pos.x, pos.z, (x, z) => new IntVec3(x, 0, z).Standable(map), out int tx, out int tz))
                 {
                     IntVec3 target = new IntVec3(tx, 0, tz);
                     Move(p, target);

@@ -113,7 +113,7 @@
       <li Class="RimMandrake.EnvironmentalHazards.RM_GeoStonesExtension">
         <setting>geoHullbedEnabled</setting>
         <stones>
-          <li>RM_CathedralDeckPlate</li>
+          <li MayRequireAnyOf="mandrake.rm.rustcathedral,mandrake.rm.biomes">RM_CathedralDeckPlate</li>
           <li>Sandstone</li>
         </stones>
       </li>

@@ -19,7 +19,7 @@
             <fixedParams>
               <filter>
                 <thingDefs>
-                  <li>RM_SaltWhite</li>
+                  <li MayRequireAnyOf="mandrake.rm.terminalbiomes,mandrake.rm.biomes">RM_SaltWhite</li>
                 </thingDefs>
               </filter>
               <countRange>3~8</countRange>
@@ -32,9 +32,9 @@
             <fixedParams>
               <filter>
                 <thingDefs>
-                  <li>RM_SaltPink</li>
-                  <li>RM_SaltViolet</li>
-                  <li>RM_SaltAmber</li>
+                  <li MayRequireAnyOf="mandrake.rm.terminalbiomes,mandrake.rm.biomes">RM_SaltPink</li>
+                  <li MayRequireAnyOf="mandrake.rm.terminalbiomes,mandrake.rm.biomes">RM_SaltViolet</li>
+                  <li MayRequireAnyOf="mandrake.rm.terminalbiomes,mandrake.rm.biomes">RM_SaltAmber</li>
                 </thingDefs>
               </filter>
               <countRange>1~4</countRange>

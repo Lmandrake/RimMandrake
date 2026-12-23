@@ -21,8 +21,8 @@ namespace RimMandrake.EnvironmentalHazards
     // WIRED 2026-09-26: the grid this hook was built to write into is the
     // Explosive Growth engine's (EXPLOSIVE_PLANT_GROWTH_1). Since
     // EXPLOSIVE_GROWTH_MERGE_COMES_HOME both are composed members of Baroque
-    // Biomes, so the write is a DIRECT call to ExplosiveGrowthAPI.Suppress
-    // (the former reflection bridge is gone).
+    // Biomes. The write goes through RM_GrowthSoft, because a single biome
+    // also runs this kit with no growth engine beside it.
     //
     // greentide_kit_spec.md M10: "a decay of a few days" — INVENTED 3.
     [StaticConstructorOnStartup]
@@ -87,8 +87,8 @@ namespace RimMandrake.EnvironmentalHazards
         // raw all hold the green back the same way.
         private static void WriteSuppression(IntVec3 cell, Map map, Pawn ingester)
         {
-            if (map == null || !RimMandrake.ExplosiveGrowth.ExplosiveGrowthSettings.On) return;
-            RimMandrake.ExplosiveGrowth.ExplosiveGrowthAPI.Suppress(map, cell, SuppressionRadius, GrazingSuppressionTicks);
+            if (map == null || !RM_GrowthSoft.On) return;
+            RM_GrowthSoft.Suppress(map, cell, SuppressionRadius, GrazingSuppressionTicks);
         }
     }
 }

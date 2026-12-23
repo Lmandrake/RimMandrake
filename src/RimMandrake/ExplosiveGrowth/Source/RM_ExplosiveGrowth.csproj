@@ -90,10 +90,14 @@
     <!-- EXPLOSIVE_GROWTH_MERGE_COMES_HOME: this engine is a composed member of Baroque Biomes (mandrake.rm.biomes),
          whose settings shell DLL sits in the composed mod's root Assemblies/ and so loads before every member.
          ExplosiveGrowthSettings.On reads the shell's "ExplosiveGrowth" roster toggle directly. Build BiomesShell FIRST. -->
-    <Reference Include="RimMandrake.Biomes">
+    <Reference Include="RimMandrake.Biomes" Condition="Exists('..\..\BiomesShell\Assemblies\RimMandrake.Biomes.dll')">
       <HintPath>..\..\BiomesShell\Assemblies\RimMandrake.Biomes.dll</HintPath>
       <Private>false</Private>
     </Reference>
+  </ItemGroup>
+  <!-- No shell beside this engine: compile the stand-in for its settings type. -->
+  <ItemGroup Condition="!Exists('..\..\BiomesShell\Assemblies\RimMandrake.Biomes.dll')">
+    <Compile Include="..\..\_Shared\BiomesShellStub\RM_BiomesSettingsStub.cs" Link="Shared\RM_BiomesSettingsStub.cs" />
   </ItemGroup>
 
 </Project>

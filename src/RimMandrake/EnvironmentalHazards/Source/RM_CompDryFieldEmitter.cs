@@ -133,7 +133,8 @@ namespace RimMandrake.EnvironmentalHazards
         // EXPLOSIVE_PLANT_GROWTH_1 engine's suppression grid over a doorway
         // arc." WIRED 2026-09-26: that grid is the Explosive Growth engine's;
         // since EXPLOSIVE_GROWTH_MERGE_COMES_HOME both ship composed in Baroque
-        // Biomes and the write is a DIRECT ExplosiveGrowthAPI.Suppress call
+        // Biomes, and the write goes through RM_GrowthSoft, because a single biome
+        // also runs this kit with no growth engine beside it
         // (skipped while the engine or its suppression is switched off). Same arc as RepelAnimals (the spec ties
         // both to one doorway arc), each cell suppressed for suppressHoldTicks
         // and re-granted every active rare tick — so when the blower stops,
@@ -141,8 +142,8 @@ namespace RimMandrake.EnvironmentalHazards
         private void SuppressPlantGrowth()
         {
             Map map = parent.Map;
-            if (map == null || !RimMandrake.ExplosiveGrowth.ExplosiveGrowthSettings.On
-                || !RimMandrake.ExplosiveGrowth.ExplosiveGrowthSettings.suppressionEnabled)
+            if (map == null || !RM_GrowthSoft.On
+                || !RM_GrowthSoft.SuppressionEnabled)
             {
                 return;
             }
@@ -160,7 +161,7 @@ namespace RimMandrake.EnvironmentalHazards
                 {
                     continue;
                 }
-                RimMandrake.ExplosiveGrowth.ExplosiveGrowthAPI.Suppress(map, cell, 0, Props.suppressHoldTicks);
+                RM_GrowthSoft.Suppress(map, cell, 0, Props.suppressHoldTicks);
             }
         }
 

@@ -49,6 +49,7 @@
     <Compile Include="..\..\_Shared\LightLedger\LightLedger.cs" Link="Shared\LightLedger.cs" />
     <Compile Include="..\..\_Shared\LightLedger\LightLedgerKernel.cs" Link="Shared\LightLedgerKernel.cs" />
     <Compile Include="HazardTargeting.cs" />
+    <Compile Include="RM_GrowthSoft.cs" />
     <Compile Include="RM_RoutePermissionKernel.cs" />
     <Compile Include="RM_ExpeditionRoute.cs" />
     <Compile Include="RM_RouteCellFilters.cs" />
@@ -236,6 +237,11 @@
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 
+  <!-- A HanSolo run reads FlowWorks from its own run folder and passes the path. -->
+  <PropertyGroup Condition="'$(FlowWorksDll)' == ''">
+    <FlowWorksDll>$(MSBuildThisFileDirectory)..\..\FlowWorks\Assemblies\RimMandrakeFlowWorks.dll</FlowWorksDll>
+  </PropertyGroup>
+
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
@@ -282,14 +288,7 @@
          to ever fire at all, so this only makes an existing dependency
          honest rather than adding a new one. -->
     <Reference Include="RimMandrakeFlowWorks">
-      <HintPath>..\..\FlowWorks\Assemblies\RimMandrakeFlowWorks.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <!-- EXPLOSIVE_GROWTH_MERGE_COMES_HOME: grazing (M10) and the dry-air blower (M2) write the soak engine's
-         suppression grid by a DIRECT ExplosiveGrowthAPI.Suppress call; both are composed members of Baroque Biomes,
-         the engine listed before this kit in Biomes.compose.json. Build ExplosiveGrowth FIRST. -->
-    <Reference Include="RimMandrake.ExplosiveGrowth">
-      <HintPath>..\..\ExplosiveGrowth\Assemblies\RimMandrake.ExplosiveGrowth.dll</HintPath>
+      <HintPath>$(FlowWorksDll)</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
