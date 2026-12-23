@@ -723,7 +723,7 @@ def t_entry_provider_restriction_blocks_other_pools_without_stalling():
     # sources must not file onto another provider's expiring pool or ring Operations for it.
     with tempfile.TemporaryDirectory() as tmp:
         root=setup(tmp)
-        cfg=dict(enabled=True, max_queued=2, stalled_s=1200, entries=[
+        cfg=dict(config(), entries=[
             dict(key='codex-only', task='Read one codex-only source.', sources=['design/*.md'], providers=['codex'], max_queued=1)])
         snap=snapshot()
         snap['accounts']['agy']=dict(snap['accounts']['steven'], provider='Gemini', left=80, line=20)
