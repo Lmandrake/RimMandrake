@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang=en data-gen="@@GEN@@"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=robots content="noindex,nofollow"><title>RimMandrake: mod roadmap</title><style>
+:root{--bg:#171310;--row:#1c1713;--alt:#211b16;--head:#2b231c;--ink:#efe7d9;--dim:#b5a993;--line:#342b23;
+--done:#7bc96f;--walk:#ffd257;--building:#ff9f43;--review:#c79bf2;--paused:#c98a7d;--next:#5fb3d9;--later:#8f8470;--bad:#ff7a6b}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.35 Inter,Segoe UI,Helvetica,Arial,sans-serif;margin:0;height:100dvh;
+display:flex;flex-direction:column}
+header{padding:12px 16px 8px;flex:none}
+.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}h1{font-size:21px;margin:0}
+.stamp{color:var(--dim);font-size:13px}.stamp.old,.warn{color:var(--bad)}.warn{margin:4px 0 0;font-size:13px}
+nav{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:thin}
+nav button{flex:1 0 auto;min-width:86px;background:var(--alt);color:var(--ink);border:0;border-top:3px solid var(--c,#d9c9ac);
+border-radius:4px;padding:6px 12px;font:inherit;font-size:13px;text-align:left;cursor:pointer;white-space:nowrap}
+nav button b{display:block;font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums}
+nav button:hover{background:#2e261f}nav button[aria-pressed=true]{background:#43372b;outline:1px solid var(--c,#d9c9ac);outline-offset:-1px}
+nav [data-c=done]{--c:var(--done)}nav [data-c=walk]{--c:var(--walk)}nav [data-c=building]{--c:var(--building)}
+nav [data-c=review]{--c:var(--review)}nav [data-c=paused]{--c:var(--paused)}nav [data-c=next]{--c:var(--next)}
+nav [data-c=later]{--c:var(--later)}
+.find{display:flex;gap:12px;align-items:center;margin-top:8px}
+.find input{background:#0f0c0a;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:6px 10px;font:inherit;width:240px;max-width:55vw}
+#count{color:var(--dim);font-size:13px}
+#box{flex:1 1 auto;overflow:auto;border-top:1px solid var(--line);min-height:200px;overscroll-behavior:contain}
+table.main{border-collapse:separate;border-spacing:0;width:100%}
+.main>thead{position:sticky;top:0;z-index:3}
+.main th,.main>*>tr>td{padding:3px 6px;text-align:left;vertical-align:middle;white-space:nowrap}
+.main>thead th,.main>thead td{background:var(--head)}
+.main>thead tr:first-child th{padding:3px 6px 0;font-size:11.5px;font-weight:600;color:var(--dim);height:18px}
+th.g{border-left:1px solid #4a3e32}
+.main thead [data-k]{padding:0}.main th button{all:unset;box-sizing:border-box;display:block;width:100%;padding:3px 6px 5px;cursor:pointer;
+font-size:12.5px;font-weight:600;line-height:1.2;white-space:normal;min-width:max-content}
+.main th button:hover{color:#fff;background:#3a3027}.main th button:focus-visible{outline:2px solid var(--walk);outline-offset:-2px}
+.main th.sorted button{color:var(--walk)}th.sorted button:after{content:" ▼";font-size:9px}th.sorted.up button:after{content:" ▲"}
+.sum td{border-top:1px solid #4a3e32;border-bottom:2px solid #5d4e3f;font-weight:600;color:#f3dfb8;height:30px}
+.main thead .sum td{padding:4px 6px}
+.main td.n,.main th[data-n=n]{text-align:right;font-variant-numeric:tabular-nums}
+.main th.stage,.main th.needs,.main th.now,.main th.last,.main td.last{text-align:left}.main td.now{font-variant-numeric:tabular-nums}
+tbody.r>tr>td{border-bottom:1px solid var(--line);background:var(--row)}
+tbody.r>tr:not(.d){cursor:pointer}tbody.r>tr:not(.d):hover>td{background:#2c241d}tbody.r>tr.on>td{background:#332a21}
+.main .mod{position:sticky;left:0;z-index:1;border-right:1px solid #4a3e32}
+.main td.mod{width:266px;min-width:266px;max-width:266px}.main .mod:first-child{padding-left:16px}.main thead #heads th.mod{padding:0}.main th.mod button{padding-left:16px}
+.main thead .mod{z-index:4}
+.name{font-weight:650;font-size:14px}.mod small{display:block;overflow:hidden;text-overflow:ellipsis;color:var(--dim);font-size:12px;line-height:1.25}
+.with{color:var(--dim);font-size:12px;font-weight:400}
+.st{color:var(--c);font-weight:600}.st:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:6px}
+.done{--c:var(--done)}.walk{--c:var(--walk)}.building{--c:var(--building)}.review{--c:var(--review)}.paused{--c:var(--paused)}
+.next{--c:var(--next)}.later{--c:var(--later)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--done);margin-right:6px}
+.need{background:var(--walk);color:#1b1408;font-weight:700;border-radius:3px;padding:1px 7px}.soon{color:var(--dim)}
+.z{color:#7d7261}.q{color:var(--walk);font-weight:700;cursor:help}.hot{color:var(--bad);font-weight:700}
+.bar{display:inline-flex;width:62px;height:10px;border-radius:2px;overflow:hidden;background:#3a3129;margin-right:8px;vertical-align:-1px}
+.bar i{display:block;height:100%}
+i.checked{background:var(--done)}i.claimed{background:repeating-linear-gradient(135deg,#7bc96f 0 2px,#2c3a27 2px 5px)}
+i.failing{background:var(--bad)}i.untested{background:#5a4e42}i.aside{background:#3a3129}
+.xy{display:inline-block;min-width:82px;text-align:right}.xy b{font-weight:500;color:#a9c99f}s{text-decoration:none;color:var(--dim)}
+.spark{display:inline-flex;align-items:flex-end;gap:1px;height:16px;margin-right:8px;vertical-align:-3px}.spark i{width:4px;background:#c98536}
+.vd{color:var(--dim)}.vd.accepted,.vd.passed{color:var(--done)}.vd.fix{color:var(--building)}
+tr.d>td{padding:0!important;background:#120f0c!important;white-space:normal}
+.dt{position:sticky;left:0;width:var(--w,100vw);max-width:1500px;padding:10px 18px 18px;font-size:13.5px}
+.dt h3{margin:0;font-size:17px}.dt h4{margin:14px 0 4px;font-size:13.5px;color:#f3dfb8}.dt h5{margin:8px 0 2px;font-size:13px;font-weight:600}
+.dt h5 i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-2px}.dt h5 span{color:var(--dim);font-weight:400}
+.dt p{margin:2px 0}.dt ol{margin:0;padding-left:34px;columns:300px;column-gap:44px}.dt li{break-inside:avoid;padding:1px 0}
+.m{color:var(--dim)}.in{border-collapse:collapse}.main .in th,.main .in td{padding:2px 16px 2px 0;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.in th{color:var(--dim);font-weight:600;font-size:12.5px}.main .in .n{text-align:right}
+.none{padding:24px 18px;color:var(--dim)}
+footer{padding:10px 16px 24px;color:var(--dim);font-size:13px;max-width:1100px}footer p{margin:5px 0}
+.key i{display:inline-block;width:20px;height:10px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}.key i:first-child{margin-left:0}
+[hidden]{display:none!important}
+@media(max-width:700px){header{padding:8px 10px 6px}h1{font-size:18px}.mod small{display:none}.main td.mod{width:126px;min-width:126px;max-width:126px;white-space:normal}.main .mod:first-child,.main th.mod button{padding-left:10px}
+.main .mod{font-size:13px}.name{font-size:13px}nav button{min-width:72px;padding:4px 9px;font-size:12px}nav button b{font-size:18px}
+.main th,.main>*>tr>td{padding:6px 8px}.main .in th,.main .in td{padding-right:10px}.dt{padding:10px 12px 16px;overflow-x:auto}}
+</style></head><body><header><div class=top><h1>RimMandrake mod roadmap</h1>
+<span class=stamp id=stamp>Updated @@STAMP@@ Pacific</span></div>@@WARN@@
+<nav aria-label="Show">@@NAV@@</nav>
+<div class=find><input id=q type=search placeholder="Find a mod" aria-label="Find a mod"><span id=count></span></div></header>
+<div id=box tabindex=0><table class=main><thead><tr>@@G@@</tr><tr id=heads>@@H@@</tr><tr class=sum id=sum>@@T@@</tr></thead>
+<tbody class=r id=rows>
+@@ROWS@@
+</tbody></table>
+<footer><p class=key><i class=checked></i>passing, seen by a reviewer<i class=claimed></i>works, on the builder's word only<i class=failing></i>failing<i class=untested></i>untested</p>
+<p><b>Faults per review:</b> the faults a finished review wrote up as its own, averaged over all finished reviews of the mod. Its small bars are the reviews in order, oldest first. A fault that a later review only checks again is not counted twice.</p>
+<p>A bar is one thing the mod must do in the game. "12+3/16" means a reviewer saw 12 of 16 pass and the builder says 3 more work.</p>
+<p>0 is a count of zero. A dash means none yet. A blank cell does not apply to that mod. "?" means the record could not be read; hold the pointer on it, or open the row, for the cause. "≥" means at least: a part of the record is missing. All of these but 0 sort last.</p>
+<p>Tokens are weighted by the price of each kind of token, so one figure compares all models. The top row adds up the mods on show.</p>@@FOOT@@</footer></div>
+@@DET@@
+<script>
+(function(){"use strict";
+var $=function(i){return document.getElementById(i)},box=$("box"),body=$("rows"),rows=[].slice.call(body.children),
+heads=[].slice.call($("heads").children),chips=[].slice.call(document.querySelectorAll("nav button")),col={},open=null;
+heads.forEach(function(h,i){col[h.dataset.k]=i});
+var S={sort:"plan",dir:"up",show:"active",q:"",open:""};
+function read(){var p=new URLSearchParams(location.hash.slice(1));
+S.sort=col[p.get("sort")]!==undefined?p.get("sort"):"plan";S.dir=p.get("dir")==="down"?"down":"up";
+S.show=chips.some(function(c){return c.dataset.c===p.get("show")})?p.get("show"):"active";S.q=p.get("q")||"";S.open=p.get("open")||""}
+function write(){var p=new URLSearchParams();if(S.sort!=="plan"||S.dir!=="up"){p.set("sort",S.sort);p.set("dir",S.dir)}
+if(S.show!=="active")p.set("show",S.show);if(S.q)p.set("q",S.q);if(S.open)p.set("open",S.open);
+history.replaceState(null,"",p.toString()?"#"+p:location.pathname+location.search)}
+function val(r,k,num){var v=r.cells[col[k]].dataset.v;return v===undefined?null:num?+v:v}
+function cmp(num){return function(a,b){var x=val(a,S.sort,num),y=val(b,S.sort,num),c;
+if(x===null||y===null)c=x===y?0:x===null?1:-1;
+else{c=num?x-y:x.localeCompare(y,"en",{numeric:true,sensitivity:"base"});if(S.dir==="down")c=-c}
+return c||val(a,"plan",true)-val(b,"plan",true)}}
+function hit(r){var s=S.show,d=r.dataset;
+if(!(s==="all"||(s==="active"?d.s!=="later":s==="needs"?"need"in d:s==="running"?"run"in d:d.s===s)))return false;
+return !S.q||r.cells[0].textContent.toLowerCase().indexOf(S.q.toLowerCase())>=0||r.cells[col.kind].textContent.toLowerCase()===S.q.toLowerCase()}
+function M(n){return n>=5e4||!n?(n/1e6).toFixed(1)+"M":(n/1e6).toFixed(2)+"M"}
+function total(on){var t={},f={},n={};
+["failing","untested","reviews","latest","open","walks","sessions","hours","tokens"].forEach(function(k){t[k]=0;n[k]=0;
+on.forEach(function(r){var v=val(r,k,true),c=r.cells[col[k]];if(v!==null){t[k]+=v;n[k]++;if("f"in c.dataset)f[k]=1}else if(c.textContent==="?")f[k]=1})});
+function sum(k,i){return on.reduce(function(a,r){var x=r.cells[col[k]].dataset.t;return a+(x?+x.split(",")[i]:0)},0)}
+var b=[0,1,2].map(function(i){return sum("bars",i)}),all=sum("mean",0),rev=sum("mean",1),
+last=Math.max.apply(null,on.map(function(r){return val(r,"last",true)||0}).concat(0)),
+acc=on.filter(function(r){return /accepted|passed/.test(r.cells[col.verdict].textContent)}).length,o={
+mod:on.length+(on.length===1?" mod":" mods"),
+now:on.filter(function(r){return"run"in r.dataset}).length+" running",
+needs:on.filter(function(r){return val(r,"needs",true)>=3}).length+" walks",
+bars:b[2]?"<span class=bar><i class=checked style='width:"+100*b[0]/b[2]+"%'></i><i class=claimed style='width:"+100*b[1]/b[2]+
+"%'></i></span><span class=xy>"+b[0]+(b[1]?"<b>+"+b[1]+"</b>":"")+"<s>/"+b[2]+"</s></span>":"",
+mean:rev?(all/rev).toFixed(1):"",verdict:acc?acc+" passed":"",
+last:last?on.filter(function(r){return val(r,"last",true)===last})[0].cells[col.last].textContent:""};
+for(var k in t)o[k]=n[k]?(f[k]?"≥":"")+(k==="tokens"?M(t[k]):k==="hours"?t[k].toFixed(1):t[k]):"";
+[].forEach.call($("sum").children,function(c){c.innerHTML=o[c.dataset.k]||""})}
+function draw(){var h=heads[col[S.sort]],on;
+rows.sort(cmp(h.dataset.n==="n"));if(open){open.remove();open=null}
+rows.forEach(function(r){r.hidden=!hit(r);r.classList.remove("on");body.appendChild(r)});
+on=rows.filter(function(r){return!r.hidden});total(on);
+heads.forEach(function(x){var s=x===h;x.classList.toggle("sorted",s);x.classList.toggle("up",s&&S.dir==="up");
+s?x.setAttribute("aria-sort",S.dir==="up"?"ascending":"descending"):x.removeAttribute("aria-sort")});
+chips.forEach(function(c){c.setAttribute("aria-pressed",c.dataset.c===S.show)});
+$("count").textContent=on.length+" of "+rows.length+" shown";
+if($("q").value!==S.q)$("q").value=S.q;
+if(S.open!==""){var r=on.filter(function(r){return r.dataset.i===S.open})[0];if(r)expand(r)}
+write()}
+function expand(r){var t=document.createElement("tr"),d=document.createElement("td");t.className="d";d.colSpan=heads.length;
+d.appendChild($("d"+r.dataset.i).content.cloneNode(true));t.appendChild(d);r.after(t);r.classList.add("on");open=t}
+function width(){box.style.setProperty("--w",box.clientWidth+"px")}
+heads.forEach(function(h){h.addEventListener("click",function(){var k=h.dataset.k;
+if(S.sort===k)S.dir=S.dir==="up"?"down":"up";else{S.sort=k;S.dir=h.dataset.n==="n"&&k!=="plan"?"down":"up"}draw()})});
+chips.forEach(function(c){c.addEventListener("click",function(){S.show=c.dataset.c;box.scrollTop=0;draw()})});
+$("q").addEventListener("input",function(){S.q=this.value.trim();draw()});
+body.addEventListener("click",function(e){var r=e.target.closest("tr");if(!r||r.classList.contains("d")||r.parentNode!==body)return;
+if(String(getSelection()))return;S.open=S.open===r.dataset.i?"":r.dataset.i;draw()});
+rows.forEach(function(r){r.tabIndex=0});
+body.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("tr[data-i]")){e.preventDefault();e.target.click()}});
+addEventListener("hashchange",function(){read();draw()});addEventListener("resize",width);
+var gen=+document.documentElement.dataset.gen;
+function old(){var m=Math.floor((Date.now()/1000-gen)/60),s=$("stamp");
+if(m>=30&&!s.classList.contains("old")){s.classList.add("old");s.textContent+=" (over 30 minutes ago: the page is not being refreshed)"}}
+function again(){if(!document.hidden&&Date.now()/1000-gen>300&&document.activeElement!==$("q")){
+sessionStorage.setItem("at",box.scrollLeft+","+box.scrollTop);location.reload()}}
+old();setInterval(old,60000);setInterval(again,300000);document.addEventListener("visibilitychange",again);
+read();draw();width();
+var at=sessionStorage.getItem("at");if(at){sessionStorage.removeItem("at");at=at.split(",");box.scrollLeft=+at[0];box.scrollTop=+at[1]}
+})();
+</script></body></html>

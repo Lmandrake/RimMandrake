@@ -3,7 +3,7 @@
 Code: `src/RimMandrake/Utils/public_monitors.py`, `src/RimMandrake/Utils/selftest_public_monitors.py`, and the units `src/RimMandrake/Utils/systemd/rm-public-monitors.{service,timer}`.
 Order: the user's, 2026-12-18 (item RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS_TO_PUBLIC_WEB). Addresses: `infrastructure/state/facts/public_monitors.md`.
 
-The program makes six public pages (an index, Fleet Now, Solo Now, Code Status Now, Mods Now, Ops Now) from the readings that the existing monitors already keep: Augur's FLEET_NOW page, the HanSolo `now.py --json` of every run of each machine, the CODEBASE_NOW census, `maturation_now.py --json` and the ops watch digest. It shows each as it is, with no filter but the untracked-project rule. It writes the pages into one local folder, sends that folder alone to the public web folder, and reads the public `status.json` back.
+The program makes seven public pages, the mod roadmap (last section) and six more (an index, Fleet Now, Solo Now, Code Status Now, Mods Now, Ops Now) from the readings that the existing monitors already keep: Augur's FLEET_NOW page, the HanSolo `now.py --json` of every run of each machine, the CODEBASE_NOW census, `maturation_now.py --json` and the ops watch digest. It shows each as it is, with no filter but the untracked-project rule. It writes the pages into one local folder, sends that folder alone to the public web folder, and reads the public `status.json` back.
 
 Offline simulation is yes. Every source is a file or a JSON answer, so a fixture world with planted forbidden values covers the gathering, the scrub, the gate and the rendering. The upload, the read-back and the remote HanSolo read need the network; they are measured on the live timer.
 
@@ -19,3 +19,20 @@ Offline simulation is yes. Every source is a file or a JSON answer, so a fixture
 - **crawlers_are_asked_to_stay_out.** Each page carries `noindex,nofollow`. The folder holds `robots.txt` and an `.htaccess` that sets `X-Robots-Tag: noindex` and turns off directory listing. `test_build`.
 - **published_means_read_back.** The upload sends only the monitors folder (rsync, no delete, no other site path). Only a read-back of the public `status.json` that shows this pass's stamp writes `pushed.json`, the deadman reading. A missing destination, a failed upload or an older page read back writes no `pushed.json`, and the pass exits 3 with the cause in `last_push.json`. `test_push_without_dest` checks the offline half; the live half is the timer's own read-back.
 - **the_untracked_filter_must_load.** The page builder imports Lodestar's `untracked` filter on each call. If the import fails, the build raises and nothing is published. `test_real_untracked_filter_loads` reads UNMEASURED on a machine with no Lodestar.
+
+## The mod roadmap
+
+Code: `src/RimMandrake/Utils/mod_roadmap.py` (the figures of a row and the page), `src/RimMandrake/Utils/mod_roadmap_read.py` (what each machine's runs say), `src/RimMandrake/Utils/mod_roadmap.html` (the template with the page's own script), `src/RimMandrake/Utils/mod_roadmap.json` (the plan: order, name, pitch and kind of each mod, and the hand-sorted walk verdicts) and `src/RimMandrake/Utils/selftest_mod_roadmap.py`.
+
+`roadmap.html` is one table of every mod, one row each. The same timer pass makes it (`public_monitors.refresh_roadmap`). `mod_roadmap.py --push` makes and sends it by hand. The rule of the other pages, "not filtered", does not hold for this page: it holds only mod names, pitches and figures.
+
+- **roadmap_counts_a_reviews_own_faults.** A review round counts each fault ID that heads an entry of its findings file, once. It does not count a fault of an earlier review that it checked again. `test_findings`.
+- **roadmap_joins_both_machines.** A run's folder is read from the machine that runs it, else from the copy with the newest record. A session's tokens come from the machine that holds its record, joined by the session's tag. A session with no full reading makes the sum read "≥". `test_join`.
+- **roadmap_never_mixes_a_claim_with_a_check.** A bar counts as passing only when a reviewer saw it pass. A bar that only its builder passes is shown apart, in its own colour. `test_bars`.
+- **roadmap_stage_is_computed.** Stage and "Running now" come from the live runs and the records, never from a hand-written word, for each mod that has a run. `test_stage`.
+- **roadmap_four_answers_differ.** 0 is a count; "—" is a figure that does not exist yet; blank is a mod with no run; "?" is a figure that could not be read, with the cause on it. A machine that does not answer never reads as "nothing runs". `test_four_answers`.
+- **roadmap_holds_no_private_name.** A page that holds a path, an address, a port, a machine name, an account name or an amount of money is refused: nothing is written or sent. Text is escaped. `test_public`, `test_page`.
+- **roadmap_failed_build_keeps_the_old_page.** A build that raises, or that shows no run at all, writes nothing. The old page stays with its own time on it, and the page says so itself when it is old. `test_refresh_refuses`.
+- **roadmap_unknown_sorts_last.** A sort in either direction puts a row with no figure last. `test_sort`.
+
+The timer half (the pass makes the page and sends it) is measured on the live timer: the public page's own "Updated" time.

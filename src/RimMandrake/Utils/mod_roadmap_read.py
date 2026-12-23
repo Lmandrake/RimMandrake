@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+"""mod_roadmap_read.py: the figures of every HanSolo run, read on each machine and joined, for the public mod roadmap.
+
+Boundary page: design/specs/2026-12-18-public-monitors/boundary.md (section "The mod roadmap").
+
+    mod_roadmap_read.py probe     read THIS machine's ~/hansolo clone, print one JSON object
+    (import) gather(state_dir)    probe every machine of harness/fleet.py's list, join their answers
+
+One machine runs a run; the 10 minute sync carries its text files to the other machine, but not its session transcripts.
+So each fact of a run is taken from the machine that runs (or last ran) it, and each SESSION's tokens from whichever
+machine holds that session's transcript. A run that moved between machines numbers its sessions from 1 again, so a
+session is known by its tag, never by its number.
+
+It reuses HanSolo's own readers: now.gather_bars, now._weigh and the model catalog, fix_batch.check (what is open),
+fix_batch.HEADING and ID (what a finding is). It writes nothing into a run folder; its one cache (finished sessions'
+tokens) is in the machine's agent storage.
+"""
+import glob
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+
+RUN = re.compile(r"^([A-Za-z0-9_]+?)((?:Review|Blind)[A-Za-z0-9]*)?-(\d{8}T\d{6}Z)$")
+STAMP = re.compile(r"^(\d{8}T\d{6}Z)_")
+VERDICT = re.compile(r"^(\d{8}T\d{6}Z)_walk\d*_verdict\.md$")
+ANSWER = re.compile(r"^(\d{8}T\d{6}Z)_(?:walk\d*_verdict|\w*(?:answer|card|ruling|decision|verdict))")   # his answer to a run
+OLD = re.compile(r"previous|earlier|re-?checked|are they fixed|is each fix|still (?:hold|fixed)|\bfixes of\b|"
+                 r"first review's|review \d+'s", re.I)
+LISTED = re.compile(r"^\s*[-*]\s+\*\*(\S+?)\.\s")      # "- **F6. Breach half of a lure ...": a finding in a list, where
+#                                                        "- **WM4-1: closed.**" is a word on an earlier one
+NOT_A_FAULT_ID = re.compile(r"^(?:Pass|Part|Step|Bar)-?\d", re.I)
+ASIDE = ("set", "aside", "moved", "dropped", "parked", "withdrawn")     # a bar he took out of this mod: neither passing nor failing
+CACHE_V = 4
+
+
+def epoch(stamp):
+    import calendar
+    return calendar.timegm(time.strptime(stamp, "%Y%m%dT%H%M%SZ"))
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8-sig", errors="replace") as fh:
+            return fh.read()
+    except OSError:
+        return None
+
+
+# ------------------------------------------------------------------------------------------------ faults of a review
+
+def finding_ids(text, fix_batch):
+    """-> the ids of the faults a review wrote up as its own, in order. A fault is a heading that opens with an id
+    ("## F1. ...", "### EKR3-2. ...") or a list item with a bold id ("- **F6. ...**"). The parts of the page that check
+    an earlier review's faults again are left out."""
+    out, old, stays = [], 0, False    # old: the heading level of the part on earlier faults, 0 outside one
+    for ln in text.splitlines():
+        h = re.match(r"^(#{1,4})\s+(.*)", ln)
+        if h:
+            m = fix_batch.HEADING.match(ln)
+            ids = [i for i in fix_batch.ID.findall(m.group(1)) if not NOT_A_FAULT_ID.match(i)] if m else []
+            level = len(h.group(1))
+            if not ids:
+                if level <= 2:
+                    old = level if OLD.search(h.group(2)) else 0
+                    stays = "still hold" in h.group(2).lower()   # "Earlier findings that still hold": its faults follow
+                continue                                         # at its own level; else the same level ends the part
+            if old and level <= old and not stays:
+                old = 0
+        else:
+            m = LISTED.match(ln)
+            ids = [m.group(1)] if m and fix_batch.ID.fullmatch(m.group(1)) else []
+        if ids and not old and ids[0] not in out:
+            out.append(ids[0])
+    return out
+
+
+def open_faults(run, reviews, fix_batch):
+    """-> (open count, waits for his answer) of a builder's run, or (None, cause). "Open" is fix_batch.check's answer,
+    plus the faults of the newest finished review when the builder was not handed them yet. None, "none yet" = nobody
+    has listed a fault for this run."""
+    try:
+        open_, _closed, delivered = fix_batch.check(run)
+        lines = fix_batch.lines(run)
+    except fix_batch.CouldNotLook as e:
+        return None, "the fault list could not be read (%s)" % str(e).split(":")[0]
+    n = len(open_)
+    if reviews:
+        last = max(reviews, key=lambda r: r["stamp"])
+        tag = "review_" + re.sub(r"^(?:Review|Blind)", "", last["suffix"]).lower()
+        handed = glob.glob(os.path.join(glob.escape(run), "inbox", "**", "*findings*"), recursive=True)
+        if last["faults"] and not any(tag in os.path.basename(p).lower() for p in handed) \
+                and not any(tag in b.lower() for _, b in lines):
+            n += len(last["faults"])
+    if not lines and not delivered and not reviews:
+        return None, "none yet"
+    return n, sum(1 for mark, _ in lines if mark == "owner")
+
+
+# --------------------------------------------------------------------------------------------- what waits on the owner
+
+def questions_open(text):
+    """-> how many numbered questions to the owner carry no answer. A section for another run or for the Conductor, and
+    a question marked answered, closed or settled, do not count."""
+    n, his = 0, True
+    for ln in text.splitlines():
+        if ln.startswith("#"):
+            his = not re.search(r"answered|wholegame|conductor|not the owner|history|pick sheet|for \w+' run", ln, re.I)
+        elif his and re.match(r"^\**\d+\.\s", ln) and not re.search(
+                r"answered|closed|settled|not the owner|for (?:the )?(?:wholegame|conductor)", ln[:90], re.I):
+            n += 1
+    return n
+
+
+def commit_times(root):
+    """-> {path under runs/: time of its last commit}. A checkout's mtime is when the sync wrote the file here, so on the
+    machine that did not write it only the commit time is true."""
+    p = subprocess.run(["git", "-C", root, "log", "--since=30 days ago", "--format=@%ct", "--name-only", "--",
+                        "runs/*/outbox/walk_request*.md", "runs/*/outbox/questions.md", "runs/*/BAR_STATUS.md"],
+                       capture_output=True, text=True, timeout=300)   # danger: a dead disk read never ends; longest 0.7 s
+    out, t = {}, None
+    for ln in p.stdout.splitlines():
+        if ln.startswith("@"):
+            t = int(ln[1:])
+        elif ln and ln not in out:
+            out[ln] = t
+    return out
+
+
+# ------------------------------------------------------------------------------------------------- sessions and tokens
+
+def usage_of(paths, now):
+    """-> weighted_v2 tokens of the assistant messages in these files, each message once and at ITS model's price;
+    None when they hold no message. A run changes models between sessions, so one price for the run would be wrong."""
+    best = {}
+    for p in paths:
+        with open(p, encoding="utf-8", errors="replace") as fh:
+            for ln in fh:
+                if '"usage"' not in ln or '"assistant"' not in ln:
+                    continue
+                try:
+                    m = json.loads(ln).get("message")
+                except (ValueError, AttributeError):
+                    continue
+                u = m.get("usage") if isinstance(m, dict) else None
+                if not isinstance(u, dict) or not m.get("id") or str(m.get("model")).startswith("<"):
+                    continue
+                old = best.get(m["id"])
+                if old is None or (u.get("output_tokens") or 0) > (old[1].get("output_tokens") or 0):
+                    best[m["id"]] = (m.get("model"), u)
+    if not best:
+        return None
+    cat, why = now.models_catalog()
+    if cat is None:
+        raise LookupError("no price catalog: %s" % why)
+    total = 0
+    for model, u in best.values():
+        w, why = now.weighted_tokens(cat, {"usage": u}, model)
+        if w is None:
+            raise LookupError(why)
+        total += w
+    return total
+
+
+def session_tokens(run, s, now):
+    """-> {"tokens": n, "floor": bool} or {"why": cause}. In order: the transcript's result row (Claude Code's own
+    count, by model, with every helper), Claude Code's session store (the session and its helpers; a session that was
+    ended from outside has no result row), the transcript's own messages (a floor: it leaves the helpers out)."""
+    stream = os.path.join(run, "metrics", s["tag"] + ".jsonl")
+    row = now._result_row(stream)[0]
+    if row is not None:
+        n, why = now.weighted_tokens(now.models_catalog()[0], row, None)
+        if n is not None:
+            return {"tokens": n, "floor": False}
+    sid = s.get("sid") or now._stream_session_id(stream)[0]
+    if sid:
+        key = now._project_key(run)
+        for base in sorted(glob.glob(os.path.expanduser("~/.claude/projects")) +
+                           glob.glob(os.path.expanduser("~/.claude-accounts/*/projects"))):
+            main = os.path.join(base, key, sid + ".jsonl")
+            if os.path.isfile(main):
+                n = usage_of([main] + sorted(glob.glob(os.path.join(base, key, sid, "subagents", "*.jsonl"))), now)
+                if n is not None:
+                    return {"tokens": n, "floor": False}
+    if not os.path.isfile(stream):
+        return {"why": "no transcript"}
+    if now._agy_usage(stream)[0] is not None:
+        return {"why": "a model with no price"}
+    n = usage_of([stream], now)
+    return {"tokens": n, "floor": True} if n is not None else {"why": "an empty transcript"}
+
+
+def sessions(run, live, cache, now):
+    """-> [{tag, start, end, live, tokens | why, floor}] by tag. A session that ended without an end row ends at its
+    transcript's last write, when this machine holds the transcript."""
+    by = {}
+    for ln in (read(os.path.join(run, "metrics", "sessions.jsonl")) or "").splitlines():
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if not isinstance(r, dict) or not r.get("tag"):
+            continue
+        s = by.setdefault(r["tag"], {"tag": r["tag"], "start": None, "end": None, "sid": None})
+        s["start"], s["end"] = r.get("start") or s["start"], r.get("end") or s["end"]
+        s["sid"] = r.get("session_id") or s["sid"]
+    rows = [by[k] for k in sorted(by)]
+    for s in rows:
+        s["live"] = bool(live and s is rows[-1] and not s["end"])
+        stream = os.path.join(run, "metrics", s["tag"] + ".jsonl")
+        wrote = os.path.getmtime(stream) if os.path.isfile(stream) else None
+        s["wrote"] = wrote
+        if not s["end"] and not s["live"]:
+            s["end"] = wrote
+        key = "%s/%s" % (os.path.basename(run), s["tag"])
+        old = cache.get(key)
+        if old and old.get("wrote") == wrote and wrote is not None:
+            s.update(old["got"])
+            continue
+        try:
+            got = session_tokens(run, s, now)
+        except (OSError, LookupError, ValueError, TypeError) as e:
+            got = {"why": "tokens unreadable (%s)" % type(e).__name__}
+        s.update(got)
+        if wrote is not None and "tokens" in got:
+            cache[key] = {"wrote": wrote, "got": got}
+    return rows
+
+
+# ------------------------------------------------------------------------------------------------------- one machine
+
+def read_run(root, name, ctimes, cache, mods):
+    now, fix_batch = mods
+    run = os.path.join(root, "runs", name)
+    m = RUN.match(name)
+    try:
+        loop = json.loads(read(os.path.join(run, "metrics", "loop.json")) or "{}")
+    except ValueError:
+        loop = {}
+    here = str(loop.get("host") or "").split(".")[0].lower() == socket.gethostname().split(".")[0].lower()
+    live = bool(here and loop.get("state") == "running" and now.pid_alive(loop.get("pid")))
+    out = {"run": name, "mod": m.group(1), "suffix": m.group(2) or "", "stamp": m.group(3), "here": here, "live": live,
+           "at": loop.get("at") or loop.get("started") or 0, "loop": loop.get("state"),
+           "done": os.path.exists(os.path.join(run, "DONE"))}
+
+    def when(rel):
+        p = os.path.join(run, rel)
+        if not os.path.isfile(p):
+            return None
+        return min(os.path.getmtime(p), ctimes.get("runs/%s/%s" % (name, rel)) or float("inf"))
+
+    bars = now.gather_bars(run, [])
+    out["bars_why"] = None if bars["rows"] else "no list of bars"
+    out["bars"] = []
+    for b in bars["rows"]:
+        word = (re.findall(r"BAR_STATUS word '(\w+)", b["note"]) or [""])[0].lower()
+        state = "aside" if word in ASIDE else b["state"]
+        if b["n"] < 1 or (b.get("added") and state == "unreadable"):   # "0.1.0: ..." is a version's line, not bar 0
+            continue
+        out["bars"].append([b["n"], None if b.get("added") else b["title"], state])
+    out["bars_at"] = when("BAR_STATUS.md")
+
+    text = "\n".join(read(p) or "" for p in sorted(glob.glob(os.path.join(run, "outbox", "findings*.md"))))
+    out["faults"] = finding_ids(text, fix_batch) if text.strip() else None
+
+    names = [os.path.basename(p) for p in glob.glob(os.path.join(glob.escape(run), "inbox", "**", "*"), recursive=True)]
+    out["verdicts"] = sorted({v.group(1) for v in map(VERDICT.match, names) if v})
+    out["answered_at"] = max([epoch(v.group(1)) for v in map(ANSWER.match, names) if v], default=None)
+    out["requests"] = [t for t in (when(os.path.relpath(p, run)) for p in
+                                   glob.glob(os.path.join(run, "outbox", "walk_request*.md"))) if t]
+    q = read(os.path.join(run, "outbox", "questions.md"))
+    out["questions"], out["questions_at"] = questions_open(q or ""), when("outbox/questions.md")
+
+    out["versions"] = {}
+    for p in glob.glob(os.path.join(run, "mod", "*", "About", "About.xml")):
+        v = re.search(r"<modVersion>\s*([^<\s]+)", read(p) or "")
+        v = v.group(1) if v else None
+        if not v:   # the build file's version, but not 1.0.0: that is the template's, no word of the builder
+            got = [m.group(1) for q in glob.glob(os.path.join(os.path.dirname(os.path.dirname(p)), "**", "*.csproj"), recursive=True)
+                   for m in [re.search(r"<Version>\s*([^<\s]+)", read(q) or "")] if m and m.group(1) != "1.0.0"]
+            v = got[0] if got else None
+        out["versions"][p.split(os.sep)[-3]] = v
+    out["sessions"] = sessions(run, live, cache, now)
+    return out
+
+
+def probe(root=None):
+    root = os.path.expanduser(root or os.environ.get("HANSOLO_HOME") or "~/hansolo")
+    sys.path.insert(0, os.path.join(root, "harness"))
+    import fix_batch
+    import fleet
+    import now
+    os.environ.pop("CLAUDE_CONFIG_DIR", None)
+    cache_path = os.path.join(fleet.storage_root(), "rimmandrake", "public_monitors", "roadmap_sessions.json")
+    try:
+        cache = json.loads(read(cache_path) or "{}")
+        cache = cache["rows"] if cache.get("v") == CACHE_V else {}
+    except (ValueError, KeyError, AttributeError):
+        cache = {}
+    ctimes = commit_times(root)
+    names = sorted(n for n in os.listdir(os.path.join(root, "runs")) if RUN.match(n))
+    runs = [read_run(root, n, ctimes, cache, (now, fix_batch)) for n in names]
+    for r in runs:   # a builder's open faults need its finished reviews
+        if not r["suffix"]:
+            mine = [x for x in runs if x["mod"] == r["mod"] and x["suffix"] and x["faults"] is not None
+                    and not x["live"] and x["stamp"] > r["stamp"]]
+            r["open"], r["open_note"] = open_faults(os.path.join(root, "runs", r["run"]), mine, fix_batch)
+    os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+    with open(cache_path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump({"v": CACHE_V, "rows": cache}, fh)
+    os.replace(cache_path + ".tmp", cache_path)
+    concepts = {}
+    for p in glob.glob(os.path.join(root, "concepts", "*", "BARS.md")):
+        concepts[p.split(os.sep)[-2]] = [[int(n), t.strip().rstrip("."), "untested"] for n, t in
+                                         re.findall(r"(?m)^\s*(\d+)\.\s+\*\*(.+?)\*\*", read(p) or "")]
+    return {"at": time.time(), "runs": runs, "concepts": concepts}
+
+
+# ------------------------------------------------------------------------------------------------------ both machines
+
+def join(answers):
+    """[probe answer, ...] -> {run name: record}. The record is the one of the machine whose loop is alive, else of the
+    newest loop entry; its sessions are the union by tag, each with the reading of the machine that has its transcript.
+    An answer kept from an earlier pass ("old": True) can no longer say that something runs now: live reads None."""
+    out = {}
+    for a in answers:
+        for r in a["runs"]:
+            r = dict(r, live=None if a.get("old") and r["live"] else r["live"])
+            have = out.get(r["run"])
+            if have is None:
+                out[r["run"]] = r
+                continue
+            key = lambda x: (x["live"] is not False, x["at"], x["here"])  # noqa: E731
+            best, other = (r, have) if key(r) > key(have) else (have, r)
+            by = {s["tag"]: s for s in other["sessions"]}
+            for s in best["sessions"]:
+                o = by.get(s["tag"])
+                if o and "tokens" in o and ("tokens" not in s or (s.get("floor") and not o.get("floor"))):
+                    s = dict({k: v for k, v in s.items() if k != "why"}, tokens=o["tokens"], floor=o["floor"], end=s["end"] or o["end"], wrote=o["wrote"])
+                elif o:
+                    s = dict(s, end=s["end"] or (None if s["live"] else o["end"]), wrote=s["wrote"] or o["wrote"])
+                by[s["tag"]] = s
+            out[r["run"]] = dict(best, sessions=[by[k] for k in sorted(by)])
+    return out
+
+
+def gather(state_dir, root=None):
+    """-> {"runs": {name: record}, "concepts": {...}, "unread": [age in seconds of each machine's kept answer, or None
+    for a machine that never answered]}. A machine that does not answer keeps its last answer, marked old."""
+    root = os.path.expanduser(root or os.environ.get("HANSOLO_HOME") or "~/hansolo")
+    sys.path.insert(0, os.path.join(root, "harness"))
+    import fleet
+    answers, unread = [], []
+    with open(os.path.abspath(__file__), encoding="utf-8") as fh:
+        source = fh.read()
+    for m in fleet.load_machines():
+        kept = os.path.join(state_dir, "roadmap_facts_%s.json" % m["name"])
+        try:
+            # danger: a dead ssh or drive read holds the public timer; longest measured is in the boundary page
+            rc, so, se, _ = fleet.call(m, "python3 - probe", source, timeout=1200)
+            if rc:
+                raise ValueError((se.strip().splitlines() or ["exit %d" % rc])[-1])
+            got = json.loads(so)
+            with open(kept + ".tmp", "w", encoding="utf-8") as fh:
+                fh.write(so)
+            os.replace(kept + ".tmp", kept)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as e:
+            print("mod roadmap: %s did not answer: %s" % (m["name"], str(e)[:300]), file=sys.stderr)
+            text = read(kept)
+            if text is None:
+                unread.append(None)
+                continue
+            got = dict(json.loads(text), old=True)
+            unread.append(time.time() - got["at"])
+        answers.append(got)
+    if not answers:
+        raise RuntimeError("no machine answered and none answered before")
+    fresh = [a for a in answers if not a.get("old")] or answers
+    return {"runs": join(answers), "concepts": fresh[0]["concepts"], "unread": unread}
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["probe"]:
+        sys.exit(__doc__)
+    print(json.dumps(probe()))

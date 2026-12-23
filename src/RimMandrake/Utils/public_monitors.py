@@ -16,6 +16,7 @@ What it reads (each a source; one that cannot be read shows COULD NOT LOOK with 
     code   $RM_DATA_ROOT/conductor/CODEBASE_NOW.json, drawn as CODEBASE_NOW's own page (codebase_now.render)
     mods   maturation_now.py --json (kept for MODS_EVERY_S, because one gather costs about 25 s)
     ops    $RM_DATA_ROOT/ops_watch/digest.json
+    roadmap  mod_roadmap.py: every HanSolo run of both machines, by mod (a page with its own look and its own check)
 What it writes: $RM_DATA_ROOT/public_monitors/site/ (index.html, one page per monitor, status.json, robots.txt,
 .htaccess), then rsync of that folder ONLY to $RM_PUBLIC_MONITORS_DEST, then a read-back of
 $RM_PUBLIC_MONITORS_URL/status.json; only a read-back that shows this pass's stamp writes
@@ -1058,6 +1059,9 @@ def render_ops(o, now):
 
 def render_index(gen, results):
     rows = []
+    if "roadmap" in results:
+        rows.append(['<a href="roadmap.html">Mod roadmap</a>', "every mod of the plan: stage, bars, faults, walks, cost",
+                     T(results["roadmap"])])
     for key, title, q in PAGES:
         rows.append(['<a href="%s.html">%s</a>' % (key, html.escape(title)), html.escape(q), T(results.get(key, ""))])
     body = "<h2>MONITORS</h2>" + table(["page", "what it answers", "this pass"], rows) + (
@@ -1076,8 +1080,23 @@ def write_atomic(path, text):
     os.replace(tmp, path)
 
 
-def build(now, state_dir, site):
-    data, gathered, results, pages_out = {}, {}, {}, {}
+def refresh_roadmap(now, state_dir, site):
+    """The mod roadmap (mod_roadmap.py) is a page of its own: it writes itself into the site folder, or it fails and the
+    old page stays there, whose "Updated" time shows its age. -> the word for the index and status.json."""
+    try:
+        import mod_roadmap
+        os.makedirs(site, exist_ok=True)
+        _, say = mod_roadmap.refresh(os.path.join(site, "roadmap.html"), state_dir, now)
+        for line in say:
+            print("mod roadmap: " + line)
+        return "made"
+    except (Exception, SystemExit) as e:   # SystemExit: HanSolo's storage_root() and the untracked filter end this way
+        print("mod roadmap: NOT BUILT, the old page stays: %s: %s" % (type(e).__name__, e), file=sys.stderr)
+        return "not built this pass; the old page stays"
+
+
+def build(now, state_dir, site, extra=None):
+    data, gathered, results, pages_out = {}, {}, dict(extra or {}), {}
     gatherers = {"fleet": gather_fleet, "solo": gather_solo, "code": lambda t: gather_code(t, state_dir),
                  "mods": lambda t: gather_mods(t, state_dir), "ops": gather_ops}
     renderers = {"fleet": render_fleet, "solo": render_solo, "code": render_code, "mods": render_mods, "ops": render_ops}
@@ -1164,7 +1183,7 @@ def main(argv=None):
     state_dir = os.path.join(env_path("RM_DATA_ROOT"), "public_monitors")
     site = os.path.join(state_dir, "site")
     os.makedirs(state_dir, exist_ok=True)
-    results = build(now, state_dir, site)
+    results = build(now, state_dir, site, {"roadmap": refresh_roadmap(now, state_dir, site)})
     line = "pages: " + ", ".join("%s %s" % kv for kv in results.items())
     if a.no_push:
         print(line + " | push skipped (--no-push)")
