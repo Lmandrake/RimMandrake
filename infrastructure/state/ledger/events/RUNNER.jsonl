@@ -17715,3 +17715,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T00:18:34Z","tsn":1797985114754730166}
 {"seat":"RUNNER","event":"note","id":"OPS_TESTQ_UNSTICK_ECPK_LZZW","text":"ops_watch: cleared at 2026-12-23T00:30:20Z (queues.testq.stalled_min now 0.0)","ts":"2026-12-23T00:30:35Z","tsn":1797985835364890772}
 {"seat":"RUNNER","event":"note","id":"OPS_STEVE_SEATS_RESTORE_QTWK_NZXC","text":"ops_watch: cleared at 2026-12-23T00:30:20Z (steve.seats_absent_min now 0.0)","ts":"2026-12-23T00:30:45Z","tsn":1797985845424565204}
+{"seat":"RUNNER","event":"note","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","text":"ops_watch: cleared at 2026-12-23T00:33:05Z (steve.incident_unclaimed_min now 0.0)","ts":"2026-12-23T00:33:12Z","tsn":1797985992332505230}
