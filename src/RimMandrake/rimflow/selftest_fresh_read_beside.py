@@ -284,6 +284,15 @@ class ReaderTests(unittest.TestCase):
     def test_the_gemini_reader_runs_where_agy_is(self):
         self._gemini_route_cases("GeminiTransport", "GeminiRepair", "GeminiPatchBack", "GeminiChoices")
 
+    def test_the_gemini_read_and_the_repair_begin_with_a_title(self):
+        """The read's own cases (whole and spilled) are in the Gemini route's tests; here, the prompt every provider's
+        repair shares: a title line, then the instructions unchanged."""
+        self._gemini_route_cases("GeminiTransport")
+        findings = {"src/account_resets.py": {"decision": "FIX"}, "b.py": {"decision": "FIX"}, "c.py": {"decision": "FIX"}}
+        title, _, rest = self.module.repair_prompt("/repo", self.sha, findings, None).partition("\n")
+        self.assertEqual(title, "Code check, repairs: account_resets.py and 2 more")
+        self.assertTrue(rest.startswith("Your judgment is sealed. Repair only your sealed findings now in /repo.\n"), rest)
+
     def test_every_sealed_caller_gets_the_gemini_route(self):
         self._gemini_route_cases("SealedCallers")
 
@@ -1654,6 +1663,10 @@ def t_the_gemini_repair_resumes_in_the_read_room():
     return unittest.defaultTestLoader.loadTestsFromTestCase(GR.GeminiRepairResumesWhereTheReadRan)
 
 
+def t_the_gemini_read_and_the_repair_begin_with_a_title():
+    return ReaderTests("test_the_gemini_read_and_the_repair_begin_with_a_title")
+
+
 def t_every_sealed_caller_gets_the_gemini_route():
     return ReaderTests("test_every_sealed_caller_gets_the_gemini_route")
 
@@ -1748,6 +1761,7 @@ def main():
         t_the_repair_goes_back_to_the_reader_that_sealed(),
         t_the_gemini_reader_runs_where_agy_is(),
         t_the_gemini_repair_resumes_in_the_read_room(),
+        t_the_gemini_read_and_the_repair_begin_with_a_title(),
         t_every_sealed_caller_gets_the_gemini_route(),
         t_when_codex_and_gemini_cannot_look_claude_reads(),
         t_the_claude_reader_keeps_the_read_blind(),
