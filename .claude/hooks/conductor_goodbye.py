@@ -159,6 +159,13 @@ def set_reset_mode(mode, session_id, sch):
             "in ONE line, exactly: \"%s\" Then end the turn. Do not start new work." % SR.RM.said(mode, cfg))
 
 
+NOTICE_RESTART = """CONTEXT RESTART (conductor_goodbye.py): {why}. A program notice alone woke this window, so a restart \
+costs least now. The fresh window's wake carries the notice whole and acts on it. Do NOT work on the notice. Do only this:
+1. `python3 src/RimMandrake/rimflow/seat_restart.py request --seat BENCH --ticket CONTEXT --reason "{reason}" --fresh \
+--now --note "<1-3 lines: what is open, what you promised>"`
+2. If it printed RESTART REQUESTED: reply in ONE line, exactly "Fresh Conductor now ({ctx} tokens); it takes up this \
+notice." and end the turn. If it printed REFUSED or DEFERRED, act on the notice here as usual."""
+
 SEND_RESTART = """CONTEXT RESTART (conductor_goodbye.py): {why}. His message is the natural break: a fresh window answers \
 it, carried whole by its wake (owner 2026-12-20: "you are past your context limit right now, and I don't know why you \
 aren't resetting"). Do NOT work on his message. Do only this:
@@ -169,8 +176,9 @@ message." and end the turn. If it printed REFUSED or DEFERRED, answer his messag
 
 
 def send_restart(data, sch, sf=None, reading=None):
-    """-> the CONTEXT RESTART text when his message reaches the Conductor window past the quiet line with nothing
-    holding a restart (seat_restart.send_restart_reason), else None. Never blocks his message; any fault is None.
+    """-> the CONTEXT RESTART text when his message or a program notice reaches the Conductor window past the quiet line
+    with nothing holding a restart (seat_restart.send_restart_reason), else None. seat_restart.is_his_prompt says which of
+    the two texts it gets. Never blocks his message; any fault is None.
     reading: a test seam {tx, mode, helpers, holds}."""
     try:
         import seat_restart as SR
@@ -185,13 +193,15 @@ def send_restart(data, sch, sf=None, reading=None):
                        "mode": SR.read_mode(SEAT, data.get("session_id") or sf.get("sessionId")).get("mode"),
                        "helpers": SR.helpers_of(path, None, cfg.get("helper_stale_s")),
                        "holds": SR.conductor_holds(sf.get("pid"), path) if sf.get("pid") else None}
-        reason = SR.send_restart_reason(cfg, reading["tx"], reading["mode"], reading["helpers"], reading["holds"])
+        his = SR.is_his_prompt(data.get("prompt"), SR.peer_names(sch))
+        reason = SR.send_restart_reason(cfg, reading["tx"], reading["mode"], reading["helpers"], reading["holds"], his)
     except Exception:  # noqa: BLE001 - never block his message
         return None
     if not reason:
         return None
     ctx = reading["tx"]["ctx_tokens"]
-    return SEND_RESTART.format(why=reason, reason="context %d at his message" % ctx, ctx="{:,}".format(ctx))
+    return (SEND_RESTART if his else NOTICE_RESTART).format(
+        why=reason, reason="context %d %s" % (ctx, SR.AT_HIS_MESSAGE if his else SR.AT_NOTICE), ctx="{:,}".format(ctx))
 
 
 def restart_notice(session_id):

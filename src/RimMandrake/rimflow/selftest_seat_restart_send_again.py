@@ -119,6 +119,8 @@ def test_compact_wake_orders_whole_words_owed_and_jobs_under_8_kib():
                         _read_json=lambda path: {}, _wake_owed=lambda: print("OWED " + "x" * 6000)), \
             patch.object(SR, "_compact_owed", return_value=["OWED 8", "OLDEST_ITEM"], create=True), \
             patch.object(SR, "_wake_direct", return_value=[], create=True), \
+            patch.object(SR, "_wake_said_lines", return_value=[]), patch.object(SR, "_wake_records", return_value=[]), \
+            patch.object(SR, "_wake_conductor_log_lines", return_value=("== CONDUCTOR LOG (0 line(s))", [], None)), \
             patch.object(SR, "_live_jobs", return_value=["Archmagi rm-detached-one", "Guardian rm-role-two"], create=True), \
             contextlib.redirect_stdout(io.StringIO()) as out:
         SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))

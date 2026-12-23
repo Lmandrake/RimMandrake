@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-22-notice-wake-restart/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_conductor_send_restart.py"
+}

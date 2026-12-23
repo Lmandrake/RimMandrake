@@ -29,6 +29,9 @@ Read `./pipe settings`. These keys are under `role_schedule.seat_restart.bench`:
 - his send: context above `backstop_quiet_tokens` when the user sends a message, nothing holding. His prompt then
   carries CONTEXT RESTART: do not work on the message, run the request it names and reply in one line. The fresh
   window answers his message first;
+- a program notice: context above `backstop_quiet_tokens` when a program notice alone wakes the window (a run's end,
+  Stop hook feedback), nothing holding. The notice carries CONTEXT RESTART: run the request it names, do not act on the
+  notice. The fresh window's wake prints the notice whole and that window acts on it;
 - idle: context above `backstop_ctx_tokens`, window idle beyond `backstop_idle_s`,
   no user message beyond `backstop_human_idle_s`, no helper alive;
 - busy: context above `backstop_hard_tokens`, at the next ended turn, even in a conversation.

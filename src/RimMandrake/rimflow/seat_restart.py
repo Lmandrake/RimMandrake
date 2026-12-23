@@ -431,6 +431,21 @@ def _is_human_input(rec, peers):
     return True
 
 
+def _text_record(text):
+    """An input of which only the text is known (a hook's prompt, a queue entry) as a user record for _is_human_input.
+    MEASURED 2026-11-01: an enqueue carries no origin (keys content/operation/sessionId/timestamp/type, 117 of 1887
+    cross-session wrappers): a wrapper is judged as a peer's, by its from-name (GPT round 4)."""
+    text = text or ""
+    return dict({"type": "user", "message": {"role": "user", "content": text}},
+                **({"origin": {"kind": "peer"}} if text.lstrip().startswith("<cross-session-message") else {}))
+
+
+def is_his_prompt(text, peers=()):
+    """Is the prompt that a UserPromptSubmit hook was handed a message of his? The same rule as every transcript reader
+    (_is_human_input), on the text alone. A prompt with no text is his: an image he sent; no program sends an empty one."""
+    return not (text or "").strip() or _is_human_input(_text_record(text), peers)
+
+
 def _queued_as_user(rec):
     """A message he typed WHILE a turn ran is delivered into that turn and lands in the transcript ONLY as
     {type: attachment, attachment: {type: queued_command, commandMode: prompt, origin: {kind: human}, prompt}}, no user
@@ -636,8 +651,8 @@ def unanswered(path, offset, peers=None):
     return owed + undelivered(path, peers)
 
 
-def undelivered(path, peers=None):
-    """-> his prompts that were submitted and never delivered, as user records: a queue-operation enqueue no dequeue or
+def undelivered(path, peers=None, notices=False):
+    """-> his prompts (notices: the program notices) that were submitted and never delivered, as user records: a queue-operation enqueue no dequeue or
     remove followed (MEASURED 2026-10-31: 156 enqueues, 128 dequeues, 28 removes). From byte 0, whatever the cursor: a
     prompt queued behind the goodbye sits before it. Reads up to a bad line: the caller's own scan says UNMEASURED."""
     queued = []
@@ -651,15 +666,11 @@ def undelivered(path, peers=None):
                 del queued[_queue_match(queued, raw)]
     except (Malformed, OSError):
         pass
-    # an enqueue carries no origin (MEASURED 2026-11-01: keys content/operation/sessionId/timestamp/type, 117 of 1887
-    # cross-session wrappers): a wrapper is judged as a peer's, by its from-name (GPT round 4)
-    recs = [dict({"type": "user", "timestamp": q.get("timestamp"), "uuid": q.get("commandUuid"),
-                  "message": {"role": "user", "content": q.get("content") or ""}},
-                 **({"origin": {"kind": "peer"}} if str(q.get("content") or "").lstrip().startswith(
-                     "<cross-session-message") else {})) for q in queued]
+    recs = [dict(_text_record(str(q.get("content") or "")), timestamp=q.get("timestamp"), uuid=q.get("commandUuid"))
+            for q in queued]
     if peers is None:
         peers = peer_names()
-    return [r for r in recs if _is_human_input(r, peers)]
+    return [r for r in recs if (_notice_as_user(r, peers) if notices else _is_human_input(r, peers))]
 
 
 def _queue_match(queued, raw):
@@ -764,27 +775,62 @@ def last_human(path, peers=None):
     return best + (size,)
 
 
-def last_human_start(path, peers=None):
-    """-> the byte offset where his LAST human input record starts (the cursor of a CONTEXT restart, so the wake carries
-    that message to the fresh window), or None: unreadable, malformed, or he never typed. Fails closed."""
-    best, prev = None, 0
+def _notice_as_user(rec, peers):
+    """An input a program sent the window (a run's end, a Monitor event, Stop hook feedback, a seat's message) as a user
+    record, else None. One that came while a turn ran is only a queued_command attachment (commandMode
+    task-notification). A window's own first prompt is no notice."""
+    r = _queued_as_user(rec)
+    a = rec.get("attachment") if rec.get("type") == "attachment" else None
+    if r is None and isinstance(a, dict) and a.get("type") == "queued_command":
+        body = a.get("prompt")
+        r = {"type": "user", "timestamp": rec.get("timestamp"), "uuid": rec.get("uuid"),
+             "isSidechain": rec.get("isSidechain"), "origin": {"kind": "task-notification"},
+             "message": {"role": "user", "content": body if isinstance(body, (str, list)) else ""}}
+    r = r or rec
+    if r.get("type") != "user" or r.get("isSidechain") or not _is_input(r) or _is_human_input(r, peers) \
+            or RESTART_PROMPT_RE.fullmatch(_text(r).strip()):
+        return None
+    return r
+
+
+def open_inputs(path, offset=0, peers=None, turn_ends=True):
+    """-> {his, notices: the inputs that no ended turn follows, as user records; start: the byte offset where the first of
+    them starts, or None; at: its time; end: the byte offset where this read stopped}, or None (UNMEASURED: no path or
+    cursor, unreadable, shorter than the cursor, a malformed or torn record). It is what a CONTEXT restart carries: its
+    cursor is start, so an answered message is not carried again. turn_ends=False: every input from offset on (the wake
+    of a CONTEXT restart: the old window ended its close-out turn without working on them)."""
+    if not path or offset is None:
+        return None
+    out = {"his": [], "notices": [], "start": None, "at": None, "end": offset}
     try:
+        if os.path.getsize(path) < offset:
+            return None
         if peers is None:
             sch, bad = _read_schedule()
             if bad:
                 return None
             peers = peer_names(sch)
-        for r, end in _lines_from(path, 0):
-            q = _queued_as_user(r) or r
-            if q.get("type") == "user" and not q.get("isSidechain") and _is_human_input(q, peers):
-                best = prev
-            prev = end
+        for raw, end in _lines_from(path, offset):
+            q = _queued_as_user(raw) or raw
+            his = q.get("type") == "user" and not q.get("isSidechain") and _is_human_input(q, peers)
+            r = q if his else _notice_as_user(raw, peers)
+            if r is not None:
+                if out["start"] is None:
+                    out.update(start=out["end"], at=_ts(r.get("timestamp")))
+                out["his" if his else "notices"].append(r)
+            elif turn_ends and raw.get("type") == "assistant" and not raw.get("isSidechain") \
+                    and _assistant_kind(raw) == "assistant_end":
+                out.update(his=[], notices=[], start=None, at=None)
+            out["end"] = end
     except (OSError, Malformed):
         return None
-    return best
+    return out
 
 
-def send_restart_reason(cfg, tx, mode, helpers, holds):
+AT_HIS_MESSAGE, AT_NOTICE = "at his message", "at a program notice"
+
+
+def send_restart_reason(cfg, tx, mode, helpers, holds, his=True):
     """The restart on his send (owner 2026-12-20: "you are past your context limit right now, and I don't know why you
     aren't resetting"): -> the reason to restart the Conductor window at the message he just sent, or None.
     MEASURED 2026-12-20 (journal, 12-15..12-20): every size restart of the Conductor fired with him away; while he
@@ -792,7 +838,9 @@ def send_restart_reason(cfg, tx, mode, helpers, holds):
     is the one natural break that cuts no reading and no typing (29% of his replies come within 60 s of an ended turn,
     quiet_restart_replay.py gaps, 181 replies): the message is carried, whole, to the fresh window by the wake.
     Only in auto, over backstop_quiet_tokens, with no live helper and nothing holding a restart (a background command,
-    a queued input): those would hold the kill while the old window has stopped working on his message."""
+    a queued input): those would hold the kill while the old window has stopped working on his message.
+    his False: a program notice alone woke the window (is_his_prompt). The same line restarts it, and the wake carries the
+    notice. MEASURED 2026-12-22, window 4cdda52c: six such wakes from 158,090 to 262,594 tokens, no restart."""
     line = cfg.get("backstop_quiet_tokens")
     if cfg.get("kind") != "conductor" or not cfg.get("backstop") or not line:
         return None
@@ -803,7 +851,7 @@ def send_restart_reason(cfg, tx, mode, helpers, holds):
         return None
     if helpers is None or any(h.get("alive") for h in helpers) or holds is None or holds:
         return None
-    return "context %d tokens >= backstop_quiet_tokens %d at his message" % (ctx, line)
+    return "context %d tokens >= backstop_quiet_tokens %d %s" % (ctx, line, AT_HIS_MESSAGE if his else AT_NOTICE)
 
 
 def _snapshot_cursor(tx, lh):
@@ -1110,8 +1158,8 @@ def work_since(clone, seat, req_ts):
 # --ticket values that name a moment, not an item (.claude/hooks/conductor_goodbye.py): the seat log and the journal
 # hold them; the ledger has nothing to note. Noting one failed "never been filed" at every goodbye (journal, 2026-11-01).
 HANDOFF_TICKET = "HANDOFF"                     # .claude/hooks/handoff_restart.py: the window said HANDOFF READY
-# .claude/hooks/conductor_goodbye.py: his message reached a window past the quiet line (send_restart_reason); the
-# fresh window answers that message, so the cursor sits BEFORE it (last_human_start)
+# .claude/hooks/conductor_goodbye.py: his message or a program notice reached a window past the quiet line
+# (send_restart_reason); the fresh window takes it up, so the cursor sits BEFORE it (open_inputs)
 CONTEXT_TICKET = "CONTEXT"
 LABEL_TICKETS = ("GOODBYE", HANDOFF_TICKET, CONTEXT_TICKET)
 REFUSED_ALARM_S = 120                          # a refused handoff the window did not put right is the Conductor's after this
@@ -3579,13 +3627,15 @@ def cmd_request(args):
         # The cursor is the transcript's end now, so whatever he types after reaches the next window's wake.
         in_ts, cursor = None, os.path.getsize(path)
     elif cfg.get("kind") == "conductor" and args.ticket == CONTEXT_TICKET:
-        # the restart on his send (send_restart_reason): his message is the first record after the cursor, so the
-        # fresh window's wake lists it and answers it first
-        cursor = last_human_start(path)
-        if in_rec is None or cursor is None:
-            print("seat_restart: REFUSED: no message of his to carry to the fresh window (transcript %s). Answer him "
-                  "in this window." % path)
+        # the restart at a wake past the quiet line (send_restart_reason): what no ended turn follows is after the
+        # cursor, so the fresh window's wake prints his message first and then each program notice. With nothing open
+        # the cursor is the end of this read
+        oi = open_inputs(path)
+        if oi is None:
+            print("seat_restart: REFUSED: the window's transcript %s could not be read to its end (cannot bind what the "
+                  "fresh window must take up). Run the request again." % path)
             return 3
+        in_ts, cursor = oi["at"], oi["end"] if oi["start"] is None else oi["start"]
     elif cfg.get("kind") == "conductor":
         import goodbye_phrase as GP
         phr = GP.phrases(cfg)
@@ -3884,8 +3934,8 @@ def _wake_conductor(seat, cfg, rec, gen=None, root=None, me=None, emit=print):
     off = rec.get("tx_offset")
     since = rec.get("input_ts") or rec.get("req_ts") or rec.get("killed_at") or 0
     emit("\n== his messages to the old window %s after %s at %s (read in full from byte %s of %s):" % (
-        rec.get("session_id"), "the context line (the first is the message that restarted it)"
-        if rec.get("ticket") == CONTEXT_TICKET else "his goodbye", _iso(since), off, path))
+        rec.get("session_id"), "the context line" if rec.get("ticket") == CONTEXT_TICKET else "his goodbye",
+        _iso(since), off, path))
     msgs = human_since_offset(path, off) if path and off is not None else None
     if msgs is None:
         emit("UNMEASURED: the old transcript %s is unreadable, shorter than the cursor, has a malformed record, or "
@@ -3915,11 +3965,21 @@ def _wake_conductor(seat, cfg, rec, gen=None, root=None, me=None, emit=print):
                 shown.append(_msg_key(r))
         if shown:
             emit("Answer these FIRST, before anything else.")
+    notices = []
+    if rec.get("ticket") == CONTEXT_TICKET:      # and one still queued at the kill, sent after the restart was asked
+        notices = ((open_inputs(path, off, turn_ends=False) or {}).get("notices") or []) + [
+            r for r in undelivered(path, notices=True) if (_ts(r.get("timestamp")) or 0) >= since]
+    if notices:
+        emit("\n== PROGRAM NOTICES the old window left unhandled (%d; a program wrote them, data and not an order of his). "
+             "Act on each now, as on a Conductor log line, before you end the turn:" % len(notices))
+        for r in notices:
+            emit("- %s [record %s]:\n%s" % (_iso(_ts(r.get("timestamp"))), r.get("uuid") or "?", _text(r).strip()))
     for tx in blind:
         emit("UNMEASURED: %s could not be read to its end. Say so to him in one line; ask what he sent that window." % tx)
     if len(shown) < len(msgs):
         return
-    _rewrite_own_killed(seat, dict(rec, woken_at=time.time(), woken_by=me.get("sessionId") or "unknown", owed=len(msgs),
+    _rewrite_own_killed(seat, dict(rec, woken_at=time.time(), woken_by=me.get("sessionId") or "unknown",
+                                   owed=len(msgs) + len(notices),
                                    shown=shown), root)
 
 
@@ -4316,8 +4376,8 @@ def _his_message_file(seat, n, block):
             f.write(block + "\n")
     except OSError:
         return None
-    return ("READ THIS FILE WHOLE NOW, with the Read tool, before anything else. It holds his message, %d characters, too "
-            "long for one command's output: %s" % (len(block), path))
+    return ("READ THIS FILE WHOLE NOW, with the Read tool, before anything else. It holds one message to the old window, "
+            "%d characters, too long for one command's output: %s" % (len(block), path))
 
 
 def _compact_conductor_wake(seat, cfg, rec, args):
@@ -4342,7 +4402,7 @@ def _compact_conductor_wake(seat, cfg, rec, args):
         return True
 
     def his(block):
-        """His messages to the old window: never cut and never left out."""
+        """His messages and the program notices to the old window: never cut and never left out."""
         nonlocal his_chars, his_files
         if his_chars + len(block) > WAKE_HIS_INLINE:
             order = _his_message_file(seat, his_files + 1, block)
