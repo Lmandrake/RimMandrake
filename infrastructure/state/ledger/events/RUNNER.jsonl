@@ -17864,3 +17864,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","result":"broken","detail":"Ops alarm WRAPUP_DEBRIS: wrapup.debris_standing = 1 filed wrap-up rows still standing (MEASURED), line > 0","ts":"2026-12-23T16:38:25Z","tsn":1798043905840385149}
 {"seat":"RUNNER","event":"raise","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-23T16:38:35Z","tsn":1798043915271152325}
 {"seat":"RUNNER","event":"live","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T16:48:25Z","tsn":1798044505958468416}
+{"seat":"RUNNER","event":"note","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","text":"ops_watch: cleared at 2026-12-23T17:30:46Z (wrapup.debris_standing now 0)","ts":"2026-12-23T17:31:10Z","tsn":1798047070064540734}
