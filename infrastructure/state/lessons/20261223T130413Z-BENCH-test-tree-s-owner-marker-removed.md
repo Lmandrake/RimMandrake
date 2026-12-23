@@ -1,0 +1,1 @@
+A test tree's owner marker is removed last. selftest_own_dirs.force_rm once removed the marker with the rest, so a clean-up killed half way left a tree that no later run claimed: 191,470 empty folders stood on Guardian's hard disk for two weeks. Any clean-up of a marked tree empties it first and takes the marker last.

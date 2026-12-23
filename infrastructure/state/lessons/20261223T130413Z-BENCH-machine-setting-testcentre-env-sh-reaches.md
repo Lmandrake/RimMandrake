@@ -1,0 +1,1 @@
+A machine setting in testcentre_env.sh reaches a login shell, not a detached run. A detached run on Guardian got SEAT_TMP_ROOT only once detached_helper.MACHINE_ENV named it; until then its TMPDIR was on the hard disk. After you add a machine setting, read it from a detached run's /proc/<pid>/environ.

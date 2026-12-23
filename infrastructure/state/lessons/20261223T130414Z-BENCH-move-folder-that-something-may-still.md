@@ -1,0 +1,1 @@
+To move a folder that something may still write to: rename it, put the link at the old path, then copy without overwriting. Copy first and rename after loses every file written during the copy (118 of 400 in a probe of HanSolo's work_dir.py, 2026-12-23). Before the delete, rename the source again, or a cut delete reads as a cut copy.

@@ -1,0 +1,1 @@
+A sweep of agents' work folders deletes a list of names it knows (tmp/, scratch/, logs), never everything but a list of names to keep. HanSolo's first sweep kept before* and would have deleted ExplosiveKnockback_before_x and backup/, the only copies of a game's mods.
