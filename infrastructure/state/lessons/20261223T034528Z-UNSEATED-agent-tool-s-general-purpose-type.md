@@ -1,0 +1,1 @@
+The Agent tool's general-purpose type is refused in RimMandrake (unbounded context); use rm-builder/rm-fixer/rm-judge or Explore. JawaBench.BridgeTools does not build with winbuild.py on Archmagi (its .NET 8 SDK cannot target net10.0); build it with src/RimMandrake/bridgetools/build.py, whose --apply refuses while RimWorld runs.

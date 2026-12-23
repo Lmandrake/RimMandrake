@@ -1,0 +1,1 @@
+Nomad's RimMandrake clone is sparse (no world/ folder), so selftest_planet_wind.py goes RED here with FileNotFoundError on world/ASHKARR_WORLDMAP_tiles.csv; run it in ~/ClaudeWork/rimmandrake-wind/repo, which has world/. Also selftest_game_wait.py fails on macOS (no /proc, ChildProcessError): run game-queue tests on Archmagi (~/rm/bench).
