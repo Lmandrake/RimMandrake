@@ -56,6 +56,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.append(os.path.join(HERE, "..", "..", "rimflow"))
+import game_names  # noqa: E402  the one list of games
 import failure_class as FC  # noqa: E402
 import fault_monitor as FM  # noqa: E402
 import invalid_class as IC  # noqa: E402
@@ -687,8 +688,7 @@ def ingest_group(job, res, item, gres, att, names=None):
             continue
         rc, out = rimflow("finding", "--from", run, "--name", name, "--type", "UNTRIAGED", "--severity", "medium",
                           "--why", "%s/%s FAIL on %s%s: %s" % (row.get("chain"), row["row"],
-                                                             {"stevedesktop": "Guardian", "stevedesktop.b":
-                                                              "Steve2", "stevedesktop.c": "Steve3"}.get(host, host), in_window(gres),
+                                                             "Guardian" if host == "stevedesktop" else game_names.show_key(host), in_window(gres),
                                                              (row.get("detail") or "")[:160]))
         if rc != 0:     # retried: the run is reused, findings already filed are found in the shard
             return {"error": "finding %s not recorded: %s" % (name, out[-120:])}

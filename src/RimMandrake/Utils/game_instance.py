@@ -21,6 +21,8 @@ process means, and game_paths, rimbridge_client and driver_lock follow that name
     python3 src/RimMandrake/Utils/game_instance.py status
     python3 src/RimMandrake/Utils/game_instance.py free [--busy a] [--for "why"]   the first game a run may take, else 3
     python3 src/RimMandrake/Utils/game_instance.py leftovers        games up with nobody holding them (may be stopped)
+    python3 src/RimMandrake/Utils/game_instance.py sizes [--over GB [--stop-free]]   private memory of each game, as JSON; a
+                                                                    swollen game nobody holds is stopped, a held one never
 
 Exit 0 ok; 1 confirmed stop failed; 2 BLIND (could not look); 3 REFUSED, with the reason.
 
@@ -1500,6 +1502,56 @@ def leftovers(busy=(), refusal=None, holder=None):
             and not refusal(g["instance"], "is %s an idle leftover" % _n(g["instance"]))]
 
 
+SIZE_OK = "SIZE-OK"                 # the size query's last line: without it no size was read
+
+
+def private_gb(pids_):
+    """-> {pid: private memory in GiB} of the live processes among `pids_`. Raises Blind when Windows did not answer."""
+    if not pids_:
+        return {}
+    try:
+        r = _ps("Get-Process -Id %s -ErrorAction SilentlyContinue | ForEach-Object { '{0}|{1}' -f $_.Id, "
+                "$_.PrivateMemorySize64 }; '%s'" % (",".join(str(int(p)) for p in pids_), SIZE_OK))
+    except (OSError, subprocess.SubprocessError) as e:
+        raise Blind("the game sizes did not answer: %s: %s" % (type(e).__name__, e))
+    lines = (r.stdout or "").replace("\r", "").splitlines()
+    if SIZE_OK not in lines:
+        raise Blind("the game sizes did not answer (exit %s): %s" % (r.returncode, (r.stderr or r.stdout or "").strip()))
+    return {int(m.group(1)): int(m.group(2)) / 2.0 ** 30 for m in (re.match(r"(\d+)\|(\d+)$", x.strip()) for x in lines) if m}
+
+
+def sizes(over=None, stop_free=False, seat=None, sizer=None, holder=None, stopper=None):
+    """-> [{game, pid, private_gb, over, holder, act}] for each game up on this machine, by its name. Danger it guards: one
+    swollen game takes the memory of the others (Steve1's session of 2026-12-14 grew to 23.9 GB private while a normal game
+    held 3.5 GB; design/RimMandrake/stevedesktop_fourth_game_2026-12-14.md). `over`: the private size in GB past which a
+    game is swollen. A swollen game that a run or the owner holds is only reported (act "held"), never ended. With
+    stop_free a swollen game that nobody holds is stopped (act "stopped"), through stop() and its own bridge check, pinned
+    to the process that was measured. The next holder starts it again."""
+    rows = games()
+    if any(g["instance"] is None for g in rows):
+        raise Blind("cannot read a game's command line, so no size can be given to a game")
+    got = (sizer or private_gb)([g["pid"] for g in rows])
+    holder, stopper, out = holder or held_by_anyone, stopper or stop, []
+    for g in sorted(rows, key=lambda g: (g["instance"], g["pid"])):
+        size = got.get(g["pid"])
+        if size is None:
+            continue                    # it closed between the two reads
+        row = {"game": _n(g["instance"]), "pid": g["pid"], "private_gb": round(size, 2),
+               "over": over is not None and size > over, "holder": None, "act": None}
+        if row["over"]:
+            row["holder"] = holder(g["instance"])
+            row["act"] = "held" if row["holder"] else "free"
+            if stop_free and not row["holder"]:
+                try:
+                    rc, text = stopper(g["pid"], name=g["instance"], purpose="swollen: %.1f GB private, over %g GB" % (
+                        size, over), seat=seat, expected_start=g["start"])
+                    row["act"], row["said"] = "stopped" if rc == 0 else "stop failed", text
+                except Refused as e:    # a run took it between the two reads: it is that run's game now
+                    row["act"], row["said"] = "held", str(e)
+        out.append(row)
+    return out
+
+
 def brief(name, full_list=None, mach=None):
     """A run brief's section naming the game it drives (maturation.game_brief, the Dispatch step's in-game runs).
     full_list: the visit's full-list checks; on a named game they cannot run (his full list on the second game beside
@@ -1607,6 +1659,10 @@ def main(argv=None):
     s.add_argument("--busy", action="append", default=[], help="a game a live run already drives (repeatable)")
     s.add_argument("--for", dest="purpose", default=None)
     sub.add_parser("leftovers")
+    s = sub.add_parser("sizes", help="private memory of each game up; --over marks swollen games")
+    s.add_argument("--over", type=float, default=None, help="GB of private memory past which a game is swollen")
+    s.add_argument("--stop-free", action="store_true", help="stop a swollen game that nobody holds (never a held one)")
+    s.add_argument("--seat", default=None)
     a = ap.parse_args(argv)
     try:
         if a.cmd == "env":
@@ -1632,6 +1688,8 @@ def main(argv=None):
             if not got:
                 raise Refused("no game is free: %s" % "; ".join("%s: %s" % (_n(k), v) for k, v in sorted(why.items())))
             print(_n(got))
+        elif a.cmd == "sizes":
+            print(json.dumps({"games": sizes(a.over, a.stop_free and a.over is not None, a.seat)}))
         elif a.cmd == "leftovers":
             for g in leftovers():
                 print("%s  pid %d  up, nobody holds it: may be stopped (game_instance.py stop --instance %s)" % (

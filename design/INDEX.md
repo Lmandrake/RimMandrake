@@ -7826,7 +7826,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the SteveDesktop lane drives Steve1, Steve2 and Steve3 at once, Design Version 0.2.0 | — |
+| `boundary.md` | BOUNDARY: the SteveDesktop lane drives Steve1 to Steve4 at once, Design Version 0.3.0 | — |
 | `polish.md` | Polish: the two-game lane of SteveDesktop | — |
 
 ### `design/specs/2026-11-23-stevedesktop-work-to-code/`

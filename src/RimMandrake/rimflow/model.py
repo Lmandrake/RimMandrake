@@ -3623,7 +3623,7 @@ def ambient_window_seat():
 def bridge_gate(seat, host=None):
     """-> None if `seat` may touch the game (it holds that game's bridge), else the refusal text. seat None (the owner)
     always passes. `host` names which machine's game (BRIDGE_LOCK_WIDEN_ONE_PER_HOST). Any game on the local machine
-    (ArchBig and ArchSmall on Archmagi; Steve1, Steve2 and Steve3 on SteveDesktop) is judged by its own driver lock,
+    (ArchBig and ArchSmall on Archmagi; Steve1 to Steve4 on SteveDesktop) is judged by its own driver lock,
     the one record (game_lock.py), when readable here; another machine's game (or a host with no lock path, such as the
     Mac or a test ledger) is judged by the ledger."""
     if not seat:

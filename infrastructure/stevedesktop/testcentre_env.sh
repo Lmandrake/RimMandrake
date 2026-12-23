@@ -17,7 +17,9 @@ export RM_GAME_USERDATA="/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/Ri
 export RM_GAME_LOGDIR="$RM_GAME_USERDATA"
 export RM_DATA_ROOT=/mnt/d/RimTest/data
 export RM_INSTANCES_ROOT=/mnt/d/ClaudeWork/rimmandrake/instances   # game_instance.py: where games b's and c's data folders live
-export RM_GAME_INSTANCES=a,b,c      # Steve1, Steve2, Steve3 (game_instance.instances: game_lock, game_version, log_route read them)
+# No RM_GAME_INSTANCES here: game_instance.instances reads this machine's games from game_names.GAMES, the one list. The
+# unset clears an old list that a shell started before 2026-12-22 still carries (a,b,c left Steve4 out).
+unset RM_GAME_INSTANCES
 
 for _v in RM_STEAMAPPS/p RM_GAME_USERDATA/p RM_GAME_LOGDIR/p RM_DATA_ROOT/p RM_INSTANCES_ROOT/p; do
     case ":${WSLENV:-}:" in *":$_v:"*) ;; *) WSLENV=${WSLENV:+$WSLENV:}$_v ;; esac

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""companion_guard.py - does each game hold the current JawaBench companion? The claim guard and the read of all five.
+"""companion_guard.py - does each game hold the current JawaBench companion? The claim guard and the read of every game.
 
 The danger: a run on a game with an old companion gets a missing tool's fallback, a COULD NOT LOOK row or an older tool's
 reading, and nothing names the cause (`jawa/site_census` reached only Steve1 on 2026-12-14; Steve2 and Steve3 held
@@ -14,7 +14,7 @@ no companion source changes no hash. Four answers, each by name:
     NONE     the game is installed here and has no companion DLL
 (NOT A LIVE GAME: no install of that game here, or a test ledger with no RM_COMPANION_DLL_<LETTER>; nothing to guard.)
 
-    companion_guard.py status [--json] [--no-fetch]   one line for each of the five games; the other machine's over ssh
+    companion_guard.py status [--json] [--no-fetch]   one line for each game of game_names.GAMES; the other machine's over ssh
     companion_guard.py facts --json                   this machine's games, raw (what `status` runs over ssh)
 
 status exit: 0 every game CURRENT, 1 any OLD or NONE, 2 otherwise any UNREAD.
@@ -179,7 +179,7 @@ def claim_refusal(letter):
     return code, "%s: %s. %s, or pass --despite-old-companion \"<why>\"" % (word, v["line"], repair(letter))
 
 
-# --- the read of all five ---------------------------------------------------------------------------------------------
+# --- the read of every game -------------------------------------------------------------------------------------------
 def local_facts():
     here = game_names.machine()
     return [facts(l) for l in game_names.letters_on(here)]
@@ -202,7 +202,7 @@ def far_facts(machine):
 
 
 def status(do_fetch=True):
-    """-> (rows, notes): one judged row for each of the five games, in game_names order."""
+    """-> (rows, notes): one judged row for each game, in game_names order."""
     repo, notes = _repo(), []
     if do_fetch:
         cause = fetch_origin(repo)
@@ -240,7 +240,7 @@ def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("status", help="one line for each of the five games")
+    s = sub.add_parser("status", help="one line for each game")
     s.add_argument("--json", action="store_true")
     s.add_argument("--no-fetch", action="store_true", help="judge on this clone's origin/main as it is")
     f = sub.add_parser("facts", help="this machine's games, raw")

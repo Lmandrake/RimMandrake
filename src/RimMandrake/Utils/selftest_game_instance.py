@@ -37,7 +37,7 @@ def names(w):
     # Steve1 and Steve2 only, while Steve3 was held (game_instance.free never offered Steve3 there either)
     saved = {k: os.environ.pop(k, None) for k in ("RM_GAME_INSTANCES", "RM_HOST")}
     try:
-        for host, want in (("stevedesktop", ["a", "b", "c"]), ("archmagi", ["a", "b"])):
+        for host, want in (("stevedesktop", ["a", "b", "c", "d"]), ("archmagi", ["a", "b"])):
             os.environ["RM_HOST"] = host
             check(G.instances() == want, "with no RM_GAME_INSTANCES, %s's games are the ones game_names places there: %s"
                   % (host, G.instances()))
@@ -454,6 +454,44 @@ def both_orders(w):
     w.clear()
 
 
+def sizes_unit():
+    """A swollen game is ended only when nobody holds it (Steve1's 23.9 GB session, 2026-12-14): sizes() with its three
+    outside reads replaced (the process list, the sizes, the holders)."""
+    keep, stops = G.games, []
+    rows = [{"instance": "a", "pid": 11, "start": 1.0}, {"instance": "b", "pid": 12, "start": 2.0},
+            {"instance": "c", "pid": 13, "start": 3.0}]
+    held = {"a": "BENCH holds it"}
+
+    def stopper(pid_, **k):
+        stops.append((pid_, k.get("expected_start")))
+        return 0, "stopped"
+
+    def ask(**k):
+        got = G.sizes(sizer=lambda p: {11: 23.9, 12: 18.0, 13: 3.5}, holder=held.get, stopper=k.pop("stopper", stopper), **k)
+        return [(r["pid"], r["over"], r["act"]) for r in got]
+    try:
+        G.games = lambda: rows
+        got = ask(over=16.0)
+        check(got == [(11, True, "held"), (12, True, "free"), (13, False, None)] and not stops,
+              "sizes --over marks the swollen games and ends none without --stop-free: %s %s" % (got, stops))
+        got = ask(over=16.0, stop_free=True)
+        check(got == [(11, True, "held"), (12, True, "stopped"), (13, False, None)] and stops == [(12, 2.0)],
+              "--stop-free ends only the swollen game nobody holds, pinned to the measured process: %s %s" % (got, stops))
+
+        def taken(pid_, **k):
+            raise G.Refused("a run took it")
+        got = ask(over=16.0, stop_free=True, stopper=taken)
+        check(got[1] == (12, True, "held"), "a game a run took between the two reads is held, not a failure: %s" % (got,))
+        G.games = lambda: [dict(rows[0], instance=None)]
+        try:
+            ask(over=16.0, stop_free=True)
+            check(False, "a game whose owner cannot be read stops the look")
+        except G.Blind:
+            check(True, "a game whose owner cannot be read stops the look (Blind), and nothing is ended")
+    finally:
+        G.games = keep
+
+
 def free(w):
     """A live run never waits for a game while one is free, and never takes one another run holds: `free` answers the
     first game whose bridge `rimflow bridge idle` calls takeable (free, ours or stale), up or down; --busy names games a
@@ -723,6 +761,8 @@ def main():
         kept_copy_outlives_a()
     if not only or "one_seven" in only:
         one_seven_exe_seen()
+    if not only or "sizes" in only:
+        sizes_unit()
     w = F.World(F.REPO)
     os.environ.update({k: v for k, v in w.env.items() if k in ("RM_INSTANCES_ROOT",)})
     try:

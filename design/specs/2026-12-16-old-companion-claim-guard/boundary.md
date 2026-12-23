@@ -63,7 +63,7 @@ its own current source. Exit 0 every game CURRENT, 1 any game OLD or NONE, 2 oth
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **a-game-name-of-the-five.** `ArchBig`, `ArchSmall`, `Steve1`, `Steve2`, `Steve3`, as `game_names.py` reads them.
+- **a-game-name-of-the-list.** `ArchBig`, `ArchSmall`, `Steve1` to `Steve4`, as `game_names.py` reads them.
 - **a-companion-built-by-build-py.** A DLL that `build.py` stamped with `JawaBenchSrcHash`.
 - **a-clone-with-the-companion-sources-in-git.** The clone that runs the door can read the companion folder's tree.
 - **an-ssh-door-to-the-other-machine** for `status` (the far clone has this `companion_guard.py`).
@@ -99,7 +99,7 @@ its own current source. Exit 0 every game CURRENT, 1 any game OLD or NONE, 2 oth
 - **a-take-already-held-is-not-checked.** A re-entrant claim of a held game passes, whatever its companion.
 - **wait-ends-at-once-when-every-wanted-game-is-old.**
 - **scene-open-refuses-old-companion.** scene.py's `_lock` turns exit 4 into `OLD_COMPANION` with the line as repair.
-- **status-prints-one-line-for-each-of-the-five-games.** The other machine's games come through ssh; a far machine that
+- **status-prints-one-line-for-each-game.** The other machine's games come through ssh; a far machine that
   does not answer reads UNREAD by name, never CURRENT.
 - **the-far-command-sources-steve-env-on-stevedesktop-only.** Measured 2026-12-16: with SteveDesktop's environment file
   sourced on Archmagi, `game_lock.lock_path("a")` read None and ArchBig's install read `/mnt/d/SteamLibrary/...`, so a

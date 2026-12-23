@@ -33,6 +33,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import control as C
+import game_names
 import control_settings as S
 
 # budget: danger=SteveDesktop acts on stale holds or switches after Archmagi stops pushing; ends no work: test lane stops new work until a fresh copy lands
@@ -79,7 +80,7 @@ def is_stevedesktop():
     if raw is None:
         raw = socket.gethostname()
     host = raw.strip().lower()
-    return host.startswith("stevedesktop") or host in ("steve", "steve1", "steve2", "steve3")
+    return host.startswith("stevedesktop") or host == "steve" or host in [n.lower() for n in game_names.names_on("stevedesktop")]
 
 
 def snapshot_path():

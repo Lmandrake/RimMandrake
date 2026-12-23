@@ -100,7 +100,7 @@ producers                                  Windows, E:\telemetry  (survives wsl 
 ```
 
 - `<data root>` is the folder that `python3 src/RimMandrake/Utils/rmpaths.py` prints.
-- **All five games are read** (ArchBig, ArchSmall, Steve1, Steve2, Steve3; the list is `src/RimMandrake/rimflow/game_names.py`). A game on Archmagi is
+- **Every game is read** (ArchBig, ArchSmall, Steve1 to Steve4; the list is `src/RimMandrake/rimflow/game_names.py`). A game on Archmagi is
   read from its own folder. A game on another machine is copied each minute by `rm-telemetry-pull.timer`
   (`telemetry/pull_games.py`) into `E:\telemetry\inbox\games\<machine>\`. Every game series, event and bridge call
   carries its `game`.

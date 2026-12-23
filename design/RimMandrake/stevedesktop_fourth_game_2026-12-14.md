@@ -1,7 +1,34 @@
 # Does SteveDesktop hold a fourth game? Readings of 2026-12-14
 
-Line `RIMMANDRAKE_MEASURE_WHETHER_STEVEDESKTOP_HOLDS_A_FOURTH_GAME` (Conductor brief, 2026-12-14). Decision: **NO ROOM.**
-Windows memory is short. The graphics card has room. Steve4 is not made.
+Line `RIMMANDRAKE_MEASURE_WHETHER_STEVEDESKTOP_HOLDS_A_FOURTH_GAME` (Conductor brief, 2026-12-14). Decision of 2026-12-14: **NO ROOM**,
+because Windows memory was short. Decision of 2026-12-22: **ROOM** (the next section); Steve4 is made.
+
+## The new readings and the decision of 2026-12-22: ROOM
+
+Line `RIMMANDRAKE_SET_UP_STEVE4_A_FOURTH_GAME_ON_GUARDIAN_OPEN`. The owner, 9:23 PM PST 2026-12-22, to a fourth game on
+Guardian: "yes". **Decision: ROOM, by the same rule.** Steve4 is made (`infrastructure/stevedesktop/RUNBOOK.md`, the Steve4 paragraph).
+
+What changed since 2026-12-14: Guardian's `.wslconfig` now gives WSL 28 GB (it took 64 GB), so lever 1 below is done.
+
+Three games up, each held by a run, each with a map loaded and paused [measured with the sampler]:
+
+| time (PST, Dec 22) | Windows free of 127.9 GB | Steve1 | Steve2 | Steve3 | card used / free of 11,264 MiB |
+|---|---|---|---|---|---|
+| 9:55:12 PM | 70.6 GB | 4.0 GB, 813 MiB | 3.5 GB, 686 MiB | 2.8 GB, 622 MiB | 3,308 / 7,720 |
+| 9:55:33 PM | 70.6 GB | 4.0 GB, 813 MiB | 3.5 GB, 686 MiB | 2.8 GB, 622 MiB | 3,307 / 7,720 |
+
+- Windows memory: the rule needs 47.8 GB free (a fourth game of 23.9 GB, then one more). Windows has 70.6 GB. **Room, by 22.8 GB.**
+- Graphics memory: a fourth game of 2,050 MiB leaves 5,670 MiB. **Room.**
+- Processor: 34% to 50% busy in six 5-second samples, queue 0 to 1. At 9:15 PM the Conductor read 70% to 78%. Part of the
+  difference is the launch guards: a guard made by RimMandrake `1e583835b58` or later uses about 0.013 of a core
+  (`focus_probe.py guards` on Guardian, 9:54 PM, GREEN), and a guard from before it used 0.3 to 0.7.
+- Disk `D:` is the tight part: it holds every game's install and WSL's own disk. While the install of Steve4 was copied,
+  the disk was 97% to 100% busy, with 36 to 42 ms for one read.
+- The game that grew to 23.9 GB on 2026-12-14 stays possible. The test lane's tick now reads each game's private memory
+  every 5 minutes, ends a free game over 16 GB and raises an alarm for a held one
+  (`design/specs/2026-11-25-steve-idle-game-stop/boundary.md`).
+
+The readings are in `samples_2026-12-22.jsonl` beside the sampler.
 
 ## The decision rule (from the brief)
 

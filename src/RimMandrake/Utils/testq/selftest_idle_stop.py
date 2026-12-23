@@ -167,8 +167,30 @@ def t_the_lanes_own_guard_does_not_refuse_its_stop():
         w.close()
 
 
+def t_a_swollen_game_is_looked_at_every_five_minutes_and_named():
+    I, _sent, _run = fresh()
+    asked = []
+    answer = {"games": [{"game": "Steve1", "pid": 4, "private_gb": 23.9, "over": True, "holder": "BENCH holds it", "act": "held"},
+                        {"game": "Steve2", "pid": 5, "private_gb": 17.0, "over": True, "holder": None, "act": "stopped"}]}
+
+    def run(_T, cmd):
+        asked.append(cmd)
+        return 0, "a warning line\n" + json.dumps(answer)
+    rec = I.size_step(T, now=T0, run=run)
+    check(len(asked) == 1 and "game_instance.py sizes --over 16 --stop-free" in asked[0] and rec["games"] == answer["games"]
+          and T.read_json(T.q("steve_game_sizes.json"))["games"] == answer["games"],
+          "a-swollen-game-is-looked-at: one ask over ssh, its answer kept %s" % asked)
+    log = open(T.q("tick.log")).read()
+    check("Steve2 swollen at 17.0 GB" in log and "Steve1" not in log,
+          "a-swollen-game-is-looked-at: a stop is logged, a held game is not called stopped: %s" % log)
+    check(I.size_step(T, now=T0 + I.SIZE_EVERY_S - 1, run=run) is None and len(asked) == 1,
+          "a-swollen-game-is-looked-at: no second ask inside SIZE_EVERY_S")
+    rec = I.size_step(T, now=T0 + I.SIZE_EVERY_S, run=lambda _T, _c: (2, "BLIND: the process list did not answer"))
+    check("games" not in rec and "BLIND" in rec["error"], "a-failed-look-is-written-with-its-cause, never as no game %s" % rec)
+
+
 def main():
-    for t in (t_a_game_in_use_is_never_stopped, t_an_idle_game_is_stopped_after_the_idle_time,
+    for t in (t_a_swollen_game_is_looked_at_every_five_minutes_and_named, t_a_game_in_use_is_never_stopped, t_an_idle_game_is_stopped_after_the_idle_time,
               t_a_refused_stop_waits_and_is_named, t_the_next_job_starts_the_game,
               t_the_lanes_own_guard_does_not_refuse_its_stop):
         t()

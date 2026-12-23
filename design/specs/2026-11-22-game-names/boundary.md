@@ -16,7 +16,7 @@ This page covers only these parts of the files named; the rest of each file has 
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **a-game-as-typed.** A game name in any letter case (ArchBig, ArchSmall, Steve1, Steve2); an instance letter (`a`,
+- **a-game-as-typed.** A game name in any letter case (ArchBig, ArchSmall, Steve1 to Steve4); an instance letter (`a`,
   `b`, and on); a bridge key (`archmagi`, `archmagi.b`, `stevedesktop`, `stevedesktop.b`, `<machine>.a`); any of these
   after `game:`.
 - **this-machine.** `RM_HOST`, else the host name. A host that is not a game machine reads as Archmagi, the default
@@ -25,7 +25,7 @@ This page covers only these parts of the files named; the rest of each file has 
 ## DOES NOT SURVIVE (not promised)
 
 - **a-game-past-the-named-ones-on-a-machine.** A letter that `game_names.GAMES` does not name on its machine (past `b`
-  on Archmagi, past `c` on Guardian, where Steve3 is `c`) has no name from the owner. It reads as its bridge key
+  on Archmagi, past `d` on Guardian, where Steve4 is `d`) has no name from the owner. It reads as its bridge key
   (`archmagi.c`), never as another game's name.
 - **a-raw-reader-of-rm-game-instance.** `RM_GAME_INSTANCE` stays a letter. A shell that sets it to a name by hand is
   not read by `host_guard`, `model` or `game_paths`; `game_instance.py env <name>` exports the letter.

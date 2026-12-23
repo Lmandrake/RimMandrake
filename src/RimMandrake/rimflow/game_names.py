@@ -2,13 +2,14 @@
 """game_names.py - the one map from a game's internal key to the name people and agents read and type.
 
 The owner named the four games (card, 2026-11-22): ArchBig, ArchSmall, Steve1, Steve2; Steve3 followed the same pattern
-(RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE, 2026-12-13). The internal keys do not change:
+(RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE, 2026-12-13), then Steve4 (a trial, 2026-12-22). A new game is one line
+in GAMES: every program that lists games reads it here (selftest_one_game_list.py). The internal keys do not change:
 a game is a letter on its machine (`a` Steam's install, `b` its own install), a bridge key is `machine[.letter]`, a
 control-store scope is `game:<letter>`. Every reader shows `show(...)`; every input goes through `letter(...)` or
 `key(...)`, which take the new names in any letter case and the old keys as aliases, and refuse an unknown name by
 name (never a default game).
 
-    python3 src/RimMandrake/rimflow/game_names.py            the four games, their keys and aliases
+    python3 src/RimMandrake/rimflow/game_names.py            the games, their keys and aliases
 
 Page: design/specs/2026-11-22-game-names/boundary.md.
 Tests: src/RimMandrake/rimflow/selftest_game_names.py.
@@ -25,6 +26,7 @@ GAMES = (
     ("Steve1", "stevedesktop", "stevedesktop", "a"),     # SteveDesktop's first game (its test lane)
     ("Steve2", "stevedesktop.b", "stevedesktop", "b"),   # SteveDesktop's second game
     ("Steve3", "stevedesktop.c", "stevedesktop", "c"),   # SteveDesktop's third game (instances/c/game)
+    ("Steve4", "stevedesktop.d", "stevedesktop", "d"),   # the fourth game, a trial since 2026-12-22 (instances/d/game)
 )
 MACHINES = ("archmagi", "stevedesktop")
 # Machine key -> (the name a person reads, the name that records, settings and switches store). The user named the
@@ -46,6 +48,18 @@ def keys_on(mach):
 def letters_on(mach):
     """-> the letters of machine `mach`'s games, in order ('a', 'b', 'c' on stevedesktop): the registry's own list."""
     return tuple(l for _n, _k, m, l in GAMES if m == mach)
+
+
+def names_on(mach):
+    """-> the names of machine `mach`'s games, in order ('Steve1', 'Steve2', ... on stevedesktop)."""
+    return tuple(n for n, _k, m, _l in GAMES if m == mach)
+
+
+# The test lane's runner clone of each Guardian game, relative to the home folder: Steve1 and Steve2 on ~/rm, every later
+# game on ~/rmbig, the second NVMe disk (~/rm filled to 0 bytes on 2026-12-13 with a third runner clone on it).
+def lane_clone(letter):
+    """-> 'rm/runner' for a, 'rm/runner_b' for b, 'rmbig/runner_<letter>' for each later game of Guardian."""
+    return {"a": "rm/runner", "b": "rm/runner_b"}.get(letter) or "rmbig/runner_" + letter
 
 
 def machine_key(text):
@@ -199,7 +213,7 @@ def show_scope(scope):
 
 # "game a", "Game b's", "game:a" in a message our own code formatted -> the game's name. Not "game a run" / "game a live
 # run" (English: "the first game a run may take"), which name no game.
-_LETTER_TEXT = re.compile(r"\b([Gg])ame(:| )([abc])\b(?! (?:live )?run\b)")
+_LETTER_TEXT = re.compile(r"\b([Gg])ame(:| )([%s])\b(?! (?:live )?run\b)" % "".join(sorted({g[3] for g in GAMES})))
 
 
 def name_text(text, mach=None):

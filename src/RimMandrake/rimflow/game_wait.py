@@ -4,7 +4,7 @@
     game_lock.py claim --any [--list full|tier] [--machine archmagi|stevedesktop] --for "<what>" [--seat S]
     game_lock.py wait   <Game>|--any [same flags] [--poll S] [--far-poll S]
 
-`claim --any` takes the first free game of ArchBig, ArchSmall, Steve1, Steve2, Steve3 that can run the caller's mod
+`claim --any` takes the first free game of ArchBig, ArchSmall, Steve1 to Steve4 that can run the caller's mod
 list, on either machine, and says which. `wait` does the same but queues the caller when none is free, first come
 first served, and returns the moment a game is free and claimed for the caller. It has no time limit and the caller
 writes no loop. The queue is a directory of ticket files beside each game's lock (`<lock>.queue/`), one ticket per

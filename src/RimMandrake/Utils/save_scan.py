@@ -72,7 +72,7 @@ def _def_roots():
     try:
         sys.path.insert(0, str(HERE))
         import game_instance
-        for name in ('Steve2', 'Steve3', 'ArchSmall'):
+        for name in [g[0] for g in reversed(game_instance.game_names.GAMES) if g[3] != 'a']:
             try:
                 game = game_instance.game_dir(name)
             except Exception:       # noqa: BLE001  a game of the other machine

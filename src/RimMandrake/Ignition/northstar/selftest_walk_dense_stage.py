@@ -79,7 +79,7 @@ def check_walk_stage_config():
     rb = cfg.get("rebuild") or {}
     steps = rb.get("steps") or []
 
-    for game in ("ArchBig", "ArchSmall", "Steve1", "Steve2", "Steve3"):
+    for game in ("ArchBig", "ArchSmall", "Steve1", "Steve2", "Steve3", "Steve4"):
         loads = WS.rebuild_loads(rb, game)
         check("ignition_rebuild_loads_no_preexisting_save_" + game,
               loads == [],

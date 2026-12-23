@@ -239,23 +239,26 @@ def far_world(repo, near_hashes, far_hashes):
     return near
 
 
-def t_status_prints_one_line_for_each_of_the_five_games():
+def t_status_prints_one_line_for_each_game():
     repo = Repo()
     cur = repo.at(repo.c2)
-    near = far_world(repo, {"a": cur, "b": cur}, {"a": cur, "b": OLD_HASH, "c": ""})
+    near = far_world(repo, {"a": cur, "b": cur}, {"a": cur, "b": OLD_HASH, "c": "", "d": ""})
     r = subprocess.run([sys.executable, CG, "status", "--no-fetch"], env=near.env, capture_output=True, text=True,
                        timeout=120)
-    lines = [x for x in r.stdout.splitlines() if x.split(":")[0] in ("ArchBig", "ArchSmall", "Steve1", "Steve2", "Steve3")]
-    want = {"ArchBig": "CURRENT", "ArchSmall": "CURRENT", "Steve1": "CURRENT", "Steve2": "OLD", "Steve3": "NONE"}
+    import game_names
+    names = [g[0] for g in game_names.GAMES]
+    lines = [x for x in r.stdout.splitlines() if x.split(":")[0] in names]
+    want = dict({n: "NONE" for n in names},     # Steve3 and on: no companion was planted
+                ArchBig="CURRENT", ArchSmall="CURRENT", Steve1="CURRENT", Steve2="OLD")
     got = {x.split(":")[0]: x.split(":")[1].split()[0] for x in lines}
-    check(len(lines) == 5 and got == want and r.returncode == 1,
-          "status prints the five games, the far ones over ssh, and exits 1 on an old game", r.stdout + r.stderr)
+    check(len(lines) == len(names) and got == want and r.returncode == 1,
+          "status prints every game of game_names.GAMES, the far ones over ssh, and exits 1 on an old game", r.stdout + r.stderr)
     check("--instance Steve2" in r.stdout, "the old far game's line carries its repair", r.stdout)
     near.env["RM_FAR_SSH"] = "false"
     r = subprocess.run([sys.executable, CG, "status", "--no-fetch"], env=near.env, capture_output=True, text=True,
                        timeout=120)
     got = {x.split(":")[0]: x.split(":")[1].split()[0] for x in r.stdout.splitlines() if x.startswith("Steve")}
-    check(got == {"Steve1": "UNREAD", "Steve2": "UNREAD", "Steve3": "UNREAD"} and r.returncode == 2,
+    check(got == {n: "UNREAD" for n in game_names.names_on("stevedesktop")} and r.returncode == 2,
           "a far machine that does not answer reads UNREAD for each of its games, exit 2", r.stdout + r.stderr)
 
 
@@ -327,7 +330,7 @@ def main():
               t_a_take_already_held_is_not_checked,
               t_wait_ends_at_once_when_every_wanted_game_is_old,
               t_scene_open_refuses_old_companion,
-              t_status_prints_one_line_for_each_of_the_five_games,
+              t_status_prints_one_line_for_each_game,
               t_the_far_command_sources_steve_env_on_stevedesktop_only,
               t_a_clone_behind_origin_fetches_once_on_unknown_build_commit):
         try:

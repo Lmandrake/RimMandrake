@@ -134,15 +134,13 @@ EX_BUSY = 75
 ARCHMAGI = "archmagi"
 STEVE = "stevedesktop"
 # Steve2, SteveDesktop's second game (RIMMANDRAKE_FILL_BOTH_STEVEDESKTOP_GAMES_HE_SAYS_IT_HOLDS_TWO; page
-# design/specs/2026-11-23-steve-two-games-lane/boundary.md), and Steve3, its third
-# (RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE). Each has its own install, runner clone and worker home; the same
+# design/specs/2026-11-23-steve-two-games-lane/boundary.md), Steve3, its third
+# (RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE), and Steve4, its fourth. Each has its own install, runner clone and worker home; the same
 # machine, so the machine's pause (paused.json) and fault windows are its too. Driven only while QHOME/<name>.on exists
-# and QHOME/<name>.stop does not (steve2.on, steve3.on).
+# and QHOME/<name>.stop does not (steve2.on, steve3.on, steve4.on).
 STEVE2 = "stevedesktop.b"
 STEVE3 = "stevedesktop.c"
-REMOTE_RUNNER_B = os.environ.get("TESTQ_REMOTE_RUNNER_B", "~/rm/runner_b")
 STEVE1_HOME = "/mnt/d/RimTest/testq"          # Steve1's worker home on SteveDesktop: its companion inbox is the stager's
-STEVE2_HOME = os.environ.get("TESTQ_STEVE2_HOME", "/mnt/d/RimTest/testq.b")
 INSTANCES_WSL = "/mnt/d/ClaudeWork/rimmandrake/instances"     # SteveDesktop's game_instance root (RM_INSTANCES_ROOT)
 STEVE2_SAVES = INSTANCES_WSL + "/b/Saves"     # Steve2's data folder (game_instance.py env b)
 
@@ -155,16 +153,20 @@ def _prefix(letter, home, host):
                                                                                                  STEVE1_HOME))
 
 
-STEVE2_PREFIX = os.environ.get("TESTQ_STEVE2_PREFIX") or _prefix("b", STEVE2_HOME, STEVE2)
-# SteveDesktop's games after Steve1: host key -> its name, letter, runner clone, worker home and env prefix. The one table:
-# every per-game loop of the lane (the tick, the reading, the idle stop, the companion copy) reads it.
-EXTRA_GAMES = {
-    STEVE2: {"name": "Steve2", "letter": "b", "runner": REMOTE_RUNNER_B, "home": STEVE2_HOME, "prefix": STEVE2_PREFIX},
-    # ~/rmbig is SteveDesktop's second NVMe disk (RUNBOOK): ~/rm, the first, filled to 0 bytes on 2026-12-13 with runner_c on it
-    STEVE3: {"name": "Steve3", "letter": "c", "runner": os.environ.get("TESTQ_REMOTE_RUNNER_C", "~/rmbig/runner_c"),
-             "home": os.environ.get("TESTQ_STEVE3_HOME", "/mnt/d/RimTest/testq.c")},
-}
-EXTRA_GAMES[STEVE3]["prefix"] = os.environ.get("TESTQ_STEVE3_PREFIX") or _prefix("c", EXTRA_GAMES[STEVE3]["home"], STEVE3)
+# Guardian's games after Steve1: host key -> its name, letter, runner clone, worker home and env prefix. The one table of
+# the lane, one row for each game of game_names.GAMES: every per-game loop (the tick, the reading, the idle stop, the
+# companion copy) reads it. A game's env: TESTQ_REMOTE_RUNNER_<LETTER>, TESTQ_<NAME>_HOME, TESTQ_<NAME>_PREFIX.
+
+
+def _extra_game(host, name, letter):
+    home = os.environ.get("TESTQ_%s_HOME" % name.upper(), "/mnt/d/RimTest/testq." + letter)
+    return {"name": name, "letter": letter, "home": home,
+            "runner": os.environ.get("TESTQ_REMOTE_RUNNER_" + letter.upper(), "~/" + game_names.lane_clone(letter)),
+            "prefix": os.environ.get("TESTQ_%s_PREFIX" % name.upper()) or _prefix(letter, home, host)}
+
+
+EXTRA_GAMES = {k: _extra_game(k, n, l) for n, k, m, l in game_names.GAMES if m == STEVE and l != "a"}
+REMOTE_RUNNER_B, STEVE2_PREFIX = EXTRA_GAMES[STEVE2]["runner"], EXTRA_GAMES[STEVE2]["prefix"]
 STEVE_HOSTS = (STEVE,) + tuple(EXTRA_GAMES)
 
 
@@ -935,6 +937,7 @@ def cmd_tick(_a):
                 games_reading()
                 import idle_stop    # a game no job used for 30 min is stopped, for the memory (owner, 2026-11-25)
                 idle_stop.step(sys.modules[__name__])
+                idle_stop.size_step(sys.modules[__name__])
             except SshDown as e:
                 S.dump({"down_since": S.utcnow(), "last_probe": time.time(), "last_error": str(e)},
                        q("ssh_state.json"))

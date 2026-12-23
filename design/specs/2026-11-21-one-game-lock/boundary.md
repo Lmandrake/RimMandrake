@@ -149,7 +149,7 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   its lock, with the unit and clone that took it, and read it free the moment its process is gone.
 
 - **bridge-gate-reads-each-local-games-lock.** `model.bridge_gate` judges any game on the local machine (ArchBig and
-  ArchSmall on Archmagi; Steve1, Steve2 and Steve3 on SteveDesktop) by that game's own driver lock when its lock path
+  ArchSmall on Archmagi; Steve1 to Steve4 on SteveDesktop) by that game's own driver lock when its lock path
   is readable, even when the ledger entry reads nobody (2026-12-13: `walk_stage.py` on Steve2 held Steve2's driver lock
   through `game_lock.run`, and `modset_builder --apply` was refused because `bridge_gate` read the empty ledger entry
   for `stevedesktop.b`). Another machine's game (Steve2 read from Archmagi, or ArchBig read from SteveDesktop) stays

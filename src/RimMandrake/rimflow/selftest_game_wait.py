@@ -437,18 +437,19 @@ def t_a_waiter_that_is_stopped_leaves_no_ticket():
 def t_wait_takes_a_game_of_the_other_machine_when_this_machines_are_held():
     near, far = world()
     holders = [hold(near, "a"), hold(near, "b")]
-    far_holder = [hold(far, "a"), hold(far, "b"), hold(far, "c")]
+    import game_names
+    far_holder = [hold(far, x) for x in game_names.letters_on("stevedesktop")]
     w = sleeper()
     p = spawn(near, w, "wait", "--any", "--for", "reach across", "--poll", "1", "--far-poll", "1")
     time.sleep(3)
-    check(p.poll() is None, "all five games held: the wait goes on")
+    check(p.poll() is None, "every game held: the wait goes on")
     kill(far_holder[1])
     rc, out, err = finish(p, 30)
     check(rc == 0 and "Steve2" in out and "Guardian" in out, "the wait takes Steve2 when it frees and says "
           "which machine", (rc, out, err))
     lock = far.lock(far.b)
     check(lock and lock["identity"]["pid"] == w.pid, "the far lock names the caller", lock)
-    for x in holders + [far_holder[0], far_holder[2], w]:
+    for x in holders + far_holder[:1] + far_holder[2:] + [w]:
         kill(x)
 
 

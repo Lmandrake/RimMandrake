@@ -87,6 +87,7 @@ _SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
 if _SETTINGS_MODULE not in sys.path:
     sys.path.insert(0, _SETTINGS_MODULE)
 from enomem_read import retry_read  # noqa: E402
+import game_names  # noqa: E402  the one list of games
 from settings_source import settings_path  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -1328,8 +1329,8 @@ def c_steve_takeable(now, rules, ctx):
     sj = read_json(qhome() / "steward.json")
     sj = sj if isinstance(sj, dict) else {}
     steward = "%s%s" % (sj.get("state") or "unread", " (%s)" % sj["reason"] if sj.get("reason") else "")
-    # any of the lane's games (testq.STEVE_HOSTS): a visit job running on Steve2 or Steve3 is the lane's work too
-    lane_hosts = ("stevedesktop", "stevedesktop.b", "stevedesktop.c")
+    # any of the lane's games (testq.STEVE_HOSTS): a visit job running on any of them is the lane's work
+    lane_hosts = game_names.keys_on("stevedesktop")
     work = [(state, j) for state, host, j in jobs if host in lane_hosts and (state == "running" or ready(j))
             and (j.get("requested_by") != FILLER_BY or on_waiting(j, waiting))]
     if work:
@@ -1372,7 +1373,7 @@ def c_steve_takeable(now, rules, ctx):
 # seat probe, so a slow Steve python cannot push that probe past its beat and read the seats as gone.
 STEVE_HOLD_KEY = "steve.game_hold_max_h"
 STEVE_HOLD_UNIT = "h the longest current holder has held one Steve game"
-STEVE_HOLD_GAMES = ("stevedesktop", "stevedesktop.b", "stevedesktop.c")
+STEVE_HOLD_GAMES = game_names.keys_on("stevedesktop")
 STEVE_HOLD_MAX_S = 20.0      # hang guard of the one ssh: a hung host must not hold the pass
 STEVE_HOLD_MIN_S = 4.0       # less than this cannot cover ssh + two python starts on Steve: no reading, not "unreachable"
 STEVE_HOLD_RESERVE_S = 2.0   # inside a beat: room left after the ssh for the family to write its readings
@@ -1439,12 +1440,13 @@ def c_steve_waits(now, probed):
         return {STEVE_WAIT_KEY: U("game_lock.py query all on SteveDesktop: %s" % (
             (raw or "no answer").strip()[:200]), STEVE_WAIT_UNIT)}  # cut-ok: a reading's cause line
     seen = {g.get("game") for g in games if isinstance(g, dict)}
-    if not {"a", "b", "c"} <= seen:
-        return {STEVE_WAIT_KEY: U("the queue answer lacks game(s) %s" % ", ".join(sorted({"a", "b", "c"} - seen)),
+    want = set(game_names.letters_on("stevedesktop"))
+    if not want <= seen:
+        return {STEVE_WAIT_KEY: U("the queue answer lacks game(s) %s" % ", ".join(sorted(want - seen)),
                                   STEVE_WAIT_UNIT)}
     worst, per, blind = 0.0, {}, []
     for g in games:
-        if not isinstance(g, dict) or g.get("game") not in ("a", "b", "c"):
+        if not isinstance(g, dict) or g.get("game") not in want:
             continue
         ws = g.get("waiting") or []
         oldest = None
@@ -1465,6 +1467,36 @@ def c_steve_waits(now, probed):
                               said="a Steve waiter has waited %d min (%s)" % (worst, "; ".join(
                                   "%s: %d waiting, oldest %s min %s" % (k, v["waiting"], v["oldest_min"], v["purpose"])
                                   for k, v in sorted(per.items()))))}
+
+
+# steve.game_private_max_gb: the private memory of the largest Guardian game, from QHOME/steve_game_sizes.json, which the
+# testq tick writes every 5 min (idle_stop.size_step; that step stops a swollen game nobody holds, and a held game is only
+# reported here). Danger it guards: one swollen game starves the others (Steve1 at 23.9 GB private left Windows 22.6 GB
+# free on 2026-12-14; design/RimMandrake/stevedesktop_fourth_game_2026-12-14.md), and with four games two of them do.
+STEVE_SIZE_KEY = "steve.game_private_max_gb"
+STEVE_SIZE_UNIT = "GB of private memory of the largest Guardian game"
+STEVE_SIZE_STALE_S = 30 * 60     # six looks missed: the reading is old, never "no swollen game"
+
+
+def c_steve_sizes(now, path=None):
+    """A missing, failed or old look reads UNMEASURED, never 0; a look that found no game up reads 0."""
+    p = Path(path) if path else qhome() / "steve_game_sizes.json"
+    rec = read_json(p)
+    if not isinstance(rec, dict) or epoch(rec.get("at")) is None:
+        return {STEVE_SIZE_KEY: U("no readable size look at %s" % p, STEVE_SIZE_UNIT)}
+    age = now - epoch(rec["at"])
+    if age > STEVE_SIZE_STALE_S:
+        return {STEVE_SIZE_KEY: U("the last size look is %d min old" % (age // 60), STEVE_SIZE_UNIT)}
+    if not isinstance(rec.get("games"), list):
+        return {STEVE_SIZE_KEY: U("the size look failed: %s" % (rec.get("error") or "no games in it"), STEVE_SIZE_UNIT)}
+    # a game the look stopped is gone; one it could not stop still holds its memory
+    up = sorted((g for g in rec["games"] if g.get("act") != "stopped"), key=lambda g: -g["private_gb"])
+    if not up:
+        return {STEVE_SIZE_KEY: M(0, STEVE_SIZE_UNIT, games={}, said="no Guardian game is up")}
+    top = up[0]
+    return {STEVE_SIZE_KEY: M(top["private_gb"], STEVE_SIZE_UNIT, games={g["game"]: g["private_gb"] for g in up},
+                              said="%s holds %.1f GB of private memory (%s)" % (
+                                  top["game"], top["private_gb"], top.get("holder") or "limit %s GB" % rec.get("limit_gb")))}
 
 
 def c_steve_holds(now, probed):
@@ -1546,6 +1578,8 @@ def c_steve_all(now, rules, ctx):
         if not th.is_alive():
             out.update(c_steve_holds(now, hold.get("r")))
             out.update(c_steve_waits(now, hold.get("r")))
+    if cfg:
+        out.update(c_steve_sizes(now))
     return out
 
 

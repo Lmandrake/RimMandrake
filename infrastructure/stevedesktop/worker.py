@@ -160,8 +160,8 @@ ATTEMPT_RE = re.compile(S.JOB_ID_RE.pattern[:-1] + r"\.a\d+$")
 SEAT = "RUNNER"
 # the machine this worker runs on, named in every result: the testq Archmagi backfill runs this same worker locally
 HOST = os.environ.get("TESTQ_WORKER_HOST") or "stevedesktop"
-# Steve1 ("stevedesktop"), Steve2 ("stevedesktop.b") and Steve3 ("stevedesktop.c") own their games: the list repair and the kept-game probe are
-# theirs; the archmagi lane's game is the owner's (design/specs/2026-11-23-steve-two-games-lane/boundary.md)
+# Guardian's games (Steve1 "stevedesktop", Steve2 "stevedesktop.b", ...: game_names.GAMES) own their games: the list repair and
+# the kept-game probe are theirs; the archmagi lane's game is the owner's (design/specs/2026-11-23-steve-two-games-lane/boundary.md)
 STEVE_LANE = HOST.split(".")[0] == "stevedesktop"
 GAME = "infrastructure/stevedesktop/rw_game.sh"
 # budget: danger=a wedged kept game holds the lane at its bridge probe; never reached in the 14 days to 2026-11-24; no record of
@@ -291,10 +291,10 @@ def pin_marker():
 
 
 def runner_clone_only():
-    """Self-heal of a dirty clone is only for the machine-owned runner clones (~/rm/runner, ~/rm/runner_b, ~/rmbig/runner_c), never a seat
+    """Self-heal of a dirty clone is only for the machine-owned runner clones (~/rm/runner, ~/rm/runner_b, ~/rmbig/runner_<letter>), never a seat
     clone.
     Tests opt in by pointing TESTQ_CLONE at a scratch repo."""
-    return bool(os.environ.get("TESTQ_CLONE")) or os.path.basename(CLONE.rstrip("/")) in ("runner", "runner_b", "runner_c")
+    return bool(os.environ.get("TESTQ_CLONE")) or re.fullmatch(r"runner(_[b-z])?", os.path.basename(CLONE.rstrip("/"))) is not None
 
 
 def save_dirty(logdir):

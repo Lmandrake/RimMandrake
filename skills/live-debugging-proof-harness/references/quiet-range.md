@@ -56,7 +56,7 @@ game in the gap between two calls. The script, in this order:
 5. `python3 src/RimMandrake/Utils/game_instance.py launch <Game> --wait`.
 6. `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game> [--scene <scenario>]`.
 
-A Steve1, Steve2 or Steve3 game is driven on Guardian only: from Archmagi the scene library refuses it
+A Guardian game (Steve1 to Steve4) is driven on Guardian only: from Archmagi the scene library refuses it
 `GAME_HELD`. Run the sequence there (`ssh mandrake@stevedesktop-wsl`), in a run clone that you make under
 `~/rm/runs/clones` (`infrastructure/stevedesktop/RUNBOOK.md`), never in `~/rm/runner` or `~/rm/runner_b`. Publish
 the `range_rehearsal.json` that a production rehearsal writes from that clone.

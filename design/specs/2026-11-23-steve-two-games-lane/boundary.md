@@ -1,13 +1,14 @@
-# BOUNDARY: the SteveDesktop lane drives Steve1, Steve2 and Steve3 at once, Design Version 0.2.0
+# BOUNDARY: the SteveDesktop lane drives Steve1 to Steve4 at once, Design Version 0.3.0
 
-Code: `src/RimMandrake/Utils/testq/testq.py` (`STEVE2`, `STEVE3`, `EXTRA_GAMES`, `game_on`, `extra_on`, `game_runner`, `on_steve`, `steve2_on`, `steve_lanes`, `games_reading`, `remote` with `host`, `worker_for`, `admit` with `host`, `lane_running`, the tick's Steve2 step, `fill_plan`'s busy rule), `infrastructure/stevedesktop/worker.py` (`STEVE_LANE`, `staged_companion`, `Attempt.load`'s fresh PID checks, `Attempt.mods_dir`, `Attempt.companion_dir`, the kept environment of `spawn`, `proof_verdict`, `real_list_cmd` and its two calls in `compose_then_load` and the tier swap), `src/RimMandrake/Utils/testq/visit_feed.py` (the in-flight rule of `step`), `src/RimMandrake/Utils/testq/fault_monitor.py` (`gate`, `worker_busy`, the not-quarantined count), `src/RimMandrake/Utils/testq/ingest.py` (`env_window`, `ingest_group`'s config), `infrastructure/stevedesktop/sync_test_mods.py` (`site_saves`' extra targets, `--also-saves`, `def_settings`, `--def-settings`), `testq.py`'s `site_stage_argv` and `def_settings_digest`.
+Code: `src/RimMandrake/Utils/testq/testq.py` (`STEVE2`, `STEVE3`, `_extra_game`, `EXTRA_GAMES`, `game_on`, `extra_on`, `game_runner`, `on_steve`, `steve2_on`, `steve_lanes`, `games_reading`, `remote` with `host`, `worker_for`, `admit` with `host`, `lane_running`, the tick's Steve2 step, `fill_plan`'s busy rule), `infrastructure/stevedesktop/worker.py` (`STEVE_LANE`, `staged_companion`, `Attempt.load`'s fresh PID checks, `Attempt.mods_dir`, `Attempt.companion_dir`, the kept environment of `spawn`, `proof_verdict`, `real_list_cmd` and its two calls in `compose_then_load` and the tier swap), `src/RimMandrake/Utils/testq/visit_feed.py` (the in-flight rule of `step`), `src/RimMandrake/Utils/testq/fault_monitor.py` (`gate`, `worker_busy`, the not-quarantined count), `src/RimMandrake/Utils/testq/ingest.py` (`env_window`, `ingest_group`'s config), `infrastructure/stevedesktop/sync_test_mods.py` (`site_saves`' extra targets, `--also-saves`, `def_settings`, `--def-settings`), `testq.py`'s `site_stage_argv` and `def_settings_digest`.
 Item: `RIMMANDRAKE_FILL_BOTH_STEVEDESKTOP_GAMES_HE_SAYS_IT_HOLDS_TWO`, written 2026-11-23. The owner's words that night:
 *"Fill up Steve Desktop please... it can support two live games at a time."* Each promise has a test of its name in
 `src/RimMandrake/Utils/testq/selftest_testq_steve2.py`. This page covers only these parts of the files named; the rest
 of each file has its own page or none.
 
 Game names: Steve1 is lock key `stevedesktop` (testq host `stevedesktop`), Steve2 is lock key `stevedesktop.b` (testq
-host `stevedesktop.b`), Steve3 is lock key `stevedesktop.c` (testq host `stevedesktop.c`); the map is
+host `stevedesktop.b`), Steve3 is lock key `stevedesktop.c` (testq host `stevedesktop.c`), Steve4 is lock key
+`stevedesktop.d` (testq host `stevedesktop.d`); the map is
 `src/RimMandrake/rimflow/game_names.py`.
 
 Version 0.2.0 (item `RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE`, 2026-12-13; the owner that day: "if we can have
@@ -16,6 +17,12 @@ time") adds Steve3. Every game after Steve1 is a row of `testq.EXTRA_GAMES` (its
 home and env prefix); each Steve2 promise below holds for Steve3 with its own names (`steve3.on`, `steve3.stop`,
 `~/rmbig/runner_c`, `/mnt/d/RimTest/testq.c`, `game_instance.py env c`, `stevedesktop.c_paused.json`). The Steve3
 promises have tests of their names in `src/RimMandrake/Utils/testq/selftest_testq_steve2.py` (the `t_steve3_*` and `t_three_*` tests).
+
+Version 0.3.0 (line `RIMMANDRAKE_SET_UP_STEVE4_A_FOURTH_GAME_ON_GUARDIAN_OPEN`, 2026-12-22; the owner that day: "yes", to
+a fourth game on Guardian) adds Steve4, and makes `game_names.GAMES` the one list: `testq.EXTRA_GAMES` is built from it, so
+a game there has its switch (`steve<n>.on`, `.stop`), runner clone (`game_names.lane_clone`), worker home
+(`/mnt/d/RimTest/testq.<letter>`) and env names with no row typed here. Each Steve3 promise below holds for Steve4 with
+its own names. The tests of the version are in `src/RimMandrake/rimflow/selftest_one_game_list.py`.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -32,6 +39,9 @@ promises have tests of their names in `src/RimMandrake/Utils/testq/selftest_test
   default `~/rmbig/runner_c` on the second NVMe disk, borrowing `~/rm/store.git`; `~/rm` had no room for a third runner clone on 2026-12-13) and its own worker home (`TESTQ_STEVE3_HOME`, default
   `/mnt/d/RimTest/testq.c`). Its bridge port is 5176 (`game_instance.port`).
 
+- **a-later-game-on-the-machine.** Steve4 and each later game: an install that `game_instance.py prepare <letter>` made, and
+  the runner clone `~/rmbig/runner_<letter>`. The bridge port is 5174 plus the letter's place (Steve4: 5177).
+
 ## DOES NOT SURVIVE (not promised)
 
 - **a-full-list-on-both-games.** Every SteveDesktop list is a tier of at most the 100 mods on that machine; two such
@@ -46,6 +56,11 @@ promises have tests of their names in `src/RimMandrake/Utils/testq/selftest_test
   full list on any Steve game is not measured.
 
 ## PROMISES (each one is owed a test of the same name)
+
+- **every-reader-takes-the-games-from-the-one-list.** The game lock, the bridge port, the lane's rows, the run's home
+  games, the alarms' reader, the host switch, the visit rows, the filing gate, the control snapshot, the router's
+  simulation, the host probe, the family-clean unit, the test centre's env and the worker's own-clone check each hold every
+  Guardian game of `game_names.GAMES`; one that misses a game fails by the reader's name.
 
 - **steve3-is-a-named-game.** `game_names` maps Steve3 to `stevedesktop.c`, `game_lock.REMOTE_GAMES` names it, and the
   lane's `STEVE_HOSTS` and `GAME_NAMES` hold it, so every reader that loops over the games reads it.

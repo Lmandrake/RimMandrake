@@ -75,7 +75,7 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **a-game-name-of-the-five.** `ArchBig`, `ArchSmall`, `Steve1`, `Steve2`, `Steve3` in any letter case, or an old key.
+- **a-game-name-of-the-list.** A name of `game_names.GAMES` (`ArchBig`, `ArchSmall`, `Steve1` to `Steve4`) in any letter case, or an old key.
 - **a-lock-per-local-game.** This machine's games, each with a driver lock (`game_lock.lock_path`).
 - **an-ssh-door-to-the-other-machine.** `ssh mandrake@<machine>-wsl` with a clone that has this `game_lock.py` (the
   `--identity-json` flag of `claim`).

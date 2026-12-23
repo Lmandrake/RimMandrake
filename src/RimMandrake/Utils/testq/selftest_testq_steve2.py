@@ -568,7 +568,7 @@ def t_steve3_is_a_named_game(r):
                "  list(game_lock.REMOTE_GAMES), testq.GAME_NAMES.get('stevedesktop.c'), list(testq.STEVE_HOSTS)]))"
                % os.path.join(REPO, "src", "RimMandrake", "rimflow"))
     ok = isinstance(got, list) and got[0] == "stevedesktop.c" and got[1] == "Steve3" and "stevedesktop.c" in got[2] \
-        and got[3] == "Steve3" and got[4] == ["stevedesktop", "stevedesktop.b", "stevedesktop.c"]
+        and got[3] == "Steve3" and got[4][:3] == ["stevedesktop", "stevedesktop.b", "stevedesktop.c"]
     check(ok, "steve3-is-a-named-game: Steve3 <-> stevedesktop.c in game_names, game_lock and the lane (%s)" % (got,))
 
 
@@ -598,7 +598,7 @@ def t_three_jobs_run_at_once_one_per_game(r):
     check([len(a) for a in alive] == [1, 1, 1],
           "three-jobs-run-at-once-one-per-game: three attempts alive at the same time (%s)" % alive)
     games = json.load(open(r.p("queue", "steve_games.json")))
-    check(sorted(games.get("games", {})) == ["Steve1", "Steve2", "Steve3"] and games.get("both_busy") is True,
+    check({"Steve1", "Steve2", "Steve3"} <= set(games.get("games", {})) and games.get("both_busy") is True,
           "three-jobs-run-at-once-one-per-game: steve_games.json reads Steve3 as the others (%s)" % games.get("games"))
     r.drain()
     done = [r.rec(x) for x in jobs if r.where(x) == "done"]

@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 import work_router as R
 import control as C
+import game_names as GN
 import start_check as SC
 
 AP, AU, CL, LD = R.AP, R.AU, R.CL, R.LD
@@ -72,7 +73,7 @@ class Simulation:
             ARCH: Machine("system", 14, slots=self.cfg["max_live"], gemini=False, codex=True),
             STEVE: Machine("system", 18, slots=self.cfg["hosts"][STEVE]["max_live"]),
         }
-        self.games = {"ArchBig": ARCH, "ArchSmall": ARCH, "Steve1": STEVE, "Steve2": STEVE, "Steve3": STEVE}
+        self.games = {n: ARCH if m == "archmagi" else STEVE for n, _k, m, _l in GN.GAMES}
         self.pools = {
             name: Pool(75, 100, epoch + (3600 if name == "codex" else 2 * DAY), epoch + HOURS5)
             for name in ("system", "lukas", "steven", "codex")

@@ -653,12 +653,12 @@ def t_no_machine_path_or_game_is_hard_wired(W):
     check("no game, machine or path of another machine is written in the code", not bad, bad)
     keep = game_names.GAMES
     try:
-        game_names.GAMES = keep + (("Steve4", "stevedesktop.d", "stevedesktop", "d"),)
-        check("a sixth game gets a source", any(s.game == "Steve4" for s in ingest.make_sources()))
-        rc, o = W.cli("games", "Steve4")
-        check("a sixth game gets a reading", rc in (3, 4) and "Steve4" in o, (rc, o))
+        game_names.GAMES = keep + (("Steve8", "stevedesktop.h", "stevedesktop", "h"),)
+        check("a new game gets a source", any(s.game == "Steve8" for s in ingest.make_sources()))
+        rc, o = W.cli("games", "Steve8")
+        check("a new game gets a reading", rc in (3, 4) and "Steve8" in o, (rc, o))
         rc, o = W.cli("games", "Steve9")
-        check("and a place in the refusal", rc == 2 and "Steve4" in o, (rc, o))
+        check("and a place in the refusal", rc == 2 and "Steve8" in o, (rc, o))
     finally:
         game_names.GAMES = keep
     check("each game has exactly one record source", sorted(s.game for s in ingest.make_sources() if s.game)

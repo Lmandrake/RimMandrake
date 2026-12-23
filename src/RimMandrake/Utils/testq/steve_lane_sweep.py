@@ -157,8 +157,7 @@ class World:
         self.rng = random.Random(reg.get("seed", 0))
         self.t = T0
         self.games = {T.STEVE: Game(self, T.STEVE, reg.get("steve1")),
-                      T.STEVE2: Game(self, T.STEVE2, reg.get("steve2")),
-                      T.STEVE3: Game(self, T.STEVE3, reg.get("steve3"))}     # never switched on in the sim
+                      **{h: Game(self, h, reg.get(g["name"].lower())) for h, g in T.EXTRA_GAMES.items()}}     # Steve3 and on: never switched on in the sim
         self.ids = 0
         self.unit_end = {}      # unit -> the time it went inactive (None while active)
         self.snap_path = None

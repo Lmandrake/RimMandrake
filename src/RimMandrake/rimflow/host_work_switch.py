@@ -71,17 +71,16 @@ def host_key(name):
     for prefix in ("stevedesktop", "archmagi"):
         if k.startswith(prefix):     # stevedesktop.b, Steve2's lock key, is the same machine
             return prefix
-    if k in ("steve1", "steve2", "steve3", "steve"):
-        return "stevedesktop"
-    if k in ("archbig", "archsmall"):
-        return "archmagi"
+    for mach in GN.MACHINES:
+        if k in [n.lower() for n in GN.names_on(mach)] or (k == "steve" and mach == "stevedesktop"):
+            return mach
     raise ValueError("unknown machine %r (known: %s)" % (name, ", ".join(sorted(SHOW.values()))))
 
 
 def known(name):
     """-> True when NAME is a machine (or one of its games) that this file can switch."""
     k = GN.machine_key(name) or str(name or "").strip().lower()
-    return k.startswith(("stevedesktop", "archmagi")) or k in ("steve1", "steve2", "steve3", "steve", "archbig", "archsmall")
+    return k.startswith(("stevedesktop", "archmagi")) or k == "steve" or GN.name_key(k) is not None
 
 
 def _explicit_path(path=None):

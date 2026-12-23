@@ -21,6 +21,8 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.append(os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+import game_names  # noqa: E402  the one list of games
 # budget: danger=old facts of a host read as current; ends no work: the facts are read again
 MAX_AGE_S = 2 * 3600
 # budget: danger=facts stamped by a broken clock read as current; ends no work: they read could not look until the clock is right.
@@ -36,8 +38,7 @@ PROBE = r"""
 import json, os, shutil, subprocess, xml.etree.ElementTree as ET
 out = {"games": {}, "unread": [], "mods_partial": False}
 steam = os.environ["RM_STEAMAPPS"] + "/common/RimWorld"
-b = os.environ["RM_INSTANCES_ROOT"] + "/b"
-c = os.environ["RM_INSTANCES_ROOT"] + "/c"
+inst = os.environ["RM_INSTANCES_ROOT"]
 def ids(dirs):
     got = set()
     for d in dirs:
@@ -62,9 +63,10 @@ def ids(dirs):
                 out["mods_partial"] = True
                 out["unread"].append("%s (%s)" % (p, type(e).__name__))
     return sorted(got)
-for name, root, data, extra in (
-        ("Steve1", steam, os.environ["RM_GAME_USERDATA"], [os.environ["RM_STEAMAPPS"] + "/workshop/content/294100"]),
-        ("Steve2", b + "/game", b, [])) + ((("Steve3", c + "/game", c, []),) if os.path.isdir(c) else ()):
+rows = [("Steve1", steam, os.environ["RM_GAME_USERDATA"], [os.environ["RM_STEAMAPPS"] + "/workshop/content/294100"])]
+rows += [(n, inst + "/" + l + "/game", inst + "/" + l, []) for n, l in @EXTRA_GAMES@
+         if n == "Steve2" or os.path.isdir(inst + "/" + l)]      # Steve2 always: a folder gone missing is said
+for name, root, data, extra in rows:
     try:
         os.listdir(root + "/Mods")
         out["games"][name] = {"mods": ids([root + "/Mods", root + "/Data"] + extra),
@@ -85,7 +87,7 @@ except OSError as e:
     out["free_gb"] = None
     out["unread"].append("disk: %s" % e)
 print(json.dumps(out))
-"""
+""".replace("@EXTRA_GAMES@", repr([(n, l) for n, _k, m, l in game_names.GAMES if m == "stevedesktop" and l != "a"]))
 
 
 def path_now():
