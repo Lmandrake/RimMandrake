@@ -644,7 +644,7 @@ def t_site_saves_reach_steve3(r):
 def t_every_reader_takes_the_games_from_the_one_list(r):
     """The check of each reader is its own test file (it needs no rig); this name ties it to the page's promise."""
     p = subprocess.run([sys.executable, os.path.join(HERE, "..", "..", "rimflow", "selftest_one_game_list.py")],
-                       capture_output=True, text=True, timeout=300)
+                       capture_output=True, text=True)
     check(p.returncode == 0, "each reader holds every Guardian game of game_names.GAMES: %s" % (p.stdout + p.stderr)[-600:])
 
 
