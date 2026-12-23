@@ -104,11 +104,21 @@ def t_a_ready_row_the_ticket_lane_refuses_does_not_block_reserve_work():
             r=RW.step(config(), burn(), snapshot(offers=offers), {}, {}, NOW, root=setup(tmp),
                       file_job=filed.append, route=route)
         assert bool(filed) is not blocks, (decision, r)
+        # The router's reserve gate must also ignore LANE_REFUSES rows and still park behind pool_full/launch.
+        job=dict(item=RW.PREFIX+"DOCS_0123456789ABCDEF", provider="codex", account="codex",
+                 ends=burn()["accounts"]["codex"]["ends"])
+        snap=snapshot(offers=offers)
+        snap.update(burn_mode=burn(), reserve_work=dict(config=config(), jobs={job["item"]: job}))
+        with patch.object(WR, "_route_offer_core", side_effect=lambda o,s,*a: route(o,s)):
+            placed=WR._route_offer(RW.offer(job), snap)
+        assert (placed["provider"] is not None) is not blocks, (decision, placed)
 
 
 def t_burn_mode_starts_only_on_its_pool_after_ready_work():
     with tempfile.TemporaryDirectory() as tmp:
-        root=setup(tmp); cfg=config(); filed=[]; snap=snapshot(offers=[dict(item="NORMAL")]); state={}
+        root=setup(tmp); cfg=config(); off_cfg=dict(cfg, enabled=False); filed=[]; snap=snapshot(offers=[dict(item="NORMAL")]); state={}
+        r_off=RW.step(off_cfg, burn(), snapshot(), {}, {}, NOW, root=root, file_job=filed.append, route=route)
+        assert not filed and "off" in (r_off.get("why") or ""), r_off
         r=RW.step(cfg, burn(), snap, state, {}, NOW, root=root, file_job=filed.append, route=route)
         assert not filed and "NORMAL" in r["accounts"]["codex"]["blocker"], r
         snap["offers"]=[]
@@ -120,7 +130,9 @@ def t_burn_mode_starts_only_on_its_pool_after_ready_work():
             assert WR._route_offer(offer,snap)["account"]=="codex"
             snap["burn_mode"]=burn(state="off")
             assert WR._route_offer(offer,snap)["provider"] is None
-            snap["burn_mode"]=burn(); snap["offers"]=[dict(item="NORMAL")]
+            snap["burn_mode"]=burn(); snap["reserve_work"]=dict(config=off_cfg, jobs=state["jobs"])
+            assert WR._route_offer(offer,snap)["provider"] is None
+            snap["reserve_work"]=dict(config=cfg, jobs=state["jobs"]); snap["offers"]=[dict(item="NORMAL")]
             assert WR._route_offer(offer,snap)["provider"] is None
             snap["offers"]=[]
             with patch.object(WR, "_route_offer_core", return_value=dict(item=job["item"],provider="gemini",account="agy",why="wrong pool")):
@@ -141,7 +153,7 @@ def t_stalled_reserve_work_rings_operations():
         RW.step(cfg,burn(NOW+600,risk=11),snapshot(),state,items,NOW+600,**kw)
         assert not signals, signals
         r=RW.step(cfg,burn(NOW+1300,risk=11),snapshot(),state,items,NOW+1300,**kw)
-        assert len(signals)==1 and "disk floor" in signals[-1][1] and "codex" in signals[-1][1], r
+        assert len(signals)==1 and "disk floor" in signals[-1][1] and "codex" in signals[-1][1] and burn()["accounts"]["codex"]["ends"] in signals[-1][1], (signals, r)
         key=signals[-1][0]
         RW.step(cfg,burn(NOW+1400,risk=10),snapshot(),state,items,NOW+1400,**kw)
         assert len(signals)==2 and signals[-1][0]==key and state["windows"]["codex"]["alarm"] is True, (
@@ -164,6 +176,19 @@ def t_stalled_reserve_work_rings_operations():
         RW.step(cfg,burn(NOW+1600,ends=NOW+10000),snapshot(),state,items,NOW+1600,**kw)
         RW.step(cfg,burn(NOW+2900,ends=NOW+10000),snapshot(),state,items,NOW+2900,**kw)
         assert signals[-1][0]!=key
+        # No eligible source (only dormant entries, or all matched sources already done) must not ring Operations.
+        dormant_cfg=dict(cfg, entries=[dict(key="borderline-art", task="Redraw borderline art.", sources=[], providers=["codex"], max_queued=1)])
+        dormant_state={}; dormant_sigs=[]
+        dkw=dict(root=root, file_job=lambda j: None, route=blocked, signal=lambda *a: dormant_sigs.append(a))
+        RW.step(dormant_cfg, burn(), snapshot(), dormant_state, {}, NOW, **dkw)
+        r_dormant=RW.step(dormant_cfg, burn(NOW+1300), snapshot(), dormant_state, {}, NOW+1300, **dkw)
+        assert not dormant_sigs and not r_dormant["accounts"]["codex"]["stalled"], (dormant_sigs, r_dormant)
+        done_items={c["item"]: SimpleNamespace(state="done", history=[]) for c in RW.candidates(cfg["entries"][0], root)}
+        done_state={}; done_sigs=[]
+        ckw=dict(root=root, file_job=lambda j: None, route=blocked, signal=lambda *a: done_sigs.append(a))
+        RW.step(cfg, burn(), snapshot(), done_state, done_items, NOW, **ckw)
+        r_done=RW.step(cfg, burn(NOW+1300), snapshot(), done_state, done_items, NOW+1300, **ckw)
+        assert not done_sigs and not r_done["accounts"]["codex"]["stalled"], (done_sigs, r_done)
 
 
 def t_preview_and_unmeasured_inputs_do_not_mutate():
