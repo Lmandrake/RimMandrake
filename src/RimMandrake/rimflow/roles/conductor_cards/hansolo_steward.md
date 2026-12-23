@@ -16,6 +16,9 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
   fixer." Enforced by: `~/hansolo/harness/fix_batch.py` (`gate` in `solo_loop.sh` and `window_loop.sh` moves a DONE
   on an open batch aside; `check-review` in `start_run.sh` and `check` in the review scripts refuse a review of an
   open batch).
+- Nomad has first call on each fix pass (the user, 2026-12-22: "fix them here on Nomad"). Read
+  `steward_scripts/nomad_sweep_progress.md` and write a claim there before any start. Start a fix pass here only when no
+  claim of Nomad stands one hour after the review's DONE. Enforcement: none, two machines write one text file.
 - Account: pick whichever account wastes no tokens before its reset; one account on Guardian and one on
   Archmagi, or the same on both, as is easiest. `run.env HANSOLO_CLAUDE_CONFIG_DIR` sets it. Model per run is a
   free choice too (the scripts' Opus review and Fable builder are what was done, not a rule).
