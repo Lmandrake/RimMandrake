@@ -7,6 +7,7 @@ the evening) while WSL used 7 of 14 CPUs. The user: "We need total machine load 
 
 Files and pure functions only: no Windows read, no ssh, no live state.
 """
+import io
 import json
 import os
 import sys
@@ -111,6 +112,7 @@ a = M.smooth((10.0, 10.0, 10.0), 20.0, 60.0)
 check(10 < a[2] < a[1] < a[0] < 20, "a new reading moves the 1 minute average most and the 15 minute average least")
 check(M.smooth((10.0, 10.0, 10.0), 20.0, 3600.0) == (20.0, 20.0, 20.0), "a reading after a long gap starts again")
 
+real_io = M._wsl_io_full_pct
 M._wsl_io_full_pct = lambda: PR.could_not_look("not read in this test")
 # the local reader: cache, smoothing, and the WSL stand-in when Windows cannot be read
 d = tempfile.mkdtemp()
@@ -155,6 +157,16 @@ try:
     kept = json.load(open(path))
     check(kept.get("source") == "machine" and kept.get("stand_in_why") == "no powershell" and kept.get("at") != 5000.0,
           "a stand-in reading is not written as the machine's, and the cache keeps why Windows was not read")
+    os.getloadavg = lambda: (6.0, 5.0, 4.0)
+    try:
+        with patch.object(M, "_wsl_io_full_pct", return_value=PR.value(2.0)), patch.object(M.os, "cpu_count", return_value=14), \
+                tempfile.TemporaryDirectory() as calm_dir:
+            fall_calm = M.machine_loadavg(now=5000.0, read_windows=lambda: PR.could_not_look("no powershell"),
+                                          path=os.path.join(calm_dir, "machine_load.json"))
+    finally:
+        os.getloadavg = real_get
+    check(fall_calm == (6.0, 5.0, 4.0),
+          "a working disk leaves WSL's own load as the local stand-in (got %r)" % (fall_calm,))
 finally:
     M._wsl_wait_pct = real_wait
 
@@ -181,6 +193,20 @@ with patch.object(M, "_wsl_wait_pct", return_value=PR.value(10.0)), patch.object
                                          path=os.path.join(split_dir, "machine_load.json"))
 check(len(split_jammed) == 3 and all(near(v, 8.0 + 0.7 + 3.5 * W) for v in split_jammed),
       f"local reading scales WSL CPU pressure and disk stall by os.cpu_count() (7), not Windows' 14 (got {split_jammed!r})")
+
+# the local disk reader itself, on a faked file: which file, which line, which average
+opened = []
+
+
+def fake_open(name, *a, **k):
+    opened.append(name)
+    return io.StringIO("some avg10=80.00 avg60=81.00 avg300=82.00 total=1\n" + IO_FULL + "\n")
+
+
+with patch.object(M, "open", fake_open, create=True):
+    disk = real_io()
+check(opened == ["/proc/pressure/io"] and disk.ok and disk.value == 68.12,
+      f"the local disk reading is /proc/pressure/io's full line's avg60 (opened {opened!r}, got {disk!r})")
 
 # a test's own load still passes straight through loadavg()
 real_get = os.getloadavg
