@@ -71,6 +71,10 @@ class Refused(Exception):
     """A fault in what was asked. The text names the fault and its repair; nothing was written."""
 
 
+class NoChange(Exception):
+    """A write whose plan is the plan that stands: no revision was made. The text names that revision."""
+
+
 def clock() -> float:
     """Now. RM_ACCOUNT_PLAN_NOW names a fixed time for a selftest."""
     return float(os.environ.get("RM_ACCOUNT_PLAN_NOW") or time.time())
@@ -397,7 +401,8 @@ def problems(plan, writing=False) -> list:
                 except Refused as e:
                     out.append(f"{tag}: {e}")
         if s.get("warn") is not None and not (is_num(s["warn"]) and 0 <= s["warn"] <= 100):
-            out.append(f"{tag}: `warn` is the leeway in points, 0 to 100")
+            out.append(f"{tag}: `warn` is the leeway in points, 0 to 100, not {s['warn']!r}; repair: ./acct step set "
+                       f"{s['name']} warn=<points>")
         for k in ("until", "when"):
             if s.get(k) is not None:
                 try:
@@ -409,7 +414,8 @@ def problems(plan, writing=False) -> list:
         f, u = stamp(s.get("from")), stamp(s.get("ends"))
         for k in ("from", "ends"):
             if s.get(k) is not None and stamp(s[k]) is None:
-                out.append(f"{tag}: `{k}` is no ISO time ({s[k]!r})")
+                out.append(f"{tag}: `{k}` is no ISO time ({s[k]!r}); repair: ./acct step set {s['name']} "
+                           f"{k}=2026-11-25T14:00 (Pacific)")
         if f is not None and u is not None and u <= f:
             out.append(f"{tag}: `ends` must fall after `from`")
         if s.get("ends_at_reset_of") is not None:
@@ -696,6 +702,8 @@ def commit(change, meta: dict, base=None):
             bad = problems(new, writing=True)
             if bad:
                 raise Refused("; ".join(bad))
+            if not meta.get("create") and {**new, "rev": 0} == {**old, "rev": 0}:
+                raise NoChange("rev %s stands" % old.get("rev"))
             new["rev"] = max([int((old or {}).get("rev") or 0)] + [int(h.get("rev") or 0) for h in history(latest=True)]) + 1
             new_vals = S._validate(_plan_to_settings(new, S))
             why_text = (meta.get("why") or meta.get("owner_said") or meta.get("by_card") or meta.get("per_ruling")
@@ -3112,16 +3120,74 @@ def value(text):
         return text
 
 
+# the flags of `step` that give a field: (flag, attribute of the parsed line, field)
+STEP_FIELD_FLAGS = (("--use", "use", "use"), ("--leave", "leave", "leave"), ("--warn", "warn", "warn"),
+                    ("--until", "until", "until"), ("--when", "when", "when"), ("--from", "from_", "from"),
+                    ("--ends", "ends", "ends"), ("--keep-window", "keep_window", "keep_window"))
+STEP_LIFE_FLAGS = (("--for", "for_"), ("--until-reset", "until_reset"))
+STEP_PLACE_FLAGS = (("--first", "first"), ("--last", "last"), ("--before", "before"), ("--after", "after"))
+
+
+def put_field(p, s, k, v):
+    """THE one writer of a field of step s of plan p from its text; an empty text clears the field."""
+    if v.strip() == "":
+        s.pop(k, None)
+    elif k == "schedule":
+        put_schedule(p, s, v)
+    elif k == "until" and stamp(v) is not None:
+        raise Refused("`until` of a step is a condition (as in \"left <= 5\"), and `%s` is a time; repair: --ends \"%s\" "
+                      "gives the step its end" % (v, v))
+    else:
+        s[k] = value(v) if k in ("leave", "warn") else v.strip() if k == "keep_window" else v
+
+
+def step_fields(a) -> list:
+    """The fields that a `step` command gives, by flag or as field=value: [(field, text)]. Refused, by name: a word or
+    a flag that this act would not use, and a field given twice. No flag of `step` is ever read and dropped
+    (2026-12-22: `step set NAME --ends ...` printed DONE, and the old end stood)."""
+    def given(flags):
+        return [f[0] for f in flags if getattr(a, f[1]) not in (None, False)]
+    places = given(STEP_PLACE_FLAGS)
+    if a.act in ("rm", "move"):
+        no = a.fields + given(STEP_FIELD_FLAGS) + given(STEP_LIFE_FLAGS) + (places if a.act == "rm" else [])
+        fix = "./acct step set %s <field>=<value> changes a field" % a.name
+    elif a.act == "add":
+        no, fix = a.fields, "a new step takes its fields as flags (--leave 5)"
+    else:
+        no, fix = places, "./acct step move %s changes its place" % a.name
+    if no:
+        raise Refused("step %s does not take %s; repair: %s" % (a.act, ", ".join("`%s`" % x for x in no), fix))
+    if len(places) > 1:
+        raise Refused("%s are two places for one step; repair: give one" % " and ".join(places))
+    out = []
+    for kv in a.fields:
+        k, eq, v = kv.partition("=")
+        if not eq or k not in STEP_KEYS - {"name"}:
+            raise Refused("`%s` is no field=value of a step; repair: one of %s" % (
+                kv, ", ".join(sorted(STEP_KEYS - {"name"}))))
+        out.append((k, v))
+    out += [(k, getattr(a, attr)) for _flag, attr, k in STEP_FIELD_FLAGS if getattr(a, attr) is not None]
+    names = [k for k, _v in out] + (["from", "ends"] if a.for_ is not None else []) + (
+        ["ends_at_reset_of"] if a.until_reset is not None else [])
+    twice = sorted({k for k in names if names.count(k) > 1})
+    if twice:
+        raise Refused("the command gives %s twice%s; repair: give each field once" % (
+            ", ".join("`%s`" % k for k in twice), " (--for gives `from` and `ends`)" if a.for_ else ""))
+    return out
+
+
 def life(a, now) -> dict:
     """The life flags of a command as step fields."""
+    if a.cmd != "step" and getattr(a, "for_", None) is not None and getattr(a, "until", None) is not None:
+        raise Refused("--for and --until are two ends for one life; repair: give one")
     out = {}
-    if getattr(a, "for_", None):
+    if getattr(a, "for_", None) is not None:
         out.update({"from": iso(now), "ends": iso(now + span(a.for_))})
-    if getattr(a, "until", None) and a.cmd != "step":
+    if getattr(a, "until", None) is not None and a.cmd != "step":
         if stamp(a.until) is None:
             raise Refused("`--until %s` is no ISO time; repair: --until 2026-11-25T14:00 (Pacific) or --for 2h" % a.until)
         out.update({"from": iso(now), "ends": iso(stamp(a.until))})
-    if getattr(a, "until_reset", None):
+    if getattr(a, "until_reset", None) is not None:
         out.update({"from": out.get("from", iso(now)), "ends_at_reset_of": a.until_reset})
     return out
 
@@ -3171,6 +3237,9 @@ def change_of(a, now):
         if (a.percent is None) == (sched is None):
             raise Refused("a line is one percent or one --schedule; repair: ./acct line %s 25, or ./acct line %s "
                           "--schedule \"Sat 23:59=40 hold; Tue 13:30=0 ramp\"" % (a.account, a.account))
+        if a.when is not None and not life(a, now):
+            raise Refused("--when goes with a temporary line; repair: add --until-reset or --for 2h, or ./acct step set "
+                          "<name> --when \"%s\" for a standing step" % a.when)
 
         def fn(p):
             if a.account not in p["accounts"]:
@@ -3207,38 +3276,35 @@ def change_of(a, now):
         return fn, "line %s %s%s" % (a.account, a.percent if sched is None else "--schedule \"%s\"" % sched,
                                      " (keep window %s)" % kw.strip() if kw and kw.strip() else "")
     if c == "step":
+        given = step_fields(a)
+
         def fn(p):
             if a.act == "add":
-                s = {"name": a.name, "use": a.use, "leave": value(a.leave) if a.leave is not None else None}
-                for k in ("warn", "until", "when", "from_", "ends", "keep_window"):
-                    v = getattr(a, k)
-                    if v is not None:
-                        s[k.rstrip("_")] = float(v) if k == "warn" else (v.strip() if k == "keep_window" else v)
-                lf = life(a, now)
-                if lf.get("ends_at_reset_of") is True:
-                    lf["ends_at_reset_of"] = a.use
-                s.update({k: v for k, v in lf.items() if k not in s})
                 if a.use not in p["accounts"]:
                     raise Refused("--use %s names no account of the plan (%s)" % (a.use, ", ".join(p["accounts"])))
+                s = {"name": a.name, "use": a.use, "leave": None}
                 p["steps"].insert(place(p, a, first_of(p, a.use)), s)
             elif a.act == "rm":
                 del p["steps"][find_step(p, a.name)]
+                return p
             elif a.act == "move":
                 s = p["steps"].pop(find_step(p, a.name))
                 p["steps"].insert(place(p, a, len(p["steps"])), s)
+                return p
             else:
                 s = p["steps"][find_step(p, a.name)]
-                for kv in a.fields:
-                    k, eq, v = kv.partition("=")
-                    if not eq or k not in STEP_KEYS - {"name"}:
-                        raise Refused("`%s` is no field=value of a step; repair: one of %s" % (
-                            kv, ", ".join(sorted(STEP_KEYS - {"name"}))))
-                    if v == "":
-                        s.pop(k, None)
-                    elif k == "schedule":
-                        put_schedule(p, s, v)
-                    else:
-                        s[k] = value(v) if k in ("leave", "warn") else v
+            for k, v in given:
+                put_field(p, s, k, v)
+            lf = life(a, now)
+            if lf.get("ends_at_reset_of") is True:
+                lf["ends_at_reset_of"] = s.get("use")
+            if a.until_reset == "":
+                s.pop("ends_at_reset_of", None)
+                lf.pop("ends_at_reset_of")
+            if a.for_ is None and (a.until_reset == "" or "from" in dict(given) or stamp_or(s.get("from"), 0) > now):
+                lf.pop("from", None)        # an end at a reset leaves a start that is given or still to come; a past
+                #                             start gives way to now, else the reset meant can be one that has passed
+            s.update(lf)
             return p
         return fn, "step %s %s" % (a.act, a.name)
     if c == "set":
@@ -3252,12 +3318,7 @@ def change_of(a, now):
                     if len(parts) != 3:
                         raise Refused("`%s`: a step field is steps.<name>.<field>=<value>" % kv)
                     st = p["steps"][find_step(p, parts[1])]
-                    if parts[2] == "schedule" and v != "":
-                        put_schedule(p, st, v)
-                    elif parts[2] == "keep_window" and v == "":
-                        st.pop("keep_window", None)
-                    else:
-                        st[parts[2]] = value(v)
+                    put_field(p, st, parts[2], v)
                     continue
                 d = p["numbers"]
                 for k in parts[1:-1]:
@@ -3711,7 +3772,7 @@ WHAT THE TIMED PASS DOES BY ITSELF (each 5 minutes; near a line it reads the lev
   after a switch             each window is reopened as a new session; a run that ended for the switch is started again, once
   `./acct status` prints these steps with the numbers and the names in force.
 
-CHANGE (each write prints its undo; --why "..." or --owner-said "..." records the reason; none is demanded)
+CHANGE (each write prints its undo, or NO CHANGE when the plan already reads so; --why "..." or --owner-said "..." records the reason; none is demanded)
   ./acct hold --for 2h       stop each automatic act (./acct release ends it; a hold ends by itself)
   ./acct switch A --now      go to account A at the next pass (with no --now: at the first pass with no live run)
   ./acct line A N --until-reset [--keep-window WINDOW]   another leave line for A until its reset; --keep-window holds
@@ -3721,7 +3782,8 @@ CHANGE (each write prints its undo; --why "..." or --owner-said "..." records th
                              before (ramp); ./acct line A N sets one flat number again
   ./acct pin --for 6h        keep the live account: no rescue switch leaves it (./acct unpin ends it)
   ./acct order A B C         which account is next when the live one is finished
-  ./acct step add|set|rm|move NAME ...    a step of the plan (use, leave, warn, until, when, a life)
+  ./acct step add|set|rm|move NAME ...    a step of the plan (use, leave, warn, until, when, a life); set takes --ends
+                             "2026-12-24 21:00" or ends=2026-12-24T21:00, and an empty value clears the field
   ./acct set numbers.K=V     one number of the plan (./acct plan prints them)
   ./acct machine add NAME --ssh SSHNAME   another machine that gets this plan's decision (./acct machine rm NAME)
   ./acct account add NAME    a meter account (a pool our work spends; `agy` is Gemini's); then ./acct step add NAME --use
@@ -3904,7 +3966,11 @@ def run(argv) -> int:
                     raise Refused("%s falls outside the week of %s (from the reset %s to %s); repair: type the points in "
                                   "the order of the week from that reset" % (", ".join(out), a.account, pacific(rs - WEEK),
                                                                             pacific(rs)))
-        rev, new = commit(fn, meta_of(a, argv))
+        try:
+            rev, new = commit(fn, meta_of(a, argv))
+        except NoChange as e:
+            print("NO CHANGE: %s: the plan already reads so; %s and no revision is made" % (what, e))
+            return OK
         f = gather(now)
         dead = not_alive(plan, new, f)
         if a.cmd == "switch":

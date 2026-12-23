@@ -969,6 +969,98 @@ def t_a_write_is_never_refused_for_a_missing_flag():
     check(n + ": a ruling alone is enough", rc == 0 and AP.history()[-1]["per_ruling"] == "SOME_RULING")
 
 
+def t_every_step_flag_changes_its_field_or_is_refused():
+    """2026-12-22: `./acct step set steven_gift_burn --ends "2026-12-24 21:00"` printed DONE and changed nothing."""
+    n = "every_step_flag_changes_its_field_or_is_refused"
+    base = plan()
+    base["steps"].insert(0, {"name": "gift", "use": "steven", "leave": 9, "warn": 1, "until": "left < 3",
+                             "when": "left > 2", "from": "2026-11-24T13:00", "ends": "2026-11-26T00:00", "keep_window": "w1"})
+    fresh(base)
+
+    def gift():
+        return on_disk()["steps"][AP.find_step(on_disk(), "gift")]
+
+    # each flag of the parser is in one of these tables: a flag that is added later fails here until it is decided
+    sets = {"--use": ("use", "system", "system"), "--leave": ("leave", "12", 12), "--warn": ("warn", "4", 4),
+            "--until": ("until", "hours_to_reset < 2", "hours_to_reset < 2"), "--when": ("when", "left > 7", "left > 7"),
+            "--ends": ("ends", "2026-12-24 21:00", "2026-12-24 21:00"), "--from": ("from", "2026-11-24 12:00", "2026-11-24 12:00"),
+            "--keep-window": ("keep_window", "w2", "w2")}
+    life = {"--for", "--until-reset", "--ends-at-reset"}
+    place = {"--before": ["lukas"], "--after": ["lukas"], "--first": [], "--last": []}
+    who = {"--why", "--owner-said", "--by-card", "--per-ruling", "--help", "-h"}
+    sub = next(x for x in AP.parser()._actions if getattr(x, "choices", None) and "step" in x.choices).choices["step"]
+    flags = {o for x in sub._actions for o in x.option_strings}
+    check(n + ": each flag of `step` has its row in this test", flags == set(sets) | life | set(place) | who,
+          flags ^ (set(sets) | life | set(place) | who))
+    for flag, (field, text_, want) in sets.items():
+        was = gift()
+        rc, text = acct("step", "set", "gift", flag, text_)
+        got = gift()
+        check("%s: set %s changes `%s` and no other field" % (n, flag, field), rc == 0 and text.startswith("DONE rev")
+              and got == {**was, field: want}, (rc, text, got))
+    rc, text = acct("step", "set", "gift", "--use", "steven", "--warn", "", "--until", "", "--when", "", "--ends", "", "--keep-window", "")
+    check(n + ": an empty text clears a field, and several flags go in one write", rc == 0 and gift() == {
+        "name": "gift", "use": "steven", "leave": 12, "from": "2026-11-24 12:00"}, (rc, text, gift()))
+    rc, text = acct("step", "set", "gift", "--for", "2h")
+    got = gift()
+    check(n + ": set --for 2h is a life from now", rc == 0 and AP.stamp(got["from"]) == NOW and AP.stamp(got["ends"]) == NOW + 7200,
+          (rc, text, got))
+    for argv, start_ in ((["--until-reset"], AP.iso(NOW)), (["--ends-at-reset", "system", "--from", "2026-11-25T09:00", "--ends", ""], "2026-11-25T09:00"),
+                         (["--ends-at-reset", "steven"], "2026-11-25T09:00")):
+        rc, text = acct("step", "set", "gift", *argv)
+        got = gift()
+        check("%s: set %s ends the step at that reset; a past `from` becomes now, a given or a future one stays" % (
+            n, " ".join(argv)), rc == 0 and got.get("ends_at_reset_of") == ("system" if "system" in argv else "steven")
+            and got["from"] == start_, (rc, text, got))
+    was = gift()
+    rc, text = acct("step", "set", "gift", "--ends-at-reset", "")
+    check(n + ": an empty --ends-at-reset clears that end and nothing else", rc == 0 and gift() == {
+        k: v for k, v in was.items() if k != "ends_at_reset_of"}, (rc, text, gift()))
+    before, hist = store_snap(), (TMP / "plan" / "history.jsonl").read_bytes()
+
+    def same():
+        return store_snap() == before and (TMP / "plan" / "history.jsonl").read_bytes() == hist
+
+    refused = [(["step", "set", "gift", f, *v], f) for f, v in place.items()]
+    refused += [(["step", "set", "gift", "--until", "2026-12-24 21:00"], "--ends"),      # rev 68 of the live plan
+                (["step", "set", "gift", "until=2026-12-24T21:00"], "--ends"),
+                (["step", "add", "x", "--use", "lukas", "--leave", "5", "--until", "2026-12-24 21:00"], "--ends"),
+                (["step", "set", "gift", "--ends", "tomorrow"], "ends"), (["step", "set", "gift", "--warn", "some"], "warn"),
+                (["step", "set", "gift", "leave=5", "--leave", "6"], "leave"), (["step", "set", "gift", "leave=5", "leave=6"], "leave"),
+                (["step", "set", "gift", "--for", "2h", "--ends", "2026-12-24 21:00"], "ends"),
+                (["step", "set", "gift", "leave=5", "--for", ""], "duration"),
+                (["step", "add", "x", "--use", "lukas", "--leave", "5", "warn=4"], "warn=4"),
+                (["step", "add", "x", "--use", "lukas", "--leave", "5", "--warn", "some"], "warn"),
+                (["step", "add", "x", "--use", "lukas", "--leave", "5", "--for", "2h", "--ends", "2026-12-24 21:00"], "--for"),
+                (["step", "add", "x", "--use", "lukas", "--leave", "5", "--first", "--after", "lukas"], "--after"),
+                (["step", "move", "gift", "--last", "--leave", "5"], "--leave"), (["step", "rm", "gift", "--ends", "2026-12-24"], "--ends"),
+                (["step", "rm", "gift", "leave=5"], "leave=5"),
+                (["line", "steven", "30", "--when", "left > 7"], "--when"),
+                (["line", "steven", "30", "--for", "2h", "--until", "2026-11-26T00:00"], "--until")]
+    for argv, word in refused:
+        rc, text = acct(*argv)
+        check("%s: refused by name: %s" % (n, " ".join(argv)), rc == AP.REFUSED and text.startswith("REFUSED") and word in text
+              and "repair" in text and same(), (rc, text))
+
+
+def t_a_write_that_changes_nothing_says_no_change():
+    n = "a_write_that_changes_nothing_says_no_change"
+    fresh()
+    rev, before, hist = on_disk()["rev"], store_snap(), (TMP / "plan" / "history.jsonl").read_bytes()
+    leave = next(s for s in on_disk()["steps"] if s["name"] == "lukas")["leave"]
+    cost = on_disk()["numbers"]["switch_cost_pts"]
+    for argv in (["step", "set", "lukas", "leave=%s" % leave], ["step", "set", "lukas", "--leave", str(leave)],
+                 ["step", "set", "lukas"], ["step", "set", "lukas", "ends="], ["set", "steps.lukas.ends="],
+                 ["set", "numbers.switch_cost_pts=%s" % cost], ["line", "lukas", str(leave)]):
+        rc, text = acct(*argv, "--why", "t")
+        check("%s: %s" % (n, " ".join(argv)), rc == 0 and text.startswith("NO CHANGE") and "DONE" not in text
+              and "rev %d" % rev in text and "undo" not in text and store_snap() == before
+              and (TMP / "plan" / "history.jsonl").read_bytes() == hist, (rc, text))
+    rc, text = acct("step", "set", "lukas", "--leave", str(leave + 1))
+    check(n + ": the next write that changes a field is DONE at the next revision", rc == 0
+          and text.startswith("DONE rev %d" % (rev + 1)), (rc, text))
+
+
 def t_a_hold_needs_an_end_and_ends_by_itself():
     n = "a_hold_needs_an_end_and_ends_by_itself"
     fresh(OPEN, rescue_frame())
@@ -3260,7 +3352,7 @@ def t_scan_history_reads_only_owed_or_latest():
         check(n + ": a fully sent revision means zero history reads", hist.call_count == 0, hist.call_count)
     size = hp.stat().st_size
     with patch.object(AP.json, "loads", wraps=json.loads) as loads:
-        rev, p = AP.commit(lambda p: p, {"why": "history cost fixture"})
+        rev, p = AP.commit(lambda p: p, {"why": "history cost fixture", "create": True})
         parsed = sum("scan-history-cost" in str(c.args[0]) for c in loads.call_args_list)
     check(n + ": commit reads only the latest historical revision", parsed == 1, (parsed, size))
     check(n + ": revision never reuses history ahead of the store", rev == 1002 and p["rev"] == 1002, rev)
@@ -3897,7 +3989,8 @@ def main():
               t_a_failed_switch_off_an_account_above_its_line_stops_nothing,
               t_an_account_outside_the_plan_is_left_alone, t_a_reserved_account_burn_is_not_the_fleets, t_a_held_account_drains_by_its_own_burn_in_the_week_ahead, t_a_step_that_is_not_alive_says_so,
               t_one_file_binds_at_the_next_read, t_a_bad_write_keeps_the_old_plan, t_two_writers_lose_no_change,
-              t_every_write_has_an_undo, t_a_write_is_never_refused_for_a_missing_flag,
+              t_every_write_has_an_undo, t_every_step_flag_changes_its_field_or_is_refused,
+              t_a_write_that_changes_nothing_says_no_change, t_a_write_is_never_refused_for_a_missing_flag,
               t_a_hold_needs_an_end_and_ends_by_itself, t_a_request_is_done_by_the_switchers_log, t_whatif_writes_nothing,
               t_the_four_answers_stay_apart, t_every_account_is_listed_as_left, t_status_reads_no_slow_source,
               t_the_tool_never_touches_a_credential, t_burn_mode_enters_on_measured_allowance_at_risk,

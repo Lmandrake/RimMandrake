@@ -191,6 +191,12 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
 - **every_write_has_an_undo.** Each write prints its undo, and that undo restores the plan as it was before.
 - **a_write_is_never_refused_for_a_missing_flag.** A write with no `--why` and no owner flag is done, and its history
   line says that no reason was given. `--owner-said` records his words as typed.
+- **every_step_flag_changes_its_field_or_is_refused.** `step set` takes each field as a flag (`--ends "2026-12-24
+  21:00"`) or as `field=value`, and an empty value clears the field. A flag or a word that `step add`, `set`, `rm` or
+  `move` does not use, a field given twice, and a time given as `until` (a condition) are refused by name with the
+  repair, and nothing is written. `line --when` with no life, and `--for` with `--until`, are refused in the same way.
+- **a_write_that_changes_nothing_says_no_change.** A write whose plan equals the plan that stands prints NO CHANGE with
+  the standing revision, makes no revision and no history line, and exits 0.
 - **a_hold_needs_an_end_and_ends_by_itself.** A hold with no end is refused with the repair; after its end a pass acts
   again with no command.
 - **a_request_is_done_by_the_switchers_log.** `switch A` is decided once: after the switcher's log shows a switch to A

@@ -237,6 +237,11 @@ PLANTS = [
     ("a_protected_line_can_keep_a_named_window_alive", P, '        if keep_win and pl is not None and pl > em_pct:', '        if keep_win and pl is not None:'),
     ("a_protected_line_can_keep_a_named_window_alive", "Utils/account_actuator.py", '"switch_pending": state == "soft" and not unread and not (keep_win and not d.get("near_emergency")),', '"switch_pending": state == "soft" and not unread,'),
     ("a_protected_line_can_keep_a_named_window_alive", "Utils/account_actuator.py", '"switch_pending": state == "soft" and not unread and not (keep_win and not d.get("near_emergency")),', '"switch_pending": state == "soft" and not unread and not keep_win,'),
+    # the fault of 2026-12-22: `step set NAME --ends ...` printed DONE and changed nothing
+    ("every_step_flag_changes_its_field_or_is_refused", P, '    out += [(k, getattr(a, attr)) for _flag, attr, k in STEP_FIELD_FLAGS if getattr(a, attr) is not None]',
+     '    out += [(k, getattr(a, attr)) for _flag, attr, k in STEP_FIELD_FLAGS if getattr(a, attr) is not None and a.act == "add"]'),
+    ("a_write_that_changes_nothing_says_no_change", P, '            if not meta.get("create") and {**new, "rev": 0} == {**old, "rev": 0}:',
+     '            if False:'),
 ]
 
 
