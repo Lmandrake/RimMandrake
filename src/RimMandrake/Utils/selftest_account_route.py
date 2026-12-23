@@ -373,6 +373,20 @@ def t_the_plan_switch_writes_the_route_not_use():
     import stop_resume as SR
     check(n + ": stop_resume finds no stop event in it", SR.stop_events(plan_dir=str(TMP / "out"),
                                                                        acct_log=str(TMP / "none.jsonl")) == [])
+    # 2026-12-23: the plan switched while HanSolo runs used the target vault. A usable vault in use takes the route
+    # too, although `share` there answers not ok (its own state waits).
+    world()
+    real_share = AR.share
+    AR.share = lambda a, users_fn=None: real_share(a, users_fn=lambda _a: [4242])
+    try:
+        res = AR.share("lukas")
+        acts = switch_pass("lukas")
+    finally:
+        AR.share = real_share
+    r = AR.read_route()
+    check(n + ": a target vault in use still gets the route, never `use` or fleet-stop",
+          not res["ok"] and "use" not in acts and "fleet-stop" not in acts and (r or {}).get("account") == "lukas",
+          (res, acts, r))
 
 
 def t_a_route_switch_from_a_stopped_fleet_starts_it():
