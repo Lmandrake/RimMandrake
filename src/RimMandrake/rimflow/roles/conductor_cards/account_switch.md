@@ -9,6 +9,10 @@ account plan, `./acct`, a switch, a recovery, a fleet stop and start).
 - When the user asks about accounts, tokens or runway, read the figures yourself: `status.json`, `digest.md` and
   `python3 src/RimMandrake/Utils/account_usage.py now`. Give each figure with its word. Say how much is left, never how
   much is used. State a spend in weighted tokens.
+- For the resets that Anthropic and OpenAI give, run `python3 src/RimMandrake/Utils/account_resets.py now`: who holds one,
+  its deadline, and what was announced. `UNKNOWN` is not zero; `account_resets.py page claude` reads the signed-in account
+  page and settles it for that account (one Chrome window behind the user's for about 10 s). `account_resets.py` claims nothing.
+  After you use a reset, run `account_resets.py used <account> --why "<what>"`.
 - A question that needs the standing analysis (rates, bleeds, a forecast) goes to Operations: a note headed
   `QUESTION FOR OPERATIONS` on the item `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`.
 

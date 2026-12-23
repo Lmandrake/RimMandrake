@@ -5,6 +5,7 @@
     "rm-vv-matrix": "rm-vv-matrix.timer",
     "timer-guard": "timer-guard.timer",
     "rm-account-usage": "rm-account-usage.timer",
+    "rm-account-resets": "rm-account-resets.timer",
     "account-plan": "account-plan.timer",
     "rm-dispatcher": "rm-dispatcher.service",
     "rm-deadman": "rm-deadman.timer",

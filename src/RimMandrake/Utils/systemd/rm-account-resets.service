@@ -1,0 +1,12 @@
+# The reset tracker (Utils/account_resets.py): the resets Anthropic and OpenAI give, and the ones our accounts hold.
+# Line RIMMANDRAKE_TRACK_ACCOUNT_RESETS_BEFORE_REDDIT_DOES; page design/specs/2026-12-22-account-resets/boundary.md.
+# It claims nothing and makes no model call. Reading: account_resets/ok.json, written only by a pass that could see.
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-account-resets --apply --enable
+[Unit]
+Description=Account reset tracker poll (feeds, codex app-server, claude /usage; account_resets.py)
+
+[Service]
+Type=oneshot
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/account_resets.py poll
+# budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=13.7s (codex app-server cold, 2026-12-22; a whole pass 2.9 s)
+TimeoutStartSec=600

@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_account_resets.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/account_reset*",
+    "src/RimMandrake/Utils/account_usage.py",
+    "design/specs/2026-12-22-account-resets/boundary.md"
+  ]
+}

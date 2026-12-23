@@ -3011,6 +3011,11 @@ def status_text(plan, f):
     out += end_lines(plan, f, d)
     out.append("ACCOUNTS (what is LEFT)")
     out += account_lines(plan, f)
+    try:
+        import account_resets
+        out.append("  " + account_resets.status_line(f["now"]))
+    except Exception as exc:  # noqa: BLE001  the reset tracker never breaks status
+        out.append("  RESETS     COULD NOT LOOK (%s: %s)" % (type(exc).__name__, exc))
     out += schedule_lines(plan, f)
     if f.get("slow_at"):
         out.append("      codex and jpl-genai were read by the timed pass %s min ago" % g((f["now"] - f["slow_at"]) / 60))

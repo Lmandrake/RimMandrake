@@ -52,3 +52,6 @@ unit=rm-maturation-dispatch.timer reading=/home/mandrake/.local/state/rimmandrak
 # The weekly HanSolo harness meter (~/hansolo/harness/lean.py meter --write): harness spend against mod spend, one line
 # in the Conductor's log; it says PRUNE past 10%
 unit=hansolo-meter.timer max_age=8d host=archmagi
+# The reset tracker (RIMMANDRAKE_TRACK_ACCOUNT_RESETS_BEFORE_REDDIT_DOES): the reading is written only by a pass that saw
+# Codex's own count, one Claude account's /usage screen and one feed for each provider; stale means it runs blind
+unit=rm-account-resets.timer reading=/mnt/d/ClaudeWork/rimmandrake/account_resets/ok.json max_age=3h host=archmagi
