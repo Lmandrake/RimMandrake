@@ -17880,3 +17880,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-23T20:14:31Z (timers.failed_units now 0)","ts":"2026-12-23T20:14:38Z","tsn":1798056878372520751}
 {"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"broken","detail":"Ops alarm RIMWORLD_VERSION_OFF: games off the expected RimWorld version: Workshop mod llunak.moreprecepts (2559533848) on Archmagi, loaded by ArchSmall, lost Ri","ts":"2026-12-23T21:10:10Z","tsn":1798060210458619254}
 {"seat":"RUNNER","event":"raise","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-23T21:10:29Z","tsn":1798060229256749732}
+{"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T21:18:36Z","tsn":1798060716337961469}
