@@ -5,8 +5,9 @@ now, build after"). What he saw: about 15 Guardian runs queued for Guardian's 3 
 His later words: "Build on it rather than inventing" (the Dispatch and Router parts) and "Make sure to leave notes in the mod
 logs on what you did so future agents aren't confused."
 
-Code: HanSolo `harness/shared_queue.py` (all of it), HanSolo `harness/wait_lock.sh` (its note on a move). Tests: HanSolo
-`harness/selftest_shared_queue.py`, each `t_` function one promise by name. No RimMandrake code changes: each machine's
+Code: HanSolo `harness/shared_queue.py` (all of it). Tests: HanSolo `harness/selftest_shared_queue.py`, each `t_`
+function one promise by name; `selftest_shared_queue.py` beside this page runs it and reads one PASS line per promise (it
+reads COULD NOT LOOK, exit 2, on a box with no HanSolo clone or no /proc). No RimMandrake code changes: each machine's
 `game_lock.py` queue (`design/specs/2026-12-14-queued-game-wait/boundary.md`) stays the one authority over its own games.
 
 Offline simulation: yes. Each promise is a state of files (two machines' throwaway lock roots, two throwaway HanSolo
@@ -88,7 +89,6 @@ Without `--apply`, `move` and `tick` print the plan and write nothing.
 - **a-run-that-holds-a-game.** A run that holds any game is mid-work: never moved.
 - **a-run-mid-session.** Moving stops the source loop (STOP and its tmux session): a session that waits is cut, and it
   starts fresh on the target from its own PROGRESS.md and inbox. Only a run whose every live ticket is a wait is moved.
-- **a-run-whose-mod-needs-a-machine.** A run that GAMES.md marks `only:` is not moved.
 - **a-kit-tool-the-run-changed.** It moves unchanged and is named in the move note; it may name the old machine's paths.
 - **the-other-machines-tools-snapshot.** The target uses the run's snapshot when that path exists there, else the
   newest `rm-*-hsraid` snapshot there; a snapshot of another commit can differ in tools.
@@ -116,17 +116,30 @@ Without `--apply`, `move` and `tick` print the plan and write nothing.
 - **tick-moves-at-most-one-run-per-call.**
 - **a-closed-target-machine-takes-no-move.**
 
-## Status (2026-12-23 07:15Z): work in progress
+## Status (2026-12-23 07:45Z): built
 
-PLANNED: RIMMANDRAKE_BUILD_SHARED_QUEUE_MOVER_HANSOLO_RUNS builds the code and its tests (HanSolo).
+Built by RIMMANDRAKE_BUILD_SHARED_QUEUE_MOVER_HANSOLO_RUNS: HanSolo `harness/shared_queue.py` and
+`harness/selftest_shared_queue.py`, 13 of 13 promises pass on Archmagi (measured 07:42Z). A planted fault (no kept place
+written) turns `t_the_moved_run_stands_first_in_the_target_queue` red. Game versions measured 06:38Z from each
+Version.txt: ArchBig 1.7.5041, ArchSmall 1.7.5028, Steve1 1.7.5041, Steve2/3 1.7.5028, Steve4 1.7.5041; a like version is
+preferred, else any free game (the owner: any free game). `tick` is on no timer: putting it on one is a Conductor act.
 
-Spec only. The code is a first draft, untested and not yet in HanSolo: its continuation brief is
-`/Users/mandrake/ClaudeWork/sharedqueue/CONTINUE.md` on the Mac laptop (the Nomad seat). Game versions
-measured 06:38Z from each Version.txt: ArchBig 1.7.5041, ArchSmall 1.7.5028, Steve1 1.7.5041, Steve2/3 1.7.5028, Steve4
-1.7.5041. A like version is preferred, else any free game (the owner: any free game). The `only:` marker above is a new
-idea and no GAMES.md uses it: drop it unless a run needs it.
+Found by the live look: a mod's builder run and its review run carry one label, so a waiter's run is the one live loop
+of that machine with that label (a run with DONE, or loop state done, stopped or moved, is not it).
 
-## Live reading
+## Live reading (2026-12-23 07:41Z, real ssh, throwaway lock roots and a dummy run on both machines)
 
-To be written by the live test (throwaway lock roots on both real machines, a dummy run, real ssh) and a read-only `look`
-at the real five games.
+- Guardian (`~/ClaudeWork/scratch/sharedqueue/probe`, `~/rm/runner` with `testcentre_env.sh`): a rival held throwaway
+  Steve3; dummy run `SqLive-20261223T000000Z` (`SOLO: SqLive review`) waited for it under `RM_GAME_JOB`, in a tmux session.
+- From Archmagi, `HANSOLO_SQ_STARVE_S=1 shared_queue.py look` read both machines and STARVED `SOLO: SqLive review ...:
+  move SqLive-20261223T000000Z to ArchSmall`. `move ... --apply --no-start`: KEPT ArchSmall for attempt SQ-5767468c534f,
+  its place first; STOPPED on stevedesktop (session ended, its wait process ended); MOVED (snapshot
+  rm-58c46162dd-20261222-hsraid; inbox note written). On Archmagi: GAMES.md ArchSmall, ArchBig; tools/.game ArchSmall;
+  RM_ATTEMPT_ID in run.env; loop.json `arrived`. On Guardian: STOP, loop.json `moved`, no tmux session, the queue empty.
+- A rival claim of ArchSmall: `HELD: the game is kept for run attempt SQ-5767468c534f`, rc 75. The moved run's wait with
+  its RM_ATTEMPT_ID: `YOUR PLACE WAS KEPT: ArchSmall, 0 ahead of you` then `CLAIMED`, rc 0.
+- Read-only `look` at the real five games (07:42Z): every game HELD, 12 HanSolo waiters, none STARVED (each either under
+  3000 s or with no free game on the other machine). Nothing was moved.
+
+The owner's question, whether a remote claim plus a remote deploy covers this: it does not (the measurement at the top):
+a far claim takes the lock only, so the run moves.

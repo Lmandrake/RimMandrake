@@ -40,17 +40,17 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 
 ## Commands (from `~/hansolo`)
 
-- All runs: `~/hansolo/harness/fleet.py --text`. One run: `~/hansolo/harness/now.py --text <run>`.
+- All runs: `harness/fleet.py --text`. One run: `harness/now.py --text <run>`.
 - Start or stop: `fleet.py start|stop <machine> <run>`; here `harness/stop_run.sh runs/<run>` (after the session).
 - Tell a run something: write the user's words, word for word, to `runs/<run>/inbox/<UTC stamp>_<name>.md`.
   Write it on the run's own machine (`fleet.py --text`). For a DONE run, move `DONE` to `outbox/`
   and start it. Enforcement: none, any hand can write an inbox.
 - Walk: run `walk.py status <run>`, then `walk.py begin <run> --words "..."`, then
   `walk.py end <run> --verdict "<exact words>" --missed "<what the review missed>"`.
-- A walk made on Guardian: `~/hansolo/harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
+- A walk made on Guardian: `harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
   game; for a manual restore, use `walk_port.py status` and `restore <game>`.
 - Locks: `game_lock.py query all` (bench).
-- Six lean guards (his card, 2026-12-21), `~/hansolo/harness/lean.py --help`. A run's `outbox/PARKED.md` means: no more
+- Six lean guards (his card, 2026-12-21), `harness/lean.py --help`. A run's `outbox/PARKED.md` means: no more
   reviews, his walk next. Give his answer on a game-wide line by `lean.py word <concept> "<his words>" [--no]`.
 
 ## Games and walks
@@ -58,7 +58,7 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 - Every walk follows `~/hansolo/SOLOWALK.md`, fresh-read before he sees it: intent and bar-level capabilities, never
   fixes or tickets; a board, four map regions, numbered stations. Enforced by: `~/hansolo/harness/walk.py` (the plan's
   form) and the walk's fresh reader (intent).
-- His walk message carries the output of `~/hansolo/harness/walk.py brief <run>`, never a hand-written summary.
+- His walk message carries the output of `harness/walk.py brief <run>`, never a hand-written summary.
   Enforcement: none, the message is the Conductor's own text.
 - Tools feed and water walk and test crews (`provision.py`); a hunger test opts out. Enforced by:
   `src/RimMandrake/Utils/selftest_provision.py`.
@@ -72,3 +72,5 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 - 2026-12-19: `walk.py begin` on a stopped game loads nothing later. Launch with `game_instance.py launch <Game> --wait
   --despite-hold ".." --front ".."`, then load the save by `walk.bridge(...)` (`rimworld/load_game_ready`).
 - Guardian's meters: `readings_from` in `~/.claude-accounts/account_usage.json`.
+- 2026-12-23: a run drives only its own machine's games. `harness/shared_queue.py look` reads both queues; `move
+  <run> --to <Game> --apply` moves a starved run (README). No timer.
