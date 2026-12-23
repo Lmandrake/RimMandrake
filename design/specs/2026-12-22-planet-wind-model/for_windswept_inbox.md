@@ -1,4 +1,9 @@
-# For Windswept (run MovingDunes): the ordinary wind of each biome, and where the Haboob may strike
+# For Windswept (run MovingDunes): the ordinary wind of each biome, where the Haboob may strike, and the severe storms
+
+This file holds two tables. Table 1 is the wind and the Haboob (first pass). Table 2 is the severe-storm layer (second
+pass, `planet_storms.py`).
+
+## Table 1: the ordinary wind and the Haboob
 
 From `design/specs/2026-12-22-planet-wind-model/` in the RimMandrake repo (item
 `RIMMANDRAKE_BUILD_PLANET_WIND_MODEL_BY_HIS_OWN_HAND`, 2026-12-22). Speeds are on vanilla's scale, the one your
@@ -53,3 +58,65 @@ How to read it for `WindsweptBiomeWind`:
 
 Assumed, not measured: the peak mean wind (10 m/s), every biome's roughness and loose ground, the storm rate, and the
 24-a-year top. Each is marked `ASSUMPTION` in `planet_wind.py`. The full table per tile is `planet_wind_tiles.csv`.
+
+
+## Table 2: severe storms by biome (second pass, `planet_storms.py`)
+
+How to read it:
+- **storm days / severe days** are days of a 60-day game year with a thunderstorm, and with a severe one, at a tile of
+  the biome (mean over the biome's tiles; and its worst tile). They are relative within this planet, not calibrated
+  counts, and they rest most on one assumed choice (README second section, "How sure"): under the other two choices
+  tried, the Anvil's 17 severe days a year become 31 or 9. All severe storms lie inside arc 42 of the sun point.
+  Nothing convects on the outer day side, at the terminator or on the night side, because warm upper air puts a lid there.
+- **organised days**: days a year on which the storms organise into squall lines or long-lived storm clusters (shear
+  of 13 m/s or more between the ground and 6 km, more than 32 mm of water in the air). These need no Coriolis spin.
+- **downburst peak**: the strongest storm outflow gust in the biome, on the game's scale and the Windswept rung. In
+  the dry, high-based storms of the inner desert it reaches the "hurricane" rung (5.1 to 5.7 = 36 to 40 m/s). That is
+  above the Haboob's peak in Table 1 (3.3 to 3.8), because a downburst is the gust right under the storm and a Haboob
+  is its outflow front far from it. For DECIDE 3: the only path to rung 6 is a storm event, so rung 6 fits as an
+  event, never as ordinary weather.
+- **hail at the ground**: the largest stone that survives the fall through the warm lower air. Stones grow to 6 to
+  15 cm aloft, and most melt on the way down.
+- **lightning** is the CAPE × precipitation proxy, scaled 0 to 100 at the worst tile. **rain lost before ground**: the
+  share of a storm's rain that evaporates on the way down. Where it is high the storms are dry thunderstorms, whose
+  lightning lands on dry ground and starts fires (Ignition may care).
+- **flash flood** is scaled 0 to 100 at the worst tile. It sits on lowland tiles whose painted rain is 0, so in the
+  game today it cannot happen; README "Against the rulings".
+- **cold-air front**: the night's cold pool running sunward as a standing density current (mean over the biome,
+  zeros included). It reaches arc 65 at most. It brings a wind shift and gusts up to 16 m/s (1.85 game), not storms.
+- On 19 terminator-sea tiles the front would make lake-effect snow squalls, coming ashore on 6 night-side shore tiles
+  (Twilight Crags, Nightspill). This is a proxy, and 17 of those sea tiles are painted below −2 °C, so they may be ice.
+  See `planet_storm_tiles.csv`, columns `lake_effect_*`.
+
+| biome | storm days/yr (mean) | severe days/yr (mean / worst tile) | organised days/yr | downburst peak (game, rung) | hail at ground, max cm | lightning (0-100) | rain lost before ground | flash flood, worst (0-100) | cold-air front, mean m/s (game) |
+|---|---|---|---|---|---|---|---|---|---|
+| RUT_RustCathedral | 6.5 | 5.0 / 44 | 3.8 | 5.5 hurricane | 3.9 | 1.9 | 92 % | 14 | 0.0 (0.00) |
+| RUT_Scarlands | 5.1 | 4.6 / 43 | 4.8 | 5.1 hurricane | 0.0 | 1.0 | 90 % | 13 | 0.0 (0.00) |
+| RUT_TheForge | 42.3 | 25.9 / 49 | 0.6 | 3.0 gale | 5.1 | 16.6 | 76 % | 100 | 0.0 (0.00) |
+| ZBiome_Grasslands | 8.3 | 7.8 / 50 | 1.4 | 4.8 hurricane | 4.5 | 6.7 | 81 % | 100 | 0.0 (0.00) |
+| RUT_TheScald | 13.2 | 13.2 / 31 | 0.7 | 2.0 gale | 5.9 | 15.4 | 46 % | 0 | 0.0 (0.00) |
+| RUT_Webwork | 9.7 | 8.4 / 49 | 2.8 | 4.7 hurricane | 4.3 | 4.8 | 79 % | 81 | 0.0 (0.00) |
+| RUT_Greentide | 9.5 | 8.2 / 46 | 1.9 | 3.8 storm | 5.8 | 5.7 | 78 % | 64 | 0.0 (0.00) |
+| RUT_ExtremeDesert | 1.0 | 0.9 / 48 | 0.4 | 5.7 hurricane | 4.8 | 0.3 | 90 % | 74 | 0.0 (0.00) |
+| RUT_Miasma | 3.6 | 3.1 / 42 | 3.2 | 4.2 storm | 0.0 | 0.5 | 89 % | 15 | 0.0 (0.00) |
+| RUT_FeverWood | 0.0 | 0.0 / 0 | 0.0 | 2.0 gale | 0.0 | 0.0 | 73 % | 0 | 0.0 (0.00) |
+| RUT_Contagion | 5.8 | 4.4 / 50 | 0.1 | 3.1 storm | 4.4 | 2.8 | 78 % | 97 | 0.0 (0.00) |
+| RUT_WeepingStones | 4.3 | 3.7 / 48 | 2.0 | 4.4 storm | 3.3 | 2.5 | 82 % | 81 | 0.0 (0.00) |
+| RUT_CrackedLands | 2.2 | 2.1 / 50 | 0.1 | 4.3 storm | 5.6 | 2.3 | 69 % | 96 | 1.0 (0.17) |
+| RUT_Desert | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 1.4 (0.21) |
+| RUT_AridShrubland | 0.5 | 0.4 / 43 | 0.2 | 3.8 storm | 2.6 | 0.2 | 82 % | 46 | 2.0 (0.26) |
+| RUT_GreySea | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 2.9 (0.35) |
+| RUT_TwilightSea | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 2.1 (0.27) |
+| RUT_Slime | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 4.6 (0.51) |
+| RUT_PoisonForest | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 4.4 (0.49) |
+| RUT_Wasteland | 0.0 | 0.0 / 0 | 0.0 | 2.9 gale | 0.0 | 0.0 | 83 % | 0 | 5.1 (0.56) |
+| RUT_Sump | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 4.6 (0.51) |
+| RUT_ForsakenCrags | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 6.7 (0.74) |
+| RUT_TheRot | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 5.9 (0.65) |
+| RUT_NightsideIce | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 5.3 (0.58) |
+| RUT_BlueDesert | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 5.8 (0.63) |
+| RUT_Umbra | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 2.5 (0.31) |
+| RUT_PropaneLake | 0.0 | 0.0 / 0 | 0.0 | - | 0.0 | 0.0 | - | 0 | 0.2 (0.07) |
+
+Assumed, not measured: the Scald's altitude, the upper-air choice, the jet speed, the trigger chances, and every
+efficiency in `planet_storms.py` (each marked `ASSUMPTION`). The full table per tile is `planet_storm_tiles.csv`.

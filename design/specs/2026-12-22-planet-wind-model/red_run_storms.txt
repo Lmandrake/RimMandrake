@@ -1,0 +1,15 @@
+FAIL  a lifted parcel keeps its moist static energy  NotImplementedError: stub
+FAIL  the parcel's cloud base matches Espy's rule  NotImplementedError: stub
+FAIL  the reference parcel has no CAPE against its own column  NotImplementedError: stub
+FAIL  CAPE grows with humidity, near the published share of the energy surplus  NotImplementedError: stub
+FAIL  cold ground under the warm upper air: no CAPE, a strong inversion  NotImplementedError: stub
+FAIL  hail size meets the published fall-speed anchors  1 cm at 9 m/s -> 0.000; 8 cm at 48 m/s -> 0.000
+FAIL  downburst gust meets the published NAPE anchor  NAPE 312.5 J/kg -> 0.00 m/s (published about 25)
+FAIL  a cold surge needs a contrast and follows Benjamin's law  0 K -> -1.0, -5 K -> -1.0, 20 K -> -1.0 m/s
+FAIL  map: humidity never over 100 % and highest where the Scald feeds it  NotImplementedError: stub
+FAIL  map: no convective storms deep on the night side  NotImplementedError: stub
+FAIL  map: the worst severe-storm tile is on the day side  NotImplementedError: stub
+FAIL  map: cold-air surges are strongest at the temperature cliff  NotImplementedError: stub
+FAIL  map: severe days <= storm days <= a year  NotImplementedError: stub
+FAIL  storm outputs written with one row per tile  NotImplementedError: stub
+RESULT: RED 0/14 pass

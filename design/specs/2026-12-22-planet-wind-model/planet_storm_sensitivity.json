@@ -1,0 +1,88 @@
+{
+ "jet": {
+  "0": {
+   "organised_tiles": 731,
+   "severe_tiles": 703
+  },
+  "15": {
+   "organised_tiles": 339,
+   "severe_tiles": 704
+  },
+  "30": {
+   "organised_tiles": 631,
+   "severe_tiles": 713
+  }
+ },
+ "edge": {
+  "h_ref_kjkg": 75.15737612167567,
+  "freezing_m": 5950.368606051085,
+  "severe_tiles": 1578,
+  "max_arc_storm_any": 68.94,
+  "max_arc_severe_1_per_year": 63.2,
+  "region_cape_severe_median": {
+   "Scald": 33468.0,
+   "Anvil": 12360.0,
+   "Rust Cathedral": 1848.0,
+   "Dune Sea": 13565.0,
+   "Cratercrown": 9509.0,
+   "Scorch": 2701.0
+  },
+  "regions": {
+   "Scald": 15.1,
+   "Anvil": 31.1,
+   "Rust Cathedral": 25.6,
+   "Dune Sea": 8.5,
+   "Cratercrown": 14.1,
+   "Scorch": 19.2
+  },
+  "cape_severe_max": 51256.43282799873
+ },
+ "mean": {
+  "h_ref_kjkg": 122.55195697266589,
+  "freezing_m": 9757.595006253103,
+  "severe_tiles": 704,
+  "max_arc_storm_any": 46.18,
+  "max_arc_severe_1_per_year": 41.95,
+  "region_cape_severe_median": {
+   "Scald": 14240.0,
+   "Anvil": 9214.0,
+   "Rust Cathedral": 3716.0,
+   "Dune Sea": 5764.0,
+   "Cratercrown": 2838.0,
+   "Scorch": 4591.0
+  },
+  "regions": {
+   "Scald": 13.2,
+   "Anvil": 17.3,
+   "Rust Cathedral": 5.0,
+   "Dune Sea": 4.6,
+   "Cratercrown": 0.1,
+   "Scorch": 4.6
+  },
+  "cape_severe_max": 26020.583415176305
+ },
+ "scald": {
+  "h_ref_kjkg": 161.23856038791791,
+  "freezing_m": 12837.163573525868,
+  "severe_tiles": 341,
+  "max_arc_storm_any": 39.43,
+  "max_arc_severe_1_per_year": 35.83,
+  "region_cape_severe_median": {
+   "Scald": 6114.0,
+   "Anvil": 5436.0,
+   "Rust Cathedral": 3625.0,
+   "Dune Sea": 5059.0,
+   "Cratercrown": 0.0,
+   "Scorch": 1602.0
+  },
+  "regions": {
+   "Scald": 10.6,
+   "Anvil": 8.7,
+   "Rust Cathedral": 1.1,
+   "Dune Sea": 1.6,
+   "Cratercrown": 0.0,
+   "Scorch": 0.1
+  },
+  "cape_severe_max": 12783.68227638948
+ }
+}

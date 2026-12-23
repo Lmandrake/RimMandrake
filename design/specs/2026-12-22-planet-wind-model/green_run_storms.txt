@@ -1,0 +1,15 @@
+PASS  a lifted parcel keeps its moist static energy  h(1000 hPa)=80.1 kJ/kg, h(400 hPa)=81.6 kJ/kg (relative gap 0.0041)
+PASS  the parcel's cloud base matches Espy's rule  parcel LCL 1878 m vs Espy 1875 m
+PASS  the reference parcel has no CAPE against its own column  CAPE of the reference parcel against its own column = 0.0 J/kg
+PASS  CAPE grows with humidity, near the published share of the energy surplus  CAPE [0.0, 3451.0, 6778.0, 9940.0] J/kg; CAPE/surplus 0.34 (published ~0.25)
+PASS  cold ground under the warm upper air: no CAPE, a strong inversion  CAPE 0.0; the warm upper air sits 74 K above -40 C ground
+PASS  hail size meets the published fall-speed anchors  1 cm at 9 m/s -> 1.000; 8 cm at 48 m/s -> 8.000
+PASS  downburst gust meets the published NAPE anchor  NAPE 312.5 J/kg -> 25.00 m/s (published about 25)
+PASS  a cold surge needs a contrast and follows Benjamin's law  0 K -> 0.0, -5 K -> 0.0, 20 K -> 18.6 m/s
+PASS  map: humidity never over 100 % and highest where the Scald feeds it  max RH 1.000; q over the Scald 44.5 g/kg vs far desert 4.7
+PASS  map: no convective storms beyond arc 70 (outer day side, terminator, night)  max storm days a year beyond arc 70: 0.0000
+PASS  map: the worst severe-storm tile is on the day side  worst tile 12805 at arc 17 (Anvil) with 50.0 severe days a year
+PASS  map: cold-air surges are strongest at the temperature cliff  median surge speed 8.0 m/s at arc 90-125 vs 0.0 at arc 20-60
+PASS  map: severe days <= storm days <= a year  severe <= storm <= 60 days on all 21872 tiles
+PASS  storm outputs written with one row per tile  files ['planet_storm_tiles.csv', 'planet_storm_biomes.csv', 'planet_storm_regions.csv']; tile rows 21872
+RESULT: GREEN 14/14 pass
