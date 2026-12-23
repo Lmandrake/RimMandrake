@@ -56,6 +56,20 @@ def t_a_good_title_is_kept():
     check("a whole title with no detail is kept as it is", got == "DETACHED BENCH RIMMANDRAKE_FIX_X", got)
 
 
+def t_a_prompt_begins_with_its_title():
+    """The owner, 2026-12-22: "What is the "Your judgment is sealed." job in Gemini?" agy takes no title flag and its
+    list shows a conversation by its first line, so the prompt itself begins with the title."""
+    body = "Your judgment is sealed. Repair only.\nLine two.\n"
+    check("the title is the first line and the prompt follows unchanged",
+          JT.titled(body, "Code check, repairs", "a.py") == "Code check, repairs: a.py\n" + body)
+    got, _ = quiet(JT.titled, body, "x", "82")
+    check("a garbage title is repaired before it leads a prompt", not JT.faults(got.partition("\n")[0])
+          and got.endswith("\n" + body), got)
+    for paths, want in (([], "no files"), (["src/a.py"], "a.py"), (["src/a.py", "b/c.py"], "a.py and 1 more"),
+                        (["src/a.py", "b/c.py", "d.py"], "a.py and 2 more")):
+        check("files_detail(%r)" % (paths,), JT.files_detail(paths) == want, JT.files_detail(paths))
+
+
 def bad_caller():
     return JT.title("rm-gprose", "fa2hzck-82")
 
@@ -228,7 +242,7 @@ def t_the_prose_reader_is_titled():
 
 
 def main():
-    for t in (t_garbage_titles_fail, t_a_good_title_is_kept, t_a_bad_title_is_repaired_and_the_job_starts,
+    for t in (t_garbage_titles_fail, t_a_good_title_is_kept, t_a_prompt_begins_with_its_title, t_a_bad_title_is_repaired_and_the_job_starts,
               t_title_args_are_the_name_flag, t_folders_are_named_in_words, t_the_shell_door,
               t_a_start_without_the_door_is_red, t_every_start_in_this_tree_is_titled, t_the_prose_reader_is_titled):
         try:

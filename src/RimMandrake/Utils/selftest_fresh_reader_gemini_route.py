@@ -255,7 +255,8 @@ class RepairGoesToTheReader(Fixture):
         self.assertEqual(argv[argv.index("--conversation") + 1], "g-conv-1")
         self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-neon-high")
         prompt = [a for a in argv if a.startswith("--print=")][0]
-        self.assertIn("Your judgment is sealed.", prompt)
+        self.assertEqual(prompt.splitlines()[0], "--print=Code check, repairs: code.py")
+        self.assertTrue(prompt.splitlines()[1].startswith("Your judgment is sealed. Repair only your sealed findings now"))
         self.assertEqual(kw["cwd"], str(self.root))
         self.assertEqual(kw["env"]["ANTIGRAVITY_CONVERSATION_ID"], "g-conv-1")
         self.assertEqual(kw["env"]["RM_INLINE_READER_REPAIR"], "1")
@@ -303,6 +304,23 @@ class GeminiTransport(Fixture):
         self.assertNotIn("print('fixed')", prompt, "the file text travels in the packet file, not in the argument")
         self.assertIn("--output-format", seen["argv"])
         self.assertNotIn("--conversation", seen["argv"], "a read starts a new conversation")
+
+    def test_the_read_begins_with_a_title_that_names_the_act_and_the_files(self):
+        """Gemini's own list shows a conversation by its first line (the owner's question of 2026-12-22)."""
+        import agy_transport
+        import fresh_read_gemini as G
+        reply = json.dumps({"conversation_id": "c-1", "status": "SUCCESS",
+                            "response": json.dumps({"code.py": {"decision": "PASS"}})})
+        packet = dict(self.PACKET, requested=["src/account_resets.py", "b.py", "c.py"])
+        for limit in (agy_transport.ARG_PROMPT_MAX, 1000):          # whole in the argument, then spilled to the packet
+            seen = []
+            with tempfile.TemporaryDirectory() as t, patch.object(G, "local_agy", return_value="/x/agy"), \
+                    patch.object(agy_transport, "ARG_PROMPT_MAX", limit):
+                G.read_with_gemini(Path(t), packet, model="gemini-4-neon-high", runner=lambda argv, **kw: (
+                    seen.append(argv), subprocess.CompletedProcess(argv, 0, reply, ""))[1])
+            prompt = next(a for a in seen[0] if a.startswith("--print="))
+            self.assertEqual(prompt.splitlines()[0], "--print=Code check, reading: account_resets.py and 2 more")
+            self.assertGreater(len(prompt.splitlines()), 1, "the instructions follow the title")
 
     def test_a_fenced_answer_is_read(self):
         answer = "```json\n" + json.dumps({"code.py": {"decision": "PASS"}}) + "\n```"
@@ -1002,7 +1020,7 @@ else:
         os.chdir(room)
         m = re.search(r"Your whole brief is in one file, because it is too long for this line: (\S+)", prompt)
         if m:
-            db["brief_file"] = m.group(1)
+            db["brief_file"], db["first_line"] = m.group(1), prompt.splitlines()[0]
             json.dump(db, open(db_path, "w"))
             prompt = open(m.group(1)).read()
         repo = re.search(r"Repair only your sealed findings now in (\S+?)\.\n", prompt).group(1)
@@ -1117,6 +1135,7 @@ class GeminiRepairResumesWhereTheReadRan(unittest.TestCase):
         brief_file = json.loads(self.db.read_text()).get("brief_file")
         self.assertTrue(brief_file and brief_file.endswith("/" + agy_transport.PROMPT_FILE),
                         "expected oversized brief to spill to a room file, got %r" % (brief_file,))
+        self.assertEqual(json.loads(self.db.read_text())["first_line"], "Code check, repairs: code.py")
 
 
 def main():

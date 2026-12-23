@@ -863,8 +863,10 @@ def provider_read(provider, packet):
     with tempfile.TemporaryDirectory(prefix="rm-tweak-review-") as room:
         env = None
         if provider == "gemini":
+            import job_title as JT
             import role_models as RM
-            argv = ["agy", "--print", prompt_text, "--model", RM.model("gemini-lane"), "--mode", "plan", "--sandbox"]
+            argv = ["agy", "--print", JT.titled(prompt_text, "Tweak review", "blind read of one changed patch"),
+                    "--model", RM.model("gemini-lane"), "--mode", "plan", "--sandbox"]
             prompt = None
         elif provider == "claude":
             import effort as EF

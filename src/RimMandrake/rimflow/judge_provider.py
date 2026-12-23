@@ -303,7 +303,8 @@ def native_command(provider, model, effort, prompt_file, *, env, clone=None):
         from agy_transport import local_agy,agy_args
         exe=local_agy()
         if not exe:raise EvidenceFault('the routed machine has no agy executable')
-        return [exe,*agy_args('Read '+str(prompt_file)+' whole. It contains your complete independent judge instructions and packet. Follow those instructions.',model)],env
+        said='Read '+str(prompt_file)+' whole. It contains your complete independent judge instructions and packet. Follow those instructions.'
+        return [exe,*agy_args(JT.titled(said,'Independent judge',env.get('RM_JUDGE_KIND') or 'sealed room evidence'),model)],env
     raise EvidenceFault('unsupported provider '+str(provider))
 
 

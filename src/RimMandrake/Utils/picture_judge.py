@@ -147,7 +147,8 @@ def ask_gemini(prompt, images, *, name, model=None, schema=None, runner=subproce
     from agy_transport import agy_args, local_agy, parse_reply, prompt_file_instruction, prompt_fits
     names = room_names(images)
     model = model or GL.DEFAULT_MODEL
-    text = whole_prompt(prompt, names, schema)
+    # the title names the pictures, never `name`: a caller's job name can say what a blind judge must not know
+    text = JT.titled(whole_prompt(prompt, names, schema), "Picture check, judging", JT.files_detail(names))
     env = dict(judge_beside.clean_env(), AUGUR_JOB_NAME=JT.title("Picture judge", name))
     spill = not prompt_fits(text)
     t0 = time.monotonic()
@@ -169,7 +170,7 @@ def ask_gemini(prompt, images, *, name, model=None, schema=None, runner=subproce
                 _add(t, f, Path(p).read_bytes())
             if spill:
                 _add(t, PROMPT_FILE, text.encode("utf-8"))
-        said = prompt_file_instruction(room + "/" + PROMPT_FILE) if spill else text
+        said = prompt_file_instruction(room + "/" + PROMPT_FILE, text) if spill else text
         script = ('d=%s; mkdir -m 700 "$d" || exit 97; trap \'rm -rf "$d"\' EXIT; cd "$d" && tar xf - && '
                   'AUGUR_JOB_NAME=%s PATH="$HOME/.local/bin:$PATH" agy %s'
                   % (shlex.quote(room), shlex.quote(env["AUGUR_JOB_NAME"]),

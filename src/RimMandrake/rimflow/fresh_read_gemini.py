@@ -14,6 +14,7 @@ otherwise it works in a throwaway checkout of the sealed sha on the agy host and
 which the caller applies and publishes under the reader's conversation id (`patch_back`).
 """
 import contextlib
+import functools
 import json
 import os
 from pathlib import Path
@@ -23,6 +24,7 @@ import subprocess
 import tempfile
 
 import fresh_read_beside as beside
+import job_title as JT
 import judge_beside as judge
 import time_budget
 
@@ -119,14 +121,15 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
     """One blind turn on Gemini. The prompt is the reader brief and one rule; the packet is the one file of an empty
     room (an agy argument cannot hold a packet of a megabyte, and agy reads no prompt from stdin)."""
     model = model or reader_model()
-    prompt = (brief or beside.BRIEF) + "\n" + READ_RULE
+    titled = functools.partial(JT.titled, intention=beside.READ_TITLE, detail=JT.files_detail(packet.get("requested") or ()))
+    prompt = titled((brief or beside.BRIEF) + "\n" + READ_RULE)
     if prompt_fits(prompt):
         body = json.dumps(packet)
     else:
         # Keep the blind room to one file even when the brief cannot ride in argv.
         body = json.dumps({"brief": prompt, "packet": packet})
-        prompt = (f"Read {PACKET_FILE} whole and nothing else. Its brief field contains your complete instructions. "
-                  "Follow those instructions using the packet field as the blind packet.")
+        prompt = titled(f"Read {PACKET_FILE} whole and nothing else. Its brief field contains your complete instructions. "
+                        "Follow those instructions using the packet field as the blind packet.")
     env = judge.clean_env()
     env["AUGUR_JOB_NAME"] = name or "Fresh reader: Gemini call"
     exe = local_agy()
@@ -298,7 +301,7 @@ def patch_back(root, store, record, findings, sha, stops, runner=subprocess.run)
     if not prompt_fits(prompt):
         spill = 'cat > "$d/%s" || exit 97\n' % PROMPT_FILE
         stdin["input"] = prompt
-        prompt = prompt_file_instruction(room + "/" + PROMPT_FILE if room else "../" + PROMPT_FILE)
+        prompt = prompt_file_instruction(room + "/" + PROMPT_FILE if room else "../" + PROMPT_FILE, prompt)
     args = " ".join(shlex.quote(a) for a in agy_args(prompt, model, resume=record["session"]))
     script = REMOTE_REPAIR % {"src": shlex.quote(agy_clone()), "sha": shlex.quote(sha), "args": args, "spill": spill,
                               "room": shlex.quote(room) if room else "$(mktemp -d)"}

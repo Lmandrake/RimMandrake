@@ -172,7 +172,8 @@ def _call_provider(provider, cal, out_path, model=None, runner=subprocess.run, c
             use_model = model or DEFAULT_MODELS["gemini"]
             exe = shutil.which("agy") or os.path.expanduser("~/.local/bin/agy")
             import agy_transport
-            cmd = [exe, "--print", agy_transport.prompt_argument(inlined_prompt(cal), tmp), "--model", use_model,
+            said = JT.titled(inlined_prompt(cal), "Code review calibration", "sort code review claims against boundary page")
+            cmd = [exe, "--print", agy_transport.prompt_argument(said, tmp), "--model", use_model,
                    "--disable-slash-commands",
                    "--output-format", "text", "--dangerously-skip-permissions"]
             cwd = tmp

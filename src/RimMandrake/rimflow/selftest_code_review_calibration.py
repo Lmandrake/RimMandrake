@@ -221,13 +221,14 @@ def t_codex_leave_line_falls_through_to_claude_when_gemini_is_at_its_line():
 
 
 def t_unknown_claim_ids_do_not_make_a_provider_answer_usable():
-    seen = []
+    seen, said = [], []
 
     def fake_run(cmd, **kw):
         if os.path.basename(cmd[1]) == "gpt_consult.py":
             seen.append("codex")
             return subprocess.CompletedProcess(cmd, 0, '[{"id":"unknown","class":"polish"}]', "")
         seen.append(os.path.basename(cmd[0]))
+        said.append(cmd[cmd.index("--print") + 1].splitlines()[0])
         return subprocess.CompletedProcess(cmd, 0, labelled, "")
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -248,6 +249,8 @@ def t_unknown_claim_ids_do_not_make_a_provider_answer_usable():
     check("unknown claim IDs leave an explicit provider unrun",
           explicit_rc == 1 and last.startswith("UNRUN: codex exit 1:") and not explicit_wrote_results,
           (explicit_rc, last, explicit_wrote_results))
+    check("the Gemini prompt begins with a title that names the job (Gemini's list shows the first line)",
+          said == ["Code review calibration: sort code review claims against boundary page"], said)
     check("unknown claim IDs let auto mode try the next provider",
           auto_rc == 0 and seen == ["codex", "codex", "agy"] and got.get("provider") == "gemini"
           and {r["id"] for r in got.get("cases", [])} == set(ids),

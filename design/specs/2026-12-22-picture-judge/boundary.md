@@ -32,7 +32,9 @@ While a stop on Codex lets only `art` through:
 - **claude-when-gemini-fails.** A Gemini call that gives no answer goes to Claude, with the cause kept.
 - **no-judge-is-no-verdict.** When neither answers, `NotJudged` is raised (command: exit 5, no answer file left).
 - **a-missing-picture-asks-nobody.** A picture path with no file is refused before any judge is asked.
-- **pictures-in-order.** The judge sees the pictures and nothing else, named in the order given.
+- **pictures-in-order.** The judge sees the pictures and nothing else, named in the order given. The question to Gemini
+  begins with the title `Picture check, judging: <first picture> and N more`; it never carries the caller's job name,
+  which can say what a blind judge must not know.
 - **gemini-over-ssh.** A machine without `agy` asks through the host that holds it, and removes the room after.
 - **room-from-the-agy-host.** Gemini's room is read on the host that holds its meter; an unread meter is neither yes nor no.
 - **never-codex.** No Codex door is loaded.

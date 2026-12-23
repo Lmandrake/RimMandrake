@@ -7,8 +7,9 @@ better. Jobs should be clearly labeled with their intention and some clarifying 
 
 His list of Claude sessions shows each job by its title (`claude --name`); a job with no title shows its working
 folder. So every Claude start passes `title_args("<Intention>", "<detail>")`, and a temp folder that a job runs in is
-named with `folder_prefix(...)`. A title that fails the rule is a fault of form: the door repairs it from the caller's
-module and function, writes one NOTE line on stderr, and the job still starts. The door never refuses a job.
+named with `folder_prefix(...)`. A prompt for Gemini, whose `agy` takes no title flag, begins with its title
+(`titled(...)`). A title that fails the rule is a fault of form: the door repairs it from the caller's module and
+function, writes one NOTE line on stderr, and the job still starts. The door never refuses a job.
 
     job_title.py name "<intention>" ["<detail>"]   print the checked title (a shell start's door)
     job_title.py check "<title>"                    print each fault of a title; exit 1 when it has one
@@ -88,6 +89,18 @@ def title(intention, detail=None, _depth=2):
 def title_args(intention, detail=None):
     """-> ["--name", <the checked title>] for a `claude` argv."""
     return ["--name", title(intention, detail, _depth=3)]
+
+
+def files_detail(paths):
+    """-> `account_resets.py and 2 more`: the detail of a title whose subject is a list of files."""
+    names = [os.path.basename(str(p)) for p in paths]
+    return (names[0] + (" and %d more" % (len(names) - 1) if len(names) > 1 else "")) if names else "no files"
+
+
+def titled(prompt, intention, detail=None):
+    """-> the prompt with the checked title as its own first line and every word of the prompt after it. agy takes no
+    title flag, and Gemini's list shows a conversation by the first line of its first prompt."""
+    return title(intention, detail, _depth=3) + "\n" + prompt
 
 
 def folder_prefix(intention, detail=None):

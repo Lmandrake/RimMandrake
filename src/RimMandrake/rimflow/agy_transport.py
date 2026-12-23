@@ -19,8 +19,17 @@ def prompt_fits(prompt):
     return len(prompt.encode("utf-8")) < ARG_PROMPT_MAX
 
 
-def prompt_file_instruction(path):
-    return ("Your whole brief is in one file, because it is too long for this line: %s\n"
+# danger=a prompt written as one long line would ride whole in the argument again and break the kernel's bound above;
+# evidence=selftest_agy_prompt_fits_argv's 185 KB brief is one line. It ends no work: a longer first line is left out.
+TITLE_MAX = 200
+
+
+def prompt_file_instruction(path, prompt=""):
+    """The short argument that names the brief's file. The first line of `prompt` leads it (its title, job_title.titled):
+    Gemini's list shows a conversation by its first line."""
+    title = prompt.partition("\n")[0].strip()
+    lead = title + "\n" if title and len(title) <= TITLE_MAX else ""
+    return lead + ("Your whole brief is in one file, because it is too long for this line: %s\n"
             "Read that file completely before any other act, in parts if your reader cuts a long file, to its last "
             "line. Then do what the file says. The file is your brief; this line only points at it." % path)
 
@@ -34,7 +43,7 @@ def prompt_argument(prompt, folder, name=PROMPT_FILE):
     path = os.path.join(os.path.abspath(folder), name)
     with open(path, "w", encoding="utf-8") as f:
         f.write(prompt)
-    return prompt_file_instruction(path)
+    return prompt_file_instruction(path, prompt)
 
 
 def agy_args(prompt, model, resume=None, folder=None):

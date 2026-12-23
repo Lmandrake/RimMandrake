@@ -216,13 +216,16 @@ def t_a_missing_picture_asks_nobody():
 
 def t_pictures_in_order():
     with mock.patch.object(agy_transport, "local_agy", return_value="/x/agy"):
-        a = PJ.ask_gemini("which?", [A, B], name="n", model="gem", runner=local, schema={"type": "object"})
+        a = PJ.ask_gemini("which?", [A, B], name="SECRET round 2", model="gem", runner=local, schema={"type": "object"})
     said = next(x for x in seen["argv"] if x.startswith("--print="))
     check("pictures-in-order: the room holds the pictures and nothing else, numbered in the order given",
           seen["files"] == {"01_a_b.png": b"AAA", "02_b.webp": b"BBB"}, seen["files"])
     check("pictures-in-order: the question names each file in order and carries the reply's schema",
-          said.index("01_a_b.png") < said.index("02_b.webp") and '{"type": "object"}' in said and a == "KEEP", said)
+          said.index("1. 01_a_b.png") < said.index("02_b.webp") and '{"type": "object"}' in said and a == "KEEP", said)
 
+
+    check("pictures-in-order: the question begins with a title that names the pictures and never the caller's job name",
+          said.splitlines()[0] == "--print=Picture check, judging: 01_a_b.png and 1 more" and "SECRET" not in said, said)
 
     a = PJ.ask_claude("which?", [A, B], name="n", model="opus", runner=claude)
     check("pictures-in-order: Claude's room holds the same files, with the Read tool only", a == "KEEP" and a.model == "claude-x"
@@ -239,7 +242,8 @@ def t_gemini_over_ssh():
               and "trap 'rm -rf" in seen["argv"][-1], seen["argv"])
         PJ.ask_gemini("w" * 200_000, [A], name="n", model="gem", runner=remote)
         check("gemini-over-ssh: a question too long for one argument goes as a file",
-              seen["files"].get(PJ.PROMPT_FILE, b"").startswith(b"www") and len(seen["argv"][-1]) < 5000, len(seen["argv"][-1]))
+              seen["files"].get(PJ.PROMPT_FILE, b"").startswith(b"Picture check, judging: 01_a_b.png\nwww")
+              and "Picture check, judging: 01_a_b.png\nYour whole brief" in seen["argv"][-1] and len(seen["argv"][-1]) < 5000, len(seen["argv"][-1]))
         try:
             PJ.ask_gemini("q", [A], name="n", model="gem", runner=lambda argv, **k: done(argv, rc=255, out=b"", err=b"no route"))
             check("gemini-over-ssh: an ssh that fails is a cause", False)

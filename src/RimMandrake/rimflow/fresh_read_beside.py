@@ -11,6 +11,7 @@ import sys
 import tempfile
 from uuid import uuid4
 
+import job_title as JT
 import judge_beside as judge
 import time_budget
 
@@ -795,12 +796,17 @@ never end your turn while ./publish is still running. Do not start or file anoth
                    "Return the full published sha of your repair after tests pass, with no other words than the lines below.")
 
 
+# The first line of a reader's prompt is the title that Gemini's list shows for the conversation: the act, then the files
+# (the owner, 2026-12-22: "What is the "Your judgment is sealed." job in Gemini?").
+READ_TITLE, REPAIR_TITLE = "Code check, reading", "Code check, repairs"
+
+
 def repair_prompt(root, sha, findings, stops, land=LAND_BY_PUBLISH):
     """-> the prompt that continues a sealed reader session into its repair (the same for every provider). `land`: the
     two passages that say how the repair lands (publish it, or leave it in the checkout for the caller to land)."""
     repo = str(root)
     how, answer = land
-    return f"""Your judgment is sealed. Repair only your sealed findings now in {repo}.
+    return JT.titled(f"""Your judgment is sealed. Repair only your sealed findings now in {repo}.
 You may now read the repo rules and run the scoped tests. For each significant finding, write and see its regression
 test fail first, then fix and see it pass. For a test gap, show red on a planted fault and green on the real code.
 Use code_review_status.py flag only on the files you significantly repaired. Fetch before you touch the files.
@@ -814,7 +820,7 @@ wrong>`. Each finding that you still hold is repaired and published: then return
 line and a `WITHDRAWN <path>:` line for each finding that you dropped. When you drop every finding, return only those
 lines. A withdrawal never covers a finding that it does not name.
 Sealed findings: {json.dumps(findings)}
-"""
+""", REPAIR_TITLE, JT.files_detail(findings))
 
 
 def repair_findings(record):

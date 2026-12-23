@@ -1275,6 +1275,22 @@ def t_the_codex_tweak_reader_names_its_model():
     assert seen[0][seen[0].index("-m") + 1] == "gpt-test-sol", seen
 
 
+def t_the_gemini_patch_review_begins_with_its_title():
+    # Gemini's list shows a conversation by its first line (the owner's question of 2026-12-22).
+    from unittest.mock import patch
+    seen = []
+
+    def run(argv, **kw):
+        seen.append(argv)
+        return subprocess.CompletedProcess(argv, 0, stdout='{"decision": "pass"}', stderr="")
+
+    with patch.object(T, "reader_process", side_effect=run):
+        T.provider_read("gemini", "a patch")
+    said = seen[0][seen[0].index("--print") + 1].splitlines()
+    assert said[0] == "Tweak review: blind read of one changed patch", said[0]
+    assert said[1] == "Review only the changed patch below against the named promises.", said[1]
+
+
 def t_tweak_starts_no_blind_read(flagged=False):
     # No Tweak asks for a blind reader; C# paths are marked unread on the receipt for the unread-code scan.
     from unittest.mock import patch
@@ -1484,6 +1500,7 @@ def main():
         t_closed_readers_are_named_with_reasons,
         t_receipt_records_the_reader,
         t_the_codex_tweak_reader_names_its_model,
+        t_the_gemini_patch_review_begins_with_its_title,
         t_tweak_starts_no_blind_read,
         t_flagged_code_tweak_keeps_weekly_flag,
     )

@@ -48,6 +48,11 @@ with tempfile.TemporaryDirectory() as tmp:
     check("helper: one byte under the bound rides whole", AT.prompt_argument(edge, tmp) == edge)
     multi = "é" * (AT.ARG_PROMPT_MAX // 2 + 10)       # under the bound in characters, over it in bytes
     check("helper: the bound counts bytes, not characters", AT.prompt_argument(multi, tmp) != multi)
+    titled = "Code check, repairs: a.py and 2 more\n" + BIG
+    check("helper: a prompt that goes to a file keeps its title as the first line of the argument",
+          AT.prompt_argument(titled, tmp).splitlines()[0] == "Code check, repairs: a.py and 2 more")
+    check("helper: a first line too long for a title is not copied to the argument",
+          AT.prompt_argument(BIG, tmp).startswith("Your whole brief is in one file"))
     args = AT.agy_args(BIG, "gemini-x", folder=tmp)
     check("agy_args: no argument at or over the bound", longest(args) < AT.ARG_PROMPT_MAX, longest(args))
 

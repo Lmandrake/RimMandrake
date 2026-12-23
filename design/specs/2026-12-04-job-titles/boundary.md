@@ -42,7 +42,8 @@ words and a clock number) fail, and `DETACHED BENCH RIMMANDRAKE_FIX_X` passes.
   this repo.
 - **the-one-launcher.** `claude_bounded.sh` passes its caller's arguments through. Its callers carry the title.
 - **codex-and-agy.** `codex exec` and `agy` take no title flag (their `--help`, 2026-12-04), and their jobs do not show
-  in his list of Claude sessions. The title reader does not count them. Where such a start makes a temp folder, the
+  in his list of Claude sessions. The title reader does not count them. A pipeline prompt sent to agy begins with its
+  title instead (promise `a-prompt-begins-with-its-title`); no program finds an agy start that lacks it. Where such a start makes a temp folder, the
   folder is named in words with `folder_prefix`.
 - **a-title-that-lies.** The measure reads the form of a title, not its truth. A title in plain words that names the
   wrong file passes.
@@ -60,6 +61,10 @@ words and a clock number) fail, and `DETACHED BENCH RIMMANDRAKE_FIX_X` passes.
   failing title it builds one from the caller's module and function in words, keeps every word of the given parts,
   writes one `NOTE:` line on stderr that names the caller and the fault, and returns the repaired title.
 - **title-args-are-the-name-flag.** `title_args(intention, detail)` returns `["--name", title(intention, detail)]`.
+- **a-prompt-begins-with-its-title.** `titled(prompt, intention, detail)` returns the checked title as the first line and
+  the prompt after it, unchanged. Gemini's list shows a conversation by that line. `files_detail(paths)` returns the
+  detail `<first file> and N more`. `agy_transport.prompt_argument` moves a long prompt to a file. The short argument that
+  names the file then begins with the prompt's first line, when that line has at most 200 characters.
 - **folders-are-named-in-words.** `folder_prefix(intention, detail)` returns a prefix of lower-case words and hyphens,
   for `tempfile`, built from the same title, at most 60 characters long.
 - **the-shell-door.** `job_title.py name "<intention>" "<detail>"` prints the checked title on one line, exit 0, and

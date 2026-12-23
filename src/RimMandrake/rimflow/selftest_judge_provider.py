@@ -372,6 +372,9 @@ class Contract(unittest.TestCase):
             g_argv,_=P.native_command('gemini','gemini-4-neon-high','high','/room/.judge_request.md',env={'PATH':'/usr/bin'})
         self.assertEqual(g_argv[0],'/bin/agy')
         self.assertIn('--model',g_argv)
+        said=next(a for a in g_argv if a.startswith('--print=')).splitlines()
+        self.assertEqual(said[0],'--print=Independent judge: sealed room evidence')
+        self.assertTrue(said[1].startswith('Read /room/.judge_request.md whole.'))
         self.assertNotIn('--conversation',g_argv)
 
         with tempfile.TemporaryDirectory() as t:
