@@ -64,6 +64,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -151,8 +152,23 @@ _ENABLE_DEFAULT_RE = re.compile(
 _COMPILE_INCLUDE_RE = re.compile(r'<Compile\s+Include\s*=\s*"([^"]+)"', re.IGNORECASE)
 
 
+_ABSENT_GROUP_RE = re.compile(
+    r"""<ItemGroup\s+Condition\s*=\s*"\s*!Exists\('([^'$]+)'\)\s*"\s*>.*?</ItemGroup>""", re.IGNORECASE | re.DOTALL)
+
+
 def _norm(p):
     return p.replace("\\", "/")
+
+
+def _drop_untaken_groups(cat, rev, text, project_dir):
+    """`text` without each <ItemGroup Condition="!Exists('path')"> whose path IS committed at `rev`: MSBuild skips it.
+
+    Such a group holds a stand-in for a mod that an exported copy lacks (RM_ExplosiveGrowth.csproj, the settings type
+    of BiomesShell). A stamp that lists the stand-in although the path is committed stays a MISMATCH, as it must."""
+    def one(m):
+        path = posixpath.normpath(posixpath.join(project_dir, _norm(m.group(1))))
+        return "" if cat.get("%s:%s" % (rev, path)) is not None else m.group(0)
+    return _ABSENT_GROUP_RE.sub(one, text)
 
 
 def expected_compile_set(cat, rev, csproj_repo_path, repo):
@@ -165,8 +181,8 @@ def expected_compile_set(cat, rev, csproj_repo_path, repo):
     raw = cat.get("%s:%s" % (rev, csproj_repo_path))
     if raw is None:
         return None, None
-    text = raw.decode("utf-8", "replace")
     project_dir = os.path.dirname(csproj_repo_path)
+    text = _drop_untaken_groups(cat, rev, raw.decode("utf-8", "replace"), project_dir)
 
     m = _ENABLE_DEFAULT_RE.search(text)
     enable_default = True if m is None else (m.group(1).lower() == "true")
@@ -280,7 +296,7 @@ def recompute_stamp(cat, rev, stamp_repo_path, repo):
     union = sorted(set(recorded) | set(expected_paths))
     for p in union:
         # normalise "..": a project may compile a sibling folder's file (../Kernel/X.cs); git cat-file rev:dir/../x finds nothing
-        file_repo_path = __import__("posixpath").normpath(project_dir + "/" + p)
+        file_repo_path = posixpath.normpath(project_dir + "/" + p)
         actual = cat.get("%s:%s" % (rev, file_repo_path))
         in_recorded = p in recorded
         in_expected = p in expected_paths
@@ -371,7 +387,7 @@ def stamp_inputs(cat, rev, repo):
             if not ln or ln.startswith("#"):
                 continue
             _, _, rel = ln.partition(" ")
-            paths.add(__import__("posixpath").normpath(project_dir + "/" + _norm(rel)))
+            paths.add(posixpath.normpath(project_dir + "/" + _norm(rel)))
     return paths, glob_dirs
 
 

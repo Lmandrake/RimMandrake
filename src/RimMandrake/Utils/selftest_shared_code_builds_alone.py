@@ -10,7 +10,8 @@ ten exported mods could not build, and nineteen runs had each repaired their own
   - Three real builds side by side, each project in a folder that lacks what an export lacks: ExplosiveGrowth without
     BiomesShell, EnvironmentalHazards without ExplosiveGrowth and BiomesShell, Wreckage without both.
   - The committed ExplosiveGrowth DLL was compiled with the real shell, never with the stand-in (its .srchash says so):
-    with the stand-in, the player's switch for plant growth would do nothing.
+    with the stand-in, the player's switch for plant growth would do nothing. The stamp guard (dll_source_stamp.py) agrees:
+    it expects the stand-in only where the shell's DLL is not committed.
   - RM_GrowthSoft finds the growth engine by name, so each name it asks for still exists there: a rename would switch the
     growth suppression off with no error.
   - A def of one biome that Hazards or Wreckage names carries a guard that lets it load alone and in Baroque Biomes.
@@ -27,6 +28,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dll_source_stamp  # noqa: E402
 from unmeasured_exit import UNMEASURED_PHRASE, UNMEASURED_RC  # noqa: E402
 
 RM = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -75,6 +77,21 @@ def build(top, mod, managed, harmony):
 
 def shell_faults(srchash):
     return ["the committed ExplosiveGrowth DLL was compiled with the stand-in %s" % STUB] if STUB in srchash else []
+
+
+def guard_reading_faults():
+    """The stamp guard's own reading of the growth engine's project, with the shell's DLL committed and without it."""
+    folder = "src/RimMandrake/ExplosiveGrowth/Source"
+    project = read(os.path.join(RM, "ExplosiveGrowth", "Source", "RM_ExplosiveGrowth.csproj")).encode()
+    out = []
+    for shell in (True, False):
+        tree = {"r:%s/x.csproj" % folder: project}
+        if shell:
+            tree["r:src/RimMandrake/BiomesShell/Assemblies/RimMandrake.Biomes.dll"] = b"dll"
+        paths, _ = dll_source_stamp.expected_compile_set(tree, "r", folder + "/x.csproj", None)
+        if any(p.endswith(STUB) for p in paths) == shell or "ExplosiveGrowthMod.cs" not in paths:
+            out.append("with the shell %s, dll_source_stamp.py expects: %s" % ("committed" if shell else "absent", paths))
+    return out
 
 
 def name_faults(soft, api, settings):
@@ -142,6 +159,7 @@ def main():
 
     check("the shipped growth engine reads the real shell", shell_faults(
         read(os.path.join(RM, "ExplosiveGrowth", "Assemblies", "RimMandrake.ExplosiveGrowth.dll.srchash"))))
+    check("the stamp guard expects the stand-in only without the shell", guard_reading_faults())
     check("the growth engine has every name RM_GrowthSoft asks for", name_faults(soft, api, settings))
     owners, faults = biome_defs(), []
     if len(owners) < 500:
