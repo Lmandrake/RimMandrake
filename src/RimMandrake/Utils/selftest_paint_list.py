@@ -9,9 +9,9 @@ member is infrastructure/state/modlists/PAINT.reasons.json. Checks:
   2. all six ludeon ids are members (every DLC is assumed);
   3. every reason's need is CORE/WORLD/SHIP/CHARACTERS/TOOL/CLOSURE; a CLOSURE reason's parent is a member and its
      edge still holds: kind=dep -> the parent's About.xml (ours: src, composed rm.biomes: its compose members;
-     third party: mod_facts) names the member as a modDependency, or mod_facts records a class_ref/hard_dep edge
-     (16 of the 2026-11-01 edges rest on that class_ref record alone; mod_facts is a dated harvest, and it was already
-     wrong about rm.biomes' About deps, which is why ours are read from src);
+     third party: mod_facts) names the member as a modDependency, or mod_facts records a class_ref edge (and hard_dep
+     for non-src parents only; 16 of the 2026-11-01 edges rest on that class_ref record alone; mod_facts is a dated
+     harvest, and it was already wrong about rm.biomes' About deps, which is why ours are read from src);
      kind=defref -> the def name still appears in the parent's src Defs/Patches XML (ours only);
   4. dependency closure: every member's hard modDependency (v1.6 included) is a member;
   5. every non-TOOL member is on FULL.LATEST (the dev list) -- a mod retired from the game is retired from PAINT;
@@ -20,8 +20,9 @@ member is infrastructure/state/modlists/PAINT.reasons.json. Checks:
      list order and does not obey loadAfter, so a wrong order lets the wrong patch win).
 Probes (the instrument can see), each required to raise its own failure message: an injected unexplained member, a
 reason row for a non-member, a bad need value, a dropped ludeon id, a retired (not-on-LATEST) WORLD member, a dropped
-dependency, a synthetic v1.6-only About dependency left out of the list, a stale defref edge, a stale class_ref edge, and
-a member loaded before the mod it follows. Offline: reads src/, the committed modlists and mod_facts.jsonl only.
+dependency, a synthetic v1.6-only About dependency left out of the list, a stale defref edge, a stale class_ref edge, a
+stale src About dependency masked by dated mod_facts hard_dep, and a member loaded before the mod it follows. Offline:
+reads src/, the committed modlists and mod_facts.jsonl only.
 
     python3 src/RimMandrake/Utils/selftest_paint_list.py
 """
@@ -102,9 +103,10 @@ def hard_deps(pid, w):
 
 
 def class_edge(child, parent, w):
-    """mod_facts records parent -> child as class_ref / hard_dep."""
+    """mod_facts records parent -> child as class_ref (or hard_dep for non-src parents)."""
+    kinds = {"class_ref"} if parent in w[1] else {"class_ref", "hard_dep", "hard_dep_v1.6"}
     for d in (w[2].get(child) or {}).get("dependants_detail") or []:
-        if d["packageId"].lower() == parent and {"class_ref", "hard_dep", "hard_dep_v1.6"} & set(d["kinds"]):
+        if d["packageId"].lower() == parent and kinds & set(d["kinds"]):
             return True
     return False
 
@@ -234,6 +236,16 @@ def main():
     facts = dict(w[2], **{cref: dict(w[2][cref], dependants_detail=[])})
     probes.append(("stale class_ref edge %s" % cref, check(members, reasons, latest, (w[0], w[1], facts, w[3])),
                    "%s: STALE edge" % cref))
+    # a src/ mod dropping an About dep must go stale even when dated mod_facts still records hard_dep
+    sdep = next(p for p, r in reasons.items() if r.get("kind") == "dep" and p in members
+                and r["of"] in w[1] and p in hard_deps(r["of"], w))
+    spar = reasons[sdep]["of"]
+    deps_drop = dict(w[1], **{spar: w[1][spar] - {sdep}})
+    facts_hd = dict(w[2], **{sdep: dict(w[2].get(sdep) or {"packageId": sdep},
+                                        dependants_detail=[{"packageId": spar, "kinds": ["hard_dep", "hard_dep_v1.6"]}])})
+    probes.append(("stale src About dep %s (dated mod_facts hard_dep)" % sdep,
+                   check(members, reasons, latest, (w[0], deps_drop, facts_hd, w[3])),
+                   "%s: STALE edge" % sdep))
     host = "mandrake.rm.biomes"
     late = next(d for d in sorted(hard_deps(host, w)) if d in members and d.startswith("mandrake."))
     swapped = [m for m in members if m != late] + [late]
