@@ -12,11 +12,18 @@ which keep their promises in `selftest_seat_restart.py`. Tests: `.claude/hooks/s
 
 - **a-card-payload.** The `PreToolUse` input of Claude Code: `tool_name`, `transcript_path`, `tool_input`.
 - **the-window.** The environment of the window: `AGENT_SEAT` and `RM_ROLE_UNIT`.
+- **the-restart-record.** The seat restart's killed record of the Conductor seat (`seat_restart.killed_path`): the
+  replaced window's transcript (`tx_path`), the fresh window that ran the wake (`woken_tx`), and any fresh window that
+  died before it answered (`prior_tx`). `seat_restart.py wake` writes the last two.
 
 ## DOES NOT SURVIVE (not promised)
 
 - **his-presence-without-a-message.** He can sit at the desk and read without typing. The hook sees only a typed
   message or a card answer. Then the question goes into the reply text, which he can still answer by typing.
+- **an-act-two-restarts-back.** The record holds one restart. After two restarts with no act of his between them, the
+  act is not found, and the card is held back.
+- **a-card-before-the-wake.** A fresh window that opens a card before it runs `seat_restart.py wake` is not yet named
+  in the record, so the card is held back.
 - **a-card-that-opens-just-before-he-leaves.** A card that opens 19 minutes after his message, as he leaves, still
   waits for him. The line is a measured trade, not a proof of presence.
 
@@ -32,7 +39,21 @@ which keep their promises in `selftest_seat_restart.py`. Tests: `.claude/hooks/s
 - **refused-card-is-not-his-act.** See above.
 - **queued-message-counts-as-his-act.** A message that he typed while a turn ran is his act, at its own time.
 - **machine-input-is-not-his.** A task notification, a ring, a seat peer or an sdk prompt is not his act.
-- **no-message-of-his-is-away.** A window with no typed message and no card answer of his holds the card back.
+- **no-message-of-his-is-away.** A window with no typed message and no card answer of his, that no restart made, holds
+  the card back.
+- **act-in-the-replaced-window-passes-the-card.** When the current transcript holds no act of his, his act in the window
+  that this one replaced counts: within the away line, the card passes (2026-12-23: he typed "reset context then
+  question card" at 2:34 PM PST, and the fresh window's card was held back at 2:36 PM).
+- **old-act-in-the-replaced-window-holds-the-card.** An act there older than the away line holds the card back, with the
+  time of the act and its age.
+- **no-act-in-either-window-holds-the-card.** No act in either transcript holds the card back.
+- **unreadable-replaced-transcript-says-could-not-look.** A replaced window's transcript that cannot be read holds the
+  card back with a line that says `COULD NOT LOOK` and names the file.
+- **unreadable-restart-record-says-could-not-look.** A restart record that exists and cannot be read holds the card back
+  with `COULD NOT LOOK`, when the current transcript holds no act of his.
+- **record-of-another-window-is-not-read.** A record that this window's wake did not stamp is not used: a window that a
+  boot or a fleet launch made, beside an older restart's record, holds the card back.
+- **dead-fresh-window-act-counts.** A message that he typed to a fresh window that died before it answered counts.
 - **unreadable-transcript-says-could-not-look.** A transcript that cannot be read, or no transcript in the input,
   holds the card back with a line that says `COULD NOT LOOK` and why.
 - **malformed-line-is-skipped.** A malformed line or a torn last line does not hide his act on another line.
@@ -60,5 +81,6 @@ which keep their promises in `selftest_seat_restart.py`. Tests: `.claude/hooks/s
 
 ## LIFE CYCLES
 
-- **a card:** the window calls `AskUserQuestion` → the hook reads the transcript → he acted within 20 min: the card
+- **a card:** the window calls `AskUserQuestion` → the hook reads the transcript (and, when it holds no act of
+  his, the replaced window's) → he acted within 20 min: the card
   opens; else exit 2 → the window acts on the obvious answer, or writes the question as text and ends its turn.

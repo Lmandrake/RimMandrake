@@ -10,8 +10,14 @@ WHAT. When the Conductor window (AGENT_SEAT BENCH, no RM_ROLE_UNIT: a launched r
 hook reads the window's transcript (the payload's transcript_path) for the time of his last act: a message that he
 typed (a message queued while a turn ran included) or a card that he answered. Machine input (a task notification, a
 ring, a seat peer, an sdk prompt) is not his act (seat_restart._is_human_input, the one rule).
-When that act is older than the away line, or there is none in this window, or the transcript or the line cannot be
-read, the card is held back (exit 2) and the window gets the repair text: act on the obvious answer and log it delegated, or put the
+A RESTARTED WINDOW. When this window's transcript holds no act of his, the hook reads his last act from the transcript
+of the window that this one replaced, and applies the same away line to that time. Which window that is comes from the
+seat restart's own killed record, never from a file date: the record counts only when this window's wake stamped it
+(woken_tx), and its tx_path (with prior_tx, a fresh window that died before it answered) names the transcript read.
+Danger: on 2026-12-23 he typed "reset context then question card" at 2:34 PM PST, and the hook held the fresh window's
+card at 2:36 PM as if he had typed nothing.
+When that act is older than the away line, or neither window holds one, or a transcript, the restart record or the line
+cannot be read, the card is held back (exit 2) and the window gets the repair text: act on the obvious answer and log it delegated, or put the
 question in the reply text and end the turn. Only this one card is held back: the hook stops no other work.
 
 LIMIT. The away line is the control store's slot_allocator.presence.afk_min (20 min on 2026-12-11), read at each card:
@@ -102,6 +108,23 @@ def last_act(path, peers):
     return best, bad
 
 
+def replaced_transcripts(path):
+    """-> the transcripts that the window at `path` replaced, as the seat restart's killed record names them; [] when
+    there is no record or the record is not this window's. Raises OSError or ValueError when the record cannot be read."""
+    import seat_restart as SR
+    try:
+        with open(SR.killed_path(SEAT), encoding="utf-8") as f:
+            rec = json.load(f)
+    except FileNotFoundError:
+        return []
+    if not isinstance(rec, dict):
+        raise ValueError("the record is not a JSON object")
+    # by file name (the session id): the wake and the hook need not spell the account's home the same way
+    if os.path.basename(rec.get("woken_tx") or "") != os.path.basename(path):
+        return []
+    return [rec.get("tx_path")] + list(rec.get("prior_tx") or [])
+
+
 def pst(t):
     from datetime import datetime
     from zoneinfo import ZoneInfo
@@ -141,8 +164,25 @@ def verdict(payload, env, now):
         return message("COULD NOT LOOK: the transcript %s cannot be read (%s), so his last act is not known"
                        % (path, type(e).__name__))
     if t is None:
-        return message("this window holds no typed message or card answer of his (looked), so he may not be at the "
-                       "desk; no typed message means no card")
+        try:
+            old = replaced_transcripts(path)
+        except (OSError, ValueError) as e:
+            return message("COULD NOT LOOK: this window holds no act of his, and the restart record %s cannot be read "
+                           "(%s), so the window it replaced is not known" % (SR.killed_path(SEAT), type(e).__name__))
+        for tx in old:
+            if not tx:
+                return message("COULD NOT LOOK: this window holds no act of his, and the restart record names no "
+                               "transcript of the window it replaced")
+            try:
+                got, _bad = last_act(tx, peers)
+            except OSError as e:
+                return message("COULD NOT LOOK: the transcript %s of the window this one replaced cannot be read (%s), "
+                               "so his last act is not known" % (tx, type(e).__name__))
+            if got is not None and (t is None or got > t):
+                t = got
+        if t is None:
+            return message("this window%s holds no typed message or card answer of his (looked), so he may not be at "
+                           "the desk; no typed message means no card" % (" and the window it replaced" if old else ""))
     age = now - t
     line = away_s()
     if age <= line:

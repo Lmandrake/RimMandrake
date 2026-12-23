@@ -8,7 +8,9 @@ The fixture (block_card_when_he_is_away_fixture.jsonl) is five real records of t
 
     python3 .claude/hooks/selftest_block_card_when_he_is_away.py
 """
+import contextlib
 from datetime import datetime
+import io
 import json
 import os
 import shutil
@@ -16,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +32,11 @@ AFK = "slot_allocator.presence.afk_min"
 HOOK = os.path.join(HERE, "block_card_when_he_is_away.py")
 FIXTURE = os.path.join(HERE, "block_card_when_he_is_away_fixture.jsonl")
 TMP = tempfile.mkdtemp(prefix="selftest_card_away_")
+# this test's own restart records and transcripts: no run of the hook here reads the live ones
+os.environ["RM_DISPATCHER_STATE"] = STATE = os.path.join(TMP, "dispatcher")
+os.environ["CLAUDE_CONFIG_DIR"] = os.path.join(TMP, "claude")
+CLONE = os.path.join(TMP, "bench")
+import seat_restart as SR  # noqa: E402
 FAILS = []
 NOW = time.time()
 
@@ -202,6 +210,87 @@ def t_other_tools_and_bad_input_pass():
     check("other-tools-and-bad-input-pass", rc == 0 and rc2 == 0, "rc=%s rc2=%s" % (rc, rc2))
 
 
+def restarted(old_recs, new_recs=None, old_path=None, wake=True):
+    """One Conductor restart, through the real writer and the real wake of seat_restart: -> (the old window's
+    transcript, the fresh window's). wake=False: the fresh window never ran its wake. No record of an earlier case stays."""
+    shutil.rmtree(STATE, ignore_errors=True)
+    old_sid, new_sid = str(uuid.uuid4()), str(uuid.uuid4())
+    old, new = SR.transcript_path(CLONE, old_sid), SR.transcript_path(CLONE, new_sid)
+    os.makedirs(os.path.dirname(old), exist_ok=True)
+    old = transcript(old, old_recs) if old_path is None else old_path
+    gen = uuid.uuid4().hex[:12]
+    prompt = typed(NOW - 60, text=SR.CONDUCTOR_PROMPT.format(seat="BENCH", why="a selftest", gen=" --gen %s" % gen))
+    new = transcript(new, [prompt] + (new_recs or []))
+    rec = {"seat": "BENCH", "session_id": old_sid, "killed_at": NOW - 70, "tx_path": old, "tx_offset": 0, "gen": gen,
+           "reads": True, "arm_s": 900}
+    SR.write_killed("BENCH", rec)
+    if wake:
+        with contextlib.redirect_stdout(io.StringIO()):
+            SR._wake_conductor("BENCH", {}, rec, gen=gen, me={"sessionId": new_sid, "cwd": CLONE},
+                               emit=lambda _block: True)
+    return old, new
+
+
+def t_act_in_the_replaced_window_passes_the_card():
+    """2026-12-23 2:36 PM PST: he typed "reset context then question card" at 2:34, the fresh window's card was held."""
+    _old, new = restarted([typed(NOW - 120, text="reset context then question card")], [ring(NOW - 10)])
+    rc, err = hook(payload(new))
+    check("act-in-the-replaced-window-passes-the-card", rc == 0 and not err.strip(), "rc=%s %s" % (rc, err))
+
+
+def t_old_act_in_the_replaced_window_holds_the_card():
+    acted = NOW - 1500
+    _old, new = restarted([typed(acted)])
+    rc, err = hook(payload(new), now=NOW)
+    check("old-act-in-the-replaced-window-holds-the-card", rc == 2 and "No response for 20 mins" in err
+          and pst_str(acted) in err and "25 min" in err, "rc=%s %s" % (rc, err))
+
+
+def t_no_act_in_either_window_holds_the_card():
+    _old, new = restarted([ring(NOW - 100)])
+    rc, err = hook(payload(new))
+    check("no-act-in-either-window-holds-the-card", rc == 2 and "no typed message" in err
+          and "the window it replaced" in err, "rc=%s %s" % (rc, err))
+
+
+def t_unreadable_replaced_transcript_says_could_not_look():
+    _old, new = restarted([], old_path=os.path.join(TMP, "gone.jsonl"))
+    rc, err = hook(payload(new))
+    check("unreadable-replaced-transcript-says-could-not-look", rc == 2 and "COULD NOT LOOK" in err
+          and "gone.jsonl" in err, "rc=%s %s" % (rc, err))
+
+
+def t_unreadable_restart_record_says_could_not_look():
+    _old, new = restarted([typed(NOW - 30)])
+    with open(SR.killed_path("BENCH"), "w") as f:
+        f.write('{"seat": "BEN')
+    rc, err = hook(payload(new))
+    check("unreadable-restart-record-says-could-not-look", rc == 2 and "COULD NOT LOOK" in err
+          and "BENCH.killed.json" in err, "rc=%s %s" % (rc, err))
+
+
+def t_record_of_another_window_is_not_read():
+    """A window that no restart made (a boot, a fleet launch) beside an older restart's record."""
+    restarted([typed(NOW - 30)])
+    rc, err = hook(payload(transcript("booted.jsonl", [ring(NOW - 10)])))
+    _old, unwoken = restarted([typed(NOW - 30)], wake=False)
+    rc2, err2 = hook(payload(unwoken))
+    check("record-of-another-window-is-not-read", rc == 2 and "no typed message" in err
+          and rc2 == 2 and "no typed message" in err2, "rc=%s %s rc2=%s %s" % (rc, err, rc2, err2))
+
+
+def t_dead_fresh_window_act_counts():
+    """He typed to a fresh window that died before it answered: the record names it in prior_tx."""
+    old, first = restarted([typed(NOW - 3600)], [typed(NOW - 40)])
+    sid = str(uuid.uuid4())
+    third = transcript(SR.transcript_path(CLONE, sid), [ring(NOW - 5)])
+    rec = json.load(open(SR.killed_path("BENCH")))
+    with contextlib.redirect_stdout(io.StringIO()):
+        SR._wake_conductor("BENCH", {}, rec, me={"sessionId": sid, "cwd": CLONE}, emit=lambda _block: True)
+    rc, err = hook(payload(third))
+    check("dead-fresh-window-act-counts", rc == 0 and not err.strip(), "rc=%s %s" % (rc, err))
+
+
 CARD_AT = 1796466454.063     # 2026-12-05T10:27:34.063Z, the card's record in the fixture
 HIS_ANSWER = 1796462133.062  # 2026-12-05T09:15:33.062Z, his card answer in the fixture
 
@@ -250,7 +339,11 @@ def main():
                t_machine_input_is_not_his, t_no_message_of_his_is_away, t_unreadable_transcript_says_could_not_look,
                t_malformed_line_is_skipped, t_only_the_conductor_window, t_other_tools_and_bad_input_pass,
                t_real_card_of_2026_12_05_is_stopped, t_real_transcript_passes_30s_after_his_answer,
-               t_line_is_twenty_minutes, t_line_is_the_stores_afk_min, t_unreadable_store_holds_the_card):
+               t_line_is_twenty_minutes, t_line_is_the_stores_afk_min, t_unreadable_store_holds_the_card,
+               t_act_in_the_replaced_window_passes_the_card, t_old_act_in_the_replaced_window_holds_the_card,
+               t_no_act_in_either_window_holds_the_card, t_unreadable_replaced_transcript_says_could_not_look,
+               t_unreadable_restart_record_says_could_not_look, t_record_of_another_window_is_not_read,
+               t_dead_fresh_window_act_counts):
         try:
             fn()
         except Exception as e:  # noqa: BLE001 - a crash is a failure with its cause
